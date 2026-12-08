@@ -43,7 +43,7 @@ false answer. Do not write a page.
      cost, the polish rule). A style point in any other file is one line on `polish.md` beside its page.
    - A bar (a sentence about what the player sees or can do, in a mod's `## north star` section or its
      `version/locked_bars.json`) is never yours to change.
-   - When the fix needs one of the user's five acts, is unknown after a real attempt, or needs a game while `python3
+   - When the fix needs one of the user's six acts, is unknown after a real attempt, or needs a game while `python3
      src/RimMandrake/rimflow/game_lock.py query all` shows none free, file one ticket that names what you tried and the
      failure with its concrete case (`rimflow file`, the line in the footer), and end the file `noted`
      with the ticket's id. Search the ledger for the failure first.

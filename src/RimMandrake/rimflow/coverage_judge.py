@@ -182,7 +182,7 @@ JUDGE_FIX_TEXT = (
     "blocks this look, so answer not_covered, and the next look, a fresh judge that did not make the fix, checks it as "
     "a repair (it reads green or it does not). Edit no other file: the tree and the sheet are the exam's frozen "
     "inputs, record.json holds the owner's words, and a gap that needs one of them, his answer, a changed bar or one of "
-    "his five acts is the Designer's (its `return_to` as usual). Never edit a role file, the bar rule, a calibration "
+    "his six acts is the Designer's (its `return_to` as usual). Never edit a role file, the bar rule, a calibration "
     "record or this brief. When the look you are checking is itself a judge's fix and you fix again, the chain ends "
     "there: judging stops and the Conductor reads both fixes.")
 RECORD_TEXT = (

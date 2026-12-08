@@ -136,7 +136,7 @@ def test_library():
     check(m is None and pe and pe[0].get("per_ruling") == "OWNER.jsonl:1729700000" and "said" not in pe[0],
           "purge --per-ruling records per_ruling only")
 
-    # owner 2026-11-19 (only five acts stay his): a Conductor ruling never releases a keep (replacing kept art is his)
+    # owner 2026-11-19 (only six acts stay his): a Conductor ruling never releases a keep (replacing kept art is his)
     s5 = picture(L, next(colors), "condkept")
     keep(L, s5, "condkept")
     for rul in ("RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS", "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"):

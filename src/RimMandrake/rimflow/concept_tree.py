@@ -913,7 +913,7 @@ def his_word(e):
 
 
 def conductor_word(e, act="coverage certify"):
-    """The Conductor's act on this event under the five-acts ruling (owner 2026-11-19, conductor_acts.py), as the
+    """The Conductor's act on this event under the six-acts ruling (owner 2026-11-19, conductor_acts.py), as the
     words a certificate records: "the Conductor's act: <its why>", else None. Never his words: his_word stays his."""
     try:
         import conductor_acts as CA
@@ -1009,7 +1009,7 @@ def owner_event_problem(d, repo, ref, verdict, events=None):
     if e is None:
         return "%s finds no event in OWNER.jsonl" % ref, None
     if not certifier_word(e)[0]:
-        return ("%s holds no ownerSaid or byCard and is not the Conductor's act under the five-acts ruling: an agent's "
+        return ("%s holds no ownerSaid or byCard and is not the Conductor's act under the six-acts ruling: an agent's "
                 "--why or another --per-ruling event certifies nothing" % ref), e
     item = stage_item(d)
     if not item or not caused_by_mod(repo, d, e.get("id")):

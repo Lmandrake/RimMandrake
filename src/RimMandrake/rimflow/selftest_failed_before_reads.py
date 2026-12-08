@@ -255,7 +255,7 @@ def t_pass_on_his_recorded_words_folds():
         a1, a_off, a_to, a2 = ("move-K-%d" % (t + d) for d in (100, 120, 140, 200))
         ids = {a["id"] for a in MH.read_acts()}
         check({a1, a_off, a_to, a2} <= ids, "all four moves are recorded as hand moves", sorted(ids))
-        check(all(k in folds and "five acts" in folds[k].get("why", "") for k in (a1, a_off, a_to)),
+        check(all(k in folds and "six acts" in folds[k].get("why", "") for k in (a1, a_off, a_to)),
               "moves to passed or off his_walk carrying his words fold, naming why",
               {k: folds.get(k) for k in (a1, a_off, a_to)})
         check(a2 not in folds, "the pass with no words of his stays open", sorted(folds))

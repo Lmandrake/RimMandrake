@@ -103,7 +103,7 @@ provenance:
   2026-09-29: cross-window game-state broadcasts *"burn tokens unnecessarily and rarely inform"*). The other windows
   learn UP and DOWN from `rimflow next`, which measures the game itself.
 - **The Conductor window may also message the other windows**, without asking the user, as its recorded act under the
-  five-acts ruling (the user 2026-11-19). No other seat or helper may.
+  six-acts ruling (the user 2026-11-19). No other seat or helper may.
   - Send the message when a window would go wrong without it: for example, the game is going down while a window runs a
     live test. `rimflow next` cannot measure GOING_DOWN, so that window has no other warning.
   - Do not send it when no window's work depends on the change. Then the ledger stamp is enough.

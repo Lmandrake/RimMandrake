@@ -342,8 +342,8 @@ def t_only_the_owner_can_write_a_freeze():
 
 
 def t_the_conductor_window_may_freeze_as_its_act():
-    """Owner 2026-11-19 (only five acts stay his): `--by conductor` writes only from the Conductor window, under the
-    five-acts ruling, with a stated why, and its digest note is written before the registry line."""
+    """Owner 2026-11-19 (only six acts stay his): `--by conductor` writes only from the Conductor window, under the
+    six-acts ruling, with a stated why, and its digest note is written before the registry line."""
     reg = with_registry([entry(capturedUtc="2026-08-21T08:20:20Z")])
     R = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"
     why = "re-freeze the official dump: the mod set changed with the Pyrelands migration"

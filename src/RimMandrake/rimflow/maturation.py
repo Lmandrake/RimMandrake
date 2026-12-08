@@ -1921,7 +1921,7 @@ def lock_bars(root, mod, by, why, add=(), remove=(), source=None, show=None, blo
     list the test table is compared with. The first record derives them from the lock itself: coverage_judge's
     required_ids (record.json inventory, then tree.json leaves) at VERSION.json's locked_from_commit, less
     bars_moved_to_next_version, plus bars_added_after_lock. Any --add/--remove (a bar his card added or moved) cites his
-    event, OWNER:<tsn>, or the Conductor window's act under the five-acts ruling (owner 2026-11-19; a removal names
+    event, OWNER:<tsn>, or the Conductor window's act under the six-acts ruling (owner 2026-11-19; a removal names
     lost: and undo:); an agent never changes a bar on its own word. -> {"ok", "why", "ids"}."""
     import concept_tree as CT
     from_git = show is None     # a test's show reads no clone, so no clone says whether its commit exists
@@ -2777,7 +2777,7 @@ WRONG_CHECK_RULE = "\n".join([
     "make the fix, reads only that fix, once (owner, 2026-11-20). Only a mod fault you could not fix in the sitting goes "
     "down the road back, with the evidence why (no tools; the cause still unknown after a sincere attempt, with each "
     "thing tried; another run holds the files; it needs one "
-    "of his five acts or a north-star bar).",
+    "of his six acts or a north-star bar).",
     RED_SEEN_RULE,
     "- A wrong check or scene never sends the mod back a stage. Only a mod wrong line not fixed in the sitting, or a bar "
     "left undecided, does."])
@@ -5219,7 +5219,7 @@ def blind_brief_text(root, mod, cap_usd=None):
           "and writes `lane2/%s` (`{\"fault\": <id>, \"reader\": <its unit>, \"verdict\": \"sound\"|\"unsound\", "
           "\"why\"}`); the steward run that reads this cycle is that reader. Never write that file yourself. A Problem "
           "you could not fix stays PENDING with `unfixed` (why: no tools, the fix is unknown after a real attempt, with the "
-          "attempt and its result, another run holds the files, one of his five acts, a north-star bar) and goes down the "
+          "attempt and its result, another run holds the files, one of his six acts, a north-star bar) and goes down the "
           "road back." % FIX_REVIEWS]
 
     # ---- output and exit
@@ -8336,7 +8336,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
               vdir, FIX_REVIEWS),
           "- **Mod wrong, and you cannot fix it in the sitting**: the row stays FAIL; say why on the row (`unfixed`: no "
           "tools; the cause still unknown after a sincere attempt, with each thing that you tried; another run holds "
-          "the files; one of his five acts; a north-star bar). A known fix is never a reason. It goes "
+          "the files; one of his six acts; a north-star bar). A known fix is never a reason. It goes "
           "down its road back (spec Stage 6: the lowest stage that can show it, an offline test that fails on the old "
           "code first), and a new visit reruns it on the fixed build.",
           "- **Check or scene wrong, and a bar needs it** (`class: \"HARNESS\"` or `\"SITE\"` on the failed row): repair "

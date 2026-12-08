@@ -3826,8 +3826,8 @@ item, and act on it. Log a call that you take for the Conductor or the owner wit
   --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
 Only these acts stay for the Conductor window. They are the window acts:
   - a looser bar (a bar that is cut, weakened or deleted);
-  - one of the owner's five acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
-    a money spend; publication outside the private repos): the window carries it to him;
+  - one of the owner's six acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
+    a money spend; publication outside the private repos; the start of faction work): the window carries it to him;
   - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
 When what is left is a window act, and only then, write one note whose text starts `WINDOW ACT:` and names the class,
 the one act asked, and its evidence, then a dated wait for that act. The Conductor offers each window act on one card.
@@ -3875,8 +3875,8 @@ Log each call that you take for the Conductor with
   --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
 Only these acts stay for the Conductor window. They are the window acts:
   - a looser bar (a bar that is cut, weakened or deleted);
-  - one of the owner's five acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
-    a money spend; publication outside the private repos);
+  - one of the owner's six acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
+    a money spend; publication outside the private repos; the start of faction work);
   - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
 
 Steps:

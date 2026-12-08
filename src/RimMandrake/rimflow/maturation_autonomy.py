@@ -2576,7 +2576,7 @@ STEWARD_RULES = """Rules (the owner's, carried; every one binds you):
   A validator that also fixes writes `fixed` too, and the chain ends there: no third read, the Conductor reads it.
   Your fix changes the mod or its tests, never a bar, the judge's brief, rubric or calibration; only the checks that it
   touches run again. Unsound, and you cannot fix it (the fix is not known after a real attempt, a tool is missing, or
-  the fix would move a bar or is one of his five acts): file it as a named item with what you found, what you tried and
+  the fix would move a bar or is one of his six acts): file it as a named item with what you found, what you tried and
   what would pass; it goes down the road back. Never read a fix a second time, and never read your own fix.
 - Move the mod only with `python3 src/RimMandrake/rimflow/maturation.py advance <Mod> --to <stage> --by BENCH --why
   "..." [--steward-confirms "<what you read and the verdict>"]`, forward one stage or along a drawn road back.
@@ -2811,7 +2811,7 @@ def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, grou
                 "%sFind the cause by experiment where the item says so, write a test that fails on the base first, fix "
                 "it, see the test pass, land with `./publish -m ... <paths>`, and close the item with the published "
                 "sha. His objection closes for good only on his own later look: say in the close what he will see. If "
-                "the fix is his pick (one of his five acts), do every part that is yours, then write a note starting "
+                "the fix is his pick (one of his six acts), do every part that is yours, then write a note starting "
                 "LEFT OPEN: naming the pick. A long fix is still yours.\n%s\n\n%s\n\n%s\n" % (
                     item, mod, item, item, walk_result or "version/walk_brief/", mod,
                     ("It shares one cause or the same files with %s: fix them in this run and close each one. " %
@@ -2826,7 +2826,7 @@ def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, grou
                 "(watch it fail on the base), land with `./publish -m ... <paths>`, close the item with the published "
                 "sha, then un-block the Designer: `python3 src/RimMandrake/rimflow/designer_stage.py unblock "
                 "design/concepts/%s --why \"%s fixed at <sha>\"` and land design/concepts/%s/stage.json. If the fix "
-                "needs one of his five acts or a looser bar (the Conductor's act), write that in a note starting LEFT "
+                "needs one of his six acts or a looser bar (the Conductor's act), write that in a note starting LEFT "
                 "OPEN: and drop nothing. A ruling that the standing rules settle is yours. A live check of the fix may "
                 "take a free game (`python3 src/RimMandrake/rimflow/game_lock.py query all`; CLAUDE.md §The bridge is "
                 "passed through one file).\n%s\n" % (
@@ -2855,7 +2855,7 @@ def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, grou
             "earlier fixes changed and why they did not hold. Fix it, run its acceptance test (watch it fail first if "
             "it is new), land "
             "with `./publish -m ... <paths>`, and close the item with the published sha. If it cannot be fixed "
-            "offline, or the fix needs a looser bar (the Conductor's act) or another of his five acts, write that in a note and drop "
+            "offline, or the fix needs a looser bar (the Conductor's act) or another of his six acts, write that in a note and drop "
             "nothing. %s%s\n%s\n\n%s\n\n%s\n\n%s\n" % (item, mod, item, item, mod, (
                 "\n\nThis run takes ALL of the visit's open road-back items, not this one alone: %s. Read each to its "
                 "end first, fix them all in this one run (shared causes once), re-prove only what each fix changed, "

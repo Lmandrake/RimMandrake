@@ -358,7 +358,7 @@ def compare(current, other):
 # someone would eventually re-freeze it to clear the warning, silently moving the
 # target everyone is building toward. **A mismatch, greater OR lesser, is expected.**
 #
-# ⛔ Only the OWNER re-freezes, deliberately, or the Conductor window as its recorded act (owner 2026-11-19, only five
+# ⛔ Only the OWNER re-freezes, deliberately, or the Conductor window as its recorded act (owner 2026-11-19, only six
 # acts stay his: `--by conductor --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "..."`, which
 # writes its digest note first). Nothing here does it automatically, and `--freeze` refuses without an explicit `--by`.
 #
@@ -474,7 +474,7 @@ def freeze(dump=None, by="", id_="", note="", known_damage="", why="", per_rulin
     """Build the freeze entry for the capture on disk; write it only for the owner.
 
     -> (entry_dict, wrote_bool). Never writes unless `by == "owner"`, or `by == "conductor"` with the Conductor's act
-    (`per_ruling` the five-acts ruling, a `why` that conductor_acts.check accepts; its digest note is written first).
+    (`per_ruling` the six-acts ruling, a `why` that conductor_acts.check accepts; its digest note is written first).
 
     🔴 **Only the OWNER re-freezes, or the Conductor window as its act, and this is the only command that can.**
     Re-freezing moves the design target every seat authors against, so it must be
@@ -1037,7 +1037,7 @@ def main():
                          "warning.")
     ap.add_argument("--by", default="", help="`owner` for --freeze, or `conductor` (the Conductor window's act, with "
                     "--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS and --why)")
-    ap.add_argument("--per-ruling", dest="per_ruling", default="", help="with --by conductor: the five-acts ruling")
+    ap.add_argument("--per-ruling", dest="per_ruling", default="", help="with --by conductor: the six-acts ruling")
     ap.add_argument("--why", default="", help="with --by conductor: the act and its reason")
     ap.add_argument("--freeze-id", default="",
                     help="override the entry id; default OFFICIAL-<capture date>")

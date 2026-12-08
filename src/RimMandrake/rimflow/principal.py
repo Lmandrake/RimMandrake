@@ -16,7 +16,7 @@ stale stamp, an order of steps a tool can do itself) calls `form(what, ...)` ins
 
 The Conductor window is seat BENCH (typed BENCH or CONDUCTOR) with no RM_ROLE_UNIT. The owner is seat OWNER with no
 RM_ROLE_UNIT. The seat is a mark, not authentication (as mod_owner_hold's was). A helper, role run, tick or detached run
-gains NOTHING here. What still binds a principal is never routed through `form`: his five acts, his holds, his OWNER
+gains NOTHING here. What still binds a principal is never routed through `form`: his six acts, his holds, his OWNER
 bridge hold, a `./pipe` stop of his, the spend stop, the account order and leave lines, machine-safety brakes.
 """
 import os

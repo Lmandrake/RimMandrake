@@ -396,7 +396,7 @@ reason to counter it** (none identified yet). FireHawk's own v1 art hit two fail
 - The user calls the vanilla Chicken a bird that "satisfies the requirements perfectly". Its head moves 0 px across all
   8 frames of all three facings. Its wings and much of its torso are redrawn from frame to frame.
 - **Hold the torso still.** Whether a torso may change as the Chicken's does is a looser bar. The user rules on it, or
-  the Conductor may by a mindful act (root `CLAUDE.md`, "Only five acts stay his"). No ruling allows it now.
+  the Conductor may by a mindful act (root `CLAUDE.md`, "Only six acts stay his"). No ruling allows it now.
 
 ### Cut-out flip-books: what `flyer_cutout.py` can get wrong
 

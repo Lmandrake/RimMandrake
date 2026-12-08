@@ -19,7 +19,7 @@ one cell. These files hold two or three plants side by side, so each such cell d
 | `RM_RegenerantVeil` | `RegenerantVeil_B` = `_e` (two veils, one above the other) |
 
 All these files carry his keep (his sheet `therot_sheet_2026-10-05`, 2026-10-10, and the bulk accept of renders of 2026-10-18, commit 51ac4eb1cb).
-To replace or retire a kept picture is one of his five acts.
+To replace or retire a kept picture is one of his six acts.
 
 ## The independent judge
 

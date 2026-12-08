@@ -38,7 +38,7 @@ import re
 import sys
 
 # ✅ Commands that are genuinely the owner's to type. broadcast.py left this list 2026-11-19: the Conductor window
-# runs it itself now (owner: only five acts stay his), so handing it to him is the defect. Matched against the command
+# runs it itself now (owner: only six acts stay his), so handing it to him is the defect. Matched against the command
 # text after the `!`. Keep this list SHORT — every entry is a hole in the rule.
 OWNERS_OWN = (
     re.compile(r"^\.?/?game\b"),                     # ./game up|down|loading — his verb

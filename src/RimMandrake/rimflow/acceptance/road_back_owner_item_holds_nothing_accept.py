@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Acceptance test of RIMMANDRAKE_PASS_ROAD_BACK_OWNER_ITEMS_ULLAI_HELD_VISIT_SIX (red by design until that item lands).
 
-A road-back item that waits on one of his five acts (needs=owner) gets its one fixer run and then holds the mod at
+A road-back item that waits on one of his six acts (needs=owner) gets its one fixer run and then holds the mod at
 fixer_spent until he acts. Measured 2026-11-22 3:10 PM PST: Pyrelands sat at fixer_spent with in-game visit 6 owed,
 held only by RIMMANDRAKE_JUDGE_PYRE_ULLAI_HERD_READS_AS_GREY_RUBBLE (his kept ullai art, act 2, dated wait 2026-11-29).
 Promise owed: at a stage whose road back holds only needs=owner items besides spent or closed work, the tick does not

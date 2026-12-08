@@ -145,7 +145,7 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
   bar, the test rows, the live row or UNRUN, and the station number on the walk map.
 - Stopped as not small: the stop above, then close the item as dropped with the reason that the stop wrote.
 - Not done after a real attempt: write what is left on the item, in a note whose text starts `LEFT OPEN:` (the end of
-  this brief). Put a dated wait (the wait line at the end of this brief) only for one of these: one of the user's five acts,
+  this brief). Put a dated wait (the wait line at the end of this brief) only for one of these: one of the user's six acts,
   a looser bar, a hold to lift or a date. A choice between known fixes is yours.
 - Your last message is a short report in plain words: what the player now sees, what changes it and what does not, the
   test readings (red before, green after; the live row or UNRUN), where the bar, the test rows and the walk station

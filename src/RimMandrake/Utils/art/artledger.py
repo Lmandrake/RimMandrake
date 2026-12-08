@@ -1674,7 +1674,7 @@ def install_image(dest, img, **kw) -> dict:
     return install_bytes(dest, b.getvalue(), **kw)
 
 
-# Replacing art he KEPT is one of the five acts that stay his (owner 2026-11-19: "I only want to preserve Flyer
+# Replacing art he KEPT is one of the six acts that stay his (owner 2026-11-19: "I only want to preserve Flyer
 # flights, replacing art I kept, ..."): a Conductor ruling alone (his authority relayed, or the Conductor's own act)
 # never displaces, retires or releases a kept picture. His words or card do; the open exceptions use --by-card.
 CONDUCTOR_RULINGS = ("CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM", "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS")
@@ -1804,7 +1804,7 @@ def correct_keep(ref: str, *, why: str, per_ruling: str, dry_run: bool = False) 
 def kept_art_refusal(owner_said=None, by_card=None, per_ruling=None):
     """-> the refusal when the only authority is a Conductor ruling, else None."""
     if not (owner_said or "").strip() and not (by_card or "").strip() and (per_ruling or "").strip() in CONDUCTOR_RULINGS:
-        return ("replacing art he KEPT stays his (owner 2026-11-19, only five acts stay his): --per-ruling %s does not "
+        return ("replacing art he KEPT stays his (owner 2026-11-19, only six acts stay his): --per-ruling %s does not "
                 "displace, retire or release a kept picture; his words (--owner-said) or his card (--by-card) do"
                 % per_ruling.strip())
     return None

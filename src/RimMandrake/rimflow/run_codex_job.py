@@ -33,7 +33,7 @@ CODEX orchestrate itself."). Your working folder is {clone}. Read CLAUDE.md of t
   with: agy --print "<prompt>" --dangerously-skip-permissions. Give a blind reader the files, never your verdict.
 - Never start a Claude run: no claude, no detached_helper.py launch, no rimflow spawn. Never tell the Conductor to do a
   step that you can do.
-- The owner's five acts, his holds and ./pipe stops bind you. Never put a game in fullscreen or focus.
+- The owner's six acts, his holds and ./pipe stops bind you. Never put a game in fullscreen or focus.
 - After each landed unit, append one line to {job}/progress.md: the local time from `date`, what landed, its sha.
 - End with a short plain summary, ten lines or fewer: what landed (shas), what is left and why, what you could not read.
 """

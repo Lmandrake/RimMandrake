@@ -104,7 +104,7 @@ without a valid result is a retry that has spent budget.
   settles. Never ask the user to predict what a look at the running mod would measure.
 - **Silence never advances.** `waiting_owner` holds until an owner event naming the item arrives.
 - **Away, you park.** To park a concept is to stop all work on it until the user's word or the Conductor's act on its item. The rule:
-  - The user is away when the recorded mode is afk, after 20 min with no response from the user (`CLAUDE.md` §Only five acts
+  - The user is away when the recorded mode is afk, after 20 min with no response from the user (`CLAUDE.md` §Only six acts
     stay with the user), or when that gap cannot be measured.
   - While the user is away, a step that ends in the user's answer parks the concept. So does the coverage judge's second refusal.
   - A parked concept gets one plain page for the user (`park_summary.md`). Then nothing runs on the concept, no Designer run

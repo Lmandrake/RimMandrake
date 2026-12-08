@@ -9,7 +9,7 @@
  "reasons": {
   "fix-unknown": "the work was tried and the fix is still not known",
   "no-tool": "the run did not have the tool, the machine, the game or the access",
-  "owner-act": "the next act is one of the user's five acts, or the user's hold",
+  "owner-act": "the next act is one of the user's six acts, or the user's hold",
   "files-held": "another live run holds the files",
   "independent": "a run that did not make the work must judge it",
   "other-mod": "the work belongs to another mod",

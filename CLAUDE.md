@@ -99,7 +99,7 @@ These rules apply in every session, whatever the work.
 - While the pipeline cannot yet do a step, do the step by hand and move the content on the direct line and in the pipeline at the same time. As soon as the way for the pipeline to do the step is known, build it.
 - Add a rule, guard or process, or change one, only on evidence that the change makes things better on average. One mistake, on either line, is not that evidence. Keeping a guard needs less (§No limit without the danger it guards).
 - In the commit of each direct fix, say what the pipeline did not find. A program counts these for each mod.
-- The user's five acts, the user's holds and the account lines bind the direct line. So do the machine-safety brakes: the load line of a machine, the disk floor and the spend stop of a run.
+- The user's six acts, the user's holds and the account lines bind the direct line. So do the machine-safety brakes: the load line of a machine, the disk floor and the spend stop of a run.
 - A helper does not work the direct line. A helper fixes what it sees in its own run.
 - Full text: `infrastructure/agents/CHARTER.md` §Known work is done directly; the pipeline is for what must be found out; `design/RimMandrake/standing_rulings.md` §Known work is done directly; the pipeline is for what must be found out.
 
@@ -137,24 +137,24 @@ These rules apply in every session, whatever the work.
 - Delete wrong material. Do not supersede it.
 - Full rule: `infrastructure/agents/CHARTER.md`. Also `design/RimMandrake/standing_rulings.md` §Correctness outranks seat ownership.
 
-### Only five acts stay with the user; the Conductor may do the rest, mindfully
+### Only six acts stay with the user; the Conductor may do the rest, mindfully
 
-- Agents decide every call that is not one of the user's five acts (`LEXICON.md` "The user's five acts"), art included, inside the user's standing rulings.
-- The Conductor may do everything but the five acts, a change of a standing ruling included, with its evidence, and answers to the user for each act later.
+- Agents decide every call that is not one of the user's six acts (`LEXICON.md` "The user's six acts"), art included, inside the user's standing rulings.
+- The Conductor may do everything but the six acts, a change of a standing ruling included, with its evidence, and answers to the user for each act later.
 - A judge agent makes each taste call, art included. The maker never makes it.
 - Log every delegated call with `--why "delegated: <class>"`.
-- Five acts stay with the user: a live flight test of a flyer; a replacement of art that the user kept, or the release of a keep mark; the pass at the user's walk (gameplay, fun, theme, UI); a money spend; publication outside the private repos.
+- Six acts stay with the user: a live flight test of a flyer, which a human runs; a replacement of art that the user kept, or the release of a keep mark; the pass at the user's walk (gameplay, fun, theme, UI); a money spend; publication outside the private repos; the start of faction work.
 - Three exceptions to the kept-art act stay open to agents: the art-eval redraw, a geometric correction and the user's own sheet marks (`design/RimMandrake/delegation_policy.md` §2).
 - The Conductor window may do every other act that once needed the user. The Conductor window has its own seat key and no `RM_ROLE_UNIT`. No helper, seat, role or tick may do these acts.
 - Log each Conductor act with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>"`.
 - Every delegated call and every Conductor act goes into the user's daily digest.
 - Four Conductor acts also name `lost:` and `undo:` in the `--why`: a cut of the user's OWNER bridge hold inside 20 minutes; a change to the account order or the leave line of the shared account; a deletion or overwrite of work that is not ours; a looser or removed bar.
-- The Conductor reviews every card for the user first. When a card is outside the five acts and has no evidence against the obvious answer, the Conductor acts now and alerts the user after, whether the user is present or away.
+- The Conductor reviews every card for the user first. When a card is outside the six acts and has no evidence against the obvious answer, the Conductor acts now and alerts the user after, whether the user is present or away.
 - The user is away after 20 min with no response from the user. Say so in one line: "No response for 20 mins, assuming AFK". Every rule that asks whether the user is present or away uses this one clock.
 - The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the user for that pass. Full text: `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence.
 - A question goes to the user only with evidence that the user's insight, knowledge or ability is necessary for the answer. A wish to share the responsibility is not that evidence.
 - When a task needs an interactive login or a screen that the user must look at, ask the user in words; the Conductor's delegation does not cover physical acts. The ban on `push --force` and history rewrites in `~/.claude/CLAUDE.md` still binds the Conductor.
-- Full text: `design/RimMandrake/standing_rulings.md` §Only five acts stay his; `design/RimMandrake/delegation_policy.md` §2.
+- Full text: `design/RimMandrake/standing_rulings.md` §Only six acts stay his; `design/RimMandrake/delegation_policy.md` §2.
 
 ### The Conductor speaks with the user's authority
 
@@ -185,9 +185,9 @@ These rules apply in every session, whatever the work.
 - **The pipeline fixes its own defects.** The rule applies to any agent or program in the Maturation Pipeline. The rule covers defects in the pipeline's own machinery: code, tools, records, tests and the status page. When the fix is known and the defect passes test 1ᴸ (§Touching code has a cost), file the ticket with its acceptance test. Do the fix in the same run, tests first. Then publish, and say so.
 - Never apply a hand workaround to a pipeline defect without the permanent fix.
 - The rule that the pipeline fixes its own defects covers only the pipeline's own machinery: a mod's unbuilt bars still go through the stages, and a mod fault that your run can fix, fix in your run (§Touching code has a cost).
-- **The Evidence-for-Ask rule** applies to every agent that would pause for the user. For every question and choice outside the user's five acts, take the obvious answer instead of the pause. Log it with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"`.
+- **The Evidence-for-Ask rule** applies to every agent that would pause for the user. For every question and choice outside the user's six acts, take the obvious answer instead of the pause. Log it with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"`.
 - Pause only with concrete evidence against the obvious answer. Put that evidence in the question.
-- A question about one of the user's five acts also carries its evidence.
+- A question about one of the user's six acts also carries its evidence.
 - The pipeline locks a new mod at Design Versionᴸ 0.1.0 without asking the user.
 
 ### A fault of form is repaired where it is found; it never stops the work
@@ -203,7 +203,7 @@ These rules apply in every session, whatever the work.
 - If you find a gate on a pipeline path that breaks this rule, repair the gate in the same run.
 - **The user's word and the Conductor's act are not refused.** No gate, hook or tool refuses an act of the user or the Conductor for lack of a quote, a card text, a card answer or a provenance flag of a particular kind. Record the act. Write a missing piece as a note, or let the tool add it. This exemption does not cover a helper's acts.
 - `--owner-said` records the user's words, a question included (§The user's authority on the ledger).
-- The user's five acts, the user's holds, the user's OWNER bridge hold and `./pipe` stops still bind. No helper gains this.
+- The user's six acts, the user's holds, the user's OWNER bridge hold and `./pipe` stops still bind. No helper gains this.
 - **A refusal carries its path to pass.** Before you write or run a judge or a gate, read `design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass.
 - Only a refusal from a CALIBRATED briefᴸ sends work back. A brief keeps the status that its last calibration earned. A file edit near the brief removes nothing; only an edit of the judge's own words starts a new calibration, by a program, and only a FAILED result removes the status.
 - Full text: `design/RimMandrake/standing_rulings.md` §A fault of form is repaired where it is found.
@@ -389,7 +389,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### No faction work starts until the user says so; the Deep Desert Tribes mod is held
 
-- Only the user starts faction work. No date and no Conductor act starts it. Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions, "No faction work starts until the user's word".
+- Starting faction work is one of the user's six acts (§Only six acts stay with the user). No date starts it. Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions, "No faction work starts until the user's word".
 - Do not run a design pass on the Deep Desert Tribes mod (`PyrelandsMechanics`).
 - Park each open faction-work ticket with `rimflow block <ID> --kind owner`. Name the user's word in the reason.
 - Count work as faction work if it builds or changes what a faction is or does: its defs, settlements, raids, trade, goodwill rules, rites, visitors and place in the campaign. Three kinds of work are not faction work: the deletion of a dead faction def, or of a placeholder def left for a removed faction; a fix of a failure in a mod that advances today; a design text.
@@ -607,7 +607,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Judge a change to a mod by this repo's judge layer (`standing_rulings.md` §Mod Design Versions): a Problem stays in the current version; Polish goes to the Polish list; a ticket filed as current moves to the next version only by Judge deferral on its two grounds; a review round before a pass is `-rc.N`, not a PATCH.
 - The Conductor decides each move to a mod's Polish list (`version/polish.md` in its design folder). The Conductor also decides whether a change goes in the current Design Version or the next. The Conductor decides at filing and does not ask the user, as the user-level rule also says.
 - A helper that files a change names its recommendation: current version, next version or Polish list.
-- Before a mod's next Design Version opens, its scope is reviewed. The Conductor reviews it with evidence and alerts the user after; it is not one of the five acts.
+- Before a mod's next Design Version opens, its scope is reviewed. The Conductor reviews it with evidence and alerts the user after; it is not one of the six acts.
 - For that review, the Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Each block says what the player would see, its size and a recommendation.
 - The version opens, and its bars lock, on the Conductor's act (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`) or the user's answer (`--owner-said` or `--by-card`). VERSION.json names that event in `scope_answer`.
 - `maturation.py next-version` refuses a next version without that answer and names what is missing.
@@ -775,13 +775,13 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Drop an open ticket that fails test 1 with the reason `not worth the touch: <why>`.
 - The polish rule: a run that changes a file does the polish of that file in the same run. Do the polish before the fresh reader reads the changed file, so that the polish adds no second read.
 - A Work Bundle also takes each open line of the `polish.md` of its mod or its subsystem that names a file that the bundle changes. The worker does the line and removes it from `polish.md`.
-- Write a polish line in three cases only: the line names a file that the run did not change; the line names a concrete risk after `risk:` (this change, this possible wrong result); the change would move a bar, is a new feature of the mod, or is one of the user's five acts.
+- Write a polish line in three cases only: the line names a file that the run did not change; the line names a concrete risk after `risk:` (this change, this possible wrong result); the change would move a bar, is a new feature of the mod, or is one of the user's six acts.
 - A blind judge that sees a fault fixes the fault in its run, test first. A new blind judge, a run that did not make the fix, then validates the fix. A judge that fixed is no longer blind to that fix. For a mod's line items, the judge loop repeats via forks until a judge passes (stopping only on a circle, the card's spend line or a real stop, `judge_beside.py`); for pipeline code, one fresh reader reads the fix once (no third read).
 - A pass never waits for a polish line that names a file that nobody changed.
 - Make each polish change its own commit, with a subject that starts `polish:`, so that a regression can be traced and reverted.
 - Make no polish change that the run's own tests do not cover in a file that the run did not otherwise change.
 - In a helper run, `./publish` refuses a new polish line that names a file of the run's changes and has no `risk:` or `record:` part, and hands the line back to the run (`polish_door.py`). Then do the polish, remove the line, and publish again.
-- Test 2: when you, the fixer, find a fault, fix it in this run, test first. Hand the fault on only with test-2 evidence, and write that evidence on the ticket. Test-2 evidence is one of these: your verdict must stay independent of the work; you lack the tools or the access; the fix is not known after a real attempt, and you name what you tried; the fix needs one of the user's five acts, or it changes a north-star bar; another live run holds the files.
+- Test 2: when you, the fixer, find a fault, fix it in this run, test first. Hand the fault on only with test-2 evidence, and write that evidence on the ticket. Test-2 evidence is one of these: your verdict must stay independent of the work; you lack the tools or the access; the fix is not known after a real attempt, and you name what you tried; the fix needs one of the user's six acts, or it changes a north-star bar; another live run holds the files.
 - A large task, a long run or a full context is not test-2 evidence. A fresh session goes on from your notes.
 - When code needs the statement or the evidence list of this rule, use the one copy in `src/RimMandrake/rimflow/fixer_rule.py`.
 - In a helper run, `rimflow file` and `spawn` refuse a work ticket (exit 6) with no `--not-now "<class>: <evidence>"`. Then do the work and give `--did-it <sha>`, file with `--not-now`, or give `--not-worth-it "<why>"`. The Stop hook keeps the run until each refusal has one of these.

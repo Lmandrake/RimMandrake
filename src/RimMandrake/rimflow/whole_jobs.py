@@ -514,7 +514,7 @@ def job_prompt(packet, desktop=False):
         prompt += ("\nRead CLAUDE.md and `rimflow show` for this ticket. Read any state.md and progress.md "
                    "in {job} to pick up where the previous round left off. Test first, publish finished units with "
                    "./publish and explicit paths, and close the item with its published SHA when it passes. "
-                   "Keep the owner's holds, five acts and pipe stops. Start no Claude run. "
+                   "Keep the owner's holds, six acts and pipe stops. Start no Claude run. "
                    "Append the local time, landed work and SHA to {job}/progress.md after each publish. "
                    "Leave the outcome and evidence in {job}/DONE.md when done, or the next step in {job}/state.md.\n")
     return prompt

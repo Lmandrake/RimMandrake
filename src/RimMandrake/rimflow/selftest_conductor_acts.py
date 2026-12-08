@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest of conductor_acts.py (owner 2026-11-19: only five acts stay his; the Conductor may do the rest, mindfully).
+"""Selftest of conductor_acts.py (owner 2026-11-19: only six acts stay his; the Conductor may do the rest, mindfully).
 Page: design/specs/2026-11-19-conductor-acts/boundary.md; each promise is a test of its own name. Pure: no ledger."""
 import os
 import sys
@@ -23,13 +23,13 @@ def check(ok, msg):
         FAILS.append(msg)
 
 
-def t_five_acts_refused():
+def t_six_acts_refused():
     for act in CA.KEPT:
         ok, txt = CA.check(act, WHY + " " + MINDFUL_WHY, env=WINDOW)
         check(not ok and "stays his" in txt, "the Conductor window is refused the kept act %r" % act)
         ok, _ = CA.is_conductor_event(_event(), act=act)
         check(not ok, "a recorded Conductor act never stands for the kept act %r" % act)
-    check(len(CA.KEPT) == 5, "exactly five kept acts")
+    check(len(CA.KEPT) == 6, "exactly six kept acts")
 
 
 def t_only_the_window():
@@ -258,7 +258,7 @@ def t_repin_takes_conductor_act():
 
 
 def main():
-    for t in (t_five_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
+    for t in (t_six_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
               t_recorded_as_conductor_not_his_words, t_event_check, t_bridge_cut_only_mindful, t_helper_ruling_take_holds_as_its_seat,
               t_digest_note_written_first, t_repin_takes_conductor_act):
         try:

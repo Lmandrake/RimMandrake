@@ -35,7 +35,7 @@ and items it names, `git log` of those files since its filing. Give each member 
 - not worth the touch (test 1 of CLAUDE.md §Touching code has a cost): drop it with
   `--reason "not worth the touch: <why>"`.
 - needs the user, the Conductor or a judge: write its route with `rimflow shape` (below, a part with a route), then go on.
-  A route is only for one of the user's five acts, a choice between goals or a looser bar, or a taste call. Do not
+  A route is only for one of the user's six acts, a choice between goals or a looser bar, or a taste call. Do not
   route a repair that our standing rules already allow: keep it.
 - keep: it goes to step B.
 Write one PROGRESS note on {lead} when step A ends: the count of each class, and the ids of the kept members.

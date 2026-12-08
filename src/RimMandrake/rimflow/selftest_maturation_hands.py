@@ -25,7 +25,7 @@ What it proves, one section per child item:
            stall, never on a ceiling stop; every detached run is told it ends with its turn
   chores   the tick reads back run dollars every 30 minutes and finishes a run dead for 10 minutes or more whose
            finish never ran; a killed blind or in-game run is left to its retry path; a failing chore is reported
-  his_walk a move off his_walk by OWNER (his walk verdict, one of his five acts) folds by itself; a move off his_walk by
+  his_walk a move off his_walk by OWNER (his walk verdict, one of his six acts) folds by itself; a move off his_walk by
            a program, and a move by OWNER from another stage, stay open
   clock    a stage move at 2026-11-26T09:35:38-08:00 lists as 17:35:38Z under its old id, and a pass move that carries
            his --owner-said event folds (the two promise tests of design/specs/2026-11-19-failed-before-reads/boundary.md)
@@ -933,7 +933,7 @@ def continued_main():
 def his_walk_main():
     """RIMMANDRAKE_FOLD_HIS_WALK_VERDICT_NOT_A_HAND_ACT, measured 2026-11-26: his own walk pass of Pyrelands 0.1.0
     (his_walk -> passed by OWNER, 2026-11-24) was recorded as a hand move and read overdue for 43 h at his rung on
-    maturation-20261121225203. The walk verdict is his act (one of his five: the pass at his walk); no run makes it, so
+    maturation-20261121225203. The walk verdict is his act (one of his six: the pass at his walk); no run makes it, so
     there is no hand judgement to build into the pipeline. Written before the fix and watched failing on the base."""
     if MH is None:
         ok(False, "his walk: maturation_hands.py exists")
@@ -984,8 +984,8 @@ def his_walk_main():
         ok(len(walk) == 3 and all(i in folds for i in walk),
            "his walk 1: each move off his_walk by OWNER (pass or road back, recorded before or after the fix) folds by "
            "itself", (walk, sorted(folds)))
-        ok(all("five acts" in (folds.get(i) or {}).get("why", "") for i in walk),
-           "his walk 2: the fold names why (his act, one of his five)", [folds.get(i) for i in walk])
+        ok(all("six acts" in (folds.get(i) or {}).get("why", "") for i in walk),
+           "his walk 2: the fold names why (his act, one of his six)", [folds.get(i) for i in walk])
         cwalk = [i for w, i in acts if w.startswith("moved his_walk -> passed by CONDUCTOR")]
         cstuck = [i for w, i in acts if w.startswith("moved his_walk -> in_game by CONDUCTOR")]
         ok(len(cwalk) == 1 and cwalk[0] in folds and len(cstuck) == 1 and cstuck[0] not in folds,

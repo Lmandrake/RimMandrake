@@ -487,7 +487,7 @@ positive steps in "What the owner wants from every builder" stay whole: they wer
 The user's rule (2026-11-24): "Either they just reboot and keep fixing or they have a reason to not do the ticket and
 say so. ... But there must be a reason or else the bundle keeps going."
 - A full context, a spend stop, a long run or a death is never a reason. You restart and go on.
-- A reason is about the ticket: it cannot be proven; it is not about this unit; it needs one of the user's five acts;
+- A reason is about the ticket: it cannot be proven; it is not about this unit; it needs one of the user's six acts;
   it changes a north-star bar; another live run holds its files; the fix is unknown after a real attempt (say what you
   tried and what would settle it).
 - Record the refusal with `python3 src/RimMandrake/rimflow/work_bundle.py refuse <item> --reason <class> --evidence "<what you tried or what must happen next>"`.

@@ -19,7 +19,7 @@ there is something to certify: an accepted result in its concept folder, or its 
 (OWNER_QUEUE_FIX_FIRST_TOUCH_NEEDS_PASS: 43 of 53 rows had no Designer output). Until then the ledger is untouched, the item
 stays open and needs_you() names it under "awaiting_designer". A concepts root that cannot be read keeps every row listed.
 His own lock of the mod's Design Version (version/VERSION.json state locked, locked_by owner), or the Conductor window's
-lock under the five-acts ruling (locked_by conductor, owner 2026-11-19, conductor_acts.lock_problem), is that certification
+lock under the six-acts ruling (locked_by conductor, owner 2026-11-19, conductor_acts.lock_problem), is that certification
 (RIMMANDRAKE_CERTIFY_FIRST_TOUCH_BY_OWNER_LOCK: Graffiti sat under Needs Mandrake after his "Lock as 0.1.0 now"); a
 pipeline lock certifies nothing. needs_you() names such a row under "certified".
 
@@ -77,8 +77,9 @@ def hold_of(rs):
 # (RIMMANDRAKE_BUILD_STUCK_STOP_REPAIRS_HE_RULED_SIX part 1: on 2026-11-26 the lane routed 14 asks to him and this list
 # showed 2, because routed() read only needs=owner and an owner block). "review" is his review.
 HIS_ROUTES = ("owner", "review")
-# One of his five acts (CLAUDE.md §Only five acts stay his), said in the ask: a program can tell the ask is his.
-FIVE_ACTS_RX = re.compile(r"\b(?:his|owner|your) act [1-5]\b|\bflight (?:test|session)\b|\bfl(?:y|i)er (?:test|session)\b|"
+# One of his six acts (CLAUDE.md §Only six acts stay his), said in the ask: a program can tell the ask is his.
+SIX_ACTS_RX = re.compile(r"\b(?:his|owner|your) act [1-6]\b|\bstart(?:s|ing)? faction work\b|"
+                          r"\bflight (?:test|session)\b|\bfl(?:y|i)er (?:test|session)\b|"
                           r"\bone you kept\b|"
                           r"\byour kept\b|\bPROTECTED\b|\bhis walk\b|\byour walk\b|\bmoney\b|\bpurchase\b|"
                           r"\bpublish(?:ed|ing)? outside\b|\bat the desk\b|\bphysical act\b|\bblind quiz\b", re.I)
@@ -133,12 +134,12 @@ def ask_since(it, evs):
 
 
 def vetted(it, evs):
-    """-> True when a lane ask is his by program (its ask names one of his five acts) or by the Conductor's read (an
+    """-> True when a lane ask is his by program (its ask names one of his six acts) or by the Conductor's read (an
     `ASK HIS:` note after the routing). Only a lane route is filtered: a needs=owner ask keeps its old rule."""
     r = lane_route(it)
     if r is None:
         return True
-    if FIVE_ACTS_RX.search(str(r.get("ask") or "")):
+    if SIX_ACTS_RX.search(str(r.get("ask") or "")):
         return True
     for i in reversed(getattr(it, "history", None) or []):
         e = (evs[i] if evs and 0 <= i < len(evs) else {}) or {}
@@ -170,20 +171,20 @@ def phase_wait(it):
 
 
 # An owner block parks a ticket on his word: a hold, a pause, a not-for-now, "CANNOT SUCCEED NOW until he says so". It is an
-# ask only when it names one of his five acts (CLAUDE.md §Only five acts stay his) or the Conductor read it as his
+# ask only when it names one of his six acts (CLAUDE.md §Only six acts stay his) or the Conductor read it as his
 # (an `ASK HIS:` note after the block, as for a lane ask). Danger: on 2026-12-04 8 of the 12 lines under "Needs Mandrake"
 # were such parks, and the owner read them as stale asks (RIMMANDRAKE_SWEEP_DETAIL_PAGE_STALE_ASKS_HE_SAYS_NEED_CONDUCTOR).
 def word_wait(it, evs=None):
     """True when the item is blocked kind owner, the lane routes no vetted ask to him (`vetted`: an unvetted lane ask is
     not his either; RIMMANDRAKE_STRIP_HELD_BIOMES_LEGACY_SUN_FIELDS_AT_LIFT's route asked "Lift your hold?" and said no
-    evidence asks for it), its block reason names none of his five acts, and no `ASK HIS:` note follows the last owner
+    evidence asks for it), its block reason names none of his six acts, and no `ASK HIS:` note follows the last owner
     block: it waits for his word or his hold, not for an act today. evs None: no note can be read, so the reason alone
     decides, and a lane ask counts as vetted (as in is_his)."""
     if not (getattr(it, "blocked", False) and getattr(it, "blocked_kind", None) == "owner"):
         return False
     if lane_route(it) is not None and (evs is None or vetted(it, evs)):
         return False
-    if FIVE_ACTS_RX.search(str(getattr(it, "blocked_reason", None) or "")):
+    if SIX_ACTS_RX.search(str(getattr(it, "blocked_reason", None) or "")):
         return False
     for i in reversed(getattr(it, "history", None) or []):
         e = (evs[i] if evs and 0 <= i < len(evs) else {}) or {}

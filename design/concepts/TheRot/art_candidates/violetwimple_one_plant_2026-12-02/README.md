@@ -22,7 +22,7 @@ See `before_after.png` (top: the three files now; bottom: the proposal) and `jud
 All three files carry his keep: his sheet `therot_sheet_2026-10-05`, 2026-10-10, words "improve description, make two
 other improved variants that are more realistic" (art ledger rulings `72a1ec546e7074890602` on `VioletWimple_A.png`,
 sha `e972e8af…`; `b12a1532a3ec4754525d` and `b4e7ce41446d2e5deca1` on the v3a and v3b sources of the p3 files). To
-replace or retire a kept picture is one of his five acts.
+replace or retire a kept picture is one of his six acts.
 
 ## The independent judge
 

@@ -155,7 +155,7 @@ expensive it requires immediate action for sure. But not starving it or failing 
      care about the fix (a failure that happened, a significant finding that ordinary operation reaches, a failing
      test; a real chance to void a run always passes)? Test 2: if yes, you make the fix in this run, test first. File
      an item only with the evidence that the section lists (no tools or access, the fix is unknown, one of the
-     the user's five acts, a north-star bar, files that another live run holds), and write that evidence on the item.
+     the user's six acts, a north-star bar, files that another live run holds), and write that evidence on the item.
 - **When an alarm run is enough:** each alarm that the trigger names has its four answers. Then stop. Do not hunt for
   other faults in the same run. A real alarm whose fix fails test 1 files no item: note `not worth the touch: <why>`
   on the alarm item. One cause seen by several alarms is one item (`RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET`
@@ -451,7 +451,7 @@ where the file is.
     `rimflow spawn --from RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM --for CONDUCTOR`. Get the names through
     `rimflow namecheck`.
 - **Hands to the Conductor:** any loosening (a raised N, a lowered bar, a wider budget).
-  - The Conductor decides a loosening (the user 2026-11-19, `standing_rulings.md` §Only five acts stay his). Only a
+  - The Conductor decides a loosening (the user 2026-11-19, `standing_rulings.md` §Only six acts stay his). Only a
     purchase is the user's.
   - The blind roles read the parent item, `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`. So a hand-up note on the parent item
     carries no account, figure, runway or budget word (review roles r2 #1).

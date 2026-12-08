@@ -16,7 +16,7 @@ OWNER's `game` event, so there is no second command to forget:
 
 It prints what it recorded. Prose that merely mentions the game records nothing.
 
-🔴 THIS IS A USER TOOL, AND THE CONDUCTOR'S (owner 2026-11-19, only five acts stay his): the Conductor window
+🔴 THIS IS A USER TOOL, AND THE CONDUCTOR'S (owner 2026-11-19, only six acts stay his): the Conductor window
 (seat BENCH, no RM_ROLE_UNIT) may send its windows a message as its act, with RIMFLOW_PER_RULING=
 RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS and RIMFLOW_WHY="<the act and reason>" (conductor_acts.check);
 mindfully, since his 2026-09-29 words below still say why it is rarely worth it. NO OTHER AGENT RUNS IT — with ONE
@@ -327,7 +327,7 @@ def invoking_seat():
 
 
 def conductor_broadcast(env=None):
-    """True when the Conductor window sends this as its act under the five-acts ruling (owner 2026-11-19): it may
+    """True when the Conductor window sends this as its act under the six-acts ruling (owner 2026-11-19): it may
     message windows; every other agent's relay stays stamp-only."""
     env = os.environ if env is None else env
     if (env.get("RIMFLOW_PER_RULING") or "").strip() != "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS":

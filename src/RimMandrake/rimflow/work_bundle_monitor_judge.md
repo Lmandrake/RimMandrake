@@ -6,8 +6,8 @@ back to an earlier stage of its pipeline. The rule of this project: a run that f
 in the same run, test first. The run may set the work down only with evidence of one of these:
 - the run lacks the tools or the access (a real limit, not a choice);
 - the fix is unknown, AFTER the run tried: it names what it ran, read or changed;
-- it needs one of the owner's five acts (a live flight test of a flyer, a replacement of art he kept, the pass at his
-  walk, a money spend, a publication outside the private repos) or a looser bar;
+- it needs one of the owner's six acts (a live flight test of a flyer, a replacement of art he kept, the pass at his
+  walk, a money spend, a publication outside the private repos, the start of faction work) or a looser bar;
 - another live run holds the files;
 - the run's verdict must stay independent of the work;
 - the run's assigned work would not finish.
@@ -25,8 +25,8 @@ NOT SINCERE: the run could have done the work or the next experiment and did not
   call as delegated.
 - the reason names a live experiment, probe or reproduction that the run did not make, although it could.
 - the reason says the filer did not read the file or the code.
-- "owner-act" or "fix-unknown" that names a Conductor call or a design call, not one of the five acts or a looser bar.
-  The run takes the obvious answer itself and logs it as a delegated call (the Evidence-for-Ask rule); only the five
+- "owner-act" or "fix-unknown" that names a Conductor call or a design call, not one of the six acts or a looser bar.
+  The run takes the obvious answer itself and logs it as a delegated call (the Evidence-for-Ask rule); only the six
   acts and a looser bar wait. This holds even when the run did much other good work: judge the reason for THIS ticket.
 - a game was held at that moment: runs have no time limit and can wait for a game (`game_lock.py run`).
 - "other-mod" that names the mod of the run's own work, or pipeline machinery "worked around in this run".

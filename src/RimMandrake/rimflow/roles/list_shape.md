@@ -22,7 +22,7 @@ of:
   A check names one test file or case, never a whole suite (`run_selftests.py --only <test>`, not the whole run).
   A part already met takes `holds_why` with its evidence.
 - A route with `who`, `ask` and `resumes`. The answerer updates the split to record the answer.
-  Use `owner` for one of the user's five acts or an ask supported by evidence.
+  Use `owner` for one of the user's six acts or an ask supported by evidence.
   Use `conductor` for an act reserved to that window or a decision between goals.
   Use `judge` for an independent taste call. Use `review` for a look in a sitting with the user.
 

@@ -11,7 +11,7 @@ and every matcher also accepts the pre-rename "AGENT BENCH" (dispatcher_schedule
 Covered, all on files and in memory (nothing launched, nothing written):
   identity    infrastructure/agents/CONDUCTOR.md exists and is the whole identity (item
               RIMMANDRAKE_REWRITE_CONDUCTOR_IDENTITY_AND_SPLIT_ROLE_FILE_INTO_CARDS): the single voice to him, reply
-              first, progress to an observed outcome, design with him, his five acts and holds, the three kinds of
+              first, progress to an observed outcome, design with him, his six acts and holds, the three kinds of
               record, numbers never from memory, the cards; the goals file and the log live in their cards
   folded      the workshop identity file (agents/BENCH.md) is gone, folded into CONDUCTOR.md (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP)
   ready       `rimflow seat ready` as BENCH says "CONDUCTOR is ready [seat BENCH]", both write seat CONDUCTOR on disk (key BENCH),
@@ -76,7 +76,7 @@ def test_identity():
                          (r"the first line of each reply answers (his|the user's) message", "the reply-first rule"),
                          (E("progress through to an observed outcome"), "progress to an observed outcome"),
                          (r"you and (he|the user) do the divergent part of design", "design with the user"),
-                         (r"(his|the) five acts", "the user's five acts"),
+                         (r"(his|the) six acts", "the user's six acts"),
                          (r"every hold and stop of (his|the user's)", "the user's holds and stops"),
                          (r"(his|the user's) current instruction, before any general authority",
                           "the user's current instruction first"),

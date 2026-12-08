@@ -15,19 +15,20 @@ Each entry states what is true now. When a line becomes false, delete the line a
 - Ledger: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with the Conductor's text in `--why`.
 
 Ledger: CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM
-## Only five acts stay his; the Conductor may do the rest, mindfully
+## Only six acts stay his; the Conductor may do the rest, mindfully
 
 - The Conductor may also lift a Hold (§Owner hold).
 - The item is `RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`.
 - The census of every act that needed the user is
   `D:\ClaudeWork\rimmandrake\conductor\owner_only_actions_census_20261119.md`.
 
-**The five acts that stay the user's.** No Conductor ruling, `--why` or `--per-ruling` does any of them:
-1. **A live flight test of a flyer** (§If it flies in the fiction; the flyer refusal of the bridge gate).
+**The six acts that stay the user's.** No Conductor ruling, `--why` or `--per-ruling` does any of them:
+1. **A live flight test of a flyer**, which a human runs (§If it flies in the fiction; the flyer refusal of the bridge gate).
 2. **Replacing art the user KEPT**, and releasing a keep mark. The open exceptions stay open (`delegation_policy.md` §2).
 3. **The pass at the user's walk**, and the user's judgement of gameplay, fun, theme and UI (maturation Stage 8, `owner_event`).
 4. **Spending money or a purchase.**
 5. **Publishing outside the private repos** (a Steam Workshop upload, a public post).
+6. **Starting faction work** (§Mod Design Versions, "No faction work starts until the user's word").
 
 **Everything else is open to the Conductor**: the window that the user talks to (seat BENCH, no `RM_ROLE_UNIT`), and nobody
 else.
@@ -53,12 +54,12 @@ else.
     - changing the account order or the leave line of the shared account;
     - deleting or overwriting work that is not ours;
     - loosening or removing a bar.
-- **Code:** `src/RimMandrake/rimflow/conductor_acts.py` (the five, the window check, the why rules; page
+- **Code:** `src/RimMandrake/rimflow/conductor_acts.py` (the six, the window check, the why rules; page
   `design/specs/2026-11-19-conductor-acts/boundary.md`).
 
 **The user's cards: the Conductor reviews each one first.**
 - Every question card bound for the user passes the Conductor first.
-- If the act of a card is not one of the five, and no concrete evidence goes against the obvious answer, the Conductor
+- If the act of a card is not one of the six, and no concrete evidence goes against the obvious answer, the Conductor
   acts now. Then the Conductor alerts the user after.
 - The alert is one digest line with the undo. The `--why` of the act carries the undo.
 - Only the other cards reach the user.
@@ -76,7 +77,7 @@ else.
 
 **Test that it was applied:** `selftest_conductor_acts.py`, and the own selftest of each opened gate.
 `selftest_conductor_acts.py` checks three refusals:
-- a Conductor act on one of the five is refused;
+- a Conductor act on one of the six is refused;
 - a helper is refused every act;
 - a mindful act without `lost:` and `undo:` is refused.
 
@@ -108,7 +109,7 @@ Ledger: RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS, RIMMANDRAKE_DECIDE
   - 🔴 **This stays as it is.**
   - Bar-scoped hashing is **declined, not deferred** (`NORTHSTAR_HASH_SCOPE_1` dropped).
   - So the remedy for false text in a hashed section is: correct the text, then re-validate, in the same sitting.
-    Re-validate on the user's word, or as the Conductor's act under §Only five acts stay his.
+    Re-validate on the user's word, or as the Conductor's act under §Only six acts stay his.
   - Never leave false text standing to protect a hash. That trade is now ruled against.
   - Therefore **write only state-independent prose inside that section**. For example, never write "binds
     nothing until validated": that text is false the moment the mod is validated.
@@ -356,7 +357,7 @@ Ledger: RIMMANDRAKE_PASS_ART_PAST_GAME_PAUSE_ROUTER_REFUSED_HIS_WORD, RIMMANDRAK
 - A redraw may be queued for any texture slot: a slot with no picture, a stand-in, a donor picture, a picture of ours,
   or a picture that the user kept. No tool judges the slot's art state before a job is filed.
 - The install is what protects a picture that the user kept. `art.py install` refuses to write over a keep. Only the user replaces
-  a kept picture (§Only five acts stay his, act 2, and its open exceptions in `delegation_policy.md` §2).
+  a kept picture (§Only six acts stay his, act 2, and its open exceptions in `delegation_policy.md` §2).
 - Before you queue, search for art that was already made and ruled on (§Check for existing regenerated art before
   queuing more).
 
@@ -696,8 +697,8 @@ The rule:
     judge fixes the fault, test first, and a new blind judge validates the fix (the polish rule, below);
   - you lack the tools or the access (a read-only role; a live-only fault and no bridge);
   - the fix is not known after a real attempt: name what you tried;
-  - it needs one of the user's five acts, or it changes a north-star bar (a looser bar is the Conductor's act). The
-    five acts: §Only five acts stay his;
+  - it needs one of the user's six acts, or it changes a north-star bar (a looser bar is the Conductor's act). The
+    six acts: §Only six acts stay his;
   - another live run holds the files.
 
   A large task, a long run or a full context is not evidence. A fresh session goes on from your notes.
@@ -715,7 +716,7 @@ The rule:
     (`work_bundle.py` `POLISH_RULE`).
   - A polish line is allowed in three cases only: the line names a file that the run did not change; the line names a
     concrete risk after `risk:` (this change, this possible wrong result); the change would move a bar, is a new
-    feature of the mod, or is one of the user's five acts. A line that records a done act (a removed check) starts
+    feature of the mod, or is one of the user's six acts. A line that records a done act (a removed check) starts
     `record:`.
   - A blind judge that sees a fault fixes the fault in its run, test first. A new blind judge, a run that did not
     make the fix, then validates the fix.
@@ -770,7 +771,7 @@ The rule:
   - Only two things go down the road back. The road back takes each such line to the
     lowest stage that can show the fault. That stage can be an earlier stage or the same stage.
     - One is a mod fault that the sitting could not fix. That fault goes with the evidence why. The evidence is one of
-      these: no tools, the fix is not known, another run holds the files, one of the user's five acts, a north-star bar.
+      these: no tools, the fix is not known, another run holds the files, one of the user's six acts, a north-star bar.
     - The other is a bar left undecided.
   - A wrong check or scene never moves the mod back.
   - The driver or judge files each line that still goes back, before it ends. The router files only what they did not.
@@ -865,7 +866,7 @@ Ledger: RIMMANDRAKE_VET_WORK_BOUND_FOR_STEVEDESKTOP_HE_SAW_FIREHAWK_AGAIN
   `## Engine limits`.
 - **An empty `## ruling` means canon stands unopposed, not that the entry is unusable.**
 - The user rules on a deliberate departure from canon. The Conductor may also rule on it, as its recorded act (§Only
-  five acts stay his). A departure that replaces art the user kept stays the user's. Ambiguity and contested regens go to the art
+  six acts stay his). A departure that replaces art the user kept stays the user's. Ambiguity and contested regens go to the art
   judge first (`delegation_policy.md`).
 - `AGENT_BRIEF.md` in that folder is the operating doc.
 - 🔴 Keep the three defect classes apart:
@@ -1009,7 +1010,7 @@ had multiple rounds of attempting to fix them already, produce a conditional pas
   - the testing turns up only weak or partial issues that already went through several fix rounds.
 - Record it as a conditional pass and move on. Never grind toward zero defects.
 - A conditional pass ends that spare work. A conditional pass never passes a mod's version: only the user's walk does
-  (§Only five acts stay his).
+  (§Only six acts stay his).
 - The user's later ruling says what fills a quota surplus: quality work queued ahead. The clean/dirty code review
   is the backup plan (`src/RimMandrake/rimflow/roles/operations.md` §Success test).
 ## Account and capacity budget (owner, 2026-10-25, by card)
@@ -1033,7 +1034,7 @@ roughly half of it is available for our use."*
   change.
 - The Conductor may change the fixed account order and the shared account's leave line as its mindful act. A
   mindful act is recorded with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`.
-  (§Only five acts stay his.) The `--why` of that act names what is lost if the act is wrong (`lost:`)
+  (§Only six acts stay his.) The `--why` of that act names what is lost if the act is wrong (`lost:`)
   and the undo (`undo:`). The money side stays the user's: nothing here buys capacity.
 
 Live runs finish past the soft line; no account is driven to zero, everywhere. So:
@@ -1214,7 +1215,7 @@ releases it.
 - The user's keyboard, mouse and presence are never an interaction.
 - Until the 20 minutes end, every take refuses, `--force` included. The refusal names the user's last interaction. An
   unmeasured signal also refuses.
-- The one exception is the Conductor's mindful cut (§Only five acts stay his). The command, from the
+- The one exception is the Conductor's mindful cut (§Only six acts stay his). The command, from the
   Conductor window: `rimflow bridge take|release --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why
   "<why>; lost: <what his sitting loses if this is wrong>; undo: <how he gets it back>"`. Never cut the hold for a
   flyer's flight.
@@ -1227,7 +1228,7 @@ releases it.
 game, anything you need."*). When the lock says that the bridge is yours, you may start Steam, launch the
 game, run a cold load, or do anything else that the session needs. Ask no question first.
 
-`src/RimMandrake/Utils/broadcast.py` is the user's tool and the Conductor's (§Only five acts stay his).
+`src/RimMandrake/Utils/broadcast.py` is the user's tool and the Conductor's (§Only six acts stay his).
 No other seat or helper runs it. The only other carve-out is the game-state relay. In that relay, the user says a game state to
 an agent, and the agent runs `./game` with the user's words. That relay is STAMP-ONLY. A seat that runs the
 relay writes the ledger event and messages no window. The user said that game-state broadcasts between agents *"burn tokens
@@ -1311,7 +1312,7 @@ Crystallize pass of 2026 week 47) adopted the rule below as its one change (dele
   (`src/RimMandrake/rimflow/roles/conductor_cards/brief.md`).
 
 **What this does not lift.** The user's own rulings already name their danger by the user's word. Those rulings change only by the user's
-act, or by the Conductor's act with evidence (§Only five acts stay his). The rulings are:
+act, or by the Conductor's act with evidence (§Only six acts stay his). The rulings are:
 - the user's holds:
   - the user's mod holds;
   - the user's OWNER bridge hold's 20 minutes;
@@ -1373,7 +1374,7 @@ Ledger: GSS_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS, FIRST_TOUCH_BUILD_DESIGNER_RE
   - A mod's selftest may still read the mod's declared numbers as a regression check. A regression check is not a
     passing bar.
   - A north-star bar that already pins a number is the user's to change. The Conductor may also change it, as a mindful act
-    (§Only five acts stay his). If the change makes the bar looser or removes it, the act names
+    (§Only six acts stay his). If the change makes the bar looser or removes it, the act names
     `lost:` and `undo:`. The census is `design/RimMandrake/bars_pinning_tuning_numbers_census_2026-11-16.md`. The
     Conductor brings the census to the user.
 - **The rest of the same ruling is Contagion's scope:** the Coalescence, the Grown Limbs and the Helix trade move to
@@ -1420,7 +1421,7 @@ tuning because we keep asking a judge 'how could it be better?'"* (after Pyrelan
   - A refusal binds only "close this hole". Its numbers, day counts, bearings and methods are one way to close the hole.
     A number binds only if the user said it.
   - The mod is never changed to hit a test's number. A test that seems to need such a change is a question for the
-    user. (The Conductor may take it: §Only five acts stay his.)
+    user. (The Conductor may take it: §Only six acts stay his.)
   - (The 2026-11-12 path to pass stands, as a suggestion.)
 - **Rule 4, only the user's promises must be proven.**
   - A Designer can add a "must not read as" line ("it must not read as…").
@@ -1834,7 +1835,7 @@ Item `RIMMANDRAKE_ENACT_SEASON_PLAY_IS_PLAYTEST_NOT_ACCEPTANCE_NOR_HIS_WALK`.
   bar, scene, check or script decides it. The user's walk does not decide it. Do not move it from one of them to another.
 - **Why.** A long stretch of play holds too many other forces to decide anything, and it costs more than the evidence is
   worth (§The cheapest test that decides the bar, point 4).
-- **The user's walk** is what it was: the user's judgement of gameplay, fun, theme and UI (§Only five acts stay his), on prepared
+- **The user's walk** is what it was: the user's judgement of gameplay, fun, theme and UI (§Only six acts stay his), on prepared
   sittings and a dense, labelled savegame (`design/specs/2026-11-13-maturation-pipeline.md` Stage 8). Where a walk line
   asks for weeks or a season of play, remove that part of the line.
 - **Where the claim goes.** Write it on `design/RimMandrake/play_testing_list.md`, or drop it. No ticket.
@@ -1876,7 +1877,7 @@ The rule is the user's proposal. The Conductor weighed it, and the user agreed.
   hold are read on that game.
 - **A locked bar that names the full list** is not edited. This ruling voids the phrase. The bars are named in the proposal.
 - **What waits for the integration phase:** `design/RimMandrake/integration_phase_list.md`. No ticket for a line of it.
-- **What this does not change.** The walk is one of the user's five acts. A list for a sitting keeps the advanced-zoom mod and Character Editor. Every list holds all
+- **What this does not change.** The walk is one of the user's six acts. A list for a sitting keeps the advanced-zoom mod and Character Editor. Every list holds all
   five expansions. A visit that was live when the user ruled keeps its list.
 - **What this replaces.** Three rules: ArchBig only for a check that needs the full list; the user's walk as the check of a small-list verdict on the full
   list; the full-list smoke scene of §The cheapest test that decides the bar.
@@ -1914,7 +1915,7 @@ The user ordered the work started at once. The design below is the Conductor's.
   mod's `walk_stage.json` gives its stations and rebuild steps. The joint rebuild runs the mods' steps in the order
   named. `walk_stage.py` refuses the joint rebuild when two mods' stations overlap on the map, or when a later mod's step
   makes a fresh map, because a fresh map erases the stations of the mods before it.
-- **What this does not change.** The walk is one of the user's five acts, per mod. Each mod still reaches `his_walk` through its
+- **What this does not change.** The walk is one of the user's six acts, per mod. Each mod still reaches `his_walk` through its
   own stages, and its own Stage 6 exit reads its own walk savegame on its own small list.
 
 Ledger: RIMMANDRAKE_ENACT_WALK_MAY_HOLD_SEVERAL_MODS_AT_ONCE
@@ -1970,7 +1971,7 @@ measure today is authorized to be built into the bridge's C#.
   instrument that any test can call. The C# is never a test, a scene or a check of one mod.
 - **The question that tells an instrument from a test:** could a scene of another mod call the C# function unchanged?
   Yes: the function is an instrument, so add it to the bridge. No: it is a test, so keep it in Python.
-- **Not changed:** the driver lock, the gates of `build.py`, the live flight test of a flyer (one of the user's five acts), and
+- **Not changed:** the driver lock, the gates of `build.py`, the live flight test of a flyer (one of the user's six acts), and
   the ordinary work on tools that Python can reach already.
 
 **Where half two comes from.**
@@ -2041,8 +2042,7 @@ The user's card answers and later rulings:
 - **No faction work starts until the user's word; the Deep Desert Tribes mod sleeps until then** (item
   `RIMMANDRAKE_CARRY_HIS_WORD_TRIBES_SLEEP_UNTIL_FACTION_WORK`, the user's answer on the "Tribes mod" question of the
   Pyrelands 0.2.0 scope card).
-  - Only the user starts faction work (the user, 2026-12-07: "User will be required to start faction work."). No date and
-    no Conductor act lifts this.
+  - Starting faction work is one of the user's six acts (§Only six acts stay his). No date lifts this.
   - The Deep Desert Tribes mod (`PyrelandsMechanics`) is held by the user: `mod_owner_hold.py` holds it with the user's words of
     that day (§Owner hold). The hold of 2026-11-26 is a different and longer stop than the `pipe off` of 2026-11-18
     (act ct_000028, "pipeline repairs first"). When the pipeline is repaired, `pipe on PyrelandsMechanics` does not
@@ -2217,10 +2217,10 @@ The rule, for every agent and role that can pause for the user:
   the call as the user's.
 - Pause only with concrete evidence against the obvious answer (a record, a measurement, the user's earlier words). Put that
   evidence on the ask. An ask without it is not sent.
-- The rule does not change the five acts that stay the user's (§Only five acts stay his). The user's live walk is one of them. Those
+- The rule does not change the six acts that stay the user's (§Only six acts stay his). The user's live walk is one of them. Those
   acts still wait for the user. Each ask about one of them now carries its evidence.
 - Write a quotation of the user's words only from the user's words.
-- The Conductor first reviews every card that is not about one of the five acts. When nothing argues against the obvious
+- The Conductor first reviews every card that is not about one of the six acts. When nothing argues against the obvious
   answer, the Conductor acts on it.
 - In code:
   - `maturation_autonomy.version_evidence` / `autolock_and_land` (Design Version 0.1.0);
@@ -2265,7 +2265,7 @@ kinds, so a new gate cannot bring the old behaviour back unseen. When the loop t
 repair itself (same boundary page).
 
 These still refuse, because each is substance by the user's standing rulings:
-- the user's five acts;
+- the user's six acts;
 - the user's holds;
 - the user's OWNER bridge hold;
 - a `./pipe` stop;
@@ -2292,7 +2292,7 @@ Item `RIMMANDRAKE_STOP_GATES_DEMANDING_OWNER_WORDS_HE_ALREADY_SPOKE`. Census of 
 - What each gate now does instead of refusing, with its test: that page (`selftest_owner_words_not_refused.py`). The
   gates themselves: that census.
 - **What stays:**
-  - the user's five acts (§Only five acts stay his);
+  - the user's six acts (§Only six acts stay his);
   - the user's OWNER bridge hold and its 20 minutes after the user's last deliberate interaction;
   - the user's mod holds for helpers;
   - `./pipe` stops.
@@ -2317,7 +2317,7 @@ swift action: repair the criterion, then rejudge the item at once.
   - `diffguard` refuses any undeclared loosen.
   - The neutral fixer never repairs an owner bar (a `## north star` line, or anything tagged L4, the level of the
     user's own review). A change to an owner
-    bar is a card for the user, or the Conductor's recorded act (§Only five acts stay his). The Conductor's act for a
+    bar is a card for the user, or the Conductor's recorded act (§Only six acts stay his). The Conductor's act for a
     looser bar names `lost:` and `undo:`.
 - **Only a CALIBRATED brief's refusal has a consequence** (`infrastructure/state/judge_calibration/`, one file per
   family). A brief keeps the status that its last calibration earned. An edit of a file near the brief (code, a
@@ -2471,7 +2471,7 @@ The rule, for every agent and program that can move a mod:
 - These continue: pipeline repair (the BLOCKS tickets first, each under §The pipeline fixes its own defects), design
   text, investigations, read-only checks and readiness lists. The tick keeps running.
 - The rule does not change the user's holds and the user's other rulings. A ceiling above the stage's still needs the user's word or the
-  Conductor's act (§Only five acts stay his).
+  Conductor's act (§Only six acts stay his).
 - **The switch that holds it is one per mod:** `./pipe off <Mod> --why "no mod runs on a broken pipeline (owner
   2026-11-19): readiness <path> NOT READY"`. Lift it by `./pipe on <Mod>` only with a READY list's path in its `--why`.
   - The switch refuses every launch that the tick makes for that mod (those launches carry the mod, `RM_CONTROL_MOD`).
@@ -2511,7 +2511,7 @@ Ledger: RIMMANDRAKE_ENACT_NO_MOD_RUNS_ON_BROKEN_PIPELINE_RULING, RIMMANDRAKE_PRO
   mistake is not that evidence, on either line. Do not add a guard because of one mistake. Keeping an existing guard
   needs only one occurrence of its danger, or a concrete case in normal use (§No limit without the danger it guards).
 - Each direct fix says in its commit what the pipeline did not find. A program counts them for each mod.
-- The user's five acts, the user's holds and the account lines bind the direct line as before. So do the machine-safety brakes:
+- The user's six acts, the user's holds and the account lines bind the direct line as before. So do the machine-safety brakes:
   the load line of a machine, the disk floor and the spend stop of a run. A helper
   does not work the direct line; a helper fixes what it sees in its own run.
 
@@ -2556,7 +2556,7 @@ Ledger: RIMMANDRAKE_RECORD_ON_THE_LEDGER_HIS_WORDS_OF_2026_12
   needs the user less. The user names one reversion: a seat or role that works the list by hand, with the user or the Conductor window
   as its memory. The list's worker is the pipeline's own clock.
 - **The pipeline knows when it needs a human and when it does not.** Each kind of list work states the evidence that
-  sends it to the user. Everything else proceeds and reaches the user's daily digest. The user's five acts stay the user's. A trouble report
+  sends it to the user. Everything else proceeds and reaches the user's daily digest. The user's six acts stay the user's. A trouble report
   names the outcome at risk. The report also names why the pipeline's own recovery was not enough, and the smallest act
   that clears the trouble.
 - **A view is not a store.** A page for the user is built from the list by one rule. Beside it stands a count of needs that
@@ -3310,7 +3310,7 @@ What it rules:
   2026-11-15 that only the user's OWNER event overrides a stage exit that reads not met.
 - **A question reaches the user only with evidence that the user is required.** The evidence is that the user's insight, ability,
   knowledge or judgment would give a better answer than the Conductor's. A wish to share the responsibility is not
-  evidence. The user's five acts and the user's holds still wait for the user.
+  evidence. The user's six acts and the user's holds still wait for the user.
 - **A thing that only a later stage can decide never holds a stage back.** A live scene that has not run on a game
   does not hold the blind round. A bar that only the user's walk decides does not hold in-game acceptance. The stage hands
   the thing to the later stage as owed work, and the exit of the earlier stage reads met for it.

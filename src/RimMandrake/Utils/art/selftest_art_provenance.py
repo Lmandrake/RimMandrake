@@ -82,7 +82,7 @@ def main():
     except L.Refused as e:
         check("owner-KEPT" in str(e) and "agent --why" in str(e), "--why alone may not displace an owner-kept picture")
 
-    # owner 2026-11-19 (only five acts stay his): a Conductor ruling never displaces a kept picture
+    # owner 2026-11-19 (only six acts stay his): a Conductor ruling never displaces a kept picture
     for rul in ("RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS", "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"):
         try:
             L.install(mod, rel, sb, per_ruling=rul, why="the Conductor prefers this one")

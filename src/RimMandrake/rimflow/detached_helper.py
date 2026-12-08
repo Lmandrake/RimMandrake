@@ -169,7 +169,7 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
   that your work still lacks. A remainder is filed only with the test-2 evidence (`--not-now`), and the close names it with
   `--remainder <its id>`. `close` asks when your words name an unbuilt part.
 - A `LEFT OPEN:` note relaunches this brief in a fresh session (left_open_continue.py). When what is left is one of his
-  five acts, a looser bar, a hold to lift, or a date, put a dated wait that names that act, so it is not relaunched for
+  six acts, a looser bar, a hold to lift, or a date, put a dated wait that names that act, so it is not relaunched for
   nothing (the wait line). A choice between known fixes is yours: take the one you recommend and log it delegated.
 - Before you stop: write your state and evidence paths as a note (the note line). Write a NEXT only for work that
   test-2 evidence stops. A program reads your process for your sign of life: no note is asked by the clock.

@@ -133,9 +133,10 @@ def message(classes):
     lines.append("Decide it yourself, log it `rimflow note <ID> --why \"delegated: %s\" --text \"<the decision>\"`, "
                  "and list it in the daily digest (policy s3)." % "/".join(classes))
     lines.append("Every card bound for him is the Conductor's to review first (owner 2026-11-19, standing_rulings.md "
-                 "§Only five acts stay his): only his five acts (a flyer flight test, replacing art he kept, the pass at "
-                 "his walk, spending money, public publishing) or a card that carries concrete evidence against the "
-                 "obvious answer reach him; the rest the Conductor does now and lists in his digest with the undo. "
+                 "§Only six acts stay his): only his six acts (a flyer flight test, replacing art he kept, the pass at "
+                 "his walk, spending money, public publishing, starting faction work) or a card that carries concrete "
+                 "evidence against the obvious answer reach him; the rest the Conductor does now and lists in his "
+                 "digest with the undo. "
                  "If this card is one of those, say so in the question text: a model read it and can be wrong. If he "
                  "asked to be asked, put [owner-asked] in the question text. Check: CARDS_ENFORCE_DELEGATED_CLASSES_STOP.")
     return "\n".join(lines)

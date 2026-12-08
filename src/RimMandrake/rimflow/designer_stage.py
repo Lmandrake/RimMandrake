@@ -88,7 +88,7 @@ OWNER_ONLY = ("root", "exam_waived", "floor_disable", "locked_change", "waiver",
 # "evidence-for-ask", never as his. An ask carrying evidence_against still waits for him.
 EVIDENCE_FOR_ASK = "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME"
 EFA_WHY = "delegated: evidence-for-ask"
-# Only five acts stay his (owner 2026-11-19, conductor_acts.py): every OWNER_ONLY kind but his_words may instead be the
+# Only six acts stay his (owner 2026-11-19, conductor_acts.py): every OWNER_ONLY kind but his_words may instead be the
 # Conductor window's act: speaker conductor, delegated "conductor-act", citing CONDUCTOR:<tsn>, an OWNER.jsonl event
 # under that ruling about this concept (conductor_acts.is_conductor_event). A waiver, exam waiver or floor disable drops
 # a requirement, so its why names lost: and undo:. his_words records his words: only he writes it. An ask carrying
@@ -789,7 +789,7 @@ def efa_problem(owner_ev, srcs, concept):
 
 
 def conductor_act_problem(owner_ev, srcs, concept, kind):
-    """Why no CONDUCTOR:<tsn> in srcs is the Conductor window's act under the five-acts ruling about this concept, or
+    """Why no CONDUCTOR:<tsn> in srcs is the Conductor window's act under the six-acts ruling about this concept, or
     None (owner 2026-11-19)."""
     import conductor_acts as CA
     if owner_ev is None:
@@ -2647,7 +2647,7 @@ def fixable_park(st, d):
 
 def standing_park(st, d, repo=REPO, lines=None):
     """-> the park still waiting on him, or None: lifted by his own word (ownerSaid or byCard on an OWNER event
-    naming the item) or the Conductor window's act under the five-acts ruling (owner 2026-11-19) after it was written,
+    naming the item) or the Conductor window's act under the six-acts ruling (owner 2026-11-19) after it was written,
     or, for a second refusal, by every gap being the Designer's alone (designer_can_fix). A seat's note, another
     --per-ruling act or a rework helper never lifts it. An unreadable OWNER shard
     keeps a park needing him standing."""
@@ -3799,7 +3799,7 @@ def epoch(iso):
 
 def his_answers(lines, item, since):
     """tsns of OWNER-shard events naming `item` after `since` (epoch s) that carry his own word (ownerSaid or byCard), or
-    that are the Conductor window's act under the five-acts ruling (owner 2026-11-19: the Conductor reviews every card
+    that are the Conductor window's act under the six-acts ruling (owner 2026-11-19: the Conductor reviews every card
     bound for him and acts when nothing argues against the obvious answer; conductor_acts.is_conductor_event): the answer
     that takes a waiting turn off his doorstep and lifts a park. A seat's lifecycle move or another --per-ruling note
     also lands on OWNER.jsonl, but it is not an answer to these asks."""

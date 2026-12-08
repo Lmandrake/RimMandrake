@@ -455,7 +455,7 @@ def main():
         synthetic(root, state="locked", locked_by="conductor", per_ruling=CA.RULING, conductor_event="OWNER:9190000001")
         e = M.evaluate(root, "SpineTestMod", "preflight", by="BENCH", why="x")
         ok("locked" in [p["clause"] for p in e["verdict"]["passed"]],
-           "five acts: the Conductor window's lock passes the lock clause (read %s)"
+           "six acts: the Conductor window's lock passes the lock clause (read %s)"
            % [r["clause"] for r in e["verdict"]["refusals"]])
         synthetic(root, state="locked", locked_by="conductor", per_ruling=CA.RULING, conductor_event="OWNER:9190000002")
         refused(M.advance(root, "SpineTestMod", "preflight", by="BENCH", why="x"), "locked",
@@ -465,7 +465,7 @@ def main():
                 "a 'conductor' lock that names no ledger event")
         # the pass at his walk stays his: a Conductor event is not his word (owner_event)
         ev_, why_ = M.owner_event(root, "OWNER:9190000001")
-        ok(ev_ is None and "no byCard or ownerSaid" in why_, "five acts: the Conductor's act never passes his walk (%s)"
+        ok(ev_ is None and "no byCard or ownerSaid" in why_, "six acts: the Conductor's act never passes his walk (%s)"
            % why_)
         synthetic(root, state="locked", locked_by="owner")
         refused(M.advance(root, "SpineTestMod", "preflight", by="", why="x"), "by", "a move that names no seat")

@@ -16,7 +16,7 @@ WORLDMAP_v1_original.rsw_(most recent letter available)."* Such a repair removes
 For any other change of a pawn, a scenario or a faction, use the bridge, not the save file. Before you change or resave a
 canonical save, read `infrastructure/state/CANONICAL_SAVE.md`. One file there is frozen, and only
 the user's word unfreezes it. A resave of any canonical save needs the user, or the Conductor window (`CLAUDE.md` §Only
-five acts stay the user's).
+six acts stay the user's).
 
 Older evidence, dates and corrected lines: [references/history.md](references/history.md).
 

@@ -31,7 +31,7 @@ design mockup. The rules: `CLAUDE.md` §Art and §Canon stands beside every crea
 - Install the user's accept in the same turn: `art.py install --owner-said "<his words>"`
   (`src/RimMandrake/Utils/art/art.py`). The user's marks on a sheet are applied by `art.py enact`.
 - The user's ✕ deletes the picture for good and bans it. Only `art.py unban <sha> --owner-said "<his words>"` lifts a ban.
-- Only the user replaces a picture that the user kept (one of the user's five acts). A redraw takes its design from canon and from the
+- Only the user replaces a picture that the user kept (one of the user's six acts). A redraw takes its design from canon and from the
   kept pictures of the creature.
 - A taste call that is not the user's is a delegated call: a judge agent makes it, logged `--why "delegated: <class>"`.
 

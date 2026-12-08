@@ -43,17 +43,17 @@ FIXER = ("You are the fixer. When you find a fault, fix it in this run, test fir
 GAME_WAIT = 'python3 src/RimMandrake/rimflow/game_lock.py run <game> --for "<what>" -- <command>'
 DELEGATED = ('--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: '
              '<the call and why>"')
-FIVE_ACTS = ("a live flight test of a flyer, a replacement of art that he kept, the pass at his walk, a money spend, or "
-             "publication outside the private repos")
+SIX_ACTS = ("a live flight test of a flyer, a replacement of art that he kept, the pass at his walk, a money spend, "
+            "publication outside the private repos, or the start of faction work")
 REQUIREMENTS = collections.OrderedDict((
     ("no-tool", "the run lacks a tool or an access that the work needs, and the set-down names it. A game that is held "
                 "now is not a missing tool: wait for it with `%s`. A missing bridge function is yours to build, test "
                 "first." % GAME_WAIT),
     ("fix-unknown", "the fix is still unknown after a real attempt. Name what you tried and what it showed. "
                     "A choice between known fixes is yours to make."),
-    ("owner-act", "the work is one of the owner's five acts (%s), or it makes a bar looser; the set-down names that act. "
-                  "A call of the Conductor is not one of the five acts: when you know the answers, the choice is "
-                  "yours. Take the one you recommend and log it with %s." % (FIVE_ACTS, DELEGATED)),
+    ("owner-act", "the work is one of the owner's six acts (%s), or it makes a bar looser; the set-down names that act. "
+                  "A call of the Conductor is not one of the six acts: when you know the answers, the choice is "
+                  "yours. Take the one you recommend and log it with %s." % (SIX_ACTS, DELEGATED)),
     ("files-held", "another live run holds the files, and the set-down names the unit of that run "
                    "(`detached_helper.py status` lists the live runs)."),
     ("independent", "the verdict of this run must stay independent of the work, and the set-down names that verdict."),
@@ -131,8 +131,8 @@ def words_check(cls, evidence):
         return ("a game that is held now is not a reason: a run has no limit of time. Wait for the game with `%s`, "
                 "then do the work." % GAME_WAIT), ""
     if cls == "owner-act" and _CONDUCTOR.search(evidence) and not _ACT.search(evidence):
-        return ("owner-act names a call of the Conductor and none of the owner's five acts (%s) or a looser bar."
-                % FIVE_ACTS), "the act: one of the five, or the bar that would be looser"
+        return ("owner-act names a call of the Conductor and none of the owner's six acts (%s) or a looser bar."
+                % SIX_ACTS), "the act: one of the six, or the bar that would be looser"
     return None
 
 

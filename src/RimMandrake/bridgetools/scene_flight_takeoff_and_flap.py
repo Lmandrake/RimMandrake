@@ -2,7 +2,7 @@
 """scene_flight_takeoff_and_flap - the flapping-bird scene (worked example 3 of
 design/specs/2026-11-23-bridge-v2/02_needs_design.md), on the scene library. State only: no picture is made.
 
-🔴 THE OWNER'S ACT. A live flight test of a flyer runs only with him present (CLAUDE.md §Only five acts stay his, act 1;
+🔴 THE OWNER'S ACT. A live flight test of a flyer runs only with him present (CLAUDE.md §Only six acts stay his, act 1;
 07_for_the_owner.md choice 1). This script refuses to start without `--with-owner "<his words that he is present>"`.
 No helper, seat or tick runs it. Status at filing: UNRUN.
 

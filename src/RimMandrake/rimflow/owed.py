@@ -37,7 +37,7 @@ NAMES_CONDUCTOR = re.compile(r"\bConductor\b", re.I)     # the launcher's wait l
 # (design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md); "nobody but the Conductor" still names it
 NEGATED = re.compile(r"\b(?:nothing|nobody|no one|not)\b(?:\s+(?!but\b|except\b|than\b|save\b)\w+){0,3}?\s+(?:for\s+)?"
                      r"the\s+Conductor\b", re.I)
-WINDOW_NOTE = "WINDOW ACT:"     # a note that keeps a wait for the window: a looser bar, one of his five acts, a hold lift
+WINDOW_NOTE = "WINDOW ACT:"     # a note that keeps a wait for the window: a looser bar, one of his six acts, a hold lift
 LATE_S = 2 * 3600
 MAX_LINES = 40
 TITLE_MAX = 110
@@ -200,7 +200,7 @@ def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None):
     if named:
         nwin = sum(1 for i in named if window_act(i))
         body.append((None, "YOURS BY A WAIT (%d): a ticket whose dated wait names the Conductor; %d window act%s (one card: "
-                           "a looser bar, his five acts, a hold lift); a lane run takes each other one at its date"
+                           "a looser bar, his six acts, a hold lift); a lane run takes each other one at its date"
                      % (len(named), nwin, "" if nwin == 1 else "s")))
         for i in named:
             e = model.iso_epoch(str(i.wait_until))

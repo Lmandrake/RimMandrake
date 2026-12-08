@@ -84,7 +84,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Helper** | A run that the Conductor or the pipeline starts with `src/RimMandrake/rimflow/detached_helper.py`. |
 | **Item** | One entry of the rimflow ledger, shown by `rimflow show <ID>`; "ticket" is the same thing. |
 | **Card** | A question to the user with options that the user picks from; the pick is in the card store (`src/RimMandrake/rimflow/card_capture.py`). |
-| **The user's five acts** | A live flight test of a flyer, a replacement of art that the user kept, the pass at the user's walk, a money spend, publication outside the private repos (`CLAUDE.md` §Only five acts stay his). |
+| **The user's six acts** | A live flight test of a flyer (a human runs it), a replacement of art that the user kept, the pass at the user's walk, a money spend, publication outside the private repos, the start of faction work (`CLAUDE.md` §Only six acts stay his). |
 | **Tick** | One timed run of the pipeline: `maturation_dispatch.py tick`. In a game sentence, a tick is the game's own time step. |
 | **Clone pool** | The reused helper clones under `/home/mandrake/rm/runs/clones` (`src/RimMandrake/Utils/scratch_clone.py`). |
 | **Disk floor** | The free space below which no new clone is made: `slot_allocator.ops.disk_brake_free_gb` in the control store (`./pipe settings`). |
@@ -100,7 +100,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Direct Sun** | The one heat of the sun, a function of the sun's angle (`design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`). |
 | **Work Bundle** | One run that fixes all ready tickets of one mod or one subsystem in one context (`src/RimMandrake/rimflow/work_bundle.py`; the Work Bundle setting of the builder role `src/RimMandrake/rimflow/roles/builder.md`). |
 | **Test 1** | The question before any touch of code: would someone care about the fix (`CLAUDE.md` §Touching code has a cost). |
-| **Test-2 evidence** | The only reasons to hand a fault on instead of fixing it in the run: a verdict that must stay independent, no tool or access, a fix not known after a real attempt, one of the user's five acts or a north-star bar, files that another live run holds (`CLAUDE.md` §Touching code has a cost, test 2; `src/RimMandrake/rimflow/fixer_rule.py` `EVIDENCE`). |
+| **Test-2 evidence** | The only reasons to hand a fault on instead of fixing it in the run: a verdict that must stay independent, no tool or access, a fix not known after a real attempt, one of the user's six acts or a north-star bar, files that another live run holds (`CLAUDE.md` §Touching code has a cost, test 2; `src/RimMandrake/rimflow/fixer_rule.py` `EVIDENCE`). |
 | **Polish line** | One line on a `polish.md` beside a boundary page or in a mod's `version/`: a small change that is not owed now. The polish rule of `CLAUDE.md` §Touching code has a cost says when one may stay. |
 | **Direct line** | Known work that the user or the Conductor sees, decides, builds and fixes in the sitting, with no ticket (`CLAUDE.md` §Known work is done directly). A job not finished in the sitting is one item of kind `direct` on the Workshop list, marked `mine` or `open`: `rimflow direct open`, `mark` and `close` (`src/RimMandrake/rimflow/direct_line.py`). |
 | **Account lines** | The order of the accounts and the leave line of each one in the account plan (`./acct plan` prints them; `src/RimMandrake/Utils/account_plan.py`). |

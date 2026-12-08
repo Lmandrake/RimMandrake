@@ -11,7 +11,7 @@ Your launch message names your trigger. Do the part of this card that the trigge
 - A fault that your run can fix, you fix in your run, test first, and land with `./publish` (`CLAUDE.md` §Touching
   code has a cost). Never take the bridge, restart a game or deploy. Start no helpers.
 - Log your acts `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with your reason in `--why`. The special acts
-  of the Conductor window (a cut, an OPS decision, a hold lift, a card outside the user's five acts) are not yours: write each
+  of the Conductor window (a cut, an OPS decision, a hold lift, a card outside the user's six acts) are not yours: write each
   one for the window as a `NEEDS CONDUCTOR` line in the log, with the one act that you propose.
 
 ## Trigger: an incident

@@ -199,7 +199,7 @@ def ek_unattended(base, rounds, ops):
     import conductor_acts as CA
     cw = CA.tagged("lift the coverage park: gaps 3 and 5 are reworkable, waive the rest", "lift park")
     owner_line(root, perRuling=CA.RULING, why=cw, ranBy="BENCH", role_unit="rm-detached-bench-x-1")
-    check("lift: the five-acts ruling from a launched helper does not lift it", CJ.plan(d, root)[0] == "parked",
+    check("lift: the six-acts ruling from a launched helper does not lift it", CJ.plan(d, root)[0] == "parked",
           CJ.plan(d, root))
     st0 = json.loads(json.dumps(DS.load_state(d)))
     owner_line(root, perRuling=CA.RULING, why=cw, ranBy="BENCH")

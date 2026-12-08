@@ -296,7 +296,7 @@ Rules of the work:
 - Never write anything under `infrastructure/state/ledger/` and never run `rimflow` / `cli.py` ledger-mutating commands; close no tickets (the outcome check timer on Archmagi closes them).
 - Never touch any file matching `infrastructure/agents/gemini_worker/hands_off.txt`.
 - Launch no Claude run and no Codex run. Stop no run. Start no game. Deploy nothing.
-- The owner's five acts, his holds, and `infrastructure/agents/gemini_worker/STOP` bind you.
+- The owner's six acts, his holds, and `infrastructure/agents/gemini_worker/STOP` bind you.
 - Nobody answers a question while you work. Take the obvious answer and write why in your log.
 """
 
@@ -2308,7 +2308,7 @@ def build_quiet_scan_prompt(rel_path, boundary_pages=(), test_files=(), hands_of
         "build, live game, deploy, or systemd unit): write an offline test first, see it FAIL, fix the code, see it "
         "PASS, leave edits uncommitted (the outer worker runs one blind fresh read and `./publish`), and end with "
         "`VERDICT: FIXED: <short summary>`.",
-        "   - A Problem needing a Windows C# build (`winbuild.py`), a live game, or one of the owner's five acts: "
+        "   - A Problem needing a Windows C# build (`winbuild.py`), a live game, or one of the owner's six acts: "
         "leave the file untouched and end with `VERDICT: NOTED: <file:line, concrete case, and why it needs Archmagi>`.",
         "",
         "Do NOT commit, push, run `./publish`, write under `infrastructure/state/ledger/`, or run `rimflow`.",

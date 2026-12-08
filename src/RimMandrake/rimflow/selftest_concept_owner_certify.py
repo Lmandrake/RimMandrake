@@ -88,7 +88,7 @@ def conductor_certify():
             f.write(json.dumps(ev(3002, "2026-11-13T23:01:00Z", perRuling=CA.RULING, why=why, ranBy="BENCH")) + "\n")
         notes = []
         got = CT.certify(d, "OWNER:3001", repo, emit=lambda r, i, t: notes.append(t))
-        check("conductor: a launched helper's act under the five-acts ruling certifies nothing",
+        check("conductor: a launched helper's act under the six-acts ruling certifies nothing",
               len(got) == 1 and "not the Conductor's act" in got[0] and notes == [], got)
         got = CT.certify(d, "OWNER:3002", repo, emit=lambda r, i, t: notes.append(t))
         check("conductor: the Conductor window's act certifies", got == [], got)

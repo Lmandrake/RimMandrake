@@ -51,7 +51,7 @@ pass (the `crystallize` skill of MandrakeWorkflows). For this project it has two
 
 Land with `./publish` and explicit paths, one commit for each kind of change, subjects that start `crystallize {WEEK}:`.
 The project rules still bind: CLAUDE.md §Correctness outranks seat ownership, §Touching code has a cost, and
-§Only five acts stay his. A loaded rule file that another live run is editing gets its pass in a scratch clone from
+§Only six acts stay his. A loaded rule file that another live run is editing gets its pass in a scratch clone from
 origin/main (`src/RimMandrake/Utils/scratch_clone.py clone`), landed with `./publish`, which rebases before it pushes.
 Never a `git worktree`: worktrees are off in this repo (`design/RimMandrake/GIT_WORKFLOW.md` §Subagents), and
 `.claude/hooks/block_worktrees.py` refuses `git worktree add`, so the skill's worktree step reads as this clone here.

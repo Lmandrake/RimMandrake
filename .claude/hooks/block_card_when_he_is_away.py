@@ -99,7 +99,7 @@ def pst(t):
     return datetime.fromtimestamp(t, ZoneInfo("America/Los_Angeles")).strftime("%-I:%M %p %Z")
 
 
-REPAIR = ("Do one of these now, and go on with the work: (a) if the answer is obvious and is not one of his five acts, "
+REPAIR = ("Do one of these now, and go on with the work: (a) if the answer is obvious and is not one of his six acts, "
           "act on it and log it `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "
           "\"delegated: evidence-for-ask: <the call and why>\"`; (b) else put the question in your reply text, with "
           "its options and your recommendation, and end the turn: he answers by typing, and the window stays free. "

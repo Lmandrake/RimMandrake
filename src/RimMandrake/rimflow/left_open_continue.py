@@ -413,7 +413,7 @@ def waiting(got, now):
 # A cause outside the work: the owner or the Conductor acts next, a game, lane, file or account is held or paused, it
 # waits for a date or another run, or it is not a helper's to do.
 OUTSIDE_RX = re.compile(
-    r"\b(?:owner|his (?:word|act|call|decision|look|walk|ruling)|five acts|Conductor|held|holds? (?:the|its) "
+    r"\b(?:owner|his (?:word|act|call|decision|look|walk|ruling)|(?:five|six) acts|Conductor|held|holds? (?:the|its) "
     r"(?:files?|game|bridge)|paused|cancel+ed|wait(?:s|ing)? (?:for|until|on)|until \d|account|quota|"
     r"leave line|no (?:free )?(?:game|lane)|no lane|lane is|is busy|another (?:live )?run|other mod|"
     r"(?:after|when) \S+ (?:lands|ends|is landed)|not (?:yet )?landed by|n[o']t a helper's|none a helper's|no tool|"

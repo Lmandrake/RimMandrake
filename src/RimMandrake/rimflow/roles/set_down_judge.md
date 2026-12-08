@@ -17,9 +17,9 @@ A set-down passes only when one of these is true and shown:
    theories or experiments that the digest does not show were run, or only restates the symptom. A choice between two
    known fixes is not an unknown cause. How many theories a search needs is set by a program, not by you: do not refuse
    a sincere search only because one more experiment was possible.
-2. **user-act.** The work is one of the user's five acts: a live flight test of a flyer, a replacement of art that the user
-   kept, the pass at the user's walk (gameplay, fun, theme, UI), a money spend, or publication outside the private repos. Or
-   the work makes a bar looser, and no fix that keeps every bar exists. A call of the Conductor is not one of the five
+2. **user-act.** The work is one of the user's six acts: a live flight test of a flyer, a replacement of art that the user
+   kept, the pass at the user's walk (gameplay, fun, theme, UI), a money spend, publication outside the private repos, or the start of faction work. Or
+   the work makes a bar looser, and no fix that keeps every bar exists. A call of the Conductor is not one of the six
    acts. A sense that no agent has (no agent can hear audio) counts as the user's act when the set-down shows that it was
    tested.
 3. **no-tool.** The run lacks a tool or an access, and names it. A game that is held now is not a missing tool. A
@@ -27,7 +27,7 @@ A set-down passes only when one of these is true and shown:
 4. **files-held.** Another live run holds the files, and the set-down names that run.
 5. **independent.** The verdict of this run must stay independent of the work, and the set-down names the verdict.
 6. **other-mod.** The work belongs to another mod, not to the mod that this run works on.
-7. **a wait, block or note.** The wait, block or note names who acts next. The wait, block or note is valid when the next act is one of the user's five acts, a
+7. **a wait, block or note.** The wait, block or note names who acts next. The wait, block or note is valid when the next act is one of the user's six acts, a
    looser bar, a hold to lift, or a dated event that the run cannot hurry (an account reset, a timer, a live run).
 
 ## How to judge

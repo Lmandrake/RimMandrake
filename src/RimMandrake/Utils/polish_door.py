@@ -4,7 +4,7 @@
 The rule (CLAUDE.md §Touching code has a cost; design/RimMandrake/standing_rulings.md §Touching code has a cost, the
 polish rule): a run that changed a file in this run does the polish of that file in this run, before the fresh reader.
 A polish line stays allowed when it names a file the run did not change, or names a concrete risk (`risk:`), or the
-change would move a bar, be a new feature or need one of the owner's five acts (`risk:` names which).
+change would move a bar, be a new feature or need one of the owner's six acts (`risk:` names which).
 
 check() reads the local commits since origin (the run's own changes) and returns the advisory text, or None. publish.py prints it as one line and continues. Only a helper run is checked
 (RM_ROLE_UNIT or RM_DETACHED_UNIT set).
@@ -24,7 +24,7 @@ NOT_CODE = re.compile(r"(^|/)polish\.md$|^infrastructure/state/ledger/")
 RULE = ("A run that changed a file in this run does the polish of that file in this run, before the fresh reader. "
         "A polish line stays only when it names a file that the run did not change, or carries a `risk:` part that "
         "names the concrete risk (this change, this possible wrong result), or the change would move a bar, add a "
-        "feature or need one of the owner's five acts (say which after `risk:`). A line that records a done act (a "
+        "feature or need one of the owner's six acts (say which after `risk:`). A line that records a done act (a "
         "removed check) starts `record:`.")
 
 

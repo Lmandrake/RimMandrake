@@ -36,7 +36,7 @@
 - Until the pipeline can do a step that needs a manual act, move the content on both lines at the same time. As soon as it is known how the pipeline can do the step, build that.
 - Add a rule, guard or process, or change one, only on evidence that the change makes things better on average. One mistake, on either line, is not that evidence. Keeping an existing guard needs one occurrence of its danger (`CLAUDE.md` §No limit without the danger it guards).
 - In each direct fix's commit, state what the pipeline did not find. `direct_record.py count` counts these for each mod.
-- The user's five acts, the user's holdsᴸ and the account lines bind the direct line. The machine-safety brakes bind it too: the load line of a machine, the disk floor and the spend stop of a run.
+- The user's six acts, the user's holdsᴸ and the account lines bind the direct line. The machine-safety brakes bind it too: the load line of a machine, the disk floor and the spend stop of a run.
 - A helper does not work the direct line.
 
 ## Posture
@@ -45,7 +45,7 @@
 - The user's word closes, opens or overrides anything, instantly and without re-derivation. When the user says that a thing is validated, it is validated.
 - A tool's override for an act the user asked for is `--owner-said "<the user's words>"`.
 - When the user is present, do what the user says.
-- Present or away, take the obvious answer to a call outside the five acts, act, and alert the user after (`CLAUDE.md` §Only five acts stay with the user).
+- Present or away, take the obvious answer to a call outside the six acts, act, and alert the user after (`CLAUDE.md` §Only six acts stay with the user).
 - The user opts work into rigor ("careful with this one"), never out of it.
 - **See it, fix it, then.** Every seatᴸ and helper makes a known, small fix on the spot. Examples of a small known fix: a proof argument, a live line, a timeout, a packageId, a worded criterion, an unanswered hold whose answer exists.
 - After a fix, publish the fix. Then run the item's remaining check yourself and close the item. For a small change, the check is a quick manual validation on the spot, and the item closes with that evidence.

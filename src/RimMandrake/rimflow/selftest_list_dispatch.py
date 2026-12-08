@@ -419,7 +419,7 @@ def t_a_window_act_note_keeps_the_wait_for_the_window():
 def t_the_take_brief_carries_evidence_for_ask():
     b = LD().take_brief_text("A", it(), {"run_n": 1, "take": "the Conductor reads the page"})
     for need in ("RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME", "WINDOW ACT:", "looser bar",
-                 "five acts", "hold", "the Conductor reads the page", "cli.py start A"):
+                 "six acts", "hold", "the Conductor reads the page", "cli.py start A"):
         chk(lambda need=need: need in b, "the take brief holds %r" % need)
     b2 = LD().take_brief_text("A", it(effect=None, verdict=None), {"run_n": 1, "take": "x"})
     chk(lambda: "no outcome check" in b2, "the take brief of an item with no check says so")
@@ -829,7 +829,7 @@ def t_chain_take_check_reads_red_on_an_untaken_chain_stop():
 def t_the_chain_take_brief_judges_the_loop():
     b = LD().chain_take_brief_text("A", it(depth=3), {"run_n": 1})
     for need in ("list_dispatch.py clear A --why", "cli.py drop A", "cli.py shape A", "WINDOW ACT:",
-                 "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME", "looser bar", "five acts", "hold",
+                 "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME", "looser bar", "six acts", "hold",
                  "cli.py start A", "Do not file", "3"):
         chk(lambda need=need: need in b, "the chain take brief holds %r" % need)
     b2 = LD().chain_take_brief_text("A", it(depth=2, effect=None, verdict=None), {"run_n": 1})

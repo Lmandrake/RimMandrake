@@ -36,7 +36,7 @@ Its low consequence and step-by-step legibility make agent behaviour more unders
 - **Written-down intent before the build.** Write a mod's *north star*ᴸ and its **bars**ᴸ before the work. Do not fit them to the work afterwards. Write each bar as a plain sentence about what a player must see.
 - **Design Versionsᴸ.** Each mod names the version of its design that it builds towards, in Semantic Versioningᴸ. Use that version to separate Convergentᴸ changes ("this got closer to the vision") from Divergentᴸ changes ("this changed the vision"). This keeps a pipeline from quietly redefining success.
 - **Refusal as a first-class artifact.** A gate or Judge that refuses says three things: what evidence it rejected, what would pass, and the smallest fix. A refusal that lacks any of the three is a defect.
-- **Delegation boundaries, explicitly.** Agents decide every call, art included, except the user's five acts. One of the experiments is to find out where that line actually belongs.
+- **Delegation boundaries, explicitly.** Agents decide every call, art included, except the user's six acts. One of the experiments is to find out where that line actually belongs.
 - Log every delegated call as a delegation, not as the user's approval.
 - **Instrument distrust.** Treat a measurement tool that returns a confident wrong number as the primary hazard. Write each known trap in `infrastructure/state/facts/instrument_traps.md`.
 - Some checks refuse an unmeasured value that is presented as measured.

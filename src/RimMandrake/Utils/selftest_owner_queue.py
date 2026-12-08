@@ -411,7 +411,7 @@ check("an item that waits for the integration phase is not under Needs Mandrake"
       [x["item"] for x in ph["lines"]] == ["REAL_ONE"] and ph["count"] == 1)
 check("each phase-waiting item is listed on its own", [x["item"] for x in ph.get("phase", [])] == ["PH_ONE", "PH_TWO"])
 other = Q.needs_you({"BLK": phase_item(why="the owner picks the art style first")}, {}, {}, evs=[])
-check("an owner block that names none of his five acts waits for his word (no Conductor 'ASK HIS:' note): not his today",
+check("an owner block that names none of his six acts waits for his word (no Conductor 'ASK HIS:' note): not his today",
       other["lines"] == [] and [x["item"] for x in other.get("phase", [])] == ["BLK"]
       and other["phase"][0]["q"] == "the owner picks the art style first")
 check("a block on a kind other than owner is not read for the phase words",

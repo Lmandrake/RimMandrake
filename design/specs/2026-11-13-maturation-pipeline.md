@@ -40,7 +40,7 @@ Words used here:
   - SteveDesktop runs the test queue: scripted game tests, unattended, nobody watching.
   - **[HIS, by card 2026-11-14]** Any game may give the scripted verdict on an in-game bar. Dispatch takes whichever is free.
   - **[HIS, 2026-11-17]** SteveDesktop's queue takes any mod's token-free test, whatever its stage. (Both: §4 Stage 6, "Which game runs what"; §8, decision 18).
-- **Evidence-for-Ask**: take the obvious answer, and pause for him only with concrete evidence against it. His five acts still wait for him. The home section gives the full rule. [CARRIED: his ruling of 2026-11-15, `design/RimMandrake/standing_rulings.md` §Evidence-for-Ask.]
+- **Evidence-for-Ask**: take the obvious answer, and pause for him only with concrete evidence against it. His six acts still wait for him. The home section gives the full rule. [CARRIED: his ruling of 2026-11-15, `design/RimMandrake/standing_rulings.md` §Evidence-for-Ask.]
 - **RimFlow**: the ticket ledger. RimFlow stays. RimFlow is not the pipeline.
 
 ---
@@ -231,7 +231,7 @@ Plain-text version of the same map:
 4. **A lock means changes are visible and have a reason, not that nothing changes.**
    - The check was wrong and the bar's meaning is unchanged: the steward (the Conductor) fixes the check and re-pins it. One journal line says why. He is not asked.
    - A bar is added because of a discovery: agents may do it, recorded in the journal.
-   - A bar is made easier or deleted outright: this is a recorded act of the Conductor window (his ruling of 2026-11-19, the five acts), with `lost:` and `undo:` in its why. The act names the discovery that made the bar wrong. The act goes into his daily digest.
+   - A bar is made easier or deleted outright: this is a recorded act of the Conductor window (his ruling of 2026-11-19, the six acts), with `lost:` and `undo:` in its why. The act names the discovery that made the bar wrong. The act goes into his daily digest.
    - A bar is deferred (put off to a later stage or to the next Design Version). The Conductor decides and tells him after.
      - **[HIS, 2026-11-14, about 1:05 PM PST]** "Let's try you deferring and letting me know. If it happens too often then we will change it." This is a trial he may withdraw. Each deferral is one journal line in the intervention form (§5 item 5). So the Maturation Now page counts deferrals per mod, and "too often" can be seen.
    - A discovery that changes what the mod is: the change is not a bar edit. The change goes to the next Design Version.
@@ -629,7 +629,7 @@ Built on these words (item `RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_
 | Divergent goes to the next version | the road from Stage 8, or from any stage, to intake | CARRIED |
 | The now-or-next question is decided at filing, by the Conductor, who tells him after | whenever a line item is written, at any stage | HIS (cards 2026-11-13 and 2026-11-23) |
 | A judge round is a release candidate, rc.N | each arrival at Stage 7 | CARRIED; "what counts" is PROPOSAL |
-| A judge may propose deferring a bar that keeps failing on weak evidence; the Conductor decides, tells him after, and writes one journal line per deferral so the Maturation Now page counts them. Making a bar easier or deleting it is a recorded act of the Conductor window only, never of a steward run, with `lost:` and `undo:` in its why | the Conductor (the steward), after the version's one blind round; he confirms or changes it when next available; a trial he may withdraw if deferrals happen too often | CARRIED (his card 2026-11-13); deferral trial HIS (typed, 2026-11-14); who makes a bar easier HIS (2026-11-19, the five acts) |
+| A judge may propose deferring a bar that keeps failing on weak evidence; the Conductor decides, tells him after, and writes one journal line per deferral so the Maturation Now page counts them. Making a bar easier or deleting it is a recorded act of the Conductor window only, never of a steward run, with `lost:` and `undo:` in its why | the Conductor (the steward), after the version's one blind round; he confirms or changes it when next available; a trial he may withdraw if deferrals happen too often | CARRIED (his card 2026-11-13); deferral trial HIS (typed, 2026-11-14); who makes a bar easier HIS (2026-11-19, the six acts) |
 | Pass record; passed tests become regression tests for later versions | after Stage 8 | PROPOSAL (Design Versions draft §3.7, not yet ruled) |
 
 ### The kept validation schemes
