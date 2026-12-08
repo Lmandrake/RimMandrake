@@ -445,6 +445,14 @@ def read_json(path, default=None):
         return default
 
 
+def _demand_mod():
+    rimflow_dir = str(HERE.parent / "rimflow")
+    if rimflow_dir not in sys.path:
+        sys.path.insert(0, rimflow_dir)
+    import demand_line as DL
+    return DL
+
+
 def _rimflow_mods():
     rimflow_dir = str(HERE.parent / "rimflow")
     if rimflow_dir not in sys.path:
@@ -2613,6 +2621,12 @@ def status_text(plan, f):
     for a, v in bm["accounts"].items():
         out.append("BURN MODE %s: %s. %s" % (a, v["state"].upper(), v["why"]))
     out.append("      a raise of load is %s: %s" % ("allowed" if bm["raise_ok"] else "NOT allowed", bm["load_why"]))
+    try:
+        DL = _demand_mod()
+        out += DL.status_lines(plan, f, DL.read_demand(plan_dir()))
+    except Exception as exc:  # noqa: BLE001  an unreadable demand line never breaks status
+        out.append("DEMAND waiting: COULD NOT LOOK (%s: %s)" % (type(exc).__name__, exc))
+        out.append("DEMAND expiring: COULD NOT LOOK (%s: %s)" % (type(exc).__name__, exc))
     out += end_lines(plan, f, d)
     out.append("ACCOUNTS (what is LEFT)")
     out += account_lines(plan, f)
@@ -3139,6 +3153,13 @@ def tick(dry=False, seams=None) -> int:
         log(rec)
         if not dry:
             publish_state(last["plan"], f, d)
+            if not seams or "demand" in seams:
+                try:
+                    DL = _demand_mod()
+                    dseams = (seams or {}).get("demand") or {}
+                    DL.timed_pass(plan=last["plan"], frame=f, out_dir=plan_dir(), now=f["now"], **dseams)
+                except Exception as exc:  # noqa: BLE001  demand pass failure never breaks the account pass
+                    print("account_plan: demand line pass failed: %s: %s" % (type(exc).__name__, exc), file=sys.stderr)
             flush_ledger(last["plan"])
     return rc
 
@@ -3236,6 +3257,7 @@ THE OPERATOR'S PAGE: an account end, with no other file open
 
 LOOK
   ./acct status              now and next, the end of the live account, each account as LEFT, each machine, holds
+  ./acct demand              the demand line: waiting jobs with end events, exclusive account waits, allowance expiring
   ./acct next                one line: what the next pass does, and why
   ./acct forecast            the week ahead: each switch and reset, the points that a reset erases
   ./acct readings            each account: what is left, its reset in Pacific time, the age of the reading
@@ -3302,6 +3324,8 @@ def parser():
             p.add_argument("--replace", action="store_true")
     p = sub.add_parser("forecast")
     p.add_argument("--rate", type=float, default=None, help="points an hour (default: the last 24 h)")
+    p = sub.add_parser("demand", help="the demand line: waiting jobs, exclusive account waits, allowance expiring")
+    p.add_argument("--json", dest="as_json", action="store_true")
     p = sub.add_parser("measures")
     p.add_argument("--weeks", type=int, default=4)
     p = sub.add_parser("can-use", help="may a job go to this account now; with no account: may a new run start here")
@@ -3485,6 +3509,16 @@ def run(argv) -> int:
     if a.cmd == "status":
         text, rc = status_text(plan, f)
         print(text)
+        return rc
+    if a.cmd == "demand":
+        DL = _demand_mod()
+        reading = DL.read_demand(plan_dir())
+        if reading is None:
+            reading = DL.build_demand_line(plan, f, None, now=now)
+            rc = COULD_NOT_LOOK
+        else:
+            rc = OK
+        print(json.dumps(reading, indent=1) if a.as_json else DL.format_demand(reading, now=now))
         return rc
     if a.cmd == "next":
         d = decide(plan, f)

@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_demand_line.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/demand_line.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "design/specs/2026-12-07-one-decider/demand_line_boundary.md"
+  ],
+  "_why": "Unit tests for demand_line.py promises (RIMMANDRAKE_SHOW_ACCOUNT_PLAN_THE_WAITING_WORK)"
+}

@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_demand_line.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/demand_line.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/rimflow/work_router.py"
+  ],
+  "_why": "Acceptance test for RIMMANDRAKE_SHOW_ACCOUNT_PLAN_THE_WAITING_WORK"
+}

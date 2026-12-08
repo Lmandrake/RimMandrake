@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/demand_line_boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_demand_line.py"
+}
