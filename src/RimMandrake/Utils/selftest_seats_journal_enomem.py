@@ -105,7 +105,8 @@ finally:
     D.load_schedule = real_load
 check("a schedule load that raises is blind, and the cause names the error",
       pts["seats.blind"]["v"] == 1 and "SettingMiss" in pts["seats.blind"]["x"]["cause"]
-      and "KeyError" in pts["seats.blind"]["x"]["cause"], pts["seats.blind"])
+      and "KeyError" in pts["seats.blind"]["x"]["cause"]
+      and "slot_allocator.presence.afk_min_alias" in pts["seats.blind"]["x"]["cause"], pts["seats.blind"])
 
 shutil.rmtree(TMP, ignore_errors=True)
 print("selftest_seats_journal_enomem: %s" % ("FAIL " + ", ".join(FAILS) if FAILS else "OK"))
