@@ -5854,3 +5854,11 @@ Outcome: CLEAN
 - what: Read all three files whole. `selftest_accept_step_three.py` passed 9 of 9 scenarios. Boundary check covered 59 of 59 promises for `2026-11-21-rerun-only-related`. `selftest_rerun_relation.py` passed with 0 of 247 checks failed. Marked all three clean at `c0758400860`. `gemini_scan_census.py` reads `RESULT: 0 left of 2333 matched`. Verified 0 jobs left across Kinds 1 through 5 (136 of 136 mods audited, 336 of 336 BARE rulings digested).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_accept_step_three (1 file)   Tue Dec  8 07:33:30 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_step_three.py
+- result: CLEAN
+- what: Read `selftest_accept_step_three.py` whole after its update (lines 527-532, SteveDesktop direct-launch case). Ran all 9 scenarios; 9 of 9 passed. Marked clean at `f8666e5ae4e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2333 matched`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
