@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796760423.0039043,
+ "last_act_at": 1796762292.8432572,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 839,
+ "rev": 841,
  "schema": 1,
- "sent_at": 1796760714.4414861,
- "sent_at_utc": "2026-12-08T20:11:54Z",
+ "sent_at": 1796762514.9376407,
+ "sent_at_utc": "2026-12-08T20:41:54Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -966,16 +966,6 @@
    "scope": "role:Designer",
    "until": null,
    "why": "lukas has 9% of its week left with 76 h to its reset, and the Designer is over its day (4.3 M weighted used, 4 M more for this run, cap 8 M); Machine Looks is not waited on: it is off for builds. Resume after the switch to steven or the reset. Undo: ./pipe on role:Designer"
-  },
-  {
-   "act": "ct_000839",
-   "at_pacific": "2026-12-08 12:07:03 PM PST",
-   "date": "2026-12-08",
-   "layer": "control",
-   "said": "Restore the Steven account protection except for this fable conductor.",
-   "scope": "role:Operations",
-   "until": null,
-   "why": "Operations runs on Claude (today 47 starts, Sonnet and Opus) on steven, the live account; steven has 18% left, under today's protected line of 20%. Off until steven resets (Wed Dec 09 1:59 PM PST) or the machine moves to another account; then ./pipe on role:Operations. Lost: alarm triage by Operations for that time; the programs still measure and ring."
   }
  ]
 }
