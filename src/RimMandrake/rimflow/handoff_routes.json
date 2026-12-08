@@ -24,7 +24,8 @@
   "killed-system": "the run was killed and the cause was not the work (failure_class.py class void_system)",
   "no-result": "the run ended and no program could read its result",
   "clone-kept": "the run's clone could not be returned to the pool",
-  "unacked": "an alarm was not answered within its time"
+  "unacked": "an alarm was not answered within its time",
+  "filing-refused": "the run ended with a rimflow file or spawn refused (exit 6) that it did not answer with --did-it, --not-now or --not-worth-it"
  },
  "writers": {
   "work_bundle": "shadow",
@@ -160,6 +161,9 @@
   "clone kept, not returned",
   "clone not returned",
   "run ended: outcome unknown (no exit read)",
+  "direct line run ended",
+  "run ended: filing refusal left unanswered",
+  "run ended: work set down (LEFT OPEN)",
   "run ended: other",
   "continue limit reached",
   "a left-open run relaunched",
@@ -238,6 +242,36 @@
    },
    "to": "Conductor",
    "act": "repair the writer's fault that the record names (its shadow call, its kind rules or a router row), then `handoff_record.py writer <writer> shadow --why \"repaired at <sha>\"` starts its count again; the daily assessment switches it on new evidence"
+  },
+  {
+   "id": "direct-line-end",
+   "match": {
+    "kind": [
+     "direct line run ended"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the direct line's end: the worker of a direct line owns the job, and its end is the Conductor's to read"
+  },
+  {
+   "id": "filing-left-unanswered",
+   "match": {
+    "reason": [
+     "filing-refused"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the refusal named in the evidence; file the ticket with --not-now, do the work, or drop it: no program answers a refusal that its run left"
+  },
+  {
+   "id": "left-open-continues",
+   "match": {
+    "kind": [
+     "run ended: work set down (LEFT OPEN)"
+    ]
+   },
+   "to": "nobody",
+   "act": "none: left_open_continue plans one continuation in the same end step; its own records say what it did"
   },
   {
    "id": "done-open-ticket",

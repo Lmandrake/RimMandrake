@@ -2662,7 +2662,7 @@ rest = {}
 try:
     import close_remainder as CR
     ends = [e for e in evs[CR.last_start(evs, item):] if e.get("id") == item and e.get("event") == "close"]
-    rest = {"unit": ends[-1].get("role_unit") if ends else None, "linked": CR.linked(item, evs, items) or (ends and (
+    rest = {"unit": ends[-1].get("role_unit") if ends else None, "sha": ends[-1].get("sha") if ends else None, "linked": CR.linked(item, evs, items) or (ends and (
         ends[-1].get("remainder") or ends[-1].get("noRemainder"))) or "", "name": CR.name(item, items),
         "held": [i for i in items if CR.holds(items, item, i)]}
 except Exception as e:
@@ -3032,11 +3032,139 @@ def _shadow_run_end_line(text, now):
                             "evidence": "run:" + unit, "text": "DETACHED RUN ENDED: " + text}, now=now)[0]
 
 
-def conductor_line(text, now, path=None, head="DETACHED RUN ENDED", owed=True):
+END_WRITER = "detached_helper"
+END_READ_KINDS = ("direct line run ended", "run ended: filing refusal left unanswered")
+END_LEDGER_PATHS = ("infrastructure/state/ledger/",)      # finish publishes these itself: not unlanded work
+CLOSED_STATES = ("done", "dropped", "superseded")
+
+
+def unlanded_work(clone, runner=subprocess.run):
+    """-> one phrase on what the clone still holds that is not on origin/main (commits ahead, changed files other than the
+    ledger shards that finish publishes), or `none`, or `COULD NOT LOOK (<why>)`. Never raises."""
+    if not os.path.isdir(clone or ""):
+        return "COULD NOT LOOK (the clone is gone)"
+    try:
+        a = runner(["git", "rev-list", "--count", "origin/main..HEAD"], cwd=clone, capture_output=True, text=True,
+                   timeout=60, stdin=subprocess.DEVNULL)
+        b = runner(["git", "status", "--porcelain"], cwd=clone, capture_output=True, text=True, timeout=60,
+                   stdin=subprocess.DEVNULL)
+        if getattr(a, "returncode", 1) or getattr(b, "returncode", 1):
+            return "COULD NOT LOOK (git exit %s/%s)" % (getattr(a, "returncode", "?"), getattr(b, "returncode", "?"))
+        ahead = (a.stdout or "").strip()
+        files = [ln[3:].strip() for ln in (b.stdout or "").splitlines() if ln.strip()
+                 and not any(ln[3:].strip().startswith(x) for x in END_LEDGER_PATHS)]
+        if not ahead.isdigit():
+            return "COULD NOT LOOK (commits ahead read %r)" % ahead[:40]
+        if int(ahead) or files:
+            return "%s commit(s) ahead of origin/main, %d changed file(s) in %s" % (ahead, len(files), clone)
+        return "none"
+    except Exception as e:  # noqa: BLE001  a fact that cannot be read is said, never raised
+        return "COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
+
+
+def end_ended_by(st, capped, restart):
+    """-> who or what ended the run, from the exit facts only."""
+    s = str(st)
+    if capped:
+        return "the spend stop"
+    if restart:
+        return "the system (a machine restart)"
+    if "killed by pipe stop" in s:
+        return "a person (a pipe stop)"
+    if s.startswith("success"):
+        return "the run itself"
+    if s.startswith(("killed", "timeout", "unknown")):
+        return "the system"
+    return "the run itself (it failed)"
+
+
+def end_kind(rec, st, got, refused, left_open, capped, restart):
+    """-> (kind, outcome, reason) of a run's end, from facts the launcher holds: the exit status, who ended the run, the
+    ticket's state, the filing refusals and a LEFT OPEN note. The run's own words decide nothing."""
+    if rec.get("direct"):
+        return "direct line run ended", "info", "-"
+    if capped:
+        return "a stopped run resumed or parked", "info", "-"
+    if restart:
+        return "run ended: killed (other cause)", "failed", "killed-system"
+    if not str(st).startswith("success"):
+        text = "%s: %s" % (rec.get("unit") or "run", st)
+        for rx, k, oc, rs in _SHADOW_END_RULES:
+            if re.search(rx, text):
+                return k, oc, rs
+        return "run ended: other", "failed", "fix-unknown"
+    if refused:
+        return "run ended: filing refusal left unanswered", "refused", "filing-refused"
+    if not isinstance(got, dict) or got.get("state") is None:
+        return "run ended: outcome unknown (no exit read)", "failed", "no-result"
+    if got["state"] in CLOSED_STATES:
+        return "run ended: success", "done", "-"
+    if left_open:
+        return "run ended: work set down (LEFT OPEN)", "info", "-"
+    return "run ended: success", "done", "-"
+
+
+def end_raw(rec, st, got, refused, left_open, capped, restart, unlanded, said, now):
+    """-> the hand-off record of a run's end, as the writer gives it (the router fills the receiver)."""
+    kind, outcome, reason = end_kind(rec, st, got, refused, left_open, capped, restart)
+    unit, item = rec.get("unit"), rec.get("item")
+    g = got if isinstance(got, dict) else {}
+    state = g.get("state")
+    closer = (g.get("rest") or {}).get("unit")
+    sha = (g.get("rest") or {}).get("sha")
+    facts = ["run:%s" % unit, "exit: %s" % st, "ended by: %s" % end_ended_by(st, capped, restart),
+             "ticket %s: %s%s" % (item, state or "COULD NOT LOOK",
+                                  (", closed by " + (closer or "COULD NOT LOOK") if state in CLOSED_STATES else "")),
+             "landed: %s" % (sha if sha else ("none read" if state in CLOSED_STATES else "none")),
+             "unlanded work: %s" % unlanded, "LEFT OPEN: %s" % ("yes" if left_open else "no")]
+    facts += ["refused, left unanswered: %s" % x for x in refused or []]
+    facts.append("its last words (evidence only): %s" % (said or "COULD NOT LOOK (no final message)"))
+    ev = "; ".join(facts)
+    raw = {"writer": END_WRITER, "ticket": item or "none", "about": "run:%s" % unit, "kind": kind, "outcome": outcome,
+           "reason": reason, "evidence": ev, "text": "DETACHED RUN ENDED: " + ev, "at": iso(now)}
+    if state in CLOSED_STATES:
+        raw["ticket_state"] = state
+    elif state:
+        raw["ticket_state"] = "open"
+    if (outcome in ("refused", "failed") and reason == "no-result") or kind in END_READ_KINDS:
+        # an end that someone must read is about the run: a closed ticket would route it to nobody (handoff_record.route)
+        raw["ticket"], raw["ticket_state"] = "none", "none"
+    return raw
+
+
+def write_end_record(raw, now):
+    """Check the record against the form, repair what is wrong, write it. -> (record or None, step line). Never raises,
+    never drops the end: a record the form would refuse is written as an end whose outcome is not known, with the
+    refusal named, and goes to the program that reads the result again (design/specs/2026-12-06-pipeline-integration/
+    boundary.md, a-run-end-always-gets-a-record)."""
+    try:
+        import handoff_record as HR
+        table = HR.load_routes()
+        probe = dict(raw, ticket="none", ticket_state=None)       # the field checks; the ledger is read by the writer
+        notes = []
+        try:
+            HR.normalise(probe, table, now=now)
+        except HR.Refused as e:
+            notes.append("the form refused the first record (%s)" % e)
+            raw = dict(raw, kind="run ended: outcome unknown (no exit read)", outcome="failed", reason="no-result",
+                       ticket="none", ticket_state="none",
+                       evidence="%s; COULD NOT FILE AS GIVEN: %s" % (raw.get("evidence") or "run:" + str(raw.get("about")),
+                                                                       " ".join(str(e).split())[:300]))
+        rec, what = HR.shadow_write(raw, now=now, once_per_run=True)
+        if rec is None:
+            return None, "hand-off record: not written (%s); the log line stands" % what
+        return rec, "hand-off record %s: %s -> %s%s" % (rec.get("key"), rec.get("kind"), rec.get("to"),
+                                                       " (" + "; ".join(notes) + ")" if notes else "")
+    except Exception as e:  # noqa: BLE001  the end is still delivered by its old line
+        return None, "hand-off record: COULD NOT WRITE (%s: %s); the log line stands" % (type(e).__name__, e)
+
+
+def conductor_line(text, now, path=None, head="DETACHED RUN ENDED", owed=True, record=None):
     """One line in the Conductor log. Same guard as dispatcher.conductor_log: a test process never writes the real log.
     head: the line's kind (stop_resume writes "STOP RESUME"). owed: False when the caller's hand-off record says its
     writer is live and a program takes the record (handoff_record.old_line_owed): the guards run, no line is written.
-    A run-end line writes its record first and its line only while owed (design.md §7 step 3)."""
+    A run-end line writes its record first and its line only while owed (design.md §7 step 3). record: the run's own
+    hand-off record, written from facts by finish (write_end_record): then no record is written from the line's text."""
     import doorbell
     path = path or conductor_log_path()
     if (os.path.abspath(path) == os.path.abspath(REAL_LOG)
@@ -3046,7 +3174,7 @@ def conductor_line(text, now, path=None, head="DETACHED RUN ENDED", owed=True):
     conductor_log_guard.refuse_if_test(path)
     if head == "DETACHED RUN ENDED":
         import handoff_record as HR
-        rec = _shadow_run_end_line(text, now)
+        rec = record if record is not None else _shadow_run_end_line(text, now)
         owed = owed and (rec is None or HR.old_line_owed(rec))
     if not owed:
         return path
@@ -3536,9 +3664,27 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         pub = ((r.stdout or "") + (r.stderr or "")).strip()
         m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", pub)
         steps.append("publish " + (m.group(1)[:10] if m else "exit %d: %s" % (r.returncode, pub)))
+    # the hand-off record: the outcome from facts the launcher holds, never from the run's prose (design/specs/
+    # 2026-12-06-pipeline-integration/boundary.md). Written for every end, a quiet one too
+    try:
+        import run_end_wake as RW
+        rep_t = RW.report_of({"unit": rec.get("unit"), "result": rec.get("out")})
+        said_last = " ".join(str((rep_t or {}).get("text") or "").split())[:200] if (rep_t or {}).get("status") == "value" else ""
+    except Exception:  # noqa: BLE001  the last words are evidence only
+        said_last = ""
+    left_open = left_open_noted((got or {}).get("notes") if isinstance(got, dict) else None, item, rec.get("at") or 0)
+    end_rec, end_step = write_end_record(
+        end_raw(rec, st, got, refused, left_open, capped, restart,
+                unlanded_work(clone, runner) if os.path.isdir(clone) else "COULD NOT LOOK (the clone is gone)",
+                said_last, now), now)
+    steps.append(end_step)
+    import handoff_record as _HR
+    line_owed = end_rec is None or _HR.old_line_owed(end_rec)    # the switch back: `handoff_record.py writer detached_helper shadow`
     said = "\n".join(x for x in [owed] + refused if x)      # the wake shows each on its own line
     # a remainder filed is news: it reports. A direct line's end always wakes the Conductor: it is his job
     hush = None if rec.get("direct") else self_closed(rec, st, got, said or left or "")
+    if not hush and not line_owed:
+        hush = "no log line and no wake: its hand-off record goes to %s (the table has a program for it)" % end_rec.get("to")
     if hush:    # it closed its own ticket: the item note above is its record; no log line, no wake, nothing to relay
         rec["quiet_end"] = hush
         steps.append(hush)
@@ -3551,7 +3697,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
                                 (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused) + carry))
     if not hush:
         try:
-            path = conductor_line(rec["conductor_text"], now, log_path)
+            path = conductor_line(rec["conductor_text"], now, log_path, record=end_rec)
             steps.append("conductor log " + path)
         except Exception as e:  # noqa: BLE001
             steps.append("conductor log FAILED: %s" % e)

@@ -134,6 +134,40 @@ Each promise below exercises the §7 writer call sites across the pipeline and h
 - **relay-ends-reads-the-journal-for-a-run-end-with-no-old-line.** `run_host.relay_ends` counts a run end that the
   journal holds as already written (its `_live` test).
 
+## END OF A DETACHED RUN (`selftest_detached_end_record.py`; item `RIMMANDRAKE_FIND_WHY_THE_END_OF_A_DETACHED_RUN_STILL`)
+
+Why the writer wrote almost nothing (measured 2026-12-07): `detached_helper.finish` wrote a record only through
+`conductor_line`, which parsed the text of the log line. That parser returned no record for every `success` line and every
+`clone returned` line, and a run that closed its own ticket never reached `conductor_line`. Only failure text and a kept
+clone reached the journal. The wake was not tied to the record's receiver. The end step now builds the record from the
+facts it holds (`end_raw`, `end_kind` in `detached_helper.py`): the exit status, who ended the run (the system, the spend
+stop, a person, the run itself), the ticket's state and its closer, the landed commit (the close event's sha), what the
+clone still holds that is not on origin/main, a LEFT OPEN note, and each filing refusal (exit 6) left unanswered. The run's
+last words are evidence only. Each promise has a test of its name in `selftest_detached_end_record.py`.
+
+- **a-run-end-that-closed-its-ticket-files-a-record-and-tells-nobody.** The record names the commit and the closer, routes
+  to `nobody`, and writes no log line and no wake.
+- **a-clone-with-unlanded-work-is-named-in-the-record.** The evidence names the clone, its commits ahead and its changed
+  files (a ledger shard that finish publishes is not unlanded work). The clone return step acts on the clone.
+- **a-run-that-exits-with-an-error-goes-to-the-work-lane-not-the-conductor.** `failed` with a reason from the status; the
+  Conductor is not told while a program has the record.
+- **a-run-left-open-goes-to-its-continuation-not-the-conductor.** Kind `run ended: work set down (LEFT OPEN)` to `nobody`
+  (`left_open_continue` plans the one continuation in the same step and writes its own records).
+- **a-system-kill-goes-to-the-void-lane.** A timeout, a signal or a machine restart is `killed-system`; a pipe stop is
+  `killed-by-stop`; the evidence says who ended the run.
+- **a-spend-stop-is-told-apart-from-a-failure.** Kind `a stopped run resumed or parked`.
+- **an-end-with-no-final-message-still-gets-a-correct-record.** With no result file or unparsable prose the facts alone
+  give the record; the words field says `COULD NOT LOOK`. Words in the last message (`LEFT OPEN`, `OWED`) change nothing.
+- **a-filing-refusal-left-unanswered-reaches-the-conductor-by-the-table.** Reason `filing-refused`, no program, so the
+  Conductor; the old line stays for a record to the Conductor.
+- **a-direct-line-end-reaches-the-conductor.** Kind `direct line run ended`.
+- **a-ticket-that-could-not-be-read-is-could-not-look-and-still-routed.** Reason `no-result`, to `run_end_class`.
+- **a-record-the-form-would-refuse-is-repaired-and-written.** The end step checks the form first; a refused record is
+  written as an end whose outcome is unknown, with the refusal named. A run end is never dropped.
+- **switching-the-writer-back-to-shadow-brings-the-old-line-and-wake-back.** The way back: `handoff_record.py writer
+  detached_helper shadow --why "<why>"`. The old line (one week) is written for every end again, as before.
+- **a-run-end-is-written-once.** One record for one run (`once_per_run`).
+
 The kept-clone return lifecycle has its own page at `clone-return/boundary.md`.
 Work bundle refusals have their own page at `bundle-refusals/boundary.md`.
 

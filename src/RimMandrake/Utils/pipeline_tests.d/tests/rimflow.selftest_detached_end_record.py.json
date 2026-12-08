@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_detached_end_record.py",
+  "seconds": 120,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/selftest_detached_helper.py"
+  ],
+  "_why": "the end of a detached run files one record from facts"
+}
