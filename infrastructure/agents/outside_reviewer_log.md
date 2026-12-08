@@ -4673,3 +4673,12 @@ Outcome: CLEAN
 - what: Read updated `selftest_accept_bundle_route.py` whole against `work-router/boundary.md` and `one-decider/boundary.md`. Verified `one_home_five_tickets_one_start` now checks five test-proven tickets route as one Codex bundle (`plan_rows`, `whole_packets`, `bundle_members`, and `bundled`). All 6 acceptance scenarios passed in 0.4 s with isolated temp state. Marked clean at `b506945675b`. `gemini_scan_census.py` reads `RESULT: 0 left of 2297 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec  7 19:16:01 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `ec9b88417` -> `553567c84`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2297 matched`: 2112 read, 185 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). No review jobs remain across job kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
