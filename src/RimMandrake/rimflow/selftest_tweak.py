@@ -586,12 +586,84 @@ def t_receipt_records_the_reader():
 
 def t_tweak_starts_no_blind_read():
     # No Tweak asks for a blind reader; C# paths are marked unread on the receipt for the unread-code scan.
+    from unittest.mock import patch
+    import argparse
+    import code_review_status
+    import control_settings as S
+
     assert T.unread_csharp_paths([DEF]) == []
     assert T.unread_csharp_paths([SOURCE + "/Textures/Example.png", POLISH, SOURCE + "/Source/rate.py"]) == []
     cs = SOURCE + "/Source/Mod.cs"
     assert T.unread_csharp_paths([cs, SOURCE + "/Assemblies/Mod.dll"]) == [cs]
     assert T.valid_receipt({"schema": 1, "id": "rec1", "mod": MOD, "subject": "Fix",
                             "paths": [cs], "reads": [], "unread": [cs], "offline": {}}, MOD, "rec1")
+
+    cs_path = SOURCE + "/Source/RateCalc.cs"
+    dll_path = SOURCE + "/Assemblies/Example.dll"
+    hash_path = SOURCE + "/Assemblies/Example.dll.srchash"
+    cs_old = "namespace RimMandrake.Example {\n    public static class RateCalc {\n        public static int Value() { return 2; }\n    }\n}\n"
+    cs_new = "namespace RimMandrake.Example {\n    public static class RateCalc {\n        public static int Value() { return 3; }\n    }\n}\n"
+
+    for kind in ("def", "cs"):
+        with fixture() as (root, base):
+            put(root, cs_path, cs_old)
+            put(root, dll_path, "DLL-V1")
+            put(root, hash_path, "v1\n")
+            tbl = json.loads((root / TABLE).read_text(encoding="utf-8"))
+            tbl["tests"]["RATE_CS"] = {"kind": "offline", "reads": [cs_path], "file": TEST, "command": "python3 " + TEST}
+            put(root, TABLE, tbl)
+            base = commit(root, "add csharp fixture", cs_path, dll_path, hash_path, TABLE)
+            git(root, "branch", "-M", "main")
+            remote = root / ".git" / "origin.git"
+            git(root, "init", "-q", "--bare", str(remote))
+            git(remote, "symbolic-ref", "HEAD", "refs/heads/main")
+            git(root, "remote", "add", "origin", str(remote))
+            git(root, "push", "-q", "origin", "main:refs/heads/main")
+
+            db = str(root / ".git" / "control.db")
+            C.init(db)
+            S.set_values({"mod_pipeline.advancing": [MOD]}, "fixture advancing list", p=db)
+            if kind == "def":
+                put(root, DEF, (root / DEF).read_text().replace(">2<", ">3<"))
+                edited = [DEF]
+            else:
+                put(root, cs_path, cs_new)
+                put(root, dll_path, "DLL-V2")
+                put(root, hash_path, "v2\n")
+                edited = [cs_path, dll_path, hash_path]
+
+            def make_scratch(_mod, r=root, rem=remote):
+                work = r / ".git" / f"work-{kind}"
+                git(r, "clone", "-q", "--shared", str(r), str(work))
+                git(work, "remote", "set-url", "origin", str(rem))
+                git(work, "config", "user.name", "Fixture")
+                git(work, "config", "user.email", "fixture@example.invalid")
+                return work
+
+            args = argparse.Namespace(mod=MOD, message=f"Fix {kind}", maker="codex", deploy=None, ordered=None,
+                                      paths=[str(root / p) for p in edited])
+            with patch.dict(T.os.environ, {"RM_CONTROL_DB": db}), \
+                    patch.object(T, "scratch_checkout", side_effect=make_scratch), \
+                    patch.object(T, "pipeline_at", return_value={}), \
+                    patch.object(T.P, "pipeline_cfg", return_value={}), \
+                    patch.object(T.P, "RM_ROOT", str(root / ".git")), \
+                    patch.object(T, "scoped_checks", return_value=None), \
+                    patch.object(code_review_status, "flags", return_value=set()), \
+                    patch.object(T, "review", side_effect=AssertionError("Tweak must not call review")), \
+                    patch.object(T, "pick_reader", side_effect=AssertionError("Tweak must not call pick_reader")), \
+                    patch.object(T, "provider_read", side_effect=AssertionError("Tweak must not call provider_read")):
+                T.run(root, args)
+
+            git(root, "fetch", "-q", "origin", "main")
+            head = git(root, "rev-parse", "origin/main")
+            recs = [p for p in T.changes(root, base, head) if p.startswith(f"{CONCEPT}/version/tweaks/") and p.endswith(".json")]
+            assert len(recs) == 1, recs
+            rec = json.loads(T.blob(root, head, recs[0]))
+            assert rec["reads"] == [], rec
+            if kind == "cs":
+                assert rec.get("unread") == [cs_path], rec
+            else:
+                assert "unread" not in rec, rec
 
 
 def mutants():
