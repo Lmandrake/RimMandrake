@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """When did the owner last DELIBERATELY interact with the system? -> the clock on his OWNER bridge hold.
 
-🔴 OWNER, by question card 2026-10-30 ("Should agents ever be allowed to take your hold?"), typed: "45 minutes after
-my last interaction, or I deliberately release it". 🔴 OWNER 2026-12-07 set the window to 20 min:
-"I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."
-and, by an earlier card:
-"Up to 20 mins no response means away again. But the assumption should be stated: "No response for 20 mins, assuming AFK" For all things. Remove the rest."
-So an OWNER hold is takeable only once 20 min have passed since
-the latest of his interactions; otherwise every take refuses, `--force` included, naming his last interaction time.
+The control-store setting `slot_allocator.presence.afk_min` sets the shared away clock.
+An OWNER hold is takeable only once that interval passes since the latest deliberate interaction;
+otherwise every take refuses, `--force` included, naming the latest interaction time.
 
 What counts as an interaction (the Conductor's reading of "interaction", BRIDGE_DECIDE_STALE_OWNER_HOLD):
   ledger   an event HIS OWN HANDS wrote (is_his_act below): seat OWNER carrying no relay marker (his own commands,
@@ -22,7 +18,7 @@ What counts as an interaction (the Conductor's reading of "interaction", BRIDGE_
   terminal a relay flag (--why, --owner-said, ...) he types at his own terminal is still his act: with no agent hands
            and a controlling terminal (own_terminal) the event carries `hisHands`.
   chat     his prompts to ANY seat window: the last HUMAN input (seat_restart._is_human_input — the same signal
-           block_agent_over_slots.py uses for its 20-min conductor_window rule, via seat_restart.tx_summary) in every
+           block_agent_over_slots.py uses for its conductor_window rule, via seat_restart.tx_summary) in every
            main transcript of every scheduled seat's clone, under the Claude config dir; and a question card he
            answered there, which is his act at the moment he clicked (a --by-card event only relays it, later).
 
@@ -49,7 +45,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.dirname(HERE) not in sys.path:               # `from rimflow import ...`: the SAME module objects cli.py
     sys.path.insert(0, os.path.dirname(HERE))           # uses, so its rebinding of model.EVENTS is seen here
 
-WINDOW_S = 20 * 60          # AFK is 20 min everywhere (owner 2026-12-07); equals model.BRIDGE_STALE_SECONDS
+def window_seconds():
+    """The shared away interval, read when the decision is made."""
+    from rimflow import control_settings as CS
+    return CS.setting("slot_allocator.presence.afk_min") * 60
 
 
 def iso(t):
@@ -255,12 +254,13 @@ def last_card_answer(path, tail_bytes=None):
     return best
 
 
-def last_chat(now=None, window_s=WINDOW_S):
+def last_chat(now=None, window_s=None):
     """-> (epoch of his latest prompt found in a transcript touched inside the window, or None; problem or None).
 
     Only main transcripts (<dir>/*.jsonl; a helper's are under <session>/subagents/) whose mtime is inside the
     window are read: one older than the window cannot hold a prompt inside it, so the take decision needs no more."""
     from rimflow import seat_restart as SR
+    window_s = window_seconds() if window_s is None else window_s
     now = time.time() if now is None else now
     dirs, problem = chat_dirs()
     if problem:
@@ -363,10 +363,11 @@ def measure(evs, holds, now=None):
         problems.append(prob)
     return verdict(times, problems[:4], now)
 
-def verdict(times, problems, now=None, window_s=WINDOW_S):
+def verdict(times, problems, now=None, window_s=None):
     """Pure. times: {source label: epoch or None}; problems: [str]. -> (takeable, text).
 
     takeable only when nothing is UNMEASURED and every known interaction is at least window_s old."""
+    window_s = window_seconds() if window_s is None else window_s
     now = time.time() if now is None else now
     known = [(t, k) for k, t in times.items() if t is not None]
     last = max(known) if known else None

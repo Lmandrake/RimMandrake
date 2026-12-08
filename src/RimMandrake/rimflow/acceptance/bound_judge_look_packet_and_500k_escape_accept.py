@@ -115,12 +115,10 @@ def _make_repo(tmp):
 
 
 def test_folded_packet_and_size_guard(tmp):
-    check("constants exported",
+    check("packet bounds remain versioned and the context limit is declared in the store",
           hasattr(JB, "FOLD_FILES_LIMIT") and hasattr(JB, "PACKET_MAX_CHARS")
-          and hasattr(JB, "FIXER_CONTEXT_ESCAPE_TOKENS")
-          and JB.FIXER_CONTEXT_ESCAPE_TOKENS == 500_000,
-          (getattr(JB, "FOLD_FILES_LIMIT", None), getattr(JB, "PACKET_MAX_CHARS", None),
-           getattr(JB, "FIXER_CONTEXT_ESCAPE_TOKENS", None)))
+          and "judge.fixer_context_tokens" in JB.CS.DECLARATIONS,
+          (JB.FOLD_FILES_LIMIT, JB.PACKET_MAX_CHARS))
 
     # 1a. Non-live run_look does not duplicate files in packet["evidence"]
     root, sha, table = _make_repo(os.path.join(tmp, "dup"))
@@ -512,11 +510,15 @@ def test_500k_escape_and_production_remediation(tmp):
 
 def main():
     tmp = tempfile.mkdtemp(prefix="accept_bound_look_")
+    env = patch.dict(os.environ, RM_CONTROL_DB=os.path.join(tmp, "control.db"), RM_UNDER_SELFTEST="1")
+    env.start()
+    JB.CS.C.init(os.environ["RM_CONTROL_DB"])
     try:
         test_folded_packet_and_size_guard(tmp)
         test_one_fix_step_for_refusing_judge(tmp)
         test_500k_escape_and_production_remediation(tmp)
     finally:
+        env.stop()
         shutil.rmtree(tmp, ignore_errors=True)
     if FAILS:
         print("FAIL %d: %s" % (len(FAILS), ", ".join(FAILS)))

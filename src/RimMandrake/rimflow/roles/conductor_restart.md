@@ -10,9 +10,9 @@
 - **auto:** the limits below.
 - **The goodbye kill is ON** (`seat_restart.seats.BENCH._why_enabled`).
 - **The context backstop for this window is ON** (`seat_restart.seats.BENCH._why_backstop`).
-- When the window's context is over 250k tokens, the turn ended 10 min ago, the user's last message is answered and no helper is alive, the quiet restart runs. Its keys are `backstop_quiet_tokens` and `backstop_quiet_idle_s` in the Conductor's entry of `dispatcher_schedule.json`.
-- When the window's context is over 110k tokens, the window has been idle 30 min, no helper is alive and the user is away (No response for 20 mins, assuming AFK), the backstop restarts the window.
-- When the window's context is over 400k tokens, the backstop restarts the window at the next ended turn plus 20 s of quiet, **even mid-conversation**. The user's typing cancels the restart, and the next tick re-arms it.
+- For the quiet restart, read `./pipe settings role_schedule.seat_restart.bench.backstop_quiet_tokens` and `./pipe settings role_schedule.seat_restart.bench.backstop_quiet_idle_s`. When context and turn idle time pass those lines, the user's last message is answered and no helper is alive, the quiet restart runs.
+- For the idle restart, read `./pipe settings role_schedule.seat_restart.bench.backstop_ctx_tokens`, `./pipe settings role_schedule.seat_restart.bench.backstop_idle_s` and `./pipe settings role_schedule.seat_restart.bench.backstop_human_idle_s`. When context, window idle time and time since the user's last message pass those lines and no helper is alive, the backstop restarts the window.
+- For the busy restart, read `./pipe settings role_schedule.seat_restart.bench.backstop_hard_tokens` and `./pipe settings role_schedule.seat_restart.bench.quiet_s`. When context passes that line, the backstop restarts the window at the next ended turn after the quiet period, **even mid-conversation**. The user's typing cancels the restart, and the next tick re-arms it.
 - A goodbye outranks all of the backstop. A goodbye is instant and uninterruptible. The goodbye restart joins any pending backstop restart.
 - The user's message is not a Dispatcher trigger. The one exception is the user's **goodbye** in the standing Remote Control `CONDUCTOR` window.
 - The goodbye runs the LIGHT close-out. The close-out has three parts: a program check of the user's rulings and answers against the ledger; open promises, filed `--for OWNER`; a 3-5 line note to the Conductor log, which the wake reads.

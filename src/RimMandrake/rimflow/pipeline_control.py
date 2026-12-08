@@ -492,7 +492,7 @@ def m_granted_look(ctx, mod):
     return (sum(1 for r in c[3]._looks(after) if r.get("verdict") == "not_covered"), 1) if rel else (None, None)
 
 
-def _cov_count(pred, lim_name, before_release_only=False, malformed=False):
+def _cov_count(pred, setting_name, before_release_only=False, malformed=False):
     def m(ctx, mod):
         c = ctx.coverage(mod)
         if c is None:
@@ -503,8 +503,8 @@ def _cov_count(pred, lim_name, before_release_only=False, malformed=False):
         if before_release_only and rel:     # stop_reason counts these only while no release stands
             return None, None
         if pred is None:            # the run cap counts looks (coverage_judge._looks), not every round
-            return len(c[3]._looks(after)), getattr(c[3], lim_name)
-        return sum(1 for r in after if pred(r)), getattr(c[3], lim_name)
+            return len(c[3]._looks(after)), c[3].CS.setting(setting_name)
+        return sum(1 for r in after if pred(r)), c[3].CS.setting(setting_name)
     return m
 
 
@@ -677,12 +677,12 @@ RESOURCES = {
     "granted_look": ("look", "refusing coverage looks since the last release (a release grants exactly one look)",
                      m_granted_look, [("coverage_judge", "look_balance")]),
     "coverage_runs": ("cov-runs", "coverage-judge runs (since the last sign-off or release, if any)",
-                      _cov_count(None, "JUDGE_RUNS_MAX"), [("coverage_judge", "_caps")]),
+                      _cov_count(None, "coverage.runs"), [("coverage_judge", "_caps")]),
     "coverage_not_covered": ("cov-nc", "not_covered coverage verdicts (since the last sign-off; none while a release stands)",
-                             _cov_count(lambda r: r.get("verdict") == "not_covered", "NOT_COVERED_LIMIT", True),
-                             [("coverage_judge", "stop_reason")]),
+                             _cov_count(lambda r: r.get("verdict") == "not_covered", "coverage.not_covered", True),
+                             [("coverage_judge", "stop_reason"), ("coverage_judge", "_judge")]),
     "coverage_malformed": ("cov-bad", "malformed coverage verdicts (since the last release, if any)",
-                           _cov_count(lambda r: r.get("verdict") == "malformed", "MALFORMED_LIMIT", malformed=True),
+                           _cov_count(lambda r: r.get("verdict") == "malformed", "judge.malformed_limit", malformed=True),
                            [("coverage_judge", "_caps")]),
     "blind_cycles_visit": ("blind-auto", "automatic blind cycles this visit (blind_auto_cycles_per_visit)",
                            m_blind_visit, [("maturation_dispatch", "decide_blind")]),

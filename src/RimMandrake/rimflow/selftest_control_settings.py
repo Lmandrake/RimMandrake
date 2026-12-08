@@ -841,6 +841,7 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
             S.migrate(step_name, root=stage)
+        S.seed_fixture_store(db, steps=[name for name in S.STEPS if name.startswith("steering-")])
         # Step 1 & Step 5 direct readers: store-backed configs equal pre-move files on every migrated key.
         store_cfg = LD.load_cfg()
         for d in PRODUCTION_DECLARATIONS.values():
@@ -1053,7 +1054,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
         (stage / "src/RimMandrake/Utils").mkdir(parents=True)
         for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json",
-                    "dispatcher_schedule.json"):
+                    "dispatcher_schedule.json", "steering_numbers.seed.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
@@ -1065,7 +1066,9 @@ def t_archmagi_sends_one_whole_copy(tmp):
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
-                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations"):
+                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
+                     "steering-judges", "steering-context", "steering-rest", "steering-testing",
+                     "steering-bundles", "steering-restart"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
         scope, until = "item:SELFTEST_TIMED_OFF", t0 + 600
@@ -1197,7 +1200,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         (stage / "src/RimMandrake/Utils").mkdir(parents=True)
         for rel in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json",
-                    "dispatcher_schedule.json"):
+                    "dispatcher_schedule.json", "steering_numbers.seed.json"):
             src = ROOT / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / rel
             (stage / "src/RimMandrake/rimflow" / rel).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         slot_fx = ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json"
@@ -1209,7 +1212,9 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
-                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations"):
+                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
+                     "steering-judges", "steering-context", "steering-rest", "steering-testing",
+                     "steering-bundles", "steering-restart"):
             S.migrate(step, root=stage, p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()
@@ -1256,6 +1261,8 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         sweep_probe = (
             "import sys; sys.path.insert(0, sys.argv[1])\n"
             "import steve_lane_sweep as SLS\n"
+            "sys.path.insert(0, sys.argv[2])\n"
+            "import control as C; C.init()\n"
             "reg = SLS.base(hours=4, stale_snapshot=[[2, 3.5]], events=[{'kind': 'jobs', 'at_h': 2.5, 'n': 4}])\n"
             "clean = SLS.run_regime(reg)\n"
             "assert not clean['violations'], clean['violations']\n"
@@ -1264,7 +1271,8 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
             "assert any(v['check'] == 'STALE_COPY_ADMITTED' for v in mut['violations']), mut['violations']\n"
         )
         import time_budget
-        sr = subprocess.run([sys.executable, "-c", sweep_probe, str(ROOT / "src/RimMandrake/Utils/testq")],
+        sr = subprocess.run([sys.executable, "-c", sweep_probe, str(ROOT / "src/RimMandrake/Utils/testq"), str(ROOT / "src/RimMandrake/rimflow")],
+                            env=dict(os.environ, RM_CONTROL_DB=str(tmp / "sweep.db"), RM_CONTROL_UNSEEDED="0", RM_UNDER_SELFTEST="1"),
                             capture_output=True, text=True, timeout=time_budget.CALL_S)
         assert sr.returncode == 0, sr.stdout + sr.stderr
 
@@ -1447,6 +1455,7 @@ def t_the_role_schedule_reads_the_store(tmp):
         refused(S.SettingMissing, lambda: D.load_schedule(), "role_schedule.")
         refused(S.SettingMissing, lambda: MD.account_gate(dstate={"account_pick": {"key": "KEEP"}}), "role_schedule.")
         S.migrate("role-schedule", root=stage, p=db)
+        S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         store_sch = D.load_schedule()
         for d in PRODUCTION_DECLARATIONS.values():
             if d.step == "role-schedule":
@@ -1816,6 +1825,7 @@ def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
         os.environ.pop("RM_SLOT_RULES", None)
         S.migrate("slot-allocator", root=stage, p=db)
         S.migrate("role-schedule", root=stage, p=db)
+        S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         file_replay = _run_slot_replay(old_rules, t0)
         store_replay = _run_slot_replay(SA.load_rules(), t0)
         assert file_replay == store_replay, (file_replay, store_replay)
@@ -1910,6 +1920,7 @@ def t_each_group_3_step_has_a_tested_undo(tmp):
         assert file_decisions == store_decisions, (file_decisions, store_decisions)
         # Step 7: role-schedule undo (verify mutated settings change decisions before undo!)
         S.migrate("role-schedule", root=stage, p=db)
+        S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         baseline_disp = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
         S.set_values({
             "role_schedule.stall_after_s": 90,

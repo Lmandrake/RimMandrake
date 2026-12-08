@@ -73,6 +73,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+import control_settings as CS
 import fulltext  # noqa: E402
 import maturation_now as MN     # noqa: E402  the journal readers: one parser, never a second one
 import raid_pause as RP          # noqa: E402  raid tests are paused (owner, 2026-11-23)
@@ -162,7 +163,7 @@ def game_only_cmd(mod, ids):
 # Blind rounds per version. His card of 11:58 PM PST 2026-11-29 (OWNER:1796025599905464933): "One round, new tests only
 # (Recommended)"; it replaced his 2026-11-13 limit of three cycles per visit. Past it the Conductor decides (clause
 # one_round); `pipe add <Mod> blind_cycles_total -1` grants one more.
-CYCLE_LIMIT = 1
+
 
 
 def label(w):
@@ -1633,7 +1634,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
             opens = not (total >= 1 and not os.path.isdir(os.path.join(mod_dir(root, mod), BLIND_DIR,
                                                                          "cycle_%d" % total)))
         import pipeline_control as PC       # the one control store (`pipe add <Mod> blind_cycles_total -1`)
-        done, lim = PC.used(mod, "blind_cycles_total", total), PC.limit(mod, "blind_cycles_total", CYCLE_LIMIT)
+        done, lim = PC.used(mod, "blind_cycles_total", total), PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_auto_cycles_per_visit"))
         if opens and done >= lim:
             hand.append("conductor_decision")
         clause("one_round", "each mod version gets one blind round; a second round never starts on its own, only on "
@@ -2694,7 +2695,7 @@ def gate_step(root, mod, _reread=False):
     elif blind:
         import pipeline_control as PC       # the same count and limit the advance reads (`pipe show <Mod>`)
         at_limit = (PC.used(mod, "blind_cycles_total", blind.get("total") or 0)
-                    >= PC.limit(mod, "blind_cycles_total", CYCLE_LIMIT))
+                    >= PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_auto_cycles_per_visit")))
         nxt = ("NEXT (%s): cycle %d: exit not met (%s); the steward reads %s/SUMMARY.md, files the failures as named "
                "items and opens the next blind cycle (maturation.py advance %s --to blind_challenge%s) or another road" % (
                    "PAUSED: the version's one blind round is done, the Conductor decides" if at_limit else

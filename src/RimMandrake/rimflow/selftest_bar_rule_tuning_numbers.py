@@ -182,8 +182,8 @@ def run_cases():
     CT.coverage_problem = lambda d, repo, tree: "no coverage signature"
     DS.exam_errors = lambda ex, d, st, repo=None: []
     CT.sign = lambda d, by, repo=None, **kw: []
-    CJ.NOT_COVERED_LIMIT = CJ.JUDGE_RUNS_MAX = 10 ** 6
-    CJ.JUDGE_SPEND_MAX = 10 ** 15
+    CJ.CS.set_values({name: CJ.CS.DECLARATIONS[name].value_type.bounds[1] for name in
+                      ("coverage.not_covered", "coverage.runs", "coverage.spend_tokens")}, "selftest lifts coverage stops")
     real_delta = CJ.delta_plan
     with tempfile.TemporaryDirectory() as root:
         ops = os.path.join(root, "ops")

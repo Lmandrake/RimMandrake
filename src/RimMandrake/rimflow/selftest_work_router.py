@@ -609,43 +609,51 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
     import test_process
     import whole_jobs
 
-    offers = [dict(item="LIST", provider_order="gemini", needs="offline", has_check=False),
-              dict(item="CHECKED", provider_order="gemini", needs="offline", has_check=True)]
-    dispatch = dict(at=NOW, machines={R.ARCH: dict(live=0, max_live=2), R.STEVE: dict(live=0, max_live=2)})
-    cfg = dict(machine_load_per_core=1, codex_lane=dict(gemini=True, gemini_max_live=2, gemini_desktop_max_live=1))
+    import control_settings as S
+    names = ("ticket_lane.gemini_max_live", "ticket_lane.gemini_desktop_max_live")
+    prior = S.read_snapshot(names)
+    S.set_values(dict(zip(names, (2, 1))), "set capacity in isolated router test store")
+    try:
+        offers = [dict(item="LIST", provider_order="gemini", needs="offline", has_check=False),
+                  dict(item="CHECKED", provider_order="gemini", needs="offline", has_check=True)]
+        dispatch = dict(at=NOW, machines={R.ARCH: dict(live=0, max_live=2), R.STEVE: dict(live=0, max_live=2)})
+        cfg = dict(machine_load_per_core=1, codex_lane=dict(gemini=True))
 
-    def plan_for(sent):
-        lane = {"items": {"G%d" % i: dict(state="sent", kind="gemini", host=host) for i, host in enumerate(sent)}}
-        s = snapshot(offers=offers)
-        with patch.object(R.LD, "load_now", return_value=R.PR.value(1)), \
-                patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
-                patch.object(R, "gemini_account", return_value=R.PR.value("agy")), \
-                patch.object(R.CL, "saved_status", return_value=lane), \
-                patch.object(gemini_lane, "desktop_room", return_value=dict(load=2, cores=16, why=None)), \
-                patch.object(test_process, "under_test", return_value=False), \
-                patch.object(whole_jobs, "read_room", return_value=dict(why="Gemini CLI or sign-in marker is missing")):
-            s["machines"] = R.machines_of(dispatch, cfg, None, None, NOW, s["errors"])
-        return {r["item"]: r for r in R.plan(s)}
+        def plan_for(sent):
+            lane = {"items": {"G%d" % i: dict(state="sent", kind="gemini", host=host) for i, host in enumerate(sent)}}
+            s = snapshot(offers=offers)
+            with patch.object(R.LD, "load_now", return_value=R.PR.value(1)), \
+                    patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+                    patch.object(R, "gemini_account", return_value=R.PR.value("agy")), \
+                    patch.object(R.CL, "saved_status", return_value=lane), \
+                    patch.object(gemini_lane, "desktop_room", return_value=dict(load=2, cores=16, why=None)), \
+                    patch.object(test_process, "under_test", return_value=False), \
+                    patch.object(whole_jobs, "read_room", return_value=dict(why="Gemini CLI or sign-in marker is missing")):
+                s["machines"] = R.machines_of(dispatch, cfg, None, None, NOW, s["errors"])
+            return {r["item"]: r for r in R.plan(s)}
 
-    rows = plan_for([None])                          # one of Archmagi's two slots held
-    check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", R.ARCH))
-    # a ticket ordered to Gemini with a check is routed like any other: Archmagi while its slots have room
-    check.assertEqual((rows["CHECKED"]["provider"], rows["CHECKED"]["machine"]), ("Gemini", R.ARCH))
-    rows = plan_for([gemini_lane.WORK_DESKTOP])
-    check.assertEqual(rows["LIST"]["machine"], R.ARCH)
-    check.assertEqual(rows["CHECKED"]["machine"], R.ARCH)
-    rows = plan_for([None, None])                    # Archmagi's slots full: the Work Desktop
-    check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
-    rows = plan_for([None, None, gemini_lane.WORK_DESKTOP])      # both full: it waits, and the row says why for each
-    check.assertIsNone(rows["LIST"]["provider"], rows["LIST"])
-    check.assertIn("Archmagi: its 2 Gemini slots are full", rows["LIST"]["why"])
-    check.assertIn("Work Desktop: its 1 Gemini slots are full", rows["LIST"]["why"])
-    # a Stage 3 build or a game home asks for a live game: never the Work Desktop (two came back so, 2026-12-06)
-    offers[:] = [dict(item="RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", provider_order="gemini", needs="offline"),
-                 dict(item="ART", provider_order="gemini", needs="offline", home="game:art-review")]
-    rows = plan_for([None, None])
-    for iid in ("RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", "ART"):
-        check.assertNotEqual(rows[iid]["machine"], gemini_lane.WORK_DESKTOP, rows[iid])
+        rows = plan_for([None])                          # one of Archmagi's two slots held
+        check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", R.ARCH))
+        # a ticket ordered to Gemini with a check is routed like any other: Archmagi while its slots have room
+        check.assertEqual((rows["CHECKED"]["provider"], rows["CHECKED"]["machine"]), ("Gemini", R.ARCH))
+        rows = plan_for([gemini_lane.WORK_DESKTOP])
+        check.assertEqual(rows["LIST"]["machine"], R.ARCH)
+        check.assertEqual(rows["CHECKED"]["machine"], R.ARCH)
+        rows = plan_for([None, None])                    # Archmagi's slots full: the Work Desktop
+        check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
+        rows = plan_for([None, None, gemini_lane.WORK_DESKTOP])      # both full: it waits, and the row says why for each
+        check.assertIsNone(rows["LIST"]["provider"], rows["LIST"])
+        check.assertIn("Archmagi: its 2 Gemini slots are full", rows["LIST"]["why"])
+        check.assertIn("Work Desktop: its 1 Gemini slots are full", rows["LIST"]["why"])
+        # a Stage 3 build or a game home asks for a live game: never the Work Desktop (two came back so, 2026-12-06)
+        offers[:] = [dict(item="RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", provider_order="gemini", needs="offline"),
+                     dict(item="ART", provider_order="gemini", needs="offline", home="game:art-review")]
+        rows = plan_for([None, None])
+        for iid in ("RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", "ART"):
+            check.assertNotEqual(rows[iid]["machine"], gemini_lane.WORK_DESKTOP, rows[iid])
+
+    finally:
+        S.set_values(prior, "restore isolated router test store capacity")
 
 
 def t_unordered_sonnet_offline_tickets_route_to_gemini():

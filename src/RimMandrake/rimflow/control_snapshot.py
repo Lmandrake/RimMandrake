@@ -105,8 +105,9 @@ def build(p=None, *, now=None):
             if S._settings_table(conn):
                 rows = {r["name"]: r for r in conn.execute("SELECT name, value, rev, act FROM settings")}
                 for name, decl in sorted(S.DECLARATIONS.items()):
-                    if name in rows:
-                        settings_map[name] = S._decode(decl, rows[name])
+                    source = S.SETTING_ALIASES.get(name, (name, 1))[0]
+                    if source in rows:
+                        settings_map[name] = S._stored(decl, conn)
             qrows = C._queue_rows(conn)
             base_adv = settings_map.get("mod_pipeline.advancing")
             advancing = (C._queue_order(qrows, [C.key(m) for m in base_adv])

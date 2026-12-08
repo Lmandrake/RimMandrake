@@ -5,8 +5,7 @@ Page: design/specs/2026-11-29-machine-load-watch/boundary.md (item
 RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP). Each case stands in every machine's reading
 (RM_OPS_LOADAVG: what `cat /proc/loadavg; nproc` prints), runs the real `ops_watch.py run --family disk` CLI into a temp
 store on the rules fixture, and reads what the pass wrote. Nothing is filed: alarms.json holds a crossing as PENDING.
-The loads are set from the fixture line (list_dispatch.json machine_load_per_core). No ssh
-runs."""
+The loads are set from distinct launch and alarm lines in a typed temporary control store. No ssh runs."""
 import json
 import os
 import subprocess
@@ -21,13 +20,25 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
 import ops_watch as OW  # noqa: E402
 import machine_line as ML  # noqa: E402
+import control as C  # noqa: E402
+import control_settings as CS  # noqa: E402
 
-TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_load_"))
+_TEMP = tempfile.TemporaryDirectory(prefix="selftest_ops_load_")
+TMP = Path(_TEMP.name)
+# Each disk CLI and in-process reader sees the same typed fixture, independent of live steering.
+os.environ["RM_CONTROL_DB"] = str(TMP / "control.db")
+os.environ["RM_UNDER_SELFTEST"] = "1"
+os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+C.init(seed_settings=False)
+CS.seed_fixture_store(os.environ["RM_CONTROL_DB"])
+CS.set_values({"ticket_lane.machine_load_per_core": 1.0, "ticket_lane.alarm_load_per_core": 2.0},
+              "stage separate launch and alarm lines for the load-watch selftest")
 FAILS = []
 KEY = OW.LOAD_KEY
 RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 TG = [t for t in RULES["targets"] if isinstance(t, dict) and t.get("key") == KEY]
-PER = float(ML.lane_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json")["machine_load_per_core"])
+LAUNCH_PER = float(ML.line_of(14)[1])
+PER = float(ML.alarm_line_of(14)[1])
 # the hosts as Archmagi reads them: on a host itself (this test on SteveDesktop) its own name is "here", not a host
 import socket  # noqa: E402
 _real_hostname = socket.gethostname
@@ -149,8 +160,10 @@ def t_each_host_is_read_at_its_own_line():
     k = in_process(dict(all_quiet(), **{h: text(line + 5, line + 4, line + 1, 18)}))
     check("hosts: a host over its own line (18 cores) counts while here is quiet", (k.get(KEY) or {}).get("v") == 1, k)
     hp = k.get("disk.load5_%s" % h) or {}
-    check("hosts: the host's point carries its cores and its own line",
-          (hp.get("x") or {}).get("cores") == 18 and (hp.get("x") or {}).get("line") == line, hp)
+    check("hosts: the host's point carries its cores and distinct launch and alarm lines",
+          (hp.get("x") or {}).get("cores") == 18
+          and (hp.get("x") or {}).get("line") == LAUNCH_PER * 18
+          and (hp.get("x") or {}).get("alarm_line") == line, hp)
     mid = PER * 14 + 1      # over 14 cores' line, under 18 cores' line
     k = in_process(dict(all_quiet(), **{h: text(mid, mid, mid, 18)}))
     check("hosts: a load over 14 cores' line but under the host's own 18 cores' line counts nothing",
@@ -209,7 +222,7 @@ def t_the_line_is_the_lanes_own():
           and ML.line_of(18, {"machine_load_per_core": 2})[0] == 36.0)
     check("line: the shipped key is the lane gate's key (list_dispatch.machine_load reads machine_load_per_core)",
           "machine_load_per_core" in (HERE.parent / "rimflow" / "list_dispatch.py").read_text(encoding="utf-8")
-          and ML.line_of(14)[0] == PER * 14, ML.line_of(14))
+          and ML.line_of(14)[0] == LAUNCH_PER * 14, ML.line_of(14))
     for bad in ({}, {"machine_load_per_core": 0}, {"machine_load_per_core": "two"}):
         ln, _p, why = ML.line_of(14, bad)
         check("line: %r is no line, with its cause" % (bad,), ln is None and why, why)

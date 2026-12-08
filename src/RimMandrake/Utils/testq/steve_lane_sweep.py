@@ -162,6 +162,7 @@ class World:
         self.unit_end = {}      # unit -> the time it went inactive (None while active)
         self.snap_path = None
         self.snap_sent_at = T0
+        self.fill_cap = T.fill_cap()
 
     def h(self, t=None):
         return ((self.t if t is None else t) - T0) / 3600
@@ -179,7 +180,8 @@ class World:
                 {"schema": snap.SCHEMA_VERSION, "rev": 1, "sent_at": self.snap_sent_at,
                  "sent_at_utc": stamp(self.snap_sent_at), "source_host": "Archmagi",
                  "settings": {"host_work_switch.switches": [], "ticket_lane.game_work_pause.on": False,
-                              "mod_pipeline.advancing": self.reg.get("mods", [])},
+                              "mod_pipeline.advancing": self.reg.get("mods", []),
+                              "testing.testq.fill_cap": self.fill_cap},
                  "owner_holds": {}, "mod_switches": {}, "all_switches": [], "advancing": self.reg.get("mods", [])},
                 self.snap_path,
             )
@@ -433,6 +435,8 @@ def seams(w, plant=None):
     put(T, "pending_refusals", lambda jobs: {})     # the doors a pending job re-reads (holds, one-mod rule): not modelled
     put(T, "switch_applies", lambda: False)
     put(T, "fill_rank_declared", w.pick)
+    # The stale-copy experiment changes the admission guard only; cap is fixed fixture input.
+    put(T, "fill_cap", lambda: w.fill_cap)
     put(T, "cmd_submit", w.submit)
     prev_snap_env = os.environ.get("RM_CONTROL_SNAPSHOT")
     if w.reg.get("stale_snapshot"):
@@ -498,7 +502,7 @@ def run_regime(reg, plant=None, trace=None):
             hand_events(w)
             T.cmd_tick(None)
             for m in mods:
-                T.fill_once(argparse.Namespace(mod=m, n=4, cap=T.FILL_CAP_DEFAULT))
+                T.fill_once(argparse.Namespace(mod=m, n=4, cap=None))
             T.cmd_tick(None)
             ck.after_pass()
             passes += 1

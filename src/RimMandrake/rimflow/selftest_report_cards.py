@@ -538,10 +538,10 @@ def t_no_card_look_starts_under_an_uncalibrated_brief():
                             "published": "abc1234"}))
     syncing = run(lc(unt, book={"key": key, "unit": "rm-look-cal-1", "tries": 1}, landed=False,
                      result={"unit": "rm-look-cal-1", "status": cal, "published": "abc1234"}))
-    spent = run(lc(unt, book={"key": key, "unit": "rm-look-cal-2", "tries": MD.LOOK_CAL_TRIES},
+    spent = run(lc(unt, book={"key": key, "unit": "rm-look-cal-2", "tries": MD.CS.setting("mod_pipeline.look_cal_tries")},
                    result={"unit": "rm-look-cal-2", "error": "RuntimeError: calibrate exit 1"}))
     new_brief = run(lc(unt, book={"key": "blind_round:old,code_fix:old", "unit": "rm-look-cal-2",
-                                  "tries": MD.LOOK_CAL_TRIES}))
+                                  "tries": MD.CS.setting("mod_pipeline.look_cal_tries")}))
     blind = run({"error": "OSError: the registry"})
     with open(book_path, "w") as fh:      # the booked unit was killed before its result: it spends no try
         json.dump({"key": key, "unit": "rm-look-cal-killed", "at": NOW - 600, "tries": 1}, fh)

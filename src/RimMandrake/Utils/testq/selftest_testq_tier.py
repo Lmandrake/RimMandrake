@@ -113,9 +113,9 @@ def t_admission(queue):
     check(pick("tier:ratchet_pilot") is a, "on the ratchet_pilot train its job (50) goes first, past 70 and 75")
     check(pick("tier:gizkastowaway") is b, "on gizkastowaway, its own")
     check(pick("targeted") is m and pick(None) is m, "off a tier, priority leads as before")
-    urgent = dict(m, priority=50 + T.TIER_STAY_BONUS + 10)
+    urgent = dict(m, priority=50 + T.tier_stay_bonus() + 10)
     check(pick("tier:ratchet_pilot", (a, b, urgent)) is urgent,
-          "the stay is a bonus, not a wall: a job %d above the train still goes first" % (T.TIER_STAY_BONUS + 10))
+          "the stay is a bonus, not a wall: a job %d above the train still goes first" % (T.tier_stay_bonus() + 10))
     for d in ("pending",):
         os.makedirs(os.path.join(queue, d), exist_ok=True)
     os.environ["TESTQ_ARCHMAGI_PROFILES"] = "full-list,targeted,tier:ratchet_pilot"

@@ -933,10 +933,10 @@ def _queue(inp, state, rules):
 def _presence(inp, rules):
     pr = rules["presence"]
     w, c = inp.get("owner_window_min"), inp.get("owner_card_min")
-    if w is not None and w <= pr["bench_min"]:
+    if w is not None and w < pr["afk_min"]:
         return "BENCH", f"he wrote in a window {w:.0f} min ago"
     near = [x for x in (w, c) if x is not None]
-    if not near or min(near) > pr["afk_min"]:
+    if not near or min(near) >= pr["afk_min"]:
         return "AFK", "No response for %d mins, assuming AFK" % pr["afk_min"]
     return "PHONE", (f"last window message {w:.0f} min ago" if w is not None else "no window message") + \
         (f", last card {c:.0f} min ago" if c is not None else "")
@@ -1284,7 +1284,7 @@ def _decide_core(inp, state, rules, now, advisory=False):
     cpres = presence
     if rules["split"].get("rule") == "v3" and presence == "BENCH":
         bt = _num(inp.get("owner_window_t"), None)
-        if bt is None or (now - bt) / 60 > rules["presence"]["bench_min"]:
+        if bt is None or (now - bt) / 60 >= rules["presence"]["afk_min"]:
             cpres, pwhy = "ELSEWHERE", pwhy + ", not in the Conductor's window"
     smode = "CRUISE" if (advisory and mode == "DARK") else mode   # DARK is a token mode: advisory, it zeroes no seat
     split = lambda t, m=smode: split_seats(t, seats, rules, cpres, m)  # noqa: E731

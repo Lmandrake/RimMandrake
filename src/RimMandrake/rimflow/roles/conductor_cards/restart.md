@@ -22,11 +22,14 @@ longer sentence, set it with `seat_restart.py mode hold` (or `ready`, `auto`).
 A goodbye or HANDOFF READY outranks all three. A fresh window starts on auto.
 
 ## The context backstop
-The backstop restarts the window in three cases:
-- quiet: over 250k tokens, turn ended 10 min ago, the user's last message answered, no helper alive (a machine notice
-  only delays it);
-- over 110k tokens, idle 30 min, no message from the user for 20 min (assumed AFK), no helper alive;
-- over 400k tokens, at the next ended turn, even in a conversation.
+Read the current lines with `./pipe settings`. The backstop has these cases:
+- quiet: context above `role_schedule.seat_restart.bench.backstop_quiet_tokens`, turn idle beyond
+  `role_schedule.seat_restart.bench.backstop_quiet_idle_s`, the user's last message answered, no helper alive;
+- idle: context above `role_schedule.seat_restart.bench.backstop_ctx_tokens`, window idle beyond
+  `role_schedule.seat_restart.bench.backstop_idle_s`, no message from the user beyond
+  `role_schedule.seat_restart.bench.backstop_human_idle_s`, no helper alive;
+- busy: context above `role_schedule.seat_restart.bench.backstop_hard_tokens`, at the next ended turn,
+  even in a conversation.
 A background command of the window holds every restart but a goodbye. The Conductor log watcher does not: it ends
 with the window.
 

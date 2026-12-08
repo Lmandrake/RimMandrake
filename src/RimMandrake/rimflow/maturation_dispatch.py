@@ -163,6 +163,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+import control_settings as CS  # noqa: E402
+
 import maturation as M          # noqa: E402
 import judge_certificate as JC  # noqa: E402  the pre-judgement certificate, read before a judge or visit launch
 import maturation_now as MN     # noqa: E402
@@ -242,9 +244,8 @@ DEFAULT_BUILD_PROVIDER = "claude"
 NON_CLAUDE_UNIT_PREFIXES = ("rm-codex-lane-", "rm-codex-job-", "rm-gemini-job-", "whole-job:")
 WHOLE_JOB_FAIL_OUTCOMES = ("error", "hang guard", "stalled", "killed", "void")
 # danger=a broken whole-job Stage 3 build fails on every tick in an unattended loop; evidence=ticket
-# RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING and codex_lane.GEMINI_TRIES=2; ends no work
+# RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING; ends no work
 # permanently (`maturation_dispatch.py clear <Mod> --why ...` lifts the stop)
-WHOLE_JOB_MAX_FAILS = 2
 PROVIDER_STOP_HEAD = "NEEDS CONDUCTOR (build provider)"
 
 
@@ -2161,7 +2162,7 @@ def reserve_refused(cfg, f, row, put, cap, stage, ours, s=None, releases=None, k
 
 
 def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, fx=None):
-    """-> (rows, launches). Pure over (cfg, st, facts): it mutates st (watch, stop, owed_since) and returns one row per
+    """-> (rows, launches). Reads live steering settings, mutates st (watch, stop, owed_since), and returns one row per
     advancing mod and the mods to launch, in list order. Never launches on a mod twice in one tick, and at most one
     in-game run in all. bridge(purpose) -> (takeable, why) is asked only for an in-game launch otherwise decided."""
     rows, launches = [], []
@@ -2366,7 +2367,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 elif outcome in WHOLE_JOB_FAIL_OUTCOMES:
                     fails = prior_fails + 1
                     wj_why = wj_rec.get("why") or outcome
-                    if fails >= WHOLE_JOB_MAX_FAILS:
+                    if fails >= CS.setting("mod_pipeline.whole_job_max_fails"):
                         s.pop("whole_job_retry", None)
                         s["stopped"] = {
                             "ids": ids, "at": now, "whole_job_failed": True, "item": wj_item,
@@ -2791,9 +2792,8 @@ def cert_red_waits(row, ahead=()):
 
 # A visit stopped by its spend cap is continued once by detached_helper's own continuation, never left at
 # visit_unfinished for a hand (RIMMANDRAKE_RESUME_CAPPED_VISIT_BY_TICK_PYRELANDS_SAT_IDLE: Pyrelands visit 2 had 42 of
-# 46 rows when capped, 2026-11-20 9:37 PM PST, and sat 85 min). The 1 keeps the cap meaningful (danger: a runaway
-# unattended burn, owner 2026-11-12): at most twice the visit's cap.
-INGAME_CONTINUE_ON_CAP = 1
+# 46 rows when capped, 2026-11-20 9:37 PM PST, and sat 85 min). The continuation count now lives in
+# mod_pipeline.ingame_continue_on_cap in the control store; its danger and evidence are beside the declaration.
 
 RERUN_MAX_S = 15 * 3600     # a certificate rerun unit's bound (RuntimeMaxSec); FlowWorks' C# suite alone ran 531 s # budget: danger=a hung rerun holds the one pool clone; longest=5325s (control.db, 31 cert_rerun runs, 14 days to 2026-11-24)
 
@@ -3205,7 +3205,6 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_se
 # and a unit at another hash names itself and costs no try.
 
 LOOK_CAL_FAMILIES = ("blind_round", "code_fix")     # the card look and its judge loop's validation looks
-LOOK_CAL_TRIES = 2      # calibration units on one brief that gave no CALIBRATED row before the tick stops and says why
 # budget: danger=a calibration unit that never ends holds every card look behind it; the bound is the sum of the two
 # budget: rows' timeout_s (each the sum of its per-call deadlines: blind_round 68400 s, code_fix 10800 s) and one publish
 # budget: (21600 s); longest=305 s (blind_round paid run, waitalive 2026-12-02)
@@ -3255,7 +3254,7 @@ def look_cal_said(lc):
     """-> None when a card look may launch: each family of LOOK_CAL_FAMILIES reads CALIBRATED, or lc is None (a caller
     that did not read it). Else (decision, why, need): "look_cal" starts the calibration unit; "live" waits for a live
     unit or for this tree to take its publish; "stopped" when the brief FAILED (a fault of substance: the brief judges a
-    planted case wrong) or LOOK_CAL_TRIES units on this brief gave no CALIBRATED row; "blind" when it could not look."""
+    planted case wrong) or mod_pipeline.look_cal_tries units on this brief gave no CALIBRATED row; "blind" when it could not look."""
     if lc is None:
         return None
     if lc.get("error"):
@@ -3292,7 +3291,7 @@ def look_cal_said(lc):
         return ("live", "the calibration %s published %s; this tree has not synced it yet" % (
             book.get("unit"), res["published"]), None)
     tries = int(book.get("tries") or 0) if mine else 0
-    if tries >= LOOK_CAL_TRIES:
+    if tries >= CS.setting("mod_pipeline.look_cal_tries"):
         why = ("the look judges' brief (%s) was calibrated %d times at this brief and gave no CALIBRATED row (last: %s)"
                % (said, tries, res.get("error") or res.get("status") or "no result"))
         return ("stopped", why, "%s; nothing launches: the Conductor reads %s" % (why, os.path.join(look_cal_dir(),
@@ -6539,7 +6538,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     resume_kw(row), game=row.get("game", "a"),
                     **({"router_route": row["router_route"]} if row.get("router_route") and _takes(do_launch, "router_route") else {}),
                     **({"game_items": list(row["game_items"])} if row.get("game_items") else {}),
-                    **({"continue_on_cap": INGAME_CONTINUE_ON_CAP} if _takes(do_launch, "continue_on_cap") else {}),
+                    **({"continue_on_cap": CS.setting("mod_pipeline.ingame_continue_on_cap")} if _takes(do_launch, "continue_on_cap") else {}),
                     **({"repaired": row["game_repaired"]} if row.get("game_repaired") else {}))))
             if row.get("game_repaired") and not entry.get("wait"):
                 s.pop("game_deploy", None)      # used: a launch that waits keeps it for the next tick
@@ -7219,13 +7218,10 @@ def system_fault_stop(cfg, st, rows, launches):
 # rows the repair gate leaves as they are: a run live on the mod, or a stop someone chose
 REPAIR_KEEP = {"live", "owner_hold", "pipeline_paused", "control_off", "not_advancing", "disabled", "stale_clone",
                "system_fault"}
-REPAIR_LAUNCH_MOST = 3      # a repair launcher refused this many times names the Conductor (danger: the repair launch
-                            # itself refused forever, each tick re-sending it; evidence: the night of 2026-11-20, where
-                            # every refused launch was re-sent until a hand came)
+# Repair retry counts live in the control store. Each next decision reads its current setting.
 # budget: danger=a launch is sent again every tick into the same refusal (the night of 2026-11-20); ends no work: a wait before
 # budget: the next try
-VOID_REPAIR_WAIT_S = 3600   # after a killed repair run (danger and evidence: as REPAIR_LAUNCH_MOST, a launch re-sent each tick)
-FAULT_REPAIRS_MOST = 2      # boundary page LIMITS: two repair runs that did not hold mean the fix is unknown
+VOID_REPAIR_WAIT_S = 3600   # after a killed repair run (danger and evidence: as mod_pipeline.repair_launch_most, a launch re-sent each tick)
 
 
 def repair_launch(root, cfg, mod, records, kind="form", item=None, fx=None):
@@ -7329,7 +7325,7 @@ def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None, landing
             continue
         owed = [x for x in s.get("form_repairs") or [] if isinstance(x, dict) and x.get("state") == "owed"]
         if apply and do and owed and not any(x.get("state") == "running" for x in s.get("form_repairs") or []):
-            if int(rep.get("repair_tries") or 0) >= REPAIR_LAUNCH_MOST:
+            if int(rep.get("repair_tries") or 0) >= CS.setting("mod_pipeline.repair_launch_most"):
                 r["need"] = ("%s: the repair run for %s was refused %d times (the last: %s); the Conductor reads it" % (
                     r["mod"], rep["what"], rep["repair_tries"], FF.what_of(rep.get("launch_failed"))))
             else:
@@ -7389,7 +7385,7 @@ def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None, landing
 def fault_repair_step(root, cfg, st, rows, now, apply, fx=None):
     """When the fault loop trips (a row reads system_fault), the tick starts the repair itself: ONE repair run with the
     faults' causes as its brief, said on the row. When it ends, form_fault.sync_repairs resets the count (auto_cleared).
-    A trip after FAULT_REPAIRS_MOST repair runs since the last hand clear names the Conductor and starts none."""
+    A trip after mod_pipeline.fault_repairs_most repair runs since the last hand clear names the Conductor and starts none."""
     fx = fx or {}
     do = repair_launcher(fx)
     mods = st.get("mods") or {}
@@ -7405,7 +7401,7 @@ def fault_repair_step(root, cfg, st, rows, now, apply, fx=None):
         if live:
             r["why"] += "; repairing: repair run %s is on it" % live.get("unit")
             continue
-        if len(reps) >= FAULT_REPAIRS_MOST:
+        if len(reps) >= CS.setting("mod_pipeline.fault_repairs_most"):
             r["need"] = ("%s: the fault loop tripped again after %d repair runs (%s): the fix is unknown; the Conductor "
                          "reads it" % (r["mod"], len(reps), ", ".join(str(x.get("unit")) for x in reps)))
             r["why"] += "; " + r["need"]

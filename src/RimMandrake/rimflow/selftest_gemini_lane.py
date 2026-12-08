@@ -355,6 +355,10 @@ def _item(**kw):
 
 def _cfg(**lane):
     import list_dispatch as LD
+    import control_settings as S
+    S.set_values({"ticket_lane.gemini_max_live": lane.pop("gemini_max_live", 4),
+                  "ticket_lane.gemini_desktop_max_live": lane.pop("gemini_desktop_max_live", 4)},
+                 "set capacity in the isolated lane test store")
     c = LD.load_cfg()
     c["codex_lane"] = dict(c.get("codex_lane") or {}, enabled=True, gemini=True, **lane)
     c["hosts"] = {}
@@ -659,11 +663,11 @@ def t_graphics_keep_their_route():
 def t_the_gemini_cap_is_set_from_the_measurement():
     import codex_lane as CL
     import list_dispatch as LD
-    lane = CL.lane_cfg(LD.load_cfg())       # the one copy is the code's; no settings row narrows it
-    assert CL.GEMINI_MAX_LIVE == 4 and "gemini_max_live" not in lane, (CL.GEMINI_MAX_LIVE, lane)
+    lane = CL.lane_cfg(LD.load_cfg())       # capacity comes from the isolated control store
+    assert CL.CS.setting("ticket_lane.gemini_max_live") == 4 and "gemini_max_live" not in lane, (CL.CS.setting("ticket_lane.gemini_max_live"), lane)
     # the danger: free memory after the peak of the cap's jobs stays over the machine's reserve
     import treecheck_slots as TS
-    assert CL.GEMINI_LOW_AVAILABLE_GIB - CL.GEMINI_MAX_LIVE * CL.GEMINI_JOB_GIB > TS.MEM_RESERVE_GIB
+    assert CL.GEMINI_LOW_AVAILABLE_GIB - CL.CS.setting("ticket_lane.gemini_max_live") * CL.GEMINI_JOB_GIB > TS.MEM_RESERVE_GIB
 
 
 def t_gemini_pacing_is_the_account_plans_leave_line():
@@ -957,7 +961,7 @@ def t_gemini_work_goes_to_the_work_desktop_when_archmagi_has_no_room():
     t = _Tick(lean=True, gemini=G_LINE, desktop=DESK)
     rd = _tick({"P": _item(effect=NOTEST)}, t, apply=True)
     assert _waits(rd, "P")[0] and t.remote == [] and t.codex == [], (rd["items"]["P"], t.remote)
-    assert CL.GEMINI_DESKTOP_MAX_LIVE >= 1
+    assert CL.CS.setting("ticket_lane.gemini_desktop_max_live") >= 1
 
 
 def t_the_work_desktop_takes_no_mod_or_live_work():

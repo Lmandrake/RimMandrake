@@ -935,6 +935,7 @@ def prompt(role, mode, trigger, reading, budget, cap, spent, unit, rows=None, re
     `run_max_s` (wall time) and the after-the-fact accounting (supervise_roles), both the Dispatcher's (F2).
     `scope` (default `mode`; "incident" for an incident-only run) picks `inline_by_mode`: those sections of the
     instructions ride in the message, so the run does not open the file (RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED)."""
+    from steering_numbers import BRIEF_POINTER
     inline, blind_doc = inline_instructions(role, scope or mode, root)
     lines = ["[RimFlow Dispatcher — a program, not a person; role launch %s]" % unit,
              ("You are the RimFlow %s role, run headless by the Dispatcher. Your instructions for this trigger are "
@@ -943,7 +944,7 @@ def prompt(role, mode, trigger, reading, budget, cap, spent, unit, rows=None, re
              "You are the RimFlow %s role, run headless by the Dispatcher. Read %s and do what it says for this "
              "trigger, then stop." % (role["name"], role["instructions"]),
              ("INLINE INSTRUCTIONS UNAVAILABLE (%s): read the file instead." % blind_doc) if blind_doc else "",
-             "Trigger: %s %s." % (mode, trigger)]
+             "Trigger: %s %s." % (mode, trigger), BRIEF_POINTER]
     if mode == "alarm" and rows:
         # the alarm rows and the instructions that apply, so the run does not spend turns finding them
         # (OPS_ROLE_SHRINK_RUN_COST; `scope_by_mode` is schedule data)

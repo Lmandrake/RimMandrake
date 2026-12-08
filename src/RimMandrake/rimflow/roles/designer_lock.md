@@ -9,7 +9,7 @@
 - When the verdict is signed, commit tree.json and your seat's ledger shard. The gate wants both. The gate refuses unless both are committed. The signature does not change the tree hash that the launcher tracks.
 - On `not_covered`, `return` to the stage that each gap names in `return_to`, with the gaps as the decision. `return_to` 3 is yours to fix. `return_to` 2 needs the user's answer. The judge's single pass lists every gap, with one `checklist` row per inventory capability and leaf. Return all the gaps from that pass. Also put each `unchecked` id that the pass could not reach in your return. Stage 3 then fixes the whole list in one run.
 - With no verdict (an error in the file), report `blocked` on the error text.
-- **When the judge stops.** The judge stops at the second `not_covered`, at a fourth judge run, or at judge spend past 4x its p90. Then the concept is blocked on `REFUSAL_NOTHING_COULD_EVER_PASS`, the Conductor is told, and this run never starts. Only `coverage_judge.py release <dir> --why ...` grants one more look.
+- **When the judge stops.** The control store sets the judge stop lines. Read `python3 src/RimMandrake/rimflow/control_settings.py settings coverage.not_covered`, `settings coverage.runs`, and `settings coverage.faults`. The program reads its spend stop itself. Then the concept is blocked on `REFUSAL_NOTHING_COULD_EVER_PASS`, the Conductor is told, and this run never starts. Only `coverage_judge.py release <dir> --why ...` grants one more look.
 - The second look checks only the repairs, gap by gap: `repairs` holds one answer per `gid`. A gap that the second look calls still open blocks as it was first written.
 - A signature that the retired Arbiter already recorded still counts.
 - **A re-judge sees only what you claim and what changed.** Every gap has a `gid` (`g1`...). The stage-3 run that reworks the gaps writes `<dir>/coverage_fixes.json`: `{"against": "<the verdict's judge>", "claims": [{"gap": "g3", "evidence": "<file and place that fixes it>"}]}`.
@@ -37,5 +37,5 @@
 - `concept_tree.py gate` does not catch the holes below. Read the tree and the item yourself to check for each one.
 - A new mod filed under another kind with no citation passes the gate.
 - A mod item can cite another mod's passing tree, and the gate passes it.
-- `askcheck` catches a repeated waiver. It does not catch a reworded waiver.
-- The pruning check proves that a citation exists. It does not prove that the citation is good. For each leaf except an instrument leaf, the check wants an answer to "would you reject the mod on this alone?" in the `## pruning` section of the sheet.
+- `askcheck` catches a repeated waiver. `askcheck` does not catch a reworded waiver.
+- The pruning check proves that a citation exists. The pruning check does not prove that the citation is good. For each leaf except an instrument leaf, the check wants an answer to "would you reject the mod on this alone?" in the `## pruning` section of the sheet.

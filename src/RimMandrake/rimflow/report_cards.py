@@ -1112,7 +1112,7 @@ def wants_reload(text):
 
 
 def context_reload_due(context_tokens, ceiling=None):
-    """True when the segment's context reached or passed holder_context_ceiling_tokens (400k).
+    """True when the segment's context reached or passed the store setting context.holder_max_tokens.
     Never a tick stop: the run finishes the natural boundary in hand and reloads inside its unit."""
     if ceiling is None:
         import modledger as ML
@@ -1568,7 +1568,7 @@ CARDS_RULE = "\n".join([
     "plan as one pass, with no change to the mod inside it, each run recorded with `maturation.py live-row`; make the "
     "repairs offline as one batch after the pass, and run again only the scenarios they touch. End when every card "
     "before his walk reads complete, when nothing is left but his acts, or at a real stop.",
-    "- A full context is not a stop. At the first natural boundary after 400,000 tokens, record your game state in "
+    "- A full context is not a stop. Read `./pipe settings context.holder_max_tokens`; at the first natural boundary past that line, record your game state in "
     "`session.checkpoint` (game, deployed build, staged scene save), write your state file, note `state saved, "
     "restart me`, and end the session. Your unit starts a fresh segment in the same clone and under the same game lock. "
     "The new segment reconciles first and re-measures nothing that already stands.",

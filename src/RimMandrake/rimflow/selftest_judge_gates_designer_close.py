@@ -234,13 +234,14 @@ def judge_concept(root):
 
 def t_stale_refusal_counts_no_strike(tmp):
     gap = {"what": "w", "where": "x", "return_to": 3}
-    saved = {k: getattr(CJ, k) for k in ("CONTRACT", "delta_plan", "NOT_COVERED_LIMIT")}
+    saved = {k: getattr(CJ, k) for k in ("CONTRACT", "delta_plan")}
+    saved_limit = CJ.CS.setting("coverage.not_covered")
     saved_ct = (CT.coverage_problem, DS.exam_errors, DS.owner_away, RC.status)
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}
     try:
         CJ.CONTRACT = False
         CJ.delta_plan = lambda d, prior, read=None: None
-        CJ.NOT_COVERED_LIMIT = 1
+        CJ.CS.set_values({"coverage.not_covered": 1}, "selftest stops on one refusal")
         CT.coverage_problem = lambda d, repo, tree: "no coverage signature"
         DS.exam_errors = lambda ex, d, st, repo=None: []
         DS.owner_away = lambda: (False, "selftest: attended")
@@ -275,6 +276,7 @@ def t_stale_refusal_counts_no_strike(tmp):
               not rec.get("stale_inputs") and CJ.is_refusal(st["coverage_rounds"][-1])
               and DS.refusals_since_loop(st) == 1 and "stopped" in msg and st.get("status") == "blocked", (msg, rec))
     finally:
+        CJ.CS.set_values({"coverage.not_covered": saved_limit}, "restore selftest coverage stop")
         for k, v in saved.items():
             setattr(CJ, k, v)
         CT.coverage_problem, DS.exam_errors, DS.owner_away, RC.status = saved_ct

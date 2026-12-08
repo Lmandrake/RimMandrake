@@ -17,7 +17,7 @@ several live games.
   game:<name>` or when the user's OWNER hold is released.
 - Give the user the grid key (`grid_key.md` in the capture folder) and the save path.
 - Stage each walk and each look with `python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game <game>` (`--config <F>`
-  for another save). It writes the mod list, restarts the game, loads, pauses and labels each station: write each
+  for another save). `walk_stage.py` writes the mod list, restarts the game, loads, pauses and labels each station: write each
   `test_now` in `walk_stage.json` first. Use no other loader.
 - A green table says nothing of the picture. Before you say ready, a fresh judge reads each station with its effect
   running: `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <sha> --game <game>`.
@@ -32,8 +32,9 @@ several live games.
 - A station fails: launch a live fixer at once, as a subagent of this window (the user's order for a walk sitting), on the
   game in view. Explore, change, deploy and look together, passing on each finding as it comes. File no
   ticket until there is more than a problem. Records, test rows and landing come after the user sees the fix work.
-  The hook `block_agent_over_slots.py` allows any number of subagents within 20 minutes of the user's last typed message,
-  else two.
+  The hook `block_agent_over_slots.py` reads the away interval and the helper limit from the control store.
+  Read `python3 src/RimMandrake/rimflow/control_settings.py settings slot_allocator.presence.afk_min` and
+  `python3 src/RimMandrake/rimflow/control_settings.py settings slot_allocator.conductor_window.cap_n`.
 
 ## After the walk
 - Run `./pipe on game:ArchBig --why "walk over"` (or the game you held).
@@ -47,8 +48,8 @@ Save the staged look as a keeper save named in the item's note. Give the game ba
 once. Never park the game, hold the bridge or stop a visit for the look. When the user sits down, restage it.
 
 ## The early look
-- With the user at the desk and the page showing "early look ready" for a mod, offer about ten minutes on the unfinished
-  build, on the game and save the line names, with its grid key. Never hold a game or a stage for it.
+- When the user is present and the page shows "early look ready", offer a short look at the unfinished build.
+  Use the game and save that the line names, with its grid key. Never hold a game or a stage for it.
 - No time: `python3 src/RimMandrake/rimflow/early_look.py skip <Mod> --why "<his words or: no time>"`.
 - After the look: `python3 src/RimMandrake/rimflow/early_look.py looked <Mod> --findings "<his words>"`, then land
   the record with `./publish`. The findings go to the next builder and move no stage.

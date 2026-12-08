@@ -63,7 +63,7 @@ def test_pure():
     check(g("OWNER", "BENCH", 99_999, "fly the flyer", False, owner=(True, "q"))[1], "quiet OWNER hold, flight -> refused")
     now = 2_000_000_000
     ok, txt = OI.verdict({"chat prompt": now - 600, "OWNER ledger event": now - 7200}, [], now=now)
-    check(not ok and OI.iso(now - 600) in txt and "chat prompt" in txt and OI.iso(now - 600 + OI.WINDOW_S) in txt,
+    check(not ok and OI.iso(now - 600) in txt and "chat prompt" in txt and OI.iso(now - 600 + OI.window_seconds()) in txt,
           "verdict: a prompt 10 min ago refuses, naming its time, source and when it frees (%s)" % txt)
     ok, txt = OI.verdict({"chat prompt": now - 3000, "hold since": now - 7200, "./bridge": None}, [], now=now)
     check(ok, "verdict: last act 50 min ago -> takeable (%s)" % txt)
@@ -74,7 +74,7 @@ def test_pure():
     check(not ok and "UNMEASURED" in txt, "verdict: an unmeasured source refuses even when the rest is old (%s)" % txt)
     ok, txt = OI.verdict({}, [], now=now)
     check(ok, "verdict: nothing recorded and nothing unmeasured -> takeable (%s)" % txt)
-    check(OI.WINDOW_S == model.BRIDGE_STALE_SECONDS == 20 * 60, "the window is his 20 min (AFK, owner 2026-12-07)")
+    check(OI.window_seconds() == model.bridge_stale_seconds() == 20 * 60, "the window is his 20 min (AFK, owner 2026-12-07)")
 
 
 def _human(age_s, text="hello"):

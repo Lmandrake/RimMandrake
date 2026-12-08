@@ -710,7 +710,7 @@ On 2026-11-14 he agreed the lock rule. That rule is now the answer to question 6
 - One, three or five.
 - The trade: the narrow points are the games and his own time. More mods advancing means more waiting at stages 6 and 8, and more half-finished work.
 - **Recommendation:** three.
-- The number of live runs at once is a different number: `max_live` in `src/RimMandrake/rimflow/maturation_dispatch.json`.
+- The number of live runs at once is a different number: `mod_pipeline.max_live` in the control store (`./pipe settings mod_pipeline.max_live`).
 
 **10. The light path: what may a small change skip?**
 

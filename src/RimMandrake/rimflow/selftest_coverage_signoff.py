@@ -43,10 +43,10 @@ def t_strikes_count_from_the_last_sign_off(tmp):
 
 
 def t_runs_and_spend_count_from_the_last_sign_off(tmp):
-    runs = [NC, OK] * CJ.JUDGE_RUNS_MAX            # 2x the run cap, every episode ending in a sign-off
+    runs = [NC, OK] * CJ.CS.setting("coverage.runs")            # 2x the run cap, every episode ending in a sign-off
     check("runs-and-spend-count-from-the-last-sign-off: runs before the last sign-off are not counted",
           CJ.stop_reason(st(runs + [NC])) is None, CJ.stop_reason(st(runs + [NC])))
-    big = CJ.JUDGE_SPEND_MAX                       # one round alone reaches the spend cap
+    big = CJ.CS.setting("coverage.spend_tokens")                       # one round alone reaches the spend cap
     check("runs-and-spend-count-from-the-last-sign-off: spend before the last sign-off is not counted",
           CJ.stop_reason(st([OK, NC], tokens=big // 2 + 1)) is None, CJ.stop_reason(st([OK, NC], tokens=big // 2 + 1)))
     s = st([OK, NC], tokens=big)
@@ -57,13 +57,13 @@ def t_runs_and_spend_count_from_the_last_sign_off(tmp):
 
 
 def t_the_strike_limit_still_binds_without_a_sign_off(tmp):
-    for vs in ([NC] * CJ.NOT_COVERED_LIMIT, [OK] + [NC] * CJ.NOT_COVERED_LIMIT, [NC, OK] + [NC] * CJ.NOT_COVERED_LIMIT):
+    for vs in ([NC] * CJ.CS.setting("coverage.not_covered"), [OK] + [NC] * CJ.CS.setting("coverage.not_covered"), [NC, OK] + [NC] * CJ.CS.setting("coverage.not_covered")):
         why = CJ.stop_reason(st(vs))
         check("the-strike-limit-still-binds-without-a-sign-off: %s stops" % ",".join(vs), bool(why), why)
-    why = CJ.stop_reason(st([NC], tokens=CJ.JUDGE_SPEND_MAX))
+    why = CJ.stop_reason(st([NC], tokens=CJ.CS.setting("coverage.spend_tokens")))
     check("the-strike-limit-still-binds-without-a-sign-off: the spend cap binds with no sign-off",
           bool(why) and "spend" in why, why)
-    errs = st([OK] + [None] * CJ.JUDGE_RUNS_MAX)
+    errs = st([OK] + [None] * CJ.CS.setting("coverage.runs"))
     for r in errs["coverage_rounds"][1:]:
         r.update(error="exited 1", error_kind="judge")
     why = CJ.stop_reason(errs)
@@ -85,10 +85,10 @@ def t_a_sign_off_after_a_release_ends_the_release(tmp):
 
 
 def t_malformed_verdicts_are_not_reset_by_a_sign_off(tmp):
-    s = st([BAD] * CJ.MALFORMED_LIMIT + [OK])
+    s = st([BAD] * CJ.CS.setting("judge.malformed_limit") + [OK])
     why = CJ.stop_reason(s)
     check("malformed-verdicts-are-not-reset-by-a-sign-off: no release", bool(why) and "malformed" in why, why)
-    s = st([BAD] * CJ.MALFORMED_LIMIT + [OK], releases=[{"rounds_at": 0}])
+    s = st([BAD] * CJ.CS.setting("judge.malformed_limit") + [OK], releases=[{"rounds_at": 0}])
     why = CJ.stop_reason(s)
     check("malformed-verdicts-are-not-reset-by-a-sign-off: after a release", bool(why) and "malformed" in why, why)
 

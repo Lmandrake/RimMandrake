@@ -4,7 +4,7 @@
 Page: design/specs/2026-11-29-machine-load-watch/boundary.md (promise the-alarm-reads-its-own-line). Item:
 RELAPSE_DISK_FIX_DIED_TWICE. Incident disk-20261130002131 relapsed twice in 24 h on 2026-11-30 because the alarm rang
 at the line that every launch gate steers the load to: the load hovers on that line, and each crossing read as a fix
-that died. list_dispatch.json alarm_load_per_core gives the alarm a line of its own; absent, it is the launch line.
+that died. The control-store alarm_load_per_core gives the alarm a line of its own. Explicit legacy configurations without that key use the launch line.
 The unit cases call machine_line with a stated cfg; the last case runs the real `ops_watch.py run --family disk` CLI on
 the rules fixture (the harness of selftest_ops_watch_machine_load.py). No ssh runs."""
 import sys
@@ -41,16 +41,22 @@ def t_the_alarm_reads_its_own_line():
 
 
 def t_the_real_pass_rings_at_the_alarm_line():
-    fx = ML.lane_cfg(T.FIXTURE_ROOT / "rimflow/list_dispatch.json")
-    line = float(fx.get("alarm_load_per_core") or fx["machine_load_per_core"]) * 14
-    k, al, _b = T.cli_pass("alarm_line", dict(T.all_quiet(), here=T.text(line + 3, line + 2, line + 1, 14)))
-    pt = k.get(KEY) or {}
-    T.check("pass: the real disk pass rings over the fixture's alarm line and names it in the cause",
-            pt.get("v") == 1 and ("%g" % line) in str((pt.get("x") or {}).get("cause"))
-            and len(T.alarms_for(al)) == 1, pt)
-    lp = k.get("disk.load5_here") or {}
-    T.check("pass: the load point carries the alarm line beside the launch line",
-            (lp.get("x") or {}).get("alarm_line") == line, lp.get("x"))
+    line = ML.alarm_line_of(14)[0]
+    T.check("pass: typed fixture keeps the alarm above the launch line", line > ML.line_of(14)[0], line)
+    for name, load, expected in (("below", line - 0.01, 0), ("at", line, 1), ("past", line + 1, 1)):
+        k, al, _b = T.cli_pass("alarm_line_" + name,
+                             dict(T.all_quiet(), here=T.text(load, load, load, 14)))
+        pt = k.get(KEY) or {}
+        T.check("pass: %s the alarm line reads %d in the real disk pass" % (name, expected),
+                pt.get("m") == "MEASURED" and pt.get("v") == expected
+                and len(T.alarms_for(al)) == expected, pt)
+        lp = k.get("disk.load5_here") or {}
+        T.check("pass: %s load point carries distinct alarm and launch lines" % name,
+                (lp.get("x") or {}).get("alarm_line") == line
+                and (lp.get("x") or {}).get("line") == T.LAUNCH_PER * 14, lp.get("x"))
+        if expected:
+            T.check("pass: %s cause names the alarm line" % name,
+                    ("alarm line of %g" % line) in str((pt.get("x") or {}).get("cause")), pt)
 
 
 def main():

@@ -73,6 +73,7 @@ else:
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import brief_text  # noqa: E402
+import control_settings as CS  # noqa: E402
 
 ALARM_ID = "REFUSAL_NOTHING_COULD_EVER_PASS"
 REAL_DIR = "/mnt/d/ClaudeWork/rimmandrake/refusal_contract"
@@ -202,7 +203,6 @@ STOP = set("a an the it this that these those is are be been was were to of in o
 MIN_WORDS = 3
 CLAUSE_REPAIR_AT = 3        # the 3rd refusal of one clause on one item (spec section 3)
 ITEM_ALARM_AT = 4           # the 4th refused verdict on one item
-MALFORMED_ALARM_AT = 2      # a 2nd malformed verdict from one brief on one item
 FAMILY_WINDOW, FAMILY_RATE = 20, 0.70
 FAMILY_ALL_WINDOW, FAMILY_ALL_ITEMS = 8, 3
 FAMILY_KEEP = 50
@@ -596,7 +596,7 @@ def submit(verdict, given=None, now=None):
             res["pointer"] = _store(stored)
             if item and fam:
                 it["malformed"][fam] = it["malformed"].get(fam, 0) + 1
-                if it["malformed"][fam] >= MALFORMED_ALARM_AT:
+                if it["malformed"][fam] >= CS.setting("judge.malformed_limit"):
                     _write(counters_path(), c)
                     res["alarms"].append(alarm("family:%s" % fam, "brief FAILED: %d malformed verdicts in a row on %s"
                                                % (it["malformed"][fam], item), now, family=fam,

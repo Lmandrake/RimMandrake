@@ -191,11 +191,10 @@ def decide(now, mods):
         return {"state": "none", "reason": "no filler brake"}
     # Planned lazily (fill_plan reads every filler job: one per mod made a pass over 120 s, 2026-11-17). Only `held` is
     # mod-specific; every other verdict is the lane's, the same for every mod, so the first mod that is not held settles it.
-    cap = int(os.environ.get("TESTQ_FILL_CAP") or T.FILL_CAP_DEFAULT)
     plans, unmeasured, mod = {}, {}, None
     for m in mods:
         try:
-            p = T.fill_plan(m, 1, cap, now=now)
+            p = T.fill_plan(m, 1, None, now=now)
         except Exception as e:      # could not look: neither braked nor clear
             unmeasured[m] = "%s: %s" % (type(e).__name__, str(e)[:120])
             continue

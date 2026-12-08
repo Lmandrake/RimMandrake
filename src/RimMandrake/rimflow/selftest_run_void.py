@@ -131,18 +131,18 @@ def judge_rounds(CJ):
        "four timed-out judge rounds (no error_kind: written before it) spend no judge run (%s)" % CJ.stop_reason(dead))
     ok(len(CJ.rounds(dead, voids=True)) == 4 and all(r.get("void_system") for r in CJ.rounds(dead, voids=True)),
        "rounds(voids=True) keeps them, each marked void_system with its cause")
-    big = {"coverage_rounds": [rnd(n, error="x", error_kind="system", tokens=CJ.JUDGE_SPEND_MAX) for n in range(2)]}
+    big = {"coverage_rounds": [rnd(n, error="x", error_kind="system", tokens=CJ.CS.setting("coverage.spend_tokens")) for n in range(2)]}
     ok(CJ.stop_reason(big) is None, "a dead round's spend is not judge spend (shown apart): %s" % CJ.stop_reason(big))
     own = {"coverage_rounds": [rnd(n, error="no well-formed verdict (exit 0)", error_kind="judge") for n in range(4)]}
     ok(str(CJ.stop_reason(own)).startswith("4 judge runs"),
        "a judge that answered with no well-formed verdict is its own failure: it counts (%s)" % CJ.stop_reason(own))
     mal = {"coverage_rounds": [rnd(n, verdict="malformed", void_system="a re-ask of its refusal records died")
-                               for n in range(CJ.MALFORMED_LIMIT)]}
+                               for n in range(CJ.CS.setting("judge.malformed_limit"))]}
     ok(CJ.stop_reason(mal) is None, "a malformed verdict left by a dead re-ask counts toward no malformed cap")
-    mal2 = {"coverage_rounds": [rnd(n, verdict="malformed") for n in range(CJ.MALFORMED_LIMIT)]}
+    mal2 = {"coverage_rounds": [rnd(n, verdict="malformed") for n in range(CJ.CS.setting("judge.malformed_limit"))]}
     ok("malformed" in str(CJ.stop_reason(mal2)), "a judge's own malformed verdicts still stop judging")
     loop = {"coverage_rounds": [rnd(n, error="the judge did not answer: x", error_kind="system")
-                                for n in range(CJ.JUDGE_FAULT_LIMIT)]}
+                                for n in range(CJ.CS.setting("coverage.faults"))]}
     why = str(CJ.stop_reason(loop))
     ok("system cause" in why and "no look, run or spend was counted" in why,
        "a judge that only dies stops at JUDGE_FAULT_LIMIT, as a system fault, never a spent look (%s)" % why[:90])

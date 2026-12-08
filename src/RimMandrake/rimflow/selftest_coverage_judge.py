@@ -215,8 +215,8 @@ def main():
     CT.sign = fake_sign
     # these cases judge one concept a dozen times: the loop limit is selftest_coverage_judge_loop's to test, so it is
     # lifted here, and any alarm a case raised would land in a temp dir, never the real rows
-    CJ.NOT_COVERED_LIMIT = CJ.JUDGE_RUNS_MAX = 10 ** 6
-    CJ.JUDGE_SPEND_MAX = 10 ** 15
+    CJ.CS.set_values({name: CJ.CS.DECLARATIONS[name].value_type.bounds[1] for name in
+                      ("coverage.not_covered", "coverage.runs", "coverage.spend_tokens")}, "selftest lifts coverage stops")
     # an alarm a case raises tells through incident.signal: the ops dir and the dispatcher state must be temp too, or a
     # tripped case opens a real incident for the Conductor (it did once: refusals-20261112233646)
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}

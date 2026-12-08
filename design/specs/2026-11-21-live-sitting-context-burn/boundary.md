@@ -82,9 +82,9 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_contin
 
 ## LIMITS
 
-- `RESUME_WHOLE_MAX_TOKENS` = 150,000 for a manual resume and for automatic continuations without a LEFT OPEN
-  checkpoint (`left_open_continue.py`). The 350,000-token checkpoint limit and its evidence are on the
-  [Warm runs boundary](../2026-12-01-slender-pipeline/warm-runs/boundary.md).
+- The manual-resume and ordinary-continuation line is `context.resume_max_tokens` in the control store.
+  The LEFT OPEN checkpoint line is `context.checkpoint_resume_max_tokens`. Read each current value with
+  `./pipe settings <setting>`. The holder line is separate: `context.holder_max_tokens`.
   Danger: a resume carries the session's whole context
   into every request, and on a cache miss (past the 1 h cache life, or on a model change) its first request writes all
   of it again. Evidence, 2026-11-21 (`results.md` §(1)): three resumes of 252k to 362k contexts cost 0.72M to 1.20M
@@ -97,3 +97,21 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_contin
   bound is never looser than it says.
 
 Later lists beside this page: `polish.md`.
+
+## Store context settings
+
+Code: `src/RimMandrake/rimflow/left_open_continue.py`, `src/RimMandrake/rimflow/modledger.py`.
+Checks: `src/RimMandrake/rimflow/selftest_steering_context.py`.
+
+- **test_resume_reads_store.** A change of `context.resume_max_tokens` changes the next ordinary resume decision.
+  A missing progress record still preserves the session; an unreadable context with progress still starts fresh.
+- **test_checkpoint_reads_store.** A change of `context.checkpoint_resume_max_tokens` changes the next checkpoint
+  continuation decision.
+- **test_bundle_checkpoint_reads_store.** A work bundle reads the current checkpoint line when it chooses a session.
+- **test_holder_reads_store.** A change of `context.holder_max_tokens` changes the next holder rotation decision and
+  the reduced session's `rotate_due` state. `modledger.config` exposes that live setting under the existing
+  `holder_context_ceiling_tokens` field for callers of that interface; the JSON file declares no value for it.
+
+- **test_packet_budget_reads_store.** A change of `modledger.packet_budget_tokens` changes whether the next packet fits.
+- **test_lease_idle_reads_store.** A change of `modledger.lease_idle_minutes` changes whether an idle holder may write
+  its next lease renewal. `modledger.config` projects both settings into its public interface at each call.

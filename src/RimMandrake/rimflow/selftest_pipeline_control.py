@@ -129,12 +129,12 @@ def test_verbs_and_coverage(st):
     run("limit", "Rx", "coverage_runs", "default", "--why", "back to the shipped limit")
     check("4 judge runs" in (CJ.stop_reason(st2) or ""), "limit default restores the shipped 4", CJ.stop_reason(st2))
     st3 = concept(dict(st, mod="Nx", coverage_releases=[], coverage_rounds=[{"judge": "j%d" % i, "verdict": "not_covered", "tokens": 1}
-                                                          for i in range(CJ.NOT_COVERED_LIMIT)]))
+                                                          for i in range(CJ.CS.setting("coverage.not_covered"))]))
     check("not_covered" in (CJ.stop_reason(st3) or ""), "NOT_COVERED_LIMIT not_covered verdicts stop judging (base)", CJ.stop_reason(st3))
     run("add", "Nx", "coverage_not_covered", "-1", "--why", "one was a harness fault")
     check(CJ.stop_reason(st3) is None, "forgiving one not_covered lets judging go on", CJ.stop_reason(st3))
     st4 = concept(dict(st, mod="Bx", coverage_releases=[], coverage_rounds=[{"judge": "j%d" % i, "verdict": "malformed", "tokens": 1}
-                                                          for i in range(CJ.MALFORMED_LIMIT)]))
+                                                          for i in range(CJ.CS.setting("judge.malformed_limit"))]))
     check("malformed" in (CJ.stop_reason(st4) or ""), "malformed verdicts stop judging (base)", CJ.stop_reason(st4))
     run("add", "Bx", "coverage_malformed", "-1", "--why", "a broken pipe, not the brief")
     check("malformed" not in (CJ.stop_reason(st4) or ""), "forgiving one malformed verdict lifts that stop",
@@ -211,9 +211,9 @@ def test_mutant():
 # docstring) outside a census reader, in a function that does not read the store, is a bypass.
 LIMIT_TOKENS = {
     "granted_look": [],     # a code shape, not a name: its one reader is listed and checked above
-    "coverage_runs": ["JUDGE_RUNS_MAX"],
-    "coverage_not_covered": ["NOT_COVERED_LIMIT"],
-    "coverage_malformed": ["MALFORMED_LIMIT"],
+    "coverage_runs": ["coverage.runs"],
+    "coverage_not_covered": ["coverage.not_covered"],
+    "coverage_malformed": ["judge.malformed_limit"],
     "blind_cycles_visit": ["blind_auto_cycles_per_visit"],
     "blind_cycles_total": ["CYCLE_LIMIT"],
     "ingame_runs_visit": ["ingame_auto_runs_per_visit"],
@@ -283,6 +283,9 @@ def test_reader_census():
                     with open(path, encoding="utf-8") as fh:
                         body = fh.read()
                 ok = re.search(r"PC\.(used|limit)\([^)]*%s" % read_rx(res), body) is not None
+                # The generic refusal alarm shares the setting, but does not spend the coverage consumable.
+                if (name, fn, tok) == ("refusal_contract.py", "submit", "judge.malformed_limit"):
+                    ok = 'CS.setting("judge.malformed_limit")' in body
                 seen += 1
                 check(ok, "%s:%d %s uses %s (%s) %s" % (name, line, fn, tok, res, "through the store" if ok else
                                                          "WITHOUT the store: a bypass"))

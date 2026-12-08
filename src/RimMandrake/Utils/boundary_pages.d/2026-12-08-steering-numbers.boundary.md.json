@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-08-steering-numbers/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_steering_numbers.py"
+}

@@ -85,7 +85,7 @@ def ek_designer_fixable(base, rounds, ops):
     root = os.path.join(base, "ekfix")
     d = concept(root)
     judge = Judge(replay_answers(rounds))
-    out = [CJ.run(d, root, judge, now=1794000000 + 1200 * i) for i in range(CJ.NOT_COVERED_LIMIT - 1)]
+    out = [CJ.run(d, root, judge, now=1794000000 + 1200 * i) for i in range(CJ.CS.setting("coverage.not_covered") - 1)]
     check("fixable: refusals below the limit leave rework available",
           all(r[0].get("verdict") == "not_covered" and not r[0].get("stopped")
               and not r[0].get("parked") for r in out), out)
@@ -100,11 +100,11 @@ def ek_designer_fixable(base, rounds, ops):
           and st.get("status") != "waiting_owner" and not os.path.exists(os.path.join(d, DS.PARK_FILE)),
           (msg, st.get("park"), st.get("status")))
     rest = [CJ.run(d, root, judge, now=1794020000 + 1200 * i)
-            for i in range(len(rounds) - CJ.NOT_COVERED_LIMIT)]
+            for i in range(len(rounds) - CJ.CS.setting("coverage.not_covered"))]
     st = DS.load_state(d)
     alarms = RC.open_alarms()
     check("fixable: the brake stops judging at the limit, blocked on the fixed-id alarm",
-          judge.calls == CJ.NOT_COVERED_LIMIT and rec.get("stopped") and all(r[0].get("stopped") for r in rest)
+          judge.calls == CJ.CS.setting("coverage.not_covered") and rec.get("stopped") and all(r[0].get("stopped") for r in rest)
           and st.get("status") == "blocked"
           and str(st.get("blocked_on") or "").startswith(RC.ALARM_ID) and not st.get("park"),
           (judge.calls, msg, st.get("status"), st.get("blocked_on")))
@@ -157,12 +157,12 @@ def ek_unattended(base, rounds, ops):
     check("away: round 1's refusal is judged and does not park", judge.calls >= 1 and not out[0][0].get("parked")
           and not out[0][0].get("stopped"), out[0][1])
     check("away: the refusal at the limit parks the concept",
-          out[CJ.NOT_COVERED_LIMIT - 1][0].get("verdict") == "not_covered"
-          and "refused %d times" % CJ.NOT_COVERED_LIMIT in str(out[CJ.NOT_COVERED_LIMIT - 1][0].get("parked")),
-          out[CJ.NOT_COVERED_LIMIT - 1][1])
+          out[CJ.CS.setting("coverage.not_covered") - 1][0].get("verdict") == "not_covered"
+          and "refused %d times" % CJ.CS.setting("coverage.not_covered") in str(out[CJ.CS.setting("coverage.not_covered") - 1][0].get("parked")),
+          out[CJ.CS.setting("coverage.not_covered") - 1][1])
     check("away: rounds after the limit never launch a judge",
-          judge.calls == CJ.NOT_COVERED_LIMIT and all(o[0].get("parked") for o in out[CJ.NOT_COVERED_LIMIT:]),
-          (judge.calls, [o[1] for o in out[CJ.NOT_COVERED_LIMIT:]]))
+          judge.calls == CJ.CS.setting("coverage.not_covered") and all(o[0].get("parked") for o in out[CJ.CS.setting("coverage.not_covered"):]),
+          (judge.calls, [o[1] for o in out[CJ.CS.setting("coverage.not_covered"):]]))
     st = DS.load_state(d)
     page = open(os.path.join(d, DS.PARK_FILE)).read() if os.path.exists(os.path.join(d, DS.PARK_FILE)) else ""
     check("away: status waiting_owner, park kind second_refusal, written once",
@@ -175,7 +175,7 @@ def ek_unattended(base, rounds, ops):
           and st["park"]["quick_look"] is False, st["park"])
     check("away: plan says parked", CJ.plan(d, root)[0] == "parked", CJ.plan(d, root))
     check("away: the Designer's pre-launch step exits 3 and launches no judge",
-          CJ.main(["run", d]) == CJ.STOP_EXIT and judge.calls == CJ.NOT_COVERED_LIMIT)
+          CJ.main(["run", d]) == CJ.STOP_EXIT and judge.calls == CJ.CS.setting("coverage.not_covered"))
     r = refused(CJ.release, d, "the Conductor wants one more look")
     check("away: a release (a seat's word) cannot lift a park", r and "only his word" in r, r)
     r = refused(DS.open_run, d, "run-after-park", repo=root)
@@ -211,7 +211,7 @@ def ek_unattended(base, rounds, ops):
     rec, msg = CJ.run(d, root, judge)
     st = DS.load_state(d)
     check("lift: at the look limit the park lifts into the stopped hold, with no further judge",
-          judge.calls == CJ.NOT_COVERED_LIMIT and rec.get("stopped") and not rec.get("signed")
+          judge.calls == CJ.CS.setting("coverage.not_covered") and rec.get("stopped") and not rec.get("signed")
           and st["status"] == "blocked" and st["blocked_on"].startswith(RC.ALARM_ID)
           and "park" not in st and len(st.get("parks") or []) == 1
           and st["parks"][0].get("lifted_at") and st.get("loop_since") == st["parks"][0]["lifted_at"],
@@ -301,21 +301,21 @@ def healthy(base):
     root = os.path.join(base, "healthy")
     d = concept(root)
     g = [{"what": "a", "where": "x", "return_to": 3, "ids": ["l1"], "new_since": "first"}]
-    judge = Judge([answer("not_covered", g, 700000)] * (CJ.NOT_COVERED_LIMIT - 1)
+    judge = Judge([answer("not_covered", g, 700000)] * (CJ.CS.setting("coverage.not_covered") - 1)
                   + [answer("covered", [], 700000, {"g1": True},   # the judge says g1 is repaired, with its row:
                             [{"id": "l1", "parts": [{"what": "l1", "ok": True}]}])])   # a slot closes on a row (64a1eda328)
-    recs = [CJ.run(d, root, judge, now=1794200000 + i)[0] for i in range(CJ.NOT_COVERED_LIMIT)]
+    recs = [CJ.run(d, root, judge, now=1794200000 + i)[0] for i in range(CJ.CS.setting("coverage.not_covered"))]
     st = DS.load_state(d)
     check("healthy attended walk: refusals below the limit then covered -> signed, never parked",
-          judge.calls == CJ.NOT_COVERED_LIMIT and recs[-1]["signed"] and not any(r.get("parked") for r in recs) and "park" not in st,
+          judge.calls == CJ.CS.setting("coverage.not_covered") and recs[-1]["signed"] and not any(r.get("parked") for r in recs) and "park" not in st,
           [(r.get("verdict"), r.get("parked")) for r in recs])
     DS.owner_away = AWAY
     root = os.path.join(base, "healthy_away")
     d = concept(root)
-    judge = Judge([answer("not_covered", g, 700000)] * (CJ.NOT_COVERED_LIMIT - 1)
+    judge = Judge([answer("not_covered", g, 700000)] * (CJ.CS.setting("coverage.not_covered") - 1)
                   + [answer("covered", [], 700000, {"g1": True},   # the judge says g1 is repaired, with its row:
                             [{"id": "l1", "parts": [{"what": "l1", "ok": True}]}])])   # a slot closes on a row (64a1eda328)
-    recs = [CJ.run(d, root, judge, now=1794300000 + i)[0] for i in range(CJ.NOT_COVERED_LIMIT)]
+    recs = [CJ.run(d, root, judge, now=1794300000 + i)[0] for i in range(CJ.CS.setting("coverage.not_covered"))]
     check("healthy away: one refusal then covered -> signed (away parks the second refusal, not the first)",
           recs[-1].get("signed") and not any(r.get("parked") for r in recs), recs)
 

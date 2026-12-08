@@ -28,6 +28,13 @@ import time_budget  # noqa: E402
 REPO = Path(C.REPO)
 MIGRATION_COMMAND = "python3 src/RimMandrake/rimflow/control_settings.py migrate"
 STEPS = {
+    "steering-judges": 2,
+    "steering-context": 2,
+    "steering-rest": 2,
+    "steering-testing": 2,
+    "steering-bundles": 2,
+    "steering-restart": 2,
+
     "ticket-lane-steering": 1,
     "mod-pipeline-steering": 1,
     "holds-and-pauses": 1,
@@ -47,6 +54,14 @@ STEPS = {
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
 READ_WAIT_S = 3.0
+
+
+# These older public keys are unit projections of one owner-presence policy, not independent controls.
+SETTING_ALIASES = {
+    "slot_allocator.presence.bench_min": ("slot_allocator.presence.afk_min", 1),
+    "slot_allocator.conductor_window.open_min": ("slot_allocator.presence.afk_min", 1),
+    "role_schedule.seat_restart.bench.backstop_human_idle_s": ("slot_allocator.presence.afk_min", 60),
+}
 
 
 class SettingUnreadable(C.Unreadable):
@@ -320,6 +335,216 @@ RULES = {
     ),
 }
 DECLARATIONS = registry((
+    Declaration('ticket_lane.gemini_max_live', ValueType("int", bounds=(0, 1000)), 2,
+                "Operational capacity and alarm lines can starve work or overload a machine.",
+                "Preserves the currently deployed routing and load alarm settings.",
+                "steering-rest", "src/RimMandrake/rimflow/steering_numbers.seed.json", ('ticket_lane.gemini_max_live',)),
+    Declaration('ticket_lane.gemini_desktop_max_live', ValueType("int", bounds=(0, 1000)), 2,
+                "Operational capacity and alarm lines can starve work or overload a machine.",
+                "Preserves the currently deployed routing and load alarm settings.",
+                "steering-rest", "src/RimMandrake/rimflow/steering_numbers.seed.json", ('ticket_lane.gemini_desktop_max_live',)),
+    Declaration('ticket_lane.alarm_load_per_core', ValueType("float", bounds=(0.0, 20.0)), 2,
+                "Operational capacity and alarm lines can starve work or overload a machine.",
+                "Preserves the currently deployed routing and load alarm settings.",
+                "steering-rest", "src/RimMandrake/rimflow/steering_numbers.seed.json", ('ticket_lane.alarm_load_per_core',)),
+
+    Declaration('mod_pipeline.ingame_continue_on_cap', ValueType("int", bounds=(0, 1000000)), 2,
+                "Repeated or delayed work consumes capacity without a new result.",
+                "Preserves the operational policy recorded in the steering-number inventory.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.ingame_continue_on_cap',)),
+    Declaration('testq.tier_stay_bonus', ValueType("int", bounds=(0, 1000000)), 2,
+                "Repeated or delayed work consumes capacity without a new result.",
+                "Preserves the operational policy recorded in the steering-number inventory.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.tier_stay_bonus',)),
+    Declaration('testq.estimate_default_s', ValueType("int", bounds=(1, 1000000)), 2,
+                "Repeated or delayed work consumes capacity without a new result.",
+                "Preserves the operational policy recorded in the steering-number inventory.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.estimate_default_s',)),
+    Declaration('testq.fill_dry_runs', ValueType("int", bounds=(1, 1000000)), 2,
+                "Repeated or delayed work consumes capacity without a new result.",
+                "Preserves the operational policy recorded in the steering-number inventory.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.fill_dry_runs',)),
+    Declaration('testq.fill_dry_retry_s', ValueType("int", bounds=(0, 1000000)), 2,
+                "Repeated or delayed work consumes capacity without a new result.",
+                "Preserves the operational policy recorded in the steering-number inventory.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.fill_dry_retry_s',)),
+    Declaration('testq.fill_drop_rounds', ValueType("int", bounds=(0, 1000000)), 2,
+                "Repeated or delayed work consumes capacity without a new result.",
+                "Preserves the operational policy recorded in the steering-number inventory.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testq.fill_drop_rounds',)),
+    Declaration('judge.room_repairs', ValueType("int", bounds=(0, 100)), 2,
+                'A missing input makes a judge retry the same room.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.room_repairs',)),
+    Declaration('judge.fault_retakes', ValueType("int", bounds=(0, 100)), 2,
+                'A broken launch repeats without a new reading.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.fault_retakes',)),
+    Declaration('judge.bar_refusals', ValueType("int", bounds=(1, 1000000)), 2,
+                'Repeated refusals consume fixes without convergence.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.bar_refusals',)),
+    Declaration('judge.fixer_context_tokens', ValueType("int", bounds=(1, 2000000)), 2,
+                'A fixer resumes an oversized context.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.fixer_context_tokens',)),
+    Declaration('judge.dead_forks', ValueType("int", bounds=(0, 1000000)), 2,
+                'Dead judge forks launch without a usable verdict.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.dead_forks',)),
+    Declaration('judge.malformed_limit', ValueType("int", bounds=(1, 1000000)), 2,
+                'A broken brief repeatedly produces malformed refusals.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.malformed_limit',)),
+    Declaration('coverage.not_covered', ValueType("int", bounds=(1, 1000000)), 2,
+                'Coverage repeatedly refuses an unchanged concept.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.not_covered',)),
+    Declaration('coverage.runs', ValueType("int", bounds=(1, 1000000)), 2,
+                'Coverage launches too many looks.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.runs',)),
+    Declaration('coverage.faults', ValueType("int", bounds=(1, 1000000)), 2,
+                'Dead coverage calls repeat without useful evidence.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.faults',)),
+    Declaration('coverage.spend_tokens', ValueType("int", bounds=(1, 1000000000000000)), 2,
+                'Coverage consumes the stage allowance before it converges.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.spend_tokens',)),
+    Declaration('coverage.row_reasks', ValueType("int", bounds=(0, 100)), 2,
+                'Malformed records trigger repeated model requests.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('coverage.row_reasks',)),
+    Declaration('context.resume_max_tokens', ValueType("int", bounds=(1, 2000000)), 2,
+                'An ordinary continuation rereads too much context.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-context', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('context.resume_max_tokens',)),
+    Declaration('context.checkpoint_resume_max_tokens', ValueType("int", bounds=(1, 2000000)), 2,
+                'A saved continuation rereads too much context.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-context', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('context.checkpoint_resume_max_tokens',)),
+    Declaration('context.holder_max_tokens', ValueType("int", bounds=(1, 2000000)), 2,
+                'A holder continues past its context rotation line.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-context', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('context.holder_max_tokens',)),
+    Declaration('ticket_lane.gemini_tries', ValueType("int", bounds=(1, 100)), 2,
+                'A failing provider repeats work instead of handing it on.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.gemini_tries',)),
+    Declaration('mod_pipeline.whole_job_max_fails', ValueType("int", bounds=(1, 100)), 2,
+                'A whole-job failure repeats unattended.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.whole_job_max_fails',)),
+    Declaration('mod_pipeline.repair_launch_most', ValueType("int", bounds=(1, 100)), 2,
+                'A refused repair launch repeats at each tick.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.repair_launch_most',)),
+    Declaration('mod_pipeline.fault_repairs_most', ValueType("int", bounds=(1, 100)), 2,
+                'Repeated repairs do not clear the system fault.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.fault_repairs_most',)),
+    Declaration('mod_pipeline.look_cal_tries', ValueType("int", bounds=(1, 100)), 2,
+                'Repeated calibration launches return no usable brief.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('mod_pipeline.look_cal_tries',)),
+    Declaration('modledger.packet_budget_tokens', ValueType("int", bounds=(1, 2000000)), 2,
+                'Large holder packets are read on every request.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('modledger.packet_budget_tokens',)),
+    Declaration('modledger.lease_idle_minutes', ValueType("int", bounds=(1, 1440)), 2,
+                'A dead holder retains a lease.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-rest', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('modledger.lease_idle_minutes',)),
+    Declaration('testing.mutation.full_min_stable_days', ValueType("int", bounds=(0, 1000000)), 2,
+                "a FULL run only after the file's logic is unchanged >= 3 days; 10-27..10-28 every target was re-mutated 2-3x while it changed (dispatcher 2071->2283->2321 mutants), 32.3 CPU-h in 2 days",
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.mutation.full_min_stable_days',)),
+    Declaration('testing.mutation.max_full_runs_per_target_per_week', ValueType("int", bounds=(0, 1000000)), 2,
+                'a stable target does not change, so a second full run in a week buys nothing new unless the selftest set changed',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.mutation.max_full_runs_per_target_per_week',)),
+    Declaration('testing.mutation.workers', ValueType("int", bounds=(0, 1000000)), 2,
+                'run_mutation.py default; during runs testq cold reload went +12..+21 s on 81 s (n=2) and WSL python +34..39%',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.mutation.workers',)),
+    Declaration('testing.selftest.nightly_catchup_attempts', ValueType("int", bounds=(0, 1000000)), 2,
+                'NIGHTLY_SWEEP_HARDEN_DIED_AT_SIXTY: a killed sweep re-runs on its own, but one that keeps dying must not be restarted for ever',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.nightly_catchup_attempts',)),
+    Declaration('testing.selftest.slow_test_flag_s', ValueType("int", bounds=(0, 1000000)), 2,
+                '25 of 742 tests ran > 30 s and the top 20 are 64% of sweep test-seconds',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.slow_test_flag_s',)),
+    Declaration('testing.selftest.known_red_after_nights', ValueType("int", bounds=(0, 1000000)), 2,
+                'the nightly sweep was RED 14 of 14 nights (2026-10-15..28); 14 tests red >= 5 nights, selftest_handoff red 14/14, so RED carries no news. A test red this many nights must hold an open item and be listed as known-red, so a new red stands out',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.known_red_after_nights',)),
+    Declaration('testing.selftest.known_red_max_age_days', ValueType("int", bounds=(0, 1000000)), 2,
+                'TE1: each entry names its item with an age limit, and an entry past it alarms. 14 days is the window the policy measured (2026-10-15..28): a red older than that on an open item is an item nobody is working',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.known_red_max_age_days',)),
+    Declaration('testing.selftest.red_fix_deadline_h', ValueType("int", bounds=(0, 1000000)), 2,
+                'build cop (RED_COP_BUILD_NO_ORPHAN_REDS, design/RimMandrake/build_system_practices_2026-11-03.md #4): every unparked red gets an item at once and a deadline; past it the red alarms, owned or not. 72 h is three nights: the third red night is the first a red may be parked (known_red_after_nights), so parking stays possible before the alarm',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.red_fix_deadline_h',)),
+    Declaration('testing.selftest.red_new_items_per_pass', ValueType("int", bounds=(0, 1000000)), 2,
+                "each new group costs a spawn and a raise (testq ingest, up to 120 s each) inside rm-ops-watch's 420 s TimeoutStartSec; 56 groups on the 2026-11-03 night file over 7 passes (under 2 h at 15 min), biggest group first",
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.red_new_items_per_pass',)),
+    Declaration('testing.selftest.red_rerun_budget_s', ValueType("int", bounds=(0, 1000000)), 2,
+                "NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING: about half the nightly-red items worked by 2026-11-04 closed 'no code change, passes now', some at 4-5M tokens each; one plain rerun (no LLM) costs seconds. Inside rm-ops-watch's 420 s TimeoutStartSec beside the filings (red_new_items_per_pass); a group the budget cannot reach waits for the next pass, a rerun that overruns it files as before",
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.selftest.red_rerun_budget_s',)),
+    Declaration('testing.code_review.full_review_quiet_hours', ValueType("int", bounds=(0, 1000000)), 2,
+                'since 2026-10-14, 7,057 clean marks over 4,158 paths; 1,246 paths re-reviewed >= 2x and 326 >= 4x (Program.cs 28x). A review of a file still being edited is spent again within the day. Not a rule against reviewing: CLEAN is still required before mark-clean and before diff-scoped review',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.code_review.full_review_quiet_hours',)),
+    Declaration('testing.gpt_review.max_rounds_before_conditional_pass', ValueType("int", bounds=(0, 1000000)), 2,
+                '"Hours producing no issues, or only partial/weak issues that have had multiple rounds of attempting to fix them already, produce a conditional pass... and that\'s ok." (owner 2026-10-25, by card); rounds-until-zero stops there',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.gpt_review.max_rounds_before_conditional_pass',)),
+    Declaration('testing.art_eval.regen_rounds_before_escalate', ValueType("int", bounds=(0, 1000000)), 2,
+                'rimworld-art-evaluation pipeline: 3 rounds, then escalate',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.art_eval.regen_rounds_before_escalate',)),
+    Declaration('testing.testq.fill_cap', ValueType("int", bounds=(0, 1000000)), 2,
+                'testq.py backstop',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-testing', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('testing.testq.fill_cap',)),
+    Declaration('ticket_lane.kind_bundles.N_INSTALL', ValueType("int", bounds=(1, 1000)), 2,
+                'The sixth install costs more in carry than a fresh run.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_INSTALL',)),
+    Declaration('ticket_lane.kind_bundles.N_MECH', ValueType("int", bounds=(1, 1000)), 2,
+                'The fourth move costs more in carry than a fresh run. The third is near even.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_MECH',)),
+    Declaration('ticket_lane.kind_bundles.heavy', ValueType("int", bounds=(1, 1000)), 2,
+                'A second redraw costs about 0.5M to 0.9M more in carry than a fresh run.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.heavy',)),
+    Declaration('ticket_lane.kind_bundles.hold_hours', ValueType("int", bounds=(0, 1000)), 2,
+                'A hold delays a ready ticket without filling a bundle.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.hold_hours',)),
+    Declaration('ticket_lane.kind_bundles.N_T2', ValueType("int", bounds=(1, 1000)), 2,
+                'One long context. A six-member analog cost 18.13M weighted tokens and peaked at 440k context.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_T2',)),
+    Declaration('ticket_lane.kind_bundles.N_T3', ValueType("int", bounds=(1, 1000)), 2,
+                'One long context with separate reading for each mod.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-bundles', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('ticket_lane.kind_bundles.N_T3',)),
+    Declaration('role_schedule.seat_restart.bench.backstop_quiet_tokens', ValueType("int", bounds=(1, 2000000)), 2,
+                'A quiet restart interrupts a reading or waits for a hard context restart.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-restart', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('role_schedule.seat_restart.bench.backstop_quiet_tokens',)),
+    Declaration('role_schedule.seat_restart.bench.backstop_quiet_idle_s', ValueType("int", bounds=(1, 2000000)), 2,
+                'A quiet restart interrupts a reading or waits for a hard context restart.',
+                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'steering-restart', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('role_schedule.seat_restart.bench.backstop_quiet_idle_s',)),
+
     Declaration("ticket_lane.enabled", ValueType("bool"), 1,
                 "The ticket lane keeps launching after a fleet load hold.",
                 "The Conductor switched the lane off at load 50 on 14 cores on 2026-11-23.",
@@ -1486,6 +1711,9 @@ def _owner_holds_from_switches(conn):
 
 
 def _stored(d, conn):
+    if d.name in SETTING_ALIASES:
+        source, factor = SETTING_ALIASES[d.name]
+        return _stored(_declaration(source), conn) * factor
     if _settings_table(conn):
         row = conn.execute("SELECT value FROM settings WHERE name=?", (d.name,)).fetchone()
         if row is not None:
@@ -1499,6 +1727,9 @@ def setting(name, p=None, *, conn=None):
     """Read a named value afresh, or read it on the caller's existing transaction. On SteveDesktop (or when
     RM_CONTROL_SNAPSHOT is set), reads from Archmagi's pushed snapshot copy and stops on stale/missing copy."""
     d = _declaration(name)
+    if name in SETTING_ALIASES:
+        source, factor = SETTING_ALIASES[name]
+        return setting(source, p=p, conn=conn) * factor
     if conn is None and p is None:
         import control_snapshot as SNAP
         if SNAP.use_snapshot():
@@ -1536,7 +1767,18 @@ def _validate(values, *, text=False, decls=None):
     for name, value in values.items():
         d = _lookup(name, reg, "setting")
         try:
-            result[name] = d.value_type.parse(value) if text else d.value_type.checked(value)
+            checked = d.value_type.parse(value) if text else d.value_type.checked(value)
+            source, factor = SETTING_ALIASES.get(name, (name, 1))
+            if source not in reg:
+                source, factor = name, 1
+            if factor != 1:
+                if checked % factor:
+                    raise ValueError("the presence duration must be whole minutes")
+                checked //= factor
+            checked = reg[source].value_type.checked(checked)
+            if source in result and result[source] != checked:
+                raise ValueError("conflicting writes to the same presence duration")
+            result[source] = checked
         except (ValueError, TypeError, OverflowError) as exc:
             raise C.Refused(f"{name}={value!r} requires {d.value_type.allowed()}") from exc
     return result
@@ -1575,6 +1817,8 @@ def _sync_queue(conn, mods, act, *, imported=False):
 
 def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None, undoes=None,
            imported=None, now=None, decls=None, check_rules=True):
+    if imported:
+        changes = {name: value for name, value in changes.items() if name not in SETTING_ALIASES}
     changes = _validate(changes, decls=decls)
     before = {} if imported else {name: setting(name, conn=conn) for name in changes}
     if check_rules:
@@ -1589,6 +1833,8 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
     else:
         conn.executemany("UPDATE settings SET value=?, rev=?, act=? WHERE name=?",
                          [(_json(value), act["rev"], act["id"], name) for name, value in changes.items()])
+    if "slot_allocator.presence.afk_min" in changes:
+        conn.executemany("DELETE FROM settings WHERE name=?", [(name,) for name in SETTING_ALIASES])
     if "mod_pipeline.advancing" in changes:
         _sync_queue(conn, changes["mod_pipeline.advancing"], act, imported=bool(imported))
     return act
@@ -1854,6 +2100,10 @@ def settings(name=None, p=None):
                 "ORDER BY rev DESC LIMIT 1").fetchone()
             lines = [f"settings at revision {C.rev(conn)}"]
             for d in decls:
+                if d.name in SETTING_ALIASES:
+                    source, factor = SETTING_ALIASES[d.name]
+                    lines.append(f"{d.name} -> {source} (unit factor {factor}); read pipe settings {source}")
+                    continue
                 row = rows.get(d.name)
                 if row is None:
                     lines.append(str(_missing(d)))
@@ -1908,7 +2158,10 @@ def read_snapshot(names, p=None, *, with_rev=False):
     if p is None:
         import control_snapshot as SNAP
         if SNAP.use_snapshot():
-            vals = SNAP.snapshot_settings(names)
+            canonical = [SETTING_ALIASES.get(name, (name, 1))[0] for name in names]
+            read = SNAP.snapshot_settings(canonical)
+            vals = {name: read[source] * factor if name in SETTING_ALIASES else read[source]
+                    for name in names for source, factor in [SETTING_ALIASES.get(name, (name, 1))]}
             if not with_rev:
                 return vals
             doc = SNAP.read_copy()
@@ -1921,7 +2174,7 @@ def read_snapshot(names, p=None, *, with_rev=False):
                 return vals
             rev_row = db.execute(
                 "SELECT MAX(rev) AS r FROM settings WHERE name IN (%s)" % ",".join("?" * len(decls)),
-                [d.name for d in decls],
+                [SETTING_ALIASES.get(d.name, (d.name, 1))[0] for d in decls],
             ).fetchone()
             return vals, (int(rev_row["r"]) if rev_row and rev_row["r"] is not None else 0)
     except (SettingUnreadable, SettingMissing):
@@ -1966,7 +2219,7 @@ def overlay_step(step, raw, p=None, *, source=None):
     if p is None:
         import control_snapshot as SNAP
         if SNAP.use_snapshot():
-            vals = SNAP.snapshot_settings([d.name for d in decls])
+            vals = read_snapshot([d.name for d in decls], p=p)
             for d in decls:
                 _set_nested(out, d.key, vals[d.name])
             return out
@@ -2404,6 +2657,8 @@ def census(step=None, *, root=None):
             except FileNotFoundError:
                 continue  # a tracked source removed by the proposed migration
         for d in sorted(decls, key=lambda d: d.name):
+            if d.source == "src/RimMandrake/rimflow/steering_numbers.seed.json":
+                continue  # archived migration input; no runtime consumer reads this source
             try:
                 _source_value(raw[d.source], d.key)
             except KeyError:

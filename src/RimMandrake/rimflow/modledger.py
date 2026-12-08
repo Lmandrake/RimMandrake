@@ -26,8 +26,8 @@ going to be abused to pass a judge. But we can monitor."): any writer deletes a 
 `delete`; the lint accepts whole-line deletions and refuses a line changed in place (a correction is delete + append);
 `deletions` reads git and lists for the Conductor's digest every deleted JUDGE or OWNER entry and open finding.
 
-Every number comes from `modledger.json` (the 400k holder ceiling, the 15k packet budget, the lease idle minutes, the
-standard's caps).
+Technical parameters live in `modledger.json`. The holder context line is `context.holder_max_tokens` in the
+control store (`./pipe settings context.holder_max_tokens`).
 
     modledger.py append --mod M --writer W --kind K --subject S [--text T] [--fix F] [--token N] [--run R] ...
     modledger.py grant  --mod M --lease L            DISPATCH: a new holder lease, the next fencing token
@@ -66,6 +66,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.join(os.path.dirname(HERE), "Utils"))
 import fulltext  # noqa: E402
+import control_settings as CS  # noqa: E402
 import model                                                     # noqa: E402  rimflow's shard writer and reader
 import ledger_lint                                               # noqa: E402  the append-only shard lint
 
@@ -93,6 +94,12 @@ def config(path=CONFIG_PATH):
     if path not in _CFG:
         with open(path, encoding="utf-8") as fh:
             _CFG[path] = json.load(fh)
+    # Preserve this public field for existing callers. Refresh it on every access; the store is its only authority.
+    values = CS.read_snapshot(("context.holder_max_tokens", "modledger.packet_budget_tokens",
+                               "modledger.lease_idle_minutes"))
+    _CFG[path].update(holder_context_ceiling_tokens=values["context.holder_max_tokens"],
+                      packet_budget_tokens=values["modledger.packet_budget_tokens"],
+                      lease_idle_minutes=values["modledger.lease_idle_minutes"])
     return _CFG[path]
 
 
@@ -773,8 +780,8 @@ def append(root, mod, writer, kind, subject, body=None, version=None, evidence=(
             idle = config()["lease_idle_minutes"]
             nowts = now or model.now()
             if g["last"] and (_parse_ts(nowts) - _parse_ts(g["last"])).total_seconds() > idle * 60:
-                raise ModLedgerError("lease %r lapsed: idle since %s, more than %d minutes (modledger.json "
-                                     "lease_idle_minutes)" % (lease, g["last"], idle))
+                raise ModLedgerError("lease %r lapsed: idle since %s, more than %d minutes (control store "
+                                     "modledger.lease_idle_minutes)" % (lease, g["last"], idle))
         if supersedes is not None and supersedes not in {e.get("id") for e in events}:
             raise ModLedgerError("supersedes %r: no event of this mod has that id" % (supersedes,))
         if version is None:
@@ -1949,7 +1956,7 @@ UNMEASURED = "UNMEASURED"
 
 def resume_plan(root, mod, events=None):
     """-> {"action": "packet"|"resume"|"rotate", "session_id", "reconcile", "why", "context_tokens", "ceiling"}. The
-    ceiling is read from modledger.json at call time. session_id is the session to resume (None unless "resume")."""
+    ceiling is read from the control store at call time. session_id is the session to resume (None unless "resume")."""
     events = read(root, mod) if events is None else events
     st = reduce(events)
     ceiling = config()["holder_context_ceiling_tokens"]

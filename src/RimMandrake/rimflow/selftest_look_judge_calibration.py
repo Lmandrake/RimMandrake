@@ -317,7 +317,7 @@ def t_a_brief_edit_resets_the_row():
         edit(LAUNCHER, '"\\nLane 1 is sealed. ', '"\\nLane 1 is closed. ')
         check("an edit of the lane-2 prompt string makes every row stale", reads() == stale, reads())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
-        edit(LAUNCHER, "MAX_FAULT_RETAKES = 1\n", "MAX_FAULT_RETAKES = 1  # a comment a model never reads\n")
+        edit(LAUNCHER, "FOLD_FILES_LIMIT = 80\n", "FOLD_FILES_LIMIT = 80  # a comment a model never reads\n")
         check("an edit of a comment leaves every row fresh", reads() == fresh, reads())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, '"Repair the sound mod fault. ', '"Repair the sound mod fault now. ')

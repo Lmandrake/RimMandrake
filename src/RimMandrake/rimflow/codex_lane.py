@@ -36,6 +36,8 @@ for _p in (HERE, UTILS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import control_settings as CS  # noqa: E402
+
 ITEM = "RIMMANDRAKE_BUILD_CODEX_LANE_WHEN_CLAUDE_ROOM_IS_SHORT"
 FAMILY = "codex_lane"
 SHORT, AMPLE, COULD_NOT_LOOK = "SHORT", "AMPLE", "COULD_NOT_LOOK"
@@ -60,9 +62,8 @@ GEMINI_FIRST = "ticket_lane.codex_lane.gemini_first"
 # list_dispatch.json; `"climb": false` turns it off. Ships on (the user's decision of 2026-12-07: "escalation as one
 # consequence of certain failure signatures"). A cfg that cannot be read is off, with its cause on the job.
 CLIMB = "codex_lane.climb"
-# Not a limit that ends work: after this many Gemini tries whose check did not hold, the ticket goes to an Opus run
-# (the order: "a Gemini run that fails its check twice hands the ticket to Opus with what it tried").
-GEMINI_TRIES = 2
+# The live retry count is ticket_lane.gemini_tries (`./pipe settings ticket_lane.gemini_tries`).
+# A ticket whose checks still fail after that count hands its findings to the next provider.
 # budget: danger=memory failure on Archmagi (27.4 GiB; ENOMEM on 2026-11-29 at load 37-50). The 6 to 12.5 GB "memory
 # budget: peak" of the rm-gemini-* journal lines (2026-12-02 to 12-05) is mostly page cache, which MemAvailable counts as
 # budget: free: a live Gemini unit sampled each second for 221 s on 2026-12-05 about 9:48 PM PST, across its ./publish,
@@ -73,10 +74,8 @@ GEMINI_TRIES = 2
 # budget: run; GEMINI_LOW_AVAILABLE_GIB is the lowest MemAvailable measured under load (2026-12-02 5:48 PM PST, about 12
 # budget: publishes). 16.3 - 4 x 2 = 8.3 GiB stays over the reserve of 4 GiB (treecheck_slots.MEM_RESERVE_GIB);
 # budget: evidence=those readings. Ends no work: a ticket over it takes today's route.
-GEMINI_MAX_LIVE = 4
 # The Work Desktop worker's own slots (gemini_worker.DEFAULT_SLOTS): its jobs run on its machine and hold none of
-# Archmagi's GEMINI_MAX_LIVE. Not a limit that ends work: a ticket over it waits for a slot on either machine.
-GEMINI_DESKTOP_MAX_LIVE = 4
+# Archmagi's ticket_lane.gemini_max_live. Not a limit that ends work: a ticket over it waits for a slot on either machine.
 # The Work Desktop worker's claim records, published in git (gemini_worker.CLAIMS_REL).
 DESKTOP_CLAIMS = "infrastructure/state/gemini_worker/claims.jsonl"
 # budget: danger=a take left by a worker that died never ends and would hold its ticket from the lane forever (five
@@ -520,7 +519,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 r.update(state=res["state"], why=res.get("why"), at=now)
                 if r.get("kind") in GEMINI_KINDS and res["state"] == "whole_returned" and (
                         res.get("outcome") == "fails" or (r.get("list_first") and "outcome" not in res)):
-                    # a Gemini try whose check read fails on the published result: GEMINI_TRIES of them hand the
+                    # a Gemini try whose check read fails on the published result: ticket_lane.gemini_tries of them hand the
                     # ticket to an Opus run (gemini_fit, gemini_handoff). A check that could not look spends no try.
                     # A list ticket's try with no check to read (MOD_BUILDS_ONLY: Gemini was to write it) counts too:
                     # a ticket that its try closed or gave a holding check leaves the lane by its own check
@@ -777,7 +776,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 continue
             out["lean_waits"][iid] = ("the Gemini-first rule is off (%s)" % _one(cst.get("gemini_first", {}).get(
                 "why") or "the lane has no Gemini", 200) if gemini is None else _one(wait, 300))
-        if (gemini is not None and int(r.get("gemini_failed") or 0) >= GEMINI_TRIES and not r.get("handoff_noted")
+        if (gemini is not None and int(r.get("gemini_failed") or 0) >= CS.setting("ticket_lane.gemini_tries") and not r.get("handoff_noted")
                 and not ordered_here(it) and kind == "build" and (
                     it.get("verdict") == "fails" or (r.get("list_first") and it.get("verdict") != "holds"))):
             out["gemini_handoff"].append(iid)
@@ -1822,9 +1821,9 @@ def gemini_room(cfg, cst, facts, now, fx, available):
     import gemini_lane as GL
     import list_dispatch as LD
 
-    room = {"ok": False, "why": "", "max_live": int(lane.get("gemini_max_live", GEMINI_MAX_LIVE)), "live": 0,
+    room = {"ok": False, "why": "", "max_live": CS.setting("ticket_lane.gemini_max_live"), "live": 0,
             "desktop_ok": False, "desktop_why": "",
-            "desktop_max": int(lane.get("gemini_desktop_max_live", GEMINI_DESKTOP_MAX_LIVE)), "desktop_live": 0}
+            "desktop_max": CS.setting("ticket_lane.gemini_desktop_max_live"), "desktop_live": 0}
     ok, why = share((fx["gemini_advice"] if "gemini_advice" in fx else GL.advice)(), "Gemini")
     account_why = None if ok else why      # the account's refusal holds both machines; the rest is each machine's own
     if ok:
@@ -2084,7 +2083,7 @@ def gemini_order_fit(iid, it, rec, now, with_check=False):
     """-> True for a ticket ordered to Gemini that no Gemini starter takes today: no outcome check (the Work Desktop
     worker's marked-ticket pass takes a ticket with a check, and hands back one without), offline work, not a Stage 3
     build (maturation_dispatch sends those), not claimed or parked or in a live run's hands, and no try yet, a void
-    try, or fewer than GEMINI_TRIES Gemini tries that left it open. with_check: the ticket has a check that fails now
+    try, or fewer than ticket_lane.gemini_tries Gemini tries that left it open. with_check: the ticket has a check that fails now
     instead (plan() asks this only while the Work Desktop cannot take such a ticket)."""
     it = it or {}
     if str(it.get("provider") or "").strip().lower() != "gemini":
@@ -2102,7 +2101,7 @@ def gemini_order_fit(iid, it, rec, now, with_check=False):
     if state in (None, "void_seen"):
         return True
     return (state == "whole_returned" and rec.get("kind") == "gemini"
-            and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
+            and int(rec.get("gemini_failed") or 0) < CS.setting("ticket_lane.gemini_tries"))
 
 
 def ordered_gemini_with_check(it):
@@ -2114,7 +2113,7 @@ def gemini_fit(it, rec, kind, rx, now):
     """-> True for a ticket that Gemini first takes: every ticket that the lane gives Codex (eligible(): a build whose
     check runs a selftest or an acceptance script, or a blind review of new machinery whose title names its files; its
     check fails now, offline work, not parked), with no provider order and no graphics, and no try yet, a void try, or
-    fewer than GEMINI_TRIES Gemini tries that did not make its check hold. The owner's order of 2026-12-05: "Shift our
+    fewer than ticket_lane.gemini_tries Gemini tries that did not make its check hold. The owner's order of 2026-12-05: "Shift our
     codex work to Gemini work, except for graphics of course." """
     if str((it or {}).get("provider") or "").strip() or kind not in ("build", "review") or graphics(it):
         return False
@@ -2128,7 +2127,7 @@ def gemini_fit(it, rec, kind, rx, now):
     if state in (None, "void_seen"):
         return True
     return (state == "whole_returned" and rec.get("kind") == ("gemini-review" if kind == "review" else "gemini")
-            and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
+            and int(rec.get("gemini_failed") or 0) < CS.setting("ticket_lane.gemini_tries"))
 
 
 def mod_builds_only_on(fx=None):
@@ -2180,7 +2179,7 @@ def gemini_list_fit(iid, it, rec, now):
     """-> True for a list ticket that Gemini takes first while MOD_BUILDS_ONLY is on and gemini_fit() does not: no case
     of claude_keeps(), not a mod's work, not a fresh-reader ticket (offer_gemini) or a machinery review (its own
     routes), its check fails or cannot look or it has no check, no route, judge or lane cause as its next step, not
-    parked, held, off, claimed or its filer's own; and no try yet, a void try, or fewer than GEMINI_TRIES Gemini
+    parked, held, off, claimed or its filer's own; and no try yet, a void try, or fewer than ticket_lane.gemini_tries Gemini
     tries that left the ticket open."""
     import fresh_reader as FR
     import list_shape as LS
@@ -2198,7 +2197,7 @@ def gemini_list_fit(iid, it, rec, now):
     if state in (None, "void_seen"):
         return True
     return (state == "whole_returned" and rec.get("kind") == "gemini"
-            and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
+            and int(rec.get("gemini_failed") or 0) < CS.setting("ticket_lane.gemini_tries"))
 
 
 def list_brief(iid):
@@ -2211,12 +2210,12 @@ def list_brief(iid):
 
 
 def after_gemini(facts, cst):
-    """-> facts where each ticket with GEMINI_TRIES failed Gemini tries carries `after_gemini`: the Claude lane gives
+    """-> facts where each ticket with ticket_lane.gemini_tries failed Gemini tries carries `after_gemini`: the Claude lane gives
     it an Opus run (list_dispatch.decide), never the Sonnet run that its test check would pick."""
     items = facts.get("items")
     recs = (cst or {}).get("items") or {}
     marked = {iid: rec for iid, rec in recs.items()       # a review's tries go to Codex's review route instead
-              if int(rec.get("gemini_failed") or 0) >= GEMINI_TRIES and items and iid in items
+              if int(rec.get("gemini_failed") or 0) >= CS.setting("ticket_lane.gemini_tries") and items and iid in items
               and kind_of(items[iid]) != "review"}
     if not marked:
         return facts

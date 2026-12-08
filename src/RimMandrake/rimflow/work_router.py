@@ -476,7 +476,7 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
     wait = room_refusal(cfg or {}, room)
     # Each machine's Gemini slots, as the lane counts them (codex_lane.plan): a sent Gemini job holds a slot of the
     # machine it runs on. Archmagi's sign-in and load alone said "room" while its 4 slots were full (2026-12-07).
-    lane_cfg = CL.lane_cfg(cfg or {})
+    import control_settings as CS
     lane = read_value(errors, "Codex lane", CL.saved_status)
     if lane is not None:
         landed = read_value(errors, "Work Desktop landed jobs", CL.desktop_landed)
@@ -484,9 +484,9 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
             landed = {}
         arch_held, desk_held = CL.gemini_slots_held(lane.get("items") or {}, landed)
         for name, held, most in (
-                (ARCH, arch_held, int(lane_cfg.get("gemini_max_live", CL.GEMINI_MAX_LIVE))),
+                (ARCH, arch_held, CS.setting("ticket_lane.gemini_max_live")),
                 (WORK_DESKTOP, desk_held,
-                 int(lane_cfg.get("gemini_desktop_max_live", CL.GEMINI_DESKTOP_MAX_LIVE)))):
+                 CS.setting("ticket_lane.gemini_desktop_max_live"))):
             if held >= most:
                 full = f"its {most} Gemini slots are full"
                 if name == ARCH:

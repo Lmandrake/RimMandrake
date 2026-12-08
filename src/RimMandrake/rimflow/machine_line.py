@@ -63,7 +63,10 @@ def lane_cfg(path=None):
         d = json.load(fh)
     if not isinstance(d, dict):
         raise ValueError("%s holds %s, not an object" % (_DEFAULT_CFG, type(d).__name__))
-    return _store_settings().overlay_step("ticket-lane-steering", d)
+    store = _store_settings()
+    d = store.overlay_step("ticket-lane-steering", d)
+    d["alarm_load_per_core"] = store.setting("ticket_lane.alarm_load_per_core")
+    return d
 
 
 def line_of(cores, cfg=None):

@@ -1388,10 +1388,14 @@ def ambient_bridge_host():
 # coming. Staleness is measured against the holder's LAST LEDGER EVENT of any kind, so
 # a window that is working is never stolen from, and a window that is gone is never
 # in the way.
-# 20 min: AFK is 20 min everywhere. Owner 2026-12-07:
-# "I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."
-# Also the clock of his OWNER hold (owner_interaction.WINDOW_S, which equals this).
-BRIDGE_STALE_SECONDS = 20 * 60
+def bridge_stale_seconds():
+    """Read the shared away interval for a bridge decision."""
+    if __package__:
+        from . import owner_interaction
+    else:
+        import owner_interaction
+    return owner_interaction.window_seconds()
+
 
 
 # ── game a's holder, read from its driver lock (game_lock.py) ─────────────────────────────────────────────────────

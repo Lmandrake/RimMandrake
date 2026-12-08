@@ -55,7 +55,7 @@ carries no spend, cap or remainder (owner 2026-11-16: no launched agent is told 
 
 The continuation RESUMES the ended session (`--resume`) when its transcript is found and its last context is under
 the applicable limit, whatever the time since it ended; the prompt is then the header alone. A LEFT OPEN checkpoint
-uses CHECKPOINT_RESUME_MAX_TOKENS and waits for the new-run account gate. A larger (or unreadable)
+uses the control store's `context.checkpoint_resume_max_tokens` and waits for the new-run account gate. A larger (or unreadable)
 context starts FRESH when the run left a progress record (PROGRESS: or LEFT OPEN: notes on its item since its chain
 began): the brief is the header, that record and the previous brief, and the record names why (continue_fresh_why).
 With no progress record it resumes anyway, so nothing is lost (continue_resume_why). The Conductor's manual
@@ -79,6 +79,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
 import fulltext  # noqa: E402
+import control_settings as CS  # noqa: E402
 
 ALARM_ID = "DETACHED_CONTINUE_LIMIT_REACHED"
 HEAD = "LEFT OPEN CONTINUE"
@@ -87,15 +88,8 @@ HEAD = "LEFT OPEN CONTINUE"
 # was continued on one of them after its own item closed; judge briefs ("lane 1") and mod packets read the same way.
 LANE_RX = re.compile(r"#+\s*lane\b", re.I)     # matched on the first heading line only (is_lane_brief)
 BULLET_ID_RX = re.compile(r"^\s*[-*]\s+`([A-Z][A-Z0-9_]{7,})`", re.M)
-# A resume carries the session's whole context into every request, and on a cache miss (past the 1 h cache life, or a
-# model change) its first request writes all of it again: 2026-11-21, resumes of 252k-362k contexts cost 0.72M-1.20M
-# weighted_v2 in that one request, 29-48% of a 2.5M cap; a fresh sitting starts at 74k-105k. Past this, a run that left a
-# progress record starts fresh from it (design/specs/2026-11-21-live-sitting-context-burn/boundary.md LIMITS).
-RESUME_WHOLE_MAX_TOKENS = 150000
-# LEFT OPEN checkpoints use the Dec 1 Gemini audit's 350k proposal, below the 400k holder ceiling. A cache miss
-# can still rewrite the whole context at the cost above. Audit §5 and §8 measured 440k median cold startup and
-# 48 continuations taking 79.2 run-hours. Keep the checkpoint context to save elapsed time rebuilding it.
-CHECKPOINT_RESUME_MAX_TOKENS = 350000
+# The control store keeps separate lines for ordinary resumes and saved LEFT OPEN checkpoints.
+# Read them at each choice so a steering act binds without a software version.
 PROGRESS_HEADS = ("PROGRESS:", "LEFT OPEN:")
 RELOAD_PHRASE = "state saved, restart me"
 # The opening words of a note that hands the rest to the Conductor or the owner. Opening words and these forms only: a
@@ -858,8 +852,10 @@ def progress_block(progress):
     return "\n".join(lines) + "\n"
 
 
-def whole_or_fresh(ctx, progress, limit=RESUME_WHOLE_MAX_TOKENS):
+def whole_or_fresh(ctx, progress, limit=None):
     """The one rule. -> (resume?, why). ctx: the session's last context in tokens, or None when unreadable."""
+    if limit is None:
+        limit = CS.setting("context.resume_max_tokens")
     if ctx is not None and ctx < limit:
         return True, "its context of %d tokens is under %d: it resumes" % (ctx, limit)
     size = ("its context of %d tokens is at or over %d" % (ctx, limit) if ctx is not None else
@@ -888,7 +884,7 @@ def bundle_resume_choice(rec, p, projects=None):
     """A work bundle's restart (warm-runs page, a-bundle-restart-resumes-its-session). It resumes the ended run's
     session unless the run asked for a fresh context (its result says 'state saved, restart me', or its own guard,
     `work_bundle.context_reading`, reads SAVE AND RESTART), its transcript is gone, or its context is UNMEASURED or at
-    CHECKPOINT_RESUME_MAX_TOKENS. Else it restarts fresh from its state file and its first brief. The member list
+    the control store's checkpoint context line. Else it restarts fresh from its state file and its first brief. The member list
     may change at a restart: the resumed header names the members open now (a-resumed-bundle-reads-its-members-from-
     the-restart). -> resume_choice's triple."""
     fresh = "the bundle restarts fresh from its state file %s: " % (p.get("state_file") or "-")
@@ -901,7 +897,7 @@ def bundle_resume_choice(rec, p, projects=None):
     g = WB.context_reading(t, DH.runs_dir())
     if g["verdict"] == "SAVE AND RESTART":
         return None, fresh + "its context guard reads SAVE AND RESTART (%s)" % g["why"], None
-    ctx, limit = g["tokens"], CHECKPOINT_RESUME_MAX_TOKENS
+    ctx, limit = g["tokens"], CS.setting("context.checkpoint_resume_max_tokens")
     if ctx is None:
         return None, fresh + "its context is UNMEASURED (%s)" % g["why"], None
     if ctx >= limit:
@@ -925,7 +921,7 @@ def resume_choice(rec, p, now, projects=None):
     sid, t = ended_transcript(rec, projects)
     if not t:
         return None, "no transcript of its session was found", None
-    limit = CHECKPOINT_RESUME_MAX_TOKENS if p.get("note") else RESUME_WHOLE_MAX_TOKENS
+    limit = CS.setting("context.checkpoint_resume_max_tokens" if p.get("note") else "context.resume_max_tokens")
     resume, why = whole_or_fresh(DH.context_tokens(t), p.get("progress") or [], limit)
     return (sid, None, why) if resume else (None, why, None)
 

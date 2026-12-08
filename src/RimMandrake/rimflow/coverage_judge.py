@@ -45,12 +45,12 @@ refusal is stored and shown only, and the Designer is not sent back.
 
 The loop limit (RIMMANDRAKE_STOP_COVERAGE_LOOP_AT_THIRD_REFUSAL): every verdict is a round in stage.json coverage_rounds
 (judges charged before the limit existed count from the budget charges; a second reader's charge is its judge's, never
-a round). The second not_covered, a fourth judge run or
-judge spend past JUDGE_SPEND_MAX stops judging: the concept is blocked on REFUSAL_NOTHING_COULD_EVER_PASS, the alarm row is
-raised (refusal_contract.py) and `run` exits 3, so the Designer's run never starts.
+a round). The control store sets the refusal, run, fault and spend stop lines. At a line, judging stops: the concept
+is blocked on REFUSAL_NOTHING_COULD_EVER_PASS, the alarm row is raised (refusal_contract.py) and `run` exits 3,
+so the Designer's run never starts.
 
 Parked for him (RIMMANDRAKE_PARK_UNATTENDED_DESIGNER_LOOPS, RIMMANDRAKE_CEIL_JUDGE_LOOPS_AT_TWICE_CAP; designer_stage
-park): when he is away (designer_stage.owner_away) the second not_covered parks a concept that needs his answer, and a
+park): when he is away (designer_stage.owner_away), reaching `coverage.not_covered` parks a concept that needs his answer, and a
 loop whose charges since the first judge reach twice the cap parks it whoever is there. A park writes
 park_summary.md for him and sets waiting_owner; `run` exits 3 while it stands, `release` refuses it, and only his
 word or the Conductor's act on the item lifts it.
@@ -78,6 +78,7 @@ import concept_tree as CT  # noqa: E402
 import designer_stage as DS  # noqa: E402
 import refusal_contract as RC  # noqa: E402
 import pipeline_control as PC  # noqa: E402  one-line overrides of every count here (`pipe`)
+import control_settings as CS  # noqa: E402
 import control as C  # noqa: E402  the granted look's account: reserve, settle, void, grant (`pipe`)
 import bar_rule as BR  # noqa: E402
 import fulltext  # noqa: E402
@@ -92,26 +93,19 @@ READER_BUDGET_USD = 2   # the second reader of the refusals' criteria (second_re
 READER_TIMEOUT_S = 600
 BUDGET_USD = 8          # hard spend stop per judge call (spend_watchdog.py, from outside: the judge is never told its spend; owner 2026-11-12: "Don't let any burn go to 90M this time ok?")
 REASK_MIN_S = 120       # less judge time than this left: no re-ask, the missing rows go on file as unchecked
-ROW_REASK_MAX = 2       # re-asks of only the broken refusal records; one still broken is kept on file as malformed
-# The loop limit (RIMMANDRAKE_STOP_COVERAGE_LOOP_AT_THIRD_REFUSAL, spec 2026-11-12 refusal contract §3; two looks since
-# the owner's card of 2026-11-17, rule 2: one full inspection, then one check of the repairs). EK's judge said
-# not_covered 9 times in 3 h. The second not_covered on one concept, a 4th judge run, or judge spend past 4x the measured
-# p90 stops judging: the concept is blocked on the alarm and the Designer's run never starts. `release` grants one look.
-NOT_COVERED_LIMIT = 2
-JUDGE_RUNS_MAX = 4
+# EK's judge said not_covered 9 times in 3 h. The control store holds the stop lines;
+# reaching a line blocks the concept on its alarm. `release` grants a look.
 # weighted_v2 (role_launch.MODEL_PRICES). Measured 2026-11-12 in weighted_v1: 12 judge runs (EK 8, GimmeSomeSlack 2,
 # Pyrelands 2), p90 751,818, median 706,708; converted 2026-11-16 at x0.911, the median v2/v1 of 50 judge sessions'
 # transcripts (all Opus 5.5; min 0.789, max 0.970; D:\ClaudeWork\rimmandrake\weighted_v2\judge_v2.txt), so the stop
 # keeps meaning the same real spend (RIMMANDRAKE_WEIGH_TOKENS_BY_MODEL_OPUS_INPUT_UNIT).
 JUDGE_P90_TOKENS = 684906
-JUDGE_SPEND_MAX = 4 * JUDGE_P90_TOKENS   # an unmeasured judge run counts at the p90, never at 0
 # RIMMANDRAKE_EXTEND_VOID_TO_JUDGE_DESIGNER_AND_PILOT_COUNTERS (run_void.py; owner 2026-11-18: "I will not accept ANY
 # system that pointlessly expends such statistical measurements based on failed system calls or behavior"): a round whose
 # judge call died (no answer, a timeout, output that is no result of its own) is void_system. It is no run, no look, no
-# spend and no malformed verdict for the caps; it is counted apart, and JUDGE_FAULT_LIMIT of them since the last release
-# stop judging as a system fault (a judge that only dies is not left looping), never as a spent look.
+# spend and no malformed verdict for the caps; it is counted apart. Reaching `coverage.faults` since the last release
+# stops judging as a system fault (a judge that only dies is not left looping), never as a spent look.
 SYSTEM_ERROR_RX = re.compile(r"did not answer|not a JSON result|TimeoutExpired|timed out", re.I)  # a round from before
-JUDGE_FAULT_LIMIT = 2 * JUDGE_RUNS_MAX                                                            # error_kind existed
 STOP_EXIT = 3               # `run` exit when stopped: the pre-launch chain ends and the Designer's claude never starts
 UNIT_PREFIX = "rm-coverage-judge-"
 # how a later round's gap stands against the earlier verdicts: first (round 1 only), unfixed (named before, still open),
@@ -139,7 +133,6 @@ INPUT_FILES = ("sheet.md", "tree.json", "scenes.json", "floor.json", "exam.json"
 REST_CLAUSE = "rest"     # a gap about no single row: a showcase's claims, the sheet
 REST_TEXT = "the sheet a player reads says what the tree tests, and every showcase's claims are exercised by a scene"
 CONTRACT = True          # off only in a selftest of another rule; selftest_coverage_refusal_record tests it
-MALFORMED_LIMIT = RC.MALFORMED_ALARM_AT   # malformed verdicts on one concept that stop judging: the brief FAILED
 # The four rules (owner by card 2026-11-17, "Judge ruling -> Adopt the four rules (Recommended)"; plain text in
 # design/specs/2026-11-17-judge-flaws-not-polish/6_proposed_ruling_plain.md). Rules 1 and 4 in every prompt, rule 2's
 # first-look line in round 1 only and its repair-check line in every later look, rule 3 in RECORD_TEXT.
@@ -198,7 +191,9 @@ RECORD_TEXT = (
     "one goes to a neutral fixer, not back to the Designer. `bar_kind` says what the gap is about (bar rule above); "
     "`severity` says how bad it is: " + SEVERITY_TEXT + ". Each checklist row's `evidence` names the files its parts rest on, so every file "
     "you were given is cited by some row or gap. A refusal without these is itself refused and re-asked (only the "
-    "broken records, at most twice); one still broken is kept on file as malformed and counts for nothing.\n\n"
+    "broken records, up to the `coverage.row_reasks` control-store limit; read it with "
+    "`python3 src/RimMandrake/rimflow/control_settings.py settings coverage.row_reasks`); one still broken is "
+    "kept on file as malformed and counts for nothing.\n\n"
     "A refusal binds only \"close this hole\". The numbers, day counts, wind bearings and methods you suggest are one "
     "way to close it, never a bar; the builder may close it another way. A number binds only if the owner said it. "
     "The mod itself is never changed to hit a test's number. "
@@ -926,7 +921,7 @@ def counting_window(st, d, rs):
 
 
 def is_refusal(r):
-    """A round that counts as a refusal (a strike toward NOT_COVERED_LIMIT, a granted look's refusal, a park's second
+    """A round that counts as a refusal (a strike toward `coverage.not_covered`, a granted look's refusal, a park's
     refusal): a not_covered verdict judged on the inputs that are still there. A not_covered whose inputs changed while
     the judge read them (`stale_inputs`) judged material that is gone: it is stored and shown and counts as no refusal
     (RIMMANDRAKE_REVALIDATE_INPUTS_BEFORE_REFUSAL_STALE_THIRD_STRIKE). Its run and spend still count in the caps."""
@@ -956,9 +951,10 @@ def stop_reason(st, d=None):
     rel = [x for x in st.get("coverage_releases") or [] if isinstance(x, dict)]
     every = rounds(st, d, voids=True)
     dead = [r for r in (released_rounds(st, d, every, rel[-1]) if rel else every) if r.get("void_system")]
-    if len(dead) >= JUDGE_FAULT_LIMIT:
+    fault_limit = CS.setting("coverage.faults")
+    if len(dead) >= fault_limit:
         return ("%d judge rounds%s died of a system cause (limit %d; the last: %s): a system fault, no look, run or "
-                "spend was counted for them" % (len(dead), " since the release" if rel else "", JUDGE_FAULT_LIMIT,
+                "spend was counted for them" % (len(dead), " since the release" if rel else "", fault_limit,
                                                   _clip(dead[-1]["void_system"], 120)))
     standing, win, since, bad_win, bad_since = counting_window(st, d, rs)
     if win and win[-1].get("fix_chain_ended"):
@@ -987,7 +983,7 @@ def stop_reason(st, d=None):
         # RIMMANDRAKE_HASH_EVERY_COVERAGE_INPUT: the caps still bind after a release, counted from it
         return _caps(after, since, mod, bad_win, bad_since)
     nc = PC.used(mod, "coverage_not_covered", sum(1 for r in win if is_refusal(r)))
-    lim = PC.limit(mod, "coverage_not_covered", NOT_COVERED_LIMIT)
+    lim = PC.limit(mod, "coverage_not_covered", CS.setting("coverage.not_covered"))
     if nc >= lim:
         return "%d not_covered verdicts%s (limit %d)" % (nc, since, lim)
     return _caps(win, since, mod, bad_win, bad_since)
@@ -999,15 +995,16 @@ def _caps(rs, since, mod="?", bad_rs=None, bad_since=None):
     so a one-line act moves it."""
     bad_rs, bad_since = (rs, since) if bad_rs is None else (bad_rs, bad_since or "")
     bad = PC.used(mod, "coverage_malformed", sum(1 for r in bad_rs if r.get("verdict") == "malformed"))
-    lim = PC.limit(mod, "coverage_malformed", MALFORMED_LIMIT)
+    lim = PC.limit(mod, "coverage_malformed", CS.setting("judge.malformed_limit"))
     if bad >= lim:
         return "%d malformed verdicts%s (limit %d): the coverage brief FAILED its refusal contract" % (
             bad, bad_since, lim)
-    runs, lim = PC.used(mod, "coverage_runs", len(_looks(rs))), PC.limit(mod, "coverage_runs", JUDGE_RUNS_MAX)
+    runs, lim = PC.used(mod, "coverage_runs", len(_looks(rs))), PC.limit(mod, "coverage_runs", CS.setting("coverage.runs"))
     if runs >= lim:
         return "%d judge runs%s (limit %d)" % (runs, since, lim)
-    if spend(rs) >= JUDGE_SPEND_MAX:
-        return "judge spend %d tokens%s (limit %d, 4x the p90)" % (spend(rs), since, JUDGE_SPEND_MAX)
+    spend_limit = CS.setting("coverage.spend_tokens")
+    if spend(rs) >= spend_limit:
+        return "judge spend %d tokens%s (limit %d)" % (spend(rs), since, spend_limit)
     return None
 
 
@@ -1676,7 +1673,8 @@ def prompt(d, repo, ids=(), prior=False, round_no=1):
         FIRST_LOOK + " Tag every gap `new_since` `first`, and leave nothing for later: a gap a later judge finds on "
         "material that did not change is advisory, it goes to the owner's short list and cannot send the mod back, so a "
         "gap you hold back is a gap that is lost. ")
-    again += ("This is judge round %d. The second not_covered verdict on a concept stops judging and blocks it for the "
+    again += ("This is judge round %d. The control store decides when not_covered verdicts stop judging; "
+              "read `python3 src/RimMandrake/rimflow/control_settings.py settings coverage.not_covered`. The stop blocks it for the "
               "Conductor. " % round_no)
     return ((
         "You are the coverage judge for the RimMandrake concept at %(rel)s. You did not write it and you sign nothing "
@@ -2099,7 +2097,7 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
         # path to pass is refused itself, re-asked once in the same session, and if still malformed recorded as
         # `malformed`: it never counts as a not_covered round and never sends the Designer back.
         # A broken record must not void the look (RIMMANDRAKE_SPEND_PYRELANDS_LOOK_ON_MALFORMED_REFUSAL): when every
-        # error is one record's, only those records are re-asked (at most ROW_REASK_MAX times); one still broken is
+        # error is one record's, only those records are re-asked, up to `coverage.row_reasks`; one still broken is
         # kept on file marked `malformed`, is not submitted, and the well-formed rows are the stored verdict.
         cv, given, errs = contract_errors(d, rec, st0.get("item"))
         dead0 = len(rec.get("dead_calls") or [])    # a re-ask below that dies leaves a malformed verdict nobody judged
@@ -2118,7 +2116,7 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
             rec.pop("error", None)
             rec.pop("error_kind", None)
         tries = 0
-        while errs and rec.get("verdict") == "not_covered" and session and tries < ROW_REASK_MAX:
+        while errs and rec.get("verdict") == "not_covered" and session and tries < CS.setting("coverage.row_reasks"):
             rows, glob = row_errors(errs, cv)
             bad = gaps_of(rec, rows)
             if glob or not bad or timeout - (time.monotonic() - started) < REASK_MIN_S:
@@ -2266,7 +2264,10 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
     parked = None
     if not rec["signed"]:
         parked = DS.loop_ceiling(st) and ("ceiling", DS.loop_ceiling(st))
-        if not parked and is_refusal(rec) and DS.refusals_since_loop(st) >= 2 \
+        park_mod = (DS.concept_of(st, d) or {}).get("mod") or "?"
+        park_count = PC.used(park_mod, "coverage_not_covered", DS.refusals_since_loop(st))
+        park_limit = PC.limit(park_mod, "coverage_not_covered", CS.setting("coverage.not_covered"))
+        if not parked and is_refusal(rec) and park_count >= park_limit \
                 and not DS.designer_can_fix(rec):   # gaps the Designer fixes alone are rework, not his question
             away, why_away = DS.owner_away()
             if away:    # the second refusal while he is away parks (RIMMANDRAKE_PARK_UNATTENDED_DESIGNER_LOOPS)

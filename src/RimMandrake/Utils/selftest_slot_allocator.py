@@ -162,8 +162,8 @@ check("an ESTIMATE never enters BURN", r["token_mode"] == "CRUISE" and not r["st
 # ---- presence and queues
 r = d(owner_window_min=4.0)
 check("owner wrote 4 min ago -> BENCH presence, and NO lower N for it", r["presence"] == "BENCH" and seats(r) == (5, 1), (r["presence"], r["seats"]))
-r = d(owner_window_min=45.0)
-check("45 min since a window message -> PHONE, no BENCH cap", r["presence"] == "PHONE" and seats(r) == (5, 1), (r["presence"], r["seats"]))
+r = d(owner_window_min=70.0, owner_card_min=10.0)
+check("old window and recent card -> PHONE, no BENCH cap", r["presence"] == "PHONE" and seats(r) == (5, 1), (r["presence"], r["seats"]))
 r = d(owner_card_min=10.0)
 check("a card 10 min ago -> PHONE", r["presence"] == "PHONE", r["presence"])
 r = d(owner_window_min=70.0, owner_card_min=90.0)
@@ -434,7 +434,7 @@ check("gather reads A1/D1 from the streams record", ji.get("A1") == 80 and ji.ge
 check("gather counts the fixture's 4 running helpers on BENCH and names no transcript count for MATURATION",
       ji.get("helpers_running") == {"BENCH": 4}, ji.get("helpers_running"))
 check("one meter reading -> rate from this machine's message count", "4 messages" in (ji.get("rate_src") or ""), ji.get("rate_src"))
-check("presence: window 50 min, card 20 min -> PHONE", j.get("presence") == "PHONE", (j.get("presence"), ji))
+check("presence: window 50 min is inside the pinned 60-minute away interval -> BENCH", j.get("presence") == "BENCH", (j.get("presence"), ji))
 p = subprocess.run(cli + ["now"], env=env, capture_output=True, text=True, timeout=60)
 out = p.stdout.strip()
 check("CLI now prints exactly one line naming mode and N", p.returncode == 0 and len(out.splitlines()) == 1

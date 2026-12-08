@@ -85,23 +85,23 @@ def ek_replay(root, rounds, ops):
     for i in range(len(rounds)):
         rec, msg = CJ.run(d, os.path.join(root, "ek"), judge, now=1794000000 + 1200 * i)
         out.append((judge.calls, rec, msg, DS.load_state(d).get("status")))
-    before_stop = out[:CJ.NOT_COVERED_LIMIT - 1]
-    stopped = out[CJ.NOT_COVERED_LIMIT - 1]
-    after_stop = out[CJ.NOT_COVERED_LIMIT:]
+    before_stop = out[:CJ.CS.setting("coverage.not_covered") - 1]
+    stopped = out[CJ.CS.setting("coverage.not_covered") - 1]
+    after_stop = out[CJ.CS.setting("coverage.not_covered"):]
     check("rounds below the limit are judged and leave the concept unblocked",
-          [o[0] for o in before_stop] == list(range(1, CJ.NOT_COVERED_LIMIT))
+          [o[0] for o in before_stop] == list(range(1, CJ.CS.setting("coverage.not_covered")))
           and all(o[3] != "blocked" and not (o[1] or {}).get("stopped") for o in before_stop),
           [(o[0], o[2], o[3]) for o in before_stop])
     check("the refusal at the limit stops judging: concept blocked on the alarm",
-          stopped[0] == CJ.NOT_COVERED_LIMIT and stopped[1].get("verdict") == "not_covered"
+          stopped[0] == CJ.CS.setting("coverage.not_covered") and stopped[1].get("verdict") == "not_covered"
           and stopped[1].get("stopped") and stopped[3] == "blocked"
           and DS.load_state(d)["blocked_on"].startswith(RC.ALARM_ID), stopped[2])
     check("rounds after the limit never launch a judge",
-          judge.calls == CJ.NOT_COVERED_LIMIT and all((o[1] or {}).get("stopped") for o in after_stop),
+          judge.calls == CJ.CS.setting("coverage.not_covered") and all((o[1] or {}).get("stopped") for o in after_stop),
           (judge.calls, [o[2] for o in after_stop]))
     st = DS.load_state(d)
     check("rounds at the limit on file, every gap tagged",
-          len(st.get("coverage_rounds") or []) == CJ.NOT_COVERED_LIMIT and all(
+          len(st.get("coverage_rounds") or []) == CJ.CS.setting("coverage.not_covered") and all(
               g.get("new_since") in CJ.TAGS for g in json.load(open(os.path.join(d, CJ.VERDICT_FILE)))["gaps"]),
           st.get("coverage_rounds"))
     late = [len(r.get("late") or []) for r in st["coverage_rounds"]]
@@ -109,15 +109,15 @@ def ek_replay(root, rounds, ops):
           late[0] == 0 and sum(late[1:]) > 0, late)
     rows = RC.open_alarms()
     check("one open alarm row for the concept", len(rows) == 1 and rows[0]["subject"] == "concept:Foo"
-          and rows[0]["trips"] == len(rounds) - CJ.NOT_COVERED_LIMIT + 1, rows)
+          and rows[0]["trips"] == len(rounds) - CJ.CS.setting("coverage.not_covered") + 1, rows)
     check("one told row however often it trips", len(told_rows(ops)) == 1, told_rows(ops))
     check("the Designer's pre-launch step exits 3 (its claude never starts) and launches no judge",
-          CJ.main(["run", d]) == CJ.STOP_EXIT and judge.calls == CJ.NOT_COVERED_LIMIT)
-    spared = sum(r["tokens"] or 0 for r in rounds[CJ.NOT_COVERED_LIMIT:])
+          CJ.main(["run", d]) == CJ.STOP_EXIT and judge.calls == CJ.CS.setting("coverage.not_covered"))
+    spared = sum(r["tokens"] or 0 for r in rounds[CJ.CS.setting("coverage.not_covered"):])
     spent = CJ.spend(CJ.rounds(st, d))
     print("     EK replay: judged %d of %d, spend counted %d tokens (round 1 unmeasured at the p90), "
           "spared %d measured tokens over %d verdicts; late ids per round %s" % (
-              CJ.NOT_COVERED_LIMIT, len(rounds), spent, spared, len(rounds) - CJ.NOT_COVERED_LIMIT, late))
+              CJ.CS.setting("coverage.not_covered"), len(rounds), spent, spared, len(rounds) - CJ.CS.setting("coverage.not_covered"), late))
     return d, judge
 
 
@@ -139,10 +139,10 @@ def release(d, judge, root, ops, rounds):
     rec, _ = CJ.run(d, os.path.join(root, "ek"), timeout, now=1794099800)
     check("a timeout does not consume the released look",
           rec.get("error") and not rec.get("stopped") and CJ.plan(d, os.path.join(root, "ek"))[0] == "judge", rec)
-    judge.script[:] = [replay_answers(rounds)[CJ.NOT_COVERED_LIMIT]]
+    judge.script[:] = [replay_answers(rounds)[CJ.CS.setting("coverage.not_covered")]]
     rec, _ = CJ.run(d, os.path.join(root, "ek"), judge, now=1794100000)
     check("the one more look is judged, and not covering stops it again",
-          judge.calls == CJ.NOT_COVERED_LIMIT + 1 and rec.get("stopped") and DS.load_state(d)["status"] == "blocked", (judge.calls, rec))
+          judge.calls == CJ.CS.setting("coverage.not_covered") + 1 and rec.get("stopped") and DS.load_state(d)["status"] == "blocked", (judge.calls, rec))
     check("the released later round's new ids are counted late (judge misses)", bool(rec.get("late")), rec.get("late"))
     check("the released look keeps previously named gaps unfixed, outside its late ids",
           any(g.get("new_since") == "unfixed" for g in rec.get("gaps") or [])
@@ -150,7 +150,7 @@ def release(d, judge, root, ops, rounds):
                   for g in rec.get("gaps") or [] if g.get("new_since") == "unfixed"), rec.get("late"))
     check("the trip after a release tells again (second told row)", len(told_rows(ops)) == 2, told_rows(ops))
     rec, _ = CJ.run(d, os.path.join(root, "ek"), judge, now=1794101000)
-    check("and no look after that", judge.calls == CJ.NOT_COVERED_LIMIT + 1 and rec.get("stopped"))
+    check("and no look after that", judge.calls == CJ.CS.setting("coverage.not_covered") + 1 and rec.get("stopped"))
 
 
 def granted(root, rounds):
@@ -158,10 +158,10 @@ def granted(root, rounds):
     now with --after waits on its items closing and the re-pin landing, then counts as one final look."""
     os.environ["RM_REFUSAL_DIR"] = os.path.join(root, "refusals_granted")
     d = locked(concept(os.path.join(root, "granted")))
-    judge = Judge(replay_answers(rounds)[:CJ.NOT_COVERED_LIMIT])
-    for i in range(CJ.NOT_COVERED_LIMIT):
+    judge = Judge(replay_answers(rounds)[:CJ.CS.setting("coverage.not_covered")])
+    for i in range(CJ.CS.setting("coverage.not_covered")):
         CJ.run(d, os.path.join(root, "granted"), judge, now=1794400000 + 1200 * i)
-    check("granted: refusals at the limit stop judging", DS.load_state(d).get("status") == "blocked" and judge.calls == CJ.NOT_COVERED_LIMIT)
+    check("granted: refusals at the limit stop judging", DS.load_state(d).get("status") == "blocked" and judge.calls == CJ.CS.setting("coverage.not_covered"))
     states = {"FIX_A": "proposed"}
     saved, CJ.item_states = getattr(CJ, "item_states", None), lambda ids: {i: states.get(i) for i in ids}
     try:
@@ -203,14 +203,14 @@ def granted(root, rounds):
               rel.get("final") is True and rel.get("after") == ["FIX_A"] and rel.get("granted_at") == g.get("at")
               and "coverage_release_granted" not in st and st["status"] == "ready" and not RC.open_alarms(),
               (rel, st.get("status")))
-        judge.script[:] = [replay_answers(rounds)[CJ.NOT_COVERED_LIMIT]]
+        judge.script[:] = [replay_answers(rounds)[CJ.CS.setting("coverage.not_covered")]]
         rec, _ = CJ.run(d, os.path.join(root, "granted"), judge, now=1794500000)
         st = DS.load_state(d)
         check("granted: the final look is judged once; not covering stops it, the stop naming the final look",
-              judge.calls == CJ.NOT_COVERED_LIMIT + 1 and rec.get("stopped") and st["status"] == "blocked"
+              judge.calls == CJ.CS.setting("coverage.not_covered") + 1 and rec.get("stopped") and st["status"] == "blocked"
               and "final look" in (st.get("coverage_stop") or {}).get("why", ""), (judge.calls, st.get("coverage_stop")))
         rec, _ = CJ.run(d, os.path.join(root, "granted"), judge, now=1794501000)
-        check("granted: and no look after the final one", judge.calls == CJ.NOT_COVERED_LIMIT + 1 and rec.get("stopped"))
+        check("granted: and no look after the final one", judge.calls == CJ.CS.setting("coverage.not_covered") + 1 and rec.get("stopped"))
     finally:
         CJ.item_states = saved
 
@@ -233,8 +233,8 @@ def granted_unlocked(root, rounds):
         d = concept(os.path.join(root, name))
         if state:
             locked(d, state)
-        judge = Judge(replay_answers(rounds)[:CJ.NOT_COVERED_LIMIT])
-        for i in range(CJ.NOT_COVERED_LIMIT):
+        judge = Judge(replay_answers(rounds)[:CJ.CS.setting("coverage.not_covered")])
+        for i in range(CJ.CS.setting("coverage.not_covered")):
             CJ.run(d, os.path.join(root, name), judge, now=1794800000 + 1200 * i)
         states = {"FIX_D": "proposed"}
         saved, CJ.item_states = getattr(CJ, "item_states", None), lambda ids: {i: states.get(i) for i in ids}
@@ -264,8 +264,8 @@ def granted_late(root, rounds):
     waits on is one since the stop it lifts, not one since the grant, or the one look never applies."""
     os.environ["RM_REFUSAL_DIR"] = os.path.join(root, "refusals_granted_late")
     d = locked(concept(os.path.join(root, "granted_late")))
-    judge = Judge(replay_answers(rounds)[:CJ.NOT_COVERED_LIMIT])
-    for i in range(CJ.NOT_COVERED_LIMIT):
+    judge = Judge(replay_answers(rounds)[:CJ.CS.setting("coverage.not_covered")])
+    for i in range(CJ.CS.setting("coverage.not_covered")):
         CJ.run(d, os.path.join(root, "granted_late"), judge, now=1794600000 + 1200 * i)
     states = {"FIX_B": "proposed"}
     saved, CJ.item_states = getattr(CJ, "item_states", None), lambda ids: {i: states.get(i) for i in ids}
@@ -289,8 +289,8 @@ def granted_late(root, rounds):
     st = DS.load_state(d)
     DS.hist(st, "locked_change", "an older re-pin, before the stop")
     DS.write_json(DS.state_path(d), st)
-    judge = Judge([answer(r["verdict"], r["gaps"], r["tokens"]) for r in rounds[:CJ.NOT_COVERED_LIMIT]])
-    for i in range(CJ.NOT_COVERED_LIMIT):
+    judge = Judge([answer(r["verdict"], r["gaps"], r["tokens"]) for r in rounds[:CJ.CS.setting("coverage.not_covered")]])
+    for i in range(CJ.CS.setting("coverage.not_covered")):
         CJ.run(d, os.path.join(root, "granted_stale_repin"), judge, now=1794700000 + 1200 * i)
     saved, CJ.item_states = getattr(CJ, "item_states", None), lambda ids: {i: "done" for i in ids}
     try:
@@ -308,13 +308,13 @@ def healthy(root):
     d = concept(os.path.join(root, "healthy"))
     gaps1 = [{"what": "a", "where": "x", "return_to": 3, "ids": ["l1"], "new_since": "first"},
              {"what": "b", "where": "y", "return_to": 3, "ids": ["l2"], "new_since": "first"}]
-    judge = Judge([answer("not_covered", gaps1, 700000)] * (CJ.NOT_COVERED_LIMIT - 1)
+    judge = Judge([answer("not_covered", gaps1, 700000)] * (CJ.CS.setting("coverage.not_covered") - 1)
                   + [answer("covered", [], 700000, {"g1": True, "g2": True},   # the judge says both are repaired,
                             [{"id": i, "parts": [{"what": i, "ok": True}]} for i in ("l1", "l2")])])   # with its rows
-    recs = [CJ.run(d, os.path.join(root, "healthy"), judge, now=1794200000 + i)[0] for i in range(CJ.NOT_COVERED_LIMIT)]
+    recs = [CJ.run(d, os.path.join(root, "healthy"), judge, now=1794200000 + i)[0] for i in range(CJ.CS.setting("coverage.not_covered"))]
     st = DS.load_state(d)
     check("healthy: refusals below the limit then covered -> signed, never stopped, no alarm",
-          judge.calls == CJ.NOT_COVERED_LIMIT and recs[-1]["signed"] and not any(r.get("stopped") for r in recs)
+          judge.calls == CJ.CS.setting("coverage.not_covered") and recs[-1]["signed"] and not any(r.get("stopped") for r in recs)
           and st["status"] != "blocked" and not RC.open_alarms(),
           [(r.get("verdict"), r.get("signed"), r.get("stopped")) for r in recs])
 
@@ -341,8 +341,8 @@ def units():
     st["coverage_rounds"][1]["tokens"] = 10
     check("two cheap rounds do not stop", CJ.stop_reason(st) is None, CJ.stop_reason(st))
     st["coverage_rounds"] += [{"judge": "j%d" % i, "verdict": None, "tokens": None}
-                              for i in range(len(st["coverage_rounds"]) + 1, CJ.JUDGE_RUNS_MAX + 1)]
-    check("the judge run guard stops even below the refusal limit", "%d judge runs" % CJ.JUDGE_RUNS_MAX in (CJ.stop_reason(st) or ""),
+                              for i in range(len(st["coverage_rounds"]) + 1, CJ.CS.setting("coverage.runs") + 1)]
+    check("the judge run guard stops even below the refusal limit", "%d judge runs" % CJ.CS.setting("coverage.runs") in (CJ.stop_reason(st) or ""),
           CJ.stop_reason(st))
     gaps = [{"ids": ["a"], "new_since": "first"}, {"ids": ["b"], "new_since": "unfixed"},
             {"ids": ["c"], "new_since": "changed", "since": "scenes.json"}, {"ids": [], "new_since": "late"}]
@@ -385,12 +385,12 @@ def loopholes(root):
     st = {"coverage_releases": [{"rounds_at": 1}],
           "coverage_rounds": [{"judge": "j0", "verdict": "not_covered", "tokens": 1}] +
                              [{"judge": "j%d" % i, "verdict": None, "error": "exited 1", "error_kind": "judge", "tokens": 1}
-                              for i in range(1, 1 + CJ.JUDGE_RUNS_MAX)]}   # not covered: a sign-off resets the caps
+                              for i in range(1, 1 + CJ.CS.setting("coverage.runs"))]}   # not covered: a sign-off resets the caps
     why = CJ.stop_reason(st)
-    check("after a release the run cap still binds, counted from the release (%d failed looks)" % CJ.JUDGE_RUNS_MAX,
+    check("after a release the run cap still binds, counted from the release (%d failed looks)" % CJ.CS.setting("coverage.runs"),
           bool(why) and "since the release" in why, why)
     st = {"coverage_releases": [{"rounds_at": 0}],
-          "coverage_rounds": [{"judge": "j%d" % i, "verdict": "malformed", "tokens": 1} for i in range(CJ.MALFORMED_LIMIT)]
+          "coverage_rounds": [{"judge": "j%d" % i, "verdict": "malformed", "tokens": 1} for i in range(CJ.CS.setting("judge.malformed_limit"))]
           + [{"judge": "jc", "verdict": "covered", "tokens": 1}]}
     check("after a release the malformed cap still binds while the last look reads covered",
           bool(CJ.stop_reason(st)), CJ.stop_reason(st))

@@ -147,14 +147,14 @@ def t_a_repair_launch_refused_names_the_conductor():
         MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx)
         return rows[0]
 
-    for _ in range(MD.REPAIR_LAUNCH_MOST - 1):
+    for _ in range(MD.CS.setting("mod_pipeline.repair_launch_most") - 1):
         tick()
     last_attempt = tick()
-    check(len(calls) == MD.REPAIR_LAUNCH_MOST and not last_attempt.get("need"),
+    check(len(calls) == MD.CS.setting("mod_pipeline.repair_launch_most") and not last_attempt.get("need"),
           "a-repair-launch-refused-names-the-conductor: the last allowed try is made before asking")
     stopped = tick()
     check(stopped["decision"] == "repairing" and "Conductor" in (stopped.get("need") or "")
-          and len(calls) == MD.REPAIR_LAUNCH_MOST and RV.faults(s) == 0,
+          and len(calls) == MD.CS.setting("mod_pipeline.repair_launch_most") and RV.faults(s) == 0,
           "a-repair-launch-refused-names-the-conductor: %d refused launches, decision %s, need %s" % (
               len(calls), stopped["decision"], stopped.get("need")))
 
@@ -606,13 +606,13 @@ def t_a_pool_refused_repair_launch_spends_no_try():
     fx = {"repair_launch": lambda *a, **k: (False, "retry of X, filed earlier; publish: pushed; clone failed: " + POOL_FULL,
                                             None), "record": lambda u: None, "live": lambda r: "running"}
     rows = None
-    for _ in range(MD.REPAIR_LAUNCH_MOST + 1):
+    for _ in range(MD.CS.setting("mod_pipeline.repair_launch_most") + 1):
         rows = [{"mod": "FakeFlow", "decision": "launch", "why": "owed"}]
         MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx)
     rep = FF.open_repair(s) or {}
     check(rows[0]["decision"] == "repairing" and not rows[0].get("need") and not rep.get("repair_tries"),
           "a-pool-refused-repair-launch-spends-no-try: after %d pool refusals: %s, need %s, tries %s" % (
-              MD.REPAIR_LAUNCH_MOST + 1, rows[0]["decision"], rows[0].get("need"), rep.get("repair_tries")))
+              MD.CS.setting("mod_pipeline.repair_launch_most") + 1, rows[0]["decision"], rows[0].get("need"), rep.get("repair_tries")))
 
 
 def t_an_owed_pool_refusal_owes_no_repair():

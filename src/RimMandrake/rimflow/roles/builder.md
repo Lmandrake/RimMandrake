@@ -296,7 +296,7 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - Keep commands short.
 - When you will run a script more than once, write it to a file once.
 - After each experiment or step that changes what you know, write your progress record on the item: `rimflow note <ID> --text "PROGRESS: theory: ... | experiment: ... | reading: ... | next: ..."`. A fresh segment carries on from your brief, state file and notes.
-- **Reload inside the unit.** At the first natural boundary past 400,000 tokens (`holder_context_ceiling_tokens`), save your state and reload. Your unit stays alive and starts a fresh segment in the same clone and under the same game lock. A reload spends no trial and re-measures no standing row.
+- **Reload inside the unit.** Read the current context line with `./pipe settings context.holder_max_tokens`. At the first natural boundary past that line, save your state and reload. Your unit stays alive and starts a fresh segment in the same clone and under the same game lock. A reload spends no trial and re-measures no standing row.
 - When you hold a game, record your game state in `session.checkpoint` before you reload: game name, deployed build, staged scene save.
 - To save your state and reload, write the state file and publish it. Then note `PROGRESS: state saved, restart me` and end the session.
 - **Reconcile first.** At the start of every new segment, check the clone and the live game before you act.

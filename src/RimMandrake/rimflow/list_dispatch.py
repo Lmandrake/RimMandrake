@@ -165,7 +165,12 @@ def load_cfg(path=None):
         raw = json.load(f)
     s = _store_settings()
     out = s.overlay_step("ticket-lane-steering", raw)
-    return s.overlay_step("caps-and-limits", out, source="src/RimMandrake/rimflow/list_dispatch.json")
+    out = s.overlay_step("caps-and-limits", out, source="src/RimMandrake/rimflow/list_dispatch.json")
+    out["alarm_load_per_core"] = s.setting("ticket_lane.alarm_load_per_core")
+    names = [name for name in s.DECLARATIONS if name.startswith("ticket_lane.kind_bundles.")]
+    for name, value in s.read_snapshot(names).items():
+        out["kind_bundles"][name.rsplit(".", 1)[1]]["value"] = value
+    return out
 
 
 def sdir(create=True):
@@ -1313,22 +1318,22 @@ def lane_hold(iid, it, takes=None):
 
 def gemini_slots_full(cfg, cst, machine, fx):
     """-> why the machine's Gemini slots are all held now, else None. The plan reads the held count once at the start of
-    the tick, so a tick that sends many rows must count its own sends: the lane's cap (codex_lane.GEMINI_MAX_LIVE; its
+    the tick, so a tick that sends many rows must count its own sends: the lane's cap (ticket_lane.gemini_max_live; its
     danger is memory on Archmagi, ENOMEM on 2026-11-29) holds for the bound path as for the lane's own path."""
     import codex_lane as CL
+    import control_settings as CS
     from gemini_lane import WORK_DESKTOP
     from whole_jobs import ARCH
 
-    lane = CL.lane_cfg(cfg or {})
     try:
         landed = (fx.get("desktop_landed") or CL.desktop_landed)()
     except (OSError, ValueError):
         landed = {}         # unread: every sent job counts against its machine (as work_router.machines_of reads it)
     arch, desk = CL.gemini_slots_held(cst.get("items") or {}, landed)
     if machine in (None, ARCH):
-        held, most = arch, int(lane.get("gemini_max_live", CL.GEMINI_MAX_LIVE))
+        held, most = arch, CS.setting("ticket_lane.gemini_max_live")
     elif machine == WORK_DESKTOP:
-        held, most = desk, int(lane.get("gemini_desktop_max_live", CL.GEMINI_DESKTOP_MAX_LIVE))
+        held, most = desk, CS.setting("ticket_lane.gemini_desktop_max_live")
     else:
         return None
     return "its %d Gemini slots are full" % most if held >= most else None

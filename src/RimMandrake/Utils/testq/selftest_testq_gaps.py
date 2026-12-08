@@ -302,7 +302,7 @@ def blind_plan_reports_no_owed_work():
             patch.object(G, "ledger", return_value=world), patch.object(G, "git", g), patch.object(G, "probe", prober):
         T.ensure_dirs()
         S.dump(run, T.q("done", run["job"]["id"] + ".json"))
-        p = T.fill_plan(MOD, 2, T.FILL_CAP_DEFAULT, now=NOW)
+        p = T.fill_plan(MOD, 2, T.fill_cap(), now=NOW)
     check(p["verdict"] == "exhausted" and p["pick"] == [] and "1 never_run" in p["text"]
           and "blind: " + reason in p["text"] and "could not determine owed work" in p["text"],
           "blind_plan_reports_no_owed_work: expected an uncertain fill plan, got %s" % p["text"])
@@ -349,16 +349,16 @@ def t_fill_plan():
         G.owed_items = lambda world=None: {}
         G.git = fake_git()
         now = S.parse_ts(fin) + 3600
-        p = T.fill_plan(MOD, 2, T.FILL_CAP_DEFAULT, now=now)
+        p = T.fill_plan(MOD, 2, T.fill_cap(), now=now)
         check(p["verdict"] == "pick" and p["pick"] == ["beta_b"] and p["rank"] == "item_owed"
               and p["purpose"] == "guard", "fill_plan: the gap order, not the stalest chain: %s" % p["text"])
         put(rec(2, 25, [("beta_b", "b1", "PASS")]))
-        p = T.fill_plan(MOD, 2, T.FILL_CAP_DEFAULT, now=now)
+        p = T.fill_plan(MOD, 2, T.fill_cap(), now=now)
         check(p["verdict"] == "exhausted" and p["pick"] == [], "fill_plan: all PASSED at the identity: exhausted: %s"
               % p["text"])
         put(rec(3, 25, [("beta_b", "b1", "FAIL")]))
         put(rec(4, 25, [("beta_b", "b1", "PASS")], by=T.FILLER, purpose="flake"))
-        p = T.fill_plan(MOD, 2, T.FILL_CAP_DEFAULT, now=now)
+        p = T.fill_plan(MOD, 2, T.fill_cap(), now=now)
         check(p["verdict"] == "exhausted" and p["flaky"] == ["beta_b"], "fill_plan: a flipped chain is only reported: %s"
               % p["text"])
     finally:
@@ -389,14 +389,14 @@ def t_filler_queues_only_owed_work():
         G.owed_items = lambda world=None: {}
         G.git = fake_git()
         now = S.parse_ts("2026-10-25T10:00:00Z") + 3600
-        p = T.fill_plan(MOD, 2, T.FILL_CAP_DEFAULT, now=now)
+        p = T.fill_plan(MOD, 2, T.fill_cap(), now=now)
         check(p["verdict"] == "exhausted" and p["pick"] == [] and "no owed work" in p["text"],
               "fill_plan: never-run chains are owed by no mod: no fill: %s" % p["text"])
         check(p["counts"]["never_run"] == 2 and "never_run" in p["text"],
               "fill_plan: the gap ranks are still counted and named: %s %s" % (p["counts"], p["text"]))
         put(rec(2, 25, [("gamma_c", "g1", "FAIL")], sha="s2"))
         G.git = fake_git(logs={"s2": [("c0ffee9", "FlowWorks: fix the gamma_c drain")]})
-        p = T.fill_plan(MOD, 2, T.FILL_CAP_DEFAULT, now=now)
+        p = T.fill_plan(MOD, 2, T.fill_cap(), now=now)
         check(p["verdict"] == "pick" and p["pick"] == ["gamma_c"] and p["rank"] == "fix_landed",
               "fill_plan: a FAIL whose fix landed is owed: its retest is queued: %s" % p["text"])
     finally:

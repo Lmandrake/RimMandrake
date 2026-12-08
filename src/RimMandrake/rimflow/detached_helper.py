@@ -2243,15 +2243,17 @@ def direct_message(brief, item, seat, clone, max_s=None):
     """-> the whole text a run on a direct line is given: the brief, DIRECT_FOOTER, its cards' owed work. No item history
     and no command lines: its one command is the close in the footer (owner 2026-12-05, 1:45 PM: a record kept at open
     and close only)."""
+    from steering_numbers import BRIEF_POINTER
     bound = ("Wall-time bound: %d s" % max_s) if max_s else "no wall-time bound"
-    return (brief.rstrip() + DIRECT_FOOTER.format(clone=clone, item=item, seat=seat, bound_text=bound)
+    return (brief.rstrip() + BRIEF_POINTER + DIRECT_FOOTER.format(clone=clone, item=item, seat=seat, bound_text=bound)
             + slim_line(clone) + card_footer(item))
 
 
 def brief_message(brief, item, seat, clone, max_s=None, env=None):
     """-> the whole text a detached run is given: the brief, the item's history (item_history: item_packet), the footer, its
     cards' owed work, its command lines."""
-    return (brief.rstrip() + item_history(brief, item, clone, env)
+    from steering_numbers import BRIEF_POINTER
+    return (brief.rstrip() + BRIEF_POINTER + item_history(brief, item, clone, env)
             + FOOTER.format(clone=clone, item=item, seat=seat,
                             bound_text=("Wall-time bound: %d s" % max_s) if max_s else "no wall-time bound")
             + slim_line(clone) + card_footer(item) + command_lines(item, seat))

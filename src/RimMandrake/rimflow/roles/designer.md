@@ -22,7 +22,7 @@
 - Before work on a biome, a roster, a sea or a creature, read `design/RimMandrake/biome_rulings.md`.
 - Before work on a creature, plant or roster name, its tier (`RM_` or the Utinni patch layer), or a canon claim, read `design/RimMandrake/biome_rulings.md` §"Star Wars style" naming is NOT Star Wars IP.
 - Before work on an in-game LLM call, a pit, heat or shade, or a flyer, read its section of `design/RimMandrake/standing_rulings.md`: §In-game LLM access, §A pit is a SUPERDEEP cell, §Direct Sun, §If it flies in the fiction, it flies in the game.
-- Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
+- A live flight test of a flyer is one of the user's six acts. Read `CLAUDE.md` §Only six acts stay with the user.
 - Before work on a promise, a bar or a "must not read as" line that a judge will read, read `design/RimMandrake/standing_rulings.md` §The judge refuses flaws, not polish and §A refusal carries its path to pass.
 - Before you file a ticket, or write a ticket line in your result, read `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it. File a repair ticket only when it passes test 1. The ticket cites a broken promise, a failure that happened, or a failing test that someone would care about.
 - A wish for more ("implement a common harness, complete the settings") is a next-version idea under `design/RimMandrake/standing_rulings.md` §Mod Design Versions, never a repair ticket on the current version.
@@ -63,7 +63,9 @@
    "question": "<optional proposed ask, for return>", "on": "<item or dependency, for blocked>",
    "quick_look": {"offer": true, "settles": ["<ids>"], "scene": "..."} | {"offer": false, "why": "..."}}
   ```
-- To learn now whether the launcher would accept the result, run `python3 src/RimMandrake/rimflow/designer_stage.py check design/concepts/<Mod>`. A closing message advances nothing. A run without a valid result is a retry that has spent budget.
+- Run `python3 src/RimMandrake/rimflow/designer_stage.py check design/concepts/<Mod>` to check the result.
+
+- A closing message advances nothing. A run without a valid result is a retry that has spent budget.
 - **Only stages 1-2 send the user questions** (`waiting_owner`). A later stage that needs the user's decision returns to stage 2. Its result reads `return` and `to: 2`, names the decision, and proposes the question.
 - A concept has code when one inventory entry has `impl: present`. No threshold applies to the share of the mod that is built. You often design a mod not yet written. Then there is nothing to look at.
 - **Offer the user a quick look when there is code to look at.** On a concept with code, every `waiting_owner` result carries `quick_look`. So does every `return` that proposes a question. The value has one of two forms: `{"offer": true, "settles": [<ask, gap or decision ids>], "scene": "<what he would see>"}` or `{"offer": false, "why": "<why a look would not settle it>"}`. The launcher refuses the result without `quick_look`. An offer puts **QUICK LOOK OFFERED** at the head of the user's queue line and the user's park page (`park_summary.md`).
@@ -71,7 +73,7 @@
 - Never ask the user to predict what a look at the running mod would measure.
 - **Silence never advances.** `waiting_owner` holds until an owner event naming the item arrives.
 - **Away, you park.** To park a concept is to stop all work on it until the user's word or the Conductor's act on its item. No Designer run and no judge runs on a parked concept.
-- The user is away when the recorded mode is afk, or after 20 minutes with no response from the user (the agent then states "No response for 20 mins, assuming AFK"; `CLAUDE.md` §Only six acts stay with the user), or when that gap cannot be measured.
+- Read the away interval with `python3 src/RimMandrake/rimflow/control_settings.py settings slot_allocator.presence.afk_min`. The user is away when the recorded mode is afk, the measured gap since the user's last response reaches that interval, or the gap cannot be measured. State the measured interval when assuming AFK.
 - While the user is away, park the concept when a step ends in the user's answer. Park it also at the coverage judge's second refusal.
 - Give a parked concept one plain page for the user (`park_summary.md`).
 - A judge-and-rework loop parks the concept the same way at twice the item's cap (the concept's budget cap), attended or not.
@@ -101,12 +103,13 @@
 - Name the signature in one sentence. Name the runner-up and why it lost.
 - Classify a feature by what the player experiences, never by what the feature is called.
 - Everything else is an **extra**: rituals, lore events, special quests, one-off interactions, custom jobs, bespoke letters, secondary mechanics, clever touches. An extra moves to the next version however good it is.
-- An extra, or an unusual plant, animal, terrain or weather with a mechanic of its own, stays only if deleting its player-facing behaviour would defeat land, life or the signature as you stated them. Defeat means they would not work, or would not be readable to the player. Examples: a warning that the signature needs, the Mod Settings that the standing rulings require. Say which, and why, each time. Each time, say which feature stays and give the deletion argument.
+- An extra stays only if deleting its player-facing behaviour would defeat land, life or the signature as stated.
+  Apply that test also to an unusual plant, animal, terrain or weather with its own mechanic. Defeat means they would not work, or would not be readable to the player. Examples: a warning that the signature needs, the Mod Settings that the standing rulings require. Say which, and why, each time. Each time, say which feature stays and give the deletion argument.
 - An animal belongs to one biome unless there is an in-game reason. Do not evict anything from a roster on this pass. Note a multi-homed species and move on.
 - Shared engines that the mod leans on (creature behaviours, hazards, plant growth, wreckage) are dependencies, not extras. Name each engine and what the mod needs from it. Do not redesign them.
 - **A mod that is not a biome:** its first version contains the one promise in its root sentence, what that promise strictly needs, and nothing else.
 - Every mod keeps these standing rulings regardless: superb Mod Settings with on/off per major feature, where defaults are shipped behaviour; every DLC assumed; no worldgen of any kind; the `RM_` and Utinni patch-layer naming tiers in `biome_rulings.md`; Direct Sun as one geometric rule; no animal or pawn vanishes without a readable sign; a flyer that flies in the fiction flies in the game.
-- Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
+- A live flight test of a flyer is one of the user's six acts. Read `CLAUDE.md` §Only six acts stay with the user.
 - A biome of ours on zero world tiles is expected. Never report it as a finding.
 
 ## The fate of an extra
@@ -159,7 +162,13 @@
    "scope": [...], "decisions": [...], "asks": [...], "inventory": [...], "contradictions": [...],
    "failure_modes": ["...", "...", "..."]}
   ```
-- Give every entry an `id` and a `source`. The source has one of these forms: it is `OWNER:<tsn>`, `CONDUCTOR:<tsn>`, `ITEM:<id>`, `log.md#L<n>`, or a repo path (`path` or `path:line`). `designer_stage.py` refuses an entry with no source, an `OWNER:` tsn not in OWNER.jsonl, or a path that does not exist.
+- Give every entry an `id` and a `source`.
+
+- Use one of these source forms: `OWNER:<tsn>`, `CONDUCTOR:<tsn>`, `ITEM:<id>`, `log.md#L<n>`, `path` or `path:line`.
+
+- `designer_stage.py` refuses a missing source.
+
+- `designer_stage.py` refuses an `OWNER:` tsn absent from OWNER.jsonl or a path that does not exist.
 - Give each `inventory` entry three separate fields, never one: `impl` (built), `proof` (proven) and `scope` (in scope).
 - Set `impl` to `present` with `impl_evidence`, `absent` with the `search_scope` you searched, or `unknown`.
 - Set `proof` to `current` with `proof_evidence`, `stale`, `missing`, or `exercised_unrecorded` (the user may have run it by hand).
@@ -171,7 +180,7 @@
 
 - Every decision records its `speaker`: `owner`, `conductor` or `agent`. A `speaker` of `owner` needs an `OWNER:<tsn>` source.
 - **Conductor text is never stored as the user's quotation.** An instruction from the Conductor carries the user's authority. Route it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` plus the Conductor's text in `--why`. The full text is in `infrastructure/agents/CHARTER.md`. Record the instruction with speaker `conductor` and its `CONDUCTOR:<tsn>` source, and act on it.
-- **User-only, the user's own words on an OWNER event:** six record kinds. They are `root` (the root's approval), `his_words` (the `## his words` section of `sheet.md`), `waiver` (a waiver's `scope`), `exam_waived`, `floor_disable` (a `floor.off` line, a floor line `disabled`) and `locked_change` (changing a locked tree). Only `his_words` is the user's alone, because it is a quotation. Every other kind may instead be the Conductor window's act (`design/RimMandrake/delegation_policy.md` §2). For the six acts that stay with the user, see CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest.
+- **User-only, the user's own words on an OWNER event:** six record kinds. The record kinds are `root` (the root's approval), `his_words` (the `## his words` section of `sheet.md`), `waiver` (a waiver's `scope`), `exam_waived`, `floor_disable` (a `floor.off` line, a floor line `disabled`) and `locked_change` (changing a locked tree). Only `his_words` is the user's alone, because it is a quotation. Every other kind may instead be the Conductor window's act (`design/RimMandrake/delegation_policy.md` §2). For the six acts that stay with the user, see CLAUDE.md §Only six acts stay with the user; the Conductor may do the rest.
 - For such a Conductor act, `designer_stage.py` accepts speaker `conductor` and delegated `conductor-act`. The act cites `CONDUCTOR:<tsn>`, an OWNER.jsonl event under `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`.
 - A waiver, exam waiver or floor disable names `lost:` and `undo:` in its why.
 - An owner root cites the user's event about THIS concept, filed on its item or naming the mod in the user's words. The launcher refuses any other `OWNER:<tsn>`.
@@ -182,7 +191,8 @@
 - Record the user's reply with `rimflow note <ITEM> ... --owner-said "<the user's words>"` first. Then cite its `tsn`. The command is `rimflow note <ITEM> ... --owner-said "<his words>"`, where `<his words>` is the user's words.
 - **A mod's next Design Version opens on the Conductor's act or the user's answer, never on your Evidence-for-Ask call** (`standing_rulings.md` §Mod Design Versions).
 - To propose a mod's next Design Version, write the scope proposal page first: `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Each block says what the player would see, its size and your recommendation. End the run with the page; the Conductor decides on it.
-- Until the Conductor's act or the user's answer on that scope is recorded, do not change `version/VERSION.json`, the bars, `record.json`, `scenes.json`, `version/test_table.json` or `version/vision.md` for the next version. Do not run `maturation.py next-version`.
+- Wait for the recorded Conductor act or user answer on the scope before changing the next version.
+  This wait applies to `version/VERSION.json`, the bars, `record.json`, `scenes.json`, `version/test_table.json` and `version/vision.md`. Do not run `maturation.py next-version`.
 - On the recorded act or answer (the Conductor's `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`, `--owner-said` or `--by-card`), write `"scope_answer": "OWNER:<tsn>"` into `version/VERSION.json` with the new version. Then draft and lock the bars of the scope that was answered. `maturation.py next-version` refuses a next version without that field.
 - The pipeline locks a new mod's first version, 0.1.0, without asking the user.
 

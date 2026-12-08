@@ -10,7 +10,7 @@ own live test and stays UNRUN until it runs):
   modledger.resume_plan(root, mod) -> {"action": "packet"|"resume"|"rotate", "session_id", "reconcile": bool, "why"}
     - no holder session.id recorded                       -> "packet"
     - last session.id under holder_context_ceiling_tokens  -> "resume", with that session_id
-    - at or over the ceiling (read from modledger.json at call time, never a literal) -> "rotate"
+    - at or over the ceiling (read from the control store at call time, never a literal) -> "rotate"
     - the last DISPATCH run.end has status "killed" or "lost" -> reconcile True (clone, unpublished commits, bridge are
       reconciled before anything resumes)
     - a version.open of the next Design Version does not end the holder: still "resume", same session_id
@@ -27,6 +27,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIMFLOW = os.path.dirname(HERE)
 sys.path.insert(0, RIMFLOW)
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+import control_settings as S
 import modledger as M                                            # noqa: E402
 
 res = []
@@ -75,10 +77,10 @@ M.append(root, MOD, "HOLDER.H1", "session.id", "session", token=tok,
          body={"session_id": "s-1", "context_tokens": ceiling})
 p, err = plan(root, MOD)
 check("at the configured ceiling: rotate", p.get("action") == "rotate", err or p)
-M.config()["holder_context_ceiling_tokens"] = ceiling * 2
+S.set_values({"context.holder_max_tokens": ceiling * 2}, "exercise holder line without publish")
 p, err = plan(root, MOD)
-check("the ceiling is read from the config at call time", p.get("action") == "resume", err or p)
-M.config()["holder_context_ceiling_tokens"] = ceiling
+check("the ceiling is read from the control store at call time", p.get("action") == "resume", err or p)
+S.set_values({"context.holder_max_tokens": ceiling}, "restore holder line in test store")
 txt, _ = M.packet(root, MOD)
 check("the rotating holder's packet keeps the refuted cause and his answer", "C_TICK" in txt and "radius 4" in txt)
 src = open(os.path.join(RIMFLOW, "maturation_dispatch.py"), encoding="utf-8").read()

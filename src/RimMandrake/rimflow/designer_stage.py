@@ -2514,8 +2514,8 @@ JUDGE_REF = "rm-coverage-judge-"     # coverage_judge.UNIT_PREFIX (that module i
 
 def owner_away():
     """-> (away?, why). Away when $RIMFLOW_MODE is afk, or his last
-    deliberate interaction (an OWNER ledger act, ./bridge, a chat prompt or card answer; owner_interaction.py) is 20+
-    min old (no sitting: no response for 20 mins, assuming AFK), or that cannot be measured: parking is the safe side. Never his keyboard or input clock."""
+    deliberate interaction (an OWNER ledger act, ./bridge, a chat prompt or card answer; owner_interaction.py) is past
+    `slot_allocator.presence.afk_min` in the control store, or cannot be measured. Never his keyboard or input clock."""
     try:
         import cli
         mode = str(os.environ.get("RIMFLOW_MODE") or "").strip().lower()

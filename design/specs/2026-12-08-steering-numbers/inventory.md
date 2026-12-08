@@ -61,7 +61,7 @@ The three context values are **three different policies**, not three defaults fo
 | Stable mutation wait | `testing_policy.json:mutation.full_min_stable_days=3` | Yes | Operational timing before expensive testing; store. |
 | Mutation repeat frequency | `mutation.max_full_runs_per_target_per_week=1` | Yes | Testing cadence; store. |
 | Mutation workers | `mutation.workers=6` | Yes | File gives a tuning signal from queue slowdown; store. |
-| Nightly hour | `selftest.nightly_full_hour_local=3` | Yes | Scheduled work timing; store. |
+| Nightly hour | `selftest.nightly_full_hour_local=3`; `rm-selftests-nightly.timer` | No | Versioned systemd cadence. Catch-up day arithmetic follows the installed timer; no independent fast-tuning history. |
 | Nightly catch-up attempts | `selftest.nightly_catchup_attempts=3` | Yes | Repeated-launch policy; store. |
 | Slow-test flag | `selftest.slow_test_flag_s=120` | Yes | File tunes this line against nightly duration; store. |
 | Known-red nights | `selftest.known_red_after_nights=3` | Yes | Operational alarm classification; store. |
@@ -133,7 +133,7 @@ These keys already have declarations. Keep the store home; do not make a new cod
 | `roles/conductor_restart.md:14` | 110k context, 30-minute idle, 20-minute AFK | Soft restart and owner-presence store keys. |
 | `roles/conductor_restart.md:15` | 400k context, 20-second quiet | Hard restart and quiet store keys. |
 | `roles/conductor_cards/restart.md:26-29` | Same quiet, soft and hard restart numbers | Same store keys; no copy in prose. |
-| `roles/conductor_restart.md:60` | held notice at 10 minutes, `held_tell_s=600` | Current restart settings command. |
+
 | `design/specs/2026-11-13-maturation-pipeline.md:424` | idle owed alarm at 60 minutes | Current alarm settings command. |
 | `design/specs/2026-11-13-maturation-pipeline.md:713` | `max_live` points at JSON | `./pipe settings` and `mod_pipeline.max_live`. |
 
@@ -156,3 +156,24 @@ Do not edit the eight guiding documents in this work item. The reconcile work re
 | `design/RimMandrake/delegation_policy.md:64` | Cutting OWNER hold inside 20 minutes | Same store duration. |
 
 No moved live number was found in `GUIDING_PRINCIPLES.md`, `PURPOSE.md`, `infrastructure/agents/CHARTER.md`, `infrastructure/agents/Agent_Policy.md` or `design/RimMandrake/biome_rulings.md` by the scoped presence, context and loop survey. Review-protocol counts in CHARTER and Agent Policy are No rows. Other old measurements in these files remain evidence, not settings.
+
+## Remaining parameter families
+
+| Family | Decision | Reason and home |
+|---|---|---|
+| Gemini host capacities (`GEMINI_MAX_LIVE=4`, `GEMINI_DESKTOP_MAX_LIVE=4`) | Yes | Operational placement controls. Store keys `ticket_lane.gemini_max_live` and `ticket_lane.gemini_desktop_max_live`; no config fallback. |
+| Load alarm scale (`alarm_load_per_core=2`) | Yes | Operational alarm steering, changed independently of the launch scale. Store key `ticket_lane.alarm_load_per_core`. |
+| Dead judge fork attempts (`max_dead_forks=8`) | Yes | Recovery patience. Store key `judge.dead_forks`. |
+| Bar refusals before neutral repair (`bar_refusals=3`) | Yes | Convergence patience. Store key `judge.bar_refusals`. |
+| Account lines, slot caps, run and stage ceilings | Existing store | `control_settings.py` already declares these controls, their typed bounds, danger and evidence. Keep the declaration's existing home. |
+| Effort/model tables and routing rung estimates (`effort.py`, `tweak.py`) | No | Versioned routing algorithm and provider capability table. A model-table change ships with the route implementation and its calibration. |
+| Measured alarm rules (`ops_watch_rules.json`, `alarm_routes.json`) | No | Versioned diagnostic calibration from recorded crossing distributions, except the operational load scale above. No independent fast-tuning instruction was found. |
+| Systemd timer cadences | No | Installed schedule and its freshness checks ship together. A cadence change requires that software change. |
+| Probe spacing and fault-backoff constants | No | Technical recovery/hang guards. They change with their measured failure behaviour. |
+| Restart held alarm and helper checkpoint deadline | No | Versioned diagnostic and hang-guard timings in `seat_restart.py`; not a fast-changing presence policy. |
+| Future One Decider floor-table/review-sample proposals | No live consumer | Planned design parameters stay with that design's version until implementation defines their reader. |
+
+The active owner-presence duration is `slot_allocator.presence.afk_min`. The older `bench_min`,
+`conductor_window.open_min` and `backstop_human_idle_s` names are derived unit aliases of that setting.
+An alias write changes the canonical value; a canonical write removes the old independent rows.
+Historical acts and frozen migration inputs remain evidence and never decide a current reading.

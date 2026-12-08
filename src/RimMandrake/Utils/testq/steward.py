@@ -396,7 +396,7 @@ def _lane_state(now, mods, prev, held):
                    jobs=[j["id"] for j in ready], cause=what)    # the waits name shas and ids: kept out of the key
     with T.done_once():
         plans = {m: T.fill_plan(m, int(os.environ.get("TESTQ_FILL_CHAINS", "4")),
-                            int(os.environ.get("TESTQ_FILL_CAP") or T.FILL_CAP_DEFAULT), now=now)
+                            None, now=now)
              for m in mods or mods_default()}
     by = {}
     for m, p in plans.items():

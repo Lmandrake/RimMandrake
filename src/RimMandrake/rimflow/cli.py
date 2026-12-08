@@ -4467,7 +4467,7 @@ def _hold_events(w, evs):
 
 
 def _conductor_cut(owner, purpose, flyer):
-    """His OWNER hold, held inside 20 min, met by a ruling-only OWNER take or release: -> the override text when it
+    """His OWNER hold, inside the store's away interval, met by a ruling-only OWNER take or release: -> the override text when it
     is the Conductor window's mindful act under the six-acts ruling (owner 2026-11-19: its why names lost: and undo:,
     never for a flyer's flight); else dies with the refusal."""
     if getattr(model, "PER_RULING", "") != conductor_acts.RULING:
@@ -4478,14 +4478,15 @@ def _conductor_cut(owner, purpose, flyer):
     ok, txt = conductor_acts.check("owner bridge hold", getattr(model, "AGENT_WHY", ""))
     if not ok:
         die(txt)
-    return CUT_MARK + " inside 20 min, its mindful act per %s (%s)" % (
-        conductor_acts.RULING, owner[1] if owner else "his last interaction UNMEASURED")
+    return CUT_MARK + " inside %d min, its mindful act per %s (%s)" % (
+        owner_interaction.window_seconds() // 60, conductor_acts.RULING,
+        owner[1] if owner else "his last interaction UNMEASURED")
 
 
 def _bridge_release_locked(seat, w, force=False):
     """A plain release, decided on game a's lock (the ledger's replay only where no lock is readable here), under the
-    bridge lock. 🔴 A seat may not release his OWNER hold until 20 min after his last interaction (owner, by card
-    2026-10-30; 20 min by owner 2026-12-07): release-then-take would cut it otherwise."""
+    bridge lock. A seat may release an OWNER hold after the shared store interval since his last interaction:
+    release-then-take must not cut the hold early."""
     evs, w2 = load()
     r = lock_reading()
     holder = lock_holder(r, evs) if r is not None else w2.bridge_holder
@@ -4538,7 +4539,7 @@ def _bridge_release_write(seat, w, holder, r=None, force=False):
 
 
 def _owner_verdict(holds, evs=None):
-    """-> (takeable, text) for an OWNER hold: takeable only when every interaction of his is 20+ min old and none
+    """-> (takeable, text) for an OWNER hold: takeable only when every interaction of his is past the store away interval and none
     is UNMEASURED (owner_interaction.py names the sources). holds: [(label, ts)] the hold's own events (a None or
     unreadable ts is UNMEASURED). evs: the replayed ledger (read here when None). Reads transcripts: call it only
     when the holder IS the OWNER."""
@@ -4548,10 +4549,10 @@ def _owner_verdict(holds, evs=None):
 
 
 def _owner_refusal(owner):
-    return ("refused: the OWNER holds the bridge. No response for 20 mins, assuming AFK: his hold is takeable only 20 min "
-            "after his last interaction, or when he releases it (owner 2026-12-07: \"20-minutes should be the new "
-            "norm everywhere for AFK\"); --force does not cut it.\n  %s\n  check again  rimflow bridge idle --for "
-            "\"<what for>\"" % (owner[1] if owner else "his last interaction is UNMEASURED (not computed)"))
+    minutes = owner_interaction.window_seconds() // 60
+    return ("refused: the OWNER holds the bridge. His hold is takeable %d min after his last interaction, or when "
+            "he releases it; --force does not cut it.\n  %s\n  check again  rimflow bridge idle --for "
+            "\"<what for>\"" % (minutes, owner[1] if owner else "his last interaction is UNMEASURED (not computed)"))
 
 
 def _take_decision(holder, seat, idle, force, purpose, owner=None):
@@ -4570,7 +4571,8 @@ def _take_decision(holder, seat, idle, force, purpose, owner=None):
     written that way round; inverting it would wedge the bridge on a bad timestamp.
 
     🔴 HIS OWNER HOLD IS THE EXCEPTION, --force included. OWNER, by question card 2026-10-30 ("Should agents ever
-    be allowed to take your hold?"), typed: "45 minutes after my last interaction, or I deliberately release it"; 20 min since owner 2026-12-07.
+    be allowed to take your hold?"), typed: "45 minutes after my last interaction, or I deliberately release it".
+    The current interval is `slot_allocator.presence.afk_min` in the control store.
     `owner` is `_owner_verdict(...)`'s (takeable, text); None (not computed) refuses, as UNMEASURED does.
 
     Pure, so the whole staleness rule is testable without two processes racing.
@@ -4583,7 +4585,7 @@ def _take_decision(holder, seat, idle, force, purpose, owner=None):
         return None, _owner_refusal(owner)
     if force:
         return "forced", None
-    if idle is None or idle >= model.BRIDGE_STALE_SECONDS:
+    if idle is None or idle >= model.bridge_stale_seconds():
         return "%s went quiet%s" % (
             holder, (" for %d min" % (idle // 60)) if idle is not None else ""), None
     return None, (
@@ -4593,7 +4595,7 @@ def _take_decision(holder, seat, idle, force, purpose, owner=None):
         "It frees on its own after %d min of silence, and a wedged bridge is "
         "stuck, not crashed."
         % (holder, idle // 60, ("; for: " + purpose) if purpose else "",
-           model.BRIDGE_STALE_SECONDS // 60))
+           model.bridge_stale_seconds() // 60))
 
 
 flight_purpose = game_lock.flight_purpose     # his flight rule has one home: game_lock.py
@@ -4602,15 +4604,15 @@ flight_purpose = game_lock.flight_purpose     # his flight rule has one home: ga
 def _delegated_gate(holder, seat, holder_idle, purpose, flyer, owner=None):
     """The delegated take (`--idle-ok`, kept as the name callers use; owner card 2026-10-26 19:06): -> (event fields,
     refusal). Allowed whenever the bridge is free / ours / its holder is stale by the existing rule and the purpose is
-    not a flyer's flight. His OWNER hold counts as stale only by HIS rule, 20 min after his last interaction (owner,
-    by card 2026-10-30, set to 20 min by owner 2026-12-07: "20-minutes should be the new norm everywhere for AFK"): `owner` is
+    not a flyer's flight. His OWNER hold counts as stale only after the store's shared away interval since his
+    last interaction: `owner` is
     `_owner_verdict(...)`'s (takeable, text), None (not computed) refusing. The owner's presence at the machine is NOT
     read (owner 2026-10-30: "I really, really need you to strip "when I come back to the machine" as an event for
     anything changing. It's causing so many problems and I don't need it."). `why` starts `delegated:` so the daily
     digest lists it."""
     if holder == "OWNER" and not (owner and owner[0]):
         return None, _owner_refusal(owner)
-    if holder not in (None, seat, "OWNER") and not (holder_idle is None or holder_idle >= model.BRIDGE_STALE_SECONDS):
+    if holder not in (None, seat, "OWNER") and not (holder_idle is None or holder_idle >= model.bridge_stale_seconds()):
         return None, ("refused: %s holds the bridge and is still working (%d min ago); a delegated take takes only "
                       "a free or stale bridge" % (holder, holder_idle // 60))
     if flyer or flight_purpose(purpose):
@@ -4886,7 +4888,7 @@ def _bridge_other_host_locked(args, seat, w, hk):
             return 1
         if refusal:
             die(refusal.replace("rimflow bridge take", "rimflow bridge take --host %s" % hn), code=host_guard.EX_HELD)
-    # his OWNER hold on this host: takeable only 20 min after his last interaction (owner 2026-12-07)
+    # His OWNER hold on this host uses the shared store interval since his last interaction.
     holds = [("his %s hold's own event" % hk, ent.get("since"))] if holder == "OWNER" else []
     # 🔴 the guard's lock is shared by both clones; this ledger is not. A take of his from the other clone, unpushed,
     # shows here only as `seat: OWNER` on the lock (HOST_OWNER_HOLD_ENFORCE_ACROSS_CLONES)
@@ -4951,8 +4953,8 @@ def _relayed_owner_command():
 
 
 def _stamp_bare_bridge(w):
-    """A bare `./bridge` is one of his deliberate acts and writes no ledger event: stamp it, so his hold's 20-min clock
-    restarts (owner, by card 2026-10-30; 20 min by owner 2026-12-07). 🔴 A stamp that cannot be written
+    """A bare `./bridge` is one of his deliberate acts and writes no ledger event: stamp it, so his hold's away clock
+    restarts. A stamp that cannot be written
     must not leave an OLDER readable stamp to tell a seat he was quiet (OWNER_STAMP_FIX_UNWRITABLE_FAILS_OPEN): the act
     falls back to refreshing the existing stamp's mtime (shared by every clone, read by read_stamp) AND to a ledger
     event of his (this clone's only, until published). Both are tried: the touch alone is what another clone sees, so
@@ -5009,7 +5011,7 @@ def _refuse_pipe_hold(hk, despite=None):
 def _helper_ruling_take_seat(args, seat):
     """-> the seat a bridge take holds as. A launched helper (RM_ROLE_UNIT) whose one owner flag is --per-ruling holds
     as its own seat: a ruling that a helper cites never makes his OWNER hold, which no seat, the helper included, may
-    release for 20 minutes (found 2026-12-02: a detached BENCH run's ruling-cited take locked ArchSmall). A fault of
+    release for the away interval (found 2026-12-02: a detached BENCH run's ruling-cited take locked ArchSmall). A fault of
     form: the take goes on as the helper's seat, and a note says so."""
     if (seat != "OWNER" or args.action not in ("take", "idle") or not os.environ.get("RM_ROLE_UNIT")
             or model.OWNER_SAID or model.BY_CARD or not model.PER_RULING):
@@ -5995,7 +5997,7 @@ def build_parser():
                         "Records that you did.")
     s.add_argument("--idle-ok", dest="idle_ok", action="store_true",
                    help="delegated take (owner card 2026-10-26 19:06): succeeds without his word whenever the bridge "
-                        "is free/ours/stale (his OWNER hold only 20 min after his last interaction, owner 2026-12-07; never flyer "
+                        "is free/ours/stale (his OWNER hold uses the control-store away interval; never flyer "
                         "flight); his presence at the machine is not read "
                         "(owner 2026-10-30)")
     s.add_argument("--flyer", action="store_true",

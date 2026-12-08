@@ -212,16 +212,16 @@ class Cov:
 def with_cov(fn):
     """Run fn(Cov) with the coverage program's outside world stubbed: the exam passes, nothing signs for real, the
     caps are lifted (the chain rule, not a cap, must stop it), and every alarm lands in a temp dir."""
-    saved = (CJ.CONTRACT, CT.coverage_problem, CT.sign, DS.exam_errors, DS.owner_away, CJ.NOT_COVERED_LIMIT,
-             CJ.JUDGE_RUNS_MAX, CJ.JUDGE_SPEND_MAX, CJ.RC.status)
+    saved = (CJ.CONTRACT, CT.coverage_problem, CT.sign, DS.exam_errors, DS.owner_away, CJ.RC.status)
+    saved_limits = CJ.CS.read_snapshot(["coverage.not_covered", "coverage.runs", "coverage.spend_tokens"])
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}
     CJ.CONTRACT = False
     CT.coverage_problem = lambda d, repo, tree: "no coverage signature"
     CT.sign = lambda d, by, repo=None, **kw: []
     DS.exam_errors = lambda ex, d, st, repo=None: []
     DS.owner_away = lambda: (False, "selftest: attended")
-    CJ.NOT_COVERED_LIMIT = CJ.JUDGE_RUNS_MAX = 10 ** 6
-    CJ.JUDGE_SPEND_MAX = 10 ** 15
+    CJ.CS.set_values({name: CJ.CS.DECLARATIONS[name].value_type.bounds[1] for name in
+                      ("coverage.not_covered", "coverage.runs", "coverage.spend_tokens")}, "selftest lifts coverage stops")
     CJ.RC.status = lambda family: "CALIBRATED"
     try:
         with tempfile.TemporaryDirectory() as root:
@@ -231,8 +231,8 @@ def with_cov(fn):
                               RM_DISPATCHER_STATE=os.path.join(root, "dispatcher"))
             return fn(Cov(root))
     finally:
-        (CJ.CONTRACT, CT.coverage_problem, CT.sign, DS.exam_errors, DS.owner_away, CJ.NOT_COVERED_LIMIT,
-         CJ.JUDGE_RUNS_MAX, CJ.JUDGE_SPEND_MAX, CJ.RC.status) = saved
+        (CJ.CONTRACT, CT.coverage_problem, CT.sign, DS.exam_errors, DS.owner_away, CJ.RC.status) = saved
+        CJ.CS.set_values(saved_limits, "restore selftest coverage stops")
         for k, v in env.items():
             if v is None:
                 os.environ.pop(k, None)

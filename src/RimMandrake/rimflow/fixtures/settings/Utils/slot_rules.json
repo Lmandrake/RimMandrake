@@ -62,8 +62,8 @@
     "paydown_leave": {"A1_lt": 60, "D1_lt": 5}
   },
   "presence": {
-    "bench_min": 30,
-    "afk_min": 60,
+    "bench_min": 20,
+    "afk_min": 20,
     "_doc": "[O] 'No, just adjust later to make up for any additional spend I incur.' Presence no longer lowers N; it only says whether he is in a window, which is when payback waits."
   },
   "overage": {

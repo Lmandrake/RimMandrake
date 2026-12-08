@@ -1412,7 +1412,7 @@ def t_the_take_rule_frees_a_silent_holder_and_protects_a_working_one():
     cli = _cli()
     import importlib
     m = importlib.import_module("rimflow.model")
-    stale = m.BRIDGE_STALE_SECONDS
+    stale = m.bridge_stale_seconds()
     assert cli._take_decision(None, "BENCH", None, False, None) == (None, None), (
         "an uncontested take must be granted and left UNMARKED, or the marking on a "
         "contested one means nothing")

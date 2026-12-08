@@ -13,9 +13,9 @@ Plan: design/RimMandrake/test_orchestration_two_machines_2026-10-25.md sections 
                                      of MOD was already submitted today (local calendar date). A named act for a
                                      finished mod; no timer runs it (the nightly one was retired 2026-11-23)
   testq.py fill MOD [--n 4]          Steve never idles, no LLM: if nothing is pending/running, queue the N chains
-                                     whose last real run is oldest, skipping DRY ones (last 2 runs all UNMEASURED,
-                                     re-tried after 3 days) (requested_by BENCH.filler, prio 20). Brakes:
-                                     QHOME/fill.stop, a job backstop (TESTQ_FILL_CAP, 200 per local day), a
+                                     whose last real run is oldest, skipping DRY ones (current policy:
+                                     `./pipe settings`, testq.fill_dry_runs and testq.fill_dry_retry_s) (requested_by BENCH.filler, prio 20). Brakes:
+                                     QHOME/fill.stop, the control-store testing-policy job backstop, a
                                      paused lane, two non-DONE fillers running (no lane-time budget: see fill_plan);
                                      every tick runs it for each mod `coverage.py wired` names (wired_mods.json;
                                      TESTQ_FILL_MODS overrides)
@@ -616,18 +616,37 @@ def lane_file(host, name):
     return q(name) if host == STEVE else q("%s_%s" % (host, name))
 
 
-TIER_STAY_BONUS = int(os.environ.get("TESTQ_TIER_STAY_BONUS", "35"))
+def steering(name):
+    """Read a queue policy at the decision; an unreadable store has no local fallback."""
+    rimflow = os.path.abspath(os.path.join(HERE, "..", "..", "rimflow"))
+    if rimflow not in sys.path:
+        sys.path.insert(0, rimflow)
+    import control_settings
+    return control_settings.read_snapshot([name])[name]
+
+
+def tier_stay_bonus():
+    return steering("testq.tier_stay_bonus")
+
+
+def fill_cap():
+    # The testing-policy reader supplies this moved value from the control store.
+    rimflow = os.path.abspath(os.path.join(HERE, "..", "..", "rimflow"))
+    if rimflow not in sys.path:
+        sys.path.insert(0, rimflow)
+    import testing_policy
+    return testing_policy.param("testq.fill_cap")
 
 
 def admit_key(job, train):
     """The admission order: highest priority, then the current train, then oldest. On an exact tier (profile
-    tier:<name>, LANE_TIER_WIRE_A_WHOLE_LIST_LOAD) a job of the running train gains TIER_STAY_BONUS: SteveDesktop stays
+    tier:<name>, LANE_TIER_WIRE_A_WHOLE_LIST_LOAD) a job of the running train gains the store tier-stay bonus: SteveDesktop stays
     on a tier while jobs for it wait, because leaving it costs a whole-list swap and a cold load, and coming back costs
     another."""
     stay = bool(train and S.TIER_RE.match(train)) and job["profile"] == train
     # the stay is a priority bonus, not a wall: a job well above the train (a fix at 90 against Relentless's 50) still
     # goes first, so a tier that keeps getting resubmits cannot starve the lane (review 2026-11-06)
-    return (-(job["priority"] + (TIER_STAY_BONUS if stay else 0)), job["profile"] != train, job["submitted"], job["id"])
+    return (-(job["priority"] + (tier_stay_bonus() if stay else 0)), job["profile"] != train, job["submitted"], job["id"])
 
 
 ADMISSION_WAITS = "admission_waits.json"     # {job id: {"reason", "since"}}: pending jobs admission skipped
@@ -1248,7 +1267,6 @@ def archmagi_tick(steve_up, steve_busy):
 # budget: danger=a bridge take waits for the whole attempt; ends no work: the taker waits this long for a row boundary, then
 # budget: takes the game, as it ordered
 YIELD_GRACE_S = 180      # a bridge take: wait this long for a row boundary, then stop the attempt outright
-EST_DEFAULT_S = 900      # a job's lane seconds when no finished Steve job of the last 7 days says otherwise
 
 
 def yield_grace_s():
@@ -1345,7 +1363,7 @@ def _res_span(done):
 
 
 def est_lane_s(now=None):
-    """Mean lane seconds of SteveDesktop's finished jobs over the last 7 days (EST_DEFAULT_S when there are none)."""
+    """Mean lane seconds of SteveDesktop's finished jobs over the last 7 days (the store estimate when there are none)."""
     now = now or time.time()
     spans = []
     for d in records("done"):
@@ -1354,7 +1372,7 @@ def est_lane_s(now=None):
         sp = _res_span(d)
         if sp and now - sp[1] < 7 * 86400 and sp[1] >= sp[0]:
             spans.append(sp[1] - sp[0])
-    return int(sum(spans) / len(spans)) if spans else EST_DEFAULT_S
+    return int(sum(spans) / len(spans)) if spans else steering("testq.estimate_default_s")
 
 
 def latch_closed_at(item=SW.LATCH_ITEM):
@@ -2216,9 +2234,6 @@ FILLER = "BENCH.filler"     # requested_by of a filler job: BENCH's dispatcher, 
 
 
 SITE_HOLD_ROW = "<site hold"      # modcheck's row when the site could not be held: no verdict on the chain
-FILL_CAP_DEFAULT = 200              # filler JOBS per day: a backstop only (no lane-time budget: see fill_plan)
-FILL_DRY_RUNS = 2                   # a chain whose last this-many runs measured nothing is DRY ...
-FILL_DRY_RETRY_S = 3 * 86400        # ... and is skipped until its latest run is older than this (new wiring lands)
 
 
 def chain_history(mod, recs=None):
@@ -2266,7 +2281,9 @@ def chain_ages(mod):
     return ages_of(chain_history(mod))
 
 
-def is_dry(runs, now, dry_runs=FILL_DRY_RUNS, retry_s=FILL_DRY_RETRY_S):
+def is_dry(runs, now, dry_runs=None, retry_s=None):
+    dry_runs = steering("testq.fill_dry_runs") if dry_runs is None else dry_runs
+    retry_s = steering("testq.fill_dry_retry_s") if retry_s is None else retry_s
     real = [(t, k) for t, k in runs if k != "void"]
     last = real[-dry_runs:]
     return len(last) >= dry_runs and all(k == "dry" for _, k in last) and now - last[-1][0] < retry_s
@@ -2431,7 +2448,7 @@ def brake_tail(mine):
     return None if lane_proven_after(tail[:1]) else tail
 
 
-def fill_plan(mod, n, cap, *, now=None):   # now keyword-only: an old (.., day_s, now) call fails loudly
+def fill_plan(mod, n, cap=None, *, now=None):   # now keyword-only: an old (.., day_s, now) call fails loudly
     """-> {"verdict", "text", ...}: what `fill MOD` would do now, without doing it. Shared by `cmd_fill` and the
     steward (steward.py), so the lane's brakes are read from ONE place. verdict:
       switched SteveDesktop's Claude work is pipeline only (rimflow/host_work_switch.py): the filler queues no job of a mod that is not live
@@ -2468,10 +2485,11 @@ def fill_plan(mod, n, cap, *, now=None):   # now keyword-only: an old (.., day_s
     off = held_fill(mod)
     if off:         # the owner's hold (mod_owner_hold.json): the filler is off for a held mod
         return {"verdict": "held", "text": "%s; no fill" % off}
+    cap = fill_cap() if cap is None else cap
     today = time.strftime("%Y-%m-%d", time.localtime(now))
     mine = filler_jobs()
     n_today = sum(1 for j in mine if time.strftime("%Y-%m-%d", time.localtime(S.parse_ts(j["submitted"]))) == today)
-    out = {"n_today": n_today, "mine": mine}
+    out = {"n_today": n_today, "mine": mine, "cap": cap}
     if n_today >= cap:
         return dict(out, verdict="cap", text="cap: %d filler jobs today (cap %d)" % (n_today, cap))
     # FILL_NO_DANGERLESS_DAY_BUDGET (2026-11-22): no lane-time budget. The danger it was set for (20 h 2026-10-25,
@@ -2513,22 +2531,23 @@ def fill_rank_declared(mod, n, now, today=None):
     (RIMMANDRAKE_FIX_STEWARD_FORECAST_KEEPS_CHAIN_FILLER_DROPS: the steward read the undropped pick and raised a false
     IDLE_EMPTY on 2026-11-26). A chain the history still holds but modcheck no longer declares (renamed, removed), or
     declares offline-only, would be re-submitted every tick and refused every time, and Steve would idle for good: drop
-    it and rank again (FILL_DROP_ROUNDS at most). The last ranking is checked too: a chain modcheck refuses never
+    it and rank again up to the store drop-round limit. The last ranking is checked too: a chain modcheck refuses never
     leaves as a pick, and a pick it empties reads `exhausted`. -> fill_rank's plan plus "gone": the dropped chains,
     sorted ([] for none)."""
     plan = fill_rank(mod, n, now, today)
     gone_all = set()
-    for i in range(FILL_DROP_ROUNDS + 1):
+    drop_rounds = steering("testq.fill_drop_rounds")
+    for i in range(drop_rounds + 1):
         why = bad_selection(mod, {"chains": plan["pick"]}) if plan["pick"] else None
         gone = unknown_chains(why) if why else set()
         if not gone & set(plan["pick"]):
             break
         gone_all |= gone
-        if i == FILL_DROP_ROUNDS:   # the bound ran out: what is left of the last pick, or no pick at all
+        if i == drop_rounds:   # the bound ran out: what is left of the last pick, or no pick at all
             pick = [c for c in plan["pick"] if c not in gone_all]
             plan = dict(plan, pick=pick) if pick else dict(
                 plan, verdict="exhausted", pick=[], text="%s: %d rankings left only chains modcheck no longer declares "
-                                                         "(%s); no fill" % (mod, FILL_DROP_ROUNDS + 1, ", ".join(sorted(gone_all))))
+                                                         "(%s); no fill" % (mod, drop_rounds + 1, ", ".join(sorted(gone_all))))
             break
         plan = dict(plan, **fill_rank(mod, n, now, today, exclude=gone_all))
     return dict(plan, gone=sorted(gone_all))
@@ -2537,7 +2556,6 @@ def fill_rank_declared(mod, n, now, today=None):
 # budget: danger=the testq tick killed at its TimeoutStartSec (900 s) with nothing queued: each drop round is one more
 # budget: fill_rank, 167-244 s measured on the live queue (2026-11-26), so 1 + 2 rankings stay under 732 s; longest=1 drop
 # budget: round (FlowWorks, 1 undeclared chain of 38, 2026-11-26); a third ranking could reach 976 s
-FILL_DROP_ROUNDS = 2
 
 
 def fill_rank(mod, n, now, today=None, exclude=()):
@@ -2576,9 +2594,9 @@ def fill_rank(mod, n, now, today=None, exclude=()):
     if not hist and not g["counts"]["never_run"] and g["blind"]:
         return dict(plan, verdict="nohist", pick=[], text="no chain history for %s yet and %s; no fill"
                     % (mod, "; ".join(g["blind"])))
-    if g["all_dry"]:      # every chain measured nothing twice: unwired, a fault for the steward, not exhaustion
+    if g["all_dry"]:      # every chain measured nothing in its configured recent runs: unwired, a fault for the steward, not exhaustion
         return dict(plan, verdict="dry", pick=[], text="dry: every chain of %s measured nothing in its last %d runs "
-                                                       "(%s); no fill" % (mod, FILL_DRY_RUNS, ",".join(g["dry"])))
+                                                       "(%s); no fill" % (mod, steering("testq.fill_dry_runs"), ",".join(g["dry"])))
     return dict(plan, verdict="exhausted", pick=[], text="%s: %s; no fill" % (mod, g["text"]))
 
 
@@ -2617,6 +2635,7 @@ def fill_once(a):
         print(plan["text"])
         return 0
     n_today, spent = plan["n_today"], plan["spent"]
+    cap = plan.get("cap", a.cap)
     pick = plan["pick"]
     r = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "origin/main"], capture_output=True, text=True,
                        timeout=60)
@@ -2624,7 +2643,7 @@ def fill_once(a):
         print("REFUSED: no origin/main in %s: %s" % (REPO, r.stderr.strip()[-200:]))
         return 2
     log("filler: %s %s %s (%d today, cap %d, %d s lane time today; %d dry skipped%s)" % (
-        a.mod, plan["rank"], ",".join(pick), n_today + 1, a.cap, spent, len(plan["dry"]),
+        a.mod, plan["rank"], ",".join(pick), n_today + 1, cap, spent, len(plan["dry"]),
         "; blind: " + "; ".join(plan["blind"]) if plan["blind"] else ""))
     sub = argparse.Namespace(mod=a.mod, chains=",".join(pick), rows=None, item=None, full=False,
                              purpose=plan["purpose"], by=FILLER, sha=r.stdout.strip(), for_item=None, profile=None,
@@ -2948,8 +2967,8 @@ def main(argv=None):
     s = sub.add_parser("fill", help="queue the stalest chains when the lane is idle (the tick runs it)")
     s.add_argument("mod")
     s.add_argument("--n", type=int, default=int(os.environ.get("TESTQ_FILL_CHAINS", "4")), help="chains per job")
-    s.add_argument("--cap", type=int, default=int(os.environ.get("TESTQ_FILL_CAP") or FILL_CAP_DEFAULT),
-                   help="filler jobs per day: a backstop (there is no lane-time budget: fill_plan)")
+    s.add_argument("--cap", type=int, default=None,
+                   help="filler jobs per day (default: current control-store testing policy)")
     sub.add_parser("tick")
     s = sub.add_parser("visit-feed", help="queue an open in-game visit's waiting testq checks (the tick runs it)")
     s.add_argument("--dry", action="store_true", help="say what it would queue")

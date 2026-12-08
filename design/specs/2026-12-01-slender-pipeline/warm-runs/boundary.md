@@ -24,7 +24,7 @@ a voided judge and the hard-stop recovery of runs that never wrote a result have
 
 - **a-checkpoint-resumes-on-the-next-account.** A LEFT OPEN continuation waits during a drain. The existing wait
   sweep releases it when the gate opens. The successor binds the new account and uses the original session ID
-  with a copied transcript if the measured context is below 350k. A second step does not launch another successor.
+  with a copied transcript if the measured context is below the current checkpoint line. A second step does not launch another successor.
 - **an-unusable-checkpoint-starts-fresh.** A missing transcript or a context at the limit with progress starts
   a fresh session with the checkpoint.
 - **a-blind-checkpoint-starts-fresh.** The launch's fresh-role marker, role, stage or brief identifies blind work
@@ -33,7 +33,7 @@ a voided judge and the hard-stop recovery of runs that never wrote a result have
   and the launch door's check, the launch refusal puts the continuation back in the existing wait sweep.
 - **a-bundle-restart-resumes-its-session.** A work bundle restart (after a success, a spend stop or an account end
   with a member open) resumes the ended run's session when three things hold: its transcript is found, its context is
-  measured under 350k, and the run did not ask for a fresh context. A run asks for a fresh context when its own guard
+  measured under the current checkpoint line, and the run did not ask for a fresh context. A run asks for a fresh context when its own guard
   (`work_bundle.context_reading`, the `work_bundle.py context` verdict) reads SAVE AND RESTART on that session, or
   when its result says "state saved, restart me".
 - **a-resumed-bundle-reads-its-members-from-the-restart.** The bundle record holds the one list of members. A
@@ -43,13 +43,15 @@ a voided judge and the hard-stop recovery of runs that never wrote a result have
   to a resumed session's prompt.
 - **a-bundle-that-asked-for-a-fresh-context-restarts-fresh.** A bundle restart is fresh, from its state file and its
   first brief, when its guard reads SAVE AND RESTART, its result says "state saved, restart me", its context is at or
-  over 350k or UNMEASURED, or its transcript is gone.
+  over the current checkpoint line or UNMEASURED, or its transcript is gone.
 - **a-builder-heading-about-blindness-keeps-its-checkpoint.** A builder's title can mention the blind boundary
   as a subject. This leaves its checkpoint in the successor's brief on both the resumed and fresh paths.
 
 ## Limit
 
-350,000 tokens for a LEFT OPEN checkpoint, below the harness's 400,000-token ceiling. Carrying that much context increases every request,
+The LEFT OPEN checkpoint line is `context.checkpoint_resume_max_tokens` in the control store.
+Read `./pipe settings context.checkpoint_resume_max_tokens` at the decision. The holder rotation line
+is separate: `./pipe settings context.holder_max_tokens`. Carrying that much context increases every request,
 and a miss after cache expiry or a model change can write it all again. The Nov 21 probe measured 0.72M–1.20M
 weighted tokens for the first request of three large resumes. The Dec 1 Gemini audit measured 440k median cold
 startup and 48 continuations consuming 79.2 run-hours. The higher threshold trades cache-write risk for less

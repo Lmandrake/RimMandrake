@@ -62,6 +62,7 @@ import failure_class as FC    # noqa: E402
 import probe_result as PR     # noqa: E402
 import role_launch as RL      # noqa: E402
 import time_budget            # noqa: E402
+import control_settings as CS  # noqa: E402
 
 LOOK_KINDS = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
 PICTURE_KINDS = ("live_game", "art")
@@ -72,8 +73,6 @@ _VERDICT_ALIASES = {
     "LATER_STAGE": "LATER STAGE",
     "BAR_FLAWED": "BAR FLAWED",
 }
-# Maximum room-repair retries when a look returns COULD NOT LOOK naming missing commit files (no loop).
-MAX_ROOM_REPAIRS = 1
 FAULT_CLASSES = (
     "crash",
     "wrong value",
@@ -107,14 +106,11 @@ FORBIDDEN_MOD_PATHS = (
     "ledger/",
     "journal.md",
 )
-# Maximum consecutive retakes on our own fault (moved tick/scene, read outside room): ticket 2 takes again once.
-MAX_FAULT_RETAKES = 1
 # Limits on look packet size and refusing-judge context (RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K).
 # Danger & evidence: WreckedMachines blind look 2026-12-07T00:53Z listed 4,943 room files twice (834 KB, ~210k tokens
 # on turn 1, 6.4M weighted tokens), and resuming the same judge session once per refusal swelled context further.
 FOLD_FILES_LIMIT = 80
 PACKET_MAX_CHARS = 120_000
-FIXER_CONTEXT_ESCAPE_TOKENS = 500_000
 SEALED_REL = os.path.join("version", "judge_looks", "verdicts.jsonl")
 GENERIC_TARGETS = frozenset({"", "none", "n/a", "na", "any", "general", "all", "unknown", "unspecified"})
 NON_JUDGE_ACTORS = frozenset({"program", "fixer", "builder"})
@@ -1731,8 +1727,8 @@ def run_look(
     3. Build allowed-list room (no history, no links, no forbidden files).
     4. Decide fork (verified prepared session) vs cold start; build clean env + launch spec.
     5. Run judge_runner; check blindness, transcript inside room, and (for live_game) tick & scene fp unchanged.
-       If void for our fault: book spend on its card and retake ONCE; on the 2nd such look in a row on one scope,
-       stop with a NEEDS CONDUCTOR line and never send a 3rd time.
+       If void for our fault: book spend on its card and read `judge.fault_retakes` from the control store;
+       stop with a NEEDS CONDUCTOR line when the allowed retakes are spent.
     6. Validate verdict against refusal_contract + fault keys; if malformed, re-ask judge ONCE.
     7. Compute spend from result["usage"] (never modelUsage) and book it on the card named at launch.
     8. Seal verdict under JUDGE.<look_id> BEFORE calling on_exchange or releasing the game lock back to the builder.
@@ -1772,10 +1768,10 @@ def run_look(
         void_reasons.append(why_fault)
         fault_readings.append(FC.read(FC.LK.APPARATUS, why_fault))
         _counted, skipped = FC.count(fault_readings)
-        if skipped.get(FC.LK.APPARATUS, 0) <= MAX_FAULT_RETAKES:
+        if skipped.get(FC.LK.APPARATUS, 0) <= CS.setting("judge.fault_retakes"):
             return None
         nc = ("NEEDS CONDUCTOR %s: %d looks in a row on %s (%s) voided for our fault (%s); "
-              "spend counted on %s and not sent a 3rd time"
+              "spend counted on %s and no further retake is allowed"
               % (mod, attempt, kind, ",".join(computed_scope), "; ".join(void_reasons), card_name))
         return {
             "look_id": lid, "mod": mod, "kind": kind, "card": card_name, "commit": commit,
@@ -1911,7 +1907,7 @@ def run_look(
 
             # Check 4: on COULD NOT LOOK naming missing commit files, repair the room once and ask again (no fixer).
             retake_outer = False
-            while isinstance(verdict_obj, dict) and verdict_obj.get("could_not_look") and room_repairs < MAX_ROOM_REPAIRS:
+            while isinstance(verdict_obj, dict) and verdict_obj.get("could_not_look") and room_repairs < CS.setting("judge.room_repairs"):
                 missing_paths = []
                 for ent in verdict_obj.get("could_not_look") or ():
                     for mp in _extract_missing_paths(ent):
@@ -2115,8 +2111,8 @@ def session_context_tokens(session_or_res=None, *, transcript=None, session_id=N
 
 
 def needs_fresh_fixer(context_tokens, *, limit=None):
-    """-> True when a session's context reached or passed FIXER_CONTEXT_ESCAPE_TOKENS (500,000)."""
-    cap = FIXER_CONTEXT_ESCAPE_TOKENS if limit is None else int(limit)
+    """True when context reaches the current store limit, or the caller's explicit limit."""
+    cap = CS.setting("judge.fixer_context_tokens") if limit is None else int(limit)
     return isinstance(context_tokens, int) and not isinstance(context_tokens, bool) and context_tokens >= cap
 
 
@@ -2124,7 +2120,7 @@ def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_en
                       context_tokens=None, fresh=False):
     """Build the launch spec for the fixer step, with a pool clone added as a second working folder (`--add-dir`).
     Normally resumes the refusing judge's session ONCE; switches to a fresh fixer session (no `--resume`) when
-    `fresh` is True or `context_tokens >= FIXER_CONTEXT_ESCAPE_TOKENS` (500,000).
+    `fresh` is True or context reaches `judge.fixer_context_tokens` in the control store.
     Refuses if `fixer_clone` is absent or is inside `room`."""
     use_fresh = bool(fresh) or needs_fresh_fixer(context_tokens)
     if not use_fresh and not judge_session_id:
@@ -2403,7 +2399,7 @@ def run_judge_loop(
     fixer_clone=None,
     work_markers=(),
     prior_bar_refusals=None,
-    max_dead_forks=8,
+    max_dead_forks=None,
     model="opus",
     check_ids=(),
 ):
@@ -2418,10 +2414,11 @@ def run_judge_loop(
       look rm-card-look-ignition-1-37c47ab3730f: three bars stopped as "returned" on new holes while their fixes held.
     - stop 3: refusals alternate A -> B -> A and the fixes between them changed a file in common (stops BOTH),
     - a finding with no concrete case after one re-ask (recorded as polish; no fix, no new look).
-    Standing count of 2026-11-12: at the 3rd refusal of one bar in one version (counted across PASS), the bar's
+    At `judge.bar_refusals` refusals of one bar in one version (counted across PASS), the bar's
     criterion goes to `neutral_fixer_fn` and raises REFUSAL_NOTHING_COULD_EVER_PASS; if read sound, the loop goes on.
     A dead fork (process killed/died) is classed through failure_class (KILLED), spends no trial/round, and forks again.
     Only a judge's PASS completes a look."""
+    max_dead_forks = CS.setting("judge.dead_forks") if max_dead_forks is None else int(max_dead_forks)
     active = list(initial_scope)
     commit = initial_commit
     holds = file_holds if file_holds is not None else FileHold()
@@ -2613,10 +2610,10 @@ def run_judge_loop(
             if li in stopped:
                 continue
             fkey = fault_key_tuple(ref)
-            # Standing count of 2026-11-12: 3rd refusal of one bar (counted across PASS) -> neutral fixer + alarm
+            # The store decides when a bar's refusal count calls the neutral fixer and alarm.
             bar_refusals[li] = int(bar_refusals.get(li, 0)) + 1
-            if bar_refusals[li] == 3:
-                alarm_why = "3rd refusal of bar %s in version on %s" % (li, mod)
+            if bar_refusals[li] == CS.setting("judge.bar_refusals"):
+                alarm_why = "refusal %d of bar %s in version on %s" % (bar_refusals[li], li, mod)
                 alarms.append({"id": "REFUSAL_NOTHING_COULD_EVER_PASS", "bar": li, "why": alarm_why})
                 if alarm_fn:
                     alarm_fn(li, alarm_why)
@@ -2626,7 +2623,7 @@ def run_judge_loop(
                     neutral_reads.append({"bar": li, "result": nf_res})
                     nf_verdict = (nf_res or {}).get("criterion_verdict", "sound") if isinstance(nf_res, dict) else str(nf_res)
                 if nf_verdict != "sound":
-                    msg = "%s: neutral fixer read criterion %s on 3rd refusal (%s)" % (mod, nf_verdict, li)
+                    msg = "%s: neutral fixer read criterion %s at refusal %d (%s)" % (mod, nf_verdict, bar_refusals[li], li)
                     passed.discard(li)
                     stopped[li] = msg
                     needs_conductor.append(msg)
@@ -2680,7 +2677,7 @@ def run_judge_loop(
                 resumed_sessions.add(jsid)
             return spec
 
-        # Sound refusals -> ONE fix step for the refusing judge (or fresh fixer at >= 500k context)
+        # Sound refusals -> ONE fix step; the store decides whether the fixer needs fresh context.
         if mod_batch:
             if mod_fixer_fn is None:
                 raise Refused("mod_fixer_fn required for sound refusal")
@@ -2753,7 +2750,7 @@ def run_judge_loop(
                         "test_id": tid, "commit": new_commit,
                     })
 
-        # Flawed/unattainable refusals -> ONE check-repair step (fresh if refusing judge already ran mod_batch or >= 500k)
+        # Flawed/unattainable refusals -> ONE check-repair step; fresh after mod_batch or the store context line.
         if check_batch:
             if check_repair_fn is None:
                 raise Refused("check_repair_fn required for criterion_verdict=%s"

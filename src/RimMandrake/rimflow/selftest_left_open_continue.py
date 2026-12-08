@@ -1299,7 +1299,7 @@ def t_a_resumed_bundle_reads_its_members_from_the_restart():
 
 
 def t_a_bundle_that_asked_for_a_fresh_context_restarts_fresh():
-    cases = (("its context is at the checkpoint limit", dict(context=LOC.CHECKPOINT_RESUME_MAX_TOKENS + 1000)),
+    cases = (("its context is at the checkpoint limit", dict(context=LOC.CS.setting("context.checkpoint_resume_max_tokens") + 1000)),
              ("its guard read SAVE AND RESTART", dict(context=200000, window=300000, model="claude-test-small")),
              ("it said 'state saved, restart me'", dict(context=200000, said="PROGRESS: state saved, restart me")),
              ("its transcript is gone", dict(context=200000, transcript=False)))

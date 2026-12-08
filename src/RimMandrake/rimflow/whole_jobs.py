@@ -580,6 +580,7 @@ def admitted_alive(unit):
 
 
 def job_prompt(packet, desktop=False):
+    from steering_numbers import BRIEF_POINTER
     prompt = (f"Own the whole RimMandrake ticket {packet['item']} in {{clone}}.\n{packet['title']}\n"
               f"Outcome check: {packet['effect'] or 'use the evidence the item asks for'}.\n\n"
               f"{packet['brief']}\n\n"
@@ -602,7 +603,7 @@ def job_prompt(packet, desktop=False):
                    "Keep the owner's holds, six acts and pipe stops. Start no Claude run. "
                    "Append the local time, landed work and SHA to {job}/progress.md after each publish. "
                    "Leave the outcome and evidence in {job}/DONE.md when done, or the next step in {job}/state.md.\n")
-    return prompt
+    return prompt + BRIEF_POINTER
 
 
 def run(packet):

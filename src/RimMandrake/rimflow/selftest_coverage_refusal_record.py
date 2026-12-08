@@ -108,8 +108,8 @@ def main():
     CT.sign = lambda d, by, repo=None, **kw: []
     # one concept is judged several times here: the not_covered and run limits are selftest_coverage_judge_loop's,
     # lifted so only the malformed limit can stop these cases
-    CJ.NOT_COVERED_LIMIT = CJ.JUDGE_RUNS_MAX = 10 ** 6
-    CJ.JUDGE_SPEND_MAX = 10 ** 15
+    CJ.CS.set_values({name: CJ.CS.DECLARATIONS[name].value_type.bounds[1] for name in
+                      ("coverage.not_covered", "coverage.runs", "coverage.spend_tokens")}, "selftest lifts coverage stops")
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}
     try:
         with tempfile.TemporaryDirectory() as root:
@@ -195,10 +195,10 @@ def main():
             first_look(d)   # a later look checks repair slots, not records (7_same_problem_rule.md rule 3)
             rec, msg = CJ.run(d, root, script([answer("not_covered", [good_gap(new_since="unfixed"), throw_bad])]
                                               + [json.dumps({"structured_output": {"gaps": [throw_bad]},
-                                                             "session_id": "sess"})] * CJ.ROW_REASK_MAX, argvs))
+                                                             "session_id": "sess"})] * CJ.CS.setting("coverage.row_reasks"), argvs))
             bad_rows = [g for g in rec.get("gaps") or [] if g.get("malformed")]
             check("one bad row: re-asked at most ROW_REASK_MAX times, then the look is kept",
-                  len(argvs) == 1 + CJ.ROW_REASK_MAX and rec["verdict"] == "not_covered", (len(argvs), rec["verdict"]))
+                  len(argvs) == 1 + CJ.CS.setting("coverage.row_reasks") and rec["verdict"] == "not_covered", (len(argvs), rec["verdict"]))
             check("one bad row: it is marked malformed with the checker's words; the good row is the stored refusal",
                   [g["ids"] for g in bad_rows] == [["inv_throw"]]
                   and "observed quotes no token" in " ".join(bad_rows[0]["malformed"])
@@ -216,9 +216,9 @@ def main():
             argvs = []
             first_look(d)   # a later look checks repair slots, not records (7_same_problem_rule.md rule 3)
             rec, msg = CJ.run(d, root, script([answer("not_covered", [bad_gap()])]
-                                              + [answer("not_covered", [bad_gap()])] * CJ.ROW_REASK_MAX, argvs))
+                                              + [answer("not_covered", [bad_gap()])] * CJ.CS.setting("coverage.row_reasks"), argvs))
             check("all rows bad: bounded re-asks, then the whole look is malformed",
-                  len(argvs) == 1 + CJ.ROW_REASK_MAX and not rec.get("malformed_rows"), len(argvs))
+                  len(argvs) == 1 + CJ.CS.setting("coverage.row_reasks") and not rec.get("malformed_rows"), len(argvs))
             st1 = DS.load_state(d)
             nc1 = sum(1 for r in st1.get("coverage_rounds") or [] if r.get("verdict") == "not_covered")
             check("malformed twice -> verdict `malformed`, the errors on file, not signed",

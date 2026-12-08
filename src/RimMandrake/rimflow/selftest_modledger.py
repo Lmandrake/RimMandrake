@@ -118,9 +118,9 @@ roots = []
 
 # ---- config: one place for the numbers ----------------------------------------------------------------------------
 cfg = M.config()
-check("config names the 400k holder ceiling (his 'Try 400k first.')", cfg.get("holder_context_ceiling_tokens") == 400000,
+check("config exposes the control store holder ceiling", cfg.get("holder_context_ceiling_tokens") == M.CS.setting("context.holder_max_tokens"),
       cfg.get("holder_context_ceiling_tokens"))
-check("config names the 25k real-token packet budget and the measured 1.8 chars per token", cfg.get("packet_budget_tokens") == 25000
+check("config exposes the control store packet budget and the measured 1.8 chars per token", cfg.get("packet_budget_tokens") == M.CS.setting("modledger.packet_budget_tokens")
       and cfg.get("chars_per_token") == 1.8, (cfg.get("packet_budget_tokens"), cfg.get("chars_per_token")))
 S = cfg.get("standard") or {}
 caps = S.get("caps") or {}

@@ -1055,8 +1055,8 @@ def blind_main():
         real, base = MD.load_cfg(), load_cfg()
         ok(real.get("blind_enabled") is True and isinstance(real.get("blind_cap_tokens"), int)
            and real["blind_cap_tokens"] > 0 and isinstance(real.get("blind_auto_cycles_per_visit"), int)
-           and 1 <= real["blind_auto_cycles_per_visit"] <= M.CYCLE_LIMIT,
-           "the settings: blind launches on, a positive cap, automatic cycles per visit within his CYCLE_LIMIT (%s, %s, %s)" % (
+           and 1 <= real["blind_auto_cycles_per_visit"] <= MD.CS.setting("mod_pipeline.blind_auto_cycles_per_visit"),
+           "the settings: blind launches on, a positive cap, automatic cycles per visit within the stored line (%s, %s, %s)" % (
                real.get("blind_enabled"), real.get("blind_cap_tokens"), real.get("blind_auto_cycles_per_visit")))
         gss = dict(base, advancing=["GimmeSomeSlack"], blind_auto_cycles_per_visit=1)   # the spent-visit mechanism, at 1
         cap = "%g" % RL.weighted_to_list_usd(base.get("blind_cap_tokens", 0))   # the launch's one dollar edge
@@ -1706,8 +1706,8 @@ def ingame_main():
         def t_cap_continues():
             a = launches()
             return (len(a) == 1 and "--continue-on-cap" in a[0]
-                    and a[0][a[0].index("--continue-on-cap") + 1] == str(MD.INGAME_CONTINUE_ON_CAP)
-                    and MD.INGAME_CONTINUE_ON_CAP == 1)
+                    and a[0][a[0].index("--continue-on-cap") + 1] == str(MD.CS.setting("mod_pipeline.ingame_continue_on_cap"))
+                    and MD.CS.setting("mod_pipeline.ingame_continue_on_cap") == 1)
         chk(t_cap_continues, "the in-game driver launches with --continue-on-cap 1: a capped visit continues by itself, "
                              "once")
 

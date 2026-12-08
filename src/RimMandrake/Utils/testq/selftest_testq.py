@@ -311,9 +311,9 @@ def t_fill_policy():
     today = [rec("2026-10-22T01:00:00Z", [], start="2026-10-22T00:56:00Z"),
              rec("2026-10-22T02:00:00Z", [], start="2026-10-22T01:50:00Z")]
     check(T.fill_spent_s(today) == 840, "lane time spent = sum of today's filler walls: %s" % T.fill_spent_s(today))
-    check(not hasattr(T, "FILL_DAY_S") and T.FILL_CAP_DEFAULT >= 100,
+    check(not hasattr(T, "FILL_DAY_S") and T.fill_cap() >= 100,
           "no lane-time day budget (FILL_NO_DANGERLESS_DAY_BUDGET); the job count ceiling only a backstop (>= 100): %s"
-          % T.FILL_CAP_DEFAULT)
+          % T.fill_cap())
 
 
 def t_fill_drops_unknown_chains():
@@ -345,7 +345,7 @@ def t_fill_drops_unknown_chains():
         gaps.owed_items = lambda world=None: {}
         T.cmd_submit = lambda sub: sent.append((sub.chains, sub.purpose)) or 0
         import argparse
-        rc = T.cmd_fill(argparse.Namespace(mod="FlowWorks", n=1, cap=T.FILL_CAP_DEFAULT))
+        rc = T.cmd_fill(argparse.Namespace(mod="FlowWorks", n=1, cap=T.fill_cap()))
         check(rc == 0 and sent == [("thirst", "guard")],
               "fill ranks a history-only chain, drops it when modcheck refuses it, never picks an offline one, and "
               "submits the live chain an item owes (gaps.FILL_RANKS): rc=%s sent=%s" % (rc, sent))
@@ -410,7 +410,7 @@ def t_fill_plan_drops_undeclared_chain_like_the_filler():
                 logs = []
                 T.log = lambda msg, *a, **k: logs.append(msg)
                 _undeclared_fixture(T, gaps, tmp, hist, items, offline)
-                p = T.fill_plan("FlowWorks", nchains, T.FILL_CAP_DEFAULT, now=time.time())
+                p = T.fill_plan("FlowWorks", nchains, T.fill_cap(), now=time.time())
                 n += 1
                 check((p["verdict"] == "pick") == want_pick and sorted(p.get("pick") or []) == want
                       and p.get("gone") == want_gone,
@@ -421,7 +421,7 @@ def t_fill_plan_drops_undeclared_chain_like_the_filler():
                 logs[:] = []
                 sent = []
                 T.cmd_submit = lambda sub: sent.append(sub.chains) or 0
-                T.cmd_fill(argparse.Namespace(mod="FlowWorks", n=nchains, cap=T.FILL_CAP_DEFAULT))
+                T.cmd_fill(argparse.Namespace(mod="FlowWorks", n=nchains, cap=T.fill_cap()))
                 said = [m for m in logs if "no longer declares" in m]
                 check(len(said) == (1 if want_gone else 0) and
                       (sorted(sent[0].split(",")) if sent else []) == want,
@@ -463,7 +463,7 @@ def t_fill_no_day_budget():
         gaps.probe = lambda mod, items, since: {"chains": ["thirst"], "offline": [], "item_chains": {"X_THIRST_OWES_L1": ["thirst"]}, "changed": {}}
         gaps.owed_items = lambda world=None: {}
         T.cmd_submit = lambda sub: sent.append((sub.chains, sub.purpose)) or 0
-        ns = argparse.Namespace(mod="FlowWorks", n=1, cap=T.FILL_CAP_DEFAULT)
+        ns = argparse.Namespace(mod="FlowWorks", n=1, cap=T.fill_cap())
         spent = T.fill_spent_s([json.load(open(os.path.join(tmp, "done", "JLONG.json")))])
         rc = T.cmd_fill(ns)
         print("  fill after %d s of filler wall today: rc=%s sent=%s (limit: none; cases 1)" % (spent, rc, sent))
@@ -497,7 +497,7 @@ def t_fill_brake_released_by_proof():
         put("J1", "2026-10-26T15:21:16Z", T.FILLER, "INVALID")
         put("J2", "2026-10-26T15:33:14Z", T.FILLER, "FAILED")
         now = T.S.parse_ts("2026-10-26T20:00:00Z")
-        args = ("FlowWorks", 1, T.FILL_CAP_DEFAULT)
+        args = ("FlowWorks", 1, T.fill_cap())
         check(T.fill_plan(*args, now=now)["verdict"] == "brake", "two filler jobs not DONE: brake")
         put("J0", "2026-10-26T15:00:00Z", "BENCH", "DONE")
         check(T.fill_plan(*args, now=now)["verdict"] == "brake", "a DONE job from BEFORE the braking jobs does not release it")

@@ -71,10 +71,10 @@ def t_two_settings_compare():
 
 def t_bound_burst_respects_gemini_slots():
     """Twelve waiting Gemini tickets, router.binds on: no more Gemini jobs run at once than the lane's own cap
-    (codex_lane.GEMINI_MAX_LIVE: its memory limit). The old path stops at the cap; the bound path must too."""
+    (ticket_lane.gemini_max_live: its stored capacity). The old path stops at the cap; the bound path must too."""
     for binds in (False, True):
         d, r = run_case("burst", binds)
-        assert r["max_live_gemini"] <= RD.CL.GEMINI_MAX_LIVE, (binds, r["max_live_gemini"])
+        assert r["max_live_gemini"] <= RD.CL.CS.setting("ticket_lane.gemini_max_live"), (binds, r["max_live_gemini"])
         assert r["duplicate_starts"] == 0
 
 
