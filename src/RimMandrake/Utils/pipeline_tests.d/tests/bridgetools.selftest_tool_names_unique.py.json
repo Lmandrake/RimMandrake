@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_tool_names_unique.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/bridgetools/tool_metadata.py",
+    "src/RimMandrake/bridgetools/build.py",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/*.cs"
+  ],
+  "_why": "RIMMANDRAKE_FIX_STEVE_TWO_SCREENSHOT_NEVER_WRITTEN_ON_WAYLITH: a duplicate tool name refused the whole companion",
+  "whole_why": "a duplicate [Tool] name can be added in any companion source file, so the check reads every .cs of the companion"
+}

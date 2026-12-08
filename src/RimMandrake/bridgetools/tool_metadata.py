@@ -237,6 +237,20 @@ def tool_names_from_source(source_dir):
     return names
 
 
+def duplicate_tool_names(source_dir):
+    """{name: [file, ...]} for each `[Tool("jawa/...")]` name declared more than once in the .cs files of source_dir
+    ({} when every name is unique). tool_names_from_source returns a set, so a second declaration collapses into the
+    first; RimBridgeServer then refuses the WHOLE companion at registration ("Capability alias ... is already
+    registered", ArchSmall 2026-12-08, RIMMANDRAKE_FIX_STEVE_TWO_SCREENSHOT_NEVER_WRITTEN_ON_WAYLITH)."""
+    seen = {}
+    pat = re.compile(r'\[Tool\(\s*"(jawa/[A-Za-z0-9_]+)"')
+    for path in sorted(glob.glob(os.path.join(source_dir, "*.cs"))):
+        text = open(path, encoding="utf-8").read()
+        for name in pat.findall(text):
+            seen.setdefault(name, []).append(os.path.basename(path))
+    return {n: files for n, files in seen.items() if len(files) > 1}
+
+
 if __name__ == "__main__":
     import sys
     if len(sys.argv) != 2:

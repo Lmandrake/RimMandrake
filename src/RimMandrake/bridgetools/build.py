@@ -306,7 +306,18 @@ def build_staged(clean, gm):
     return os.path.join(ARTIFACT_DIR, DLL_NAME)
 
 
+def refuse_duplicate_tools(source_dir=None):
+    """Exit, before any compile, when the sources declare one [Tool] name twice: the build compiles and RimBridgeServer
+    then refuses the whole companion at registration (tool_metadata.duplicate_tool_names)."""
+    dup = tool_metadata.duplicate_tool_names(source_dir or os.path.dirname(PROJECT))
+    if dup:
+        sys.exit("BUILD REFUSED: a [Tool] name is declared more than once, and RimBridgeServer would refuse the whole "
+                 "companion at registration: %s. Rename one, or extend the tool that exists."
+                 % "; ".join("%s in %s" % (n, ", ".join(f)) for n, f in sorted(dup.items())))
+
+
 def build(clean, gm):
+    refuse_duplicate_tools()
     if TARGET not in TARGETS:
         sys.exit("BUILD REFUSED: no RimWorld version is targeted (%r); version_refusal() sets it" % (TARGET,))
     if STAGED:

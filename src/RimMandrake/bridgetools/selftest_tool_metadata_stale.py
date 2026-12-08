@@ -14,6 +14,7 @@ import contextlib
 import glob
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -88,7 +89,8 @@ def check_build_side(real):
     text = open(csproj[0], encoding="utf-8").read() if csproj else ""
     embeds = '<AssemblyMetadata Include="%s" Value="$(JawaSrcHash)"' % companion_identity.META_KEY in text
     with open(os.path.join(HERE, "build.py"), encoding="utf-8") as f:
-        passed = f.read().count("src_hash_prop()]")
+        # each compile command's argument list holds a src_hash_prop() call, ended by ']' or ',' (the def line ends ':')
+        passed = len(re.findall(r"src_hash_prop\(\)\s*[\],]", f.read()))
     for name, good in (("build.py passes the hash main() compares", prop == "-p:JawaSrcHash=%s" % real),
                        ("build.py verifies a DLL of that hash and refuses another", accepted and refused),
                        ("the csproj embeds it under the key the reader looks for", embeds),

@@ -88,20 +88,30 @@ def gm_gated_names_from_source(source_dir):
     """
     gated = set()
     for path in sorted(glob.glob(os.path.join(source_dir, "*.cs"))):
-        depth, inside = 0, []
+        # stack: one [is-GM, the region's lines] per open #if. A region of another symbol (#if !JAWA_RW17 in
+        # JawaBenchInit.cs, 0b5fad80d70) is fine while it declares no [Tool]: only a tool inside one is unmodelled.
+        depth, inside, stack = 0, [], []
         for line in open(path, encoding="utf-8"):
             s = line.strip()
             if s.startswith("#if"):
-                depth += 1
-                if "JAWA_GM_TOOLS" not in s:
-                    print("FAIL - unexpected preprocessor symbol in %s: %s\n"
-                          "  this function only models #if JAWA_GM_TOOLS"
-                          % (os.path.basename(path), s))
-                    sys.exit(1)
+                stack.append(["JAWA_GM_TOOLS" in s, [], s])
+                depth += 1 if stack[-1][0] else 0
                 continue
             if s.startswith("#endif"):
-                depth = max(0, depth - 1)
+                if stack:
+                    gm, body, head = stack.pop()
+                    if gm:
+                        depth = max(0, depth - 1)
+                    elif _TOOL_ATTR.findall("".join(body)):
+                        print("FAIL - a [Tool] inside an unexpected preprocessor region in %s: %s\n"
+                              "  this function only models #if JAWA_GM_TOOLS" % (os.path.basename(path), head))
+                        sys.exit(1)
                 continue
+            for frame in stack:
+                if not frame[0]:
+                    frame[1].append(line)
+            if (s.startswith("#else") or s.startswith("#elif")) and stack and not stack[-1][0]:
+                continue                     # a branch of a non-GM region: its body is still read for a [Tool] above
             if s.startswith("#else") or s.startswith("#elif"):
                 print("FAIL - #else/#elif in %s is not modelled here: %s"
                       % (os.path.basename(path), s))
