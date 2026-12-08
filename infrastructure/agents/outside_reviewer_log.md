@@ -6274,3 +6274,11 @@ Outcome: CLEAN
 - what: Read both unread pipeline files whole against `whole_jobs.py`, `codex_lane.py`, `gemini_lane.py`, `work_router.py`, `run_end_class.py`, and `route_journal.py`. Verified `boundary_check.py` covers `26 of 26` promises, all 27 tests in `selftest_whole_jobs.py` pass (`RC=0`), all live state paths are isolated under a temporary directory (`route_journal` and `run_end_class` also guard against live writes under test), `a_done_mod_build_end_is_quiet` covers every clause (done Gemini/Codex `build_mod` quiet + idempotent second call, end-to-end `CL.step`, copy error, non-done `error`/`void`, and non-`build_mod` open ticket), and `code_review_status.py check` reads CLEAN on `whole_jobs.py`, `work_router.py`, `codex_lane.py`, and `gemini_lane.py`. Marked both files clean at `7748404757b`. `gemini_scan_census.py` now reads `RESULT: 1 left of 2357 matched`.
 - landed: main (2 clean records and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## SCAN_UNREAD_PIPELINE design/specs/2026-11-19-stage-ceiling/boundary.md   Tue Dec  8 14:55:30 PST 2026
+- files: design/specs/2026-11-19-stage-ceiling/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-19-stage-ceiling/boundary.md` whole against `maturation_dispatch.py` (`card_look_tokens`, `stage_spent`, `unmeasured_units`, `arrivals`, `offline_tokens`), `judge_beside.py` (`card_launch_runner`, `_write_unit_spend`, `_process_spend`, `finalize_spend`), and `selftest_stage_ceiling_arrival.py`. Verified `boundary_check.py` covers `13 of 13` promises (including the two added card-look spend promises `a-card-look-counts-its-measured-spend-not-its-cap` and `an-incomplete-card-look-stays-unmeasured`), `selftest_stage_ceiling_arrival.py` passed (`PASS`, including `selftest_stage_ceiling_tokens.py` 13/13 and `selftest_stage_ceiling_never_started.py` 6/6 + 4/4), and `code_review_status.py check src/RimMandrake/rimflow/maturation_dispatch.py` read `CLEAN` (`RC=0`). Non-significant LIMITS/`polish.md` staleness nits are already recorded on `design/specs/2026-11-19-stage-ceiling/polish.md`. Marked clean at `818ddfcce6c`. `gemini_scan_census.py` now reads `RESULT: 0 left of 2357 matched`.
+- landed: main (1 clean record and this log entry)
+- machine: Archmagi (WSL); nothing
