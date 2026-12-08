@@ -4843,3 +4843,10 @@ Outcome: CLEAN
 - outcome check: holds
 - machine: MT-515497 (slot-1)
 - review record note: synced main changed the bytes the fresh reader saw
+
+
+## RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_3D45A512E91E   2026-12-07 18:39 PST
+- result: LANDED
+- sha: no-file-change
+- outcome check: holds
+- machine: MT-515497 (slot-1)
