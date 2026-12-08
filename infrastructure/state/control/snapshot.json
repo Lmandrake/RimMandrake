@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796741139.8327308,
+ "last_act_at": 1796742887.9998057,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 825,
+ "rev": 826,
  "schema": 1,
- "sent_at": 1796741808.17142,
- "sent_at_utc": "2026-12-08T14:56:48Z",
+ "sent_at": 1796743608.4568048,
+ "sent_at_utc": "2026-12-08T15:26:48Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -592,6 +592,20 @@
   "role_schedule.tick_s": 120,
   "role_schedule.verify_s": 300,
   "router.binds": true,
+  "router.reservations": [
+   {
+    "date": "2026-12-07",
+    "evidence": "Owner ruling 2026-12-07: only Codex makes graphics (design/specs/2026-12-07-one-decider/design.md §2).",
+    "job": "graphics",
+    "provider": "codex"
+   },
+   {
+    "date": "2026-12-07",
+    "evidence": "Owner ruling 2026-12-07: a job that listens to audio goes to Gemini (design/specs/2026-12-07-one-decider/design.md §2).",
+    "job": "audio",
+    "provider": "gemini"
+   }
+  ],
   "router.route_marks": true,
   "slot_allocator.advisory.enabled": true,
   "slot_allocator.advisory.n_total": 10,
