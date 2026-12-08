@@ -6061,3 +6061,10 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `4f5a4c2d6` -> `642d94a6ba4`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 38 left of 2356 matched`: 17 `.py`, 4 `.md`, 17 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods under `src/`, 0 missing across main and `origin/outside-review/DEF_AUDIT_*`).
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## QUIET_SCAN src/RimMandrake/Utils/art_eval/selftest_fauna_drive.py   2026-12-08 11:18 PST
+- files: src/RimMandrake/Utils/art_eval/selftest_fauna_drive.py
+- result: CLEAN
+- what: Read whole file; no significant finding.
+- machine: MT-515497 (slot-1)
