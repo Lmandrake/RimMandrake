@@ -4555,3 +4555,11 @@ Outcome: CLEAN
 - what: Read both files whole against `design/specs/2026-11-29-one-control-store/boundary.md` and `control_settings.py`. `boundary_check.py` covered 31 of 31 promises. `selftest_control_settings.py` passed 31 promises, `selftest_tests_read_no_live_settings.py` passed, and `control_settings.py census --step router-binds` exited 0. Marked both files clean at `6e5f2801ed5`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE one-decider (5 files)   Mon Dec  7 17:42:31 PST 2026
+- files: src/RimMandrake/rimflow/selftest_router_binds.py, design/specs/2026-12-07-one-decider/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_router_binds.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_router_binds.py.json
+- result: TEST GAP
+- what: Read all five files whole against `list_dispatch.py`, `codex_lane.py`, `gemini_worker.py`, and `control_settings.py`. Found a Reason-2 test gap on `a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane`. No check covered `codex_lane.offer_gemini` skipping fresh reads when `router_routes` is set. Also added `fixtures/settings/rimflow/list_dispatch.json` to `inputs` in `rimflow.selftest_router_binds.py.json` so `./publish` runs it on fixture edits. Verified the planted `offer_gemini` fault fails and real code passes (`13 of 13`, `boundary_check.py` 11 of 11). `selftest_shared_lists.py` and `tests_name_their_part.py check` passed. Landed the test fix as `43a57eca0e2` and marked all five files clean at `43a57eca0e2`.
+- landed: main 43a57eca0e2 (test fix); clean records and this log entry on main
+- machine: nothing
