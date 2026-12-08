@@ -664,10 +664,9 @@ def active_reservations(snapshot=None, *, p=None):
     if snapshot is not None and "reservations" in snapshot:
         return [dict(r) for r in (snapshot.get("reservations") or ()) if isinstance(r, dict)]
     import control_settings as CS
-    try:
-        rows = CS.setting("router.reservations", p=p)
-    except (CS.SettingMissing, CS.SettingUnreadable, OSError):
-        return default_reservations()
+    # A missing or unreadable setting raises (CS.SettingMissing, CS.SettingUnreadable): no reader falls back to a default
+    # (selftest_settings_legacy_readers). The router's snapshot carries the reservations it read, so plan() never gets here.
+    rows = CS.setting("router.reservations", p=p)
     if not isinstance(rows, list):
         return default_reservations()
     return [dict(r) for r in rows if isinstance(r, dict)]
@@ -2229,7 +2228,7 @@ def record_plan(snapshot, path=None):
         return
     try:
         rows = [dict({k: r.get(k) for k in ("item", "machine", "provider", "account")},
-                     why=str(r.get("why") or "")[:200]) for r in plan(snapshot)]
+                     why=str(r.get("why") or "")[:200]) for r in plan(snapshot)]    # cut-ok: the plan log's reason is a 200-character line by its own docstring
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps({"at": snapshot["at"], "rows": rows}, allow_nan=False) + "\n")

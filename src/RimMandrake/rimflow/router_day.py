@@ -477,13 +477,13 @@ class Day:
         self.tick_no += 1
         rd = LD.tick(self.cfg, True, fx=self.fx(), now=self.now)
         for iid, row in sorted((rd.get("items") or {}).items()):
-            key = (row.get("decision"), (row.get("why") or "")[:100])
+            key = (row.get("decision"), (row.get("why") or "")[:100])    # cut-ok: a repeat-suppression key, never stored
             if self._last.get(iid) != key:
                 self._last[iid] = key
                 if row.get("decision") not in ("launched", "codex_sent", "gemini_sent", "router_sent"):
-                    self.say("WAIT   %s: %s: %s" % (iid, row.get("decision"), (row.get("why") or "")[:150]))
+                    self.say("WAIT   %s: %s: %s" % (iid, row.get("decision"), (row.get("why") or "")[:150]))    # cut-ok: a console line of the day simulation
                 else:
-                    self.say("PLAN   %s: %s: %s" % (iid, row.get("decision"), (row.get("why") or "")[:170]))
+                    self.say("PLAN   %s: %s: %s" % (iid, row.get("decision"), (row.get("why") or "")[:170]))    # cut-ok: a console line of the day simulation
         self.last_rd = rd
         started_now = any(r["started"] == self.now for r in self.all_runs)
         waiting = [i for i in self.items if i not in self.closed]
@@ -519,7 +519,7 @@ class Day:
         reasons = {}
         for iid, row in sorted(((self.last_rd or {}).get("items") or {}).items()):
             if iid not in self.closed and not any(r["item"] == iid and r["unit"] in self.live for r in self.all_runs):
-                reasons[iid] = "%s: %s" % (row.get("decision"), (row.get("why") or "")[:120])
+                reasons[iid] = "%s: %s" % (row.get("decision"), (row.get("why") or "")[:120])    # cut-ok: a console line of the day simulation
         return dict(jobs_started=len(self.all_runs),
                     landed_at_first_start=outs.count("landed at first start"),
                     landed_after_a_climb=outs.count("landed after a climb"),
