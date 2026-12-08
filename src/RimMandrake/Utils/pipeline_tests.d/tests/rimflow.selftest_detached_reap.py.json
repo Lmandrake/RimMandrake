@@ -10,5 +10,6 @@
     "infrastructure/stevedesktop/clone_return/rm-clone-return.timer",
     "infrastructure/stevedesktop/clone_return/install.sh"
   ],
-  "seconds": 1.5
+  "seconds": 1.5,
+  "platform": "linux"
 }

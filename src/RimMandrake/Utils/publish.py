@@ -1793,7 +1793,29 @@ def refresh_reds():
     return {}
 
 
+# A row with "platform": "linux" names the one platform its test runs on (it reads /proc or drives systemd). A publish
+# on another platform (the Work Desktop's darwin) leaves it to the tip check and the refresh on Archmagi.
+PLATFORM = "platform"
+
+
+def on_this_platform(selected, platform=None):
+    """-> the selected rows that this machine can run: a row whose `platform` is not this machine's is left out, with
+    one printed line that names it (boundary a_platform_row_waits_for_the_tip_on_another_machine)."""
+    here = "linux" if (platform or sys.platform).startswith("linux") else (platform or sys.platform)
+    kept, left = [], []
+    for c in selected:
+        (left if c.get(PLATFORM) and c[PLATFORM] != here else kept).append(c)
+    if left:
+        print("pipeline checks: %d check(s) run only on another platform and wait for the tip check on Archmagi "
+              "(this machine: %s): %s" % (len(left), here, ", ".join(c["test"] for c in left)))
+    return kept
+
+
 def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
+    return on_this_platform(_selected_pipeline(top, changed, cfg, base, rev))
+
+
+def _selected_pipeline(top, changed, cfg, base, rev="HEAD"):
     if legacy_pipeline_selection() or changed is None or not base[0]:
         return narrow_by_reads(top, pipeline_selection(top, changed, cfg), changed, base, cfg)
     listed = _gained_or_lost(top, base[0], rev)

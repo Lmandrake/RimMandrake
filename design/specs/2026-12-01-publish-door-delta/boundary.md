@@ -47,6 +47,11 @@ selection replay measures which checks run and takes no reading of their wall ti
   of the test or of its row selects it, and so does a refresh red on a path that the change touches. The refresh runs
   it at the tip like every other row and raises the door alarm on a red. Item
   `RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED`.
+- **a_platform_row_waits_for_the_tip_on_another_machine.** A pipeline test row with `platform` (`linux`: the test
+  reads `/proc` or drives systemd) is not run by a publish on a machine of another platform (the Work Desktop is
+  `darwin`). The door prints one line that names each such check and leaves it to the tip check and the refresh on
+  Archmagi, which run it like every row. Failure that happened: `selftest_detached_reap.py` refused the Work Desktop's
+  publish of 3 finished jobs (2026-12-02 two, 2026-12-08 `RIMMANDRAKE_QUIET_CLONE_RETURN_NOTICE_WITH_NOTHING_LEFT`).
 - **legacy_pipeline_selection_can_be_restored.** Set `PUBLISH_LEGACY_PIPELINE_SELECTION=1` for the previous
   pipeline selection and refusal policy. With an unknown candidate delta the door runs the pipeline suite.
 - **a_fixture_red_stays_off_the_alarm_ledger.** A pre-existing red in a repo that does not hold the door's code

@@ -379,6 +379,27 @@ def t_publish_charges_its_own_delta():
         assert {c["test"] for c in selected} == expected, selected
 
 
+def t_a_platform_row_waits_for_the_tip_on_another_machine():
+    """2026-12-02 and 2026-12-08: selftest_detached_reap.py (it reads /proc) refused the Work Desktop's (darwin) publish of
+    3 finished jobs. A row marked `platform: linux` is left out on darwin, said by name, and still runs on Linux."""
+    import contextlib
+    import io
+
+    rows = [{"test": "reap.py", "platform": "linux"}, {"test": "plain.py"}]
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        kept = P.on_this_platform(rows, platform="darwin")
+    assert [c["test"] for c in kept] == ["plain.py"], kept
+    assert "reap.py" in out.getvalue() and "tip check" in out.getvalue(), out.getvalue()
+    assert [c["test"] for c in P.on_this_platform(rows, platform="linux")] == ["reap.py", "plain.py"]
+    with patch.object(P, "_selected_pipeline", return_value=rows), patch.object(P.sys, "platform", "darwin"):
+        assert [c["test"] for c in P.selected_pipeline("", [], {}, (None, None))] == ["plain.py"]
+    import shared_lists
+    row = shared_lists.read_pipeline_tests(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
+    reap = [c for c in row["tests"] if c["test"].endswith("selftest_detached_reap.py")]
+    assert reap and reap[0].get("platform") == "linux", reap
+
+
 def t_a_background_row_leaves_the_door():
     """A row with `background` is not selected by its reads or inputs globs; an edit of the test or of its row, and a
     refresh red on a touched path, still select it. The refresh runs it like any other row."""
@@ -704,6 +725,7 @@ def mutants():
         (t_publish_charges_its_own_delta, patch.object(DR, "records", side_effect=lambda store, test:
             [] if test == "stale.py" else records(store, test))),
         (t_a_background_row_leaves_the_door, patch.object(P, "BACKGROUND", "no-such-key")),
+        (t_a_platform_row_waits_for_the_tip_on_another_machine, patch.object(P, "PLATFORM", "no-such-key")),
         (t_refresh_finishes_a_pass_on_one_tip, patch.object(RR, "_pass_tip", side_effect=lambda t, s, newest, l: newest)),
         (t_refresh_yields_to_a_waiting_tip_check, patch.object(RR, "tip_waiting", return_value=False)),
         (t_refresh_reads_its_oldest_uncovered_landing, patch.object(RR, "_coverage", side_effect=lambda *a: None)),
@@ -738,7 +760,7 @@ def main():
         t_refresh_finishes_a_pass_on_one_tip, t_refresh_yields_to_a_waiting_tip_check,
         t_refresh_reads_its_oldest_uncovered_landing, t_a_bounded_refresh_runs_past_the_load_line,
         t_refresh_red_is_not_a_failed_unit, t_refresh_runs_under_the_door_bypass,
-        t_a_form_red_the_commit_caused_is_handed_back,
+        t_a_form_red_the_commit_caused_is_handed_back, t_a_platform_row_waits_for_the_tip_on_another_machine,
     ):
         test()
         print("PASS", test.__name__, flush=True)
