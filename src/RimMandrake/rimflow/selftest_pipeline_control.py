@@ -158,6 +158,35 @@ def test_verbs_and_coverage(st):
         check(e.code == 2, "an act without --why is refused (argparse exit 2)", e.code)
 
 
+def test_blind_total_measure():
+    """m_blind_total reads mod_pipeline.blind_auto_cycles_per_visit from the control store (no deleted M.CYCLE_LIMIT)."""
+    import pipeline_control as PC
+    import control_settings as CS
+
+    class _BlindCtx:
+        def _imp(self):
+            if HERE not in sys.path:
+                sys.path.insert(0, HERE)
+
+        def facts(self, mod, kind):
+            return {"total": 2} if kind == "blind" else {}
+
+        def stage(self, mod):
+            return "blind_challenge"
+
+    saved = CS.setting("mod_pipeline.blind_auto_cycles_per_visit")
+    try:
+        meas, lim = PC.m_blind_total(_BlindCtx(), "Fx")
+        check((meas, lim) == (2, saved),
+              "m_blind_total returns measured total and store limit (%s, %s)" % (meas, lim), (meas, lim))
+        CS.set_values({"mod_pipeline.blind_auto_cycles_per_visit": saved + 2}, "selftest m_blind_total store bind")
+        meas2, lim2 = PC.m_blind_total(_BlindCtx(), "Fx")
+        check((meas2, lim2) == (2, saved + 2),
+              "m_blind_total follows a store change to mod_pipeline.blind_auto_cycles_per_visit", (meas2, lim2))
+    finally:
+        CS.set_values({"mod_pipeline.blind_auto_cycles_per_visit": saved}, "restore blind_auto_cycles_per_visit")
+
+
 def test_blind_reader():
     import pipeline_control as PC
     import maturation_dispatch as MD
@@ -706,6 +735,7 @@ def main():
     root, st = fixture()
     try:
         test_verbs_and_coverage(st)
+        test_blind_total_measure()
         test_blind_reader()
         test_mutant()
         test_reader_census()
