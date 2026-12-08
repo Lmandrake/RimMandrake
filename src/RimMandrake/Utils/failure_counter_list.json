@@ -157,7 +157,7 @@
    "n": 1,
    "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
   },
-  "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('gemini_failed') or 0) >= CS.setting('ticket_lane.gemini_tries')": {
+  "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('gemini_failed') or 0) >= _gemini_tries()": {
    "n": 1,
    "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
   },
