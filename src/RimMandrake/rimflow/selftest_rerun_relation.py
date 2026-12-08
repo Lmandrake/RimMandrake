@@ -2762,6 +2762,250 @@ def t_code_home_reads_the_named_folders():
         tr.close()
 
 
+def t_blob_parses_are_kept_across_processes():
+    """Each content-addressed parse (py_symbols, py_imports, cs_units) of a mod git blob is kept in
+    .git/rm_relate_blobs/ across processes, so when a commit edits one file of the mod and the whole-answer cache misses,
+    unchanged old blobs load from disk with zero reparses (item RIMMANDRAKE_SPEED_PIPE_WHY_PYTHON_PARSE_THREE_SECONDS_OF_SIX)."""
+    import gc
+    name = "blob-parses-are-kept-across-processes"
+    tr = Tree()
+    try:
+        P = "src/RimMandrake/Planted"
+        tr.write(P + "/helper.py", "def h(x):\n    return x\n")
+        tr.write(P + "/validation.py", "import helper\n" + VALIDATION_0.replace("helper_a(1)", "helper.h(helper_a(1))"))
+        tr.write(P + "/Source/A.cs", HUB_CS)
+        tests = {
+            "sc_a_0": {"id": "sc_a_0", "kind": "live_minimal", "stage": "6", "tier": "t",
+                       "file": P + "/validation.py", "entry": "scene_a", "reads": [P + "/Source/A.cs"]},
+            "sc_a_1": {"id": "sc_a_1", "kind": "live_minimal", "stage": "6", "tier": "t",
+                       "file": P + "/validation.py", "entry": "scene_a", "reads": [P + "/Source/A.cs"]},
+            "sc_b_0": {"id": "sc_b_0", "kind": "live_minimal", "stage": "6", "tier": "t",
+                       "file": P + "/validation.py", "entry": "scene_b", "reads": [P + "/Source/B.cs"]},
+            "sc_b_1": {"id": "sc_b_1", "kind": "live_minimal", "stage": "6", "tier": "t",
+                       "file": P + "/validation.py", "entry": "scene_b", "reads": [P + "/Source/B.cs"]},
+        }
+        tr.set_table(tests)
+        c0 = tr.commit("c0")
+        tr.edit(P + "/validation.py", "return x + 1", "return x + 2")
+        tr.edit(P + "/Source/A.cs", "return 1;", "return 2;")
+        c1 = tr.commit("c1")
+        tr.edit(P + "/validation.py", "return x * 2", "return x * 3")
+        tr.edit(P + "/Source/B.cs", "v = 0", "v = 1")
+        tr.commit("c2")
+        rows = {"sc_a_0": {"mod_sha": c0}, "sc_a_1": {"mod_sha": c1},
+                "sc_b_0": {"mod_sha": c0}, "sc_b_1": {"mod_sha": c1}}
+
+        with _disk():
+            # Process 1: cold populate of blob parses + whole-answer cache
+            first, computed1 = _kept_answer(tr, rows, tests)
+            ok(name + ": first process computes and matches fresh answer",
+               computed1 and first == _fresh_answer(tr, rows, tests))
+
+            # Commit a new edit to validation.py so whole-answer cache MISSES, while all old blobs stay identical
+            tr.edit(P + "/validation.py", "return x * 3", "return x * 4")
+            tr.commit("c3 validation edit")
+
+            counts = {"syms": 0, "imports": 0, "cs": 0}
+            real_ps, real_pi, real_cu = RR.py_symbols, RR.py_imports, RR.cs_units
+
+            def w_ps(t):
+                counts["syms"] += 1
+                return real_ps(t)
+
+            def w_pi(t):
+                counts["imports"] += 1
+                return real_pi(t)
+
+            def w_cu(t):
+                counts["cs"] += 1
+                return real_cu(t)
+
+            RR.py_symbols, RR.py_imports, RR.cs_units = w_ps, w_pi, w_cu
+            try:
+                second, computed2 = _kept_answer(tr, rows, tests)
+            finally:
+                RR.py_symbols, RR.py_imports, RR.cs_units = real_ps, real_pi, real_cu
+
+            fresh2 = _fresh_answer(tr, rows, tests)
+            ok(name + ": after a mod edit misses whole-answer cache, second process parses only the 1 new Python blob and 0 C# blobs",
+               computed2 and counts["syms"] == 1 and counts["imports"] == 1 and counts["cs"] == 0,
+               {"computed": computed2, "counts": counts})
+            ok(name + ": answer from kept blob parses equals fresh uncached answer",
+               second == fresh2, (second["rows"], fresh2["rows"]))
+
+            # An unrelated commit outside the mod must still hit whole-answer cache (proves Git.reads was recorded on blob cache hits)
+            tr.write("elsewhere/other.txt", "outside\n")
+            head_out = tr.commit("unrelated after blob hit")
+            moved, computed_out = _kept_answer(tr, rows, tests)
+            ok(name + ": whole-answer cache still hits across an unrelated commit after blob-cache-assisted relate",
+               not computed_out and moved["new"] == head_out and moved == _fresh_answer(tr, rows, tests),
+               (computed_out, moved["new"], head_out))
+
+            # Loaded C# units share interned words, share arity frozensets, and leave no reference cycle
+            RR.forget()
+            rel_load = RR.Relation(tr.root, MOD, tests)
+            gc.collect()
+            was_gc = gc.isenabled()
+            gc.disable()
+            try:
+                u_a = rel_load._cs(c1, P + "/Source/A.cs")
+                u_b = rel_load._cs(c0, P + "/Source/A.cs")
+                wa = {w: w for u in u_a.values() for w in u.refs | set(u.calls)}
+                wb = [w for u in u_b.values() for w in u.refs | set(u.calls) if w in wa]
+                pool = {v: v for u in u_a.values() for v in u.calls.values() if isinstance(v, frozenset)}
+                sb = [v for u in u_b.values() for v in u.calls.values()]
+                shared_arities = [v for v in sb if v in pool]
+                words_ok = bool(wb) and all(w is wa[w] for w in wb)
+                arities_ok = bool(shared_arities) and all(isinstance(v, frozenset) for v in sb) and all(pool[v] is v for v in shared_arities)
+                del u_a, u_b, wa, wb, pool, sb, shared_arities, rel_load
+                RR.forget()
+                left = gc.collect()
+            finally:
+                if was_gc:
+                    gc.enable()
+            ok(name + ": loaded C# parses keep interned words, shared arity frozensets, and zero reference cycles",
+               words_ok and arities_ok and left == 0, {"words_ok": words_ok, "arities_ok": arities_ok, "cyclic_left": left})
+
+            # Corrupt blob file falls back cleanly to reparsing
+            blob_dir = os.path.join(tr.root, ".git", getattr(RR, "BLOB_DISK_DIR", "rm_relate_blobs"))
+            blob_files = [os.path.join(blob_dir, n) for n in os.listdir(blob_dir) if n.startswith("syms_")] if os.path.isdir(blob_dir) else []
+            ok(name + ": blob cache directory holds kept syms files", bool(blob_files), blob_dir)
+            if blob_files:
+                with open(blob_files[0], "w") as f:
+                    f.write("{broken json")
+            tr.edit(P + "/validation.py", "return x * 4", "return x * 5")
+            tr.commit("c4 after corrupt blob")
+            got_corrupt, comp_corrupt = _kept_answer(tr, rows, tests)
+            ok(name + ": a corrupt blob file falls back to reparsing and matches fresh answer",
+               comp_corrupt and got_corrupt == _fresh_answer(tr, rows, tests))
+
+            # RM_PARSE_DISK=0 disables the per-blob parse cache
+            tr.edit(P + "/validation.py", "return x * 5", "return x * 6")
+            tr.commit("c5 parse disk off")
+            counts2 = {"syms": 0}
+            RR.py_symbols = lambda t: (counts2.__setitem__("syms", counts2["syms"] + 1), real_ps(t))[1]
+            try:
+                with patch.dict(os.environ, {"RM_PARSE_DISK": "0"}):
+                    got_off, _ = _kept_answer(tr, rows, tests)
+            finally:
+                RR.py_symbols = real_ps
+            ok(name + ": RM_PARSE_DISK=0 bypasses kept blob parses and reparses all distinct Python blobs",
+               counts2["syms"] >= 3 and got_off == _fresh_answer(tr, rows, tests), counts2)
+
+            # Changed rerun_relation.py invalidates kept blob parses
+            code_dir = tempfile.mkdtemp(prefix="rerun_relation_blob_code_")
+            try:
+                for nm in ("rerun_relation.py", "declaration_check.py", "mod_built.py"):
+                    shutil.copyfile(os.path.join(RR.HERE, nm), os.path.join(code_dir, nm))
+                with open(os.path.join(code_dir, "rerun_relation.py"), "ab") as f:
+                    f.write(b"\n# changed parser version\n")
+                counts3 = {"syms": 0}
+                RR.py_symbols = lambda t: (counts3.__setitem__("syms", counts3["syms"] + 1), real_ps(t))[1]
+                try:
+                    with patch.object(RR, "HERE", code_dir):
+                        got_ver, _ = _kept_answer(tr, rows, tests)
+                finally:
+                    RR.py_symbols = real_ps
+                ok(name + ": changed rerun_relation.py code invalidates kept blob parses",
+                   counts3["syms"] >= 3 and got_ver == _fresh_answer(tr, rows, tests), counts3)
+            finally:
+                shutil.rmtree(code_dir, ignore_errors=True)
+
+            # Unparseable .py and .cs blobs work identically with blob cache on and off
+            tr.write(P + "/validation.py", "def broken(:\n")
+            tr.write(P + "/Source/A.cs", "class A { /* unclosed\n")
+            tr.commit("c6 syntax errors")
+            got_bad1, _ = _kept_answer(tr, rows, tests)
+            ok(name + ": unparseable .py and .cs blobs match fresh answer on first run",
+               got_bad1 == _fresh_answer(tr, rows, tests), (got_bad1["rows"], _fresh_answer(tr, rows, tests)["rows"]))
+            tr.edit(P + "/Source/B.cs", "v = 1", "v = 2")
+            tr.commit("c7 B edit with cached bad blobs")
+            got_bad2, _ = _kept_answer(tr, rows, tests)
+            ok(name + ": unparseable .py and .cs blobs match fresh answer after another edit",
+               got_bad2 == _fresh_answer(tr, rows, tests), (got_bad2["rows"], _fresh_answer(tr, rows, tests)["rows"]))
+
+            # Non-git runner, RM_RELATE_DISK=0, RM_PARSE_DISK=0, and clone with no .git keep nothing
+            nogit = lambda *a, **k: subprocess.CompletedProcess(a, 1, b"", b"")    # noqa: E731
+            rel_nogit_runner = RR.Relation(tr.root, MOD, tests, runner=nogit)
+            with patch.dict(os.environ, {"RM_RELATE_DISK": "0"}):
+                rel_disk_off = RR.Relation(tr.root, MOD, tests)
+            with patch.dict(os.environ, {"RM_PARSE_DISK": "0"}):
+                rel_parse_off = RR.Relation(tr.root, MOD, tests)
+            plain = tempfile.mkdtemp(prefix="rerun_relation_blob_nogit_")
+            try:
+                rel_no_gitdir = RR.Relation(plain, MOD, tests, runner=subprocess.run)
+            finally:
+                shutil.rmtree(plain, ignore_errors=True)
+            ok(name + ": non-git runner, RM_RELATE_DISK=0, RM_PARSE_DISK=0, and clone without .git disable blob disk cache",
+               getattr(rel_nogit_runner, "_blob_disk", "missing") is None
+               and getattr(rel_disk_off, "_blob_disk", "missing") is None
+               and getattr(rel_parse_off, "_blob_disk", "missing") is None
+               and getattr(rel_no_gitdir, "_blob_disk", "missing") is None,
+               (getattr(rel_nogit_runner, "_blob_disk", "missing"),
+                getattr(rel_disk_off, "_blob_disk", "missing"),
+                getattr(rel_parse_off, "_blob_disk", "missing"),
+                getattr(rel_no_gitdir, "_blob_disk", "missing")))
+
+            # Stale blob files older than DISK_KEEP_S are removed on write
+            if os.path.isdir(blob_dir):
+                stale = os.path.join(blob_dir, "syms_" + ("0" * 40) + ".json")
+                with open(stale, "w") as f:
+                    f.write("{}")
+                old_t = time.time() - RR.DISK_KEEP_S - 60
+                os.utime(stale, (old_t, old_t))
+                tr.write(P + "/validation.py", VALIDATION_0)
+                tr.commit("c8 trigger prune")
+                _kept_answer(tr, rows, tests)
+                ok(name + ": blob files not asked for in three days are removed", not os.path.exists(stale), stale)
+    finally:
+        tr.close()
+
+
+def t_python_blob_is_parsed_once_for_imports_and_symbols():
+    """In a cold relation (no disk parse cache), a changed Python file that py_closure reads for imports and _touches
+    reads for symbols is passed to ast.parse once per distinct blob, not twice (item
+    RIMMANDRAKE_SPEED_PIPE_WHY_PYTHON_PARSE_THREE_SECONDS_OF_SIX)."""
+    name = "python-blob-is-parsed-once-for-imports-and-symbols"
+    tr = Tree()
+    try:
+        P = "src/RimMandrake/Planted"
+        tr.write(P + "/helper.py", "def h(x):\n    return x + 1\n")
+        tr.write(P + "/validation.py", "import helper\n" + VALIDATION_0.replace("helper_a(1)", "helper.h(helper_a(1))"))
+        tests = {
+            "sc_a": {"id": "sc_a", "kind": "live_minimal", "stage": "6", "tier": "t",
+                     "file": P + "/validation.py", "entry": "scene_a"},
+            "sc_b": {"id": "sc_b", "kind": "live_minimal", "stage": "6", "tier": "t",
+                     "file": P + "/validation.py", "entry": "scene_b"},
+        }
+        tr.set_table(tests)
+        c0 = tr.commit("c0")
+        tr.edit(P + "/validation.py", "return x + 1", "return x + 9")
+        tr.commit("c1")
+        rows = {"sc_a": {"mod_sha": c0}, "sc_b": {"mod_sha": c0}}
+
+        parse_counts = {}
+        real_parse = RR.ast.parse
+
+        def counting_parse(src, *a, **k):
+            parse_counts[src] = parse_counts.get(src, 0) + 1
+            return real_parse(src, *a, **k)
+
+        RR.forget()
+        RR.ast.parse = counting_parse
+        try:
+            res = RR.relate(tr.root, MOD, tests, rows)
+        finally:
+            RR.ast.parse = real_parse
+        ok(name + ": each distinct Python blob is parsed once for both imports and symbols (not twice)",
+           bool(parse_counts) and max(parse_counts.values()) == 1,
+           {"max_parses_per_blob": max(parse_counts.values()) if parse_counts else 0, "counts": list(parse_counts.values())})
+        ok(name + ": relation answer matches expected touched/untouched rows",
+           res["rows"]["sc_a"]["state"] == "touched" and res["rows"]["sc_b"]["state"] == "untouched",
+           res["rows"])
+    finally:
+        tr.close()
+
+
 def main():
     if "--mutate" in sys.argv:
         _mutate(sys.argv[sys.argv.index("--mutate") + 1])
@@ -2770,6 +3014,8 @@ def main():
     t_code_home_reads_the_named_folders()
     t_the_kept_answer_equals_the_fresh_answer()
     t_a_kept_answer_stands_only_for_the_same_question()
+    t_blob_parses_are_kept_across_processes()
+    t_python_blob_is_parsed_once_for_imports_and_symbols()
     t_untouched_row_counts()
     t_touched_check_reruns()
     t_undeclared_change_reruns_nothing_and_is_listed()

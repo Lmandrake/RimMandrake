@@ -57,6 +57,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -607,20 +608,48 @@ def _strip_doc(body):
     return body
 
 
+def _iter_imports(nodes):
+    """Yield every ast.Import / ast.ImportFrom in statement bodies under `nodes` in source order (skips expressions)."""
+    stack = list(reversed(nodes))
+    while stack:
+        st = stack.pop()
+        if isinstance(st, (ast.Import, ast.ImportFrom)):
+            yield st
+            continue
+        fb = getattr(st, "finalbody", None)
+        if isinstance(fb, list):
+            stack.extend(reversed(fb))
+        oe = getattr(st, "orelse", None)
+        if isinstance(oe, list):
+            stack.extend(reversed(oe))
+        hs = getattr(st, "handlers", None)
+        if isinstance(hs, list):
+            for h in reversed(hs):
+                if isinstance(h.body, list):
+                    stack.extend(reversed(h.body))
+        cs = getattr(st, "cases", None)
+        if isinstance(cs, list):
+            for c in reversed(cs):
+                if isinstance(c.body, list):
+                    stack.extend(reversed(c.body))
+        bd = getattr(st, "body", None)
+        if isinstance(bd, list):
+            stack.extend(reversed(bd))
+
+
 def _aliases(nodes):
     """-> {name: module} for the modules the import statements among `nodes` (and inside them) bind: `import a.b as M`
     binds M to b, `import a` binds a to a, `from p import m as M` binds M to m (a module, or a name whose attributes
     are then read as a module's)."""
     out = {}
-    for st in nodes:
-        for n in ast.walk(st):
-            if isinstance(n, ast.Import):
-                for a in n.names:
-                    out[a.asname or a.name.split(".")[0]] = (a.name if a.asname else a.name.split(".")[0]).split(".")[-1]
-            elif isinstance(n, ast.ImportFrom):
-                for a in n.names:
-                    if a.name != "*":
-                        out[a.asname or a.name] = a.name
+    for n in _iter_imports(nodes):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                out[a.asname or a.name.split(".")[0]] = (a.name if a.asname else a.name.split(".")[0]).split(".")[-1]
+        else:
+            for a in n.names:
+                if a.name != "*":
+                    out[a.asname or a.name] = a.name
     return out
 
 
@@ -639,48 +668,88 @@ def _from_ref(node, alias):
     return set()
 
 
-def _refs(node, mods=None):
-    """Names a node reaches: Name ids, attribute names, and dict reads as 'N[k]' (a constant
-    key) or 'N[?]' (a computed key); a Name used any other way reaches the whole N. An attribute read through a module
-    name (`mods`: {name: module}, _aliases) is '@module.attr': it reaches attr in that module's file only
-    (python-module-attribute-reaches-only-its-module)."""
+def _refs_and_strings(node, mods=None):
+    """Single pre-order AST pass returning (refs, strings): Name ids, attribute names, dict reads ('N[k]'/'N[?]'),
+    import refs, and string constants. An attribute read through a module name (`mods`: {name: module}, _aliases) is
+    '@module.attr' (python-module-attribute-reaches-only-its-module)."""
     mods = mods or {}
-    out = set()
-    keyed = set()
-    for n in ast.walk(node):
-        if isinstance(n, ast.Subscript) and isinstance(n.value, ast.Name):
-            s = n.slice
-            s = getattr(s, "value", s) if type(s).__name__ == "Index" else s
-            out.add("%s[%s]" % (n.value.id, s.value) if isinstance(s, ast.Constant) and isinstance(s.value, str)
-                    else "%s[?]" % n.value.id)
-            keyed.add(id(n.value))
-        elif isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "get" \
-                and isinstance(n.func.value, ast.Name) and n.args:
-            a = n.args[0]
-            out.add("%s[%s]" % (n.func.value.id, a.value) if isinstance(a, ast.Constant) and isinstance(a.value, str)
-                    else "%s[?]" % n.func.value.id)
-            keyed.add(id(n.func.value))
-        elif isinstance(n, ast.Compare) and len(n.ops) == 1 and isinstance(n.ops[0], (ast.In, ast.NotIn)) \
-                and isinstance(n.comparators[0], ast.Name):
-            a, nm = n.left, n.comparators[0].id                 # `k in N`: a membership read keyed by k
-            out.add("%s[%s]" % (nm, a.value) if isinstance(a, ast.Constant) and isinstance(a.value, str)
-                    else "%s[?]" % nm)
-            keyed.add(id(n.comparators[0]))
-    for n in ast.walk(node):
-        if isinstance(n, ast.Name) and id(n) not in keyed:
-            out.add(n.id)
-        elif isinstance(n, ast.Attribute):
-            out.add("@%s.%s" % (mods[n.value.id], n.attr) if isinstance(n.value, ast.Name) and n.value.id in mods
-                    else n.attr)
-        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+    out, strs, keyed = set(), set(), set()
+    stack = [node]
+    _AST = ast.AST
+    _Name = ast.Name
+    _Attr = ast.Attribute
+    _Const = ast.Constant
+    _Sub = ast.Subscript
+    _Call = ast.Call
+    _Cmp = ast.Compare
+    _Imp = (ast.Import, ast.ImportFrom)
+    _InOps = (ast.In, ast.NotIn)
+    while stack:
+        n = stack.pop()
+        t = type(n)
+        if t is _Const:
+            v = n.value
+            if isinstance(v, str):
+                strs.add(v)
+            continue
+        if t is _Name:
+            if id(n) not in keyed:
+                out.add(n.id)
+            continue
+        if t is _Attr:
+            val = n.value
+            out.add("@%s.%s" % (mods[val.id], n.attr) if type(val) is _Name and val.id in mods else n.attr)
+            if val._fields:
+                stack.append(val)
+            continue
+        if t is _Sub:
+            val = n.value
+            if type(val) is _Name:
+                s = n.slice
+                s = getattr(s, "value", s) if type(s).__name__ == "Index" else s
+                out.add("%s[%s]" % (val.id, s.value) if type(s) is _Const and isinstance(s.value, str)
+                        else "%s[?]" % val.id)
+                keyed.add(id(val))
+        elif t is _Call:
+            fn = n.func
+            if type(fn) is _Attr and fn.attr == "get" and type(fn.value) is _Name and n.args:
+                a = n.args[0]
+                out.add("%s[%s]" % (fn.value.id, a.value) if type(a) is _Const and isinstance(a.value, str)
+                        else "%s[?]" % fn.value.id)
+                keyed.add(id(fn.value))
+        elif t is _Cmp:
+            if len(n.ops) == 1 and isinstance(n.ops[0], _InOps) and type(n.comparators[0]) is _Name:
+                a, nm = n.left, n.comparators[0].id                 # `k in N`: a membership read keyed by k
+                out.add("%s[%s]" % (nm, a.value) if type(a) is _Const and isinstance(a.value, str)
+                        else "%s[?]" % nm)
+                keyed.add(id(n.comparators[0]))
+        elif isinstance(n, _Imp):
             out.update("@import:" + name for name in _import_names(n))
             for alias in n.names:
                 out.update(_from_ref(n, alias))
-    return out
+            continue
+        fields = n._fields
+        if fields:
+            d = n.__dict__
+            for f in fields:
+                v = d.get(f)
+                if isinstance(v, _AST):
+                    if v._fields:
+                        stack.append(v)
+                elif isinstance(v, list):
+                    for item in v:
+                        if isinstance(item, _AST) and item._fields:
+                            stack.append(item)
+    return out, strs
+
+
+def _refs(node, mods=None):
+    """Names a node reaches: Name ids, attribute names, and dict reads as 'N[k]' or 'N[?]'."""
+    return _refs_and_strings(node, mods)[0]
 
 
 def _strings(node):
-    return {n.value for n in ast.walk(node) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+    return _refs_and_strings(node)[1]
 
 
 def _call_name(v):
@@ -754,28 +823,44 @@ def _dict_call(v):
     return copied, list(pairs.items())
 
 
+_PARSED_AST = None      # (text, tree_or_err): single transient AST passed from Relation._imports to py_symbols
+_PARSE_ERR = object()
+_CAPTURE_AST = False
+
+
 def py_symbols(text):
     """-> {symbol: (dump, refs, strings)} or None when the text does not parse. Symbols: each top-level def or class by
     name; each assignment to one name by that name, a dict literal of constant keys also key by key ('N[k]') and a
     tuple, list or set literal of strings element by element; each
     imported name; '<call f>' for a bare f() that only registers another file's chains; '<module>' for every other top-level
     statement together."""
-    try:
-        tree = ast.parse(text)
-    except (SyntaxError, ValueError):
-        return None
+    global _PARSED_AST
+    if _PARSED_AST is not None and _PARSED_AST[0] == text:
+        tree = _PARSED_AST[1]
+        _PARSED_AST = None
+        if tree is _PARSE_ERR:
+            return None
+    else:
+        try:
+            tree = ast.parse(text)
+        except (SyntaxError, ValueError):
+            return None
     out, other = {}, []
     registry = None
     if ast.get_docstring(tree, clean=False) is not None:
         out["__doc__"] = (ast.dump(tree.body[0]), set(), set())
     defs = {st.name: st for st in tree.body if isinstance(st, ast.FunctionDef)}
-    top = _aliases([st for st in tree.body if isinstance(st, (ast.Import, ast.ImportFrom))])
+    imports = [st for st in tree.body if isinstance(st, (ast.Import, ast.ImportFrom))]
+    top = _aliases(imports)
     for st in _strip_doc(tree.body):
         previous_registry, registry = registry, None
         if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             body = _strip_doc(list(st.body))
             dump = ast.dump(st.__class__(**dict(ast.iter_fields(st), body=body)))
-            out[st.name] = (dump, _refs(st, dict(top, **_aliases([st]))), _strings(st))
+            local_aliases = _aliases([st])
+            mods = dict(top, **local_aliases) if local_aliases else top
+            refs, strs = _refs_and_strings(st, mods)
+            out[st.name] = (dump, refs, strs)
         elif isinstance(st, (ast.Assign, ast.AnnAssign)) and len(getattr(st, "targets", [st.target if
                                                                                          hasattr(st, "target") else None])) == 1:
             tgt = st.targets[0] if isinstance(st, ast.Assign) else st.target
@@ -787,7 +872,8 @@ def py_symbols(text):
                 each = (v.elts if isinstance(v, (ast.Tuple, ast.List)) and len(v.elts) == len(tgt.elts)
                         and not any(isinstance(e, ast.Starred) for e in v.elts) else [v] * len(tgt.elts))
                 for n, val in zip(tgt.elts, each):
-                    out[n.id] = (ast.dump(val), _refs(val, top), _strings(val))
+                    refs, strs = _refs_and_strings(val, top)
+                    out[n.id] = (ast.dump(val), refs, strs)
                 continue
             if not isinstance(tgt, ast.Name) or st.value is None:
                 if (isinstance(st, ast.Assign) and isinstance(tgt, ast.Subscript)
@@ -812,32 +898,35 @@ def py_symbols(text):
                 out["%s[*]" % tgt.id] = ("\n".join(ast.dump(c) for c in copied), set().union(*[_refs(c, top) for c in copied]),
                                          set())
                 for k, val in pairs:
-                    out["%s[%s]" % (tgt.id, k)] = (ast.dump(val), _refs(val, top), _strings(val) | {k})
+                    refs, strs = _refs_and_strings(val, top)
+                    out["%s[%s]" % (tgt.id, k)] = (ast.dump(val), refs, strs | {k})
             elif isinstance(v, ast.Dict) and v.keys and all(isinstance(k, ast.Constant) and isinstance(k.value, str)
                                                             for k in v.keys):
                 if all(isinstance(val, ast.Constant) for val in v.values):
                     registry = tgt.id
                 out[tgt.id] = ("dict", set(), set())
                 for k, val in zip(v.keys, v.values):
-                    out["%s[%s]" % (tgt.id, k.value)] = (ast.dump(val), _refs(val, top), _strings(val) | {k.value})
+                    refs, strs = _refs_and_strings(val, top)
+                    out["%s[%s]" % (tgt.id, k.value)] = (ast.dump(val), refs, strs | {k.value})
             elif isinstance(v, (ast.Tuple, ast.List, ast.Set)) and v.elts and all(
                     isinstance(e, ast.Constant) and isinstance(e.value, str) for e in v.elts):
                 out[tgt.id] = ("dict", set(), set())         # a literal of names relates element by element
                 for e in v.elts:
                     out["%s[%s]" % (tgt.id, e.value)] = ("in", {e.value} if IDENT.match(e.value) else set(), {e.value})
             else:
-                out[tgt.id] = (ast.dump(v), _refs(v, top), _strings(v))
+                refs, strs = _refs_and_strings(v, top)
+                out[tgt.id] = (ast.dump(v), refs, strs)
         elif isinstance(st, (ast.Import, ast.ImportFrom)):
+            dump = ast.dump(st)
             for a in st.names:
                 nm = (a.asname or a.name).split(".")[0]
-                out[nm] = (ast.dump(st), _from_ref(st, a), set())
+                out[nm] = (dump, _from_ref(st, a), set())
         else:
             f = _registers_a_file(st, defs)
             if f:   # its chains live in the file it loads; an added registration changes no other check
                 out["<call %s>" % f] = (ast.dump(st), set(), set())
             else:
                 other.append(st)
-    imports = [st for st in tree.body if isinstance(st, (ast.Import, ast.ImportFrom))]
     module_refs = set().union(*(_refs(s, top) for s in imports + other))
     out["<module>"] = ("\n".join(ast.dump(s) for s in other), module_refs, set())
     return out
@@ -1136,14 +1225,20 @@ def _shared_arities(ns):
 
 def py_imports(txt):
     """The names a Python text imports (its modules' parts and the names taken from them); none for no text."""
+    global _PARSED_AST
     names = set()
+    if not txt:
+        return names
     try:
-        tree = ast.parse(txt) if txt else None
+        tree = ast.parse(txt)
     except (SyntaxError, ValueError):
-        tree = None
-    for n in ast.walk(tree) if tree is not None else ():
-        if isinstance(n, (ast.Import, ast.ImportFrom)):
-            names.update(_import_names(n))
+        if _CAPTURE_AST:
+            _PARSED_AST = (txt, _PARSE_ERR)
+        return names
+    if _CAPTURE_AST:
+        _PARSED_AST = (txt, tree)
+    for n in _iter_imports(tree.body):
+        names.update(_import_names(n))
     return names
 
 
@@ -1590,6 +1685,9 @@ class Relation:
         self._redrawn = {}                  # {old sha: media files whose bytes alone changed} (media_redrawn)
         self.compare_mod_lists = compare_mod_lists
         self._evidence = None
+        self._ast_tmp = {}
+        self._blob_disk = _blob_disk_slot(root, runner)
+        self._blob_pruned = False
         self.declare(read_declarations(os.path.join(root, DECLARATIONS % mod)))
 
     def declare(self, d):
@@ -1610,6 +1708,7 @@ class Relation:
                 keep.update(m.values())
         for k in [k for k in self._py if isinstance(k, tuple) and (o in k or (k[0] in BLOB_KINDS and k[1] not in keep))]:
             del self._py[k]
+        self._ast_tmp.clear()
         self._redrawn.pop(o, None)
         self.git.drop(o, keep)
 
@@ -1673,9 +1772,63 @@ class Relation:
             self.git.tree(sha, mod_root(self.mod, self.root) + "/")
         return self.git.blob(sha, path)
 
+    def _blob_disk_get(self, kind, bid):
+        """-> (True, parsed) on a valid kept blob parse on disk, else (False, None)."""
+        if self._blob_disk is None or not (isinstance(bid, str) and FULL_SHA.match(bid)):
+            return False, None
+        bdir, ver = self._blob_disk
+        path = os.path.join(bdir, "%s_%s.json" % (kind, bid))
+        try:
+            with open(path, "rb") as f:
+                e = json.loads(zlib.decompress(f.read()).decode("utf-8"))
+            if not isinstance(e, dict) or e.get("v") != ver or e.get("k") != kind or e.get("b") != bid:
+                return False, None
+            val, ok = _decode_blob(kind, e.get("d"))
+            if not ok:
+                return False, None
+            try:
+                if time.time() - os.path.getmtime(path) > DISK_KEEP_S / 3:
+                    os.utime(path, None)
+            except OSError:
+                pass
+            return True, val
+        except (OSError, ValueError, KeyError, TypeError, zlib.error):
+            return False, None
+
+    def _blob_disk_put(self, kind, bid, val):
+        """Keep one parsed blob on disk for later processes; a write fault never costs the answer."""
+        if self._blob_disk is None or not (isinstance(bid, str) and FULL_SHA.match(bid)):
+            return
+        bdir, ver = self._blob_disk
+        path = os.path.join(bdir, "%s_%s.json" % (kind, bid))
+        tmp = "%s.%d.tmp" % (path, os.getpid())
+        try:
+            payload = {"v": ver, "k": kind, "b": bid, "d": _encode_blob(kind, val)}
+            raw = zlib.compress(json.dumps(payload, separators=(",", ":")).encode("utf-8"), 1)
+            os.makedirs(bdir, exist_ok=True)
+            with open(tmp, "wb") as f:
+                f.write(raw)
+            os.replace(tmp, path)
+            if not self._blob_pruned:
+                self._blob_pruned = True
+                now = time.time()
+                for n in os.listdir(bdir):
+                    q = os.path.join(bdir, n)
+                    try:
+                        if now - os.path.getmtime(q) > DISK_KEEP_S:
+                            os.remove(q)
+                    except OSError:
+                        pass
+        except (OSError, TypeError, ValueError):
+            try:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
+            except OSError:
+                pass
+
     def _per_blob(self, kind, sha, path, make):
-        """make(text) of the file at the commit, made once per content (git blob) in a relation, as `_cs` is: a scene
-        script that no commit changed is parsed once, however many old commits the rows stand on."""
+        """make(text, bid) of the file at the commit, made once per content (git blob) across processes and in a relation:
+        a scene script that no commit changed is parsed once, however many old commits the rows stand on."""
         k = (kind, sha, path)
         if k not in self._py:
             bid = self._blob_of(sha, path)
@@ -1683,13 +1836,32 @@ class Relation:
             if bid is not None and bk in self._py:
                 self._py[k] = self._py[bk]
             else:
-                self._py[k] = make(self.git.show(sha, path))
+                hit, val = self._blob_disk_get(kind, bid) if bid is not None else (False, None)
+                if hit:
+                    self._py[k] = val
+                else:
+                    txt = self.git.show(sha, path)
+                    self._py[k] = make(txt, bid)
+                    if bid is not None and txt is not None:
+                        self._blob_disk_put(kind, bid, self._py[k])
                 if bid is not None:
                     self._py[bk] = self._py[k]
         return self._py[k]
 
     def _syms(self, sha, path):
-        return self._per_blob("syms", sha, path, lambda txt: py_symbols(txt) if txt is not None else {})
+        def _make(txt, bid):
+            global _PARSED_AST
+            if txt is None:
+                return {}
+            cached = self._ast_tmp.pop(bid, None) if bid is not None else None
+            if cached is not None and cached[0] == txt:
+                _PARSED_AST = cached
+                try:
+                    return py_symbols(txt)
+                finally:
+                    _PARSED_AST = None
+            return py_symbols(txt)
+        return self._per_blob("syms", sha, path, _make)
 
     def _mod_py(self, sha):
         """{module stem: [repo paths]} of the mod's Python files at the commit."""
@@ -1719,13 +1891,27 @@ class Relation:
         return seen - set(files)
 
     def _imports(self, sha, f):
-        """The names a Python file imports at a commit, parsed once per relation (python-imports-read-once-per-commit:
-        every check of a table declares the same scene files, and a blob at a commit never changes)."""
-        return self._per_blob("imports", sha, f, py_imports)
+        """The names a Python file imports at a commit, parsed once per blob (python-imports-read-once-per-commit and
+        python-blob-is-parsed-once-for-imports-and-symbols)."""
+        def _make(txt, bid):
+            global _CAPTURE_AST, _PARSED_AST
+            if bid is None or len(self._ast_tmp) >= 16:
+                return py_imports(txt)
+            _PARSED_AST = None
+            _CAPTURE_AST = True
+            try:
+                got = py_imports(txt)
+                if _PARSED_AST is not None and _PARSED_AST[0] is txt:
+                    self._ast_tmp[bid] = _PARSED_AST
+                return got
+            finally:
+                _CAPTURE_AST = False
+                _PARSED_AST = None
+        return self._per_blob("imports", sha, f, _make)
 
     def _cs(self, sha, path):
-        """The C# units of a file at a commit, parsed once per file content (git blob) in a relation, so the units held
-        follow the distinct contents, not the commits the rows stand on; None when absent or unreadable."""
+        """The C# units of a file at a commit, parsed once per file content (git blob) across processes and in a relation,
+        so the units held follow the distinct contents, not the commits the rows stand on; None when absent or unreadable."""
         k = ("cs", sha, path)
         if k not in self._py:
             if sha and path.startswith(mod_root(self.mod, self.root) + "/"):
@@ -1739,10 +1925,18 @@ class Relation:
             if store is not None and sk in store:
                 self._py[k] = store[sk]
             else:
-                txt = self.git.show(sha, path)
-                self._py[k] = cs_units(txt) if txt is not None else None
-                if store is not None and txt is not None:
-                    store[sk] = self._py[k]
+                hit, val = self._blob_disk_get("cs", bid) if bid is not None else (False, None)
+                if hit:
+                    self._py[k] = val
+                    if store is not None:
+                        store[sk] = val
+                else:
+                    txt = self.git.show(sha, path)
+                    self._py[k] = cs_units(txt) if txt is not None else None
+                    if bid is not None and txt is not None:
+                        self._blob_disk_put("cs", bid, self._py[k])
+                    if store is not None and txt is not None:
+                        store[sk] = self._py[k]
             if bid is not None and self._py[k] is not None:
                 self._py[bk] = self._py[k]
         return self._py[k]
@@ -2416,8 +2610,101 @@ def relate(root, mod, tests, last_rows, new=None, runner=subprocess.run, old_tes
 # budget: danger=a stale answer decides what reruns (it is worse than a slow one); evidence=the key names every input, and
 # budget: a read made where the recorder does not see it makes the answer unkept, never kept (selftest_rerun_relation)
 DISK_DIR = "rm_relate"
+BLOB_DISK_DIR = "rm_relate_blobs"
 DISK_KEEP_S = 3 * 86400         # danger: unbounded files; a question not asked for three days is gone
 DISK_CODE = ("rerun_relation.py", "declaration_check.py", "mod_built.py")     # the code whose reading the answer is
+
+
+def _blob_disk_slot(root, runner):
+    """-> (dir path, version tag) when per-blob parses may be kept between processes, else None."""
+    if runner is not subprocess.run or os.environ.get("RM_RELATE_DISK") == "0" or os.environ.get("RM_PARSE_DISK") == "0":
+        return None
+    gitdir = os.path.join(root, ".git")
+    if not os.path.isdir(gitdir):
+        return None
+    try:
+        h = hashlib.sha256(("%d.%d.%d" % sys.version_info[:3]).encode() + b"\0")
+        with open(os.path.join(HERE, "rerun_relation.py"), "rb") as f:
+            h.update(f.read())
+    except OSError:
+        return None
+    return os.path.join(gitdir, BLOB_DISK_DIR), h.hexdigest()[:24]
+
+
+def _encode_blob(kind, val):
+    """Serialize one blob parse (imports, syms, or cs) into JSON-safe data."""
+    if kind == "imports":
+        return sorted(val)
+    if kind == "syms":
+        if val is None:
+            return None
+        return {k: [dump, sorted(refs), sorted(strs)] for k, (dump, refs, strs) in val.items()}
+    if kind == "cs":
+        if val is None:
+            return None
+        return [
+            [u.key, u.name, u.kind, u.parent.key if u.parent is not None else None,
+             sorted(u.labels), sorted(u.flags), u.text, sorted(u.refs), sorted(u.strs),
+             bool(u.static),
+             {w: [None if x is None else x for x in sorted(ns, key=lambda x: (-1 if x is None else x))]
+              for w, ns in u.calls.items()},
+             [u.arity[0], None if u.arity[1] == float("inf") else u.arity[1]]]
+            for u in val.values()
+        ]
+    raise ValueError("unknown blob parse kind: %r" % (kind,))
+
+
+def _decode_blob(kind, d):
+    """-> (parsed, True) on valid JSON payload for `kind`, else (None, False)."""
+    if kind == "imports":
+        if not isinstance(d, list) or not all(isinstance(x, str) for x in d):
+            return None, False
+        return set(d), True
+    if kind == "syms":
+        if d is None:
+            return None, True
+        if not isinstance(d, dict):
+            return None, False
+        out = {}
+        for k, row in d.items():
+            if not (isinstance(k, str) and isinstance(row, list) and len(row) == 3 and isinstance(row[0], str)
+                    and isinstance(row[1], list) and isinstance(row[2], list)):
+                return None, False
+            out[k] = (row[0], set(row[1]), set(row[2]))
+        return out, True
+    if kind == "cs":
+        if d is None:
+            return None, True
+        if not isinstance(d, list):
+            return None, False
+        units, parents = {}, []
+        for row in d:
+            if not (isinstance(row, list) and len(row) == 12):
+                return None, False
+            key, name, ukind, pkey, labels, flags, text, refs, strs, static, calls, arity = row
+            if not (isinstance(key, str) and isinstance(name, str) and isinstance(ukind, str)
+                    and (pkey is None or isinstance(pkey, str)) and isinstance(text, str)
+                    and isinstance(calls, dict) and isinstance(arity, list) and len(arity) == 2):
+                return None, False
+            u = CsUnit(key, name, ukind, 0, 0, None)
+            u.spans = []
+            u.labels = set(labels)
+            u.flags = set(flags)
+            u.text = text
+            u.refs = {sys.intern(w) for w in refs}
+            u.strs = set(strs)
+            u.static = bool(static)
+            u.calls = {sys.intern(w): _shared_arities(ns) for w, ns in calls.items()}
+            u.arity = (arity[0], float("inf") if arity[1] is None else arity[1])
+            units[key] = u
+            if pkey is not None:
+                parents.append((u, pkey))
+        for u, pkey in parents:
+            if pkey not in units:
+                return None, False
+            u.parent = units[pkey]
+        return units, True
+    return None, False
 
 
 def _disk_slot(rel, tests, last_rows, old_tests, compare_mod_lists, new, runner):
@@ -2586,6 +2873,7 @@ def _relate(rel, tests, last_rows):
         if o and any(got[t][0] != "unreadable" for t in by[o]):
             und.update(rel.undeclared(o))
         rel.drop(o, order[i + 1] if i + 1 < len(order) else None)
+    rel._ast_tmp.clear()
     for t in tests:
         if not last_rows.get(t):
             out["norow"].append(t)

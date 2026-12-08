@@ -324,3 +324,14 @@ Later lists beside this page: `polish.md`.
   `Git.is_ancestor`) answer what one `git rev-parse --verify`, `git show` and `git merge-base --is-ancestor` answer for each
   name, file and pair, including a missing file, a commit git does not know, an empty file and a file that is not UTF-8;
   a read that fails is None, never empty text, and a pair that the batch cannot answer is asked alone.
+- **blob-parses-are-kept-across-processes.** Each mod git blob's parse (`py_symbols`, `py_imports`, `cs_units`) is kept
+  in `.git/rm_relate_blobs/`, keyed by blob id and scoped by `rerun_relation.py` and `sys.version_info[:3]`. Files are
+  replaced whole and removed after three unused days. When a mod edit misses the whole-answer cache, a new process loads
+  unchanged old blobs with zero reparses and matches the fresh answer. Loaded C# units keep interned words, shared arity
+  frozensets, zero reference cycles and the same `Git.reads`. A corrupt, unreadable or version-mismatched file falls back
+  to parsing. Nothing is kept or read for a non-git runner, a clone without `.git`, `RM_RELATE_DISK=0`, or
+  `RM_PARSE_DISK=0`.
+- **python-blob-is-parsed-once-for-imports-and-symbols.** In a relation with no disk parse cache, a Python blob read by
+  `py_closure` and `_touches` is passed to `ast.parse` once per distinct blob, not twice. The relation reuses the parsed
+  AST transiently and clears it when `drop` or `_relate` finishes. The `py_changed`, `py_reach` and `relate` answers stay
+  unchanged.
