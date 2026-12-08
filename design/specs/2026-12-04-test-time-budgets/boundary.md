@@ -87,6 +87,14 @@ A check holds a place inside a budget by its record: real catches per second of 
   with no deadline (the `deadline_cut` retry). Only the alarm and the ticket of a new red run past the budget. Before
   this, a pass of 326 checks took 719 s against 600 s (2026-12-06 19:03 PST): four checks cut at the deadline and two
   reds confirmed past it.
+- **tip_check_drains_a_large_cut_set_in_budget.** When `state.deadline_cut` holds checks, a tip check run gives one
+  cut check its full attempt alone (no deadline), then fits the remaining open checks into what is left of
+  `TIP_BUDGET_S` on the verifier workers as an ordinary run does (if the lone attempt exhausts the budget, no second
+  check starts past it). Only a check that started and was cut by the deadline (recorded by `door_timing` with
+  `rc=None`), or a red check whose solo confirmation could not fit in the budget, joins `deadline_cut`; checks
+  deferred before starting never join it. Incident: on 2026-12-08 02:08 PST, 166 checks sat in `deadline_cut` and
+  each run ran 1 check alone for hours, holding the pointer 160 commits behind origin/main
+  (`RIMMANDRAKE_FIX_TIP_CHECK_DRAINS_DEADLINE_CUT_ONE_PER_RUN`).
 - **tip_check_moves_the_pointer_on_green.** The tip check selects, on the newest tip, the checks that the range
   from the pointer to that tip touches (the door's own selection). It runs them in record order inside
   `TIP_BUDGET_S`. When no check fits what is left of the budget, the first check runs alone past it, so a check

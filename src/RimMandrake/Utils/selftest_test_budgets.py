@@ -557,7 +557,7 @@ def t_tip_check_retries_deadline_cut_alone():
     def run_check(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
         if deadline is not None:
             clock.now = deadline
-            return {}, {"check_a.py"}, []
+            return {}, {"check_a.py"}, [{"test": "check_a.py", "s": 600.0, "rc": None}]
         return {}, set(), []
 
     with mock.patch.object(TC, "time", clock), mock.patch.object(TC, "_run", side_effect=run_check):
@@ -566,6 +566,76 @@ def t_tip_check_retries_deadline_cut_alone():
     ok(r1["unmeasured"] == ["check_a.py"] and not r1["moved"], "the underestimated check is cut at the deadline")
     ok(r2["green"] == ["check_a.py"] and VP.sha(ROOT) == tip,
        "the deadline-cut check next runs alone and can finish the pass: %s" % r2)
+
+
+def t_tip_check_drains_a_large_cut_set_in_budget():
+    """tip_check_drains_a_large_cut_set_in_budget: a run with many checks in state.deadline_cut gives one its lone
+    full attempt, then fits the remaining open checks into the rest of the budget; only checks that started and were
+    cut by the deadline join deadline_cut (deferred checks that never started do not)."""
+    fresh_root()
+    _, clone = tip_fixture()
+    names = ["check_%02d.py" % i for i in range(50)]
+    for n in names:
+        write(os.path.join(clone, n), "print('ok')\n")
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps(
+        {"checks": [{"test": n, "inputs": ["a.txt"]} for n in names]}))
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "fifty checks"), git(clone, "push", "-q", "origin", "main")
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    tip = land(clone, "still good", "touch all fifty")
+    rec_path = os.path.join(ROOT, TB.TIP_RECORD_REL)
+    write(rec_path, json.dumps({"at": "2026-12-08T00:00:00+00:00", "tip": first,
+                                "checks": [{"test": n, "s": 1.0, "rc": 0} for n in names], "new_reds": []}) + "\n")
+    state_path = os.path.join(ROOT, TC.STATE_REL, "state.json")
+    write(state_path, json.dumps({"tip": tip, "base": first, "finished": False, "done": [], "green_at": [],
+                                  "deadline_cut": list(names)}))
+    clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=0.0)
+    calls = []
+
+    def run_fast(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
+        batch = [c["test"] for c in checks]
+        calls.append((batch, deadline is None, max_workers))
+        clock.now += float(len(batch))
+        return {}, set(), [{"test": t, "s": 1.0, "rc": 0} for t in batch]
+
+    with mock.patch.object(TC, "time", clock), mock.patch.object(TC, "_run", side_effect=run_fast):
+        r, _ = run_tip(clone, [], budget_s=600)     # budget: fixture
+    st = json.load(open(state_path))
+    ok(len(calls) == 2 and len(calls[0][0]) == 1 and calls[0][1] is True and calls[0][2] == 1,
+       "phase 1 runs one cut check alone with no deadline: %s" % (calls[:1],))
+    ok(len(calls) == 2 and len(calls[1][0]) == 49 and calls[1][1] is False,
+       "phase 2 fits the remaining 49 checks into the rest of the 600 s budget: %s" % (calls[1:] and len(calls[1][0]),))
+    ok(len(r["ran"]) == 50 and r["moved"] and VP.sha(ROOT) == tip and st.get("deadline_cut") == [],
+       "all 50 cut checks drain in one run and the pointer moves: ran=%d moved=%s cut=%s"
+       % (len(r["ran"]), r["moved"], st.get("deadline_cut")))
+
+    # Only checks that started and were cut by the deadline join deadline_cut; never-started (deferred) checks do not.
+    fresh_root()
+    VP.write(first, ROOT)
+    write(rec_path, json.dumps({"at": "2026-12-08T00:00:00+00:00", "tip": first,
+                                "checks": [{"test": n, "s": 1.0, "rc": 0} for n in names], "new_reds": []}) + "\n")
+    clock2 = types.SimpleNamespace(monotonic=lambda: clock2.now, now=0.0)
+
+    def run_cut(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
+        batch = [c["test"] for c in checks]
+        if deadline is not None:
+            # First check started and was cut at deadline; remaining 49 were deferred before starting (no timing entry).
+            clock2.now = deadline
+            return {}, set(batch), [{"test": batch[0], "s": 600.0, "rc": None}]
+        # Lone full attempt exceeds the 600 s budget: finishes at 700 s so no second check runs in the same run.
+        clock2.now += 700.0
+        return {}, set(), [{"test": t, "s": 700.0, "rc": 0} for t in batch]
+
+    with mock.patch.object(TC, "time", clock2), mock.patch.object(TC, "_run", side_effect=run_cut):
+        r1, _ = run_tip(clone, [], budget_s=600)    # budget: fixture
+        st1 = json.load(open(state_path))
+        r2, _ = run_tip(clone, [], budget_s=600)    # budget: fixture
+        st2 = json.load(open(state_path))
+    ok(not r1["moved"] and st1.get("deadline_cut") == [names[0]],
+       "only the started-and-cut check joins deadline_cut, not the 49 deferred checks: %s" % st1.get("deadline_cut"))
+    ok(r2["ran"] == [names[0]] and r2["green"] == [names[0]] and not r2["moved"] and r2["left"] == 49
+       and st2.get("deadline_cut") == [],
+       "a lone attempt that exhausts the budget finishes alone without starting another check past it: %s %s" % (r2, st2.get("deadline_cut")))
 
 
 def t_tip_check_fits_its_budget():
@@ -1537,7 +1607,8 @@ def main():
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
-             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_publish_keeps_verified_code,
+             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
+             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_publish_keeps_verified_code,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

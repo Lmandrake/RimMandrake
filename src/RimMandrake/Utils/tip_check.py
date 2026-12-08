@@ -4,7 +4,8 @@ budget of TIP_BUDGET_S; a green pass moves the pointer; a new red holds it, rais
 and offers the revert.
 
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
-tip_check_red_holds_the_pointer, tip_check_starts_the_pointer, tip_check_fits_its_budget). Items
+tip_check_red_holds_the_pointer, tip_check_starts_the_pointer, tip_check_fits_its_budget,
+tip_check_drains_a_large_cut_set_in_budget). Items
 RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR and
 RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE. Unit: rm-tip-check.{service,timer}.
 
@@ -347,102 +348,123 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         reading["selected"] = len(rows)
         todo = [t for t in rows if t not in done]
         rec = TB.record(top, root)
+        typical = rec.typical_s()
         first = [t for t in todo if t in set(changed or ())]
         retry = set(state.get("deadline_cut", ())) & set(todo)
-        run_workers = 1
-        if retry:
-            # The estimate admitted these checks, but the deadline cut them. Give one a full attempt.
-            kept = TB.order(retry, rec, first)[:1]
-            left = [t for t in todo if t not in kept]
-            alone = True
-        else:
-            left_s = max(0.0, deadline - time.monotonic())
-            workers, wwhy = TB.workers_now()
-            run_workers = max(1, min(workers, VERIFIER_MAX_WORKERS))
-            say("tip_check: %d s left, fit on %d check(s) at once (%s; verifier cap %d)"
-                % (left_s, run_workers, wwhy, VERIFIER_MAX_WORKERS))
-            kept, left = TB.fit(todo, rec, left_s, first=first, workers=run_workers)
-            alone = not kept and bool(todo)
+        timings, new = [], []
+
+        def run_batch(kept, alone, run_workers):
+            fails, unmeasured, batch_tm = {}, set(), []
+            for what in ("tree check", "pipeline check"):
+                part = [rows[t][1] for t in kept if rows[t][0] == what]
+                if not part:
+                    continue
+                timeout_s = (cfg if what == "tree check" else pcfg).get("timeout_s", P.CHECK_CAP_S)
+                reds, um, tm = _run(tree, part, what, timeout_s, None if alone else deadline,
+                                    None if alone else (lambda t: rec.median_s(t, typical)), max_workers=run_workers)
+                fails.update(reds)
+                unmeasured |= um
+                batch_tm += tm
+            timings.extend(batch_tm)
+            ran_now = [t for t in kept if t not in unmeasured]
+            # Only checks that started and timed out at the deadline (present in door_timing with rc=None) join
+            # deadline_cut; checks deferred before starting never join it (tip_check_drains_a_large_cut_set_in_budget).
+            started_cut = {c["test"] for c in batch_tm if c.get("rc") is None} & unmeasured
             if alone:
-                kept, left = todo[:1], todo[1:]
-                run_workers = 1
-        reading["left"] = len(left)
-        typical = rec.typical_s()
-        timings, fails, unmeasured = [], {}, set()
-        for what in ("tree check", "pipeline check"):
-            part = [rows[t][1] for t in kept if rows[t][0] == what]
-            if not part:
-                continue
-            timeout_s = (cfg if what == "tree check" else pcfg).get("timeout_s", P.CHECK_CAP_S)
-            reds, um, tm = _run(tree, part, what, timeout_s, None if alone else deadline,
-                                None if alone else (lambda t: rec.median_s(t, typical)), max_workers=run_workers)
-            fails.update(reds)
-            unmeasured |= um
-            timings += tm
-        retry.difference_update(kept)
-        if not alone and time.monotonic() >= deadline:
-            retry.update(unmeasured)
-        state["deadline_cut"] = sorted(retry)
-        reading["ran"] = [t for t in kept if t not in unmeasured]
-        reading["unmeasured"] = sorted(unmeasured)
-        new = []
-        for t in kept:
-            if t in unmeasured:
-                continue
-            if t not in fails:
-                done.add(t)
-                green_at.add(t)
-                on_main.pop(t, None)
-                (state.get("new_reds") or {}).pop(t, None)
-                reading["green"].append(t)
-                if t in state.get("alarmed", {}):       # tip_check_clears_its_alarm_on_green
-                    if not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
-                        state["alarmed"].pop(t, None)
-                continue
-            # a red is confirmed alone inside the budget (tip_check_fits_its_budget); one that does not fit what is left
-            # waits for the next run, where it runs alone with no deadline (the deadline_cut retry)
-            again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None if alone else deadline,
-                                 None if alone else (lambda x: rec.median_s(x, typical)), max_workers=1)
-            timings += tm
-            if t in um:
-                reading["unmeasured"].append(t)
-                if not alone:
-                    retry.add(t)
-                    state["deadline_cut"] = sorted(retry)
-                continue
-            if t not in again:
-                done.add(t)
-                green_at.add(t)
-                reading["green"].append(t)
-                say("tip_check: FLAKY %s: red with the others, green alone" % t)
-                continue
-            out = again[t].replace(tree.rstrip("/") + "/", "")
-            done.add(t)
-            if t in known or not pointer:
-                on_main[t] = out
-                reading["red_on_main"].append(t)
-                if t not in state.setdefault("alarmed", {}):
-                    # tip_check_red_on_main_files_its_fix_ticket: a red already red on main holds no pointer and offers
-                    # no revert, but its repair still starts here (selftest_start_check sat red on main from 2026-12-08
-                    # 03:37Z with no ticket: nobody noticed). The ticket stays until the check reads green (the clear).
-                    try:
-                        if ticket_fn(top, t, "red on the tip check at origin/main %s, already red on main: %s"
-                                     % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say):
-                            state["alarmed"][t] = fix_item(t)
-                    except TicketNotFiled:
-                        reading["unrecorded"].append(t)     # the check stays out of state.alarmed: the next run files it
-                continue
-            new.append(t)
-            state.setdefault("new_reds", {})[t] = out
-            revert, touched = revert_offer(tree, base, tip, rows[t][1], changed)
-            reading["revert"][t] = revert
-            fails_line = " | ".join(P.red_reading(out) or ["no FAIL line"])
-            why = alarm_fn(top, t, "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
-                           % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line), revert)
-            if why:
-                reading["unrecorded"].append(t)
+                retry.difference_update(kept)
             else:
-                state.setdefault("alarmed", {})[t] = fix_item(t)
+                retry.difference_update(ran_now)
+                if time.monotonic() >= deadline:
+                    retry.update(started_cut)
+            state["deadline_cut"] = sorted(retry)
+            reading["ran"].extend(ran_now)
+            reading["unmeasured"] = sorted(set(reading["unmeasured"]) | unmeasured)
+            for t in kept:
+                if t in unmeasured:
+                    continue
+                if t not in fails:
+                    done.add(t)
+                    green_at.add(t)
+                    on_main.pop(t, None)
+                    (state.get("new_reds") or {}).pop(t, None)
+                    reading["green"].append(t)
+                    if t in state.get("alarmed", {}):       # tip_check_clears_its_alarm_on_green
+                        if not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
+                            state["alarmed"].pop(t, None)
+                    continue
+                # a red is confirmed alone inside the budget (tip_check_fits_its_budget); one that does not fit what is left
+                # waits for the next run, where it runs alone with no deadline (the deadline_cut retry)
+                again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None if alone else deadline,
+                                     None if alone else (lambda x: rec.median_s(x, typical)), max_workers=1)
+                timings.extend(tm)
+                if t in um:
+                    reading["unmeasured"] = sorted(set(reading["unmeasured"]) | {t})
+                    if not alone:
+                        retry.add(t)
+                        state["deadline_cut"] = sorted(retry)
+                    continue
+                if t not in again:
+                    done.add(t)
+                    green_at.add(t)
+                    reading["green"].append(t)
+                    say("tip_check: FLAKY %s: red with the others, green alone" % t)
+                    continue
+                out = again[t].replace(tree.rstrip("/") + "/", "")
+                done.add(t)
+                if t in known or not pointer:
+                    on_main[t] = out
+                    reading["red_on_main"].append(t)
+                    if t not in state.setdefault("alarmed", {}):
+                        # tip_check_red_on_main_files_its_fix_ticket: a red already red on main holds no pointer and offers
+                        # no revert, but its repair still starts here (selftest_start_check sat red on main from 2026-12-08
+                        # 03:37Z with no ticket: nobody noticed). The ticket stays until the check reads green (the clear).
+                        try:
+                            if ticket_fn(top, t, "red on the tip check at origin/main %s, already red on main: %s"
+                                         % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say):
+                                state["alarmed"][t] = fix_item(t)
+                        except TicketNotFiled:
+                            reading["unrecorded"].append(t)     # the check stays out of state.alarmed: the next run files it
+                    continue
+                new.append(t)
+                state.setdefault("new_reds", {})[t] = out
+                revert, touched = revert_offer(tree, base, tip, rows[t][1], changed)
+                reading["revert"][t] = revert
+                fails_line = " | ".join(P.red_reading(out) or ["no FAIL line"])
+                why = alarm_fn(top, t, "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
+                               % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line), revert)
+                if why:
+                    reading["unrecorded"].append(t)
+                else:
+                    state.setdefault("alarmed", {})[t] = fix_item(t)
+
+        ran_alone = False
+        if retry:
+            # One check that started and was cut by an earlier deadline gets a full attempt alone; the other open
+            # checks then fit into the rest of the run's budget (tip_check_drains_a_large_cut_set_in_budget).
+            lone = TB.order(retry, rec, first)[:1]
+            run_batch(lone, True, 1)
+            todo = [t for t in todo if t not in set(lone)]
+            ran_alone = True
+        left = []
+        if todo:
+            left_s = max(0.0, deadline - time.monotonic())
+            if ran_alone and left_s <= 0.0:
+                left = list(todo)
+            else:
+                workers, wwhy = TB.workers_now()
+                run_workers = max(1, min(workers, VERIFIER_MAX_WORKERS))
+                say("tip_check: %d s left, fit on %d check(s) at once (%s; verifier cap %d)"
+                    % (left_s, run_workers, wwhy, VERIFIER_MAX_WORKERS))
+                rem_first = [t for t in todo if t in set(changed or ())]
+                kept, left = TB.fit(todo, rec, left_s, first=rem_first, workers=run_workers)
+                alone = not kept and not ran_alone
+                if alone:
+                    kept, left = todo[:1], todo[1:]
+                    run_workers = 1
+                if kept:
+                    run_batch(kept, alone, run_workers)
+        reading["left"] = len(left)
+        state["deadline_cut"] = sorted(retry)
         reading["new_reds"] = new
         state["done"] = sorted(done)
         state["green_at"] = sorted(green_at)
