@@ -1,6 +1,8 @@
 # One decider, step 1: the ticket lanes launch what the router chose
 
-Design: `step1_lanes_launch_the_plan.md` beside this page. Code: `src/RimMandrake/rimflow/list_dispatch.py`
+Design: `step1_lanes_launch_the_plan.md` beside this page.
+
+Code: `src/RimMandrake/rimflow/list_dispatch.py`
 (`router_binds_on`, `router_routes`, `router_reading`, `router_check`, `router_sends`, and the check in `_decide`),
 `src/RimMandrake/rimflow/codex_lane.py` (`queue_routed`, the bound skip in `plan` and `offer_gemini`,
 `gemini_holds_doc`), `src/RimMandrake/rimflow/gemini_worker.py` (`door_gemini_reading`),

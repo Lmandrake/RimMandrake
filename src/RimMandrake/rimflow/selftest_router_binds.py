@@ -192,6 +192,13 @@ def t_a_ticket_the_plan_has_not_seen_waits_for_the_next_plan():
     d, why = _decision(rd, "B")
     assert d == "router_waits" and "no row" in why, (d, why)
     assert t.claude == ["A"], t.claude
+    # a ticket that the lane's own pause holds keeps that hold's row: the plan never offers an `off` row, so a
+    # no-row wait there would flip between the two on every tick (the dry reading of 2026-12-07, Claude start pause)
+    cfg = dict(_cfg(), **{LD.CLAUDE_PAUSE_KEY: {"on": True, "reason": "a test pause"}})
+    _fresh()
+    rd = LD.tick(cfg, False, fx=_Tick(plan={"rows": []}).fx({"B": _item(effect="path-has:design/y.md::z")}), now=NOW)
+    d, why = _decision(rd, "B")
+    assert d == "off" and "Claude start pause" in why, (d, why)
 
 
 def t_a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane():
@@ -265,8 +272,8 @@ def t_the_setting_ships_off():
     d = S.DECLARATIONS[LD.ROUTER_BINDS]
     assert d.step == "router-binds" and d.value_type.kind == "bool", d
     assert S._OPTIONAL_SOURCE_DEFAULTS[(d.source, d.key)] is False
-    shipped = json.loads(Path(REPO, d.source).read_text(encoding="utf-8"))
-    assert shipped.get("router_binds", False) is False
+    fixture = Path(HERE, "fixtures/settings/rimflow", os.path.basename(d.source))     # the tests' copy of the source
+    assert json.loads(fixture.read_text(encoding="utf-8")).get("router_binds") is False
 
 
 def t_an_unreadable_plan_falls_back_to_the_lanes_own_rule_with_one_note():

@@ -1,6 +1,11 @@
 {
  "_doc": "Places could_not_look_lint.py found when it was born (2026-11-19, RIMMANDRAKE_SHARE_PROBE_RESULT_TYPE_NINE_FILES_ROLL_OWN), keyed file::function::shape with a count. A count is a list of places to read, not a count of bugs. Fixed places leave slack: could_not_look_lint.py --prune. `reasons` holds, per key, one line per place in source order, classed by reading it (RIMMANDRAKE_LAUNCH_LINT_READS_AFTER_HE_RULES_PAGE_STRICTNESS): RARE (only a rare failure reaches it; the component's boundary page lists it as not handled, owner by card 2026-11-19) or NOT A COLLAPSE (why). A third class, UNREAD (\"unread by owner's card 2026-11-19: only files that failed before are read\", RIMMANDRAKE_READ_ONLY_FILES_THAT_FAILED_PILOT_FOUND_ZERO), marks a place allowed without a reading: only the files where a could-not-look collapse was seen were read.",
  "places": {
+  "src/RimMandrake/rimflow/gemini_worker.py::_module_rel_path::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/gemini_worker.py::_file_sha256::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/list_dispatch.py::ticket_line::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/list_dispatch.py::safe_bundle_inbox::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/game_lock.py::game_of_lock::except-returns-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::_kept_clone_record::except-returns-empty": 1,
   "src/RimMandrake/Utils/small_list.py::mod_needs.read::except-returns-empty": 1,
   "src/RimMandrake/rimflow/quiet_restart_replay.py::_his::except-returns-empty": 1,
@@ -40,7 +45,6 @@
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_lane.py::last_claim_at::except-returns-empty": 2,
-  "src/RimMandrake/rimflow/gemini_worker.py::door_gemini_holds::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::closed_tickets::except-returns-empty": 1,
   "src/RimMandrake/Utils/publish.py::nightly_door_list::or-empty": 2,
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1,
@@ -397,6 +401,21 @@
   "src/RimMandrake/Utils/waitalive.py::scene_sig::except-returns-empty": 1
  },
  "reasons": {
+  "src/RimMandrake/rimflow/gemini_worker.py::_module_rel_path::except-returns-empty": [
+   "NOT A COLLAPSE: None means 'this module is not a repo file to watch'; a module path that cannot be resolved is left out of the code-change snapshot, and the snapshot of the files that resolve still restarts the worker on a change (RIMMANDRAKE_RESTART_GEMINI_WORKER_ITSELF_WHEN_ITS_CODE_CHANGES)."
+  ],
+  "src/RimMandrake/rimflow/gemini_worker.py::_file_sha256::except-returns-empty": [
+   "NOT A COLLAPSE: only FileNotFoundError returns None, and None is the hash of an absent file: a file that disappears reads as changed against its earlier hash. Any other read error raises."
+  ],
+  "src/RimMandrake/rimflow/list_dispatch.py::ticket_line::except-returns-empty": [
+   "NOT A COLLAPSE: None is documented as 'no row, or the reading cannot be read'; its one caller (control.why, `pipe why`) then reads the name as a mod, as before the ticket line existed. It counts nothing."
+  ],
+  "src/RimMandrake/rimflow/list_dispatch.py::safe_bundle_inbox::except-returns-empty": [
+   "RARE (design/specs/2026-12-06-pipeline-integration/bundle-refusals/boundary.md): an unreadable hand-off journal prints its cause to the lane's journal; an empty inbox only means no bundle refusal is settled this tick, and the refusals stay in the journal for the next tick."
+  ],
+  "src/RimMandrake/rimflow/game_lock.py::game_of_lock::except-returns-empty": [
+   "NOT A COLLAPSE: None is documented as 'no game has it, or none could be looked at'; a caller that gets None treats the lock file as no game's and names no game, which never frees or takes a game."
+  ],
   "src/RimMandrake/rimflow/detached_helper.py::_kept_clone_record::except-returns-empty": [
    "NOT A COLLAPSE: the record is a shadow beside a run-end line that is always written (_shadow_run_end_line: \"no record: the line is always written\"); a read error of the hand-off records leaves the shadow out and the line stands as it was. Nothing is ended or judged by the answer."
   ],
@@ -445,9 +464,6 @@
   ],
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": [
    "NOT A COLLAPSE: an unreadable control replica writes its cause to STATUS.md under Waiting for Conductor, records the slot error and takes no ticket (fail closed); None means 'take nothing', never 'nothing to take'."
-  ],
-  "src/RimMandrake/rimflow/gemini_worker.py::door_gemini_holds::except-returns-empty": [
-   "NOT A COLLAPSE: None is the could-not-look answer, never an empty set: the pass then selects as it did before the door verb existed (boundary page of the worker, a_ticket_the_archmagi_lane_holds_is_not_taken); an empty set comes only from a door that answered with no holds."
   ],
   "src/RimMandrake/rimflow/gemini_worker.py::closed_tickets::except-returns-empty": [
    "NOT A COLLAPSE: None is the could-not-look answer, never an empty set: render_status then keeps every publish failure listed under Waiting for Conductor (boundary page of the worker, waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed)."

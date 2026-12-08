@@ -1696,12 +1696,15 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             # so a Gemini or Codex member never enters a Claude bundle. Judges, live checks, repairs, close fixes,
             # take and chain take runs, bundle recoveries and lane-cause runs keep the lane's rule (step 3)
             rdec, rwhy = router_check(routes, iid)
-            if rdec:
+            if rdec and iid not in routes:
+                row["router_unplanned"] = rwhy      # the lane's own pauses first: the plan never offers an `off` row
+            elif rdec:
                 if rdec == "router_send":
                     row["router_route"] = routes[iid]
                 put(rdec, rwhy)
                 continue
-            row["router"] = rwhy
+            else:
+                row["router"] = rwhy
         if facts.get("claude_lean"):
             keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
                     else CL.claude_keeps(iid, it))
@@ -1718,6 +1721,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("off", pause)
                 continue
             row["intake"] = True
+        if row.get("router_unplanned"):
+            put("router_waits", row.pop("router_unplanned"))
+            continue
         if kind and not (judge or offer or game or repair or close_fix or take or ctake or solo):
             row["local_only"] = True    # launch_kinds: the kind bundle runs on Archmagi, so no host's room fits it
             if not account[0]:
