@@ -26,7 +26,7 @@ The backstop restarts the window in three cases:
 - quiet: over 250k tokens, turn ended 10 min ago, the user's last message answered, no helper alive (a machine notice
   only delays it);
 - over 110k tokens, idle 30 min, no message from the user for 20 min (assumed AFK), no helper alive;
-- over 400k tokens, at the next ended turn, even in the middle of a conversation.
+- over 400k tokens, at the next ended turn, even in a conversation.
 A background command of the window holds every restart but a goodbye. The Conductor log watcher does not: it ends
 with the window.
 
@@ -50,6 +50,6 @@ open. The restart publishes the ledger shard of this window itself.
 - When the user's screen lost the old window's last reply, read it with `seat_restart.py wake --seat CONDUCTOR --full`, and
   put it back.
 - The full wake also carries the old handoff and the ledger state of its pointers: read a pointer when you take up
-  its work. On a later turn, `python3 src/RimMandrake/rimflow/cli.py queue CONDUCTOR --owed` shows what you owe.
+  its work. Later, `python3 src/RimMandrake/rimflow/cli.py queue CONDUCTOR --owed` shows what you owe.
 - The first prompt of a fleet launch and the prompt of a relaunch say this. They are `WAKE_PROMPT` in
   `src/RimMandrake/Utils/install_wt_seat_profiles.py` and `CONDUCTOR_PROMPT` in `src/RimMandrake/rimflow/seat_restart.py`.
