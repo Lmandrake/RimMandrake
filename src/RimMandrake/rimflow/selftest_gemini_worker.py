@@ -2016,6 +2016,77 @@ else:
     assert ends_n and ends_n[-1]["outcome"] == "noted" and ends_n[-1].get("file_sha256"), ends_n
 
 
+def t_stale_index_lock_in_kept_cleanup_recovers_without_crashing_worker():
+    """2026-12-07 19:10 PST: an orphaned slot-2/.git/index.lock crash-looped launchd (runs=88) in
+    clean_publish_attempt() at pass start. An orphaned index.lock is removed automatically so cleanup
+    succeeds; an actively held index.lock is left untouched and logged without crashing the worker loop."""
+    import selftest_gemini_worker_slots as S
+
+    GW = _gw()
+    upstream, coord, state = S._make_git_fixture("stale_index_lock_cleanup")
+    sync_repo, publish_repo, _ = S._make_git_sync_and_publish(upstream)
+    slot_repo = Path(GW.ensure_slot_checkout(str(coord), str(state), "slot-2", origin_url=str(upstream)))
+    base = S._git(slot_repo, "rev-parse", "HEAD").strip()
+
+    # Case 1: orphaned index.lock in slot-2 during clean_publish_attempt() -> removed automatically, cleanup succeeds.
+    dirty = slot_repo / "docs" / "kept_fix.txt"
+    dirty.parent.mkdir(parents=True, exist_ok=True)
+    dirty.write_text("leftover\n", encoding="utf-8")
+    folder1 = state / "kept" / "gw-stale-lock-1"
+    folder1.mkdir(parents=True, exist_ok=True)
+    pending1 = {
+        "paths": ["docs/kept_fix.txt"],
+        "record": {"ticket": "RM_STALE_LOCK_1", "claim_id": "gw-stale-lock-1"},
+        "cleanup": [base, ["docs/kept_fix.txt"]],
+        "cleanup_repo": str(slot_repo),
+    }
+    GW.save_pending(folder1, pending1)
+    lock_file = slot_repo / ".git" / "index.lock"
+    lock_file.write_bytes(b"")
+    assert lock_file.exists()
+
+    GW.clean_publish_attempt(str(coord), folder1, pending1, lock_holder_check=lambda _p: False)
+    assert not lock_file.exists(), "orphaned index.lock should have been removed"
+    assert not dirty.exists(), "kept_fix.txt should have been reverted after clearing stale index.lock"
+    assert "cleanup" not in pending1, pending1
+    shutil.rmtree(folder1)
+
+    # Case 2: actively held index.lock -> NOT removed, pass logs and survives instead of crashing launchd.
+    dirty.write_text("leftover2\n", encoding="utf-8")
+    folder2 = state / "kept" / "gw-held-lock-2"
+    folder2.mkdir(parents=True, exist_ok=True)
+    pending2 = {
+        "paths": ["docs/kept_fix.txt"],
+        "record": {"ticket": "RM_HELD_LOCK_2", "claim_id": "gw-held-lock-2"},
+        "cleanup": [base, ["docs/kept_fix.txt"]],
+        "cleanup_repo": str(slot_repo),
+    }
+    GW.save_pending(folder2, pending2)
+    lock_file.write_bytes(b"")
+    printed = []
+    with patch.object(GW, "_index_lock_held", return_value=True):
+        out = GW.run_slots_pass(
+            repo=str(coord),
+            state_dir=str(state),
+            machine="WorkDesktop",
+            slots=1,
+            now_fn=lambda: NOW,
+            signin_check=lambda: (True, "ok"),
+            syncer=lambda: sync_repo(coord),
+            slot_syncer=sync_repo,
+            events_reader=lambda: [],
+            slot_publisher=publish_repo,
+            modset_reader=lambda: {"FlowWorks"},
+            printer=printed.append,
+        )
+    assert out["action"] == "idle", out
+    assert lock_file.exists(), "actively held index.lock must not be deleted"
+    assert any("kept cleanup failed" in line for line in printed), printed
+    still = json.loads((folder2 / "pending.json").read_text(encoding="utf-8"))
+    assert "cleanup" in still, "journal cleanup entry must remain when cleanup was refused"
+    lock_file.unlink()
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -2074,6 +2145,7 @@ def main():
         t_a_marked_ticket_with_no_check_is_left_to_its_whole_job,
         t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight,
         t_quiet_scan_files_from_door_are_read_and_marked_clean_when_idle,
+        t_stale_index_lock_in_kept_cleanup_recovers_without_crashing_worker,
     )
     bad = 0
     for fn in tests:

@@ -3238,18 +3238,78 @@ def save_pending(folder, pending):
     temp.replace(folder / "pending.json")
 
 
-def clean_publish_attempt(repo, folder, pending):
+def _index_lock_held(lock_path):
+    """Return True if a live process holds `lock_path` or its holder state cannot be proved clear."""
+    lsof = shutil.which("lsof")
+    if lsof:
+        r = subprocess.run([lsof, "-t", "--", str(lock_path)],
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+        if r.returncode == 0 and r.stdout.strip():
+            return True
+        if r.returncode == 1 and not r.stdout.strip():
+            return False
+        return True
+    fuser = shutil.which("fuser")
+    if fuser:
+        r = subprocess.run([fuser, str(lock_path)],
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
+        if r.returncode == 0:
+            return True
+        if r.returncode == 1:
+            return False
+        return True
+    try:
+        age = time.time() - os.path.getmtime(str(lock_path))
+    except OSError:
+        return True
+    return age < time_budget.CALL_S
+
+
+def _clear_stale_index_lock(repo, lock_holder_check=None):
+    """Remove an orphaned `<repo>/.git/index.lock` when no live process holds it. -> bool removed."""
+    lock_path = Path(repo, ".git", "index.lock")
+    if not lock_path.is_file():
+        return False
+    check = lock_holder_check if lock_holder_check is not None else _index_lock_held
+    if check(lock_path):
+        return False
+    lock_path.unlink(missing_ok=True)
+    return True
+
+
+def clean_publish_attempt(repo, folder, pending, *, lock_holder_check=None):
     """Drop checkout copies of a saved attempt. A refused cleanup leaves the journal in place."""
     cleanup = pending.get("cleanup")
     if cleanup is None:
         return
     base, paths = cleanup
     repo = pending.get("cleanup_repo", repo)
-    default_revert_files(repo, paths)
-    worker_git(repo, "reset", "--keep", base)
+    for attempt in range(2):
+        try:
+            default_revert_files(repo, paths)
+            worker_git(repo, "reset", "--keep", base)
+            break
+        except RuntimeError as exc:
+            if attempt == 0 and "index.lock" in str(exc) and _clear_stale_index_lock(repo, lock_holder_check):
+                continue
+            raise
     pending.pop("cleanup")
     pending.pop("cleanup_repo", None)
     save_pending(folder, pending)
+
+
+def _load_kept_journals(repo, state_dir, printer):
+    """Clean and collect kept publish journals at pass start; log and skip any refused cleanup."""
+    kept = []
+    for journal in sorted(Path(state_dir, "kept").glob("*/pending.json")):
+        pending = json.loads(journal.read_text(encoding="utf-8"))
+        try:
+            clean_publish_attempt(repo, journal.parent, pending)
+        except (RuntimeError, OSError) as exc:
+            printer("gemini-worker: kept cleanup failed for %s: %s" % (journal.parent.name, _one_line(exc)))
+            continue
+        kept.append((journal.parent, pending))
+    return kept
 
 
 def publish_tail(output):
@@ -3486,11 +3546,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         printer(sign_msg)
         return {"action": "signed_out", "message": sign_msg}
 
-    kept = []
-    for journal in sorted(Path(state_dir, "kept").glob("*/pending.json")):
-        pending = json.loads(journal.read_text(encoding="utf-8"))
-        clean_publish_attempt(repo, journal.parent, pending)
-        kept.append((journal.parent, pending))
+    kept = _load_kept_journals(repo, state_dir, printer)
 
     # 2. Sync checkout
     syn = syncer or (lambda: default_sync(repo))
@@ -4081,11 +4137,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         printer(sign_msg)
         return {"action": "signed_out", "message": sign_msg}
 
-    kept = []
-    for journal in sorted(Path(state_dir, "kept").glob("*/pending.json")):
-        pending = json.loads(journal.read_text(encoding="utf-8"))
-        clean_publish_attempt(repo, journal.parent, pending)
-        kept.append((journal.parent, pending))
+    kept = _load_kept_journals(repo, state_dir, printer)
 
     # 2. Sync coordinator repo
     reload_event = threading.Event()
