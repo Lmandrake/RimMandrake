@@ -852,6 +852,7 @@ def sync_host_results(cst, reader=None):
         else:
             rec.pop("admission_why", None)
         rec["remote_missing"] = bool(reply and reply.get("missing"))
+        rec["no_receipt"] = bool(reply and reply.get("no_receipt"))
         if reply and reply.get("unit"):
             rec["unit"] = reply["unit"]
         if reply and reply.get("refused") and rec["remote_alive"] is False:
@@ -1360,6 +1361,46 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
     cst["items"][iid]["why"] = why
 
 
+def _ledger_state(iid):
+    import start_check as SC
+
+    it = SC.read_items().get(iid)
+    return None if it is None else it.state
+
+
+def retire_closed_unpicked(cst, iid, now, fx=None):
+    """A Work Desktop job that has no receipt on origin/main (the worker never picked it up) and whose ticket closed
+    in the ledger (done by another route, dropped, superseded) is no run: it leaves the lane with a `withdrawn` row,
+    its unknown-run alarm clears, and its owned files return. A job with a receipt, or whose receipt could not be
+    read, or whose ticket is open keeps its record. -> True when retired."""
+    import control as C
+    import list_dispatch as LD
+    from whole_jobs import change_file_block
+
+    fx = fx or {}
+    rec = (cst.get("items") or {}).get(iid) or {}
+    if rec.get("state") not in ("sent", "unknown") or not rec.get("host") or not rec.get("no_receipt"):
+        return False
+    state = (fx.get("ledger_state") or _ledger_state)(iid)
+    if state not in LD.CLOSED:
+        return False
+    request = rec.get("request") or {}
+    paths = list(request.get("paths") or [])
+    why = (f"the ticket is {state} in the ledger and {rec['host']} has no receipt for attempt "
+           f"{rec.get('attempt') or '-'}: the worker never picked the job up, so no run is lost")
+    # the alarm and the files first: a failure there leaves the record for the next tick
+    C.clear_run_unknown(rec.get("unit") or rec.get("attempt") or iid, why=why, now=now,
+                        clear_fn=fx.get("clear_alarm_fn"))
+    if paths:
+        (fx.get("routed_files") or change_file_block)(iid, paths, False)
+    cst["items"].pop(iid)
+    cst.setdefault("withdrawn", []).append({
+        "item": iid, "at": now, "why": why, "provider": request.get("provider") or "codex",
+        "preferred": request.get("preferred"), "queued_at": rec.get("queued_at"), "prior_why": rec.get("why"),
+        "paths_returned": paths})
+    return True
+
+
 def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
     """One confirmed end either permits another pickup or returns the work.
 
@@ -1664,6 +1705,8 @@ def step(cfg, st, facts, now, fx, apply, account):
             persist = lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st)
             for iid, rec in sorted(cst.get("items", {}).items(), key=lambda pair: pair[1].get("queued_at", now)):
                 try:
+                    if retire_closed_unpicked(cst, iid, now, fx):
+                        continue
                     reconcile_routed(cst, iid, now, fx, alive)
                     if cst["items"][iid].get("state") == "queued":
                         hand = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)

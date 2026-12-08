@@ -311,7 +311,10 @@ def desktop_read(_host, attempt):
         read = git("show", f"origin/main:{folder}/receipt.json")
         if read.returncode:
             detail = JR.plain_cause(read.stderr) or f"git repository origin/main does not have {folder}/receipt.json"
-            raise OSError(f"{WORK_DESKTOP} receipt is not on origin/main ({detail})")
+            # origin/main was read and holds no receipt: the worker has not picked the attempt up (no_receipt), which
+            # codex_lane.retire_closed_unpicked reads; a failed fetch above stays a plain could-not-look
+            return {"alive": None, "no_receipt": True,
+                    "why": JR.not_read(f"{WORK_DESKTOP} receipt is not on origin/main ({detail})")}
         row = json.loads(read.stdout)
         if not isinstance(row, dict) or row.get("attempt") != attempt or row.get("state") not in (
                 "running", "done", "void", "stalled", "error", "killed", "hang guard"):

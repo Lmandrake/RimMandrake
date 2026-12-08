@@ -1150,6 +1150,62 @@ def t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot():
     assert CL.gemini_slots_held(recs, CL.desktop_landed(claims)) == (2, 3)
 
 
+def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
+    """2026-12-08 06:25Z: four Work Desktop jobs had no receipt and rang unknown_run alarms (incident
+    refusals-20261208062743). Two of their tickets had already closed in the ledger: one landed through the worker's
+    ticket pass (done) and one was dropped on the owner's word. codex_lane.withdraw refuses an `unknown` record, so
+    each record and its alarm stayed open for good. A job that has no receipt on origin/main, whose ticket is closed,
+    leaves the lane: a `withdrawn` row, its alarm cleared, its owned files returned. A job whose receipt could not be
+    read, or whose ticket is open, or that has a receipt, keeps its record."""
+    import subprocess
+    import codex_lane as CL
+    import list_dispatch as LD
+
+    # desktop_read says "no receipt" only when origin/main was read and holds no receipt for the attempt.
+    with TemporaryDirectory() as tmp:
+        origin, clone = os.path.join(tmp, "origin.git"), os.path.join(tmp, "clone")
+        git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True)
+        git("init", "--bare", "-b", "main", origin)
+        git("clone", origin, clone)
+        Path(clone, "f.txt").write_text("x\n")
+        git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "seed", cwd=clone)
+        git("push", "-q", "origin", "HEAD:main", cwd=clone)
+        old = LD.REPO
+        LD.REPO = clone
+        try:
+            reply = GL.desktop_read(GL.WORK_DESKTOP, "W9-aa")
+        finally:
+            LD.REPO = old
+        assert reply.get("alive") is None and reply.get("no_receipt") is True, reply
+        LD.REPO = os.path.join(tmp, "not-a-repo")
+        try:
+            blind = GL.desktop_read(GL.WORK_DESKTOP, "W9-aa")
+        finally:
+            LD.REPO = old
+        assert blind.get("alive") is None and not blind.get("no_receipt"), blind
+
+    states = {"WDONE": "done", "WDROP": "dropped", "WOPEN": "proposed", "WBLIND": "done", "WRUN": "done"}
+    recs = {iid: {"state": "unknown", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": iid + "-aa", "direct": True,
+                  "request": {"provider": "gemini", "paths": ["p/%s.py" % iid]}, "queued_at": NOW}
+            for iid in states}
+    cst = {"items": recs}
+    replies = {"WBLIND-aa": {"alive": None, "why": "NOT READ: git fetch from origin/main failed"},
+               "WRUN-aa": {"alive": True, "started_at": NOW}}
+    CL.sync_host_results(cst, reader=lambda host, attempt: replies.get(
+        attempt, {"alive": None, "why": "NOT READ: no receipt", "no_receipt": True}))
+    cleared, returned = [], []
+    fx = {"ledger_state": states.get,
+          "clear_alarm_fn": lambda subject, why, now=None, by=None: cleared.append(subject),
+          "routed_files": lambda iid, paths, take: returned.append((iid, list(paths), take))}
+    retired = {iid for iid in list(recs) if CL.retire_closed_unpicked(cst, iid, NOW + 60, fx)}
+    assert retired == {"WDONE", "WDROP"}, retired
+    assert set(cst["items"]) == {"WOPEN", "WBLIND", "WRUN"}, sorted(cst["items"])
+    assert sorted(cleared) == ["unknown_run:WDONE-aa", "unknown_run:WDROP-aa"], cleared
+    assert sorted(returned) == [("WDONE", ["p/WDONE.py"], False), ("WDROP", ["p/WDROP.py"], False)], returned
+    rows = {r["item"]: r for r in cst.get("withdrawn", [])}
+    assert set(rows) == {"WDONE", "WDROP"} and "dropped" in rows["WDROP"]["why"], rows
+
+
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
@@ -1175,7 +1231,8 @@ def main():
              t_one_gemini_ticket_runs_on_one_machine,
              t_a_busy_worker_keeps_its_room_fresh_by_its_claims,
              t_an_ordered_gemini_ticket_with_a_check_goes_to_archmagi_while_the_work_desktop_cannot_take_it,
-             t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot)
+             t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot,
+             t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane)
     try:
         for test in tests:
             test()
