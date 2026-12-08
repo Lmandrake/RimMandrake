@@ -95,8 +95,12 @@ def delegated_keeps(root: Path = DELEGATED) -> set:
     """Shas a judge agent kept in a committed verdict file (root/<date>/*.json with a `judge` and `verdicts`
     [{picture_sha256, verdict}]): a delegated art ruling (CLAUDE.md: a judge agent makes each taste call). An
     already-live picture gets no ledger event from `art.py install --why` (it returns already-live), so the verdict
-    file is the record. A sha that any judge named anything but KEEP is not counted (fail safe)."""
+    file is the record. A sha that any judge named anything but KEEP is not counted (fail safe), except that for the
+    art_eval runner's files the newest date folder decides: the same bytes judged again on a later date under a newer
+    judge rule (the Conductor's decision of 2026-12-05 on recolours) take that date's verdict; on one date any
+    non-ACCEPT still vetoes."""
     keep, other = set(), set()
+    runner = {}                                   # sha -> (newest date folder, {decisions on that date})
     for f in sorted(root.glob("*/*.json")) if root.is_dir() else []:
         try:
             d = json.loads(f.read_text())
@@ -108,13 +112,21 @@ def delegated_keeps(root: Path = DELEGATED) -> set:
             # names them not-kept
             shas = {v for k, v in d["source_sha256"].items()        # the judged facings only: a sibling or
                     if k in FACINGS + ("single",) and isinstance(v, str) and len(v) == 64}   # scale panel is not judged
-            (keep if str(d.get("decision") or "").upper() == "ACCEPT" else other).update(shas)
+            dec, day = str(d.get("decision") or "").upper(), f.parent.name
+            for sh in shas:
+                last = runner.get(sh)
+                if last is None or day > last[0]:
+                    runner[sh] = (day, {dec})
+                elif day == last[0]:
+                    last[1].add(dec)
             continue
         if not isinstance(d, dict) or not str(d.get("judge") or "").strip() or not isinstance(d.get("verdicts"), list):
             continue
         for v in d["verdicts"]:
             if isinstance(v, dict) and v.get("picture_sha256"):
                 (keep if str(v.get("verdict") or "").strip().upper() == "KEEP" else other).add(v["picture_sha256"])
+    for sh, (_day, decs) in runner.items():
+        (keep if decs == {"ACCEPT"} else other).add(sh)
     return keep - other
 
 
@@ -229,6 +241,26 @@ def fixture_check(L) -> list[str]:
         if rk != {sh["east"], sh["south"]}:
             fails.append(f"fixture: a runner ACCEPT keeps its source pictures only (not a REGEN's, not a judgeless "
                          f"file's, not the card copies; a REGEN's sibling panel vetoes nothing), got {len(rk)}")
+        # a picture judged again under a newer judge rule (the Conductor's decision of 2026-12-05 on recolours): a
+        # runner ACCEPT on a LATER date than the runner REGEN of the same bytes rules it; a REGEN later than the ACCEPT,
+        # or on the same date, still vetoes it (fail safe)
+        for later, want in (("ACCEPT", True), ("REGEN", False)):
+            rj = Path(td) / f"rejudge_{later}"
+            for day, dec in (("2026-12-05", "REGEN" if later == "ACCEPT" else "ACCEPT"), ("2026-12-08", later)):
+                (rj / day).mkdir(parents=True)
+                (rj / day / "W__variant__rc2.json").write_text(json.dumps({
+                    "judge_model": {"opus": []}, "subject": "W__variant", "decision": dec,
+                    "source_sha256": {"east": sh["east"]}}))
+            if (sh["east"] in delegated_keeps(rj)) != want:
+                fails.append(f"fixture: a runner {later} on a later date than the other verdict on the same picture "
+                             f"should {'rule' if want else 'veto'} it")
+        same = Path(td) / "rejudge_same" / "2026-12-08"
+        same.mkdir(parents=True)
+        for n, dec in enumerate(("ACCEPT", "REGEN")):
+            (same / f"W{n}__variant__rc2.json").write_text(json.dumps({
+                "judge_model": {"opus": []}, "subject": "W__variant", "decision": dec, "source_sha256": {"east": sh["east"]}}))
+        if sh["east"] in delegated_keeps(same.parent):
+            fails.append("fixture: a runner ACCEPT and REGEN of one picture on the same date must veto it")
         if pictures_seen(scan_kinds(Path(td))) != 1:
             fails.append("fixture: the primary pictures on disk should be seen")
         for f in (mod / "Textures" / "X").glob("*.png"):
