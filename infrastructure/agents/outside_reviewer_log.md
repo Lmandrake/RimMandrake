@@ -5170,3 +5170,11 @@ Outcome: CLEAN
 - what: Read all four files whole against their pages and tests. `selftest_handoff_record_settled.py` passed 4 of 4 tests with temp-dir isolation. `refusal_contract.py calibrate --no-run` read `art`, `blind_round`, and `code_fix` as `CALIBRATED` with matching brief hashes (2 of 2 planted cases each). Marked all four clean at `00b4a4295fc`. `gemini_scan_census.py` reads `RESULT: 0 left of 2328 matched`.
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE list_dispatch, boundaries, roles, and router calibration (11 files)   Tue Dec  8 06:54:00 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md, design/specs/2026-12-01-work-router/boundary.md, design/specs/2026-12-02-noon-holds-off/boundary.md, src/RimMandrake/rimflow/roles/builder.md, src/RimMandrake/rimflow/roles/fast_add.md, src/RimMandrake/rimflow/roles/list_shape.md, src/RimMandrake/rimflow/roles/quiet_scan.md, infrastructure/state/judge_calibration/operations_alarm_stop.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_router_plan_read_waits_for_gemini.py.json, src/RimMandrake/rimflow/list_dispatch.json
+- result: CLEAN
+- what: Read all 11 files whole. Boundary checks covered 75 of 75, 36 of 36, and 12 of 12 promises. `selftest_list_dispatch.py`, `selftest_one_mod_rule.py`, `selftest_work_router.py`, and `selftest_accept_router_plan_read_waits_for_gemini.py` all passed with 0 failures. `refusal_contract.py calibrate --no-run` read `operations_alarm_stop` as `CALIBRATED` across 5 planted cases. Marked all 11 files clean at `8f878f0308a`. `gemini_scan_census.py` reads `RESULT: 0 left of 2329 matched`.
+- landed: main (11 clean records and this log entry)
+- machine: nothing
