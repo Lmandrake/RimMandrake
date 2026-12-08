@@ -56,6 +56,17 @@ card.
 - **an-unmeasured-run-is-named-in-the-stop.** A ceiling stop whose count holds launch caps with no tokens read says
   how much of it is caps read UNMEASURED and names those units, before the release command, so the Conductor reads a
   reservation apart from a spend.
+- **a-card-look-counts-its-measured-spend-not-its-cap.** A card look (`rm-card-look-*`) with a complete per-unit spend
+  measurement — its unit spend record (`<look_store>/<unit>.spend.json`, summing every model process `card_launch_runner`
+  ran: prepare, lane 1, looks, fixers and neutral readers, in `weighted_v2` tokens), a `judge_loop` record in
+  `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl` carrying that unit's `spend_tokens`, or sealed look rows
+  in `verdicts.jsonl` of known `spend_tokens` with no unmeasured fixer or neutral-reader process — enters `gather`'s
+  `run_tokens`, so `stage_spent` counts that spend instead of its launch cap and `unmeasured_units` does not name it
+  (`RIMMANDRAKE_MEASURE_CARD_LOOK_SPEND_PER_UNIT_NOT_CAP`).
+- **an-incomplete-card-look-stays-unmeasured.** A card look whose unit spend record is still in progress
+  (`complete: false`) or marks an unmeasured process (`unmeasured: true`), or whose `verdicts.jsonl` record ran fixers
+  or neutral readers without recording their spend or sealed no looks, is omitted from `run_tokens`, so it keeps its
+  launch cap and the `UNMEASURED` word in the ceiling stop.
 - **counts-weighted-tokens-not-list-dollars.** A run's spend is its run record's weighted_v2 `tokens`, never the CLI's
   `cost_usd`: a Fable 5.2 run the CLI priced at Opus rates (costBasis "unknown") counts its whole weight. A run with no
   tokens counts its list dollars at the one rate in `role_launch`, and a legacy `read_usd`/`release_usd` release lifts

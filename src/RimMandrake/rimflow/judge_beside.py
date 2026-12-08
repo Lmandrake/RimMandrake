@@ -1461,6 +1461,10 @@ def seal_verdict(root, mod, record, mod_ledger_seal=None):
     Writes an append-only sealed JSONL record under `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl`
     with its sha256 seal, and calls `mod_ledger_seal(record)` when supplied."""
     rec = dict(record)
+    if "unit" not in rec:
+        role_unit = os.environ.get("RM_ROLE_UNIT")
+        if role_unit and role_unit.startswith("rm-card-look-"):
+            rec["unit"] = role_unit
     rec["writer"] = "JUDGE.%s" % rec["look_id"]
     rec["sealed"] = True
     rec["sealed_at"] = rec.get("sealed_at") or iso()
@@ -3587,8 +3591,79 @@ def cycle_inputs_current(root, mod, cycle, head):
     return False
 
 
+def unit_spend_path(unit, store=None):
+    """-> path of a card-look unit's per-unit weighted_v2 spend record beside its log in look_store()."""
+    if not isinstance(unit, str) or not unit or os.sep in unit or "/" in unit or ".." in unit:
+        return None
+    return os.path.join(store or look_store(), "%s.spend.json" % unit)
+
+
+def _write_unit_spend(unit, *, mod, kind, tokens, processes, unmeasured, complete, store=None):
+    """Atomically persist one card-look unit's cumulative weighted_v2 spend so maturation_dispatch.gather reads it."""
+    if not (isinstance(unit, str) and unit.startswith("rm-card-look-")):
+        return None
+    path = unit_spend_path(unit, store=store)
+    if not path:
+        return None
+    parent = os.path.dirname(path)
+    os.makedirs(parent, exist_ok=True)
+    rec = {
+        "unit": unit,
+        "mod": mod,
+        "kind": kind,
+        "token_unit": RL.TOKEN_UNIT,
+        "tokens": int(tokens),
+        "processes": int(processes),
+        "unmeasured": bool(unmeasured),
+        "complete": bool(complete),
+        "updated_at": iso(),
+    }
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=parent, prefix=".spend-", suffix=".tmp",
+                                         encoding="utf-8", delete=False) as fh:
+            json.dump(rec, fh, sort_keys=True)
+            tmp = fh.name
+        os.replace(tmp, path)
+    except OSError:
+        if tmp and os.path.exists(tmp):
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+        return None
+    return path
+
+
+def _process_spend(result_dict, model=None, *, is_fork_or_resume=False):
+    """Read one model process's weighted_v2 spend: watchdog `weighted_tokens` on a cap stop; `modelUsage` (including
+    subagents) on a fresh non-fork/non-resume process when valid, else `fork_spend` (strictly `usage`, never adding
+    a prepared or prior session's history)."""
+    import detached_helper as DH
+
+    if not isinstance(result_dict, dict):
+        return PR.could_not_look("process gave no JSON result dict")
+    if DH.cap_stopped(result_dict):
+        wt = result_dict.get("weighted_tokens")
+        if isinstance(wt, int) and not isinstance(wt, bool) and wt >= 0:
+            return wt
+        return PR.could_not_look(str(result_dict.get("unknown_model") or "cap-stopped process had no weighted_tokens"))
+    if not is_fork_or_resume:
+        mu = result_dict.get("modelUsage")
+        if isinstance(mu, dict) and mu and any(
+                isinstance(v, dict) and any(k in v for k in RL.MU_KEYS) for v in mu.values()):
+            try:
+                tok = RL.run_tokens({"modelUsage": mu})
+            except Exception as exc:  # noqa: BLE001
+                return PR.could_not_look("process spend unpriceable: %s" % exc)
+            if isinstance(tok, int) and not isinstance(tok, bool) and tok >= 0:
+                return tok
+    return fork_spend(result_dict, model=model)
+
+
 def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
-    """Check admission and the shared spend line before each model process in the loop."""
+    """Check admission and the shared spend line before each model process in the loop, and accumulate per-unit
+    weighted_v2 spend across every model process (prepare, lane 1, looks, fixers, neutral readers)."""
     import control as C
     import detached_helper as DH
     import maturation_dispatch as MD
@@ -3602,6 +3677,23 @@ def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
     check_order = RC.unit_stop_check(unit)
     left = cap
     advisory = kind == "live_game" and RCON.advisory(kind)
+    spend_state = {"tokens": 0, "processes": 0, "unmeasured": False}
+
+    def record_unit_spend(*, complete=False):
+        return _write_unit_spend(
+            unit, mod=mod, kind=kind, tokens=spend_state["tokens"],
+            processes=spend_state["processes"], unmeasured=spend_state["unmeasured"],
+            complete=complete,
+        )
+
+    def _note_tokens(tok):
+        nonlocal left
+        if isinstance(tok, int) and not isinstance(tok, bool) and tok >= 0:
+            spend_state["tokens"] += tok
+            left -= tok
+            return True
+        spend_state["unmeasured"] = True
+        return False
 
     def spend_left():
         holder = DH.read_record(unit, create=False) if game and unit else None
@@ -3625,7 +3717,6 @@ def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
     initial = left
 
     def bounded(argv, **kwargs):
-        nonlocal left
         why = check_order() or C.blocked({"family": "card_look", "mod": mod, "stage": stage, "game": game})
         if why:
             raise LoopStop("real_stop", why.cause if _is_blind(why) else str(why))
@@ -3635,25 +3726,66 @@ def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
         available = min(left, spend_left() - (initial - left))
         if available <= 0:
             raise LoopStop("spend_line", "the %s card reached its spend line" % stage)
-        result = runner(SW.wrap(argv, available * SW.rate(model) / 1e6, python=sys.executable), **kwargs)
+        is_fork = "--fork-session" in argv
+        is_resume = "--resume" in argv or "-r" in argv
+        sid = SW._opt(argv, "--session-id") or SW._opt(argv, "--resume") or SW._opt(argv, "-r")
+        call_at = time.time()
+        spend_state["processes"] += 1
+        try:
+            result = runner(SW.wrap(argv, available * SW.rate(model) / 1e6, python=sys.executable), **kwargs)
+        except BaseException:
+            tok_e = None
+            if sid:
+                try:
+                    tok_e, _ = SW.measure(sid, since=call_at if (is_fork or is_resume) else None)
+                except RL.UnknownModel:
+                    tok_e = None
+            _note_tokens(tok_e)
+            record_unit_spend(complete=False)
+            raise
+        answer = None
         if result.stdout:
             try:
                 answer = json.loads(result.stdout)
             except ValueError:
                 answer = None
-            if DH.cap_stopped(answer):
-                cause = answer.get("unknown_model")
-                raise LoopStop("real_stop" if cause else "spend_line",
-                               cause or "the %s card reached its spend line" % stage)
-            if not result.returncode and isinstance(answer, dict):
-                tokens = fork_spend(answer, model=model)
-                if _is_blind(tokens):
-                    if not advisory:
-                        raise CouldNotLook(tokens.cause)
-                else:
-                    left -= tokens
+        if DH.cap_stopped(answer):
+            tok = _process_spend(answer, model=model, is_fork_or_resume=is_fork or is_resume)
+            _note_tokens(None if _is_blind(tok) else tok)
+            record_unit_spend(complete=False)
+            cause = answer.get("unknown_model")
+            raise LoopStop("real_stop" if cause else "spend_line",
+                           cause or "the %s card reached its spend line" % stage)
+        if not result.returncode and isinstance(answer, dict):
+            tokens = _process_spend(answer, model=model, is_fork_or_resume=is_fork or is_resume)
+            if _is_blind(tokens):
+                spend_state["unmeasured"] = True
+                record_unit_spend(complete=False)
+                if not advisory:
+                    raise CouldNotLook(tokens.cause)
+            else:
+                _note_tokens(tokens)
+                record_unit_spend(complete=False)
+        else:
+            tok = _process_spend(answer, model=model, is_fork_or_resume=is_fork or is_resume) if isinstance(answer, dict) else PR.could_not_look("no JSON")
+            if _is_blind(tok) and sid:
+                try:
+                    tok_m, _ = SW.measure(sid, since=call_at if (is_fork or is_resume) else None)
+                except RL.UnknownModel:
+                    tok_m = None
+                if isinstance(tok_m, int) and not isinstance(tok_m, bool) and tok_m >= 0:
+                    tok = tok_m
+            _note_tokens(None if _is_blind(tok) else tok)
+            record_unit_spend(complete=False)
         return result
 
+    bounded.spend_snapshot = lambda: {
+        "tokens": spend_state["tokens"],
+        "processes": spend_state["processes"],
+        "unmeasured": spend_state["unmeasured"],
+        "token_unit": RL.TOKEN_UNIT,
+    }
+    bounded.finalize_spend = lambda: record_unit_spend(complete=True)
     return bounded
 
 
@@ -3970,6 +4102,13 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
             if why:
                 print(why, file=sys.stderr)
     verdict = latest or (round_records[-1] if round_records else {})
+    if callable(getattr(runner, "spend_snapshot", None)):
+        snap = runner.spend_snapshot()
+        if snap.get("unmeasured"):
+            details["spend_unmeasured"] = True
+        elif isinstance(snap.get("tokens"), int) and not isinstance(snap.get("tokens"), bool) and snap["tokens"] >= 0:
+            details["spend_tokens"] = snap["tokens"]
+            details["token_unit"] = snap.get("token_unit") or RL.TOKEN_UNIT
     event = record_event(cause, **details)
     if cause == "validated" and verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE"):
         return {**verdict, "loop": event}
@@ -4010,6 +4149,7 @@ def run_cycle(root, mod, commit, model, cycle, cap, runner, *, take=None, publis
                     raise Refused((res.stderr or res.stdout or "the verdict could not be published").strip())
         return verdict
     finally:
+        bounded.finalize_spend()
         if take is None:
             _, why = DH.evict_clone(name, clone)
             if why:
@@ -4361,6 +4501,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.mod):
         ap.error("expected a mod name")
     if a.cmd in ("prepare", "look"):
+        entered_cycle = False
         try:
             import control as C
             try:
@@ -4379,6 +4520,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
             if a.cmd == "look" and a.cycle:
                 if a.kind != "blind_round" or a.cap_tokens is None or not math.isfinite(a.cap_tokens) or a.cap_tokens <= 0:
                     raise Refused("a blind stage look needs its cycle and spend line")
+                entered_cycle = True
                 verdict = run_cycle(root, a.mod, commit, a.model, a.cycle, a.cap_tokens, runner, take=take, publish=publish)
                 print(json.dumps(verdict, sort_keys=True))
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
@@ -4394,6 +4536,11 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
             print(json.dumps(verdict, sort_keys=True))
             return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
         except (Refused, CouldNotLook, OSError, ValueError, RL.UnknownModel, subprocess.SubprocessError) as exc:
+            if a.cmd == "look" and a.cycle and not entered_cycle:
+                role_unit = os.environ.get("RM_ROLE_UNIT")
+                if role_unit and role_unit.startswith("rm-card-look-"):
+                    _write_unit_spend(role_unit, mod=a.mod, kind=a.kind, tokens=0, processes=0,
+                                      unmeasured=False, complete=True)
             print("Look could not finish: %s" % exc, file=sys.stderr)
             return 2
     recs = read_sealed_verdicts(root, a.mod)

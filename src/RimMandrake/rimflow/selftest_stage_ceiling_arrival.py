@@ -208,6 +208,272 @@ def t_an_unmeasured_run_is_named_in_the_stop():
           "the release command (read %r)" % stop)
 
 
+def _gather_with_verdicts(mod, verdict_rows, *, look_store_dir=None, arrived=None):
+    """Run maturation_dispatch.gather on an isolated temp repo holding `verdict_rows` and an optional `look_store_dir`."""
+    import shutil
+    from unittest.mock import patch
+
+    tmp = tempfile.mkdtemp(prefix="stage_ceiling_card_look_")
+    store = look_store_dir if look_store_dir is not None else os.path.join(tmp, "judge_looks")
+    os.makedirs(store, exist_ok=True)
+    if verdict_rows is not None:
+        vp = os.path.join(tmp, MD.LOOK_RECORD % mod)
+        os.makedirs(os.path.dirname(vp), exist_ok=True)
+        with open(vp, "w", encoding="utf-8") as fh:
+            for row in verdict_rows:
+                fh.write(json.dumps(row, sort_keys=True) + "\n")
+    try:
+        with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store}), \
+             patch.object(MD.MN, "gather", lambda root, live=True: {"mods": [{"name": mod, "runs": [], "boxes": {}}]}), \
+             patch.object(MD.M, "build_facts", lambda root, m: {"mod": m, "stage": "blind_challenge"}), \
+             patch.object(MD.M, "load", lambda root, m: {"stage": "blind_challenge", "moves": []}), \
+             patch.object(MD, "add_blind", lambda root, m, f, runs: f), \
+             patch.object(MD, "add_ingame", lambda root, m, f, runs: f), \
+             patch.object(MD, "killed_runs", lambda runs, *a, **k: {}), \
+             patch.object(MD, "lane_on_mod_files", lambda unit, m, *a, **k: None):
+            f = MD.gather(tmp, {"advancing": [mod]}, live=False)[mod]
+        if arrived is not None:
+            f["arrived"] = dict(arrived)
+        return f
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _usage_for_tokens(weighted_tokens, model="claude-opus-5-5"):
+    """-> a usage dict whose weighted_v2 spend in role_launch is exact (`input_tokens` = weighted_tokens for Opus 5.5)."""
+    return {"input_tokens": int(weighted_tokens), "output_tokens": 0,
+            "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+
+
+def t_a_card_look_counts_its_measured_spend_not_its_cap():
+    import shutil
+    import subprocess
+    from unittest.mock import patch
+    import control as C
+    import judge_beside as JB
+
+    # 1. Sealed look rows of known spend_tokens in verdicts.jsonl (both a direct PASS look with no judge_loop record,
+    #    matching Ignition's real 0.1.0 look, and a two-look judge_loop with no unmeasured fixers/neutrals).
+    u_pass = "rm-card-look-ignition-1-751617e68209"
+    u_two = "rm-card-look-ignition-1-aaaa11112222"
+    u_loop_total = "rm-card-look-ignition-1-cccc55556666"
+    verdicts = [
+        {"look_id": "LOOK-Ignition-blind_round-1-429cc4", "kind": "blind_round", "mod": "Ignition", "cycle": 1,
+         "commit": "751617e68209e4baa0ff01bfd071bcab647b8185", "at": "2026-12-04T02:00:01Z",
+         "verdict": "PASS", "starts_fix": False, "sealed": True, "spend_tokens": 521_239},
+        {"look_id": "LOOK-Ignition-blind_round-1-111111", "kind": "blind_round", "mod": "Ignition",
+         "commit": "aaaa111122223333444455556666777788889999", "at": "2026-12-07T06:00:00Z",
+         "verdict": "REFUSE", "starts_fix": False, "sealed": True, "spend_tokens": 1_200_000},
+        {"look_id": "LOOK-Ignition-blind_round-1-222222", "kind": "blind_round", "mod": "Ignition",
+         "commit": "aaaa111122223333444455556666777788889999", "at": "2026-12-07T06:10:00Z",
+         "verdict": "PASS", "starts_fix": False, "sealed": True, "spend_tokens": 800_000},
+        {"kind": "judge_loop", "look_kind": "blind_round", "mod": "Ignition", "unit": u_two,
+         "commit": "aaaa111122223333444455556666777788889999", "at": "2026-12-07T06:11:00Z",
+         "cause": "validated", "looks": ["LOOK-Ignition-blind_round-1-111111", "LOOK-Ignition-blind_round-1-222222"],
+         "repairs": [], "neutral_reads": []},
+        {"kind": "judge_loop", "look_kind": "blind_round", "mod": "Ignition", "unit": u_loop_total,
+         "commit": "cccc555566667777888899990000111122223333", "at": "2026-12-07T07:00:00Z",
+         "cause": "circle", "looks": ["LOOK-Ignition-blind_round-1-333333"],
+         "repairs": [{"commit": "dddd0000", "kind": "mod_fault"}], "neutral_reads": [{"bar": "x"}],
+         "spend_tokens": 6_100_000, "token_unit": "weighted_v2"},
+    ]
+    f = _gather_with_verdicts("Ignition", verdicts, arrived={"blind_challenge": IGN_ARRIVED})
+    book = [
+        {"cycle": 1, "visit_id": "0.2.0#1", "at": IGN_ARRIVED + 100, "program_look": True,
+         "unit": u_two, "cap_tokens": 50_000_000},
+        {"cycle": 1, "visit_id": "0.2.0#1", "at": IGN_ARRIVED + 200, "program_look": True,
+         "unit": u_loop_total, "cap_tokens": 50_000_000},
+    ]
+    rt = f.get("run_tokens") or {}
+    check(rt.get(u_pass) == 521_239,
+          "a-card-look-counts-its-measured-spend-not-its-cap: sealed PASS look row gives 521,239 in run_tokens (read %r)"
+          % (rt.get(u_pass),))
+    check(rt.get(u_two) == 2_000_000,
+          "a-card-look-counts-its-measured-spend-not-its-cap: two sealed look rows under judge_loop sum to 2,000,000 "
+          "(read %r)" % (rt.get(u_two),))
+    check(rt.get(u_loop_total) == 6_100_000,
+          "a-card-look-counts-its-measured-spend-not-its-cap: judge_loop carrying unit spend_tokens counts 6,100,000 "
+          "(read %r)" % (rt.get(u_loop_total),))
+    got_units = MD.stage_spent(f, "blind_challenge", book, {}, units=True)
+    check(got_units == {u_two: 2_000_000, u_loop_total: 6_100_000},
+          "a-card-look-counts-its-measured-spend-not-its-cap: stage_spent counts measured spend, not 50M caps (read %s)"
+          % got_units)
+    got_unm = MD.unmeasured_units(f, "blind_challenge", book, {})
+    check(got_unm == [],
+          "a-card-look-counts-its-measured-spend-not-its-cap: measured card looks are not named UNMEASURED (read %s)"
+          % got_unm)
+    check(MD.over_ceiling(MD.stage_spent(f, "blind_challenge", book, {}), 50_000_000, 100_000_000, "x") is None,
+          "a-card-look-counts-its-measured-spend-not-its-cap: 8.1M spent + 50M cap fits the 100M ceiling")
+
+    # 2. End-to-end card_launch_runner -> <store>/<unit>.spend.json -> gather -> stage_spent:
+    #    sums fresh lane-1 (modelUsage with subagent), --fork-session look (usage only, ignoring prepared modelUsage),
+    #    --resume fixer (usage only), fresh neutral reader, and a cap-stopped process's watchdog weighted_tokens.
+    store = tempfile.mkdtemp(prefix="stage_ceiling_store_")
+    try:
+        u_live = "rm-card-look-ignition-1-bbbb33334444"
+        replies = [
+            # call 1: fresh lane-1 with real modelUsage (1.5M) including subagent
+            {"usage": _usage_for_tokens(900_000),
+             "modelUsage": {"claude-opus-5-5": {"inputTokens": 1_500_000, "outputTokens": 0,
+                                                "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0}}},
+            # call 2: --fork-session look; modelUsage holds 9M (prepared session), usage holds 733,453 (fork's own)
+            {"usage": _usage_for_tokens(733_453),
+             "modelUsage": {"claude-opus-5-5": {"inputTokens": 9_000_000, "outputTokens": 0,
+                                                "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0}}},
+            # call 3: --resume fixer; usage holds 1,100,000
+            {"usage": _usage_for_tokens(1_100_000),
+             "modelUsage": {"claude-opus-5-5": {"inputTokens": 5_000_000, "outputTokens": 0,
+                                                "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0}}},
+            # call 4: fresh neutral reader; empty modelUsage dict falls back to usage (250,000)
+            {"usage": _usage_for_tokens(250_000), "modelUsage": {"claude-opus-5-5": {}}},
+        ]
+        idx = [0]
+
+        def fake_runner(argv, **kwargs):
+            out = replies[idx[0]]
+            idx[0] += 1
+            return subprocess.CompletedProcess(argv, 0, stdout=json.dumps(out), stderr="")
+
+        with patch.dict(os.environ, {"RM_ROLE_UNIT": u_live, "RM_CARDS_LOOK_STORE": store}), \
+             patch.object(C, "blocked", lambda *a, **k: None), \
+             patch.object(MD, "account_gate", lambda: (True, "")), \
+             patch.object(MD, "stage_spend", lambda *a, **k: (0, 100_000_000)):
+            bounded = JB.card_launch_runner("Ignition", "blind_round", "opus", 50_000_000, fake_runner)
+            bounded(["claude", "-p", "--model", "opus"])
+            bounded(["claude", "-p", "--resume", "prep-1", "--fork-session", "--model", "opus"])
+            bounded(["claude", "-p", "--resume", "judge-1", "--model", "opus"])
+            bounded(["claude", "-p", "--model", "opus"])
+            # While still running (before finalize_spend), complete is False so gather keeps its cap!
+            f_mid = _gather_with_verdicts("Ignition", [], look_store_dir=store, arrived={"blind_challenge": IGN_ARRIVED})
+            check(u_live not in (f_mid.get("run_tokens") or {}),
+                  "a-card-look-counts-its-measured-spend-not-its-cap: an in-progress card look is not read as final "
+                  "before finalize_spend (read %r)" % ((f_mid.get("run_tokens") or {}).get(u_live),))
+            bounded.finalize_spend()
+
+        want_total = 1_500_000 + 733_453 + 1_100_000 + 250_000
+        f_done = _gather_with_verdicts("Ignition", [], look_store_dir=store, arrived={"blind_challenge": IGN_ARRIVED})
+        book_live = [{"cycle": 1, "visit_id": "0.2.0#1", "at": IGN_ARRIVED + 300, "program_look": True,
+                      "unit": u_live, "cap_tokens": 50_000_000}]
+        check((f_done.get("run_tokens") or {}).get(u_live) == want_total,
+              "a-card-look-counts-its-measured-spend-not-its-cap: finalized card_launch_runner spend sums all 4 "
+              "processes to %d (read %r)" % (want_total, (f_done.get("run_tokens") or {}).get(u_live)))
+        check(MD.stage_spent(f_done, "blind_challenge", book_live, {}) == want_total
+              and MD.unmeasured_units(f_done, "blind_challenge", book_live, {}) == [],
+              "a-card-look-counts-its-measured-spend-not-its-cap: stage_spent uses the finalized unit spend and drops "
+              "UNMEASURED (read %s, unmeasured %s)" % (
+                  MD.stage_spent(f_done, "blind_challenge", book_live, {}),
+                  MD.unmeasured_units(f_done, "blind_challenge", book_live, {})))
+
+        # 3. A process stopped by spend_watchdog records its weighted_tokens before raising LoopStop.
+        u_cap = "rm-card-look-ignition-1-dddd77778888"
+
+        def cap_runner(argv, **kwargs):
+            return subprocess.CompletedProcess(
+                argv, 1,
+                stdout=json.dumps({"type": "result", "subtype": "error_max_budget_usd", "is_error": True,
+                                   "stopped_by": "spend_watchdog", "weighted_tokens": 4_200_000}),
+                stderr="")
+
+        with patch.dict(os.environ, {"RM_ROLE_UNIT": u_cap, "RM_CARDS_LOOK_STORE": store}), \
+             patch.object(C, "blocked", lambda *a, **k: None), \
+             patch.object(MD, "account_gate", lambda: (True, "")), \
+             patch.object(MD, "stage_spend", lambda *a, **k: (0, 100_000_000)):
+            bounded_cap = JB.card_launch_runner("Ignition", "blind_round", "opus", 50_000_000, cap_runner)
+            raised = False
+            try:
+                bounded_cap(["claude", "-p", "--model", "opus"])
+            except JB.LoopStop as exc:
+                raised = exc.cause == "spend_line"
+            bounded_cap.finalize_spend()
+        f_cap = _gather_with_verdicts("Ignition", [], look_store_dir=store, arrived={"blind_challenge": IGN_ARRIVED})
+        check(raised and (f_cap.get("run_tokens") or {}).get(u_cap) == 4_200_000,
+              "a-card-look-counts-its-measured-spend-not-its-cap: watchdog cap stop still records its 4,200,000 "
+              "weighted_tokens (raised=%s, read=%r)" % (raised, (f_cap.get("run_tokens") or {}).get(u_cap)))
+
+        # 4. A zero-process early exit (complete=True, processes=0, tokens=0) counts 0, not its 50M cap.
+        u_zero = "rm-card-look-ignition-1-d75dd3de3023"
+        with open(os.path.join(store, u_zero + ".spend.json"), "w", encoding="utf-8") as fh:
+            json.dump({"unit": u_zero, "mod": "Ignition", "kind": "blind_round", "token_unit": "weighted_v2",
+                       "tokens": 0, "processes": 0, "unmeasured": False, "complete": True}, fh)
+        f_zero = _gather_with_verdicts("Ignition", [], look_store_dir=store, arrived={"blind_challenge": IGN_ARRIVED})
+        book_zero = [{"cycle": 1, "visit_id": "0.2.0#1", "at": IGN_ARRIVED + 400, "program_look": True,
+                      "unit": u_zero, "cap_tokens": 50_000_000}]
+        check(MD.stage_spent(f_zero, "blind_challenge", book_zero, {}) == 0
+              and MD.unmeasured_units(f_zero, "blind_challenge", book_zero, {}) == [],
+              "a-card-look-counts-its-measured-spend-not-its-cap: zero-process early exit counts 0, not 50M "
+              "(read %s)" % MD.stage_spent(f_zero, "blind_challenge", book_zero, {}))
+    finally:
+        shutil.rmtree(store, ignore_errors=True)
+
+
+def t_an_incomplete_card_look_stays_unmeasured():
+    import shutil
+    import subprocess
+    from unittest.mock import patch
+    import control as C
+    import judge_beside as JB
+
+    # 1. Historical judge_loop with repairs (unmeasured fixers, like Ignition 37c47ab3730f) stays UNMEASURED.
+    # 2. Historical judge_loop whose look had starts_fix=True and repairs=[] (failed fixer, like Ignition 47178a05cdce)
+    #    stays UNMEASURED.
+    # 3. Historical judge_loop with looks=[] (failed before sealing) stays UNMEASURED.
+    # 4. A unit with spend.json unmeasured=True (or complete=False) stays UNMEASURED even when sealed look rows exist.
+    # 5. A unit where one process in card_launch_runner exits non-zero without readable JSON/transcript marks
+    #    unmeasured=True and stays UNMEASURED after finalize_spend().
+    u_repairs = "rm-card-look-ignition-1-37c47ab3730f"
+    u_failed_fix = "rm-card-look-ignition-1-47178a05cdce"
+    u_empty = "rm-card-look-ignition-1-eeee00001111"
+    u_partial = "rm-card-look-ignition-1-ffff22223333"
+    u_crash = "rm-card-look-ignition-1-abcd44445555"
+    verdicts = [
+        {"look_id": "LOOK-Ignition-blind_round-1-b7a947", "kind": "blind_round", "mod": "Ignition",
+         "commit": "37c47ab3730f0000", "verdict": "REFUSE", "starts_fix": True, "sealed": True, "spend_tokens": 3_385_862},
+        {"kind": "judge_loop", "look_kind": "blind_round", "mod": "Ignition", "unit": u_repairs,
+         "commit": "37c47ab3730f0000", "cause": "circle",
+         "looks": ["LOOK-Ignition-blind_round-1-b7a947"],
+         "repairs": [{"commit": "49ad9b64", "kind": "mod_fault"}], "neutral_reads": [{"bar": "x"}]},
+        {"look_id": "LOOK-Ignition-blind_round-1-7542cf", "kind": "blind_round", "mod": "Ignition",
+         "commit": "47178a05cdce0000", "verdict": "REFUSE", "starts_fix": True, "sealed": True, "spend_tokens": 733_453},
+        {"kind": "judge_loop", "look_kind": "blind_round", "mod": "Ignition", "unit": u_failed_fix,
+         "commit": "47178a05cdce0000", "cause": "real_stop", "looks": ["LOOK-Ignition-blind_round-1-7542cf"],
+         "repairs": [], "why": "the repair must publish from its assigned clone"},
+        {"kind": "judge_loop", "look_kind": "blind_round", "mod": "Ignition", "unit": u_empty,
+         "commit": "eeee000011110000", "cause": "real_stop", "looks": [], "repairs": [],
+         "why": "malformed judge verdict after re-ask"},
+        {"look_id": "LOOK-Ignition-blind_round-1-999999", "kind": "blind_round", "mod": "Ignition", "unit": u_partial,
+         "commit": "ffff222233330000", "verdict": "PASS", "starts_fix": False, "sealed": True, "spend_tokens": 500_000},
+    ]
+    store = tempfile.mkdtemp(prefix="stage_ceiling_unm_store_")
+    try:
+        with open(os.path.join(store, u_partial + ".spend.json"), "w", encoding="utf-8") as fh:
+            json.dump({"unit": u_partial, "mod": "Ignition", "kind": "blind_round", "token_unit": "weighted_v2",
+                       "tokens": 500_000, "processes": 2, "unmeasured": True, "complete": True}, fh)
+        with patch.dict(os.environ, {"RM_ROLE_UNIT": u_crash, "RM_CARDS_LOOK_STORE": store}), \
+             patch.object(C, "blocked", lambda *a, **k: None), \
+             patch.object(MD, "account_gate", lambda: (True, "")), \
+             patch.object(MD, "stage_spend", lambda *a, **k: (0, 100_000_000)):
+            bounded_crash = JB.card_launch_runner(
+                "Ignition", "blind_round", "opus", 50_000_000,
+                lambda argv, **k: subprocess.CompletedProcess(argv, 143, stdout="", stderr="killed"))
+            bounded_crash(["claude", "-p", "--model", "opus"])
+            bounded_crash.finalize_spend()
+        f = _gather_with_verdicts("Ignition", verdicts, look_store_dir=store, arrived={"blind_challenge": IGN_ARRIVED})
+        units_all = (u_repairs, u_failed_fix, u_empty, u_partial, u_crash)
+        book = [{"cycle": 1, "visit_id": "0.2.0#1", "at": IGN_ARRIVED + 100 + i, "program_look": True,
+                 "unit": u, "cap_tokens": 50_000_000}
+                for i, u in enumerate(units_all)]
+        got = MD.stage_spent(f, "blind_challenge", book, {}, units=True)
+        want_caps = {u: 50_000_000 for u in units_all}
+        check(got == want_caps,
+              "an-incomplete-card-look-stays-unmeasured: every incomplete card look keeps its 50M cap (read %s)" % got)
+        got_unm = MD.unmeasured_units(f, "blind_challenge", book, {})
+        check(got_unm == sorted(want_caps),
+              "an-incomplete-card-look-stays-unmeasured: every incomplete card look stays in unmeasured_units (read %s)"
+              % got_unm)
+    finally:
+        shutil.rmtree(store, ignore_errors=True)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
@@ -217,7 +483,8 @@ def main(argv=None):
               t_unknown_arrival_counts_every_run, t_void_runs_spend_nothing, t_this_steps_launches_count,
               t_counts_weighted_tokens_not_list_dollars, t_a_run_that_never_started_spends_nothing,
               t_a_stage_past_the_ceiling_still_stops, t_a_launch_before_arrival_counts_nothing,
-              t_another_providers_run_counts_no_claude_tokens, t_an_unmeasured_run_is_named_in_the_stop):
+              t_another_providers_run_counts_no_claude_tokens, t_an_unmeasured_run_is_named_in_the_stop,
+              t_a_card_look_counts_its_measured_spend_not_its_cap, t_an_incomplete_card_look_stays_unmeasured):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

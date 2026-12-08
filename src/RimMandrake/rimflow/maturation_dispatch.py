@@ -939,6 +939,8 @@ def gather(root, cfg, live=True):
             f["ended_runs"] = [r for r in runs if not r.get("live") and isinstance(r.get("end"), (int, float))
                                and r.get("unit")]
             f["run_tokens"] = {r["unit"]: view_tokens(r) for r in runs if r.get("unit")}
+            for u, tok in card_look_tokens(root, mod).items():
+                f["run_tokens"].setdefault(u, tok)
             # for maturation_hands (who launched what) and slow_chores (a dead run whose finish never ran)
             f["runs_seen"] = [{"unit": r["unit"], "item": r.get("item"), "at": r.get("at"), "end": r.get("end"),
                                "ran": ran(r)} for r in runs if r.get("unit")]
@@ -4539,6 +4541,110 @@ def look_rows(root, mod, kind):
             if isinstance(rec, dict) and rec.get("sealed") and rec.get("kind") == kind:
                 out.append(rec)
     return out
+
+
+def _valid_token_int(v):
+    return isinstance(v, int) and not isinstance(v, bool) and v >= 0
+
+
+def card_look_tokens(root, mod, look_store_dir=None):
+    """-> {unit: weighted_v2 tokens} for `mod`'s card-look units (`rm-card-look-*`) whose spend is completely measured
+    (RIMMANDRAKE_MEASURE_CARD_LOOK_SPEND_PER_UNIT_NOT_CAP):
+    1. `<look_store>/<unit>.spend.json` written by judge_beside.card_launch_runner / run_cycle / main (complete=True,
+       unmeasured=False, weighted_v2). An in-progress (`complete=False`) or `unmeasured=True` spend file explicitly
+       withholds the unit so stage_spent keeps its launch cap and UNMEASURED word.
+    2. A `judge_loop` record in `verdicts.jsonl` carrying the unit's full `spend_tokens` (and not `spend_unmeasured`).
+    3. Sealed look rows in `verdicts.jsonl` with known `spend_tokens` when no unmeasured fixer or neutral-reader process
+       ran (either referenced by a `judge_loop` with non-empty `looks`, empty `repairs`/`neutral_reads` and no
+       `starts_fix` look, or a direct sealed `blind_round` look with `starts_fix` false and no `judge_loop`).
+    Unreadable files or incomplete units are omitted (never guessed as 0), keeping their launch cap UNMEASURED."""
+    measured, unmeasured = {}, set()
+    prefix = "rm-card-look-%s-" % mod.lower()
+    store = look_store_dir if look_store_dir is not None else (
+        os.environ.get("RM_CARDS_LOOK_STORE") or os.path.join(os.path.dirname(sdir()), "judge_looks")
+    )
+    if store and os.path.isdir(store):
+        try:
+            names = sorted(os.listdir(store))
+        except OSError:
+            names = []
+        for fn in names:
+            if not (fn.startswith(prefix) and fn.endswith(".spend.json")):
+                continue
+            u = fn[:-len(".spend.json")]
+            rec = _read(os.path.join(store, fn), None)
+            if not isinstance(rec, dict):
+                unmeasured.add(u)
+                continue
+            u = rec.get("unit") if isinstance(rec.get("unit"), str) and rec["unit"].startswith("rm-card-look-") else u
+            if (rec.get("complete") is True and not rec.get("unmeasured")
+                    and rec.get("token_unit") == RL.TOKEN_UNIT and _valid_token_int(rec.get("tokens"))):
+                measured[u] = rec["tokens"]
+            else:
+                unmeasured.add(u)
+
+    p = os.path.join(root, LOOK_RECORD % mod)
+    if not os.path.isfile(p):
+        return measured
+    looks_by_id, loops_by_unit, sealed_by_unit = {}, {}, {}
+    try:
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            for ln in fh:
+                try:
+                    rec = json.loads(ln)
+                except ValueError:
+                    continue
+                if not isinstance(rec, dict):
+                    continue
+                if rec.get("kind") == "judge_loop":
+                    u = rec.get("unit")
+                    if isinstance(u, str) and u.startswith("rm-card-look-"):
+                        loops_by_unit.setdefault(u, []).append(rec)
+                elif rec.get("sealed"):
+                    lid = rec.get("look_id")
+                    if isinstance(lid, str) and lid:
+                        looks_by_id[lid] = rec
+                    u = rec.get("unit")
+                    if not (isinstance(u, str) and u.startswith("rm-card-look-")):
+                        if (rec.get("kind") == "blind_round" and isinstance(rec.get("cycle"), int)
+                                and not isinstance(rec.get("cycle"), bool)
+                                and isinstance(rec.get("commit"), str) and len(rec["commit"]) >= 12):
+                            u = "rm-card-look-%s-%d-%s" % (mod.lower(), rec["cycle"], rec["commit"][:12])
+                        else:
+                            u = None
+                    if u:
+                        sealed_by_unit.setdefault(u, []).append(rec)
+    except OSError:
+        return measured
+
+    for u, evs in loops_by_unit.items():
+        if u in measured or u in unmeasured:
+            continue
+        if any(ev.get("spend_unmeasured") for ev in evs):
+            unmeasured.add(u)
+            continue
+        explicit = [ev["spend_tokens"] for ev in evs
+                    if _valid_token_int(ev.get("spend_tokens")) and ev.get("token_unit") in (None, RL.TOKEN_UNIT)]
+        if explicit:
+            measured[u] = explicit[-1]
+            continue
+        ev = evs[-1]
+        lids = ev.get("looks") if isinstance(ev.get("looks"), list) else []
+        if not lids or ev.get("repairs") or ev.get("neutral_reads"):
+            continue
+        rows = [looks_by_id.get(lid) for lid in lids]
+        if any(not isinstance(r, dict) or not _valid_token_int(r.get("spend_tokens")) or r.get("starts_fix")
+               for r in rows):
+            continue
+        measured[u] = sum(r["spend_tokens"] for r in rows)
+
+    for u, rows in sealed_by_unit.items():
+        if u in measured or u in unmeasured or u in loops_by_unit:
+            continue
+        if any(r.get("starts_fix") or not _valid_token_int(r.get("spend_tokens")) for r in rows):
+            continue
+        measured[u] = sum(r["spend_tokens"] for r in rows)
+    return measured
 
 
 def look_end(f, x):
