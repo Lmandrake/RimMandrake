@@ -44,7 +44,7 @@ These rules apply in every session, whatever the work.
 
 ### Queue items are NAMED, not numbered
 
-- Name new items `RIMMANDRAKE_<VERB>_<INTENTION>_<TWIST>` (`rimflow namecheck`); keep legacy `RIMMASTER_*` and coded ids valid. Full text: `infrastructure/agents/CHARTER.md` §Queue and `design/RimMandrake/ticket_naming_2026-10-10.md`.
+- Name new items `RIMMANDRAKE_<VERB>_<INTENTION>_<TWIST>` (`rimflow namecheck`). Keep legacy `RIMMASTER_*` and coded ids valid. Full text: `infrastructure/agents/CHARTER.md` §Queue and `design/RimMandrake/ticket_naming_2026-10-10.md`.
 
 ### Known work is done directly; the pipeline is for what must be found out
 
@@ -108,7 +108,7 @@ These rules apply in every session, whatever the work.
 
 ### A record that a pipeline component writes stands alone
 
-- Write every component record so a context-free reader knows what happened and what to do, using fixed template values and `guiding_prose.py` at the writer. Full text: `design/RimMandrake/standing_rulings.md` §A record that a pipeline component writes stands alone.
+- Write every component record to stand alone with fixed template values (`guiding_prose.py`). Full text: `design/RimMandrake/standing_rulings.md` §A record that a pipeline component writes stands alone.
 
 ### One Codex door
 
@@ -289,7 +289,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### The bridge is passed through one file
 
-- Read and claim each game's bridge exclusively through `game_lock.py` / `rimflow bridge`, respecting the user's OWNER hold and taking any free game when needed. Full text: `design/RimMandrake/standing_rulings.md` §The bridge is passed through one file.
+- Claim each game's bridge only through `game_lock.py` or `rimflow bridge`, obeying OWNER holds. Full text: `design/RimMandrake/standing_rulings.md` §The bridge is passed through one file.
 
 ## When you run, judge or test a mod in the pipeline
 

@@ -263,7 +263,7 @@
 ## Canon stands beside every creature picture he judges
 
 - Every sheet asking the user to judge creature art shows the creature's canon pictures from `design/RimStarWars/canon_references/` beside our pictures; if no canon folder exists, the canon row explicitly states "no canon in the library" (never omit the row).
-- Before the user sees a sheet, a judge agent that did not make the art compares every candidate against canon and the creature's kept pictures and removes failing pictures (flagged exceptions: see `design/RimMandrake/delegation_policy.md` §4.5 and §6).
+- Before the user sees a sheet, a separate judge compares each candidate against canon and kept pictures, removing failures. Flagged exceptions follow `design/RimMandrake/delegation_policy.md` §4.5 and §6.
 - Every creature redraw takes its design from canon and the creature's kept pictures rather than inventing a new design; pass both as generator references, choosing the user-named canon picture or the one nearest kept art where canon varies.
 - Scope: creature art redraws, art judging, and creature review sheets (`art_judge_brief.md`, `skills/rimworld-review-sheets/SKILL.md`, `skills/rimworld-art-evaluation/SKILL.md`).
 - Checked by: `src/RimMandrake/Utils/art/facing_set_sheet.py` and `src/RimMandrake/Utils/art/selftest_facing_set_sheet.py`.
