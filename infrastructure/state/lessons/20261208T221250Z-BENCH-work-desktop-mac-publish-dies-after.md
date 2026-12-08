@@ -1,0 +1,3 @@
+On the Work Desktop (Mac) ./publish dies after its tree checks with control.Unreadable: ~/.local/state/rimmandrake/control/control.db does not exist, because publish reads ticket-lane-steering from the control store and the Mac has none. The local commit is left in place unpushed. Route: git format-patch the commit, apply it in an Archmagi scratch clone, and publish there (2026-12-08, oldsort, landed d15f515376 that way). A pre-rebase sha in a ledger built event is usually not on main; its work sits on main under a patch-identical twin (248 of 287 old built items), so check git patch-id before reading an item as never landed.
+item: RIMMANDRAKE_SORT_OLD_BUILT_ITEMS_CHECK_REVERTS_BEFORE_CLOSING_212
+home: NONE
