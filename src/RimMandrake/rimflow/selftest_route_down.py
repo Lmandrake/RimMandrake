@@ -278,7 +278,7 @@ def t_probe_clears_the_mark():
     # A route marked down for canary_failed must re-run the default start canary (even with canary_fn=None, as
     # probe_marked_routes runs in codex_lane.step and `./pipe routes probe`): failing canary keeps it down,
     # passing canary clears it.
-    from unittest.mock import patch
+    from unittest.mock import Mock, patch
     import stop_hold
 
     _, db_c, _ = _fresh("probe_clears_canary_failed")
@@ -297,10 +297,15 @@ def t_probe_clears_the_mark():
     assert len(RC.open_alarms()) == 1
 
     with patch.object(stop_hold, "start_canary", return_value={"ok": True, "harness": "agy"}) as sc_ok:
+        tracked_probe = Mock(side_effect=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True))
+        res_early = C.probe_marked_routes(p=db_c, now=T0 + 80.0, probe_fn=tracked_probe)
+        tracked_probe.assert_not_called()
+        assert len(res_early) == 1 and res_early[0]["action"] == "skipped_spacing", res_early
+        assert len(C.route_marks(p=db_c, only_down=True)) == 1
         res_pass = C.probe_marked_routes(
-            p=db_c, now=T0 + 20.0 + C.ROUTE_PROBE_SPACING_S + 1.0,
-            probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True),
+            p=db_c, now=T0 + 20.0 + 300.0, probe_fn=tracked_probe,
         )
+        tracked_probe.assert_called_once()
     assert sc_ok.call_count == 1
     assert len(res_pass) == 1 and res_pass[0]["action"] == "cleared", res_pass
     assert C.route_marks(p=db_c, only_down=True) == []
