@@ -47,6 +47,9 @@ makes no new pick of its own while the plan binds; its records of sent, built an
   `dispatch_queued` in the same tick, as `work_router.py send` does) on the plan's machine, and no Claude run starts.
 - **a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send.** The same for a Codex route; a ticket ordered to
   Codex (the cases `order-*` of `router_sim_cases.json`) never starts on Claude.
+- **a_stage_three_build_is_never_started_by_the_lane.** A Stage 3 build (`RIMMANDRAKE_AUTOBUILD_*`) ordered to a
+  provider keeps its order park, bound or not: the mod pipeline sends it past the mod's gates, and the lane starts no
+  run on it. (An unordered Stage 3 ticket is not seen live; bound, it takes the lane's Claude rule.)
 - **a_ticket_with_no_route_waits_with_the_routers_reason.** A plan row with no route starts nothing; the ticket's row
   reads `router_waits` with the router's reason, and stays a ready row, so the next plan offers it again.
 - **a_ticket_the_plan_has_not_seen_waits_for_the_next_plan.** A ready ticket with no plan row waits for the next plan;

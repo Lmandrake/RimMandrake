@@ -1544,7 +1544,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             pk = SC.check_facts(dict(it, blocked=False), now)
         if pk is not None and pk.kind == "ordered":     # an order to another provider: no Claude run, ever
             routes = facts.get("router_routes")
-            if routes is not None and iid in routes:      # router.binds: the plan's route for its order, or its wait
+            if routes is not None and iid in routes and not str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
+                # router.binds: the plan's route for its order, or its wait. A Stage 3 build is the mod pipeline's
+                # (maturation_dispatch sends it past the mod's gates): the lane never starts one, bound or not
                 rdec, rwhy = router_check(routes, iid)
                 if rdec:
                     if rdec == "router_send":
@@ -1691,7 +1693,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if ctake:   # its clear writes this lane's state.json, which lives on Archmagi
             only = "a chain take run clears the lane's state on Archmagi"
         routes = facts.get("router_routes")
-        if routes is not None and not (judge or game or repair or close_fix or take or ctake or solo or offer):
+        if routes is not None and not (judge or game or repair or close_fix or take or ctake or solo or offer
+                                       or str(iid).startswith(CL.MATURATION_BUILD_PREFIX)):
             # router.binds (step 1 of the one decider): a ready ticket's start asks the plan first, member by member,
             # so a Gemini or Codex member never enters a Claude bundle. Judges, live checks, repairs, close fixes,
             # take and chain take runs, bundle recoveries and lane-cause runs keep the lane's rule (step 3)

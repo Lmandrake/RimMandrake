@@ -186,6 +186,21 @@ def t_a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send():
         assert rec["state"] == "sent" and rec["request"]["preferred"] == ARCH, rec
 
 
+def t_a_stage_three_build_is_never_started_by_the_lane():
+    """The dry reading of 2026-12-07 5:30 PM PST: the plan gave two Stage 3 builds (RIMMANDRAKE_AUTOBUILD_*, which
+    maturation_dispatch sends past the mod pipeline's gates) to Gemini, and the bound lane would have sent them. The
+    lane keeps its own rule for them, bound or not: no whole-job send and no Claude launch."""
+    iid = CL.MATURATION_BUILD_PREFIX + "SOMEMOD_TWO_BARS_LEFT"
+    plan = {"rows": [_row(iid, "Gemini", "ordered to Gemini and this machine has room")]}
+    items = {iid: _item(provider="gemini")}
+    t = _Tick(plan=plan)
+    rd = _tick(items, t, apply=True)
+    d, why = _decision(rd, iid)
+    assert d == "ordered", (d, why)
+    assert t.claude == [] and t.packets == [] and t.remote == [], (t.claude, t.packets, t.remote)
+    assert not _lane_record(iid), _lane_record(iid)
+
+
 def t_a_ticket_with_no_route_waits_with_the_routers_reason():
     """Step page, test 2: a plan row with no route starts nothing, and the wait shows the router's reason."""
     reason = "Archmagi: a ticket ordered to Gemini with a check is the Work Desktop worker's own pick"
@@ -409,6 +424,7 @@ def main():
     tests = [t_a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_claude_launch,
              t_a_gemini_route_uses_the_plans_work_desktop,
              t_a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send,
+             t_a_stage_three_build_is_never_started_by_the_lane,
              t_a_ticket_with_no_route_waits_with_the_routers_reason,
              t_a_ticket_the_plan_has_not_seen_waits_for_the_next_plan,
              t_a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane,
