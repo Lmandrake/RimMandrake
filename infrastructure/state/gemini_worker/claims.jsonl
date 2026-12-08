@@ -192,3 +192,4 @@
 {"claim_id": "gw-898aae5f66ed", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_3D45A512E91E", "time": "2026-12-08T02:23:32Z"}
 {"claim_id": "gw-1320653512a7", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END", "time": "2026-12-08T02:28:08Z"}
 {"claim_id": "gw-4a5f1517d923", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_SPEED_WHOLE_JOBS_SELFTEST_UNDER_PUBLISH_DOOR_BUDGET", "time": "2026-12-08T02:45:07Z"}
+{"claim_id": "gw-aecc609a0ae2", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_LIST_PIPELINE_PARAMETERS_BY_HOW_WELL_KNOWN", "time": "2026-12-08T02:51:00Z"}
