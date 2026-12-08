@@ -65,3 +65,7 @@ Tests: `src/RimMandrake/rimflow/selftest_route_down.py`, `src/RimMandrake/rimflo
 `codex_lane.py`, `work_router.py` and `refusal_contract.py` code against a fake clock, fake launchers/runners/probes,
 a temporary control store (`RM_CONTROL_DB`) and a temporary alarm store (`RM_REFUSAL_DIR`). No logic is copied. Live
 SSH reachability and live `agy`/`codex` invocations are not simulated.
+- **a_failed_scratch_clone_never_marks_a_route.** A scratch-clone failure (a git error that says `No such file or
+  directory` about a folder such as `.claude`) is a failure of the work place, not of the route: it never marks a
+  route down and rings no alarm. The real words `[Errno 2] No such file or directory: 'agy'` still mark `agy` down.
+  (Real records: two outside-review jobs of 2026-12-02 marked `missing_program` by the first landed classifier.)

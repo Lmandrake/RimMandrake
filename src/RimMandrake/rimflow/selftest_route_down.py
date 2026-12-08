@@ -208,6 +208,28 @@ def t_work_failure_never_marks_a_route():
     assert RC.open_alarms() == []
 
 
+def t_a_failed_scratch_clone_never_marks_a_route():
+    """Promise work_failure_never_marks_a_route, real records: two outside-review jobs of 2026-12-02 ended with
+    `no scratch clone: ... fatal: cannot create directory at '.claude': No such file or directory`. A git error of the
+    clone is no missing program. Its words `No such file or directory` must not mark `agy` down; the real agy words must."""
+    real = (
+        "no scratch clone: RuntimeError: scratch_clone.py clone exit 1: scratch_clone: FAILED: git read-tree -mu HEAD: "
+        "fatal: cannot create directory at '.claude': No such file or directory",
+        "no scratch clone: RuntimeError: scratch_clone.py clone exit 1: scratch_clone: FAILED: git remote set-url origin "
+        "git@github.com:Lmandrake/RimMandrake.git: fatal: Unable to read current working directory: No such file or directory",
+    )
+    for why in real:
+        for harness in ("agy", "codex", "claude"):
+            kind, _ = C.classify_route_failure(why, harness=harness, state="void")
+            assert kind is None, (harness, why[:60], kind)
+    # The real missing-program words still mark the route.
+    for harness, why in (("agy", "[Errno 2] No such file or directory: 'agy'"),
+                         ("codex", "[Errno 2] No such file or directory: 'codex'"),
+                         ("agy", "[Errno 2] No such file or directory: '/home/mandrake/.local/bin/agy'")):
+        kind, _ = C.classify_route_failure(why, harness=harness, state="void")
+        assert kind == "missing_program", (harness, why, kind)
+
+
 def t_plan_skips_a_marked_route():
     """Promise plan_skips_a_marked_route: work_router.plan skips a marked route; unordered tickets route elsewhere;
     ordered tickets wait with the cause."""
@@ -385,6 +407,7 @@ def main():
         t_first_route_failure_sets_one_mark,
         t_marked_route_rings_one_alarm,
         t_work_failure_never_marks_a_route,
+        t_a_failed_scratch_clone_never_marks_a_route,
         t_plan_skips_a_marked_route,
         t_probe_clears_the_mark,
         t_silence_never_kills_and_never_doubles,

@@ -1465,15 +1465,19 @@ def classify_route_failure(why, *, harness=None, canary=None, state=None, outcom
 
     # Program of the harness is absent.
     missing_prog_patterns = (
-        (r"\bagy\b.*(?:not found|no such file|enoent|missing)|no agy at\b|gemini cli.*missing", "agy"),
-        (r"\bcodex\b.*(?:not found|no such file|enoent|missing)|codex cli.*missing", "codex"),
-        (r"\bclaude\b.*(?:not found|no such file|enoent|missing)|claude cli.*missing", "claude"),
+        # `(?<![.\w])` keeps a config folder (`.claude`, `.codex`) in a git or clone error from reading as the program.
+        (r"(?<![.\w])agy\b.*(?:not found|no such file|enoent|missing)|no agy at\b|gemini cli.*missing", "agy"),
+        (r"(?<![.\w])codex\b.*(?:not found|no such file|enoent|missing)|codex cli.*missing", "codex"),
+        (r"(?<![.\w])claude\b.*(?:not found|no such file|enoent|missing)|claude cli.*missing", "claude"),
     )
     for pat, prog in missing_prog_patterns:
         if re.search(pat, low):
             return "missing_program", "%s program not found" % prog
-    if h and any(tok in low for tok in ("no such file or directory", "command not found", "program not found",
-                                        "executable file not found")):
+    # The generic words name a missing program only when the program's own name is in the text (the real agy words are
+    # `[Errno 2] No such file or directory: 'agy'`); a git error of a scratch clone says the same words about a folder.
+    if h and re.search(r"(?<![.\w])%s\b" % re.escape(h), low) and any(
+            tok in low for tok in ("no such file or directory", "command not found", "program not found",
+                                   "executable file not found")):
         return "missing_program", "%s program not found" % h
 
     return None, None
