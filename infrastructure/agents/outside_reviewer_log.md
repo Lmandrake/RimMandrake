@@ -5942,3 +5942,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `42c098acf` -> `20ce67632` -> `d13610175`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2333 matched`: read 2146, flagged 187), Kind 4 `rulings.csv` (all 336 BARE rows / 335 unique `file:line` present across 39 digest files under `infrastructure/agents/outside_review/rulings_digest/`, 0 missing), and Kind 5 def audit (all 136 unique mods with `About/About.xml` under `src/` audited on main and `origin/outside-review/DEF_AUDIT_*`, 0 missing). No job left across Kinds 1 through 5.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## QUIET_SCAN src/RimMandrake/Utils/art_eval/regress_holds.py   2026-12-08 09:02 PST
+- files: src/RimMandrake/Utils/art_eval/regress_holds.py, src/RimMandrake/Utils/art_eval/selftest_flyer_c5a.py
+- result: FIXED + CLEAN
+- what: filter GPT-refuted Opus concerns and ACCEPT/HOLD records out of blocking_codes, include Opus gross and deterministic-gate refusal codes, and sort newest regression run by UTC instant
+- sha: 4d07a78d6840719e99a7e7ac3b92b16af9252e20
+- machine: MT-515497 (slot-1)
