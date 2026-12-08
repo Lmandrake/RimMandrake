@@ -286,6 +286,9 @@ _SETTING_TOOLS = ("jawa/mod_settings_field", "jawa/mod_settings_fields", "jawa/d
 
 
 LOAD_READY_TOOL = "rimworld/load_game_ready"
+# the bridge's screenshot tools and the reply that means no rendered frame came (_explain_shot_timeout)
+SHOT_TOOLS = ("rimworld/screenshot_cell_rect", "rimworld/take_screenshot")
+SHOT_TIMEOUT_TEXT = "Timed out waiting for RimWorld to finish writing the screenshot file"
 LOAD_READY_WAIT_ENV = "RIMBRIDGE_LOAD_READY_WAIT_S"
 # budget: danger=a game that never reads Playing holds the caller after a load reply (live r8: stuck over 3 min); never reached
 # budget: in the 14 days to 2026-11-24; no record of its run
@@ -1658,7 +1661,37 @@ class RimBridge:
         _note_call(tool, params, int((time.time() - t0) * 1000), not mutating)
         if tool == LOAD_READY_TOOL:
             out = self._settle_load_ready(params, out)
+        if tool in SHOT_TOOLS:
+            out = self._explain_shot_timeout(out)
         return out
+
+    def _explain_shot_timeout(self, out):
+        """RIMMANDRAKE_FIX_STEVE_TWO_SCREENSHOT_NEVER_WRITTEN_ON_WAYLITH: on RimWorld 1.7 (Waylith) a screenshot is written
+        only from a rendered frame, and a window that does not present (minimized, session locked, console display off,
+        cloaked by the shell) runs the game update but renders nothing, so the bridge answers SHOT_TIMEOUT_TEXT. That
+        reply gets the window's render state (jawa/render_state) and the named reason in its message, so a run that
+        could not look says why. The reply stays a failure; a render state that cannot be read is said to be unread."""
+        d, wrapped = _reply_dict(out)
+        if not isinstance(d, dict) or d.get("success") is not False or SHOT_TIMEOUT_TEXT not in str(d.get("message")):
+            return out
+        try:
+            rs = _reply_dict(self._call_one("jawa/render_state", {}, check=False))[0]
+        except RimBridgeError as ex:
+            rs = {"success": False, "message": str(ex)}
+        d = dict(d)
+        if not isinstance(rs, dict) or rs.get("success") is not True:
+            why = (rs.get("message") or rs.get("error")) if isinstance(rs, dict) else rs
+            d["message"] = "%s (render state unread: %s)" % (d.get("message"), why)
+        else:
+            d["renderState"] = rs
+            if rs.get("presenting") is False:
+                d["message"] = "%s The game window draws no frames (%s): RimWorld 1.7 writes a screenshot only from a " \
+                    "rendered frame." % (d.get("message"), ", ".join(rs.get("reasons") or []) or "reason unread")
+            elif rs.get("presenting") is True:
+                d["message"] = "%s The game window presents frames: the cause is not occlusion." % d.get("message")
+            else:
+                d["message"] = "%s (render state: %s engine, presenting unread)" % (d.get("message"), rs.get("engine"))
+        return _rewrap(out, d, wrapped)
 
     def _settle_load_ready(self, params, out, sleep=time.sleep, clock=time.monotonic):
         """BRIDGE_LOAD_FIX_READY_WHILE_INITIALIZING (live r8, 2026-10-26): the first load_game_ready after a cold launch

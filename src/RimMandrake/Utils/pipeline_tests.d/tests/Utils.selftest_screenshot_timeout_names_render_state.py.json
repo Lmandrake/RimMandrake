@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_screenshot_timeout_names_render_state.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/rimbridge_client.py",
+    "src/RimMandrake/Utils/selftest_screenshot_timeout_names_render_state.py"
+  ],
+  "_why": "RIMMANDRAKE_FIX_STEVE_TWO_SCREENSHOT_NEVER_WRITTEN_ON_WAYLITH: a 1.7 screenshot timeout names the window render state"
+}

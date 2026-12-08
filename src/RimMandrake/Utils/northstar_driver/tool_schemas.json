@@ -2674,9 +2674,7 @@
    ]
   },
   "jawa/render_state": {
-   "parameters": [
-    "action"
-   ],
+   "parameters": [],
    "required": [],
    "source": "csharp"
   },
