@@ -26,6 +26,10 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 import dispatcher as D  # noqa: E402
 import schedule_fixture as SF  # noqa: E402
+import ops_escalate as OE  # noqa: E402
+# incident_execute reads escalations.jsonl through ops_escalate: a real pending escalation row made these tests crash with
+# "no role 'Operations' in the schedule" (selftest_dispatcher.py has the same guard, measured 2026-12-07), so it reads none here
+OE.read_rows = lambda: []
 
 FAILS = []
 

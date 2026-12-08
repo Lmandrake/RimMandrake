@@ -669,14 +669,14 @@
   },
   {
    "key": "ledger:the_forge:fleet-fliers-small-darting-fireweed-eaters",
-   "resolution": "built",
-   "defs": [
-    "RUT_FleetFlier"
+   "resolution": "superseded",
+   "defs": [],
+   "items": [
+    "RIMMANDRAKE_DELETE_LEFTOVER_FLEETFLIER_TWIN_CARRY_NO_ART"
    ],
-   "items": [],
    "commit": "",
    "files": [],
-   "note": "wave 4"
+   "note": "wave 4 built RUT_FleetFlier; the Conductor deleted that twin def (60ab38e4b40), so the slug is superseded by the delete item"
   },
   {
    "key": "ledger:the_greentide:canopy-swinger",

@@ -110,7 +110,7 @@ budgets = []
 known_reds.measure = lambda open_ids, now, with_cop=False: {"night": "N1", "news": [], "reds": [], "listed": [], "cured": [],
     "cop": {"groups": [], "detail_read": True, "overdue": [], "overdue_said": ""}}
 known_reds.uncovered = lambda v: []
-OW.red_groups = lambda c, night, state=None, rerun="default", budget=None, ctx=None: (budgets.append(budget), {})[1]
+OW.red_groups = lambda c, night, state=None, rerun="default", budget=None, ctx=None, proven_green=None: (budgets.append(budget), {})[1]
 OW.nightly_news(time.time(), {"no_reruns": True})
 OW.nightly_news(time.time(), {})
 check("reruns: a compose pass gives the rerun gate no budget, a whole pass the policy's", budgets == [0, None], budgets)

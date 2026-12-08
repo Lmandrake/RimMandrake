@@ -50,7 +50,7 @@ def fixture():
             S, ART_OUT=root, DIR=root, NIGHTLY=root / "nightly", time=SimpleNamespace(time=lambda: NOW),
             code_review_dirty=lambda: S.U("fixture"), modcheck_today=lambda now: {"O4": S.U("fixture"), "fold": None},
             _art_events=lambda: [(NOW - 60, "variant", "agent")], budget=lambda now: S.U("fixture"),
-            probe_game=lambda: {"evidence": "fixture", "at": NOW}, pacing=lambda now: {"mode": "fixture"},
+            probe_game=lambda: {"evidence": "fixture", "at": NOW}, pacing=lambda now, write=True: {"mode": "fixture"},
         ))
         stack.enter_context(patch.multiple(
             S.TM, load_testq=lambda: {"root": root, "why": "fixture"}, load_bridge=lambda: {"why": "fixture"},

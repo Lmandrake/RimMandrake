@@ -156,7 +156,7 @@ def t_the_dispatch_reading_names_each_waiting_check():
     facts = {"Fx": dict(f_in), "Hx": dict(f_in), "Ox": {"stage": "offline_build", "live_units": []}}
     saved = MD.decide
 
-    def decide(cfg, st, facts, now, account=None, bridge=None, releases=None):
+    def decide(cfg, st, facts, now, account=None, bridge=None, releases=None, fx=None):
         return [], []
     try:
         MD.decide = decide
