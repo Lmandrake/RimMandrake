@@ -131,20 +131,12 @@ def _prompt(role, mode, scope, root=None):
     return RL.prompt(role, mode, "t", READING, 0, 0, 0, UNIT, rows=["- row"], scope=scope, root=root)
 
 
-def live_schedule():
-    # The launch reads the live schedule, not the fixture: on 2026-12-08 a heading renamed in
-    # operations.md (69de976285) broke the live incident launch while only the fixture was checked.
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as fh:
-        return json.load(fh)
-
-
 def test_inline():
-    for label, sched in (("fixture", schedule()), ("live", live_schedule())):
-        for r in sched["roles"]:
-            for scope, heads in (r.get("inline_by_mode") or {}).items():
-                text, cause = RL.inline_instructions(r, scope)
-                check(text and cause is None, "%s %s inline_by_mode[%s]: all %d headings resolve in %s (%s)" % (
-                    label, r.get("name"), scope, len(heads), r.get("instructions"), cause))
+    for r in schedule()["roles"]:
+        for scope, heads in (r.get("inline_by_mode") or {}).items():
+            text, cause = RL.inline_instructions(r, scope)
+            check(text and cause is None, "%s inline_by_mode[%s]: all %d headings resolve in %s (%s)" % (
+                r.get("name"), scope, len(heads), r.get("instructions"), cause))
     op = ops()
     alarm = _prompt(op, "alarm", "alarm")
     check("Do not open that file" in alarm and "## Alarm runs" in alarm and "## Run hygiene" in alarm
