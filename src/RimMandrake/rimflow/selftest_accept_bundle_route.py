@@ -130,6 +130,7 @@ class _Harness:
         self.gemini_room = gemini_room
         self.codex_room = codex_room
         self.router_calls = []
+        self.plan_rows = []
         self.claude_starts = []
         self.whole_packets = []
         self.remote_packets = []
@@ -146,7 +147,9 @@ class _Harness:
                 codex_room=self.codex_room,
                 claude_room=self.claude_room,
             )
-            return {"rows": R.plan(snap)}
+            rows = R.plan(snap)
+            self.plan_rows.extend(rows)
+            return {"rows": rows}
 
         def lane_launch(iid, job):
             with open(os.path.join(job, "job.json"), encoding="utf-8") as f:
@@ -228,31 +231,21 @@ def _bundle_sizes_from_reading(rd):
 # ---- scenarios -------------------------------------------------------------------------------------------------------
 
 def one_home_five_tickets_one_start():
-    """Five ready tickets of one home, setting on, give one start with five members."""
-    items = {
-        "T1": _item(home="pipeline:tools", effect=PATH_CHECK),
-        "T2": _item(home="pipeline:tools", effect=TEST_CHECK),
-        "T3": _item(home="pipeline:tools", effect=PATH_CHECK),
-        "T4": _item(home="pipeline:tools", effect=TEST_CHECK),
-        "T5": _item(home="pipeline:tools", effect=PATH_CHECK),
-    }
+    """The router sends five unordered test-proven tickets of one home in one Codex job."""
+    items = {iid: _item(effect=TEST_CHECK) for iid in ("T1", "T2", "T3", "T4", "T5")}
     _fresh()
-    h = _Harness(binds=True)
+    h = _Harness(binds=True, claude_room=False, gemini_room=False)
     rd = LD.tick(_cfg(), True, fx=h.fx(items), now=NOW)
     assert len(h.router_calls) == 1, h.router_calls
     asked = h.router_calls[0]
     assert len(asked) == 1, "expected router asked once for the whole bundle, got %d: %r" % (len(asked), asked)
     assert set(asked[0]["members"]) == set(items), asked[0]
-    starts = len(h.claude_starts) + len(h.whole_packets) + len(h.remote_packets)
-    assert starts == 1, "expected 1 start for 5 tickets of one home, got %d (claude=%r, whole=%r)" % (
-        starts, h.claude_starts, h.whole_packets)
-    if h.claude_starts:
-        bid = h.claude_starts[0]["env"][WB.ENV]
-        rec = WB.store_read(bid)
-        assert set(rec["members"]) == set(items), rec
-    else:
-        pk = h.whole_packets[0]
-        assert set(pk.get("bundle_members") or ()) == set(items), pk
+    assert [(row["item"], row["provider"]) for row in h.plan_rows] == [(asked[0]["item"], "Codex")], h.plan_rows
+    assert not h.claude_starts and not h.remote_packets, (h.claude_starts, h.remote_packets)
+    assert len(h.whole_packets) == 1, h.whole_packets
+    pk = h.whole_packets[0]
+    assert pk["provider"] == "codex", pk
+    assert set(pk.get("bundle_members") or ()) == set(items), pk
     bundled = [i for i in items if rd["items"][i]["decision"] == "bundled"]
     assert len(bundled) == 4, rd["items"]
 
