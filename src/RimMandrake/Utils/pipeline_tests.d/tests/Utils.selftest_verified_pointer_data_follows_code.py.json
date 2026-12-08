@@ -1,0 +1,5 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_verified_pointer_data_follows_code.py",
+  "seconds": 1.5,
+  "_why": "OPS_TIMER_REPAIR_PRXC_XKGA: a runner clone holds a store_setting data file with its code"
+}

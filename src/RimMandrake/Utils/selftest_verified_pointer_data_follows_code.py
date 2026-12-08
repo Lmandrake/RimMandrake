@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""selftest_verified_pointer_data_follows_code.py -- a runner clone holds a store_setting data file with its code.
+
+The instance, 2026-12-08 11:41-12:41 PST: rm-selftests-nightly-catchup failed hourly in ~/rm/dispatch. The overlay held
+testing_policy.py at the older verified bytes while testing_policy.json (not code) stood at HEAD's new store_setting
+form; the old code read it as "missing value" (OPS_TIMER_REPAIR_PRXC_XKGA). Real git in a temp repo: the pointer's
+commit has old py+json; HEAD changes both. _wanted must name both files (the json laid with its code), and a json
+changed with no code change is left at HEAD."""
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import verified_pointer as VP  # noqa: E402
+
+FAILS = []
+
+
+def check(ok, msg):
+    print(("PASS " if ok else "FAIL ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+def git(repo, *a):
+    return subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                          check=True, capture_output=True, text=True).stdout.strip()
+
+
+def put(repo, rel, text):
+    p = os.path.join(repo, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def main():
+    repo = tempfile.mkdtemp(prefix="vp_data_")
+    git(repo, "init", "-q", "-b", "main")
+    py, js = "src/RimMandrake/rimflow/testing_policy.py", "src/RimMandrake/rimflow/testing_policy.json"
+    lp, lj = "src/RimMandrake/rimflow/list_dispatch.py", "src/RimMandrake/rimflow/list_dispatch.json"
+    for rel in (py, js, lp, lj):
+        put(repo, rel, "old\n")
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "pointer")
+    pointer = git(repo, "rev-parse", "HEAD")
+    put(repo, py, "new\n"); put(repo, js, "new\n"); put(repo, lj, "new\n")   # list_dispatch.py unchanged
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "head")
+    want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
+    check(why is None, "no refusal (%r)" % why)
+    check(py in want and js in want, "testing_policy.json is held with testing_policy.py (got %s)" % sorted(want))
+    check(lj not in want, "list_dispatch.json alone, its code unchanged, stays at HEAD")
+    print("FAIL" if FAILS else "PASS", "selftest_verified_pointer_data_follows_code")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

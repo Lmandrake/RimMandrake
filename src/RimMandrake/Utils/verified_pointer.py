@@ -44,7 +44,12 @@ HAND_PARK = "rm-dirty-parked-hand"                  # in the runner clone's git 
 CODE_DIRS = ("src/", ".claude/", "infrastructure/githooks/")
 CODE_SUFFIXES = (".py", ".sh")
 # A rules file that its code cannot run without, by name: held with that code, never alone. No pause or hold file goes here.
-RULES_OF = {"src/RimMandrake/Utils/ops_watch_rules.json": "src/RimMandrake/Utils/ops_watch.py"}
+# 2026-12-08: testing_policy.json moved its values to the control store (store_setting) at 88faedc870 while the runner
+# clone's testing_policy.py was held at the older verified bytes; the old code read the new file as "missing value" and
+# rm-selftests-nightly-catchup failed every hour. list_dispatch.json carries the same store_setting form.
+RULES_OF = {"src/RimMandrake/Utils/ops_watch_rules.json": "src/RimMandrake/Utils/ops_watch.py",
+            "src/RimMandrake/rimflow/testing_policy.json": "src/RimMandrake/rimflow/testing_policy.py",
+            "src/RimMandrake/rimflow/list_dispatch.json": "src/RimMandrake/rimflow/list_dispatch.py"}
 # budget: danger=a hung git call holds a tick's sync; ends no work: the call fails and the sync says so; longest=2.5 s
 # budget: (seat_sync in the dispatch clone, fetch included, 2026-11-26)
 GIT_S = 300
