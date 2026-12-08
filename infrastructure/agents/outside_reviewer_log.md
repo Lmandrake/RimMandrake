@@ -4664,3 +4664,12 @@ Outcome: CLEAN
 - what: Read all six files whole against `work_router.py`, `selftest_work_router.py`, and `list_dispatch.py`. `selftest_accept_bundle_route.py` passed all 6 scenarios in 0.4 s. `selftest_router_binds.py` passed 15 of 15 promises in 1.8 s. `selftest_work_router.py` passed 29 promises in 0.5 s. `boundary_check.py` covered 27 of 27 on `work-router/boundary.md` and 13 of 13 on `one-decider/boundary.md`. `code_review_status.py check` read CLEAN on `work_router.py`. `tests_name_their_part.py file` and `selftest_shared_lists.py` passed. Marked all six files clean at `5ec327e989d`. `gemini_scan_census.py` reads `RESULT: 0 left of 2297 matched`.
 - landed: main (with this log entry and 6 clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_accept_bundle_route.py (1 file)   Mon Dec  7 19:08:22 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_bundle_route.py
+- result: CLEAN
+- what: Read updated `selftest_accept_bundle_route.py` whole against `work-router/boundary.md` and `one-decider/boundary.md`. Verified `one_home_five_tickets_one_start` now checks five test-proven tickets route as one Codex bundle (`plan_rows`, `whole_packets`, `bundle_members`, and `bundled`). All 6 acceptance scenarios passed in 0.4 s with isolated temp state. Marked clean at `b506945675b`. `gemini_scan_census.py` reads `RESULT: 0 left of 2297 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
