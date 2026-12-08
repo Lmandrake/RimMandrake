@@ -37,7 +37,23 @@ TOP = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, os.path.join(TOP, "src", "RimMandrake", "Utils"))
 from rule_prose import is_rule_prose, warning  # noqa: E402
 
-CLARIFY_DIR = os.environ.get("CLEAR_FINDINGS_TOOLS") or os.path.expanduser("~/.claude/skills/clear-findings/tools")
+# the skill link first; a machine with no link (the Work Desktop) reads the skill's home repo
+CLARIFY_HOMES = ("~/.claude/skills/clear-findings/tools", "~/dev/MandrakeWorkflows/skills/clear-findings/tools")
+
+
+def clarify_dir(env=None):
+    """-> the folder of clarify.py: CLEAR_FINDINGS_TOOLS, else the first of CLARIFY_HOMES that holds it, else the link."""
+    env = os.environ if env is None else env
+    if env.get("CLEAR_FINDINGS_TOOLS"):
+        return env["CLEAR_FINDINGS_TOOLS"]
+    for home in CLARIFY_HOMES:
+        path = os.path.expanduser(home)
+        if os.path.isfile(os.path.join(path, "clarify.py")):
+            return path
+    return os.path.expanduser(CLARIFY_HOMES[0])
+
+
+CLARIFY_DIR = clarify_dir()
 
 
 def load_clarify():

@@ -14,6 +14,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tarfile
 import time
 if __package__:
     from .settings_source import settings_path
@@ -142,6 +143,184 @@ def bundle_bytes(d):
                 seen.add((st.st_dev, st.st_ino))
                 n += st.st_size
     return n
+
+
+_BUNDLE_KNOWN = frozenset((
+    "HEAD", "carry", "diff.patch", "real.patch", "index.patch",
+    "deleted", "untracked.tar", "real_untracked.tar", "ignored.tar", "commits.bundle",
+))
+
+
+def _patch_files(raw_bytes):
+    """-> deduplicated list of file paths named in a git/unified patch."""
+    files, seen = [], set()
+    in_hunk = False
+    after_minus = False
+    for line in raw_bytes.decode("utf-8", errors="replace").splitlines():
+        path = None
+        if line.startswith("diff --git "):
+            in_hunk = False
+            after_minus = False
+            rest = line[len("diff --git "):]
+            if " b/" in rest:
+                path = rest.rsplit(" b/", 1)[1].strip()
+            elif '" "b/' in rest:
+                path = rest.rsplit('" "b/', 1)[1].rstrip('"').strip()
+        elif line.startswith("@@ "):
+            in_hunk = True
+            after_minus = False
+        elif not in_hunk and line.startswith("--- "):
+            after_minus = True
+        elif not in_hunk and after_minus and line.startswith("+++ "):
+            after_minus = False
+            target = line[4:].strip()
+            if target != "/dev/null":
+                if target.startswith("b/"):
+                    target = target[2:]
+                elif target.startswith('"b/'):
+                    target = target[3:].rstrip('"')
+                path = target
+        else:
+            after_minus = False
+        if path and path not in seen:
+            seen.add(path)
+            files.append(path)
+    return files
+
+
+def _strip_tar_prefix(name):
+    """Strip leading './' or '/' path prefixes without stripping a dotfile's leading '.'."""
+    return re.sub(r"^(?:\./)+", "", name).lstrip("/")
+
+
+def _add_unique(dst, seen, items):
+    for item in items:
+        if item and item not in seen:
+            seen.add(item)
+            dst.append(item)
+
+
+def inspect_bundle(bundle):
+    """Inspect a clone-return bundle directory and classify what unlanded work it holds.
+
+    -> dict with keys:
+      status: "empty" | "unlanded" | "could_not_look"
+      bundle: bundle path
+      patches: list of non-empty patch file paths (diff.patch, real.patch, index.patch)
+      artifacts: list of other non-empty work file paths (deleted, real_untracked.tar, commits.bundle, etc.)
+      changed_files: deduplicated list of changed/deleted/untracked file paths
+      ignored_only: True when status == "empty" and ignored.tar was present
+      why: plain explanation (starts with "COULD NOT LOOK:" when status == "could_not_look")
+    """
+    if not bundle:
+        return {"status": "empty", "bundle": bundle, "patches": [], "artifacts": [],
+                "changed_files": [], "ignored_only": False, "why": "no bundle"}
+    try:
+        entries = sorted(os.listdir(bundle))
+    except OSError as e:
+        return {"status": "could_not_look", "bundle": bundle, "patches": [], "artifacts": [],
+                "changed_files": [], "ignored_only": False,
+                "why": "COULD NOT LOOK: bundle %s could not be read (%s)" % (bundle, e)}
+
+    patches, artifacts, changed, seen_files = [], [], [], set()
+    ignored_present = False
+
+    def blind(path, err):
+        return {"status": "could_not_look", "bundle": bundle, "patches": [], "artifacts": [],
+                "changed_files": [], "ignored_only": False,
+                "why": "COULD NOT LOOK: %s could not be read (%s)" % (path, err)}
+
+    for name in ("diff.patch", "real.patch", "index.patch"):
+        if name not in entries:
+            continue
+        p = os.path.join(bundle, name)
+        try:
+            with open(p, "rb") as f:
+                raw = f.read()
+        except OSError as e:
+            return blind(p, e)
+        if raw.strip():
+            patches.append(p)
+            _add_unique(changed, seen_files, _patch_files(raw))
+
+    if "deleted" in entries:
+        p = os.path.join(bundle, "deleted")
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                raw_del = f.read()
+        except OSError as e:
+            return blind(p, e)
+        del_paths = [x for x in (raw_del.split("\0") if "\0" in raw_del else raw_del.splitlines()) if x.strip()]
+        if del_paths:
+            artifacts.append(p)
+            _add_unique(changed, seen_files, del_paths)
+
+    if "real_untracked.tar" in entries:
+        p = os.path.join(bundle, "real_untracked.tar")
+        try:
+            with tarfile.open(p) as tf:
+                members = [_strip_tar_prefix(m.name) for m in tf.getmembers() if not m.isdir()]
+        except (OSError, tarfile.TarError) as e:
+            return blind(p, e)
+        if members:
+            artifacts.append(p)
+            _add_unique(changed, seen_files, members)
+    elif "untracked.tar" in entries:
+        p = os.path.join(bundle, "untracked.tar")
+        try:
+            with tarfile.open(p) as tf:
+                members = [_strip_tar_prefix(m.name) for m in tf.getmembers() if not m.isdir()]
+        except (OSError, tarfile.TarError) as e:
+            return blind(p, e)
+        real_members = [m for m in members if not m.startswith(POOL_NOISE)]
+        if real_members:
+            artifacts.append(p)
+            _add_unique(changed, seen_files, real_members)
+
+    if "commits.bundle" in entries:
+        p = os.path.join(bundle, "commits.bundle")
+        try:
+            with open(p, "rb") as f:
+                head = f.read(1)
+        except OSError as e:
+            return blind(p, e)
+        if head:
+            artifacts.append(p)
+
+    if "ignored.tar" in entries:
+        p = os.path.join(bundle, "ignored.tar")
+        try:
+            with tarfile.open(p):
+                pass
+        except (OSError, tarfile.TarError) as e:
+            return blind(p, e)
+        ignored_present = True
+
+    for name in entries:
+        if name in _BUNDLE_KNOWN:
+            continue
+        p = os.path.join(bundle, name)
+        try:
+            if os.path.isdir(p):
+                os.listdir(p)
+                artifacts.append(p)
+                _add_unique(changed, seen_files, [name])
+            else:
+                with open(p, "rb") as f:
+                    if f.read(1):
+                        artifacts.append(p)
+                        _add_unique(changed, seen_files, [name])
+        except OSError as e:
+            return blind(p, e)
+
+    if patches or artifacts:
+        return {"status": "unlanded", "bundle": bundle, "patches": patches, "artifacts": artifacts,
+                "changed_files": changed, "ignored_only": False,
+                "why": "%d work file(s), %d changed file(s)" % (len(patches) + len(artifacts), len(changed))}
+    why = ("ignored files only (diff.patch and real.patch are empty)" if ignored_present
+           else "no unlanded work (diff.patch and real.patch are empty)")
+    return {"status": "empty", "bundle": bundle, "patches": [], "artifacts": [],
+            "changed_files": [], "ignored_only": ignored_present, "why": why}
 
 
 def pilot_tier(clone, agent, default):

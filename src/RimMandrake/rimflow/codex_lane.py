@@ -361,6 +361,25 @@ def eligible(it, rx, now):
     return True, "its check fails and runs a test"
 
 
+OUTSIDE_READ_PREFIX = "RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_"
+
+
+def review_read(iid, it):
+    """-> True for a ticket whose work is a read of work already made: a blind review of new machinery (kind_of), a
+    fresh reader ticket (fresh_reader.is_reader) or an outside-review read (outside_review_lander.TICKET_PREFIX)."""
+    from fresh_reader import is_reader
+
+    it = it or {}
+    return (kind_of(it) == "review" or is_reader(it) or str(iid).startswith(OUTSIDE_READ_PREFIX)
+            or str(it.get("title") or "").startswith("Read outside-review branch"))
+
+
+def placement_rank(iid, it):
+    """-> the order in which one tick places tickets on the lane's slots: 0 a build or a fix, 1 a review read; tickets
+    of one rank keep the facts' order. The rule: a fix or a build comes before a review read."""
+    return 1 if review_read(iid, it) else 0
+
+
 def kind_of(it):
     """-> "review" for a blind review ticket of new machinery (its title and its `new_machinery_review.py holds`
     check), else "build"."""
@@ -653,7 +672,9 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
     cst["last"] = {"at": now, "sends": share_r[0],
                    "why": "%s; %s" % (room_r[1], share_r[1]) if share_r[0] else share_r[1]}
     runs = facts.get("runs")
-    for iid, it in items.items():
+    # a build or a fix first, then a review read: a read never takes the last free slot while a fix waits in the same
+    # tick (2026-12-08: four outside-review reads held Archmagi's Gemini slots)
+    for iid, it in sorted(items.items(), key=lambda kv: placement_rank(kv[0], kv[1])):
         if iid in out["take"]:
             continue
         # a live bundle's member or a live run's item is that run's work, and runs that could not be read may hold it:
@@ -689,25 +710,30 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 out["return_to_claude"].append(iid)
                 row(iid, "codex_return_to_claude", "Codex lane returns this ticket to Claude: " + repair)
                 continue
-        if (gemini is not None and not repair and not gemini.get("desktop_ok") and ordered_gemini_with_check(it)
-                and gemini_order_fit(iid, it, r, now, with_check=True)):
+        handed_back = gemini is not None and iid in (gemini.get("desktop_handed_back") or ())
+        if (gemini is not None and not repair and (not gemini.get("desktop_ok") or handed_back)
+                and ordered_gemini_with_check(it) and gemini_order_fit(iid, it, r, now, with_check=True)):
             # ordered to Gemini WITH a check: only the Work Desktop worker's marked-ticket pass takes it, and that
             # machine cannot take a whole job now (stale, refused or marked down), so Archmagi's own Gemini does
             # (2026-12-07: five such tickets waited while Archmagi held 0 of 4 slots). An open take there is skipped
-            # above, so no second worker starts.
+            # above, so no second worker starts. A ticket that the Work Desktop handed back (its last end in
+            # claims.jsonl) goes to Archmagi the same way (2026-12-08: the router fix waited from 4:42 AM PST after
+            # the worker handed it back, "asks for the account plan").
             out["take"].append(iid)
+            desk_no = ("the Work Desktop handed it back" if handed_back and gemini.get("desktop_ok") else
+                       "the Work Desktop takes none now (%s)" % _one(gemini.get("desktop_why"), 160))
             if not gemini.get("ok") or gemini["live"] >= gemini["max_live"]:
                 local = (_one(gemini.get("why"), 160) if not gemini.get("ok")
                          else "its %d slots are full" % gemini["max_live"])
-                row(iid, "gemini_waits", "it is ordered to Gemini; the Work Desktop takes none now (%s) and Archmagi "
-                    "waits for Gemini room (%s)" % (_one(gemini.get("desktop_why"), 160), local))
+                row(iid, "gemini_waits", "it is ordered to Gemini; %s and Archmagi waits for Gemini room (%s)"
+                    % (desk_no, local))
                 continue
             gemini["live"] += 1
             out["send"].append(iid)
             out["kinds"][iid] = "gemini"
-            row(iid, "gemini_send", "ordered to Gemini, and the Work Desktop takes no whole job now (%s): Archmagi's "
-                "Gemini builds it; the lane lands it only when its check holds on the published result (%s)%s"
-                % (_one(gemini.get("desktop_why"), 160), _one(gemini.get("why"), 100), gemini_slots(None)))
+            row(iid, "gemini_send", "ordered to Gemini, and %s: Archmagi's Gemini builds it; the lane lands it only "
+                "when its check holds on the published result (%s)%s"
+                % (desk_no, _one(gemini.get("why"), 100), gemini_slots(None)))
             continue
         if gemini is not None and not repair and gemini_order_fit(iid, it, r, now):
             # ordered to Gemini with no outcome check: the Work Desktop worker's marked-ticket pass hands such a ticket
@@ -836,16 +862,30 @@ def picture_product(item):
                           r" (?:an? |the )?(?:sprites?|pictures?|images?))\b", text, re.I))
 
 
-def sync_host_results(cst, reader=None):
-    """Read each remote attempt by its key. A failed lookup never frees it."""
+# A Work Desktop send whose job folder is not on origin/main this long after the send never reached the worker's queue.
+# budget: danger=a send still on its way is voided and sent twice; evidence=the send publishes its folder before it
+# budget: records `sent` (gemini_lane.desktop_send), so the folder is on origin/main within one publish; two sends of
+# budget: 2026-12-07 whose folder never landed held Work Desktop slots for 25 h; longest=one ./publish (LD.LAUNCH_TIMEOUT_S).
+DESKTOP_NO_FOLDER_S = 30 * 60
+
+
+def sync_host_results(cst, reader=None, now=None):
+    """Read each remote attempt by its key. A failed lookup never frees it. A Work Desktop send whose job folder is not
+    on origin/main DESKTOP_NO_FOLDER_S after the send reads as refused before pickup: it spends no try and is sent
+    again (boundary: a work desktop send whose folder never reached origin is sent again)."""
     from codex_host import read
     from gemini_lane import WORK_DESKTOP, desktop_read
 
+    now = time.time() if now is None else now
     for rec in (cst.get("items") or {}).values():
         if rec.get("state") not in ("sent", "unknown") or not rec.get("host"):
             continue
         get = desktop_read if rec["host"] == WORK_DESKTOP else read
         reply = (reader or get)(rec["host"], rec["attempt"])
+        if (reply and reply.get("no_folder") and reply.get("alive") is None
+                and now - float(rec.get("at") or now) >= DESKTOP_NO_FOLDER_S):
+            reply = dict(reply, alive=False, refused=True,
+                         why="its job folder never reached origin/main: the Work Desktop worker never saw the send")
         rec["remote_alive"] = None if reply is None else reply.get("alive")
         if rec.get("direct") and rec["remote_alive"] is None:
             rec["admission_why"] = (reply or {}).get("why") or f"COULD NOT LOOK: {rec['host']} has no attempt reply"
@@ -1686,7 +1726,7 @@ def step(cfg, st, facts, now, fx, apply, account):
         cst = st.setdefault("codex_lane", {})
         if not lane_cfg(cfg).get("enabled") and not cst.get("items"):
             return facts, []
-        sync_host_results(cst, fx.get("codex_remote_read"))
+        sync_host_results(cst, fx.get("codex_remote_read"), now=now)
         room_r = room((fx["codex_notice"] if "codex_notice" in fx else read_notice)(), now)
         share_r = share((fx["codex_advice"] if "codex_advice" in fx else read_advice)())
         alive = fx.get("codex_alive", unit_alive)
@@ -1829,8 +1869,12 @@ def gemini_room(cfg, cst, facts, now, fx, available):
         landed = (fx["gemini_desktop_landed"]() if "gemini_desktop_landed" in fx else desktop_landed())
     except (OSError, ValueError) as e:      # unread: every sent job counts, as before, and says so
         landed, cst["gemini_landed_why"] = {}, "COULD NOT LOOK at %s: %s" % (DESKTOP_CLAIMS, _one(e, 200))
+    try:
+        handed = (fx["gemini_desktop_handed_back"]() if "gemini_desktop_handed_back" in fx else desktop_handed_back())
+    except (OSError, ValueError) as e:      # unread: the lane leaves such a ticket to the Work Desktop, as before
+        handed, cst["gemini_handed_why"] = set(), "COULD NOT LOOK at %s: %s" % (DESKTOP_CLAIMS, _one(e, 200))
     room.update(ok=ok, why=why, desktop_ok=desk_ok, desktop_why=desk_why or "", desktop_takes=set(takes),
-                desktop_landed=landed)
+                desktop_landed=landed, desktop_handed_back=set(handed))
     cst["gemini_last"] = {"at": now, "ok": ok, "why": why, "desktop_ok": desk_ok, "desktop_why": desk_why or ""}
     return room
 
@@ -1880,6 +1924,42 @@ def desktop_takes(path=None, now=None):
         name = ticket[len("whole_job:"):] if ticket.startswith("whole_job:") else None
         out.add(name.rsplit("-", 1)[0] if name else ticket)
     return out
+
+
+def desktop_handed_back(path=None):
+    """-> the ledger items whose last end of the Work Desktop worker in its claims file is `handed_back` (a whole job's
+    key whole_job:<ITEM>-<hex> names its item): the worker asked for something that only Archmagi has (the account
+    plan, the control store, a systemd unit). A selftest reads none."""
+    import list_dispatch as LD
+    import test_process
+
+    if path is None:
+        if test_process.under_test():
+            return set()
+        path = os.path.join(LD.REPO, DESKTOP_CLAIMS)
+    if not os.path.exists(path):
+        return set()
+    st = os.stat(path)
+    key = (path, st.st_mtime_ns, st.st_size)       # the router asks once per offer: one read per change of the file
+    if _HANDED_BACK_CACHE.get("key") == key:
+        return set(_HANDED_BACK_CACHE["value"])
+    last = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            ticket = rec.get("ticket")
+            if not ticket or rec.get("event") != "end":
+                continue
+            name = ticket[len("whole_job:"):] if ticket.startswith("whole_job:") else None
+            last[name.rsplit("-", 1)[0] if name else ticket] = rec.get("outcome")
+    value = {iid for iid, outcome in last.items() if outcome == "handed_back"}
+    _HANDED_BACK_CACHE.update(key=key, value=frozenset(value))
+    return value
+
+
+_HANDED_BACK_CACHE = {}
 
 
 def desktop_landed(path=None):
@@ -1990,6 +2070,13 @@ def desktop_refuses(iid, it):
         return "it takes no ticket whose mod could not be read"
     if mod_item(it) or mw.get("names") or str(it.get("home") or "").startswith("game:"):
         return "it takes offline pipeline work, never a mod's or a game's"
+    try:
+        handed = desktop_handed_back()
+    except (OSError, ValueError):       # unread: the Work Desktop is not refused for it, as before
+        handed = set()
+    if iid in handed:
+        return ("its worker handed this ticket back (it asked for what only Archmagi has: the account plan, the "
+                "control store, a systemd unit)")
     return None
 
 
@@ -2270,7 +2357,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
         rec = recs.get(iid) or {}
         if routed and rec.get("direct") and rec.get("state") == "sent" and not rec.get("request"):
             if rec.get("host"):
-                sync_host_results({"items": {iid: rec}}, fx.get("codex_remote_read"))
+                sync_host_results({"items": {iid: rec}}, fx.get("codex_remote_read"), now=now)
             if sent_alive(rec, fx.get("codex_alive") or unit_alive) is False:
                 rec.update(state="whole_returned", why="the host confirmed the unit ended or never started")
                 LD._write(path, st)
@@ -2514,8 +2601,18 @@ def codex_prompt(job, clone, job_dir=None):
                          check_cmd=eff[4:] if eff.startswith("cmd:") else eff)
 
 
+def clone_name(iid, job, now=None):
+    """-> the `cx-` scratch clone name of one job: the ticket id's first 30 characters, a short hash of the whole id and
+    its job, and the second. The hash keeps apart two sends of one tick whose ids share the first 30 characters (the
+    outside-review reads of 2026-12-08 shared one name and all but one ended void at each tick)."""
+    import hashlib
+    tag = hashlib.sha1(("%s|%s" % (iid, job)).encode("utf-8")).hexdigest()[:8]
+    return "cx-%s-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:30].strip("-"), tag,
+                            int(time.time() if now is None else now))
+
+
 def make_clone(iid, job, *, fetch=False):
-    name = "cx-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:30].strip("-"), int(time.time()))
+    name = clone_name(iid, job)
     argv = [sys.executable, os.path.join(UTILS, "scratch_clone.py"), "clone", "codex lane " + iid,
             "--name", name, "--slim"]
     if fetch:

@@ -1210,23 +1210,56 @@ def clone_return_text(rec, outcome, steps):
         rec["unit"], rec["item"], rec["clone"], outcome, "; ".join(steps), rec["item"])
 
 
-def clone_return_handoff(rec, now, steps, root, failure=None):
-    """Write beside the old line during shadow rollout. A write fault leaves the return intact."""
+def _bundle_detail(bundle_info):
+    """-> concise fact string for a bundle inspection result (changed files first, then patch/artifact paths, or why)."""
+    if bundle_info["status"] == "unlanded":
+        parts = []
+        if bundle_info.get("changed_files"):
+            parts.append("changed files: %s" % ", ".join(bundle_info["changed_files"]))
+        work_paths = list(bundle_info.get("patches") or []) + list(bundle_info.get("artifacts") or [])
+        if work_paths:
+            parts.append("patches: %s" % ", ".join(work_paths))
+        return "; ".join(parts) if parts else bundle_info.get("why") or "unlanded work"
+    return bundle_info.get("why") or bundle_info["status"]
+
+
+def clone_return_handoff(rec, now, steps, root, failure=None, bundle_info=None, line_text=None):
+    """Write the clone-return hand-off record in the form. A write fault leaves the return intact.
+    -> the hand-off record written (or None when none was written or writing failed)."""
     import handoff_record as H
 
     try:
         if failure is None:
             H.settle_returned_clone(rec["clone"], now=H.parse_iso(iso(now)))
+            if bundle_info is None:
+                return None
+            if not (os.environ.get(H.ENV_JOURNAL)
+                    or os.path.isdir(os.path.dirname(os.path.abspath(H.journal_path())))):
+                return None
+            status = bundle_info["status"]
+            kind = "clone returned clean" if status == "empty" else "clone returned, leftovers bundled"
+            outcome = "alarm" if status == "could_not_look" else "info"
+            evidence = "run:%s; bundle:%s; %s" % (rec["unit"], bundle_info["bundle"], _bundle_detail(bundle_info))
+            raw = {"writer": "detached_helper", "ticket": rec["item"] or "none",
+                   "about": "clone:" + rec["clone"], "kind": kind, "outcome": outcome, "reason": "-",
+                   "evidence": evidence, "at": iso(now)}
+            if line_text:
+                raw["text"] = "DETACHED RUN ENDED: " + line_text
+            written, _ = H.shadow_write(raw, now=now, once_per_run=True)
+            return written
         elif os.path.isdir(os.path.dirname(os.path.abspath(H.journal_path()))):
             ticket = rec["item"]
             ticket_state = H.ledger_state(ticket)
-            H.write({"writer": "detached_helper", "kind": H.CLONE_KEEP_KIND, "reason": "clone-kept",
-                     "outcome": "failed", "ticket": ticket if ticket_state else "none", "ticket_state": ticket_state,
-                     "about": "clone:" + rec["clone"], "evidence": record_path(rec["unit"], root),
-                     "next_act": failure, "text": "DETACHED RUN ENDED: " + clone_return_text(rec, "KEPT", steps),
-                     "at": iso(now)})
+            written, _ = H.write({"writer": "detached_helper", "kind": H.CLONE_KEEP_KIND, "reason": "clone-kept",
+                                  "outcome": "failed", "ticket": ticket if ticket_state else "none",
+                                  "ticket_state": ticket_state, "about": "clone:" + rec["clone"],
+                                  "evidence": record_path(rec["unit"], root), "next_act": failure,
+                                  "text": "DETACHED RUN ENDED: " + clone_return_text(rec, "KEPT", steps),
+                                  "at": iso(now)})
+            return written
     except (OSError, H.Refused) as e:
         steps.append("handoff journal FAILED: %s" % e)
+    return None
 
 
 def kept_why(rec, reason, now, root=None):
@@ -1331,6 +1364,9 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         told.append(bundle)
         if not publish_ledger:  # its dirty ledger lines ride in the bundle; a note's publish would send them upstream too
             return
+        import run_store as R
+        if R.inspect_bundle(bundle)["status"] == "empty":
+            return
         text = ("DETACHED run %s left work no remote had; its clone %s is bundled at %s and goes back to the pool. %s" % (
             unit, clone, bundle, "If an account switch or a fleet stop killed the run, stop_resume.py carries it on and "
             "its brief names this bundle: do not restore it by hand." if carry else "NEXT: restore it from that bundle "
@@ -1345,6 +1381,10 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     except Exception as e:  # noqa: BLE001  never lose the clone to a surprise: it stays
         bundle, kept = None, "eviction raised: %s" % str(e)
     steps.append("bundle " + (bundle or "none (nothing left to bundle)"))
+    bundle_info = None
+    if bundle and not kept:
+        import run_store as R
+        bundle_info = R.inspect_bundle(bundle)
     if kept:
         steps.append("KEPT: " + kept)
     elif not os.path.isdir(clone):
@@ -1362,7 +1402,21 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     rec.update(return_steps=steps, bundle=bundle)
     if not kept:
         rec["returned"] = now
-    clone_return_handoff(rec, now, steps, root, failure=kept or None)
+    bundle_line_text = None
+    if bundle_info is not None:
+        bundle_outcome = "returned, leftovers bundled at %s (%s)" % (bundle, _bundle_detail(bundle_info))
+        bundle_line_text = clone_return_text(rec, bundle_outcome, steps)
+    bundle_rec = clone_return_handoff(
+        rec, now, steps, root, failure=kept or None, bundle_info=bundle_info, line_text=bundle_line_text)
+    if kept:
+        line_owed = True
+    elif bundle:
+        import handoff_record as _HR
+        line_owed = bundle_rec is None or _HR.old_line_owed(bundle_rec)
+        if not line_owed:
+            steps.append("clone return quiet: %s -> %s" % (bundle_rec.get("kind"), bundle_rec.get("to")))
+    else:
+        line_owed = False
     write_record(rec, root)
     if carry and not kept:     # stop_resume waits for the return: start its sweep now (RIMMANDRAKE_FIX_ACCOUNT_SWITCH_KILLED_RUNS_GET_NO_CONTINUATION)
         try:
@@ -1376,15 +1430,17 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     try:    # silent, beside the delivery (run_end_class.py); never raises
         import run_end_class as REC
         REC.note_end({"kind": "clone_return", "unit": unit, "item": item, "bundle": bundle, "kept": kept,
-                      "steps": steps}, bool(bundle or kept))
+                      "steps": steps}, bool(line_owed))
     except Exception:  # noqa: BLE001 - classing changes no delivery
         pass
-    if (bundle or kept) and not os.path.isdir(os.path.dirname(os.path.abspath(log_path or conductor_log_path()))):
+    if line_owed and not os.path.isdir(os.path.dirname(os.path.abspath(log_path or conductor_log_path()))):
         steps.append("no conductor log on this host (%s)" % (log_path or conductor_log_path()))     # SteveDesktop: none
-    elif bundle or kept:
+    elif line_owed:
         try:
-            outcome = "KEPT" if kept else "returned, leftovers bundled at %s" % bundle
-            conductor_line(clone_return_text(rec, outcome, steps), now, log_path)
+            if kept:
+                conductor_line(clone_return_text(rec, "KEPT", steps), now, log_path)
+            else:
+                conductor_line(bundle_line_text, now, log_path, record=bundle_rec)
         except Exception as e:  # noqa: BLE001
             steps.append("conductor log FAILED: %s" % e)
     return (1 if kept else 0), "%s %s: %s" % ("KEPT" if kept else "RETURNED", unit, "; ".join(steps))

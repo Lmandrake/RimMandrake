@@ -694,6 +694,103 @@ def t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session():
     assert GW.whole_job_receipt_state_for_end("slot could not finish: session crashed") == "error"
 
 
+def t_a_take_with_no_end_and_no_live_job_is_released_at_pass_start():
+    """2026-12-02 to 2026-12-08: 12 takes of the Work Desktop had no end (the process that took each one ended). The
+    Archmagi lane read each as held by the worker and started the ticket nowhere; a whole job's receipt stayed
+    `running` and held a Work Desktop slot. At a pass start no slot job is live: each open take of this machine ends."""
+    upstream, coord, state = _make_git_fixture("orphan_takes")
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+    job = "ITEM_X-0123abcd"
+    (coord / GW.JOBS_REL / job).mkdir(parents=True, exist_ok=True)
+    (coord / GW.JOBS_REL / job / "receipt.json").write_text(
+        json.dumps({"attempt": job, "state": "running", "started_at": NOW - 7200}) + "\n", encoding="utf-8")
+    lines = [{"event": "take", "ticket": "RM_ORPHAN", "machine": "WorkDesktop", "claim_id": "gw-1",
+              "time": "2026-12-01T10:00:00Z"},
+             {"event": "take", "ticket": "whole_job:" + job, "machine": "WorkDesktop", "claim_id": "gw-2",
+              "time": "2026-12-01T11:00:00Z"},
+             {"event": "take", "ticket": "RM_ENDED", "machine": "WorkDesktop", "claim_id": "gw-3",
+              "time": "2026-12-01T09:00:00Z"},
+             {"event": "end", "ticket": "RM_ENDED", "machine": "WorkDesktop", "claim_id": "gw-3", "outcome": "landed",
+              "reason": "x", "sha": "abc", "time": "2026-12-01T09:30:00Z"},
+             {"event": "take", "ticket": "RM_OTHER_MACHINE", "machine": "Elsewhere", "claim_id": "gw-4",
+              "time": "2026-12-01T10:00:00Z"}]
+    (coord / GW.CLAIMS_REL).write_text("".join(json.dumps(r) + "\n" for r in lines), encoding="utf-8")
+    _git(coord, "add", "--all")
+    _git(coord, "commit", "-m", "orphan takes")
+    _git(coord, "push", "origin", "main")
+    res = GW.run_slots_pass(
+        repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord), slot_syncer=sync_repo,
+        events_reader=lambda: [], slot_publisher=publish_repo,
+        session_runner=lambda *a, **k: {"rc": 0},
+    )
+    assert res["action"] in ("slots_done", "idle"), res
+    sync_repo(coord)
+    recs = GW.read_claims(coord / GW.CLAIMS_REL)
+    ends = {r["ticket"]: r for r in recs if r["event"] == "end"}
+    for t, cid in (("RM_ORPHAN", "gw-1"), ("whole_job:" + job, "gw-2")):
+        assert t in ends and ends[t]["claim_id"] == cid and ends[t]["outcome"] == "left", (t, ends.get(t))
+        assert ends[t]["reason"].startswith(GW.ORPHAN_END_PREFIX), ends[t]
+    assert "RM_OTHER_MACHINE" not in ends, "a take of another machine was released: %s" % ends
+    assert len([r for r in recs if r["event"] == "end" and r["ticket"] == "RM_ENDED"]) == 1, recs
+    receipt = json.loads((coord / GW.JOBS_REL / job / "receipt.json").read_text(encoding="utf-8"))
+    assert receipt["state"] == "void" and receipt.get("started_at") == NOW - 7200, receipt
+    assert GW.replay_claims(recs)["stalled_streak"].get("RM_ORPHAN", 0) == 0, "a release counted as a stalled session"
+    # the two hand releases of 2026-12-08 (one per take, from two windows) count as no stalled session either
+    hand = [{"event": "end", "ticket": "RM_H", "claim_id": "gw-9", "outcome": "left", "sha": None,
+             "reason": "released orphaned take: no active slot running on Work Desktop"},
+            {"event": "end", "ticket": "RM_H", "claim_id": "gw-9", "outcome": "left", "sha": None,
+             "reason": "taken back by the Conductor on Archmagi at the user's order of 6:35 AM"}]
+    assert GW.replay_claims(hand)["stalled_streak"].get("RM_H", 0) == 0, GW.replay_claims(hand)["stalled_streak"]
+    import codex_lane as CL
+    assert CL.desktop_takes(str(coord / GW.CLAIMS_REL), now=NOW) == {"RM_OTHER_MACHINE"}, \
+        CL.desktop_takes(str(coord / GW.CLAIMS_REL), now=NOW)
+    # STAYS GREEN: a take that a live slot job holds is not released
+    assert [t["ticket"] for t in GW.orphan_takes(lines[:2], "WorkDesktop", live_keys={"RM_ORPHAN"})] == [
+        "whole_job:" + job]
+
+
+def t_a_slot_repairs_its_faults_of_form_and_the_job_goes_on():
+    """2026-12-03 and 2026-12-08: 'slot sync failed: REFUSED: 1 dirty file(s) really overlap upstream's change:
+    infrastructure/agents/outside_reviewer_log.md' ended 5 takes; 2026-12-07 7:13 PM PST a stale slot-2
+    .git/index.lock that no process held refused the publish of a finished fix. Each is a fault of form: the slot
+    repairs it and the job goes on."""
+    upstream, coord, state = _make_git_fixture("slot_form")
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+    state.mkdir(parents=True, exist_ok=True)
+    slot = Path(GW.ensure_slot_checkout(str(coord), str(state), "slot-1"))
+    # a session of an earlier job left the log dirty, and a killed git left the index lock
+    (slot / GW.LOG_REL).write_text("# Outside Reviewer Log\nan entry that never landed\n", encoding="utf-8")
+    old = time.time() - 4 * 3600
+    lock = slot / ".git" / "index.lock"
+    lock.write_text("", encoding="utf-8")
+    os.utime(str(lock), (old, old))
+    # upstream changes the same log line
+    (coord / GW.LOG_REL).write_text("# Outside Reviewer Log\nupstream entry\n", encoding="utf-8")
+    _git(coord, "commit", "-m", "upstream log", "--", GW.LOG_REL)
+    _git(coord, "push", "origin", "main")
+
+    def session(prompt, model, cwd, session_dir, timeout=None):
+        (Path(cwd) / "docs").mkdir(parents=True, exist_ok=True)
+        (Path(cwd) / "docs" / "RM_FORM.txt").write_text("DONE_RM_FORM\n", encoding="utf-8")
+        stale = Path(cwd) / ".git" / "index.lock"       # a git the session ran was killed and left its lock
+        stale.write_text("", encoding="utf-8")
+        os.utime(str(stale), (old, old))
+        return {"rc": 0, "answer": "done"}
+
+    res = GW.run_slots_pass(
+        repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord), slot_syncer=sync_repo,
+        events_reader=lambda: [_ev_file("RM_FORM", effect="path-has:docs/RM_FORM.txt::DONE_RM_FORM")],
+        slot_publisher=publish_repo, session_runner=session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda act, rel: (True, "OK"), sync_retry_wait_s=0, sleep_fn=lambda s: None,
+    )
+    assert [r["action"] for r in res["results"]] == ["landed"], res
+    kept = list(Path(state, "slot_dirt", "slot-1").glob("*/*"))
+    assert len(kept) == 1 and "never landed" in kept[0].read_text(encoding="utf-8"), kept
+
+
 def main():
     tests = (
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
@@ -707,6 +804,8 @@ def main():
         t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again,
         t_a_ticket_the_archmagi_lane_holds_is_not_taken,
         t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session,
+        t_a_take_with_no_end_and_no_live_job_is_released_at_pass_start,
+        t_a_slot_repairs_its_faults_of_form_and_the_job_goes_on,
     )
     bad = 0
     for fn in tests:

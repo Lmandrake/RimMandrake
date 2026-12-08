@@ -117,6 +117,12 @@ on the owner's own line, so the reader is Opus.
 - **one-list-for-a-meaning-nobody-finds.** `guiding_prose.py unfindable` files one ledger item for a term in a file, with
   the file, the line, the term and the exact question. A later question on that term and file is a note on that item. An
   entry with no question is refused.
+- **the-lint-is-found-in-its-home-repo.** With `CLEAR_FINDINGS_TOOLS` unset, the lint loads `clarify.py` from the
+  skill link `~/.claude/skills/clear-findings/tools`, and on a machine with no such link from the skill's home repo
+  `~/dev/MandrakeWorkflows/skills/clear-findings/tools`. Failure that happened: the Work Desktop has no skill link, so
+  `selftest_footer_prose.py` read "UNMEASURED: the STE lint clarify.py is not in
+  /Users/mandrake/.claude/skills/clear-findings/tools" and its publish of a finished whole job was refused
+  (`RIMMANDRAKE_QUIET_CLONE_RETURN_NOTICE_WITH_NOTHING_LEFT`, 2026-12-08 2:02 AM PST).
 - **the-recheck-sees-a-dead-check.** `guiding_prose.py recheck` writes its reading only as `ok` when a planted fault
   went through a real throwaway `publish.py` and came back, and when the launch path returned one too. A check cut out
   of either door reads `ok: false` with the cause. The launch door is played twice: as the Conductor window (the

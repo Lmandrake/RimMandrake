@@ -233,6 +233,15 @@ SLOT_SYNC_TRIES = 3
 SLOT_SYNC_RETRY_PAUSE = 60  # seconds between tries; spaces them, ends no work
 # A take that ended before its session started: the end's reason starts so. It is no stalled session (see replay_claims).
 SYNC_END_PREFIX = "slot could not finish: slot sync failed"
+# The reason of an end that a pass writes for a take of this machine with no end: no slot job of an earlier pass is live
+# at a pass start (boundary: a_take_with_no_end_and_no_live_job_is_released_at_pass_start). No session ended here.
+ORPHAN_END_PREFIX = "released: a take with no end and no live job"
+# Ends that no session wrote: a failed slot sync, a release of a take with no end (this worker's, or one written by
+# hand on 2026-12-08: "released orphaned take: ...", "taken back by the Conductor ..."). None is a stalled session.
+NO_SESSION_END_PREFIXES = (SYNC_END_PREFIX, "released", "taken back by the Conductor")
+# Worker bookkeeping files that a session in a slot may leave dirty; a slot restores them before its sync.
+SLOT_BOOKKEEPING_RELS = ("infrastructure/agents/outside_reviewer_log.md", "infrastructure/state/gemini_worker/claims.jsonl",
+                         "infrastructure/agents/gemini_worker/STATUS.md")
 # Concurrent worker slots (guards memory exhaustion: 128 GiB RAM on MT-515497, Archmagi worst-case 8 GiB/session,
 # Work Desktop measured 284 MiB cold / 1.25 GiB active -> 4 slots <= 32 GiB worst case; see boundary.md §LIMITS).
 DEFAULT_SLOTS = 4
@@ -1606,8 +1615,8 @@ def replay_claims(records):
                 stalled[tid] = 0
                 publish_failed[tid] = rec
             elif outcome == "left":
-                if str(rec.get("reason") or "").startswith(SYNC_END_PREFIX):
-                    continue    # no session ran: a sync that failed says nothing of the ticket
+                if str(rec.get("reason") or "").startswith(NO_SESSION_END_PREFIXES):
+                    continue    # no session ran (or none ended here): it says nothing of the ticket
                 no_commit = not rec.get("sha")
                 no_log = int(rec.get("log_lines_delta") or 0) <= 0
                 if no_commit and no_log:
@@ -2418,7 +2427,66 @@ def write_whole_job_receipt(repo, job_name, state, started_at=None, ended_at=Non
 def whole_job_receipt_state_for_end(reason):
     """The receipt state of a whole job whose slot ended with `reason`. The router reads "error" as a failed try of the
     job (whole_jobs.py: "job ended: failed"). A sync that failed before the session started is no failed try: "void"."""
-    return "void" if str(reason or "").startswith(SYNC_END_PREFIX) else "error"
+    return "void" if str(reason or "").startswith((SYNC_END_PREFIX, ORPHAN_END_PREFIX)) else "error"
+
+
+def orphan_takes(records, machine, live_keys=()):
+    """-> the `take` records of `machine` in `records` that have no `end` and whose key no live slot job holds."""
+    out = []
+    for ticket, takes in replay_claims(records)["open_takes"].items():
+        if ticket in live_keys:
+            continue
+        out.extend(t for t in takes if t.get("machine") == machine)
+    return out
+
+
+def release_orphan_takes(repo, machine, now, orphans):
+    """Append one `end` (outcome `left`, reason ORPHAN_END_PREFIX) for each take in `orphans`, and turn a whole job's
+    `running` receipt into `void`. -> the repo paths written (claims.jsonl first)."""
+    claims_path = os.path.join(repo, CLAIMS_REL)
+    paths = [CLAIMS_REL]
+    for take in orphans:
+        reason = "%s (taken %s; the worker process that took it ended before its end was written)" % (
+            ORPHAN_END_PREFIX, take.get("time") or "at an unknown time")
+        append_claim_end(claims_path, ticket=take["ticket"], machine=machine, claim_id=take.get("claim_id"),
+                         now=now, outcome="left", reason=reason)
+        job = take["ticket"].removeprefix(whole_job_claim_key(""))
+        if job == take["ticket"]:
+            continue
+        rec_path = os.path.join(repo, JOBS_REL, job, "receipt.json")
+        try:
+            with open(rec_path, encoding="utf-8") as f:
+                receipt = json.load(f)
+        except (OSError, ValueError):
+            receipt = None
+        if receipt is None or receipt.get("state") == "running":
+            started = (receipt or {}).get("started_at")
+            paths.append(write_whole_job_receipt(repo, job, "void", started_at=started, ended_at=now, why=reason))
+    return paths
+
+
+def repair_slot_form(slot_repo, state_dir, slot_id, now, lock_holder_check=None):
+    """Repair the faults of form that a session or a killed git leave in a slot, before its sync: a `.git/index.lock`
+    that no live process holds is removed; a dirty worker bookkeeping file (SLOT_BOOKKEEPING_RELS) is copied to
+    `<state_dir>/slot_dirt/<slot_id>/<time>/` and restored to HEAD. -> notes, one per repair."""
+    notes = []
+    if not Path(slot_repo, ".git").is_dir():
+        return notes
+    if _clear_stale_index_lock(slot_repo, lock_holder_check):
+        notes.append("%s: removed a .git/index.lock that no live process held" % slot_id)
+    status = worker_git(slot_repo, "status", "--porcelain", "-z", "--no-renames", "--", *SLOT_BOOKKEEPING_RELS)
+    dirty = [e[3:] for e in os.fsdecode(status).split("\0") if e and e[3:] in SLOT_BOOKKEEPING_RELS]
+    if dirty:
+        keep = Path(state_dir, "slot_dirt", slot_id, time.strftime("%Y%m%dT%H%M%S", time.gmtime(now)))
+        keep.mkdir(parents=True, exist_ok=True)
+        for rel in dirty:
+            src = Path(slot_repo, rel)
+            if src.is_file():
+                shutil.copy2(str(src), str(keep / rel.replace("/", "__")))
+        default_revert_files(slot_repo, dirty)
+        notes.append("%s: restored dirty bookkeeping file(s) %s; the dirty copy is in %s" % (
+            slot_id, ", ".join(dirty), keep))
+    return notes
 
 
 def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands_off_globs=(),
@@ -4086,8 +4154,15 @@ def _publish_fix_serialized(publish_lock, slot_repo, ticket_id, message, changed
         snapshot = save_fix_patch(slot_repo, folder, changed) if is_git else None
         patch_path = str(folder / "fix.patch")
         seen_heads = set()
+        lock_retried = False
         while True:
+            if is_git:
+                _clear_stale_index_lock(slot_repo)
             ok_fix, fix_out, fix_sha = slot_pub(slot_repo, message, changed)
+            if (not ok_fix and is_git and not lock_retried and "index.lock" in str(fix_out)
+                    and _clear_stale_index_lock(slot_repo)):
+                lock_retried = True     # a killed git left the lock during the publish: a fault of form, tried again
+                continue
             if ok_fix:
                 if snapshot is not None and (folder / "fix.patch").exists():
                     (folder / "fix.patch").unlink()
@@ -4313,6 +4388,22 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             if (folder / "pending.json").exists():
                 kept_pending_tickets.add(ticket)
                 kept_pending_tickets.add(publish_failed_item(ticket))
+
+    # A take with no end and no live job holds its ticket nowhere: each pass joins its slot threads before it returns,
+    # so no slot job of an earlier pass is live now (boundary: a_take_with_no_end_and_no_live_job_is_released_at_pass_start)
+    orphans = orphan_takes(read_claims(claims_path), machine)
+    if orphans:
+        rel_paths = release_orphan_takes(repo, machine, now_fn(), orphans)
+        ok_rel, out_rel, _sha_rel = coord_pub("gemini-worker: release %d take(s) with no end and no live job"
+                                              % len(orphans), sorted(set(rel_paths)))
+        if ok_rel:
+            printer("gemini-worker: released %d take(s) with no end and no live job: %s"
+                    % (len(orphans), ", ".join(t["ticket"] for t in orphans)))
+        else:
+            printer("gemini-worker: could not publish the release of %d take(s): %s"
+                    % (len(orphans), publish_tail(out_rel)))
+            (resetter or (lambda: default_reset_unpushed_claim(repo)))()
+            default_revert_files(repo, [p for p in rel_paths if p != CLAIMS_REL])
 
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     claims = read_claims(claims_path)
@@ -4673,6 +4764,11 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             slot_synced = False
             try:
                 for try_no in range(1, SLOT_SYNC_TRIES + 1):
+                    try:
+                        for note in repair_slot_form(slot_repo, state_dir, slot_id, now_fn()):
+                            printer("gemini-worker: " + note)
+                    except (OSError, RuntimeError) as exc:      # the sync below says what still blocks it
+                        printer("gemini-worker: %s could not repair its checkout before sync: %s" % (slot_id, exc))
                     ok_pr, pr_out = prime_slot_from_coordinator(repo, slot_repo)
                     if not ok_pr:
                         printer("gemini-worker: %s could not take the coordinator's objects (%s); its own sync runs"

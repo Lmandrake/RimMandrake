@@ -236,3 +236,43 @@ names the file on that host.
 
 - **claude saving review pause admits zero claude steps but honors pipe off.** The code review pause lets an independent Gemini fresh read take a lane slot. An item stop or the game-work pause prevents the read. A Claude judge on a Codex review still waits for the review pause.
 - **a gemini hand send keeps its pinned model.** A hand send records the Gemini provider and its model on one whole job. The next tick reads the same live job. A Claude model is refused.
+
+## Gemini slots that free and fill in the right order
+
+Item `RIMMANDRAKE_REPAIR_GEMINI_PATHWAYS_LANE_AND_WORK_DESKTOP`. Readings of 2026-12-08, 3:47 AM to 6:20 AM PST (journal of the
+`rm-codex-lane-*` units, the lane state, `infrastructure/state/gemini_worker/claims.jsonl`): Archmagi's 4 Gemini slots
+held outside-review reads; the fix ticket `RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL`, ordered to Gemini,
+waited from 4:03 AM PST on and no Gemini run took it.
+
+- **a same second send gets its own scratch clone.** `make_clone` names each clone from the ticket id's first 30
+  characters, a short hash of the whole id and its job, and the second. Two tickets with the same first 30 characters,
+  sent in the same tick, get two names. Failure that happened: from 3:47 AM to 6:20 AM PST on 2026-12-08, the
+  `RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_*` reads sent in one tick shared one name; all but one ended `void` ("destination
+  path ... already exists"; "git read-tree -mu HEAD: cannot create directory") at each tick, a void spends no try, and
+  the next tick sent them again, so the four slots held reads that never ran. Test: `t_same_second_sends_get_own_clone`
+  in `selftest_codex_lane.py`.
+- **a gemini order the work desktop handed back starts on archmagi.** A ticket ordered to Gemini that has a failing
+  check waits for the Work Desktop's marked-ticket pass while that machine reads room. When the worker's last end of
+  that ticket in `claims.jsonl` is `handed_back` (it asks for the account plan, the control store, a systemd unit and
+  the like, which only Archmagi has), Archmagi's own Gemini takes it when a slot is free, as when the Work Desktop has
+  no room. Failure that happened: the Work Desktop handed the router fix back at 4:42 AM PST on 2026-12-08 ("asks for
+  the account plan"), and the lane went on leaving it to that machine. Test: `t_desktop_hand_back_starts_on_archmagi`
+  in `selftest_gemini_lane.py`.
+- **a fix or a build is placed before a review read.** Each tick places the tickets that the lane can send in this
+  order: each build or fix, then each review read (a blind review of new machinery, a fresh reader, an outside-review
+  read); tickets of one kind keep their order. A read never takes the last free slot while a fix that fits waits in
+  the same tick. The same order holds on the router's bound path: `list_dispatch.router_sends` starts the plan's rows
+  by `placement_rank`, so a fix takes the last free Gemini slot before a read (router.binds went on at 6:37 AM PST
+  2026-12-08). Tests: `t_fix_placed_before_review_read` and `t_bound_sends_place_fix_before_read` in
+  `selftest_gemini_lane.py`.
+- **a ticket the work desktop handed back is not sent there again.** `desktop_refuses` names the hand-back for a ticket
+  whose last end of the Work Desktop worker is `handed_back`, so the lane's `gemini_place` and the router's plan place
+  it on Archmagi. Test: `t_desktop_refuses_a_ticket_it_handed_back` in `selftest_gemini_lane.py`.
+- **a work desktop send whose folder never reached origin is sent again.** A Work Desktop send whose job folder
+  (`infrastructure/agents/gemini_worker/jobs/<attempt>/request.json`) is not on origin/main 30 minutes after the send
+  never reached the worker's queue. The tick reads it as refused before pickup: it spends no try, holds no Work Desktop
+  slot and goes back to the send queue. Failure that happened: two such sends of 2026-12-07 (attempts
+  `RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_6D1A3D592AAB-74bdee53...` and
+  `RIMMANDRAKE_DECIDE_HAND_ACT_FOLD_RULE_FOR_CONDUCTOR_MOVES-b4aa2dd9...`) held 2 of the 4 Work Desktop slots for 25
+  hours with "awaiting host receipt". Test: `t_desktop_send_with_no_folder_is_sent_again` in
+  `selftest_gemini_lane.py`.

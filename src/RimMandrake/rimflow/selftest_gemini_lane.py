@@ -1211,6 +1211,124 @@ def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
     assert set(rows) == {"WDONE", "WDROP"} and "dropped" in rows["WDROP"]["why"], rows
 
 
+def t_desktop_hand_back_starts_on_archmagi():
+    """2026-12-08 4:42 AM PST: the Work Desktop worker handed RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL
+    back ('asks for the account plan'); the ticket is ordered to Gemini and has a check, the Work Desktop read room,
+    so the lane left it to that machine, and it waited two hours. A ticket that the Work Desktop handed back goes to
+    Archmagi's own Gemini when a slot is free."""
+    ordered = dict(provider="gemini")
+    t = _Tick(desktop=DESK)
+    fx_hb = {"G"}
+    real = t.fx
+
+    def fx(items):
+        f = real(items)
+        f["gemini_desktop_handed_back"] = lambda: fx_hb
+        return f
+    t.fx = fx
+    rd = _tick({"G": _item(**ordered)}, t, apply=True)
+    assert _decision(rd, "G")[0] == "gemini_sent", rd["items"].get("G")
+    assert len(t.packets) == 1 and t.remote == [], (t.packets, t.remote)
+    assert "handed it back" in _decision(rd, "G")[1], _decision(rd, "G")
+    # STAYS GREEN: a ticket the Work Desktop did not hand back stays with its marked-ticket pass
+    fx_hb = set()
+    t2 = _Tick(desktop=DESK)
+    real2 = t2.fx
+    t2.fx = lambda items: dict(real2(items), gemini_desktop_handed_back=lambda: fx_hb)
+    rd = _tick({"G": _item(**ordered)}, t2, apply=True)
+    assert not (t2.packets or t2.remote or t2.codex), (t2.packets, rd["items"].get("G"))
+    # the reading: the last end of each ticket in claims.jsonl; a whole job's key names its item
+    import codex_lane as CL
+    claims = os.path.join(_TMP, "hb_claims.jsonl")
+    with open(claims, "w", encoding="utf-8") as f:
+        for rec in ({"event": "take", "ticket": "A", "claim_id": "1"},
+                    {"event": "end", "ticket": "A", "claim_id": "1", "outcome": "handed_back"},
+                    {"event": "end", "ticket": "B", "claim_id": "2", "outcome": "handed_back"},
+                    {"event": "end", "ticket": "B", "claim_id": "3", "outcome": "landed"},
+                    {"event": "end", "ticket": "whole_job:C_ITEM-0123abcd", "claim_id": "4",
+                     "outcome": "handed_back"}):
+            f.write(json.dumps(rec) + "\n")
+    assert CL.desktop_handed_back(claims) == {"A", "C_ITEM"}, CL.desktop_handed_back(claims)
+
+
+def t_fix_placed_before_review_read():
+    """2026-12-08: Archmagi's Gemini slots held outside-review reads while a fix waited. One tick with one free slot
+    places the fix, and the read waits."""
+    read = _item(effect=NOTEST, title="Read outside-review branch outside-review/X at tip 0123: changes a.md")
+    fix = _item(effect=NOTEST, title="Fix the tool")
+    items = {"RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_AAAA": read, "ZZ_FIX_THE_TOOL": fix}
+    t = _Tick(lean=True, desktop={"why": "not under this test"})
+    rd = _tick(items, t, apply=True, gemini_max_live=1)
+    assert [p["item"] for p in t.packets] == ["ZZ_FIX_THE_TOOL"], [p["item"] for p in t.packets]
+    assert _decision(rd, "RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_AAAA")[0] == "gemini_waits", rd["items"]
+
+
+def t_desktop_send_with_no_folder_is_sent_again():
+    """2026-12-07: two Work Desktop sends whose job folder never reached origin/main held 2 of its 4 slots for 25 hours
+    ('awaiting host receipt'). A send with no folder on origin/main 30 minutes after the send is refused before pickup:
+    no try is spent and it is sent again; a younger one is left alone."""
+    import codex_lane as CL
+    reply = {"alive": None, "no_receipt": True, "no_folder": True, "why": "COULD NOT LOOK: no receipt"}
+    for age, refused in ((3600, True), (60, False)):
+        cst = {"items": {"W": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": "W-aa",
+                               "at": NOW - age, "whole": True}}}
+        CL.sync_host_results(cst, reader=lambda host, attempt: reply, now=NOW)
+        rec = cst["items"]["W"]
+        if refused:
+            assert rec["remote_alive"] is False and rec.get("remote_refused"), rec
+            assert CL.gemini_slots_held({"W": dict(rec, state="void")}, {}) == (0, 0)
+        else:
+            assert rec["remote_alive"] is None and not rec.get("remote_refused"), rec
+    # STAYS GREEN: a receipt that is missing while its folder is there (the worker has not picked it up) is left alone
+    cst = {"items": {"W": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": "W-aa",
+                           "at": NOW - 3600, "whole": True}}}
+    CL.sync_host_results(cst, reader=lambda h, a: dict(reply, no_folder=False), now=NOW)
+    assert cst["items"]["W"]["remote_alive"] is None and not cst["items"]["W"].get("remote_refused")
+
+
+def t_bound_sends_place_fix_before_read():
+    """router.binds on (2026-12-08 6:37 AM PST): the ticket lane starts the router's plan rows in list_dispatch.
+    router_sends. With one free Gemini slot, a fix takes it before an outside-review read listed first."""
+    import codex_lane as CL
+    import list_dispatch as LD
+    cfg = _cfg(gemini_max_live=1)
+    st = {"codex_lane": {"items": {}}}
+    read_id, fix_id = "RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_AAAA", "ZZ_FIX_THE_TOOL"
+    items = {read_id: _item(effect=NOTEST, title="Read outside-review branch outside-review/X at tip 0123: changes a.md"),
+             fix_id: _item(title="Fix the tool")}
+    rows = [{"item": read_id, "decision": "router_send", "why": "plan"},
+            {"item": fix_id, "decision": "router_send", "why": "plan"}]
+    routes = {i: {"provider": "gemini", "model": None, "effort": None, "machine": None, "why": "plan"} for i in items}
+    saved = CL.dispatch_queued
+
+    def fake_dispatch(cfg_, cst, iid, hand, now, fx):
+        cst["items"][iid].update(state="sent", kind="gemini", why="sent")
+    CL.dispatch_queued = fake_dispatch
+    try:
+        out = LD.router_sends(cfg, st, rows, routes, NOW, {"owned_paths": lambda m, x: [],
+                                                          "facts": lambda s: {"items": items},
+                                                          "desktop_landed": lambda: {}}, True, items=items)
+    finally:
+        CL.dispatch_queued = saved
+    got = {r["item"]: r["decision"] for r in out}
+    assert got == {read_id: "router_waits", fix_id: "router_sent"}, got
+    assert [r["item"] for r in out] == [read_id, fix_id], "the rows keep their order"
+
+
+def t_desktop_refuses_a_ticket_it_handed_back():
+    """Under router.binds the plan picks a machine per ticket (work_router, codex_lane.desktop_refuses). A ticket that
+    the Work Desktop worker handed back is not sent there again."""
+    import codex_lane as CL
+    saved = CL.desktop_handed_back
+    CL.desktop_handed_back = lambda path=None: {"HB"}
+    try:
+        assert "handed this ticket back" in (CL.desktop_refuses("HB", _item(effect=NOTEST)) or ""), \
+            CL.desktop_refuses("HB", _item(effect=NOTEST))
+        assert CL.desktop_refuses("OTHER", _item(effect=NOTEST)) is None
+    finally:
+        CL.desktop_handed_back = saved
+
+
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
@@ -1237,7 +1355,10 @@ def main():
              t_a_busy_worker_keeps_its_room_fresh_by_its_claims,
              t_an_ordered_gemini_ticket_with_a_check_goes_to_archmagi_while_the_work_desktop_cannot_take_it,
              t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot,
-             t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane)
+             t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane,
+             t_desktop_hand_back_starts_on_archmagi, t_fix_placed_before_review_read,
+             t_desktop_send_with_no_folder_is_sent_again, t_bound_sends_place_fix_before_read,
+             t_desktop_refuses_a_ticket_it_handed_back)
     try:
         for test in tests:
             test()

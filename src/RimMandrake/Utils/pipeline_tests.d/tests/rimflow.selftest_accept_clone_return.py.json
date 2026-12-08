@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_clone_return.py",
+  "seconds": 120,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/run_store.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/run_end_wake.py"
+  ],
+  "_why": "acceptance test for RIMMANDRAKE_QUIET_CLONE_RETURN_NOTICE_WITH_NOTHING_LEFT"
+}

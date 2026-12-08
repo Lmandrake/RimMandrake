@@ -519,6 +519,26 @@ def t_the_recheck_sees_a_dead_check():
         check(G.uncovered(c, since, rows=[{"landed": [sha]}]) == [], "recheck: a landing with its record is not")
 
 
+def t_the_lint_is_found_in_its_home_repo():
+    with tempfile.TemporaryDirectory() as home:
+        tools = os.path.join(home, "dev", "MandrakeWorkflows", "skills", "clear-findings", "tools")
+        os.makedirs(tools)
+        open(os.path.join(tools, "clarify.py"), "w").close()
+        env = {k: v for k, v in os.environ.items() if k != "CLEAR_FINDINGS_TOOLS"}
+        env["HOME"] = home
+        code = "import sys; sys.path.insert(0, sys.argv[1]); import rule_doc_lint as R; print(R.CLARIFY_DIR)"
+        r = subprocess.run([sys.executable, "-c", code, os.path.join(TOP, SPEC)], capture_output=True, text=True,
+                           env=env, timeout=60)
+        check(r.stdout.strip() == tools, "home repo: with no skill link the lint reads the skill's home repo (%s)"
+              % (r.stdout + r.stderr)[-300:])
+        link = os.path.join(home, ".claude", "skills", "clear-findings", "tools")
+        os.makedirs(link)
+        open(os.path.join(link, "clarify.py"), "w").close()
+        r = subprocess.run([sys.executable, "-c", code, os.path.join(TOP, SPEC)], capture_output=True, text=True,
+                           env=env, timeout=60)
+        check(r.stdout.strip() == link, "home repo: the skill link comes first (%s)" % (r.stdout + r.stderr)[-300:])
+
+
 def main():
     t_the_list_covers_the_census()
     t_the_three_lines_he_quoted_are_caught()
@@ -539,6 +559,7 @@ def main():
     t_the_check_verb_exits_for_a_caller()
     t_one_list_for_a_meaning_nobody_finds()
     t_the_recheck_sees_a_dead_check()
+    t_the_lint_is_found_in_its_home_repo()
     print("%s: %d failure(s)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 

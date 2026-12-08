@@ -1344,7 +1344,9 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
 
     cst = st.setdefault("codex_lane", {})
     path = os.path.join(sdir(), "state.json")
-    for row in rows:
+    # a build or a fix takes a free Gemini slot before a review read (codex_lane.placement_rank); rows keep their order
+    # in the list that this function returns
+    for row in sorted(rows, key=lambda r: CL.placement_rank(r.get("item"), (items or {}).get(r.get("item")) or {})):
         if row.get("decision") != "router_send":
             continue
         iid = row["item"]

@@ -168,6 +168,27 @@ last words are evidence only. Each promise has a test of its name in `selftest_d
   detached_helper shadow --why "<why>"`. The old line (one week) is written for every end again, as before.
 - **a-run-end-is-written-once.** One record for one run (`once_per_run`).
 
+## CLONE RETURN BUNDLES (`selftest_clone_return.py`; item `RIMMANDRAKE_QUIET_CLONE_RETURN_NOTICE_WITH_NOTHING_LEFT`)
+
+When `detached_helper.return_clone` creates a bundle (`run_store.Effects.bundle_clone`), `run_store.inspect_bundle` reads
+the bundle before the step decides whether to alert the Conductor, and `detached_helper.clone_return_handoff` writes one
+hand-off record in the form (`once_per_run`). Each promise below has a test of its name in `selftest_clone_return.py`;
+the end-to-end scenarios are in `selftest_accept_clone_return.py`. Switching `detached_helper` back to `shadow`
+(`handoff_record.py writer detached_helper shadow --why "<why>"`) brings the old Conductor log line back.
+
+- **empty-bundle-writes-no-conductor-line.** A bundle whose `diff.patch` and `real.patch` are both empty (including a
+  bundle that holds only `ignored.tar`) writes a `clone returned clean` record that `handoff_routes.json`
+  (`clone-returned-clean`) routes to `nobody`; when `detached_helper` is live, no Conductor log line, no bogus leftovers
+  ledger note, and no wake are written.
+- **unlanded-work-is-never-quiet.** A bundle with non-empty `diff.patch`, `real.patch`, `index.patch`, `deleted`,
+  `real_untracked.tar`, `commits.bundle`, or other non-noise work writes one `clone returned, leftovers bundled` record
+  with the patch/artifact paths and the changed files, routed to `Conductor` (`clone-returned-leftovers`, even when the
+  ticket is closed), writes one Conductor log line, and is not dropped by `run_end_wake._log_take` when the same unit
+  has a simultaneous pending run-end wake.
+- **unreadable-bundle-is-never-quiet.** A bundle path that is missing, unreadable, or holds an unreadable patch or
+  corrupt tar file writes one `clone returned, leftovers bundled` alarm record marked `COULD NOT LOOK` with the cause,
+  routed to `Conductor`, and reaches the Conductor log and wake.
+
 The kept-clone return lifecycle has its own page at `clone-return/boundary.md`.
 Work bundle refusals have their own page at `bundle-refusals/boundary.md`.
 

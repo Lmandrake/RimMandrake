@@ -575,6 +575,8 @@ CONDUCTOR_LOG_RE = re.compile(
     + r")\b"
 )
 CONDUCTOR_LOG_CLIP = 600
+CLONE_RETURN_LOG_CLIP = 1600
+_CLONE_RETURN_RE = re.compile(r"\bclone \S+ (?:returned|KEPT)\b")
 
 
 def default_conductor_log():
@@ -610,7 +612,8 @@ def parse_conductor_log_line(line):
 
 def _clip_log_line(line, path):
     import fulltext
-    return fulltext.clip(line, CONDUCTOR_LOG_CLIP, path)
+    limit = CLONE_RETURN_LOG_CLIP if _CLONE_RETURN_RE.search(line) else CONDUCTOR_LOG_CLIP
+    return fulltext.clip(line, limit, path)
 
 
 def conductor_log_since(path, since_ts=None):
@@ -730,7 +733,7 @@ def _log_take(path, root=None, skip_units=()):
     skip = {u for u in (skip_units or ()) if u}
     kept = []
     for ln in lines:
-        if skip and "DETACHED RUN ENDED" in ln and any(u in ln for u in skip):
+        if skip and "DETACHED RUN ENDED" in ln and not _CLONE_RETURN_RE.search(ln) and any(u in ln for u in skip):
             continue
         kept.append(ln)
     if not kept:

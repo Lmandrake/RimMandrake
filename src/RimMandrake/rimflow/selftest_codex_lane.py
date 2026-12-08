@@ -1178,6 +1178,35 @@ def t_a_whole_job_unit_ends_its_end_step_without_systemds_default_cut():
         shutil.rmtree(job, ignore_errors=True)
 
 
+def t_same_second_sends_get_own_clone():
+    """2026-12-08 3:47 AM to 6:20 AM PST: outside-review reads sent in one tick shared one clone name
+    (cx-<first 30 characters>-<second>); all but one ended void ("destination path ... already exists") at each tick
+    and were sent again, so Archmagi's four Gemini slots held reads that never ran."""
+    names = []
+
+    class R(object):
+        returncode, stderr = 1, "no clone in a selftest"
+        stdout = ""
+
+    def fake_run(argv, **kw):
+        names.append(argv[argv.index("--name") + 1])
+        return R()
+    saved_run, saved_time = CL.subprocess.run, CL.time.time
+    CL.subprocess.run, CL.time.time = fake_run, (lambda: NOW)
+    try:
+        for iid, job in (("RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_1ED3D518B591", "/jobs/a"),
+                         ("RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_12780921E9A8", "/jobs/b"),
+                         ("RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_1ED3D518B591", "/jobs/c")):
+            try:
+                CL.make_clone(iid, job)
+            except RuntimeError:
+                pass
+    finally:
+        CL.subprocess.run, CL.time.time = saved_run, saved_time
+    assert len(names) == 3 and len(set(names)) == 3, "two sends of one second got one clone name: %s" % names
+    assert all(n.startswith("cx-rimmandrake-read-outside-revie") for n in names), names
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_a_whole_job_unit_ends_its_end_step_without_systemds_default_cut, t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -1200,7 +1229,8 @@ def main():
              t_codex_first_spills_only_compatible_work,
              t_a_codex_claim_holds_run_now, t_filtering_routed_claims_preserves_an_unreadable_ledger,
              t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off,
-             t_a_gemini_hand_send_keeps_its_pinned_model, t_every_codex_unit_carries_the_machine_settings)
+             t_a_gemini_hand_send_keeps_its_pinned_model, t_every_codex_unit_carries_the_machine_settings,
+             t_same_second_sends_get_own_clone)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:
