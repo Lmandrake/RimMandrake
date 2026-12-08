@@ -13,7 +13,7 @@
   "test_blob": "21e8fab2ac4b5eb498418ab8123369c51dec8af0"
  },
  "T_SETTINGS_SCREENS": {
-  "at": "2026-12-06T05:05:37Z",
+  "at": "2026-12-08T22:24:19Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
   "last": "settings screens selftest: 866/867 ok",
@@ -23,7 +23,7 @@
   ],
   "patch_sha": "1b9b3673e572479f",
   "rc": 1,
-  "test_blob": "f831827fdd17ca7ac9c744b3f4dade0e70b2b5bd"
+  "test_blob": "0a0314f1e4ce200a82b3f17ec77180c745fb10ed"
  },
  "T_SIGIL_COVERAGE": {
   "at": "2026-12-06T02:28:56Z",

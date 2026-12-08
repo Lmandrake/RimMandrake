@@ -215,9 +215,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.29,
+    "seconds": 1.53,
     "last": "T_ONBOARDING_COMPLETE: PASS (7 rows, 0 not PASS, 20 lines)",
-    "at": "2026-12-07T01:42:10Z",
+    "at": "2026-12-08T22:16:53Z",
     "result": "PASS",
     "build": "b9b2abbf7e6f23b4f3fa",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarding_complete.py",
@@ -390,11 +390,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.95,
+    "seconds": 1.13,
     "last": "T_DISTILLATION_LOADS: PASS (7 rows, 0 not PASS)",
-    "at": "2026-12-07T14:34:40Z",
+    "at": "2026-12-08T22:15:34Z",
     "result": "PASS",
-    "build": "9440fb027863e57f4366",
+    "build": "444d04dd88e28e8d184b",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -1128,11 +1128,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.32,
+    "seconds": 0.41,
     "last": "sc_text_names_no_setting: PASS 3 components, 0 not PASS",
-    "at": "2026-12-07T01:42:15Z",
+    "at": "2026-12-08T22:15:34Z",
     "result": "PASS",
-    "build": "8b9908ac124e9494108d",
+    "build": "ba8a74177c0ee1bf5943",
     "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
     "margins": []
    }
@@ -1161,11 +1161,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.65,
+    "seconds": 0.92,
     "last": "wrecked_links: 26 wrecked defs judged, 5 owe pipes, 25 owe conduit, 0 problems",
-    "at": "2026-12-07T01:42:15Z",
+    "at": "2026-12-08T22:15:35Z",
     "result": "PASS",
-    "build": "a50f6fbcf998f10c2ad8",
+    "build": "0298d0da5dad003e8f43",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },

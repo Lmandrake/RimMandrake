@@ -129,11 +129,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.68,
-    "last": "graffiti fuzz: 143010 cases, 143284 steps, 2.57s total -> OK",
-    "at": "2026-12-06T04:18:38Z",
+    "seconds": 4.2,
+    "last": "graffiti fuzz: 163014 cases, 163285 steps, 1.71s total -> OK",
+    "at": "2026-12-08T22:15:40Z",
     "result": "PASS",
-    "build": "0cf37db3bfb9c68d222d",
+    "build": "6c1068ee75581e0a4275",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
     "margins": []
    }
@@ -222,11 +222,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.26,
+    "seconds": 3.56,
     "last": "settings screens selftest: 867/867 ok",
-    "at": "2026-12-06T05:04:15Z",
+    "at": "2026-12-08T22:15:43Z",
     "result": "PASS",
-    "build": "b04bfd42841f588a1879",
+    "build": "743c2f5c31d8894eff24",
     "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py",
     "margins": []
    }
@@ -310,11 +310,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.47,
+    "seconds": 0.35,
     "last": "selftest graffiti play zoom: PASS (0 failure(s))",
-    "at": "2026-12-06T04:18:38Z",
+    "at": "2026-12-08T22:15:44Z",
     "result": "PASS",
-    "build": "a888b6976de9d4a720ed",
+    "build": "bfc58feb77c6897f8bf1",
     "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_play_zoom.py",
     "margins": []
    }
@@ -345,9 +345,9 @@
     "rc": 0,
     "seconds": 0.09,
     "last": "selftest graffiti spree surprise: PASS",
-    "at": "2026-12-06T04:18:38Z",
+    "at": "2026-12-08T22:15:44Z",
     "result": "PASS",
-    "build": "5157210be680682f2f7e",
+    "build": "f92c79e450d265a6334d",
     "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_spree_surprise.py",
     "margins": []
    }
@@ -371,11 +371,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.46,
+    "seconds": 1.06,
     "last": "PASS selftest_graffiti_v1_live",
-    "at": "2026-12-06T02:30:05Z",
+    "at": "2026-12-08T22:16:54Z",
     "result": "PASS",
-    "build": "b2c92c3dd371683bdc0f",
+    "build": "8740e823ac9a8e709cde",
     "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_v1_live.py",
     "margins": []
    }
@@ -403,11 +403,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.73,
+    "seconds": 2.56,
     "last": "T_WEATHER_OFFLINE: PASS (kernel weather family green; permanent rule green)",
-    "at": "2026-12-06T04:18:41Z",
+    "at": "2026-12-08T22:15:49Z",
     "result": "PASS",
-    "build": "3362322fecbc342ce4bc",
+    "build": "850693e36c47ea6a5097",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_weather.py",
     "margins": []
    }
@@ -466,11 +466,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.02,
     "last": "T_MSG_COUNTERS_RESET: PASS (the message counters are reset at a new game and at a load)",
-    "at": "2026-12-06T04:18:41Z",
+    "at": "2026-12-08T22:15:49Z",
     "result": "PASS",
-    "build": "d7bb2d193aa0cc4f04d0",
+    "build": "24df29e3278590f2cb92",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_message_counters.py",
     "margins": []
    }
@@ -500,11 +500,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.37,
+    "seconds": 2.56,
     "last": "T_UGLINESS_OFFLINE: PASS (kernel beauty family green; inspected beauty green)",
-    "at": "2026-12-06T04:18:45Z",
+    "at": "2026-12-08T22:15:52Z",
     "result": "PASS",
-    "build": "0281212954070fd1cbfd",
+    "build": "e6df6dd07e91692f0bbc",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
     "margins": []
    }
@@ -2251,7 +2251,18 @@
    "mod_rows": null,
    "defs": [],
    "symbols": [],
-   "mods": []
+   "mods": [],
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 0.07,
+    "last": "selftest graffiti static args: PASS (0 failure(s))",
+    "at": "2026-12-08T22:15:52Z",
+    "result": "PASS",
+    "build": "36e92bab479aea01be76",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_static_args.py",
+    "margins": []
+   }
   },
   "T_FIGHT_GIVER_SITE": {
    "id": "T_FIGHT_GIVER_SITE",
@@ -2268,7 +2279,18 @@
    "mod_rows": null,
    "defs": [],
    "symbols": [],
-   "mods": []
+   "mods": [],
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 0.15,
+    "last": "ALL PASS",
+    "at": "2026-12-08T22:15:52Z",
+    "result": "PASS",
+    "build": "a02ff3afc196a5f84827",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_fight_giver_site.py",
+    "margins": []
+   }
   },
   "T_STING_OFFLINE": {
    "id": "T_STING_OFFLINE",
@@ -2291,7 +2313,18 @@
     "RM_GraffitiKernel"
    ],
    "mods": [],
-   "red_parent": "build fails on the parent (no LookOf/Stings/StingTicks); planted parent rule (LookOf returns Nothing when no reading is due) reads FAIL 'a colonist who read a mockery about them earlier in the day, standing at it again, shows nothing' (Transient patch recorded with maturation.py red-seen)"
+   "red_parent": "build fails on the parent (no LookOf/Stings/StingTicks); planted parent rule (LookOf returns Nothing when no reading is due) reads FAIL 'a colonist who read a mockery about them earlier in the day, standing at it again, shows nothing' (Transient patch recorded with maturation.py red-seen)",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 1.75,
+    "last": "graffiti fuzz: 20001 cases, 20001 steps, 0.04s total -> OK",
+    "at": "2026-12-08T22:15:54Z",
+    "result": "PASS",
+    "build": "7e32d2b8e20326c994f5",
+    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py --fuzz-only sting",
+    "margins": []
+   }
   }
  },
  "bars": [
