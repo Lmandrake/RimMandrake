@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Unit tests deciding every promise of design/specs/2026-12-07-one-decider/job_result_boundary.md.
+
+Runs against temporary files/ledgers/journals only. Never touches live state.
+"""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+os.environ["RM_UNDER_SELFTEST"] = "1"
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+TOOL = os.path.join(HERE, "job_result.py")
+ITEM = "RIMMANDRAKE_UNIT_JOB_RESULT_FIXTURE"
+NOW = 1796696893
+
+BASE_LINES = [
+    f"RESULT: {ITEM}",
+    "STATUS: DONE",
+    "SUMMARY: Jobs check their result template and end steps read fields without refusing.",
+    "LANDED: 1234567abcdef",
+    "ACCEPTANCE: python3 src/RimMandrake/rimflow/selftest_accept_job_result.py | RED at before the change | GREEN at 1234567",
+    "UNIT: src/RimMandrake/rimflow/selftest_job_result.py::t_check_names_every_missing_key | names every missing key | RED FIRST: yes",
+    "STAYS GREEN: src/RimMandrake/rimflow/selftest_job_result.py::t_check_accepts_none_as_a_value | none values stay green",
+    "PROMISE PAGE: design/specs/2026-12-07-one-decider/job_result_boundary.md | 6",
+    "CHANGED: src/RimMandrake/rimflow/job_result.py | Added check and read acts",
+    "SWITCH: none",
+    "LIVE: none",
+    "NOT SEEN LIVE: live detached run | READ IT WITH: python3 src/RimMandrake/rimflow/selftest_detached_end_record.py",
+    "UNTESTED: none",
+    "DIFFERENT FROM THE TICKET: none",
+    "FRESH READ: NOT RUN: unit fixture",
+    "IF IT BREAKS: check fails on valid none | LOOK AT: src/RimMandrake/rimflow/job_result.py",
+    "NEXT: none",
+]
+
+FAILS = []
+
+
+def check(cond, msg):
+    if not cond:
+        FAILS.append(msg)
+        print("FAIL:", msg)
+
+
+def t_check_names_every_missing_key():
+    import job_result as JR
+
+    dropped = {"LANDED", "UNTESTED", "SWITCH", "NEXT", "IF IT BREAKS"}
+    text = "\n".join(ln for ln in BASE_LINES if ln.split(":", 1)[0] not in dropped) + "\n"
+    errors = JR.check_text(text)
+    joined = "\n".join(errors)
+    check(len(errors) >= len(dropped), f"expected >= {len(dropped)} errors, got {errors!r}")
+    for key in sorted(dropped):
+        check(any(key in err for err in errors), f"missing key {key!r} not named in errors: {joined!r}")
+    # Correct case stays green
+    check(JR.check_text("\n".join(BASE_LINES) + "\n") == [], "complete fixture must stay green")
+
+
+def t_check_accepts_none_as_a_value():
+    import job_result as JR
+
+    none_keys = {
+        "LANDED", "UNIT", "STAYS GREEN", "PROMISE PAGE", "CHANGED",
+        "SWITCH", "LIVE", "NOT SEEN LIVE", "UNTESTED",
+        "DIFFERENT FROM THE TICKET", "IF IT BREAKS", "NEXT",
+    }
+    lines = []
+    for ln in BASE_LINES:
+        key = ln.split(":", 1)[0]
+        lines.append(f"{key}: none" if key in none_keys else ln)
+    errors = JR.check_text("\n".join(lines) + "\n")
+    check(errors == [], f"expected none values to pass check, got errors: {errors!r}")
+
+
+def t_read_never_raises_on_bad_input():
+    import job_result as JR
+
+    with tempfile.TemporaryDirectory(prefix="unit_job_result_bad_") as tmp:
+        root = Path(tmp)
+        missing = root / "does_not_exist.md"
+        binary = root / "binary.bin"
+        binary.write_bytes(b"\xff\xfe\x00\x01\x80not utf8 at all\nRESULT\x00broken")
+        empty = root / "empty.md"
+        empty.write_text("", encoding="utf-8")
+        bad_json = root / "bad.json"
+        bad_json.write_text("{not valid json", encoding="utf-8")
+
+        for bad_path in (None, "", 123, str(missing), str(root), str(binary), str(empty), str(bad_json)):
+            got = JR.read_file(bad_path)
+            check(isinstance(got, dict) and set(got.keys()) == set(JR.KEYS),
+                  f"read_file({bad_path!r}) did not return full dict: {got!r}")
+
+        for bad_text in (None, 42, b"\xff\x00", "", "just plain prose\nno keys here", "{bad json"):
+            got = JR.read_text(bad_text)
+            check(isinstance(got, dict) and set(got.keys()) == set(JR.KEYS),
+                  f"read_text({bad_text!r}) did not return full dict: {got!r}")
+
+        # CLI read must exit 0 with valid JSON even on missing/binary files
+        for p in (str(missing), str(binary)):
+            res = subprocess.run([sys.executable, TOOL, "read", p], capture_output=True, text=True,
+                                 stdin=subprocess.DEVNULL, timeout=30)
+            check(res.returncode == 0, f"CLI read({p}) exited {res.returncode}: {res.stderr}")
+            parsed = json.loads(res.stdout) if res.returncode == 0 else None
+            check(isinstance(parsed, dict) and set(parsed.keys()) == set(JR.KEYS),
+                  f"CLI read({p}) bad JSON: {res.stdout!r}")
+
+
+def t_read_marks_absent_field_could_not_look():
+    import job_result as JR
+
+    partial = f"RESULT: {ITEM}\nSTATUS: DONE\nUNTESTED:\n"
+    got = JR.read_text(partial)
+    check(got["RESULT"] == ITEM, f"present RESULT mismatch: {got['RESULT']!r}")
+    check(got["STATUS"] == "DONE", f"present STATUS mismatch: {got['STATUS']!r}")
+    for key in JR.KEYS:
+        if key in ("RESULT", "STATUS"):
+            continue
+        check(got[key] == JR.COULD_NOT_LOOK,
+              f"absent/empty key {key!r} must be {JR.COULD_NOT_LOOK!r}, got {got[key]!r}")
+
+
+def t_end_step_never_refuses_on_template():
+    import detached_helper as DH
+    import handoff_record as HR
+    import job_result as JR
+    import model as LM
+    import whole_jobs as WJ
+
+    with tempfile.TemporaryDirectory(prefix="unit_job_result_end_") as tmp:
+        root = Path(tmp)
+        ledger = root / "ledger.jsonl"
+        journal = root / "handoffs.jsonl"
+        writers = root / HR.WRITERS_FILE
+        log = root / "conductor.log"
+        table = HR.load_routes()
+        writers.write_text(json.dumps({
+            "writers": {w: {"state": "live", "since": HR.iso(HR.utcnow()), "why": "test", "by": "selftest"}
+                        for w in table["writers"]},
+            "last": {},
+        }), encoding="utf-8")
+        ledger.write_text(json.dumps({
+            "event": "file", "id": ITEM, "seat": "BENCH", "ts": LM.stamp(NOW),
+            "title": "Unit fixture", "kind": "task", "for": "BENCH",
+        }) + "\n", encoding="utf-8")
+
+        malformed = root / "RESULT.md"
+        malformed.write_text("STATUS: BOGUS\nACCEPTANCE: green only\n", encoding="utf-8")
+        good = root / "GOOD_RESULT.md"
+        good.write_text("\n".join(BASE_LINES) + "\n", encoding="utf-8")
+
+        with patch.multiple(LM, EVENTS=str(ledger), ITEMS=str(root / "items"), CLOSED=str(root / "items/closed")), \
+                patch.dict(os.environ, RIMFLOW_LEDGER=str(ledger), RIMFLOW_ITEMS=str(root / "items"),
+                           RM_HANDOFF_JOURNAL=str(journal), RM_HANDOFF_WRITERS=str(writers),
+                           RM_CONDUCTOR_LOG=str(log), RM_DISPATCHER_STATE=str(root), RM_UNDER_SELFTEST="1"):
+            # whole_jobs.record_end on malformed template
+            ended = WJ.record_end(
+                ITEM,
+                {"unit": "rm-codex-job-badtpl", "host": WJ.ARCH, "request": {"provider": "codex"}},
+                {"outcome": "done", "state": "whole_returned", "result_path": str(malformed)},
+                {}, NOW, path=log,
+            )
+            recs = [r for r in HR.state(HR.read_events(journal)).values()
+                    if r.get("about") == "run:rm-codex-job-badtpl"]
+            check(len(recs) == 1, f"whole_jobs.record_end refused malformed template: {recs}")
+            if recs:
+                parsed = JR.parse_evidence(recs[0].get("evidence") or "")
+                check(parsed.get("STATUS") == "BOGUS" and parsed.get("UNTESTED") == JR.COULD_NOT_LOOK,
+                      f"whole_jobs.record_end evidence mismatch: {parsed!r}")
+
+            # whole_jobs.record_end on complete template
+            WJ.record_end(
+                ITEM,
+                {"unit": "rm-codex-job-goodtpl", "host": WJ.ARCH, "request": {"provider": "codex"}},
+                {"outcome": "done", "state": "whole_returned", "result_path": str(good)},
+                {}, NOW, path=log,
+            )
+            good_recs = [r for r in HR.state(HR.read_events(journal)).values()
+                         if r.get("about") == "run:rm-codex-job-goodtpl"]
+            check(len(good_recs) == 1, f"whole_jobs.record_end missing good record: {good_recs}")
+            if good_recs:
+                parsed = JR.parse_evidence(good_recs[0].get("evidence") or "")
+                check(parsed.get("RESULT") == ITEM and parsed.get("LANDED") == "1234567abcdef",
+                      f"whole_jobs.record_end good evidence mismatch: {parsed!r}")
+
+            # detached_helper.write_end_record on malformed template
+            raw = DH.end_raw(
+                {"unit": "rm-detached-bench-badtpl-1", "item": ITEM},
+                "success (exited 0)",
+                {"state": "open", "notes": [], "rest": {}},
+                [], False, False, None, "none", "malformed prose", NOW,
+            )
+            drec, step = DH.write_end_record(raw, HR.parse_iso(LM.stamp(NOW)), result_path=str(malformed))
+            check(drec is not None, f"detached_helper.write_end_record refused malformed template: {step}")
+            if drec is not None:
+                parsed = JR.parse_evidence(drec.get("evidence") or "")
+                check(parsed.get("STATUS") == "BOGUS" and parsed.get("RESULT") == JR.COULD_NOT_LOOK,
+                      f"detached_helper.write_end_record evidence mismatch: {parsed!r}")
+
+            # Ensure ended dict also kept its handoff evidence
+            check("result_fields:" in (ended.get("handoff") or {}).get("evidence", ""),
+                  f"ended['handoff']['evidence'] missing result_fields: {ended!r}")
+
+
+def t_repeated_key_reads_as_a_list():
+    import job_result as JR
+
+    text = "\n".join([
+        f"RESULT: {ITEM}",
+        "STATUS: DONE",
+        "UNIT: a.py::t_one | first promise | RED FIRST: yes",
+        "UNIT: a.py::t_two | second promise | RED FIRST: yes",
+        "CHANGED: src/a.py | first change",
+        "CHANGED: src/b.py | second change",
+        "CHANGED: src/c.py | third change",
+        "IF IT BREAKS: symptom one | LOOK AT: file_a.py",
+        "IF IT BREAKS: symptom two | LOOK AT: file_b.py",
+        "NEXT: step one",
+        "NEXT: step two",
+    ]) + "\n"
+    got = JR.read_text(text)
+    check(got["RESULT"] == ITEM and isinstance(got["RESULT"], str),
+          f"single key must read as str: {got['RESULT']!r}")
+    check(got["UNIT"] == [
+        "a.py::t_one | first promise | RED FIRST: yes",
+        "a.py::t_two | second promise | RED FIRST: yes",
+    ], f"repeated UNIT mismatch: {got['UNIT']!r}")
+    check(got["CHANGED"] == [
+        "src/a.py | first change",
+        "src/b.py | second change",
+        "src/c.py | third change",
+    ], f"repeated CHANGED mismatch: {got['CHANGED']!r}")
+    check(got["IF IT BREAKS"] == [
+        "symptom one | LOOK AT: file_a.py",
+        "symptom two | LOOK AT: file_b.py",
+    ], f"repeated IF IT BREAKS mismatch: {got['IF IT BREAKS']!r}")
+    check(got["NEXT"] == ["step one", "step two"], f"repeated NEXT mismatch: {got['NEXT']!r}")
+
+
+def main():
+    for fn in (
+        t_check_names_every_missing_key,
+        t_check_accepts_none_as_a_value,
+        t_read_never_raises_on_bad_input,
+        t_read_marks_absent_field_could_not_look,
+        t_end_step_never_refuses_on_template,
+        t_repeated_key_reads_as_a_list,
+    ):
+        try:
+            fn()
+        except Exception as exc:  # noqa: BLE001
+            FAILS.append(f"{fn.__name__} raised {type(exc).__name__}: {exc}")
+            print(f"FAIL: {fn.__name__} raised {type(exc).__name__}: {exc}")
+    print(f"{'FAIL' if FAILS else 'ALL PASS'} (selftest_job_result.py): {len(FAILS)} failure(s)")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

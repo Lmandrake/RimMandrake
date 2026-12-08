@@ -485,7 +485,11 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     refused, finding = end_facts_of(unit, rec, now) if isinstance(rec, dict) else ([], [])
     evidence = LOC.end_evidence(unit, status, request.get("provider") or "", request.get("model"), request.get("effort"),
                                 check=check_text, refused=refused, finding=finding)
-    handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid}
+    import job_result as JR
+    result_fields = JR.read_for_end(result_path=(result or {}).get("result_path"),
+                                    job_dir=rec.get("job") if isinstance(rec, dict) else None)
+    evidence = f"{evidence}; {JR.format_evidence(result_fields)}"
+    handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid, "result_fields": result_fields}
     text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
             f"Result on {host}: {LD._one(location, 300)}.{copy_note}")
     with open(path, "a+", encoding="utf-8") as log:
@@ -546,7 +550,11 @@ def job_prompt(packet, desktop=False):
               "Cite every outside output file by absolute path in backticks in your final result. "
               "For Gemini put those paths in DONE.md as well.\n\n"
               "Before starting another unit of work or publishing, read any stop order with "
-              "`python3 src/RimMandrake/rimflow/control.py hook` and follow the order it prints.\n")
+              "`python3 src/RimMandrake/rimflow/control.py hook` and follow the order it prints.\n\n"
+              "Write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` as "
+              "`{job}/RESULT.md` (and copy it into `{job}/DONE.md` for Gemini) and as your final message. Before you "
+              "end, check it with `python3 src/RimMandrake/rimflow/job_result.py check {job}/RESULT.md` and repair "
+              "any missing or malformed line.\n")
     if desktop:
         prompt += ("\nFollow the Work Desktop worker's rules. The worker writes the job's progress and DONE.md "
                    "into its inbox folder. Leave ledger writes and closure to Archmagi.\n")

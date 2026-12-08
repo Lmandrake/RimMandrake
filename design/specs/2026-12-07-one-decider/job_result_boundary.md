@@ -1,0 +1,49 @@
+# Job result template check and non-refusing end-step read
+
+Design: `result_template.md` and `tickets.md` (`RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END`) beside this page.
+
+Code: `src/RimMandrake/rimflow/job_result.py` (`check_text`, `check_file`, `read_text`, `read_file`, `read_for_end`,
+`format_evidence`, `parse_evidence`, `main`), `src/RimMandrake/rimflow/whole_jobs.py` (`job_prompt`, `record_end`),
+`src/RimMandrake/rimflow/detached_helper.py` (`FOOTER`, `DIRECT_FOOTER`, `write_end_record`, `finish`).
+Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises), `src/RimMandrake/rimflow/selftest_accept_job_result.py` (acceptance scenarios).
+
+## Accepts
+
+- `python3 src/RimMandrake/rimflow/job_result.py check <file>`: reads a result file against `result_template.md`, prints
+  every missing or malformed line with its repair, and exits 1; exits 0 when the file is complete and valid.
+- `python3 src/RimMandrake/rimflow/job_result.py read <file>`: prints the 17 template fields as one JSON object on stdout
+  and exits 0. Missing fields have the value `COULD NOT LOOK`. Repeated keys have a JSON array of strings. Never fails
+  on malformed, empty, binary or missing input.
+- `whole_jobs.job_prompt` and `detached_helper.FOOTER` / `DIRECT_FOOTER` tell each run to write its result in the form
+  of `result_template.md` and to run `job_result.py check` before ending.
+- `whole_jobs.record_end` and `detached_helper.write_end_record` read the job's result with `job_result` and append the
+  parsed fields to the hand-off record's `evidence` (`result_fields: <json>`). Neither end step ever refuses a hand-off
+  record for missing or malformed template fields.
+
+## Switch
+
+None. `check` is run by the writer before the job ends and stops nothing; the readers (`read`, `record_end`,
+`write_end_record`) never refuse.
+
+## LIMITS
+
+None. No wall-time cap, spend limit or size limit is added here.
+
+## PROMISES
+
+- **check_names_every_missing_key.** When a result file leaves out several template keys, `check` reports every missing
+  key (not only the first) with its repair and exits 1.
+- **check_accepts_none_as_a_value.** A key with nothing to say (`LANDED`, `SWITCH`, `LIVE`, `NOT SEEN LIVE`, `UNTESTED`,
+  `DIFFERENT FROM THE TICKET`, `NEXT`, `UNIT`, `STAYS GREEN`, `PROMISE PAGE`, `CHANGED`, `IF IT BREAKS`) accepts the
+  literal value `none` and stays green.
+- **read_never_raises_on_bad_input.** `read_file` and `read_text` never raise on missing paths, directories, binary
+  garbage, empty input, malformed JSON, non-string values or plain prose, and `job_result.py read` always exits 0 with
+  valid JSON containing all 17 keys.
+- **read_marks_absent_field_could_not_look.** Every template key absent from the input (or present with an empty value)
+  reads as `"COULD NOT LOOK"` in the dict/JSON returned by `read` — never `None`, empty string, `0`, pass or fail.
+- **end_step_never_refuses_on_template.** Both `whole_jobs.record_end` and `detached_helper.write_end_record` write the
+  hand-off record with the parsed `result_fields` in `evidence` even when the result is plain prose, malformed or
+  missing, and route to the same receiver as before.
+- **repeated_key_reads_as_a_list.** A template key that appears on multiple lines (such as `UNIT`, `CHANGED`,
+  `IF IT BREAKS`, `NEXT`) reads as a list of strings in order of appearance, while a key appearing once reads as a
+  string.

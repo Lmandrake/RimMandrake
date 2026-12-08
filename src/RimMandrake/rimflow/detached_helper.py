@@ -187,6 +187,9 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
   After 4 or a cut call, `python3 src/RimMandrake/Utils/waitalive.py attach <name>` waits again. A ./publish and a live
   scenario (`scene.py`) need no flag. For any other job whose work is on Windows or another machine, add `--progress
   <the file or folder that it writes>`; exit 5 with the pid still running asks for it. Do not poll with `sleep`.
+- Write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` as
+  `Transient/RESULT.md` and as your final message. Before you end, check it with
+  `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md` and repair any missing or malformed line.
 - Nobody reads your stdout until you end; the note is what the Conductor sees. End with a 5-line summary.
 """
 # the fixer statement and its test-2 list: one constant (fixer_rule.py), so this copy cannot drift from the others
@@ -215,6 +218,9 @@ in your own systemd unit in the clone {clone} (your cwd). Line: {item}. Seat: {s
   after it.
 - When you cannot finish, end with one line that says what is left and why. The Conductor reads it; nothing relaunches.
 - {fixer}
+- Write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` as
+  `Transient/RESULT.md` and as your final message. Before you end, check it with
+  `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md` and repair any missing or malformed line.
 - Run helpers and long commands in the foreground: this run ends when your turn ends. End with a 5-line summary.
 """
 DIRECT_FOOTER = DIRECT_FOOTER.replace("{fixer}", fixer_rule.text()) + RULE_HOMES
@@ -3133,13 +3139,23 @@ def end_raw(rec, st, got, refused, left_open, capped, restart, unlanded, said, n
     return raw
 
 
-def write_end_record(raw, now):
+def write_end_record(raw, now, result_path=None, result_text=None):
     """Check the record against the form, repair what is wrong, write it. -> (record or None, step line). Never raises,
     never drops the end: a record the form would refuse is written as an end whose outcome is not known, with the
     refusal named, and goes to the program that reads the result again (design/specs/2026-12-06-pipeline-integration/
-    boundary.md, a-run-end-always-gets-a-record)."""
+    boundary.md, a-run-end-always-gets-a-record). Also reads the run's result template fields via job_result and appends
+    them to evidence without ever refusing for missing or malformed fields."""
     try:
         import handoff_record as HR
+        import job_result as JR
+        try:
+            fields = JR.read_for_end(result_path=result_path, result_text=result_text)
+        except Exception:  # noqa: BLE001  never refuse or fail on template read
+            fields = JR.read_text("")
+        ev = raw.get("evidence") or ""
+        if JR.EVIDENCE_PREFIX not in ev:
+            piece = JR.format_evidence(fields)
+            raw = dict(raw, evidence=(ev + "; " + piece) if ev else piece)
         table = HR.load_routes()
         probe = dict(raw, ticket="none", ticket_state=None)       # the field checks; the ledger is read by the writer
         notes = []
@@ -3670,15 +3686,21 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     try:
         import run_end_wake as RW
         rep_t = RW.report_of({"unit": rec.get("unit"), "result": rec.get("out")})
-        said_last = (fulltext.clip(" ".join(str((rep_t or {}).get("text") or "").split()), 200, rec["out"])
-                     if (rep_t or {}).get("status") == "value" else "")
+        rep_full = str((rep_t or {}).get("text") or "") if (rep_t or {}).get("status") == "value" else ""
+        said_last = fulltext.clip(" ".join(rep_full.split()), 200, rec["out"]) if rep_full else ""
     except Exception:  # noqa: BLE001  the last words are evidence only
-        said_last = ""
+        rep_full, said_last = "", ""
     left_open = left_open_noted((got or {}).get("notes") if isinstance(got, dict) else None, item, rec.get("at") or 0)
+    res_file = None
+    if os.path.isdir(clone):
+        for cand in (os.path.join(clone, "Transient", "RESULT.md"), os.path.join(clone, "RESULT.md")):
+            if os.path.isfile(cand):
+                res_file = cand
+                break
     end_rec, end_step = write_end_record(
         end_raw(rec, st, got, refused, left_open, capped, restart,
                 unlanded_work(clone, runner) if os.path.isdir(clone) else "COULD NOT LOOK (the clone is gone)",
-                said_last, now), now)
+                said_last, now), now, result_path=res_file, result_text=rep_full)
     steps.append(end_step)
     import handoff_record as _HR
     line_owed = end_rec is None or _HR.old_line_owed(end_rec)    # the switch back: `handoff_record.py writer detached_helper shadow`
