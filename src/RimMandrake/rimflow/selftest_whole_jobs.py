@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from unittest.mock import patch
 
@@ -830,6 +831,9 @@ def t_a_work_desktop_hand_back_reads_never_started():
 
 
 def main():
+    import control
+    import control_settings as CS
+
     tests = (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
                  t_routed_unit_and_fleet_folder_have_the_ticket_title,
@@ -846,11 +850,37 @@ def main():
                  t_blind_lane_reading_names_the_cause_and_keeps_claims,
                  t_agy_claude_whole_job_takes_bridge_on_archmagi_only,
                  t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started)
-    with tempfile.TemporaryDirectory() as journal_dir, patch.object(HR, "ledger_state", return_value="open"), \
-            patch.dict(os.environ, RM_HANDOFF_JOURNAL=str(Path(journal_dir, "handoffs.jsonl"))):
-        for test in tests:
-            test()
-            print("PASS", test.__name__)
+    # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
+    # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
+    with tempfile.TemporaryDirectory() as test_dir:
+        root = Path(test_dir)
+        control_db = str(root / "control.db")
+        control.init(control_db)
+        CS.seed_fixture_store(control_db, steps=("ticket-lane-steering", "caps-and-limits"))
+        ledger = str(root / "ledger" / "events.jsonl")
+        items_dir = str(root / "items")
+        review_root = str(root / "code_review")
+        env = {
+            "RM_HANDOFF_JOURNAL": str(root / "handoffs.jsonl"),
+            "RM_DISPATCHER_STATE": str(root / "dispatcher"),
+            "RM_CONTROL_DB": control_db,
+            "RM_CONTROL_SNAPSHOT": "",
+            "RIMFLOW_LEDGER": ledger,
+            "RIMFLOW_ITEMS": items_dir,
+            "CODE_REVIEW_STATUS_ROOT": review_root,
+        }
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(patch.object(HR, "ledger_state", return_value="open"))
+            stack.enter_context(patch.dict(os.environ, env))
+            for name in ("model", "rimflow.model"):
+                if name in sys.modules:
+                    stack.enter_context(patch.object(sys.modules[name], "EVENTS", ledger))
+                    stack.enter_context(patch.object(sys.modules[name], "ITEMS", items_dir))
+            if "code_review_status" in sys.modules:
+                stack.enter_context(patch.object(sys.modules["code_review_status"], "ROOT", review_root))
+            for test in tests:
+                test()
+                print("PASS", test.__name__)
 
 
 if __name__ == "__main__":
