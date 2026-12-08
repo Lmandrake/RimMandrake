@@ -574,7 +574,7 @@ def t_receipt_records_the_reader():
         assert verdict == {"decision": "pass"}
         assert receipt["provider"] == "claude" and T.FRB.sealed(receipt)
         argv = run.call_args.args[0]
-        assert argv[0] == "claude" and "--tools" in argv and "--effort" in argv
+        assert argv[0].rsplit("/", 1)[-1] == "claude" and "--tools" in argv and "--effort" in argv
 
 
 def mutants():

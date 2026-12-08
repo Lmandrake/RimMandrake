@@ -225,7 +225,8 @@ def t_the_door_calls_the_gate_before_it_writes():
     src = open(CLI, encoding="utf-8").read()
     for head in ("def _file(args, seat, w, pf, evs=()):", "def cmd_spawn(args, seat):", "def cmd_file_set(args, seat):"):
         body = _body(src, head)
-        at, emit = body.find("_filing_door("), body.find("_emit(ev")
+        # the event is written by `_emit(ev` (file, spawn) or by `_write_one(ev` (file-set writes its whole set after the check)
+        at, emit = body.find("_filing_door("), min([i for i in (body.find("_emit(ev"), body.find("_write_one(ev")) if i >= 0] or [-1])
         check("%s calls the gate before the event is written (%d < %d)" % (head[4:].split("(")[0], at, emit),
               0 <= at < emit, None)
         check("%s resolves a refusal after it writes" % head[4:].split("(")[0],

@@ -109,6 +109,9 @@ check("poll via RimPulse keeps steven's Fable limit (carried)",
       {k: got["steven"].get(k) for k in ("method", "other_weeks")})
 
 # ---------------------------------------------------------------- the file every consumer reads
+# au.write never replaces a latest.json that an earlier poll stamped later than this write (a stale writer): the poll above
+# stamped NOW + 600, so the fixture starts the file again here.
+(au.DATA_DIR / "latest.json").unlink()
 au.write({"steven": r, "lukas": rec("lukas", "Current week (all models): 0% used · resets Nov 25, 3pm (America/Los_Angeles)\n"
                                              "Current week (Fable): 0% used · resets Nov 25, 3pm (America/Los_Angeles)\n")}, NOW)
 st = au.read_now(NOW)

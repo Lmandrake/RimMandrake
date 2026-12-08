@@ -600,7 +600,8 @@ def provider_read(provider, packet):
         elif provider == "claude":
             import effort as EF
             import job_title as JT
-            argv = ["claude", "-p", "--model", CLAUDE_READER_MODEL, "--tools", "",
+            claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")    # a unit's PATH lacks ~/.local/bin
+            argv = [claude, "-p", "--model", CLAUDE_READER_MODEL, "--tools", "",
                     *JT.title_args("Tweak review", "blind read"),
                     *EF.effort_args(CLAUDE_READER_MODEL)]
             prompt = prompt_text
