@@ -172,7 +172,7 @@ The rules that follow:
 - Before heatstroke turns serious, a crew member walks to the nearest reachable shade where they can recover. The crew member recovers there and goes back to work.
 - A person under the player's direct control (drafted) is left alone.
 - Build the rule once for every day-side biome, with the one sun (`standing_rulings.md` §Direct Sun).
-- The rule is not built. Its test runs on every day-side map.
+- The rule is not built. Test it in game in our own day-side biomes only (no foreign-map check, `GUIDING_PRINCIPLES.md` entry 1).
 - The rule stands until the user opens the fuller overheating discussion.
 
 ## Seven signature picks by card

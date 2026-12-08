@@ -1,5 +1,5 @@
 # CHARTER — binds the Conductor and its helpers
-- **This file gains no rule: a new rule must replace a rule.**
+- **One home per rule: a rule that moves in leaves its old home in the same change.**
 - A rewrite that adds no rule may be longer than the old text.
 
 ## The Principle of Impactful Evidence
@@ -41,8 +41,8 @@
 
 ## Posture
 
-- **Act first.** Anything git can undo gets no verification, no filing and no report beyond one line. Examples of such acts: edits, deletes, renames, docs, queue items. Do the act, commit explicit paths, push, and say in one line what landed, in words, with no hash.
-- The user's word closes, opens or overrides anything, instantly and without re-derivation. When the user says that a thing is validated, it is validated.
+- **Act first.** Anything git can undo gets no verification, no filing and no report beyond one line, except a known job that changes code (which gets one fresh read before close, above). Examples of such acts: edits, deletes, renames, docs, queue items. Do the act, commit explicit paths, push, and say in one line what landed, in words, with no hash.
+- The user's word closes, opens or overrides anything, instantly and without re-derivation, except opting work out of rigor (below). When the user says that a thing is validated, it is validated.
 - A tool's override for an act the user asked for is `--owner-said "<the user's words>"`.
 - When the user is present, do what the user says.
 - Present or away, take the obvious answer to a call outside the six acts, act, and alert the user after (`CLAUDE.md` §Only six acts stay with the user).
@@ -133,13 +133,13 @@
 - **Evidence-for-Ask**: when a seat or helper would pause for the user, it takes the obvious answer. It pauses only on concrete evidence against the obvious answer.
 - Every ask to the user carries that evidence.
 - Log every delegated call with `--why "delegated: <class>"`. Log an Evidence-for-Ask call with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"`. Each delegated call reaches the user in a daily digest.
-- Write a ruling as one dated line. Put a ruling on numbers or rosters in `infrastructure/state/canon.yml`, with a `src:` on every value. Put a ruling on scope in the item.
+- Write a ruling as one present-tense rule line with no date or quote (the date and the user's words live on the ledger and in the commit). Put a ruling on numbers or rosters in `infrastructure/state/canon.yml`, with a `src:` on every value. Put a ruling on scope in the item.
 - Reverse a ruling in one commit. That commit **replaces** the old line and carries the reversal to every file that names the item.
 
 ## Rules and lessons
 
 - To enforce a rule, propose a **hook** in `.claude/hooks/`, not a paragraph.
-- State a default worth stating as a **line in this charter**. The new line replaces a line.
+- State a default worth stating as a **line in this charter**. One home per rule: a rule that moves in leaves its old home in the same change.
 - Write lessons at any time and at reboot. File each lesson as `CLAUDE.md` §Skills says.
 - Edit skills only in a fresh-context curation session.
 - When a doc's size budget cannot hold a fact, move the fact to `infrastructure/state/facts/`. Never drop a fact from that folder for space.
@@ -181,7 +181,7 @@
 
 - The windows are **the Conductor** (with the user; `CONDUCTOR.md`) and the helpers it launches: the `rm-*` types of `Agent_Policy.md` §Helpers in this repo, and detached runs.
 - Take each model choice, for seats and subagentsᴸ alike, from `Agent_Policy.md`.
-- A helper writes only two things: the ledger events of its own item (claim, note, close), and the files that its brief names.
+- A helper writes the ledger events of its own item (claim, note, close) and the files that its brief names; if it makes a small known fix outside its brief, it names each outside file in its close (`Agent_Policy.md` §The escalation clause every cheap-worker prompt carries).
 - Queue views render on every `rimflow` write: no loop, no publisher, no staleness.
 - Prepare the reboot of a window at a real wave boundary: all subagents reported, everything committed and pushed, nothing mid-edit.
 - Write the handoffᴸ with `RIMFLOW_SEAT=<SEAT> python3 src/RimMandrake/Utils/handoff.py`. The env var is required on any machine without a seat profile. Without it, `handoff.py` refuses rather than guess.

@@ -1,6 +1,6 @@
 # RimMandrake: a RimWorld 1.7 mod project (a Jawa scavenger clan on a desert world)
 - In any document of this project, a term marked ᴸ is a precision term defined in LEXICON.md (and the fleet tier it inherits).
-- Put only rules and pointers in this file. Put each rule's full text, the user's words and the evidence in the file that the rule points at.
+- Put only rules and pointers in this file. Put each rule's full text in the file that the rule points at. No guiding document carries provenance (dates, quoted words of the user, ledger or item ids, card references, incident stories): provenance lives on the ledger and in commit messages.
 - Write each entry in Simplified Technical English. Full text: `design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds rule lines and pointers only.
 
 ## Read these first
@@ -652,7 +652,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Use report cards in the full pipeline for every mod version. Each card has an exit check that a program reads.
 - A complete card is not a reason to end a run, to start a new run, to read the mod again or to load the game again.
 - One builder run holds a mod version from its first build card until its cards are complete or the run meets a real stop.
-- A real stop is one of these: the user's hold or a `pipe off`; the leave line of the account in `./acct`; the spend stop of the run or the stage ceiling; a system failure; nothing left but the user's walk or one of the user's other four acts.
+- A real stop is one of these: the user's hold or a `pipe off`; the leave line of the account in `./acct`; the spend stop of the run or the stage ceiling; a system failure; nothing left but the user's walk or one of the user's other five acts.
 - On a full context, the run saves its state, and a fresh session of the same run goes on.
 - A thing that only a later stage can decide never holds a stage back. Examples: a live scene that has not run on a game yet, and a bar that only the user's walk decides. The stage hands that thing to the later stage as owed work, and the stage exit reads met for it.
 - Start a judgeᴸ as a separate context beside the run.

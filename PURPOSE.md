@@ -40,7 +40,7 @@ Its low consequence and step-by-step legibility make agent behaviour more unders
 - Log every delegated call as a delegation, not as the user's approval.
 - **Instrument distrust.** Treat a measurement tool that returns a confident wrong number as the primary hazard. Write each known trap in `infrastructure/state/facts/instrument_traps.md`.
 - Some checks refuse an unmeasured value that is presented as measured.
-- **Live proof over assertion.** Prove a change liveᴸ, not by assertion. Use the Bridgeᴸ and scripted sittings, on two machines. Include screenshots that a human can stare at.
+- **Proof over assertion.** Prove a change with functional scripts and offline checks first, and liveᴸ via the Bridgeᴸ and scripted sittings on two machines where offline checks cannot observe the fault. Include screenshots that a human can stare at.
 - **Pipelines that fix themselves.** The pipeline can find a defect in its own machinery. If the fix is known, the pipeline fixes the defect in the same run. In that case the pipeline does not file the defect for someone else.
 - The orchestration strategy in use is the **Maturation Pipeline**ᴸ.
 - Its work unit is a whole versioned mod, not a ticket (`design/specs/2026-11-13-maturation-pipeline.md`).

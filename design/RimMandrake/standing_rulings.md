@@ -238,8 +238,8 @@ The ruling:
 9. A visible effect with no meaning is removed, not confined. The user's case is the constant pale marked region round a steam
    geyser. The swirling steam stays.
 10. `GUIDING_PRINCIPLES.md` binds.
-    - `GUIDING_PRINCIPLES.md` holds at most 7 entries. Each entry has the user's words, one example that honours it and one
-      example that breaks it.
+    - `GUIDING_PRINCIPLES.md` holds at most 7 entries. Each entry has the sentence, one example that honours it and one
+      example that breaks it, its scope, how it is checked, and the condition that triggers its review (`GUIDING_PRINCIPLES.md`).
     - Only the user's ruling adds an entry. Agents may only propose.
     - The user adopted three entries:
       - a limit lives in the world;
@@ -768,8 +768,9 @@ The rule:
   - Validate each repair beside the fixing run. Give the fresh reader the fixed files, their pages and tests.
     The reader starts with a prepared brief and rules. Where its provider cannot fork, it starts fresh with those rules.
     For repeated mod repairs, follow the report-card judge loop.
-  - Only two things go down the road back. The road back takes each such line to the
-    lowest stage that can show the fault. That stage can be an earlier stage or the same stage.
+  - When a line item fails after its report card completed, each card whose exit reads it reads open until its rows are
+    green. The same run repairs it; no stage record moves back and no run ends (`report_cards.py`). Only two things are
+    handed off instead of fixed in the sitting (without moving a stage record back):
     - One is a mod fault that the sitting could not fix. That fault goes with the evidence why. The evidence is one of
       these: no tools, the fix is not known, another run holds the files, one of the user's six acts, a north-star bar.
     - The other is a bar left undecided.
@@ -1003,8 +1004,12 @@ had multiple rounds of attempting to fix them already, produce a conditional pas
 - Record it as a conditional pass and move on. Never grind toward zero defects.
 - A conditional pass ends that spare work. A conditional pass never passes a mod's version: only the user's walk does
   (§Only six acts stay his).
-- The user's later ruling says what fills a quota surplus: quality work queued ahead. The clean/dirty code review
-  is the backup plan (`src/RimMandrake/rimflow/roles/operations.md` §Success test).
+- **Spare quota priority order:** when spare token capacity is available, spend it in this order: (1) quality work
+  queued ahead; (2) durable no-review instruments (harnesses, instruments, wiring); (3) parallel helpers up to about 10
+  concurrent helpers (more than ~10 closes the fewest items per token); (4) clean/dirty code-review waves only as the
+  backup plan (`src/RimMandrake/rimflow/roles/operations.md` §Success test). For ideas when a short-term need to burn
+  tokens arises, also check the BURN row of `design/RimMandrake/operating_modes_2026-10-26.md` §1.1,
+  `design/RimMandrake/spare_gpt_capacity.md`, and other recent short-term burn lists.
 ## Account and capacity budget (owner, 2026-10-25, by card)
 
 *"Be aware of the account limits. the.mandrake.system and lukas.mandrake belong entirely to me and may be
@@ -1087,7 +1092,7 @@ The games. Each game has its own install, its own bridge and its own lock:
 |---|---|---|---|
 | ArchBig | Steam's install on Archmagi, `C:\Program Files (x86)\Steam\steamapps\common\RimWorld` | `archmagi` (the default) | any work, the user's walks and looks included (§Mod development runs on small lists) |
 | ArchSmall | its own install on Archmagi, `D:\ClaudeWork\rimmandrake\instances\b\game` (own Mods, BridgeTools, Saves) | `archmagi.b` | any work, the user's walks and looks included |
-| Steve1, Steve2 | SteveDesktop, through `infrastructure/stevedesktop/RUNBOOK.md` | `stevedesktop`, `stevedesktop.b` | queued pipeline tests |
+| Steve1, Steve2 | SteveDesktop, through `infrastructure/stevedesktop/RUNBOOK.md` | `stevedesktop`, `stevedesktop.b` | any work (through the SteveDesktop test lane) |
 
 The names of the games are ArchBig, ArchSmall, Steve1 and Steve2. The user's question: *"How should we call the
 different games on each computer? A and b lower case are very hard to read and recognize. We should also remark them
@@ -1249,7 +1254,8 @@ Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE (a retired item of the V3 roles er
 ## No limit without the danger it guards; parallel work is the default
 
 A decision shown to limit progress, productivity or parallel construction is attacked at once, to make it defend its
-requirement. Parallel subagent development is maximized while it is reliable and its work is fairly checked. Handoff
+requirement. Parallel subagent development is maximized up to the spare-capacity limit (~10 concurrent helpers,
+§Spare capacity) while it is reliable and its work is fairly checked. Handoff
 procedures and context management are robust to it. An architectural comparison that does not
 exercise parallel work does not decide which design is best. Review: `design/RimMandrake/parallel_review_2026-10-31/`.
 
@@ -2153,6 +2159,10 @@ Never answer that a record is frozen or write-only.
 Item `RIMMANDRAKE_HARDEN_PIPELINE_WHERE_HANDS_CLEANED_UP`. The pipeline fixes its own issues once detected: when there is a
 clear problem and a known fix, file the ticket and do it yourself.
 
+For the Conductor, a known defect in the pipeline's own code goes on the direct line (`infrastructure/agents/CHARTER.md`
+§Known work is done directly): fix it in the sitting with no ticket and report in one line in words. For pipeline helpers
+and programs, the rule below stays in place pending the pipeline rulings:
+
 The rule is for every pipeline agent and program: the tick `maturation_dispatch`, `maturation_autonomy`, the steward
 (the run that `maturation_autonomy` starts to do the Conductor's old hand step on a mod), a judge, a fixer, a builder,
 the Designer's runs, a Conductor helper.
@@ -2382,7 +2392,10 @@ does not count; its check is re-run." The user approved it.
     again;
   - every other file by file;
   - a Python or C# file as a whole, when the program cannot relate its parts.
-- A full-list check, or one that declares `"*"` (a log budget, a load-without-errors check), relates to the whole mod.
+- A test declares the files or parts that it reads, never a whole folder, tree, suite or `"*"`. A check that truly reads
+  a whole unit (such as a log budget or a load-without-errors check) states why in `whole_why`
+  (`design/specs/2026-12-04-tests-name-their-part/boundary.md`), and a full-list or `whole_why` check relates to the
+  whole mod (so any change in the mod runs it again).
 - A row made on an earlier build still counts when nothing that its check reads or exercises changed. A whole table is
   never sent back because the build hash moved.
 - When the relation cannot be read for a check, that check runs again. The program lists that check so that someone can
@@ -2430,8 +2443,11 @@ The incident, in order:
 - GimmeSomeSlack was switched off again (act ct_000070, 6:00 AM PST).
 
 The rule, for every agent and program that can move a mod:
-- The rule binds while any open Maturation Pipeline ticket classed BLOCKS lies on a mod's path. Then no agent switches a
-  stage of that mod on, releases a ceiling for it, or launches a build, fix or in-game visit of it.
+- The rule binds every agent and program while any open Maturation Pipeline ticket classed BLOCKS lies on a mod's path:
+  no agent switches a stage of that mod on, releases a ceiling for it, or launches a pipeline build, fix or in-game
+  visit of it. Direct-line work by the user or Conductor is bound by the six acts, holds, account lines and
+  machine-safety brakes (§Known work is done directly), and does not switch a blocked mod's pipeline stage on or release
+  its ceiling.
 - **The check is a readiness list for that mod**, like the GimmeSomeSlack one.
   - The list names every component the mod will touch, in path order, judges included. The road back is included too.
     The road back takes a failed line back to a stage (§Touching code has a cost; if you see it, do it).
@@ -2808,9 +2824,9 @@ repair drew new claims [measured, `design/specs/2026-11-18-review-growth-cycle/0
   - The measured readings are sorts of 35 old claims, not a review of code. Each sort caught 2 of 3 agreed real
     claims. The agreed polish claims called a Problem were 1 of 9 (2026-11-19), 1 of 9 (2026-11-24 08:51Z) and 2 of 9
     (2026-11-24 09:07Z).
-  - The row `code_review` (the review brief's calibration) in `infrastructure/state/judge_calibration.json` is the
-    state of the brief. The row read UNTESTED on 2026-11-23 and FAILED after the sorts of 2026-11-24. An edit of the
-    brief resets the row, so read the row.
+  - The row `code_review` in `infrastructure/state/judge_calibration/` is the state of the brief. A brief keeps the status
+    that its last calibration earned; only a calibration run that ends FAILED removes the status (§A refusal carries its
+    path to pass).
   - An UNTESTED or FAILED row does not stop a review. The refusal of a brief that is not CALIBRATED sends no work back
     by itself.
 - **Gemini reads every pipeline file that it has not read.**
@@ -2936,14 +2952,14 @@ Ledger: RIMMANDRAKE_DELETE_TESTS_THAT_FAIL_WHEN_CLAUDE_PROSE_CHANGES
 - `design/RimMandrake/retired_eras_index_2026-11-18.md` lists every retired era, what was removed, and what still
   carries an old name.
   - No `relentless*` module is left.
-  - No live name, setting key, unit, printed line or page says relentless. `src/RimMandrake/rimflow/selftest_retired_word_gone.py` reports one at `./publish`
+  - No live name, setting key, unit, printed line or page says relentless. `src/RimMandrake/rimflow/selftest_retired_word_gone.py` refuses one at `./publish`
     and checks for it in the nightly sweep. Its allow rows name each reader of old records that must keep the word,
     with the reason. `retired_loops_check.py`
     refuses a retired unit, mask or folder on the host. Result page:
     `design/specs/2026-11-30-relentless-names-gone/one_page.md`.
   - Some live paths and names still say FOUNDRY or pulse, which are retired names. Each rename is a ticket that the
     index lists.
-- `selftest_retired_era_gone.py` reports remnants at `./publish` and checks for them in the nightly sweep.
+- `selftest_retired_era_gone.py` refuses remnants at `./publish` and checks for them in the nightly sweep.
 - `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep.
 - FOUNDRY is a retired name, not a seat. `rimflow` maps it to the Conductor's key (`RETIRED_SEATS` in `cli.py`). So
   does the FlowWorks lane (`infrastructure/state/flowworks_lane.json`, field `seat`).

@@ -91,7 +91,7 @@
 - **The Conductor window's helper limit and the alarm on a long helper are settings of the control store** (`slot_allocator.conductor_window.*`, `role_schedule.long_helper.*`; `./pipe settings`). Detached runs are not counted (`src/RimMandrake/rimflow/roles/conductor.md` §Session mode).
 - To measure helper use, run `python3 src/RimMandrake/Utils/token_census.py --since <UTC>`.
 - **Worktrees are OFF:** never pass `isolation: "worktree"`.
-- A writing helper edits in the window's own clone. The window commits the helper's paths with `./publish`.
+- A writing helper edits in the window's own clone. The window commits the helper's paths with `./publish` (exception: tagged code-review marks below, which the helper commits itself with `code_review_status.py commit`).
 - A helper that needs its own clone gets `python3 src/RimMandrake/Utils/scratch_clone.py clone "<purpose>" --fetch --sparse <the dirs it will touch>`. Never use `--checkout`, because it takes the whole tree.
 - **Cutting claims from a doc:** use the two-blind-arms method in `efficient-subagents`. `src/RimMandrake/Utils/doc_claims.py` numbers the claims.
 - **Cheap read-only fan-out:** use `src/RimMandrake/Utils/nemotron_fanout.py` and `nemotron_ceiling.py`. Nemotron workers do candidate narrowing only. They never give conclusions and never write. The measured pool, its ranking and the abstention clause are in `research/FANOUT_WORKER_EVALUATION.md`.
@@ -104,8 +104,8 @@
 - **The Conductor stays conversational.** Never block the user's window on long foreground waits (sleep/until loops, multi-minute checks). Never chain hidden steps. Push waits to the background. Answer the user in plain words first.
 - **Before drafting from an item's text, check it against later rulings.** A brief can carry a mechanism that a later ruling by the user voided. Grep the item's design dir for an existing draft. Read the 'Ruled' headers of the later sibling passes first.
 - **Say what happened and how you know in the first clause of a status line.** Do not write 'No longer in the running list', because the user reads it as lost or dropped.
-- **More than ~10 concurrent helpers closes the fewest items per token.** Spend surplus tokens on durable no-review work (harnesses, instruments, wiring). Do not spend them on more parallel helpers or review waves.
-- Before a cardᴸ goes to the user, check its class. Ordering/helper-count cards and twin-apply cards are leak: the call is already delegated, and the user nearly always agrees with the recommendation. Cards on design, process and art picks are mostly real choices, even in delegated classes.
+- **Spare quota and parallel helpers:** more than ~10 concurrent helpers closes the fewest items per token. For the full spare-capacity priority order, read `design/RimMandrake/standing_rulings.md` §Spare capacity.
+- Before a cardᴸ goes to the user, check its class (`design/RimMandrake/delegation_policy.md` §1, §2). Ordering/helper-count cards, twin-apply cards and other §1 delegated-class cards are leak: the Conductor decides the call and lists it in the digest.
 - To recommend on the user's own sheet marks, use the rule 'newest mark wins, x acts now'. It predicts the user's choice. The agents' 'wait/keep' recommendations mostly do not.
 - **No subagent type can reach Artifact/ArtifactData.** A helper gathers the data into a file, and a headless `claude -p` does the write.
 - Tell a running helper to message anyone only if its type has `SendMessage` in its tools list. `rm-builder`, `rm-fixer` and `rm-bridge` have it.
@@ -117,7 +117,7 @@
 
 | Job | Model |
 |---|---|
-| OS-level search: grep, glob, inventory, "does X exist", fixed-shape census; extraction/classification with a checkable result | **sonnet** |
+| OS-level search: grep, glob, inventory, "does X exist"; extraction/classification with a checkable result (for a mechanical census — glob, parse, count, tabulate — write the script inline instead of briefing a subagent) | **sonnet** |
 | Well-defined coding a compiler, selftest or validator will check | **sonnet** |
 | Sweep where the agent must interpret or classify | **sonnet** |
 | Fan-out whose returns will contradict; adversarial refutation | **sonnet** |
