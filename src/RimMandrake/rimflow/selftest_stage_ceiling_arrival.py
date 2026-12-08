@@ -137,6 +137,74 @@ def t_a_stage_past_the_ceiling_still_stops():
     _never_started("a-stage-past-the-ceiling-still-stops")
 
 
+# Ignition at the blind challenge, read 2026-12-08 from the live state on Archmagi (dispatcher/maturation/state.json
+# mods.Ignition.blind_auto, the control store's runs rows, version/stage_record.json): the tick stopped it at
+# 2026-12-07T00:06Z with 100.0M spent of a 100.0M ceiling (release rel-397d3e009a0e). The stage's box held no run; the
+# 100M was the two card-look entries of its book at their 50M caps. The first is visit 0.1.0's look of 2026-12-04, before
+# the mod's arrival at the stage on 2026-12-06T18:34:44Z; card looks are not in runs_seen, so its start was never read.
+# The second (0.2.0) ended 0.25 s after it started, exit 2, before any model process
+# (RIMMANDRAKE_FIX_STAGE_SPEND_CHARGES_GEMINI_JOB_ITS_WHOLE_CAP).
+IGN_ARRIVED = 1796584484.0
+IGN_BOOK = [{"cycle": 1, "visit_id": "0.1.0#1", "at": 1796347249.07001, "program_look": True,
+             "unit": "rm-card-look-ignition-1-751617e68209", "cap_tokens": 50_000_000},
+            {"cycle": 1, "visit_id": "0.2.0#1", "at": 1796662222.247973, "program_look": True,
+             "unit": "rm-card-look-ignition-1-d75dd3de3023", "cap_tokens": 50_000_000}]
+
+
+def ign_facts():
+    return {"box_runs": {MD.M.COL["blind_challenge"]: {}}, "run_tokens": {}, "runs_seen": [],
+            "arrived": {"blind_challenge": IGN_ARRIVED}}
+
+
+def t_a_launch_before_arrival_counts_nothing():
+    got = MD.stage_spent(ign_facts(), "blind_challenge", IGN_BOOK, {}, units=True)
+    check(got == {"rm-card-look-ignition-1-d75dd3de3023": 50_000_000},
+          "a-launch-before-arrival-counts-nothing: Ignition's 0.1.0 card look of 2026-12-04 is off the blind ceiling "
+          "after the 2026-12-06 arrival; the 0.2.0 look stays at its cap (read %s)" % got)
+    got = MD.stage_spent(ign_facts(), "blind_challenge", IGN_BOOK, {})
+    check(MD.over_ceiling(got, 50_000_000, 100_000_000, "x") is None,
+          "a-launch-before-arrival-counts-nothing: the next 50M look fits the 100M ceiling (read %s, was 100000000)"
+          % got)
+    f = ign_facts()
+    f["arrived"] = {}
+    got = MD.stage_spent(f, "blind_challenge", IGN_BOOK, {})
+    check(got == 100_000_000, "a-launch-before-arrival-counts-nothing: with no arrival read both entries count, as "
+                              "before (read %s)" % got)
+
+
+def t_another_providers_run_counts_no_claude_tokens():
+    f = ign_facts()
+    f["box_runs"][MD.M.COL["blind_challenge"]] = {"rm-gemini-job-22b48844fc5d4a49bb73245515f0036f": 0}
+    book = [{"unit": "whole-job:RIMMANDRAKE_X_Y_Z", "at": 4e9, "cap_tokens": 30_000_000, "provider": "gemini",
+             "whole_job": True},
+            {"unit": "rm-codex-job-abc", "at": 4e9, "cap_tokens": 20_000_000},
+            {"unit": "rm-detached-bench-claude-1", "at": 4e9, "cap_tokens": 5_000_000}]
+    got = MD.stage_spent(f, "blind_challenge", book, {}, units=True)
+    check(got.get("whole-job:RIMMANDRAKE_X_Y_Z") == 0 and got.get("rm-codex-job-abc") == 0
+          and got.get("rm-gemini-job-22b48844fc5d4a49bb73245515f0036f") == 0,
+          "another-providers-run-counts-no-claude-tokens: a Gemini or Codex job counts 0 weighted Claude tokens, never "
+          "its cap (read %s)" % got)
+    check(got.get("rm-detached-bench-claude-1") == 5_000_000,
+          "another-providers-run-counts-no-claude-tokens: a Claude launch with no tokens read still counts its cap "
+          "(read %s)" % got.get("rm-detached-bench-claude-1"))
+
+
+def t_an_unmeasured_run_is_named_in_the_stop():
+    f = ign_facts()
+    f["arrived"] = {}
+    got = MD.unmeasured_units(f, "blind_challenge", IGN_BOOK, {})
+    check(got == ["rm-card-look-ignition-1-751617e68209", "rm-card-look-ignition-1-d75dd3de3023"],
+          "an-unmeasured-run-is-named-in-the-stop: the units counted at their cap are named (read %s)" % got)
+    rows, said = {"mod": "Ignition"}, []
+    stopped = MD.reserve_refused({"stage_ceiling_tokens": 100_000_000}, f, rows,
+                                 lambda *a: said.append(a), 50_000_000, "blind_challenge", IGN_BOOK, {},
+                                 releases=([], 0))
+    words = " ".join(str(x) for a in said for x in a)
+    check(stopped and "UNMEASURED" in words and "rm-card-look-ignition-1-d75dd3de3023" in words,
+          "an-unmeasured-run-is-named-in-the-stop: the ceiling stop says its count holds caps read UNMEASURED "
+          "(read %r)" % words[:400])
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
@@ -145,7 +213,8 @@ def main(argv=None):
     for t in (t_counts_only_since_arrival, t_a_move_within_the_stage_is_not_an_arrival,
               t_unknown_arrival_counts_every_run, t_void_runs_spend_nothing, t_this_steps_launches_count,
               t_counts_weighted_tokens_not_list_dollars, t_a_run_that_never_started_spends_nothing,
-              t_a_stage_past_the_ceiling_still_stops):
+              t_a_stage_past_the_ceiling_still_stops, t_a_launch_before_arrival_counts_nothing,
+              t_another_providers_run_counts_no_claude_tokens, t_an_unmeasured_run_is_named_in_the_stop):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

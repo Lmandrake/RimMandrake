@@ -21,8 +21,8 @@ card.
 - **the-status-page-boxes.** The runs `maturation_now.py` placed in the stage's box, each with its unit, start time
   (`runs_seen`) and its weighted_v2 tokens (else its measured list dollars converted once by
   `role_launch.list_usd_to_weighted`, else its cap; a run that never started is a measured 0), as `gather` reads
-  them. A run that started and ended with no measured tokens or dollars still counts its cap: the count reads its
-  reservation, as for a live run. Figures moved to weighted tokens
+  them. A Claude run that started and ended with no measured tokens or dollars still counts its cap: the count reads
+  its reservation, as for a live run, and the stop names it UNMEASURED. Figures moved to weighted tokens
   2026-11-26 at 250,000 per list dollar (`RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS`).
 - **the-stage-record.** The mod's `version/stage_record.json`: its `moves` (from, to, at) and its `since`.
 
@@ -44,6 +44,18 @@ card.
   void spend and never counted (his card, 2026-11-18 11:06 AM PST, "Does not count").
 - **this-steps-launches-count.** A launch this tick made that the status page has not placed yet counts at its
   weighted tokens, else its cap.
+- **a-launch-before-arrival-counts-nothing.** A launch in the step's own book (a card look, which `runs_seen` does
+  not hold) is dated by its book entry's `at`, so one from before the mod's latest arrival at the stage is off the
+  ceiling like any earlier run. On 2026-12-07T00:06Z Ignition's blind challenge read 100,000,000 of 100,000,000 with an
+  empty box: its two card-look entries at their 50,000,000 caps, one of them visit 0.1.0's look of 2026-12-04, before
+  the arrival of 2026-12-06 (release `rel-397d3e009a0e`; `RIMMANDRAKE_FIX_STAGE_SPEND_CHARGES_GEMINI_JOB_ITS_WHOLE_CAP`).
+- **another-providers-run-counts-no-claude-tokens.** A Gemini or Codex job (its entry's `provider` or `whole_job`
+  mark, or a `rm-gemini-job-`, `rm-codex-job-`, `rm-codex-lane-` or `whole-job:` unit) counts 0 weighted Claude tokens,
+  never its cap: it spends none, and its own provider's spend is its job record's, in that provider's unit. A Claude
+  launch with no tokens read still counts its cap.
+- **an-unmeasured-run-is-named-in-the-stop.** A ceiling stop whose count holds launch caps with no tokens read says
+  how much of it is caps read UNMEASURED and names those units, before the release command, so the Conductor reads a
+  reservation apart from a spend.
 - **counts-weighted-tokens-not-list-dollars.** A run's spend is its run record's weighted_v2 `tokens`, never the CLI's
   `cost_usd`: a Fable 5.2 run the CLI priced at Opus rates (costBasis "unknown") counts its whole weight. A run with no
   tokens counts its list dollars at the one rate in `role_launch`, and a legacy `read_usd`/`release_usd` release lifts

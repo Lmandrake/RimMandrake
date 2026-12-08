@@ -1981,11 +1981,14 @@ def arrivals(rec):
     return out
 
 
-def _off_ceiling(f, s, spent, stage=None, units=False):
+def _off_ceiling(f, s, spent, stage=None, units=False, ats=None):
     """Drop the void units, and every run started before the mod's latest arrival at the stage (it was spent on an
     earlier pass: RIMMANDRAKE_TRACE_SLACK_STAGE_SIX_SPEND_BEFORE_FIRST_VISIT), from {unit: weighted tokens}; -> (kept,
-    void), each an int, or with units=True the kept {unit: weighted tokens}. An unread arrival counts every run."""
-    came, at = (f.get("arrived") or {}).get(stage), {r.get("unit"): r.get("at") for r in f.get("runs_seen") or []}
+    void), each an int, or with units=True the kept {unit: weighted tokens}. An unread arrival counts every run.
+    ats: {unit: launch epoch} of this step's own book entries, for a unit runs_seen does not hold (a card look)."""
+    came = (f.get("arrived") or {}).get(stage)
+    at = dict(ats or {})
+    at.update({r.get("unit"): r.get("at") for r in f.get("runs_seen") or []})
     if came is not None:
         spent = {u: v for u, v in spent.items() if not (isinstance(at.get(u), (int, float)) and at[u] < came)}
     void = void_units(f, s) | set(((s or {}).get("cut") or {}))
@@ -2010,21 +2013,62 @@ def entry_tokens(x):
     return RL.list_usd_to_weighted(x["cap"]) if _num(x.get("cap")) else 0
 
 
+def _entry_non_claude(x):
+    """True when a book entry ran on Gemini or Codex: its provider, its whole_job mark or its unit's prefix."""
+    return bool(_is_non_claude_provider(x.get("provider")) or x.get("whole_job")
+                or str(x.get("unit") or "").startswith(NON_CLAUDE_UNIT_PREFIXES))
+
+
+def _book_spent(f, ours):
+    """-> ({unit: weighted tokens}, {unit: launch epoch}, [units counted at their cap]) of this step's own book entries
+    that the status page has not placed: each at its measured run_tokens, else 0 for a Gemini or Codex job (it spends
+    no weighted Claude tokens; its own provider's spend is its job record's), else its cap, a reservation read
+    UNMEASURED. A killed attempt a retry replaced is counted the same way, at no launch time of its own."""
+    spent, ats, capped = {}, {}, []
+    rt = f.get("run_tokens") or {}
+    for x in ours or []:
+        for u in [x.get("unit")] + list(x.get("killed_before") or []):
+            if not u or u in spent:
+                continue
+            if u in rt:
+                spent[u] = rt[u]
+            elif _entry_non_claude(x) or is_non_claude_unit(u):
+                spent[u] = 0
+            else:
+                spent[u] = entry_tokens(x)
+                if spent[u]:
+                    capped.append(u)
+        if x.get("unit") and _num(x.get("at")):
+            ats.setdefault(x["unit"], x["at"])
+    return spent, ats, capped
+
+
 def stage_spent(f, stage, ours, s=None, both=False, units=False):
     """-> weighted tokens spent at this stage on the mod's merits: every run the status page placed in its box
     (view_tokens: its weighted_v2 tokens, else legacy dollars converted, else its cap), plus this step's own launches
-    there not yet placed (at their cap), less every VOID run (void_units; shown apart as void spend).
-    both=True -> (counted, void); units=True -> the counted {unit: weighted tokens}."""
+    there not yet placed (_book_spent: measured tokens, else 0 for a Gemini or Codex job, else their cap), less every
+    VOID run (void_units; shown apart as void spend) and every run or launch from before the mod's arrival at the stage.
+    both=True -> (counted, void); units=True -> the counted {unit: weighted tokens}.
+    Ignition, 2026-12-07T00:06Z: the blind challenge read 100.0M of 100.0M with an empty box: two card-look entries at
+    their 50M caps, one from visit 0.1.0 before the arrival (card looks are not in runs_seen, so its start was never
+    read) (RIMMANDRAKE_FIX_STAGE_SPEND_CHARGES_GEMINI_JOB_ITS_WHOLE_CAP)."""
     spent = dict((f.get("box_runs") or {}).get(M.COL[stage]) or {})
-    for x in ours or []:
-        # with the killed attempts a retry replaced (counted here, then taken off as void below)
-        for u in [x.get("unit")] + list(x.get("killed_before") or []):
-            if u and u not in spent:
-                spent[u] = (f.get("run_tokens") or {}).get(u, entry_tokens(x))
+    book, ats, _capped = _book_spent(f, ours)
+    for u, n in book.items():
+        spent.setdefault(u, n)
     if units:
-        return _off_ceiling(f, s, spent, stage, units=True)
-    kept, void = _off_ceiling(f, s, spent, stage)
+        return _off_ceiling(f, s, spent, stage, units=True, ats=ats)
+    kept, void = _off_ceiling(f, s, spent, stage, ats=ats)
     return (kept, void) if both else kept
+
+
+def unmeasured_units(f, stage, ours, s=None):
+    """-> the units that stage_spent counts at their launch cap, no tokens read (UNMEASURED), sorted: a ceiling stop
+    names them, so the Conductor reads a reservation apart from a spend."""
+    _book, _ats, capped = _book_spent(f, ours)
+    box = (f.get("box_runs") or {}).get(M.COL[stage]) or {}
+    kept = stage_spent(f, stage, ours, s, units=True)
+    return sorted(u for u in capped if u not in box and kept.get(u))
 
 
 REFUND_STAGE = {"blind_challenge": "4+5", "in_game": "6"}       # maturation_convergence's stage keys
@@ -2154,6 +2198,12 @@ def reserve_refused(cfg, f, row, put, cap, stage, ours, s=None, releases=None, k
             row["refund"] = ref
             return False
         over += why_not
+        cap_read = unmeasured_units(f, stage, ours, s)
+        if cap_read:        # said before the release command, which ends the line
+            said = "; %s of it is launch caps read UNMEASURED (no tokens read): %s" % (
+                wt(sum(units.get(u) or 0 for u in cap_read)), ", ".join(cap_read))
+            head, sep, tail = over.partition("; release it: ")
+            over = head + said + sep + tail
         put("ceiling", over, "the ceiling, %s; nothing more launches on it until the Conductor reads the spend" % over)
         return True
     if rid:
