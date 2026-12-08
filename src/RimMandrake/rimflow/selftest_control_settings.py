@@ -2002,7 +2002,12 @@ def t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it(tmp):
     git("add", str(source.relative_to(repo)))
     git("commit", "-qm", "published readers require separate rows")
     git("update-ref", "refs/remotes/origin/main", "HEAD")
-    source.write_text(source.read_text() + "SETTING_ALIASES = %r\n" % aliases)
+    declarations_text = source.read_text()
+    source.write_text(declarations_text + "SETTING_ALIASES = {}\n")
+    git("add", str(source.relative_to(repo)))
+    git("commit", "-qm", "empty alias map leaves separate rows required")
+    empty_alias_tip = git("rev-parse", "HEAD")
+    source.write_text(declarations_text + "SETTING_ALIASES = %r\n" % aliases)
     git("add", str(source.relative_to(repo)))
     git("commit", "-qm", "unpublished work reads aliases through one canonical row")
     work_tip = git("rev-parse", "HEAD")
@@ -2025,6 +2030,10 @@ def t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it(tmp):
             refused(C.Refused, lambda: S.set_values({canonical: 21}, "unpublished work attempts row retirement", p=db),
                     "origin/main", *aliases)
             assert physical_rows() == before, "refusal changed settings rows"
+            git("update-ref", "refs/remotes/origin/main", empty_alias_tip)
+            refused(C.Refused, lambda: S.set_values({canonical: 21}, "published alias map is empty", p=db),
+                    "origin/main", *aliases)
+            assert physical_rows() == before, "empty published alias map allowed retirement"
             git("update-ref", "refs/remotes/origin/main", work_tip)
             S.set_values({canonical: 21}, "published alias code permits row retirement", p=db)
             rows = physical_rows()
