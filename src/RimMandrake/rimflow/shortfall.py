@@ -209,6 +209,12 @@ def main(argv=None, root=REPO, runner=subprocess.run, env=None):
         tt = json.loads(was)
         spec = dict(M.ingame_tests(tt)).get(a.scene)
         runs = BM.check_runs(root, a.mod).get(a.scene)
+        visits = M.visit_numbers(root, a.mod)
+        if visits:
+            summary = "%s/visit_%d/SUMMARY.md" % (M.INGAME_DIR, visits[-1])
+            block = M.ingame_exit_block(M.read_text(root, a.mod, summary))
+            if block is None or not all(key in block for key in M.INGAME_KEYS):
+                raise ValueError("%s has no readable Exit block" % M.rel(a.mod, summary))
     except (OSError, ValueError, AttributeError) as e:
         print("COULD NOT LOOK: %s; nothing was written" % e)
         return 3

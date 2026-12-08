@@ -648,6 +648,32 @@ def t_conductor_records_the_call():
         refused, clean, none, could_not, ok1, wrote, argv, ok2, ex2["why"], ok3, cnt(ex3), t3, low, failed, failed2)
 
 
+def t_conductor_call_requires_readable_exit():
+    import shortfall as SF
+    root = short_root()
+    version = os.path.join(root, "design", "concepts", MOD, "version")
+    summary = os.path.join(version, "in_game", "visit_1", "SUMMARY.md")
+    S.put(root, os.path.relpath(summary, root), "# visit 1\n\n## Exit\nexit_met: false\n")
+    table_path = os.path.join(version, "test_table.json")
+    with open(table_path, "rb") as f:
+        before = f.read()
+    calls = []
+
+    def runner(argv, **kw):
+        calls.append(argv)
+        return argparse.Namespace(returncode=0, stdout="ok", stderr="")
+
+    from contextlib import redirect_stdout
+    from io import StringIO
+    out = StringIO()
+    with redirect_stdout(out):
+        rc = SF.main(["call", MOD, "c1", "needed", "--item", "ITEM_TEST_EXIT", "--why", CALL_WHY],
+                     root=root, runner=runner, env={"AGENT_SEAT": "BENCH"})
+    with open(table_path, "rb") as f:
+        unchanged = f.read() == before
+    return rc == 3 and unchanged and not calls and "SUMMARY.md" in out.getvalue(), (rc, unchanged, calls, out.getvalue())
+
+
 def t_marked_x_of_y_decides_itself():
     import shortfall as SF
     ex_n = read(SHORT, **dict(XY, x_of_y_mark="needed"))
@@ -754,7 +780,8 @@ def main():
              t_per_scene_run_list, t_a_spoiled_fail_is_no_refused_bar, t_briefs_name_the_fields,
              t_brief_names_unclassed_runs, t_hunt_open_tells_both, t_budgeted_runs_repeat, t_shortfall_escalates,
              t_shortfall_escalates_from_the_tick, t_shortfall_holds_until_call, t_marked_x_of_y_decides_itself,
-             t_call_needed_is_mod_failure, t_call_guess_judges_again, t_conductor_records_the_call]
+             t_call_needed_is_mod_failure, t_call_guess_judges_again, t_conductor_records_the_call,
+             t_conductor_call_requires_readable_exit]
     fails, missed = run(tests), []
     if not fails:
         missed = missed_mutants(tests)

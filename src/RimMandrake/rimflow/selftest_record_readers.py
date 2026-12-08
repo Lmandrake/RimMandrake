@@ -110,8 +110,13 @@ def t_every_reader_of_the_folder_skips_other_writers_files():
     chk(lambda: got == [REAL], "stop_resume.recent_records reads only records and takes no sign-of-life file for a run (%s)" % got)
     twins, why = M.live_twins("M", "S", "ITEM_GHOST", status=lambda r: r.get("status"))
     chk(lambda: twins == [], "maturation.live_twins sees no twin in a sign-of-life file (%s, %s)" % (twins, why))
-    rows = FM.detached_done(24, now=NOW, root=DH.runs_dir(), unit_state=lambda u: "inactive",
-                            item_state=lambda i: "open", commits=lambda i, s: 0)
+    mismatched = "rm-detached-bench-wrong-name-1799999400.json"
+    _put(mismatched, {"unit": GHOST, "item": "ITEM_MISMATCHED", "at": NOW - 600})
+    try:
+        rows = FM.detached_done(24, now=NOW, root=DH.runs_dir(), unit_state=lambda u: "inactive",
+                                item_state=lambda i: "open", commits=lambda i, s: 0)
+    finally:
+        os.remove(os.path.join(DH.runs_dir(), mismatched))
     chk(lambda: [r["item"] for r in rows] == ["ITEM_REAL"], "fleet_mods.detached_done reads only records (%s)" % rows)
     with patch("role_launch.read_result", return_value=None):
         tot = DH.earlier_session_totals({"unit": "rm-detached-bench-new-1800000000", "at": NOW}, SID)
