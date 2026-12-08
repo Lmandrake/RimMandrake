@@ -291,6 +291,11 @@ class ThirstFakeBridge(object):
         return {"success": True, "colonists": [{"pawnId": "Thing_" + p.id, "thingIdNumber": p.num, "job": p.job, "dead": False}
                                                for p in self.pawns.values() if p.human]}
 
+    def t_rimworld_jump_camera_to_cell(self, x=0, z=0, **kw):
+        # the scene library points the game camera at the test site (6a5b0a1166); the mock only records where
+        self.camera = (x, z)
+        return {"success": True, "message": "Camera jumped to (%s, %s)." % (x, z)}
+
     def t_jawa_running_mods(self, **kw):
         ids = ["ludeon.rimworld", "mandrake.rm.flowworks"] + (["mandrake.rm.biomes"] if self.biomes else [])
         return {"success": True, "packageIds": ids}
