@@ -97,7 +97,7 @@ _CHOICE = re.compile(r"\btwo (known |possible |open )?(fixes|ways|options|routes
                      r"|\(a\)[^()]{3,}\(b\)", re.I)
 _CONDUCTOR = re.compile(r"\bconductor\b", re.I)
 _ACT = re.compile(r"\b(fl(y|ies|ying|ight|yer|yers)|art (that )?he kept|kept art|his walk|walk|money|spend|purchase|"
-                  r"buy|publish|publication|public|loos(e|er|en|ening)|relax(es|ing)?|weaken|lower(ing)? (a|the) bar)\b",
+                  r"buy|publish|publication|public|factions?|loos(e|er|en|ening)|relax(es|ing)?|weaken|lower(ing)? (a|the) bar)\b",
                   re.I)
 # "game work" is a mod's work under the owner's game work pause (list_dispatch.json), not a machine to wait for
 _GAMES = r"(?:game(?!\s+work\b)|games|archbig|archsmall|steve1|steve2)"
