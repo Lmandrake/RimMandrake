@@ -6045,3 +6045,11 @@ Outcome: CLEAN
 - what: Read both newly updated pipeline files whole. `design/specs/2026-11-26-ruling-fast-path/boundary.md` matches `ruling_fast.py` and `selftest_ruling_fast.py` (`boundary_check.py`: 7 of 7 promises covered; `selftest_ruling_fast.py`: `GREEN: 0 red`), including the stripped no-`standing_rulings.md` contract; noted minor LIMITS timeout-constant nit (`CALL_S` vs `RIMFLOW_S`/`PUBLISH_S`) in `design/specs/2026-11-26-ruling-fast-path/polish.md`. `infrastructure/state/judge_calibration/coverage_judge.json` matches `RC.brief_hash` (`2218df4401e66ef3`), reads `CALIBRATED`, all 12 planted cases match expectations (`result mismatches: []`), and `selftest_judge_calibration.py` passed. Marked both files clean at `b9772791664`. `gemini_scan_census.py` reads `RESULT: 0 left of 2336 matched`.
 - landed: main (2 clean records, polish.md, and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## PREFLIGHT   Tue Dec  8 10:58:55 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `1985db5e8` -> `b967573a6cc`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2336 matched`: read 2147, flagged 189), Kind 4 `rulings.csv` (all 336 BARE rows / 335 unique `file:line` present across 39 digest files under `infrastructure/agents/outside_review/rulings_digest/`, 0 missing), and Kind 5 def audit (all 136 unique mods with `About/About.xml` under `src/` audited on main and `origin/outside-review/DEF_AUDIT_*`, 0 missing). No job left across Kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
