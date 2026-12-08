@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The numeric-instruction check catches changed values and leaves unrelated prose alone."""
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import steering_numbers as N
@@ -20,6 +22,47 @@ class SteeringNumbers(unittest.TestCase):
         self.assertTrue(N.source_faults("GEMINI_TRIES = 83", ("GEMINI_TRIES",)))
         self.assertTrue(N.source_faults('GEMINI_TRIES = S.setting("ticket_lane.gemini_tries")', ("GEMINI_TRIES",)))
         self.assertFalse(N.text_faults("Read ./pipe settings coverage.runs before the next launch."))
+
+    def test_check_tree_and_guiding_switch(self):
+        self.assertFalse(N.CHECK_GUIDING_DOCUMENTS)
+        with TemporaryDirectory(prefix="steering-check-") as tmp:
+            root = Path(tmp)
+            rim = root / "src/RimMandrake/rimflow"
+            (rim / "roles").mkdir(parents=True)
+            role = rim / "roles/sample.md"
+            role.write_text("Read ./pipe settings slot_allocator.presence.afk_min.\n", encoding="utf-8")
+            for rel in N.GUIDING_DOCUMENTS:
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("Guiding doc.\n", encoding="utf-8")
+            (root / "CLAUDE.md").write_text("The user is away after 20 minutes; say AFK.\n", encoding="utf-8")
+            for name in list(N.CONSTANTS) + ["report_cards.py"]:
+                (rim / name).write_text("VALUE = 1\n", encoding="utf-8")
+            for name in ("modledger.json", "list_dispatch.json", "dispatcher_schedule.json", "testing_policy.json"):
+                (rim / name).write_text("{}\n", encoding="utf-8")
+
+            self.assertEqual(N.check(root), [])
+            guiding_faults = N.check(root, guiding=True)
+            self.assertTrue(any("CLAUDE.md" in f for f in guiding_faults), guiding_faults)
+
+            role.write_text("The user is away after 20 minutes; say AFK.\n", encoding="utf-8")
+            self.assertTrue(any("sample.md" in f for f in N.check(root)))
+            role.write_text("Read ./pipe settings slot_allocator.presence.afk_min.\n", encoding="utf-8")
+
+            (rim / "codex_lane.py").write_text("GEMINI_TRIES = 2\n", encoding="utf-8")
+            self.assertTrue(any("codex_lane.py" in f and "GEMINI_TRIES" in f for f in N.check(root)))
+            (rim / "codex_lane.py").write_text(
+                'BRIEF = "You are a worker. The user is away after 20 minutes; say AFK."\n', encoding="utf-8")
+            self.assertTrue(any("codex_lane.py" in f and "owner away duration" in f for f in N.check(root)))
+            (rim / "codex_lane.py").write_text("VALUE = 1\n", encoding="utf-8")
+
+            (rim / "modledger.json").write_text('{"holder_context_ceiling_tokens": 400000}\n', encoding="utf-8")
+            self.assertTrue(any("modledger.json" in f for f in N.check(root)))
+            (rim / "modledger.json").write_text("{}\n", encoding="utf-8")
+
+            (rim / "list_dispatch.json").write_text('{"alarm_load_per_core": 2}\n', encoding="utf-8")
+            self.assertTrue(any("list_dispatch.json" in f for f in N.check(root, configs=True)))
+            self.assertEqual(N.check(root, configs=False), [])
 
     def test_technical_numbers_stay_versioned(self):
         self.assertFalse(N.text_faults("The lock retry waits 20 seconds. Schema version 3 has 4 fields."))
@@ -72,6 +115,7 @@ def t_store_change_reaches_next_call():
 
 def t_brief_numbers_have_one_home():
     SteeringNumbers("test_brief_numbers_have_one_home").test_brief_numbers_have_one_home()
+    SteeringNumbers("test_check_tree_and_guiding_switch").test_check_tree_and_guiding_switch()
     SteeringNumbers("test_coverage_briefs_point_to_store").test_coverage_briefs_point_to_store()
     SteeringNumbers("test_launchers_point_to_store").test_launchers_point_to_store()
     # Production source JSON is checked by the standalone publish check; the unit controls above use fixtures.

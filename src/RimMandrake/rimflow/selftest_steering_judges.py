@@ -48,11 +48,23 @@ class SteeringJudges(unittest.TestCase):
         self.assertIsNone(CJ.stop_reason(state))
 
     def test_judge_malformed_limit(self):
+        import refusal_contract as RC
         state = self.rounds(1, verdict="malformed")
         self.set("judge.malformed_limit", 1)
         self.assertIn("malformed verdicts", CJ.stop_reason(state))
         self.set("judge.malformed_limit", 3)
         self.assertIsNone(CJ.stop_reason(state))
+        bad = {"item": "ITEM_MALFORMED_STORE", "family": "code_review"}
+        with patch.object(RC, "status", return_value="CALIBRATED"), \
+                patch.object(RC, "alarm", side_effect=lambda *a, **kw: {"key": a[0], "why": a[1]}):
+            self.set("judge.malformed_limit", 1)
+            r1 = RC.submit(bad)
+            self.assertEqual(len(r1["alarms"]), 1)
+            self.set("judge.malformed_limit", 3)
+            bad2 = {"item": "ITEM_MALFORMED_STORE_2", "family": "code_review"}
+            self.assertEqual(RC.submit(bad2)["alarms"], [])
+            self.assertEqual(RC.submit(bad2)["alarms"], [])
+            self.assertEqual(len(RC.submit(bad2)["alarms"]), 1)
 
     def test_coverage_faults(self):
         state = self.rounds(1, verdict=None, error="failed call", error_kind="system")
