@@ -5870,3 +5870,19 @@ Outcome: CLEAN
 - what: include series>=1 candidates via CAND_TAG, sort candidates chronologically by timestamp, and resolve card dirs via runner.spec_key with legacy fallback
 - sha: 48ddb031dec6f7cc9bcd0b391e56a90b0ba3c3d9
 - machine: MT-515497 (slot-1)
+
+
+## SCAN_UNREAD_PIPELINE selftest_accept_step_three (1 file)   Tue Dec  8 07:46:30 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_step_three.py
+- result: CLEAN
+- what: Read `selftest_accept_step_three.py` whole against `design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md` and `tickets.md`. Ran all 9 scenarios (`9/9 scenarios passed`), verified `selftest_step_three.py` (`7/7 passed`) and `boundary_check.py` (`promises covered 7 of 7`), and confirmed all state paths stay isolated under `_TMP`. Marked clean at `01c175df7bd`. `gemini_scan_census.py` reads `RESULT: 0 left of 2333 matched`.
+- landed: main (clean record and this log entry)
+- machine: Archmagi (WSL); nothing
+
+
+## CONDUCTOR_REPLY selftest_ops_watch_machine_load   Tue Dec  8 07:46:30 PST 2026
+- files: src/RimMandrake/Utils/selftest_ops_watch_machine_load.py
+- result: CLEAN
+- what: Per Conductor reply in `outside_reviewer.md`, read `selftest_ops_watch_machine_load.py` whole against `design/specs/2026-11-29-machine-load-watch/boundary.md` with `RM_UNDER_SELFTEST=1` set (and also verified without it on Linux). `boundary_check.py` covered 9 of 9 promises and `selftest_ops_watch_machine_load.py` passed (`PASS: 0 failure(s)`, including `selftest_ops_alarm_line.py`). Noted the unremoved temp folder `TMP` on `design/specs/2026-11-29-machine-load-watch/polish.md` and marked clean at `01c175df7bd`. Verified 0 jobs left across Kinds 1 through 5 (0 open fresh-read tickets, 0 open new-machinery reviews, `RESULT: 0 left of 2333 matched`, 336 of 336 BARE rulings digested, 136 of 136 mods audited).
+- landed: main (clean record, polish.md and this log entry)
+- machine: Archmagi (WSL); nothing
