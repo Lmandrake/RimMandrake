@@ -1984,6 +1984,62 @@ def t_each_group_3_step_has_a_tested_undo(tmp):
         assert AP.decide(restored_plan, sample_f) == store_dec
 
 
+def t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it(tmp):
+    """A local alias migration cannot remove rows still needed by the published main code."""
+    repo = tmp / "work-clone"
+    repo.mkdir()
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+    git("init", "-q")
+    git("config", "user.email", "selftest@example.invalid")
+    git("config", "user.name", "Settings selftest")
+    source = repo / "src/RimMandrake/rimflow/control_settings.py"
+    source.parent.mkdir(parents=True)
+    canonical = "slot_allocator.presence.afk_min"
+    aliases = dict(S.SETTING_ALIASES)
+    declared = [canonical, *aliases]
+    source.write_text("DECLARATIONS = [" + ",".join("Declaration(%r)" % name for name in declared) + "]\n")
+    git("add", str(source.relative_to(repo)))
+    git("commit", "-qm", "published readers require separate rows")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    source.write_text(source.read_text() + "SETTING_ALIASES = %r\n" % aliases)
+    git("add", str(source.relative_to(repo)))
+    git("commit", "-qm", "unpublished work reads aliases through one canonical row")
+    work_tip = git("rev-parse", "HEAD")
+    db = tmp / "isolated-live-control.db"
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
+        C.init(db, seed_settings=False)
+        S.seed_fixture_store(db, steps=["slot-allocator"])
+        def restore_legacy_rows():
+            with C.txn(db) as conn:
+                row = conn.execute("SELECT value,rev,act FROM settings WHERE name=?", (canonical,)).fetchone()
+                conn.executemany("INSERT INTO settings(name,value,rev,act) VALUES(?,?,?,?)",
+                                 [(name, S._json(json.loads(row["value"]) * factor), row["rev"], row["act"])
+                                  for name, (_source, factor) in aliases.items()])
+        restore_legacy_rows()
+        def physical_rows():
+            with closing(C.read(db)) as conn:
+                return {row["name"]: row["value"] for row in conn.execute("SELECT name,value FROM settings")}
+        before = physical_rows()
+        with patch.object(S, "REPO", repo), patch.object(C, "DEFAULT_DB", str(db)):
+            refused(C.Refused, lambda: S.set_values({canonical: 21}, "unpublished work attempts row retirement", p=db),
+                    "origin/main", *aliases)
+            assert physical_rows() == before, "refusal changed settings rows"
+            git("update-ref", "refs/remotes/origin/main", work_tip)
+            S.set_values({canonical: 21}, "published alias code permits row retirement", p=db)
+            rows = physical_rows()
+            assert not set(aliases) & rows.keys(), rows
+            assert S.setting(canonical, p=db) == 21
+            for name, (_source, factor) in aliases.items():
+                assert S.setting(name, p=db) == 21 * factor
+            restore_legacy_rows()
+            git("update-ref", "-d", "refs/remotes/origin/main")
+            before = physical_rows()
+            refused(C.Refused, lambda: S.set_values({canonical: 22}, "unreadable published declarations", p=db),
+                    "origin/main")
+            assert physical_rows() == before, "unreadable origin allowed retirement"
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -2017,6 +2073,7 @@ def main():
         t_acct_stays_a_command_on_the_store,
         t_each_group_3_step_shows_equal_decisions_before_it_lands,
         t_each_group_3_step_has_a_tested_undo,
+        t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:

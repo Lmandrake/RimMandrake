@@ -1826,6 +1826,48 @@ def _sync_queue(conn, mods, act, *, imported=False):
         conn.execute("DELETE FROM queue")
 
 
+def _published_row_settings():
+    """The settings rows required by origin/main, excluding published alias projections."""
+    source = "src/RimMandrake/rimflow/control_settings.py"
+    try:
+        result = subprocess.run(["git", "show", "origin/main:" + source], cwd=REPO,
+                                capture_output=True, text=True, timeout=time_budget.CALL_S)
+        if result.returncode:
+            raise ValueError(result.stderr.strip() or "git show failed")
+        tree = ast.parse(result.stdout)
+        names, aliases = set(), set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Declaration":
+                if not node.args or not isinstance(node.args[0], ast.Constant) or not isinstance(node.args[0].value, str):
+                    raise ValueError("a published Declaration has no literal setting name")
+                names.add(node.args[0].value)
+            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "SETTING_ALIASES"
+                                                     for target in node.targets):
+                declared = ast.literal_eval(node.value)
+                if not isinstance(declared, dict) or any(not isinstance(name, str) for name in declared):
+                    raise ValueError("published aliases are not a map of setting names")
+                aliases.update(declared)
+        if not names:
+            raise ValueError("no published setting declarations were found")
+        return names - aliases
+    except (OSError, subprocess.TimeoutExpired, SyntaxError, ValueError) as exc:
+        raise C.Refused(f"cannot retire live settings: origin/main declarations could not be read ({exc})") from exc
+
+
+def _retire_setting_rows(conn, names):
+    """Retire alias rows only after the published code no longer needs their physical rows."""
+    present = [name for name in names if conn.execute("SELECT 1 FROM settings WHERE name=?", (name,)).fetchone()]
+    if not present:
+        return
+    store = next(row["file"] for row in conn.execute("PRAGMA database_list") if row["name"] == "main")
+    if store and C.is_live(store):
+        needed = sorted(set(present) & _published_row_settings())
+        if needed:
+            raise C.Refused("cannot retire live settings still required by origin/main: " + ", ".join(needed)
+                            + ". Publish the alias reader changes before repeating the store act.")
+    conn.executemany("DELETE FROM settings WHERE name=?", [(name,) for name in present])
+
+
 def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None, undoes=None,
            imported=None, now=None, decls=None, check_rules=True):
     if imported:
@@ -1845,7 +1887,7 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
         conn.executemany("UPDATE settings SET value=?, rev=?, act=? WHERE name=?",
                          [(_json(value), act["rev"], act["id"], name) for name, value in changes.items()])
     if "slot_allocator.presence.afk_min" in changes:
-        conn.executemany("DELETE FROM settings WHERE name=?", [(name,) for name in SETTING_ALIASES])
+        _retire_setting_rows(conn, SETTING_ALIASES)
     if "mod_pipeline.advancing" in changes:
         _sync_queue(conn, changes["mod_pipeline.advancing"], act, imported=bool(imported))
     return act

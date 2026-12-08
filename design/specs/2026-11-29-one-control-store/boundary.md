@@ -264,10 +264,19 @@ Group 3 (his answer to decision 2: all three groups):
 - **the range of each setting.** Each declaration names its own range, with its danger and evidence beside it
   (a-setting-is-declared-in-code). A range with no danger is refused at import.
 
+- **a-live-row-is-retired-only-after-published-code-no-longer-needs-it.** A work clone cannot remove a live settings row
+  while `origin/main` declares a reader that needs that row. Alias metadata is a unit projection when the published
+  code declares the alias mapping; the projected value then needs only its canonical row. The retirement act checks
+  the published declarations before deleting alias rows. An unreadable published declaration refuses the act.
+  `src/RimMandrake/rimflow/selftest_control_settings.py::t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it`
+  stages a work clone and isolated store. The test refuses premature removal, allows removal after publication,
+  and refuses removal when the published declarations cannot be read.
+
 ## LIFE CYCLES (a move not listed here is a defect)
 
 - **a setting:** declared (no row: a stop) → imported by its migration step (first row) → set by acts → retired (its
-  declaration is removed; its row stays, and the census names it as a row with no declaration).
+  declaration is removed; its row stays, and the census names it as a row with no declaration). A row replaced by
+  an alias projection may be removed only after the published code reads the canonical row instead.
 - **the copy on SteveDesktop:** fresh → stale after `STALE_COPY_S` (new work stops) → fresh at the next send.
 - **a group 3 step:** not moved → moved (the store decides; the old file is kept beside it as `<file>.pre-store`) →
   undone by `unmigrate` and a revert (the old file decides again) or kept.
