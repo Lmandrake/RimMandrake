@@ -5339,3 +5339,11 @@ Outcome: CLEAN
 - what: Parsed all 5 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
 - landed: branch outside-review/DEF_AUDIT_EggReckoning (23069055823); log on main
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE guiding-prose, gemini-worker, clone-return, and handoff_routes (5 files)   Tue Dec  8 07:08:30 PST 2026
+- files: design/specs/2026-11-23-guiding-prose-check/boundary.md, design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_clone_return.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_clone_return.py.json, src/RimMandrake/rimflow/handoff_routes.json
+- result: CLEAN
+- what: Read all five files whole. Boundary checks covered 20 of 20 and 55 of 55 promises. `selftest_guiding_prose.py`, `selftest_clone_return.py`, `selftest_accept_clone_return.py`, and `selftest_handoff_record_settled.py` all passed with 0 failures. Marked all five clean at `57fd012005b`. `gemini_scan_census.py` reads `RESULT: 0 left of 2331 matched`.
+- landed: main (5 clean records and this log entry)
+- machine: nothing
