@@ -4912,3 +4912,10 @@ Outcome: CLEAN
 - sha: 71cededb1245e0b04f2a2ef7b9c58f0e384d1d16
 - outcome check: holds
 - machine: MT-515497 (slot-2)
+
+## PREFLIGHT   Mon Dec  7 23:43:10 PST 2026
+- files: none (preflight check)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `56620cd5d` -> `fc6b9f39b`). `./sync` (RC=0), Kind 1 open `READ_FIX` list (RC=0), Kind 2 open new-machinery review list (RC=0), `fresh_reader.brief_block` (RC=0), `fresh_reader.py holds` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0 at `55f7e6f06`; re-checking after `fc6b9f39b`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), Kind 5 def audit (136 mods with `About/About.xml`, 15 audited on main/branches, 121 remaining).
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
