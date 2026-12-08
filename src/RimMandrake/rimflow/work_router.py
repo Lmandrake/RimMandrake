@@ -1708,13 +1708,15 @@ def agreement(log, runs):
 def record_plan(snapshot, path=None):
     """RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: append this cycle's plan rows, with the snapshot time, to
     the jsonl named by RM_ROUTER_PLAN_LOG (the page unit sets it; no variable, no log), so a later read can join each
-    real placement to the last plan before it. One line per cycle, only the route fields. A log that cannot be written
+    real placement to the last plan before it. One line per cycle, only the route fields and the plan's own reason (`why`, cut to
+    200 characters: without it a launch that the plan placed nowhere cannot be judged right or wrong). A log that cannot be written
     never fails the page: the page is the product, and the missing line shows as a gap in `at`."""
     path = path or os.environ.get("RM_ROUTER_PLAN_LOG")
     if not path:
         return
     try:
-        rows = [{k: r.get(k) for k in ("item", "machine", "provider", "account")} for r in plan(snapshot)]
+        rows = [dict({k: r.get(k) for k in ("item", "machine", "provider", "account")},
+                     why=str(r.get("why") or "")[:200]) for r in plan(snapshot)]
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps({"at": snapshot["at"], "rows": rows}, allow_nan=False) + "\n")

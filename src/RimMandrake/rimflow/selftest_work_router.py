@@ -389,7 +389,7 @@ def t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time():
         check.assertEqual(len(lines), 2)
         check.assertEqual(lines[0]["at"], NOW)
         check.assertEqual([r["item"] for r in lines[0]["rows"]], ["T"])
-        check.assertEqual(set(lines[0]["rows"][0]), {"item", "machine", "provider", "account"})
+        check.assertEqual(set(lines[0]["rows"][0]), {"item", "machine", "provider", "account", "why"})
         # a read command writes nothing, and a page with no log path writes no log
         before = os.listdir(os.path.join(tmp, "router"))
         with patch.object(R, "collect", return_value=s), patch.dict(os.environ, {"RM_ROUTER_PLAN_LOG": path}):
@@ -430,6 +430,23 @@ def t_agreement_joins_each_launch_to_the_last_plan_before_it():
     check.assertEqual(out["planned_to_wait"] + out["agree"] + out["provider_differs"] + out["machine_differs"]
                       + out["no_plan_before"], out["launches"])
     check.assertEqual(R.agreement([], runs)["no_plan_before"], 6)
+
+
+# Real record, 2026-12-07: `work_router.py agreement` counted 9 launches as "planned to wait" and could not say which wait was
+# right, because the log kept no reason. Each row keeps the plan's own `why`, cut to 200 characters.
+def t_plan_log_rows_keep_the_reason_of_the_plan():
+    import tempfile
+    held = {"item": "T", "codex_only": False, "lane_hold": "the Work Desktop worker holds it (an open take)"}
+    s = snapshot(offers=[held, {"item": "U", "codex_only": True}])
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "plan_log.jsonl")
+        R.record_plan(s, path)
+        with open(path, encoding="utf-8") as f:
+            rows = {r["item"]: r for r in json.loads(f.readline())["rows"]}
+    check.assertIsNone(rows["T"]["provider"])
+    check.assertIn("Work Desktop worker holds it", rows["T"]["why"])
+    check.assertTrue(rows["U"]["why"])
+    check.assertLessEqual(len(rows["U"]["why"]), 200)
 
 
 def t_an_unpublished_filing_cannot_queue_a_whole_job():
@@ -926,6 +943,7 @@ def main():
         t_commands_only_read_and_render,
         t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time,
         t_agreement_joins_each_launch_to_the_last_plan_before_it,
+        t_plan_log_rows_keep_the_reason_of_the_plan,
         t_an_unpublished_filing_cannot_queue_a_whole_job,
         t_dec1_replay_shows_four_wrong_provider_starts,
         t_replay_counts_reset_room_only_with_evidence,
