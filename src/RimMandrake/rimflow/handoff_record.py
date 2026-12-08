@@ -377,30 +377,6 @@ def _append(path, ev):
         os.fsync(f.fileno())
 
 
-def check_record(raw, table=None):
-    """Strict writer check for a hand-off record: fixed lists, NOT READ: <plain cause>, and guiding_prose on free text."""
-    sys.path.insert(0, HERE)
-    import job_result as JR
-    return JR.check_handoff_record(raw, table=table or load_routes())
-
-
-def _language_notes(rec):
-    """Non-refusing binding-language notes for free text of a hand-off record. Never raises, never refuses."""
-    out = []
-    try:
-        sys.path.insert(0, HERE)
-        import job_result as JR
-        if rec.get("next_act"):
-            out.extend("binding-language: " + e for e in JR.check_not_read_text("next_act", rec["next_act"], check_prose=False))
-            out.extend("binding-language: " + e for e in JR.check_free_text(rec["next_act"], label="next_act"))
-        if rec.get("text"):
-            out.extend("binding-language: " + e for e in JR.check_not_read_text("text", rec["text"], check_prose=False))
-            out.extend("binding-language: " + e for e in JR.check_free_text(rec["text"], label="text"))
-    except Exception:  # noqa: BLE001  language check is a note at write, never a gate
-        return []
-    return out
-
-
 def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor_log=None, *, once_per_run=False):
     """Write one hand-off record. -> (record, what) where what is `new` or `repeat`.
 
@@ -411,7 +387,6 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
     A writer retrying delivery can opt to keep the first record of the same case, writer and run."""
     table = table or load_routes()
     rec, notes = normalise(raw, table, now=now, state_of=state_of)
-    notes.extend(_language_notes(rec))
     p = journal_path(path)
     _guard(p)
     with _locked(p):
@@ -445,7 +420,7 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
         rec["to"] = to
         rec["next_act"] = act if not rec["next_act"] else "%s: %s" % (act, rec["next_act"])
         rec["key"] = key_of(rec, len(recs) + 1)
-        ev = dict(rec, ev="record", route_row=row, notes=notes or None)
+        ev = dict(rec, ev="record", route_row=row, notes=(notes + _language_notes(rec)) or None)
         _append(p, ev)
         rec.update(settled=None, route_row=row, seq=len(recs) + 1)
     if (to == "Conductor" and not rec.get("text") and live(table, rec["writer"], journal=path)
@@ -1297,6 +1272,30 @@ def _print_rec(r):
     print("%s  %-14s %-28s %-9s %-15s try %s, repeats %s  %s" % (
         r["key"], r["to"], (r["ticket"] if r["ticket"] != "none" else r.get("about") or "")[:28], r["outcome"],
         r["reason"], r["try"], r["repeats"], (r.get("next_act") or "")[:120]))   # cut-ok: one display line; inbox --json prints the whole record
+
+
+def check_record(raw, table=None):
+    """Strict writer check for a hand-off record: fixed lists, NOT READ: <plain cause>, and guiding_prose on free text."""
+    sys.path.insert(0, HERE)
+    import job_result as JR
+    return JR.check_handoff_record(raw, table=table or load_routes())
+
+
+def _language_notes(rec):
+    """Non-refusing binding-language notes for free text of a hand-off record. Never raises, never refuses."""
+    out = []
+    try:
+        sys.path.insert(0, HERE)
+        import job_result as JR
+        if rec.get("next_act"):
+            out.extend("binding-language: " + e for e in JR.check_not_read_text("next_act", rec["next_act"], check_prose=False))
+            out.extend("binding-language: " + e for e in JR.check_free_text(rec["next_act"], label="next_act"))
+        if rec.get("text"):
+            out.extend("binding-language: " + e for e in JR.check_not_read_text("text", rec["text"], check_prose=False))
+            out.extend("binding-language: " + e for e in JR.check_free_text(rec["text"], label="text"))
+    except Exception as e:  # noqa: BLE001  language check is a note at write, never a gate
+        return ["binding-language: NOT READ: binding-language check failed (%s: %s)" % (type(e).__name__, e)]
+    return out
 
 
 def main(argv=None):

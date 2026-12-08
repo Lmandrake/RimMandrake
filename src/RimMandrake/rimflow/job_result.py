@@ -208,10 +208,13 @@ def classify_reading(value):
         return {"class": "not-read", "cause": "", "raw": value}
     m = NOT_READ_RX.match(s)
     if m:
-        return {"class": "not-read", "cause": (m.group(1) or "").strip(), "raw": value}
+        cause = m.group(1).strip() if m.group(1) is not None else ""
+        return {"class": "not-read", "cause": cause, "raw": value}
     m = CNL_RX.match(s)
     if m:
-        return {"class": "not-read", "cause": (m.group(1) or m.group(2) or "").strip(), "raw": value}
+        raw_cause = m.group(1) if m.group(1) is not None else m.group(2)
+        cause = raw_cause.strip() if raw_cause is not None else ""
+        return {"class": "not-read", "cause": cause, "raw": value}
     return {"class": "value", "value": value, "raw": value}
 
 
@@ -293,7 +296,7 @@ def check_not_read_text(field, value, *, line_no=None, check_prose=True):
         return errors
     m = NOT_READ_RX.match(s)
     if m:
-        cause = (m.group(1) or "").strip()
+        cause = m.group(1).strip() if m.group(1) is not None else ""
         if not cause:
             errors.append(
                 f"MALFORMED {field}{loc}: `NOT READ` has no plain cause; "
