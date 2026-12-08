@@ -6266,3 +6266,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 39e78e99a`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2357 matched`: `src/RimMandrake/rimflow/selftest_whole_jobs.py` and `design/specs/2026-12-01-whole-job-routing/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing on main).
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE selftest_whole_jobs.py and whole-job-routing/boundary.md (2 files)   Tue Dec  8 14:48:07 PST 2026
+- files: src/RimMandrake/rimflow/selftest_whole_jobs.py, design/specs/2026-12-01-whole-job-routing/boundary.md
+- result: CLEAN
+- what: Read both unread pipeline files whole against `whole_jobs.py`, `codex_lane.py`, `gemini_lane.py`, `work_router.py`, `run_end_class.py`, and `route_journal.py`. Verified `boundary_check.py` covers `26 of 26` promises, all 27 tests in `selftest_whole_jobs.py` pass (`RC=0`), all live state paths are isolated under a temporary directory (`route_journal` and `run_end_class` also guard against live writes under test), `a_done_mod_build_end_is_quiet` covers every clause (done Gemini/Codex `build_mod` quiet + idempotent second call, end-to-end `CL.step`, copy error, non-done `error`/`void`, and non-`build_mod` open ticket), and `code_review_status.py check` reads CLEAN on `whole_jobs.py`, `work_router.py`, `codex_lane.py`, and `gemini_lane.py`. Marked both files clean at `7748404757b`. `gemini_scan_census.py` now reads `RESULT: 1 left of 2357 matched`.
+- landed: main (2 clean records and this log entry)
+- machine: Archmagi (WSL); nothing
