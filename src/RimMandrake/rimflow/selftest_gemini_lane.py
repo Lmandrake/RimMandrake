@@ -1140,6 +1140,10 @@ def t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot():
             line("W4", "c4", iso(-9000)), line("W4", "c4", iso(-8000), "landed"))) + "\n")         # landed BEFORE the send
     landed = CL.desktop_landed(claims)
     assert CL.gemini_slots_held(recs, landed) == (2, 2), (CL.gemini_slots_held(recs, landed), landed)
+    # A landed ticket releases its slot; a whole-job receipt ending "left" keeps it.
+    for iid, expected in (("W2", (0, 0)), ("W3", (0, 1))):
+        held = CL.gemini_slots_held({iid: recs[iid]}, landed)
+        assert held == expected, (iid, held, expected)
     # a later take of the same job opens it again
     with open(claims, "a", encoding="utf-8") as f:
         f.write(line("whole_job:W1-aa", "c9", iso(300)) + "\n")
