@@ -185,9 +185,46 @@ def t_a_kept_window_is_pending_only_near_emergency():
     check(n + ": near emergency_pct the stop is pending", S.pending_truth({**held, "near_emergency": True}) is True)
 
 
+def t_kept_window_notices_match_the_sweep_check():
+    n = "kept_window_notices_match_the_sweep_check"
+    S.fresh_dirs()
+    reg = S.base()
+    w = S.World(reg)
+    w.plan_now = S.plan_of(reg, w.t0)
+    for near_emergency, left in ((False, 18), (True, 4)):
+        w.used[w.arch.live] = 100 - left
+        d = {"do": "soft", "account": w.arch.live, "pct_left": left, "line": 20,
+             "drain": True, "account_end": True, "keep_window": "fable-conductor",
+             "near_emergency": near_emergency, "at": S.AP.iso(w.t)}
+        notice = S.ACT.notice_of(d, w.t, {})
+        S.ACT.write_atomic(S.AP.plan_dir() / "decision.json", d)
+        S.ACT.write_atomic(S.AP.notice_dir() / "notice.json", notice)
+        flags = []
+        state = {"arch_refused": 0, "steve_refused": 0, "same": 0, "last_key": None, "max_over": 0}
+        S.check_pass(w, reg, state, lambda check, detail: flags.append((check, detail)), [], 0, w.arch.live)
+        check(n + ": no pending violation at %s%% left" % left,
+              S.HK.switch_pending(notice) is near_emergency
+              and not any(kind in ("FALSE_PENDING", "MISSED_PENDING") for kind, _ in flags), flags)
+
+
+def t_the_bound_applies_a_schedule_when_written():
+    n = "the_bound_applies_a_schedule_when_written"
+    reg = S.base(hours=3, burn={"kind": "const", "rate": 0}, runs={"mode": "none"})
+    reg["start"] = {"live": "lukas", "left": {"steven": 60, "system": 30, "lukas": 90},
+                    "reset_h": {"steven": 150, "system": 1, "lukas": 2.5}}
+    reg["schedules"] = [{"account": "system", "points": [[3, 40, "hold"]], "at_h": 2},
+                        {"account": "lukas", "points": [[1, 95, "hold"]], "at_h": 2}]
+    result = S.run_regime(reg)
+    check(n + ": both models use the flat line at system's reset and the schedule at lukas's reset",
+          result["measures"]["erased"]["system"] == result["bound"]["erased"] == 29
+          and result["measures"]["erased"]["lukas"] == 0,
+          (result["measures"]["erased"], result["bound"]))
+
+
 def main():
     try:
-        for t in (t_a_kept_window_is_pending_only_near_emergency, t_the_sweep_runs_the_real_pass, t_the_sweep_is_deterministic, t_the_sweep_touches_no_live_folder,
+        for t in (t_a_kept_window_is_pending_only_near_emergency, t_kept_window_notices_match_the_sweep_check,
+                  t_the_bound_applies_a_schedule_when_written, t_the_sweep_runs_the_real_pass, t_the_sweep_is_deterministic, t_the_sweep_touches_no_live_folder,
                   t_the_quick_part_is_green_on_this_code, t_the_sweep_finds_the_fault_of_391283b692,
                   t_the_sweep_finds_the_fault_of_d469f03d9d, t_the_sweep_finds_a_schedule_read_as_flat,
                   t_the_sweep_finds_a_ramp_read_as_a_hold, t_the_sweep_finds_an_unreadable_schedule_free_to_burn):

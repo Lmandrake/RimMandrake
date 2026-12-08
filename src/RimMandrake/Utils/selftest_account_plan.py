@@ -2902,6 +2902,20 @@ def t_ls_measures_count_the_reserve():
           dk.get(AP.week_of(NOW)) == {"dark_h": round(4 * 5 / 60, 2), "passes": 6, "unread": 1}, dk)
 
 
+    # One reading below Monday's 40% line, followed by two above the 20% line.
+    early = AP.stamp("2026-11-30T09:00:00-08:00")
+    late = early + 5400
+    now = early + 7200
+    schedule = SP(text="Mon 10:00=40 hold; Tue 13:30=20 hold")
+    series = [{"account": "codex", "source": "MEASURED", "measured_at": AP.iso(t),
+               "week_pct_used": 70, "week_resets_at": AP.iso(CR)} for t in (early, late, now)]
+    f = F("lukas", FAR, now=now, series=series, switches=[])
+    fresh(schedule, f)
+    rc, out = acct("measures")
+    check(n + ": the command counts only the 90 min under the schedule's line",
+          rc == AP.OK and "codex 90 min under its line, lowest gap -10" in out, (rc, out))
+
+
 def t_ls_the_live_plan_replays_pass_for_pass():
     n = "ls_the_live_plan_replays_pass_for_pass"
     lines = GOLDEN.read_text().splitlines()

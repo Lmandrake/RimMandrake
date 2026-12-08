@@ -942,7 +942,7 @@ def foresight_bound(reg, hours):
     more than theta points of another account would be erased if it waited. The laptop's burn stays on its account.
     Not the optimum: an upper bound on it, so a gap to it is a lower bound on what the plan loses. -> {cost, ...}."""
     w = World(reg)
-    w.plan_now = AP.load_plan()[0] or plan_of(reg, w.t0)
+    w.plan_now = plan_of(reg, w.t0)
     step = 300
     n = int(hours * 3600 / step)
     dem = [(rate_at(w.burn, i * step / 3600) + rate_at(w.steve_burn, i * step / 3600) *
@@ -962,7 +962,8 @@ def foresight_bound(reg, hours):
 def _edf(w0, reg, dem, lap, theta, step, n, machines=1):
     used = {a: 100.0 - reg["start"]["left"][a] for a in ACCTS}
     reset = dict(w0.reset)
-    plan = w0.plan_now
+    plan = copy.deepcopy(w0.plan_now)
+    mids = change_mid_week(reg)
     t0 = w0.t0
     live, erased, sw, idle = reg["start"]["live"], 0.0, 0, 0.0
     lap_on = w0.laptop_on
@@ -986,6 +987,10 @@ def _edf(w0, reg, dem, lap, theta, step, n, machines=1):
                 line = rl["line"] if rl else (AP.standing_line(plan, a) or 0)
                 erased += max(0.0, 100.0 - used[a] - line)
                 used[a], reset[a] = 0.0, reset[a] + WEEK
+        # The real pass applies writes after advancing the world to this pass, including any resets.
+        while mids and (t - t0) / 3600 >= mids[0][0]:
+            _, change = mids.pop(0)
+            plan = change(plan)
         u = {a: usable(a, t)[0] for a in ACCTS}
         cands = [a for a in ACCTS if u[a] > 0.05]
         if live not in cands or u[live] <= 0.05:
