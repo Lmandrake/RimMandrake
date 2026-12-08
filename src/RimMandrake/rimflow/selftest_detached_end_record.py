@@ -133,9 +133,9 @@ def t_a_spend_stop_is_told_apart_from_a_failure():
 def t_an_end_with_no_final_message_still_gets_a_correct_record():
     """The planted fault: no result file at all, no parsable prose. The facts alone give the record."""
     r, log, wakes, *_ = end("noprose", state="open", report=None)
-    check(r is not None and r["kind"] == "run ended: success" and r["to"] == "list_effect"
+    check(r is not None and r["kind"] == "run ended: success" and r["to"] == "nobody"
           and "NOT READ: no final message was written" in r["evidence"],
-          "no prose: an open ticket after a clean exit goes to list_effect, the words say NOT READ (%s)" % ((r or {}).get("evidence"), ))
+          "no prose: an open ticket after a clean exit goes to nobody (no program reads a list_effect inbox, handoff_routes.json), the words say NOT READ (%s)" % ((r or {}).get("evidence"), ))
     r, *_ = end("garbage", state="done", report="LEFT OPEN: OWED: nonsense for him")
     check(r is not None and r["to"] == "nobody", "prose: words in the last message change nothing (%s)" % ((r or {}).get("to"), ))
 
