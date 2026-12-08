@@ -12,6 +12,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -404,6 +405,41 @@ def t_holds_and_stops_bind():
     assert r_green["provider"] is not None, r_green
 
 
+def t_fast_add_forwards_the_worker_route_once():
+    """A SteveDesktop worker must receive the picked route and skip the launcher's routing pass."""
+    from selftest_fast_add import fake_root, opened
+
+    decisions = []
+    launches = []
+
+    def router(req):
+        decisions.append(req)
+        return {"bound": True, "provider": "Claude", "model": "sonnet", "effort": "xhigh",
+                "machine": STEVE, "account": "lukas", "game": "Steve1"}
+
+    fx = {"router_binds": lambda: True, "router_route": router, "on_stevedesktop": False}
+
+    def runner(argv, cwd=None):
+        if Path(argv[1]).name != "detached_helper.py":
+            return 0, ""
+        launches.append(argv)
+        model = argv[argv.index("--model") + 1]
+        effort = argv[argv.index("--effort") + 1]
+        host = argv[argv.index("--host") + 1]
+        env = DH.env_of(SimpleNamespace(env=[argv[i + 1] for i, arg in enumerate(argv) if arg == "--env"]))
+        assert (model, effort, host) == ("sonnet", "xhigh", STEVE), argv
+        assert env.get("RM_PICKED_ACCOUNT") == "lukas", env
+        assert env.get("RM_GAME_INSTANCE") == "Steve1", env
+        args = SimpleNamespace(item=argv[argv.index("--item") + 1], model=model, effort=effort, host=host)
+        assert DH.route_hand_launch(args, env, model_stated=True, router_fx=fx) is None, env
+        return 0, "DETACHED rm-fast-add-routed-worker"
+
+    result, refusal, _, output = opened(fake_root("step-three-route"), runner=runner, router_fx=fx)
+    assert refusal is None and result["unit"] == "rm-fast-add-routed-worker", (refusal, output)
+    assert len(launches) == 1, launches
+    assert len(decisions) == 1 and decisions[0]["kind"] == "fast_add", decisions
+
+
 def t_fresh_reader_routes_its_prepared_codex_reader():
     # The acceptance case drives the real router and fresh-reader entry point with paused Claude hosts.
     from selftest_accept_step_three import fresh_reader_routes_its_prepared_codex_reader
@@ -419,6 +455,7 @@ def main():
         t_pin_is_never_moved,
         t_mod_run_climb_is_effort_only,
         t_holds_and_stops_bind,
+        t_fast_add_forwards_the_worker_route_once,
         t_fresh_reader_routes_its_prepared_codex_reader,
     ]
     failed = 0

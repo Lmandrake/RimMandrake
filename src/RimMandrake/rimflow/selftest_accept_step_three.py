@@ -275,68 +275,52 @@ def fresh_reader_routes_its_prepared_codex_reader():
 
 def hand_launch_keeps_its_model():
     """A launch with --model opus runs Opus; the router adds machine+account and the journal has its line."""
-    snap = _snapshot(gemini_arch=True, codex_open=True, claude_arch=True, arch_account="steven")
+    # Force a remote pick with the local Claude account closed and other providers open.
+    snap = _snapshot(claude_arch=False)
     jpath = os.path.join(_TMP, "accept_hand_journal.jsonl")
-    old_j = os.environ.get("RM_ROUTE_JOURNAL")
-    os.environ["RM_ROUTE_JOURNAL"] = jpath
+    item = "RIMMANDRAKE_TEST_HAND_OPUS"
+    unit = "rm-bench-accept-opus-1"
     launched = []
 
-    def fake_launch(seat, item, brief, model, max_s, budget, **kw):
-        launched.append({"seat": seat, "item": item, "model": model, "env": kw.get("env") or {},
-                         "extra": kw.get("extra") or {}})
-        rec = {
-            "item": item, "model": model, "effort": (kw.get("extra") or {}).get("effort") or "high",
-            "account": (kw.get("env") or {}).get("RM_PICKED_ACCOUNT"),
-            "why_chosen": (kw.get("extra") or {}).get("why_chosen"),
-            "at": NOW, "env": kw.get("env") or {},
-        }
-        DH._journal_detached_start(rec, "rm-bench-accept-opus-1", NOW,
-                                   machine=((kw.get("extra") or {}).get("router_route") or {}).get("machine") or ARCH)
-        return 0, "DETACHED rm-bench-accept-opus-1"
+    def fake_ssh(argv, **_kw):
+        words = shlex.split(argv[-1])
+        launched.append(words[words.index(RH.LAUNCHER) + 1:])
+        return subprocess.CompletedProcess(argv, 0, f"DETACHED {unit}\n", "")
 
-    def fake_host(args, brief, env, **_kw):
-        launched.append({"seat": args.seat, "item": args.item, "model": args.model, "host": args.host,
-                         "env": dict(env), "effort": args.effort})
-        rec = {
-            "item": args.item, "model": args.model, "effort": args.effort or "high",
-            "account": env.get("RM_PICKED_ACCOUNT"), "why_chosen": "router hand launch",
-            "at": NOW, "env": dict(env),
-        }
-        DH._journal_detached_start(rec, "rm-bench-accept-opus-1", NOW, machine=args.host)
-        return 0
+    def read_host_facts(host, requested_item, picked):
+        assert (host, requested_item, picked) == (STEVE, item, "lukas")
+        return dict(reachable=True, claude="2", account="lukas", picked_account=picked,
+                    push=True, launcher=True, clone="~/rm/runs/clones/TEST_HAND_OPUS.det", free_gb=9)
 
-    try:
-        router_fx = {"router_binds": lambda: True, "router_snapshot": snap,
-                     "holds": lambda _m: None, "stops": lambda _s: None}
-        with patch.object(DH, "launch", side_effect=fake_launch), \
-             patch.object(DH, "launch_on_host", side_effect=fake_host), \
-             patch.object(DH, "order_hold", return_value=(None, None)), \
-             patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
-             patch.object(DH, "hand_off_pass", return_value=(None, {})), \
-             patch.object(DH, "hand_order_pass", return_value=(None, {})), \
-             patch.object(DH, "hand_game_mods", return_value=(None, {})), \
-             patch.object(DH, "hand_load_hold", return_value=(None, None, {})), \
-             patch.object(DH, "HAND_ROUTER_FX", router_fx):
-            rc = DH.main([
-                "launch", "--seat", "BENCH", "--item", "RIMMANDRAKE_TEST_HAND_OPUS",
-                "--brief", "Run the Opus hand launch test.", "--model", "opus", "--budget-usd", "5",
-            ])
-        assert rc == 0, f"hand launch exited {rc}"
-        assert len(launched) == 1, launched
-        assert launched[0]["model"] == "opus", f"stated --model opus was overridden: {launched[0]}"
-        assert launched[0]["env"].get("RM_PICKED_ACCOUNT") in ("steven", "lukas"), launched[0]
+    router_fx = {"router_binds": lambda: True, "router_snapshot": snap, "on_stevedesktop": False,
+                 "holds": lambda _m: None, "stops": lambda _s: None}
+    launch_on_host = DH.launch_on_host
+    with patch.dict(os.environ, {"RM_ROUTE_JOURNAL": jpath}), \
+         patch.object(DH, "launch_on_host",
+                      side_effect=lambda args, brief, env: launch_on_host(
+                          args, brief, env, runner=fake_ssh, reader=read_host_facts)), \
+         patch.object(DH, "launch", side_effect=AssertionError("expected a SteveDesktop launch")), \
+         patch.object(DH, "pool_root", return_value=_TMP), \
+         patch.object(DH, "state_dir", return_value=_TMP), \
+         patch.object(DH, "item_held", return_value=None), \
+         patch.object(DH, "order_hold", return_value=(None, None)), \
+         patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
+         patch.object(DH, "hand_off_pass", return_value=(None, {})), \
+         patch.object(DH, "hand_order_pass", return_value=(None, {})), \
+         patch.object(DH, "hand_game_mods", return_value=(None, {})), \
+         patch.object(DH, "hand_load_hold", return_value=(None, None, {})), \
+         patch.object(DH, "HAND_ROUTER_FX", router_fx):
+        rc = DH.main(["launch", "--seat", "BENCH", "--item", item, "--brief", "Run the Opus hand launch test.",
+                      "--model", "opus", "--budget-usd", "5"])
+    assert rc == 0 and len(launched) == 1, (rc, launched)
+    assert launched[0][launched[0].index("--model") + 1] == "opus", launched
+    assert "RM_PICKED_ACCOUNT=lukas" in launched[0], launched
 
-        entries = RJ.read_entries(jpath)
-        assert len(entries) == 1, entries
-        assert entries[0]["job"] == "RIMMANDRAKE_TEST_HAND_OPUS"
-        assert entries[0]["model"] == "opus"
-        assert entries[0]["account"] in ("steven", "lukas")
-        assert entries[0]["machine"] in (ARCH, STEVE)
-    finally:
-        if old_j is None:
-            os.environ.pop("RM_ROUTE_JOURNAL", None)
-        else:
-            os.environ["RM_ROUTE_JOURNAL"] = old_j
+    # A successful SSH receipt must cause the real launcher to write exactly one start.
+    entries = RJ.read_entries(jpath)
+    assert len(entries) == 1, entries
+    assert (entries[0]["job"], entries[0]["unit"], entries[0]["model"],
+            entries[0]["account"], entries[0]["machine"]) == (item, unit, "opus", "lukas", STEVE), entries
 
 
 def pinned_game_is_kept():
@@ -561,6 +545,7 @@ def remote_leg_carries_the_decision():
                       side_effect=lambda args, brief, env: launch_on_host(
                           args, brief, env, runner=fake_ssh, reader=read_host_facts)), \
          patch.object(DH, "pool_root", return_value=_TMP), \
+         patch.object(DH, "state_dir", return_value=_TMP), \
          patch.object(DH, "item_held", return_value=None), \
          patch.object(DH, "order_hold", return_value=(None, None)), \
          patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
