@@ -4655,3 +4655,12 @@ Outcome: CLEAN
 - what: Read all nine files whole against `route_down_boundary.md`, `control.py`, and `stop_hold.py`. Found a Reason-1 defect in `control.py` (`probe_route`) breaking `probe_clears_the_mark`. Both `codex_lane.step` and `./pipe routes probe` call `probe_marked_routes()` without `probe_fn`, which called `probe_route` with `canary_fn=None`. Because line 1674 gated on `canary_fn is not None`, a `canary_failed` route cleared without running `stop_hold.start_canary`. Added a red-first test in `selftest_route_down.py` (`t_probe_clears_the_mark`), saw it fail, and defaulted `canary_fn` to `stop_hold.start_canary`. Verified `selftest_route_down.py` (8 of 8), `selftest_accept_route_down.py` (6 of 6), `selftest_control_settings.py` (31), and `boundary_check.py` (6 of 6). Landed the fix on `main` as `325344012fef`. `control.py` was already FLAGGED; marked all nine unread files clean at `325344012fe`. `gemini_scan_census.py` reads `RESULT: 6 left of 2297 matched`.
 - landed: main 325344012fef (fix and test); main (9 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE bundle-route and work-router (6 files)   Mon Dec  7 19:06:32 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_bundle_route.py, src/RimMandrake/rimflow/selftest_router_binds.py, design/specs/2026-12-01-work-router/boundary.md, design/specs/2026-12-07-one-decider/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_accept_bundle_route.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_bundle_route.py.json
+- result: CLEAN
+- what: Read all six files whole against `work_router.py`, `selftest_work_router.py`, and `list_dispatch.py`. `selftest_accept_bundle_route.py` passed all 6 scenarios in 0.4 s. `selftest_router_binds.py` passed 15 of 15 promises in 1.8 s. `selftest_work_router.py` passed 29 promises in 0.5 s. `boundary_check.py` covered 27 of 27 on `work-router/boundary.md` and 13 of 13 on `one-decider/boundary.md`. `code_review_status.py check` read CLEAN on `work_router.py`. `tests_name_their_part.py file` and `selftest_shared_lists.py` passed. Marked all six files clean at `5ec327e989d`. `gemini_scan_census.py` reads `RESULT: 0 left of 2297 matched`.
+- landed: main (with this log entry and 6 clean records)
+- machine: nothing
