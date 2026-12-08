@@ -779,6 +779,23 @@ def router_check(routes, iid):
     return "router_send", "the router's plan: %s on %s: %s" % (r["provider"], r.get("machine") or "Archmagi", r["why"])
 
 
+def lane_hold(iid, it, takes=()):
+    """-> why the ticket lanes start nothing on this ticket whatever the router's plan says, else None: the lanes' own
+    gates that come before the plan. A Stage 3 build (maturation_dispatch's), its filer's own act (list_shape.filer_owns:
+    kind owed, a direct line held, a window claim) and an open Work Desktop take (takes: codex_lane.desktop_takes).
+    it: a model.Item or a lane facts dict. work_router.plan reads this function, so its wait and the lane's reason are
+    one text (boundary a-ticket-the-lane-holds-is-a-plan-wait-with-the-lanes-reason)."""
+    import codex_lane as CL
+    if str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
+        return CL.STAGE3_WHY
+    own = _filer_owns(it)
+    if own:
+        return own
+    if iid in (takes or ()):
+        return CL.DESKTOP_TAKE_WHY
+    return None
+
+
 def router_sends(cfg, st, rows, routes, now, fx, apply):
     """Start each router_send row by the whole-job send (codex_lane.queue_routed, then its pickup in this tick, as
     `work_router.py send` does). A dry tick says what it would send and writes nothing."""
@@ -1544,9 +1561,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             pk = SC.check_facts(dict(it, blocked=False), now)
         if pk is not None and pk.kind == "ordered":     # an order to another provider: no Claude run, ever
             routes = facts.get("router_routes")
-            if routes is not None and iid in routes and not str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
-                # router.binds: the plan's route for its order, or its wait. A Stage 3 build is the mod pipeline's
-                # (maturation_dispatch sends it past the mod's gates): the lane never starts one, bound or not
+            if routes is not None and str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
+                # a Stage 3 build is the mod pipeline's (maturation_dispatch sends it past the mod's gates): the lane
+                # never starts one, bound or not; bound, its wait is the plan's text (lane_hold)
+                put("ordered", lane_hold(iid, it))
+                continue
+            if routes is not None and iid in routes:
+                # router.binds: the plan's route for its order, or its wait
                 rdec, rwhy = router_check(routes, iid)
                 if rdec:
                     if rdec == "router_send":

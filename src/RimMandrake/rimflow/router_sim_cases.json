@@ -877,5 +877,17 @@
       [0, "plan", "wait", "art-work"],
       [0, "plan", "Claude", "reserved-work"]
     ]
+  },
+  {
+    "id": "gemini-order-with-check-has-a-route",
+    "source": "RIMMANDRAKE_FIX_ROUTER_PLAN_SAFE_TO_BIND_NO_DEADLOCK (2026-12-07): three tickets ordered to Gemini with a check waited on 'the Work Desktop worker's own pick', a pick that router.binds turns off",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "checked", "provider": "gemini", "kind": "test"}],
+      [0, "plan", {}]
+    ],
+    "expect": [
+      [0, "plan", "Gemini", "checked"]
+    ]
   }
 ]

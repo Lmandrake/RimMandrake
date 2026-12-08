@@ -575,14 +575,16 @@ def _run_door(args, *, door_cmd=None, stdin_text=None, timeout=DOOR_TIMEOUT_S):
 
 
 LANE_HOLDS_WHY = "the Archmagi Gemini lane holds it (door gemini-holds)"
+# The marked-ticket selection while the router's plan binds the lanes: no pick of the worker's own.
+NO_PICK = {"eligible": [], "hand_backs": [], "skipped": []}
 
 
 def door_gemini_reading(door_cmd=None):
     """-> (holds, router_binds) from one `DOOR gemini-holds` read. holds: the set of tickets the Archmagi Gemini lane
     works now, or None when the door could not be read: then the pass selects as before. One ticket ran on both
     machines on 2026-12-07 (sent on Archmagi at 00:57 PST, taken here at 01:16). router_binds: True only when the door
-    says that the router's plan binds the lanes (router.binds); then this worker takes no unmarked ticket by its own
-    pick (the plan sends its work as whole jobs). A door that does not say, or cannot be read, keeps today's pick."""
+    says that the router's plan binds the lanes (router.binds); then this worker takes no ticket, marked or unmarked, by
+    its own pick (the plan sends its work as whole jobs). A door that does not say, or cannot be read, keeps today's pick."""
     try:
         data = json.loads(_run_door(["gemini-holds"], door_cmd=door_cmd))
     except (DoorError, ValueError):
@@ -4233,10 +4235,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     claims = read_claims(claims_path)
     lane_holds, router_bound = door_gemini_reading(door_cmd)
-    sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
-                                now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
-                                advancing_mods=advancing_mods, modset=modset,
-                                stopped_tickets=stopped_tickets, lane_holds=lane_holds)
+    # router.binds: the plan routes a marked ticket like any other (a whole job here or to Archmagi's Gemini), so this
+    # worker makes no pick of its own, marked or unmarked; it takes the whole jobs the plan sent it
+    sel = NO_PICK if router_bound else select_marked_tickets(
+        events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
+        now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
+        advancing_mods=advancing_mods, modset=modset,
+        stopped_tickets=stopped_tickets, lane_holds=lane_holds)
     wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                advancing_mods=advancing_mods, modset=modset,
                                stopped_tickets=stopped_tickets)
@@ -4420,7 +4425,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     adv = cur_ctrl["advancing_mods"]
                     cur_ms = ms_reader() if adv is not None else None
 
-                    cur_marked = select_marked_tickets(
+                    cur_marked = NO_PICK if router_bound else select_marked_tickets(
                         cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                         now=cur_now, prose_reader=lambda tid: read_item_prose(repo, tid),
                         advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped, lane_holds=lane_holds,

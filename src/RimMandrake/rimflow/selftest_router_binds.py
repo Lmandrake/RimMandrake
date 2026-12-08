@@ -275,8 +275,8 @@ def t_a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane
 
 def t_the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it():
     """Step page, test 3, the Work Desktop worker: with the setting on, the lane tells the worker through the door
-    (`gemini-holds`), and the worker's pass takes only marked tickets and queued whole jobs. With the setting off or
-    the door unreadable, it takes the unmarked ticket as today."""
+    (`gemini-holds`), and the worker's pass takes only the whole jobs that the plan sent it: no unmarked ticket and no
+    marked one by its own pick. With the setting off or the door unreadable, it takes both as today."""
     import gemini_worker as GW
     import selftest_gemini_worker_slots as GWS
 
@@ -288,7 +288,10 @@ def t_the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it():
         ("bound_unmarked", True, None, []),
         ("off", False, None, ["RM_FREE"]),
         ("door_unreadable", None, None, ["RM_FREE"]),
-        ("bound_marked", True, "gemini", ["RM_FREE"]),
+        # a marked ticket too: the plan routes it like any other (a whole job to Archmagi's Gemini or to this
+        # worker), so a pick of the worker's own beside it would start a second run of the same ticket
+        ("bound_marked", True, "gemini", []),
+        ("off_marked", False, "gemini", ["RM_FREE"]),
         ("bound_whole", True, None, [GW.whole_job_claim_key("RM_JOB-0123abcd")]),
     ):
         fake = Path(GWS.TMP) / ("door_%s.sh" % case)
@@ -435,6 +438,73 @@ def t_a_kind_bundle_is_asked_member_by_member():
     assert set(bundle["members"]) == {"K1", "K3"}, bundle
 
 
+def _plan_of(items, takes=()):
+    """The real work_router.offer_rows and plan over ledger Items, on router_sim's machines (Archmagi with Gemini room,
+    the Work Desktop at its line). takes: the Work Desktop worker's open takes."""
+    from unittest import mock
+    import router_sim as RS
+    import work_router as R
+
+    sim = RS.Simulation()
+    sim.hosts[ARCH].gemini = True
+    snap = sim.snapshot()
+    candidates = {i: {"decision": "launch", "stage": "ready", "host_no": {}} for i in items}
+    errors = {}
+    with mock.patch.object(R.order_signals, "prose_text", return_value=""), \
+            mock.patch.object(R.MW, "mods", return_value=set()), \
+            mock.patch.object(R.MW, "reading", side_effect=R.MW.of), \
+            mock.patch.object(R.CL, "desktop_takes", return_value=set(takes)):
+        snap["offers"] = R.offer_rows(items, {"items": candidates}, {}, sim.cfg, sim.now, errors)
+    return {r["item"]: r for r in R.plan(snap)}, errors
+
+
+def t_a_gemini_order_with_a_check_gets_a_route():
+    """The dry reading of 2026-12-07 5:50 PM PST: three tickets ordered to Gemini with a check had no route, with the
+    reason "the Work Desktop worker's own pick", a pick that the setting turns off: a wait that no event ends. The plan
+    gives such a ticket a route like any other (Gemini on Archmagi when it has room), and the bound lane sends it."""
+    import model
+    it = model.Item("RM_CHECKED", 0)
+    it.title, it.provider, it.effect, it.state = "Fix the tool", "gemini", EASY, "ready"
+    rows, errors = _plan_of({"RM_CHECKED": it})
+    row = rows["RM_CHECKED"]
+    assert row["provider"] == "Gemini" and row["machine"] == ARCH, (row, errors)
+    assert "own pick" not in row["why"], row
+    t = _Tick(plan={"rows": [row]})
+    rd = _tick({"RM_CHECKED": _item(provider="gemini")}, t, apply=True)
+    assert _decision(rd, "RM_CHECKED")[0] == "router_sent", rd["items"]["RM_CHECKED"]
+    assert t.claude == [] and len(t.packets) == 1, (t.claude, t.packets)
+
+
+def t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason():
+    """The polish line of 2026-12-07 (the dry reading of 5:30 PM PST): the plan offered tickets that the lane's own
+    gates hold: an owed act, a Stage 3 build and a ticket with an open Work Desktop take. The plan reads the same holds
+    from the same function (list_dispatch.lane_hold) and shows each as a wait with the lane's reason, so the plan and
+    the bound lane agree, and the lane starts none of them."""
+    import model
+    stage3 = CL.MATURATION_BUILD_PREFIX + "SOMEMOD_TWO_BARS_LEFT"
+    items, lane = {}, {}
+    for iid, kw in (("RM_OWED", dict(kind="owed")), (stage3, dict(provider="gemini")), ("RM_TAKEN", {})):
+        it = model.Item(iid, 0)
+        it.title, it.effect, it.state = "Fix the tool", "path-has:design/x.md::y", "ready"
+        for k, v in kw.items():
+            setattr(it, k, v)
+        items[iid] = it
+        lane[iid] = _item(effect="path-has:design/x.md::y", **kw)
+    rows, errors = _plan_of(items, takes={"RM_TAKEN"})
+    for iid in items:
+        row = rows[iid]
+        assert row["provider"] is None and row["why"] == LD.lane_hold(iid, items[iid], {"RM_TAKEN"}), (iid, row, errors)
+    t = _Tick(plan={"rows": list(rows.values())})
+    fx = t.fx(lane)
+    fx["gemini_desktop_takes"] = lambda: {"RM_TAKEN"}
+    _fresh()
+    rd = LD.tick(_cfg(), True, fx=fx, now=NOW)
+    for iid in items:
+        d, why = _decision(rd, iid)
+        assert rows[iid]["why"] in why, (iid, d, why, rows[iid]["why"])
+    assert t.claude == [] and t.packets == [] and t.remote == [], (t.claude, t.packets, t.remote)
+
+
 def main():
     tests = [t_a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_claude_launch,
              t_a_gemini_route_uses_the_plans_work_desktop,
@@ -448,7 +518,9 @@ def main():
              t_the_setting_ships_off,
              t_an_unreadable_plan_falls_back_to_the_lanes_own_rule_with_one_note,
              t_a_bundle_is_asked_member_by_member,
-             t_a_kind_bundle_is_asked_member_by_member]
+             t_a_kind_bundle_is_asked_member_by_member,
+             t_a_gemini_order_with_a_check_gets_a_route,
+             t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason]
     failed = 0
     try:
         for test in tests:

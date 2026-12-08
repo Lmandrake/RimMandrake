@@ -550,6 +550,8 @@ def offer_rows(items, status, state, cfg, now, errors):
     offered = LH.offer(items, candidates, MW.mods(), now=now, any_provider=True)
     codex_records = (state or {}).get("items") or {}
     rx = CL.check_rx(cfg or {})
+    # the Work Desktop's open takes, read as the lane reads them; unread, the lane holds none, so neither does the plan
+    takes = read_value(errors, "Work Desktop takes", CL.desktop_takes) or set()
     rows = []
     unread_orders = {}
     for iid in offered["offer"]:
@@ -576,6 +578,9 @@ def offer_rows(items, status, state, cfg, now, errors):
                      read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {})
         if view.get("reserved"):
             offer["reserved"] = view["reserved"]
+        hold = LD.lane_hold(iid, it, takes)
+        if hold:
+            offer["lane_hold"] = hold       # the lanes' own gate holds it: the plan shows the lane's wait
         rows.append(offer)
     if unread_orders:
         errors["Ticket orders"] = f"{CNL}: {len(unread_orders)} unread, including {next(iter(unread_orders.values()))}"
@@ -623,7 +628,9 @@ def plan(snapshot):
     for offer in snapshot.get("offers") or ():
         route = dict(item=offer["item"], machine=None, provider=None, account=None)
         why = "wait for a Claude host with room on its plan account"
-        if offer.get("codex_only") is None and "codex_only" in offer:
+        if offer.get("lane_hold"):
+            why = offer["lane_hold"]
+        elif offer.get("codex_only") is None and "codex_only" in offer:
             why = f"{CNL}: the ticket's order is unreadable"
         else:
             offline = (offer.get("needs") or "offline") == "offline"
@@ -670,9 +677,6 @@ def plan(snapshot):
                         gemini_waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
                         continue
                     reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
-                    if not reason and ordered == "gemini" and offer.get("has_check") and name != WORK_DESKTOP:
-                        # gemini_worker.py's marked-ticket pass takes it; the lane takes only an order with no check
-                        reason = "a ticket ordered to Gemini with a check is the Work Desktop worker's own pick"
                     if not reason and name == WORK_DESKTOP:
                         reason = CL.desktop_refuses(offer["item"], dict(needs=needs, home=offer.get("home"),
                                                                         mod_work=offer.get("mod_work")))

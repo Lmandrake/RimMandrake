@@ -49,7 +49,7 @@ makes no new pick of its own while the plan binds; its records of sent, built an
   Codex (the cases `order-*` of `router_sim_cases.json`) never starts on Claude.
 - **a_stage_three_build_is_never_started_by_the_lane.** A Stage 3 build (`RIMMANDRAKE_AUTOBUILD_*`) ordered to a
   provider keeps its order park, bound or not: the mod pipeline sends it past the mod's gates, and the lane starts no
-  run on it. (An unordered Stage 3 ticket is not seen live; bound, it takes the lane's Claude rule.)
+  run on it. Bound, its row reads the plan's wait text (`codex_lane.STAGE3_WHY`). (An unordered Stage 3 ticket is not seen live; bound, it takes the lane's Claude rule.)
 - **a_ticket_with_no_route_waits_with_the_routers_reason.** A plan row with no route starts nothing; the ticket's row
   reads `router_waits` with the router's reason, and stays a ready row, so the next plan offers it again.
 - **a_ticket_the_plan_has_not_seen_waits_for_the_next_plan.** A ready ticket with no plan row waits for the next plan;
@@ -57,8 +57,18 @@ makes no new pick of its own while the plan binds; its records of sent, built an
 - **a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane.** A Claude route starts by the lane's
   present launch with `pick_model`'s model; the Codex and Gemini lane does not take it.
 - **the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it.** The door tells the worker that the plan binds;
-  then the worker's pass takes no unmarked ticket by its own pick. Its marked tickets (the plan's own rule) and its
-  whole jobs (the plan's sends) go on.
+  then the worker's pass takes no ticket by its own pick, marked (ordered to Gemini) or unmarked. Its whole jobs (the
+  plan's sends) go on. With the setting off or the door unreadable, it takes both kinds as today.
+- **a_gemini_order_with_a_check_gets_a_route.** A ticket ordered to Gemini with a check gets a route like any other:
+  the machines in their order, Gemini on Archmagi while it has room, then the Work Desktop under its load line and
+  slots. No row waits on "the Work Desktop worker's own pick", a pick that the setting turns off (three tickets so on
+  2026-12-07). The bound lane sends it as a whole job.
+- **a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason.** The plan reads the lanes' own holds that come
+  before the plan from one function, `list_dispatch.lane_hold`: a Stage 3 build, its filer's own act
+  (`list_shape.filer_owns`: kind owed, a direct line held, a window claim) and an open Work Desktop take
+  (`codex_lane.desktop_takes`). Each is a plan row with no route whose reason is the lane's own text, and the bound
+  lane's row for it carries that same text. A Work Desktop take that cannot be read is no take, in the plan as in the
+  lane.
 - **the_setting_off_keeps_todays_routes_and_reads_no_plan.** With the setting off or unreadable, the plan is not read
   and every lane does what it does today. The present lane selftests stay green.
 - **the_setting_ships_off.** The declaration and its first row ship `false`.

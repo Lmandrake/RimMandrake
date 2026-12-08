@@ -83,6 +83,10 @@ DESKTOP_TAKE_LIVE_S = 24 * 60 * 60
 # A Stage 3 build ticket of the Maturation Pipeline: maturation_dispatch files it ordered to its provider and sends it
 # itself (whole_jobs.place with its build_mod), so the lane leaves it.
 MATURATION_BUILD_PREFIX = "RIMMANDRAKE_AUTOBUILD_"
+# The lane's reasons for these two holds; list_dispatch.lane_hold gives the same text to the router's plan.
+STAGE3_WHY = ("a Stage 3 build: maturation_dispatch sends it past the mod's gates when the mod's stage runs; no ticket "
+              "lane starts it")
+DESKTOP_TAKE_WHY = "the Work Desktop worker holds it (an open take in %s)" % DESKTOP_CLAIMS
 GEMINI_JOB_GIB = 2.0
 GEMINI_LOW_AVAILABLE_GIB = 16.3
 GEMINI_KINDS = ("gemini", "gemini-review")
@@ -619,7 +623,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
         # (2026-12-07: one ticket ran on both machines, sent here at 00:57 PST and taken there at 01:16)
         if gemini is not None and iid in (gemini.get("desktop_takes") or ()):
             out["take"].append(iid)
-            row(iid, "gemini_waits", "the Work Desktop worker holds it (an open take in %s)" % DESKTOP_CLAIMS)
+            row(iid, "gemini_waits", DESKTOP_TAKE_WHY)
             continue
         if iid in (facts.get("bundle_recovery_items") or ()):
             continue
@@ -1511,8 +1515,8 @@ def gemini_holds_doc(lane=None, now=None, binds=None):
     """-> {"schema": 1, "at", "holds": [ticket ids], "router_binds", "router_why"}: the lane's Gemini jobs that run on
     Archmagi now (state sent, a Gemini kind, no host), and whether the router's plan binds the lanes (router.binds;
     binds: a reader of the switch, default the control store). The Work Desktop worker reads it through
-    `work_desktop_door.sh gemini-holds`, takes none of the holds, and while the router binds takes no unmarked ticket
-    by its own pick. Raises when the lane state cannot be read (the door then says COULD NOT LOOK)."""
+    `work_desktop_door.sh gemini-holds`, takes none of the holds, and while the router binds takes no ticket by its own
+    pick, marked or unmarked. Raises when the lane state cannot be read (the door then says COULD NOT LOOK)."""
     import list_dispatch as LD
 
     lane = saved_status() if lane is None else lane

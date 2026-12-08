@@ -217,15 +217,23 @@ def t_structured_provider_orders_bind_shadow():
     ):
         offers = R.offer_rows(items, lane, {}, R.LD.load_cfg(), NOW, {})
     check.assertEqual({o["item"] for o in offers}, set(items))
-    # an order to Gemini with a check is the Work Desktop worker's marked-ticket pass's: the Archmagi lane takes no
-    # provider order (codex_lane.gemini_fit), so the shadow names the Work Desktop or waits
+    # an order to Gemini with a check is routed like any other (RIMMANDRAKE_FIX_ROUTER_PLAN_SAFE_TO_BIND_NO_DEADLOCK):
+    # the machines in their order, Archmagi's Gemini first, the Work Desktop when Archmagi's Gemini slots are full; the
+    # bound lane sends it as a whole job, and the Work Desktop worker makes no pick of its own beside it
     s = snapshot(offers=offers)
     s["machines"]["Work Desktop"] = dict(load_open=True, gemini_account="agy")
     check.assertEqual({r["item"]: (r["provider"], r["machine"]) for r in R.plan(s)},
                       {"codex": ("Codex", "Archmagi"), "claude": ("Claude", "SteveDesktop"),
-                       "gemini": ("Gemini", "Work Desktop")})
-    no_read = dict(snapshot(offers=offers))
-    check.assertIsNone(next(r for r in R.plan(no_read) if r["item"] == "gemini")["provider"])
+                       "gemini": ("Gemini", "Archmagi")})
+    s["machines"]["Archmagi"]["gemini_why"] = "its 4 Gemini slots are full"
+    row = next(r for r in R.plan(s) if r["item"] == "gemini")
+    check.assertEqual((row["provider"], row["machine"]), ("Gemini", "Work Desktop"))
+    # Archmagi full and no Work Desktop reading: a wait whose reason names each machine's cause
+    no_read = snapshot(offers=offers)
+    no_read["machines"]["Archmagi"]["gemini_why"] = "its 4 Gemini slots are full"
+    row = next(r for r in R.plan(no_read) if r["item"] == "gemini")
+    check.assertIsNone(row["provider"])
+    check.assertIn("Archmagi: its 4 Gemini slots are full", row["why"])
 
 
 # Red first with the empty shadow planner, which dropped all four ready offers.
@@ -600,12 +608,11 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
 
     rows = plan_for([None])                          # one of Archmagi's two slots held
     check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", R.ARCH))
-    # a ticket ordered to Gemini with a check is the Work Desktop worker's marked-ticket pass's, whatever Archmagi has
-    check.assertEqual((rows["CHECKED"]["provider"], rows["CHECKED"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
+    # a ticket ordered to Gemini with a check is routed like any other: Archmagi while its slots have room
+    check.assertEqual((rows["CHECKED"]["provider"], rows["CHECKED"]["machine"]), ("Gemini", R.ARCH))
     rows = plan_for([gemini_lane.WORK_DESKTOP])
     check.assertEqual(rows["LIST"]["machine"], R.ARCH)
-    check.assertIsNone(rows["CHECKED"]["provider"], rows["CHECKED"])
-    check.assertIn("Work Desktop: its 1 Gemini slots are full", rows["CHECKED"]["why"])
+    check.assertEqual(rows["CHECKED"]["machine"], R.ARCH)
     rows = plan_for([None, None])                    # Archmagi's slots full: the Work Desktop
     check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
     rows = plan_for([None, None, gemini_lane.WORK_DESKTOP])      # both full: it waits, and the row says why for each

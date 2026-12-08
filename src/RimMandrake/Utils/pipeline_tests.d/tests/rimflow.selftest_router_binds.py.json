@@ -8,7 +8,10 @@
     "src/RimMandrake/rimflow/control_settings.py",
     "src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json",
     "src/RimMandrake/rimflow/router_sim_cases.json",
-    "src/RimMandrake/rimflow/selftest_gemini_worker_slots.py"
+    "src/RimMandrake/rimflow/selftest_gemini_worker_slots.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/router_sim.py",
+    "src/RimMandrake/rimflow/list_shape.py"
   ],
   "_why": "step 1 of the one decider: the ticket lanes launch what the router chose (measured 2.2 s)"
 }
