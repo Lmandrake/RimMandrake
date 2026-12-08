@@ -55,6 +55,12 @@ def check(name, good, detail):
     print("%-4s %-60s %s" % ("PASS" if good else "FAIL", name, str(detail)[:400]))
 
 
+import time  # noqa: E402
+# rimworld/start_debug_game_ready can answer while the map is still MapInitializing (MEASURED 2026-12-08 on ArchSmall):
+# wait for Playing. The deadline guards a game that never finishes its map; the measured map load is ~60 s.
+_until = time.time() + 900
+while (call("rimworld/get_ui_state") or {}).get("programState") != "Playing" and time.time() < _until:
+    time.sleep(3)
 mi0 = call("jawa/map_info")
 if mi0.get("mapId") is None:
     stage_fail("no current map", mi0)
