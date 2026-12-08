@@ -4611,3 +4611,11 @@ Outcome: CLEAN
 - what: Read both files whole against `filing_gate.py`, `set_down_judge.py`, and `roles/set_down_judge.md`. `boundary_check.py` covered 50 of 50 promises. `selftest_filing_gate.py` and `.claude/hooks/selftest_filing_refusal_before_stop.py` both passed. `code_review_status.py check` read CLEAN on `filing_gate.py`. Logged minor stale ACCEPTS prose on `design/specs/2026-11-24-filing-gate/polish.md`. Marked both files clean at `2bbb503ec1e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2279 matched`.
 - landed: main (with this log entry, polish note, and clean records)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE whole-jobs test row (1 file)   Mon Dec  7 18:38:59 PST 2026
+- files: src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_whole_jobs.py.json
+- result: CLEAN
+- what: Read the test row whole against `selftest_whole_jobs.py`, `publish-door-delta/boundary.md`, and `tests-name-their-part/boundary.md`. `tests_name_their_part.py file` and `check` exited 0 with 0 refusals. `selftest_shared_lists.py` passed in 0.5 s. `selftest_whole_jobs.py` passed in 61.6 s, confirming the 900 s hang guard and `_why`. Marked clean at `6f4c4de04f4`. `gemini_scan_census.py` reads `RESULT: 0 left of 2279 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
