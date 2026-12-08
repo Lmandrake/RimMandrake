@@ -30,7 +30,7 @@
 - A question reaches the user only with evidence that the user is required: that the user's insight, ability, knowledge or judgment would give a better answer than the Conductor's. A wish to share the responsibility is not evidence. The user's six acts and the user's holds still wait for the user.
 - Evidence-for-Ask does not change the six acts (§2); each ask about one of the six acts also carries its evidence.
 - Write a quotation of the user's words only from the user's words.
-- In code: `maturation_autonomy.version_evidence` and `autolock_and_land` lock the first Design Versionᴸ of a new mod at 0.1.0 without asking; `designer_stage` accepts a concept's `root` (`record.json`) or its flagship pick (the choice of showcase scene 1) approved via `delegated: "evidence-for-ask"` (`CONDUCTOR:<tsn>`), while an ask whose `evidence_against` is filled still waits.
+- In code and defaults: `maturation_autonomy.version_evidence` and `autolock_and_land` lock the first Design Versionᴸ of a new mod at 0.1.0 without asking (pausing with evidence when `VERSION.json` holds another version, a non-open state, a prior stage record, or a `version_objection`); `designer_stage` accepts a concept's `root` (`record.json`) or flagship pick (the choice of showcase scene 1) approved via `delegated: "evidence-for-ask"` (`CONDUCTOR:<tsn>`), while an ask whose `evidence_against` is filled still waits; a passed version rests (`rested`, no user card, no pause alarm) until the Conductor opens the next version (`maturation.py next-version`); intake after a walk picks the next most mature biome mod without asking; goal order with no user order follows the listed order logged delegated; new-skill proposals stay a discussion with the user.
 - Scope: every agent, seat and pipeline role that can pause for the user or take a call outside §2.
 - Checked by: `.claude/hooks/block_delegated_cards.py` and `maturation_autonomy.version_evidence`.
 - Root line: `CLAUDE.md` §Only six acts stay with the user; the Conductor may do the rest, mindfully and §Stops that the work did not cause.
@@ -79,7 +79,7 @@
   - `--owner-said` and `--by-card` carry only the user's words and cards; the `## his words` section of a Designer record is written only from those two fields.
   - `standing_rulings.md` §No mod runs forward on a broken pipeline still applies.
 - Scope: the Conductor window (seat BENCH, no `RM_ROLE_UNIT`), all seats, helpers, role runs and the tick.
-- Checked by: `src/RimMandrake/rimflow/conductor_acts.py` (`design/specs/2026-11-19-conductor-acts/boundary.md`), `selftest_conductor_acts.py`, `selftest_conductor_authority.py`, `selftest_maturation_game_only_exit.py`.
+- Checked by: `src/RimMandrake/rimflow/conductor_acts.py` (`design/specs/2026-11-19-conductor-acts/boundary.md`), `selftest_conductor_acts.py`, `selftest_conductor_authority.py`, `selftest_maturation_game_only_exit.py`, and the own selftest of each opened gate.
 - Root line: `CLAUDE.md` §Only six acts stay with the user; the Conductor may do the rest, mindfully and §The Conductor speaks with the user's authority.
 
 ## 3. How a delegated decision is recorded — and authority fields on the ledger

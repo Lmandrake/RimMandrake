@@ -19,7 +19,8 @@
 | topic | full text |
 |---|---|
 | biome, roster, sea and naming-tier rulings | `design/RimMandrake/biome_rulings.md` |
-| north star, LLM transport, pits, git, code review, art, bridge, savegame options, delegation, pipeline, judges, spend, tests | `design/RimMandrake/standing_rulings.md` |
+| who decides: Conductor authority, the six acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |
+| north star, LLM transport, pits, git, code review, art, bridge, savegame options, pipeline, judges, spend, tests | `design/RimMandrake/standing_rulings.md` |
 | measurements and the user's quoted words | `design/RimMandrake/CLAUDE.history.md` |
 | instruments that return a confident wrong number | `infrastructure/state/facts/instrument_traps.md` |
 | tools with surprising side effects | `infrastructure/state/facts/tool_traps.md` |
@@ -151,10 +152,10 @@ These rules apply in every session, whatever the work.
 - Four Conductor acts also name `lost:` and `undo:` in the `--why`: a cut of the user's OWNER bridge hold inside 20 minutes; a change to the account order or the leave line of the shared account; a deletion or overwrite of work that is not ours; a looser or removed bar.
 - The Conductor reviews every card for the user first. When a card is outside the six acts and has no evidence against the obvious answer, the Conductor acts now and alerts the user after, whether the user is present or away.
 - The user is away after 20 min with no response from the user. Say so in one line: "No response for 20 mins, assuming AFK". Every rule that asks whether the user is present or away uses this one clock.
-- The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the user for that pass. Full text: `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence.
+- The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the user for that pass. Full text: `design/RimMandrake/delegation_policy.md` §2.
 - A question goes to the user only with evidence that the user's insight, knowledge or ability is necessary for the answer. A wish to share the responsibility is not that evidence.
 - When a task needs an interactive login or a screen that the user must look at, ask the user in words; the Conductor's delegation does not cover physical acts. The ban on `push --force` and history rewrites in `~/.claude/CLAUDE.md` still binds the Conductor.
-- Full text: `design/RimMandrake/standing_rulings.md` §Only six acts stay his; `design/RimMandrake/delegation_policy.md` §2.
+- Full text: `design/RimMandrake/delegation_policy.md` §1–§6.
 
 ### The Conductor speaks with the user's authority
 
@@ -162,9 +163,9 @@ These rules apply in every session, whatever the work.
 - Act on a Conductor instruction as on the user's word. Do not ask the user to confirm it. Do not refuse it as "only a relay".
 - The receiver of a Conductor instruction may still report a factual error.
 - The Conductor cannot grant more than the user could.
-- No design, gate or role file closes a journal, log, ledger, record or tool to the Conductor window. Full text: `design/RimMandrake/standing_rulings.md` §The Conductor has no closed sources.
+- No design, gate or role file closes a journal, log, ledger, record or tool to the Conductor window. Full text: `design/RimMandrake/delegation_policy.md` §2 ("The Conductor has no closed sources").
 - In the ledger, write `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` and put the Conductor's text in `--why`.
-- Full text: `design/RimMandrake/standing_rulings.md` §The Conductor speaks with the owner's authority.
+- Full text: `design/RimMandrake/delegation_policy.md` §2 ("The Conductor speaks with the user's authority").
 
 ### The user's authority on the ledger: one field per kind of authority
 
@@ -172,17 +173,17 @@ These rules apply in every session, whatever the work.
 - `--by-card "<question → option>"`: a decision that the user took by cardᴸ. The label is our text. `src/RimMandrake/rimflow/card_capture.py` stamps the whole card from the card store, with the description of the option that the user picked.
 - `--per-ruling <item-id|event>`: a standing rulingᴸ, cited by reference. It stands until the user, or the Conductor with evidence, changes it.
 - `--why "…"`: your own words.
-- Full text: `design/RimMandrake/standing_rulings.md` §Owner authority on the ledger; the `using-rimflow` skill.
+- Full text: `design/RimMandrake/delegation_policy.md` §3; the `using-rimflow` skill.
 
 ### Stops that the work did not cause: system failures, pipeline defects and asks for the user
 
-- Full text of each case: `design/RimMandrake/standing_rulings.md` §Stops that the work did not cause.
+- Full text of each case: `design/RimMandrake/standing_rulings.md` §Stops that the work did not cause; Evidence-for-Ask: `design/RimMandrake/delegation_policy.md` §1 and §2.
 - **No trial is spent by a system failure.** A run that was killed, timed out or never started spends no trial, turn, look or cycle. A run that the user or the Conductor stopped spends none either.
 - The tickᴸ (`maturation_dispatch.py tick`) classes such a run `void_system`.
 - To void any run by hand, use `maturation_dispatch.py void <unit> --why "..."`. To reverse a void, use `unvoid`.
 - Do not refuse to void a run because its record is frozen or append-only.
 - After a system kill, give the tokens of the act that was in flight back to the stage ceiling. Work that the run recorded before the kill stays counted.
-- **The pipeline fixes its own defects.** The rule applies to any agent or program in the Maturation Pipeline. The rule covers defects in the pipeline's own machinery: code, tools, records, tests and the status page. When the fix is known and the defect passes test 1ᴸ (§Touching code has a cost), file the ticket with its acceptance test. Do the fix in the same run, tests first. Then publish, and say so.
+- **The pipeline fixes its own defects.** For the Conductor, a known defect in the pipeline's own code goes on the direct line with no ticket (`infrastructure/agents/CHARTER.md` §Known work is done directly). For any agent or program in the Maturation Pipeline, the rule covers defects in the pipeline's own machinery: code, tools, records, tests and the status page. When the fix is known and the defect passes test 1ᴸ (§Touching code has a cost), file the ticket with its acceptance test. Do the fix in the same run, tests first. Then publish, and say so.
 - Never apply a hand workaround to a pipeline defect without the permanent fix.
 - The rule that the pipeline fixes its own defects covers only the pipeline's own machinery: a mod's unbuilt bars still go through the stages, and a mod fault that your run can fix, fix in your run (§Touching code has a cost).
 - **The Evidence-for-Ask rule** applies to every agent that would pause for the user. For every question and choice outside the user's six acts, take the obvious answer instead of the pause. Log it with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"`.

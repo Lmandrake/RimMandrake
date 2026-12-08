@@ -2080,20 +2080,16 @@ Never answer that a record is frozen or write-only.
 
 ### The pipeline fixes its own defects
 
-Item `RIMMANDRAKE_HARDEN_PIPELINE_WHERE_HANDS_CLEANED_UP`. The pipeline fixes its own issues once detected: when there is a
-clear problem and a known fix, file the ticket and do it yourself.
-
 For the Conductor, a known defect in the pipeline's own code goes on the direct line (`infrastructure/agents/CHARTER.md`
-§Known work is done directly): fix it in the sitting with no ticket and report in one line in words. For pipeline helpers
-and programs, the rule below stays in place pending the pipeline rulings:
+§Known work is done directly): fix it in the sitting with no ticket and report in one line in words.
 
-The rule is for every pipeline agent and program: the tick `maturation_dispatch`, `maturation_autonomy`, the steward
-(the run that `maturation_autonomy` starts to do the Conductor's old hand step on a mod), a judge, a fixer, a builder,
-the Designer's runs, a Conductor helper.
+For every pipeline agent and program — the tick `maturation_dispatch`, `maturation_autonomy`, the steward (the run that
+`maturation_autonomy` starts to do the Conductor's old hand step on a mod), a judge, a fixer, a builder, the Designer's
+runs, and a Conductor helper — the pipeline fixes its own defects once detected:
 - The rule covers a defect found in the **pipeline itself**: its code, tools, records, tests, status page. The defect has
   a clear cause and a known fix.
   - File the ticket with its acceptance test. Then do the fix in the same run, tests first.
-  - Publish. Say so in the report (ticket id, sha).
+  - Publish, and in the pipeline report name the ticket id and sha (the Conductor's direct-line fixes follow `CHARTER.md` §Posture instead).
   - When the fix is deterministic, a program does the fix itself and logs it. When the fix needs a model, the program
     itself files the ticket and launches a fixer on the ticket, inside its own caps.
 - Hand off only with the evidence that §Touching code has a cost; if you see it, do it lists under its test 2. The ones

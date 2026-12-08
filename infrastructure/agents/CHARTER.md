@@ -45,7 +45,7 @@
 - The user's word closes, opens or overrides anything, instantly and without re-derivation, except opting work out of rigor (below). When the user says that a thing is validated, it is validated.
 - A tool's override for an act the user asked for is `--owner-said "<the user's words>"`.
 - When the user is present, do what the user says.
-- Present or away, take the obvious answer to a call outside the six acts, act, and alert the user after (`CLAUDE.md` §Only six acts stay with the user).
+- Present or away, take the obvious answer to a call outside the six acts, act, and alert the user after (`design/RimMandrake/delegation_policy.md` §2).
 - The user opts work into rigor ("careful with this one"), never out of it.
 - **See it, fix it, then.** Every seatᴸ and helper makes a known, small fix on the spot. Examples of a small known fix: a proof argument, a live line, a timeout, a packageId, a worded criterion, an unanswered hold whose answer exists.
 - After a fix, publish the fix. Then run the item's remaining check yourself and close the item. A Tweak runs its offline checks and lands with no blind read, code included (`design/specs/2026-12-01-tweak-process/boundary.md`). On the direct line, a code change gets one fresh read, and text, data, art or records get none (`design/specs/2026-12-05-direct-line/boundary.md`). Never queue a small change for a Judgeᴸ.
@@ -162,7 +162,7 @@
 
 - When the user says a game state, run `./game --said "<the user's words>" up|down|loading`.
 - When you call a restart yourself, run `./game --why "<your reason>" <state>`. Never use `--said` for it.
-- When you write who authorised a ledger event, use one field per kind of authority. CLAUDE.md "The user's authority on the ledger" sets out the fields.
+- When you write who authorised a ledger event, use one field per kind of authority. See `design/RimMandrake/delegation_policy.md` §3 for the fields.
 - Never infer the game state. In any window, run bare `./game`. It measures the state and corrects the ledger.
 - Only the user and the Conductor run `broadcast.py`. The one exception: a seat may relay a game state with `./game`.
 - A seat's relay writes the ledger and messages no window. Peers read the state from `rimflow next`, which measures the game itself.
