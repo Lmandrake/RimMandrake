@@ -2550,6 +2550,171 @@ def t_unretryable_kept_whole_job_voids_running_receipt_and_launchd_sets_clear_fi
     assert "CLEAR_FINDINGS_TOOLS" in install_text, "install_launchd.sh must reference CLEAR_FINDINGS_TOOLS"
 
 
+def t_long_slots_pass_refreshes_whole_job_room_beacon():
+    """2026-12-08 09:32 PST: during a long run_slots_pass() where slot-2..4 exited and slot-1 held work
+    past NOTICE_FRESH_S (1200 s), whole_job_room.json and claims.jsonl both went stale so Archmagi's
+    gemini_lane.desktop_room() refused Work Desktop. A scoped heartbeat thread refreshes whole_job_room.json
+    under publish_lock while the pass is live, survives transient errors, stops on reload_event, and exits
+    cleanly before run_slots_pass() returns."""
+    import threading
+    import time
+    import machine_line
+    import gemini_lane as GL
+    from account_plan import NOTICE_FRESH_S
+    import selftest_gemini_worker_slots as S
+
+    GW = _gw()
+
+    # 1. Long-running slot past NOTICE_FRESH_S: heartbeat refreshes whole_job_room.json, survives transient error
+    upstream, coord, state = S._make_git_fixture("room_heartbeat_long")
+    sync_repo, publish_repo, _ = S._make_git_sync_and_publish(upstream)
+    job_rel = GW.JOBS_REL + "/long-beacon-job"
+    job_dir = coord / job_rel
+    job_dir.mkdir(parents=True, exist_ok=True)
+    (job_dir / "prompt.md").write_text("Long offline review.\n", encoding="utf-8")
+    (job_dir / "item.txt").write_text("RM_LONG_BEACON\n", encoding="utf-8")
+    ok_seed, out_seed, _ = publish_repo(coord, "seed long whole job", [job_rel + "/prompt.md", job_rel + "/item.txt"])
+    assert ok_seed, out_seed
+
+    clock = [NOW]
+    initial_room_seen = threading.Event()
+    clock_advanced = threading.Event()
+    refreshed_room_seen = threading.Event()
+    injected_error = [False]
+    room_pub_times = []
+    printed = []
+
+    def wrapped_publish(repo_path, message, paths):
+        if GW.ROOM_REL in paths:
+            if not clock_advanced.is_set():
+                res = publish_repo(repo_path, message, paths)
+                room_pub_times.append(clock[0])
+                initial_room_seen.set()
+                return res
+            if threading.current_thread().name == "gw-room-heartbeat" and not injected_error[0]:
+                injected_error[0] = True
+                raise RuntimeError("transient beacon push error")
+            res = publish_repo(repo_path, message, paths)
+            room_pub_times.append(clock[0])
+            refreshed_room_seen.set()
+            return res
+        return publish_repo(repo_path, message, paths)
+
+    desktop_room_mid_session = {}
+
+    def long_session(_brief, _model, checkout, _session_dir, timeout=None):
+        assert initial_room_seen.wait(timeout=5.0), "initial room should be advertised"  # budget: fixture
+        # Wait until the free slot exits (reproducing 2026-12-08: slot-2..4 exited while slot-1 held work)
+        deadline = time.monotonic() + 5.0  # budget: fixture
+        while time.monotonic() < deadline:
+            live_slots = [t for t in threading.enumerate() if t.name.startswith("gw-slot-") and t.is_alive()]
+            if len(live_slots) == 1:
+                break
+            time.sleep(0.01)
+        assert len([t for t in threading.enumerate() if t.name.startswith("gw-slot-") and t.is_alive()]) == 1
+        # Advance clock well past NOTICE_FRESH_S so both initial room and claim timestamp are stale
+        clock[0] = NOW + NOTICE_FRESH_S + 120
+        clock_advanced.set()
+        assert refreshed_room_seen.wait(timeout=5.0), (  # budget: fixture
+            "room heartbeat did not refresh whole_job_room.json during long session (printed=%r)" % (printed,)
+        )
+        # Verify gemini_lane.desktop_room reads fresh room while the single busy slot is STILL running
+        desktop_room_mid_session.update(GL.desktop_room(coord, now=clock[0]))
+        origin_room = json.loads(S._git(coord, "show", "origin/main:" + GW.ROOM_REL))
+        assert origin_room["at"] == clock[0], (origin_room, clock[0])
+        Path(checkout, job_rel, "DONE.md").write_text("# Done\n", encoding="utf-8")
+        return {"rc": 0}
+
+    with patch.object(machine_line, "read_local", return_value={"load1": 2.0, "load5": 1.5, "cores": 16}), \
+            patch.object(GW, "_run_door", side_effect=GW.DoorError("offline fixture")):
+        res = GW.run_slots_pass(
+            repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=2,
+            now_fn=lambda: clock[0], signin_check=lambda: (True, "ok"),
+            syncer=lambda: sync_repo(coord), slot_syncer=sync_repo,
+            events_reader=lambda: [], slot_publisher=wrapped_publish,
+            session_runner=long_session, model_name="gemini-4-neon-high",
+            review_status_runner=lambda *a: (True, "OK"),
+            fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+            printer=printed.append, report_room=True,
+            room_heartbeat_s=0.02,  # budget: fixture
+        )
+
+    assert res["action"] == "slots_done", (res, printed)
+    assert desktop_room_mid_session == {"load": 2.0, "cores": 16, "why": None}, desktop_room_mid_session
+    assert any("transient beacon push error" in ln for ln in printed), printed
+    assert len(room_pub_times) >= 2 and room_pub_times[-1] == NOW + NOTICE_FRESH_S + 120, room_pub_times
+    assert not any(t.name == "gw-room-heartbeat" and t.is_alive() for t in threading.enumerate()), (
+        "heartbeat thread must exit cleanly before run_slots_pass returns"
+    )
+
+    # 2. When reload_event fires during a long pass, heartbeat stops advertising room and exits cleanly
+    up2, coord2, state2 = S._make_git_fixture("room_heartbeat_reload")
+    sync2, pub2, _ = S._make_git_sync_and_publish(up2)
+    worker_self = coord2 / GW.WORKER_SELF_REL
+    worker_self.parent.mkdir(parents=True, exist_ok=True)
+    worker_self.write_text("# worker v1\n", encoding="utf-8")
+    GW.write_whole_job_room(str(coord2), now=NOW, ready=True, load=1.0, cores=16)
+    j2_rel = GW.JOBS_REL + "/reload-beacon-job"
+    j2_dir = coord2 / j2_rel
+    j2_dir.mkdir(parents=True, exist_ok=True)
+    (j2_dir / "prompt.md").write_text("Reload check.\n", encoding="utf-8")
+    (j2_dir / "item.txt").write_text("RM_RELOAD_BEACON\n", encoding="utf-8")
+    ok_s2, out_s2, _ = pub2(coord2, "seed reload fixture", [
+        GW.WORKER_SELF_REL, GW.ROOM_REL, j2_rel + "/prompt.md", j2_rel + "/item.txt",
+    ])
+    assert ok_s2, out_s2
+    startup_code = {GW.WORKER_SELF_REL: GW._file_sha256(str(worker_self))}
+
+    clock2 = [NOW]
+    hb_synced_after_change = threading.Event()
+    change_injected = [False]
+    room_pubs_after_reload = []
+    reexec_calls = []
+
+    def sync2_with_code_change():
+        ok_s, out_s = sync2(coord2)
+        if ok_s and change_injected[0]:
+            worker_self.write_text("# worker v2\n", encoding="utf-8")
+            hb_synced_after_change.set()
+        return ok_s, out_s
+
+    def pub2_spy(repo_path, message, paths):
+        if GW.ROOM_REL in paths and change_injected[0]:
+            room_pubs_after_reload.append(paths)
+        return pub2(repo_path, message, paths)
+
+    def reload_session(_brief, _model, checkout, _session_dir, timeout=None):
+        change_injected[0] = True
+        clock2[0] = NOW + NOTICE_FRESH_S + 120
+        assert hb_synced_after_change.wait(timeout=5.0), "heartbeat should call syn() when room ages"  # budget: fixture
+        # Give heartbeat a moment to observe reload_event and exit without publishing room
+        hb_threads = [t for t in threading.enumerate() if t.name == "gw-room-heartbeat"]
+        for t in hb_threads:
+            t.join(timeout=2.0)  # budget: fixture
+            assert not t.is_alive(), "heartbeat should exit once reload_event is set"
+        Path(checkout, j2_rel, "DONE.md").write_text("# Done\n", encoding="utf-8")
+        return {"rc": 0}
+
+    with patch.object(machine_line, "read_local", return_value={"load1": 1.0, "load5": 1.0, "cores": 16}), \
+            patch.object(GW, "_run_door", side_effect=GW.DoorError("offline fixture")):
+        res2 = GW.run_slots_pass(
+            repo=str(coord2), state_dir=str(state2), machine="WorkDesktop", slots=1,
+            now_fn=lambda: clock2[0], signin_check=lambda: (True, "ok"),
+            syncer=sync2_with_code_change, slot_syncer=sync2,
+            events_reader=lambda: [], slot_publisher=pub2_spy,
+            session_runner=reload_session, model_name="gemini-4-neon-high",
+            review_status_runner=lambda *a: (True, "OK"),
+            fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+            printer=lambda *a, **k: None, report_room=True,
+            startup_code=startup_code, exec_fn=lambda *a: reexec_calls.append(a),
+            room_heartbeat_s=0.02,  # budget: fixture
+        )
+
+    assert res2["action"] == "restarted" and reexec_calls, (res2, reexec_calls)
+    assert not room_pubs_after_reload, "heartbeat must not advertise room after reload_event: %r" % (room_pubs_after_reload,)
+    assert not any(t.name == "gw-room-heartbeat" and t.is_alive() for t in threading.enumerate())
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -2616,6 +2781,7 @@ def main():
         t_slots_parallelize_shared_tickets_md_dedupe_whole_jobs_and_survive_sync_error,
         t_control_read_uses_refreshed_clock_after_model_and_door_calls,
         t_unretryable_kept_whole_job_voids_running_receipt_and_launchd_sets_clear_findings_tools,
+        t_long_slots_pass_refreshes_whole_job_room_beacon,
     )
     bad = 0
     for fn in tests:

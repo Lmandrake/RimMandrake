@@ -2389,9 +2389,10 @@ def write_whole_job_room(repo, now, ready=True, load=None, cores=None, why=None)
     return ROOM_REL
 
 
-def advertise_idle_room(repo, now, publish, printer):
+def _room_is_fresh(repo, now):
     from account_plan import NOTICE_FRESH_S
 
+    room = None
     try:
         room = json.loads(Path(repo, ROOM_REL).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -2399,11 +2400,30 @@ def advertise_idle_room(repo, now, publish, printer):
     if isinstance(room, dict) and room.get("protocol") == 1 and room.get("ready") is True:
         at = room.get("at")
         if type(at) in (int, float) and 0 <= now - at < NOTICE_FRESH_S / 2:
-            return
+            return True
+    return False
+
+
+def _revert_room_file(repo, rel, printer):
+    if Path(repo, ".git").exists():
+        try:
+            default_revert_files(repo, [rel])
+        except (OSError, subprocess.SubprocessError) as exc:
+            printer("gemini-worker: whole-job room revert failed: %s" % exc)
+
+
+def advertise_idle_room(repo, now, publish, printer):
+    if _room_is_fresh(repo, now):
+        return
     rel = write_whole_job_room(repo, now)
-    ok, output, _ = publish("gemini-worker: advertise whole-job room", [rel])
+    try:
+        ok, output, _ = publish("gemini-worker: advertise whole-job room", [rel])
+    except Exception:
+        _revert_room_file(repo, rel, printer)
+        raise
     if not ok:
         printer("gemini-worker: whole-job room publish failed: " + publish_tail(output))
+        _revert_room_file(repo, rel, printer)
 
 
 def write_whole_job_receipt(repo, job_name, state, started_at=None, ended_at=None, why=None):
@@ -4282,7 +4302,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                    changed_files_reader=None, preland_hands_off_reader=None, resetter=None,
                    modset_reader=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None,
                    report_room=False, startup_code=None, exec_fn=None,
-                   sync_retry_wait_s=SLOT_SYNC_RETRY_PAUSE, sleep_fn=time.sleep):
+                   sync_retry_wait_s=SLOT_SYNC_RETRY_PAUSE, sleep_fn=time.sleep,
+                   room_heartbeat_s=None):
     """Run up to `slots` marked tickets, whole jobs, or unmarked checked tickets concurrently."""
     slot_count = resolve_slots(slots=slots)
     machine = machine or socket.gethostname()
@@ -5624,12 +5645,49 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             finally:
                 release_slot(slot_id, w_key, outcome)
 
+    room_stop_event = threading.Event()
+    room_thread = None
+    if report_room:
+        from account_plan import NOTICE_FRESH_S
+
+        hb_interval = NOTICE_FRESH_S / 4 if room_heartbeat_s is None else float(room_heartbeat_s)
+
+        def room_heartbeat():
+            while not room_stop_event.wait(timeout=hb_interval):
+                if reload_event.is_set() or os.path.exists(stop_path):
+                    return
+                try:
+                    with publish_lock:
+                        if room_stop_event.is_set() or reload_event.is_set() or os.path.exists(stop_path):
+                            return
+                        if _room_is_fresh(repo, now_fn()):
+                            continue
+                        ok_hs, hs_out = syn()
+                        if not ok_hs:
+                            printer("gemini-worker: whole-job room heartbeat sync failed: %s"
+                                    % (hs_out.splitlines()[0] if hs_out else "unknown error"))
+                            continue
+                        if room_stop_event.is_set() or reload_event.is_set() or os.path.exists(stop_path):
+                            return
+                        advertise_idle_room(repo, now_fn(), coord_pub, printer)
+                except Exception as exc:  # noqa: BLE001
+                    printer("gemini-worker: whole-job room heartbeat error: %s: %s" % (type(exc).__name__, exc))
+
+        if hb_interval > 0:
+            room_thread = threading.Thread(target=room_heartbeat, name="gw-room-heartbeat", daemon=True)
+            room_thread.start()
+
     threads = [threading.Thread(target=slot_worker, args=(sid,), name="gw-" + sid, daemon=True)
                for sid in slot_ids]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
+    try:
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    finally:
+        room_stop_event.set()
+        if room_thread is not None:
+            room_thread.join()
 
     if reload_event.is_set():
         with reload_lock:
