@@ -25,3 +25,4 @@
   `fix-unknown-pilot` row (try 3 or more decides). A live-only defect still goes to the Test Pilot by `rimflow pilot`.
 - record: a torn or corrupt journal line, and two writes in the same instant, are rare failures: the journal reads a
   bad line as COULD NOT LOOK, and every write holds the journal lock (boundary.md, DOES NOT SURVIVE).
+- `src/RimMandrake/rimflow/handoff_routes.json`: row `done-open-ticket` now routes to `nobody` like `done-or-info` and sits ahead of `words-for-the-conductor`, so 9 historical `replay` lines for `work_desktop_door` (`message: DONE of an order`) mentioning an open ticket ID route to `nobody` instead of `Conductor` (live `work_desktop_door.sh` sets `ticket: "none"`, so live routing is unaffected); `list_effect` also remains in `receivers` with no row sending to it, and `design.md` §3 row 8 still names `list_effect` instead of `nobody`.
