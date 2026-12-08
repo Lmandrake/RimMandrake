@@ -2688,6 +2688,13 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         return raised_launch(rec, unit, root, runner, e)
 
 
+def _clean_why(value):
+    if value is None:
+        return None
+    text = " ".join(str(value).split()).strip()
+    return text if text else None
+
+
 def _journal_detached_start(rec, unit, now, machine=None):
     """Record a detached Claude launch in route_journal. Never raises or stops a launch."""
     try:
@@ -2708,7 +2715,7 @@ def _journal_detached_start(rec, unit, now, machine=None):
             kind = env.get("RM_CONTROL_WORK") or "build"
         else:
             kind = "hand_launch"
-        why = " ".join(str(rec.get("why_chosen") or "").split()).strip()
+        why = _clean_why(rec.get("why_chosen"))
         if not why:
             if rec.get("continued_from"):
                 why = "continuation from %s" % rec["continued_from"]
@@ -4088,7 +4095,7 @@ def _launch_on_host(args, brief, env, runner, reader):
         return 2
     if account := facts.get("account"):
         env.setdefault("RM_PICKED_ACCOUNT", account)
-    why_chosen = " ".join(str(getattr(args, "why_chosen", None) or "").split()).strip() or None
+    why_chosen = _clean_why(getattr(args, "why_chosen", None))
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
         fh.write(brief)
     try:
@@ -4732,7 +4739,7 @@ def main(argv=None):
                 extra["by_program"] = args.by_program
             if args.next_act_owner:
                 extra["next_act_owner"] = args.next_act_owner
-            why_chosen = " ".join(str(getattr(args, "why_chosen", None) or "").split()).strip()
+            why_chosen = _clean_why(getattr(args, "why_chosen", None))
             if why_chosen:
                 extra["why_chosen"] = why_chosen
             session, first, written = args.resume, "", brief
