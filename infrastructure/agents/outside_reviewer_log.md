@@ -4531,3 +4531,11 @@ Outcome: CLEAN
 - what: Read `code_review.json` whole against `2026-11-30-judge-calibration-folder/boundary.md`, `2026-12-07-keep-judge-authority/boundary.md`, and `code_review_calibration_set.json`. All 35 planted labels, brief hash `ab8b7e724e2d487a`, and `pass_mark` match. `selftest_judge_calibration.py`, `selftest_judge_authority.py`, `selftest_calibration_rows_current.py`, and `selftest_code_review_calibration.py` passed. Marked clean at `6a91a058235`. `gemini_scan_census.py` reads `RESULT: 4 left of 2271 matched` after new commits on `origin/main`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE roles-and-handoff (5 files)   Mon Dec  7 17:21:17 PST 2026
+- files: src/RimMandrake/rimflow/roles/builder.md, src/RimMandrake/rimflow/roles/fast_add.md, infrastructure/state/judge_calibration/rm_judge_stop.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_detached_end_record.py.json, src/RimMandrake/rimflow/handoff_routes.json
+- result: CLEAN
+- what: Read all five files whole against their boundary pages and tests. Checked `builder.md` and `fast_add.md` (`selftest_work_bundle.py`, `selftest_mod_built.py`, `selftest_mutation_census.py`, `selftest_fast_add.py`, `selftest_offline_model_rule.py`, `selftest_fresh_judge_beside_game.py`, `selftest_role_headers_state_free.py` passed). Checked `rm_judge_stop.json` (`hash` `77695589e72e155b` matches; `CALIBRATED`; `selftest_stop_rule_calibration.py` passed). Checked `rimflow.selftest_detached_end_record.py.json` and `handoff_routes.json` (all 26 writers match `writers_since`; `selftest_shared_lists.py`, `selftest_detached_end_record.py`, `selftest_handoff_record.py`, `_close.py`, `_clone.py`, `_shape.py`, `_writers.py` passed). Marked all five clean at `1dc942eecac`. `gemini_scan_census.py` reads `RESULT: 0 left of 2271 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
