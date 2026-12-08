@@ -80,6 +80,7 @@ Names no host, account or model id.
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
 import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 import calendar
+import datetime
 import hashlib
 import json
 import math
@@ -1228,6 +1229,13 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
             run["unknown_model"] = unknown
         run["state"] = "failed" if (not isinstance(res, dict) or res.get("is_error") or
                                     (not is_codex and res_tok is None)) else "done"
+        fleet_stop_cause = None
+        if run["state"] == "failed" and not isinstance(res, dict) and not run.get("stop_tries"):
+            fleet_stop_cause = planned_fleet_stop_void(run, now, obs)
+            if fleet_stop_cause:
+                run["state"] = "void_system"
+                run["void_cause"] = fleet_stop_cause
+                run["exit_code"] = 143
         res = res if isinstance(res, dict) else {}
         models = sorted(res.get("modelUsage") or {})
         act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
@@ -1242,8 +1250,9 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                 run.get("budget") or 0, run["raw_tokens"] if run["raw_tokens"] is not None else "?",
                 ",".join(models) or "?",
                 # an auth failure reports subtype `success` with is_error: "failed ... success" hid it on 10-30
-                "%s%s" % (res.get("subtype") or "no result",
-                          " but is_error (%s)" % (res.get("terminal_reason") or "?") if res.get("is_error") else ""))),
+                "%s%s%s" % (res.get("subtype") or "no result",
+                            " but is_error (%s)" % (res.get("terminal_reason") or "?") if res.get("is_error") else "",
+                            " (%s)" % fleet_stop_cause if fleet_stop_cause else ""))),
             # a token-blind role reads its ledger item: its note is a FIXED outcome (blind_note), never the result's
             # subtype or text; the journal and Operations' item keep `why` (review dispatcher-full #2)
             blind=blind(name, "completed" if run["state"] == "done" else "failed", run.get("mode"), run["unit"]))
@@ -1276,7 +1285,14 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
         acct = account_death(res) if run["state"] == "failed" and not is_codex else None
         if acct == "cloudflare" and not run.get("tokens") and not run.get("resume_of"):
             acct = None                                  # no work to resume: its slot comes back (auth_failed_back)
-        if acct:
+        if fleet_stop_cause:
+            # RIMMANDRAKE_QUIET_DEAD_SEAT_ALARM_DURING_PLANNED_FLEET_STOP: exit 143 inside a planned fleet stop is
+            # void_system, never a role failure (no role:<name>:failed alarm)
+            act(do="role_hold", role=name, ticket=run.get("item"), note=True,
+                blind=blind(name, "failed", run.get("mode"), run["unit"]),     # a closed-set outcome: true, and no alarm
+                why="%s run %s ended with exit 143 inside a planned fleet stop (void_system: %s), not a role failure" % (
+                    name, run["unit"], fleet_stop_cause))
+        elif acct:
             # the account ended it, not the role: no role:<name>:failed (ROLE_RUNS_BUILD_RESUME_AFTER_ACCOUNT_LOSS)
             rec, why = resume_record(run, res, acct, now, cfg, resume_account(obs))
             old = rs.get("resume") if isinstance(rs.get("resume"), dict) else None
@@ -2814,6 +2830,8 @@ def void_cause(run, res, errs):
     out = run.get("out")
     if out and os.path.exists(out) and not os.access(out, os.R_OK):
         return None     # could not look at its output: never read as "no result" (it counts, as the books had it)
+    if run.get("void_cause"):
+        return run["void_cause"]
     if run.get("stop_tries"):
         return "stopped at run_max_s after %d stop(s), before it wrote result.json" % run["stop_tries"]
     return "the unit ended with no claude result of its own"
@@ -4165,6 +4183,160 @@ def load_state(unit, runner=subprocess.run):
         return ((r.stdout or "").strip() or None) if not r.returncode else None
     except Exception:  # noqa: BLE001
         return None
+
+
+# RIMMANDRAKE_QUIET_DEAD_SEAT_ALARM_DURING_PLANNED_FLEET_STOP: account_actuator logs fleet-stop after armed_call
+# returns (arm + fleet-stop + disarm), so killed Claude processes exit 143 a few seconds before the log timestamp
+# (measured 2026-12-08: rm-role-operations-1796735008 exited 143 at 13:05:12.9Z, fleet-stop logged at 13:05:15Z).
+# budget: danger=a run killed by fleet-stop before the act finishes logging would alarm as an unknown failure; evidence=2026-12-08 rm-role-operations-1796735008 exited 143 2.1s before fleet-stop logged; longest=600s (account_actuator.run timeout)
+FLEET_STOP_LEAD_S = 600
+
+
+def _plan_dir(plan_dir=None):
+    """Directory holding account_plan's switching_plan/log.jsonl; None under selftest unless explicitly pointed."""
+    if plan_dir:
+        return plan_dir
+    env = os.environ.get("RM_SWITCH_PLAN_DIR")
+    if env:
+        return env
+    if os.environ.get("RM_UNDER_SELFTEST"):
+        return None
+    return "/mnt/d/ClaudeWork/rimmandrake/switching_plan"
+
+
+def _iso_epoch(s):
+    if isinstance(s, (int, float)):
+        return float(s)
+    try:
+        return datetime.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp() if s else None
+    except ValueError:
+        return None
+
+
+def _act_ok(mapping, key):
+    v = mapping.get(key) if isinstance(mapping, dict) else None
+    return isinstance(v, list) and bool(v) and v[0] == 0
+
+
+def fleet_stop_windows(plan_dir=None):
+    """Parse switching_plan/log.jsonl acted fleet-stop / fleet-start (or switch) records into stop windows
+    [{stop: {at, ts, why, account}, start_ts, end_ts}]. end_ts is None while the fleet-stop is still active.
+    Missing or unreadable log returns [] (never suppresses a real alarm)."""
+    d = _plan_dir(plan_dir)
+    if not d:
+        return []
+    path = os.path.join(d, "log.jsonl")
+    windows = []
+    cur = None
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for ln in f:
+                if '"fleet-stop"' not in ln and '"fleet-start"' not in ln and '"use"' not in ln:
+                    continue
+                try:
+                    r = json.loads(ln)
+                except ValueError:
+                    continue
+                if not isinstance(r, dict) or not r.get("acted") or r.get("dry"):
+                    continue
+                ts = _iso_epoch(r.get("at"))
+                if ts is None:
+                    continue
+                res = r.get("result") if isinstance(r.get("result"), dict) else {}
+                brk = r.get("brake") if isinstance(r.get("brake"), dict) else {}
+                is_stop = _act_ok(res, "fleet-stop") or _act_ok(brk, "fleet-stop")
+                is_start = _act_ok(res, "fleet-start") or (_act_ok(res, "use") and not is_stop)
+                if is_stop:
+                    info = {"at": r.get("at"), "ts": ts, "why": r.get("why") or "", "account": r.get("live")}
+                    if cur is None:
+                        cur = {"stop": info, "start_ts": ts, "end_ts": None}
+                        windows.append(cur)
+                    else:
+                        cur["stop"] = info
+                elif is_start and cur is not None:
+                    cur["end_ts"] = ts
+                    cur = None
+    except OSError:
+        return []
+    return windows
+
+
+def active_fleet_stop(plan_dir=None):
+    """-> {at, ts, why, account} when the last acted account_plan fleet act is a successful fleet-stop with no
+    following fleet-start (or successful switch), else None."""
+    ws = fleet_stop_windows(plan_dir)
+    return ws[-1]["stop"] if ws and ws[-1]["end_ts"] is None else None
+
+
+def fleet_stop_for_end(ended_at, plan_dir=None, lead_s=FLEET_STOP_LEAD_S):
+    """-> the matching fleet-stop dict when `ended_at` (epoch) falls inside a planned fleet-stop window
+    [start_ts - lead_s, end_ts] (or >= start_ts - lead_s while active), else None."""
+    if not isinstance(ended_at, (int, float)):
+        return None
+    for w in reversed(fleet_stop_windows(plan_dir)):
+        if ended_at >= w["start_ts"] - lead_s and (w["end_ts"] is None or ended_at <= w["end_ts"]):
+            return w["stop"]
+    return None
+
+
+def parse_exit_code(result):
+    """Parse control.py's `<SERVICE_RESULT>/<EXIT_CODE>/<EXIT_STATUS>` string -> int exit code, or None."""
+    parts = str(result or "").split("/")
+    if len(parts) < 3:
+        return None
+    exit_kind, status = parts[1].strip().lower(), parts[2].strip()
+    if exit_kind == "killed" and status.upper() in ("15", "TERM", "SIGTERM"):
+        return 143
+    if status.isdigit():
+        return int(status)
+    return None
+
+
+def unit_exit(unit):
+    """-> {code, at, result} for a finished role unit from control.run_state(unit), or None when unavailable."""
+    try:
+        import control as C
+        rec = C.run_state(unit)
+    except Exception:  # noqa: BLE001 - unreadable control store never masks a failure
+        return None
+    if not isinstance(rec, dict):
+        return None
+    code = parse_exit_code(rec.get("result"))
+    if code is None:
+        return None
+    return {"code": code, "at": rec.get("ended_at"), "result": rec.get("result")}
+
+
+def planned_fleet_stop_void(run, now, obs):
+    """-> void_system cause string when `run` ended with exit 143 inside a planned account_plan fleet-stop window,
+    else None. Missing or unreadable exit/plan data returns None (never masks an unknown failure)."""
+    uexit_fn = (obs or {}).get("unit_exit")
+    stop_fn = (obs or {}).get("fleet_stop_for")
+    if not uexit_fn or not stop_fn:
+        return None
+    try:
+        info = uexit_fn(run["unit"])
+    except Exception:  # noqa: BLE001
+        return None
+    if isinstance(info, int):
+        code, ended_at = info, now
+    elif isinstance(info, dict):
+        code = info.get("code")
+        ended_at = info.get("at")
+        if ended_at is None:
+            ended_at = now
+    else:
+        return None
+    if code != 143:
+        return None
+    try:
+        stop = stop_fn(ended_at)
+    except Exception:  # noqa: BLE001
+        return None
+    if not isinstance(stop, dict):
+        return None
+    return "planned fleet stop (account_plan fleet-stop at %s%s)" % (
+        stop.get("at") or "?", ": " + stop["why"] if stop.get("why") else "")
 
 
 def sync_refusal(run, res):

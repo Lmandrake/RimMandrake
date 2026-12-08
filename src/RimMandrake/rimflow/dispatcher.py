@@ -1026,6 +1026,18 @@ def decide(sch, st, obs, now, apply, out=None):
         elif rec and RLD.healthy(rec, ss.get("alive_since"), now, lr):
             act(do="ladder_reset", seat=seat, why="%s's 24 h raise count reset: %s" % (seat, rec["day_reset_why"]))
 
+    fleet_stop_cache = {}
+
+    def fleet_stop_now():
+        if "v" not in fleet_stop_cache:
+            raw = obs.get("fleet_stop")
+            try:
+                v = raw() if callable(raw) else raw
+            except Exception:  # noqa: BLE001 - unreadable plan log never suppresses a real dead-seat alarm
+                v = None
+            fleet_stop_cache["v"] = v if isinstance(v, dict) else None
+        return fleet_stop_cache["v"]
+
     def one_seat(seat, cfg):
         enabled = cfg.get("enabled", True)
         if not enabled and not (st["seats"].get(seat) or {}).get("ring"):
@@ -1163,6 +1175,13 @@ def decide(sch, st, obs, now, apply, out=None):
         # ---- dead window
         if not sess:
             ss.pop("idle_since", None)
+            stop = fleet_stop_now()
+            if stop:
+                ss.pop("dead_since", None)
+                act(do="hold", seat=seat,
+                    why="%s has no window during planned fleet stop (account_plan fleet-stop at %s%s)" % (
+                        seat, stop.get("at") or "?", ": " + stop["why"] if stop.get("why") else ""))
+                return
             ss.setdefault("dead_since", now)
             if now - ss["dead_since"] < sch["dead_after_s"]:
                 return
@@ -2431,6 +2450,8 @@ def role_obs(sch):
         "ops": lambda: RL.read_ops(RL.ops_status_path(sch)),
         "account": RL.resolve_account,
         "unit_state": RL.unit_state,
+        "unit_exit": RL.unit_exit,
+        "fleet_stop_for": RL.fleet_stop_for_end,
         "result": RL.read_result,
         "transcript": RL.transcript_usage,
         "off": RL.off_switch,
@@ -2565,6 +2586,7 @@ def default_obs(sch, root, st=None):
         "long_helpers": long_helpers_obs,
         "helper_receipts": lambda: helper_receipts_obs(sch),
         "roles": role_obs(sch),
+        "fleet_stop": RL.active_fleet_stop,
         "seat_restart": SR.default_obs(sch, seat_events_since) if SR.config(sch) else None,
         "login": login_obs(sch),
         "raise": dict(RLD.default_obs(sch, root), old_alive=pid_alive),

@@ -3342,6 +3342,206 @@ def test_only_rejects_helper():
           "--only refuses a helper name (exit %s, stderr %r)" % (result.returncode, result.stderr))
 
 
+def test_planned_fleet_stop_quiets_dead_seat():
+    """RIMMANDRAKE_QUIET_DEAD_SEAT_ALARM_DURING_PLANNED_FLEET_STOP: while the last acted entry of account_plan's
+    switching_plan/log.jsonl is a successful fleet-stop with no following fleet-start (or use switch), dispatcher.py
+    classes a missing seat window as a planned-stop hold line instead of dead:<seat>, clears dead_since, and records no
+    raise-ladder death. Without that fleet-stop act, or after fleet-start/use, or on a failed/dry stop, dead:BENCH
+    still alarms."""
+    sch = sched()
+    t0 = 1796735400.0
+    plan_dir = os.path.join(TMP, "plan_dead_seat")
+    os.makedirs(plan_dir, exist_ok=True)
+    log_path = os.path.join(plan_dir, "log.jsonl")
+
+    def write_log(rows):
+        with open(log_path, "w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r) + "\n")
+
+    def run_dead_bench(rows):
+        write_log(rows)
+        st = {"seats": {"BENCH": {"session_id": "sid-bench"}}, "wakes": [], "recovers": [], "alarms": {}}
+        ob = obs(sessions=[sess("AGENT FOUNDRY", "busy", "f")])
+        ob["fleet_stop"] = lambda: RL.active_fleet_stop(plan_dir)
+        a1 = D.decide(sch, st, ob, t0, False)
+        a2 = D.decide(sch, st, ob, t0 + sch["dead_after_s"] + 60, False)
+        return a1 + a2, st
+
+    stop_row = {"acted": True, "at": "2026-12-08T05:05:15-08:00", "do": "stop", "live": "steven",
+                "result": {"arm": [0, "armed\n"], "fleet-stop": [0, "stopped 7, survivors []\n"], "disarm": [0, "disarmed\n"]},
+                "why": "no account can take over; steven at 30% is finished"}
+    stopped_pass = {"acted": False, "at": "2026-12-08T05:10:00-08:00", "do": "stopped", "live": "steven",
+                    "why": "stopped on steven; waiting for a reset"}
+    start_row = {"acted": True, "at": "2026-12-08T06:00:02-08:00", "do": "start", "live": "steven",
+                 "result": {"arm": [0, "armed\n"], "fleet-start": [0, "Fleet started\n"], "disarm": [0, "disarmed\n"]},
+                 "why": "steven has headroom again after the stop"}
+    switch_row = {"acted": True, "at": "2026-12-08T06:05:00-08:00", "do": "switch", "live": "steven", "to": "system",
+                  "result": {"arm": [0, "armed\n"], "use": [0, "switched\n"], "disarm": [0, "disarmed\n"]},
+                  "why": "switched to system"}
+    brake_row = {"acted": True, "at": "2026-12-08T05:05:15-08:00", "do": "switch", "live": "steven", "to": "system",
+                 "result": {"use": [1, "failed"]}, "brake": {"fleet-stop": [0, "stopped 7\n"]},
+                 "why": "switch failed and steven is spent: hard stop"}
+
+    # 1. Active fleet-stop + passive stopped passes: hold line, no dead:BENCH alarm, no dead_since, no raise death
+    acts, st = run_dead_bench([stop_row, stopped_pass])
+    dead_al = [a for a in acts if a.get("do") == "alarm" and a.get("kind") == "dead:BENCH"]
+    holds = [a for a in acts if a.get("do") == "hold" and a.get("seat") == "BENCH"]
+    check(not dead_al, "planted fleet-stop gives no dead:BENCH alarm (got %r)" % dead_al)
+    check(bool(holds) and all(not h.get("note") and not h.get("conductor_log")
+                              and "planned fleet stop" in h.get("why", "")
+                              and "2026-12-08T05:05:15-08:00" in h.get("why", "") for h in holds),
+          "planted fleet-stop emits planned-stop hold line(s) for BENCH (got %r)" % holds)
+    check("dead_since" not in st["seats"]["BENCH"] and not (st.get("lives") or {}).get("BENCH"),
+          "planned fleet-stop leaves dead_since unset and records no raise-ladder death (%r %r)"
+          % (st["seats"]["BENCH"], st.get("lives")))
+
+    # 2. Control (without fleet-stop act): dead:BENCH still alarms
+    acts_none, _ = run_dead_bench([])
+    check(any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_none),
+          "control: without fleet-stop act, dead:BENCH still alarms (%r)" % acts_none)
+
+    # 3. After fleet-start follows fleet-stop: dead:BENCH alarms again
+    acts_started, _ = run_dead_bench([stop_row, stopped_pass, start_row])
+    check(any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_started),
+          "after fleet-start follows fleet-stop, dead:BENCH alarms again (%r)" % acts_started)
+
+    # 4. After a successful switch (use) follows fleet-stop: dead:BENCH alarms again
+    acts_switched, _ = run_dead_bench([stop_row, switch_row])
+    check(any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_switched),
+          "after successful switch follows fleet-stop, dead:BENCH alarms again (%r)" % acts_switched)
+
+    # 5. Failed fleet-stop or dry fleet-stop does NOT suppress dead:BENCH
+    for label, row in (("failed fleet-stop", dict(stop_row, result={"fleet-stop": [1, "err"]})),
+                       ("dry fleet-stop", dict(stop_row, dry=True))):
+        acts_bad, _ = run_dead_bench([row])
+        check(any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_bad),
+              "%s does not suppress dead:BENCH (%r)" % (label, acts_bad))
+
+    # 6. Brake fleet-stop on a failed switch still counts as an active planned stop
+    acts_brake, _ = run_dead_bench([brake_row])
+    check(not any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_brake)
+          and any(a.get("do") == "hold" and a.get("seat") == "BENCH" for a in acts_brake),
+          "brake fleet-stop on failed switch quiets dead:BENCH (%r)" % acts_brake)
+
+    # 7. Failed fleet-start after fleet-stop leaves the planned stop active
+    bad_start = dict(start_row, result={"fleet-start": [1, "err"]})
+    acts_bad_start, _ = run_dead_bench([stop_row, bad_start])
+    check(not any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_bad_start),
+          "failed fleet-start leaves planned stop active (%r)" % acts_bad_start)
+
+    # 8. default_obs wires fleet_stop and honors RM_SWITCH_PLAN_DIR
+    write_log([stop_row])
+    with patch.dict(os.environ, {"RM_SWITCH_PLAN_DIR": plan_dir}):
+        with patch.object(D, "observe_agents", return_value={"state": "MEASURED", "sessions": []}):
+            dob = D.default_obs(sch, os.path.join(TMP, "s_def_obs"))
+        got = dob["fleet_stop"]() if callable(dob.get("fleet_stop")) else dob.get("fleet_stop")
+        check(isinstance(got, dict) and got.get("at") == stop_row["at"],
+              "default_obs wires fleet_stop reading RM_SWITCH_PLAN_DIR (%r)" % (got,))
+
+
+def test_planned_fleet_stop_voids_role_exit_143():
+    """RIMMANDRAKE_QUIET_DEAD_SEAT_ALARM_DURING_PLANNED_FLEET_STOP (role_launch half): a role run that ended with
+    exit 143 inside a planned fleet-stop window (including the 2-3 s lead before fleet-stop logs its act) is classed
+    void_system with the plan's stop as its cause and raises no role:<Role>:failed alarm. Exit 143 outside a stop
+    window, non-143 exits inside a window, and overtime stops still fail and alarm."""
+    plan_dir = os.path.join(TMP, "plan_role_void")
+    os.makedirs(plan_dir, exist_ok=True)
+    log_path = os.path.join(plan_dir, "log.jsonl")
+    stop_ts = 1796735115.0       # 2026-12-08T13:05:15Z (real incident timestamp)
+    start_ts = 1796738402.0      # 2026-12-08T14:00:02Z
+    stop_iso = "2026-12-08T13:05:15+00:00"
+    start_iso = "2026-12-08T14:00:02+00:00"
+    stop_row = {"acted": True, "at": stop_iso, "do": "stop", "live": "steven",
+                "result": {"arm": [0, "armed\n"], "fleet-stop": [0, "stopped 7, survivors []\n"], "disarm": [0, "disarmed\n"]},
+                "why": "no account can take over; steven at 30% is finished"}
+    start_row = {"acted": True, "at": start_iso, "do": "start", "live": "steven",
+                 "result": {"arm": [0, "armed\n"], "fleet-start": [0, "Fleet started\n"], "disarm": [0, "disarmed\n"]},
+                 "why": "steven has headroom again after the stop"}
+
+    def run_supervise(rows, exit_info, now_ts, stop_tries=0):
+        with open(log_path, "w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r) + "\n")
+        op = operations(runs_local=["07:30"], economy_pass_local=None, alarm_runs=False)
+        sch = {"roles": [op]}
+        run = {"unit": "rm-role-operations-1796735008", "at": stop_ts - 107, "day": RL.day_of(now_ts),
+               "state": "running", "mode": "run", "budget": 3200000, "slot": "2026-12-08 run-now",
+               "item": "OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE", "seat": "BENCH", "scope": "sc"}
+        if stop_tries:
+            run["stop_tries"] = stop_tries
+        st = {"roles": {"Operations": {"runs": [run]}}}
+        ob = robs(status=None, unit="inactive", result=None)
+        ob["unit_exit"] = lambda u: exit_info
+        ob["fleet_stop_for"] = lambda ended_at: RL.fleet_stop_for_end(ended_at, plan_dir=plan_dir)
+        acts = []
+        RL.supervise_roles(sch, st, ob, now_ts, lambda **k: acts.append(k))
+        return run, acts
+
+    # 1. Exit 143 3 s before fleet-stop logged (real 2026-12-08 incident timing), no fleet-start yet -> void_system
+    run, acts = run_supervise([stop_row], {"code": 143, "at": stop_ts - 3.0, "result": "exit-code/exited/143"},
+                              now_ts=stop_ts + 45)
+    failed_al = [a for a in acts if a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed"]
+    holds = [a for a in acts if a.get("do") == "role_hold" and "void_system" in a.get("why", "")]
+    check(run["state"] == "void_system", "exit 143 during planned fleet-stop -> state void_system (got %r)" % run["state"])
+    check("planned fleet stop" in str(run.get("void_cause") or "") and stop_iso in str(run.get("void_cause") or ""),
+          "void_cause names the plan's stop (got %r)" % (run.get("void_cause"),))
+    check(not failed_al, "exit 143 during planned fleet-stop raises no role:Operations:failed (%r)" % failed_al)
+    check(len(holds) == 1 and RL.blind_note(holds[0].get("blind")) is not None,
+          "emits role_hold with closed-set blind note (%r)" % holds)
+
+    # 2. Exit 143 inside a closed [fleet-stop, fleet-start] window, harvested after fleet-start -> still void_system
+    run2, acts2 = run_supervise([stop_row, start_row], {"code": 143, "at": stop_ts - 2.0, "result": "exit-code/exited/143"},
+                                now_ts=start_ts + 60)
+    check(run2["state"] == "void_system"
+          and not any(a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed" for a in acts2),
+          "exit 143 inside closed [fleet-stop, fleet-start] window -> void_system (%r %r)" % (run2["state"], acts2))
+
+    # 3. Stays green: exit 143 with NO fleet-stop act -> failed + role:Operations:failed
+    run3, acts3 = run_supervise([], {"code": 143, "at": stop_ts, "result": "exit-code/exited/143"},
+                                now_ts=stop_ts + 45)
+    check(run3["state"] == "failed"
+          and any(a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed" for a in acts3),
+          "control: exit 143 with no fleet-stop still fails and alarms (%r)" % (run3["state"],))
+
+    # 4. Stays green: exit 143 AFTER fleet-start -> failed + role:Operations:failed
+    run4, acts4 = run_supervise([stop_row, start_row], {"code": 143, "at": start_ts + 300, "result": "exit-code/exited/143"},
+                                now_ts=start_ts + 360)
+    check(run4["state"] == "failed"
+          and any(a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed" for a in acts4),
+          "exit 143 after fleet-start still fails and alarms (%r)" % (run4["state"],))
+
+    # 5. Stays green: non-143 exit (exit 1) INSIDE planned fleet-stop -> failed + role:Operations:failed
+    run5, acts5 = run_supervise([stop_row], {"code": 1, "at": stop_ts + 10, "result": "exit-code/exited/1"},
+                                now_ts=stop_ts + 45)
+    check(run5["state"] == "failed"
+          and any(a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed" for a in acts5),
+          "exit 1 during planned fleet-stop still fails and alarms (%r)" % (run5["state"],))
+
+    # 6. Stays green: overtime stop (stop_tries > 0) with exit 143 during fleet-stop -> failed + alarm
+    run6, acts6 = run_supervise([stop_row], {"code": 143, "at": stop_ts + 10, "result": "exit-code/exited/143"},
+                                now_ts=stop_ts + 45, stop_tries=1)
+    check(run6["state"] == "failed"
+          and any(a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed" for a in acts6),
+          "overtime stop (stop_tries=1) is not masked as planned fleet-stop (%r)" % (run6["state"],))
+
+    # 7. RL.unit_exit parses control.run_state and role_obs wires both unit_exit and fleet_stop_for
+    import control as C
+    with patch.object(C, "run_state", return_value={"result": "exit-code/exited/143", "ended_at": 1796735112.9}):
+        ue = RL.unit_exit("rm-role-operations-1796735008")
+        check(ue == {"code": 143, "at": 1796735112.9, "result": "exit-code/exited/143"},
+              "RL.unit_exit parses exit-code/exited/143 from control.run_state (%r)" % (ue,))
+    with patch.object(C, "run_state", return_value={"result": "exit-code/exited/1", "ended_at": 1796735112.9}):
+        ue1 = RL.unit_exit("rm-role-operations-1796735008")
+        check(ue1 == {"code": 1, "at": 1796735112.9, "result": "exit-code/exited/1"},
+              "RL.unit_exit parses exit-code/exited/1 (%r)" % (ue1,))
+    with patch.object(C, "run_state", return_value=None):
+        check(RL.unit_exit("rm-role-operations-none") is None, "RL.unit_exit returns None when missing")
+    ro = D.role_obs(sched())
+    check(callable(ro.get("unit_exit")) and callable(ro.get("fleet_stop_for")),
+          "role_obs wires unit_exit and fleet_stop_for (%r)" % sorted(ro.keys()))
+
+
 TESTS = (
     test_conductor_log_guard_blocks_real_path, test_parse_peek, test_wake_and_owner, test_blind_pause_roles_caps, test_verify_retry, test_same_second_handoff,
     test_no_handoff_rering_and_escalation, test_new_ticket_skips_the_backoff, test_alarm_delivery_and_lock, test_answered_ring_is_not_no_handoff, test_dead_recover,
@@ -3361,6 +3561,7 @@ TESTS = (
     test_golive_m6_weekday_slot_keys, test_long_helper_alarm, test_unring_gives_back_a_backoff_and_bad_roles_are_skipped, test_golive_m7_dst_yesterday, test_review_night_n1,
     test_schedule_names_no_retired_seat, test_retired_seat_dead_since_raises_nothing,
     test_review_e_incident_gates_and_torn_denied, test_only_rejects_helper,
+    test_planned_fleet_stop_quiets_dead_seat, test_planned_fleet_stop_voids_role_exit_143,
 )
 
 
