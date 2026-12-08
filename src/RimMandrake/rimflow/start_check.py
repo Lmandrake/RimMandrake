@@ -154,6 +154,18 @@ def check_facts(d, now, starter=None):
     return None
 
 
+def passed_wait(d, now):
+    """-> the date (epoch seconds) of a wait that has passed in the facts dict `d` (the form of facts()), else None. A
+    wait still ahead, a date that cannot be read and an absent wait all read None. For a launcher that acts on a
+    passed wait (a take run, a second look, a reshape): such a ticket is not parked, and this is its date. A launcher
+    never reads the wait field by its own code."""
+    wu = (d or {}).get("wait_until")
+    if wu in (None, ""):
+        return None
+    e = _epoch(wu)
+    return e if e is not None and e <= now else None
+
+
 def check(items, it, now, starter=None):
     """-> a Park when `starter` (default claude) may not start work on `it` now, else None. `items`: a world or its
     items ({id: Item}); `it`: an Item of it, or None (an item not in the ledger: nothing parks it)."""

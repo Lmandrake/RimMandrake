@@ -1041,8 +1041,8 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
         kind = it.get("kind_bundle")
         kind_intake = bool(kind and not it.get("effect"))
         shape = judge = live_game = repair = offer = False
-        cwu = it.get("wait_until")
-        take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None and cwu <= now
+        cwu = SC.passed_wait(it, now)       # the date of a passed wait: the shared check owns the reading
+        take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None
                 and not claimed and (it.get("route") or {}).get("who") != "judge"
                 and not any((a.get("at") or 0) >= cwu for a in done))
         take = take or dline
@@ -1101,7 +1101,7 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
                 pk = SC.check_facts(dict(it, blocked=False), now, starter=it.get("provider"))
         if pk is not None:
             continue
-        wu = it.get("wait_until")
+        wu = SC.passed_wait(it, now)        # pk above parks a wait still ahead or unreadable: this one has passed
         since = bool(wu) and any((a.get("at") or 0) >= wu for a in done)
         look = bool(wu) and wu <= now and not shape and it.get("second_look") and not since
         if wu and not look and not take and not (since and wu <= now):

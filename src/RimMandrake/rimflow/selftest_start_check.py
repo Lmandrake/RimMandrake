@@ -152,6 +152,23 @@ def t_the_tick_facts_give_the_same_answer():
     assert sc.check_facts({}, NOW) is None and sc.check_facts(None, NOW) is None
 
 
+def t_a_passed_wait_is_read_through_the_one_check():
+    sc = SC()
+    # passed_wait: the date of a wait that has passed, for a launcher that acts on it (a take run, a second look); a
+    # wait still ahead, a date that cannot be read, a wait that is absent or a non-dict all read None
+    assert sc.passed_wait({"wait_until": NOW - 60}, NOW) == NOW - 60
+    assert sc.passed_wait({"wait_until": NOW}, NOW) == NOW
+    assert sc.passed_wait({"wait_until": NOW + 60}, NOW) is None
+    assert sc.passed_wait({"wait_until": PASSED}, NOW) is not None and sc.passed_wait({"wait_until": AHEAD}, NOW) is None
+    for bad_wait in (None, "", "not a date", True):
+        assert sc.passed_wait({"wait_until": bad_wait}, NOW) is None, bad_wait
+    assert sc.passed_wait({}, NOW) is None and sc.passed_wait(None, NOW) is None
+    w = world("wait_passed")
+    assert sc.passed_wait(sc.facts(w.items, w.items[T], NOW), NOW) is not None, "a passed wait of the ledger"
+    w = world("wait_ahead")
+    assert sc.passed_wait(sc.facts(w.items, w.items[T], NOW), NOW) is None, "a wait that is still ahead"
+
+
 # The census. A launcher: its file (under src/RimMandrake/), the functions whose code decides that work starts on a
 # ticket ("decide": each must call start_check; "via": a function that must call the named decide function), and its
 # scan: "file" (every function of the file is read) or a list
@@ -733,7 +750,8 @@ def t_an_order_to_codex_parks_every_other_starter():
 
 
 def main():
-    tests = (t_a_parked_ticket_may_not_start, t_the_tick_facts_give_the_same_answer, t_every_launcher_asks_the_one_check,
+    tests = (t_a_parked_ticket_may_not_start, t_the_tick_facts_give_the_same_answer,
+             t_a_passed_wait_is_read_through_the_one_check, t_every_launcher_asks_the_one_check,
              t_each_launcher_leaves_a_parked_ticket_unstarted, t_the_ledger_door_refuses_a_parked_claim_or_start,
              t_a_hand_launch_of_a_parked_ticket_is_refused, t_a_lane_pass_reaches_the_runs_claim,
              t_an_order_to_codex_parks_every_other_starter)

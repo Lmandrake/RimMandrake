@@ -55,6 +55,10 @@ throwaway ledger on disk with the real `cli.py`), and runs the real decision cod
   over a wait.
 - **the tick facts give the same answer**: `check_facts(facts(items, it, now), now)` equals `check(items, it, now)` in
   kind and reason, for every case of the promise above.
+- **a passed wait is read through the one check**: `passed_wait(facts, now)` returns the date of a wait that has passed,
+  and None for a wait still ahead, a date that cannot be read and an absent wait. A launcher that acts on a passed wait
+  (the ticket lane's take run, second look and reshape in `ready_bundles`) takes the date from it and never reads
+  `wait_until` by its own code. Test: `t_a_passed_wait_is_read_through_the_one_check`.
 - **every launcher asks the one check**: each launcher in the census list of the selftest calls `start_check`, defines
   no private `parked` or `block_facts`, and reads no `blocked`, `waits_on` or `wait_until` in its start decision
   except at a use that the census list names with its reason. Every program that launches a run with
