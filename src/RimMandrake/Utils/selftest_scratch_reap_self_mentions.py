@@ -29,13 +29,32 @@ def ck(c, w):
 
 ck(not R.mention_blocks("BENCH.jsonl", line("REAPER_FIX_OWN_SELFTEST_LITTERS_FAKE_SAVES", recent), now), "recent note on a REAPER_ item does not pin")
 ck(not R.mention_blocks("BENCH.jsonl", line("OPS_SCRATCH_DIRT_MEASURE_AT_END_RVNI", recent), now), "recent note on an OPS_SCRATCH_ item does not pin")
-ck(not R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "dispatcher alarm : scratch cleaner, end of run: session_dirs 466"}), now), "the Dispatcher relay of the cleaner alarm does not pin")
-ck(not R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "dispatcher restart_verified BENCH: fresh BENCH window a5166def-f2d0"}), now), "a Dispatcher restart_verified note does not pin the window it names")
-# seat_restart's note says the restart kept a clone with unlanded work; the cleaner bundles that work before any
-# delete, so the note is a report, not a use (7 clones, 18.5 GB held past the cap, incident disk-20261208200039)
-ck(not R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "dispatcher alarm BENCH: BENCH restarts with unlanded work in its scratch clone(s), kept, not deleted: /home/mandrake/rm/scratch/BENCH/smokedrift (1 commit(s) on no remote)"}), now), "a Dispatcher note of a restart that kept unlanded work does not pin")
-ck(R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "CONDUCTOR", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "BENCH restarts with unlanded work in its scratch clone(s), kept: /home/mandrake/rm/scratch/BENCH/smokedrift"}), now), "the same words from another seat still pin")
-ck(R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "X_Y_Z","ts": recent, "text": "dispatcher lease granted"}), now), "another Dispatcher note still pins")
+needle = "BENCH/smokedrift"
+session = "f0145142-dc2f-4bee-993b-e493549af973"
+report = {"seat": "DISPATCHER", "event": "note", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent}
+
+
+def blocks(text, named, **fields):
+    return R.mention_blocks("DISPATCHER.jsonl", json.dumps(dict(report, text=text, **fields)), now, named)
+
+
+ck(not blocks(f"dispatcher alarm : scratch cleaner, end of run: failure at {needle}", needle),
+   "the Dispatcher relay of the cleaner alarm does not pin")
+ck(not blocks(f"dispatcher restart_verified BENCH: fresh BENCH window {session} (pid 432) "
+              "ended its first turn at 2026-12-08T18:38:31Z", session),
+   "a Dispatcher restart_verified note does not pin the window it names")
+unlanded = ("dispatcher alarm BENCH: BENCH restarts with unlanded work in its scratch clone(s), kept, not deleted: "
+            f"/home/mandrake/rm/scratch/{needle} (1 commit(s) on no remote); "
+            "/home/mandrake/rm/scratch/BENCH/direct-line (2 dirty file(s))")
+ck(not blocks(unlanded, needle) and not blocks(unlanded, "BENCH/direct-line"),
+   "a Dispatcher note of a restart that kept unlanded work does not pin either reported clone")
+ck(blocks(unlanded, needle, reservation=needle),
+   "a reservation outside the report text still pins")
+ck(R.mention_blocks("DISPATCHER.jsonl", json.dumps(dict(report, text=unlanded) | {"seat": "CONDUCTOR"}), now, needle),
+   "the same words from another seat still pin")
+ck(blocks(f"dispatcher lease granted for {needle}", needle), "another Dispatcher note still pins")
+ck(blocks(f"Keep {needle} for the next review after the scratch cleaner finishes", needle),
+   "a Dispatcher reservation still pins when it mentions the scratch cleaner")
 ck(R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", recent), now), "recent note on another item pins")
 ck(not R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", old), now), "30-day-old note does not pin")
 ck(R.mention_blocks("BENCH.jsonl", "not json", now), "an undatable line holds")

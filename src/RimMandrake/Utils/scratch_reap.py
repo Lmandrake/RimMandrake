@@ -1590,6 +1590,36 @@ def ended_items() -> set[str]:
     return _ENDED[1]
 
 
+def mention_pattern(needle: str) -> re.Pattern:
+    return re.compile(r"(?<![A-Za-z0-9_.-])" + re.escape(needle) + r"(?![A-Za-z0-9_-])")
+
+
+def dispatcher_report_mentions(ev: dict, needle: str | None) -> bool:
+    """Ignore the reported paths and session IDs in Dispatcher notes about completed actions."""
+    if not needle or ev.get("seat") != "DISPATCHER" or ev.get("event") != "note":
+        return False
+    text = ev.get("text")
+    if not isinstance(text, str):
+        return False
+    rx = mention_pattern(needle)
+    if rx.search(json.dumps({k: v for k, v in ev.items() if k != "text"})):
+        return False
+    alarm = re.fullmatch(r"dispatcher alarm : scratch cleaner, (?:start|end) of run: (.+)", text)
+    if alarm:
+        return bool(rx.search(alarm[1]))
+    verified = re.fullmatch(
+        r"dispatcher restart_verified (\S+): fresh \1 window ([0-9a-f-]+) \(pid \d+\)"
+        r"(?:, doorbell armed at [0-9.]+| ended its first turn at [0-9T:Z+.-]+)", text)
+    if verified:
+        return needle == verified[2] and UUID.fullmatch(needle) is not None
+    restart = re.fullmatch(
+        r"dispatcher alarm (\S+): \1 restarts with unlanded work in its scratch clone\(s\), kept, not deleted: (.+)", text)
+    if restart:
+        entries = [re.fullmatch(r"(/.+?) \(.+\)", entry) for entry in restart[2].split("; ")]
+        return all(entries) and any(needle in needles(Path(entry[1]), "clone") for entry in entries)
+    return False
+
+
 def mention_blocks(f: str, line: str, now: float, needle: str | None = None) -> bool:
     """An old mention is history and a bundle keeps the work; an open item, a unit, or anything recent still holds.
     A mention we cannot date holds."""
@@ -1601,13 +1631,7 @@ def mention_blocks(f: str, line: str, now: float, needle: str | None = None) -> 
                 return False
             # a note on the cleaner's own items that lists what it refused is a report of the refusal, not a use of the
             # directory: letting it pin made every refusal write the note that renewed the next week's refusal
-            if str(ev.get("id") or "").startswith(SELF_ITEMS) or (
-                    ev.get("seat") == "DISPATCHER" and any(
-                        w in str(ev.get("text") or "") for w in ("scratch cleaner", "restart_verified",
-                                                                 "restarts with unlanded work"))):
-                # the Dispatcher's relay of the cleaner's alarm, of a window it restarted, or of a clone a restart kept
-                # for its unlanded work, is a report: ARCHIVE bundles that work before any delete (7 clones, 18.5 GB
-                # held past the cap by such notes, incident disk-20261208200039)
+            if str(ev.get("id") or "").startswith(SELF_ITEMS) or dispatcher_report_mentions(ev, needle):
                 return False
             ts = ev["ts"]
             return now - dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00")).timestamp() < limit
@@ -1630,7 +1654,7 @@ def ledger_mentions(p: Path, kind: str, now: float | None = None) -> list[str]:
         keys = TOKEN.findall(nd)
         if keys and keys[-1] not in vocab():
             continue
-        rx = re.compile(r"(?<![A-Za-z0-9_.-])" + re.escape(nd) + r"(?![A-Za-z0-9_-])")
+        rx = mention_pattern(nd)
         for f, text in corpus():
             if nd not in text:
                 continue
