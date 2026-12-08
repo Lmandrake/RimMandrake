@@ -288,9 +288,10 @@ def _check_value(key, line_no, val, status_val):
                 f"MALFORMED ACCEPTANCE (line {line_no}): missing RED reading before the change; "
                 f"repair: include `| RED at <sha or before the change>` in `ACCEPTANCE: {TEMPLATES['ACCEPTANCE']}`"
             )
-        if status_val not in ("LEFT OPEN", "BLOCKED") and not _has_reading(parts[1:], "GREEN"):
+        has_green_sha = any(re.fullmatch(r"GREEN\s+at\s+[0-9a-fA-F]{7,40}", part) for part in parts[1:])
+        if status_val not in ("LEFT OPEN", "BLOCKED") and not has_green_sha:
             errors.append(
-                f"MALFORMED ACCEPTANCE (line {line_no}): missing GREEN reading after the change; "
+                f"MALFORMED ACCEPTANCE (line {line_no}): missing GREEN reading with a git SHA after the change; "
                 f"repair: include `| GREEN at <sha>` in `ACCEPTANCE: {TEMPLATES['ACCEPTANCE']}`"
             )
         return errors

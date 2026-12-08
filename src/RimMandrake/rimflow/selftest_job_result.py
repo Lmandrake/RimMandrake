@@ -63,6 +63,24 @@ def t_check_names_every_missing_key():
     check(JR.check_text("\n".join(BASE_LINES) + "\n") == [], "complete fixture must stay green")
 
 
+def t_done_acceptance_requires_green_sha():
+    import job_result as JR
+
+    for green in ("GREEN at unknown", "GREEN at 1234567 unknown"):
+        lines = [line.replace("GREEN at 1234567", green) for line in BASE_LINES]
+        errors = JR.check_text("\n".join(lines))
+        check(any(error.startswith("MALFORMED ACCEPTANCE") for error in errors),
+              f"DONE must reject {green!r}, got {errors!r}")
+
+    for status in ("LEFT OPEN", "BLOCKED"):
+        lines = [line.replace("STATUS: DONE", f"STATUS: {status}")
+                 .replace(" | GREEN at 1234567", "")
+                 .replace("NEXT: none", "NEXT: Re-run acceptance")
+                 for line in BASE_LINES]
+        errors = JR.check_text("\n".join(lines))
+        check(errors == [], f"{status} may omit GREEN, got {errors!r}")
+
+
 def t_check_accepts_none_as_a_value():
     import job_result as JR
 
@@ -246,6 +264,7 @@ def t_repeated_key_reads_as_a_list():
 def main():
     for fn in (
         t_check_names_every_missing_key,
+        t_done_acceptance_requires_green_sha,
         t_check_accepts_none_as_a_value,
         t_read_never_raises_on_bad_input,
         t_read_marks_absent_field_could_not_look,
