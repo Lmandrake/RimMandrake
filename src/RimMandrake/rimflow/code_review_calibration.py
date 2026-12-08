@@ -209,17 +209,18 @@ def run(provider="auto", model=None, out=None, runner=subprocess.run, can_use=de
         print("UNRUN: unknown provider %r (use auto, %s)" % (provider, ", ".join(PROVIDERS)))
         return 2
     failures = []
-    answer, used_provider, used_model, used_out = "", None, None, None
+    used_provider, used_model, used_out = None, None, None
     for cand in candidates:
         cand_out = out or default_out_path(cand)
         cand_model = model if provider != "auto" else None
         rc, ans, detail, cmd_text, mod = _call_provider(cand, cal, cand_out, model=cand_model,
                                                         runner=runner, can_use=can_use)
-        if rc == 0 and parse(ans):
-            answer, used_provider, used_model, used_out = ans, cand, mod, cand_out
-            break
         if rc == 0:
-            rc, detail = 1, "answer held no valid JSON array of sorted claims"
+            rows = results(cal, parse(ans))
+            if rows:
+                used_provider, used_model, used_out = cand, mod, cand_out
+                break
+            rc, detail = 1, "answer held no valid sorting for any requested claim"
         failures.append((cand, rc, detail, cmd_text))
         if provider != "auto":
             break
@@ -235,7 +236,6 @@ def run(provider="auto", model=None, out=None, runner=subprocess.run, can_use=de
         final_rc = EXIT_LINE if all(r == EXIT_LINE for _, r, _, _ in failures) else failures[-1][1]
         print("UNRUN: no open provider answered: %s" % summary)
         return final_rc
-    rows = results(cal, parse(answer))
     path = os.environ.get(RC.RESULTS_ENV)
     if path:
         with open(path, "w", encoding="utf-8") as f:
@@ -247,7 +247,7 @@ def run(provider="auto", model=None, out=None, runner=subprocess.run, can_use=de
         used_provider, used_model, len(rows), len(cal["claims"]), agree, used_out))
     print("pass mark %s: agreed real caught %d of %d (limit all); agreed polish called problem %d of %d (limit 0); "
           "exact labels (a reading): %d of %d" % ("PASS" if ok else "FAIL", caught, real, fa, polish, agree, n))
-    return 0 if rows else 1
+    return 0
 
 
 def main(argv=None):

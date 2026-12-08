@@ -155,6 +155,67 @@ def t_codex_leave_line_falls_through_to_next_open_provider():
           (rc, len(seen), st, out_exists, (got_res or {}).get("provider")))
 
 
+def t_codex_leave_line_falls_through_to_claude_when_gemini_is_at_its_line():
+    seen = []
+
+    def fake_run(cmd, **kw):
+        if os.path.basename(cmd[1]) == "gpt_consult.py":
+            seen.append("codex")
+            return subprocess.CompletedProcess(cmd, 4, "", "LEAVE_LINE")
+        seen.append(os.path.basename(cmd[0]))
+        return subprocess.CompletedProcess(cmd, 0, labelled, "")
+
+    def can_use(provider):
+        return (4, "Gemini at its leave line") if provider == "gemini" else (0, "open")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        res_path = os.path.join(tmp, "results.json")
+        with patch.dict(os.environ, {RC.RESULTS_ENV: res_path}), redirect_stdout(io.StringIO()):
+            rc = CRC.run(out=os.path.join(tmp, "answer.md"), runner=fake_run, can_use=can_use)
+        got = {}
+        if os.path.isfile(res_path):
+            with open(res_path, encoding="utf-8") as f:
+                got = json.load(f)
+    check("codex leave line falls through to Claude when Gemini is at its line",
+          rc == 0 and seen == ["codex", "claude"] and got.get("provider") == "claude"
+          and {r["id"] for r in got.get("cases", [])} == set(ids),
+          (rc, seen, got.get("provider"), len(got.get("cases", []))))
+
+
+def t_unknown_claim_ids_do_not_make_a_provider_answer_usable():
+    seen = []
+
+    def fake_run(cmd, **kw):
+        if os.path.basename(cmd[1]) == "gpt_consult.py":
+            seen.append("codex")
+            return subprocess.CompletedProcess(cmd, 0, '[{"id":"unknown","class":"polish"}]', "")
+        seen.append(os.path.basename(cmd[0]))
+        return subprocess.CompletedProcess(cmd, 0, labelled, "")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        out_path = os.path.join(tmp, "answer.md")
+        res_path = os.path.join(tmp, "results.json")
+        explicit = io.StringIO()
+        with patch.dict(os.environ, {RC.RESULTS_ENV: res_path}):
+            with redirect_stdout(explicit):
+                explicit_rc = CRC.run(provider="codex", out=out_path, runner=fake_run)
+            last = explicit.getvalue().strip().splitlines()[-1]
+            explicit_wrote_results = os.path.exists(res_path)
+            with redirect_stdout(io.StringIO()):
+                auto_rc = CRC.run(out=out_path, runner=fake_run, can_use=lambda p: (0, "open"))
+        got = {}
+        if os.path.isfile(res_path):
+            with open(res_path, encoding="utf-8") as f:
+                got = json.load(f)
+    check("unknown claim IDs leave an explicit provider unrun",
+          explicit_rc == 1 and last.startswith("UNRUN: codex exit 1:") and not explicit_wrote_results,
+          (explicit_rc, last, explicit_wrote_results))
+    check("unknown claim IDs let auto mode try the next provider",
+          auto_rc == 0 and seen == ["codex", "codex", "agy"] and got.get("provider") == "gemini"
+          and {r["id"] for r in got.get("cases", [])} == set(ids),
+          (auto_rc, seen, got.get("provider"), len(got.get("cases", []))))
+
+
 def t_explicit_provider_runs_only_that_provider_and_names_unrun_last():
     """Explicit --provider codex never falls through on exit 4, and puts UNRUN last so refusal_contract keeps the cause."""
     seen = []
@@ -225,6 +286,8 @@ def main():
     t_an_unsorted_agreed_claim_reads_untested()
     t_the_recorded_run_reads_calibrated()
     t_codex_leave_line_falls_through_to_next_open_provider()
+    t_codex_leave_line_falls_through_to_claude_when_gemini_is_at_its_line()
+    t_unknown_claim_ids_do_not_make_a_provider_answer_usable()
     t_explicit_provider_runs_only_that_provider_and_names_unrun_last()
     t_every_provider_gets_same_prompt_and_no_labels()
     print("FAILED %d" % len(FAILS) if FAILS else "selftest_code_review_calibration: PASS")
