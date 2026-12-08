@@ -451,10 +451,11 @@ def _plan_of(items, takes=()):
     snap = sim.snapshot()
     candidates = {i: {"decision": "launch", "stage": "ready", "host_no": {}} for i in items}
     errors = {}
+    takes_kw = {"side_effect": takes} if isinstance(takes, Exception) else {"return_value": set(takes)}
     with mock.patch.object(R.order_signals, "prose_text", return_value=""), \
             mock.patch.object(R.MW, "mods", return_value=set()), \
             mock.patch.object(R.MW, "reading", side_effect=R.MW.of), \
-            mock.patch.object(R.CL, "desktop_takes", return_value=set(takes)):
+            mock.patch.object(R.CL, "desktop_takes", **takes_kw):
         snap["offers"] = R.offer_rows(items, {"items": candidates}, {}, sim.cfg, sim.now, errors)
     return {r["item"]: r for r in R.plan(snap)}, errors
 
@@ -504,6 +505,26 @@ def t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason():
         d, why = _decision(rd, iid)
         assert rows[iid]["why"] in why, (iid, d, why, rows[iid]["why"])
     assert t.claude == [] and t.packets == [] and t.remote == [], (t.claude, t.packets, t.remote)
+    # an unreadable Work Desktop take is no take, in the plan as in the lane
+    rows_err, errs = _plan_of({"RM_TAKEN": items["RM_TAKEN"]}, takes=OSError("bad claims"))
+    assert "Work Desktop takes" in errs and "COULD NOT LOOK" in errs["Work Desktop takes"], errs
+    row_err = rows_err["RM_TAKEN"]
+    assert row_err["provider"] == "Gemini" and CL.DESKTOP_TAKE_WHY not in row_err["why"], row_err
+    t_err = _Tick(plan={"rows": [row_err]})
+    fx_err = t_err.fx({"RM_TAKEN": lane["RM_TAKEN"]})
+    fx_err["gemini_desktop_takes"] = lambda: (_ for _ in ()).throw(OSError("bad claims"))
+    _fresh()
+    rd_err = LD.tick(_cfg(), True, fx=fx_err, now=NOW)
+    assert _decision(rd_err, "RM_TAKEN")[0] == "router_sent" and len(t_err.packets) == 1, (rd_err["items"], t_err.packets)
+    # unbound lane: unreadable takes also treats it as no take and records COULD NOT LOOK
+    t_unb = _Tick(binds=False, plan={"rows": []})
+    fx_unb = t_unb.fx({"RM_TAKEN": _item()})
+    fx_unb["gemini_desktop_takes"] = lambda: (_ for _ in ()).throw(OSError("bad claims"))
+    _fresh()
+    rd_unb = LD.tick(_cfg(), True, fx=fx_unb, now=NOW)
+    assert _decision(rd_unb, "RM_TAKEN")[0] == "gemini_sent" and len(t_unb.packets) == 1, (rd_unb["items"], t_unb.packets)
+    st_unb = LD.saved_status("state.json")
+    assert "COULD NOT LOOK" in ((st_unb.get("codex_lane") or {}).get("gemini_takes_why") or ""), st_unb.get("codex_lane")
 
 
 def main():
