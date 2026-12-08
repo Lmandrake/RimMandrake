@@ -2096,6 +2096,13 @@ def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
                 act = C._act(conn, "set", "settings", before, mirrors, "restore compatibility rows after deletion")
                 conn.executemany("INSERT INTO settings(name,value,rev,act) VALUES(?,?,?,?)",
                                  [(name, S._json(value), act["rev"], act["id"]) for name, value in mirrors.items()])
+            prefix = tmp / f"restoration-{act['rev']}.jsonl"
+            restored_prefix = prefix.with_suffix(".db")
+            C.export_acts(prefix, p=db)
+            S.restore(prefix, restored_prefix)
+            expected = _presence_rows(db)
+            actual = _presence_rows(restored_prefix)
+            assert actual == expected, (act["id"], actual, expected)
         S.set_values({canonical: 22}, "canonical-only act after compatibility restoration", p=db)
         source = tmp / "historical-restorations.jsonl"
         C.export_acts(source, p=db)
