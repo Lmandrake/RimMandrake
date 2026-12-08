@@ -5347,3 +5347,164 @@ Outcome: CLEAN
 - what: Read all five files whole. Boundary checks covered 20 of 20 and 55 of 55 promises. `selftest_guiding_prose.py`, `selftest_clone_return.py`, `selftest_accept_clone_return.py`, and `selftest_handoff_record_settled.py` all passed with 0 failures. Marked all five clean at `57fd012005b`. `gemini_scan_census.py` reads `RESULT: 0 left of 2331 matched`.
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+## DEF_AUDIT EmpirePursuit   Tue Dec  8 07:14:12 PST 2026
+- files: 7 XML files under src/RimUtinni/EmpirePursuit/
+- result: AUDIT 0
+- what: Parsed all 7 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_EmpirePursuit (8d652a31c35); log on main
+- machine: nothing
+
+## DEF_AUDIT FallLineArrivals   Tue Dec  8 07:14:12 PST 2026
+- files: 11 XML files under src/RimUtinni/FallLineArrivals/
+- result: AUDIT 0
+- what: Parsed all 11 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_FallLineArrivals (63c6216deb4); log on main
+- machine: nothing
+
+## DEF_AUDIT FlameStatues   Tue Dec  8 07:14:12 PST 2026
+- files: 3 XML files under src/RimMandrake/FlameStatues/
+- result: AUDIT 0
+- what: Parsed all 3 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 1 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_FlameStatues (eb2f31d82e9); log on main
+- machine: nothing
+
+## DEF_AUDIT FungalSoilTrade   Tue Dec  8 07:14:12 PST 2026
+- files: 6 XML files under src/RimUtinni/FungalSoilTrade/
+- result: AUDIT 0
+- what: Parsed all 6 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_FungalSoilTrade (bfa7eba74e3); log on main
+- machine: nothing
+
+## DEF_AUDIT GizkaStowaway   Tue Dec  8 07:14:12 PST 2026
+- files: 6 XML files under src/RimStarWars/GizkaStowaway/
+- result: AUDIT 0
+- what: Parsed all 6 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_GizkaStowaway (1cc06b8b7ba); log on main
+- machine: nothing
+
+## DEF_AUDIT GraffitiImperial   Tue Dec  8 07:14:12 PST 2026
+- files: 2 XML files under src/RimStarWars/GraffitiImperial/
+- result: AUDIT 0
+- what: Parsed all 2 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_GraffitiImperial (86929de4cb2); log on main
+- machine: nothing
+
+## DEF_AUDIT GravshipLanding   Tue Dec  8 07:14:12 PST 2026
+- files: 1 XML files under src/RimMandrake/GravshipLanding/
+- result: AUDIT 0
+- what: Parsed all 1 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_GravshipLanding (0f31107badb); log on main
+- machine: nothing
+
+## DEF_AUDIT HugeThings   Tue Dec  8 07:14:12 PST 2026
+- files: 11 XML files under src/RimMandrake/HugeThings/
+- result: AUDIT 0
+- what: Parsed all 11 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_HugeThings (702db1fd883); log on main
+- machine: nothing
+
+## DEF_AUDIT HugeThingsTestRaces   Tue Dec  8 07:14:12 PST 2026
+- files: 4 XML files under src/RimMandrake/HugeThingsTestRaces/
+- result: AUDIT 0
+- what: Parsed all 4 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_HugeThingsTestRaces (c7c0f6911e8); log on main
+- machine: nothing
+
+## DEF_AUDIT Inhabited   Tue Dec  8 07:14:12 PST 2026
+- files: 22 XML files under src/RimMandrake/Inhabited/
+- result: AUDIT 0
+- what: Parsed all 22 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_Inhabited (8231d25b506); log on main
+- machine: nothing
+
+## DEF_AUDIT JawaIonWeapons   Tue Dec  8 07:14:12 PST 2026
+- files: 7 XML files under src/RimStarWars/JawaIonWeapons/
+- result: AUDIT 0
+- what: Parsed all 7 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_JawaIonWeapons (b18d2e1c899); log on main
+- machine: nothing
+
+## DEF_AUDIT JawaRules   Tue Dec  8 07:14:12 PST 2026
+- files: 3 XML files under src/RimStarWars/JawaRules/
+- result: AUDIT 0
+- what: Parsed all 3 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_JawaRules (4b450a980b0); log on main
+- machine: nothing
+
+## DEF_AUDIT JawaVoice   Tue Dec  8 07:14:12 PST 2026
+- files: 12 XML files under src/RimStarWars/JawaVoice/
+- result: AUDIT 0
+- what: Parsed all 12 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 8 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_JawaVoice (01ccad96030); log on main
+- machine: nothing
+
+## DEF_AUDIT KeelHoist   Tue Dec  8 07:14:12 PST 2026
+- files: 9 XML files under src/RimMandrake/KeelHoist/
+- result: AUDIT 0
+- what: Parsed all 9 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_KeelHoist (fc0e23f340a); log on main
+- machine: nothing
+
+## DEF_AUDIT KineticArms   Tue Dec  8 07:14:12 PST 2026
+- files: 9 XML files under src/RimMandrake/KineticArms/
+- result: AUDIT 0
+- what: Parsed all 9 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_KineticArms (1e3a528457d); log on main
+- machine: nothing
+
+## DEF_AUDIT KotORBandolierNorthFix   Tue Dec  8 07:14:12 PST 2026
+- files: 1 XML files under src/RimStarWars/KotORBandolierNorthFix/
+- result: AUDIT 0
+- what: Parsed all 1 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_KotORBandolierNorthFix (2dd9c4d2137); log on main
+- machine: nothing
+
+## DEF_AUDIT KyberTradePlot   Tue Dec  8 07:14:12 PST 2026
+- files: 5 XML files under src/RimUtinni/KyberTradePlot/
+- result: AUDIT 0
+- what: Parsed all 5 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_KyberTradePlot (2a03c0c5437); log on main
+- machine: nothing
+
+## DEF_AUDIT LoadTracer   Tue Dec  8 07:14:12 PST 2026
+- files: 1 XML files under src/RimMandrake/LoadTracer/
+- result: AUDIT 0
+- what: Parsed all 1 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_LoadTracer (03376f8089e); log on main
+- machine: nothing
+
+## DEF_AUDIT LongHunger   Tue Dec  8 07:14:12 PST 2026
+- files: 5 XML files under src/RimUtinni/LongHunger/
+- result: AUDIT 0
+- what: Parsed all 5 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_LongHunger (a31c3b3e05a); log on main
+- machine: nothing
+
+## DEF_AUDIT LoreStages   Tue Dec  8 07:14:12 PST 2026
+- files: 1 XML files under src/RimMandrake/LoreStages/
+- result: AUDIT 0
+- what: Parsed all 1 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_LoreStages (1fc90d3b825); log on main
+- machine: nothing
+
+## DEF_AUDIT LuminousPigment   Tue Dec  8 07:14:12 PST 2026
+- files: 23 XML files under src/RimMandrake/LuminousPigment/
+- result: AUDIT 0
+- what: Parsed all 23 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_LuminousPigment (fac35387312); log on main
+- machine: nothing
+
+## DEF_AUDIT MenuShell   Tue Dec  8 07:14:12 PST 2026
+- files: 5 XML files under src/RimUtinni/MenuShell/
+- result: AUDIT 0
+- what: Parsed all 5 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_MenuShell (34d67a647c4); log on main
+- machine: nothing
+
+## DEF_AUDIT MineShaft   Tue Dec  8 07:14:12 PST 2026
+- files: 3 XML files under src/RimMandrake/MineShaft/
+- result: AUDIT 0
+- what: Parsed all 3 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_MineShaft (a060b71cd20); log on main
+- machine: nothing
