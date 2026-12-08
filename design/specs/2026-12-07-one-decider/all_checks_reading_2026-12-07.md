@@ -57,7 +57,7 @@ with it, 28/28). Before the repairs of the lines above, the tree lints `time_bud
   `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash of the test path>` (`file_fix`; a closed ticket is reopened). 28 such tickets exist and all 28 are done: the ticket
   lane works them.
 - It failed for a red that was already red on main: `t in known or not pointer` recorded the red and went on. `selftest_start_check.py` read
-  red on the tip check from 2026-12-08 03:37Z (the record shows red alone, twice, on 8 tips) and `RIMMANDRAKE_FIX_TIP_CHECK_RED_2D9055ED` was never filed.
+  red on the tip check from 2026-12-08 03:37Z (the tip check's record shows it red, twice alone, in 7 runs from 2026-12-08 03:37Z to 06:28Z) and `RIMMANDRAKE_FIX_TIP_CHECK_RED_2D9055ED` was never filed.
 - Repair (commit 78ddeae25c1, 63659082c4b; test first): `tip_check.ticket()` (shared with `alarm()`) is called for such a red too, once, with the
   failing lines; the check joins `state.alarmed`, runs every pass until green, and the clear note closes the loop. A failed filing raises
   `TicketNotFiled`; the check stays out of `alarmed`, so the next run files it again. Page: `design/specs/2026-12-04-test-time-budgets/boundary.md`
@@ -78,3 +78,11 @@ next Maturation Pipeline run, and the first five lines are also on the mod's `po
 | Utils/selftest_paint_list.py | `mandrake.rm.biomes` hard-depends on `mandrake.rm.ignition`, which is not a paint-list member | Ignition's next run |
 | Utils/selftest_biome_group_sizes.py | RSW_PekoPeko_Indigo (installed 2026-12-06, commit 0a3d99d3ee2) is on the RM_Greentide roster with no walk row and wildGroupSize 1~1 for a canon herd | the biome mods' group-size walk (the biome mods are on hold) |
 | Utils/selftest_lorestages_fuzz.py | UNMEASURED: it reads `RimWorldWin64_Data/Managed/Assembly-CSharp.dll`; the installed RimWorld lays `Assembly-CSharp.dll` at the install root, with no `RimWorldWin64_Data` folder | LoreStages's next run, with its csproj hint paths |
+
+### The tip check's own reading at 2026-12-08 02:02 AM PST (`tip_check.py show`)
+
+Tip `bc10608f25cf` pinned, pointer `558187c3b7bf`, 417 checks selected, 169 left, no new red, no red on main, nothing unrecorded. The pass
+goes on at one check per run for the 35 checks of `deadline_cut` (each run waits for the verifier lock that `door_reads_refresh` holds, 11 to 244 s, then runs one check alone
+with no deadline), then at the budget's own fit for the rest. One new red appeared and started its own repair during this run: `selftest_detached_end_record.py` read
+red at 08:28Z, `RIMMANDRAKE_FIX_TIP_CHECK_RED_1E9E3FD7` was filed by the tip check at 08:50Z and closed at `ad337e6b3a1`; the test reads green now.
+Observation, not changed: the one-check-per-run retry is slow when many checks were cut together; a batch of retries that fit the estimate would drain it faster.
