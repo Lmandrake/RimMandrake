@@ -606,12 +606,60 @@ def t_a_reader_receipt_disposes_of_one_tip():
         w.done()
 
 
+AUD = "infrastructure/agents/outside_review/def_audit/"
+
+
+def t_a_zero_finding_def_audit_lands():
+    w = World()
+    try:
+        z1 = "# Def audit: Z1\n\nNo findings.\n\nread: 4 XML files; findings: 0; could not look: 1\n"
+        z2 = "# Def audit \u2014 Z2\n- Result: AUDIT 0\n\nAll four checks passed with 0 findings.\n"
+        w.branch("DEF_AUDIT_Z1", {AUD + "Z1.md": z1})
+        w.branch("DEF_AUDIT_Z2", {AUD + "Z2.md": z2})
+        w.branch("DEF_AUDIT_F", {AUD + "F.md": "- mayrequire-top-level a.xml:3 x : runs\n\n"
+                                               "read: 2 XML files; findings: 1; could not look: 0\n"})
+        w.branch("DEF_AUDIT_M", {AUD + "M.md": z1.replace("Z1", "M"), "src/x.py": "x = 2\n"})
+        w.branch("DEF_AUDIT_S", {AUD + "summary.md": "# summary\n- Pyrelands: 0\n"})
+        code, r = w.tick()
+        check(code == L.OK and r["status"] == "landed", "the beat lands", (code, r.get("status"), r.get("why")))
+        for name, path, text in (("Z1", "Z1.md", z1), ("Z2", "Z2.md", z2)):
+            check(by(r, "DEF_AUDIT_" + name)["class"] == "lands", "a zero-finding audit (%s) is classed lands" % name,
+                  by(r, "DEF_AUDIT_" + name))
+            check(w.origin_text(AUD + path) == text, "its report lands on main as the branch wrote it",
+                  w.origin_text(AUD + path))
+        for name, path, word in (("F", "F.md", "F.md"), ("M", "M.md", "src/x.py"), ("S", "summary.md", "summary.md")):
+            b = by(r, "DEF_AUDIT_" + name)
+            check(b["class"] == "waits" and word in b["why"], "%s waits, named with %s" % (name, word), b)
+            check(w.origin_text(AUD + path) is None, "%s's report stays off main" % name)
+        check(len(w.pubs) == 1, "one publish lands both reports", w.pubs)
+        check(len(w.files) == 3, "a reader ticket for each waiting branch, none for a landed one", len(w.files))
+        code, r = w.tick()
+        check(by(r, "DEF_AUDIT_Z1")["class"] == "landed" and len(w.pubs) == 1,
+              "a second beat reads it landed and publishes nothing", (by(r, "DEF_AUDIT_Z1"), len(w.pubs)))
+        z3 = z1.replace("Z1", "Z3")
+        w.branch("DEF_AUDIT_Z3", {AUD + "Z3.md": z3})
+        tip = git(w.origin, "rev-parse", "refs/heads/outside-review/DEF_AUDIT_Z3").strip()
+        receipt = "infrastructure/state/outside_review_receipts/%s.txt" % tip
+        git(w.rev, "pull", "-q", "--rebase", "origin", "main")
+        put(w.rev, receipt, "refused outside-review/DEF_AUDIT_Z3\n")
+        git(w.rev, "add", "--", receipt)
+        git(w.rev, "commit", "-qm", "a reader refuses one zero-finding audit")
+        git(w.rev, "push", "-q", "origin", "HEAD:main")
+        git(w.land, "pull", "-q", "--rebase", "origin", "main")   # the fixture's publish pushes; ./publish replays
+        code, r = w.tick()
+        check(by(r, "DEF_AUDIT_Z3")["class"] == "refused" and w.origin_text(AUD + "Z3.md") is None,
+              "a reader's refused receipt keeps a zero-finding audit off main", by(r, "DEF_AUDIT_Z3"))
+    finally:
+        w.done()
+
+
 def main():
     for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
               t_a_reader_receipt_disposes_of_one_tip, t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
               t_a_failed_filing_names_it_once_and_files_again, t_settled_reads_the_plan,
               t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_landing_that_publish_missed_counts,
-              t_a_behind_clone_levels_first, t_main_moves_after_planning, t_a_lost_race_is_run_again):
+              t_a_behind_clone_levels_first, t_main_moves_after_planning, t_a_lost_race_is_run_again,
+              t_a_zero_finding_def_audit_lands):
         print(t.__name__)
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")

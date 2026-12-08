@@ -21,12 +21,13 @@ tests run the real program on real git, a local bare origin with real branches.
 1. Fetch `origin/main` and every `origin/outside-review/*` branch.
 2. Class each branch by the paths that it changes against its merge base with `origin/main`:
    - **records-only**: each changed path is one of `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`,
-     `infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`, `infrastructure/agents/outside_reviewer_log.md`
-     or a path that ends in `/polish.md`;
+     `infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`, `infrastructure/agents/outside_reviewer_log.md`,
+     a path that ends in `/polish.md`, or a def audit report `infrastructure/agents/outside_review/def_audit/<Mod>.md`
+     that reads zero findings (**a-zero-finding-def-audit-lands**);
    - **waits**: any other path changes (a file under `src/`, a test, a page). A waiting branch never lands by this program.
 3. Join each records-only branch, oldest commit first, into main's files: the new record and flag lines of the branch
-   (its lines that its base lacks) go after main's lines, each line once; its `polish.md` changes merge three-way
-   (`git merge-file`).
+   (its lines that its base lacks) go after main's lines, each line once; its `polish.md` changes and its def audit
+   reports merge three-way (`git merge-file`).
 4. The log: take the newest branch's log (newest commit of all the branches) when every line of main's log stays in
    it, in order. Else append each entry (a `## ` heading and its lines) of each landing branch that main's log
    lacks.
@@ -66,8 +67,18 @@ tests run the real program on real git, a local bare origin with real branches.
   beat on the same origin publishes nothing.
 - **a-reader-receipt-disposes-of-one-tip.** After a manual landing or refusal, a reader can commit
   `infrastructure/state/outside_review_receipts/<full tip>.txt` on main. Its single line is
-  `landed outside-review/<name>` or `refused outside-review/<name>`. The plan reports that disposition for that
-  exact name and tip. A later tip or a receipt naming another branch still needs its own reading.
+  `landed outside-review/<name>` or `refused outside-review/<name>`. `outside_review_lander.py plan` reports that
+  disposition for that exact name and tip, before any rule that would land the branch. A refused tip stays off main.
+  A later tip or a receipt naming another branch still needs its own reader.
+- **a-zero-finding-def-audit-lands.** A def audit report directly under
+  `infrastructure/agents/outside_review/def_audit/` lands as a record when its text has the role's last line
+  `read: <n> XML files; findings: 0; ...` or the header line `- Result: AUDIT 0`, and no `findings: <n>` or
+  `AUDIT <n>` above zero. These wait for a reader, who files each finding as a ticket: a report with a finding, a
+  file that reads neither zero line (a summary), a deleted report, and a report beside a change under `src/`. A report that does
+  not merge with main's version of the file waits, named. The failure: three Work Bundles (2026-12-05, 2026-12-06,
+  2026-12-08) read and landed 22 zero-finding audits by hand; 57 of the 58 reports on main read zero, the one with
+  findings (UtinniPatches) gave two tickets, and 78 more zero-finding branches waited on 2026-12-08. Item
+  RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_B35688871261.
 - **the-log-never-loses-a-line.** No beat removes a line of main's log. The newest branch's log is taken only when
   main's log lines are a subsequence of it; else each entry that a landing branch appended and main's log lacks is
   appended, once. A branch that rewrote its log gives no entry, and the reading names it. A log that differs only in
@@ -112,4 +123,4 @@ tests run the real program on real git, a local bare origin with real branches.
   fetch) and 10:12 PM PST (the publish); each failed the unit and raised a timer incident.
   Any other fetch or publish error runs once and fails the beat at once, naming its cause. Test of the same name:
   `t_a_lost_race_is_run_again`; it replays on the parent of the fix with `--subject <rev>` (the class guard).
-Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).
+Later lists beside this page: `polish.md`; `next_version.md` (none yet).

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """outside_review_lander.py: land the outside reviewer's records-only branches; name each branch that changes code.
 
-The outside reviewer (roles/outside_reviewer.md) works on macOS, where ./publish cannot run, so each result comes on a
-branch origin/outside-review/<TICKET ID>. One beat:
-  - a branch that changes only the reviewer's records, its flags, a polish.md and its log lands: its new record and
-    flag lines are joined to main's files, its polish.md merges three-way, the log comes from the newest branch when it
-    removes no line of main's log, and one ./publish lands the paths;
+The outside reviewer (roles/outside_reviewer.md) works on macOS; a result that the door there refuses for a
+machine-only red check comes on a branch origin/outside-review/<TICKET ID>, and each def audit comes on a branch
+outside-review/DEF_AUDIT_<Mod>. One beat:
+  - a branch that changes only the reviewer's records, its flags, a polish.md, its log and def audit reports that
+    read zero findings lands: its new record and flag lines are joined to main's files, its polish.md and its reports
+    merge three-way, the log comes from the newest branch when it removes no line of main's log, and one ./publish
+    lands the paths;
   - a branch that changes any other path (a file under src/) waits: one Workshop ticket per tip names it for a reader
     who runs the changed test on Archmagi on the real code and on a planted fault (a NEEDS CONDUCTOR line only when
     the filing fails);
@@ -24,6 +26,7 @@ Reading: <dispatcher state>/outside_review_land/reading.json.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -108,6 +111,23 @@ def allowed(path):
     return path in JOINED or path == LOG or path == "polish.md" or path.endswith("/polish.md")
 
 
+# A def audit report that reads zero findings lands with no reader: a reader of such a report has nothing to file
+# (57 of the 58 reports on main at 2026-12-08 read zero, and three reader bundles only landed them). A report with a
+# finding waits, so that a reader files each finding as a ticket. The two forms of the zero line that reports use:
+# the role's last line, and the header that some reports write instead.
+DEF_AUDIT = "infrastructure/agents/outside_review/def_audit/"
+_AUDIT_ZERO = re.compile(r"^(?:read: \d+ XML files?; findings: 0\b|- Result: AUDIT 0\s*$)", re.M)
+_AUDIT_SOME = re.compile(r"\bfindings: *[1-9]|\bAUDIT [1-9]")
+
+
+def zero_finding_audit(path, text):
+    """-> True for a report directly under def_audit/ whose text reads zero findings and names no finding count above
+    zero."""
+    name = path[len(DEF_AUDIT):] if path.startswith(DEF_AUDIT) else ""
+    return (bool(name) and "/" not in name and name.endswith(".md") and text is not None
+            and bool(_AUDIT_ZERO.search(text)) and not _AUDIT_SOME.search(text))
+
+
 def branches(root):
     """-> [(name, tip, commit time)] of origin/outside-review/*, oldest commit first."""
     out = git(root, "for-each-ref", "--format=%(refname:strip=4)%00%(objectname)%00%(committerdate:unix)",
@@ -130,8 +150,14 @@ def read_branch(root, main, name, tip):
             paths.append((s, p))
     files = {}
     for s, p in paths:
-        if allowed(p) and s != "D":
+        if s == "D":
+            continue
+        if allowed(p):
             files[p] = (blob(root, base, p), blob(root, tip, p))
+        elif p.startswith(DEF_AUDIT):
+            tip_text = blob(root, tip, p)
+            if zero_finding_audit(p, tip_text):
+                files[p] = (blob(root, base, p), tip_text)
     return {"name": name, "tip": tip, "base": base, "paths": paths, "files": files}
 
 
@@ -197,7 +223,7 @@ def join_branch(b, cur):
             continue
         merged, conflict = merge3(cur.get(p) or "", base_t or "", tip_t or "")
         if conflict:
-            return "%s: the polish change does not merge with main's" % p
+            return "%s: the branch's change does not merge with main's" % p
         if merged != (cur.get(p) or ""):
             staged[p] = merged
     cur.update(staged)
@@ -273,15 +299,16 @@ def plan(root, fetch=True, main="origin/main"):
         row = {"branch": PREFIX + b["name"], "tip": b["tip"][:12], "full_tip": b["tip"],
                "paths": [p for _, p in b["paths"]]}
         out["branches"].append(row)
-        foreign = [p for s, p in b["paths"] if not allowed(p) or s == "D"]
+        # a reader's receipt decides its tip first: a refused tip stays off main whatever rule would land it
+        receipt_path = "%s/%s.txt" % (RECEIPTS, b["tip"])
+        if receipt_path in receipt_paths:
+            receipt = git(root, "show", "%s:%s" % (main, receipt_path)).rstrip("\n")
+            disposition, _, name = receipt.partition(" ")
+            if disposition in ("landed", "refused") and name == row["branch"]:
+                row["class"], row["why"] = disposition, "reader receipt on main for this tip"
+                continue
+        foreign = [p for s, p in b["paths"] if p not in b["files"]]   # a deletion, or a path that no rule lands
         if foreign:
-            receipt_path = "%s/%s.txt" % (RECEIPTS, b["tip"])
-            if receipt_path in receipt_paths:
-                receipt = git(root, "show", "%s:%s" % (main, receipt_path)).rstrip("\n")
-                disposition, _, name = receipt.partition(" ")
-                if disposition in ("landed", "refused") and name == row["branch"]:
-                    row["class"], row["why"] = disposition, "reader receipt on main for this tip"
-                    continue
             # its record lines decide; its flag goes with its change, which a reader may refuse (069A4DE447)
             src = RECORDS if RECORDS in b["files"] and new_lines(*b["files"][RECORDS])[0] else FLAGS
             recs = new_lines(*b["files"][src])[0] if src in b["files"] else []

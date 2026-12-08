@@ -13,8 +13,9 @@ read, nothing written):
   outputs     each Output line names a repo path in backticks and a branch under `outside-review/`
   inputs      each repo path that an Input line names exists (a rename breaks the page, not the reviewer's night)
   commands    each `python3 -c` one-liner of the page compiles, and each module attribute it calls exists
-  reaches     the lander never lands a digest or an audit by itself: their output paths are not records-only, so the
-              Conductor reads each before it lands (CLAUDE.md §Nothing reaches the owner unread)
+  reaches     the lander never lands a digest, or an audit with a finding, by itself: a reader reads each and files
+              each finding as a ticket. An audit that reads zero findings lands by the lander, since its reader has
+              nothing to file (item RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_B35688871261)
   probes      removing the digest's Stop line or the scan's output path makes the page fail
 Exit 0 all pass; 1 a check failed.
 """
@@ -124,9 +125,16 @@ def main():
     outs = []
     for k in ("rulings digest", "def audit"):
         outs += re.findall(r"`((?:design|infrastructure)/[^`\s]+\.md)`", field(secs.get(k, ""), "Output") or "")
-    landed_alone = [p for p in outs if L.allowed(p.replace("<Mod>", "Pyrelands"))]
+    found = "- animal-density a.xml:3 BiomeDef : no animal spawns\n\nread: 2 XML files; findings: 1; could not look: 0\n"
+    zero = "No findings.\n\nread: 2 XML files; findings: 0; could not look: 0\n"
+    landed_alone = []
+    for p in outs:
+        p = p.replace("<Mod>", "Pyrelands")
+        if L.allowed(p) or L.zero_finding_audit(p, found) or (p.startswith(L.DEF_AUDIT) and "<" not in p
+                                                               and not L.zero_finding_audit(p, zero)):
+            landed_alone.append(p)
     check(len(outs) >= 2 and not landed_alone,
-          "reaches: the digest and audit output paths wait for the Conductor (the lander lands none by itself)"
+          "reaches: the digest and an audit with a finding wait for a reader; an audit with zero findings lands"
           + ("" if not landed_alone else ": " + ", ".join(landed_alone)))
 
     if "rulings digest" in secs:

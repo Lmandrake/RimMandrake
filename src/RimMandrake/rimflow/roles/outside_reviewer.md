@@ -216,7 +216,8 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
   only; add `--defs <the RimWorld Data folder>` when the game's data is on your machine). Our def prefixes are `RM_`,
   `RSW_` and `RUT_`; a name with one of them must be declared by a `<defName>` in a file under `src/`.
 - Output: one file for each mod, `infrastructure/agents/outside_review/def_audit/<Mod>.md`, on the branch
-  `outside-review/DEF_AUDIT_<Mod>`. Never on main: the Conductor reads it first. One line for each finding:
+  `outside-review/DEF_AUDIT_<Mod>`. Never on main by you: the lander lands a report whose last line reads
+  `findings: 0`, and a reader reads each other report first. One line for each finding:
 
   ```
   - <check> <file>:<line> <the element, attribute or xpath> : <what the game does wrong>
@@ -252,8 +253,8 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
   and return to `main`. A reader on Archmagi lands that branch.
 - If `./publish` cannot run on your machine, do not repair `./publish`. Put the commit on a branch
   `outside-review/<TICKET ID>` as above, and continue.
-- A digest or an audit never lands on main by you. Its branch waits for the Conductor, who reads it first (the
-  lander names it once as NEEDS CONDUCTOR).
+- A digest or an audit never lands on main by you. The lander lands an audit that reads `findings: 0`. Each other
+  digest or audit branch waits for a reader, who reads it first (the lander files one reader ticket for it).
 - Never use `git push --force`, `git stash`, `git merge` or `git add -A`.
 
 ## Your log
@@ -288,7 +289,7 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
 
 ## The Conductor's replies to your log
 
-A program on Archmagi (`outside_review_lander.py`, every 15 min) lands each branch that changes only your records, your flags, a `polish.md` and your log. The Conductor lands each branch that changes code or a test, after a read.
+A program on Archmagi (`outside_review_lander.py`, every 15 min) lands each branch that changes only your records, your flags, a `polish.md`, your log and def audits that read `findings: 0`. A reader lands each branch that changes code or a test, after a read.
 
 - Run `./sync` before each ticket. After each `./sync`, read this section again if it changed.
 - With the variable `RM_UNDER_SELFTEST=1` set, read `src/RimMandrake/Utils/selftest_ops_watch_machine_load.py` again and record its result.
