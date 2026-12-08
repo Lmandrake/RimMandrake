@@ -416,9 +416,29 @@ def claim_refusal(iid, state=None):
         except (OSError, ValueError) as exc:
             return "COULD NOT LOOK: the Codex claim for %s: %s" % (iid, exc)
     rec = (state.get("items") or {}).get(iid) or {}
-    if rec.get("state") in ("queued", "sent", "built"):
+    if rec.get("state") in ("queued", "sent", "built", "unknown"):
         return "%s holds %s (%s)" % (rec.get("unit") or "the Codex lane", iid, rec["state"])
     return None
+
+
+def _maybe_mark_route_down(machine, provider, account, why, *, canary=None, state=None, outcome=None,
+                           refused=False, quota_refusal=False, control_db=None, now=None, alarm_fn=None):
+    """If `why`/`canary` is a route failure (never a work failure), mark the route down once in control.db."""
+    import control as C
+    try:
+        harness = C.normalize_harness(provider or "codex")
+    except C.Refused:
+        return False
+    kind, cause = C.classify_route_failure(why, harness=harness, canary=canary, state=state,
+                                           outcome=outcome, refused=refused, quota_refusal=quota_refusal)
+    if not kind:
+        return False
+    try:
+        r = C.mark_route_down(machine or "Archmagi", harness, account or ("agy" if harness == "agy" else harness),
+                              cause, reason_kind=kind, p=control_db, now=now, alarm_fn=alarm_fn)
+        return bool(r.get("marked"))
+    except Exception:  # noqa: BLE001 - never crash the lane on a mark write failure
+        return False
 
 
 def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lean=False):
@@ -463,6 +483,11 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
         if r.get("state") == "queued":
             out["take"].append(iid)
             row(iid, "queued", r.get("why"))
+            continue
+        if r.get("state") == "unknown":
+            out["take"].append(iid)
+            row(iid, "unknown", r.get("unknown_why") or r.get("admission_why")
+                or "run %s gives no sign of life; claim stays" % (r.get("unit") or iid))
             continue
         if r.get("state") == "sent" and r.get("request"):
             out["take"].append(iid)
@@ -783,7 +808,7 @@ def sync_host_results(cst, reader=None):
     from gemini_lane import WORK_DESKTOP, desktop_read
 
     for rec in (cst.get("items") or {}).values():
-        if rec.get("state") != "sent" or not rec.get("host"):
+        if rec.get("state") not in ("sent", "unknown") or not rec.get("host"):
             continue
         get = desktop_read if rec["host"] == WORK_DESKTOP else read
         reply = (reader or get)(rec["host"], rec["attempt"])
@@ -1133,6 +1158,10 @@ def execute(cfg, cst, out, facts, now, fx=None):
                              why="never started: " + _one(text, 300),
                              voids=attempt_record["voids"] + 1)
             rows[iid].update(decision="codex_launch_failed", why=_one(text, 300) or "rc %s" % rc)
+            prov = packet.get("provider") or ("gemini" if kind.startswith("gemini") else "codex")
+            acct = packet.get("account") or ("agy" if prov == "gemini" else "codex")
+            _maybe_mark_route_down(host or "Archmagi", prov, acct, text, state="void",
+                                   control_db=fx.get("control_db"), now=now, alarm_fn=fx.get("alarm_fn"))
     for iid in out.get("gemini_handoff") or ():
         rec = recs.get(iid) or {}
         jobs = [j for j in rec.get("gemini_jobs") or () if j]
@@ -1227,7 +1256,21 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
         pools = (fx.get("agy_pools") or GL.read_augur_pools)(now)
         why = GL.pool_room_refusal(GL.pool_of(model), pools, now)
     if not why:
-        host, why = place(cfg, item, provider, preferred, fx.get("whole_room") or read_room, model=model,
+        import control as C
+        import gemini_lane as GL
+
+        harness = "agy" if provider == "gemini" else provider
+        acct = GL.pool_of(model) if provider == "gemini" else "codex"
+        marks = C.route_marks(p=fx.get("control_db"), only_down=True) if C.route_marks_enabled(p=fx.get("control_db"))[0] else []
+        base_room = fx.get("whole_room") or read_room
+
+        def marked_room(host_name, prov):
+            mk = C.route_down_mark(host_name, harness, acct, marks=marks)
+            if mk:
+                return {"why": mk["cause"]}
+            return base_room(host_name, prov)
+
+        host, why = place(cfg, item, provider, preferred, marked_room, model=model,
                           build_mod=request.get("build_mod"))
         if host:
             from fresh_reader import is_reader
@@ -1242,13 +1285,19 @@ def dispatch_queued(cfg, cst, iid, facts, now, fx):
 
 
 def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
-    """One confirmed end either permits another pickup or returns the work."""
+    """One confirmed end either permits another pickup or returns the work.
+
+    A run that started and gives no sign of life (`sent_alive` returns `None`) becomes `unknown`, keeps its claim,
+    and rings ONE alarm; silence alone never kills a run and never starts a second run.
+    """
+    import control as C
     from whole_jobs import unit_end
 
+    fx = fx or {}
     rec = cst["items"][iid]
-    if not (rec.get("request") and rec.get("state") == "sent"):
+    if not (rec.get("request") and rec.get("state") in ("sent", "unknown")):
         return
-    if rec.get("remote_missing"):
+    if rec.get("remote_missing") and rec.get("state") == "sent":
         from codex_host import start
 
         packet_path = os.path.join(rec["job"], "job.json")
@@ -1259,8 +1308,29 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
             rec["unit"] = unit
         rec["admission_why"] = why or "awaiting the same attempt's pickup"
         return
-    if sent_alive(rec, alive) is not False:
+    life = sent_alive(rec, alive)
+    if life is True:
+        if rec.get("state") == "unknown":
+            rec["state"] = "sent"
+            rec.pop("unknown_why", None)
+            if rec.get("unit"):
+                C.clear_run_unknown(rec["unit"], why="run sign of life confirmed", now=now,
+                                    clear_fn=fx.get("clear_alarm_fn"))
         return
+    if life is None:
+        on, _ = C.route_marks_enabled(p=fx.get("control_db"))
+        if on:
+            cause = rec.get("admission_why") or "no sign of life from unit %s" % (rec.get("unit") or iid)
+            rec["state"] = "unknown"
+            rec.setdefault("unknown_at", now)
+            rec["unknown_why"] = cause
+            unit = rec.get("unit") or rec.get("attempt") or iid
+            C.mark_run_unknown(unit, iid, rec.get("host") or "Archmagi", cause,
+                               p=fx.get("control_db"), now=now, alarm_fn=fx.get("alarm_fn"))
+        return
+    if rec.get("state") == "unknown" and rec.get("unit"):
+        C.clear_run_unknown(rec["unit"], why="owning machine confirmed run end", now=now,
+                            clear_fn=fx.get("clear_alarm_fn"))
     result = rec.get("remote_result") if rec.get("host") else result_of(rec["job"])
     end = (rec.get("remote_end") or {}) if rec.get("host") else (fx.get("whole_unit_end") or unit_end)(rec["unit"])
     settle_and_climb(cst, iid, result, end, now, fx)
@@ -1271,7 +1341,7 @@ def settle_and_climb(cst, iid, result, end, now, fx=None):
     once here, after the run (end_check), and the writer of the end's hand-off record states it."""
     fx = fx or {}
     ended = settle_routed(cst, iid, result, end, now, fx.get("routed_files"),
-                          check_reader=lambda: end_check(iid, now, fx))
+                          check_reader=lambda: end_check(iid, now, fx), fx=fx)
     if ended and ended.get("handoff"):
         try:
             climb_routed(cst, iid, ended, now, fx)
@@ -1316,9 +1386,10 @@ def end_check(iid, now, fx):
         return ("unmeasured", "%s: %s" % (type(exc).__name__, _one(exc, 200)))
 
 
-def settle_routed(cst, iid, result, end, now, files=None, check_reader=None):
+def settle_routed(cst, iid, result, end, now, files=None, check_reader=None, fx=None):
     from whole_jobs import change_file_block, record_end
 
+    fx = fx or {}
     rec = cst["items"][iid]
     if (result or {}).get("state") == "queued" or (not result and rec.get("remote_refused")):
         cst["items"][iid] = {**{key: rec[key] for key in ("request", "queued_at", "direct", "whole", "routes_tried")
@@ -1326,6 +1397,16 @@ def settle_routed(cst, iid, result, end, now, files=None, check_reader=None):
                              "state": "queued", "at": now, "voids": rec.get("voids", 0),
                              "why": result["why"] if result else rec["remote_refused"]}
         return None
+    if isinstance(result, dict) and result.get("state") == "void":
+        req = rec.get("request") or {}
+        prov = req.get("provider") or "codex"
+        import gemini_lane as GL
+        acct = GL.pool_of(req.get("model")) if prov == "gemini" else "codex"
+        _maybe_mark_route_down(rec.get("host") or "Archmagi", prov, acct, result.get("why"),
+                               canary=result.get("canary"), state=result.get("state"),
+                               outcome=result.get("outcome"), refused=bool(result.get("refused")),
+                               quota_refusal=bool(result.get("quota_refusal")),
+                               control_db=fx.get("control_db"), now=now, alarm_fn=fx.get("alarm_fn"))
     ended = record_end(iid, rec, result, end, now, check=check_reader() if check_reader else None)
     (files or change_file_block)(iid, rec["request"].get("paths") or [], False)
     if any(row.get("copy_retry") for row in ended["outside_paths"]):
@@ -1482,8 +1563,14 @@ def step(cfg, st, facts, now, fx, apply, account):
         if apply and lane_cfg(cfg).get("enabled") and not facts.get("paused"):
             share_r = refresh(cst, now, share_r, fx)
         if apply:
+            import control as C
             import list_dispatch as LD
 
+            try:
+                C.probe_marked_routes(p=fx.get("control_db"), now=now,
+                                      probe_fn=fx.get("route_probe"), clear_fn=fx.get("clear_alarm_fn"))
+            except Exception:  # noqa: BLE001 - a failed probe pass never stops the lane tick
+                pass
             retry_routed_showings(cst)
             persist = lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st)
             for iid, rec in sorted(cst.get("items", {}).items(), key=lambda pair: pair[1].get("queued_at", now)):
@@ -1599,6 +1686,13 @@ def gemini_room(cfg, cst, facts, now, fx, available):
         takes = (fx["gemini_desktop_takes"]() if "gemini_desktop_takes" in fx else desktop_takes())
     except (OSError, ValueError) as e:      # unread: the lane sends as before, and says so
         takes, cst["gemini_takes_why"] = set(), "COULD NOT LOOK at %s: %s" % (DESKTOP_CLAIMS, _one(e, 200))
+    import control as C
+    arch_mark = C.route_down_mark("Archmagi", "agy", GL.POOL, p=(fx or {}).get("control_db"))
+    desk_mark = C.route_down_mark(GL.WORK_DESKTOP, "agy", GL.POOL, p=(fx or {}).get("control_db"))
+    if arch_mark:
+        ok, why = False, arch_mark["cause"]
+    if desk_mark:
+        desk_ok, desk_why = False, desk_mark["cause"]
     room.update(ok=ok, why=why, desktop_ok=desk_ok, desktop_why=desk_why or "", desktop_takes=set(takes))
     cst["gemini_last"] = {"at": now, "ok": ok, "why": why, "desktop_ok": desk_ok, "desktop_why": desk_why or ""}
     return room
@@ -2362,10 +2456,19 @@ def work(job_dir, fx=None):
             return done("void", "refused before pickup: " + why, refused=True)
     if job.get("direct"):
         from whole_jobs import run
+        prov = job.get("provider") or "codex"
+        import gemini_lane as GL
+        acct = GL.pool_of(job.get("model")) if prov == "gemini" else "codex"
         try:
             record = run(job)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            _maybe_mark_route_down(job.get("host") or "Archmagi", prov, acct, str(exc), state="void",
+                                   control_db=fx.get("control_db"), alarm_fn=fx.get("alarm_fn"))
             return done("void", f"whole runner: {exc}")
+        if record.get("state") == "void":
+            _maybe_mark_route_down(job.get("host") or "Archmagi", prov, acct, record.get("reason"),
+                                   state="void", outcome=record.get("outcome"),
+                                   control_db=fx.get("control_db"), alarm_fn=fx.get("alarm_fn"))
         if record["state"] != "queued":
             record.setdefault("result_path", os.path.join(job_dir, "result.json"))
         return done(record["state"], record["reason"],
@@ -2404,12 +2507,28 @@ def work(job_dir, fx=None):
             import gemini_lane as GL
 
             prompt = codex_prompt(job, clone, job_dir).replace("You are Codex and own", "You are Gemini and own", 1)
-            record = (fx.get("gemini") or GL.run)(clone, prompt, job.get("model"), job_dir, job.get("effect"))
+            if "gemini" in fx:
+                record = fx["gemini"](clone, prompt, job.get("model"), job_dir, job.get("effect"))
+                if isinstance(record, dict) and record.get("state") == "void":
+                    _maybe_mark_route_down(job.get("host") or "Archmagi", "gemini",
+                                           record.get("account") or GL.pool_of(job.get("model")),
+                                           record.get("why"), canary=record.get("canary"), state="void",
+                                           quota_refusal=bool(record.get("quota_refusal")),
+                                           control_db=fx.get("control_db"), alarm_fn=fx.get("alarm_fn"))
+            else:
+                record = GL.run(clone, prompt, job.get("model"), job_dir, job.get("effect"),
+                                machine=job.get("host") or "Archmagi", control_db=fx.get("control_db"),
+                                alarm_fn=fx.get("alarm_fn"))
             return done(**record)
         options = {"sandbox": job.get("sandbox") or "danger-full-access"} if job.get("whole") else {}
-        r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone, job_dir), os.path.join(job_dir, "answer.md"),
-                                           os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"),
-                                           **options)
+        try:
+            r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone, job_dir), os.path.join(job_dir, "answer.md"),
+                                               os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"),
+                                               **options)
+        except (OSError, subprocess.SubprocessError) as exc:
+            _maybe_mark_route_down(job.get("host") or "Archmagi", "codex", "codex", str(exc), state="void",
+                                   control_db=fx.get("control_db"), alarm_fn=fx.get("alarm_fn"))
+            return done("void", "Codex could not start: %s" % _one(exc, 300))
     finally:
         for k, v in saved.items():
             if v is None:
@@ -2418,7 +2537,10 @@ def work(job_dir, fx=None):
                 os.environ[k] = v
     res["answer"] = _one((r or {}).get("result"), 2000)
     if not r or r.get("is_error"):
-        return done("void", "Codex gave no answer: %s" % _one((r or {}).get("result"), 300))
+        err_why = _one((r or {}).get("result"), 300)
+        _maybe_mark_route_down(job.get("host") or "Archmagi", "codex", "codex", err_why, state="void",
+                               control_db=fx.get("control_db"), alarm_fn=fx.get("alarm_fn"))
+        return done("void", "Codex gave no answer: %s" % err_why)
     if job.get("whole"):
         return done("whole_returned", "whole-item run ended; use its check and publication record to verify closure")
     try:

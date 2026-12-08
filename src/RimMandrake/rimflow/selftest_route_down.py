@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Unit tests for the route-down promises in design/specs/2026-12-07-one-decider/route_down_boundary.md.
+
+Each promise on the boundary page has one unit test of the same name (`t_<promise>`). Never touches live state.
+"""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.abspath(os.path.join(HERE, "..", "Utils"))
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+os.environ["RM_UNDER_SELFTEST"] = "1"
+_TMP = tempfile.mkdtemp(prefix="rm-unit-route-down-")
+os.environ["RM_CONTROL_DB"] = os.path.join(_TMP, "control.db")
+os.environ["RM_REFUSAL_DIR"] = os.path.join(_TMP, "refusal")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "state")
+os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(_TMP, "handoffs.jsonl")
+
+import codex_lane as CL  # noqa: E402
+import control as C  # noqa: E402
+import control_settings as S  # noqa: E402
+import gemini_lane as GL  # noqa: E402
+import refusal_contract as RC  # noqa: E402
+import work_router as WR  # noqa: E402
+
+T0 = 1796710000.0
+
+
+def _fresh(name):
+    root = Path(_TMP) / name
+    if root.exists():
+        shutil.rmtree(root)
+    root.mkdir(parents=True)
+    db = str(root / "control.db")
+    refusal = str(root / "refusal")
+    os.environ["RM_CONTROL_DB"] = db
+    os.environ["RM_REFUSAL_DIR"] = refusal
+    os.environ["RM_DISPATCHER_STATE"] = str(root / "state")
+    os.environ["RM_HANDOFF_JOURNAL"] = str(root / "handoffs.jsonl")
+    C.init(db)
+    return root, db, refusal
+
+
+def _snapshot(offers, *, route_marks=None):
+    accounts = {
+        "agy": {"state": "MEASURED", "stale": False, "left": 75.0, "session": {}},
+        "system": {"state": "MEASURED", "stale": False, "left": 55.0, "line": 10.0, "session": {}},
+        "codex": {"state": "MEASURED", "stale": False, "left": 45.0, "line": 25.0, "session": {}},
+    }
+    machines = {
+        "Archmagi": {
+            "live_account": "system",
+            "load": 2.0,
+            "load_open": True,
+            "free_slots": 3,
+            "slots_stale": False,
+            "gate": True,
+            "gemini_account": "agy",
+            "gemini_why": None,
+        },
+        "SteveDesktop": {
+            "live_account": "system",
+            "load": 1.0,
+            "load_open": True,
+            "free_slots": 2,
+            "slots_stale": False,
+            "gate": True,
+            "gemini_account": None,
+            "gemini_why": "no Gemini on SteveDesktop",
+        },
+    }
+    snap = {
+        "accounts": accounts,
+        "machines": machines,
+        "lanes": {"Codex": {"slots": {"build": 2, "review": 2}}},
+        "offers": offers,
+    }
+    if route_marks is not None:
+        snap["route_marks"] = route_marks
+    return snap
+
+
+def _offer(iid, *, provider_order=None, codex_only=False):
+    return {
+        "item": iid,
+        "codex_only": codex_only,
+        "provider_order": provider_order,
+        "model": None,
+        "blind_judge": False,
+        "art": False,
+        "has_check": True,
+        "home": "pipeline",
+        "picture": False,
+        "test_proven": False,
+        "codex_kind": "build",
+        "needs": "offline",
+        "read_only": False,
+        "host_no": {},
+    }
+
+
+def t_first_route_failure_sets_one_mark():
+    """Promise first_route_failure_sets_one_mark: first route failure writes one down mark with cause, time and probe;
+    a second failure keeps that single mark."""
+    _, db, _ = _fresh("first_route_failure_sets_one_mark")
+    r1 = C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                           reason_kind="missing_program", p=db, now=T0)
+    assert r1["marked"] is True and r1["fresh"] is True, r1
+    r2 = C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                           reason_kind="missing_program", p=db, now=T0 + 60.0)
+    assert r2["marked"] is True and r2["fresh"] is False, r2
+
+    marks = C.route_marks(p=db, only_down=True)
+    assert len(marks) == 1, marks
+    m = marks[0]
+    assert (m["machine"], m["harness"], m["account"]) == ("Archmagi", "agy", "agy"), m
+    assert m["state"] == "down" and m["cause"] == "agy program not found", m
+    assert m["marked_at"] == T0 and m["last_failure_at"] == T0 + 60.0 and m["failures"] == 2, m
+    assert m["probe"] and "agy" in m["probe"], m
+
+    # Also verify missing_signin and canary_failed are accepted route reasons.
+    r3 = C.mark_route_down("Archmagi", "codex", "codex", "Codex sign-in missing",
+                           reason_kind="missing_signin", p=db, now=T0 + 70.0)
+    r4 = C.mark_route_down("SteveDesktop", "claude", "system", "start canary not refused",
+                           reason_kind="canary_failed", p=db, now=T0 + 80.0)
+    assert r3["fresh"] and r4["fresh"]
+    assert len(C.route_marks(p=db, only_down=True)) == 3
+
+    # Verify gemini_lane.run marks canary_failed and missing_signin automatically.
+    root2, db2, _ = _fresh("first_route_failure_gemini_canary_signin")
+    clone = root2 / "clone"
+    job = root2 / "job"
+    clone.mkdir()
+    job.mkdir()
+    res_c = GL.run(str(clone), "Work", GL.DEFAULT_MODEL, str(job), "cmd:true",
+                   runner=lambda *a, **k: (_ for _ in ()).throw(AssertionError("should not run after bad canary")),
+                   canary=lambda _c: {"ok": False, "why": "hook printed nothing"},
+                   machine="Archmagi", control_db=db2, now=T0)
+    assert res_c["state"] == "void" and res_c.get("route_down") is True, res_c
+    marks2 = C.route_marks(p=db2, only_down=True)
+    assert len(marks2) == 1 and marks2[0]["reason_kind"] == "canary_failed", marks2
+
+    _, db3, _ = _fresh("first_route_failure_gemini_signin")
+    job3 = root2 / "job3"
+    job3.mkdir()
+    signin_err = lambda argv, **kw: subprocess.CompletedProcess(argv, 1, stdout="", stderr="agy sign-in oauth-token missing")
+    res_s = GL.run(str(clone), "Work", GL.DEFAULT_MODEL, str(job3), "cmd:true",
+                   runner=signin_err, canary=lambda _c: {"ok": True},
+                   machine="Archmagi", control_db=db3, now=T0)
+    assert res_s["state"] == "void" and res_s.get("route_down") is True, res_s
+    marks3 = C.route_marks(p=db3, only_down=True)
+    assert len(marks3) == 1 and marks3[0]["reason_kind"] == "missing_signin", marks3
+
+
+def t_marked_route_rings_one_alarm():
+    """Promise marked_route_rings_one_alarm: first mark rings one alarm through refusal_contract; a second failure on
+    the already-marked route rings nothing."""
+    _, db, _ = _fresh("marked_route_rings_one_alarm")
+    calls = []
+
+    def spy_alarm(subject, why, **kwargs):
+        calls.append((subject, why))
+        return RC.alarm(subject, why, **kwargs)
+
+    r1 = C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                           reason_kind="missing_program", p=db, now=T0, alarm_fn=spy_alarm)
+    r2 = C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                           reason_kind="missing_program", p=db, now=T0 + 30.0, alarm_fn=spy_alarm)
+    assert r1["alarm_rung"] is True and r2["alarm_rung"] is False, (r1, r2)
+    assert len(calls) == 1, f"second failure must ring nothing, got {calls}"
+    open_rows = RC.open_alarms()
+    assert len(open_rows) == 1 and open_rows[0]["trips"] == 1, open_rows
+
+
+def t_work_failure_never_marks_a_route():
+    """Promise work_failure_never_marks_a_route: failed outcome checks, empty diffs and quota refusals never mark a
+    route down."""
+    root, db, _ = _fresh("work_failure_never_marks_a_route")
+    # Classifier rejects work failures and quota refusals.
+    for case in (
+        dict(why="its check reads fails in Codex's clone: assertion error", state="failed"),
+        dict(why="unit test red", state="whole_returned", outcome="fails"),
+        dict(why="Codex changed nothing in its clone", state="failed"),
+        dict(why="resource exhausted: rate limit", state="void", quota_refusal=True),
+        dict(why="refused before Codex ran: leave line", state="void", refused=True),
+    ):
+        kind, _ = C.classify_route_failure(**case)
+        assert kind is None, (case, kind)
+
+    # Real gemini_lane.run with a failing outcome check leaves route open and rings no alarm.
+    clone = root / "clone"
+    job = root / "job"
+    clone.mkdir()
+    job.mkdir()
+    ok_proc = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, stdout="done\n", stderr="")
+    res = GL.run(str(clone), "Fix bug", GL.DEFAULT_MODEL, str(job), "cmd:false",
+                 runner=ok_proc, check=lambda e, c: ("fails", "test failed"),
+                 canary=lambda _c: {"ok": True}, machine="Archmagi", control_db=db, now=T0)
+    assert res["outcome"] == "fails"
+    assert C.route_marks(p=db, only_down=True) == []
+    assert RC.open_alarms() == []
+
+
+def t_plan_skips_a_marked_route():
+    """Promise plan_skips_a_marked_route: work_router.plan skips a marked route; unordered tickets route elsewhere;
+    ordered tickets wait with the cause."""
+    _, db, _ = _fresh("plan_skips_a_marked_route")
+    C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                      reason_kind="missing_program", p=db, now=T0)
+    rows = WR.plan(_snapshot([
+        _offer("RM_UNORDERED"),
+        _offer("RM_ORDERED_GEMINI", provider_order="gemini"),
+    ]))
+    by_id = {r["item"]: r for r in rows}
+    assert by_id["RM_UNORDERED"]["provider"] == "Claude", by_id["RM_UNORDERED"]
+    assert by_id["RM_ORDERED_GEMINI"]["provider"] is None, by_id["RM_ORDERED_GEMINI"]
+    assert "agy program not found" in by_id["RM_ORDERED_GEMINI"]["why"], by_id["RM_ORDERED_GEMINI"]
+
+
+def t_probe_clears_the_mark():
+    """Promise probe_clears_the_mark: spaced probe clears the mark when it passes, records route_up, closes the alarm,
+    and reopens the route in work_router.plan."""
+    _, db, _ = _fresh("probe_clears_the_mark")
+    C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                      reason_kind="missing_program", p=db, now=T0)
+    assert len(RC.open_alarms()) == 1
+
+    # Passing probe clears mark and closes alarm.
+    ok_ver = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, stdout="agy 2.0\n", stderr="")
+    res = C.probe_marked_routes(
+        p=db, now=T0 + 10.0,
+        probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True),
+    )
+    assert len(res) == 1 and res[0]["action"] == "cleared", res
+    assert C.route_marks(p=db, only_down=True) == []
+    assert RC.open_alarms() == []
+    # Check clearing was recorded in acts.
+    conn = C.read(db)
+    try:
+        up_acts = conn.execute("SELECT kind, why FROM acts WHERE kind='route_up'").fetchall()
+    finally:
+        conn.close()
+    assert len(up_acts) == 1, up_acts
+
+    # Route is open again in plan.
+    rows = WR.plan(_snapshot([_offer("RM_GEMINI_AGAIN", provider_order="gemini")]))
+    assert rows[0]["provider"] == "Gemini" and rows[0]["machine"] == "Archmagi", rows
+
+
+def t_silence_never_kills_and_never_doubles():
+    """Promise silence_never_kills_and_never_doubles: silent run becomes unknown, keeps its claim, rings one alarm,
+    is never killed, and never starts a second run."""
+    root, db, _ = _fresh("silence_never_kills_and_never_doubles")
+    iid = "RM_SILENT"
+    unit = "rm-gemini-job-deadbeefdeadbeefdeadbeefdeadbeef"
+    job = root / "job"
+    job.mkdir()
+    cst = {
+        "items": {
+            iid: {
+                "state": "sent",
+                "job": str(job),
+                "unit": unit,
+                "at": T0,
+                "queued_at": T0 - 1.0,
+                "kind": "gemini",
+                "whole": True,
+                "direct": True,
+                "host": None,
+                "attempt": f"{iid}-deadbeefdeadbeefdeadbeefdeadbeef",
+                "request": {"provider": "gemini", "model": GL.DEFAULT_MODEL},
+            }
+        }
+    }
+    kills = []
+    CL.reconcile_routed(cst, iid, T0 + 300.0, {"control_db": db, "kill": lambda *a: kills.append(a)},
+                        alive=lambda _u: None)
+    assert cst["items"][iid]["state"] == "unknown"
+    assert CL.claim_refusal(iid, cst) is not None
+    assert kills == []
+    assert len(RC.open_alarms()) == 1
+    # Repeated silence does not double-alarm or release claim.
+    CL.reconcile_routed(cst, iid, T0 + 600.0, {"control_db": db, "kill": lambda *a: kills.append(a)},
+                        alive=lambda _u: None)
+    assert cst["items"][iid]["state"] == "unknown"
+    assert CL.claim_refusal(iid, cst) is not None
+    assert len(RC.open_alarms()) == 1 and RC.open_alarms()[0]["trips"] == 1
+
+
+def t_switch_ships_on_and_off_behaves_as_today():
+    """Switch router.route_marks ships ON; setting it OFF disables route marking, plan skipping, and unknown alarms."""
+    root, db, _ = _fresh("switch_ships_on_and_off_behaves_as_today")
+    assert C.ROUTE_MARKS_SETTING in S.DECLARATIONS
+    assert S.setting(C.ROUTE_MARKS_SETTING, p=db) is True
+
+    # Turn switch off in temp control store.
+    S.set_values({C.ROUTE_MARKS_SETTING: False}, "test switch off", p=db)
+    assert S.setting(C.ROUTE_MARKS_SETTING, p=db) is False
+    on, _ = C.route_marks_enabled(p=db)
+    assert on is False
+
+    # Missing program does NOT set a mark or ring an alarm when switch is off.
+    r = C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                          reason_kind="missing_program", p=db, now=T0)
+    assert r["enabled"] is False and r["marked"] is False and r["alarm_rung"] is False, r
+    assert C.route_marks(p=db, only_down=True) == []
+    assert RC.open_alarms() == []
+
+    # Silent run stays 'sent' (today's behaviour) and rings no alarm when switch is off.
+    job = root / "job_off"
+    job.mkdir()
+    cst = {
+        "items": {
+            "RM_OFF": {
+                "state": "sent", "job": str(job), "unit": "rm-gemini-job-00001111222233334444555566667777",
+                "at": T0, "queued_at": T0, "kind": "gemini", "whole": True, "direct": True, "host": None,
+                "attempt": "RM_OFF-00001111222233334444555566667777",
+                "request": {"provider": "gemini", "model": GL.DEFAULT_MODEL},
+            }
+        }
+    }
+    CL.reconcile_routed(cst, "RM_OFF", T0 + 120.0, {"control_db": db}, alive=lambda _u: None)
+    assert cst["items"]["RM_OFF"]["state"] == "sent"
+    assert RC.open_alarms() == []
+
+
+def t_healthy_route_stays_green():
+    """STAYS GREEN: a healthy route with a passing run and live sign of life sets no mark and rings no alarm."""
+    root, db, _ = _fresh("healthy_route_stays_green")
+    clone = root / "clone"
+    job = root / "job"
+    clone.mkdir()
+    job.mkdir()
+    ok_proc = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, stdout="landed\n", stderr="")
+    res = GL.run(str(clone), "Healthy ticket", GL.DEFAULT_MODEL, str(job), "cmd:true",
+                 runner=ok_proc, check=lambda e, c: ("holds", "all green"),
+                 canary=lambda _c: {"ok": True}, machine="Archmagi", control_db=db, now=T0)
+    assert res["state"] == "whole_returned" and res["outcome"] == "holds", res
+    assert C.route_marks(p=db, only_down=True) == []
+    assert RC.open_alarms() == []
+    rows = WR.plan(_snapshot([_offer("RM_HEALTHY", provider_order="gemini")]))
+    assert rows[0]["provider"] == "Gemini" and rows[0]["machine"] == "Archmagi", rows
+
+
+def main():
+    tests = [
+        t_first_route_failure_sets_one_mark,
+        t_marked_route_rings_one_alarm,
+        t_work_failure_never_marks_a_route,
+        t_plan_skips_a_marked_route,
+        t_probe_clears_the_mark,
+        t_silence_never_kills_and_never_doubles,
+        t_switch_ships_on_and_off_behaves_as_today,
+        t_healthy_route_stays_green,
+    ]
+    failed = 0
+    try:
+        for fn in tests:
+            try:
+                fn()
+                print("ok   %s" % fn.__name__)
+            except Exception as exc:  # noqa: BLE001 - report every test
+                failed += 1
+                print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, str(exc)[:600]))
+    finally:
+        shutil.rmtree(_TMP, ignore_errors=True)
+    print("%d of %d route-down unit tests passed" % (len(tests) - failed, len(tests)))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

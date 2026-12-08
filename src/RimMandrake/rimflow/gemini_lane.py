@@ -354,7 +354,32 @@ def agy_exe():
 RUN_HANG_S = 24 * 60 * 60
 
 
-def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None, canary=None):
+def _local_machine():
+    try:
+        from whole_jobs import local_host
+        return local_host()
+    except Exception:  # noqa: BLE001
+        return "Archmagi"
+
+
+def _maybe_mark_route_down(machine, pool, why, *, canary=None, quota_refusal=False,
+                           control_db=None, now=None, alarm_fn=None, force_kind=None):
+    import control as C
+    kind, cause = ((force_kind, why) if force_kind
+                   else C.classify_route_failure(why, harness="agy", canary=canary,
+                                                 state="void", quota_refusal=quota_refusal))
+    if not kind:
+        return False, why
+    try:
+        C.mark_route_down(machine or _local_machine(), "agy", pool, cause,
+                          reason_kind=kind, p=control_db, now=now, alarm_fn=alarm_fn)
+    except Exception:  # noqa: BLE001 - a broken mark write never crashes a worker result
+        pass
+    return True, cause
+
+
+def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None, canary=None,
+        machine=None, control_db=None, now=None, alarm_fn=None):
     """Run one named agy model (gemini-* or claude-*) and keep the provider answer separate from the checked outcome."""
     import codex_lane
 
@@ -372,13 +397,22 @@ def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None,
             canary_res = (canary or (lambda c: stop_hold.start_canary("agy", c)))(clone)
             if not canary_res.get("ok"):
                 why = str(canary_res.get("why") or "start canary failed")
-                return dict(record, state="void", why="canary failed: " + why, canary=canary_res)
+                marked, _ = _maybe_mark_route_down(machine, pool, "start canary not refused: " + why,
+                                                   canary=canary_res, control_db=control_db, now=now,
+                                                   alarm_fn=alarm_fn, force_kind="canary_failed")
+                return dict(record, state="void", why="canary failed: " + why, canary=canary_res,
+                            **({"route_down": True} if marked else {}))
         argv = [agy_exe(), "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
         try:
             result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                             timeout=RUN_HANG_S)
         except (OSError, subprocess.SubprocessError) as exc:
-            return dict(record, state="void", why=str(exc))
+            force = "missing_program" if isinstance(exc, FileNotFoundError) else None
+            msg = "agy program not found" if isinstance(exc, FileNotFoundError) else str(exc)
+            marked, cause = _maybe_mark_route_down(machine, pool, msg, control_db=control_db, now=now,
+                                                   alarm_fn=alarm_fn, force_kind=force)
+            return dict(record, state="void", why=cause if marked else str(exc),
+                        **({"route_down": True} if marked else {}))
     finally:
         if hook_token is not None:
             import stop_hold
@@ -388,8 +422,13 @@ def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None,
     if result.returncode:
         detail = (result.stderr or answer).strip()
         quota = bool(re.search(r"resource.exhausted|quota|rate.limit", detail, re.I))
+        force = "missing_program" if (not quota and result.returncode == 127) else None
+        msg = "agy program not found" if force == "missing_program" else detail
+        marked, cause = _maybe_mark_route_down(machine, pool, msg, quota_refusal=quota,
+                                               control_db=control_db, now=now, alarm_fn=alarm_fn, force_kind=force)
         return dict(record, state="void", quota_refusal=quota,
-                    why=detail or "agy exited %d" % result.returncode)
+                    why=(cause if marked else detail) or "agy exited %d" % result.returncode,
+                    **({"route_down": True} if marked else {}))
     if not effect:
         return dict(record, state="whole_returned", why="Gemini returned; this item names no outcome check")
     outcome, why = (check or published_check)(effect, clone)

@@ -1,0 +1,68 @@
+# BOUNDARY: mark a broken route down once with one alarm and a probe that reopens it
+
+Item `RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM`. Design: `design.md` sections 3, 6.2, 6.3, 6.6 and 6.7 beside
+this page, and `tickets.md` section `RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM`.
+
+Code: `src/RimMandrake/rimflow/control.py` (`route_marks_enabled`, `classify_route_failure`, `mark_route_down`,
+`route_marks`, `route_down_mark`, `clear_route_down`, `probe_route`, `probe_marked_routes`, `mark_run_unknown`,
+`clear_run_unknown`), `src/RimMandrake/rimflow/control_settings.py` (setting `router.route_marks`, step
+`router-route-marks`), `src/RimMandrake/rimflow/gemini_lane.py` (`run`), `src/RimMandrake/rimflow/codex_lane.py`
+(`claim_refusal`, `sync_host_results`, `reconcile_routed`, `plan`, `gemini_room`, `dispatch_queued`, `execute`,
+`settle_routed`, `step`, `work`), `src/RimMandrake/rimflow/work_router.py` (`offer_rows`, `plan`, `collect`,
+`render`), `src/RimMandrake/rimflow/refusal_contract.py` (the present alarm path: `alarm`, `clear`).
+Tests: `src/RimMandrake/rimflow/selftest_route_down.py`, `src/RimMandrake/rimflow/selftest_accept_route_down.py`.
+
+## ACCEPTS
+
+- **A route**: `(machine, harness, account)` where `harness` is `claude`, `codex` or `agy` (`gemini` normalises to
+  `agy`).
+- **Route failure causes** (the only reasons that set a mark):
+  1. `missing_program`: the program of the harness (`agy`, `codex` or `claude`) is absent.
+  2. `missing_signin`: the sign-in of the account is absent.
+  3. `canary_failed`: the start canary of the harness did not refuse the planted refusal.
+- **Switch**: `router.route_marks` (bool) in the control store (`./pipe settings router.route_marks`), shipped ON
+  (`true`). Off (`./pipe set router.route_marks false --why "..."`): the lanes and router behave as before (no route
+  marks set or read, no unknown-run transition or alarm).
+
+## DOES NOT SURVIVE (not promised)
+
+- **A failed work check or quota refusal.** Neither is a route fault; neither marks a route down.
+- **A live remote SSH probe in offline tests.** Offline tests run the real `probe_marked_routes` and `probe_route`
+  logic against fake runners, fake stat checks and a temporary control store; live remote SSH reachability is not
+  simulated.
+
+## PROMISES
+
+- **first_route_failure_sets_one_mark.** The first start that fails for a reason of the route (`missing_program`,
+  `missing_signin`, or `canary_failed`) writes one `down` mark for `(machine, harness, account)` in the control store
+  with its cause, its time and its probe. A second failure on that already-marked route keeps the one mark and updates
+  only its failure count and last-failure time.
+- **marked_route_rings_one_alarm.** Marking a route down rings one alarm through the present alarm path
+  (`refusal_contract.alarm`, subject `route_down:<machine>:<harness>:<account>`). A second failure on an already-marked
+  route rings nothing.
+- **work_failure_never_marks_a_route.** A job whose outcome check fails, a run that changes nothing, or an account
+  quota refusal leaves the route open with no mark and no alarm.
+- **plan_skips_a_marked_route.** `work_router.plan` gives no row to a marked route. A ticket with no provider order
+  goes to another open route. A ticket ordered to the marked provider waits and shows the mark's cause (for example,
+  `"agy program not found"`).
+- **probe_clears_the_mark.** One cheap probe per harness (the program answers its version and its sign-in file is
+  there; plus the canary when marked for `canary_failed`) runs on a spaced timed pass (`probe_marked_routes`). When the
+  probe passes, the mark moves to `up`, the clearing is recorded in `acts` (`route_up`), and the route's alarm closes
+  (`refusal_contract.clear`).
+- **silence_never_kills_and_never_doubles.** A run that started and gives no sign of life (`sent_alive` returns `None`)
+  becomes `unknown`, keeps its claim (`claim_refusal` stays truthy, `offer_rows` and `plan` start no second run even
+  past a 45-minute lease), rings one alarm for that run (`unknown_run:<unit>`), and is never killed by silence alone.
+
+## LIMITS
+
+- **ROUTE_PROBE_SPACING_S = 300** (5 minutes between probe attempts on the same marked route). Danger: a probe on each
+  tick (60 s or faster) adds repeated process and SSH load to a machine that is already in trouble.
+- **ROUTE_PROBE_TIMEOUT_S = 15** (15 seconds per cheap version/sign-in probe command). Danger: a wedged binary or
+  filesystem hangs the tick loop and holds every other lane's work.
+
+## Offline simulation: yes
+
+`selftest_accept_route_down.py` and `selftest_route_down.py` run the real `control.py`, `gemini_lane.py`,
+`codex_lane.py`, `work_router.py` and `refusal_contract.py` code against a fake clock, fake launchers/runners/probes,
+a temporary control store (`RM_CONTROL_DB`) and a temporary alarm store (`RM_REFUSAL_DIR`). No logic is copied. Live
+SSH reachability and live `agy`/`codex` invocations are not simulated.

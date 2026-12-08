@@ -557,7 +557,7 @@ def offer_rows(items, status, state, cfg, now, errors):
     unread_orders = {}
     for iid in offered["offer"]:
         rec, view = codex_records.get(iid) or {}, candidates[iid]
-        if rec.get("state") in ("queued", "sent", "built", "landing") or view.get("decision") in (
+        if rec.get("state") in ("queued", "sent", "built", "landing", "unknown") or view.get("decision") in (
                 "codex_sent", "codex_live", "launched"):
             continue
         it = items[iid]
@@ -618,12 +618,35 @@ def _sonnet_class_or_unset(model_name):
     return "sonnet" in low or low.startswith("gemini-")
 
 
+def _active_route_marks(snapshot):
+    """Read active down route marks from the snapshot or control store (empty when router.route_marks is off)."""
+    if "route_marks" in snapshot:
+        return [m for m in (snapshot.get("route_marks") or ()) if isinstance(m, dict) and m.get("state") == "down"]
+    import control as C
+    try:
+        on, _ = C.route_marks_enabled()
+        return C.route_marks(only_down=True) if on else []
+    except Exception:  # noqa: BLE001 - unreadable marks do not crash plan()
+        return []
+
+
+def _route_mark_for(marks, machine, provider, account=None):
+    if not marks:
+        return None
+    import control as C
+    try:
+        return C.route_down_mark(machine, provider, account, marks=marks)
+    except C.Refused:
+        return None
+
+
 def plan(snapshot):
     """One independent recommendation per ready offer, based on one observed snapshot."""
     machines, accounts = snapshot["machines"], snapshot["accounts"]
     codex = accounts.get("codex") or {}
     codex_slots = (snapshot["lanes"].get("Codex") or {}).get("slots")
     arch = machines.get(ARCH) or {}
+    marks = _active_route_marks(snapshot)
     # Offers are independent what-ifs. Shadow has no reservations to carry from one row to the next.
     rows = []
     for offer in snapshot.get("offers") or ():
@@ -638,11 +661,14 @@ def plan(snapshot):
             slots = None if codex_slots is None else codex_slots.get(offer.get("codex_kind", "build"))
             codex_host, worker = ARCH, arch
             remote = machines.get(STEVE) or {}
-            if (arch.get("load_open") is False and offline and offer.get("codex_kind") != "review"
+            arch_codex_mark = _route_mark_for(marks, ARCH, "Codex", "codex")
+            steve_codex_mark = _route_mark_for(marks, STEVE, "Codex", "codex")
+            if ((arch.get("load_open") is False or arch_codex_mark) and offline and offer.get("codex_kind") != "review"
                     and remote.get("load_open") is True and (remote.get("codex") or {}).get("pool")
-                    and not offer.get("host_no", {}).get(STEVE)):
+                    and not offer.get("host_no", {}).get(STEVE) and not steve_codex_mark):
                 codex_host, worker = STEVE, remote
-            block = codex_block(codex, worker, slots, offline)
+            codex_mark = _route_mark_for(marks, codex_host, "Codex", "codex")
+            block = codex_mark["cause"] if codex_mark else codex_block(codex, worker, slots, offline)
             ordered = offer.get("provider_order")
             codex_only = ordered == "codex" or (ordered is None and offer.get("codex_only"))
             if (codex_only or (ordered is None and offer.get("test_proven"))) and block is None:
@@ -677,6 +703,11 @@ def plan(snapshot):
                     if needs == "bridge" and name != ARCH:
                         gemini_waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
                         continue
+                    route_acct = agy_pool if agy_claude else (host.get("gemini_account") or POOL)
+                    gmark = _route_mark_for(marks, name, "Gemini", route_acct)
+                    if gmark:
+                        gemini_waits.append(f"{name}: {gmark['cause']}")
+                        continue
                     reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
                     if not reason and name == WORK_DESKTOP:
                         reason = CL.desktop_refuses(offer["item"], dict(needs=needs, home=offer.get("home"),
@@ -705,9 +736,14 @@ def plan(snapshot):
                     elif offer.get("picture"):
                         destinations = ()
                         why = "wait for a picture-capable provider decision"
+                    claude_mark_waits = []
                     for name in destinations:
                         host = machines.get(name) or {}
                         account = host.get("live_account")
+                        cmark = _route_mark_for(marks, name, "Claude", account)
+                        if cmark:
+                            claude_mark_waits.append(f"{name}: {cmark['cause']}")
+                            continue
                         quota = accounts.get(account) or {}
                         if (host.get("gate") is True and host.get("load_open") is not False and not host.get("slots_stale")
                                 and (host.get("free_slots") or 0) > 0 and not offer.get("host_no", {}).get(name)
@@ -716,6 +752,8 @@ def plan(snapshot):
                             route.update(machine=name, provider="Claude", account=account)
                             why = "the host has a free Claude slot and its live plan account has room"
                             break
+                    if route["provider"] is None and claude_mark_waits and ordered != "gemini":
+                        why = "; ".join(claude_mark_waits)
         rows.append(dict(route, why=why))
     return rows
 
@@ -964,12 +1002,15 @@ def collect():
         {"item": i, "state": r.get("decision"), "why": r.get("why"), "until": LP.epoch(r.get("hold_until"))}
         for i, r in lane_rows.items() if r.get("stage") == "waiting" or
         r.get("decision") in ("codex_waits", "codex_parked", "codex_built", "slots_full", "machine_load", "pool_full")]
+    import control as C
+    route_marks = (read_value(errors, "Route marks", C.route_marks)
+                   if C.route_marks_enabled()[0] else [])
     return dict(schema=1, at=now, accounts=accounts, machines=machines,
                 policy={"revision": policy.get("rev") if policy else None, "note": plan_note}, burn_mode=burn,
                 lanes={"Claude": cl_state, "Codex": read_value(errors, "Codex lane", codex_lane, state, cfg),
                        "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
                 offers=offers, runs=runs, waits=waits, errors=errors,
-                whole_jobs=whole_job_rows(state, records))
+                whole_jobs=whole_job_rows(state, records), route_marks=route_marks or [])
 
 
 def pac(at, fmt="%a %H:%M %Z"):

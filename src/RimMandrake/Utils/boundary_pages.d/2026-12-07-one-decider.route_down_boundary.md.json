@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/route_down_boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_route_down.py"
+}

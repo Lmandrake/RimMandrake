@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_route_down.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/refusal_contract.py",
+    "design/specs/2026-12-07-one-decider/route_down_boundary.md"
+  ],
+  "_why": "unit promise tests for RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM"
+}

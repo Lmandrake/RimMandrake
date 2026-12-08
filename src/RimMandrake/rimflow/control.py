@@ -157,6 +157,14 @@ SETTINGS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, rev INTEGER NOT NULL, act TEXT NOT NULL REFERENCES acts(id))
 """
+ROUTE_MARKS_SQL = """
+CREATE TABLE IF NOT EXISTS route_marks (
+  machine TEXT NOT NULL, harness TEXT NOT NULL, account TEXT NOT NULL,
+  state TEXT NOT NULL, cause TEXT NOT NULL, reason_kind TEXT NOT NULL, probe TEXT NOT NULL,
+  marked_at REAL NOT NULL, last_failure_at REAL NOT NULL, failures INTEGER NOT NULL DEFAULT 1,
+  last_probe_at REAL, last_probe_result TEXT, cleared_at REAL, cleared_why TEXT,
+  alarm_subject TEXT, act TEXT, PRIMARY KEY (machine, harness, account))
+"""
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS acts (id TEXT PRIMARY KEY, rev INTEGER NOT NULL UNIQUE, ts REAL NOT NULL, at TEXT,
@@ -187,7 +195,7 @@ CREATE TABLE IF NOT EXISTS queue (mod TEXT PRIMARY KEY, pos REAL, member INTEGER
 CREATE INDEX IF NOT EXISTS runs_state ON runs (state);
 CREATE INDEX IF NOT EXISTS res_acct ON reservations (mod, resource, win, state);
 CREATE INDEX IF NOT EXISTS stops_unit ON stops (unit, state);
-""" + SETTINGS_SCHEMA + ";"
+""" + SETTINGS_SCHEMA + ";" + ROUTE_MARKS_SQL + ";"
 
 
 class Unreadable(Exception):
@@ -1334,6 +1342,430 @@ def _fault_alarm(run, p=None):
                          family="control")
     except Exception as e:      # noqa: BLE001  the alarm is the meter's voice; a dead one is said, never fatal
         print("control: the system-fault alarm could not be raised: %s" % e, file=sys.stderr)
+
+
+# ---------------------------------------------------------------- route-down marks & unknown runs
+# RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM; boundary: design/specs/2026-12-07-one-decider/route_down_boundary.md.
+
+ROUTE_MARKS_SETTING = "router.route_marks"
+ROUTE_HARNESSES = ("claude", "codex", "agy")
+ROUTE_REASON_KINDS = ("missing_program", "missing_signin", "canary_failed")
+# budget: danger=probing a sick machine on every tick (60 s or faster) adds repeated process/SSH load to a machine
+# budget: already in trouble; 300 s spaces probes per marked route while reopening promptly once repaired.
+ROUTE_PROBE_SPACING_S = 300
+# budget: danger=a hung version check or stat holds the tick loop; 15 s bounds each cheap probe command.
+ROUTE_PROBE_TIMEOUT_S = 15
+
+_HARNESS_MAP = {
+    "agy": "agy",
+    "gemini": "agy",
+    "codex": "codex",
+    "claude": "claude",
+}
+
+
+def normalize_harness(name):
+    """Normalise a provider or harness name ('gemini' -> 'agy') to one of ROUTE_HARNESSES."""
+    key_name = str(name or "").strip().lower()
+    if key_name in _HARNESS_MAP:
+        return _HARNESS_MAP[key_name]
+    raise Refused("unknown harness %r (expected one of %s)" % (name, ", ".join(ROUTE_HARNESSES)))
+
+
+def route_alarm_subject(machine, harness, account):
+    return "route_down:%s:%s:%s" % (machine, normalize_harness(harness), account)
+
+
+def unknown_run_alarm_subject(unit):
+    return "unknown_run:%s" % unit
+
+
+def route_probe_spec(harness, account=None):
+    """Cheap probe description for one harness (program answers its version; sign-in file is present)."""
+    h = normalize_harness(harness)
+    if h == "agy":
+        return "agy --version && test -f ~/.gemini/antigravity-cli/antigravity-oauth-token"
+    if h == "codex":
+        return "codex --version && test -f ~/.codex/auth.json"
+    return "claude --version && test -f ~/.claude/.credentials.json"
+
+
+def route_marks_enabled(p=None, *, fx=None):
+    """-> (on, why) for control setting router.route_marks (shipped ON). Off or unreadable: lanes behave as before."""
+    fx = fx or {}
+    try:
+        if "route_marks" in fx:
+            val = fx["route_marks"]()
+        else:
+            sys.path.insert(0, HERE) if HERE not in sys.path else None
+            import control_settings as S
+            val = S.setting(ROUTE_MARKS_SETTING, p=p)
+    except Exception as e:  # noqa: BLE001
+        return False, "COULD NOT LOOK at %s (%s: %s)" % (ROUTE_MARKS_SETTING, type(e).__name__, e)
+    if val is True:
+        return True, "on"
+    return False, "the switch %s is off" % ROUTE_MARKS_SETTING
+
+
+def _rc_alarm_allowed():
+    """Under a test process, never mutate live RC.REAL_DIR unless RM_REFUSAL_DIR points elsewhere."""
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import refusal_contract as RC
+    if not test_process():
+        return True
+    return os.path.realpath(RC.state_dir()) != os.path.realpath(RC.REAL_DIR)
+
+
+def _ring_alarm(subject, why, *, now=None, family="route_down", detail=None, alarm_fn=None):
+    if alarm_fn is not None:
+        return alarm_fn(subject, why, now=now, family=family, detail=detail)
+    if not _rc_alarm_allowed():
+        return None
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import refusal_contract as RC
+    return RC.alarm(subject, why, now=now, family=family, detail=detail)
+
+
+def _clear_alarm(subject, why, *, now=None, by="probe", clear_fn=None):
+    if clear_fn is not None:
+        return clear_fn(subject, why, now=now, by=by)
+    if not _rc_alarm_allowed():
+        return None
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import refusal_contract as RC
+    return RC.clear(subject, why, now=now, by=by)
+
+
+def classify_route_failure(why, *, harness=None, canary=None, state=None, outcome=None,
+                           refused=False, quota_refusal=False):
+    """Classify a start failure as one of ROUTE_REASON_KINDS -> (reason_kind, cause) or (None, None).
+
+    A failed check of the work, a quota refusal, or a leave-line refusal NEVER classifies as a route failure.
+    """
+    import re
+    if refused or quota_refusal:
+        return None, None
+    if state in ("failed", "built", "whole_returned") or outcome in ("fails", "holds", "done"):
+        return None, None
+    text = str(why or "").strip()
+    low = text.lower()
+    h = normalize_harness(harness) if harness else None
+
+    if isinstance(canary, dict) and canary.get("ok") is False:
+        detail = str(canary.get("why") or text or "start canary failed")
+        return "canary_failed", "start canary not refused: %s" % detail
+    if "canary failed" in low or ("start canary" in low and ("not refused" in low or "failed" in low)):
+        return "canary_failed", text
+
+    # Sign-in of the account is absent (checked before missing_program so 'agy sign-in missing' classifies as signin).
+    if any(tok in low for tok in (
+        "sign-in", "signin", "not logged in", "no readable login", "oauth-token", "credentials.json",
+        "authentication required", "unauthenticated", "login status", "auth.json",
+    )) and any(tok in low for tok in ("missing", "absent", "not found", "no readable", "required",
+                                      "unauthenticated", "not logged in", "failed", "expired")):
+        return "missing_signin", text
+
+    # Program of the harness is absent.
+    missing_prog_patterns = (
+        (r"\bagy\b.*(?:not found|no such file|enoent|missing)|no agy at\b|gemini cli.*missing", "agy"),
+        (r"\bcodex\b.*(?:not found|no such file|enoent|missing)|codex cli.*missing", "codex"),
+        (r"\bclaude\b.*(?:not found|no such file|enoent|missing)|claude cli.*missing", "claude"),
+    )
+    for pat, prog in missing_prog_patterns:
+        if re.search(pat, low):
+            return "missing_program", "%s program not found" % prog
+    if h and any(tok in low for tok in ("no such file or directory", "command not found", "program not found",
+                                        "executable file not found")):
+        return "missing_program", "%s program not found" % h
+
+    return None, None
+
+
+def mark_route_down(machine, harness, account, cause, *, reason_kind="missing_program", probe=None,
+                    p=None, now=None, alarm_fn=None):
+    """Mark `(machine, harness, account)` down once in the control store and ring ONE alarm on first failure.
+
+    A second failure on an already-marked route updates failure count/time only and rings nothing.
+    """
+    now = time.time() if now is None else now
+    on, why_off = route_marks_enabled(p=p)
+    if not on:
+        return {"enabled": False, "marked": False, "fresh": False, "alarm_rung": False, "why": why_off}
+    h = normalize_harness(harness)
+    if reason_kind not in ROUTE_REASON_KINDS:
+        raise Refused("unknown route reason_kind %r (expected one of %s)" % (reason_kind, ", ".join(ROUTE_REASON_KINDS)))
+    machine = str(machine or "").strip()
+    account = str(account or "").strip()
+    cause = str(cause or "").strip()
+    if not (machine and account and cause):
+        raise Refused("mark_route_down needs machine, account and cause")
+    probe_text = str(probe or route_probe_spec(h, account))
+    subject = route_alarm_subject(machine, h, account)
+
+    with txn(p) as c:
+        c.execute(ROUTE_MARKS_SQL)
+        prev = c.execute(
+            "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
+            (machine, h, account),
+        ).fetchone()
+        already_down = bool(prev and prev["state"] == "down")
+        if already_down:
+            failures = int(prev["failures"] or 1) + 1
+            c.execute(
+                "UPDATE route_marks SET last_failure_at=?, failures=? WHERE machine=? AND harness=? AND account=?",
+                (now, failures, machine, h, account),
+            )
+            row = dict(c.execute(
+                "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
+                (machine, h, account),
+            ).fetchone())
+        else:
+            scope = "route:%s:%s:%s" % (machine, h, account)
+            before = dict(prev) if prev else None
+            after = {"state": "down", "cause": cause, "reason_kind": reason_kind, "probe": probe_text}
+            act = _act(c, "route_down", scope, before, after,
+                       "route down (%s/%s/%s): %s" % (machine, h, account, cause), now=now)
+            c.execute(
+                "INSERT OR REPLACE INTO route_marks "
+                "(machine, harness, account, state, cause, reason_kind, probe, marked_at, last_failure_at, "
+                " failures, last_probe_at, last_probe_result, cleared_at, cleared_why, alarm_subject, act) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (machine, h, account, "down", cause, reason_kind, probe_text, now, now, 1,
+                 None, None, None, None, subject, act["id"]),
+            )
+            row = dict(c.execute(
+                "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
+                (machine, h, account),
+            ).fetchone())
+
+    alarm_row = None
+    if not already_down:
+        alarm_why = "Route down (%s/%s/%s): %s (probe: %s)" % (machine, h, account, cause, probe_text)
+        alarm_row = _ring_alarm(subject, alarm_why, now=now, family="route_down",
+                                detail={"machine": machine, "harness": h, "account": account,
+                                        "reason_kind": reason_kind, "cause": cause, "probe": probe_text},
+                                alarm_fn=alarm_fn)
+    return {
+        "enabled": True,
+        "marked": True,
+        "fresh": not already_down,
+        "alarm_rung": not already_down,
+        "alarm_subject": subject,
+        "alarm": alarm_row,
+        "route": row,
+    }
+
+
+def route_marks(p=None, *, only_down=True):
+    """-> list of route mark dicts from the control store (empty when table not yet created)."""
+    c = read(p)
+    try:
+        exists = c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='route_marks'").fetchone()
+        if not exists:
+            return []
+        sql = "SELECT * FROM route_marks WHERE state='down' ORDER BY marked_at, machine, harness, account" if only_down \
+            else "SELECT * FROM route_marks ORDER BY machine, harness, account"
+        return [dict(r) for r in c.execute(sql).fetchall()]
+    finally:
+        c.close()
+
+
+def route_down_mark(machine, harness, account=None, *, p=None, marks=None):
+    """-> matching down mark dict for `(machine, harness, account)`, else None.
+
+    A `missing_program` or `canary_failed` mark on `(machine, harness)` covers every account on that harness/machine.
+    """
+    h = normalize_harness(harness)
+    if marks is None:
+        on, _ = route_marks_enabled(p=p)
+        if not on:
+            return None
+        marks = route_marks(p=p, only_down=True)
+    for m in marks:
+        if m.get("state") != "down" or m.get("machine") != machine or m.get("harness") != h:
+            continue
+        if account is None or m.get("account") == account or m.get("reason_kind") in ("missing_program", "canary_failed"):
+            return m
+    return None
+
+
+def clear_route_down(machine, harness, account, why="probe passed", *, p=None, now=None, by="probe", clear_fn=None):
+    """Clear a marked-down route, record the clearing act in `acts`, and close its alarm."""
+    now = time.time() if now is None else now
+    h = normalize_harness(harness)
+    subject = route_alarm_subject(machine, h, account)
+    cleared_row = None
+    act_id = None
+    with txn(p) as c:
+        c.execute(ROUTE_MARKS_SQL)
+        prev = c.execute(
+            "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
+            (machine, h, account),
+        ).fetchone()
+        if not prev or prev["state"] != "down":
+            return {"cleared": False, "alarm_closed": False, "alarm_subject": subject}
+        scope = "route:%s:%s:%s" % (machine, h, account)
+        act = _act(c, "route_up", scope, dict(prev), {"state": "up", "cleared_why": why},
+                   "route cleared (%s/%s/%s): %s" % (machine, h, account, why), now=now)
+        act_id = act["id"]
+        c.execute(
+            "UPDATE route_marks SET state='up', cleared_at=?, cleared_why=?, last_probe_at=?, "
+            "last_probe_result='ok', act=? WHERE machine=? AND harness=? AND account=?",
+            (now, str(why), now, act_id, machine, h, account),
+        )
+        cleared_row = dict(c.execute(
+            "SELECT * FROM route_marks WHERE machine=? AND harness=? AND account=?",
+            (machine, h, account),
+        ).fetchone())
+    alarm_row = _clear_alarm(subject, why, now=now, by=by, clear_fn=clear_fn)
+    return {
+        "cleared": True,
+        "alarm_closed": True,
+        "alarm_subject": subject,
+        "alarm": alarm_row,
+        "act": act_id,
+        "route": cleared_row,
+    }
+
+
+def _default_signin_paths(harness):
+    h = normalize_harness(harness)
+    home = os.path.expanduser("~")
+    if h == "agy":
+        return (os.path.join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token"),)
+    if h == "codex":
+        return (os.path.join(home, ".codex", "auth.json"),)
+    return (os.path.join(home, ".claude", ".credentials.json"), os.path.join(home, ".claude.json"))
+
+
+def _default_program(harness):
+    import shutil
+    h = normalize_harness(harness)
+    if h == "agy":
+        local = os.path.expanduser("~/.local/bin/agy")
+        return shutil.which("agy") or (local if os.path.exists(local) else "agy")
+    return shutil.which(h) or h
+
+
+def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=ROUTE_PROBE_TIMEOUT_S):
+    """Run one cheap probe for a marked route: program answers its version and sign-in file exists.
+
+    -> (True, detail) if healthy, else (False, cause).
+    """
+    h = normalize_harness(mark["harness"])
+    run_cmd = runner or subprocess.run
+    has_file = stat_fn or os.path.isfile
+    prog = h if runner is not None else _default_program(h)
+    try:
+        res = run_cmd([prog, "--version"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout_s)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, "%s program not found (%s)" % (h, exc)
+    if getattr(res, "returncode", 1) != 0:
+        detail = ((getattr(res, "stderr", "") or getattr(res, "stdout", "")) or "").strip()
+        return False, "%s --version exited %s: %s" % (h, res.returncode, detail[:200])
+
+    signin_paths = _default_signin_paths(h)
+    if not any(has_file(path) for path in signin_paths):
+        return False, "%s sign-in file missing (%s)" % (h, signin_paths[0])
+
+    if mark.get("reason_kind") == "canary_failed" and canary_fn is not None:
+        cres = canary_fn(h, mark.get("machine"))
+        if not (isinstance(cres, dict) and cres.get("ok")):
+            return False, "start canary still failing: %s" % ((cres or {}).get("why") or "not refused")
+
+    ver = ((getattr(res, "stdout", "") or "").strip().splitlines() or ["ok"])[0][:80]
+    return True, "probe passed (%s: %s)" % (h, ver)
+
+
+def probe_marked_routes(*, p=None, now=None, spacing_s=ROUTE_PROBE_SPACING_S, probe_fn=None, clear_fn=None):
+    """Timed pass over marked-down routes. Respects ROUTE_PROBE_SPACING_S so sick machines are not hammered."""
+    now = time.time() if now is None else now
+    on, _ = route_marks_enabled(p=p)
+    if not on:
+        return []
+    marks = route_marks(p=p, only_down=True)
+    results = []
+    for m in marks:
+        last_at = m.get("last_probe_at")
+        if last_at is not None and (now - float(last_at)) < float(spacing_s):
+            results.append({
+                "machine": m["machine"], "harness": m["harness"], "account": m["account"],
+                "action": "skipped_spacing", "next_in_s": round(float(spacing_s) - (now - float(last_at)), 1),
+            })
+            continue
+        ok, detail = (probe_fn or probe_route)(m)
+        if ok:
+            cleared = clear_route_down(m["machine"], m["harness"], m["account"], why=detail,
+                                       p=p, now=now, by="probe", clear_fn=clear_fn)
+            results.append({
+                "machine": m["machine"], "harness": m["harness"], "account": m["account"],
+                "action": "cleared", "detail": detail, "act": cleared.get("act"),
+            })
+        else:
+            with txn(p) as c:
+                c.execute(ROUTE_MARKS_SQL)
+                c.execute(
+                    "UPDATE route_marks SET last_probe_at=?, last_probe_result=? "
+                    "WHERE machine=? AND harness=? AND account=? AND state='down'",
+                    (now, str(detail), m["machine"], m["harness"], m["account"]),
+                )
+            results.append({
+                "machine": m["machine"], "harness": m["harness"], "account": m["account"],
+                "action": "still_down", "detail": detail,
+            })
+    return results
+
+
+def mark_run_unknown(unit, item, machine, why, *, p=None, now=None, alarm_fn=None):
+    """Ring ONE alarm for a started run that gives no sign of life. Never kills and never releases its claim."""
+    now = time.time() if now is None else now
+    on, why_off = route_marks_enabled(p=p)
+    if not on:
+        return {"enabled": False, "alarm_rung": False, "why": why_off}
+    subject = unknown_run_alarm_subject(unit)
+    # Check if already open in refusal_contract so custom alarm_fn is also called at most once.
+    already_open = False
+    if _rc_alarm_allowed():
+        sys.path.insert(0, HERE) if HERE not in sys.path else None
+        import refusal_contract as RC
+        row = RC._read(RC.alarms_path()).get(subject)
+        already_open = bool(isinstance(row, dict) and row.get("open"))
+    if already_open:
+        return {"enabled": True, "alarm_rung": False, "alarm_subject": subject}
+    msg = "Run %s (%s on %s) has no sign of life (unknown; claim kept, not killed): %s" % (
+        unit, item, machine or "local", why)
+    alarm_row = _ring_alarm(subject, msg, now=now, family="unknown_run",
+                            detail={"unit": unit, "item": item, "machine": machine, "why": str(why)},
+                            alarm_fn=alarm_fn)
+    return {"enabled": True, "alarm_rung": True, "alarm_subject": subject, "alarm": alarm_row}
+
+
+def clear_run_unknown(unit, why="run confirmed", *, now=None, clear_fn=None):
+    """Close the unknown-run alarm once the owning machine confirms the run is alive or ended."""
+    now = time.time() if now is None else now
+    subject = unknown_run_alarm_subject(unit)
+    return _clear_alarm(subject, why, now=now, by="confirm", clear_fn=clear_fn)
+
+
+def cmd_routes(o):
+    if o.op == "probe":
+        res = probe_marked_routes()
+        if not res:
+            return ["routes: no marked-down routes to probe"]
+        return ["route %s/%s/%s: %s (%s)" % (r["machine"], r["harness"], r["account"], r["action"],
+                                             r.get("detail") or "next in %ss" % r.get("next_in_s")) for r in res]
+    if o.op == "clear":
+        if not (o.machine and o.harness and o.account and o.why):
+            raise Refused("routes clear needs <machine> <harness> <account> --why <reason>")
+        r = clear_route_down(o.machine, o.harness, o.account, why=o.why, by="manual")
+        return ["route %s/%s/%s: %s" % (o.machine, o.harness, o.account,
+                                        "cleared (%s)" % r["act"] if r["cleared"] else "was not marked down")]
+    marks = route_marks(only_down=not o.all)
+    if not marks:
+        return ["routes: none marked down"]
+    return ["%s/%s/%s %s: %s (failures=%d, since %s)" % (
+        m["machine"], m["harness"], m["account"], m["state"], m["cause"],
+        int(m.get("failures") or 0), pac(m["marked_at"])) for m in marks]
 
 
 def void(run, why, mod=None, owner_said=None, per_ruling=None, idem=None, p=None, now=None):
@@ -3530,6 +3962,13 @@ def show(mod=None, p=None, now=None, as_json=False):
         if not mod or r["mod"] == key(mod):
             out.append("system faults 24 h: %s %d (alarm at %d; void spend is not the mod's)" % (r["mod"], r["n"],
                                                                                                  FAULT_LIMIT))
+    try:
+        down_routes = route_marks(p=p, only_down=True)
+    except Exception:  # noqa: BLE001
+        down_routes = []
+    for rm in down_routes:
+        out.append("route down: %s/%s/%s: %s (since %s; probe: %s)" % (
+            rm["machine"], rm["harness"], rm["account"], rm["cause"], pac(rm["marked_at"]), rm["probe"]))
     out += flags
     if rd:
         out.append("tick last read %s" % rd.get("at_pac", UNM))
@@ -4146,6 +4585,13 @@ def main(argv=None):
         p.add_argument("--db")
     p = sub.add_parser("reap")
     p.add_argument("unit")
+    p = sub.add_parser("routes")
+    p.add_argument("op", nargs="?", default="list", choices=("list", "probe", "clear"))
+    p.add_argument("machine", nargs="?")
+    p.add_argument("harness", nargs="?")
+    p.add_argument("account", nargs="?")
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--why")
     try:
         o = ap.parse_args(av)
     except SystemExit as e:
@@ -4204,6 +4650,8 @@ def main(argv=None):
             lines = ["%d act(s) exported to %s" % (export_acts(o.to), o.to)]
         elif o.verb == "permit":
             lines = [permit_sync()]
+        elif o.verb == "routes":
+            lines = cmd_routes(o)
     except Refused as e:
         print("pipe: REFUSED: %s" % e)
         return REFUSED

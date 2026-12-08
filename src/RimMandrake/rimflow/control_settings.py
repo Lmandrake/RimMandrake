@@ -41,6 +41,7 @@ STEPS = {
     "mod-steward-provider": 2,
     "local-generation-park": 2,
     "router-binds": 2,
+    "router-route-marks": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -531,6 +532,13 @@ DECLARATIONS = registry((
                 "on 2026-12-01 four Codex-ordered tickets started on Claude (tripped_us.md, order-*). Step 1 of the "
                 "one decider (design/specs/2026-12-07-one-decider/step1_lanes_launch_the_plan.md).",
                 "router-binds", _LANE, ("router_binds",)),
+    # Its own step, for the same reason as router-binds. Ships on; `./pipe set router.route_marks false --why "..."` turns it off.
+    Declaration("router.route_marks", ValueType("bool"), 2,
+                "A broken route (missing program, missing sign-in, or failed start canary) voids jobs one by one with no "
+                "alarm, and silent runs risk double-starting.",
+                "Measured 2026-12-07: 110 Gemini jobs were voided one by one over several days because agy was not found "
+                "(design/specs/2026-12-07-one-decider/tickets.md, RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM).",
+                "router-route-marks", _LANE, ("router_route_marks",)),
     Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
                 "Runaway unattended builder burn spends an entire account in one run.",
                 "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
@@ -1662,6 +1670,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # The router binds the ticket lanes (step 1 of the one decider): ships off; `./pipe set router.binds true --why "..."`
     # turns it on, and `./pipe set router.binds false --why "..."` gives every lane its own rule back.
     (_LANE, ("router_binds",)): False,
+    # Route-down marks and one-alarm protection (RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM): ships on;
+    # `./pipe set router.route_marks false --why "..."` gives every lane its previous behaviour back.
+    (_LANE, ("router_route_marks",)): True,
     # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
     # today's Claude launch); the Conductor sets it with `./pipe set mod_pipeline.build_provider gemini --why "..."`.
     (_MOD_PIPE, ("build_provider",)): None,
