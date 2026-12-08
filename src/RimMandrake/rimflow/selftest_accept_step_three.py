@@ -261,6 +261,24 @@ def fresh_reader_routes_its_prepared_codex_reader():
         assert "Codex" in str(exc) and "Claude start pause" not in str(exc), str(exc)
     else:
         raise AssertionError("a closed Codex account admitted a fresh read")
+    snap["accounts"]["codex"]["left"] = 80.0
+    # An owner hold or a pipe stop still refuses the fresh read even when Codex is open.
+    mod_path = ["src/RimMandrake/Pyrelands/Source/Test.cs"]
+    fx_hold = dict(fx, holds=lambda mod: {"mod": mod, "who": "owner", "why": "owner hold on Pyrelands"}
+                   if mod == "Pyrelands" else None)
+    try:
+        FR.route_fresh_read(Path(REPO), "1234567890abcdef", mod_path, router_fx=fx_hold)
+    except FR.beside.CouldNotLook as exc:
+        assert "owner hold" in str(exc).lower() and "Pyrelands" in str(exc), str(exc)
+    else:
+        raise AssertionError("an owner hold admitted a fresh read")
+    fx_stop = dict(fx, stops=lambda _req: "pipe off mod:Pyrelands (maintenance)")
+    try:
+        FR.route_fresh_read(Path(REPO), "1234567890abcdef", mod_path, router_fx=fx_stop)
+    except FR.beside.CouldNotLook as exc:
+        assert "pipe off" in str(exc), str(exc)
+    else:
+        raise AssertionError("a pipe stop admitted a fresh read")
     # A route that disagrees with the actual reader cannot silently start the Codex implementation.
     for provider, model in (("Gemini", "gemini-4-neon-high"), ("Codex", "gpt-6.1-sol")):
         wrong = dict(fx, router_route=lambda req, p=provider, m=model: {"provider": p, "model": m})
