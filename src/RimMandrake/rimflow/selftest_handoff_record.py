@@ -244,9 +244,10 @@ def t_a_narrow_row_comes_before_its_general_row():
         if "ticket" in mb and order.get(ma.get("ticket"), 0) < order.get(mb["ticket"], 3) and ma.get("ticket") != mb["ticket"]:
             return False
         return ma != mb
-    for a in rows:
-        for b in rows:
-            if a is not b and narrower(a, b):
+    for i, a in enumerate(rows):
+        for b in rows[:i]:
+            assert a["match"] != b["match"], "row %s duplicates row %s" % (a["id"], b["id"])
+            if narrower(a, b):
                 assert idx[a["id"]] < idx[b["id"]], "row %s is narrower than %s but comes after it" % (a["id"], b["id"])
     assert idx["fix-unknown-pilot"] < idx["fix-unknown-consult"] < idx["fix-unknown-first"]
     assert idx["clone-kept-third"] < idx["clone-kept"]

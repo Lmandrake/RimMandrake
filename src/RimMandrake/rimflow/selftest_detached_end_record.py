@@ -185,9 +185,20 @@ def t_switching_the_writer_back_to_shadow_brings_the_old_line_and_wake_back():
 
 
 def t_a_run_end_is_written_once():
-    r, *_ = end("once", state="done")
-    n = sum(1 for e in HR.read_events() if e.get("ev") == "record" and "run:" in str(e.get("evidence")) and r["evidence"].split(";")[0] in e["evidence"])
-    check(n == 1, "once: one record for one run end (%d)" % n)
+    r, _, _, unit, _ = end("once", state="done")
+    # Replay an owed finish with its hand-off already in the journal.
+    run_record = DH.read_record(unit)
+    run_record["finish_owed"] = True
+    DH.write_record(run_record)
+    _, run = runner_for()
+    rc, text = DH.finish(unit, now=T0 + 900, env=OK_ENV, runner=run,
+                         item_reader=lambda *_: {"state": "done", "notes": [],
+                                                 "rest": {"unit": unit, "sha": "5ec4452d7b"}},
+                         waker=lambda *_: "woke")
+    check(rc == 0 and text.startswith("FINISHED "), "once: the owed finish ran (%s)" % text)
+    events = [e["ev"] for e in HR.read_events() if e["ev"] in ("record", "repeat")
+              and (e.get("key") == r["key"] or str(e.get("evidence", "")).startswith("run:" + unit + ";"))]
+    check(events == ["record"], "once: exactly one end record and no repeat (%r)" % events)
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("t_") and callable(v)]
