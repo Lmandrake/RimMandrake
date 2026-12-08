@@ -201,18 +201,20 @@ def format_evidence(fields):
 
 
 def parse_evidence(evidence):
-    """Extract the result_fields JSON dict from a hand-off record's evidence string, or {} if absent/unreadable."""
+    """Extract the result_fields JSON dict from a hand-off record's evidence string; absent or unreadable fields read COULD NOT LOOK."""
     if not isinstance(evidence, str):
-        return {}
+        return _empty_result()
     idx = evidence.find(EVIDENCE_PREFIX)
     if idx < 0:
-        return {}
+        return _empty_result()
     start = idx + len(EVIDENCE_PREFIX)
     try:
         obj, _ = json.JSONDecoder().raw_decode(evidence, start)
     except ValueError:
-        return {}
-    return obj if isinstance(obj, dict) else {}
+        return _empty_result()
+    if not isinstance(obj, dict):
+        return _empty_result()
+    return {key: obj.get(key, COULD_NOT_LOOK) for key in KEYS}
 
 
 def _has_reading(parts, label):

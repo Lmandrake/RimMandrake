@@ -177,6 +177,8 @@ def free_text_end_still_routes():
                 wrec = wj_records[0]
                 check(wrec["to"] == expected_wj_to,
                       f"free_text_end_still_routes (whole_jobs): routed to {wrec['to']!r}, expected {expected_wj_to!r}")
+                check(JR.EVIDENCE_PREFIX in (wrec.get("evidence") or ""),
+                      f"free_text_end_still_routes (whole_jobs): evidence missing {JR.EVIDENCE_PREFIX!r}")
                 fields = JR.parse_evidence(wrec.get("evidence") or "")
                 check(isinstance(fields, dict) and set(fields.keys()) == set(JR.KEYS),
                       f"free_text_end_still_routes (whole_jobs): missing fields in evidence: {fields!r}")
@@ -197,6 +199,8 @@ def free_text_end_still_routes():
             if end_rec is not None:
                 check(end_rec["to"] == expected_dh_to,
                       f"free_text_end_still_routes (detached): routed to {end_rec['to']!r}, expected {expected_dh_to!r}")
+                check(JR.EVIDENCE_PREFIX in (end_rec.get("evidence") or ""),
+                      f"free_text_end_still_routes (detached): evidence missing {JR.EVIDENCE_PREFIX!r}")
                 fields = JR.parse_evidence(end_rec.get("evidence") or "")
                 check(isinstance(fields, dict) and set(fields.keys()) == set(JR.KEYS),
                       f"free_text_end_still_routes (detached): missing fields in evidence: {fields!r}")
