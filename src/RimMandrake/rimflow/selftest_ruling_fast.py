@@ -212,6 +212,25 @@ def t_at_most_five_lines():
           and open(rules).read() == RULES,
           "at-most-five-lines: a failed act stops the rest, names its cause and the undo in at most 5 lines (%r)" % out)
 
+    rules, d = setup()
+    publish = d.publish_ledger
+
+    def publish_ledger(msg):
+        result = publish(msg)
+        if any(entry[0] == "file" for entry in d.log):
+            raise RuntimeError("follow-up publish failed (planted)")
+        return result
+
+    d.publish_ledger = publish_ledger
+    rc, out = call(RF, d, rules, ["ITEM_A", "--said", WORDS])
+    follow = next((entry[1] for entry in d.log if entry[0] == "file"), "")
+    failure = next((line for line in out.splitlines() if line.startswith("FAILED")), "")
+    undo = next((line for line in out.splitlines() if line.startswith("UNDO")), "")
+    check(rc == 1 and follow and "FAILED at publish the follow-up" in failure
+          and "follow-up publish failed (planted)" in failure and "filed " + follow in failure
+          and "rimflow drop " + follow + " " in undo and len(out.splitlines()) <= 5,
+          "at-most-five-lines: failed follow-up publish names the cause and how to undo the filed item (%r)" % out)
+
 
 def t_the_conductor_route_cites_the_ruling():
     """--per-ruling (the Conductor's route): the acts run with the ruling cited and write nothing into standing_rulings.md."""

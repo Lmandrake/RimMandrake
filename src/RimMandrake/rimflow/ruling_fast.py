@@ -181,9 +181,11 @@ def run(o, doors, rules_path=None, out=None):
                "mod_owner_hold.json is written here, unpublished)" % ", ".join(holds) if holds else "",
                "; parked %s" % ", ".join(parks) if parks else "", sha1[:12], s1))
         step = "file the follow-up"
-        follow = follow_name
-        doors.file(follow, follow_up_title(o.item, event, o.said or "per standing ruling %s: %s" % (route, why),
+        doors.file(follow_name, follow_up_title(o.item, event, o.said or "per standing ruling %s: %s" % (route, why),
                                            o.section, holds, parks), o.item, why)
+        follow = follow_name
+        done.append("filed %s" % follow)
+        step = "publish the follow-up"
         sha3, _s3 = doors.publish_ledger("ledger: %s filed for the slow part of his ruling on %s" % (follow, o.item))
         say("FOLLOW-UP %s (owed, caused by %s): the CLAUDE.md rule line, lines that say the opposite, tickets he did not "
             "name%s: PUBLISHED %s" % (follow, o.item, ", the hold mirror" if holds else "", sha3[:12]))
@@ -191,8 +193,7 @@ def run(o, doors, rules_path=None, out=None):
         why = " ".join(str(e).split())[:400]     # cut-ok: one output line; the cause's head names it
         say("FAILED at %s: %s: %s. Done before it: %s" % (step, type(e).__name__, why, ", ".join(done) or "nothing"))
         say(undo_line(o.item, [d[5:] for d in done if d.startswith("held ")],
-                      [d[7:] for d in done if d.startswith("parked ")], follow if step != "file the follow-up"
-                      else ""))
+                      [d[7:] for d in done if d.startswith("parked ")], follow))
         return 1
     say(undo_line(o.item, holds, parks, follow))
     return 0
