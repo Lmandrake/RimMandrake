@@ -4940,3 +4940,73 @@ Outcome: CLEAN
 - what: Read all ten files whole against their pages and tests. `selftest_step_three.py` passed 7 of 7 (`boundary_check.py`: 7 of 7 covered). `selftest_accept_step_three.py` passed 7 of 7 with temp-dir isolation. `selftest_handoff_record_settled.py` passed 4 of 4 and `selftest_handoff_record.py` passed all checks on `handoff_routes.json`. `router_day_boundary.md` covered 9 of 9 (`selftest_accept_router_sim_shapes.py`: 9 of 9). Marked all ten clean at `77b6f21ac6f`. `gemini_scan_census.py` reads `RESULT: 0 left of 2328 matched`.
 - landed: main (10 clean records and this log entry)
 - machine: nothing
+
+## DEF_AUDIT Abyss   Tue Dec  8 01:06:07 PST 2026
+- files: 47 XML files under src/RimMandrake/Abyss/
+- result: AUDIT 0
+- what: Parsed all 47 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 1 could not look (`Abyss_Rename.xml` targeting third-party `GR_Nighthrumbo`). `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_Abyss (36f9cd32813); log on main
+- machine: nothing
+
+## DEF_AUDIT BlueDesert   Tue Dec  8 01:10:32 PST 2026
+- files: 24 XML files under src/RimMandrake/BlueDesert/
+- result: AUDIT 0
+- what: Parsed all 24 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_BlueDesert (db32a7a83c1); log on main
+- machine: nothing
+
+## DEF_AUDIT Cauldron   Tue Dec  8 01:10:32 PST 2026
+- files: 41 XML files under src/RimMandrake/Cauldron/
+- result: AUDIT 0
+- what: Parsed all 41 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 1 could not look (`RM_CrystalMit_VEFThinkTree.xml` testing third-party `VEF_AnimalWeirdEater`). `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_Cauldron (b9f5309354c); log on main
+- machine: nothing
+
+## DEF_AUDIT ColdStorage   Tue Dec  8 01:10:32 PST 2026
+- files: 16 XML files under src/RimMandrake/ColdStorage/
+- result: AUDIT 0
+- what: Parsed all 16 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 1 could not look (`ColdStorage_LWMDeepStorage.xml` FindMod `LWM's Deep Storage`). `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_ColdStorage (89cbcb2d92c); log on main
+- machine: nothing
+
+## DEF_AUDIT Contagion   Tue Dec  8 01:10:32 PST 2026
+- files: 46 XML files under src/RimMandrake/Contagion/
+- result: AUDIT 0
+- what: Parsed all 46 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_Contagion (5ab30fa8a6a); log on main
+- machine: nothing
+
+## DEF_AUDIT CrackedLands   Tue Dec  8 01:10:32 PST 2026
+- files: 32 XML files under src/RimMandrake/CrackedLands/
+- result: AUDIT 0
+- what: Parsed all 32 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_CrackedLands (1421eabba0d); log on main
+- machine: nothing
+
+## DEF_AUDIT Cuisine   Tue Dec  8 01:10:32 PST 2026
+- files: 16 XML files under src/RimStarWars/Cuisine/
+- result: AUDIT 0
+- what: Parsed all 16 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 1 could not look (`RSW_VceRationSealer.xml` FindMod `Vanilla Cooking Expanded`). `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_Cuisine (8a9dd873c30); log on main
+- machine: nothing
+
+## DEF_AUDIT DeepDrill   Tue Dec  8 01:10:32 PST 2026
+- files: 4 XML files under src/RimMandrake/DeepDrill/
+- result: AUDIT 0
+- what: Parsed all 4 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_DeepDrill (0ed1981d8cc); log on main
+- machine: nothing
+
+## DEF_AUDIT EnvironmentalHazards   Tue Dec  8 01:10:32 PST 2026
+- files: 35 XML files under src/RimMandrake/EnvironmentalHazards/
+- result: AUDIT 0
+- what: Parsed all 35 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_EnvironmentalHazards (018b63c7a50); log on main
+- machine: nothing
+
+## DEF_AUDIT ExplosiveGrowth   Tue Dec  8 01:10:32 PST 2026
+- files: 6 XML files under src/RimMandrake/ExplosiveGrowth/
+- result: AUDIT 0
+- what: Parsed all 6 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
+- landed: branch outside-review/DEF_AUDIT_ExplosiveGrowth (9f5815029ae); log on main
+- machine: nothing
