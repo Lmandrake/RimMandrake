@@ -4919,3 +4919,10 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `56620cd5d` -> `fc6b9f39b`). `./sync` (RC=0), Kind 1 open `READ_FIX` list (RC=0), Kind 2 open new-machinery review list (RC=0), `fresh_reader.brief_block` (RC=0), `fresh_reader.py holds` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0 at `55f7e6f06`; re-checking after `fc6b9f39b`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), Kind 5 def audit (136 mods with `About/About.xml`, 15 audited on main/branches, 121 remaining).
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+## SCAN_UNREAD_PIPELINE work-router boundary and gemini-first test metadata (2 files)   Mon Dec  7 23:55:06 PST 2026
+- files: design/specs/2026-12-01-work-router/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_router_plan_gemini_first.py.json
+- result: CLEAN
+- what: Read both files whole against `work_router.py` and its tests. `boundary_check.py` covered 34 of 34 promises on `work-router/boundary.md`. `selftest_work_router.py` passed 36 promises. `selftest_accept_router_plan_gemini_first.py` passed 4 of 4 tests with temp-dir isolation. Metadata inputs and test path exist and match. Marked both clean at `91b3c6dda0a`. `gemini_scan_census.py` reads `RESULT: 0 left of 2320 matched`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
