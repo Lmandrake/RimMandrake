@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 39.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.5694178000000001
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Muddal__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['STYLE_OFF', 'SCALE_WRONG']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "7efff6b137624e3d0d880a72ec0f9e4354476ff932bdb8e4a0b9b5477b6c0a0e",
+  "east.png": "4adcbd93326363529337250a6d95ee37cec78376d7a80c7a1ff44524d6fa46fe",
+  "north.png": "cf9f9997210eff20f8e3afc72689a34aaa3df9495d508af95dc190231577a7c3",
+  "scale.png": "9bbb74c053cae4d521fea1e8430da8fbefbb44a2f1ba11e8ae8846702c09897f",
+  "siblings.png": "006c9c8e9854fa50d88da7b0e5cff8a9e9a4e374bbc8c8de6d14af4abc7b12ba",
+  "facings.png": "16c6c3e9247d18c9792c39c6393355e3c709b0909f66210db39685e8568237d5"
+ },
+ "source_sha256": {
+  "south": "7efff6b137624e3d0d880a72ec0f9e4354476ff932bdb8e4a0b9b5477b6c0a0e",
+  "east": "4adcbd93326363529337250a6d95ee37cec78376d7a80c7a1ff44524d6fa46fe",
+  "north": "cf9f9997210eff20f8e3afc72689a34aaa3df9495d508af95dc190231577a7c3",
+  "scale": "167a08a41b70610a5d820f1e7074ffa3215590dd0ea363243fc76102882d164e",
+  "siblings_RM_Muddal_south": "8df96b7334a52a5c0f82af258d0eb58c13b7a2be1515409eb02a7e32b6c3b4e4",
+  "siblings_RM_Muddal_east": "adab4d5e55d5d3bd20c5420d70e8b513f63a09ea3be300bbda0d6b0204fb9c4f",
+  "siblings_RM_Muddal_north": "b1498a2d77f177c8e24576f44377cf68e12805a3ee3f22697b804b203789e539"
+ }
+}

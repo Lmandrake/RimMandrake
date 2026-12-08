@@ -1,0 +1,122 @@
+[
+ {
+  "id": "arteval_RM_RustNipperJuv__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_RustNipperJuv__variant",
+  "prompt": "A young rust nipper, a juvenile walker-type creature, shown as a single sprite on a transparent background. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. Body plan, the same as the adult rust nipper at a smaller scale: a compact armoured fore-body with two raised pincers held forward, and a long, tapered, segmented abdomen that is the longest part of the body and ends in a pointed tail spike. The silhouette is tall and narrow in the front and rear views and long in the side view, never a wide, low, round dome. Colouring: tan shell, with plates slightly softer and paler than the adult's because the shell has not hardened yet. Faintly glowing eyes, dim and barely lit, the one departure from the adult. Facing: in the front view, eyes toward the viewer, the long segmented abdomen rises behind the head to a tall tail spike above the body and the pincers reach forward at the sides of the face. In the rear view, seen from behind, the long abdomen runs down toward the viewer from the raised pincers at the top, the back and tail fill the view, and the eyes are hidden. In the side view, the long body ends in a raised tail spike. The same long, pointed abdomen turns with the body in every view, with the same segment count and the same taper. reference: none.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: OWNER_NOTE_IGNORED, SIBLING_MISMATCH, F_INCONSISTENT, OWNER_NOTE_IGNORED, SIBLING_MISMATCH, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj2",
+  "drawsize": 0.8,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/RustNipper/RustNipperVariant"
+ },
+ {
+  "id": "arteval_RM_SiltLampreyJuv__variant__rc2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_SiltLampreyJuv__variant",
+  "prompt": "A RimWorld creature sprite sheet of the gillclamper, the young silt lamprey: a slick, near-black eel the length of a forearm, finned along its back and belly, with a round sucker-mouth at the head end ringed with rows of hooked pale teeth. Three views, all on a transparent background, in painterly vanilla RimWorld style, realistic, with soft painted edges; value and colour contrast against the ground carry the silhouette. The east view is a side view of the long slender eel, head toward the right, as in the kept render, and it stays exactly as it is. The south view is the front view, seen from the front, with the round toothed sucker-mouth toward the viewer at the lower end and the eyes toward the viewer; the long eel body trails away from the mouth up the canvas as one continuous ribbon, with the dorsal fin, the belly fin and the tail fin visible, about four to five times as long as it is wide, filling the same canvas height as the adult eel's south view. The north view is the rear view, seen from behind, with the tail fin nearest the viewer at the lower end and the long finned eel body running up the canvas to the far head end, the sucker-mouth and eyes hidden; its silhouette is as long and trailing as the adult eel's north view. Match the pose, body curve, body length and canvas scale of the kept adult sibling south and north sprites, drawn in the gillclamper's own colouring: slick near-black skin with a faint wet sheen, pale hooked teeth. Same body plan and palette in every view.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: SIBLING_MISMATCH, SIBLING_MISMATCH",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj2",
+  "drawsize": 0.8,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/SiltLamprey/SiltLampreyVariant"
+ },
+ {
+  "id": "arteval_RM_Gristleswarm__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Gristleswarm__variant",
+  "prompt": "A knee-high scuttler of plate and gristle, a single creature sprite for a RimWorld colony game. Warm brown back plates, crazed with a cracked pattern like dried mud, overlap over a low segmented body on jointed legs. At every leg joint and in the seams between the plates, the exposed gristle is a leathery desaturated grey, with a pale grey-pink in the freshest seams. This grey is clearly cooler and duller than the warm brown plates, so the gristle reads as exposed fibrous tissue between the plates. The plates stay warm brown and the joints stay grey. Keep the body shape, proportions, stance and plate layout of the reference image, and change only the joint colour. Painterly vanilla RimWorld style, realistic, soft painted edges, value and colour contrast against the ground carry the silhouette, transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj2",
+  "drawsize": 0.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Gristleswarm/RM_GristleswarmVariant"
+ },
+ {
+  "id": "arteval_RM_SootGristleswarm__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_SootGristleswarm__variant",
+  "prompt": "A soot gristleswarm, the ash-country gristleswarm run through the chimney: the same small armoured many-legged swarm crawler, with the adult's body plan, plated back, leg arrangement, stance and silhouette. Its colouring is a deliberate, designed variant. The whole body is deep soot-black, darkest in the creases between the plates. Smooth, wet, grease-sheened highlights in warm grey-brown run along the plate edges, the curve of the back and the leg joints, so the body looks slick and oily. Two small glowing ember eyes, orange-red with a bright hot core and a soft warm halo, are the warmest and brightest points of the picture, with a few faint ember-orange glints in the plate seams. The warm ember glow and wet sheen make it clearly distinct from the pale adult. Plates and legs are shaded with smooth painterly value gradients and long continuous dark creases, in clean, hand-painted, realistic vanilla RimWorld style. Highlights are soft, blended brush strokes. Soft painted edges; value and colour contrast carry the silhouette. Transparent background. Three views of the same animal: the south view is a front view with both ember eyes toward the viewer. The east view is a side view with the one ember eye visible. The north view is a rear view, seen from behind, showing the back plates and rear legs, with the eyes hidden. Reference: use the adult gristleswarm's kept views for body plan and silhouette only. Colour, sheen and shading come from the words above.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DESC_MISS, STYLE_OFF, OWNER_NOTE_IGNORED, STYLE_CARTOON",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj2",
+  "drawsize": 0.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_SootGristleswarm/RM_SootGristleswarmVariant"
+ },
+ {
+  "id": "arteval_RM_Sootgrazer__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Sootgrazer__variant",
+  "prompt": "A sootgrazer, a heavy slab-shouldered grazer that feeds on falling ash like pasture, for a RimWorld creature sprite on a transparent background. The body plan matches the kept adult render: a broad, deep barrel body, thick rounded slab-like shoulder plates, sturdy legs, and a low head carried near the ground. The nostrils are fringed with fine comb-like filter bristles. The hide is the exact flat grey of settled ash: pale ash-grey on the lit upper planes, a soft mid ash-grey over most of the body, and deep charcoal-grey in the shadows. Darker grease-streak shadows run down the shoulders, ribs and flank, painted as broad soft-edged streaks that are clearly darker than the surrounding hide and follow the curve of the body. Painterly vanilla RimWorld style, realistic, with smooth blended brushwork. Surfaces are modelled with continuous soft tonal gradients: a bright highlight on the top of the barrel and the shoulder plates, rich midtones across the flank, and deep shadow under the belly, behind the shoulders and between the legs. Large smooth gradients give the rounded shoulder plates and the flank their weight and volume. Soft painted edges; value and colour contrast against the ground carry the silhouette. Every facing shows the same animal in the same colouring and the same painted shading as the kept adult sibling. The front view has the eyes and the bristle-fringed nostrils toward the viewer, the side view shows the full profile with the shoulder plate and flank, and the rear view, seen from behind, shows the haunches and tail with the eyes hidden.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, STYLE_OFF",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj2",
+  "drawsize": 0.95,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Sootgrazer/RM_SootgrazerVariant"
+ },
+ {
+  "id": "arteval_RSW_Screecher__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Screecher__variant",
+  "prompt": "A screecher, a large pollution-mutated corvid, in the pollution-variant colouring. The body plan is the kept adult's: a heavy crow-like bird with a thick strong beak that opens wide for stunning cries, gaunt mutated shoulders, folded wings with long primary feathers, scaled legs and sharp dark claws, standing on the ground as a walker. The variant colouring is a smooth, even recolour of the adult's palette: feathers shift to a sickly toxic hue with the adult's value structure kept, and every transition between tones is a gradual painted blend. Shoulders, upper wings, claws, belly and legs carry the same smooth tonal gradation as the rest of the body. The silhouette matches the adult's shape exactly and the painted feather detail matches the adult's brushwork. Soft painted edges; value and colour contrast against the ground carry the silhouette. Realistic painterly vanilla RimWorld style with natural lighting from the upper left and soft ambient shading. Transparent background. Views: south is the front view, with the eyes and open beak toward the viewer; east is the side view, with the head, body and legs in profile.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, STYLE_OFF",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj2",
+  "drawsize": 1.8,
+  "module": "walker",
+  "target_texpath": "swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/Screecher/ScreecherVariant"
+ }
+]

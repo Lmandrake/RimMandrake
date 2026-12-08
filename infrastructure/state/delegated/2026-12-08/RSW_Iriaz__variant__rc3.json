@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 42.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.5065852000000001
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 33.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Iriaz__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DEPARTURE_MISSING', 'F_INCONSISTENT']; polish []",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "25cc09ed18f1ca867a80aefa00fa1f56eb2b42dd78e23ad6b688bbadd4eb4c0c",
+  "east.png": "139b01d69a456286af6c3164045a68aa55f3b52448a7849134bc2b3cc6078cb6",
+  "north.png": "e1b40db5566ac2e146f4d75af9183504a7058aad37c9774000f80beae3debf8a",
+  "scale.png": "509162a020f90ef3f13e847816ff4e8fb1b0f357cc3cd1b1102a7e92a0af9db2",
+  "siblings.png": "0b54b6a4819b60da7cabb8f41e8d0edebc8b2572e256a0be097c6e05c16112ba",
+  "facings.png": "21ed776b1fbc416c3b9abe1b43cb155c7f81a0160e6579e01ad3bd3cefffd493"
+ },
+ "source_sha256": {
+  "south": "25cc09ed18f1ca867a80aefa00fa1f56eb2b42dd78e23ad6b688bbadd4eb4c0c",
+  "east": "139b01d69a456286af6c3164045a68aa55f3b52448a7849134bc2b3cc6078cb6",
+  "north": "e1b40db5566ac2e146f4d75af9183504a7058aad37c9774000f80beae3debf8a",
+  "scale": "d15bd472fbd2a637ef42aff5fafb5466a35959a6ab05746c27b4e7f289dabf2c",
+  "siblings_Iriaz_south": "f094aac1dd4e441fc7da112129d0926cab1c26acb8a81ed9e7d1c137efb7a684",
+  "siblings_Iriaz_east": "194f1deddfdebe55eee756e4ca6cb6cce6dcb255fe1384f42e29525cf584e4d4",
+  "siblings_Iriaz_north": "f5306e2f56ebb9f110d1984dd4e570262ac8b646d29abb41a252d6f46b1fa58f"
+ }
+}

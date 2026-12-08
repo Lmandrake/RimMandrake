@@ -1,0 +1,76 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 46.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4888904
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 21.2
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Eesh__variant",
+ "decision": "ESCALATE",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['F_INCONSISTENT', 'MATERIAL_PAINT']",
+  "gpt regen: unsettled ['K1'], own blocking ['STYLE_OFF']",
+  "still failing after 3 regen rounds \u2014 one line to the owner"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "a004a5d9e1538d3cff2d4e7d4709f63858f95852471e7de220ca21b7b60febf4",
+  "east.png": "9ae47ad5fc507d266674a28ddfa18d328ab33947f4307ac1f20d10aedc53e2e6",
+  "north.png": "4ff660a4cad696aba851494902460a5a39b81dc811a87507f5ab31141a13eff3",
+  "scale.png": "596d9103ef098709787439e80442a45521526aa0fe1760965280ae7cccd1245d",
+  "siblings.png": "98b96528496ec276d475706d5c06e58fd1ab8ca702427a1fee4525268cfa02b6",
+  "facings.png": "80d8f5897861ca7f1ef63a7a310de2069c4ddb9cea40524135d9d429a8db7c25"
+ },
+ "source_sha256": {
+  "south": "a004a5d9e1538d3cff2d4e7d4709f63858f95852471e7de220ca21b7b60febf4",
+  "east": "9ae47ad5fc507d266674a28ddfa18d328ab33947f4307ac1f20d10aedc53e2e6",
+  "north": "4ff660a4cad696aba851494902460a5a39b81dc811a87507f5ab31141a13eff3",
+  "scale": "e24402f3e93a9771e7115212918ce222bddc9aeb9948099f806a7ed5941b4509",
+  "siblings_RM_Eesh_south": "9991625f8cf03c92c581d0bca49b0ca8f42fd92e24a49ba5a7b8b0dbe0e09a70",
+  "siblings_RM_Eesh_east": "1323da1a2c5077e80f567d1de8be151a99cc6a3c5340da89a8d9e5f21272d541",
+  "siblings_RM_Eesh_north": "512b36294b63eb31d70c4da0c9cd1849c4e5d27c3304cd2bd1f708f0bf52ffa7"
+ }
+}

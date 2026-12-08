@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 34.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.45692999999999995
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Skarrin__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c30af81a2dab0c6c47439656126f85df984b5e2205bd0c6d6a62c20bf64623f8",
+  "east.png": "4fce09da91974c65faeba91676613f8a04a7425bafc6181a547807c1222f0c29",
+  "north.png": "f8086b35bf5bc80363d49978b9c00aaccac55e28cfa381679b9c0ac89cfc02f8",
+  "scale.png": "8b86c2a12a617e59896eaa20e291961b733aa5da84da953c327afbf590f38962",
+  "siblings.png": "a8170884aa184a1112ac2405e845a220b0834be1030b91e835dc2521d30cc83c",
+  "facings.png": "27db3fb5e67e5446ba0f4b6493ec876a7858cc583c774a09121fcfa1ae9f09c0"
+ },
+ "source_sha256": {
+  "south": "c30af81a2dab0c6c47439656126f85df984b5e2205bd0c6d6a62c20bf64623f8",
+  "east": "4fce09da91974c65faeba91676613f8a04a7425bafc6181a547807c1222f0c29",
+  "north": "f8086b35bf5bc80363d49978b9c00aaccac55e28cfa381679b9c0ac89cfc02f8",
+  "scale": "d1d03e12969df2e85568196520ae9417be39cd0f294cab0b6a18d1ab683416a9",
+  "siblings_RM_Skarrin_south": "51d6e1b459d7282c65e1abc985777d1442d6c0035b1bc82d7ec34afa0b4731da",
+  "siblings_RM_Skarrin_east": "685ef6d307c92237bc4f55cd962e60838dbb37779df6e4e387f300651e8297af",
+  "siblings_RM_Skarrin_north": "4fc5e4a9a54a051f2f5fb09f5c92bb7b0b761a3f9d74cf054dbc9080097e4ab1"
+ }
+}

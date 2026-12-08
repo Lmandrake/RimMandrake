@@ -1,0 +1,62 @@
+[
+ {
+  "id": "arteval_RSW_Screecher__variant__rc2_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Screecher__variant",
+  "prompt": "RimWorld creature sprite, walker, a screecher: a large corvid mutated by pollution. It stuns prey with its cries while it attacks and hunts in packs. Keep the body plan and the colouring of the previous render exactly: heavy corvid bill, broad folded wings, strong legs and feet, long tail, and the inflated throat sac that powers the cry. Realistic painterly vanilla RimWorld style on a transparent background. Soft painted edges on every view; value and colour contrast against the ground carry the silhouette. Each feather, limb, chest, throat-sac, tail and foot boundary is one smooth, unbroken painted transition, and the outermost pixels take the tone of the neighbouring plumage, a slightly darker or lighter shade of the same colour. Limbs, chest, throat sac, tail and feet are continuous solid painted shapes. South view: front view, eyes toward the viewer, throat sac and chest facing the viewer. East view: side view in profile, tail, legs, belly and feet each one clean solid shape with a clear value step from the ground. North view: rear view, seen from behind, showing back, folded wings and tail, eyes hidden. Even soft lighting from the upper left, consistent across all three views.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: STYLE_OFF, STYLE_OFF",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rk0",
+  "drawsize": 1.8,
+  "module": "walker",
+  "target_texpath": "swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/Screecher/ScreecherVariant"
+ },
+ {
+  "id": "arteval_RM_Ullai__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Ullai__variant",
+  "prompt": "A tall, light-boned grazing animal, the burn-following variant of the ullai, drawn as a RimWorld creature sprite in the painterly vanilla RimWorld style, realistic, on a transparent background. It has a long slender neck, a narrow chest, a light frame and long thin legs. The back, neck and flanks are an ash-grey, a cool mid-light grey with a faint dusty warmth. The belly, chest underside and inner thighs are a soot-cream, a pale warm cream slightly dulled by ash. The lower legs, from just below the knee and hock down through the hooves, are deep sooty black, a value far darker than the cream body, with restrained cool-grey highlights that keep the black readable at normal play scale. The head and muzzle follow the ash-grey and cream of the body, with the eyes set in the face. The tail matches the ash-grey of the haunches. Soft painted edges; value and colour contrast against the ground carry the silhouette. The edge of the body is one continuous, evenly toned dark painted transition around the neck, chest, belly and flanks. Soft light, gentle shading inside the form, fine fur texture.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: SIBLING_MISMATCH, OWNER_NOTE_IGNORED, DEPARTURE_MISSING, SIBLING_MISMATCH, OWNER_NOTE_IGNORED, DEPARTURE_MISSING; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rk0",
+  "drawsize": 2.0,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/Pyrelands/Ullai/UllaiVariant"
+ },
+ {
+  "id": "arteval_RSW_Pufferpig__variant__rc2_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Pufferpig__variant",
+  "prompt": "A Pufferpig variant, a small barrel-bodied herbivore for a RimWorld sprite, game-ready, transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. The body is a compact rounded barrel on short sturdy legs, with a flexible, tapering, mobile snout that curls and probes the ground to find buried minerals (a flexible snout, distinct from a pig's rigid flat disc snout). The hide is a warm brown-amber: amber-brown fur over the back and flanks with a lighter amber belly and muzzle. The eyes are clearly blue-teal: a saturated blue-teal iris with a dark pupil and a small bright highlight, the same blue-teal as the adult Pufferpig's eyes, set against the warm amber hide so they read at a glance. The brown-amber recolour covers the hide only; the eyes keep the adult's blue-teal. In the front view (south), the face looks toward the viewer with both blue-teal eyes visible. In the side view (east), the profile shows the near blue-teal eye and the flexible snout. In the rear view (north), the view shows the rear: back, short tail and haunches, with the eyes hidden. Keep the body plan, proportions and brown-amber hide palette from the previous render; change only the eye colour to blue-teal.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rk0",
+  "drawsize": 1.5,
+  "module": "walker",
+  "target_texpath": "swanimals/Pufferpig/PufferpigVariant"
+ }
+]

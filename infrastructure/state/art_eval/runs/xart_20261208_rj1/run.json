@@ -1,0 +1,18 @@
+{
+ "run_id": "xart_20261208_rj1",
+ "test": false,
+ "started": "2026-12-08T06:42:46-08:00",
+ "subjects": [
+  "RM_Muddal__variant",
+  "RM_Shulla__variant",
+  "RM_Krizzak__variant",
+  "RSW_Whisperbird__variant",
+  "RM_Noolim__variant",
+  "RM_Ullai__variant",
+  "RSW_Iriaz__variant",
+  "RM_Dhuvvox__variant",
+  "RM_Visceral__variant",
+  "RSW_Silooth__variant"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

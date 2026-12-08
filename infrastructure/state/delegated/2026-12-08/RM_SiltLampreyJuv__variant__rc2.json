@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 41.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4712834
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 15.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_SiltLampreyJuv__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "aeb2338bc1b1456911551f93698fe41aaa6f5183cef3debb1b649b93f7d3cf2a",
+  "east.png": "cf822df573f369b9114a405f0a795c22c18651c972a7cf17834439e8c9b55cb0",
+  "north.png": "c615872b5bf2dcec512721c9e399d187046ee6604c9d4db43be0ab79709e0103",
+  "scale.png": "349e2ff41f07e76262f1b65d43204999e3c79da655649f0e29cc3efabfff7cc6",
+  "siblings.png": "fe8e8908c45a4c7c43f329a9c3890960d6bb4f6210258be2243ca81c2e91b262",
+  "facings.png": "e3d868fe59735c4de507784f487d11625f603ef25c2e2b49be532a747b287d5b"
+ },
+ "source_sha256": {
+  "south": "aeb2338bc1b1456911551f93698fe41aaa6f5183cef3debb1b649b93f7d3cf2a",
+  "east": "cf822df573f369b9114a405f0a795c22c18651c972a7cf17834439e8c9b55cb0",
+  "north": "c615872b5bf2dcec512721c9e399d187046ee6604c9d4db43be0ab79709e0103",
+  "scale": "20d916c1b79728d1b99f87bb8014fe2a805735781255ce3b52c731fa6dc0c988",
+  "siblings_SiltLamprey_south": "c170650ae040ebdc32af7b43bbc767a3c37a752df3923b8fe384ffb1dea3e3eb",
+  "siblings_SiltLamprey_east": "2b06c700cbaf2ee003dddfe5f1ffc178e143475472d9fbce0cce6b0a8aee1e15",
+  "siblings_SiltLamprey_north": "d03cf4392a85fa3c1fa015c3e7eabb22fa632a26bde7e6e748a2d89ab00a0ac5"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.46858619999999995
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Krykna__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "b79e36a6812e0c1e02d4516304f0793cb5f41dfad1895ab52b14149995102bc4",
+  "east.png": "cad486ed63c7702c0b9a448f02f9224fd59b9bb06eb759dfbed49ef2649baca0",
+  "north.png": "1a84c8818e1e62bb43d277991a32654e8f22e33e98c99e887b3400da77e4d0fa",
+  "scale.png": "7fe845344254153933dc5595f3f93309b3c70c7ab6dbe6de8f2618dd177d961e",
+  "siblings.png": "7a99cd6d3cdaef6945f6c6274981bc53ae1b6a9827f731d27a2be479370df3fc",
+  "facings.png": "14140e5ab851e951fa21256ebb027dda89a57d6c50e561c666a5a6bdee2d5acc"
+ },
+ "source_sha256": {
+  "south": "b79e36a6812e0c1e02d4516304f0793cb5f41dfad1895ab52b14149995102bc4",
+  "east": "cad486ed63c7702c0b9a448f02f9224fd59b9bb06eb759dfbed49ef2649baca0",
+  "north": "1a84c8818e1e62bb43d277991a32654e8f22e33e98c99e887b3400da77e4d0fa",
+  "scale": "b771ba047e82a18260e4b97c3bf2a2417b33b7dd2181dbce3312a83cb2af73fc",
+  "siblings_Krykna_south": "f37f0563e75c97676fbdc55ca77b22517ec1f248a9d720f4fde1c0ffac1600a8",
+  "siblings_Krykna_east": "37952e2a5ba094400055f10f8f56a7f668717dc95e0a3eafefda91b894e3f5ce",
+  "siblings_Krykna_north": "8cb8d8dfabb36a016fc16d4aae08b9f39d582cfedd14b0ae9245938431895eba"
+ }
+}

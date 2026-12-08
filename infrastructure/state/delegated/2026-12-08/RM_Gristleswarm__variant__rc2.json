@@ -1,0 +1,84 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 38.0,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4638866
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.9
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 14.8,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.1565898
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Gristleswarm__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['LEGIB_32']",
+  "gpt regen: unsettled ['K1'], own blocking ['DEPARTURE_MISSING']",
+  "same picture already REGEN in run xart_20261205_rc2 as round 2: round not advanced"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "794a39a64746ed4e55724ea369cb5d562ea0556e87a31a8c87dc1fa5ab635d43",
+  "east.png": "d94829d946869dd79c819f8f9ec4d6bdb129e0f0a21cc074d32986deb5de3949",
+  "north.png": "9563e08e5b066d85e57e22d882d0714d09ae7bb0a1dafbc12d95c4bc3a2b7f59",
+  "scale.png": "c2a17b9c6d1c91a625b26f9706a5c3051993d07a3a15217a1e3dd84b6e865b6e",
+  "siblings.png": "c38083ea3ca5bdbb3a35f589e878e99c7708e2022def3c52aee042a41c2e288e",
+  "facings.png": "1096da3208f409f757a5fbdfc8436409ef9587dcbc648aaf8dbebd16d13a9ad4"
+ },
+ "source_sha256": {
+  "south": "794a39a64746ed4e55724ea369cb5d562ea0556e87a31a8c87dc1fa5ab635d43",
+  "east": "d94829d946869dd79c819f8f9ec4d6bdb129e0f0a21cc074d32986deb5de3949",
+  "north": "9563e08e5b066d85e57e22d882d0714d09ae7bb0a1dafbc12d95c4bc3a2b7f59",
+  "scale": "4639fbf1172040d58b73c7ba941a63df9783fe8cfe001ff3b83fdb59486c1758",
+  "siblings_RM_Gristleswarm_south": "06f3762cf5e647249c30f53d6d80bc0d6bd13834ee1a7111e18ca6510a4e9dc3",
+  "siblings_RM_Gristleswarm_east": "2b9be6100e45adb6c14d2cf6baad8be7b9e65ad741abf1a73ead648413c0368f",
+  "siblings_RM_Gristleswarm_north": "c4f7cb6f611c7ae2c880b15c217616c0de31e1606e3722a78d2d557c7d0666eb"
+ }
+}

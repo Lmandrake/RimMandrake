@@ -1,0 +1,84 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 46.4,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4804986
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 42.1
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 21.4,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.16068179999999999
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Dhuvvox__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said weak); blocking ['DEPARTURE_MISSING', 'DESC_MISS', 'OWNER_NOTE_IGNORED', 'STYLE_OFF']; polish ['LEGIB_32', 'F_NORTH_FACE']",
+  "gpt regen: unsettled ['K1', 'K2'], own blocking ['DEPARTURE_MISSING']",
+  "same picture already REGEN in run xart_20261205_rc1 as round 3: round not advanced"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "df60d502ccb024ae22ba9d2bbbdee5e04d117ce1872cdd720f8a8b3dba992fbf",
+  "east.png": "2e524450a39f125c81e218b249817e112c1c70e101856908e3baa56b1bd9a3bc",
+  "north.png": "11cd5cb9f385682c53048b6a106fc38e551b9b93153b5760cb9b41addcce4fdc",
+  "scale.png": "cdb4db33facd948ddb69b245ddb8f0b0e322e77b4c083dff2d92e5c065b23d4a",
+  "siblings.png": "b54af51996173841a19d0cdb9b98eebc4e15d883ec696fb50ae1191de2b74859",
+  "facings.png": "a72c78988ac05ee49695b03db40d6b197547f98172a7cdfc5ef49f127d070739"
+ },
+ "source_sha256": {
+  "south": "df60d502ccb024ae22ba9d2bbbdee5e04d117ce1872cdd720f8a8b3dba992fbf",
+  "east": "2e524450a39f125c81e218b249817e112c1c70e101856908e3baa56b1bd9a3bc",
+  "north": "11cd5cb9f385682c53048b6a106fc38e551b9b93153b5760cb9b41addcce4fdc",
+  "scale": "f53333139f9131c46918ecb05476f17b9f29b8b6731719e38d4028c0fef51154",
+  "siblings_RM_Dhuvvox_south": "3d09d47e34229535633839719b8e1e0350daebee0240a00c4d3dce5a098d70d5",
+  "siblings_RM_Dhuvvox_east": "7e77836d9e43fc3954d8c076f059fe17589711394b84b3558cb54e5fa16ee4e2",
+  "siblings_RM_Dhuvvox_north": "e65bc87a25ee498ce9595038e365ca96e58b84f1e7316159a29a6ecf1a058b7c"
+ }
+}

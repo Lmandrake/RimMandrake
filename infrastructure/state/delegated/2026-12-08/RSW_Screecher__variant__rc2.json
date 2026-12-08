@@ -1,0 +1,83 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 53.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.5402786
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 40.2
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 18.7,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.1600958
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Screecher__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['F_NORTH_FACE', 'F_TOPDOWN']",
+  "gpt regen: unsettled ['K1'], own blocking ['STYLE_OFF']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "acc2422a82b08cdcdeaf047b5bf5f0d3563829c95e0a0a0b7acf4b95cff70da5",
+  "east.png": "c02f1496f5df36ad4cd86de7c9eb29b43f1afef5cd13ae5eef60e72c389d6942",
+  "north.png": "2a3a48c78daceef705c340bd7a288e76a98ec7aa24d4a4416d2aa3cc2421d4fb",
+  "scale.png": "ab28498888e0109c55a710accd86381e69f1bb2d361d2e64fe7c980a2e75cf29",
+  "siblings.png": "a6befac0c2f6e918ba9521edae4e217153efafb86d5db01c5bf53345d246652c",
+  "facings.png": "6d62cb73f2522958d13f84d6ba1b3b900026f3f0942503efaf32595526f11775"
+ },
+ "source_sha256": {
+  "south": "acc2422a82b08cdcdeaf047b5bf5f0d3563829c95e0a0a0b7acf4b95cff70da5",
+  "east": "c02f1496f5df36ad4cd86de7c9eb29b43f1afef5cd13ae5eef60e72c389d6942",
+  "north": "2a3a48c78daceef705c340bd7a288e76a98ec7aa24d4a4416d2aa3cc2421d4fb",
+  "scale": "594ba912cd707d1cd7aad2a1f1182e00a44cafcc3337c2f9a2111aea9b4632f5",
+  "siblings_Screecher_south": "c285bf38d436c1ab2493c979616cde6e6bff9fa0038f76ada8b9578cda79741f",
+  "siblings_Screecher_east": "47c429684e185a6457c9896b64a7d62cb84fb95a575efbfe4b591cff21a2701a",
+  "siblings_Screecher_north": "8758ba9fbb3d5574caf8ad3e5ed193b21108cded00c5bc98cdb1db3ac179e928"
+ }
+}

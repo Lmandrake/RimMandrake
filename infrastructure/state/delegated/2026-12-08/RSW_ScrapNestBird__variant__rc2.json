@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.2,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.47196299999999997
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 14.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_ScrapNestBird__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT']; polish ['FLYER_WINGS_GROUNDED', 'F_SIZE_JUMP', 'LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "2d40b36ef513953456dee2aa07c258807ef160da3a8d83ac3d7fd0c8500a6b44",
+  "east.png": "65864de83943d82973f4d5c0229c39c9e58943d22252c54490a183f0b9d5fea9",
+  "north.png": "49af51bd436da952b61d48e013240b4542b3b1fcefaf902d4107b79b8c513fd0",
+  "scale.png": "7ca0ad9fcf4c0ca174d9038c4d2377ec2ff8bd8556651d36b48dadf3eb903d27",
+  "siblings.png": "a16a87b0dab515a6c2af05315b2b02e25c9da8506b0380273c639a14e99fe2f2",
+  "facings.png": "f5e47ed4858a2e44518ebe6a4f359368d82b5320ec2bac7fbfb7ad644cdcf749"
+ },
+ "source_sha256": {
+  "south": "2d40b36ef513953456dee2aa07c258807ef160da3a8d83ac3d7fd0c8500a6b44",
+  "east": "65864de83943d82973f4d5c0229c39c9e58943d22252c54490a183f0b9d5fea9",
+  "north": "49af51bd436da952b61d48e013240b4542b3b1fcefaf902d4107b79b8c513fd0",
+  "scale": "bb15147c8e1796b71a195c302b08ee3d00318cbe6480eea509f6c424cae7f349",
+  "siblings_RSW_ScrapNestBird_south": "ec3c0116bc9208c09d37617455ca298be9c7c1f3c55f217c388c3ce2df8b7e58",
+  "siblings_RSW_ScrapNestBird_east": "5094751a68eee7f35a387c4e7fe796f04f74b2c3cbcf3b613bca3c90fb7a94de",
+  "siblings_RSW_ScrapNestBird_north": "fc9d63b392b6c14c422a11a1fe105ac0030392dc974a9beddc3b12997aff5698"
+ }
+}

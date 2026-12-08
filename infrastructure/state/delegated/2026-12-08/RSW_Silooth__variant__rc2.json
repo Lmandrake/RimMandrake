@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.48333339999999997
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Silooth__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['SIBLING_MISMATCH']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f5efb7e06f2dce81eed7498753dd928fb859f0e5978576cf2b417ca1d3d06ee7",
+  "east.png": "a06d0f372dbdb0b89fffeec631c819708ef5b2d215ce9dc93bcabfd10f5c934b",
+  "north.png": "db27d548be790416dce3f24821ac913fc08141f5a43a4c0a82cbabff83077a35",
+  "scale.png": "8956d79130af43c000b881c02b0ee9e063176ddd42f8d9f78b6482c6224ac6a1",
+  "siblings.png": "8ba1b3e8116119ad141cab538c7fe981b1e3656c9e40e25a1e963df02608715f",
+  "facings.png": "bf63e7bb4d41f84e3b152e65031ca33fdcb605d9c80efa86192d879286150c43"
+ },
+ "source_sha256": {
+  "south": "f5efb7e06f2dce81eed7498753dd928fb859f0e5978576cf2b417ca1d3d06ee7",
+  "east": "a06d0f372dbdb0b89fffeec631c819708ef5b2d215ce9dc93bcabfd10f5c934b",
+  "north": "db27d548be790416dce3f24821ac913fc08141f5a43a4c0a82cbabff83077a35",
+  "scale": "9fb99ade906bc6e646ffba7fc555f19f5bc2ef14e2833d994cbffc4ab2417f5b",
+  "siblings_Silooth_south": "7a567e48adff5d609d2bdc6c0695214cefda6102aec9404ad916c4e2679626ea",
+  "siblings_Silooth_east": "47e4a579b26b49f8b90c02eecb85ee361655b1192a2e731a0f095792f6ac1eb0",
+  "siblings_Silooth_north": "a358803f61660a4b0bd5741066d0b8757b46469e980d2086f830b64f63dea40f"
+ }
+}

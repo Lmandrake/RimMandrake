@@ -1,0 +1,122 @@
+[
+ {
+  "id": "arteval_RM_Shulla__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Shulla__variant",
+  "prompt": "A shoal of small slender sliver-shaped fish darting together, painterly vanilla RimWorld sprite on a transparent background, realistic. Every fish has a hot-white central body: a bright, glowing near-white core (pale gold-white, blue-white or ash-white) that fills the middle of the body and reads as intensely hot against its peach-orange flame-coloured fins, tail and belly margin. Around each body, a heat-shimmer double edge: an inner, lighter luminous shimmer rim hugging the white-hot body, then a second, darker warm-orange rim just outside it, as two distinct glowing bands that read at small size. Value steps from near-white core, to pale shimmer rim, to deeper orange outer rim, to the transparent ground, so the fish look luminous and hot. Soft painted edges; value and colour contrast carry the silhouette. Posture is fast and restless, the fish close together in company. Rear view is seen from behind (back, tail and fins, eyes hidden); front view has the eyes toward the viewer; side view shows the full slender profile. Same hot-white core, shimmer double edge and peach-orange peripheral colouring on every facing.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DESC_MISS, DEPARTURE_MISSING, DESC_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj1",
+  "drawsize": 0.45,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Shulla/RM_ShullaVariant"
+ },
+ {
+  "id": "arteval_RM_Krizzak__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Krizzak__variant",
+  "prompt": "A hand-sized soft moth-creature, pale-lilac morph of the krizzak, for a RimWorld colony sim. Soft furred body, broad velvety wings in pale lilac with gentle shading toward soft violet-plum at the folds, fine feathery antennae and slender jointed legs. A pale, glassy mouth shaped like a lamp-glass sits at the head and holds a faint warm stolen glow inside it. Surface rendering matches the adult krizzak exactly: smooth, continuous, wet-paint brushwork with gradual tonal transitions across wings, fur, antennae and legs. Every dark tone is a soft dark violet-plum blended smoothly into the lilac, so shadows under the wings, at the leg joints, along the antenna barbs and down the back midline grade gently and read as one coherent painted surface. Wing margins, leg segments and antenna barbs are clean unbroken painted shapes with soft painted edges; value and colour contrast against the ground carry the silhouette. Only hue and value differ from the adult. Body plan, proportions, wing shape and pose are unchanged from the adult. Front view: eyes and the glassy mouth toward the viewer. Side view: clean profile with the upper wing edge as one smooth curve. Rear view, seen from behind: back, wings and a smooth fur midline, eyes and mouth hidden. Painterly vanilla RimWorld style, realistic, transparent background, no ground or scene.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, SIBLING_MISMATCH, STYLE_OFF, SIBLING_MISMATCH",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj1",
+  "drawsize": 0.7,
+  "module": "walker",
+  "target_texpath": "RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant"
+ },
+ {
+  "id": "arteval_RSW_Whisperbird__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Whisperbird__variant",
+  "prompt": "A whisperbird, a large golden rainforest bird of Yavin 4, standing on its legs, painterly vanilla RimWorld sprite style, realistic, transparent background, soft painted edges; value and colour contrast against the ground carry the silhouette. The body is covered in honey-gold plumage. The head and neck are bare and featherless, with smooth blue-grey skin that contrasts clearly with the golden body. A long tail of golden feathers trails behind the body. The wings are folded against the body and built from broad, smooth, overlapping golden feathers. The darker feather tracts on the wings are painted as soft, continuous medium-brown shading that blends gradually into the honey-gold feathers and follows the overlapping feather shapes from shoulder to wingtip. The darkest tone on the wings is a deep warm brown. Tone changes on the wings are smooth gradients that read as calm, large feather masses with gentle value shifts between feathers. The same soft golden-brown wing treatment appears in the front view (eyes toward the viewer), the rear view (seen from behind, showing back, wings and trailing tail, head turned away) and the side view (profile, near wing fully visible). Palette: honey-gold body, medium to warm brown wing shading, blue-grey bare head and neck. Keep the body plan, proportions and colours of the previous render unchanged; only the wing shading is repainted as smooth, continuous brown-to-gold feather tone.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, STYLE_OFF",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj1",
+  "drawsize": 2.0,
+  "module": "walker",
+  "target_texpath": "RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant"
+ },
+ {
+  "id": "arteval_RM_Ullai__variant__rc2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Ullai__variant",
+  "prompt": "A recoloured variant of the adult ullai: a tall, light-boned grazer and walker creature with the adult's body plan, proportions, pose and canvas framing kept exactly as in the reference image. The back is ash-grey, the belly is soot-cream, and the lower legs are black; these three colours fill the interior of the body only. The eyes are dark and calm, and the long, slender legs end in small hocks and narrow hooves. A solid, continuous, medium-weight black edge band, copied unchanged from the reference, outlines the whole silhouette. This band is an ullai-only exception to the usual soft-edge house style. It is pure black and opaque, an even width all the way around, and unbroken at the neck, withers, flanks, belly, hocks and legs, with the same finish as the adult sibling. Inside the band, the fur and skin are soft painted shading with smooth value transitions and clean, even tones. The style is painterly vanilla RimWorld, realistic, on a transparent background, and the sprite fills the same canvas area as the adult.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, SIBLING_MISMATCH, STYLE_OFF, SIBLING_MISMATCH; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj1",
+  "drawsize": 2.0,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/Pyrelands/Ullai/UllaiVariant"
+ },
+ {
+  "id": "arteval_RM_Dhuvvox__variant__rc3_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Dhuvvox__variant",
+  "prompt": "A tiny dhuvvox creature for RimWorld, the rust-red variant: a small, rounded, domed body shaped like a glazed slag nodule, heavy and compact, with short stubby legs tucked under the dome. The whole dome carapace is glassy volcanic slag, dark rust-red shading to deep brown in the shadows, with a hard, high-gloss glaze like wet molten glass that has set. The surface glitters: bright crisp specular glints and sharp reflected highlights sit across the shoulder of the dome, near-black glass fills the shadowed lower flank, and a few tiny green and amber iridescent flecks show in the glaze. Strong value contrast and mirror-like reflections, not broad matte brown midtones. The body is a dense glittering slag bead, not chitin. Keep the dome silhouette and proportions of the current render. Soft painted edges; value and colour contrast against the ground carry the silhouette. Painterly vanilla RimWorld style, realistic, on a transparent background. South view: front view, eyes toward the viewer. East view: side view. North view: rear view, seen from behind, showing the back of the dome and haunches with the eyes hidden. The same glazed, glittering finish appears on every facing.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DEPARTURE_MISSING, DESC_MISS, DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj1",
+  "drawsize": 0.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Dhuvvox/RM_DhuvvoxVariant"
+ },
+ {
+  "id": "arteval_RSW_Silooth__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Silooth__variant",
+  "prompt": "A huge six-legged Sithspawn beetle warbeast, game sprite for RimWorld, transparent background, painterly vanilla RimWorld style, realistic. Pale variant colouring: pale bone-tan chitin body with spiked rust-brown armour plates over the back and flanks, and heavy forward mandibles with acid sacs showing in the maw. The body is built from overlapping chitin plates, with six thick jointed legs ending in clawed feet. Surface treatment: every plate, leg segment and the underside is painted with smooth continuous value gradients from warm lit tones to deep, clean, softly blended shadows, the same soft brush modelling throughout the body. Leg joints, claws and flank shadows carry fine, controlled chitin texture that stays inside the soft shading. Soft painted edges; value and colour contrast against the ground carry the silhouette. Keep the anatomy, proportions, plate layout and spike arrangement of the previous render.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, STYLE_CARTOON, STYLE_OFF; prompt_gate: sentence-drop",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj1",
+  "drawsize": 8.0,
+  "module": "walker",
+  "target_texpath": "RimStarWars/SWBestiary/Silooth/SiloothVariant"
+ }
+]

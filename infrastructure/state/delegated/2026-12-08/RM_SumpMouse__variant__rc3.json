@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 33.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.553164
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_SumpMouse__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['LEGIB_32', 'STYLE_OFF']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "3e3fc38520c76f017d68efdc29198b7946ae4b4bb5e9aa9afdc3dcac122c19dc",
+  "east.png": "b9b14e8f13099423fa481aef85adf409e58c7edb98ff769ed3d220b2a497fa22",
+  "north.png": "271f9c07b14cb0962341915b868228dd38e06457051d50c25ae056624def9f95",
+  "scale.png": "77462a246ea30fc93c484f6857e472b89de8e4889b00479404dcf58b6cf2a7cf",
+  "siblings.png": "ffb326a6eec2f2e9569b7f38737532aff8baf6b426481bf75b2a467ca0286e52",
+  "facings.png": "83a529be2a4338df7941b8c5878b30f6cd9b58b25ce1d71ef9d2824c215d3e3d"
+ },
+ "source_sha256": {
+  "south": "3e3fc38520c76f017d68efdc29198b7946ae4b4bb5e9aa9afdc3dcac122c19dc",
+  "east": "b9b14e8f13099423fa481aef85adf409e58c7edb98ff769ed3d220b2a497fa22",
+  "north": "271f9c07b14cb0962341915b868228dd38e06457051d50c25ae056624def9f95",
+  "scale": "8f9a38b6552aaa466ad31a31c41deede94e586bb3e5ff89c825e1891b8cc67b8",
+  "siblings_RM_SumpMouse_south": "dee1e9a0055391f183d779e09beb4e563b70f426058c6d016099832aeba44e39",
+  "siblings_RM_SumpMouse_east": "fe63638d8c7828556349693afa9abc5f8a14b9c294755a93af4129a06b666563",
+  "siblings_RM_SumpMouse_north": "09a8b5cd20db9ffc22219bbd231f99a48450506b3b7d8e57b857ea8d41c675d6"
+ }
+}

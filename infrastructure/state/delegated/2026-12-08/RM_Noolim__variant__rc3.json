@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.471024
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Noolim__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['DEPARTURE_MISSING', 'STYLE_EARTHLY', 'STYLE_OFF', 'LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "04cd7ba17f757b5adfd7e8ebf95f0b0067cb5ab503994b67aca8029445b16ce8",
+  "east.png": "be087b2ac5ca3e95da3dff35a1e362b68755919964778c79fa5784a7f28ae64e",
+  "north.png": "3cba709e3aa51146c179cc846cce72a76ccf049c8de1c8f7b5cbe3a14122828a",
+  "scale.png": "d502b170bc5fbeb97d53029328c8f535455d764675afb49fd6b515ad4ce397ad",
+  "siblings.png": "d6af0eeb11dea7902b9f6c61e4e1d55bb4c986826278170b650be07d868adef4",
+  "facings.png": "eb43c1cd4bf185e285e65b7fcd326be5156275471484ab7f35d5989528d0aa10"
+ },
+ "source_sha256": {
+  "south": "04cd7ba17f757b5adfd7e8ebf95f0b0067cb5ab503994b67aca8029445b16ce8",
+  "east": "be087b2ac5ca3e95da3dff35a1e362b68755919964778c79fa5784a7f28ae64e",
+  "north": "3cba709e3aa51146c179cc846cce72a76ccf049c8de1c8f7b5cbe3a14122828a",
+  "scale": "e55fb29feeb8548c369c3068a243095a179d57d82a3763d28e46ccb8b1434dae",
+  "siblings_RM_Noolim_south": "5f0f81e730a2694dd60a72e97b2ec3aa09a280dcac7872a6377a8604ec3f05f2",
+  "siblings_RM_Noolim_east": "89a8a05d2d750cf6b0b977bc9d1b542aa7604a3b0163fa58463ac1769a01bc44",
+  "siblings_RM_Noolim_north": "fd7ed6e0a47129da69ff0fac162344635cdeb0a5caf782371a0a0e64eb1f8a25"
+ }
+}

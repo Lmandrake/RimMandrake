@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 37.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4655926
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_FeralNerf__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['DEPARTURE_MISSING', 'DESC_MISS', 'STYLE_EARTHLY', 'LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e6ca1e2839f45018d9d7f8c9dacd7e12c4b5668f63bcdf013b83894dfc72124b",
+  "east.png": "959db756e759baad8f4d820f31fb06b15822284de320a447fff5f14fda995bec",
+  "north.png": "b13f6424a4aa5309f9c8e5896acc0f9836616ed24f5d39b7623d6e58f5d06fc8",
+  "scale.png": "bc7438a9d51b39a896910f688d9a5f195eb7fe4ce9e52eea3f9f5e8298556669",
+  "siblings.png": "a7d1c45f64e8b30426f8f2e9a4fe5507b0ad2caa1fbc2bcce71bc61280ea0370",
+  "facings.png": "4f0d45a54f286f4ca90fb929df009134ea964be287aae9c73c19aa89ed945703"
+ },
+ "source_sha256": {
+  "south": "e6ca1e2839f45018d9d7f8c9dacd7e12c4b5668f63bcdf013b83894dfc72124b",
+  "east": "959db756e759baad8f4d820f31fb06b15822284de320a447fff5f14fda995bec",
+  "north": "b13f6424a4aa5309f9c8e5896acc0f9836616ed24f5d39b7623d6e58f5d06fc8",
+  "scale": "a95678546260cb904b861adf0abc2492626faa7a8114ec1fa2bbc41841d7a212",
+  "siblings_FeralNerf_south": "a0060ea348821f8c5ce276c5978c3cfcea454a428b7f25a0a1867bf4eaf82087",
+  "siblings_FeralNerf_east": "0a20ff93042f043a877cbac86d43c6a84f8d18af65ae4e709b008a5676132086",
+  "siblings_FeralNerf_north": "7fe6f50df8a7e84c9f6874bb071cc38c22e5712d0d9687a9de75e6b765bc007b"
+ }
+}

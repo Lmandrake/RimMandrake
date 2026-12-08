@@ -1,0 +1,84 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 34.5,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4609098
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 22.9
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 15.5,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.15704780000000002
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Sketto__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['LEGIB_32']",
+  "gpt regen: unsettled ['K1'], own blocking ['CANON_MISS']",
+  "same picture already REGEN in run xart_20261205_rc3 as round 2: round not advanced"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "bd06f183198930694d57fb35820aecc541286856ceeb38ab3308874979287a94",
+  "east.png": "272761122a4e80dada833555d8b99b0a6d3fb43eb27ec7dc3db2486fbe72163b",
+  "north.png": "e0d761b3255acef29c16bc3cd07f1eb01cd0d2fa83e76e8407be9cfde965465a",
+  "scale.png": "4d317fe29c9064fbbafa25b7e045a3da62b6c6addf58cb4c3ef2de2f2c8a2787",
+  "siblings.png": "f5cf8c3d01d268b55fd80738cff1c2069a5cf7a343867769fe695629c685ef8a",
+  "facings.png": "029cef584fe659a22a3d890a936da5e3659c8a894263a717bcd5eae85a4142da"
+ },
+ "source_sha256": {
+  "south": "bd06f183198930694d57fb35820aecc541286856ceeb38ab3308874979287a94",
+  "east": "272761122a4e80dada833555d8b99b0a6d3fb43eb27ec7dc3db2486fbe72163b",
+  "north": "e0d761b3255acef29c16bc3cd07f1eb01cd0d2fa83e76e8407be9cfde965465a",
+  "scale": "f7612fd6f67c638ae8a64ac6b107bde41d088cefd90074b599b55ff8aa7cd8e9",
+  "siblings_Sketto_south": "ff9c0c756f6acfac3799ae541593879eb6d2ebadcb4c3bdc7ef8d1e4d9006ef7",
+  "siblings_Sketto_east": "a1f3365ce9760d391504bee62a58f9779364598df485ad0d2bb76cedc3871227",
+  "siblings_Sketto_north": "64d78cc494901ee58ebeaf14aa94df193a5e3ad69b7d4afe1b05719aa055bae7"
+ }
+}

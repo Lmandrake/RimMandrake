@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 39.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.465415
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 24.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Shoal__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "02be45ab723a820f20cc29a2448e70adc03ded552c2862f3ae850a92edce7a95",
+  "east.png": "c7a81d04ec7e8ba74f9cb488ae54cab72d567c165d546b8e1eec28db0857f8f6",
+  "north.png": "8e97353e846699a30c87b792c2fd507b939efcc0bc44b828140bb2f2474dba0d",
+  "scale.png": "1ac1f06c925e4dc1f87220fd4db2cf98e363c7e367decb6b8532884afe6d5557",
+  "siblings.png": "2bb765965285c2902087bcd772df05d4a3e4891a11b1ce8d8f772dba8838c7a8",
+  "facings.png": "119e3b3968f2dc65ac4ae26a8a3d5a3404aa72f9b0643c935e58efd118d34c32"
+ },
+ "source_sha256": {
+  "south": "02be45ab723a820f20cc29a2448e70adc03ded552c2862f3ae850a92edce7a95",
+  "east": "c7a81d04ec7e8ba74f9cb488ae54cab72d567c165d546b8e1eec28db0857f8f6",
+  "north": "8e97353e846699a30c87b792c2fd507b939efcc0bc44b828140bb2f2474dba0d",
+  "scale": "ecba739a19ba10cab322f583ef277ebe94a1eb580b317cb335cf78d27dbedd0a",
+  "siblings_Shoal_south": "3ccf56f421e71708e7637ebb085b44be14844c31a0727874b72f8a1e02683634",
+  "siblings_Shoal_east": "9a8d5d1ad96e30a7f358926aa01fd1457e21452812cd6f7e546f52f5484282d0",
+  "siblings_Shoal_north": "eb0114573f24571ad79c96d0ec75b3f0e28c4c1b5f0fc636a7c3cc43b8b19e92"
+ }
+}

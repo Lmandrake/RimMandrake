@@ -1,0 +1,102 @@
+[
+ {
+  "id": "arteval_RM_Vennick__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Vennick__variant",
+  "prompt": "A fist-sized silk-runner creature, a small agile walker standing on its legs in a running stance, seen as a RimWorld sprite. Its body is a pale silvery grey, light in value, from head to tail and down the legs. Along the whole back, from the crown of the head to the base of the tail, runs a broad dorsal band in bright bone-white, near-white warm ivory, the lightest value on the creature and clearly paler than the pale grey flanks, so the back catches the gloom. The grey flanks, belly and legs stay light and soft, with the bone-white back stepping up in brightness above them. Keep the adult's anatomy, silhouette and pose from the previous render. The colouring holds in every facing: the front view, eyes toward the viewer, shows the bone-white band as a pale cap over the head and shoulders; the side view shows the band as a long bright stripe along the spine; the rear view, seen from behind, shows the band running down the centre of the back. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast between the pale body and the ground carry the silhouette. Transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj0",
+  "drawsize": 0.35,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Vennick/RM_VennickVariant"
+ },
+ {
+  "id": "arteval_RM_Zhissa__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Zhissa__variant",
+  "prompt": "A zhissa, a pale-eyed grazer of the ice sheets, as a single RimWorld creature sprite on a transparent background. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. The body is a heavy-bodied, thick-coated four-legged grazer with a frost-grey and off-white coat and darker legs, standing in a relaxed walking pose. Faint pale-blue static sparks cling to the coat, small and restrained. The head carries six eyes in a tight cluster. Each of the six eyes has a luminous pale icy-blue center, visibly lighter in value than the dark socket around it. Each reads as a small bright pale-blue gem set in a dark socket, and together they are the lightest small shapes on the head. Front view: the head faces the viewer and all six pale-blue eyes are visible and bright. Side view: the head is in profile and the visible eyes keep their pale icy-blue centers in dark sockets. Rear view, seen from behind: the back, haunches and coat are shown, and the eyes are hidden. Keep the body plan, the frost palette and the eye arrangement of the previous render; change only the eye color so it reads as pale.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj0",
+  "drawsize": 2.5,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Zhissa/RM_ZhissaVariant"
+ },
+ {
+  "id": "arteval_RM_Tetchik__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Tetchik__variant",
+  "prompt": "A squat clicking beetle for RimWorld, a darker colour variant, drawn as a small walking creature at about half a tile. Low, rounded body made of many tiny overlapping snapping plates, like a mosaic of small metal scales, each plate separate and slightly raised. Colouring is oxidised metal in three clear parts. First, a deep bronze-brown base on the plate faces. Second, a clearly visible blue-green verdigris patina that blooms across about half of each plate, strongest in the recesses between plates and at the centre of each plate, with the bronze-brown showing through between the green patches. Third, a thin, bright, warm brass highlight along the rim of every plate edge, glinting like polished metal. Green, brass and bronze-brown are all readable at small sprite size. Short jointed legs and small antennae in the same bronze-brown with brass glints. Three views on a transparent background: front view with the head and eyes toward the viewer; side profile facing right; rear view seen from behind, showing the back plates and hind legs with the head hidden. The same plate pattern, patina and brass rim colours appear in all three views. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DEPARTURE_MISSING, DEPARTURE_MISSING",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj0",
+  "drawsize": 0.55,
+  "module": "walker",
+  "target_texpath": "Things/Pawn/Animal/RM_Tetchik/RM_TetchikVariant"
+ },
+ {
+  "id": "arteval_RM_Sipper__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Sipper__variant",
+  "prompt": "A swarm of sippers, tiny vermin the size of a thumbnail, shown as a small scatter of separate beads. Each bead is a clear drop of liquid held in a pale, thin, glass-translucent skin, lightly tinted in a warm amber-orange variant hue. Inside every bead sits one small yellow-orange droplet, the brightest and most saturated point of colour on the creature, glowing through the see-through skin as a distinct luminous spark with strong colour contrast against the pale body. Each bead stands on exactly three hair-fine legs. The skin is light and clear, so the bead reads as clear liquid with a glowing coloured point inside, like a tiny lamp of colour in a water drop. The rim of every bead has the same soft olive-toned edge colour, with identical hue, shading and bead construction on every bead. Soft painted edges; value and colour contrast carry the silhouette. Transparent background, painterly vanilla RimWorld style, realistic game sprite. No outlines.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DEPARTURE_MISSING, F_INCONSISTENT, DESC_MISS, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj0",
+  "drawsize": 0.6,
+  "module": "walker",
+  "target_texpath": "RM_LanternDeeps/Fauna/Hydrocarbon/Sipper/SipperVariant"
+ },
+ {
+  "id": "arteval_RM_Eesh__variant__rc3_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Eesh__variant",
+  "prompt": "A single eesh, east facing, side view in profile with the head to the right, a copper-coloured variant of the kept adult. A finger-long, slender, finless sliver of a fish: a smooth tapered body with a plain tail tip and a clean, fin-free back, belly and flanks. The bare, scaleless skin is a heat-mirror: a smooth polished reflective surface painted as a soft gradient of bright copper, warm orange-gold highlights along the upper flank and deeper copper-brown shade along the belly, with a faint sky-bright glint near the head. The copper colouring fills the interior of the body only. The body's rim keeps the kept adult's edge colours: one continuous, unbroken dark-toned band of the same value around the whole body, snout to tail, along both the upper and lower contour, with no alternating light and dark segments. Small dark eye toward the viewer's right side of the head. Painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background, the single creature centred, nothing else in the frame. Keep the pose, proportions and placement of the kept adult east view.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: OWNER_NOTE_IGNORED, OWNER_NOTE_IGNORED",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj0",
+  "drawsize": 0.4,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Eesh/RM_EeshVariant"
+ }
+]

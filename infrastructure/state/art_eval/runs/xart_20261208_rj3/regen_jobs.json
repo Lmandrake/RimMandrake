@@ -1,0 +1,62 @@
+[
+ {
+  "id": "arteval_RSW_FeralNerf__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_FeralNerf__variant",
+  "prompt": "A single feral nerf, a large stocky grazing beast, in side profile with the head toward the viewer's right, standing on four sturdy legs, full body in frame. The body is thick and compact with a deep chest, a broad back and short strong legs ending in blunt hooves. Coarse, shaggy brown fur covers the whole body in layered clumps, darker brown along the back and mane, lighter dusty brown on the belly and legs, with a heavy ragged fringe hanging from the neck and chest. The head is low and shaggy, carried below the line of the back, with a broad muzzle, dark wet nose, small dark eye and short furred ears. Two branching antlers rise from the top of the head, made of pale bony tines that fork and spread upward and outward; the antlers are clearly antlers with several pointed branches. A short tufted tail hangs behind. The pose is calm, weight on all four legs, as a herd animal grazing on harsh ground. Painterly vanilla RimWorld style, realistic fur texture and soft top-left lighting, soft painted edges; value and colour contrast carry the silhouette. Transparent background, no ground, no shadow plane, no text.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: ",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj3",
+  "drawsize": 2.25,
+  "module": "walker",
+  "target_texpath": "swanimals/FeralNerf/FeralNerfVariant"
+ },
+ {
+  "id": "arteval_RSW_Pufferpig__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Pufferpig__variant",
+  "prompt": "A small, barrel-bodied herbivore, the Pufferpig, drawn as a painterly, realistic RimWorld creature sprite on a transparent background. Round heavy barrel torso, short sturdy legs, small rounded ears, and a flexible, mobile, slightly trunk-like snout that tapers and curls a little, built for sniffing out precious minerals (clearly not a pig's rigid flat disc snout). The hide is a continuous warm brown from back to belly. The belly, flank and leg-crease shading is a smooth, darker warm brown blended into the rest of the hide as soft painted gradients, and the adult's fold and crease detail on the belly line, forelegs and hind legs is kept as soft painted folds. The eyes sit under heavy drooping lids with natural warm brown lid shading. Each iris is a clear blue-teal disc with a small dark pupil and a soft highlight. This blue-teal is the only cool accent on the animal. Soft painted edges; value and colour contrast against the ground carry the silhouette. Keep the same body proportions, palette and pose as the reference. Facings: the south view is a front view with both eyes toward the viewer; the east view is a left side profile with the one visible eye showing its blue-teal iris; the north view shows the rear, with back, tail and haunches, and the eyes hidden. Evenly lit from above, with no cast shadow baked into the sprite.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: STYLE_OFF, CANON_MISS, STYLE_OFF, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj3",
+  "drawsize": 1.5,
+  "module": "walker",
+  "target_texpath": "swanimals/Pufferpig/PufferpigVariant"
+ },
+ {
+  "id": "arteval_RSW_Sketto__variant__rc2_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Sketto__variant",
+  "prompt": "A lean flying reptile about one metre long, the sketto, painted in the painterly, realistic style of vanilla RimWorld, as a game sprite with soft painted edges on a transparent background, where value and colour contrast carry the silhouette. Its body is covered in opaque, mid-dark olive-green scales, with a slim neck and a narrow head with fanged jaws and watchful eyes. It has four narrow wings in two pairs, and these are the lightest element of the whole creature: a pale yellow-green translucent membrane, clearly lighter in value than the olive body, crossed by dark olive-brown veins and darker blotches, with the ground faintly visible through the membrane. Its long, prehensile tail has an olive base crossed by clearly darker olive-brown bands, evenly spaced along its whole length, giving strong band-to-base contrast. The value structure is an opaque mid-dark olive body and banded tail against light, translucent wings, with every wing lighter than the body, and the body plan stays consistent: olive colouring, four wings, fanged jaws and a long prehensile tail.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "xart_20261208_rj3",
+  "drawsize": 1.25,
+  "module": "walker",
+  "target_texpath": "swanimals/Sketto/SkettoVariant"
+ }
+]

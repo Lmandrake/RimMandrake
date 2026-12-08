@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 44.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4742906
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 20.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Krizzak__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF', 'DEPARTURE_MISSING']; polish ['SCALE_WRONG']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "3872eb0c96830bcbb3f2be8972559dded9975a20d1b232f0bf1bae10a5379cdd",
+  "east.png": "7b80e2957db56852cf68efe94ff4f8a2583f73d82f71684e40fe755cf0064eba",
+  "north.png": "ad6823aaaf78a0edbffe6817b9bec93a09f8f850da692450eee8c369e57c1cb7",
+  "scale.png": "7315a2270cb741fac1d689f28f7212fbf40e096ba48e4791bb791eb297319657",
+  "siblings.png": "501e00e5d6f5ee399ca5574459b770f9a2de0b6d336eb8df39185382718662f4",
+  "facings.png": "3b2f64e1995a4076a8efabc4cd520167f35ba7004f9641ae8fbad82ef435e798"
+ },
+ "source_sha256": {
+  "south": "3872eb0c96830bcbb3f2be8972559dded9975a20d1b232f0bf1bae10a5379cdd",
+  "east": "7b80e2957db56852cf68efe94ff4f8a2583f73d82f71684e40fe755cf0064eba",
+  "north": "ad6823aaaf78a0edbffe6817b9bec93a09f8f850da692450eee8c369e57c1cb7",
+  "scale": "133b95a26e466941c1c9b541f7e892543a4712977129cbfbdea3a993bbb9dac0",
+  "siblings_RM_Krizzak_south": "4deb78a23dd84fc27cc21ed16fc8dc0555b4ddf371f68cafe558e10cdee6783a",
+  "siblings_RM_Krizzak_east": "c47c285a5187f9dc1f872c56a66a5064d34ea598ca2b81526d27ea3d30c4eab3",
+  "siblings_RM_Krizzak_north": "07212633ad131f88045e235273a5f79ee93ac0005899b4dad229a5b54ea6aa82"
+ }
+}

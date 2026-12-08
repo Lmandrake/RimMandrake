@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 33.7,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.45696040000000004
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Visceral__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32', 'X_CROP']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "160209afa6197a56d05c8bd8240f2844b0704ca5315f4f07cfb5f7ce0ca356cc",
+  "east.png": "8d9d31689e22c8940a0bee19e9c7ff1a51380d50892d7b0d4c35607c17a914f1",
+  "north.png": "9032c7d7f3ed2e15d1cc651885054fde3d1a3586571d9fba9c6d757982a7d740",
+  "scale.png": "740b46f57225688f25f8e5165e7e3c0d2ba5003212ed8c93711bdbf42c5179be",
+  "siblings.png": "8445f6ed083a1e24a27adf0dc2177e12382054db6efc90300f48a2bcb0cefbf1",
+  "facings.png": "fbec9afa26ad52b611120ad76dac0e158c8e3981b2c54e184d530c7683ce9b98"
+ },
+ "source_sha256": {
+  "south": "160209afa6197a56d05c8bd8240f2844b0704ca5315f4f07cfb5f7ce0ca356cc",
+  "east": "8d9d31689e22c8940a0bee19e9c7ff1a51380d50892d7b0d4c35607c17a914f1",
+  "north": "9032c7d7f3ed2e15d1cc651885054fde3d1a3586571d9fba9c6d757982a7d740",
+  "scale": "ed89340edd965dd1a86ee8ca86a248001e8c603a23bd0aae610f14686b46fc90",
+  "siblings_Visceral_south": "e143508c9827af3e94e374c7404e95e7a40ed368bd0f7c0eb2c98cd2de6869b3",
+  "siblings_Visceral_east": "ec016009c266434b31f3ee1afe2ad73adce0cf242a833668e21aeeb9028dc449",
+  "siblings_Visceral_north": "9b3a23ee9584f23e01e31f3e0bd2a505175efefe3b49cb2982d7ef4177ad650d"
+ }
+}

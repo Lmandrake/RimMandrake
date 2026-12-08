@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 36.9,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4638218
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Qormot__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f50d82bc04533fe0da5aa9ec3c61dcd91bd46e628983bf3bb71db417d908f877",
+  "east.png": "f4843cd560da8f4c48cd6c4ce0d753cf6ec9a46b09d5c376f42b837501049831",
+  "north.png": "3e86ba2aa96f8f906e2a11218f5b545e23a02f8c3259f0d7fba2241225dda254",
+  "scale.png": "cbb3810fc5e9fd9101f253eeeddc45779cd414be81d8af87524cf264f2cc2392",
+  "siblings.png": "27fab3c5d0b05966d7311ccfce437438d06c9112316570e6ccd774b444361870",
+  "facings.png": "63271641888ffbd664aae268a8be889c05b517edd22790a1a622361afc865ac1"
+ },
+ "source_sha256": {
+  "south": "f50d82bc04533fe0da5aa9ec3c61dcd91bd46e628983bf3bb71db417d908f877",
+  "east": "f4843cd560da8f4c48cd6c4ce0d753cf6ec9a46b09d5c376f42b837501049831",
+  "north": "3e86ba2aa96f8f906e2a11218f5b545e23a02f8c3259f0d7fba2241225dda254",
+  "scale": "1fc91050361d8546cf570777f68217e94dba7415b10d3436a7dc2fcd67edb36e",
+  "siblings_Qormot_south": "9a2ff586540f3f5dcd386e13aa7758c2122357b42f1ff902d1eaa53bd3ab6c07",
+  "siblings_Qormot_east": "145cdcb69e596f0cb5f456dd87550f0588d85dc048630067f5148939b991341d",
+  "siblings_Qormot_north": "1b81b5987e806c8c2ee799f77609ff6e2387ca3ef44066603360031ca7d8b839"
+ }
+}

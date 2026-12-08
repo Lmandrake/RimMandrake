@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.0,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.463546
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 15.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Sootgrazer__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['F_SIZE_JUMP', 'STYLE_OFF']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "231539cee9bd471e3b29353328d2aa123873170bae9f6b769ad6af30a7a170ab",
+  "east.png": "35e51d592a33f4a7c4212866be5b9d9fd60b7e59e9f68ce423cde08fa837e3f3",
+  "north.png": "b7b80bad9df97afcb99f157531608eb13f05e6310f54faeb335554864a7412b4",
+  "scale.png": "66cfb45e13fcd925cd8d4455328cc9e69b909dbe21f1061124a17842d3c0bc63",
+  "siblings.png": "78ea93d98032ede92937fb14345dc10d081020715883c54322ba72a81e639228",
+  "facings.png": "809c090754e438a6f424e177bd0011e6415da43183504deb7cc7a9dcd9037b8d"
+ },
+ "source_sha256": {
+  "south": "231539cee9bd471e3b29353328d2aa123873170bae9f6b769ad6af30a7a170ab",
+  "east": "35e51d592a33f4a7c4212866be5b9d9fd60b7e59e9f68ce423cde08fa837e3f3",
+  "north": "b7b80bad9df97afcb99f157531608eb13f05e6310f54faeb335554864a7412b4",
+  "scale": "298848d01a4dc56dac089273ab2d823075d920f7fcfdea90f4f5cd2b94fba376",
+  "siblings_RM_Sootgrazer_south": "1d667a95330cb90cba703b5bdd09826587045f4bc4c5e199634c781df9c896fc",
+  "siblings_RM_Sootgrazer_east": "5965334b78625879dd093f9afc4e402c41d61b2dea403911466f8cc084502fd3",
+  "siblings_RM_Sootgrazer_north": "8a458b7648dc090624dcd9cc5e4dacd65350d4bf34df1a56c91a823a7c685a28"
+ }
+}

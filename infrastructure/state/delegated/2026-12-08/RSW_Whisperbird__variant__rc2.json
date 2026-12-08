@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 39.8,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.47550879999999995
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Whisperbird__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['CANON_MISS', 'CANON_MISS', 'FLYER_WINGS_GROUNDED', 'LEGIB_32']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "82f9ff067218c4f95fab0dfaa6ecc32163057c7a7e90b4daa238e0b62479dd29",
+  "east.png": "6da32898e36417e97fb4cb37276b2d90192c43e9ffeaa8679909440b0de4e624",
+  "north.png": "10dea855d5f8ca8c3feda9e15fed2240f64c3e7703262b2f022ed85f8fc71865",
+  "scale.png": "a448d37050404e620e06b1422bbfbacc220384b6a5c7f814456ad043a0d83cdf",
+  "siblings.png": "e442f4b3911b0e97c23378f86f6f699ee6ce75ba6226faba68141c755ce84609",
+  "facings.png": "344007035dc337e04f077b2283e7c9843d01c0bcfa9704ff0aaf95d81c3612d4"
+ },
+ "source_sha256": {
+  "south": "82f9ff067218c4f95fab0dfaa6ecc32163057c7a7e90b4daa238e0b62479dd29",
+  "east": "6da32898e36417e97fb4cb37276b2d90192c43e9ffeaa8679909440b0de4e624",
+  "north": "10dea855d5f8ca8c3feda9e15fed2240f64c3e7703262b2f022ed85f8fc71865",
+  "scale": "f68e03d34e4280ec70b55e45e8c7404f9f29425ebe5235e89bd6156ff357eeff",
+  "siblings_Whisperbird_south": "cd18267b37b5bb1654360858ac942b76d5303ac753381e8910092f70d4b878a8",
+  "siblings_Whisperbird_east": "6d3e365087193bcb368b90edc66f9333c97c6b155513f4d882fd5f8c811fc235",
+  "siblings_Whisperbird_north": "85d60d54dd3be84827930f255893d0739e0e196d1921cb9580647dcb4c77c223"
+ }
+}

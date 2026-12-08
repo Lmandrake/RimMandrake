@@ -1,0 +1,83 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.1,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.47754779999999997
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 17.4
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 11.7,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.1523538
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Pufferpig__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['LEGIB_32', 'CANON_MISS', 'SCALE_WRONG']",
+  "gpt regen: unsettled ['K1'], own blocking ['CANON_MISS']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f141cd6ee3b5bad347fceef04775d79165e7011c5ad1d7ba6d0597f5810d688e",
+  "east.png": "96f69a0603fd1c8ed28d9e61f63249a6b94b7a06f9684318e5f80905649e2624",
+  "north.png": "802f617a9bbd91160e24150d3b7c2d03779c2e14ea8a1b717b717db20a48f153",
+  "scale.png": "3e1b4d7750cd061f84481e858f998840e0b9c8310ac6f96e2bf3357b76912108",
+  "siblings.png": "47ed3467c5faf597344c18618d36847eb09e24470edb8653fd529a79900a80e4",
+  "facings.png": "cc38ea1569600b5f6f979a18218b2a655884d7b1e8698f2a33eee4aeb502c656"
+ },
+ "source_sha256": {
+  "south": "f141cd6ee3b5bad347fceef04775d79165e7011c5ad1d7ba6d0597f5810d688e",
+  "east": "96f69a0603fd1c8ed28d9e61f63249a6b94b7a06f9684318e5f80905649e2624",
+  "north": "802f617a9bbd91160e24150d3b7c2d03779c2e14ea8a1b717b717db20a48f153",
+  "scale": "994f346af4291917c165446fec2cb3e97c3211e2fd21cb365ec55f23bfcb48f5",
+  "siblings_Pufferpig_south": "2821e70b530293b8024938c3db374ba083e51b9d814a87cdf0df988f8a737647",
+  "siblings_Pufferpig_east": "c5397f9673221b606c833303ca83e0a5318550307f999a5b1576f3b895a3f6b3",
+  "siblings_Pufferpig_north": "ed6eda455aa11d434aee1e789e96229a197623f3770f5d66f8084e28e61c287c"
+ }
+}

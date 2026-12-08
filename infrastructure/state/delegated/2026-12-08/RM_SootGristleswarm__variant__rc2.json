@@ -1,0 +1,76 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 58.9,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.5515954000000001
+   }
+  ],
+  "regen": {
+   "model_requested": "sonnet",
+   "seconds": 21.0,
+   "models_reported": [
+    "claude-sonnet-5-5"
+   ],
+   "cost_usd": 0.16467980000000002
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_SootGristleswarm__variant",
+ "decision": "REGEN",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band REALLY_BAD (model said really_bad); blocking ['DEPARTURE_MISSING', 'DESC_MISS', 'STYLE_OFF', 'OWNER_NOTE_IGNORED', 'STYLE_CARTOON']; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "57e2dc5720bae77eaff67a72673792daa3cb0ac6a05338c108edc0ca253ceeeb",
+  "east.png": "d922f1a8d57bae87ec1067b01e640deda0c1f0899e90d7079f52834bbd6bab82",
+  "north.png": "d473642a08152d08a7453591929593f4616e04cbef3a3e197fcb2977731fa07e",
+  "scale.png": "7188c94fef8b2cc16a8091b91baab02acaee67240ddf053518099146160c5c18",
+  "siblings.png": "20362a98daec291ec24a8d3a966203aa0fc3abeb5cb4c84c93351e018f1ca67e",
+  "facings.png": "134ccfc2e18f512bcf75cbb2674ca9c5378bc93d39a05906ea89449d0226c24c"
+ },
+ "source_sha256": {
+  "south": "57e2dc5720bae77eaff67a72673792daa3cb0ac6a05338c108edc0ca253ceeeb",
+  "east": "d922f1a8d57bae87ec1067b01e640deda0c1f0899e90d7079f52834bbd6bab82",
+  "north": "d473642a08152d08a7453591929593f4616e04cbef3a3e197fcb2977731fa07e",
+  "scale": "fba78ff7a588066c2d0b6473375b977f29276d0706b6f0448c3067c92a529a73",
+  "siblings_RM_SootGristleswarm_south": "170da4a40d55345e2851ce2dc998fdc9416fc7478a9eb7b2cfd382ad9ce444c2",
+  "siblings_RM_SootGristleswarm_east": "e2cf1c818f2d3bc32083f390d45a20959c0a47262cbb8a006fa3c26186f758bb",
+  "siblings_RM_SootGristleswarm_north": "11520a918cc6781f5f1fc579e1f5c241c9e618b1e903ebb3a630960e847bc4ad"
+ }
+}

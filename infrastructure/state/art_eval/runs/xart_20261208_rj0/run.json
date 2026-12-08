@@ -1,0 +1,18 @@
+{
+ "run_id": "xart_20261208_rj0",
+ "test": false,
+ "started": "2026-12-08T06:42:46-08:00",
+ "subjects": [
+  "RM_SumpMouse__variant",
+  "RM_Vennick__variant",
+  "RM_Ossivel__variant",
+  "RM_Zhissa__variant",
+  "RM_Chatrak__variant",
+  "RM_Tetchik__variant",
+  "RM_Blinker__variant",
+  "RM_Shoal__variant",
+  "RM_Sipper__variant",
+  "RM_Eesh__variant"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

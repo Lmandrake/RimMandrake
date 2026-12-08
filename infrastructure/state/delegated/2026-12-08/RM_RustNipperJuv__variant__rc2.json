@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 40.3,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4964102
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 18.0
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_RustNipperJuv__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "21b40d0fb7b687c8e764e2ea073c7122c8f0887b75b80a7428f45c43bec7e7d0",
+  "east.png": "5be7c4c3aaffb2f93452a8c688dcd58cade803a1c5ef327cd6f0cce3f82d400e",
+  "north.png": "3f5b1da032fac40702e4f926982cac8df37a50f12e7d805846b907f09abf0481",
+  "scale.png": "0b5130ecd18de5c17b9efc2da2cb306c6b7902979b1d1a2dc968aab27a5771f7",
+  "siblings.png": "7ddc04b7d09815958d9846e2ec23f420111df0a782ca5d7c88a23003068c471d",
+  "facings.png": "0f6e4b21e2472bace04f7c3d94cf392d56d3389583ebf4a2b0a3c855bd1ff5c3"
+ },
+ "source_sha256": {
+  "south": "21b40d0fb7b687c8e764e2ea073c7122c8f0887b75b80a7428f45c43bec7e7d0",
+  "east": "5be7c4c3aaffb2f93452a8c688dcd58cade803a1c5ef327cd6f0cce3f82d400e",
+  "north": "3f5b1da032fac40702e4f926982cac8df37a50f12e7d805846b907f09abf0481",
+  "scale": "f225f2429de2c3e4176d8f7ede4627f3af51788edbff96af2e3b2d36bf0c34c0",
+  "siblings_RustNipper_south": "86309d2b888d7afa7c4f6e3e2ea8b28a98828432648223a012d0514430f2a5d7",
+  "siblings_RustNipper_east": "8aae2b9368e34afe9ea4cd4519ed33c271052fec0e7c18aae1db428be0ec4269",
+  "siblings_RustNipper_north": "d0e8b8ce01aeb2af45bb43679dd2a343a5fd90cee798c04351a4a56643be909c"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 38.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4602092
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Sloghog__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32', 'DEPARTURE_MISSING', 'STYLE_OFF']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "056fb60fa4df1f859a3a5908950081249b6597782453cf692f231e0831270f71",
+  "east.png": "347ec1fdebe12daf02fc80a40c5bd546832000dfa79f07266042a1cdaff0804c",
+  "north.png": "8de98c0fec4e9d2833b143d755df2e6b4f1b21cd0cdc1063cc17feb99018afe9",
+  "scale.png": "93de8772b19d2e7c44e308fa6f1e295ff23761a00d240ea1c7e5280c09db059d",
+  "siblings.png": "5bfd14b6707f6ac34647c23959a594cbe6e600579df74494c1215b765fba64fd",
+  "facings.png": "43865d1bc51a56dda427c6809f5850ffd5c2b0a33765d50058da8ca3fe24f3bf"
+ },
+ "source_sha256": {
+  "south": "056fb60fa4df1f859a3a5908950081249b6597782453cf692f231e0831270f71",
+  "east": "347ec1fdebe12daf02fc80a40c5bd546832000dfa79f07266042a1cdaff0804c",
+  "north": "8de98c0fec4e9d2833b143d755df2e6b4f1b21cd0cdc1063cc17feb99018afe9",
+  "scale": "1fd2902b0d04c5019176f298c22614c0304e8dbbfa78cf6055eded901186e78a",
+  "siblings_RM_Sloghog_south": "e414f648f51f6e118bda24819d49c8580956fad56313b632d6ed736cb2c13bf2",
+  "siblings_RM_Sloghog_east": "95daf62d30ac97289953999a894b58bcfe751268e1e17f2ae3f9dee79d939747",
+  "siblings_RM_Sloghog_north": "5fe059ba5748a1b22a8248b604ea97274983201ccd9bcf536ca6e25bb3b9b756"
+ }
+}

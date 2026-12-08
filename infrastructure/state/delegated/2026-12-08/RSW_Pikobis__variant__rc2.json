@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 44.2,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.47774019999999995
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 19.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Pikobis__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['OWNER_NOTE_IGNORED']; polish ['DEPARTURE_MISSING', 'LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "f74b0561be5d8330215fb0de462fdcc3aea96b9d332794d2074d8d108ab51454",
+  "east.png": "104df25a14b9d23190c3d0a799a35b43fb7df4ca61ab099c4a07eea2e47f1f69",
+  "north.png": "064cf25080b59a077a6a13fa1922c6f99e26b1537f0831084430c490ef7f9fa4",
+  "scale.png": "9d262329d56c3e38631a93a74d0d41dc0b5322e0d00e44e2ae954355bb9e07bc",
+  "siblings.png": "763165b5ed415b4c0657eb9c2909c5c245fd20d48dfed61c4e3f4e5924659c0e",
+  "facings.png": "5b6e5364b7de8d6c95a60c1ec39e6711815b492c47afbdd6597e62eef73cdc03"
+ },
+ "source_sha256": {
+  "south": "f74b0561be5d8330215fb0de462fdcc3aea96b9d332794d2074d8d108ab51454",
+  "east": "104df25a14b9d23190c3d0a799a35b43fb7df4ca61ab099c4a07eea2e47f1f69",
+  "north": "064cf25080b59a077a6a13fa1922c6f99e26b1537f0831084430c490ef7f9fa4",
+  "scale": "c12b92af39d55d921500eb9eb4ec810f0c227e95c6778d3ecf70f9f7e462488f",
+  "siblings_Pikobis_south": "fefc8292d3756968667102f60797c1b31c437bd85584c9160bee16839736a5f4",
+  "siblings_Pikobis_east": "827b77ffdf9bf73aa223f5ddaed5a1c03505afd7dde4517c4bb894263d5cae5e",
+  "siblings_Pikobis_north": "727ef3af43925a09edcf6af0a5844e3451b31d1b1d0d66417c6392d9a6d1cc84"
+ }
+}

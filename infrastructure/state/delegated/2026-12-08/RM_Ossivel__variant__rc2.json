@@ -1,0 +1,68 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 41.6,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.47114399999999995
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_Ossivel__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band GOOD (model said good); blocking []; polish ['LEGIB_32', 'MATERIAL_PAINT', 'STYLE_OFF']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "a287fab5e31e0e47b3ea6f9e7a60447b04fef4cb8759cee8d8eddd12a941be88",
+  "east.png": "410ba06c041ae0e4952b40d8c1a8b2f4f6a8c30dffd57d022ed4c8e00fab4c56",
+  "north.png": "7ab5b1ded99d1a275c1ca92d51a1b13aaff9dd172d998e84d7a3b3ccb79f1a3f",
+  "scale.png": "a9426aa4b3cc5d9d4e2110a130c048a1499d2510d31eafa188001a1ea5d45fa4",
+  "siblings.png": "73df5bdc08a7f133442500147962e5628d81125f7b64a2995bc9d72615f98c76",
+  "facings.png": "df4728fedcacd5a1a922ff4a973b0a323b906a48a95be5539e6e6eab2bf81772"
+ },
+ "source_sha256": {
+  "south": "a287fab5e31e0e47b3ea6f9e7a60447b04fef4cb8759cee8d8eddd12a941be88",
+  "east": "410ba06c041ae0e4952b40d8c1a8b2f4f6a8c30dffd57d022ed4c8e00fab4c56",
+  "north": "7ab5b1ded99d1a275c1ca92d51a1b13aaff9dd172d998e84d7a3b3ccb79f1a3f",
+  "scale": "fb2693e7206b1967be9b2dfd1c2305dc9c840fd60468babcfb2a9f9588e85a68",
+  "siblings_RM_Ossivel_south": "2809e5e7d8af4d9be9f4060b4f7151f4d2804c4dd25564357e66519681c76c60",
+  "siblings_RM_Ossivel_east": "e315b2c1304721ac1d251d3815dfe99cef47fe38f3712b89ff64538b2813cfc5",
+  "siblings_RM_Ossivel_north": "32d5b2c6bc09f7f9d1ef2eedf05a76b041270e91784232404ea1db91a85340ac"
+ }
+}

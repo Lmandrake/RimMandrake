@@ -1,0 +1,17 @@
+{
+ "run_id": "xart_20261208_rj3",
+ "test": false,
+ "started": "2026-12-08T06:42:46-08:00",
+ "subjects": [
+  "RM_Thurrock__variant",
+  "RSW_Klorslug__variant",
+  "RSW_FeralNerf__variant",
+  "RSW_Pikobis__variant",
+  "RSW_Pufferpig__variant",
+  "RSW_Qormot__variant",
+  "RSW_ScrapNestBird__variant",
+  "RSW_Sketto__variant",
+  "RSW_Krykna__variant"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

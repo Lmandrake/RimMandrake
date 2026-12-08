@@ -1,0 +1,75 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "opus",
+    "seconds": 36.3,
+    "models_reported": [
+     "claude-opus-5-5"
+    ],
+    "cost_usd": 0.4596212
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "UNMEASURED",
+    "seconds": 16.9
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RM_CanopySwinger__variant",
+ "decision": "ACCEPT",
+ "reasons": [
+  "facing truth UNMEASURED (UNRESOLVED) \u2014 judged by the models alone",
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT']; polish ['LEGIB_32']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "creature@v6",
+   "sha": "ad07cad47ef2"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5df3727049cbdba55336861742ac032d8677b0378c1a3d19ced9cc0ef902cc9f",
+  "east.png": "86816b221a9868bae3eb57c7e6cd9edac56d5234b472bb05c634f1e5fbb686b9",
+  "north.png": "d9899f04ebb7a81ce12d001ea840d9fd4500fc383b6c0803c4660367bb41a27f",
+  "scale.png": "62795ae25739fcc74193290a2f15116b2afde1e80b8572b11313a9e48bfdf3eb",
+  "siblings.png": "19744be28dfc1cc6b246e312d0ed00d8db70fc074b6ca4e58c4bad280da39432",
+  "facings.png": "b166424a000671db72d67baa621e0e78db6606eaf7a1430444dd974b95e7d85a"
+ },
+ "source_sha256": {
+  "south": "5df3727049cbdba55336861742ac032d8677b0378c1a3d19ced9cc0ef902cc9f",
+  "east": "86816b221a9868bae3eb57c7e6cd9edac56d5234b472bb05c634f1e5fbb686b9",
+  "north": "d9899f04ebb7a81ce12d001ea840d9fd4500fc383b6c0803c4660367bb41a27f",
+  "scale": "da33bf8a298beeaf4b93588baba9d8afa99c67b3f314f2d04cb12accb9682e32",
+  "siblings_RM_CanopySwinger_south": "bcdc7c2b75a2842ac67a28898ac53f17bcd08844f978cd74a6e38c9745cd7c25",
+  "siblings_RM_CanopySwinger_east": "1ccedc54401d829052bbe574984d913d846022a5c6a42514cbc42080afb70b04",
+  "siblings_RM_CanopySwinger_north": "2f29ed98d981361aa4ca08f687af2aaf01ec1f4682c0dd25523a8409cb5cad56"
+ }
+}
