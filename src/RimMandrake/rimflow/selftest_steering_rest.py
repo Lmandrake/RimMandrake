@@ -13,6 +13,9 @@ import list_dispatch as LD
 import dispatcher as D
 from rimflow import owner_interaction as OI
 import kind_bundles as KB
+import maturation_autonomy as A
+import pipeline_control as PC
+from types import SimpleNamespace
 
 
 class SteeringRest(unittest.TestCase):
@@ -76,6 +79,42 @@ class SteeringRest(unittest.TestCase):
             for value in (500, 1000):
                 self.set(key, value)
                 self.assertEqual(D.load_schedule()["seat_restart"]["seats"]["BENCH"][name], value)
+
+
+    def cycle_route(self):
+        row = {"mod": "Sample", "stage": "blind_challenge", "decision": "exit_not_met", "cycle": 1,
+               "why": "one problem remains"}
+        # The prior-card and road-back fixtures contain no work; the real cycle route decides what happens next.
+        with patch.object(A, "_road_back", return_value=False), \
+                patch.object(A, "_redo_earlier_card", return_value=False):
+            A._route(self.tmp.name, {}, {}, {"total": 1}, row, "0.1.0", lambda mod: {},
+                     lambda mod: True, lambda ids: [], now=1000)
+        return row
+
+    def test_route_reads_store(self):
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        self.assertEqual(self.cycle_route()["decision"], "cycle_limit")
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 2)
+        self.assertEqual(self.cycle_route()["decision"], "steward")
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        self.assertEqual(self.cycle_route()["decision"], "cycle_limit")
+
+    def test_route_keeps_explicit_control_limit(self):
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        C.set_limit("Sample", "blind_cycles_total", 3, "grant a distinct per-mod cycle limit")
+        self.assertEqual(self.cycle_route()["decision"], "steward")
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 2)
+        C.set_limit("Sample", "blind_cycles_total", 1, "hold this mod at its explicit cycle limit")
+        self.assertEqual(self.cycle_route()["decision"], "cycle_limit")
+
+    def test_census_reads_store(self):
+        ctx = SimpleNamespace(facts=lambda mod, kind: {"total": 1}, stage=lambda mod: "blind_challenge", _imp=lambda: None)
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        self.assertEqual(PC.m_blind_total(ctx, "Sample"), (1, 1))
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 2)
+        self.assertEqual(PC.m_blind_total(ctx, "Sample"), (1, 2))
+        ctx.stage = lambda mod: "in_game"
+        self.assertEqual(PC.m_blind_total(ctx, "Sample"), (None, None))
 
 
 def policy_test(name):

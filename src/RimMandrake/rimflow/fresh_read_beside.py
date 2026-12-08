@@ -740,11 +740,13 @@ def names_landed(root, landed, path, flag, base=None):
 
 
 def flagged_repair(root, landed, path, flag, base=None):
-    """True when the landed repair changed or made `path` and its flag names those landed bytes."""
+    """True when a flagged repair changed `path` since the read base, or in the receipt commit when no base is given.
+    The caller verifies that the supplied read base is an ancestor of the published receipt."""
     after = snapshot(root, landed, path)
     if not names_landed(root, landed, path, flag, base):
         return False
-    entries = judge.git_ls_tree(root, landed + "^", path)
+    before = base or landed + "^"
+    entries = judge.git_ls_tree(root, before, path)
     if judge._is_blind(entries):
         raise CouldNotLook(entries.cause)
-    return not any(rel == path for _, rel in entries) or after != snapshot(root, landed + "^", path)
+    return not any(rel == path for _, rel in entries) or after != snapshot(root, before, path)

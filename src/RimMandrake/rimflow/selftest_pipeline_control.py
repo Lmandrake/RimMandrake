@@ -215,7 +215,7 @@ LIMIT_TOKENS = {
     "coverage_not_covered": ["coverage.not_covered"],
     "coverage_malformed": ["judge.malformed_limit"],
     "blind_cycles_visit": ["blind_auto_cycles_per_visit"],
-    "blind_cycles_total": ["CYCLE_LIMIT"],
+    "blind_cycles_total": ["mod_pipeline.blind_auto_cycles_per_visit"],
     "ingame_runs_visit": ["ingame_auto_runs_per_visit"],
     "steward_runs": ["steward_max_per_version"],
     "fixer_runs": [],       # the same setting as steward_runs (a token names one consumable); its reader is listed

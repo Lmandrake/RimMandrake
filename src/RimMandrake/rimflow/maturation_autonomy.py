@@ -54,6 +54,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 import maturation as M          # noqa: E402
 import pipeline_control as PC   # noqa: E402  the one control store (`pipe`)
+import control_settings as CS  # noqa: E402
 import role_launch as RL         # noqa: E402  a cap's one dollar edge: --budget-usd
 import report_cards as RC        # noqa: E402  a stage is a report card: a program completes it (autocard)
 from enomem_read import read_file  # noqa: E402
@@ -1992,9 +1993,9 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
     if dec in STEWARD_ON or (dec == "cycle_unfinished" and stage == "blind_challenge"):
         n = row.get("visit") if stage == "in_game" else row.get("cycle") if stage == "blind_challenge" else None
         if dec == "exit_not_met" and stage == "blind_challenge" and (PC.used(mod, "blind_cycles_total", f.get("total") or 0)
-                                                                        >= PC.limit(mod, "blind_cycles_total", M.CYCLE_LIMIT)):
-            row.update(decision="cycle_limit", why="the version's one blind round ended not met; his card of "
-                       "2026-11-29 (one round per version) brings the Conductor in (maturation.py advance %s --to "
+                                                                        >= PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_auto_cycles_per_visit"))):
+            row.update(decision="cycle_limit", why="the version's blind-round limit is spent after an unmet exit; "
+                       "the Conductor decides (maturation.py advance %s --to "
                        "blind_challenge --conductor-decision \"...\" un-pauses it)" % mod)
             return
         key, after = _after_road_backs(s, "%s|%s|%s|%s|%s" % (ver, stage, dec, n, _h(row.get("refused_ids") or

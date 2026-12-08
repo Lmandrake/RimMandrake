@@ -376,6 +376,35 @@ class ReaderTests(unittest.TestCase):
         with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag"):
             self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), ["census.py"], [], base=base)
 
+    def test_a_later_flag_receipt_links_a_repair_landed_after_the_read(self):
+        base = self.sha
+        fixed = "print('reader repair landed with the parent work')"
+        (self.root / "code.py").write_text(fixed)
+        self.git("add", "code.py")
+        self.git("commit", "-qm", "land the reader repair before its flag")
+        repair = self.git("rev-parse", "HEAD")
+        flag = self.root / "infrastructure/state/code_review/flags/BENCH.jsonl"
+        flag.parent.mkdir(parents=True)
+        flag.write_text(json.dumps({"path": "code.py", "event": "flag",
+                                    "sha256": hashlib.sha256(fixed.encode()).hexdigest()}) + "\n")
+        self.git("add", str(flag.relative_to(self.root)))
+        self.git("commit", "-qm", "publish the exact-byte flag receipt separately")
+        receipt = self.git("rev-parse", "HEAD")
+        self.module.verify_published_flags(self.root, receipt, ["code.py"], [], base=base)
+        # A receipt alone proves no code change when no read base was supplied.
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag"):
+            self.module.verify_published_flags(self.root, receipt, ["code.py"], [])
+        # An arbitrary new flag cannot turn bytes unchanged since the read into a repair.
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag"):
+            self.module.verify_published_flags(self.root, receipt, ["code.py"], [], base=repair)
+        with flag.open("a") as output:
+            output.write(json.dumps({"path": "code.py", "event": "flag",
+                                     "sha256": hashlib.sha256(b"older or different bytes").hexdigest()}) + "\n")
+        self.git("add", str(flag.relative_to(self.root)))
+        self.git("commit", "-qm", "a later flag names other bytes")
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag"):
+            self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), ["code.py"], [], base=base)
+
     def test_a_gap_keeps_its_file_unflagged(self):
         flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
         (self.root / flag).parent.mkdir(parents=True)
@@ -1068,6 +1097,10 @@ def t_a_second_fix_ends_the_read():
     ))
 
 
+def t_a_later_flag_receipt_links_a_repair_landed_after_the_read():
+    return ReaderTests("test_a_later_flag_receipt_links_a_repair_landed_after_the_read")
+
+
 def t_the_stop_guard_reports_only_unread_fixes_made_here():
     return ReaderTests("test_the_stop_guard_reports_only_unread_fixes_made_here")
 
@@ -1111,6 +1144,7 @@ def main():
         t_only_a_sealed_decision_counts(),
         ReaderTests("test_a_fix_cannot_be_read_in_its_maker_session"),
         t_a_second_fix_ends_the_read(),
+        t_a_later_flag_receipt_links_a_repair_landed_after_the_read(),
         ReaderTests("test_repair_coverage_skips_only_covered_paths"),
         ReaderTests("test_repair_receipt_must_match_its_decision"),
         ReaderTests("test_a_gap_keeps_its_file_unflagged"),

@@ -17,6 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import case_same_problem_identity as SP  # noqa: E402
 from case_same_problem_identity import CJ, CT, DS  # noqa: E402
+import control as C  # noqa: E402
+import control_settings as Settings  # noqa: E402
 
 wrong, n = [], 0
 
@@ -82,14 +84,20 @@ def main():
     DS.exam_errors = lambda ex, d, st, repo=None: []
     CT.sign = lambda d, by, repo=None, **kw: []
     CJ.RC.status = lambda family: "CALIBRATED"
-    CJ.NOT_COVERED_LIMIT = CJ.JUDGE_RUNS_MAX = CJ.MALFORMED_LIMIT = 10 ** 6
-    CJ.JUDGE_SPEND_MAX = 10 ** 15
-    env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}
+    env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE",
+                                                        "RM_CONTROL_DB", "RM_UNDER_SELFTEST", "RM_CONTROL_SNAPSHOT")}
     try:
         with tempfile.TemporaryDirectory() as root:
             os.makedirs(os.path.join(root, "ops"))
             os.environ.update(RM_REFUSAL_DIR=os.path.join(root, "refusals"), RM_OPS_WATCH_DIR=os.path.join(root, "ops"),
                               RM_DISPATCHER_STATE=os.path.join(root, "dispatcher"))
+            os.environ.update(RM_CONTROL_DB=os.path.join(root, "control.db"), RM_UNDER_SELFTEST="1")
+            os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+            C.init(seed_settings=False)
+            Settings.seed_fixture_store(os.environ["RM_CONTROL_DB"])
+            keys = ("coverage.not_covered", "coverage.runs", "judge.malformed_limit", "coverage.spend_tokens")
+            Settings.set_values({name: Settings.DECLARATIONS[name].value_type.bounds[1] for name in keys},
+                                "isolate carried-grade counting from coverage loop stops in this fixture")
             cases(root)
     finally:
         for k, v in env.items():

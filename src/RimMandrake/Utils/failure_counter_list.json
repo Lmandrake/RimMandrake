@@ -141,23 +141,23 @@
    "n": 1,
    "why": "reads of one file again after a transient drvfs errno; no outcome of the work is counted or spent"
   },
-  "src/RimMandrake/rimflow/codex_lane.py::after_gemini::int(rec.get('gemini_failed') or 0) >= GEMINI_TRIES": {
+  "src/RimMandrake/rimflow/codex_lane.py::after_gemini::int(rec.get('gemini_failed') or 0) >= CS.setting('ticket_lane.gemini_tries')": {
    "n": 1,
    "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
   },
-  "src/RimMandrake/rimflow/codex_lane.py::gemini_order_fit::int(rec.get('gemini_failed') or 0) < GEMINI_TRIES": {
+  "src/RimMandrake/rimflow/codex_lane.py::gemini_order_fit::int(rec.get('gemini_failed') or 0) < CS.setting('ticket_lane.gemini_tries')": {
    "n": 1,
    "why": "counts Gemini whole-job tries on a ticket ordered to Gemini with no check that left the ticket open: a check read that fails on the published result, or no check to read where Gemini was to write it; both are outcomes of the work. A void, a quota refusal or a check that could not look is never counted (codex_lane.plan)"
   },
-  "src/RimMandrake/rimflow/codex_lane.py::gemini_list_fit::int(rec.get('gemini_failed') or 0) < GEMINI_TRIES": {
+  "src/RimMandrake/rimflow/codex_lane.py::gemini_list_fit::int(rec.get('gemini_failed') or 0) < CS.setting('ticket_lane.gemini_tries')": {
    "n": 1,
    "why": "counts Gemini whole-job tries on a list ticket (MOD_BUILDS_ONLY) that left the ticket open: a check read that fails on the published result, or no check to read where Gemini was to write it; both are outcomes of the work. A void, a quota refusal or a check that could not look is never counted (codex_lane.plan)"
   },
-  "src/RimMandrake/rimflow/codex_lane.py::gemini_fit::int(rec.get('gemini_failed') or 0) < GEMINI_TRIES": {
+  "src/RimMandrake/rimflow/codex_lane.py::gemini_fit::int(rec.get('gemini_failed') or 0) < CS.setting('ticket_lane.gemini_tries')": {
    "n": 1,
    "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
   },
-  "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('gemini_failed') or 0) >= GEMINI_TRIES": {
+  "src/RimMandrake/rimflow/codex_lane.py::plan::int(r.get('gemini_failed') or 0) >= CS.setting('ticket_lane.gemini_tries')": {
    "n": 1,
    "why": "counts Gemini whole-job tries whose ticket check read fails on the published result: an outcome of the work; a void, a quota refusal or a check that could not look is never counted (codex_lane.plan counts only outcome fails)"
   },
@@ -181,11 +181,7 @@
    "n": 1,
    "why": "git push races of the control export; FAILED is said, the next tick tries again"
   },
-  "src/RimMandrake/rimflow/coverage_judge.py::_judge::tries < ROW_REASK_MAX": {
-   "n": 1,
-   "why": "re-asks of one judge session; a re-ask that dies leaves the round void_system (ad019a7e19)"
-  },
-  "src/RimMandrake/rimflow/coverage_judge.py::stop_reason::len(dead) >= JUDGE_FAULT_LIMIT": {
+  "src/RimMandrake/rimflow/coverage_judge.py::stop_reason::len(dead) >= fault_limit": {
    "n": 1,
    "why": "the judge's system-fault meter: run_void rounds only, no look is spent"
   },
@@ -233,14 +229,6 @@
    "n": 1,
    "why": "hands a committed whole job back to the Conductor (never closes or fails it) after two consecutive sessions leave with no landed commit and no new log entry, guarding the Gemini allowance"
   },
-  "src/RimMandrake/rimflow/maturation.py::gate_step::PC.used(mod, 'blind_cycles_total', blind.get('total') or 0) >= PC.limit(mod, 'blind_cycles_total', CYCLE_LIMIT)": {
-   "n": 1,
-   "why": "blind rounds of the version (one round per version, his card of 2026-11-29); a blind run that died is retried inside its own round (run_void, blind_auto key)"
-  },
-  "src/RimMandrake/rimflow/maturation_autonomy.py::_route::PC.used(mod, 'blind_cycles_total', f.get('total') or 0) >= PC.limit(mod, 'blind_cycles_total', M.CYCLE_LIMIT)": {
-   "n": 1,
-   "why": "blind rounds of the version (one round per version, his card of 2026-11-29); a blind run that died is retried inside its own round (run_void, blind_auto key)"
-  },
   "src/RimMandrake/rimflow/maturation_autonomy.py::tries_left::PC.used(mod, 'launch_tries', int(tries or 1)) < PC.limit(mod, 'launch_tries', int((cfg or {}).get('launch_tries', 3)))": {
    "n": 1,
    "why": "launches that never started; past the limit run_void classes the entry void_system, no trial is spent"
@@ -253,11 +241,11 @@
    "n": 1,
    "why": "run_void takes killed, timed out and never started runs out of `ours` first"
   },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::fault_repair_step::len(reps) >= FAULT_REPAIRS_MOST": {
+  "src/RimMandrake/rimflow/maturation_dispatch.py::fault_repair_step::len(reps) >= CS.setting('mod_pipeline.fault_repairs_most')": {
    "n": 1,
    "why": "`reps` leaves out the void repair runs (form_fault.sync_repairs asks failure_class)"
   },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::form_repair_step::int(rep.get('repair_tries') or 0) >= REPAIR_LAUNCH_MOST": {
+  "src/RimMandrake/rimflow/maturation_dispatch.py::form_repair_step::int(rep.get('repair_tries') or 0) >= CS.setting('mod_pipeline.repair_launch_most')": {
    "n": 1,
    "why": "refused launches of the repair run: past the limit the Conductor is named, the mod is not charged; a wait refusal spends none (form_fault.fault_class)"
   },
@@ -273,7 +261,7 @@
    "n": 1,
    "why": "deaths of a settled fix read by the promise sweep; a shared outage charges its host only (shared_outage), and a true-reading close takes back its rings (_take_back_true_rings)"
   },
-  "src/RimMandrake/rimflow/modledger_backfill.py::fit_said::len(' · '.join((sents[j] for j in sorted(trial)))) <= cap": {
+  "src/RimMandrake/rimflow/modledger_backfill.py::fit_said::len(' \u00b7 '.join((sents[j] for j in sorted(trial)))) <= cap": {
    "n": 1,
    "why": "length of a text"
   },
@@ -285,7 +273,7 @@
    "n": 1,
    "why": "counts calibration units started at one brief hash; a unit killed before its result, or whose clone read another hash, is given back once (the result check just above it; CLAUDE.md: a system failure spends no trial); a FAILED row is read apart as the brief's fault"
   },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::decide::fails >= WHOLE_JOB_MAX_FAILS": {
+  "src/RimMandrake/rimflow/maturation_dispatch.py::decide::fails >= CS.setting('mod_pipeline.whole_job_max_fails')": {
    "n": 1,
    "why": "counts Stage 3 whole-job build failures on the same AUTOBUILD ticket (explicitly voided runs are spared via void_why); two failures stop the mod and post for the Conductor without falling back to Claude (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING)"
   },
@@ -317,7 +305,7 @@
    "n": 1,
    "why": "counts launch refusals of a resume, which spend nothing: past MAX_TRIES the refusal is said once and the resume is tried again every REFUSED_WAIT_S; nothing gives up"
   },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::look_cal_said::tries >= LOOK_CAL_TRIES": {
+  "src/RimMandrake/rimflow/maturation_dispatch.py::look_cal_said::tries >= CS.setting('mod_pipeline.look_cal_tries')": {
    "n": 1,
    "why": "counts calibration units on one brief that did not start or ended with a result and no CALIBRATED row; a unit killed before its result spends no try (look_cal_launch), and a FAILED row is read apart as the brief's fault"
   },

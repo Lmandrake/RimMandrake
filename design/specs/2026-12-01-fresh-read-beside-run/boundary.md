@@ -32,6 +32,13 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   as lists and its four findings were refused.
 - **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A finding whose repair lands in another file (a hook's fault fixed in the module it calls; a census's false refusal of the read file fixed in the census, which is no finding of the read) leaves its own file unchanged; the repair stands when at least one file that the reader's repair changed or made carries its flag of the landed bytes. A flag also names the landed bytes when it names the bytes that the reader saw: the landed repair's own change of the file, laid on the file at the read sha or at a later commit that touched it (a peer's commit on the same file landed first and ./publish rebased the repair onto it; found 2026-12-05). A repair that flags no changed file, or flags other bytes, stays COULD NOT LOOK. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. The completion receipt covers changed paths in the reader's own repair and stops a third read.
 
+- **a-later-flag-receipt-links-a-repair-landed-after-the-read.** When the caller supplies the read commit, a later
+  flag receipt can seal a repair that landed after that commit and before the receipt. The flag must name the repair's
+  landed bytes. A file unchanged since the read commit, or a flag naming other bytes, clears no repair debt.
+  Without a supplied read commit, the receipt's own commit must change the flagged file.
+  `src/RimMandrake/rimflow/selftest_fresh_read_beside.py::t_a_later_flag_receipt_links_a_repair_landed_after_the_read`
+  checks those cases in a temporary git repository.
+
 - **an-answer-without-the-stamp-takes-the-stamped-published-repair.** When the sha that the reader answers lacks its maker stamp, the repair is the one commit after the read sha on origin/main that carries that stamp. No such commit, or more than one, stays COULD NOT LOOK. Found 2026-12-02: a cut ./publish printed another run's head on its rerun.
 - **a-repair-keeps-the-callers-branch-and-unpublished-commit.** The reader repairs in the caller's clone. After the
   repair lands, the caller's clone is on its own branch, with each commit that it made after its last publish replayed
