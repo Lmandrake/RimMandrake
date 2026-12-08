@@ -1059,14 +1059,20 @@ def conductor_acts_main():
         st = {"hands": {"since": t0 - 10, "last_tick": t0 + 25 * 3600 - 60},
               "mods": {"C": {"steward": {"k1": {"unit": "rm-st-1", "item": "RIMMANDRAKE_CLOSE_C_DIRECT"},
                                          "k2": {"unit": "rm-st-2", "item": "RIMMANDRAKE_CLOSE_C_DEL"},
-                                         "k3": {"unit": "rm-st-3", "item": "RIMMANDRAKE_CLOSE_C_AUTH"}}}}}
+                                         "k3": {"unit": "rm-st-3", "item": "RIMMANDRAKE_CLOSE_C_AUTH"},
+                                         "k4": {"unit": "rm-st-4", "item": "RIMMANDRAKE_CLOSE_C_REASON"}}}}}
         events = [
             {"event": "close", "id": "RIMMANDRAKE_CLOSE_C_DIRECT", "seat": "BENCH", "ts": MH.iso(t0 + 40),
              "why": "direct line"},
             {"event": "drop", "id": "RIMMANDRAKE_CLOSE_C_DEL", "seat": "CONDUCTOR", "ts": MH.iso(t0 + 45),
              "why": "delegated: conductor act"},
             {"event": "drop", "id": "RIMMANDRAKE_CLOSE_C_AUTH", "seat": "CONDUCTOR", "ts": MH.iso(t0 + 50),
-             "why": "", "perRuling": "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"}]
+             "why": "", "perRuling": "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"},
+            # the usual delegated drop: a short --why class and the substance in --reason (177 such closes on the
+            # ledger, 2026-12-08); the reason is the act's reason, so it folds too
+            {"event": "drop", "id": "RIMMANDRAKE_CLOSE_C_REASON", "seat": "BENCH", "ts": MH.iso(t0 + 55),
+             "why": "delegated: stale ticket",
+             "reason": "stale: the run was stopped by the Conductor and the mod passed the stage on its decision"}]
         fx = {"events": lambda: events, "known": lambda: set(), "record": lambda u: None,
               "lane_units": lambda: set(), "quiet_gap": True}
         rd = {"needs_conductor": []}

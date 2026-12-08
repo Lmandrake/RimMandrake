@@ -409,7 +409,7 @@ def collect(root, cfg, st, facts, now, fx=None):
                 extra = {"authority": str(auth).strip()} if auth and str(auth).strip() else {}
                 out.append(_act("close-%s-%d" % (e["id"], key_ts(e["ts"])), at, "hand_close", mine[e["id"]],
                                 "%s of %s by %s from a window, not by its run" % (e["event"], e["id"], e.get("seat")),
-                                e.get("why") or e.get("reason"), **extra))
+                                _close_why(e), **extra))
     # a settings edit: the shipped values, doc keys aside
     vals = {k: v for k, v in sorted(cfg.items()) if not str(k).startswith("_")}
     was = h.get("cfg")
@@ -427,6 +427,18 @@ def collect(root, cfg, st, facts, now, fx=None):
                         "stopped or dead" % ((now - last) // 60, iso(last), iso(now))))
     h["last_tick"] = now
     return out
+
+
+def _close_why(e):
+    """The reason of a window close: its --why and its --reason together. A delegated drop puts a short class in --why
+    ("delegated: stale ticket") and the substance in --reason (177 such closes on the ledger, 2026-12-08), so reading
+    only the why left a reasoned Conductor close open and overdue."""
+    parts = []
+    for k in ("why", "reason"):
+        v = str(e.get(k) or "").strip()
+        if v and v not in parts:
+            parts.append(v)
+    return "; ".join(parts)
 
 
 def _known(fx):
