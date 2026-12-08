@@ -997,7 +997,13 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
             if not a.get("failed"):
                 break
             tail += 1
-        if tail >= max_never:
+        never = FC.of_launch(att[-1].get("failed")) if tail else None
+        form = bool(tail) and FORM_HEAD in str(att[-1].get("failed"))
+        if tail >= max_never and not form and not never.counts:
+            due = (att[-1].get("at") or 0) + SYSTEM_WAIT_S
+            if now < due:
+                continue
+        elif tail >= max_never:
             continue
         if (judge and (it.get("judge") or {}).get("live")) or live_game:
             continue
