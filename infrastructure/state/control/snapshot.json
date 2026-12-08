@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796693205.2760346,
+ "last_act_at": 1796694888.159376,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 808,
+ "rev": 810,
  "schema": 1,
- "sent_at": 1796694094.238055,
- "sent_at_utc": "2026-12-08T01:41:34Z",
+ "sent_at": 1796694994.274073,
+ "sent_at_utc": "2026-12-08T01:56:34Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -284,7 +284,7 @@
     "why": "It's time to do the account transfer, you're about to perish!"
    }
   ],
-  "account_plan.rev": 27,
+  "account_plan.rev": 28,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
@@ -366,6 +366,13 @@
     "name": "codex",
     "use": "codex",
     "why": "owner 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'"
+   },
+   {
+    "ends_at_reset_of": "agy",
+    "from": "2026-12-07T17:53:00-08:00",
+    "leave": 0,
+    "name": "agy.T28",
+    "use": "agy"
    },
    {
     "leave": 90.0,
