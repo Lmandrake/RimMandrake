@@ -1,6 +1,6 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_whole_jobs.py",
-  "seconds": 60,
+  "seconds": 900,
   "inputs": [
     "src/RimMandrake/rimflow/whole_jobs.py",
     "src/RimMandrake/rimflow/run_*_job.py",
@@ -9,5 +9,5 @@
     "src/RimMandrake/rimflow/work_router.py",
     "src/RimMandrake/Utils/maturation_*.py"
   ],
-  "_why": "Hang guard for a wedged runner fixture that holds a publish check slot. The offline check passed in under one second on SteveDesktop on 2026-12-01."
+  "_why": "Hang guard for a wedged runner fixture that holds a publish check slot. Measured 62 s on Archmagi at load 14 on 2026-12-07 (it passed in under one second on SteveDesktop on 2026-12-01); the old limit of 60 s ended a correct run at ./publish and read UNMEASURED. 900 s is over 10 times the longest measured run."
 }
