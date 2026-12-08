@@ -6125,3 +6125,10 @@ Outcome: CLEAN
 - what: Read all 4 newly updated pipeline files whole against their boundary pages (`design/specs/2026-11-25-blind-readers-fix/boundary.md`, `design/specs/2026-12-02-bundle-options/boundary.md`, `design/specs/2026-11-23-list-dispatch/boundary.md`) and tests. `step2_list_lane_accept.py` passed `21/21` including `shipped_limits_and_missing_danger_control` with planted empty danger/evidence checks. `selftest_blind_readers_fix.py --mutants` passed `14 of 14` with 0 missed mutants and `13 of 13` promises covered (`boundary_check.py`), restoring coverage store limits cleanly. `selftest_kind_bundles.py` passed `8 of 8` (`boundary_check.py`: `8 of 8`), isolates `RM_CONTROL_DB` in a temp dir, and `--plant-wrong-cap` fails on 6 installs as promised. `list_dispatch.json` parses cleanly with valid `claude_pause`, all 6 `kind_bundles` store pointers declared in `control_settings.py`, `control_settings.py census --step ticket-lane-steering` exits 0 (no unmoved keys), and `steering_numbers.py` returns `PASS brief_numbers_have_one_home`. Marked all 4 files clean at `779e0fe0359`. `gemini_scan_census.py` reads `RESULT: 0 left of 2356 matched`.
 - landed: main (4 clean records and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## QUIET_SCAN src/RimMandrake/Utils/art_eval/selftest_head_template.py   2026-12-08 12:21 PST
+- files: src/RimMandrake/Utils/art_eval/selftest_head_template.py
+- result: CLEAN
+- what: Read whole file; no significant finding.
+- machine: MT-515497 (slot-1)
