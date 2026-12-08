@@ -667,10 +667,8 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
         if owner:
             causes.insert(0, ("hold", pipe["why"]))
         # a run that only its item id places on the mod (no RM_CONTROL_MOD at launch) does not work the mod: a pipe
-        # off, a passed spend line, a segment or his hold never stops it
-        # (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK: a pipe-off mod's readiness repair was stopped;
-        # RIMMANDRAKE_FIX_HOLD_STOPS_RUN_FOR_MOD_WORD_IN_ITEM_ID: Cauldron hold stopped two ArchSmall crown shadow
-        # staging runs whose item id held CAULDRON, acts ct_000724 and ct_000726)
+        # off, a passed spend line, a segment or his hold never stops it (EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK;
+        # RIMMANDRAKE_FIX_HOLD_STOPS_RUN_FOR_MOD_WORD_IN_ITEM_ID: Cauldron hold acts ct_000724/726)
         by_id = set(f.get("id_units") or ())
         # his hold that allows a design pass stops only a run that builds, tests, deploys or uses a game: a run whose
         # launch declared text only (text_units) is left alone, and a stop to an undeclared run names the declaration
