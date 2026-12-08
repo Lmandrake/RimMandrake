@@ -91,10 +91,10 @@ def gm_gated_names_from_source(source_dir):
         # stack: one [is-GM, the region's lines] per open #if. A region of another symbol (#if !JAWA_RW17 in
         # JawaBenchInit.cs, 0b5fad80d70) is fine while it declares no [Tool]: only a tool inside one is unmodelled.
         depth, inside, stack = 0, [], []
-        for line in open(path, encoding="utf-8"):
+        for line in tool_metadata.source_without_comments(path).splitlines(keepends=True):
             s = line.strip()
             if s.startswith("#if"):
-                stack.append(["JAWA_GM_TOOLS" in s, [], s])
+                stack.append([s.split() == ["#if", "JAWA_GM_TOOLS"], [], s])
                 depth += 1 if stack[-1][0] else 0
                 continue
             if s.startswith("#endif"):

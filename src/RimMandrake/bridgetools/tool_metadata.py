@@ -220,21 +220,39 @@ def tool_names_from_dll(path_or_bytes):
     return names
 
 
+_TOOL_ATTR = re.compile(r'\[Tool\(\s*"(jawa/[A-Za-z0-9_]+)"')
+_CS_TOKEN = re.compile(
+    r'(?P<comment>//[^\n]*|/\*[\s\S]*?\*/)'
+    r'|@"(?:[^"]|"")*"'
+    r'|(?P<raw_quotes>"{3,})[\s\S]*?(?P=raw_quotes)'
+    r"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'"""
+)
+
+
+def source_without_comments(path):
+    """Read C# source with comments blanked out, preserving literals and line breaks."""
+    def blank_comment(match):
+        if match.group("comment") is None:
+            return match.group()
+        return re.sub(r"[^\n]", " ", match.group())
+
+    with open(path, encoding="utf-8") as source:
+        return _CS_TOKEN.sub(blank_comment, source.read())
+
+
+def _source_declarations(source_dir):
+    for path in sorted(glob.glob(os.path.join(source_dir, "*.cs"))):
+        for name in _TOOL_ATTR.findall(source_without_comments(path)):
+            yield name, os.path.basename(path)
+
+
 def tool_names_from_source(source_dir):
     """Every `[Tool("jawa/...")]` declaration in the .cs files in source_dir.
 
-    Exact by construction: this is literally what the repo compiles from.
-    Deliberately blind to `#if JAWA_GM_TOOLS` -- a name inside that region is
-    reported the same as any other, because "does the source declare this" is
-    a different question from "does this particular build include it", and
-    conflating them is how the phantom-loss bug happened in the first place.
+    Deliberately blind to `#if JAWA_GM_TOOLS`: the source roster includes
+    declarations from every build configuration.
     """
-    names = set()
-    pat = re.compile(r'\[Tool\(\s*"(jawa/[A-Za-z0-9_]+)"')
-    for path in sorted(glob.glob(os.path.join(source_dir, "*.cs"))):
-        text = open(path, encoding="utf-8").read()
-        names |= set(pat.findall(text))
-    return names
+    return {name for name, _ in _source_declarations(source_dir)}
 
 
 def duplicate_tool_names(source_dir):
@@ -243,11 +261,8 @@ def duplicate_tool_names(source_dir):
     first; RimBridgeServer then refuses the WHOLE companion at registration ("Capability alias ... is already
     registered", ArchSmall 2026-12-08, RIMMANDRAKE_FIX_STEVE_TWO_SCREENSHOT_NEVER_WRITTEN_ON_WAYLITH)."""
     seen = {}
-    pat = re.compile(r'\[Tool\(\s*"(jawa/[A-Za-z0-9_]+)"')
-    for path in sorted(glob.glob(os.path.join(source_dir, "*.cs"))):
-        text = open(path, encoding="utf-8").read()
-        for name in pat.findall(text):
-            seen.setdefault(name, []).append(os.path.basename(path))
+    for name, filename in _source_declarations(source_dir):
+        seen.setdefault(name, []).append(filename)
     return {n: files for n, files in seen.items() if len(files) > 1}
 
 

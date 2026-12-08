@@ -75,7 +75,8 @@ try:
     r, wrote = shot("render_state_display_off")
     msg = str(r.get("message") or r.get("error"))
     check("display off: the capture fails and names its cause (not a bare timeout)",
-          not wrote and "console display off, render guard off" in msg and "draws no frames" in msg, msg)
+          r.get("success") is False and not wrote
+          and "console display off, render guard off" in msg and "draws no frames" in msg, msg)
     check("display off: the reply carries the render state",
           (r.get("renderState") or {}).get("displayOff") is True, r.get("renderState"))
 finally:

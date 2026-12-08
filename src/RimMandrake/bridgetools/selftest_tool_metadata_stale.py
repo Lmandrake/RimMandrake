@@ -37,13 +37,18 @@ GATED = stm.gm_gated_names_from_source(stm.SOURCE_DIR)
 fails = []
 
 
+def _unexpected_dll_read(_path):
+    raise AssertionError("the DLL surface was read before source freshness was established")
+
+
 def check(name, stamp, surface, want_rc, want_text):
     """Run the real main() on a fixture DLL carrying `stamp`, whose tool surface reads as `surface`."""
+    read_dll = _unexpected_dll_read if want_rc == 2 else lambda _path: set(surface)
     with tempfile.TemporaryDirectory() as tmp:
         dll = companion_identity.write_fixture(os.path.join(tmp, companion_identity.DLL_NAME), stamp)
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            rc = stm.main(dll_path=dll, want_hash=WANT, read_dll=lambda _path: set(surface))
+            rc = stm.main(dll_path=dll, want_hash=WANT, read_dll=read_dll)
     text = out.getvalue()
     good = rc == want_rc and want_text in text
     print("%s  %s (rc %s)" % ("ok   " if good else "WRONG", name, rc))
@@ -54,11 +59,12 @@ def check(name, stamp, surface, want_rc, want_text):
 
 def check_real(name, stamp, surface, want_rc, want_text, want_state):
     """As check(), with want_hash at its DEFAULT, and the harness's verdict on the output as well."""
+    read_dll = _unexpected_dll_read if want_rc == 2 else lambda _path: set(surface)
     with tempfile.TemporaryDirectory() as tmp:
         dll = companion_identity.write_fixture(os.path.join(tmp, companion_identity.DLL_NAME), stamp)
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            rc = stm.main(dll_path=dll, read_dll=lambda _path: set(surface))
+            rc = stm.main(dll_path=dll, read_dll=read_dll)
     text = out.getvalue()
     state = run_selftests.classify(rc, text)[0]
     good = rc == want_rc and want_text in text and state == want_state
@@ -156,7 +162,42 @@ def check_git_errors_fail_closed():
         companion_identity.subprocess.run = saved_run
 
 
+def check_source_scan():
+    with tempfile.TemporaryDirectory() as tmp:
+        first = os.path.join(tmp, "First.cs")
+        second = os.path.join(tmp, "Second.cs")
+        with open(first, "w", encoding="utf-8") as f:
+            f.write('// [Tool("jawa/moved")]\n'
+                    '/* [Tool("jawa/removed")] */\n'
+                    '[Tool("jawa/live", Description = "https://example.com")]\n')
+        with open(second, "w", encoding="utf-8") as f:
+            f.write('[Tool("jawa/moved")]\n[Tool("jawa/live")]\n')
+        roster = tool_metadata.tool_names_from_source(tmp)
+        duplicates = tool_metadata.duplicate_tool_names(tmp)
+        if roster != {"jawa/live", "jawa/moved"} or duplicates != {"jawa/live": ["First.cs", "Second.cs"]}:
+            print("WRONG  commented tool declarations entered the roster or duplicate scan", roster, duplicates)
+            fails.append("commented tool declarations")
+
+
+def check_negated_gm_region():
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, "Tools.cs"), "w", encoding="utf-8") as f:
+            f.write('#if !JAWA_GM_TOOLS\n[Tool(\n    "jawa/non_gm")]\n#endif\n')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            try:
+                gated = stm.gm_gated_names_from_source(tmp)
+            except SystemExit as exc:
+                if exc.code == 1 and "unexpected preprocessor region" in out.getvalue():
+                    return
+                raise
+        print("WRONG  unsupported negated GM region was accepted", gated)
+        fails.append("negated GM region")
+
+
 def main():
+    check_source_scan()
+    check_negated_gm_region()
     if len(SOURCE) < 100 or not GATED or not GATED < SOURCE:
         print("WRONG  the source scan cannot see the roster: %d tools, %d gated" % (len(SOURCE), len(GATED)))
         return 1
