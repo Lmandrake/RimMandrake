@@ -44,7 +44,8 @@ def tidy(clones, procs):
             d = os.path.join(proc, str(pid))
             os.makedirs(d)
             os.symlink(os.path.join(base, "BENCH", name, ".git"), os.path.join(d, "cwd"))   # a subfolder counts
-            Path(d, "cgroup").write_text(cgroup)
+            if cgroup is not None:
+                Path(d, "cgroup").write_text(cgroup)
         SC.scratch_root = lambda: Path(base)
         SC.clone_unlanded = lambda c: (clones[c.name], 0.0)
         SR.PROC_ROOT = proc
@@ -101,6 +102,7 @@ def t_live_detached_run_does_not_ring():
 def t_every_other_unlanded_clone_rings():
     for procs, what in (
         ([], "no process"),
+        ([("left", None)], "a process whose cgroup cannot be read"),
         ([("left", WINDOW)], "only a window's own process"),
         ([("left", "0::/user.slice/user@1000.service/app.slice/backup.service\n")], "only an unrelated service"),
     ):
