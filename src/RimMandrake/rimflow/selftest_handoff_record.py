@@ -293,7 +293,7 @@ def t_each_example_of_section_3_routes_as_written():
               outcome="refused", reason="already-closed", ticket_state="done"), "nobody"),
         (dict(writer="list_dispatch", kind="run ended with no LEFT OPEN note, check fails", outcome="failed",
               reason="fix-unknown"), "list_dispatch"),
-        (dict(writer="whole_jobs", kind="job ended: done", outcome="done", reason=None), "list_effect"),
+        (dict(writer="whole_jobs", kind="job ended: done", outcome="done", reason=None), "nobody"),
         (dict(writer="list_effect", kind="check holds, close refused: owed criterion", outcome="refused",
               reason="close-refused"), "list_dispatch"),
         (dict(writer="list_dispatch", kind="work runs ended, check still fails", outcome="failed",

@@ -193,7 +193,7 @@ Rules that come before the table:
 | row | match | receiver | the receiver's act | inbox limit |
 |---|---|---|---|---|
 | `operations-refused` | writer `Operations`, outcome `refused` | `Conductor` | read the incident and the Operations run's notes: Operations could not act | 24 h |
-| `done-open-ticket` | outcome `done`, open ticket | `list_effect` | run the ticket's outcome check and close it when it holds; a ticket with no check gets a `no-check` record | 24 h |
+| `done-open-ticket` | outcome `done`, open ticket | `nobody` | none: `list_effect` and the ticket lane read the ticket's check on their own tick (changed 2026-12-08: no program reads a `list_effect` inbox) | — |
 | `words-for-the-conductor` | kinds: a hand-written ask, repairs-told, the Work Desktop door's messages | `Conductor` | read it: a message written for the Conductor | — |
 | `words-for-the-user` | kinds: a stop that is his, an account that needs his ruling, a role that waits on him, a login deadline, a dead login | `owner` | show it on the user's review page; the Conductor reviews the page first | none |
 | `done-or-info` | outcome `done` or `info` | `nobody` | none (the journal keeps it) | — |

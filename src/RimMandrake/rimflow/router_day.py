@@ -65,6 +65,8 @@ COPIES = [
     "the end of a Claude run (a fake door runs detached_helper._journal_detached_end and writes the hand-off record with "
     "handoff_record.write; the fields are a copy of what detached_helper's end code states)",
     "the model's work (each run has a scripted fate)",
+    "the ledger state of a ticket (handoff_record.ledger_state is replaced by a reading of the sim's own open and closed "
+    "tickets: open until the sim closes it; live reads the ledger's events)",
     "the account meters and the load of each machine (fixed numbers a scenario sets; work_router.plan and "
     "list_dispatch.decide read them through the same door as live)",
 ]
@@ -120,6 +122,7 @@ class Day:
         self.ended_units = {}
         self.agy_runner_ok = True
         self.reset_state()
+        HR.ledger_state = lambda iid, *a, **k: (None if iid not in self.items else "done" if iid in self.closed else "open")
         self.idle_s = 0.0
         self._tick_at = None
         C.init(os.environ["RM_CONTROL_DB"])
@@ -234,7 +237,7 @@ class Day:
             "codex_launch": whole_launch, "codex_alive": codex_alive, "whole_unit_end": whole_unit_end,
             "codex_remote_launch": lambda host, packet: (1, "no remote in the sim", None),
             "codex_remote_read": lambda host, attempt: None,
-            "patch_check": lambda path: (True, ""), "need": lambda text, now: day.needs.append(text),
+            "patch_check": lambda path: (True, ""), "need": lambda text, now: (day.needs.append(text), LD.conductor_need(text, now)),
             "gemini_first": lambda: True, "gemini_advice": lambda: {"state": "OK", "why": "yes: agy has room"} if day.gemini_room else {"state": "NO", "why": "NO: agy is at its line"},
             "claude_for_mod_builds": lambda: False, "gemini_available": lambda: day.gemini_room,
             "agy_pools": lambda now: {}, "gemini_desktop_takes": lambda: set(day.takes),

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/router_day_boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_accept_router_sim_shapes.py"
+}

@@ -282,8 +282,8 @@
     ],
     "ticket": "open"
    },
-   "to": "list_effect",
-   "act": "run the ticket's outcome check and close the ticket when it holds; a ticket with no check gets a no-check record"
+   "to": "nobody",
+   "act": "none: no program reads a list_effect inbox. The outcome checker list_effect and the ticket lane read the ticket's check on their own tick and close the ticket when it holds, and the end's evidence states the check's reading (measured 2026-12-08: 9 such records on Archmagi, none read; a receiver-late line for list_effect would reach the Conductor after 24 h)"
   },
   {
    "id": "words-for-the-conductor",

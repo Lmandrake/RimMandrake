@@ -105,7 +105,7 @@ def t_open_tickets_keep_their_legacy_alerts():
         fixture.job_end()
         fixture.job_end()
         assert fixture.log_text().count("NEEDS CONDUCTOR") == 1, fixture.log_text()
-        fixture.assert_handoff("whole_jobs", "done", "open", "list_effect")
+        fixture.assert_handoff("whole_jobs", "done", "open", "nobody")
         assert fixture.tick(close)["decision"] == "close_refused"
         assert fixture.log_text().count("NEEDS CONDUCTOR") == 2, fixture.log_text()
         fixture.assert_handoff("list_effect", "refused", "open", "list_dispatch")
