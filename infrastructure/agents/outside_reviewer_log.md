@@ -5862,3 +5862,11 @@ Outcome: CLEAN
 - what: Read `selftest_accept_step_three.py` whole after its update (lines 527-532, SteveDesktop direct-launch case). Ran all 9 scenarios; 9 of 9 passed. Marked clean at `f8666e5ae4e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2333 matched`.
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## QUIET_SCAN src/RimMandrake/Utils/art_eval/fauna_digest.py   2026-12-08 07:50 PST
+- files: src/RimMandrake/Utils/art_eval/fauna_digest.py, src/RimMandrake/Utils/art_eval/selftest_art_eval.py
+- result: FIXED + CLEAN
+- what: include series>=1 candidates via CAND_TAG, sort candidates chronologically by timestamp, and resolve card dirs via runner.spec_key with legacy fallback
+- sha: 48ddb031dec6f7cc9bcd0b391e56a90b0ba3c3d9
+- machine: MT-515497 (slot-1)
