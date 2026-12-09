@@ -7294,3 +7294,12 @@ Outcome: CLEAN
 - what: Read all 9 files whole beside `selftest_seat_model_from_store.py`. Found a Reason-3 wrong page line in `design/specs/2026-12-09-seat-model-in-store/boundary.md:66`. Line 66 named `FOUNDRY` without calling it retired, failing `selftest_retired_era_gone.py` (`1 era text line`) on every `./publish`. Marked `FOUNDRY` as retired on line 66 and landed as `21250472218f`. Verified `selftest_retired_era_gone.py` passes (0 era text lines across 4080 files) and `boundary_check.py` covers 6 of 6 promises. Verified `selftest_seat_model_from_store.py` (6/6), `selftest_mod_model_pin.py` (17/17), `selftest_control_settings.py` (34/34), `selftest_fresh_reader_gemini_route.py` (26/26), and `control_settings.py census --step seat-window-models` all pass. Flagged `design/specs/2026-12-09-seat-model-in-store/boundary.md` and marked the other 8 files clean at `21250472218` (`RESULT: 0 left of 2392 matched`).
 - landed: main 21250472218f (boundary.md line 66 fix); main (8 clean records, 1 flag, and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 15:26:02 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 878514b15`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2392 matched`: read 2192, flagged 197 — 2 `.py`: `src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py`, `src/RimMandrake/rimflow/fresh_read_gemini.py`; 1 `.md`: `design/specs/2026-12-01-fresh-read-beside-run/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 scan of unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
