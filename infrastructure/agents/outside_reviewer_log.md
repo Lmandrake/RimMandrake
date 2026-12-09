@@ -6624,3 +6624,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 533a1b733 -> 82ba682c4`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 1 open: `RIMMANDRAKE_READ_FIX_24A1C8A150_WITH_FRESH_EYES`), brief print for `RIMMANDRAKE_READ_FIX_24A1C8A150_WITH_FRESH_EYES` (RC=0), step 4 `fresh_reader.py holds` for `24a1c8a150` (RC=1, 5 files DIRTY), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2360 matched`: read 2165, flagged 195). Proceeding to `RIMMANDRAKE_READ_FIX_24A1C8A150_WITH_FRESH_EYES`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## RIMMANDRAKE_READ_FIX_24A1C8A150_WITH_FRESH_EYES   Wed Dec  9 00:48:55 PST 2026
+- files: src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBench.BridgeTools.csproj, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchInit.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSessionHealth.cs, src/RimMandrake/bridgetools/BridgeProbeSelfTest/Program.cs, src/RimMandrake/bridgetools/selftest_build_deploy.py
+- result: CLEAN
+- what: Read all five files against `design/specs/2026-12-03-game-version-guard/boundary.md` and their tests. `selftest_game_version_guard.py` passed (0 failed, 0 could not look; 23/23 promises covered). `selftest_build_deploy.py`, `selftest_log_autoopen_startup.py`, `selftest_review_tools.py`, `selftest_nulltex_probe.py`, and `selftest_tool_names_unique.py` all passed. Marked all five files clean.
+- landed: main (with this log entry)
+- machine: nothing
