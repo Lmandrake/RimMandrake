@@ -6985,3 +6985,12 @@ Outcome: CLEAN
 - what: Read both files whole alongside `design/specs/2026-11-29-one-control-store/boundary.md` (whole) and the `mod-auto-max-live` declarations in `src/RimMandrake/rimflow/control_settings.py`. Verified all 34 promises on `one-control-store/boundary.md` have matching named tests in `selftest_control_settings.py` (`boundary_check.py`: `promises covered 34 of 34`, RC=0; `selftest_control_settings.py`: `34 settings promises passed`, RC=0), including `t_archmagi_sends_one_whole_copy` and `t_a_stale_copy_stops_new_work_on_stevedesktop` migrating `mod-auto-max-live` in isolated temp stores with no live writes. Verified `fixtures/settings/rimflow/maturation_dispatch.json` is valid JSON and all 26 `maturation_dispatch.json` declarations in `control_settings.DECLARATIONS` validate against their `ValueType` bounds (including `auto_max_live: true` and `auto_max_live_ceiling: 4`). Marked both clean at `9cb48e28e63`; `gemini_scan_census.py --list` exits 0 (`RESULT: 0 left of 2382 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 09:26:04 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC c3b5e3b48`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2382 matched`: read 2187, flagged 195), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
