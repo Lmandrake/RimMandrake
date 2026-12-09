@@ -50,7 +50,7 @@ VALID_MODES = frozenset(("shadow", "enforce", "off"))
 MAX_RECORDS_PER_BUCKET = 8
 MAX_ARTIFACT_BYTES = 16 * 1024 * 1024
 MAX_CACHE_ENTRIES = 500
-# budget: ends no work: poll interval while waiting for a sibling process holding the same per-key execution lease
+# budget: danger=polling slower wastes wall time on shared lease hits and polling tighter burns CPU; ends no work: poll interval while waiting for a sibling process holding the same per-key execution lease
 LEASE_POLL_S = 0.05
 
 ENV_PER_RUN = frozenset((
