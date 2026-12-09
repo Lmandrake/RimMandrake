@@ -1,14 +1,7 @@
 {
- "outcome": "partial",
- "why": "re-run 6 of 20 (changed leaves settings, signs); carry 14 answers forward",
- "retake": [
-  "e7",
-  "e8",
-  "e13",
-  "x1",
-  "x3",
-  "x6"
- ],
+ "outcome": "none_touched",
+ "why": "looked: nothing any of the 20 scenarios read changed (tree and sheet as examined for every scenario's units): zero re-run, 20 answers stand; run `exam_retake.py carry <dir> --fresh <file>` on a file holding {} to restamp the exam's inputs (a sheet edit no scenario reads still moves the hash the gate checks)",
+ "retake": [],
  "carry": [
   "e1",
   "e2",
@@ -16,25 +9,28 @@
   "e4",
   "e5",
   "e6",
+  "e7",
+  "e8",
   "e9",
   "e10",
   "e11",
   "e12",
+  "e13",
   "e14",
+  "x1",
   "x2",
+  "x3",
   "x4",
-  "x5"
+  "x5",
+  "x6"
  ],
- "changed": [
-  "settings",
-  "signs"
- ],
+ "changed": [],
  "against": {
-  "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+  "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
   "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
   "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
-  "at": "2026-12-06T18:05:40Z"
+  "at": "2026-12-06T18:43:33Z"
  },
  "by": "exam_retake.py plan",
- "at": "2026-12-06T18:38:18Z"
+ "at": "2026-12-09T09:03:54Z"
 }
