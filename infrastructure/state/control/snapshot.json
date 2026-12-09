@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796835507.585334,
+ "last_act_at": 1796848380.8093057,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 870,
+ "rev": 871,
  "schema": 1,
- "sent_at": 1796836136.3290834,
- "sent_at_utc": "2026-12-09T17:08:56Z",
+ "sent_at": 1796848741.1637135,
+ "sent_at_utc": "2026-12-09T20:39:01Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -282,9 +282,16 @@
     "now": true,
     "to": "steven",
     "why": "It's time to do the account transfer, you're about to perish!"
+   },
+   {
+    "at": "2026-12-09T12:33:00-08:00",
+    "ends": "2026-12-09T13:33:00-08:00",
+    "now": true,
+    "to": "system",
+    "why": "no reason given"
    }
   ],
-  "account_plan.rev": 30,
+  "account_plan.rev": 31,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
@@ -423,6 +430,8 @@
    "GimmeSomeSlack",
    "Pyrelands"
   ],
+  "mod_pipeline.auto_max_live": true,
+  "mod_pipeline.auto_max_live_ceiling": 4,
   "mod_pipeline.blind_auto_cycles_per_visit": 1,
   "mod_pipeline.blind_cap_tokens": 50000000,
   "mod_pipeline.blind_cycles_per_version": 1,
