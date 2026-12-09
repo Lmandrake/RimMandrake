@@ -35,9 +35,11 @@ def _make_env():
     sd = os.path.join(d, "dispatch")
     os.makedirs(sd, exist_ok=True)
     saved = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT", "RM_OWNER_HOLD_FILE",
-                                            "RM_MATURATION_DISPATCH_DIR", "RM_DISPATCHER_STATE")}
+                                            "RM_MATURATION_DISPATCH_DIR", "RM_DISPATCHER_STATE",
+                                            "RM_PIPELINE_PAUSE_FILE")}
     os.environ["RM_CONTROL_DB"] = db
     os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+    os.environ.pop("RM_PIPELINE_PAUSE_FILE", None)
     os.environ["RM_OWNER_HOLD_FILE"] = hf
     os.environ["RM_MATURATION_DISPATCH_DIR"] = sd
     os.environ["RM_DISPATCHER_STATE"] = os.path.join(d, "dispatcher")
@@ -86,7 +88,6 @@ def _base_fx(facts_fn, calls, other):
         "known": lambda: set(),
         "clone": lambda: (0, 0),
         "clone_head": lambda: "abcdef1234567890",
-        "pause": lambda now: {},
         "pins": lambda: {},
         "build_provider": "claude",
         "steward_provider": "claude",
@@ -175,10 +176,22 @@ def t_off_mod_stale_certificate_reruns_once_per_build():
         repairs = ((st_disk.get("mods") or {}).get(MOD) or {}).get("form_repairs") or []
         third_ended_ok = (len(calls) == 1 and rd3["launched"] == [] and not other and not repairs
                           and rd3["mods"][MOD]["decision"] == "owner_hold")
-        return first_ok and second_running_ok and third_ended_ok, {
+        # Fourth tick on a fresh build while a pause of everything is active: withheld by the pause gate
+        stale_b2 = _stale_rows(MOD, ["T_STALE_A", "T_STALE_B"], build="b2")
+        with open(os.path.join(MD.sdir(), "pause.json"), "w", encoding="utf-8") as fh:
+            json.dump({"all": {"why": "pause everything", "at": CLOCK, "until": None}, "mods": {}, "history": []}, fh)
+        fx_all = _base_fx(lambda: {MOD: {"mod": MOD, "stage": "passed", "owed": None, "live_units": [],
+                                         "stage_runs": {}, "run_tokens": {},
+                                         "certificate": {"ok": False, "rows": stale_b2},
+                                         "cert_rerun_result": state["result"], "cert_rerun_landed": None}}, calls, other)
+        rd4 = MD.tick(d, cfg, True, fx=fx_all, now=CLOCK + 500, page=False)
+        pause_all_ok = (len(calls) == 1 and rd4["launched"] == [] and not other
+                        and rd4["mods"][MOD]["decision"] == "pipeline_paused")
+        return first_ok and second_running_ok and third_ended_ok and pause_all_ok, {
             "calls": calls, "other": other, "repairs": repairs,
             "d1": rd1["mods"][MOD].get("decision"), "d2": rd2["mods"][MOD].get("decision"),
-            "d3": rd3["mods"][MOD].get("decision"), "l1": rd1["launched"], "l2": rd2["launched"], "l3": rd3["launched"],
+            "d3": rd3["mods"][MOD].get("decision"), "d4": rd4["mods"][MOD].get("decision"),
+            "l1": rd1["launched"], "l2": rd2["launched"], "l3": rd3["launched"], "l4": rd4["launched"],
         }
     finally:
         _restore_env(d, saved)
