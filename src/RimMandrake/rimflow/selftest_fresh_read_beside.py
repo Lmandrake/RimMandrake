@@ -789,6 +789,19 @@ class ReaderTests(unittest.TestCase):
                 index = argv.index(tool)
                 self.assertEqual(argv[index - 1], "--disable")
 
+    def test_a_failed_codex_call_names_its_cause(self):
+        """2026-12-09 on SteveDesktop: Codex exited 1 at its usage limit; the cause was only in the JSON events on
+        stdout and stderr was empty, so the read said 'Codex reader exited 1: ' and named nothing
+        (STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R3)."""
+        limit = "You've hit your usage limit. Try again at 11:38 PM."
+        events = [{"type": "thread.started", "thread_id": "s-new"}, {"type": "turn.started"},
+                  {"type": "error", "message": limit}, {"type": "turn.failed", "error": {"message": limit}}]
+        for rc in (1, 0):
+            result = subprocess.CompletedProcess([], rc, "\n".join(map(json.dumps, events)), "")
+            with patch.object(self.module.subprocess, "run", return_value=result):
+                with self.assertRaisesRegex(self.module.CouldNotLook, "usage limit"):
+                    self.module.codex_call(self.root, "Preparation")
+
     def test_every_codex_call_carries_a_name_in_words_for_the_fleet_page(self):
         """FLEET_NOW drew a fresh read as '01a239dc-70f5-71d0-bdb5-527bb42a67ce' (2026-12-02). Each Codex call that this
         module starts puts its name in AUGUR_JOB_NAME, which Augur reads from the hook tap and the process."""
@@ -1183,6 +1196,7 @@ def main():
         ReaderTests("test_a_gap_keeps_its_file_unflagged"),
         ReaderTests("test_a_gap_repair_demonstrates_red_before_publishing"),
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
+        ReaderTests("test_a_failed_codex_call_names_its_cause"),
         ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
         t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
         t_a_repair_keeps_the_callers_branch_and_unpublished_commit(),

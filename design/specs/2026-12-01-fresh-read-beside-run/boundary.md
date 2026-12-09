@@ -88,6 +88,8 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   `AUGUR_JOB_NAME` to what it reads: `Fresh read: <files> for fix <sha7>`, `Fresh reader: prepared session (brief
   only)`, `Fresh read repair: <files> for fix <sha7>`, or `Tweak review: <files>`. Augur's FLEET_NOW draws that name,
   never the session id. The owner saw the bare id `01a239dc-…` there on 2026-12-02.
+- **a-failed-codex-call-names-its-cause.** A Codex call that fails or returns no reader result reads COULD NOT
+  LOOK with the error messages of its JSON events (a usage limit, a refusal) beside its stderr, never an empty cause.
 
 ## LIFE CYCLES
 

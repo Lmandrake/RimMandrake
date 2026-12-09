@@ -451,6 +451,26 @@ def job_name(kind, paths, sha=None):
 PREPARED_NAME = "Fresh reader: prepared session (brief only)"
 
 
+def codex_errors(stdout):
+    """The error messages in `codex exec --json` events: a usage limit or a model refusal is told there, not on stderr."""
+    said = []
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(event, dict):
+            continue
+        text, err = None, event.get("error")
+        if event.get("type") == "error":
+            text = event.get("message")
+        elif event.get("type") == "turn.failed":
+            text = err.get("message") if isinstance(err, dict) else err
+        if text and text not in said:
+            said.append(text)
+    return "; ".join(said)
+
+
 def codex_call(room, prompt, *, fork=None, resume=None, name=None):
     if resume:
         # Tool access is added only after the independent decision is sealed. The reader is a distinct run.
@@ -470,7 +490,8 @@ def codex_call(room, prompt, *, fork=None, resume=None, name=None):
     result = subprocess.run(argv, cwd=room, env=env, input=prompt, capture_output=True, text=True,
                             timeout=time_budget.PUBLISH_S if resume else time_budget.JUDGE_S)
     if result.returncode:
-        raise CouldNotLook("Codex reader exited %d: %s" % (result.returncode, result.stderr.strip()))
+        raise CouldNotLook("Codex reader exited %d: %s" % (
+            result.returncode, "; ".join(x for x in (result.stderr.strip(), codex_errors(result.stdout)) if x)))
     session, answer = None, None
     for line in result.stdout.splitlines():
         event = json.loads(line)
@@ -483,7 +504,8 @@ def codex_call(room, prompt, *, fork=None, resume=None, name=None):
             if not resume and item["type"] not in ("agent_message", "reasoning", "error"):
                 raise CouldNotLook("blind reader used a tool: " + item["type"])
     if not session or not answer or session == fork:
-        raise CouldNotLook("Codex returned no independent reader result")
+        said = codex_errors(result.stdout)
+        raise CouldNotLook("Codex returned no independent reader result" + (": " + said if said else ""))
     return session, answer
 
 
