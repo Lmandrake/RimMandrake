@@ -42,15 +42,12 @@ def local_agy():
 
 
 def agy_host():
-    """-> the ssh target of the host that holds agy, or None. RM_FRESH_READER_AGY_HOST, else live_line.HOSTS' Archmagi."""
+    """-> the ssh target of the host that holds agy: RM_FRESH_READER_AGY_HOST, else live_line.HOSTS' Archmagi."""
     named = (os.environ.get("RM_FRESH_READER_AGY_HOST") or "").strip()
     if named:
         return named
-    try:
-        import live_line
-        return live_line.HOSTS["archmagi"][1]
-    except (ImportError, KeyError, IndexError):
-        return None
+    import live_line
+    return live_line.HOSTS["archmagi"][1]
 
 
 def agy_args(prompt, model, resume=None):

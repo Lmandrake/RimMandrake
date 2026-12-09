@@ -458,11 +458,16 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
     reasons = []
 
     def open_route(provider):
+        """-> the route, or False after its cause went to `reasons` (a closed route is no empty answer: it has a cause)."""
+        cause, route = None, None
         try:
-            return route_fresh_read(root, full, owed, hand=hand, order=order, router_fx=router_fx, provider=provider)
+            route = route_fresh_read(root, full, owed, hand=hand, order=order, router_fx=router_fx, provider=provider)
         except beside.CouldNotLook as error:
-            reasons.append("%s: %s" % (provider.capitalize(), error))
-            return None
+            cause = error
+        if cause is not None:
+            reasons.append("%s: %s" % (provider.capitalize(), cause))
+            return False
+        return route
 
     routes = {"codex": open_route("codex")}
 
@@ -471,7 +476,7 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
             if provider not in routes:
                 routes[provider] = open_route(provider)
             route = routes[provider]
-            if route is None:
+            if route is False:
                 continue
             try:
                 if "reader" in rfx:
@@ -484,9 +489,9 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
             return session, verdict, {"provider": provider.capitalize(), "model": route.get("model")}
         raise beside.CouldNotLook("neither reader could look -- " + "; ".join(reasons))
 
-    if routes["codex"] is None:
+    if routes["codex"] is False:
         routes["gemini"] = open_route("gemini")
-        if routes["gemini"] is None:
+        if routes["gemini"] is False:
             raise beside.CouldNotLook("neither reader could look -- " + "; ".join(reasons))
     repair_fn = rfx.get("repair") or (lambda records: repair_for(root, store, records, hand=hand))
     directory = beside.read_fix(root, store, full, owed, reader_fn, repair=repair_fn)
