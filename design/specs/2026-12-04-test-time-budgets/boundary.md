@@ -138,9 +138,18 @@ A check holds a place inside a budget by its record: real catches per second of 
   on every unrelated commit.
 - **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that
   the timers and the launchers run from) holds the newest data and the pointer's code. After each sync, every `.py` and
-  `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
-  pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. A non-file at a
-  code path, or one that a hand changed during the sync itself, is left alone, and the overlay says so.
+  `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs from the pointer takes the pointer's
+  bytes. A path that HEAD deleted and the pointer holds is written back. A path that HEAD added after the pointer stays
+  absent until verified. A non-file at a code path, or one that a hand changed during the sync itself, is left alone,
+  and the overlay says so.
+- **runner_clone_hides_unverified_added_code.** A pipeline code path added after the last-verified pointer (`pmode ==
+  000000` in `pointer..HEAD`) is tracked in `rm-verified-overlay.json` with `p: null`. The overlay keeps that path
+  absent on disk across syncs and follow-up edits without writing that path during `seat_sync`. `verified_pointer.laid_paths`
+  includes that path, so `ops_clocks.deploy_dirty` does not flag that path. `give_back` or a pointer advance past that
+  path restores the file cleanly. A hand-kept caller importing an overlay-removed module is still refused by
+  `Overlay.check_or_refuse`. Incident: on 2026-12-09 `b153d2b1d47` added `fresh_read_gemini.py` calling three new
+  functions in `fresh_read_beside.py`. The old overlay left the unverified file beside the pointer's `fresh_read_beside.py`
+  and refused every `/home/mandrake/rm/dispatch` sync on Archmagi and SteveDesktop (`OPS_STEVE_RUNNER_SYNC_RESTORE_AAED`).
 - **runner_code_ref_reads_overlay_pointer.** `verified_pointer.running_code_ref(repo)` returns a `probe_result.Answer`:
   `value(pointer)` when a runner clone (`rm.runsVerified=true`) holds overlaid code (or an unupdated overlay `head`)
   behind `HEAD`, `value("HEAD")` when the clone is not a runner clone, has no overlay, has `HEAD` at or behind

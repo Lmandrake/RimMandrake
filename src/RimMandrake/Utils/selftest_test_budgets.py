@@ -964,25 +964,29 @@ def t_runner_clone_runs_verified_code():
     VP.write(v1, ROOT)
     git(runner, "pull", "-q", "--ff-only", "origin", "main")
     n, why = quiet(VP.lay, runner, ROOT)[0]
-    ok(why is None and n == 2, "two code paths overlaid (changed and deleted): %s %s" % (n, why))
+    ok(why is None and n == 3, "three code paths overlaid (changed, deleted, and added): %s %s" % (n, why))
     ok(read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v1\n", "the changed code holds the pointer's bytes")
     ok(os.access(os.path.join(runner, "src/RimMandrake/Utils/tool.py"), os.X_OK), "the pointer's mode is kept")
     ok(read(os.path.join(runner, "src/RimMandrake/Utils/old.py")) == "old\n", "code HEAD deleted is written back")
     ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d2\n", "data stays the newest")
-    ok(os.path.isfile(os.path.join(runner, "src/RimMandrake/Utils/new.py")), "code the pointer lacks stays (nothing imports it there)")
+    ok(not os.path.exists(os.path.join(runner, "src/RimMandrake/Utils/new.py")), "code the pointer lacks is hidden until verified")
     import ops_clocks
     ok(ops_clocks.deploy_dirty(runner) == [], "the overlay is not a local edit of the deploy: %s" % ops_clocks.deploy_dirty(runner))
     write(os.path.join(runner, "src/RimMandrake/Utils/new.py"), "hand\n")
     ok(len(ops_clocks.deploy_dirty(runner)) == 1, "a hand edit beside the overlay is still a local edit")
-    git(runner, "checkout", "-q", "--", "src/RimMandrake/Utils/new.py")
+    os.remove(os.path.join(runner, "src/RimMandrake/Utils/new.py"))
     kept = quiet(VP.give_back, runner)[0]
-    ok(kept == [] and read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v2\n" and not os.path.exists(
+    ok(kept == [] and read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v2\n"
+       and read(os.path.join(runner, "src/RimMandrake/Utils/new.py")) == "new\n" and not os.path.exists(
         os.path.join(runner, "src/RimMandrake/Utils/old.py")), "give_back returns HEAD's bytes")
     ok(git(runner, "status", "--porcelain") == "", "after give_back the clone is clean: %r" % git(runner, "status", "--porcelain"))
     quiet(VP.lay, runner, ROOT)
     write(os.path.join(runner, "src/RimMandrake/Utils/tool.py"), "hand\n")
+    write(os.path.join(runner, "src/RimMandrake/Utils/new.py"), "hand-new\n")
     kept = quiet(VP.give_back, runner)[0]
-    ok(kept == ["src/RimMandrake/Utils/tool.py"] and read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "hand\n",
+    ok(kept == ["src/RimMandrake/Utils/new.py", "src/RimMandrake/Utils/tool.py"]
+       and read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "hand\n"
+       and read(os.path.join(runner, "src/RimMandrake/Utils/new.py")) == "hand-new\n",
        "a hand edit is never overwritten: %s" % kept)
 
 
@@ -1125,6 +1129,127 @@ def t_runner_clone_parks_a_hand_path():
     ok(read(os.path.join(runner, "src/RimMandrake/Utils/b.py")) == "hand\n", "a dry run parks nothing: %s" % out[-300:])
 
 
+def t_runner_clone_hides_unverified_added_code():
+    """OPS_STEVE_RUNNER_SYNC_RESTORE_AAED: a commit after the pointer that adds a new pipeline module calling new
+    functions in a held module (like fresh_read_gemini.py -> fresh_read_beside.py on 2026-12-09) must not leave the
+    unverified new file on disk beside the held callee or refuse the runner sync. The overlay hides the unverified
+    added file (absent on disk, tracked in rm-verified-overlay.json and laid_paths, invisible to deploy_dirty, never
+    materialized during sync), keeps it absent across follow-up edits to it, and restores it cleanly on give_back or
+    when the pointer advances past it. A hand-kept caller that imports a hidden module is still refused."""
+    fresh_root()
+    _, work, runner, _ = runner_fixture()
+    git(runner, "config", VP.MARK_KEY, "true")
+    import ops_clocks
+    import seat_sync
+
+    def land(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    beside_rel = "src/RimMandrake/rimflow/fresh_read_beside.py"
+    reader_rel = "src/RimMandrake/rimflow/fresh_reader.py"
+    gemini_rel = "src/RimMandrake/rimflow/fresh_read_gemini.py"
+    ops_dir = os.path.join(ROOT, "ops_watch")
+    os.makedirs(ops_dir, exist_ok=True)
+    told_file = os.path.join(ops_dir, "told.jsonl")
+
+    def read_alarms():
+        if not os.path.isfile(told_file):
+            return []
+        with open(told_file, encoding="utf-8") as fh:
+            return [json.loads(ln) for ln in fh if ln.strip()]
+
+    v1 = land({
+        beside_rel: "def read_fix():\n    return 'ok'\n",
+        reader_rel: "import fresh_read_beside as beside\n\ndef go():\n    return beside.read_fix()\n",
+    }, "v1 before fresh_read_gemini")
+    VP.write(v1, ROOT)
+    rc0, out0 = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc0 == 0, "runner syncs to v1: %s" % out0[-300:])
+
+    # v2 adds fresh_read_gemini.py calling three new functions on fresh_read_beside.py (the exact 2026-12-09 alarm).
+    v2 = land({
+        beside_rel: "def read_fix():\n    return 'ok'\n\ndef repair_findings():\n    return []\n\n"
+                    "def repair_prompt():\n    return ''\n\ndef finish_repair():\n    return 'done'\n",
+        gemini_rel: "import fresh_read_beside as beside\n\ndef repair():\n    beside.repair_findings()\n"
+                    "    beside.repair_prompt()\n    return beside.finish_repair()\n",
+        reader_rel: "import fresh_read_beside as beside\nimport fresh_read_gemini as gemini\n\n"
+                    "def go():\n    return beside.read_fix() + gemini.repair()\n",
+    }, "v2 adds fresh_read_gemini and three beside helpers")
+
+    with mock.patch.dict(os.environ, {"RM_OPS_WATCH_DIR": ops_dir, "RM_DISPATCHER_STATE": os.path.join(ROOT, "state")}):
+        # 1) seat_sync from v1 -> v2 with pointer=v1 succeeds, never writes gemini_rel to disk, raises no alarm.
+        seen_on_disk = []
+        orig_run = seat_sync.Git.run
+
+        def watch_git(g, *args, **kwargs):
+            res = orig_run(g, *args, **kwargs)
+            if os.path.lexists(os.path.join(runner, gemini_rel)):
+                seen_on_disk.append(args[0] if args else "")
+            return res
+
+        with mock.patch.object(seat_sync.Git, "run", watch_git):
+            rc2, out2 = quiet(seat_sync.main, ["--repo", runner])
+        ok(rc2 == 0 and "REFUSED" not in out2,
+           "seat_sync across new module calling new callee functions succeeds: rc=%s out=%s" % (rc2, out2[-400:]))
+        ok(git(runner, "rev-parse", "HEAD") == v2, "runner HEAD advanced to v2")
+        ok(not os.path.lexists(os.path.join(runner, gemini_rel)), "unverified added module is absent on disk")
+        ok(not seen_on_disk, "unverified added module never touched disk during sync: %s" % seen_on_disk)
+        ok("repair_findings" not in read(os.path.join(runner, beside_rel)), "held callee keeps pointer bytes")
+        ok("fresh_read_gemini" not in read(os.path.join(runner, reader_rel)), "held caller keeps pointer bytes")
+        ok(gemini_rel in VP.laid_paths(runner), "absent overlaid path is tracked in laid_paths: %s" % sorted(VP.laid_paths(runner)))
+        ok(ops_clocks.deploy_dirty(runner) == [], "absent overlaid path is not a local deploy edit: %s" % ops_clocks.deploy_dirty(runner))
+        ok(len(read_alarms()) == 0, "no overlay incompatibility alarm fired: %s" % read_alarms())
+        rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
+        entry = rec.get(os.path.realpath(runner)) or {}
+        ok(entry.get("ok") is True and entry.get("rc") == 0, "runners.json records ok=True rc=0: %s" % entry)
+
+        # 2) Follow-up commit v3 edits fresh_read_gemini.py while pointer stays at v1: sync still passes and keeps it absent.
+        v3 = land({
+            gemini_rel: "import fresh_read_beside as beside\n\ndef repair():\n    beside.repair_findings()\n"
+                        "    beside.repair_prompt()\n    return beside.finish_repair() + '!'\n",
+            "infrastructure/state/data.txt": "d-v3\n",
+        }, "v3 edits fresh_read_gemini")
+        rc3, out3 = quiet(seat_sync.main, ["--repo", runner])
+        ok(rc3 == 0 and git(runner, "rev-parse", "HEAD") == v3, "sync past edit to hidden module passes: rc=%s out=%s" % (rc3, out3[-300:]))
+        ok(not os.path.lexists(os.path.join(runner, gemini_rel)), "hidden module stays absent after follow-up edit")
+        ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d-v3\n", "data still advances")
+
+        # 3) give_back restores the hidden added module and leaves the clone clean; VP.lay hides it again.
+        kept = quiet(VP.give_back, runner)[0]
+        ok(kept == [] and os.path.isfile(os.path.join(runner, gemini_rel)) and "!" in read(os.path.join(runner, gemini_rel)),
+           "give_back restores hidden added module: kept=%s" % kept)
+        ok(git(runner, "status", "--porcelain") == "", "clone clean after give_back: %r" % git(runner, "status", "--porcelain"))
+        (n_lay, why_lay), _ = quiet(VP.lay, runner, ROOT)
+        ok(why_lay is None and not os.path.lexists(os.path.join(runner, gemini_rel)),
+           "VP.lay removes unverified added module already on disk: n=%s why=%r" % (n_lay, why_lay))
+
+        # 4) Stays green: a hand-kept caller importing the overlay-removed module is still refused.
+        quiet(VP.give_back, runner)
+        ov = VP.plan_overlay(seat_sync.Git(runner), v3, v3, ROOT)
+        write(os.path.join(runner, reader_rel), "import fresh_read_gemini\n")
+        refused = None
+        try:
+            quiet(ov.apply)
+        except Exception as exc:  # noqa: BLE001
+            refused = exc
+        ok(refused is not None and reader_rel in str(refused) and gemini_rel in str(refused)
+           and "module removed by overlay" in str(refused),
+           "hand caller importing overlay-removed module is refused naming both files: %r" % (refused,))
+        git(runner, "checkout", "-q", "--", reader_rel)
+        quiet(VP.lay, runner, ROOT)
+
+        # 5) Advancing the pointer to v3 restores the added module and retires the overlay cleanly.
+        VP.write(v3, ROOT)
+        rc4, out4 = quiet(seat_sync.main, ["--repo", runner])
+        ok(rc4 == 0 and os.path.isfile(os.path.join(runner, gemini_rel)) and "!" in read(os.path.join(runner, gemini_rel)),
+           "pointer advance restores verified added module: rc=%s out=%s" % (rc4, out4[-300:]))
+        ok("repair_findings" in read(os.path.join(runner, beside_rel)), "pointer advance updates callee")
+        ok(git(runner, "status", "--porcelain") == "", "clone clean after pointer catches up: %r" % git(runner, "status", "--porcelain"))
+
+
 def t_runner_overlay_refuses_incompatible_imports():
     """RIMMANDRAKE_VERIFIED_POINTER_PY_OVERLAY_REFUSE_TO_LAY_AN: verified_pointer refuses to lay an overlay whose
     Python files do not import together (e.g. dropping a function its caller uses), leaves the tree untouched, and
@@ -1153,23 +1278,27 @@ def t_runner_overlay_refuses_incompatible_imports():
         with open(told_file, encoding="utf-8") as fh:
             return [json.loads(ln) for ln in fh if ln.strip()]
 
-    # v1 (pointer): form_fault lacks landing(); caller_b only uses refusal(). maturation_dispatch does not exist yet.
+    # v1 (pointer): form_fault lacks landing(); maturation_dispatch and caller_b only use refusal().
     v1 = land({
         ff_rel: "def refusal():\n    return 'r'\n",
+        md_rel: "import form_fault as FF\n\ndef landing_wait():\n    return FF.refusal()\n",
         cb_rel: "from form_fault import refusal\n",
     }, "v1 form_fault without landing")
     VP.write(v1, ROOT)
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc == 0, "runner syncs to v1: %s" % out[-300:])
 
-    # v2 (HEAD): form_fault adds landing(); maturation_dispatch (new file at v2) imports form_fault as FF and calls FF.landing().
+    # v2 (HEAD): form_fault adds landing(); maturation_dispatch calls FF.landing().
+    md_v2 = "import form_fault as FF\n\ndef landing_wait():\n    return FF.landing()\n"
     v2 = land({
         ff_rel: "def refusal():\n    return 'r'\n\ndef landing():\n    return 'ok'\n",
-        md_rel: "import form_fault as FF\n\ndef landing_wait():\n    return FF.landing()\n",
+        md_rel: md_v2,
     }, "v2 adds landing and maturation_dispatch caller")
 
     with mock.patch.dict(os.environ, {"RM_OPS_WATCH_DIR": ops_dir, "RM_DISPATCHER_STATE": os.path.join(ROOT, "state")}):
-        # 1) seat_sync from v1 -> v2 with pointer=v1 would keep maturation_dispatch at v2 beside form_fault at v1: REFUSED.
+        # 1) seat_sync from v1 -> v2 with pointer=v1 when maturation_dispatch already holds v2 bytes in the working
+        # tree (kept in self.hand beside form_fault overlaid to v1): REFUSED.
+        write(os.path.join(runner, md_rel), md_v2)
         rc, out = quiet(seat_sync.main, ["--repo", runner])
         ok(rc != 0 and "REFUSED" in out and md_rel in out and ff_rel in out,
            "seat_sync refuses an overlay that drops a function its caller uses and names both files: rc=%s out=%s"
@@ -1180,9 +1309,15 @@ def t_runner_overlay_refuses_incompatible_imports():
            and "landing" in alarms[-1].get("why", ""),
            "alarm names both files and the dropped function: %s" % alarms)
 
-        # 2) Direct VP.lay when runner is already at v2: must refuse, keep form_fault at v2, and exit 1 via CLI.
+        # 2) Direct VP.lay when runner is already at v2 and maturation_dispatch is a non-file symlink (kept in hand
+        # while form_fault overlays to v1): must refuse, keep form_fault at v2, and exit 1 via CLI.
+        git(runner, "checkout", "-q", "--", md_rel)
         git(runner, "pull", "-q", "--ff-only", "origin", "main")
         ok(git(runner, "rev-parse", "HEAD") == v2, "runner pulled to v2")
+        ext_md = os.path.join(TMP, "external_maturation_dispatch.py")
+        write(ext_md, md_v2)
+        os.remove(os.path.join(runner, md_rel))
+        os.symlink(ext_md, os.path.join(runner, md_rel))
         before_count = len(read_alarms())
         refused = None
         try:
@@ -1203,6 +1338,8 @@ def t_runner_overlay_refuses_incompatible_imports():
         rc_cli, cli_out = quiet(VP.main, ["lay", runner])
         ok(rc_cli == 1 and md_rel in cli_out and ff_rel in cli_out,
            "CLI `verified_pointer.py lay` exits 1 on refusal naming both files: rc=%s out=%s" % (rc_cli, cli_out[-300:]))
+        os.remove(os.path.join(runner, md_rel))
+        git(runner, "checkout", "-q", "--", md_rel)
 
         # 3) Direct `from form_fault import landing` when caller_b is skipped as a hand edit during Overlay.apply(): REFUSED.
         # Remove maturation_dispatch in v3, update caller_b to import landing directly.
@@ -1210,10 +1347,10 @@ def t_runner_overlay_refuses_incompatible_imports():
         v3 = land({cb_rel: "from form_fault import landing\n"}, "v3 caller_b imports landing")
         git(runner, "pull", "-q", "--ff-only", "origin", "main")
         ok(git(runner, "rev-parse", "HEAD") == v3, "runner pulled to v3")
-        # Clean overlay of both form_fault and caller_b back to v1 IS compatible and raises no alarm.
+        # Clean overlay of form_fault, caller_b, and restored maturation_dispatch back to v1 IS compatible and raises no alarm.
         before_count = len(read_alarms())
         (laid_n, why), _ = quiet(VP.lay, runner, ROOT)
-        ok(why is None and laid_n == 2 and "def landing" not in read(os.path.join(runner, ff_rel))
+        ok(why is None and laid_n == 3 and "def landing" not in read(os.path.join(runner, ff_rel))
            and "refusal" in read(os.path.join(runner, cb_rel)),
            "compatible overlay laying caller and callee together succeeds: n=%s why=%r" % (laid_n, why))
         ok(len(read_alarms()) == before_count, "compatible overlay writes no alarm")
@@ -1243,36 +1380,44 @@ def t_runner_overlay_refuses_incompatible_imports():
         quiet(seat_sync.main, ["--repo", runner, "--dry-run"])
         ok(len(read_alarms()) == before_count, "dry-run sync writes no alarm")
 
-        # 5) 2026-12-09 14:54Z live alarm: a NEW selftest at HEAD used placeholder_switches of ops_watch.py, which the
-        # overlay held at the pointer's older bytes; the whole Dispatcher sync was refused for a file no tick imports.
-        # A test caller is not a refusal: only code that a tick or a command imports can die of a held callee.
+        # 5) A test caller (even if kept in hand beside a held callee) is not a refusal: only code that a tick or a
+        # command imports can die of a held callee; a hand-kept non-test caller still refuses.
         git(runner, "pull", "-q", "--ff-only", "origin", "main")
         quiet(VP.give_back, runner)
+        st_rel = "src/RimMandrake/rimflow/selftest_uses_newer.py"
+        tk_rel = "src/RimMandrake/rimflow/tick_like.py"
         v4 = land({ff_rel: "def refusal():\n    return 'r'\n\ndef landing():\n    return 'ok'\n\ndef extra():\n    return 1\n",
-                   cb_rel: "from form_fault import refusal\n"}, "v4 form_fault grows extra()")
+                   cb_rel: "from form_fault import refusal\n",
+                   st_rel: "import form_fault as FF\n\nassert FF.extra() == 1\n",
+                   tk_rel: "import form_fault as FF\n\ndef go():\n    return FF.extra()\n"},
+                  "v4 form_fault grows extra() with test and tick callers")
         VP.write(v4, ROOT)
         v5 = land({ff_rel: "def refusal():\n    return 'r'\n\ndef landing():\n    return 'ok'\n\ndef extra():\n    return 1\n"
                            "\ndef newer():\n    return 2\n",
-                   "src/RimMandrake/rimflow/selftest_uses_newer.py": "import form_fault as FF\n\nassert FF.newer() == 2\n"},
-                  "v5 new selftest uses newer(), held callee lacks it")
+                   st_rel: "import form_fault as FF\n\nassert FF.newer() == 2\n"},
+                  "v5 selftest uses newer(), held callee lacks it")
         git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        ov5 = VP.plan_overlay(seat_sync.Git(runner), v5, v5, ROOT)
+        write(os.path.join(runner, st_rel), "import form_fault as FF\n\nassert FF.newer() == 2  # hand\n")
         before_count = len(read_alarms())
-        (n5, why5), _ = quiet(VP.lay, runner, ROOT)
+        (n5, why5), _ = quiet(ov5.apply)
         ok(why5 is None and len(read_alarms()) == before_count,
-           "a new selftest that calls a function the held callee lacks is no refusal and no alarm: n=%s why=%r" % (n5, why5))
-        ok(os.path.isfile(os.path.join(runner, "src/RimMandrake/rimflow/selftest_uses_newer.py")),
-           "the new selftest stays at HEAD's bytes beside the held callee")
-        # The same call from a non-test module stays refused (the 2026-12-05 harm).
-        v6 = land({"src/RimMandrake/rimflow/tick_like.py": "import form_fault as FF\n\ndef go():\n    return FF.newer()\n"},
+           "a hand-kept selftest that calls a function the held callee lacks is no refusal and no alarm: n=%s why=%r" % (n5, why5))
+        git(runner, "checkout", "-q", "--", st_rel)
+        quiet(VP.give_back, runner)
+        # The same hand-kept call from a non-test module stays refused (the 2026-12-05 harm).
+        v6 = land({tk_rel: "import form_fault as FF\n\ndef go():\n    return FF.newer()\n"},
                   "v6 a tick-like module uses newer()")
         git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        ov6 = VP.plan_overlay(seat_sync.Git(runner), v6, v6, ROOT)
+        write(os.path.join(runner, tk_rel), "import form_fault as FF\n\ndef go():\n    return FF.newer()  # hand\n")
         refused6 = None
         try:
-            quiet(VP.lay, runner, ROOT)
+            quiet(ov6.apply)
         except Exception as exc:  # noqa: BLE001
             refused6 = exc
         ok(refused6 is not None and "tick_like.py" in str(refused6) and ff_rel in str(refused6),
-           "a non-test module calling the held callee's missing function is still refused: %r" % (refused6,))
+           "a hand-kept non-test module calling the held callee's missing function is still refused: %r" % (refused6,))
 
 
 def t_runner_publish_keeps_verified_code():
@@ -1544,13 +1689,14 @@ def t_a_runner_read_never_sees_head_bytes_during_sync():
     git(runner, "config", VP.MARK_KEY, "true")
     tool = os.path.join(runner, "src/RimMandrake/Utils/tool.py")
     deleted = os.path.join(runner, "src/RimMandrake/Utils/old.py")
+    added = os.path.join(runner, "src/RimMandrake/Utils/new.py")
     import seat_sync
     run = seat_sync.Git.run
     bad_reads = []
 
     def read_during_git(g, *args, **kwargs):
         result = run(g, *args, **kwargs)
-        for path, expected in ((tool, "v1\n"), (deleted, "old\n")):
+        for path, expected in ((tool, "v1\n"), (deleted, "old\n"), (added, None)):
             actual = read(path) if os.path.isfile(path) else None
             if actual != expected:
                 bad_reads.append(f"{args[0]} at {os.path.basename(path)}: {actual!r}")
@@ -1907,7 +2053,7 @@ def main():
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
-             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
+             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_displaced_move_keeps_overlay_recorded,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,

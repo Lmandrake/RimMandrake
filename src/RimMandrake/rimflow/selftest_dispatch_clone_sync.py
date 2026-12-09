@@ -536,6 +536,80 @@ def t_restore_stale_leaves_unrecorded_pointer_code():
         fx.close()
 
 
+def t_restore_deleted_leaves_the_verified_overlay():
+    """OPS_STEVE_RUNNER_SYNC_RESTORE_AAED: when a runner clone overlays a newly-added unverified code file as absent
+    (either recorded in rm-verified-overlay.json or absent at the verified pointer after an interrupted sync) and
+    origin/main later edits that file, restore_deleted must leave it absent rather than checking out unverified HEAD
+    bytes. A deleted file that exists at the pointer, or a deleted non-code file, is still restored; an unreadable
+    pointer.json or rm-verified-overlay.json returns could_not_look and leaves the file untouched."""
+    import json as _json
+    fx = Fixture("CloneSyncDeletedOverlayFixture")
+    recorded_added = "src/RimMandrake/rimflow/overlay_added_recorded.py"
+    unrecorded_added = "src/RimMandrake/rimflow/overlay_added_unrecorded.py"
+    verified_deleted = "src/RimMandrake/rimflow/verified_code_deleted.py"
+    data_deleted = "design/concepts/CloneSyncDeletedOverlayFixture/deleted_note.md"
+    rm_root = os.path.join(fx.tmp, "rm_root")
+    ptr_file = os.path.join(rm_root, "tip-check", "pointer.json")
+    os.makedirs(os.path.dirname(ptr_file), exist_ok=True)
+    saved_root = os.environ.get("PUBLISH_RM_ROOT")
+    try:
+        os.environ["PUBLISH_RM_ROOT"] = rm_root
+        _peer_writes(fx, verified_deleted, "verified v1\n", "fixture: verified code at pointer")
+        _peer_writes(fx, data_deleted, "data v1\n", "fixture: data at pointer")
+        fx.git(fx.peer, "pull", "-q", "--ff-only", "origin", "main")
+        pointer_sha = fx.git(fx.peer, "rev-parse", "HEAD")
+        with open(ptr_file, "w", encoding="utf-8") as fh:
+            _json.dump({"sha": pointer_sha, "at": "2026-12-09T23:19:56+00:00", "why": "fixture"}, fh)
+        _peer_writes(fx, recorded_added, "added v1\n", "fixture: add recorded unverified code")
+        _peer_writes(fx, unrecorded_added, "added unrecorded v1\n", "fixture: add unrecorded unverified code")
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        fx.git(fx.root, "config", "rm.runsVerified", "true")
+        head_sha = fx.git(fx.root, "rev-parse", "HEAD")
+        rec_blob = fx.git(fx.root, "rev-parse", "HEAD:" + recorded_added)
+        gitdir = fx.git(fx.root, "rev-parse", "--absolute-git-dir")
+        overlay_file = os.path.join(gitdir, "rm-verified-overlay.json")
+        with open(overlay_file, "w", encoding="utf-8") as fh:
+            _json.dump({
+                "pointer": pointer_sha,
+                "head": head_sha,
+                "at": "",
+                "paths": {recorded_added: {"p": None, "h": rec_blob, "mode": None}},
+            }, fh)
+        # Simulate both overlaid-absent files missing on disk, plus a genuinely deleted verified code file and data file.
+        for rel in (recorded_added, unrecorded_added, verified_deleted, data_deleted):
+            os.remove(os.path.join(fx.root, rel))
+        # Origin edits all four so restore_deleted considers all four.
+        _peer_writes(fx, recorded_added, "added v2\n", "fixture: origin edits recorded unverified code")
+        _peer_writes(fx, unrecorded_added, "added unrecorded v2\n", "fixture: origin edits unrecorded unverified code")
+        _peer_writes(fx, verified_deleted, "verified v2\n", "fixture: origin edits verified code")
+        _peer_writes(fx, data_deleted, "data v2\n", "fixture: origin edits data")
+        fx.git(fx.root, "fetch", "-q", "origin")
+
+        got = MD.restore_deleted(fx.root)
+        ok(got.ok and recorded_added not in got.value and not os.path.lexists(os.path.join(fx.root, recorded_added)),
+           "restore_deleted_leaves_the_verified_overlay: recorded absent overlay path stays absent (%r)" % (got,))
+        ok(got.ok and unrecorded_added not in got.value and not os.path.lexists(os.path.join(fx.root, unrecorded_added)),
+           "restore_deleted_leaves_the_verified_overlay: unrecorded pointer-absent code stays absent (%r)" % (got,))
+        ok(got.ok and verified_deleted in got.value and os.path.isfile(os.path.join(fx.root, verified_deleted)),
+           "restore_deleted_leaves_the_verified_overlay: deleted file present at pointer is still restored (%r)" % (got,))
+        ok(got.ok and data_deleted in got.value and os.path.isfile(os.path.join(fx.root, data_deleted)),
+           "restore_deleted_leaves_the_verified_overlay: deleted non-code file is still restored (%r)" % (got,))
+
+        # Unreadable pointer.json returns could_not_look and leaves unrecorded absent code untouched.
+        with open(ptr_file, "w", encoding="utf-8") as fh:
+            fh.write("{corrupt\n")
+        blind = MD.restore_deleted(fx.root)
+        ok(not blind.ok and getattr(blind, "kind", None) == "could_not_look"
+           and not os.path.lexists(os.path.join(fx.root, unrecorded_added)),
+           "restore_deleted_leaves_the_verified_overlay: unreadable pointer.json returns could_not_look (%r)" % (blind,))
+    finally:
+        if saved_root is None:
+            os.environ.pop("PUBLISH_RM_ROOT", None)
+        else:
+            os.environ["PUBLISH_RM_ROOT"] = saved_root
+        fx.close()
+
+
 def t_restore_deleted_names_a_git_fault():
     """restore_deleted tells 'nothing missing' (probe_result value([])) from a git failure (could_not_look), and
     sync_clone names that failure in its reading when seat_sync refused."""
@@ -594,6 +668,7 @@ def main(argv):
         t_restore_stale_reads_history_once_in_its_own_cgroup()
         t_restore_stale_leaves_the_verified_overlay()
         t_restore_stale_leaves_unrecorded_pointer_code()
+        t_restore_deleted_leaves_the_verified_overlay()
         t_restore_deleted_names_a_git_fault()
     finally:
         for k, v in saved.items():

@@ -5778,6 +5778,11 @@ def restore_deleted(root):
             return PR.value([])
         gone &= set(git("diff", "--name-only", "-z", "--no-renames", "HEAD", "origin/main"))
         gone -= set(git("diff", "--cached", "--name-only", "-z", "--no-renames", "HEAD"))
+        if gone:
+            import verified_pointer as VP
+            gone -= VP.laid_paths(root)
+            if gone:
+                gone -= VP.pointer_code_paths(root, gone)
         back = sorted(p for p in gone if not os.path.lexists(os.path.join(root, p)))
         if back:
             git("checkout", "--", *back)

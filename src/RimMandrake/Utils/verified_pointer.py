@@ -333,29 +333,38 @@ def pointer_code_paths(repo, paths, root=None):
         return set()
     held = set()
     for path in candidates:
-        here = _file_blob(repo, path)
-        if here is None:
+        full = os.path.join(repo, path)
+        if os.path.lexists(full) and (os.path.islink(full) or not os.path.isfile(full)):
             continue
+        here = _file_blob(repo, path)
         if any(_tree_entry(repo, rev, path)[1] == here for rev in revs):
             held.add(path)
     return held
+
+
+def _entry_spec(entry):
+    """-> 'mode blob' for a file present at the pointer, or None for a path absent at the pointer."""
+    return f"{entry['mode']} {entry['p']}" if entry.get("p") else None
 
 
 def _owned_entries(doc):
     owned = {}
     for entries in (doc.get("paths") or {}, doc.get("pending") or {}):
         for path, entry in entries.items():
-            if isinstance(entry, dict) and entry.get("p"):
+            if isinstance(entry, dict) and "p" in entry:
                 owned.setdefault(path, []).append(entry)
     return owned
 
 
 def _matches(current, entries):
-    if current is None or current == "other":
+    if current == "other":
         return False
+    if current is None:
+        return any(entry.get("p") is None for entry in entries)
     mode, blob = current.split()
     # Older records stored only blobs.
-    return any(blob == entry["p"] and mode == entry.get("mode", mode) for entry in entries)
+    return any(entry.get("p") is not None and blob == entry["p"] and mode == entry.get("mode", mode)
+               for entry in entries)
 
 
 def give_back(repo, say=print):
@@ -454,9 +463,11 @@ def _wanted(repo, pointer, head):
     parts = _git(repo, "diff", "--raw", "--no-abbrev", "--no-renames", "-z", pointer, head).stdout.split("\0")
     changed = {}
     for meta, path in zip(parts[0::2], parts[1::2]):
-        pmode, _hmode, pblob, hblob, _status = meta[1:].split()
+        pmode, hmode, pblob, hblob, _status = meta[1:].split()
         if pmode in ("100644", "100755"):
             changed[path] = {"p": pblob, "h": hblob if hblob.strip("0") else None, "mode": pmode}
+        elif pmode == "000000" and hmode in ("100644", "100755"):
+            changed[path] = {"p": None, "h": hblob if hblob.strip("0") else None, "mode": None}
     return {path: entry for path, entry in changed.items()
             if is_code(path) or any(c in changed and is_code(c) for c in RULES_OF.get(path, ()))}, None
 
@@ -829,7 +840,7 @@ def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_
     # overlaid/deleted module stem.
     watch_py = overlaid_py | deleted_py
     stems = sorted({_stem_of(p) for p in watch_py})
-    candidates = set(overlaid_py) | (hand_set & all_py) | (diff_py & all_py)
+    candidates = (overlaid_py - deleted_py) | (hand_set & all_py) | (diff_py & all_py)
     existing_dirs = [d for d in CODE_DIRS if os.path.isdir(os.path.join(repo, d.rstrip("/")))]
     if stems and existing_dirs:
         grep_args = ["grep", "-l", "-F"]
@@ -992,7 +1003,7 @@ class Overlay:
         overlaid_py = set()
         if transitions is not None and laid is not None:
             for rel, entry in laid.items():
-                overlay_desired[rel] = f"{entry['mode']} {entry['p']}"
+                overlay_desired[rel] = _entry_spec(entry)
                 if is_code(rel) and rel.endswith(".py"):
                     overlaid_py.add(rel)
             for rel, (desired, _snapshot) in transitions.items():
@@ -1009,9 +1020,9 @@ class Overlay:
                 if rel in hand_set:
                     continue
                 entry = self.wanted.get(rel)
-                desired = f"{entry['mode']} {entry['p']}" if entry else self.target.get(rel)
+                desired = _entry_spec(entry) if entry is not None else self.target.get(rel)
                 overlay_desired[rel] = desired
-                if entry and is_code(rel) and rel.endswith(".py"):
+                if entry is not None and is_code(rel) and rel.endswith(".py"):
                     overlaid_py.add(rel)
         return overlay_desired, overlaid_py, hand_list
 
@@ -1061,20 +1072,22 @@ class Overlay:
         transitions = {}
         for rel, snapshot in self.snapshots.items():
             entry = self.wanted.get(rel)
-            desired = f"{entry['mode']} {entry['p']}" if entry else self.target.get(rel)
+            desired = _entry_spec(entry) if entry is not None else self.target.get(rel)
             if _file_entry(self.repo, rel) != snapshot:
                 self.hand.append(rel)
                 continue
-            if entry:
+            if entry is not None:
                 laid[rel] = entry
             if desired != snapshot:
                 transitions[rel] = (desired, snapshot)
-                if entry:
+                if entry is not None:
                     pending[rel] = entry
+                head_blob = self.target[rel].split()[1] if rel in self.target else None
                 if snapshot:
                     mode, blob = snapshot.split()
-                    head_blob = self.target[rel].split()[1] if rel in self.target else None
                     before[rel] = {"p": blob, "h": head_blob, "mode": mode}
+                else:
+                    before[rel] = {"p": None, "h": head_blob, "mode": None}
         self.check_or_refuse(head_rev=self.head, say=say, effective_hand=self.hand, transitions=transitions, laid=laid)
         record = {"pointer": self.pointer, "head": self.head, "at": _now_iso()}
         if transitions:
@@ -1115,7 +1128,7 @@ def plan_overlay(g, head, target, root=None):
                 continue
         current = _file_entry(g.repo, path)
         entry = wanted.get(path)
-        intended = f"{entry['mode']} {entry['p']}" if entry else incoming.get(path)
+        intended = _entry_spec(entry) if entry is not None else incoming.get(path)
         if current != "other" and (current in (old.get(path), intended) or _matches(current, previous.get(path, ()))):
             snapshots[path] = current
         else:

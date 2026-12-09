@@ -76,6 +76,11 @@ shard, and the clone moved only when some other landing from it happened to run.
   `seat_sync` left `HEAD` at `0dffde806a` while `rm-verified-overlay.json` still named `3102b7af53`; the next tick's
   `restore_stale` overwrote `publish.py`, `seat_sync.py`, `selftest_test_budgets.py`, and `verified_pointer.py` with
   unverified `bf924e4eda` bytes, which then refused every sync and ledger publish for over 60 minutes.
+- **restore-deleted-leaves-the-verified-overlay.** In a runner clone (`verified_pointer.is_runner`), `restore_deleted`
+  leaves untouched any missing code path or held rules file in `verified_pointer.laid_paths` or
+  `verified_pointer.pointer_code_paths`. That includes an unverified newly-added code file absent at the verified
+  pointer. `restore_deleted` returns `could_not_look` if the runner's pointer or overlay record cannot be read. A
+  missing file present at the pointer, or a missing non-code file, is still restored from HEAD.
 - **restore-deleted-names-a-git-fault.** `restore_deleted` returns `probe_result.value` when git looked (`[]` when no
   missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
   `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of
