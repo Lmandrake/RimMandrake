@@ -63,7 +63,7 @@ Measured 2026-12-09 12:03 PM PST (commit `531f7fe89d7`): editing `dispatcher_sch
   to a stale model.
 - **mod-model-pins-and-non-seat-windows-stay-unchanged.** `./pipe model <Mod> fable|default --why "..."` still pins and
   lifts mod builder models in `mod_models`, `effort.level` keeps the high floor for non-window Opus and Sonnet launches
-  and low for Fable helpers, and non-store seats (`FOUNDRY` in `seat_restart.relaunch_argv`, `HESTIA` in
+  and low for Fable helpers, and retired or non-store seats (`FOUNDRY` in `seat_restart.relaunch_argv`, `HESTIA` in
   `install_wt_seat_profiles`) keep their existing launch lines.
 
 ## LIMITS
