@@ -96,36 +96,47 @@ def _read_store_setting(name: str, default):
 
 
 def _read_auto_enabled_opt():
-    """Return True/False when mod_pipeline.auto_max_live is readable, else None."""
+    """Return probe_result.Answer for mod_pipeline.auto_max_live."""
+    import probe_result as PR
     try:
         import control_settings as CS
-        return bool(CS.setting("mod_pipeline.auto_max_live"))
-    except Exception:  # noqa: BLE001
-        return None
+        return PR.value(bool(CS.setting("mod_pipeline.auto_max_live")))
+    except Exception as exc:  # noqa: BLE001
+        if type(exc).__name__ == "SettingMissing":
+            return PR.empty()
+        return PR.could_not_look("%s: %s" % (type(exc).__name__, exc))
 
 
-def _read_maturation_reading(mat_dir: Path | None = None) -> dict | None:
-    """Read maturation_dispatch reading.json without touching live host state under selftest."""
+def _read_maturation_reading(mat_dir: Path | None = None):
+    """Read maturation_dispatch reading.json without touching live host state under selftest.
+    Returns probe_result.Answer (value(dict) | empty() | could_not_look(cause))."""
+    import probe_result as PR
     if mat_dir is not None:
-        return AP.read_json(Path(mat_dir) / "reading.json")
+        raw = AP.read_json(Path(mat_dir) / "reading.json")
+        return PR.value(raw) if isinstance(raw, dict) else PR.empty()
     env_dir = os.environ.get("RM_MATURATION_DISPATCH_DIR")
     if env_dir:
-        return AP.read_json(Path(env_dir) / "reading.json")
+        raw = AP.read_json(Path(env_dir) / "reading.json")
+        return PR.value(raw) if isinstance(raw, dict) else PR.empty()
     if os.environ.get("RM_UNDER_SELFTEST"):
-        return None
+        return PR.empty()
     try:
         import maturation_dispatch as MD
-        return AP.read_json(Path(MD.sdir()) / "reading.json")
-    except Exception:  # noqa: BLE001
-        return None
+        raw = AP.read_json(Path(MD.sdir()) / "reading.json")
+        return PR.value(raw) if isinstance(raw, dict) else PR.empty()
+    except Exception as exc:  # noqa: BLE001
+        return PR.could_not_look("%s: %s" % (type(exc).__name__, exc))
 
 
-def _read_demand_reading(out_dir: Path | None = None) -> dict | None:
+def _read_demand_reading(out_dir: Path | None = None):
+    """Read persisted demand_line.json as a probe_result.Answer."""
+    import probe_result as PR
     try:
         import demand_line as DL
-        return DL.read_demand(out_dir)
-    except Exception:  # noqa: BLE001
-        return None
+        raw = DL.read_demand(out_dir)
+        return PR.value(raw) if isinstance(raw, dict) else PR.empty()
+    except Exception as exc:  # noqa: BLE001
+        return PR.could_not_look("%s: %s" % (type(exc).__name__, exc))
 
 
 def _next_claude_refill_h(plan: dict, rd: dict, env, now: float) -> float | None:
@@ -733,9 +744,11 @@ def timed_pass(
     if frame is None:
         frame = AP.gather(now_f, slow=False)
     if mat_reading is None:
-        mat_reading = _read_maturation_reading()
+        mat_ans = _read_maturation_reading()
+        mat_reading = mat_ans.value if (mat_ans.ok and mat_ans.kind == "value") else None
     if demand_reading is None:
-        demand_reading = _read_demand_reading(base)
+        dem_ans = _read_demand_reading(base)
+        demand_reading = dem_ans.value if (dem_ans.ok and dem_ans.kind == "value") else None
     if ceiling is None:
         ceiling = int(_read_store_setting("mod_pipeline.auto_max_live_ceiling", DEFAULT_CEILING))
     if fallback_max_live is None:
@@ -764,7 +777,8 @@ def status_line(plan, frame, reading: dict | None, *, auto_enabled: bool | None 
     """Return one concise status line for `./acct status` without invoking slow sources."""
     now_f = float((frame or {}).get("now") or AP.clock())
     if auto_enabled is None:
-        auto_enabled = _read_auto_enabled_opt()
+        ans = _read_auto_enabled_opt()
+        auto_enabled = ans.value if (ans.ok and ans.kind == "value") else None
     switch_tag = (
         "auto ON" if auto_enabled is True else
         "auto OFF" if auto_enabled is False else
@@ -795,7 +809,8 @@ def format_live_count(reading: dict | None, *, now: float | None = None, auto_en
     """Human-readable breakdown for `./acct live-count`."""
     now_f = float(now if now is not None else AP.clock())
     if auto_enabled is None:
-        auto_enabled = _read_auto_enabled_opt()
+        ans = _read_auto_enabled_opt()
+        auto_enabled = ans.value if (ans.ok and ans.kind == "value") else None
     if reading is None:
         return "MOD LIVE COUNT: %s (no timed pass has written %s yet)" % (CNL, LIVE_COUNT_FILE)
     ep = reading.get("epoch")
