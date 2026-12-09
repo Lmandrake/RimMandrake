@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796855385.6145794,
+ "last_act_at": 1796857053.612152,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -37,14 +37,6 @@
    "control": true,
    "date": "2026-12-07",
    "mod": "ExplosiveKnockback",
-   "said": "Game content work is paused in full while the pipeline is repaired: runs now live finish by themselves, nothing new starts on this mod. The pause ends on his word."
-  },
-  "FlowWorks": {
-   "act": "ct_000782",
-   "at_pacific": "2026-12-07 09:40:25 AM PST",
-   "control": true,
-   "date": "2026-12-07",
-   "mod": "FlowWorks",
    "said": "Game content work is paused in full while the pipeline is repaired: runs now live finish by themselves, nothing new starts on this mod. The pause ends on his word."
   },
   "GimmeSomeSlack": {
@@ -181,10 +173,10 @@
    "store": true
   }
  },
- "rev": 873,
+ "rev": 875,
  "schema": 1,
- "sent_at": 1796855943.8601372,
- "sent_at_utc": "2026-12-09T22:39:03Z",
+ "sent_at": 1796857744.3449502,
+ "sent_at_utc": "2026-12-09T23:09:04Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -878,16 +870,6 @@
    "scope": "mod:FeverWood",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000782",
-   "at_pacific": "2026-12-07 09:40:25 AM PST",
-   "date": "2026-12-07",
-   "layer": "control",
-   "said": "Ok... pause game content dev again fully once current items finish naturally. Apparently the Pipeline... isn't really a pipeline yet. I thought we were ready.",
-   "scope": "mod:FlowWorks",
-   "until": null,
-   "why": "Game content work is paused in full while the pipeline is repaired: runs now live finish by themselves, nothing new starts on this mod. The pause ends on his word."
   },
   {
    "act": "ct_000004",
