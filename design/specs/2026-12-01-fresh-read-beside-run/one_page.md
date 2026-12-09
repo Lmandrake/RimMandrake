@@ -10,8 +10,8 @@ The read stores a sealed result for each file. A significant finding stays with 
 
 Call the same entry point used in a fixing run from Claude, Codex and Gemini contexts. Use a published fixture that includes a test file and ordinary code. Check that the reader receives only the selected snapshot, pages and tests, and starts independently of the maker's session. Read the sealed verdict with a program. Repeat the command and verify the finished read is reused. Exercise a significant second repair and confirm it is flagged, with no third read. Exercise an interrupted reader and confirm the command reports an unfinished read. Observe no ticket filing. Keep the open reader tickets as they were.
 
-The brief, acceptance and boundary landed first at `2de3f81caf`. The implementation uses a prepared Codex reader for
-Claude, Codex and Gemini fixing runs. When its Codex CLI has no headless fork, it starts a tool-free session with the
+The brief, acceptance and boundary landed first at `2de3f81caf`. The implementation reads Claude, Codex and Gemini fixing runs with a prepared Codex reader, or with a Gemini (`agy`)
+reader when Codex cannot read (boundary.md §Provider). When its Codex CLI has no headless fork, it starts a tool-free session with the
 same brief. Tweak uses an independent Codex fork for the read after repair, regardless of the provider that made it.
 The first Tweak review keeps its existing provider choice.
 

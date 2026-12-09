@@ -1,6 +1,6 @@
 # Boundary for the fresh read beside the fixing run
 
-Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/fresh_reader.py` (the beside entry point).
+Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/fresh_reader.py` (the beside entry point), `src/RimMandrake/rimflow/fresh_read_gemini.py` (the Gemini reader).
 
 ## ACCEPTS
 
@@ -91,6 +91,27 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **a-failed-codex-call-names-its-cause.** A Codex call that fails or returns no reader result reads COULD NOT
   LOOK with the error messages of its JSON events (a usage limit, a refusal) beside its stderr, never an empty cause.
 
+- **the-read-goes-to-the-other-reader-with-no-wait.** The router is asked for Codex first. When its route is closed (spent,
+  an owner hold, a pipe stop) or its call cannot look (a usage limit, a refusal, no result), the read goes to Gemini at
+  once: no wait for the Codex reset. Gemini is asked only when Codex cannot read. When neither can look the read is
+  COULD NOT LOOK and names both causes (`neither reader could look -- Codex: <why>; Gemini: <why>`); nothing is sealed.
+  With `router.binds` off, the unbound routes are Codex, then Gemini. A route of another provider than the one asked, or
+  that names the maker's session, authorizes no read. Found 2026-12-09: Codex was spent from about 1:20 PM to 11:36 PM PST
+  and two fixes waited. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX;
+  `src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py` checks each case.
+- **a-sealed-record-names-the-provider-and-model-that-read.** The sealed decision carries `reader: {provider, model}`.
+  A decision sealed by Gemini clears the debt as one sealed by Codex does; a record with no reader name is Codex's.
+- **the-repair-goes-back-to-the-reader-that-sealed.** The repair resumes the sealed session of the provider that read
+  (`fresh_reader.repair_for`); the prompt, the maker-stamp check, the flag checks and the FLAGGED rule are the same code
+  for both providers (`repair_prompt`, `finish_repair`). The Gemini conversation id is a maker session (`review_identity`
+  reads `ANTIGRAVITY_CONVERSATION_ID`).
+- **the-gemini-reader-runs-where-agy-is.** agy runs here when it is installed here. Otherwise the read goes over ssh to the
+  host that holds it (`RM_FRESH_READER_AGY_HOST`, else the Archmagi target of `live_line.HOSTS`) with the packet on stdin;
+  no agy and no host is COULD NOT LOOK with that cause. The Gemini repair edits and publishes in the caller's clone, so it
+  runs only where agy is local; on a host with no agy a Gemini finding that needs repair stays sealed and reads COULD NOT
+  LOOK with that cause, and a rerun on a host with agy resumes it. The model is `FRESH_READER_GEMINI_MODEL`, else the
+  Gemini lane's default.
+
 ## LIFE CYCLES
 
 - Prepare a tool-free session from the reader brief and rules. Reuse it only while its transcript hash matches.
@@ -103,7 +124,12 @@ Yes. Use the real entry point and record store with a fixture git repository and
 
 ## Provider
 
-Claude, Codex and Gemini fixers use the same prepared Codex reader. A Codex CLI without headless fork support uses one fresh tool-free call with the same rules and packet. Gemini's CLI can resume a conversation but exposes no fork command.
+Claude, Codex and Gemini fixers are read by the same two readers, equal in what they promise: a prepared Codex reader and
+a Gemini (`agy`) reader. A Codex CLI without headless fork support uses one fresh tool-free call with the same rules and
+packet. The Gemini reader makes one blind turn in an empty room that holds only `packet.json` (agy takes no prompt on
+stdin and no argument of a megabyte); agy has no switch that turns its tools off, so the blindness of that turn rests
+on the empty room, the one-file rule in the prompt, and a packet that carries nothing of the fixer. agy's `--conversation`
+resumes the sealed conversation for the repair, as `codex exec resume` does.
 
 ## LIMITS
 

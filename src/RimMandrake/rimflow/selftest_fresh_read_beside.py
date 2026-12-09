@@ -162,6 +162,31 @@ class ReaderTests(unittest.TestCase):
                     self.assertEqual(FR.main([command, "--fix", self.sha, *self.paths]), 0)
             self.assertEqual(seen, ["read"])
 
+    def _gemini_route_cases(self, *classes):
+        """The Gemini route's promises are checked by Utils/selftest_fresh_reader_gemini_route.py; each page promise of the
+        route has its named test here, which runs those cases."""
+        import importlib
+        import sys
+        utils = str(Path(__file__).resolve().parent.parent / "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        mod = importlib.import_module("selftest_fresh_reader_gemini_route")
+        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(getattr(mod, c)) for c in classes)
+        result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+        self.assertTrue(result.wasSuccessful(), "; ".join(str(f[0]) for f in result.failures + result.errors))
+
+    def test_the_read_goes_to_the_other_reader_with_no_wait(self):
+        self._gemini_route_cases("RouteCases")
+
+    def test_a_sealed_record_names_the_provider_and_model_that_read(self):
+        self._gemini_route_cases("RouteCases")
+
+    def test_the_repair_goes_back_to_the_reader_that_sealed(self):
+        self._gemini_route_cases("RepairGoesToTheReader")
+
+    def test_the_gemini_reader_runs_where_agy_is(self):
+        self._gemini_route_cases("GeminiTransport")
+
     def test_flagged_files_are_skipped(self):
         flags = {"code.py": "older", "selftest_example.py": "present"}
         unflagged = "other.py"
@@ -1150,6 +1175,22 @@ def t_the_stop_guard_reports_only_unread_fixes_made_here():
     return ReaderTests("test_the_stop_guard_reports_only_unread_fixes_made_here")
 
 
+def t_the_read_goes_to_the_other_reader_with_no_wait():
+    return ReaderTests("test_the_read_goes_to_the_other_reader_with_no_wait")
+
+
+def t_a_sealed_record_names_the_provider_and_model_that_read():
+    return ReaderTests("test_a_sealed_record_names_the_provider_and_model_that_read")
+
+
+def t_the_repair_goes_back_to_the_reader_that_sealed():
+    return ReaderTests("test_the_repair_goes_back_to_the_reader_that_sealed")
+
+
+def t_the_gemini_reader_runs_where_agy_is():
+    return ReaderTests("test_the_gemini_reader_runs_where_agy_is")
+
+
 def t_a_withdrawn_finding_ends_the_read():
     return ReaderTests("test_a_withdrawn_finding_ends_the_read_without_a_repair")
 
@@ -1209,6 +1250,10 @@ def main():
         ReaderTests("test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished"),
         ReaderTests("test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished"),
         t_the_stop_guard_reports_only_unread_fixes_made_here(),
+        t_the_read_goes_to_the_other_reader_with_no_wait(),
+        t_a_sealed_record_names_the_provider_and_model_that_read(),
+        t_the_repair_goes_back_to_the_reader_that_sealed(),
+        t_the_gemini_reader_runs_where_agy_is(),
         t_a_withdrawn_finding_ends_the_read(),
         t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),

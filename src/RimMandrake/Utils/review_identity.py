@@ -164,7 +164,8 @@ def identity(rec, key=None, find=find_receipt):
 
 MAKER_SESSION = "Made-in-session"
 MAKER_UNIT = "Made-in-unit"
-SESSION_ENVS = ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID", "CODEX_SESSION_ID")
+SESSION_ENVS = ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID", "CODEX_SESSION_ID",
+                "ANTIGRAVITY_CONVERSATION_ID")    # the last: agy (Gemini) sets it for the tools it runs
 UNIT_ENVS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT")
 
 

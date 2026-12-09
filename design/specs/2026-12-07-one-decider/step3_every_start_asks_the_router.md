@@ -56,7 +56,8 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
   router with the maker's session id(s) excluded; the router never returns the maker's session and refuses any request
   whose session pin matches a maker session.
 - **fresh_reader_routes_its_prepared_codex_reader.** A fresh read requests Codex and the model of its prepared
-  reader. A Claude-only start pause leaves an available Codex reader open. A closed Codex account, an owner hold or
+  reader; when that route is closed or its call cannot look, it requests Gemini and the model of its agy reader
+  (`2026-12-01-fresh-read-beside-run/boundary.md` §Provider; `selftest_fresh_reader_gemini_route.py`). A Claude-only start pause leaves an available Codex reader open. A closed Codex account, an owner hold or
   a pipe stop still refuses the read. A route for another provider or model cannot authorize a Codex read.
   `selftest_step_three.py::t_fresh_reader_routes_its_prepared_codex_reader` calls the acceptance case.
   The acceptance case checks the paused and open cases,

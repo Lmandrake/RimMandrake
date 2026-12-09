@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""A fresh read of a fix goes to Gemini (agy) as an equal of Codex.
+Boundary page: design/specs/2026-12-01-fresh-read-beside-run/boundary.md (§Provider, §the-read-goes-to-the-other-reader).
+Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX. Offline: a fixture git repo and fake readers.
+
+The three cases of the item:
+  1. Codex spent  -> `fresh_reader.py read` takes the Gemini route and seals a result.
+  2. Gemini spent -> it takes the Codex route (the Gemini route is never asked while Codex can read).
+  3. both spent   -> COULD NOT LOOK, naming both causes, and nothing is sealed.
+Beside them: a sealed result names the provider and model that read, the repair goes back to the provider that read
+(an old record with no reader name is Codex's), and the Gemini transport keeps the packet blind.
+"""
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RIMFLOW = os.path.join(HERE, "..", "rimflow")
+for _p in (RIMFLOW, HERE):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import fresh_reader as FR  # noqa: E402
+
+B = FR.beside
+CODEX_SPENT = "Codex is spent until 11:36 PM PST (usage limit)"
+GEMINI_SPENT = "agy has 0% weekly allowance left"
+
+
+def open_route(provider, model):
+    return {"provider": provider, "model": model, "machine": "Host", "account": provider.lower(), "effort": None,
+            "session": None, "bound": True}
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name, "repo")
+        self.root.mkdir()
+        self.store = Path(self.temp.name, "records")
+        self.git("init", "-q")
+        self.git("config", "user.email", "test@example.net")
+        self.git("config", "user.name", "Test")
+        (self.root / "code.py").write_text("print('fixed')\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "the fix")
+        self.sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", self.sha)
+        self.paths = ["code.py"]
+        for name, value in (("record_store", self.store), ("check_stops", None)):
+            p = patch.object(B, name, return_value=value)
+            p.start()
+            self.addCleanup(p.stop)
+        for target, name, value in ((B, "page_inputs", {"code.py": []}), (FR, "flag_kind", None),
+                                    (FR, "covered_elsewhere", False)):
+            p = patch.object(target, name, return_value=value)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+
+    def read(self, closed=(), reader_errors=None):
+        """Run the real read_published. `closed`: providers whose router route is closed (value = why). `reader_errors`:
+        providers whose reader raises CouldNotLook when called. -> (rc or the CouldNotLook, [(provider, model) asked of
+        the router], [providers whose reader ran])."""
+        asked, ran = [], []
+        closed, reader_errors = dict(closed), dict(reader_errors or {})
+        models = {"codex": B.READER_MODEL, "gemini": "gemini-4-neon-high"}
+
+        def router(req):
+            who = req["provider_order"]
+            asked.append(who)
+            if who in closed:
+                return {"provider": None, "why": closed[who], "bound": True}
+            return open_route(who.capitalize(), req.get("model") or models[who])
+
+        def reader(packet, route):
+            who = route["provider"].lower()
+            ran.append(who)
+            if who in reader_errors:
+                raise B.CouldNotLook(reader_errors[who])
+            return who + "-reader-session", {p: {"decision": "PASS"} for p in packet["requested"]}
+
+        fx = {"router_binds": True, "router_route": router, "skip_git_makers": True, "reader": reader}
+        with patch.object(B, "published_sha", side_effect=lambda root, sha: sha), \
+                contextlib.redirect_stdout(io.StringIO()):
+            try:
+                out = FR.read_published(self.root, self.sha, self.paths, router_fx=fx)
+            except B.CouldNotLook as error:
+                out = error
+        return out, asked, ran
+
+    def sealed(self):
+        found = list((self.store / self.sha).glob("*.json"))
+        return [json.loads(p.read_text()) for p in found if not p.name.endswith(".repair.json")]
+
+
+class RouteCases(Fixture):
+    def test_with_codex_spent_the_read_takes_the_gemini_route_and_seals_a_result(self):
+        out, asked, ran = self.read(closed={"codex": CODEX_SPENT})
+        self.assertEqual(out, 0)
+        self.assertEqual(ran, ["gemini"], "the read must run on Gemini, and only on Gemini")
+        self.assertTrue(B.completed(self.store, self.sha, self.paths), "a Gemini result must close the fix")
+        record, = self.sealed()
+        self.assertEqual(record["reader"]["provider"], "Gemini")
+        self.assertEqual(record["reader"]["model"], "gemini-4-neon-high")
+        self.assertEqual(record["session"], "gemini-reader-session")
+
+    def test_with_gemini_spent_the_read_takes_the_codex_route(self):
+        out, asked, ran = self.read(closed={"gemini": GEMINI_SPENT})
+        self.assertEqual(out, 0)
+        self.assertEqual(ran, ["codex"])
+        self.assertNotIn("gemini", asked, "Gemini is asked only when Codex cannot read")
+        record, = self.sealed()
+        self.assertEqual(record["reader"], {"provider": "Codex", "model": B.READER_MODEL})
+
+    def test_with_both_spent_the_read_is_could_not_look_and_names_both(self):
+        out, asked, ran = self.read(closed={"codex": CODEX_SPENT, "gemini": GEMINI_SPENT})
+        self.assertIsInstance(out, B.CouldNotLook)
+        text = str(out)
+        self.assertIn(CODEX_SPENT, text)
+        self.assertIn(GEMINI_SPENT, text)
+        self.assertEqual(ran, [])
+        self.assertEqual(self.sealed(), [])
+        self.assertFalse(B.completed(self.store, self.sha, self.paths))
+
+    def test_a_reader_that_cannot_look_hands_the_read_to_the_other_provider_with_no_wait(self):
+        # the router had room on Codex, but the call itself said usage limit: the read goes to Gemini at once
+        out, asked, ran = self.read(reader_errors={"codex": "Codex reader exited 1: usage limit"})
+        self.assertEqual(out, 0)
+        self.assertEqual(ran, ["codex", "gemini"])
+        record, = self.sealed()
+        self.assertEqual(record["reader"]["provider"], "Gemini")
+
+    def test_both_readers_failing_after_open_routes_names_both_causes(self):
+        out, asked, ran = self.read(reader_errors={"codex": "usage limit of Codex", "gemini": "agy signed out"})
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("usage limit of Codex", str(out))
+        self.assertIn("agy signed out", str(out))
+        self.assertEqual(self.sealed(), [])
+
+    def test_a_route_naming_the_makers_session_is_never_a_reader(self):
+        bad = {"provider": "Gemini", "model": "gemini-4-neon-high", "session": "maker-1"}
+        with self.assertRaises(B.CouldNotLook):
+            FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini", maker_sessions=["maker-1"],
+                                router_fx={"router_binds": True, "skip_git_makers": True,
+                                           "router_route": lambda req: dict(bad)})
+
+    def test_a_route_of_another_provider_than_asked_is_refused(self):
+        with self.assertRaises(B.CouldNotLook):
+            FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini",
+                                router_fx={"router_binds": True, "skip_git_makers": True,
+                                           "router_route": lambda req: open_route("Codex", B.READER_MODEL)})
+        with self.assertRaises(B.CouldNotLook):
+            FR.route_fresh_read(self.root, self.sha, self.paths, provider="codex",
+                                router_fx={"router_binds": True, "skip_git_makers": True,
+                                           "router_route": lambda req: open_route("Gemini", "gemini-4-neon-high")})
+
+    def test_with_the_router_off_the_unbound_route_is_codex_first_then_gemini(self):
+        fx = {"router_binds": False}
+        first = FR.route_fresh_read(self.root, self.sha, self.paths, router_fx=fx)
+        second = FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini", router_fx=fx)
+        self.assertEqual((first["provider"], first["model"]), ("Codex", B.READER_MODEL))
+        self.assertEqual(second["provider"], "Gemini")
+        self.assertTrue(second["model"].startswith("gemini-"))
+        self.assertTrue(first["blind"] and second["blind"])
+
+    def test_the_gemini_request_to_the_router_asks_for_gemini_and_a_blind_read_only_reader(self):
+        seen = {}
+        FR.route_fresh_read(self.root, self.sha, self.paths, provider="gemini",
+                            router_fx={"router_binds": True, "skip_git_makers": True,
+                                       "router_route": lambda req: seen.update(req) or open_route("Gemini", req["model"])})
+        self.assertEqual(seen["provider_order"], "gemini")
+        self.assertTrue(seen["model"].startswith("gemini-"))
+        for key in ("blind_judge", "fresh_reader", "read_only", "keep_model"):
+            self.assertTrue(seen[key], key)
+        self.assertEqual(seen["kind"], "fresh_reader")
+
+
+class RepairGoesToTheReader(unittest.TestCase):
+    def dispatch(self, record):
+        with patch.object(B, "repair_with_codex", return_value="CODEX") as codex, \
+                patch("fresh_read_gemini.repair_with_gemini", return_value="GEMINI") as gemini:
+            out = FR.repair_for(Path("."), Path("."), [record], hand=None)
+        return out, codex.call_count, gemini.call_count
+
+    def test_a_gemini_record_is_repaired_by_gemini(self):
+        self.assertEqual(self.dispatch({"reader": {"provider": "Gemini", "model": "m"}}), ("GEMINI", 0, 1))
+
+    def test_a_codex_record_and_an_old_record_are_repaired_by_codex(self):
+        self.assertEqual(self.dispatch({"reader": {"provider": "Codex", "model": "m"}}), ("CODEX", 1, 0))
+        self.assertEqual(self.dispatch({}), ("CODEX", 1, 0))
+
+
+class GeminiTransport(unittest.TestCase):
+    PACKET = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
+
+    def run_read(self, stdout, rc=0, stderr=""):
+        import fresh_read_gemini as G
+        seen = {}
+
+        def runner(argv, **kw):
+            seen["argv"], seen["kw"] = argv, kw
+            cwd = kw.get("cwd")
+            if cwd:
+                seen["room"] = sorted(os.listdir(cwd))
+                seen["packet"] = (Path(cwd) / "packet.json").read_text() if (Path(cwd) / "packet.json").exists() else None
+            return subprocess.CompletedProcess(argv, rc, stdout, stderr)
+
+        with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value="/x/agy"):
+            try:
+                out = G.read_with_gemini(Path(t), self.PACKET, runner=runner, model="gemini-4-neon-high")
+            except B.CouldNotLook as error:
+                out = error
+        return out, seen
+
+    def test_the_packet_goes_in_one_file_of_an_empty_room_and_the_brief_in_the_prompt(self):
+        answer = json.dumps({"code.py": {"decision": "PASS"}})
+        reply = json.dumps({"conversation_id": "c-1", "status": "SUCCESS", "response": answer, "num_turns": 1})
+        out, seen = self.run_read(reply)
+        self.assertEqual(out, ("c-1", {"code.py": {"decision": "PASS"}}))
+        self.assertEqual(seen["room"], ["packet.json"], "the room holds the packet and nothing else")
+        self.assertEqual(json.loads(seen["packet"]), self.PACKET)
+        prompt = [a for a in seen["argv"] if a.startswith("--print=")][0]
+        self.assertIn("independent fresh reader", prompt)
+        self.assertNotIn("print('fixed')", prompt, "the file text travels in the packet file, not in the argument")
+        self.assertIn("--output-format", seen["argv"])
+        self.assertNotIn("--conversation", seen["argv"], "a read starts a new conversation")
+
+    def test_a_fenced_answer_is_read(self):
+        answer = "```json\n" + json.dumps({"code.py": {"decision": "PASS"}}) + "\n```"
+        reply = json.dumps({"conversation_id": "c-2", "status": "SUCCESS", "response": answer})
+        self.assertEqual(self.run_read(reply)[0][1], {"code.py": {"decision": "PASS"}})
+
+    def test_a_failed_call_names_its_cause_never_an_empty_one(self):
+        out, _ = self.run_read("", rc=1, stderr="quota exhausted for gemini")
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("quota exhausted for gemini", str(out))
+        # an agy status other than SUCCESS is no result, even when its text happens to read as a verdict
+        bad = json.dumps({"conversation_id": "c-3", "status": "ERROR",
+                          "response": json.dumps({"code.py": {"decision": "PASS"}})})
+        out, _ = self.run_read(bad)
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("ERROR", str(out))
+
+    def test_an_answer_that_is_no_json_object_is_could_not_look(self):
+        reply = json.dumps({"conversation_id": "c-4", "status": "SUCCESS", "response": "I think it is fine."})
+        out, _ = self.run_read(reply)
+        self.assertIsInstance(out, B.CouldNotLook)
+
+    def test_with_no_agy_here_the_read_goes_over_ssh_and_the_packet_travels_on_stdin(self):
+        import fresh_read_gemini as G
+        seen = {}
+
+        def runner(argv, **kw):
+            seen["argv"], seen["input"] = argv, kw.get("input")
+            reply = json.dumps({"conversation_id": "c-5", "status": "SUCCESS",
+                                "response": json.dumps({"code.py": {"decision": "PASS"}})})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value=None), \
+                patch.dict(os.environ, {"RM_FRESH_READER_AGY_HOST": "someone@somewhere"}):
+            out = G.read_with_gemini(Path(t), self.PACKET, runner=runner, model="gemini-4-neon-high")
+        self.assertEqual(out[0], "c-5")
+        self.assertEqual(seen["argv"][0], "ssh")
+        self.assertIn("someone@somewhere", seen["argv"])
+        self.assertEqual(json.loads(seen["input"]), self.PACKET)
+
+    def test_no_agy_and_no_host_is_could_not_look_with_the_cause(self):
+        import fresh_read_gemini as G
+        with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value=None), \
+                patch.object(G, "agy_host", return_value=None):
+            with self.assertRaises(B.CouldNotLook) as raised:
+                G.read_with_gemini(Path(t), self.PACKET, runner=lambda *a, **k: self.fail("nothing may run"),
+                                   model="gemini-4-neon-high")
+        self.assertIn("agy", str(raised.exception))
+
+
+def main():
+    return 0 if unittest.main(module=__name__, exit=False, verbosity=2).result.wasSuccessful() else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

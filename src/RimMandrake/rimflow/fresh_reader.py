@@ -326,10 +326,22 @@ def completed_paths(root, sha, paths):
     return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in normed)
 
 
-def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=None, router_fx=None):
-    """Ask the work router for a blind fresh-reader route when `router.binds` is on (Step 3).
+PROVIDERS = ("codex", "gemini")     # the order of asking: Codex first, as before; Gemini when Codex cannot read
 
-    With `router.binds` off, returns the unbound Codex reader route as today without calling the router.
+
+def provider_model(provider):
+    """-> the model of the reader of `provider`."""
+    if provider == "gemini":
+        import fresh_read_gemini as G
+        return G.reader_model()
+    return beside.READER_MODEL
+
+
+def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=None, router_fx=None, provider="codex"):
+    """Ask the work router for a blind fresh-reader route of `provider` ("codex" or "gemini") when `router.binds` is on
+    (Step 3).
+
+    With `router.binds` off, returns the unbound reader route of that provider without calling the router.
     With `router.binds` on, excludes all maker sessions (commit trailers + current env + explicit), checks holds/stops,
     and raises `beside.CouldNotLook` if no route is open. `order`: the ordered fix `check_stops` resolved (a launched
     run's own order, which `hand` never carries); the router passes a mod's pipe off by it, never his hold.
@@ -337,6 +349,9 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
     import work_router as WR
     from review_identity import SESSION_ENVS, parse_makers
 
+    if provider not in PROVIDERS:
+        raise beside.CouldNotLook("no fresh reader on provider %r" % provider)
+    model = provider_model(provider)
     rfx = dict(router_fx or {})
     makers = []
     for s in (maker_sessions or ()):
@@ -364,8 +379,8 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
         on, why = WR.router_binds_on({k: rfx[k] for k in ("on_stevedesktop",) if k in rfx} or None)
     if not on:
         return {
-            "bound": False, "provider": "Codex", "model": beside.READER_MODEL, "effort": None,
-            "machine": None, "account": "codex", "session": None, "blind": True,
+            "bound": False, "provider": provider.capitalize(), "model": model, "effort": None,
+            "machine": None, "account": "codex" if provider == "codex" else "agy", "session": None, "blind": True,
             "excluded_sessions": makers, "why": why,
         }
 
@@ -374,8 +389,8 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
     req = {
         "item": ticket_id(sha),
         "kind": "fresh_reader",
-        "provider_order": "codex",
-        "model": beside.READER_MODEL,
+        "provider_order": provider,
+        "model": model,
         "keep_model": True,
         "blind_judge": True,
         "fresh_reader": True,
@@ -398,17 +413,37 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
         raise beside.CouldNotLook(str(reason or "no open route for fresh reader"))
     if route.get("session") and route["session"] in makers:
         raise beside.CouldNotLook("blind boundary: router returned maker session %s for fresh reader" % route["session"])
-    if str(route.get("provider")).lower() != "codex" or route.get("model") != beside.READER_MODEL:
-        raise beside.CouldNotLook("the prepared Codex reader requires Codex %s; router returned %s %s" % (
-            beside.READER_MODEL, route.get("provider"), route.get("model")))
+    if str(route.get("provider")).lower() != provider or route.get("model") != model:
+        raise beside.CouldNotLook("the prepared %s reader requires %s %s; router returned %s %s" % (
+            provider.capitalize(), provider.capitalize(), model, route.get("provider"), route.get("model")))
     route.setdefault("excluded_sessions", list(makers))
     route["blind"] = True
     return route
 
 
+def reader_call(provider, packet, route, store, name):
+    """Run the reader of `provider` on the packet. -> (session, verdict)."""
+    if provider == "gemini":
+        import fresh_read_gemini as G
+        return G.read_with_gemini(store, packet, name=name, model=route.get("model"))
+    return beside.read_with_codex(store, packet, name=name)
+
+
+def repair_for(root, store, records, hand=None):
+    """The repair goes back to the provider that read: its sealed record names it, and a record with no reader name is
+    Codex's (every record before the Gemini route)."""
+    who = str(((records[0].get("reader") or {}).get("provider")) or "codex").lower()
+    if who == "gemini":
+        import fresh_read_gemini as G
+        return G.repair_with_gemini(root, store, records, hand=hand)
+    return beside.repair_with_codex(root, store, records, hand=hand)
+
+
 def read_published(root, sha, paths, hand=None, router_fx=None):
     """Read the published bytes beside the caller. Both CLI spellings use this path. `hand`: the Conductor window's
-    order WHY of a fix on a switched-off mod (check_stops; a launched run carries its order from its launch)."""
+    order WHY of a fix on a switched-off mod (check_stops; a launched run carries its order from its launch).
+    The reader is Codex or Gemini: Codex first; when its route is closed, or its call cannot look, the read goes to
+    Gemini at once, and when neither can look the read is COULD NOT LOOK naming both causes."""
     root = Path(root)
     full = beside.published_sha(root, sha)
     store = beside.record_store()
@@ -417,14 +452,43 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
         print("No paths need a fresh read.")
         return 0
     gate = beside.check_stops(owed, hand=hand)
-    route = route_fresh_read(root, full, owed, hand=hand, order=(gate or {}).get("order"), router_fx=router_fx)
-    name = beside.job_name("Fresh read", owed, full)
+    order = (gate or {}).get("order")
     rfx = dict(router_fx or {})
-    if "reader" in rfx:
-        reader_fn = lambda packet: rfx["reader"](packet, route)
-    else:
-        reader_fn = lambda packet: beside.read_with_codex(store, packet, name=name)
-    repair_fn = rfx.get("repair") or (lambda records: beside.repair_with_codex(root, store, records, hand=hand))
+    name = beside.job_name("Fresh read", owed, full)
+    reasons = []
+
+    def open_route(provider):
+        try:
+            return route_fresh_read(root, full, owed, hand=hand, order=order, router_fx=router_fx, provider=provider)
+        except beside.CouldNotLook as error:
+            reasons.append("%s: %s" % (provider.capitalize(), error))
+            return None
+
+    routes = {"codex": open_route("codex")}
+
+    def reader_fn(packet):
+        for provider in PROVIDERS:
+            if provider not in routes:
+                routes[provider] = open_route(provider)
+            route = routes[provider]
+            if route is None:
+                continue
+            try:
+                if "reader" in rfx:
+                    session, verdict = rfx["reader"](packet, route)
+                else:
+                    session, verdict = reader_call(provider, packet, route, store, name)
+            except (beside.CouldNotLook, OSError, ValueError, subprocess.SubprocessError) as error:
+                reasons.append("%s: %s" % (provider.capitalize(), error))
+                continue
+            return session, verdict, {"provider": provider.capitalize(), "model": route.get("model")}
+        raise beside.CouldNotLook("neither reader could look -- " + "; ".join(reasons))
+
+    if routes["codex"] is None:
+        routes["gemini"] = open_route("gemini")
+        if routes["gemini"] is None:
+            raise beside.CouldNotLook("neither reader could look -- " + "; ".join(reasons))
+    repair_fn = rfx.get("repair") or (lambda records: repair_for(root, store, records, hand=hand))
     directory = beside.read_fix(root, store, full, owed, reader_fn, repair=repair_fn)
     print("Fresh read complete: %s" % directory)
     return 0

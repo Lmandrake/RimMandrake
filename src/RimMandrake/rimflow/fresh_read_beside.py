@@ -345,15 +345,20 @@ def read_fix(root, store, sha, paths, reader, repair=None):
         if remaining:
             targets = [p for p in paths if p in remaining]
             packet = build_packet(root, sha, targets)
-            session, verdict = reader(packet)
+            answered = reader(packet)
+            session, verdict = answered[0], answered[1]
+            who = answered[2] if len(answered) > 2 else None    # {"provider", "model"} that read; Codex's records had none
             from review_identity import SESSION_ENVS, parse_makers
             stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", sha)
             if session in parse_makers(stamps)["session"] or session in {os.environ.get(key) for key in SESSION_ENVS}:
                 raise CouldNotLook("reader session belongs to the fixing run")
             verdict = normalize_verdict(targets, session, verdict)
             path = directory / (uuid4().hex + ".json")
-            record = write_record(path, {"commit": sha, "session": session, "packet_sha256": digest(packet),
-                                         "decisions": verdict, "at": judge.iso()})
+            body = {"commit": sha, "session": session, "packet_sha256": digest(packet),
+                    "decisions": verdict, "at": judge.iso()}
+            if who:
+                body["reader"] = {"provider": str(who["provider"]), "model": str(who["model"])}
+            record = write_record(path, body)
             if any(v["decision"] != "PASS" for v in verdict.values()):
                 pending.append((path, record))
         for path, record in pending:
@@ -615,13 +620,10 @@ def stop_rule(stops):
                                   "; ".join(stops["passed"]), order["why"], stops.get("act") or "(unnumbered)"))
 
 
-def repair_with_codex(root, store, records, hand=None):
-    record, = records
-    findings = {p: d for p, d in record["decisions"].items() if d["decision"] != "PASS"}
+def repair_prompt(root, sha, findings, stops):
+    """-> the prompt that continues a sealed reader session into its repair (the same for every provider)."""
     repo = str(root)
-    sha = record["commit"]
-    stops = check_stops(findings, hand=hand)
-    prompt = f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
+    return f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
 You may now read the repo rules and run the scoped tests. For each significant finding, write and see its regression
 test fail first, then fix and see it pass. For a test gap, show red on a planted fault and green on the real code.
 Use code_review_status.py flag only on the files you significantly repaired. Fetch before you touch the files.
@@ -639,9 +641,29 @@ line and a `WITHDRAWN <path>:` line for each finding that you dropped. When you 
 lines. A withdrawal never covers a finding that it does not name.
 Sealed findings: {json.dumps(findings)}
 """
+
+
+def repair_findings(record):
+    return {p: d for p, d in record["decisions"].items() if d["decision"] != "PASS"}
+
+
+def repair_with_codex(root, store, records, hand=None):
+    record, = records
+    findings = repair_findings(record)
+    sha = record["commit"]
+    stops = check_stops(findings, hand=hand)
+    prompt = repair_prompt(root, sha, findings, stops)
     branch, head = git(root, "rev-parse", "--abbrev-ref", "HEAD"), git(root, "rev-parse", "HEAD")
     session, answer = codex_call(store / "room", prompt, resume=record["session"],
                                  name=job_name("Fresh read repair", findings, sha))
+    return finish_repair(root, branch, head, record, session, answer)
+
+
+def finish_repair(root, branch, head, record, session, answer):
+    """The part of a reader's repair that is the same for every provider: the answer's published sha, its maker stamp,
+    its flags, and the caller's clone put back. -> Withdrawn, or Repaired."""
+    findings = repair_findings(record)
+    sha = record["commit"]
     if session != record["session"]:
         raise CouldNotLook("repair did not continue the sealed reader session")
     read = read_answer(answer, findings)

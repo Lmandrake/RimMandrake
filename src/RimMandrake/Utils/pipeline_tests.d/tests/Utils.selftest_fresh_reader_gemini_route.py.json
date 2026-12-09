@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/fresh_reader.py",
+    "src/RimMandrake/rimflow/fresh_read_beside.py",
+    "src/RimMandrake/rimflow/fresh_read_gemini.py",
+    "design/specs/2026-12-01-fresh-read-beside-run/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX: Codex spent 2026-12-09 1:20 PM to 11:36 PM PST left two fixes waiting for a fresh read"
+}
