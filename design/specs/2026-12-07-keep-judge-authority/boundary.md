@@ -61,6 +61,22 @@ registry, a temp brief file and a fake launcher.
   key the watch computed (else it spends nothing), runs `calibrate --model <family>`, publishes only that family's row, and
   writes its result under the watch's own folder, never the card look's `result.json`.
 
+- **a-planted-look-calibration-passes-the-one-mod-rule-as-pipeline-work.** A look calibration on planted cases
+  (`look_judge_calibration.py`, `art_walk_look_calibration.py`) routes through `judge_beside.look` with `work="pipeline"`
+  and no pinned live game, so it passes `one_mod_rule` even when its fixture mod (`PitFittings`, `MarkWeather`,
+  `DrakeFacings`) is not on `mod_pipeline.advancing` and runs to a sealed verdict. Real game work of the same mod
+  (without `work="pipeline"`) is still refused `NOT ADVANCING`, and global stops (`pipe off all`) still bind pipeline
+  work. Danger guarded: incident `refusals-20261209115519` (2026-12-09), where `router.binds=true` refused `live_game`
+  and `walk_brief` calibrations as `NOT ADVANCING` and pinned `live_game`'s fake `saved-captures` game.
+
+- **watch-units-serialize-on-the-shared-clone-and-setup-faults-spend-no-try.** `judge_calibration_watch.tick` starts at
+  most one watch calibration unit at a time across all families, so concurrent units never collide on the shared pool
+  clone `RIMMANDRAKE_CALIBRATE_LOOK_JUDGE_BRIEFS.det`. A unit that fails in setup before `calibrate` runs (an `error`
+  result with no `out`) spends no try. While `claude_pause` is on, `default_launcher` starts no Claude-only calibration
+  family and spends no try (multi-provider `code_review` still runs). `refund` resets a family's tries at its current
+  brief hash so the watch can renew it once an account is open. Danger guarded: `repaired_check` and `set_down_judge`
+  burning both tries in 1.5 s each on concurrent `./sync` refusals (2026-12-07 and 2026-12-08).
+
 ## BRIEFS NARROWED (2026-12-07; the danger each choice guards: a recalibration paid for an edit no model reads)
 
 - The six look rows: `judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec`. The lane-2 words moved

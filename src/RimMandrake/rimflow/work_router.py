@@ -1499,6 +1499,8 @@ def _check_start_stop(request, pin_game=None, stops=None):
         spec["despite_off"] = request["despite_off"]
     if request.get("ordered_fix"):
         spec["ordered_fix"] = request["ordered_fix"]
+    if request.get("work"):
+        spec["work"] = request["work"]
     if stops is not None:
         got = stops(spec) if callable(stops) else stops
         return str(got) if got else None
@@ -1573,7 +1575,7 @@ def route_start(request, *, snapshot=None, marks=None, reservations=None, binds=
         offer["needs"] = "bridge"
 
     # Owner holds, ./pipe stops and game locks bind BEFORE routing.
-    hold_why = _check_start_hold(req.get("mod"), holds=holds)
+    hold_why = None if req.get("work") in ("art", "design", "pipeline") else _check_start_hold(req.get("mod"), holds=holds)
     if hold_why:
         offer["owner_hold"] = hold_why
     else:

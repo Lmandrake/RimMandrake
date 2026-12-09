@@ -419,7 +419,7 @@ def run_case(family, case, runner, pins=None):
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
                         rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, room=room,
                                       cycle=1 if family == "blind_round" else None,
-                                      look_options={"applicable": None})
+                                      look_options={"applicable": None}, work="pipeline")
                 else:
                     mod = LIVE_MOD
                     root, commit = fixture_repo(tmp, live_files())
@@ -433,7 +433,7 @@ def run_case(family, case, runner, pins=None):
                     prep = JB.prepare(root, mod, family, commit, MODEL, watch)
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
                         rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, game=GAME, scene=SCENE,
-                                      look_options=options, room=room)
+                                      look_options=options, room=room, work="pipeline")
         except (JB.Refused, JB.CouldNotLook) as e:
             why = str(e)
             if why.startswith("malformed judge verdict"):

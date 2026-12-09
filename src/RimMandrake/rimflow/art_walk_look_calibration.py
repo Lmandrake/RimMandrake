@@ -173,7 +173,7 @@ def run_case(family, case, runner, pins=None):
                 root, commit = fixture_repo(tmp, files)
                 prep = JB.prepare(root, mod, family, commit, LJ.MODEL, watch)
                 with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
-                    rec = JB.look(root, mod, family, commit, LJ.MODEL, watch, prep=prep, room=room)
+                    rec = JB.look(root, mod, family, commit, LJ.MODEL, watch, prep=prep, room=room, work="pipeline")
         except (JB.Refused, JB.CouldNotLook) as e:
             why = str(e)
             if why.startswith("malformed judge verdict"):

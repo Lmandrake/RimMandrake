@@ -773,7 +773,7 @@ def _collect_maker_sessions(maker_session=None, base_env=None):
 
 
 def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=None, maker_session=None,
-                     binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None):
+                     work=None, binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None):
     """Ask the work router for a blind judge route when `router.binds` is on (Step 3).
 
     With `router.binds` off, returns the unbound default (`model or 'opus'`) without calling the router.
@@ -781,6 +781,7 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
     """
     import work_router as WR
 
+    is_pipeline = (work == "pipeline")
     makers = _collect_maker_sessions(maker_session)
     if binds is None:
         on, why = WR.router_binds_on()
@@ -791,11 +792,11 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
         return {
             "bound": False, "provider": "Claude", "model": chosen,
             "effort": effort or EF.level(chosen), "machine": machine, "account": None,
-            "game": WR.canonical_game(game) if game else None, "session": None,
+            "game": None if is_pipeline else (WR.canonical_game(game) if game else None), "session": None,
             "blind": True, "excluded_sessions": makers, "why": why,
         }
     pins = {}
-    if game:
+    if game and not is_pipeline:
         pins["game"] = game
     if machine:
         pins["machine"] = machine
@@ -804,11 +805,13 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
         "kind": "judge",
         "mod": mod,
         "stage": "blind_challenge" if kind == "blind_round" else ("in_game" if kind in ("live_game", "walk_brief") else None),
-        "needs": "bridge" if (kind in ("live_game", "walk_brief") or game) else "offline",
+        "needs": "offline" if is_pipeline else ("bridge" if (kind in ("live_game", "walk_brief") or game) else "offline"),
         "blind_judge": True,
         "maker_session": makers,
         "pins": pins,
     }
+    if work:
+        req["work"] = work
     if model:
         req["model"] = model
     if effort:
@@ -3228,13 +3231,14 @@ def prepare(root, mod, kind, commit, model, runner):
 
 
 def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=None, cycle=None,
-         look_options=None, room=None, maker_session=None, router_fx=None):
+         look_options=None, room=None, maker_session=None, router_fx=None, work=None):
     import refusal_contract as RCON
 
     rfx = dict(router_fx or {})
     routed = route_judge_look(
         mod, kind, model=model, game=game, machine=rfx.get("machine"),
         maker_session=maker_session,
+        work=work if work is not None else rfx.get("work"),
         binds=rfx.get("router_binds")() if callable(rfx.get("router_binds")) else rfx.get("binds"),
         snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"), stops=rfx.get("stops"),
         game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),

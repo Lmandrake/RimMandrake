@@ -382,6 +382,147 @@ def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
             os.environ["RM_MATURATION_DISPATCH_DIR"] = keep
 
 
+def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
+    from unittest.mock import patch
+    import control as C
+    import control_settings as CS
+    import judge_beside as JB
+    import selftest_art_walk_look_calibration as SAW
+    import selftest_look_judge_calibration as SLJ
+    import work_router as WR
+
+    keys = ("RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT_NO_AUTO", "RM_OWNER_HOLD_FILE", RC.RESULTS_ENV)
+    saved = {k: os.environ.get(k) for k in keys}
+    tmp = tempfile.mkdtemp(prefix="judge_authority_adv_")
+    try:
+        db = os.path.join(tmp, "control.db")
+        C.init(db)
+        CS.set_values(
+            {"router.binds": True, "mod_pipeline.advancing": ["Ignition"]},
+            "calibration advancing-gate selftest", p=db,
+        )
+        hold_path = os.path.join(tmp, "mod_owner_hold.json")
+        with open(hold_path, "w", encoding="utf-8") as f:
+            json.dump({"holds": []}, f)
+        os.environ["RM_CONTROL_DB"] = db
+        os.environ["RM_CONTROL_SNAPSHOT_NO_AUTO"] = "1"
+        os.environ["RM_OWNER_HOLD_FILE"] = hold_path
+
+        def meter(left=80.0):
+            return {"state": "MEASURED", "left": left, "stale": False, "periods": [], "session": {}}
+
+        snap = {
+            "schema": 1, "at": NOW,
+            "accounts": {"steven": dict(meter(), provider="Claude", line=20.0)},
+            "machines": {
+                "Archmagi": {"live_account": "steven", "free_slots": 4, "gate": True, "gate_why": None,
+                             "load_open": True, "gemini_account": None, "gemini_why": "off"},
+            },
+            "lanes": {}, "route_marks": [], "reservations": [],
+        }
+
+        with patch.object(WR, "collect", return_value=snap), \
+                patch("test_process.under_test", return_value=False):
+            # 1. Planted calibrations for non-advancing mods (PitFittings, MarkWeather, DrakeFacings) pass and seal verdicts
+            for fam, helper in (("live_game", SLJ), ("repaired_check", SLJ), ("blind_round", SLJ),
+                                ("code_fix", SLJ), ("walk_brief", SAW), ("art", SAW)):
+                st, why, _res, _fake, lines, code = helper.run_family(fam, lambda bad: "right")
+                check("%s: planted calibration for non-advancing mod passes one-mod rule to CALIBRATED" % fam,
+                      code == 0 and st == "CALIBRATED", (st, why, lines))
+
+            # 2. The fixture mods were not added to mod_pipeline.advancing
+            adv = CS.setting("mod_pipeline.advancing", p=db)
+            check("mod_pipeline.advancing stays unchanged (no fixture mod added)", adv == ["Ignition"], adv)
+
+            # 3. Real game work (no work="pipeline") for the same non-advancing mods is STILL refused NOT ADVANCING
+            for mod, kind, game in (("PitFittings", "live_game", "ArchBig"),
+                                    ("MarkWeather", "walk_brief", None),
+                                    ("MarkWeather", "repaired_check", None),
+                                    ("DrakeFacings", "art", None)):
+                err = ""
+                try:
+                    JB.route_judge_look(mod, kind, model="opus", game=game, snapshot=snap)
+                except JB.Refused as e:
+                    err = str(e)
+                check("real game look for non-advancing %s (%s) is still refused NOT ADVANCING" % (mod, kind),
+                      "NOT ADVANCING" in err and mod in err, err)
+
+            # 4. Global stop (`pipe off all`) still refuses pipeline work
+            C.switch("all", True, "selftest global stop", p=db)
+            err = ""
+            try:
+                JB.route_judge_look("PitFittings", "live_game", model="opus", game="saved-captures",
+                                    work="pipeline", snapshot=snap)
+            except JB.Refused as e:
+                err = str(e)
+            check("global pipe off all still blocks pipeline calibration",
+                  "selftest global stop" in err, err)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try():
+    from unittest.mock import patch
+    import list_dispatch as LD
+    with Reg(brief=("j.md",)) as F:
+        # Add a second family fam2 using the same brief
+        row = F.row()
+        with open(os.path.join(F.cal, "fam2.json"), "w") as f:
+            json.dump(row, f, indent=1, sort_keys=True)
+        F.put("j.md", "new judge words for both families\n")
+        go = F.launcher()
+        r1 = W.tick(NOW, launcher=go, alive=lambda u: u == "unit-1", result=go.done)
+        check("two stale families in one tick launch only one watch unit (serialized on shared clone)",
+              r1["launched"] == ["fam"] and "fam2" in r1["waiting"] and len(go.calls) == 1, (r1, go.calls))
+        # While unit-1 is still live, fam2 waits and spends no try
+        r2 = W.tick(NOW + 60, launcher=go, alive=lambda u: u == "unit-1", result=go.done)
+        check("while the first watch unit is live, the second family waits without starting",
+              r2["launched"] == [] and "fam2" in r2["waiting"] and len(go.calls) == 1, (r2, go.calls))
+        # Once unit-1 ends, fam2 launches on the next tick
+        r3 = W.tick(NOW + 120, launcher=go, alive=lambda u: False, result=go.done)
+        check("once the first unit finishes, the second family launches",
+              r3["launched"] == ["fam2"] and len(go.calls) == 2, (r3, go.calls))
+
+    # A unit that fails in setup before calibrate runs (error set, no 'out') spends no try
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "words triggering setup fault\n")
+        go = F.launcher()
+        setup_fail = lambda fam: {"unit": "unit-%d" % len(go.calls), "status": None,
+                                  "error": "RuntimeError: reused clone ./sync failed"}
+        W.tick(NOW, launcher=go, alive=lambda u: False, result=setup_fail)
+        W.tick(NOW + W.RETRY_S + 1, launcher=go, alive=lambda u: False, result=setup_fail)
+        W.tick(NOW + 2 * W.RETRY_S + 2, launcher=go, alive=lambda u: False, result=setup_fail)
+        check("setup faults before calibrate runs spend no try (3+ launches past TRIES)",
+              len(go.calls) >= 3, go.calls)
+        # refund resets tries and retry timestamp at the current brief hash
+        W.tick(NOW + 2 * W.RETRY_S + 10, launcher=go, alive=lambda u: False, result=go.done)
+        W.tick(NOW + 3 * W.RETRY_S + 20, launcher=go, alive=lambda u: False, result=go.done)
+        before_refund = len(go.calls)
+        W.tick(NOW + 4 * W.RETRY_S + 30, launcher=go, alive=lambda u: False, result=go.done)
+        check("spent tries block further launches before refund", len(go.calls) == before_refund, go.calls)
+        refunded = W.refund(["fam"])
+        check("refund returns the refunded family", "fam" in refunded, refunded)
+        r_after = W.tick(NOW + 4 * W.RETRY_S + 40, launcher=go, alive=lambda u: False, result=go.done)
+        check("after refund, the very next tick launches immediately without waiting RETRY_S",
+              r_after["launched"] == ["fam"] and len(go.calls) == before_refund + 1, (r_after, go.calls))
+
+    # claude_pause holds Claude calibration families in default_launcher without launching, while code_review passes
+    with patch.object(LD, "claude_pause_reason", return_value="Claude start pause: on (test)"):
+        rc, text, unit = W.default_launcher("live_game", "abc")
+        check("default_launcher obeys claude_pause for Claude calibration families",
+              rc != 0 and unit is None and "Claude start pause" in text, (rc, text, unit))
+        import maturation_dispatch as MD
+        with patch.object(MD, "look_cal_unit", return_value=(0, "STARTED u", "rm-judge-cal-1")) as m_unit:
+            rc2, text2, unit2 = W.default_launcher("code_review", "abc")
+            check("default_launcher still allows multi-provider code_review during claude_pause",
+                  rc2 == 0 and unit2 == "rm-judge-cal-1" and m_unit.called, (rc2, text2, unit2))
+
+
 def main():
     tests = (t_a_code_edit_near_the_brief_keeps_the_status,
              t_an_edit_of_the_judges_words_queues_a_calibration_and_keeps_the_status,
@@ -390,7 +531,9 @@ def main():
              t_calibrate_never_resets_a_row,
              t_a_failed_or_long_untested_family_rings_one_alarm,
              t_the_look_rows_name_prompt_text_not_code,
-             t_the_watch_unit_calibrates_one_family_and_publishes_its_row)
+             t_the_watch_unit_calibrates_one_family_and_publishes_its_row,
+             t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work,
+             t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try)
     for fn in tests:
         print("== " + fn.__name__)
         fn()

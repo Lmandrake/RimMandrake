@@ -12,7 +12,8 @@ The tick calls `tick()` once a pass. For each model family on the registry:
 The book is <RM_REFUSAL_DIR>/calibration_watch.json. Each family keeps its alarm state, active brief hash,
 and the launch history for each brief hash.
 
-    python3 src/RimMandrake/rimflow/judge_calibration_watch.py status    one line per family; writes nothing
+    python3 src/RimMandrake/rimflow/judge_calibration_watch.py status             one line per family; writes nothing
+    python3 src/RimMandrake/rimflow/judge_calibration_watch.py refund <fam,...>   reset tries at current brief hash
 """
 import json
 import os
@@ -73,31 +74,52 @@ def _result_default(family):
     return RC._read(path) if os.path.isfile(path) else None      # none yet reads None; a bad file raises
 
 
+def _spent_try(got, unit):
+    """-> True when `got` is a completed calibration attempt of `unit` that should spend a try.
+    A unit killed with no result, a key_mismatch, or a setup error before `calibrate` ran (error set, no 'out')
+    spends no try (CLAUDE.md: a system failure spends no trial)."""
+    if not (isinstance(got, dict) and got.get("unit") == unit):
+        return False
+    if got.get("key_mismatch"):
+        return False
+    if got.get("error") and "out" not in got:
+        return False
+    return True
+
+
+def _ensure_family_book(book, fam):
+    family_book = book.get(fam) if isinstance(book.get(fam), dict) else {}
+    if "briefs" not in family_book:
+        # Carry forward the last launch from the old single-hash book.
+        old_key = family_book.pop("key", None)
+        old_run = {field: family_book.pop(field) for field in ("tries", "at", "unit", "refunded") if field in family_book}
+        old_run.setdefault("tries", 0)
+        family_book["briefs"] = {old_key: old_run} if old_key is not None else {}
+        family_book["active_key"] = old_key if old_run.get("unit") else None
+    book[fam] = family_book
+    return family_book
+
+
 def tick(now=None, launcher=None, alive=None, result=None):
     """One pass. -> {"launched": [family], "rang": [family], "cleared": [family], "waiting": {family: why}}.
     launcher(family, key) -> (rc, text, unit); alive(unit) -> True, False or None (could not look: counts as alive);
-    result(family) -> the last unit's result dict or None. A unit that ended with no result of its own (a system kill) or
-    with a key_mismatch spends no try: it is given back once (CLAUDE.md, a system failure spends no trial)."""
+    result(family) -> the last unit's result dict or None. At most one watch unit runs at a time across all families
+    (all watch units share the one calibration pool clone). A unit that ended with no result of its own (a system kill),
+    a key_mismatch, or a setup error before calibrate ran spends no try (CLAUDE.md, a system failure spends no trial)."""
     now = time.time() if now is None else now
     launcher = launcher or default_launcher
     alive = alive or _alive_default
     result = result or _result_default
     book = _book()
     res = {"launched": [], "rang": [], "cleared": [], "waiting": {}}
-    for r in readings():
-        fam = r["family"]
-        if r["free"]:
-            continue       # a free family's status is made where it is read; only the alarm reads it
-        family_book = book.get(fam) if isinstance(book.get(fam), dict) else {}
-        if "briefs" not in family_book:
-            # Carry forward the last launch from the old single-hash book.
-            old_key = family_book.pop("key", None)
-            old_run = {field: family_book.pop(field) for field in ("tries", "at", "unit", "refunded") if field in family_book}
-            old_run.setdefault("tries", 0)
-            family_book["briefs"] = {old_key: old_run} if old_key is not None else {}
-            family_book["active_key"] = old_key if old_run.get("unit") else None
-        book[fam] = family_book
+    rows = [r for r in readings() if not r["free"]]
 
+    # Pass 1: settle finished units across all families and check whether any watch unit is currently live.
+    live_units = {}
+    busy_unit = None
+    for r in rows:
+        fam = r["family"]
+        family_book = _ensure_family_book(book, fam)
         # One unit per family owns the family's result file. Settle its result
         # before a unit for another brief can overwrite it.
         active = family_book["briefs"].get(family_book.get("active_key"), {})
@@ -106,11 +128,19 @@ def tick(now=None, launcher=None, alive=None, result=None):
         if unit and not live:
             if active.pop("refunded", None) != unit:
                 got = result(fam)
-                if not (isinstance(got, dict) and got.get("unit") == unit and not got.get("key_mismatch")):
+                if not _spent_try(got, unit):
                     active["tries"] = max(0, active["tries"] - 1)
             active.pop("unit")
             family_book["active_key"] = None
+        elif live:
+            live_units[fam] = unit
+            if busy_unit is None:
+                busy_unit = unit
 
+    # Pass 2: clear alarms for renewed rows, launch at most one stale/untested family at a time, and ring alarms.
+    for r in rows:
+        fam = r["family"]
+        family_book = book[fam]
         ok = r["status"] == "CALIBRATED" and not r["stale"]
         if ok:
             family_book.pop("state", None)
@@ -123,9 +153,12 @@ def tick(now=None, launcher=None, alive=None, result=None):
         if family_book.get("state") != state:
             family_book.update(state=state, since=now)
         b = family_book["briefs"].setdefault(r["key"], {"tries": 0})
+        own_unit = live_units.get(fam)
         if state != "FAILED":       # the same words that FAILED would fail the same way: no run
-            if live:
-                res["waiting"][fam] = "unit %s is calibrating it" % unit
+            if own_unit:
+                res["waiting"][fam] = "unit %s is calibrating it" % own_unit
+            elif busy_unit:
+                res["waiting"][fam] = "waiting on calibration unit %s" % busy_unit
             elif b["tries"] >= TRIES:
                 res["waiting"][fam] = "%d units ran at this brief and gave no verdict" % b["tries"]
             elif b.get("at") and now - b["at"] < RETRY_S:
@@ -138,6 +171,7 @@ def tick(now=None, launcher=None, alive=None, result=None):
                 if rc == 0 and unit:
                     b.update(tries=b["tries"] + 1, at=now, unit=unit)
                     family_book["active_key"] = r["key"]
+                    busy_unit = unit
                     res["launched"].append(fam)
                 else:
                     res["waiting"][fam] = "no unit started: %s" % text
@@ -157,14 +191,60 @@ def tick(now=None, launcher=None, alive=None, result=None):
     return res
 
 
+def refund(families=None, alive=None):
+    """Give each named family (or all stale/untested non-free families when None) its tries back at its current brief
+    hash in calibration_watch.json, skipping any family with a live unit. -> list of refunded family names."""
+    alive = alive or _alive_default
+    book = _book()
+    rows = {r["family"]: r for r in readings() if not r["free"]}
+    targets = list(families) if families is not None else [
+        fam for fam, r in rows.items() if r["status"] != "CALIBRATED" or r["stale"]
+    ]
+    done = []
+    for fam in targets:
+        r = rows.get(fam)
+        if not r:
+            continue
+        family_book = _ensure_family_book(book, fam)
+        active = family_book["briefs"].get(family_book.get("active_key"), {})
+        if active.get("unit") and alive(active["unit"]) is not False:
+            continue
+        b = family_book["briefs"].setdefault(r["key"], {"tries": 0})
+        b["tries"] = 0
+        b.pop("at", None)
+        b.pop("unit", None)
+        if family_book.get("active_key") == r["key"]:
+            family_book["active_key"] = None
+        done.append(fam)
+    if done:
+        RC._write(book_path(), book)
+    return done
+
+
 def default_launcher(family, key):
-    """Start `maturation_dispatch.py look-cal <family> --watch` as its own transient user unit. -> (rc, text, unit)."""
+    """Start `maturation_dispatch.py look-cal <family> --watch` as its own transient user unit. -> (rc, text, unit).
+    Respects list_dispatch `claude_pause` for Claude-only calibration families so no Claude run starts while paused."""
+    if family != "code_review":
+        import list_dispatch as LD
+        pause = LD.claude_pause_reason()
+        if pause:
+            return 1, pause, None
     import maturation_dispatch as MD
     return MD.look_cal_unit([family], "%s:%s" % (family, key), watch=True)
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["refund"]:
+        fams = None if (len(argv) == 2 and argv[1] == "--all-stale") else [
+            f.strip() for arg in argv[1:] for f in arg.split(",") if f.strip()
+        ]
+        if fams is not None and not fams:
+            print(__doc__)
+            return 2
+        done = refund(fams)
+        print("refunded: %s" % (", ".join(done) if done else "none"))
+        return 0
     if argv[:1] != ["status"]:
         print(__doc__)
         return 2
