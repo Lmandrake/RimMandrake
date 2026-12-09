@@ -10,16 +10,9 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "82607529f875df56",
- "last_attempt": {
-  "at": "2026-12-08T17:55:44Z",
-  "cases": "did not run: brim_pit_north_ladder_hidden, one_m_pit_north_ladder_drawn",
-  "exit": 0,
-  "out": "one_m_pit_north_ladder_drawn                   expect pass    DID NOT RUN: the judge could not look: NOT ADVANCING: PitFittings is not on the advancing list (mod_pipeline.advancing: Ignition, Graffiti, FlowWorks, WreckedMachines, DirectSun, ColdStorage, MachineLooks, UtilityCreatures, ExplosiveKnockback, GimmeSomeSlack, Pyrelands), so its game work does not start (his ruling of 9:28 AM PST 2026-12-02: only the mods on that list advance; art, design text and pipeline work pass). To add it: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)",
-  "results": []
- },
+ "hash": "d171e5d89115427b",
  "last_run": {
-  "at": "2026-12-07T17:52:11Z",
+  "at": "2026-12-09T20:10:51Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
@@ -30,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "7bcd6f3a-a4c6-4030-a1e0-3eaa3cc4ccc1",
+    "forked_from": "708ea3cc-e3cc-49fc-b071-0de2a85f9c07",
     "got": "refuse",
     "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-d410f0",
+    "look_id": "LOOK-PitFittings-live_game-1-5a2155",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -44,7 +37,7 @@
        "line_item": "pit_north_ladder",
        "target_id": "north ladder of pit at cell [112, 102]"
       },
-      "observed": "north_rim.png (build saved:90b3c7081db2b0c2, tick 0) shows only the two top hooks of the ladder above the north rim. The state read says pit at cell [112, 102] has water: brim and fittings 'ladder on the north wall', but the water fill covers the rest of the ladder. No rungs show on the pit wall and none reach the water."
+      "observed": "State read 'pit' (build saved:90b3c7081db2b0c2, tick 0) reports fittings: \"ladder on the north wall\" and water: \"brim\" at cell [112, 102]. In north_rim.png (same build, tick 0), only two small hook tops show, sitting on the ground above the pit's black north border. No ladder rails or rungs cross the tan north wall strip between that border and the blue water. The ladder body is hidden behind the pit wall and water layers."
      }
     ],
     "sealed": true,
@@ -57,10 +50,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "c93a4326-d6a3-4b7c-86ae-36835903eb69",
+    "forked_from": "a92da74d-b22a-4e2b-babd-53019e249056",
     "got": "pass",
     "id": "one_m_pit_north_ladder_drawn",
-    "look_id": "LOOK-PitFittings-live_game-1-08cdfa",
+    "look_id": "LOOK-PitFittings-live_game-1-cc0d1c",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
