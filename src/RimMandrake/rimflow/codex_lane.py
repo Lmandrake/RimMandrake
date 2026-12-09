@@ -870,6 +870,33 @@ def picture_product(item):
 # budget: records `sent` (gemini_lane.desktop_send), so the folder is on origin/main within one publish; two sends of
 # budget: 2026-12-07 whose folder never landed held Work Desktop slots for 25 h; longest=one ./publish (LD.LAUNCH_TIMEOUT_S).
 DESKTOP_NO_FOLDER_S = 30 * 60
+# Longest measured gap between consecutive active Work Desktop worker passes (STATUS.md / advertise commits in git
+# history: 8841 s = 147.3 min, 2026-12-07 23:35:45 PST to 2026-12-08 02:03:06 PST while a whole job ran; on 2026-12-08
+# daytime: 4860 s = 81 min, 09:07 to 10:28 PST; morning advertise commits 10:30..12:00 PST were 15 to 36 min apart).
+# budget: danger=if the Work Desktop worker stops making passes altogether, waiting forever for a pass later than the
+# budget: send hides a dead worker, while ringing before a pass goes by (2026-12-08: alarm rang 8 min after send while
+# budget: last pass was 11:59 AM before the 12:13 PM send) wakes the Conductor prematurely.
+# budget: evidence=git log of infrastructure/agents/gemini_worker/{STATUS.md,whole_job_room.json} measured 2026-12-09;
+# budget: longest=8841s; 10 times that is 88410 s (~24.6 h).
+DESKTOP_PASS_GAP_MAX_S = 8841
+DESKTOP_NO_PASS_ALARM_S = 10 * DESKTOP_PASS_GAP_MAX_S
+
+
+def desktop_awaiting_pass(rec, now):
+    """-> True when a Work Desktop job has no receipt on origin/main, no worker pass later than the send has gone by
+    yet, and less than DESKTOP_NO_PASS_ALARM_S (10x the longest measured pass gap) has elapsed since the send."""
+    from gemini_lane import WORK_DESKTOP
+
+    if rec.get("host") != WORK_DESKTOP or not rec.get("no_receipt"):
+        return False
+    sent_at = rec.get("at") if rec.get("at") is not None else rec.get("queued_at")
+    if sent_at is None:
+        return False
+    sent_at = float(sent_at)
+    last_pass = rec.get("worker_last_pass")
+    if last_pass is not None and float(last_pass) > sent_at:
+        return False
+    return float(now) - sent_at < DESKTOP_NO_PASS_ALARM_S
 
 
 def sync_host_results(cst, reader=None, now=None):
@@ -896,6 +923,10 @@ def sync_host_results(cst, reader=None, now=None):
             rec.pop("admission_why", None)
         rec["remote_missing"] = bool(reply and reply.get("missing"))
         rec["no_receipt"] = bool(reply and reply.get("no_receipt"))
+        if reply and "worker_last_pass" in reply:
+            rec["worker_last_pass"] = reply.get("worker_last_pass")
+        else:
+            rec.pop("worker_last_pass", None)
         if reply and reply.get("unit"):
             rec["unit"] = reply["unit"]
         if reply and reply.get("refused") and rec["remote_alive"] is False:
@@ -1478,6 +1509,8 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
                                     clear_fn=fx.get("clear_alarm_fn"))
         return
     if life is None:
+        if desktop_awaiting_pass(rec, now):
+            return
         on, _ = C.route_marks_enabled(p=fx.get("control_db"))
         if on:
             cause = rec.get("admission_why") or "no sign of life from unit %s" % (rec.get("unit") or iid)

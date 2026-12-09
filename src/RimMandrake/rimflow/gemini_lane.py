@@ -271,6 +271,56 @@ def desktop_job(attempt):
     return WORKER / "jobs" / attempt
 
 
+_STATUS_LAST_PASS_RX = re.compile(r"(?im)^\s*-\s*\*\*Last pass:\*\*\s*(.+?)\s*$")
+_PACIFIC_PASS_RX = re.compile(
+    r"^(\d{4}-\d{2}-\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?\s+(PST|PDT|UTC)$"
+)
+
+
+def parse_status_last_pass(text):
+    """Parse `- **Last pass:** ...` from `infrastructure/agents/gemini_worker/STATUS.md` -> epoch float or None."""
+    from datetime import datetime, timedelta, timezone
+
+    if not text:
+        return None
+    match = _STATUS_LAST_PASS_RX.search(text)
+    if not match:
+        return None
+    raw = match.group(1).strip()
+    pm = _PACIFIC_PASS_RX.match(raw)
+    if pm:
+        tz_map = {"PST": timezone(timedelta(hours=-8)), "PDT": timezone(timedelta(hours=-7)), "UTC": timezone.utc}
+        ymd, hh, mm, ss, tz_name = pm.groups()
+        y, mo, d = (int(part) for part in ymd.split("-"))
+        return datetime(y, mo, d, int(hh), int(mm), int(ss or 0), tzinfo=tz_map[tz_name]).timestamp()
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.timestamp()
+
+
+def _desktop_last_pass_from_git(git):
+    """Read the Work Desktop worker's newest pass epoch on origin/main from STATUS.md and the newest advertise commit."""
+    candidates = []
+    status_read = git("show", f"origin/main:{WORKER}/STATUS.md")
+    if status_read.returncode == 0:
+        ts = parse_status_last_pass(status_read.stdout)
+        if ts is not None:
+            candidates.append(ts)
+    adv_read = git("log", "-n", "1", "--grep=^gemini-worker: advertise", "--format=%ct", "origin/main")
+    if adv_read.returncode == 0:
+        lines = (adv_read.stdout or "").strip().splitlines()
+        if lines:
+            try:
+                candidates.append(float(lines[0].strip()))
+            except ValueError:
+                pass
+    return max(candidates) if candidates else None
+
+
 def desktop_send(_host, packet):
     import effort as EF
     import list_dispatch as LD
@@ -320,10 +370,13 @@ def desktop_read(_host, attempt):
         if read.returncode:
             detail = JR.plain_cause(read.stderr) or f"git repository origin/main does not have {folder}/receipt.json"
             # origin/main was read and holds no receipt: the worker has not picked the attempt up (no_receipt), which
-            # codex_lane.retire_closed_unpicked reads; a failed fetch above stays a plain could-not-look. A job folder
-            # that is not on origin/main either never reached the worker's queue (no_folder: codex_lane.sync_host_results)
+            # codex_lane.retire_closed_unpicked and codex_lane.desktop_awaiting_pass read; a failed fetch above stays a
+            # plain could-not-look. A job folder that is not on origin/main either never reached the worker's queue
+            # (no_folder: codex_lane.sync_host_results).
             folder_read = git("cat-file", "-e", f"origin/main:{folder}/request.json")
+            last_pass = _desktop_last_pass_from_git(git)
             return {"alive": None, "no_receipt": True, "no_folder": folder_read.returncode != 0,
+                    "worker_last_pass": last_pass,
                     "why": JR.not_read(f"{WORK_DESKTOP} receipt is not on origin/main ({detail})")}
         row = json.loads(read.stdout)
         if not isinstance(row, dict) or row.get("attempt") != attempt or row.get("state") not in (

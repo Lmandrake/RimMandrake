@@ -1335,6 +1335,197 @@ def t_desktop_refuses_a_ticket_it_handed_back():
         CL.desktop_handed_back = saved
 
 
+def t_a_work_desktop_job_with_no_receipt_waits_for_a_worker_pass_before_ringing_unknown_run():
+    """2026-12-08: RIMMANDRAKE_RECORD_ROUTER_REASON_IN_JOURNAL_NOT_PROGRAM_LAUNCH reached origin/main at 12:13 PM PST
+    and REFUSAL_NOTHING_COULD_EVER_PASS (unknown_run) rang at 12:21 PM PST (8 min later) while the worker's last pass
+    was 11:59 AM PST (advertise commit 12:00 PM). With a fake origin:
+    1) send at t, last worker pass before t, read at t + 8 min -> NO alarm row raised (red before fix, green after);
+    2) a worker pass after t (STATUS.md) with no receipt -> alarm row IS raised;
+    3) a worker pass after t (advertise commit alone) with no receipt -> alarm row IS raised;
+    4) no pass after t for 10x the longest measured pass gap -> alarm row IS raised;
+    5) unreadable origin (git fetch fails, not no_receipt) -> alarm row IS raised."""
+    from datetime import datetime, timedelta, timezone
+    import subprocess
+    from unittest.mock import patch
+    import codex_lane as CL
+    import control as C
+    import list_dispatch as LD
+    import refusal_contract as RC
+
+    pst = timezone(timedelta(hours=-8))
+    t_last_pass = datetime(2026, 12, 8, 11, 59, 0, tzinfo=pst).timestamp()
+    t_adv_before = datetime(2026, 12, 8, 12, 0, 56, tzinfo=pst).timestamp()
+    t_send = datetime(2026, 12, 8, 12, 13, 0, tzinfo=pst).timestamp()
+    t_read_8m = t_send + 8 * 60.0
+    t_pass_after = datetime(2026, 12, 8, 12, 29, 0, tzinfo=pst).timestamp()
+    t_read_after = t_pass_after + 2 * 60.0
+
+    def git(*args, cwd, commit_ts=None):
+        env = dict(os.environ)
+        if commit_ts is not None:
+            stamp = f"{int(commit_ts)} -0800"
+            env["GIT_AUTHOR_DATE"] = stamp
+            env["GIT_COMMITTER_DATE"] = stamp
+        return subprocess.run(
+            ["git", "-c", "user.email=t@t", "-c", "user.name=t", *args],
+            cwd=cwd, env=env, check=True, capture_output=True, text=True,
+        )
+
+    def make_origin(tmp_dir, name, *, status_line, adv_ts, attempt):
+        origin = os.path.join(tmp_dir, f"{name}_origin.git")
+        writer = os.path.join(tmp_dir, f"{name}_writer")
+        watcher = os.path.join(tmp_dir, f"{name}_watcher")
+        git("init", "--bare", "-b", "main", origin, cwd=tmp_dir)
+        git("clone", origin, writer, cwd=tmp_dir)
+        worker_dir = Path(writer) / GL.WORKER
+        worker_dir.mkdir(parents=True, exist_ok=True)
+        if status_line is not None:
+            (worker_dir / "STATUS.md").write_text(
+                f"# Work Desktop Gemini Worker Status\n\n- **Last pass:** {status_line}\n",
+                encoding="utf-8",
+            )
+            git("add", str(GL.WORKER / "STATUS.md"), cwd=writer)
+            git("commit", "-q", "-m", "gemini-worker: update STATUS.md", cwd=writer, commit_ts=t_last_pass)
+        if adv_ts is not None:
+            (worker_dir / "whole_job_room.json").write_text(
+                json.dumps({"protocol": 1, "ready": True, "at": adv_ts}) + "\n", encoding="utf-8",
+            )
+            git("add", str(GL.WORKER / "whole_job_room.json"), cwd=writer)
+            git("commit", "-q", "-m", "gemini-worker: advertise whole-job room", cwd=writer, commit_ts=adv_ts)
+        job_dir = worker_dir / "jobs" / attempt
+        job_dir.mkdir(parents=True, exist_ok=True)
+        (job_dir / "request.json").write_text(json.dumps({"attempt": attempt}) + "\n", encoding="utf-8")
+        git("add", str(GL.WORKER / "jobs" / attempt / "request.json"), cwd=writer)
+        git("commit", "-q", "-m", f"Route {attempt} to Work Desktop", cwd=writer, commit_ts=t_send)
+        git("push", "-q", "origin", "HEAD:main", cwd=writer)
+        git("clone", origin, watcher, cwd=tmp_dir)
+        return writer, watcher
+
+    def make_cst(iid, attempt, unit):
+        return {
+            "items": {
+                iid: {
+                    "state": "sent",
+                    "kind": "gemini",
+                    "host": GL.WORK_DESKTOP,
+                    "attempt": attempt,
+                    "unit": unit,
+                    "at": t_send,
+                    "queued_at": t_send - 5.0,
+                    "whole": True,
+                    "direct": True,
+                    "request": {"provider": "gemini", "model": GL.DEFAULT_MODEL},
+                }
+            }
+        }
+
+    with TemporaryDirectory() as tmp:
+        # 1) Send at t, last worker pass before t (STATUS.md 11:59 PST, advertise 12:00 PST), read at t + 8 min: NO alarm.
+        # 2) Then a pass after t (STATUS.md 12:29 PST) with no receipt: alarm row IS raised.
+        iid = "RIMMANDRAKE_WORK_DESKTOP_PASS_WAIT"
+        attempt = f"{iid}-a1"
+        unit = "rm-gemini-job-passwait1"
+        writer, watcher = make_origin(tmp, "status", status_line="2026-12-08 11:59 PST",
+                                      adv_ts=t_adv_before, attempt=attempt)
+        db = os.path.join(tmp, "control1.db")
+        refusal_dir = os.path.join(tmp, "refusal1")
+        env_patch = {"RM_CONTROL_DB": db, "RM_REFUSAL_DIR": refusal_dir,
+                     "RM_ROUTE_JOURNAL": os.path.join(tmp, "journal1.jsonl")}
+        with patch.dict(os.environ, env_patch), patch.object(LD, "REPO", watcher):
+            C.init(db)
+            cst = make_cst(iid, attempt, unit)
+            CL.sync_host_results(cst, now=t_read_8m)
+            CL.reconcile_routed(cst, iid, t_read_8m, {"control_db": db})
+            assert RC.open_alarms() == [], (
+                f"alarm rang at t+8 min before any worker pass after send: {RC.open_alarms()}"
+            )
+            assert cst["items"][iid]["state"] == "sent", cst["items"][iid]
+            assert CL.claim_refusal(iid, cst), "claim must remain held while waiting for a pass"
+
+            # Now worker runs a pass after t (updates STATUS.md) and leaves no receipt -> alarm row IS raised.
+            (Path(writer) / GL.WORKER / "STATUS.md").write_text(
+                "# Work Desktop Gemini Worker Status\n\n- **Last pass:** 2026-12-08 12:29 PST\n",
+                encoding="utf-8",
+            )
+            git("add", str(GL.WORKER / "STATUS.md"), cwd=writer)
+            git("commit", "-q", "-m", "gemini-worker: update STATUS.md", cwd=writer, commit_ts=t_pass_after)
+            git("push", "-q", "origin", "HEAD:main", cwd=writer)
+
+            CL.sync_host_results(cst, now=t_read_after)
+            CL.reconcile_routed(cst, iid, t_read_after, {"control_db": db})
+            alarms = RC.open_alarms()
+            assert len(alarms) == 1 and alarms[0]["subject"] == f"unknown_run:{unit}", alarms
+            assert cst["items"][iid]["state"] == "unknown", cst["items"][iid]
+
+        # 3) Pass after t via advertise commit alone (no STATUS.md update) with no receipt -> alarm row IS raised.
+        iid2 = "RIMMANDRAKE_WORK_DESKTOP_ADV_AFTER"
+        attempt2 = f"{iid2}-a2"
+        unit2 = "rm-gemini-job-passwait2"
+        writer2, watcher2 = make_origin(tmp, "adv", status_line=None, adv_ts=t_adv_before, attempt=attempt2)
+        db2 = os.path.join(tmp, "control2.db")
+        refusal_dir2 = os.path.join(tmp, "refusal2")
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db2, "RM_REFUSAL_DIR": refusal_dir2,
+                                     "RM_ROUTE_JOURNAL": os.path.join(tmp, "journal2.jsonl")}), \
+                patch.object(LD, "REPO", watcher2):
+            C.init(db2)
+            cst2 = make_cst(iid2, attempt2, unit2)
+            CL.sync_host_results(cst2, now=t_read_8m)
+            CL.reconcile_routed(cst2, iid2, t_read_8m, {"control_db": db2})
+            assert RC.open_alarms() == [], RC.open_alarms()
+
+            (Path(writer2) / GL.WORKER / "whole_job_room.json").write_text(
+                json.dumps({"protocol": 1, "ready": True, "at": t_pass_after}) + "\n", encoding="utf-8",
+            )
+            git("add", str(GL.WORKER / "whole_job_room.json"), cwd=writer2)
+            git("commit", "-q", "-m", "gemini-worker: advertise whole-job room", cwd=writer2, commit_ts=t_pass_after)
+            git("push", "-q", "origin", "HEAD:main", cwd=writer2)
+
+            CL.sync_host_results(cst2, now=t_read_after)
+            CL.reconcile_routed(cst2, iid2, t_read_after, {"control_db": db2})
+            alarms2 = RC.open_alarms()
+            assert len(alarms2) == 1 and alarms2[0]["subject"] == f"unknown_run:{unit2}", alarms2
+
+        # 4) No pass after t, elapsed reaches 10x longest measured gap (DESKTOP_NO_PASS_ALARM_S) -> alarm row IS raised.
+        iid3 = "RIMMANDRAKE_WORK_DESKTOP_NO_PASS_CAP"
+        attempt3 = f"{iid3}-a3"
+        unit3 = "rm-gemini-job-passwait3"
+        _, watcher3 = make_origin(tmp, "cap", status_line="2026-12-08 11:59 PST",
+                                  adv_ts=t_adv_before, attempt=attempt3)
+        db3 = os.path.join(tmp, "control3.db")
+        refusal_dir3 = os.path.join(tmp, "refusal3")
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db3, "RM_REFUSAL_DIR": refusal_dir3,
+                                     "RM_ROUTE_JOURNAL": os.path.join(tmp, "journal3.jsonl")}), \
+                patch.object(LD, "REPO", watcher3):
+            C.init(db3)
+            cst3 = make_cst(iid3, attempt3, unit3)
+            just_before = t_send + CL.DESKTOP_NO_PASS_ALARM_S - 60.0
+            CL.sync_host_results(cst3, now=just_before)
+            CL.reconcile_routed(cst3, iid3, just_before, {"control_db": db3})
+            assert RC.open_alarms() == [], RC.open_alarms()
+
+            at_cap = t_send + CL.DESKTOP_NO_PASS_ALARM_S
+            CL.sync_host_results(cst3, now=at_cap)
+            CL.reconcile_routed(cst3, iid3, at_cap, {"control_db": db3})
+            alarms3 = RC.open_alarms()
+            assert len(alarms3) == 1 and alarms3[0]["subject"] == f"unknown_run:{unit3}", alarms3
+
+        # 5) Fetch failure (origin unreadable, not no_receipt) still rings unknown_run as before.
+        iid4 = "RIMMANDRAKE_WORK_DESKTOP_FETCH_FAIL"
+        attempt4 = f"{iid4}-a4"
+        unit4 = "rm-gemini-job-passwait4"
+        db4 = os.path.join(tmp, "control4.db")
+        refusal_dir4 = os.path.join(tmp, "refusal4")
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db4, "RM_REFUSAL_DIR": refusal_dir4,
+                                     "RM_ROUTE_JOURNAL": os.path.join(tmp, "journal4.jsonl")}), \
+                patch.object(LD, "REPO", os.path.join(tmp, "not-a-repo")):
+            C.init(db4)
+            cst4 = make_cst(iid4, attempt4, unit4)
+            CL.sync_host_results(cst4, now=t_read_8m)
+            CL.reconcile_routed(cst4, iid4, t_read_8m, {"control_db": db4})
+            alarms4 = RC.open_alarms()
+            assert len(alarms4) == 1 and alarms4[0]["subject"] == f"unknown_run:{unit4}", alarms4
+
+
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
@@ -1364,7 +1555,8 @@ def main():
              t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane,
              t_desktop_hand_back_starts_on_archmagi, t_fix_placed_before_review_read,
              t_desktop_send_with_no_folder_is_sent_again, t_bound_sends_place_fix_before_read,
-             t_desktop_refuses_a_ticket_it_handed_back)
+             t_desktop_refuses_a_ticket_it_handed_back,
+             t_a_work_desktop_job_with_no_receipt_waits_for_a_worker_pass_before_ringing_unknown_run)
     try:
         for test in tests:
             test()

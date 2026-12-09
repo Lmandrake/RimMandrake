@@ -87,6 +87,8 @@ def work_desktop_receipt_not_read_uses_plain_git_cause():
             return subprocess.CompletedProcess(argv, 128, "", git_err)
         if argv[:2] == ["git", "cat-file"]:     # is the job folder on origin/main (gemini_lane.desktop_read no_folder)
             return subprocess.CompletedProcess(argv, 0, "", "")
+        if argv[:2] == ["git", "log"]:          # newest advertise commit on origin/main (gemini_lane.desktop_read worker_last_pass)
+            return subprocess.CompletedProcess(argv, 0, "", "")
         raise AssertionError(f"unexpected subprocess call: {argv}")
 
     with patch.object(GL.subprocess, "run", side_effect=fake_git):
