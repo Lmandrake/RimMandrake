@@ -536,18 +536,17 @@
    "reads": [
     "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_Ullai.xml",
     "src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml",
-    "src/RimMandrake/Pyrelands/Patches/",
-    "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data/Core/Defs/ThingDefs_Races/Races_Animal_Base.xml"
+    "src/RimMandrake/Pyrelands/Patches/"
    ],
    "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.48,
+    "seconds": 12.38,
     "last": "PASS: RM_Ullai is a herd vanilla herd migration can pick, 12 of 12 mutants red, the clean copy green",
-    "at": "2026-12-06T17:23:02Z",
+    "at": "2026-12-09T22:27:56Z",
     "result": "PASS",
-    "build": "b397f2ccd818802cec73",
+    "build": "4d1522ace96662676f3b",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py",
     "margins": []
    },

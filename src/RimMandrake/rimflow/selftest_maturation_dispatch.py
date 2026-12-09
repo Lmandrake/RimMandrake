@@ -3175,7 +3175,9 @@ def off_cert_rerun_main():
                 "autonomy": False, "convergence": no_convergence, "facts": facts_fn,
                 "account": lambda: (True, "ok"), "releases": lambda: [], "known": lambda: set(),
                 "clone": lambda: (0, 0), "clone_head": lambda: "abcdef1234567890",
-                "pause": lambda t: {}, "pins": lambda: {}, "build_provider": "claude",
+                # the real pause read: `pipe off <Mod>` (the switch above) is also the pipeline pause (pipeline_pause.state reads
+                # the control store), and the tick withheld this zero-token restamp under it on 2026-12-09
+                "pins": lambda: {}, "build_provider": "claude",
                 "steward_provider": "claude", "pipe_off_end": lambda t: ([], None),
                 "cert_rerun": lambda m, k: (calls.append((m, k)) or 0, "STARTED rm-cert-rerun-%d" % len(calls),
                                             "rm-cert-rerun-%d" % len(calls)),

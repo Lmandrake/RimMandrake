@@ -8455,15 +8455,19 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     launches = one_run_fence(facts, rows, launches)     # before the slots: a mod that waits on its own run takes none
     launches = one_mod_gate(shipped, rows, launches)    # before slots: a non-advancing mod takes no slot from one that is
     launches = prioritise(cfg, st, facts, rows, launches, root)     # one slot order over every layer: the list's
-    # the pause's gate on every layer's launch row: pipeline_paused (class planned: no alarm); a live run is left alone
+    # the pause's gate on every layer's launch row: pipeline_paused (class planned: no alarm); a live run is left alone.
+    # A mod's own `pipe off <Mod>` is also its pause (pipeline_pause.state reads that switch), so the zero-token restamp
+    # decided above for a parked mod passes this gate; a pause of everything still withholds it (boundary
+    # 2026-12-08-restamp-parked-mod-certificates; on 2026-12-09 this gate withheld every parked restamp).
+    restamp = set() if PP.reason(pz) else {r["mod"] for r in off_rows if r["mod"] in launches}
     for r in rows:
         why = PP.reason(pz, r["mod"])
         if why:
             r["pipeline_paused"] = why
             bench(st, [r["mod"]], now)
-            if r["mod"] in launches:
+            if r["mod"] in launches and r["mod"] not in restamp:
                 r.update(decision="pipeline_paused", why="%s; it would have launched: %s" % (why, r.get("why") or "-"))
-    launches = [m for m in launches if not PP.reason(pz, m)]
+    launches = [m for m in launches if m in restamp or not PP.reason(pz, m)]
     ctl = PC.state()    # `pipe off all|item:<ID>|stage:<S>` (a mod's own switch reads as a hold, above): nothing launches
     for r in rows:
         if r["mod"] in launches:

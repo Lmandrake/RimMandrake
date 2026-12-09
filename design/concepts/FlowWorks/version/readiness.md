@@ -1,65 +1,61 @@
 # FlowWorks 0.2.0 pipeline readiness
 
-Read 2026-12-08 between 2:10 PM and 3:05 PM PST against origin/main `55e2b338c85` to `a79da69385`, by the BENCH helper of
-item `RIMMANDRAKE_WRITE_READINESS_LISTS_FOR_ADVANCING_MODS_BEFORE_REOPEN` (Opus session on the Work Desktop; reruns on
-Archmagi; no model tokens, no build, no deploy, no game). It replaces the reading of 2026-12-05 4:20 PM PST (git holds
-it). FlowWorks has since run its build, its blind round and in-game visit 1, and is on the road back to the Offline
-build (since 2026-12-07 9:02 AM PST). It is OFF by pipe (act `ct_000782`, "Game content work is paused in full").
+Read 2026-12-09 between 12:58 PM and 2:45 PM PST against origin/main `bdc6c07ed5` to `a09b7f28fb`, by the BENCH helper
+of item `RIMMANDRAKE_REREAD_READINESS_LISTS_BEFORE_GAME_CONTENT_REOPENS` (Opus session on SteveDesktop, in a full clone
+with media; the readings spend no model tokens; no build, no deploy, no game). It replaces the reading of 2026-12-08
+3:05 PM PST (git holds it). FlowWorks is on the road back to the Offline build (Stage 3, since 2026-12-07 9:02 AM PST)
+after in-game visit 1. It is OFF by pipe (act `ct_000782`, "Game content work is paused in full").
 
 ## Verdict
 
-**READY** (2026-12-08 3:05 PM PST) for the pipeline: no row reads BLOCKS and every component was looked at. The
-certificate was bookkeeping only, and the zero-token rerun cleared it: `maturation.py certificate FlowWorks --run`
-reran 122 tests and then 25 more after the media fix below. The certificate reads **OK** (78 bars), landed at
-`fa9c475ad27`. Three judge briefs on the later path (`live_game`, `repaired_check`, `walk_brief`) still read CALIBRATED with "a calibration is due": a rerun does not clear that, and it is RARE (row below), not a block. 
+**READY** (2026-12-09 2:45 PM PST) for the pipeline: no row reads BLOCKS and every component was looked at. The
+certificate was bookkeeping only (56 of 78 bars refused on stale stamps), and the zero-token rerun cleared it: the
+Conductor's `bab3e9c263` (1:07 PM PST, 121 tests) and this run's own rerun (121 tests, 4958 s on SteveDesktop) both
+read **OK** (78 bars). The three judge briefs that read "a calibration is due" yesterday read CALIBRATED with none due.
+The pipeline defect that let the stamps go stale while the mod was off is fixed in the landing of this list.
 
-The mod's own next step waits on two things. Neither is a pipeline fault, and both are mod work on the road back:
+The road back no longer waits on a decision: `road_back_items` passes (the moat walker item was superseded on his card
+answer of 2026-12-09 by `RIMMANDRAKE_TOLERATE_FILM_DEBIT_IN_SWIM_DEPTH_MOAT_PASSABLE`, a mod fix). The mod's next step
+is mod work, not a pipeline fault: `mod_built` reads NOT BUILT because `version/build_state.md` (last changed in
+`622530b98f`) is older than the mod's own source change `4f448bc657`. Its path to pass: a run that did not write that
+code reads the change against the rows and brings `build_state.md` up to date. Before the next live pass, the four
+steps also need the live plan page (`version/live_plan.md` is absent; `live-gate` names it).
 
-1. `RIMMANDRAKE_WATCH_FLOWWORKS_MOAT_WALKER_STOOD_ON_LEAF_ANCHOR` is open and BLOCKED on the user's and the Conductor's
-   decision ("read, do not fix; change no mod code and no bar"). `maturation.py next` refuses `road_back_items` on it.
-2. `mod_built` reads NOT BUILT: `version/build_state.md` (last changed in `622530b98f`) is older than the mod's own
-   source change `4f448bc657` (visit 1, "the five stage-6 live proofs read the staged map"). A run that did not write
-   that code reads the change against the rows.
+The smallest act left is the Conductor's or his: lift the game content pause on his word (`./pipe on FlowWorks --why
+"<reason>"`). Then the tick's Stage 3 run takes the census and the mod fix.
 
-Real defect in FlowWorks content, from mod work after the 2026-12-05 reading: `Utils/selftest_hose_replay.py` FAILs on
-current bytes, rerun on Archmagi at `fa9c475ad27`: "HoseRelay.cs(440,51): error CS0103: The name 'ReelCoverGrid' does
-not exist". `4935dd786b` (authored 2026-12-05 6:06 PM PST) made `HoseRelay.cs` call `ReelCoverGrid` but did not add
-`Hose/ReelCoverGrid.cs` to `Source/Replay/Replay.Sources.props`. The mod DLL and SelfTest projects compile it (both
-csproj list it). So the break is in the offline hose replay harness only, and no FlowWorks bar decider reads it. Class:
-RARE for this route (a perf harness, not a gate). The fix is one `<Compile Include>` line on the mod's next run
-(`polish.md` line 277).
-
-Trap measured in this reading: the first rerun read 14 tests red (art and hose port checks) because the clone was slim
-and held no PNGs. With the mod's media checked out, all are green.
-
-## Why this reading differs from the READY of 2026-12-05
+## Why this reading differs from the READY of 2026-12-08
 
 | What read not green | Its input that changed | Commit | Class |
 | --- | --- | --- | --- |
-| 122 offline stamps stale (cert REFUSED 58 of 78) | the mod's own Source, changed by its 2026-12-07 visit-1 repairs (`4f448bc657`, `895dafde23`, `271d320d4c`, `f9573fb055`, `de5165db87` and others) and by `9be3901dc1` (2026-12-08, a test bridge fake) | those commits | BOOKKEEPING: the stamps were of the build before visit 1; rerun green |
-| `mod_built` NOT BUILT | `4f448bc657` (mod source) | `4f448bc657` | Mod work on the road back, not a pipeline fault |
-| Road back open item | the moat walker sighting of visit 1 | ledger | Mod work held for his decision |
-| `selftest_hose_replay` | `4935dd786b` (mod source) | `4935dd786b` | REAL DEFECT, RARE |
-| `selftest_gravship_rotation_audit`, `selftest_mayrequire_folded` (2:05 AM PST full pass) | mod content (fountain buildings name a fixed direction; the scanner finds 0 FlowWorks guards) | on `polish.md` line 277 | Mod content findings, RARE: not FlowWorks deciders |
+| 56 of 78 bars refused, `ran_on_this_build` | `src/RimMandrake/FlowWorks/Source/SelfTest/WallClimbChecks.cs` and the FlowWorks patch of Climbing Gear | `ed17f7e3ed` (7:08 AM PST, `RIMMANDRAKE_FIX_CLIMBING_GEAR_FINDMOD_NAME_NOT_PACKAGEID`) | BOOKKEEPING: rerun green (`bab3e9c263`) |
+| Nothing restamped them in the six hours the mod was OFF | `maturation_dispatch._tick`: the pause gate withheld the zero-token restamp, because `pipeline_pause.state` reads `pipe off <Mod>` as the mod's pause (dry tick: "it would have launched: its certificate rerun"); the restamp's selftest stubbed the pause | `39a3e04ae9` (2026-12-08) | PIPELINE DEFECT, fixed in this list's landing (selftest red before: 3 FAIL, `dec='pipeline_paused'`; green after). Not on the route after `pipe on`. |
+| Road back refused on the moat item (yesterday) | his card answer of 2026-12-09 (moat item superseded) | ledger | CLEARED: `road_back_items` passes |
+| Judge briefs "a calibration is due" (yesterday) | recalibrated | `04b2ebb692`, `e4a89e7b71`, `6ad77857e5` | CLEARED |
 
 ## Readings in path order
 
 | Component | Evidence in this pass | Reading |
 | --- | --- | --- |
-| Owner hold, pipe, advancing | OFF by pipe, act `ct_000782`, his pause; in `mod_pipeline.advancing`. | Not a ticket: his pause. |
-| Offline certificate | Before: REFUSED 58 of 78. After two `--run` passes: OK (78 bars; 96 decider rows grandfathered for red proof). Read again on origin/main `a79da69385`: OK. | Looked. Green. |
-| Road back | `maturation.py next`: refused `road_back_items` (the moat item above). | Looked. Waits on his and the Conductor's decision. |
-| Offline build card, `mod_built` | Card open; NOT BUILT, 1 fault (above); 80 rows built. | Looked. Mod work. |
-| Blind challenge, in-game acceptance cards | Both complete (moved on 2026-12-06 and 2026-12-07). | Looked. |
-| Code review status | `check` on `FlowWorksDebugActions.cs`: exit 3, "locked bars green 21 of 80, UNRUN 59" (in-game bars after the road back). | Looked. Not a gate on the offline build. |
-| Judge calibration on the later path | `live_game`, `repaired_check`, `walk_brief` CALIBRATED with "a calibration is due". | RARE. |
-| Games and list | `Utils/small_list.py` rc 0 (OFF LIST notes only). Locks ArchBig and ArchSmall FREE (1:50 PM PST). | NOT ON PATH for Stage 3. |
+| Owner hold, pipe, pause | OFF by pipe, act `ct_000782`, his pause; `pipeline_pause.state` reads the same switch as PIPELINE PAUSED. No owner hold. | Not a ticket: his pause. |
+| Offline certificate | Start: REFUSED 56 of 78. After `--run`: OK (78 bars; 96 decider rows grandfathered for red proof). Read again on the tip: OK. | Looked. Green. |
+| Road back | `maturation.py next`: `road_back_items` passes. | Looked. |
+| Offline build card, `mod_built` | Card open; NOT BUILT, 1 fault (above). | Looked. Mod work: the census run is the next act. |
+| Live plan | `live-gate`: "there is no live plan: design/concepts/FlowWorks/version/live_plan.md is absent". | Looked. Mod work on the route, before the next live pass. |
+| Blind challenge, in-game acceptance cards | Both complete. | Looked. |
+| Dispatch tick | Its reading lives on Archmagi; from SteveDesktop `reading.json` is absent and ssh to Archmagi is refused (publickey). Alive by the ledger (DISPATCHER notes and calibration commits today up to 12:42 PM PST). Dry tick here: FlowWorks held, no launch. | Looked through the ledger and a dry tick. |
+| Judge calibration | all eight briefs CALIBRATED, none due. | Looked. Green. |
+| Hose replay harness | `Source/Replay/Replay.Sources.props` still lacks `Hose/ReelCoverGrid.cs` (last edited `9cefe38848`, 2026-11-05), so `Utils/selftest_hose_replay.py` still fails to compile (yesterday's reading; not rebuilt today: no build in this run). No bar decider reads it. | REAL DEFECT, RARE (`polish.md` line 277). |
+| Games and list | `game_lock.py query all`: Steve1, Steve2 FREE; the SteveDesktop lane was proven again at 7:06 AM PST today (canary job DONE). | NOT ON PATH for Stage 3. |
 | Walk brief and his walk | No completion. | NOT ON PATH now. |
 
-Open items read (43 name or title matches): design and next-version items (dig interface, waves, pit soils, shove into
-pit, natural water as pits, tide mark), held art and outside-review reads, Conductor acts, other mods' items (Cracked
-Lands, Forge cycle, UtilityCreatures, settings kit), harness items (`RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS`,
-`RIMMANDRAKE_RESTORE_FLOWWORKS_PIT_PROOF_SETTINGS_FOUR_NEW_LEAKS`: RARE, the visit's repairs) and the moat item above.
-None is a pipeline fault that BLOCKS this route.
-
-The pipeline flaw that let the stamps go stale while the mod was parked is filed as `RIMMANDRAKE_RESTAMP_PARKED_MOD_CERTIFICATES_AFTER_PIPELINE_EDITS` (filed 3:08 PM PST, landed with this list).
+Open items read (28 name or title matches that are not built or validated): design and next-version items (dig
+interface, waves, fountain art, thin film, placeholder arts, four unwatched laws), the moat fix above
+(`RIMMANDRAKE_TOLERATE_FILM_DEBIT_IN_SWIM_DEPTH_MOAT_PASSABLE`, mod work on the route), harness items
+(`RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS`, `RIMMANDRAKE_RESTORE_FLOWWORKS_PIT_PROOF_SETTINGS_FOUR_NEW_LEAKS`,
+`RIMMANDRAKE_PROVE_FLOWWORKS_NINE_LIVE_ROWS_OWED_ONE_VISIT`: RARE, the visit's repairs), the perf item
+`EXCAVATION_COMPONENT_DIAGNOSE_TICK_SPIKES` and other mods' items. None is a pipeline fault that BLOCKS this route.
+Pipeline items read for every mod: `RIMMANDRAKE_FIND_SIX_RUNS_SHARED_ONE_PYRELANDS_CLONE` RARE (one sighting,
+2026-11-21); `RIMMANDRAKE_FIX_ROUTER_REFUSES_ORDERED_READ_ON_OFF_MOD` NOT ON PATH after `pipe on`;
+`STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R3` (a false lane alarm, fixed at `301936da72` and
+`3ab4dcb73a`, fresh reads owed) RARE.
