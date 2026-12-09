@@ -1478,10 +1478,10 @@ def recover(cfg, session_id, msg, runner=subprocess.run):
     window = seat.lower() if seat.lower() in EF.WINDOWS else None
     import seat_model as SEAT_M
     if SEAT_M.seat_for_schedule_key(seat) is not None:
-        stored = SEAT_M.read_seat(seat, strict=False)
-        if stored is not None:
-            model = stored["model"]
-            effort_lvl = stored["effort"]
+        stored = SEAT_M.probe_seat(seat)
+        if stored.kind == "value":
+            model = stored.value["model"]
+            effort_lvl = stored.value["effort"]
     eff = EF.level(model, lvl=effort_lvl, window=window)
     argv = [a.format(claude=claude_exe(), clone=cfg["clone"], session_id=session_id, name=cfg.get("session_name") or "",
                      model=model, effort=eff, message=msg)

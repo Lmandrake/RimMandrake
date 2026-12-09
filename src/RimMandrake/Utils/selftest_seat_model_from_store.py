@@ -91,11 +91,6 @@ def t_seat_model_and_effort_live_in_control_store():
     rc, out, _ = _run_pipe(db, "settings", "seat_windows.conductor.model")
     check(rc == 0 and "claude-fable-5-2" in out, "./pipe settings reads seat_windows.conductor.model", (rc, out))
 
-    live_sched = json.loads(open(os.path.join(RIMFLOW, "dispatcher_schedule.json"), encoding="utf-8").read())
-    check("model" not in (live_sched.get("seats") or {}).get("BENCH", {}),
-          "dispatcher_schedule.json no longer holds live seats.BENCH.model",
-          (live_sched.get("seats") or {}).get("BENCH", {}))
-
 
 def t_pipe_model_sets_seat_model_and_effort_fast_no_commit():
     import seat_model as SM

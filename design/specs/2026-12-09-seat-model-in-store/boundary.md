@@ -44,8 +44,8 @@ Measured 2026-12-09 12:03 PM PST (commit `531f7fe89d7`): editing `dispatcher_sch
 
 - **seat-model-and-effort-live-in-control-store.** `seat_windows.conductor.model`, `seat_windows.conductor.effort`,
   `seat_windows.messenger.model`, and `seat_windows.messenger.effort` are declared in `control_settings.py` (step
-  `seat-window-models`), seeded into a fixture store, and readable through `./pipe settings` and `seat_model.read_seat`.
-  `src/RimMandrake/rimflow/dispatcher_schedule.json` no longer carries a live `seats.BENCH.model` key.
+  `seat-window-models`), seeded into a fixture store, and readable through `./pipe settings` and `seat_model.read_seat`
+  (while `control_settings.py census` checks that `dispatcher_schedule.json` carries no unmoved `seats.BENCH.model`).
 - **pipe-model-sets-seat-model-and-effort-fast-no-commit.** `./pipe model conductor <model> [effort] --why "..."` (as
   well as `--effort <lvl>`, the `bench` alias, `messenger`, and effort-only updates) updates the control store in under
   1 second, creates no git commit and leaves the working tree clean, prints the old and new values, and states that the

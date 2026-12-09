@@ -70,9 +70,9 @@ def floor(model=None, window=None, floors=None):
             raise UnderFloor("window %r is not in the effort table's WINDOWS (%s)" % (window, ", ".join(sorted(WINDOWS))))
         try:
             import seat_model as SEAT_M
-            stored = SEAT_M.read_seat_effort(window, strict=False)
-            if stored is not None:
-                return stored
+            stored = SEAT_M.probe_seat_effort(window)
+            if stored.kind == "value":
+                return stored.value
         except ImportError:
             pass
         return WINDOWS[window]

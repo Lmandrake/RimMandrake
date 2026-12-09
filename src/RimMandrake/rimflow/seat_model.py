@@ -23,6 +23,7 @@ if HERE not in sys.path:
 import control as C  # noqa: E402
 import control_settings as CS  # noqa: E402
 import effort as EF  # noqa: E402
+import probe_result as PR  # noqa: E402
 import role_launch as RL  # noqa: E402
 
 STEP = "seat-window-models"
@@ -128,21 +129,16 @@ def validate_effort(lvl, seat=None):
     return low
 
 
-def read_seat(seat, p=None, *, strict=True):
+def read_seat(seat, p=None):
     """-> {'seat', 'schedule_key', 'display', 'model', 'effort'} from the control store.
-    Raises SettingUnreadable / control.Unreadable when the store cannot be read (always fails closed).
-    Raises SettingMissing when strict=True and the step is not migrated yet; returns None when strict=False."""
+    Always fails closed: raises SettingUnreadable / control.Unreadable on an unreadable store, and SettingMissing
+    before `control_settings.py migrate seat-window-models`."""
     canon = normalize_seat(seat)
     if canon is None:
         raise C.Refused("unknown seat %r; known seats: conductor (bench), messenger" % seat)
     info = SEATS[canon]
     names = (info["model_setting"], info["effort_setting"])
-    try:
-        vals = CS.read_snapshot(names, p=p)
-    except CS.SettingMissing:
-        if strict:
-            raise
-        return None
+    vals = CS.read_snapshot(names, p=p)
     return {
         "seat": canon,
         "schedule_key": info["schedule_key"],
@@ -152,18 +148,26 @@ def read_seat(seat, p=None, *, strict=True):
     }
 
 
-def read_seat_effort(seat, p=None, *, strict=False):
-    """-> the seat window's effort from the control store, or None when unmigrated and strict=False."""
+def probe_seat(seat, p=None):
+    """-> probe_result.Answer: value(dict) when stored, empty() when unmigrated (SettingMissing); raises
+    SettingUnreadable / control.Unreadable on an unreadable store."""
+    try:
+        return PR.value(read_seat(seat, p=p))
+    except CS.SettingMissing:
+        return PR.empty()
+
+
+def probe_seat_effort(seat, p=None):
+    """-> probe_result.Answer: value(effort) when stored, empty() when unmigrated or not a store seat; raises
+    SettingUnreadable / control.Unreadable on an unreadable store."""
     canon = normalize_seat(seat)
     if canon is None:
-        return None
+        return PR.empty()
     key = SEATS[canon]["effort_setting"]
     try:
-        return CS.setting(key, p=p)
+        return PR.value(CS.setting(key, p=p))
     except CS.SettingMissing:
-        if strict:
-            raise
-        return None
+        return PR.empty()
 
 
 def set_seat(seat, *, model=None, effort=None, why, owner_said=None, per_ruling=None, by_card=None, idem=None, p=None):
@@ -196,7 +200,7 @@ def set_seat(seat, *, model=None, effort=None, why, owner_said=None, per_ruling=
                     "replayed": True,
                 }
 
-    cur = read_seat(canon, p=p, strict=True)
+    cur = read_seat(canon, p=p)
     changes = {}
     if new_model is not None:
         changes[info["model_setting"]] = new_model
@@ -241,7 +245,7 @@ def format_write_lines(res):
 
 
 def format_show_line(seat, p=None):
-    cur = read_seat(seat, p=p, strict=True)
+    cur = read_seat(seat, p=p)
     return "%s seat: model %s, effort %s (control store; changes apply at the next seat restart)" % (
         cur["display"], cur["model"], cur["effort"])
 
@@ -253,7 +257,7 @@ def main(argv=None):
     v.add_argument("--seat", required=True)
     args = ap.parse_args(argv)
     try:
-        cur = read_seat(args.seat, strict=True)
+        cur = read_seat(args.seat)
     except (C.Refused, C.Unreadable) as exc:
         print("seat_model: %s" % exc, file=sys.stderr)
         return C.UNREADABLE if isinstance(exc, C.Unreadable) else C.REFUSED
