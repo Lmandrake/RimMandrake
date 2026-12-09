@@ -511,16 +511,22 @@ def t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try():
         check("after refund, the very next tick launches immediately without waiting RETRY_S",
               r_after["launched"] == ["fam"] and len(go.calls) == before_refund + 1, (r_after, go.calls))
 
-    # claude_pause holds Claude calibration families in default_launcher without launching, while code_review passes
-    with patch.object(LD, "claude_pause_reason", return_value="Claude start pause: on (test)"):
+    # claude_pause holds Claude calibration families in default_launcher without launching, while code_review passes;
+    # calls the real LD.claude_pause_reason(cfg) so signature mismatches cannot hide behind a mock.
+    import maturation_dispatch as MD
+    with patch.object(LD, "load_cfg", return_value={"claude_pause": {"on": True, "reason": "test"}}), \
+            patch.object(MD, "look_cal_unit", return_value=(0, "STARTED u", "rm-judge-cal-1")) as m_unit:
         rc, text, unit = W.default_launcher("live_game", "abc")
         check("default_launcher obeys claude_pause for Claude calibration families",
-              rc != 0 and unit is None and "Claude start pause" in text, (rc, text, unit))
-        import maturation_dispatch as MD
-        with patch.object(MD, "look_cal_unit", return_value=(0, "STARTED u", "rm-judge-cal-1")) as m_unit:
-            rc2, text2, unit2 = W.default_launcher("code_review", "abc")
-            check("default_launcher still allows multi-provider code_review during claude_pause",
-                  rc2 == 0 and unit2 == "rm-judge-cal-1" and m_unit.called, (rc2, text2, unit2))
+              rc != 0 and unit is None and "Claude start pause" in text and not m_unit.called, (rc, text, unit))
+        rc2, text2, unit2 = W.default_launcher("code_review", "abc")
+        check("default_launcher still allows multi-provider code_review during claude_pause",
+              rc2 == 0 and unit2 == "rm-judge-cal-1" and m_unit.called, (rc2, text2, unit2))
+    with patch.object(LD, "load_cfg", return_value={"claude_pause": {"on": False}}), \
+            patch.object(MD, "look_cal_unit", return_value=(0, "STARTED u", "rm-judge-cal-2")) as m_unit_off:
+        rc3, text3, unit3 = W.default_launcher("live_game", "abc")
+        check("default_launcher launches Claude calibration family once claude_pause is off",
+              rc3 == 0 and unit3 == "rm-judge-cal-2" and m_unit_off.called, (rc3, text3, unit3))
 
 
 def main():

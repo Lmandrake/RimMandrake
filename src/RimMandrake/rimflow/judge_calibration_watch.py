@@ -226,7 +226,7 @@ def default_launcher(family, key):
     Respects list_dispatch `claude_pause` for Claude-only calibration families so no Claude run starts while paused."""
     if family != "code_review":
         import list_dispatch as LD
-        pause = LD.claude_pause_reason()
+        pause = LD.claude_pause_reason(LD.load_cfg())
         if pause:
             return 1, pause, None
     import maturation_dispatch as MD
