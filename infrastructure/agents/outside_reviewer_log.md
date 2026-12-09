@@ -7330,3 +7330,12 @@ Outcome: CLEAN
 - what: Read all 7 files whole alongside `design/specs/2026-11-29-one-control-store/boundary.md`. Verified `selftest_control_settings.py` covers all 34 promises of `boundary.md` (`boundary_check.py`: `promises covered 34 of 34`, RC=0) and passes end-to-end (`34 settings promises passed`, RC=0), including isolated temp-dir stores, offline sweeps, snapshot push/staleness, Windows `fcntl`-less import, Group 3 replays/unmigrate, and canonical/derived alias mirrors. Verified all 6 JSON files parse cleanly and match their schemas and safety brake floors (`account_plan.seed.json` and `fixtures/settings/account_plan/plan.json` match across accounts, steps, and brake floors; `slot_rules.json`, `alarm_routes.json`, `dispatcher_schedule.json`, and `list_dispatch.json` validate cleanly against their readers and sweeps). No significant findings. Marked all 7 files clean at `75e65c42408` (`RESULT: 0 left of 2392 matched`).
 - landed: main (7 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE src/RimMandrake/Utils/account_plan.seed.json   Wed Dec  9 15:44:57 PST 2026
+- files: src/RimMandrake/Utils/account_plan.seed.json
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/account_plan.seed.json` whole. Verified `_doc` matches the control-store home and machine-safety floors. Confirmed `account_plan.problems(plan)` returns no errors and `account_plan.first_plan()` matches accounts and steps. No significant findings. Marked clean at `18919c8cdeb` (`RESULT: 0 left of 2392 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
