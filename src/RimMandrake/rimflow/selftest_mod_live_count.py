@@ -167,6 +167,26 @@ def t_supply_cap_follows_account_runway_and_gate():
     s_unm = MLC.supply_capacity(plan, f_unm, d_unm, bm_unm, now=NOW, ceiling=4)
     assert s_unm["status"] == "COULD NOT LOOK" and s_unm["cap"] is None, s_unm
 
+    # 8. Thin runway bounded by MIN_PTS_PER_SLOT: 3% usable over 1 h -> rate 3.0 %/h (6 rate slots),
+    #    but floor(3.0 / 2.0) = 1 usable slot -> cap 1.
+    plan_no_warn = _make_plan(steven_line=52.0)
+    reset_1h = NOW + 3600.0
+    f_thin = _make_frame(steven_left=55.0, steven_reset=reset_1h, system_reset=reset_1h)
+    d_thin = AP.decide(plan_no_warn, f_thin)
+    assert not d_thin.get("warning"), d_thin
+    bm_thin = AP.burn_mode(plan_no_warn, f_thin)
+    s_thin = MLC.supply_capacity(plan_no_warn, f_thin, d_thin, bm_thin, now=NOW, ceiling=4)
+    assert s_thin["status"] == "MEASURED" and s_thin["cap"] == 1, s_thin
+
+    # 9. Usable Claude pool points across ready accounts (can_now): steven 5% usable + system 25% usable
+    #    = 30% pool over 15 h -> 2.0 %/h -> cap 4 (steven alone would be 0.33 %/h -> cap 1).
+    f_pool = _make_frame(steven_left=57.0, steven_reset=RESET_15H, system_left=26.0, system_reset=RESET_15H)
+    d_pool = AP.decide(plan_no_warn, f_pool)
+    assert "system" in (d_pool.get("can_now") or ()), d_pool
+    bm_pool = AP.burn_mode(plan_no_warn, f_pool)
+    s_pool = MLC.supply_capacity(plan_no_warn, f_pool, d_pool, bm_pool, now=NOW, ceiling=4)
+    assert s_pool["status"] == "MEASURED" and s_pool["pool_usable_pts"] == 30.0 and s_pool["cap"] == 4, s_pool
+
 
 def t_load_cap_bounds_slots_by_machine_headroom():
     """Promise: load_cap_bounds_slots_by_machine_headroom."""
