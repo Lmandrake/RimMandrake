@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-09-complete-input-key-reuse/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_door_result_cache.py"
+}

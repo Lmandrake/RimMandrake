@@ -2786,6 +2786,13 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     from selftest_own_dirs import own_dir   # a check tree that names its owner (its name is historical: not only tests)
     limit = cfg.get("timeout_s", CHECK_CAP_S)
     env = door_env()
+    result_cache = None
+    reused = set()
+    if what == "tree check" and not nightly:
+        import door_result_cache
+        cmode = door_result_cache.cache_mode(env)
+        if cmode != "off":
+            result_cache = door_result_cache.DoorResultCache(door_result_cache.cache_dir(RM_ROOT, env), mode=cmode)
 
     recorded = {}                       # a tree -> its tree_blobs, read once, for the pipeline tests' read records
 
@@ -2810,7 +2817,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         s = estimate(c["test"])
         return s is not None and time.monotonic() + s > end
 
-    def one(c, tree=top, budgeted=True):
+    def one(c, tree=top, budgeted=True, bypass_cache=False):
         # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
         # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
         end = deadline if budgeted else None
@@ -2821,30 +2828,67 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         if cannot_finish(c, end):
             deferred.add(c["test"])
             return c, None, "deferred: its recorded seconds do not fit the time left", 0.0
-        try:
+
+        def run_slotted(extra_env=None, tmp_box=None):
             with treecheck_slots.check_slot(check_gate, c["test"], say_once, deadline=end):
                 waited = time.monotonic() - t_wait
                 if cannot_finish(c, end):
                     deferred.add(c["test"])
-                    return c, None, "deferred: its recorded seconds do not fit the time left", 0.0
-                got = _one(c, tree, end)
+                    return (c, None, "deferred: its recorded seconds do not fit the time left", 0.0), waited
+                return _one(c, tree, end, extra_env=extra_env, tmp_box=tmp_box), waited
+
+        try:
+            if result_cache is not None and tree == top and not bypass_cache and not c.get("shadow"):
+                args_list = [str(x) for x in c.get("args") or []]
+                check_env = dict(env)
+                if os.path.basename(c["test"]).startswith("selftest"):
+                    check_env["RM_UNDER_SELFTEST"] = "1"
+                waited_box = [0.0]
+
+                def cached_runner(_trace_dir, armed_env):
+                    tmp_box = [None]
+                    got_inner, w_inner = run_slotted(extra_env=armed_env, tmp_box=tmp_box)
+                    waited_box[0] = w_inner
+                    return got_inner[1], got_inner[2], got_inner[3], tmp_box[0]
+
+                try:
+                    outcome = result_cache.run_with_cache(
+                        c["test"], args_list, tree, check_env, cached_runner, check_cfg=c, deadline=end
+                    )
+                except OSError as exc:
+                    print("WARNING: door result cache unavailable for %s (%s); running check without cache"
+                          % (c["test"], exc))
+                    got, waited = run_slotted()
+                else:
+                    if outcome.status in ("hit", "shared_hit"):
+                        reused.add(c["test"])
+                    elif outcome.status == "shadow_disagree":
+                        print("WARNING: door result cache shadow disagreement on %s (%s); stored record evicted"
+                              % (c["test"], outcome.reason))
+                    got = (c, outcome.rc, outcome.output, outcome.elapsed_s)
+                    waited = waited_box[0]
+            else:
+                got, waited = run_slotted()
         except treecheck_slots.PastDeadline:
             deferred.add(c["test"])
             return c, None, "deferred: no check slot within the budget", 0.0
         _door_timing().check(what, c["test"], got[3], waited, got[1])
         return got
 
-    def _one(c, tree, end=None):
+    def _one(c, tree, end=None, extra_env=None, tmp_box=None):
         t0 = time.monotonic()
         # a TMPDIR of the check's own, gone after: every publish ran selftest_alpha_biomes_census.py in ours, and its
         # five git repos a run were 2,236 of the scratch cleaner's 3,836 waiting clones (2026-11-18). It carries this
         # process as its owner, so a publish killed past its clean-up (SIGKILL) has its trees removed by the next
         # publish (design/specs/2026-11-27-check-tree-owner/boundary.md); signals=False keeps _on_term
         with own_dir("publish_check", prefix="publish_check_", signals=False) as tdir:
+            if tmp_box is not None:
+                tmp_box[0] = tdir
             try:
                 argv = [sys.executable, os.path.join(tree, c["test"])] + [str(x) for x in c.get("args") or []]
                 rec = os.path.join(tdir, "door_reads.rec") if what == "pipeline check" else None
-                e = dict(env, TMPDIR=tdir, **{treecheck_slots.CHECK_HELD_ENV: str(os.getpid())})
+                base_env = extra_env if extra_env is not None else env
+                e = dict(base_env, TMPDIR=tdir, **{treecheck_slots.CHECK_HELD_ENV: str(os.getpid())})
                 settings_report = None
                 if tree == top and (c.get("nightly_pipeline") or what == "pipeline check"
                                     or os.path.basename(c["test"]).startswith("selftest")):
@@ -2867,7 +2911,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     for i, (c, rc, o, _t) in enumerate(res):   # again once, alone (the six at a time are over); its second reading stands
         if not nightly and died_on_enomem(rc, o):
             print("%s %s died on out of memory (it measured nothing): ran again, alone" % (what, c["test"]))
-            res[i] = one(c)
+            res[i] = one(c, bypass_cache=True)
     wall = time.monotonic() - t0
     if deferred:
         print("%ss DEFERRED to the tip check (the budget ended): %s" % (what, ", ".join(sorted(deferred))))
@@ -3004,7 +3048,8 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                         "" if nightly else " after your commit", "\n".join(lines)),
                      reds=[c["test"] for c, _o in form_red], outputs={c["test"]: o for c, o in form_red},
                      form_only=True)
-    print("%ss: %d green%s%s%s in %.1f s" % (what, len(res) - len(slow) - len(deferred) - len(pre) - len(flaky) - form_count,
+    print("%ss: %d green%s%s%s%s in %.1f s" % (what, len(res) - len(slow) - len(deferred) - len(pre) - len(flaky) - form_count,
+                                           ", %d reused" % len(reused) if reused else "",
                                            ", %d form" % form_count if form_count else "",
                                            ", %d PRE-EXISTING red (not refused)" % len(pre) if pre else "",
                                            ", %d FLAKY (not refused)" % len(flaky) if flaky else "", wall))

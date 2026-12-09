@@ -180,6 +180,9 @@ def _chain():
 
 
 _install()
+if os.environ.get("RM_DOOR_CACHE_TRACE"):
+    import door_cache_tracer
+    door_cache_tracer.install(os.environ["RM_DOOR_CACHE_TRACE"], HERE)
 if os.environ.get("RM_TEST_LIVE_SETTINGS_REPORT"):
     import live_settings_guard
     live_settings_guard.install(os.environ["RM_DOOR_READS_ROOT"], os.environ["RM_TEST_LIVE_SETTINGS_REPORT"])

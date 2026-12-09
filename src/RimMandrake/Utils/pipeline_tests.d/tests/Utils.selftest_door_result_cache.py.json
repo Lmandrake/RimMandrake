@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_door_result_cache.py",
+  "seconds": 15,
+  "inputs": [
+    "design/specs/2026-12-09-complete-input-key-reuse/boundary.md",
+    "src/RimMandrake/Utils/door_result_cache.py",
+    "src/RimMandrake/Utils/door_reads_hook/door_cache_tracer.py",
+    "src/RimMandrake/Utils/door_reads_hook/sitecustomize.py",
+    "src/RimMandrake/Utils/publish.py"
+  ]
+}
