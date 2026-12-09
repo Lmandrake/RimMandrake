@@ -47,6 +47,7 @@
     <Compile Include="..\..\..\RimMandrake\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
     <Compile Include="BactaHealingUtility.cs" />
     <Compile Include="CompBactaShell.cs" />
+    <Compile Include="BactaFluidBarLayout.cs" />
     <Compile Include="CompBactaImmersion.cs" />
     <Compile Include="CompUseEffect_BactaHeal.cs" />
     <Compile Include="Building_BactaTank.cs" />

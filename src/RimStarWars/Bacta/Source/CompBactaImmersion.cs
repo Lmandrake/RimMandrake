@@ -257,20 +257,35 @@ namespace RimMandrake.StarWars.Bacta
             // its height the fluid level. Drawn between the pawn (Building altitude, via
             // the tank's DynamicDrawPhaseAt) and the glass shell (CompBactaShell, at
             // MoteOverhead), so the pawn reads as being inside the liquid.
-            Vector3 centre = parent.DrawPos;
-            centre.y = AltitudeLayer.MoteOverhead.AltitudeFor() - 0.01f;
-            centre.x += Props.fluidBarOffset.x;
-            centre.z += Props.fluidBarOffset.y;
+            Vector3 drawPos = parent.DrawPos;
+            BactaFluidBarLayout.Compute(
+                drawPos.x,
+                drawPos.z,
+                parent.Rotation.AsInt,
+                Props.fluidBarSize.x,
+                Props.fluidBarSize.y,
+                Props.fluidBarOffset.x,
+                Props.fluidBarOffset.y,
+                out float centerX,
+                out float centerZ,
+                out float barSizeX,
+                out float barSizeY,
+                out int barRotInt);
+
+            Vector3 centre = new Vector3(
+                centerX,
+                AltitudeLayer.MoteOverhead.AltitudeFor() - 0.01f,
+                centerZ);
 
             GenDraw.DrawFillableBar(new GenDraw.FillableBarRequest
             {
                 center = centre,
-                size = Props.fluidBarSize,
+                size = new Vector2(barSizeX, barSizeY),
                 fillPercent = pct,
                 filledMat = BactaMaterials.FluidFilled,
                 unfilledMat = BactaMaterials.FluidUnfilled,
                 margin = 0f,
-                rotation = Rot4.North
+                rotation = new Rot4(barRotInt) // Rot4.East: fills along world Z, bottom-up
             });
         }
 
