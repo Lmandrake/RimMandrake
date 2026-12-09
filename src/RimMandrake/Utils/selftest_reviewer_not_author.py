@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 CRS_PY = os.path.join(HERE, "code_review_status.py")
 TMP = tempfile.mkdtemp(prefix="rnm_selftest_")
 WHO_VARS = ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_BRIDGE_SESSION_ID", "RM_ROLE_UNIT",
-            "RM_DETACHED_UNIT", "CODEX_THREAD_ID", "CODEX_SESSION_ID", "AGENT_SEAT", "AI_AGENT",
+            "RM_DETACHED_UNIT", "CODEX_THREAD_ID", "CODEX_SESSION_ID", "ANTIGRAVITY_CONVERSATION_ID", "AGENT_SEAT", "AI_AGENT",
             "RIMFLOW_SEAT")
 
 
@@ -95,6 +95,10 @@ def t_publish_stamps_the_maker():
         os.environ["CODEX_THREAD_ID"] = "codex-reader"
         eq(publish.with_maker_trailers(TMP, "subj\n"), "subj\n\nMade-in-session: codex-reader\n",
            "a Codex reader repair names its distinct thread")
+        os.environ.pop("CODEX_THREAD_ID")
+        os.environ["ANTIGRAVITY_CONVERSATION_ID"] = "agy-reader"
+        eq(publish.with_maker_trailers(TMP, "subj\n"), "subj\n\nMade-in-session: agy-reader\n",
+           "a Gemini (agy) reader repair names its conversation id (fresh_read_gemini.repair_with_gemini sets it)")
     finally:
         for k in WHO_VARS:
             os.environ.pop(k, None)

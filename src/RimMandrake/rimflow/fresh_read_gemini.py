@@ -65,8 +65,10 @@ def parse_reply(result, who="Gemini reader (agy)"):
             break
         except ValueError:
             continue
-    said = "; ".join(x for x in (err, (reply or {}).get("response") if isinstance(reply, dict) and
-                                 reply.get("status") != "SUCCESS" else None) if x)
+    refused = reply.get("response") if isinstance(reply, dict) and reply.get("status") != "SUCCESS" else None
+    if refused is not None and not isinstance(refused, str):
+        refused = json.dumps(refused)           # an error object, whatever its shape
+    said = "; ".join(x for x in (err, refused) if x)
     if result.returncode or not isinstance(reply, dict):
         raise CouldNotLook("%s exited %s: %s" % (who, result.returncode, said or out[-300:] or "no output"))  # cut-ok: error tail
     if reply.get("status") != "SUCCESS" or not reply.get("conversation_id") or not isinstance(reply.get("response"), str):
@@ -89,6 +91,16 @@ def verdict_of(text):
     raise CouldNotLook("the Gemini reader's answer is no JSON verdict: " + text[:200])  # cut-ok: error preview
 
 
+def run_agy(runner, argv, who, **kw):
+    """Run one agy (or ssh) call; a hang past its guard or a missing program is COULD NOT LOOK with its cause."""
+    try:
+        return runner(argv, **kw)
+    except subprocess.TimeoutExpired as error:
+        raise CouldNotLook("%s did not answer within %s s" % (who, error.timeout)) from error
+    except OSError as error:
+        raise CouldNotLook("%s could not start: %s" % (who, error)) from error
+
+
 def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner=subprocess.run):
     """One blind turn on Gemini. The prompt is the reader brief and one rule; the packet is the one file of an empty
     room (an agy argument cannot hold a packet of a megabyte, and agy reads no prompt from stdin)."""
@@ -102,16 +114,17 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
         store.mkdir(mode=0o700, parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="gemini-room-", dir=str(store)) as room:
             Path(room, PACKET_FILE).write_text(body, encoding="utf-8")
-            result = runner([exe, *agy_args(prompt, model)], cwd=room, env=env, stdin=subprocess.DEVNULL,
-                            capture_output=True, text=True, timeout=time_budget.JUDGE_S)
+            result = run_agy(runner, [exe, *agy_args(prompt, model)], "Gemini reader (agy)", cwd=room, env=env,
+                             stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=time_budget.JUDGE_S)
     else:
         host = agy_host()
         if not host:
             raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
         script = ('d=$(mktemp -d) && trap \'rm -rf "$d"\' EXIT && cd "$d" && cat > %s && '
                   'PATH="$HOME/.local/bin:$PATH" agy %s' % (PACKET_FILE, " ".join(shlex.quote(a) for a in agy_args(prompt, model))))
-        result = runner(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script], input=body,
-                        capture_output=True, text=True, timeout=time_budget.JUDGE_S)
+        result = run_agy(runner, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script],
+                         "Gemini reader (agy over ssh to %s)" % host, input=body, capture_output=True, text=True,
+                         timeout=time_budget.JUDGE_S)
         if result.returncode == 255:
             raise CouldNotLook("ssh to the agy host %s failed: %s" % (host, (result.stderr or "").strip()))
     session, answer = parse_reply(result)
@@ -137,7 +150,8 @@ def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
     for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
                 "CODEX_SESSION_ID", "CODEX_THREAD_ID"):
         env.pop(var, None)
-    result = runner([exe, *agy_args(prompt, model, resume=record["session"])], cwd=str(root), env=env,
-                    stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=time_budget.PUBLISH_S)
+    result = run_agy(runner, [exe, *agy_args(prompt, model, resume=record["session"])], "Gemini repair (agy)",
+                     cwd=str(root), env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                     timeout=time_budget.PUBLISH_S)
     session, answer = parse_reply(result, "Gemini repair (agy)")
     return beside.finish_repair(root, branch, head, record, session, answer)

@@ -285,6 +285,76 @@ class GeminiTransport(unittest.TestCase):
         self.assertIn("agy", str(raised.exception))
 
 
+class GeminiRepair(unittest.TestCase):
+    RECORD = {"commit": "a" * 40, "session": "conv-7", "reader": {"provider": "Gemini", "model": "gemini-4-neon-medium"},
+              "decisions": {"code.py": {"decision": "FIX", "case": "c", "repair": "r"}}}
+
+    def repair(self, runner, agy="/x/agy", hand=None):
+        import fresh_read_gemini as G
+        calls = {}
+        fixer_env = {"CLAUDE_SESSION_ID": "fixer", "CODEX_THREAD_ID": "fixer", "RM_DETACHED_UNIT": "rm-fixer",
+                     "ANTIGRAVITY_CONVERSATION_ID": "fixer"}
+        with patch.dict(os.environ, fixer_env), patch.object(G, "local_agy", return_value=agy), \
+                patch.object(B, "check_stops", side_effect=lambda f, hand=None: calls.update(hand=hand)), \
+                patch.object(B, "git", return_value="main"), \
+                patch.object(B, "finish_repair", side_effect=lambda *a: calls.update(finish=a) or "REPAIRED"):
+            try:
+                out = G.repair_with_gemini(Path("/clone"), Path("/store"), [dict(self.RECORD)], hand=hand, runner=runner)
+            except B.CouldNotLook as error:
+                out = error
+        return out, calls
+
+    def test_the_repair_resumes_the_sealed_conversation_in_the_clone_as_a_distinct_maker(self):
+        seen = {}
+
+        def runner(argv, **kw):
+            seen.update(argv=argv, kw=kw)
+            reply = json.dumps({"conversation_id": "conv-7", "status": "SUCCESS", "response": "b" * 40})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        out, calls = self.repair(runner, hand="the order")
+        self.assertEqual(out, "REPAIRED")
+        argv = seen["argv"]
+        self.assertEqual(argv[argv.index("--conversation") + 1], "conv-7")
+        self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-neon-medium", "the sealed reader's model continues")
+        self.assertEqual(seen["kw"]["cwd"], "/clone")
+        env = seen["kw"]["env"]
+        self.assertEqual(env["ANTIGRAVITY_CONVERSATION_ID"], "conv-7", "the publish stamps the reader, not the fixer")
+        for var in ("CLAUDE_SESSION_ID", "CODEX_THREAD_ID", "RM_DETACHED_UNIT"):
+            self.assertNotIn(var, env, var + " is the fixer's own")
+        self.assertEqual(env["RM_INLINE_READER_REPAIR"], "1")
+        self.assertEqual(calls["hand"], "the order", "the Conductor's order reaches the stop check of the repair")
+        self.assertEqual(calls["finish"][4], "conv-7", "the continued conversation id is what finish_repair checks")
+
+    def test_with_no_agy_in_this_clones_host_the_repair_is_could_not_look_and_runs_nothing(self):
+        out, _ = self.repair(lambda *a, **k: self.fail("nothing may run"), agy=None)
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("agy", str(out))
+
+    def test_a_hung_or_missing_agy_is_could_not_look_never_a_crash(self):
+        def hung(argv, **kw):
+            raise subprocess.TimeoutExpired(argv, 5)
+
+        def missing(argv, **kw):
+            raise FileNotFoundError("agy")
+
+        for runner in (hung, missing):
+            out, _ = self.repair(runner)
+            self.assertIsInstance(out, B.CouldNotLook)
+        import fresh_read_gemini as G
+        for runner in (hung, missing):
+            with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value="/x/agy"):
+                with self.assertRaises(B.CouldNotLook):
+                    G.read_with_gemini(Path(t), GeminiTransport.PACKET, runner=runner, model="gemini-4-neon-high")
+
+    def test_an_error_object_as_the_response_of_a_failed_call_is_could_not_look_not_a_type_error(self):
+        import fresh_read_gemini as G
+        reply = json.dumps({"conversation_id": "c", "status": "ERROR", "response": {"error": "quota"}})
+        with self.assertRaises(B.CouldNotLook) as raised:
+            G.parse_reply(subprocess.CompletedProcess([], 0, reply, ""))
+        self.assertIn("quota", str(raised.exception))
+
+
 def main():
     return 0 if unittest.main(module=__name__, exit=False, verbosity=2).result.wasSuccessful() else 1
 
