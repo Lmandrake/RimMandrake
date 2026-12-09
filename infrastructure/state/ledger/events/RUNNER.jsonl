@@ -14734,3 +14734,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-09T18:57:03Z","tsn":1796842623418252625}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-09T19:03:19Z","tsn":1796842999476832454}
 {"seat":"RUNNER","event":"note","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","text":"ops_watch: cleared at 2026-12-09T19:39:49Z (maturation.hand_acts_overdue now 0)","ts":"2026-12-09T19:39:59Z","tsn":1796845199726299759}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_832BA4BA","text":"ops_watch: cleared at 2026-12-09T19:48:17+00:00: src/RimMandrake/Utils/selftest_door_cgroup.py read green on the tip check at origin/main da38ec9973e1","ts":"2026-12-09T19:48:21Z","tsn":1796845701816892389}
