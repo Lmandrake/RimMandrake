@@ -64,6 +64,7 @@ unit name when the store cannot be read (emergency stopping never waits on it).
   pipe set|add|reset|limit|queue ...   (consumable counts, limits and the queue: pipeline_control.py)
   pipe undo <act> --why ...
   pipe model <Mod> <fable|default> --why ...   that mod's builders on that model, their caps scaled to its price
+  pipe model <conductor|messenger> <model> [effort] [--effort <lvl>] --why ...   seat window model/effort (applies at next restart, no publish)
   pipe init [--import]   pipe doctor
 Exit codes: 0 done, 2 refused, 3 could not look (the store is unreadable), 4 failed (an error that is neither).
 Every write prints at most 3 lines (before -> after; act id + revision; the undo command). Selftest: selftest_control.py.
@@ -2054,9 +2055,30 @@ def set_model(mod, model, why, owner_said=None, per_ruling=None, idem=None, p=No
 
 
 def cmd_model(o):
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import seat_model as SEAT_M
+    seat = SEAT_M.resolve_seat_arg(o.mod)
+    if seat is not None:
+        if o.effort_pos is not None and o.effort_flag is not None:
+            raise Refused("pipe model: give effort either as the third argument or --effort, not both")
+        effort_val = o.effort_pos if o.effort_pos is not None else o.effort_flag
+        if o.model is None and effort_val is None:
+            return [SEAT_M.format_show_line(seat)]
+        if not (isinstance(o.why, str) and o.why.strip()):
+            raise Refused("--why is required")
+        res = SEAT_M.set_seat(seat, model=o.model, effort=effort_val, why=o.why,
+                              owner_said=o.owner_said, per_ruling=o.per_ruling,
+                              by_card=getattr(o, "by_card", None), idem=o.idem)
+        return SEAT_M.format_write_lines(res)
+    if o.effort_pos is not None or o.effort_flag is not None:
+        raise Refused("pipe model: effort applies only to seat windows (conductor, messenger), not mod %r" % o.mod)
+    if o.model is None:
+        raise Refused("pipe model <Mod> <model> --why ... requires a model (fable, opus, sonnet, or default)")
+    if not (isinstance(o.why, str) and o.why.strip()):
+        raise Refused("--why is required")
     sc = scope_of(o.mod, unseeded=True)     # a wrong name is refused with the nearest names, as `pipe off` does
     if not sc.startswith("mod:"):
-        raise Refused("pipe model takes a mod, not %s" % sc)
+        raise Refused("pipe model takes a mod or a seat window (conductor, messenger), not %s" % sc)
     m = sc[4:]
     r = set_model(m, o.model, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem)
     if r["replayed"]:
@@ -4583,9 +4605,19 @@ def main(argv=None):
     p.add_argument("mod")
     p.add_argument("resource")
     p.add_argument("n")
-    p = w(sub.add_parser("model"))
-    p.add_argument("mod")
-    p.add_argument("model", help="a pinnable tier (mod_model.pinnable: fable, opus, sonnet), or default to lift the pin")
+    p = sub.add_parser("model")
+    p.add_argument("mod", help="a mod name, or a seat window (conductor, bench, messenger, or seat:<name>)")
+    p.add_argument("model", nargs="?",
+                   help="for a mod: fable|opus|sonnet|default; for a seat: fable|opus|sonnet|claude-<tier>-...|default")
+    p.add_argument("effort_pos", nargs="?", metavar="effort",
+                   help="for a seat window: optional effort level beside the model (low, medium, high, xhigh, max, default)")
+    p.add_argument("--effort", dest="effort_flag",
+                   help="for a seat window: effort level (low, medium, high, xhigh, max, default)")
+    p.add_argument("--why")
+    p.add_argument("--owner-said")
+    p.add_argument("--by-card")
+    p.add_argument("--per-ruling")
+    p.add_argument("--idem", help="idempotency key: a retried command with the same key changes nothing")
     p = sub.add_parser("next")
     p.add_argument("within", nargs="?", default="30m")
     p.add_argument("--full", action="store_true", help="every reason in full (default: under 1,500 characters)")

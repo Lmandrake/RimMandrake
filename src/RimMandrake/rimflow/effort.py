@@ -64,10 +64,17 @@ def tier(model):
 
 def floor(model=None, window=None, floors=None):
     """-> the lowest level a launch of `model` (or the named `window`) may state; raises UnderFloor for an unknown
-    window."""
+    window. Store-managed seat windows read their current effort from the control store when migrated."""
     if window is not None:
         if window not in WINDOWS:
             raise UnderFloor("window %r is not in the effort table's WINDOWS (%s)" % (window, ", ".join(sorted(WINDOWS))))
+        try:
+            import seat_model as SEAT_M
+            stored = SEAT_M.read_seat_effort(window, strict=False)
+            if stored is not None:
+                return stored
+        except ImportError:
+            pass
         return WINDOWS[window]
     floors = FLOORS if floors is None else floors
     return floors.get(tier(model) or "default", floors.get("default", FLOOR))

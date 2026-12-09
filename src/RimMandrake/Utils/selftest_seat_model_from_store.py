@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""selftest_seat_model_from_store.py — acceptance & unit tests for seat window model/effort in the control store.
+
+Item RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH; boundary page
+design/specs/2026-12-09-seat-model-in-store/boundary.md.
+
+Sets seat models and efforts in a fixture control store via `./pipe model` (no publish, no git commit, under 1 s) and
+proves that `seat_restart.relaunch_argv`, `dispatcher.load_schedule`/`recover`, `effort.level`,
+`install_wt_seat_profiles.launch_line`, and `messenger_loop.sh` carry the updated values.
+
+    python3 src/RimMandrake/Utils/selftest_seat_model_from_store.py    exit 0 = pass, 1 = fail
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+RIMFLOW = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+for _p in (RIMFLOW, HERE):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+TMP = tempfile.mkdtemp(prefix="selftest_seat_model_from_store_")
+os.environ["RM_UNDER_SELFTEST"] = "1"
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
+os.environ["RM_CONTROL_MODS"] = "Pyrelands,WreckedMachines"
+os.environ["RM_CONTROL_MOD_FOLDERS"] = "Pyrelands,WreckedMachines"
+os.environ["ANTHROPIC_DEFAULT_FABLE_MODEL"] = "claude-fable-5-2"
+os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+
+FAILS = []
+
+
+def check(ok, msg, got=""):
+    tail = "" if ok or got == "" else "  got: %s" % (str(got)[:500],)
+    print("%s %s%s" % ("PASS" if ok else "FAIL", msg, tail))
+    if not ok:
+        FAILS.append(msg)
+
+
+def _fresh_db(name):
+    import control as C
+    p = os.path.join(TMP, name + ".db")
+    if os.path.exists(p):
+        os.unlink(p)
+    C.init(p, seed_settings=True)
+    return p
+
+
+def _run_pipe(db, *args, timeout=10):
+    env = dict(os.environ, RM_CONTROL_DB=db, RM_UNDER_SELFTEST="1",
+               RM_CONTROL_MODS="Pyrelands,WreckedMachines",
+               RM_CONTROL_MOD_FOLDERS="Pyrelands,WreckedMachines",
+               ANTHROPIC_DEFAULT_FABLE_MODEL="claude-fable-5-2")
+    env.pop("RM_CONTROL_SNAPSHOT", None)
+    t0 = time.monotonic()
+    r = subprocess.run([os.path.join(REPO, "pipe"), *args], cwd=REPO, env=env,
+                       capture_output=True, text=True, timeout=timeout)
+    dt = time.monotonic() - t0
+    return r.returncode, ((r.stdout or "") + (("\n" + r.stderr) if r.stderr else "")).strip(), dt
+
+
+def _flag_val(argv, flag):
+    i = argv.index(flag)
+    return argv[i + 1]
+
+
+def t_seat_model_and_effort_live_in_control_store():
+    import control_settings as CS
+    import seat_model as SM
+
+    db = _fresh_db("store_live")
+    for key in ("seat_windows.conductor.model", "seat_windows.conductor.effort",
+                "seat_windows.messenger.model", "seat_windows.messenger.effort"):
+        check(key in CS.DECLARATIONS, "setting %s is declared in control_settings.py" % key)
+    check("seat-window-models" in CS.STEPS, "migration step seat-window-models is in control_settings.STEPS")
+
+    cond = SM.read_seat("conductor", p=db)
+    msg = SM.read_seat("messenger", p=db)
+    check(cond["model"] == "claude-fable-5-2" and cond["effort"] == "medium",
+          "fixture store seeds Conductor as claude-fable-5-2 / medium", cond)
+    check(msg["model"] == "sonnet" and msg["effort"] == "low",
+          "fixture store seeds Messenger as sonnet / low", msg)
+
+    rc, out, _ = _run_pipe(db, "settings", "seat_windows.conductor.model")
+    check(rc == 0 and "claude-fable-5-2" in out, "./pipe settings reads seat_windows.conductor.model", (rc, out))
+
+    live_sched = json.loads(open(os.path.join(RIMFLOW, "dispatcher_schedule.json"), encoding="utf-8").read())
+    check("model" not in (live_sched.get("seats") or {}).get("BENCH", {}),
+          "dispatcher_schedule.json no longer holds live seats.BENCH.model",
+          (live_sched.get("seats") or {}).get("BENCH", {}))
+
+
+def t_pipe_model_sets_seat_model_and_effort_fast_no_commit():
+    import seat_model as SM
+
+    db = _fresh_db("pipe_fast")
+    head_before = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+    status_before = subprocess.run(["git", "-C", REPO, "status", "--porcelain"],
+                                   capture_output=True, text=True, check=True).stdout
+
+    rc, out, dt = _run_pipe(db, "model", "conductor", "sonnet", "--why", "save quota")
+    check(rc == 0, "./pipe model conductor sonnet exits 0", (rc, out))
+    check(dt < 1.0, "./pipe model conductor sonnet returns in under 1 s (%.3f s)" % dt, dt)
+    check("claude-fable-5-2" in out and "sonnet" in out,
+          "output prints old and new model values", out)
+    check("next seat restart" in out.lower(),
+          "output says the value applies at the next seat restart", out)
+    got = SM.read_seat("conductor", p=db)
+    check(got["model"] == "sonnet" and got["effort"] == "medium",
+          "model updated to sonnet while effort stayed medium", got)
+
+    # Effort beside model (positional) and bench alias
+    rc2, out2, dt2 = _run_pipe(db, "model", "bench", "fable", "high", "--why", "complex work")
+    check(rc2 == 0 and dt2 < 1.0, "./pipe model bench fable high exits 0 under 1 s (%.3f s)" % dt2, (rc2, out2))
+    check("sonnet" in out2 and "claude-fable-5-2" in out2 and "medium" in out2 and "high" in out2,
+          "positional effort beside model prints old and new for both model and effort", out2)
+    check("next seat restart" in out2.lower(), "dual update says applies at the next seat restart", out2)
+    got2 = SM.read_seat("conductor", p=db)
+    check(got2["model"] == "claude-fable-5-2" and got2["effort"] == "high",
+          "bench alias updated both conductor model and effort atomically", got2)
+
+    # Effort-only via --effort
+    rc3, out3, dt3 = _run_pipe(db, "model", "conductor", "--effort", "low", "--why", "light session")
+    check(rc3 == 0 and dt3 < 1.0, "./pipe model conductor --effort low exits 0 under 1 s (%.3f s)" % dt3, (rc3, out3))
+    check("high" in out3 and "low" in out3 and "next seat restart" in out3.lower(),
+          "effort-only update prints old -> new effort and next seat restart", out3)
+    got3 = SM.read_seat("conductor", p=db)
+    check(got3["model"] == "claude-fable-5-2" and got3["effort"] == "low",
+          "effort-only update preserved model and changed effort", got3)
+
+    # Undo restores prior value
+    act_id = next((w for w in out3.split() if w.startswith("ct_")), None)
+    check(act_id is not None, "output names an act id for undo", out3)
+    rc_u, out_u, _ = _run_pipe(db, "undo", act_id, "--why", "revert effort")
+    check(rc_u == 0 and SM.read_seat("conductor", p=db)["effort"] == "high",
+          "./pipe undo restores prior seat effort", (rc_u, out_u, SM.read_seat("conductor", p=db)))
+
+    # Messenger via --effort beside model
+    rc4, out4, dt4 = _run_pipe(db, "model", "messenger", "opus", "--effort", "medium", "--why", "messenger test")
+    check(rc4 == 0 and dt4 < 1.0, "./pipe model messenger opus --effort medium exits 0 under 1 s (%.3f s)" % dt4,
+          (rc4, out4))
+    check("sonnet" in out4 and "opus" in out4 and "low" in out4 and "medium" in out4
+          and "next seat restart" in out4.lower(),
+          "messenger update prints old/new model+effort and next seat restart", out4)
+    got4 = SM.read_seat("messenger", p=db)
+    check(got4["model"] == "opus" and got4["effort"] == "medium",
+          "messenger model and effort stored cleanly", got4)
+
+    # Read-only query
+    rc5, out5, _ = _run_pipe(db, "model", "conductor")
+    check(rc5 == 0 and "claude-fable-5-2" in out5 and "high" in out5,
+          "read-only ./pipe model conductor prints current model and effort", (rc5, out5))
+
+    head_after = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"],
+                                capture_output=True, text=True, check=True).stdout.strip()
+    status_after = subprocess.run(["git", "-C", REPO, "status", "--porcelain"],
+                                  capture_output=True, text=True, check=True).stdout
+    check(head_before == head_after and status_before == status_after,
+          "./pipe model wrote no git commit and changed no tracked file",
+          (head_before, head_after, status_before != status_after))
+
+
+def t_seat_restart_launch_line_carries_store_model_and_effort():
+    import dispatcher as DP
+    import effort as EF
+    import install_wt_seat_profiles as W
+    import seat_restart as SR
+
+    db = _fresh_db("launch_line")
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db}), \
+            patch.object(SR, "hard_stop_reason", lambda: None):
+        sch0 = DP.load_schedule()
+        cfg0 = SR.config(sch0)["BENCH"]
+        argv0 = SR.relaunch_argv("BENCH", cfg0, "goodbye")
+        check(_flag_val(argv0, "--model") == "claude-fable-5-2" and _flag_val(argv0, "--effort") == "medium",
+              "initial seat_restart.relaunch_argv carries seeded store model/effort", argv0[:-1])
+
+        # Change Conductor to sonnet / low via ./pipe model, no publish, under 1 s
+        rc, out, dt = _run_pipe(db, "model", "conductor", "sonnet", "low", "--why", "quota switch")
+        check(rc == 0 and dt < 1.0, "switch conductor to sonnet low under 1 s (%.3f s)" % dt, (rc, out))
+
+        # Even using the OLD cfg0 (without reloading schedule) AND with freshly loaded schedule,
+        # seat_restart.relaunch_argv carries the new store values immediately!
+        argv_old_cfg = SR.relaunch_argv("BENCH", cfg0, "goodbye")
+        check(_flag_val(argv_old_cfg, "--model") == "sonnet" and _flag_val(argv_old_cfg, "--effort") == "low",
+              "seat_restart.relaunch_argv reads store live even with prior cfg", argv_old_cfg[:-1])
+
+        sch1 = DP.load_schedule()
+        cfg1 = SR.config(sch1)["BENCH"]
+        argv1 = SR.relaunch_argv("BENCH", cfg1, "goodbye")
+        check(_flag_val(argv1, "--model") == "sonnet" and _flag_val(argv1, "--effort") == "low",
+              "seat_restart.relaunch_argv with reloaded schedule carries --model sonnet --effort low", argv1[:-1])
+
+        # Switch back to fable / high
+        rc2, out2, dt2 = _run_pipe(db, "model", "conductor", "fable", "high", "--why", "back to fable")
+        check(rc2 == 0 and dt2 < 1.0, "switch conductor to fable high under 1 s (%.3f s)" % dt2, (rc2, out2))
+        argv2 = SR.relaunch_argv("BENCH", cfg1, "goodbye")
+        check(_flag_val(argv2, "--model") == "claude-fable-5-2" and _flag_val(argv2, "--effort") == "high",
+              "seat_restart.relaunch_argv carries --model claude-fable-5-2 --effort high", argv2[:-1])
+
+        # effort.level(window="conductor"/"bench") and dispatcher.recover follow the store
+        check(EF.level("claude-fable-5-2", window="conductor") == "high"
+              and EF.level("claude-fable-5-2", window="bench") == "high",
+              "effort.level reads conductor window effort from store",
+              (EF.level("claude-fable-5-2", window="conductor"), EF.level("claude-fable-5-2", window="bench")))
+        seen = []
+        DP.recover({"clone": TMP, "seat": "BENCH", "session_name": "CONDUCTOR", "model": "sonnet"},
+                   "sid-1", "wake",
+                   runner=lambda a, **k: seen.append(a) or subprocess.CompletedProcess(a, 0, "", ""))
+        check(seen and _flag_val(seen[0], "--model") == "claude-fable-5-2"
+              and _flag_val(seen[0], "--effort") == "high",
+              "dispatcher.recover carries store model and effort for BENCH", seen)
+
+        # Messenger in store -> install_wt_seat_profiles.launch_line + messenger_loop.sh carry it
+        rc3, out3, dt3 = _run_pipe(db, "model", "messenger", "opus", "medium", "--why", "messenger store check")
+        check(rc3 == 0 and dt3 < 1.0, "switch messenger to opus medium under 1 s (%.3f s)" % dt3, (rc3, out3))
+        mline = W.launch_line("MESSENGER").split()
+        check(_flag_val(mline, "--model") == "opus" and _flag_val(mline, "--effort") == "medium",
+              "install_wt_seat_profiles.launch_line(MESSENGER) carries store model/effort", mline)
+        check(EF.level("opus", window="messenger") == "medium",
+              "effort.level(window='messenger') reads store effort", EF.level("opus", window="messenger"))
+
+        # messenger_loop.sh refreshes --model and --effort from the control store on launch
+        mhome = os.path.join(TMP, "mhome")
+        os.makedirs(os.path.join(mhome, ".claude"), exist_ok=True)
+        with open(os.path.join(mhome, ".claude", "settings.json"), "w", encoding="utf-8") as fh:
+            json.dump({"hooks": {}}, fh)
+        out_args = os.path.join(TMP, "m_args.txt")
+        stub = os.path.join(TMP, "m_stub.sh")
+        with open(stub, "w", encoding="utf-8") as fh:
+            fh.write("#!/usr/bin/env bash\nprintf '%%s\\n' \"$@\" > %s\nexit 143\n" % out_args)
+        os.chmod(stub, 0o755)
+        loop = os.path.join(REPO, "src", "RimMandrake", "Utils", "messenger_loop.sh")
+        env = dict(os.environ, RM_CONTROL_DB=db, MESSENGER_HOME=mhome,
+                   MESSENGER_CLAUDE_JSON=os.path.join(TMP, "m_claude.json"), SHELL="/bin/false")
+        with open(env["MESSENGER_CLAUDE_JSON"], "w", encoding="utf-8") as fh:
+            json.dump({"projects": {}}, fh)
+        r = subprocess.run(["bash", loop, stub, "--name", "MESSENGER", "--model", "sonnet", "--effort", "low",
+                            "--remote-control", "MESSENGER"],
+                           cwd=REPO, env=env, capture_output=True, text=True, timeout=15)
+        got_args = open(out_args, encoding="utf-8").read().splitlines() if os.path.exists(out_args) else []
+        check(r.returncode == 0 and _flag_val(got_args, "--model") == "opus"
+              and _flag_val(got_args, "--effort") == "medium",
+              "messenger_loop.sh substitutes store model/effort into launch argv", (r.returncode, got_args, r.stderr))
+
+
+def t_unknown_seat_model_or_effort_is_refused_by_name():
+    import control as C
+    import seat_model as SM
+
+    db = _fresh_db("refused")
+    before_c = SM.read_seat("conductor", p=db)
+    before_m = SM.read_seat("messenger", p=db)
+    n0 = len(C.log(200, db))
+
+    cases = (
+        ("banned haiku", ("model", "conductor", "haiku", "--why", "bad"), "haiku"),
+        ("unknown model", ("model", "conductor", "bogus-99", "--why", "bad"), "bogus-99"),
+        ("unknown effort positional", ("model", "conductor", "fable", "turbo", "--why", "bad"), "turbo"),
+        ("unknown effort flag", ("model", "messenger", "--effort", "extreme", "--why", "bad"), "extreme"),
+        ("conflicting effort", ("model", "conductor", "fable", "high", "--effort", "low", "--why", "bad"), "both"),
+        ("unknown seat prefix", ("model", "seat:nowhere", "fable", "--why", "bad"), "nowhere"),
+        ("effort on mod pin", ("model", "Pyrelands", "fable", "low", "--why", "bad"), "seat"),
+        ("missing --why", ("model", "conductor", "sonnet"), "--why"),
+    )
+    for label, args, needle in cases:
+        rc, out, _ = _run_pipe(db, *args)
+        check(rc == C.REFUSED and needle.lower() in out.lower(),
+              "refused (%s): exit REFUSED naming %r" % (label, needle), (rc, out))
+
+    check(SM.read_seat("conductor", p=db) == before_c and SM.read_seat("messenger", p=db) == before_m
+          and len(C.log(200, db)) == n0,
+          "refused commands wrote nothing to the store", (len(C.log(200, db)), n0))
+
+
+def t_unreadable_store_fails_closed_at_launch():
+    import control as C
+    import control_settings as CS
+    import seat_model as SM
+    import seat_restart as SR
+
+    corrupt = os.path.join(TMP, "corrupt.db")
+    with open(corrupt, "wb") as fh:
+        fh.write(b"not a sqlite database" * 64)
+    missing = os.path.join(TMP, "does_not_exist.db")
+
+    for label, bad_path in (("corrupt", corrupt), ("missing", missing)):
+        got_sm = None
+        try:
+            SM.read_seat("conductor", p=bad_path)
+        except (CS.SettingUnreadable, C.Unreadable) as exc:
+            got_sm = str(exc)
+        check(got_sm is not None, "seat_model.read_seat fails closed on %s store" % label, got_sm)
+
+        got_sr = None
+        with patch.dict(os.environ, {"RM_CONTROL_DB": bad_path}), \
+                patch.object(SR, "hard_stop_reason", lambda: None):
+            try:
+                SR.relaunch_argv("BENCH", {"session_name": "CONDUCTOR", "clone": TMP, "kind": "conductor"})
+            except (CS.SettingUnreadable, C.Unreadable) as exc:
+                got_sr = str(exc)
+        check(got_sr is not None, "seat_restart.relaunch_argv fails closed on %s store" % label, got_sr)
+
+
+def t_mod_model_pins_and_non_seat_windows_stay_unchanged():
+    import control as C
+    import effort as EF
+    import install_wt_seat_profiles as W
+    import seat_restart as SR
+
+    db = _fresh_db("stays_green")
+    rc, out, _ = _run_pipe(db, "model", "Pyrelands", "fable", "--why", "mod pin still works")
+    check(rc == C.OK and C.mod_models(db) == {"Pyrelands": "fable"},
+          "existing ./pipe model <Mod> fable still pins mod builders", (rc, out, C.mod_models(db)))
+    rc2, out2, _ = _run_pipe(db, "model", "Pyrelands", "default", "--why", "lift pin")
+    check(rc2 == C.OK and C.mod_models(db) == {},
+          "existing ./pipe model <Mod> default still lifts mod pin", (rc2, out2, C.mod_models(db)))
+
+    with patch.dict(os.environ, {"RM_CONTROL_DB": db}), \
+            patch.object(SR, "hard_stop_reason", lambda: None):
+        # Non-window effort floors unchanged
+        check(EF.level("opus") == "high" and EF.level("sonnet") == "high" and EF.level("claude-fable-5-2") == "low",
+              "non-window effort defaults stay high/high/low")
+        # Non-store seat FOUNDRY in seat_restart keeps cfg model + table effort
+        f_argv = SR.relaunch_argv("FOUNDRY", {"session_name": "AGENT FOUNDRY", "clone": TMP, "model": "sonnet"})
+        check(_flag_val(f_argv, "--model") == "sonnet" and _flag_val(f_argv, "--effort") == "high",
+              "non-store seat FOUNDRY keeps its cfg model and effort floor", f_argv[:-1])
+        # Non-store tile HESTIA keeps Opus high
+        h_line = W.launch_line("HESTIA").split()
+        check(_flag_val(h_line, "--model") == "opus" and _flag_val(h_line, "--effort") == "high",
+              "non-store tile HESTIA keeps opus / high", h_line)
+
+
+def main():
+    tests = (
+        t_seat_model_and_effort_live_in_control_store,
+        t_pipe_model_sets_seat_model_and_effort_fast_no_commit,
+        t_seat_restart_launch_line_carries_store_model_and_effort,
+        t_unknown_seat_model_or_effort_is_refused_by_name,
+        t_unreadable_store_fails_closed_at_launch,
+        t_mod_model_pins_and_non_seat_windows_stay_unchanged,
+    )
+    try:
+        for fn in tests:
+            try:
+                fn()
+            except Exception as exc:  # noqa: BLE001
+                check(False, "%s crashed: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+    if FAILS:
+        print("\n%d failure(s): %s" % (len(FAILS), ", ".join(FAILS)))
+        return 1
+    print("\nall passed (%d tests)" % len(tests))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

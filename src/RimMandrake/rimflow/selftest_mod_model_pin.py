@@ -258,7 +258,7 @@ def t_a_pin_is_set_and_lifted_in_the_store():
     rc = C.main(["model", PIN, "fable", "--why", "selftest"])
     check(rc == C.OK and C.mod_models(p) == {PIN: "fable"}, "pipe model %s fable pins it at once: rc %r, %r" % (
         PIN, rc, C.mod_models(p)))
-    acts = [x for x in C.log(50, p) if "model" in x]
+    acts = [x for x in C.log(50, p) if " model " in x]
     check(len(acts) == 1, "one act is written: %r" % acts)
     rc = C.main(["model", PIN, "default", "--why", "selftest"])
     check(rc == C.OK and C.mod_models(p) == {}, "pipe model %s default lifts it: rc %r, %r" % (PIN, rc, C.mod_models(p)))

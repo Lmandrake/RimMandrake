@@ -52,6 +52,7 @@ STEPS = {
     "router-route-marks": 2,
     "router-reservations": 2,
     "mod-auto-max-live": 2,
+    "seat-window-models": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -329,11 +330,22 @@ def _reset_day_line_ok(vals):
     return True
 
 
+def _seat_window_models_ok(vals):
+    import effort as EF
+    return all(EF._claude_known_entry(vals[k]) is not None
+               for k in ("seat_windows.conductor.model", "seat_windows.messenger.model"))
+
+
 RULES = {
     "account_plan.reset_day_line_above_floor": Rule(
         "account_plan.reset_day_line_above_floor",
         ("account_plan.numbers.reset_day.line", "account_plan.numbers.floor_pct"),
         _reset_day_line_ok,
+    ),
+    "seat_windows.known_claude_models": Rule(
+        "seat_windows.known_claude_models",
+        ("seat_windows.conductor.model", "seat_windows.messenger.model"),
+        _seat_window_models_ok,
     ),
 }
 DECLARATIONS = registry((
@@ -1309,6 +1321,25 @@ DECLARATIONS = registry((
                 "Auto-relaunching BENCH outside golive disrupts owner terminal control.",
                 "BENCH recover_dead stays false unless explicitly added to golive.",
                 "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seats", "BENCH", "recover_dead")),
+    # Seat window model and effort (RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH): set in <1s via `./pipe model` with no publish.
+    Declaration("seat_windows.conductor.model", ValueType("str", bounds=(1, 80)), 2,
+                "Changing the Conductor window's model in git takes over two minutes in ./publish and slows urgent quota switches.",
+                "Change of 12:03 PM PST 2026-12-09 (commit 531f7fe89d7) took 2 min 16 s; RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH.",
+                "seat-window-models", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seats", "BENCH", "model"),
+                rules=("seat_windows.known_claude_models",)),
+    Declaration("seat_windows.conductor.effort", ValueType("enum", choices=("low", "medium", "high", "xhigh", "max")), 2,
+                "Holding the Conductor window's effort only in effort.py requires a code edit and publish to change thinking level.",
+                "Owner 2026-12-05 (commit 3db3605a71b) and 2026-12-09 noon PST tuned Conductor effort operationally; RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH.",
+                "seat-window-models", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "conductor", "effort")),
+    Declaration("seat_windows.messenger.model", ValueType("str", bounds=(1, 80)), 2,
+                "Holding the Messenger window's model only in install_wt_seat_profiles.py requires a code edit and publish to switch models.",
+                "Messenger ships on sonnet; RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH moves Conductor and Messenger model/effort to the store.",
+                "seat-window-models", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "messenger", "model"),
+                rules=("seat_windows.known_claude_models",)),
+    Declaration("seat_windows.messenger.effort", ValueType("enum", choices=("low", "medium", "high", "xhigh", "max")), 2,
+                "Holding the Messenger window's effort only in effort.py requires a code edit and publish to adjust effort.",
+                "Owner 2026-12-03 1:58 PM PST set Messenger default effort to low; RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH.",
+                "seat-window-models", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "messenger", "effort")),
     Declaration("role_schedule.restart_reconcile_s", ValueType("int", bounds=(60, 7200)), 3,
                 "A lost seat restart goes untold without a reconciliation deadline.",
                 "600 s reconciliation bound for unmatched restart requests.",
@@ -1842,7 +1873,7 @@ def _sync_queue(conn, mods, act, *, imported=False):
 
 
 def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None, undoes=None,
-           imported=None, now=None, decls=None, check_rules=True):
+           imported=None, idem=None, now=None, decls=None, check_rules=True):
     if imported:
         changes = {name: value for name, value in changes.items() if name not in SETTING_ALIASES}
     changes = _validate(changes, decls=decls)
@@ -1852,7 +1883,7 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
     kind = "import" if imported else "undo" if undoes else "set"
     act = C._act(conn, kind, f"{SCOPE}:{imported}" if imported else SCOPE, before, changes, why,
                  owner_said=owner_said, by_card=by_card, per_ruling=per_ruling, undoes=undoes,
-                 idem=f"settings-import:{imported}" if imported else None, now=now)
+                 idem=(f"settings-import:{imported}" if imported else idem), now=now)
     if imported:
         conn.executemany("INSERT INTO settings (value, rev, act, name) VALUES (?,?,?,?)",
                          [(_json(value), act["rev"], act["id"], name) for name, value in changes.items()])
@@ -1869,7 +1900,7 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
     return act
 
 
-def set_values(values, why, *, expected_rev=None, owner_said=None, by_card=None, per_ruling=None, p=None):
+def set_values(values, why, *, expected_rev=None, owner_said=None, by_card=None, per_ruling=None, idem=None, p=None):
     """Validate and change an existing set of rows in one act."""
     if not isinstance(why, str) or not why.strip():
         raise C.Refused('--why is required. Give the reason with --why "..." and retry.')
@@ -1879,7 +1910,7 @@ def set_values(values, why, *, expected_rev=None, owner_said=None, by_card=None,
     changes = _validate(values)
     with C.txn(p) as conn:
         _check_revision(conn, expected_rev)
-        act = _write(conn, changes, why, owner_said=owner_said, by_card=by_card, per_ruling=per_ruling)
+        act = _write(conn, changes, why, owner_said=owner_said, by_card=by_card, per_ruling=per_ruling, idem=idem)
     import control_snapshot as SNAP
     SNAP.notify_act(p)
     return act
@@ -1995,6 +2026,11 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # ships on with ceiling 4; `./pipe set mod_pipeline.auto_max_live false --why "..."` reverts to static max_live.
     (_MOD_PIPE, ("auto_max_live",)): True,
     (_MOD_PIPE, ("auto_max_live_ceiling",)): 4,
+    # Seat window model and effort (RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH): Conductor and Messenger.
+    ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seats", "BENCH", "model")): "claude-fable-5-2",
+    ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "conductor", "effort")): "medium",
+    ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "messenger", "model")): "sonnet",
+    ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "messenger", "effort")): "low",
 }
 
 

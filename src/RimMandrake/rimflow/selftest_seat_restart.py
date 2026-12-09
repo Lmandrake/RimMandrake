@@ -1540,11 +1540,13 @@ def bstate(st):
 def test_g1_bench_relaunch_argv_is_the_conductor_wake():
     cfg = SR.config(bsched())["BENCH"]
     argv = SR.relaunch_argv("BENCH", cfg, "goodbye")
-    check(argv[argv.index("--name") + 1] == "CONDUCTOR" and argv[argv.index("--remote-control") + 1] == "CONDUCTOR"
-          and argv[argv.index("--model") + 1] == "fable",
-          "G1 BENCH relaunch: --name/--remote-control CONDUCTOR, --model fable (%s)" % argv[:-1])
     import install_wt_seat_profiles as W
-    launch = W.LAUNCH.format(script=W.BOUNDED.format(home=BCLONE), label="CONDUCTOR", model="fable",
+    import seat_model as SEAT_M
+    want_model = SEAT_M.read_seat("conductor")["model"]
+    check(argv[argv.index("--name") + 1] == "CONDUCTOR" and argv[argv.index("--remote-control") + 1] == "CONDUCTOR"
+          and argv[argv.index("--model") + 1] == want_model,
+          "G1 BENCH relaunch: --name/--remote-control CONDUCTOR, --model %s (%s)" % (want_model, argv[:-1]))
+    launch = W.LAUNCH.format(script=W.BOUNDED.format(home=BCLONE), label="CONDUCTOR", model=want_model,
                              effort=W.seat_effort("BENCH"))
     launch = [x.strip("'") for x in launch.split()]
     check(argv[:-1] == launch, "G1 BENCH relaunch argv is the WT profile's own LAUNCH line (%s vs %s)" % (argv[:-1], launch))

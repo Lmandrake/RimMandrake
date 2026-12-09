@@ -260,6 +260,10 @@ def load_schedule(path=None):
         names = [name for name in CS.DECLARATIONS if name.startswith("role_schedule.seat_restart.bench.backstop_quiet_")]
         for name, value in CS.read_snapshot(names).items():
             sch["seat_restart"]["seats"]["BENCH"][name.rsplit(".", 1)[1]] = value
+        try:
+            sch = CS.overlay_step("seat-window-models", sch, source=_SCHED_SOURCE)
+        except CS.SettingMissing:
+            pass
     missing = [k for k in REQUIRED_KEYS if k not in sch]
     caps = sch.get("caps")
     if isinstance(caps, dict):
@@ -1468,10 +1472,19 @@ def sr_apply(sch, apply):
 
 
 def recover(cfg, session_id, msg, runner=subprocess.run):
+    seat = str(cfg.get("seat") or "")
+    model = cfg.get("model") or "sonnet"
+    effort_lvl = None
+    window = seat.lower() if seat.lower() in EF.WINDOWS else None
+    import seat_model as SEAT_M
+    if SEAT_M.seat_for_schedule_key(seat) is not None:
+        stored = SEAT_M.read_seat(seat, strict=False)
+        if stored is not None:
+            model = stored["model"]
+            effort_lvl = stored["effort"]
+    eff = EF.level(model, lvl=effort_lvl, window=window)
     argv = [a.format(claude=claude_exe(), clone=cfg["clone"], session_id=session_id, name=cfg.get("session_name") or "",
-                     model=cfg.get("model") or "sonnet", effort=EF.level(cfg.get("model") or "sonnet",
-                                    window=str(cfg.get("seat") or "").lower()
-                                    if str(cfg.get("seat") or "").lower() in EF.WINDOWS else None), message=msg)
+                     model=model, effort=eff, message=msg)
             for a in (cfg.get("recover_argv") or DEFAULT_RECOVER)]
     env = claude_env(cfg["seat"])
     try:

@@ -346,13 +346,19 @@ SHELL_TAIL = "; [ $? -eq 143 ] && exit 0; exec $SHELL -l"
 
 
 def seat_model(seat):
-    """-> the `--model` argument of a Claude seat's tile: its tier's id from the environment (role_launch.launch_model,
-    the one alias table; it raises naming the variable when a Fable seat's is unset), or None for a non-Claude tile."""
+    """-> the `--model` argument of a Claude seat's tile: store-managed seat windows (BENCH, MESSENGER) read the
+    control store first, then turn a tier into its id through role_launch.launch_model (the one alias table; it raises
+    naming the variable when a Fable seat's is unset), or None for a non-Claude tile."""
     model = SEATS[seat][1]
     if model is None:
         return None
     if _RL_DIR not in sys.path:
         sys.path.insert(0, _RL_DIR)
+    import seat_model as SEAT_M
+    if SEAT_M.seat_for_schedule_key(seat) is not None:
+        stored = SEAT_M.read_seat(seat, strict=False)
+        if stored is not None:
+            model = stored["model"]
     import role_launch
     return role_launch.launch_model(model)
 

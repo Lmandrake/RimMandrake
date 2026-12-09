@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_seat_model_from_store.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/seat_model.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/dispatcher.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/Utils/install_wt_seat_profiles.py",
+    "src/RimMandrake/Utils/messenger_loop.sh",
+    "src/RimMandrake/Utils/seat_loop.sh",
+    "src/RimMandrake/Utils/selftest_seat_model_from_store.py"
+  ],
+  "_why": "acceptance and unit promises of design/specs/2026-12-09-seat-model-in-store/boundary.md"
+}

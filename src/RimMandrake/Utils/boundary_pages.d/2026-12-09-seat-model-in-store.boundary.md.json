@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-09-seat-model-in-store/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_seat_model_from_store.py"
+}
