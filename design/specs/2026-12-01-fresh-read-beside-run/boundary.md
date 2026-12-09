@@ -107,9 +107,15 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   reads `ANTIGRAVITY_CONVERSATION_ID`).
 - **the-gemini-reader-runs-where-agy-is.** agy runs here when it is installed here. Otherwise the read goes over ssh to the
   host that holds it (`RM_FRESH_READER_AGY_HOST`, else the Archmagi target of `live_line.HOSTS`) with the packet on stdin;
-  no agy and no host is COULD NOT LOOK with that cause, and so is an agy or ssh call that hangs past its guard, cannot start, or answers a status other than SUCCESS (the cause is named, whatever the shape of agy's error). The Gemini repair edits and publishes in the caller's clone, so it
-  runs only where agy is local; on a host with no agy a Gemini finding that needs repair stays sealed and reads COULD NOT
-  LOOK with that cause, and a rerun on a host with agy resumes it. The model is `FRESH_READER_GEMINI_MODEL`, else the
+  no agy and no host is COULD NOT LOOK with that cause, and so is an agy or ssh call that hangs past its guard, cannot start,
+  or answers a status other than SUCCESS (the cause is named, whatever the shape of agy's error). The Gemini repair
+  with agy local edits and publishes in the caller's clone, as the Codex repair does. On a host with no agy it runs agy
+  over ssh in a throwaway checkout of the sealed sha on the agy host (`RM_FRESH_READER_AGY_CLONE`, else the clone of the
+  Gemini door's script), resuming the sealed conversation; the patch returns, the caller applies it and `./publish`
+  lands it with `ANTIGRAVITY_CONVERSATION_ID` set to the reader's conversation, so the commit carries the reader's maker
+  stamp. A patch that does not apply, a landing that is refused, or an agy that exits non-zero is COULD NOT LOOK and
+  the finding stays sealed. Only the contract lines of the reader's answer count (a full sha, `WITHDRAWN <path>:` lines):
+  agy's reply holds the narration between its tool calls too. The model is `FRESH_READER_GEMINI_MODEL`, else the
   Gemini lane's default.
 
 ## LIFE CYCLES
