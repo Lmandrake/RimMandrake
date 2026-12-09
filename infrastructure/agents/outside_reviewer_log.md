@@ -6846,3 +6846,12 @@ Outcome: CLEAN
 - machine: nothing
 
 
+## SCAN_UNREAD_PIPELINE publish_watchdog, filing_gate, boundary pages, and settings fixtures (9 files)   Wed Dec  9 07:12:50 PST 2026
+- files: src/RimMandrake/rimflow/selftest_filing_gate.py, src/RimMandrake/rimflow/selftest_publish_watchdog.py, design/specs/2026-11-21-one-game-lock/boundary.md, design/specs/2026-11-24-filing-gate/boundary.md, design/specs/2026-11-26-one-call-walk-stage/boundary.md, design/specs/2026-12-01-work-router-gemini/boundary.md, design/specs/2026-12-03-publish-watchdog/boundary.md, src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/alarm_routes.json
+- result: CLEAN
+- what: Read all 9 files whole alongside `publish_watchdog.py` and `harness_transcript.py`. Verified every boundary page and selftest passes 100%: `publish-watchdog` (`boundary_check.py`: 14 of 14 promises; `selftest_publish_watchdog.py`: `GREEN: 0 red`), `filing-gate` (`boundary_check.py`: 1:1 bijection PASS including new `agy` transcript promises; `selftest_filing_gate.py`: `ALL PASS`), `one-game-lock` (24 of 24 promises; `selftest_game_lock.py`: `0 failed`), `one-call-walk-stage` (26 of 26 promises; `selftest_walk_stage.py`: `PASS (0 fail)`), `work-router-gemini` (31 of 31 promises; `selftest_gemini_lane.py`: all 39 tests PASS). Verified both settings fixtures (`ops_watch_rules.json` and `alarm_routes.json`) parse cleanly, match the live settings files structurally, and pass `ops_watch.py lint` (`ranges clean`) and `selftest_incident.py` (`OK (0 fails)`). Marked all 9 files clean at `a9c13ecff36`; `gemini_scan_census.py` now reads `RESULT: 10 left of 2377 matched` (10 newly landed files on `origin/main`).
+- landed: main (9 clean records and this log entry)
+- machine: nothing
+
+
+
