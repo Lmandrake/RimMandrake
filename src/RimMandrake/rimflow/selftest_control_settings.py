@@ -1078,6 +1078,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
+                     "mod-auto-max-live",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)
@@ -1224,6 +1225,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
+                     "mod-auto-max-live",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)

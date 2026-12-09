@@ -51,6 +51,7 @@ STEPS = {
     "router-binds": 2,
     "router-route-marks": 2,
     "router-reservations": 2,
+    "mod-auto-max-live": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -902,6 +903,19 @@ DECLARATIONS = registry((
                 "doing this.\" Owner 2026-12-07: \"No, we're not going to be using local models I don't think.\" "
                 "Parked: nobody runs or relaunches local generation until he sets this to allowed.",
                 "local-generation-park", _MOD_PIPE, ("local_generation",)),
+    # Its own step: switches on the account manager's supply/load/demand live-run count (mod_live_count.py).
+    # Ships on; `./pipe set mod_pipeline.auto_max_live false --why "..."` reverts to static mod_pipeline.max_live.
+    Declaration("mod_pipeline.auto_max_live", ValueType("bool"), 2,
+                "Operators hand-edit mod_pipeline.max_live against account levels, load and waiting mods instead of "
+                "letting the account manager size live Claude mod runs automatically.",
+                "Evidence: five hand edits of mod_pipeline.max_live on 2026-12-07 (4->1->2->3->4->2; "
+                "RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND).",
+                "mod-auto-max-live", _MOD_PIPE, ("auto_max_live",)),
+    Declaration("mod_pipeline.auto_max_live_ceiling", ValueType("int", bounds=(1, 12)), 2,
+                "Unbounded automatic live-run sizing opens too many concurrent Claude mod runs on 14 cores.",
+                "Historical max_live ceiling of 4 across 2026-11-15 to 2026-12-07; 10 runs at load 50 on 14 cores "
+                "caused false timing reds on 2026-11-23.",
+                "mod-auto-max-live", _MOD_PIPE, ("auto_max_live_ceiling",)),
     Declaration("red_dispatch.max_live", ValueType("int", bounds=(0, 12)), 2,
                 "Too many concurrent nightly red-fix runs crowd out primary pipeline slots and load.",
                 "Capped at 2 live detached runs on red-fix items at once.",
@@ -1977,6 +1991,10 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     (_MOD_PIPE, ("steward_provider",)): None,
     # Local generation park (owner 2026-09-05 and 2026-12-07): ships parked; only his word sets it to allowed.
     (_MOD_PIPE, ("local_generation",)): "parked",
+    # Automatic live-run count from supply, load and waiting work (RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND):
+    # ships on with ceiling 4; `./pipe set mod_pipeline.auto_max_live false --why "..."` reverts to static max_live.
+    (_MOD_PIPE, ("auto_max_live",)): True,
+    (_MOD_PIPE, ("auto_max_live_ceiling",)): 4,
 }
 
 

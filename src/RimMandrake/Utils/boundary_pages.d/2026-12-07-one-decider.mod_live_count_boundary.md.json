@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/mod_live_count_boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_mod_live_count.py"
+}

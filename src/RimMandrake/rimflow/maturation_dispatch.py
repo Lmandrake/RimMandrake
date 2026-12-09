@@ -237,6 +237,8 @@ def load_cfg(path=None):
 
 BUILD_PROVIDER_SETTING = "mod_pipeline.build_provider"
 STEWARD_PROVIDER_SETTING = "mod_pipeline.steward_provider"
+AUTO_MAX_LIVE_SETTING = "mod_pipeline.auto_max_live"
+AUTO_MAX_LIVE_CEILING_SETTING = "mod_pipeline.auto_max_live_ceiling"
 BUILD_PROVIDERS = ("claude", "gemini", "codex")
 DEFAULT_BUILD_PROVIDER = "claude"
 # Live units that run on the Codex or Gemini/Antigravity account, never on the Claude account
@@ -272,6 +274,45 @@ def read_steward_provider(p=None):
     """-> probe_result.Answer of mod_pipeline.steward_provider from the control store.
     SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
     return _read_provider_setting(STEWARD_PROVIDER_SETTING, p=p)
+
+
+def read_auto_max_live(p=None):
+    """-> probe_result.Answer of mod_pipeline.auto_max_live from the control store.
+    SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
+    return _read_provider_setting(AUTO_MAX_LIVE_SETTING, p=p)
+
+
+def resolve_effective_max_live(cfg, now, fx=None):
+    """Resolve the effective Claude mod live-run cap for this tick without mutating `shipped`.
+
+    Reads mod_live_count.json when mod_pipeline.auto_max_live is enabled and falls back cleanly
+    to static cfg['max_live'] when disabled, unmigrated, missing, stale, or COULD NOT LOOK.
+    Existing selftest harnesses that pass `fx` without `live_count` stay isolated from live host state.
+    """
+    import mod_live_count as MLC
+    fx = fx or {}
+    static_max = int(cfg.get("max_live", 2))
+    if "live_count" not in fx and fx and not ("auto_max_live" in fx):
+        return {
+            "max_live": static_max,
+            "source": "static",
+            "static_max_live": static_max,
+            "auto_enabled": False,
+            "reading_age_s": None,
+            "why": "fixture tick without live_count seam; using cfg max_live=%d" % static_max,
+        }
+    if "auto_max_live" in fx:
+        raw = fx["auto_max_live"]() if callable(fx["auto_max_live"]) else fx["auto_max_live"]
+        auto_enabled = bool(raw)
+    else:
+        ans = read_auto_max_live()
+        auto_enabled = bool(ans.value) if (ans.ok and ans.kind == "value") else False
+
+    if "live_count" in fx:
+        rd = fx["live_count"]() if callable(fx["live_count"]) else fx["live_count"]
+    else:
+        rd = MLC.read_live_count()
+    return MLC.effective_max_live(static_max, auto_enabled=auto_enabled, reading=rd, now=now)
 
 
 def _resolve_provider(raw, mod=None, label="build_provider"):
@@ -8375,6 +8416,10 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             for m in cfg.get("advancing") or []:
                 holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "steward_provider: %s" % sp_ans.cause,
                                              "unreadable": True})
+    # `mod_pipeline.auto_max_live`: apply the account manager's live-run count to `cfg` (never to `shipped`, so
+    # maturation_hands.observe records only genuine hand edits to control.db mod_pipeline.max_live).
+    live_count_info = resolve_effective_max_live(cfg, now, fx)
+    cfg = dict(cfg, max_live=live_count_info["max_live"])
     facts = overlay_whole_jobs(cfg, st, facts, fx)
     held_out = [m for m in cfg.get("advancing") or [] if OH.key(m) in holds]
     off_advancing = [m for m in held_out if holds[OH.key(m)].get("control") and not holds[OH.key(m)].get("unreadable")]
@@ -8493,6 +8538,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     if apply and aut:
         AUT.post_cards(rows, st, now, fx)
     rd = AUT.annotate(reading(cfg, rows, now), rows)
+    rd["effective_max_live"] = live_count_info["max_live"]
+    rd["live_count"] = live_count_info
     if code_at:
         rd["running_code"] = code_at
     elif code_why:

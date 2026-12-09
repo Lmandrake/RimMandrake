@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Unit tests for the promises of design/specs/2026-12-07-one-decider/mod_live_count_boundary.md.
+
+Runs real mod_live_count.py, account_plan.py, maturation_dispatch.py, maturation_hands.py,
+and control_settings.py against fakes (fake clock, temporary control.db, temporary plan_dir,
+temporary maturation_dispatch dir). Never reads or writes live state and never runs a real
+subprocess, game, or LLM call.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+UTILS = HERE.parent / "Utils"
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(UTILS))
+
+os.environ["RM_UNDER_SELFTEST"] = "1"
+
+import account_plan as AP  # noqa: E402
+import control as C  # noqa: E402
+import control_settings as CS  # noqa: E402
+import mod_live_count as MLC  # noqa: E402
+
+
+NOW = 1796800000.0
+RESET_5H = NOW + 5 * 3600.0
+RESET_15H = NOW + 15 * 3600.0
+RESET_48H = NOW + 48 * 3600.0
+
+
+def _make_frame(
+    *,
+    live="steven",
+    steven_left=70.0,
+    steven_reset=RESET_15H,
+    steven_ok=True,
+    system_left=1.0,
+    system_reset=RESET_15H,
+    lukas_left=1.0,
+    lukas_reset=RESET_48H,
+    burn_h=0.6,
+    load=6.0,
+    ncpu=14,
+    short_closed=False,
+    now=NOW,
+):
+    def row(left, reset, ok=True, short_left=50.0):
+        if not ok:
+            return {"source": "ESTIMATE", "stale": True, "week_pct_left": left, "age_min": 90.0}
+        r = {
+            "source": "MEASURED",
+            "stale": False,
+            "week_pct_left": left,
+            "week_resets_at": AP.iso(reset),
+            "age_min": 5.0,
+        }
+        if short_closed:
+            r["session_pct_left"] = 0.0
+            r["session_resets_at"] = AP.iso(now + 1800.0)
+        else:
+            r["session_pct_left"] = short_left
+        return r
+
+    rows = {
+        "steven": row(steven_left, steven_reset, ok=steven_ok),
+        "system": row(system_left, system_reset, ok=True),
+        "lukas": row(lukas_left, lukas_reset, ok=True),
+    }
+    return {
+        "now": now,
+        "live": live,
+        "rows": rows,
+        "codex": {"left": 50.0, "ok": True, "state": "MEASURED", "reset": RESET_48H, "age_min": 5.0, "burn_h": 1.0},
+        "agy": {"left": 80.0, "ok": True, "state": "MEASURED", "reset": RESET_48H, "age_min": 5.0, "burn_h": 0.5},
+        "genai": ["absent", None],
+        "notice": None,
+        "published": None,
+        "runs": [],
+        "markers": {},
+        "switches": [],
+        "series": [],
+        "burn_h": burn_h,
+        "load": load,
+        "ncpu": ncpu,
+    }
+
+
+def _make_plan(*, steven_line=52.0, steven_warn=None):
+    plan = AP.first_plan()
+    steven_step = {"name": "steven_test", "use": "steven", "leave": steven_line, "why": "unit test"}
+    if steven_warn is not None:
+        steven_step["warn"] = steven_warn
+    plan["steps"] = [
+        steven_step,
+        {"name": "system", "use": "system", "leave": 1.0, "why": "standing"},
+        {"name": "lukas", "use": "lukas", "leave": 1.0, "why": "standing"},
+        {"name": "codex", "use": "codex", "leave": 25.0, "why": "standing"},
+    ]
+    return plan
+
+
+def _mat_reading(mods: dict, *, at=NOW):
+    return {"schema": 1, "at": at, "enabled": True, "mods": mods}
+
+
+def t_supply_cap_follows_account_runway_and_gate():
+    """Promise: supply_cap_follows_account_runway_and_gate."""
+    plan = _make_plan(steven_line=52.0, steven_warn=5.0)
+
+    # 1. Moderate runway: 18% usable (70 - 52) over 15 h -> 1.2 %/h -> cap 2 at 0.5 %/h/run.
+    f_mod = _make_frame(steven_left=70.0, steven_reset=RESET_15H, system_reset=RESET_15H)
+    d_mod = AP.decide(plan, f_mod)
+    bm_mod = AP.burn_mode(plan, f_mod)
+    s_mod = MLC.supply_capacity(plan, f_mod, d_mod, bm_mod, now=NOW, ceiling=4)
+    assert s_mod["status"] == "MEASURED" and s_mod["cap"] == 2, s_mod
+
+    # 2. Tight runway: 4% usable over 48 h -> 0.08 %/h -> cap 1.
+    f_tight = _make_frame(steven_left=56.0, steven_reset=RESET_48H, system_reset=RESET_48H)
+    d_tight = AP.decide(plan, f_tight)
+    bm_tight = AP.burn_mode(plan, f_tight)
+    s_tight = MLC.supply_capacity(plan, f_tight, d_tight, bm_tight, now=NOW, ceiling=4)
+    assert s_tight["status"] == "MEASURED" and s_tight["cap"] == 1, s_tight
+
+    # 3. Warning zone: 55% left with line 52% and warn 5% (warn_line=57%) -> cap 1.
+    f_warn = _make_frame(steven_left=55.0, steven_reset=RESET_5H, system_reset=RESET_5H)
+    d_warn = AP.decide(plan, f_warn)
+    assert d_warn.get("warning"), d_warn
+    bm_warn = AP.burn_mode(plan, f_warn)
+    s_warn = MLC.supply_capacity(plan, f_warn, d_warn, bm_warn, now=NOW, ceiling=4)
+    assert s_warn["status"] == "MEASURED" and s_warn["cap"] == 1, s_warn
+
+    # 4. Burn Mode on: 25% usable (77 - 52) with 5 h to reset -> target 5.0 %/h -> cap 4 (ceiling).
+    f_burn = _make_frame(steven_left=77.0, steven_reset=RESET_5H, system_reset=RESET_48H, burn_h=0.5)
+    d_burn = AP.decide(plan, f_burn)
+    bm_burn = AP.burn_mode(plan, f_burn)
+    assert bm_burn["accounts"]["steven"]["state"] == "on", bm_burn
+    s_burn = MLC.supply_capacity(plan, f_burn, d_burn, bm_burn, now=NOW, ceiling=4)
+    assert s_burn["status"] == "MEASURED" and s_burn["cap"] == 4, s_burn
+
+    # 5. At or under leave line (soft/stop): cap 0.
+    f_stop = _make_frame(steven_left=50.0, steven_reset=RESET_15H)
+    d_stop = AP.decide(plan, f_stop)
+    bm_stop = AP.burn_mode(plan, f_stop)
+    s_stop = MLC.supply_capacity(plan, f_stop, d_stop, bm_stop, now=NOW, ceiling=4)
+    assert s_stop["status"] == "MEASURED" and s_stop["cap"] == 0, s_stop
+
+    # 6. Exhausted 5h short window: cap 0 even with 70% weekly left.
+    f_short = _make_frame(steven_left=70.0, steven_reset=RESET_15H, short_closed=True)
+    d_short = AP.decide(plan, f_short)
+    bm_short = AP.burn_mode(plan, f_short)
+    s_short = MLC.supply_capacity(plan, f_short, d_short, bm_short, now=NOW, ceiling=4)
+    assert s_short["status"] == "MEASURED" and s_short["cap"] == 0, s_short
+
+    # 7. Unmeasured meter: COULD NOT LOOK, cap=None (never 0, never guessed high).
+    f_unm = _make_frame(steven_left=70.0, steven_ok=False)
+    d_unm = {"do": "normal", "account": "steven", "can_now": []}
+    bm_unm = AP.burn_mode(plan, f_unm)
+    s_unm = MLC.supply_capacity(plan, f_unm, d_unm, bm_unm, now=NOW, ceiling=4)
+    assert s_unm["status"] == "COULD NOT LOOK" and s_unm["cap"] is None, s_unm
+
+
+def t_load_cap_bounds_slots_by_machine_headroom():
+    """Promise: load_cap_bounds_slots_by_machine_headroom."""
+    # 14 cores * 1.25 = 17.5 launch line, load_per_run = 2.0.
+    lc_low = MLC.load_capacity(6.0, 14, 1, launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0, ceiling=4)
+    assert lc_low["status"] == "MEASURED" and lc_low["cap"] == 4, lc_low
+
+    # Load 14.5 -> headroom 3.0 -> +1 slot on top of 1 live -> cap 2.
+    lc_mid = MLC.load_capacity(14.5, 14, 1, launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0, ceiling=4)
+    assert lc_mid["status"] == "MEASURED" and lc_mid["cap"] == 2, lc_mid
+
+    # Load at launch line 17.5 -> cap 0.
+    lc_over = MLC.load_capacity(17.5, 14, 2, launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0, ceiling=4)
+    assert lc_over["status"] == "MEASURED" and lc_over["cap"] == 0, lc_over
+
+    # Load over alarm line 30.0 -> cap 0.
+    lc_alarm = MLC.load_capacity(30.0, 14, 2, launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0, ceiling=4)
+    assert lc_alarm["status"] == "MEASURED" and lc_alarm["cap"] == 0, lc_alarm
+
+    # Unmeasured load -> COULD NOT LOOK, cap=None; compute_live_count never raises above fallback.
+    lc_unm = MLC.load_capacity(None, 14, 1, launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0, ceiling=4)
+    assert lc_unm["status"] == "COULD NOT LOOK" and lc_unm["cap"] is None, lc_unm
+    plan = _make_plan(steven_line=10.0)
+    f = _make_frame(steven_left=90.0, steven_reset=RESET_15H, system_reset=RESET_15H, load=None)
+    mat = _mat_reading({
+        "A": {"decision": "live", "live": ["rm-detached-a"]},
+        "B": {"decision": "slots_full", "owed": "build", "live": []},
+        "C": {"decision": "slots_full", "owed": "build", "live": []},
+    })
+    res = MLC.compute_live_count(
+        plan, f, mat_reading=mat, ceiling=4, fallback_max_live=2,
+        launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0, now=NOW,
+    )
+    assert res["max_live"] <= 2, res
+
+
+def t_demand_counts_live_plus_waiting_claude_mod_work():
+    """Promise: demand_counts_live_plus_waiting_claude_mod_work."""
+    mat = _mat_reading({
+        # 1 Claude live + 1 non-Claude Codex run on the same mod -> only 1 Claude live counts.
+        "FlowWorks": {
+            "decision": "live",
+            "live": ["rm-detached-fw", "rm-codex-lane-fw-123"],
+            "non_claude_live": ["rm-codex-lane-fw-123"],
+        },
+        # Waiting on slots_full -> counts as 1 waiting.
+        "Pyrelands": {"decision": "slots_full", "owed": "build", "live": []},
+        # Runnable owed build -> counts as 1 waiting.
+        "Ignition": {"decision": "idle", "owed": "build", "klass": "owed", "live": []},
+        # Paused mod -> does NOT count as waiting.
+        "Graffiti": {"decision": "pipeline_paused", "owed": "build", "pipeline_paused": "paused", "live": []},
+        # Non-Claude whole job queued -> does NOT count as Claude mod waiting.
+        "DirectSun": {"decision": "whole_job_queued", "owed": "build", "live": []},
+    })
+    dem = MLC.demand_summary(mat, None, now=NOW)
+    assert dem["status"] == "MEASURED", dem
+    assert dem["maturation_live"] == 1, dem
+    assert dem["maturation_waiting"] == 2, dem
+    assert dem["demand_slots"] == 3, dem
+
+    # Zero active/waiting mods still yields demand_slots=1 (minimum ready floor).
+    dem_idle = MLC.demand_summary(_mat_reading({"Graffiti": {"decision": "pipeline_paused", "live": []}}), None, now=NOW)
+    assert dem_idle["status"] == "MEASURED" and dem_idle["demand_slots"] == 1, dem_idle
+
+    # Stale reading.json -> COULD NOT LOOK, and compute_live_count never raises above fallback.
+    dem_stale = MLC.demand_summary(_mat_reading({}, at=NOW - MLC.READING_STALE_S - 60), None, now=NOW)
+    assert dem_stale["status"] == "COULD NOT LOOK" and dem_stale["demand_slots"] is None, dem_stale
+    plan = _make_plan(steven_line=10.0)
+    f = _make_frame(steven_left=90.0, steven_reset=RESET_15H, system_reset=RESET_15H, load=4.0)
+    res = MLC.compute_live_count(
+        plan, f, mat_reading=_mat_reading({}, at=NOW - 3600), ceiling=4, fallback_max_live=2,
+        launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0, now=NOW,
+    )
+    assert res["max_live"] <= 2, res
+
+
+def t_auto_max_live_never_mutates_plan_or_triggers_hand_act():
+    """Promise: auto_max_live_never_mutates_plan_or_triggers_hand_act."""
+    import maturation_hands as MH
+
+    with tempfile.TemporaryDirectory(prefix="rm-unit-live-count-") as tmp:
+        base = Path(tmp)
+        db = base / "control.db"
+        pdir = base / "account_plan"
+        mdir = base / "mat_dispatch"
+        pdir.mkdir()
+        mdir.mkdir()
+        C.init(str(db), seed_settings=True, seed_owner_holds=False)
+        env = {
+            "RM_CONTROL_DB": str(db),
+            "RM_ACCOUNT_PLAN_DIR": str(pdir),
+            "RM_MATURATION_DISPATCH_DIR": str(mdir),
+            "RM_ACCOUNT_PLAN_NOW": str(NOW),
+        }
+        with patch.dict(os.environ, env):
+            plan = _make_plan(steven_line=10.0)
+            AP.commit(lambda _old: plan, {"by": "selftest", "why": "unit fixture", "create": True})
+            loaded, _ = AP.load_plan()
+            rev_before = loaded["rev"]
+            store_max_before = CS.setting("mod_pipeline.max_live")
+
+            mat = _mat_reading({
+                "ModA": {"decision": "live", "live": ["rm-detached-a"]},
+                "ModB": {"decision": "slots_full", "owed": "build", "live": []},
+                "ModC": {"decision": "slots_full", "owed": "build", "live": []},
+                "ModD": {"decision": "slots_full", "owed": "build", "live": []},
+            })
+            f = _make_frame(steven_left=90.0, steven_reset=RESET_15H, system_reset=RESET_15H, load=4.0)
+            rec = MLC.timed_pass(
+                plan=loaded, frame=f, mat_reading=mat, out_dir=pdir, now=NOW,
+                ceiling=4, fallback_max_live=store_max_before,
+                launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0,
+            )
+            assert rec["max_live"] == 4, rec
+
+            # Account plan revision and control.db mod_pipeline.max_live are completely untouched.
+            loaded_after, _ = AP.load_plan()
+            assert loaded_after["rev"] == rev_before, (loaded_after["rev"], rev_before)
+            assert CS.setting("mod_pipeline.max_live") == store_max_before
+
+            # maturation_hands.observe sees shipped["max_live"] unchanged across varying auto counts.
+            st = {}
+            shipped = {"max_live": store_max_before, "enabled": True, "advancing": ["ModA"]}
+            MH.observe(str(base), shipped, st, {}, NOW, {})
+            MH.observe(str(base), shipped, st, {}, NOW + 60, {})
+            settings_acts = [a for a in MH.read_acts() if a.get("kind") == "settings_edit"]
+            assert settings_acts == [], settings_acts
+
+
+def t_switch_off_or_stale_reading_falls_back_to_static():
+    """Promise: switch_off_or_stale_reading_falls_back_to_static."""
+    fresh = {"schema": 1, "epoch": NOW - 60, "status": "MEASURED", "max_live": 4, "ceiling": 4, "why": "ok"}
+
+    # Auto on + fresh reading -> uses auto value (4).
+    r_on = MLC.effective_max_live(2, auto_enabled=True, reading=fresh, now=NOW)
+    assert r_on["max_live"] == 4 and r_on["source"] == "auto", r_on
+
+    # Auto off -> falls back to static (2).
+    r_off = MLC.effective_max_live(2, auto_enabled=False, reading=fresh, now=NOW)
+    assert r_off["max_live"] == 2 and r_off["source"] == "static", r_off
+
+    # Missing reading -> falls back to static (2).
+    r_miss = MLC.effective_max_live(2, auto_enabled=True, reading=None, now=NOW)
+    assert r_miss["max_live"] == 2 and r_miss["source"] == "fallback_missing", r_miss
+
+    # Stale reading (> 20 min) -> falls back to static (2).
+    stale = dict(fresh, epoch=NOW - MLC.LIVE_COUNT_FRESH_S - 10)
+    r_stale = MLC.effective_max_live(2, auto_enabled=True, reading=stale, now=NOW)
+    assert r_stale["max_live"] == 2 and r_stale["source"] == "fallback_stale", r_stale
+
+    # Future-skewed reading (> 5 min ahead) -> falls back to static (2).
+    future = dict(fresh, epoch=NOW + MLC.FUTURE_SKEW_S + 10)
+    r_fut = MLC.effective_max_live(2, auto_enabled=True, reading=future, now=NOW)
+    assert r_fut["max_live"] == 2 and r_fut["source"] == "fallback_stale", r_fut
+
+    # Unmeasured reading (max_live=None) -> falls back to static (2).
+    unm = dict(fresh, status="COULD NOT LOOK", max_live=None, why="meter unread")
+    r_unm = MLC.effective_max_live(2, auto_enabled=True, reading=unm, now=NOW)
+    assert r_unm["max_live"] == 2 and r_unm["source"] == "fallback_unmeasured", r_unm
+
+    # Explicit static 0 always wins even when auto is on and fresh reading says 4.
+    r_zero = MLC.effective_max_live(0, auto_enabled=True, reading=fresh, now=NOW)
+    assert r_zero["max_live"] == 0 and r_zero["source"] == "static_zero", r_zero
+
+
+def t_status_and_live_count_read_no_slow_source():
+    """Promise: status_and_live_count_read_no_slow_source."""
+    with tempfile.TemporaryDirectory(prefix="rm-unit-cli-") as tmp:
+        base = Path(tmp)
+        db = base / "control.db"
+        pdir = base / "account_plan"
+        sdir = base / "switch_plan"
+        fpath = base / "frame.json"
+        pdir.mkdir()
+        sdir.mkdir()
+        C.init(str(db), seed_settings=True, seed_owner_holds=False)
+        plan = _make_plan(steven_line=52.0)
+        frame = _make_frame(steven_left=70.0, steven_reset=RESET_15H, system_reset=RESET_15H, load=6.0)
+        fpath.write_text(json.dumps(frame), encoding="utf-8")
+        env = {
+            "RM_CONTROL_DB": str(db),
+            "RM_ACCOUNT_PLAN_DIR": str(pdir),
+            "RM_SWITCH_PLAN_DIR": str(sdir),
+            "RM_ACCOUNT_PLAN_NOW": str(NOW),
+            "RM_ACCOUNT_PLAN_FRAME": str(fpath),
+        }
+        with patch.dict(os.environ, env):
+            AP.commit(lambda _old: plan, {"by": "selftest", "why": "cli fixture", "create": True})
+            loaded, _ = AP.load_plan()
+            rev_before = loaded["rev"]
+            mat = _mat_reading({
+                "ModA": {"decision": "live", "live": ["rm-detached-a"]},
+                "ModB": {"decision": "slots_full", "owed": "build", "live": []},
+            })
+            MLC.timed_pass(
+                plan=loaded, frame=frame, mat_reading=mat, out_dir=pdir, now=NOW,
+                ceiling=4, fallback_max_live=2, launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0,
+            )
+
+            # Fail if any slow gather or subprocess is invoked during status or live-count.
+            import subprocess
+            real_gather = AP.gather
+
+            def checked_gather(now_arg=None, slow=False):
+                assert not slow, "status/live-count must never request slow=True"
+                return real_gather(now_arg, slow=slow)
+
+            with patch.object(AP, "gather", side_effect=checked_gather), \
+                    patch.object(subprocess, "run", side_effect=AssertionError("subprocess must not run")):
+                buf_s = io.StringIO()
+                with contextlib.redirect_stdout(buf_s):
+                    rc_s = AP.main(["status"])
+                assert rc_s == 0, buf_s.getvalue()
+                out_s = buf_s.getvalue()
+                lc_line = next((ln for ln in out_s.splitlines() if ln.startswith("MOD LIVE COUNT:")), "")
+                assert lc_line and "2" in lc_line, out_s
+
+                buf_lc = io.StringIO()
+                with contextlib.redirect_stdout(buf_lc):
+                    rc_lc = AP.main(["live-count", "--json"])
+                assert rc_lc == 0, buf_lc.getvalue()
+                payload = json.loads(buf_lc.getvalue())
+                assert payload["max_live"] == 2 and payload["status"] == "MEASURED", payload
+
+            loaded_after, _ = AP.load_plan()
+            assert loaded_after["rev"] == rev_before
+
+
+def t_genuine_hand_edit_of_max_live_still_records_hand_act():
+    """STAYS GREEN: a real hand edit to control.db mod_pipeline.max_live is still caught by maturation_hands.py."""
+    import maturation_hands as MH
+
+    with tempfile.TemporaryDirectory(prefix="rm-unit-green-hand-") as tmp:
+        base = Path(tmp)
+        mdir = base / "mat_dispatch"
+        mdir.mkdir()
+        with patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": str(mdir)}):
+            st = {}
+            MH.observe(str(base), {"max_live": 2, "enabled": True, "advancing": ["ModA"]}, st, {}, NOW, {})
+            MH.observe(str(base), {"max_live": 4, "enabled": True, "advancing": ["ModA"]}, st, {}, NOW + 60, {})
+            edits = [a for a in MH.read_acts() if a.get("kind") == "settings_edit" and "max_live" in a.get("what", "")]
+            assert len(edits) == 1 and "2 -> 4" in edits[0]["what"], edits
+
+
+def main():
+    tests = [
+        t_supply_cap_follows_account_runway_and_gate,
+        t_load_cap_bounds_slots_by_machine_headroom,
+        t_demand_counts_live_plus_waiting_claude_mod_work,
+        t_auto_max_live_never_mutates_plan_or_triggers_hand_act,
+        t_switch_off_or_stale_reading_falls_back_to_static,
+        t_status_and_live_count_read_no_slow_source,
+        t_genuine_hand_edit_of_max_live_still_records_hand_act,
+    ]
+    for fn in tests:
+        fn()
+        print(f"PASS {fn.__name__}")
+    print(f"ALL {len(tests)} UNIT TESTS PASSED")
+
+
+if __name__ == "__main__":
+    main()

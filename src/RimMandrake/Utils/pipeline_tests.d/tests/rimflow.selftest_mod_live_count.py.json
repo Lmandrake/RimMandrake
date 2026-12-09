@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_live_count.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/mod_live_count.py",
+    "src/RimMandrake/rimflow/selftest_mod_live_count.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_hands.py",
+    "src/RimMandrake/rimflow/control_settings.py"
+  ],
+  "_why": "unit promises of mod_live_count_boundary.md"
+}
