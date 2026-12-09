@@ -343,7 +343,8 @@ def t_hung_check_reaps_its_entire_cgroup(tmp):
     (tree / "hang.py").write_text(
         "import os, subprocess, sys, time\n"
         "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True)\n"
-        "open(os.environ['DC_PID_FILE'], 'w').write(str(p.pid))\n"
+        "with open(os.environ['DC_PID_FILE'], 'w') as f:\n"
+        "    f.write(str(p.pid))\n"
         "time.sleep(60)\n",
         encoding="utf-8",
     )
@@ -358,7 +359,7 @@ def t_hung_check_reaps_its_entire_cgroup(tmp):
                 os.environ.pop("RM_DOOR_CHECK_NO_CGROUP", None)
                 os.environ.pop("RM_PUBLISH_CHECK_SLOT_HELD", None)
                 with contextlib.redirect_stdout(io.StringIO()):
-                    P._run_tree_checks(str(tree), {"timeout_s": 2, "checks": [{"test": "hang.py", "fix": "f"}]},
+                    P._run_tree_checks(str(tree), {"timeout_s": 4, "checks": [{"test": "hang.py", "fix": "f"}]},
                                        unmeasured=unmeasured)
         finally:
             P.RM_ROOT = old_rm_root
@@ -419,6 +420,62 @@ def t_unbounded_fallback_uses_load_cap_and_verifier_stays_in_its_slice(tmp):
         v_no = DC.in_verifier_slice()
     check(v_env and v_cg and not v_no,
           "unbounded-fallback-uses-load-cap-and-verifier-stays-in-its-slice: verifier=%s/%s/%s" % (v_env, v_cg, v_no))
+    # Inside rm-verifier.slice: without RM_DOOR_CHECK_SLICE, _run_tree_checks stays in rm-verifier.slice;
+    # with an explicit RM_DOOR_CHECK_SLICE (e.g. a selftest running under tip_check), _run_tree_checks honors it.
+    if _systemd_available():
+        vtree = Path(tmp) / "vtree"
+        vtree.mkdir()
+        vcg_log = Path(tmp) / "vcg.log"
+        (vtree / "cg.py").write_text(
+            "import os\n"
+            "cg = ''\n"
+            "for ln in open('/proc/self/cgroup'):\n"
+            "    if ln.startswith('0::'): cg = ln[3:].strip()\n"
+            "with open(os.environ['DC_VCG_LOG'], 'w') as f: f.write(cg + '\\n')\n"
+            "print('ok')\n",
+            encoding="utf-8",
+        )
+        # Without RM_DOOR_CHECK_SLICE, in_verifier_slice() keeps the check out of door_cgroup.run()
+        old_rm_root = P.RM_ROOT
+        P.RM_ROOT = tmp
+        DC.reset_cache()
+        try:
+            with patch.dict(os.environ, {"PUBLISH_RM_ROOT": tmp, "DC_VCG_LOG": str(vcg_log)}, clear=False), \
+                    patch.object(DC, "in_verifier_slice", return_value=True), \
+                    patch.object(DC, "run", side_effect=AssertionError("verifier without slice override must not use door_cgroup.run")):
+                os.environ.pop("RM_DOOR_CHECK_SLICE", None)
+                os.environ.pop("RM_DOOR_CHECK_NO_CGROUP", None)
+                os.environ.pop("RM_PUBLISH_CHECK_SLOT_HELD", None)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    P._run_tree_checks(str(vtree), {"timeout_s": 30, "checks": [{"test": "cg.py", "fix": "f"}]})
+            stayed_ok = True
+        except AssertionError:
+            stayed_ok = False
+        finally:
+            P.RM_ROOT = old_rm_root
+            DC.reset_cache()
+        check(stayed_ok,
+              "unbounded-fallback-uses-load-cap-and-verifier-stays-in-its-slice: verifier without RM_DOOR_CHECK_SLICE stays in slice")
+        # With explicit RM_DOOR_CHECK_SLICE, _run_tree_checks enters that slice even when in_verifier_slice() is True
+        vslice = "rm-probe-door-verif-%d.slice" % os.getpid()
+        with _throwaway_slice(vslice, cpu_quota="400%", mem_max="256M", swap_max="0"):
+            old_rm_root = P.RM_ROOT
+            P.RM_ROOT = tmp
+            DC.reset_cache()
+            try:
+                with patch.dict(os.environ, {"PUBLISH_RM_ROOT": tmp, "RM_PUBLISH_CHECK_SLOTS": "2",
+                                             "RM_DOOR_CHECK_SLICE": vslice, "DC_VCG_LOG": str(vcg_log)}, clear=False), \
+                        patch.object(DC, "in_verifier_slice", return_value=True):
+                    os.environ.pop("RM_DOOR_CHECK_NO_CGROUP", None)
+                    os.environ.pop("RM_PUBLISH_CHECK_SLOT_HELD", None)
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        P._run_tree_checks(str(vtree), {"timeout_s": 30, "checks": [{"test": "cg.py", "fix": "f"}]})
+            finally:
+                P.RM_ROOT = old_rm_root
+                DC.reset_cache()
+        vcg = vcg_log.read_text(encoding="utf-8").strip() if vcg_log.is_file() else ""
+        check(f"/{vslice}/" in vcg + "/",
+              "unbounded-fallback-uses-load-cap-and-verifier-stays-in-its-slice: explicit RM_DOOR_CHECK_SLICE enters slice inside verifier (got=%r)" % vcg)
 
 
 def main():

@@ -3113,7 +3113,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     from selftest_own_dirs import own_dir   # a check tree that names its owner (its name is historical: not only tests)
     limit = cfg.get("timeout_s", CHECK_CAP_S)
     env = door_env()
-    if door_cgroup.in_verifier_slice():
+    if door_cgroup.in_verifier_slice() and not os.environ.get(door_cgroup.SLICE_ENV, "").strip():
         cgroup_info, cgroup_why = None, "already in rm-verifier.slice"
     else:
         cgroup_info, cgroup_why = door_cgroup.bounded_info()

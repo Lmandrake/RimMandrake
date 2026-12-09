@@ -1003,9 +1003,17 @@ class DoorResultCache:
         return "miss", None, first_why
 
     @staticmethod
+    def _is_door_reads_hook(path):
+        return (
+            os.path.realpath(path) == os.path.realpath(HOOK_DIR)
+            or (os.path.basename(os.path.normpath(path)) == "door_reads_hook"
+                and os.path.isfile(os.path.join(path, "sitecustomize.py")))
+        )
+
+    @staticmethod
     def _arm_env(env, trace_dir, tree):
         pp_raw = env.get("PYTHONPATH", "")
-        pp_parts = [p for p in pp_raw.split(os.pathsep) if p and os.path.realpath(p) != os.path.realpath(HOOK_DIR)]
+        pp_parts = [p for p in pp_raw.split(os.pathsep) if p and not DoorResultCache._is_door_reads_hook(p)]
         armed = dict(env)
         armed[TRACE_ENV] = trace_dir
         armed["RM_DOOR_READS_ROOT"] = tree

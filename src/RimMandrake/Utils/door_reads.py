@@ -100,9 +100,17 @@ def _ls_listing(rest, under):
     return out, None
 
 
+def _is_door_reads_hook(path):
+    return (
+        os.path.realpath(path) == os.path.realpath(HOOK_DIR)
+        or (os.path.basename(os.path.normpath(path)) == "door_reads_hook"
+            and os.path.isfile(os.path.join(path, "sitecustomize.py")))
+    )
+
+
 def hook_env(env, tree, rec=None, settings_report=None):
     """-> a copy of env with the hook on for a test run in `tree`, its record written to the file `rec`."""
-    pp = [p for p in (env.get("PYTHONPATH") or "").split(os.pathsep) if p]
+    pp = [p for p in (env.get("PYTHONPATH") or "").split(os.pathsep) if p and not _is_door_reads_hook(p)]
     use = dict(env, RM_DOOR_READS_ROOT=tree, PYTHONPATH=os.pathsep.join([HOOK_DIR] + pp))
     if rec is not None:
         use["RM_DOOR_READS"] = rec

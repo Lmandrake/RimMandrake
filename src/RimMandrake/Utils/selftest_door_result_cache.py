@@ -748,6 +748,33 @@ print("ok selftest iso")
         check(err_s2 is None and "1 reused" in out_s2,
               f"publish enforce reuses selftest_* check after unrelated fleet settings change ({err_s2!r}, {out_s2.strip()!r})")
 
+        # Running under another checkout's door_reads_hook on PYTHONPATH (as tip_check / ./publish checktree runs do)
+        # must strip the foreign door_reads_hook in _arm_env and must never ping-pong recurse in sitecustomize._chain().
+        other_hook = os.path.join(tmp, "other_clone", "door_reads_hook")
+        shutil.copytree(C.HOOK_DIR, other_hook)
+        armed = C.DoorResultCache._arm_env({"PYTHONPATH": other_hook}, os.path.join(tmp, "tr_arm"), tree)
+        armed_pp = armed.get("PYTHONPATH", "").split(os.pathsep)
+        check(C.HOOK_DIR in armed_pp and other_hook not in armed_pp,
+              f"_arm_env replaces foreign door_reads_hook on PYTHONPATH (got={armed_pp})")
+
+        # Even if a caller puts two door_reads_hook directories on PYTHONPATH directly, sitecustomize._chain() must not
+        # ping-pong recurse or stack duplicate door_cache_tracer audit hooks.
+        tr_two = os.path.join(tmp, "tr_two")
+        os.makedirs(tr_two, exist_ok=True)
+        env_two = _clean_env({
+            "PYTHONPATH": os.pathsep.join([C.HOOK_DIR, other_hook]),
+            C.TRACE_ENV: tr_two,
+            "RM_DOOR_READS_ROOT": tree,
+        })
+        t_two = time.monotonic()
+        r_two = subprocess.run(
+            [sys.executable, "-c", "import subprocess; print('ok_two')"],
+            cwd=tree, env=env_two, capture_output=True, text=True, timeout=FIXTURE_TIMEOUT_S,
+        )
+        dt_two = time.monotonic() - t_two
+        check(r_two.returncode == 0 and "ok_two" in r_two.stdout and dt_two < 1.5,
+              f"two door_reads_hook dirs on PYTHONPATH do not ping-pong recurse (rc={r_two.returncode}, dt={dt_two:.2f}s)")
+
 
 def main():
     t_shadow_mode_verifies_and_evicts_disagreement()

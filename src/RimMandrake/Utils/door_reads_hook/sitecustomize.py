@@ -168,9 +168,20 @@ def _install():
 
 def _chain():
     """Run the sitecustomize this one shadows (Ubuntu's installs apport's hook), so a test sees its usual start."""
+    seen = getattr(sys, "_rm_sitecustomize_seen", None)
+    if seen is None:
+        seen = set()
+        sys._rm_sitecustomize_seen = seen
+    seen.add(os.path.realpath(HERE))
     for d in sys.path:
+        if not d:
+            continue
+        d_real = os.path.realpath(d)
+        if d_real in seen or os.path.basename(os.path.normpath(d_real)) == "door_reads_hook":
+            continue
         p = os.path.join(d, "sitecustomize.py")
-        if d and os.path.realpath(d) != os.path.realpath(HERE) and os.path.isfile(p):
+        if os.path.isfile(p):
+            seen.add(d_real)
             try:
                 with open(p, encoding="utf-8") as f:
                     exec(compile(f.read(), p, "exec"), {"__name__": "sitecustomize", "__file__": p})
@@ -179,11 +190,13 @@ def _chain():
             return
 
 
-_install()
-if os.environ.get("RM_TEST_LIVE_SETTINGS_REPORT"):
-    import live_settings_guard
-    live_settings_guard.install(os.environ["RM_DOOR_READS_ROOT"], os.environ["RM_TEST_LIVE_SETTINGS_REPORT"])
-_chain()
-if os.environ.get("RM_DOOR_CACHE_TRACE"):
-    import door_cache_tracer
-    door_cache_tracer.install(os.environ["RM_DOOR_CACHE_TRACE"], HERE)
+if not getattr(sys, "_rm_door_reads_hook_loaded", False):
+    sys._rm_door_reads_hook_loaded = True
+    _install()
+    if os.environ.get("RM_TEST_LIVE_SETTINGS_REPORT"):
+        import live_settings_guard
+        live_settings_guard.install(os.environ["RM_DOOR_READS_ROOT"], os.environ["RM_TEST_LIVE_SETTINGS_REPORT"])
+    _chain()
+    if os.environ.get("RM_DOOR_CACHE_TRACE"):
+        import door_cache_tracer
+        door_cache_tracer.install(os.environ["RM_DOOR_CACHE_TRACE"], HERE)
