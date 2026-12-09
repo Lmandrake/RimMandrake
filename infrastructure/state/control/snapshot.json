@@ -10,12 +10,10 @@
   "UtilityCreatures",
   "ExplosiveKnockback",
   "GimmeSomeSlack",
-  "Pyrelands",
-  "Bacta",
-  "UtinniPatches"
+  "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796827948.6856759,
+ "last_act_at": 1796828144.9283218,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -183,10 +181,10 @@
    "store": true
   }
  },
- "rev": 855,
+ "rev": 856,
  "schema": 1,
- "sent_at": 1796828034.139194,
- "sent_at_utc": "2026-12-09T14:53:54Z",
+ "sent_at": 1796828934.5979025,
+ "sent_at_utc": "2026-12-09T15:08:54Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -423,9 +421,7 @@
    "UtilityCreatures",
    "ExplosiveKnockback",
    "GimmeSomeSlack",
-   "Pyrelands",
-   "Bacta",
-   "UtinniPatches"
+   "Pyrelands"
   ],
   "mod_pipeline.blind_auto_cycles_per_visit": 1,
   "mod_pipeline.blind_cap_tokens": 50000000,
