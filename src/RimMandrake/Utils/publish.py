@@ -460,6 +460,7 @@ def _move_branch(top, head, target, *, moved_msg=None):
         try:
             VP.park_hand_paths(top, head, target, say=_say)
             overlay = VP.plan_overlay(g, head, target)
+            overlay.check_or_refuse(head_rev=head, say=_say)
         except (OSError, RuntimeError, subprocess.SubprocessError) as e:
             raise seat_sync.Refused(str(e)) from e
         if out(top, "rev-parse", "HEAD") != head:

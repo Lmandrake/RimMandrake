@@ -1063,6 +1063,8 @@ def _sync(g, a, seat, runner=None):
             if not a.dry_run:      # a runner clone has no hands: a hand's code is parked first (park_hand_paths)
                 runner.park_hand_paths(g.repo, head, up, say=lambda s: print(s, file=sys.stderr))
             overlay = runner.plan_overlay(g, head, up)
+            if not a.dry_run:
+                overlay.check_or_refuse(head_rev=head, say=lambda s: print(s, file=sys.stderr))
         protected = overlay.protected if overlay is not None else ()
         p = plan(g, tuple(a.superseded), protected=protected)
         if overlay is not None and (p["head"], p["up"]) != (head, up):

@@ -1076,6 +1076,125 @@ def t_runner_clone_parks_a_hand_path():
     ok(read(os.path.join(runner, "src/RimMandrake/Utils/b.py")) == "hand\n", "a dry run parks nothing: %s" % out[-300:])
 
 
+def t_runner_overlay_refuses_incompatible_imports():
+    """RIMMANDRAKE_VERIFIED_POINTER_PY_OVERLAY_REFUSE_TO_LAY_AN: verified_pointer refuses to lay an overlay whose
+    Python files do not import together (e.g. dropping a function its caller uses), leaves the tree untouched, and
+    raises an alarm naming both files."""
+    fresh_root()
+    _, work, runner, _ = runner_fixture()
+    git(runner, "config", VP.MARK_KEY, "true")
+    import seat_sync
+
+    def land(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    ff_rel = "src/RimMandrake/rimflow/form_fault.py"
+    md_rel = "src/RimMandrake/rimflow/maturation_dispatch.py"
+    cb_rel = "src/RimMandrake/rimflow/caller_b.py"
+    ops_dir = os.path.join(ROOT, "ops_watch")
+    os.makedirs(ops_dir, exist_ok=True)
+    told_file = os.path.join(ops_dir, "told.jsonl")
+
+    def read_alarms():
+        if not os.path.isfile(told_file):
+            return []
+        with open(told_file, encoding="utf-8") as fh:
+            return [json.loads(ln) for ln in fh if ln.strip()]
+
+    # v1 (pointer): form_fault lacks landing(); caller_b only uses refusal(). maturation_dispatch does not exist yet.
+    v1 = land({
+        ff_rel: "def refusal():\n    return 'r'\n",
+        cb_rel: "from form_fault import refusal\n",
+    }, "v1 form_fault without landing")
+    VP.write(v1, ROOT)
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0, "runner syncs to v1: %s" % out[-300:])
+
+    # v2 (HEAD): form_fault adds landing(); maturation_dispatch (new file at v2) imports form_fault as FF and calls FF.landing().
+    v2 = land({
+        ff_rel: "def refusal():\n    return 'r'\n\ndef landing():\n    return 'ok'\n",
+        md_rel: "import form_fault as FF\n\ndef landing_wait():\n    return FF.landing()\n",
+    }, "v2 adds landing and maturation_dispatch caller")
+
+    with mock.patch.dict(os.environ, {"RM_OPS_WATCH_DIR": ops_dir, "RM_DISPATCHER_STATE": os.path.join(ROOT, "state")}):
+        # 1) seat_sync from v1 -> v2 with pointer=v1 would keep maturation_dispatch at v2 beside form_fault at v1: REFUSED.
+        rc, out = quiet(seat_sync.main, ["--repo", runner])
+        ok(rc != 0 and "REFUSED" in out and md_rel in out and ff_rel in out,
+           "seat_sync refuses an overlay that drops a function its caller uses and names both files: rc=%s out=%s"
+           % (rc, out[-400:]))
+        ok(git(runner, "rev-parse", "HEAD") == v1, "refused sync does not advance HEAD into a broken mix")
+        alarms = read_alarms()
+        ok(len(alarms) >= 1 and md_rel in alarms[-1].get("why", "") and ff_rel in alarms[-1].get("why", "")
+           and "landing" in alarms[-1].get("why", ""),
+           "alarm names both files and the dropped function: %s" % alarms)
+
+        # 2) Direct VP.lay when runner is already at v2: must refuse, keep form_fault at v2, and exit 1 via CLI.
+        git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        ok(git(runner, "rev-parse", "HEAD") == v2, "runner pulled to v2")
+        before_count = len(read_alarms())
+        refused = None
+        try:
+            quiet(VP.lay, runner, ROOT)
+        except Exception as exc:  # noqa: BLE001
+            refused = exc
+        ok(refused is not None and md_rel in str(refused) and ff_rel in str(refused),
+           "VP.lay refuses incompatible overlay naming both files: %r" % (refused,))
+        ok("def landing" in read(os.path.join(runner, ff_rel)),
+           "refused VP.lay leaves form_fault.py untouched at HEAD bytes")
+        alarms = read_alarms()
+        ok(len(alarms) > before_count and md_rel in alarms[-1].get("why", "") and ff_rel in alarms[-1].get("why", ""),
+           "VP.lay refusal writes an alarm naming both files: %s" % alarms[-1:])
+        rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
+        entry = rec.get(os.path.realpath(runner)) or {}
+        ok(entry.get("ok") is False and ff_rel in (entry.get("why") or ""),
+           "runners.json records ok=False with refusal detail: %s" % entry)
+        rc_cli, cli_out = quiet(VP.main, ["lay", runner])
+        ok(rc_cli == 1 and md_rel in cli_out and ff_rel in cli_out,
+           "CLI `verified_pointer.py lay` exits 1 on refusal naming both files: rc=%s out=%s" % (rc_cli, cli_out[-300:]))
+
+        # 3) Direct `from form_fault import landing` when caller_b is skipped as a hand edit during Overlay.apply(): REFUSED.
+        # Remove maturation_dispatch in v3, update caller_b to import landing directly.
+        os.remove(os.path.join(work, md_rel))
+        v3 = land({cb_rel: "from form_fault import landing\n"}, "v3 caller_b imports landing")
+        git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        ok(git(runner, "rev-parse", "HEAD") == v3, "runner pulled to v3")
+        # Clean overlay of both form_fault and caller_b back to v1 IS compatible and raises no alarm.
+        before_count = len(read_alarms())
+        (laid_n, why), _ = quiet(VP.lay, runner, ROOT)
+        ok(why is None and laid_n == 2 and "def landing" not in read(os.path.join(runner, ff_rel))
+           and "refusal" in read(os.path.join(runner, cb_rel)),
+           "compatible overlay laying caller and callee together succeeds: n=%s why=%r" % (laid_n, why))
+        ok(len(read_alarms()) == before_count, "compatible overlay writes no alarm")
+        quiet(VP.give_back, runner)
+
+        # Now plan overlay at v3, then dirty caller_b on disk before apply() so apply() skips caller_b into self.hand
+        # while trying to lay form_fault back to v1 (dropping landing).
+        ov = VP.plan_overlay(seat_sync.Git(runner), v3, v3, ROOT)
+        write(os.path.join(runner, cb_rel), "from form_fault import landing  # hand edit\n")
+        before_count = len(read_alarms())
+        refused2 = None
+        try:
+            quiet(ov.apply)
+        except Exception as exc:  # noqa: BLE001
+            refused2 = exc
+        ok(refused2 is not None and cb_rel in str(refused2) and ff_rel in str(refused2),
+           "Overlay.apply refuses when a hand-skipped caller uses a dropped direct import: %r" % (refused2,))
+        ok("def landing" in read(os.path.join(runner, ff_rel)),
+           "refused Overlay.apply leaves form_fault.py untouched")
+        alarms = read_alarms()
+        ok(len(alarms) > before_count and cb_rel in alarms[-1].get("why", "") and ff_rel in alarms[-1].get("why", ""),
+           "Overlay.apply refusal alarm names both caller_b and form_fault: %s" % alarms[-1:])
+
+        # 4) A dry-run seat_sync never writes an alarm.
+        git(runner, "checkout", "-q", "--", cb_rel)
+        before_count = len(read_alarms())
+        quiet(seat_sync.main, ["--repo", runner, "--dry-run"])
+        ok(len(read_alarms()) == before_count, "dry-run sync writes no alarm")
+
+
 def t_runner_publish_keeps_verified_code():
     """RIMMANDRAKE_FIND_WRITER_OF_NO_COMMIT_BYTES_IN_DISPATCH_RUNNER: publish.py's branch moves (rebase,
     _carry_landed_repair, _end_on_main) must hold rm-seat-sync.lock and protect the runner clone's verified overlay.
@@ -1608,7 +1727,7 @@ def main():
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
-             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_publish_keeps_verified_code,
+             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

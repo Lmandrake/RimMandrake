@@ -158,6 +158,16 @@ A check holds a place inside a budget by its record: real catches per second of 
   (RIMMANDRAKE_REPAIR_RUNNER_HAND_PATH_FROZE_TICK).
   `ops_clocks.py check` does not count a path that holds the
   overlay's bytes as a local edit of the deploy (`verified_pointer.laid_paths`); a hand edit still counts.
+- **runner_overlay_refuses_incompatible_imports.** Before `verified_pointer` lays an overlay (and before `seat_sync` or
+  `publish._move_branch` advances HEAD under an overlay), `Overlay.check_or_refuse` parses the resulting pipeline Python
+  files and checks that every import and module attribute access (`from m import f` and `m.f`) involving an overlaid or
+  overlay-removed file resolves against the post-overlay module's exports. If laying the overlay would drop a function or
+  attribute a caller uses, delete an imported module, or break parsing of an imported module, the overlay is refused
+  (`OverlayRefused`, CLI exit 1) with no files overwritten, `runners.json` records `ok: false` with the refusal, and
+  `incident.signal` raises `verified_pointer:overlay_incompatible` naming both files. A dry-run sync raises no alarm.
+  Incident: on 2026-12-05 10:32 to 11:47 PM PST the Dispatcher clone ran an old `form_fault.py` beside a new
+  `maturation_dispatch.py` and every Maturation tick died on `AttributeError: form_fault.landing` for 75 minutes
+  (`RIMMANDRAKE_VERIFIED_POINTER_PY_OVERLAY_REFUSE_TO_LAY_AN`).
 - **runner_publish_keeps_verified_code.** Every branch move in `publish.py` (`rebase`, `_carry_landed_repair`,
   `_end_on_main`) takes the clone's sync lock (`rm-seat-sync.lock`) and, in a runner clone, parks any hand code paths,
   plans the verified overlay, passes `overlay.protected` to `seat_sync.reset_merging`, and applies the overlay record

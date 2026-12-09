@@ -80,6 +80,7 @@
     {"match": "tick:*", "route": "role", "reader": "Operations", "cause": "dispatcher", "class": "emergency"},
     {"match": "incident:*", "route": "program", "_why": "the ledger itself failed: the Conductor log carries it, the deadman reads incidents.json"},
     {"match": "tip:red:*", "route": "role", "reader": "Operations", "cause": "tip_red", "_why": "tip_check.py: a pipeline test went red on origin/main after landing; the one fix ticket is filed with it; the cause name replaces the unrouted fallback (unrouted-20261205200006)"},
+    {"match": "verified_pointer:*", "route": "role", "reader": "Operations", "cause": "verified_pointer", "_why": "verified_pointer.py: refused to lay an overlay whose Python files do not import together (RIMMANDRAKE_VERIFIED_POINTER_PY_OVERLAY_REFUSE_TO_LAY_AN)"},
     {"match": "ladder:*", "route": "role", "reader": "Operations", "cause": "seats", "_why": "raise_ladder.py stopped raising a dead seat (life 4 in 24 h or 7 deaths in 7 days); replaced cap:recover:* (OPS_RAISE_REWIRE_WITH_DEATH_LADDER)"},
     {"match": "raise_gate:*", "route": "role", "reader": "Operations", "cause": "accounts", "_why": "a seat died on its login or quota; no raise until the account check passes for its model"},
     {"match": "cap:*", "route": "program"},

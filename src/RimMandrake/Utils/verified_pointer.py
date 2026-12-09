@@ -20,17 +20,19 @@ bytes or mode changed.
 Exit: 0 done; 1 refused (the line says why); 3 could not look.
 """
 import argparse
+import ast
 import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
 import sys
 import tempfile
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -41,8 +43,17 @@ RUNNERS_REL = os.path.join("tip-check", "runners.json")
 OVERLAY_FILE = "rm-verified-overlay.json"           # in the runner clone's git dir
 MARK_KEY = "rm.runsVerified"
 HAND_PARK = "rm-dirty-parked-hand"                  # in the runner clone's git dir: a hand's bytes, kept (park_hand_paths)
+OVERLAY_ALARM_KIND = "verified_pointer:overlay_incompatible"
 CODE_DIRS = ("src/", ".claude/", "infrastructure/githooks/")
 CODE_SUFFIXES = (".py", ".sh")
+_DUNDER_ATTRS = frozenset({
+    "__file__", "__name__", "__doc__", "__package__", "__spec__", "__loader__",
+    "__path__", "__all__", "__dict__", "__cached__", "__annotations__", "__builtins__",
+})
+
+
+class OverlayRefused(RuntimeError):
+    """Raised when verified_pointer refuses to lay an overlay whose Python files do not import together."""
 # A rules file that its code cannot run without, by name: held with that code, never alone. No pause or hold file goes here.
 # 2026-12-08: testing_policy.json moved its values to the control store (store_setting) at 88faedc870 while the runner
 # clone's testing_policy.py was held at the older verified bytes; the old code read the new file as "missing value" and
@@ -383,6 +394,493 @@ def _set_file(repo, path, wanted, current):
         _write_blob(repo, path, blob, mode)
 
 
+# ---- overlay import compatibility -----------------------------------------------------------------------------------
+
+def _module_exports(src):
+    """Parse `src` and return (exported_names, dynamic). Raises SyntaxError if `src` is not valid Python."""
+    tree = ast.parse(src)
+    names = set(_DUNDER_ATTRS)
+    dynamic = False
+
+    def scan(stmts):
+        nonlocal dynamic
+        for n in stmts:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                names.add(n.name)
+                if n.name == "__getattr__":
+                    dynamic = True
+            elif isinstance(n, ast.Assign):
+                for t in n.targets:
+                    if (isinstance(t, ast.Subscript) and isinstance(t.value, ast.Call)
+                            and isinstance(t.value.func, ast.Name) and t.value.func.id == "globals"):
+                        dynamic = True
+                    for sub in ast.walk(t):
+                        if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store):
+                            names.add(sub.id)
+                for sub in ast.walk(n.value):
+                    if isinstance(sub, ast.NamedExpr):
+                        names.add(sub.target.id)
+            elif isinstance(n, (ast.AnnAssign, ast.AugAssign)):
+                if isinstance(n.target, ast.Name):
+                    names.add(n.target.id)
+            elif isinstance(n, ast.Import):
+                for a in n.names:
+                    names.add(a.asname or a.name.split(".")[0])
+            elif isinstance(n, ast.ImportFrom):
+                for a in n.names:
+                    if a.name == "*":
+                        dynamic = True
+                    else:
+                        names.add(a.asname or a.name)
+            elif isinstance(n, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith, ast.Try)):
+                for attr in ("body", "orelse", "finalbody"):
+                    scan(getattr(n, attr, ()))
+                for h in getattr(n, "handlers", ()):
+                    if h.name:
+                        names.add(h.name)
+                    scan(h.body)
+                if isinstance(n, (ast.For, ast.AsyncFor)):
+                    for sub in ast.walk(n.target):
+                        if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store):
+                            names.add(sub.id)
+                if isinstance(n, (ast.With, ast.AsyncWith)):
+                    for item in n.items:
+                        if item.optional_vars:
+                            for sub in ast.walk(item.optional_vars):
+                                if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store):
+                                    names.add(sub.id)
+            elif hasattr(ast, "Match") and isinstance(n, ast.Match):
+                for case in n.cases:
+                    scan(case.body)
+            elif isinstance(n, ast.Expr) and isinstance(n.value, ast.Call):
+                fn = n.value.func
+                if isinstance(fn, ast.Name) and fn.id in ("setattr", "exec"):
+                    dynamic = True
+                elif (isinstance(fn, ast.Attribute) and fn.attr == "update"
+                        and isinstance(fn.value, ast.Call) and isinstance(fn.value.func, ast.Name)
+                        and fn.value.func.id == "globals"):
+                    dynamic = True
+
+    scan(tree.body)
+    return names, dynamic
+
+
+def _resolve_module(caller_path, mod_name, level, all_py_set, by_stem):
+    """Resolve an import target from `caller_path` to a repo-relative `.py` path in `all_py_set`, or None."""
+    caller_dir = os.path.dirname(caller_path)
+    if level > 0:
+        parts = caller_dir.split("/") if caller_dir else []
+        up = level - 1
+        if up > len(parts):
+            return None
+        base = "/".join(parts[:len(parts) - up]) if up else caller_dir
+        if not mod_name:
+            cand = (base + "/__init__.py") if base else "__init__.py"
+            return cand if cand in all_py_set else None
+        rel = mod_name.replace(".", "/")
+        for suffix in (".py", "/__init__.py"):
+            cand = f"{base}/{rel}{suffix}" if base else f"{rel}{suffix}"
+            if cand in all_py_set:
+                return cand
+        return None
+    if not mod_name:
+        return None
+    if "." in mod_name:
+        rel = mod_name.replace(".", "/")
+        for suffix in (".py", "/__init__.py"):
+            cand = f"{caller_dir}/{rel}{suffix}" if caller_dir else f"{rel}{suffix}"
+            if cand in all_py_set:
+                return cand
+        matches = [p for p in all_py_set
+                   if p.endswith("/" + rel + ".py") or p == rel + ".py"
+                   or p.endswith("/" + rel + "/__init__.py") or p == rel + "/__init__.py"]
+        return matches[0] if len(matches) == 1 else None
+    for suffix in (".py", "/__init__.py"):
+        cand = f"{caller_dir}/{mod_name}{suffix}" if caller_dir else f"{mod_name}{suffix}"
+        if cand in all_py_set:
+            return cand
+    if mod_name in sys.stdlib_module_names:
+        return None
+    cands = by_stem.get(mod_name, ())
+    return cands[0] if len(cands) == 1 else None
+
+
+def _handler_catches(handlers, names):
+    for h in handlers:
+        if h.type is None:
+            return True
+        for sub in ast.walk(h.type):
+            if isinstance(sub, ast.Name) and sub.id in names:
+                return True
+    return False
+
+
+def _collect_import_refs(caller_path, src, all_py_set, by_stem, deleted_py, deleted_by_stem):
+    """Parse `caller_path` and return (imported_modules, attr_refs, deleted_imports).
+    imported_modules: set of resolved callee paths (outside try/except ImportError).
+    attr_refs: list of (callee_path, attr_name, kind) where kind is 'import' or 'attr'.
+    deleted_imports: set of paths in `deleted_py` imported outside try/except ImportError."""
+    tree = ast.parse(src)
+    imported_modules = set()
+    attr_refs = []
+    deleted_imports = set()
+
+    def resolve_any(mod_name, level):
+        found = _resolve_module(caller_path, mod_name, level, all_py_set, by_stem)
+        if found:
+            return found, False
+        if deleted_py:
+            gone = _resolve_module(caller_path, mod_name, level, deleted_py, deleted_by_stem)
+            if gone:
+                return gone, True
+        return None, False
+
+    def walk_scope(stmts, outer_aliases, in_import_try=False, in_attr_try=False, guarded_attrs=frozenset()):
+        aliases = dict(outer_aliases)
+        guarded = set(guarded_attrs)
+        for n in stmts:
+            for sub in ast.walk(n):
+                if (isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name)
+                        and sub.func.id == "hasattr" and len(sub.args) == 2
+                        and isinstance(sub.args[0], ast.Name)
+                        and isinstance(sub.args[1], ast.Constant)
+                        and isinstance(sub.args[1].value, str)):
+                    guarded.add((sub.args[0].id, sub.args[1].value))
+
+        def scan_expr(node, cur_aliases, cur_attr_try):
+            if node is None:
+                return
+            if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load):
+                if isinstance(node.value, ast.Name) and node.value.id in cur_aliases:
+                    if not cur_attr_try and (node.value.id, node.attr) not in guarded and node.attr not in _DUNDER_ATTRS:
+                        attr_refs.append((cur_aliases[node.value.id], node.attr, "attr"))
+                scan_expr(node.value, cur_aliases, cur_attr_try)
+                return
+            if isinstance(node, ast.Lambda):
+                params = {a.arg for a in node.args.posonlyargs + node.args.args + node.args.kwonlyargs}
+                if node.args.vararg:
+                    params.add(node.args.vararg.arg)
+                if node.args.kwarg:
+                    params.add(node.args.kwarg.arg)
+                scan_expr(node.body, {k: v for k, v in cur_aliases.items() if k not in params}, cur_attr_try)
+                return
+            for child in ast.iter_child_nodes(node):
+                scan_expr(child, cur_aliases, cur_attr_try)
+
+        for n in stmts:
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    local = a.asname or a.name.split(".")[0]
+                    target, is_del = resolve_any(a.name if a.asname else a.name.split(".")[0], 0)
+                    if is_del:
+                        aliases.pop(local, None)
+                        if not in_import_try:
+                            deleted_imports.add(target)
+                    elif target:
+                        aliases[local] = target
+                        if not in_import_try:
+                            imported_modules.add(target)
+                    else:
+                        aliases.pop(local, None)
+            elif isinstance(n, ast.ImportFrom):
+                if n.module is None and n.level > 0:
+                    for a in n.names:
+                        if a.name == "*":
+                            continue
+                        local = a.asname or a.name
+                        sub_mod, is_del = resolve_any(a.name, n.level)
+                        if is_del:
+                            aliases.pop(local, None)
+                            if not in_import_try:
+                                deleted_imports.add(sub_mod)
+                        elif sub_mod:
+                            aliases[local] = sub_mod
+                            if not in_import_try:
+                                imported_modules.add(sub_mod)
+                        else:
+                            aliases.pop(local, None)
+                            pkg, pkg_del = resolve_any(None, n.level)
+                            if pkg_del:
+                                if not in_import_try:
+                                    deleted_imports.add(pkg)
+                            elif pkg and not in_import_try:
+                                imported_modules.add(pkg)
+                                attr_refs.append((pkg, a.name, "import"))
+                else:
+                    target, is_del = resolve_any(n.module, n.level)
+                    if is_del:
+                        if not in_import_try:
+                            deleted_imports.add(target)
+                        for a in n.names:
+                            if a.name != "*":
+                                aliases.pop(a.asname or a.name, None)
+                        continue
+                    if target and not in_import_try:
+                        imported_modules.add(target)
+                    for a in n.names:
+                        if a.name == "*":
+                            continue
+                        local = a.asname or a.name
+                        sub_mod, sub_del = resolve_any(f"{n.module}.{a.name}" if n.module else a.name, n.level)
+                        if sub_del:
+                            aliases.pop(local, None)
+                            if not in_import_try:
+                                deleted_imports.add(sub_mod)
+                        elif sub_mod:
+                            aliases[local] = sub_mod
+                            if not in_import_try:
+                                imported_modules.add(sub_mod)
+                        else:
+                            aliases.pop(local, None)
+                            if target and not in_import_try:
+                                attr_refs.append((target, a.name, "import"))
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                for dec in n.decorator_list:
+                    scan_expr(dec, aliases, in_attr_try)
+                for d in n.args.defaults + [x for x in n.args.kw_defaults if x is not None]:
+                    scan_expr(d, aliases, in_attr_try)
+                aliases.pop(n.name, None)
+                params = {a.arg for a in n.args.posonlyargs + n.args.args + n.args.kwonlyargs}
+                if n.args.vararg:
+                    params.add(n.args.vararg.arg)
+                if n.args.kwarg:
+                    params.add(n.args.kwarg.arg)
+                walk_scope(n.body, {k: v for k, v in aliases.items() if k not in params}, False, in_attr_try, guarded)
+            elif isinstance(n, ast.ClassDef):
+                for dec in n.decorator_list:
+                    scan_expr(dec, aliases, in_attr_try)
+                for b in n.bases:
+                    scan_expr(b, aliases, in_attr_try)
+                aliases.pop(n.name, None)
+                walk_scope(n.body, dict(aliases), False, in_attr_try, guarded)
+            elif isinstance(n, ast.Try):
+                catches_imp = _handler_catches(n.handlers, ("ImportError", "ModuleNotFoundError", "Exception", "BaseException"))
+                catches_attr = _handler_catches(n.handlers, ("AttributeError", "Exception", "BaseException"))
+                walk_scope(n.body, aliases, in_import_try or catches_imp, in_attr_try or catches_attr, guarded)
+                for h in n.handlers:
+                    walk_scope(h.body, aliases, in_import_try, in_attr_try, guarded)
+                walk_scope(n.orelse, aliases, in_import_try, in_attr_try, guarded)
+                walk_scope(n.finalbody, aliases, in_import_try, in_attr_try, guarded)
+            elif isinstance(n, (ast.If, ast.While)):
+                scan_expr(n.test, aliases, in_attr_try)
+                walk_scope(n.body, aliases, in_import_try, in_attr_try, guarded)
+                walk_scope(n.orelse, aliases, in_import_try, in_attr_try, guarded)
+            elif isinstance(n, (ast.For, ast.AsyncFor)):
+                scan_expr(n.iter, aliases, in_attr_try)
+                for sub in ast.walk(n.target):
+                    if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store):
+                        aliases.pop(sub.id, None)
+                walk_scope(n.body, aliases, in_import_try, in_attr_try, guarded)
+                walk_scope(n.orelse, aliases, in_import_try, in_attr_try, guarded)
+            elif isinstance(n, (ast.With, ast.AsyncWith)):
+                for item in n.items:
+                    scan_expr(item.context_expr, aliases, in_attr_try)
+                    if item.optional_vars:
+                        for sub in ast.walk(item.optional_vars):
+                            if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store):
+                                aliases.pop(sub.id, None)
+                walk_scope(n.body, aliases, in_import_try, in_attr_try, guarded)
+            elif hasattr(ast, "Match") and isinstance(n, ast.Match):
+                scan_expr(n.subject, aliases, in_attr_try)
+                for case in n.cases:
+                    walk_scope(case.body, aliases, in_import_try, in_attr_try, guarded)
+            elif isinstance(n, ast.Assign):
+                scan_expr(n.value, aliases, in_attr_try)
+                for t in n.targets:
+                    if isinstance(t, ast.Name):
+                        aliases.pop(t.id, None)
+            else:
+                scan_expr(n, aliases, in_attr_try)
+
+    walk_scope(tree.body, {})
+    return imported_modules, attr_refs, deleted_imports
+
+
+def _stem_of(path):
+    base = os.path.basename(path)
+    return os.path.basename(os.path.dirname(path)) if base == "__init__.py" else base[:-3]
+
+
+def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_py, hand_paths=()):
+    """Check that Python files in the post-overlay tree import together and no overlaid/dropped file breaks a caller's
+    imports or module attribute accesses. -> sorted list of (caller_path, callee_path, detail)."""
+    overlaid_py = {p for p in overlaid_py if is_code(p) and p.endswith(".py")}
+    if not overlaid_py:
+        return []
+    hand_set = {p for p in hand_paths if is_code(p) and p.endswith(".py")}
+
+    # Build the post-overlay set of pipeline .py files from target_rev + overlay_desired + hand_set.
+    tree_out = _git(repo, "ls-tree", "-r", "-z", "--name-only", target_rev, check=False).stdout
+    all_py = {p for p in tree_out.split("\0") if p and is_code(p) and p.endswith(".py")}
+    deleted_py = set()
+    for p, desired in overlay_desired.items():
+        if not (is_code(p) and p.endswith(".py")):
+            continue
+        if desired is None:
+            if p in all_py:
+                all_py.discard(p)
+                deleted_py.add(p)
+        else:
+            all_py.add(p)
+    for p in hand_set:
+        if os.path.isfile(os.path.join(repo, p)):
+            all_py.add(p)
+            deleted_py.discard(p)
+
+    by_stem = {}
+    for p in sorted(all_py):
+        by_stem.setdefault(_stem_of(p), []).append(p)
+    deleted_by_stem = {}
+    for p in sorted(deleted_py):
+        deleted_by_stem.setdefault(_stem_of(p), []).append(p)
+
+    # Files whose bytes differ between head_rev and target_rev (not yet checked out when head_rev != target_rev).
+    diff_py = set()
+    if head_rev and target_rev and head_rev != target_rev:
+        diff_out = _git(repo, "diff", "--name-only", "-z", "--no-renames", head_rev, target_rev, check=False).stdout
+        diff_py = {p for p in diff_out.split("\0") if p and is_code(p) and p.endswith(".py")}
+
+    # Candidate callers: overlaid files, hand files, head..target changed files, plus worktree files mentioning any
+    # overlaid/deleted module stem.
+    watch_py = overlaid_py | deleted_py
+    stems = sorted({_stem_of(p) for p in watch_py})
+    candidates = set(overlaid_py) | (hand_set & all_py) | (diff_py & all_py)
+    existing_dirs = [d for d in CODE_DIRS if os.path.isdir(os.path.join(repo, d.rstrip("/")))]
+    if stems and existing_dirs:
+        grep_args = ["grep", "-l", "-F"]
+        for s in stems:
+            grep_args += ["-e", s]
+        grep_args += ["--", *existing_dirs]
+        r = _git(repo, *grep_args, check=False)
+        if r.returncode == 0:
+            for ln in r.stdout.splitlines():
+                if ln in all_py:
+                    candidates.add(ln)
+
+    src_cache = {}
+
+    def read_source(path):
+        if path in src_cache:
+            return src_cache[path]
+        if path in hand_set:
+            full = os.path.join(repo, path)
+            if os.path.isfile(full):
+                with open(full, encoding="utf-8", errors="replace") as fh:
+                    text = fh.read()
+            else:
+                text = None
+        elif path in overlay_desired:
+            desired = overlay_desired[path]
+            if desired is None:
+                text = None
+            else:
+                blob = desired.split()[1]
+                text = _git(repo, "cat-file", "blob", blob, binary=True).stdout.decode("utf-8", errors="replace")
+        elif path in diff_py:
+            r = _git(repo, "cat-file", "blob", f"{target_rev}:{path}", check=False, binary=True)
+            text = r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else None
+        else:
+            full = os.path.join(repo, path)
+            if os.path.isfile(full):
+                with open(full, encoding="utf-8", errors="replace") as fh:
+                    text = fh.read()
+            else:
+                r = _git(repo, "cat-file", "blob", f"{target_rev}:{path}", check=False, binary=True)
+                text = r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else None
+        src_cache[path] = text
+        return text
+
+    exports_cache = {}
+
+    def get_exports(path):
+        if path in exports_cache:
+            return exports_cache[path]
+        src = read_source(path)
+        if src is None:
+            res = (None, "module missing")
+        else:
+            try:
+                res = (_module_exports(src), None)
+            except SyntaxError as e:
+                res = (None, f"cannot parse imported module ({e.msg})")
+        exports_cache[path] = res
+        return res
+
+    # Fast pre-filter for non-overlaid candidates: only parse files with an import/from statement naming a watched stem.
+    stem_alt = "|".join(re.escape(s) for s in stems)
+    import_hint = re.compile(
+        r"(?:^|\n)[ \t]*(?:import|from)[ \t][^\n]*(?:\([^)]*\))?[^\n]*\b(?:" + stem_alt + r")\b"
+        r"|from[ \t]+[^\n]+?[ \t]+import[ \t]*\([^)]*\b(?:" + stem_alt + r")\b",
+        re.DOTALL,
+    ) if stems else None
+
+    problems = set()
+    for caller in sorted(candidates):
+        src = read_source(caller)
+        if not src:
+            continue
+        if caller not in overlaid_py and import_hint is not None and not import_hint.search(src):
+            continue
+        try:
+            imported_mods, attr_refs, deleted_imps = _collect_import_refs(
+                caller, src, all_py, by_stem, deleted_py, deleted_by_stem)
+        except SyntaxError:
+            continue
+        for gone in deleted_imps:
+            if caller in overlaid_py or gone in watch_py:
+                problems.add((caller, gone, "module removed by overlay"))
+        bad_callees = set()
+        for callee in imported_mods:
+            if caller not in overlaid_py and callee not in watch_py:
+                continue
+            exp, err = get_exports(callee)
+            if err is not None:
+                problems.add((caller, callee, err))
+                bad_callees.add(callee)
+        for callee, attr_name, kind in attr_refs:
+            if caller not in overlaid_py and callee not in watch_py:
+                continue
+            if callee in bad_callees:
+                continue
+            exp, err = get_exports(callee)
+            if err is not None:
+                problems.add((caller, callee, err))
+                bad_callees.add(callee)
+                continue
+            names, dynamic = exp
+            if dynamic or attr_name in names:
+                continue
+            if callee.endswith("/__init__.py"):
+                pkg_dir = os.path.dirname(callee)
+                if f"{pkg_dir}/{attr_name}.py" in all_py or f"{pkg_dir}/{attr_name}/__init__.py" in all_py:
+                    continue
+            detail = f"cannot import name '{attr_name}'" if kind == "import" else f"missing attribute '{attr_name}'"
+            problems.add((caller, callee, detail))
+    return sorted(problems)
+
+
+def _alarm_incompatible(repo, root, msg, pointer=None, head=None, say=print):
+    """Raise OVERLAY_ALARM_KIND via incident.signal naming both incompatible files. -> error string or None."""
+    root = root or rm_root()
+    told_path = None
+    if not os.environ.get("RM_OPS_WATCH_DIR"):
+        if os.environ.get("RM_UNDER_SELFTEST") or os.path.realpath(root) != os.path.realpath("/home/mandrake/rm"):
+            told_path = os.path.join(root, "tip-check", "told.jsonl")
+            os.makedirs(os.path.dirname(told_path), exist_ok=True)
+    rimflow_dir = os.path.join(HERE, "..", "rimflow")
+    if rimflow_dir not in sys.path:
+        sys.path.insert(0, rimflow_dir)
+    import incident
+    alarm_text = (f"runner {repo} (pointer {(pointer or '?')[:12]}, head {(head or '?')[:12]}): {msg}")
+    try:
+        incident.signal({"incident": {"enabled": True}}, OVERLAY_ALARM_KIND, alarm_text, time.time(), path=told_path)
+    except (OSError, RuntimeError, ValueError) as e:
+        why = f"could not record overlay incompatibility alarm: {e}"
+        say("verified_pointer: WARNING: " + why)
+        return why
+    return None
+
+
 @dataclass
 class Overlay:
     repo: str
@@ -394,10 +892,75 @@ class Overlay:
     target: dict
     hand: list
     why: str | None
+    _checked_sig: tuple | None = field(default=None, init=False, repr=False)
 
     @property
     def protected(self):
         return self.snapshots.keys()
+
+    def _effective_state(self, effective_hand=None, transitions=None, laid=None):
+        hand_list = list(self.hand if effective_hand is None else effective_hand)
+        hand_set = set(hand_list)
+        overlay_desired = {}
+        overlaid_py = set()
+        if transitions is not None and laid is not None:
+            for rel, entry in laid.items():
+                overlay_desired[rel] = f"{entry['mode']} {entry['p']}"
+                if is_code(rel) and rel.endswith(".py"):
+                    overlaid_py.add(rel)
+            for rel, (desired, _snapshot) in transitions.items():
+                overlay_desired[rel] = desired
+                if is_code(rel) and rel.endswith(".py") and rel in laid:
+                    overlaid_py.add(rel)
+            # Also track overlaid deletions when laid is non-empty.
+            if overlaid_py:
+                for rel, (desired, _snapshot) in transitions.items():
+                    if desired is None and is_code(rel) and rel.endswith(".py"):
+                        overlay_desired[rel] = None
+        else:
+            for rel in self.snapshots:
+                if rel in hand_set:
+                    continue
+                entry = self.wanted.get(rel)
+                desired = f"{entry['mode']} {entry['p']}" if entry else self.target.get(rel)
+                overlay_desired[rel] = desired
+                if entry and is_code(rel) and rel.endswith(".py"):
+                    overlaid_py.add(rel)
+        return overlay_desired, overlaid_py, hand_list
+
+    def verify(self, head_rev=None, effective_hand=None, transitions=None, laid=None):
+        """Pure compatibility check for the post-overlay tree. -> list of (caller, callee, detail)."""
+        if self.why:
+            return []
+        overlay_desired, overlaid_py, hand_list = self._effective_state(effective_hand, transitions, laid)
+        if not overlaid_py:
+            return []
+        return check_overlay_imports(
+            self.repo, head_rev or self.head, self.head, overlay_desired, overlaid_py, hand_paths=hand_list)
+
+    def check_or_refuse(self, head_rev=None, say=print, effective_hand=None, transitions=None, laid=None):
+        """Verify overlay import compatibility; refuse (recording ok=False, raising an alarm naming both files, and
+        raising OverlayRefused) before laying any files if any caller/callee mismatch is found."""
+        if self.why:
+            return
+        overlay_desired, overlaid_py, hand_list = self._effective_state(effective_hand, transitions, laid)
+        if not overlaid_py:
+            return
+        sig = (tuple(sorted(overlaid_py)), tuple(sorted(hand_list)),
+               tuple(sorted((k, v) for k, v in overlay_desired.items() if is_code(k) and k.endswith(".py"))))
+        if self._checked_sig == sig:
+            return
+        problems = check_overlay_imports(
+            self.repo, head_rev or self.head, self.head, overlay_desired, overlaid_py, hand_paths=hand_list)
+        if problems:
+            parts = [f"{caller} -> {callee}: {detail}" for caller, callee, detail in problems[:5]]
+            extra = f" (+{len(problems) - 5} more)" if len(problems) > 5 else ""
+            msg = f"overlay files do not import together ({len(problems)} mismatch(es)): " + "; ".join(parts) + extra
+            _record_runner(self.repo, self.root, synced_at=_now_iso(), ok=False, rc=1, why=msg)
+            _alarm_incompatible(self.repo, self.root, msg, pointer=self.pointer, head=self.head, say=say)
+            say(f"verified_pointer: REFUSED: {msg}")
+            raise OverlayRefused(msg)
+        self._checked_sig = sig
 
     def apply(self, say=print):
         if self.why:
@@ -425,6 +988,7 @@ class Overlay:
                     mode, blob = snapshot.split()
                     head_blob = self.target[rel].split()[1] if rel in self.target else None
                     before[rel] = {"p": blob, "h": head_blob, "mode": mode}
+        self.check_or_refuse(head_rev=self.head, say=say, effective_hand=self.hand, transitions=transitions, laid=laid)
         record = {"pointer": self.pointer, "head": self.head, "at": _now_iso()}
         if transitions:
             # A retry can recognize both the previous file and a replacement already written before an interruption.
@@ -533,6 +1097,9 @@ def main(argv=None):
             return 0
         give_back(repo)
         return 0
+    except OverlayRefused as e:
+        print("verified_pointer: REFUSED: %s" % e)
+        return 1
     except (OSError, RuntimeError, subprocess.SubprocessError) as e:
         print("verified_pointer: COULD NOT LOOK: %s" % e)
         return 3
