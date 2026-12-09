@@ -9,7 +9,20 @@
 # seat_restart.enabled is true and lists the seat.
 seat="$1"; shift
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ "$#" -gt 1 ] && _store_vals="$(python3 "$here/../rimflow/seat_model.py" values --seat "$seat" 2>/dev/null)" && [ -n "$_store_vals" ]; then
+_seat_norm="${seat,,}"
+_seat_norm="${_seat_norm#seat:}"
+case "$_seat_norm" in
+  conductor|bench|messenger) _is_store_seat=1 ;;
+  *) _is_store_seat=0 ;;
+esac
+if [ "$#" -gt 1 ] && [ "$_is_store_seat" -eq 1 ]; then
+  _store_vals="$(python3 "$here/../rimflow/seat_model.py" values --seat "$seat")"
+  _sm_rc=$?
+  if [ "$_sm_rc" -ne 0 ] || [ -z "$_store_vals" ]; then
+    echo "[seat_loop] control store unreadable for seat $seat (exit $_sm_rc); refusing to launch with stale model" >&2
+    [ "$_sm_rc" -ne 0 ] && exit "$_sm_rc"
+    exit 3
+  fi
   IFS=$'\t' read -r _sm_model _sm_effort <<< "$_store_vals"
   _cmd=()
   _skip=""

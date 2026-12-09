@@ -246,6 +246,24 @@ def t_seat_restart_launch_line_carries_store_model_and_effort():
               and _flag_val(got_args, "--effort") == "medium",
               "messenger_loop.sh substitutes store model/effort into launch argv", (r.returncode, got_args, r.stderr))
 
+        # seat_loop.sh refreshes --model and --effort from the control store on initial launch
+        sl_out = os.path.join(TMP, "sl_args.txt")
+        sl_stub = os.path.join(TMP, "sl_stub.sh")
+        with open(sl_stub, "w", encoding="utf-8") as fh:
+            fh.write("#!/usr/bin/env bash\nprintf '%%s\\n' \"$@\" > %s\nexit 143\n" % sl_out)
+        os.chmod(sl_stub, 0o755)
+        sl_loop = os.path.join(REPO, "src", "RimMandrake", "Utils", "seat_loop.sh")
+        sl_env = dict(os.environ, RM_CONTROL_DB=db, RM_DISPATCHER_STATE=os.path.join(TMP, "sl_state"),
+                      SHELL="/bin/false")
+        os.makedirs(sl_env["RM_DISPATCHER_STATE"], exist_ok=True)
+        rs = subprocess.run(["bash", sl_loop, "BENCH", sl_stub, "--name", "CONDUCTOR", "--model", "sonnet",
+                             "--effort", "low", "--remote-control", "CONDUCTOR"],
+                            cwd=REPO, env=sl_env, capture_output=True, text=True, timeout=15)
+        sl_got = open(sl_out, encoding="utf-8").read().splitlines() if os.path.exists(sl_out) else []
+        check(rs.returncode == 0 and _flag_val(sl_got, "--model") == "claude-fable-5-2"
+              and _flag_val(sl_got, "--effort") == "high",
+              "seat_loop.sh substitutes store model/effort into BENCH launch argv", (rs.returncode, sl_got, rs.stderr))
+
 
 def t_unknown_seat_model_or_effort_is_refused_by_name():
     import control as C
@@ -304,6 +322,22 @@ def t_unreadable_store_fails_closed_at_launch():
                 got_sr = str(exc)
         check(got_sr is not None, "seat_restart.relaunch_argv fails closed on %s store" % label, got_sr)
 
+        sl_out = os.path.join(TMP, "sl_bad_%s.txt" % label)
+        sl_stub = os.path.join(TMP, "sl_bad_%s_stub.sh" % label)
+        with open(sl_stub, "w", encoding="utf-8") as fh:
+            fh.write("#!/usr/bin/env bash\nprintf '%%s\\n' \"$@\" > %s\nexit 143\n" % sl_out)
+        os.chmod(sl_stub, 0o755)
+        sl_loop = os.path.join(REPO, "src", "RimMandrake", "Utils", "seat_loop.sh")
+        sl_env = dict(os.environ, RM_CONTROL_DB=bad_path, RM_DISPATCHER_STATE=os.path.join(TMP, "sl_bad_state"),
+                      SHELL="/bin/false")
+        os.makedirs(sl_env["RM_DISPATCHER_STATE"], exist_ok=True)
+        rs = subprocess.run(["bash", sl_loop, "BENCH", sl_stub, "--name", "CONDUCTOR", "--model", "claude-fable-5-2",
+                             "--effort", "medium", "--remote-control", "CONDUCTOR"],
+                            cwd=REPO, env=sl_env, capture_output=True, text=True, timeout=15)
+        check(rs.returncode != 0 and not os.path.exists(sl_out) and bool((rs.stderr or "").strip()),
+              "seat_loop.sh fails closed on %s store without launching stale model" % label,
+              (rs.returncode, os.path.exists(sl_out), rs.stderr))
+
 
 def t_mod_model_pins_and_non_seat_windows_stay_unchanged():
     import control as C
@@ -328,6 +362,22 @@ def t_mod_model_pins_and_non_seat_windows_stay_unchanged():
         f_argv = SR.relaunch_argv("FOUNDRY", {"session_name": "AGENT FOUNDRY", "clone": TMP, "model": "sonnet"})
         check(_flag_val(f_argv, "--model") == "sonnet" and _flag_val(f_argv, "--effort") == "high",
               "non-store seat FOUNDRY keeps its cfg model and effort floor", f_argv[:-1])
+        # Non-store seat FOUNDRY in seat_loop.sh passes through argv unchanged
+        f_out = os.path.join(TMP, "sl_foundry.txt")
+        f_stub = os.path.join(TMP, "sl_foundry_stub.sh")
+        with open(f_stub, "w", encoding="utf-8") as fh:
+            fh.write("#!/usr/bin/env bash\nprintf '%%s\\n' \"$@\" > %s\nexit 143\n" % f_out)
+        os.chmod(f_stub, 0o755)
+        sl_loop = os.path.join(REPO, "src", "RimMandrake", "Utils", "seat_loop.sh")
+        f_env = dict(os.environ, RM_CONTROL_DB=os.path.join(TMP, "missing_for_foundry.db"),
+                     RM_DISPATCHER_STATE=os.path.join(TMP, "sl_foundry_state"), SHELL="/bin/false")
+        os.makedirs(f_env["RM_DISPATCHER_STATE"], exist_ok=True)
+        rf = subprocess.run(["bash", sl_loop, "FOUNDRY", f_stub, "--name", "AGENT FOUNDRY", "--model", "sonnet",
+                             "--effort", "high", "--remote-control", "AGENT FOUNDRY"],
+                            cwd=REPO, env=f_env, capture_output=True, text=True, timeout=15)
+        f_got = open(f_out, encoding="utf-8").read().splitlines() if os.path.exists(f_out) else []
+        check(rf.returncode == 0 and _flag_val(f_got, "--model") == "sonnet" and _flag_val(f_got, "--effort") == "high",
+              "seat_loop.sh passes non-store seat FOUNDRY argv through unchanged", (rf.returncode, f_got, rf.stderr))
         # Non-store tile HESTIA keeps Opus high
         h_line = W.launch_line("HESTIA").split()
         check(_flag_val(h_line, "--model") == "opus" and _flag_val(h_line, "--effort") == "high",
