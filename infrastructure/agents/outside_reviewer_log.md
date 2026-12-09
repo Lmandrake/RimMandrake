@@ -6927,3 +6927,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-07-keep-judge-authority/boundary.md` whole alongside `src/RimMandrake/rimflow/selftest_judge_authority.py` (whole), `src/RimMandrake/rimflow/look_judge_calibration.py` (whole), `src/RimMandrake/rimflow/art_walk_look_calibration.py` (whole), `src/RimMandrake/rimflow/judge_beside.py` (`route_judge_look`, `prepare`, `look`), and `src/RimMandrake/rimflow/maturation_dispatch.py` (`look_cal_unit`). Verified all 10 promises including `a-planted-look-calibration-passes-the-one-mod-rule-as-pipeline-work` match 1:1 with their tests (`boundary_check.py`: `promises covered 10 of 10`; `selftest_judge_authority.py`: `0 failure(s)`; `code_review_status.py check` reads `CLEAN` on both `judge_calibration_watch.py` and `refusal_contract.py`), confirming pipeline calibrations pass `work="pipeline"`, pin the local host without a live game or mod/stage scope, pass `one_mod_rule` and mod/stage game-content pauses while real game looks still refuse `NOT ADVANCING`, and refuse global `pipe off all` or local `claude_pause` before `JB.prepare` launches any model call. Marked clean at `db6ade0592f`; `gemini_scan_census.py --list` now exits 0 (`RESULT: 0 left of 2377 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 08:26:14 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 840a01755 -> a96751345`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2377 matched`: read 2181, flagged 195 — 1 `.md`: `design/specs/2026-11-26-tick-clone-sync/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 scan of unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
