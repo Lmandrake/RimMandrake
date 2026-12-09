@@ -7162,3 +7162,11 @@ Outcome: CLEAN
 - what: Read updated `set_down_judge.json` whole against the judge-authority and registry-folder boundary pages. Valid JSON with 0 duplicate keys; `brief` names `roles/set_down_judge.md` and the 6 judge roots. All 26 planted cases match `set_down_cases.json` with `tolerate=3` and `last_run` agreement 25 of 26 (exit 0). Status reads `CALIBRATED` and `stale=True` (`d92a297bc7c3fac5` vs `d841f7a3fbf4680e`), and both selftests passed. Marked clean at `2e2e738c928` (`RESULT: 0 left of 2382 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Wed Dec  9 12:40:54 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED e8b7f27c2 -> 2dac9d5d8`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2382 matched`: read 2186, flagged 195 — `infrastructure/state/judge_calibration/set_down_judge.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 scan of unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
