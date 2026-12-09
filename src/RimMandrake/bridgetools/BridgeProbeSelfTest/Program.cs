@@ -21,7 +21,6 @@ namespace JawaBench.BridgeTools
         internal static string Fields() => "";
     }
 
-#if JAWA_RW17
     internal static class JawaBenchStallDump
     {
         internal static double LoaderSeconds;
@@ -34,8 +33,6 @@ namespace JawaBench.BridgeTools
         }
     }
 
-#endif
-
     internal static class Program
     {
         private static int failures;
@@ -46,15 +43,12 @@ namespace JawaBench.BridgeTools
             if (!ok) failures++;
         }
 
-#if JAWA_RW17
         private static async Task<Dictionary<int, double>> SampleThreads()
         {
             var reply = await JawaBenchTerrainTools.LoadStallProbe(new IRimBridgeContext(), CancellationToken.None);
             return JsonSerializer.SerializeToElement(reply).GetProperty("topThreads").EnumerateArray()
                 .ToDictionary(thread => thread.GetProperty("id").GetInt32(), thread => thread.GetProperty("cpuSeconds").GetDouble());
         }
-
-#endif
 
         private static async Task<int> Main()
         {
@@ -70,7 +64,6 @@ namespace JawaBench.BridgeTools
             var loose = owner.GetProperty("top")[0];
             var unowned = census.GetProperty("other")[0];
             var buckets = census.GetProperty("buckets");
-#if JAWA_RW17
             Check(new[] { totals, owner, loose, unowned }.All(row =>
                     row.GetProperty("gpuBytes").ValueKind == JsonValueKind.Null &&
                     row.GetProperty("cpuBytes").ValueKind == JsonValueKind.Null),
@@ -78,21 +71,13 @@ namespace JawaBench.BridgeTools
             Check(buckets.EnumerateObject().Count() == 5 &&
                   buckets.EnumerateObject().All(bucket => bucket.Value.ValueKind == JsonValueKind.Null),
                 "1.7 leaves each GPU bucket unknown");
-#else
-            Check(totals.GetProperty("cpuBytes").GetInt64() == 128 && totals.GetProperty("gpuBytes").GetInt64() == 128 &&
-                  owner.GetProperty("cpuBytes").GetInt64() == 64 && loose.GetProperty("cpuBytes").GetInt64() == 64 &&
-                  unowned.GetProperty("cpuBytes").GetInt64() == 64 && buckets.GetProperty("content").GetInt64() == 64,
-                "1.6 retains measured CPU and GPU bytes");
-#endif
 
-#if JAWA_RW17
             var first = await SampleThreads();
             JawaBenchStallDump.LoaderSeconds = 30;
             var second = await SampleThreads();
             Check(first.TryGetValue(9, out double before) && second.TryGetValue(9, out double after) &&
                   after - before == 30 && !second.ContainsKey(10),
                 "a spinning loader is visible in both snapshots even below eight older threads");
-#endif
             return failures == 0 ? 0 : 1;
         }
     }
@@ -172,14 +157,8 @@ namespace UnityEngine
         public int volumeDepth => 1;
         public int antiAliasing => 1;
         public bool IsCreated() => true;
-#if !JAWA_RW17
-        public Experimental.Rendering.GraphicsFormat depthStencilFormat => Experimental.Rendering.GraphicsFormat.None;
-#endif
     }
 
-#if !JAWA_RW17
-    internal sealed class CubemapArray : Texture { public int cubemapCount => 1; }
-#endif
     internal static class Resources
     {
         public static Texture[] Textures;
@@ -198,13 +177,6 @@ namespace UnityEngine.Rendering
 namespace UnityEngine.Experimental.Rendering
 {
     internal enum GraphicsFormat { None, Rgba }
-#if !JAWA_RW17
-    internal static class GraphicsFormatUtility
-    {
-        public static int ComputeMipmapSize(int w, int h, GraphicsFormat f) => ComputeMipmapSize(w, h, 1, f);
-        public static int ComputeMipmapSize(int w, int h, int d, GraphicsFormat f) => w * h * d * 4;
-    }
-#endif
 }
 
 namespace UnityEngine.Profiling

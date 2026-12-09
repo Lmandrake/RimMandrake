@@ -158,20 +158,9 @@ namespace JawaBench.BridgeTools
                 if (fi == null) { fieldErrors.Add("eventThread: field not found on this engine build"); return (object)"UNMEASURED (field not found)"; }
                 var t = fi.GetValue(null) as Thread;
                 if (t == null) return (object)"null (no async event thread)";
-                string stack = null, stackErr = null;
-                try
-                {
-#if JAWA_RW17
-                    // .NET 10 has no StackTrace(Thread, bool): another thread's stack cannot be read
-                    stackErr = "UNMEASURED: .NET 10 cannot read another thread's stack";
-#else
-#pragma warning disable CS0618 // deliberate: best-effort diagnostic on a possibly-stuck thread
-                    var st = new System.Diagnostics.StackTrace(t, false);
-#pragma warning restore CS0618
-                    stack = st.ToString();
-#endif
-                }
-                catch (Exception ex) { stackErr = ex.GetType().Name + ": " + ex.Message; }
+                // .NET 10 has no StackTrace(Thread, bool): another thread's stack cannot be read
+                string stack = null;
+                string stackErr = "UNMEASURED: .NET 10 cannot read another thread's stack";
                 return (object)new
                 {
                     alive = t.IsAlive,

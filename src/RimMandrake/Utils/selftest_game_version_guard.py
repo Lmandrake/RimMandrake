@@ -240,17 +240,22 @@ def _companion_build(w, game):
 
 
 def t_a_companion_build_for_a_game_of_another_version_is_refused(w):
-    """RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN: a build for ArchBig on 1.7 fell to the csproj's
-    default folder and failed with "Assembly-CSharp.dll not found", naming no version and no game."""
+    """RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN: a build for a game whose install reads another version
+    refuses before any write, naming the game, both versions, the setting and every game that reads the expected version."""
+    setting = os.path.join(w.tmp, "games_17_refuse.props")
+    _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
+                    "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
+    keep = w.env.get("RM_RIMWORLD_VERSION_FILE")
+    w.env["RM_RIMWORLD_VERSION_FILE"] = setting
     bgame = os.path.join(w.b_dir, "game")
-    _write(os.path.join(w.game_dir, "Version.txt"), NEW)
-    _write(os.path.join(bgame, "Version.txt"), OLD)
+    _write(os.path.join(w.game_dir, "Version.txt"), OLD)
+    _write(os.path.join(bgame, "Version.txt"), NEW)
     try:
         rc, out = _companion_build(w, "a")
         check(rc not in (0, None) and "REACHED THE BUILD" not in out and "WROTE" not in out and "ArchBig" in out
-              and "1.7.5028" in out and "1.6" in out and "RimWorldExpectedVersion" in out and "ArchSmall" in out,
-              "a companion build for ArchBig on 1.7 is refused before any write, naming the game, both versions, the "
-              "setting and the 1.6 game (rc %s: %s)" % (rc, out.strip()[-400:]))
+              and "1.6.4871" in out and "1.7" in out and "RimWorldExpectedVersion" in out and "ArchSmall" in out,
+              "a companion build for ArchBig on 1.6 is refused before any write, naming the game, both versions, the "
+              "setting and the 1.7 game (rc %s: %s)" % (rc, out.strip()[-400:]))
         _write(os.path.join(w.game_dir, "Version.txt"), "not a version\n")
         rc, out = _companion_build(w, "a")
         check(rc not in (0, None) and "REACHED THE BUILD" not in out and "could not be read" in out,
@@ -258,8 +263,12 @@ def t_a_companion_build_for_a_game_of_another_version_is_refused(w):
                   rc, out.strip()[-300:]))
         rc, out = _companion_build(w, "b")
         check("REACHED THE BUILD against " + bgame in out and "WROTE" in out,
-              "a companion build for ArchSmall on 1.6 goes on against its own install (rc %s: %s)" % (rc, out.strip()[-300:]))
+              "a companion build for ArchSmall on 1.7 goes on against its own install (rc %s: %s)" % (rc, out.strip()[-300:]))
     finally:
+        if keep is None:
+            w.env.pop("RM_RIMWORLD_VERSION_FILE", None)
+        else:
+            w.env["RM_RIMWORLD_VERSION_FILE"] = keep
         _write(os.path.join(w.game_dir, "Version.txt"), OLD)
         shutil.rmtree(bgame, ignore_errors=True)
 
@@ -272,9 +281,9 @@ _TARGET_STUB = ("import sys, build as B\n"
 
 
 def t_the_companion_targets_the_version_its_game_expects(w):
-    """RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX: the games run 1.7 and the companion's
-    main target is 1.7; ArchSmall, kept on 1.6 by game_versions.json until Ignition's item closes, still gets a 1.6
-    build. The build targets the version its own game expects, never the project's alone."""
+    """RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX: all games run 1.7 and the 1.6
+    companion build is deleted. A build for a 1.7 game targets 1.7; a game kept on 1.6 in game_versions.json is refused
+    (builds only for 1.7), and a 1.7 game whose install reads 1.6 is refused."""
     setting = os.path.join(w.tmp, "games_17.props")
     _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
                     "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
@@ -294,8 +303,10 @@ def t_the_companion_targets_the_version_its_game_expects(w):
         check("REACHED THE BUILD against %s for RimWorld 1.7" % w.game_dir in out,
               "a companion build for ArchBig on 1.7 goes on, targeting 1.7 (rc %s: %s)" % (rc, out.strip()[-300:]))
         rc, out = build("b")
-        check("REACHED THE BUILD against %s for RimWorld 1.6" % bgame in out,
-              "a companion build for ArchSmall kept on 1.6 goes on, targeting 1.6 (rc %s: %s)" % (rc, out.strip()[-300:]))
+        check(rc not in (0, None) and "REACHED THE BUILD" not in out and "ArchSmall" in out
+              and "1.6.4871" in out and "builds only for 1.7" in out,
+              "a companion build for a game kept on 1.6 is refused now that the 1.6 companion is gone (rc %s: %s)" % (
+                  rc, out.strip()[-300:]))
         _write(os.path.join(w.game_dir, "Version.txt"), OLD)
         rc, out = build("a")
         check(rc not in (0, None) and "REACHED THE BUILD" not in out and "ArchBig" in out and "1.7" in out,
@@ -611,22 +622,28 @@ def t_the_companion_project_uses_its_target_layout(tmp):
     project = os.path.join(bridge, "JawaBench.BridgeTools.csproj")
     if dotnet.endswith(".exe"):
         project = subprocess.check_output(["wslpath", "-w", project], text=True).strip()
-    for version, framework, managed in (
-        ("1.6", "net472", "GAME/RimWorldWin64_Data/Managed"),
-        ("1.7", "net10.0", "GAME"),
-    ):
-        result = subprocess.run(
-            [dotnet, "msbuild", project, "-nologo", "-p:RimWorldDir=GAME", "-p:JawaRimWorld=" + version,
-             "-getProperty:TargetFramework,RimWorldManagedDir,DefineConstants"],
-            capture_output=True, text=True, timeout=60,
-            env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
-        )
-        props = json.loads(result.stdout)["Properties"] if result.returncode == 0 else {}
-        check(props.get("TargetFramework") == framework
-              and props.get("RimWorldManagedDir", "").replace(chr(92), "/") == managed
-              and ("JAWA_RW17" in props.get("DefineConstants", "").split(";")) == (version == "1.7"),
-              "the real companion project has the RimWorld %s framework, assembly layout and symbol (%s)" %
-              (version, props or (result.stdout + result.stderr).strip()))
+    env = {**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"}
+    result = subprocess.run(
+        [dotnet, "msbuild", project, "-nologo", "-p:RimWorldDir=GAME",
+         "-getProperty:TargetFramework,RimWorldManagedDir,RimBridgeSdkDir,HarmonyDir,DefineConstants"],
+        capture_output=True, text=True, timeout=60, env=env,
+    )
+    props = json.loads(result.stdout)["Properties"] if result.returncode == 0 else {}
+    sdk_dir = props.get("RimBridgeSdkDir", "").replace(chr(92), "/")
+    harm_dir = props.get("HarmonyDir", "").replace(chr(92), "/")
+    check(props.get("TargetFramework") == "net10.0"
+          and props.get("RimWorldManagedDir", "").replace(chr(92), "/") == "GAME"
+          and sdk_dir.endswith("/1.7/Assemblies") and harm_dir.endswith("/1.7/Assemblies")
+          and "JAWA_RW17" not in props.get("DefineConstants", "").split(";"),
+          "the real companion project builds net10.0 against 1.7 root/SDK/Harmony with no JAWA_RW17 switch (%s)" %
+          (props or (result.stdout + result.stderr).strip()))
+    refused = subprocess.run(
+        [dotnet, "msbuild", project, "-nologo", "-t:JawaRimWorldUnknown", "-p:JawaRimWorld=1.6"],
+        capture_output=True, text=True, timeout=60, env=env,
+    )
+    out = (refused.stdout + refused.stderr).strip()
+    check(refused.returncode != 0 and "1.7 only" in out,
+          "passing -p:JawaRimWorld=1.6 to the companion project fails (rc %s: %s)" % (refused.returncode, out[-300:]))
 
 
 def t_the_companion_scanner_accepts_waylith_types(tmp):
@@ -671,8 +688,8 @@ def t_companion_probe_uses_a_net10_sdk(tmp):
         with patch.dict(t_companion_probes_report_only_measured_values.__globals__, FAILS=[], UNREAD=[]):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 t_companion_probes_report_only_measured_values(tmp)
-        check(runs == [separate, separate] and "FAIL" not in out.getvalue(),
-              "both net10.0 fixtures use RM_DOTNET10 even with SDK 8 on PATH (%r: %s)" %
+        check(runs == [separate] and "FAIL" not in out.getvalue(),
+              "the net10.0 probe fixture uses RM_DOTNET10 even with SDK 8 on PATH (%r: %s)" %
               (runs, out.getvalue().strip()))
 
 
@@ -699,24 +716,19 @@ def t_companion_probes_report_only_measured_values(tmp):
 
     sources = ["BridgeProbeSelfTest/Program.cs", "JawaBench.BridgeTools/JawaBenchTextureMemoryTools.cs",
                "JawaBench.BridgeTools/JawaBenchLoadStallProbe.cs"]
-    items = "".join("<Compile Include=%s%s />" % (
-        quoteattr(build_path(os.path.join(bridge, f))),
-        " Condition=\"'$(DefineConstants)' == 'JAWA_RW17'\"" if f.endswith("JawaBenchLoadStallProbe.cs") else "",
-    ) for f in sources)
+    items = "".join("<Compile Include=%s />" % quoteattr(build_path(os.path.join(bridge, f))) for f in sources)
     project = os.path.join(tmp, "bridge_probe_fixture", "probe.csproj")
     _write(project, '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
                     '<TargetFramework>net10.0</TargetFramework></PropertyGroup>'
                     '<ItemGroup>%s</ItemGroup></Project>' % items)
-    for version, constants in (("1.7", "JAWA_RW17"), ("1.6", "")):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
-        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
-        result = winbuild.run_interop_captured(
-            [dotnet, "run", "--project", build_path(project), "-p:DefineConstants=" + constants],
-            capture_output=True, text=True, timeout=60,
-            env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
-        )
-        check(result.returncode == 0, "RimWorld %s probe fixture (%s)" %
-              (version, (result.stdout + result.stderr).strip()))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+    import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
+    result = winbuild.run_interop_captured(
+        [dotnet, "run", "--project", build_path(project)],
+        capture_output=True, text=True, timeout=60,
+        env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
+    )
+    check(result.returncode == 0, "RimWorld 1.7 probe fixture (%s)" % (result.stdout + result.stderr).strip())
 
 
 def msbuild_dotnet(candidates=None, *, preferred=None, minimum_sdk=None):

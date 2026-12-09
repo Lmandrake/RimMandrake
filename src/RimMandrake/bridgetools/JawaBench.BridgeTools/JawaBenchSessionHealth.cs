@@ -109,15 +109,11 @@ namespace JawaBench.BridgeTools
                   .Append(",\"unityReservedMB\":").Append(MB(UnityEngine.Profiling.Profiler.GetTotalReservedMemoryLong()))
                   .Append(",\"monoUsedMB\":").Append(MB(UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong()))
                   .Append(",\"monoHeapMB\":").Append(MB(UnityEngine.Profiling.Profiler.GetMonoHeapSizeLong()))
-#if JAWA_RW17
                   // 1.7 has no Profiler.GetAllocatedMemoryForGraphicsDriver: the 1.6 build met MissingMethodException when
                   // this method was JIT-compiled, so the whole TPS sampler stopped at its first tick
                   // (RIMMANDRAKE_OPEN_JAWABENCH_TEST_TOOLS_ON_ONE_SEVEN_SAVES). 0 is the readers' "not read"
                   // (game_health_check.py: "a release player reads 0").
                   .Append(",\"gfxMB\":0");
-#else
-                  .Append(",\"gfxMB\":").Append(MB(UnityEngine.Profiling.Profiler.GetAllocatedMemoryForGraphicsDriver()));
-#endif
             }
             catch { }
             try { sb.Append(",\"upS\":").Append(M.F(Time.realtimeSinceStartup, 1)); } catch { }

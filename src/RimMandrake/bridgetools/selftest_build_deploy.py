@@ -60,12 +60,13 @@ def clean_waits_for_stage_lock(B, tmp):
     if W is None or not B.STAGED:
         check(False, "clean_waits_for_stage_lock", "build.py is not on the staged route here (needs WSL)")
         return
-    saved = (W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.REPO_ROOT)
+    saved = (W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.REPO_ROOT, B.TARGET)
     try:
         W.BUILD_ROOT, W.LOCK_DIR = os.path.join(tmp, "stage_root"), os.path.join(tmp, "locks")
         B.REPO_ROOT = tmp
         B.ARTIFACT_DIR = os.path.join(tmp, "clone_art")          # never the clone's real artifacts
         B.src_hash_prop = lambda: "-p:JawaSrcHash=selftest"
+        B.TARGET = "1.7"
         calls = []
         W.stage_build = lambda *a, **k: (calls.append(k.get("dry_run")), (0, {}))[1]
         rel_art = os.path.relpath(B.ARTIFACT_DIR, B.REPO_ROOT)
@@ -75,16 +76,17 @@ def clean_waits_for_stage_lock(B, tmp):
         if not hasattr(W, "stage_lock"):
             check(False, "clean_waits_for_stage_lock", "winbuild has no stage_lock")
             return
-        with W.stage_lock("JawaBench"):                       # a peer build mid-compile
-            t = threading.Thread(target=lambda: B.build_staged(True, False), daemon=True)
-            t.start()
-            time.sleep(0.5)
-            survived = os.path.isdir(stage_art)
-        t.join(10)
+        with patch.dict(os.environ, {"RM_DOTNET10": sys.executable}):
+            with W.stage_lock("JawaBench"):                       # a peer build mid-compile
+                t = threading.Thread(target=lambda: B.build_staged(True, False), daemon=True)
+                t.start()
+                time.sleep(0.5)
+                survived = os.path.isdir(stage_art)
+            t.join(10)
         check(survived and not os.path.isdir(stage_art) and not os.path.isdir(B.ARTIFACT_DIR) and calls,
               "clean_waits_for_stage_lock", (survived, os.path.isdir(stage_art), calls))
     finally:
-        W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.REPO_ROOT = saved
+        W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.REPO_ROOT, B.TARGET = saved
 
 
 def foreign_checkout_status(B, tmp):
@@ -131,28 +133,36 @@ def build_compiles_against_the_game_it_deploys_to(B, tmp):
     steamapps = os.path.join(tmp, "steamapps")
     root_a = os.path.join(steamapps, "common", "RimWorld")
     for root in (root_a, root_b):
-        managed = os.path.join(root, "RimWorldWin64_Data", "Managed")
-        os.makedirs(managed)
-        with open(os.path.join(managed, "Assembly-CSharp.dll"), "wb") as f:
+        os.makedirs(root)
+        with open(os.path.join(root, "Assembly-CSharp.dll"), "wb") as f:
             f.write(b"MZ")
+
+    check(B.TARGETS == ("1.7",), "companion_targets_one_seven_only", B.TARGETS)
+    refused_16 = False
+    try:
+        B.dotnet_for("1.6")
+    except SystemExit:
+        refused_16 = True
+    check(refused_16, "dotnet_for_refuses_one_six", "dotnet_for('1.6') returned instead of refusing")
 
     for configured in (False, True):
         with patch.dict(os.environ):
             for env, _, _, _ in B._REFERENCE_DIRS:
                 os.environ.pop(env, None)
+            os.environ["RM_DOTNET10"] = sys.executable
             if configured:
                 os.environ["RM_STEAMAPPS"] = steamapps
             else:
                 os.environ.pop("RM_STEAMAPPS", None)
             for game, root in (("b", root_b), ("a", root_a)):
-                # TARGET: what version_refusal sets before a build; these fake installs are 1.6's layout
-                with patch.multiple(B, GAME=game, GAME_ROOT=root, TARGET="1.6",
+                # TARGET: what version_refusal sets before a build; these fake installs are 1.7's layout
+                with patch.multiple(B, GAME=game, GAME_ROOT=root, TARGET="1.7",
                                     src_hash_prop=lambda: "-p:JawaSrcHash=selftest"):
                     with patch.object(W, "stage_build", return_value=(0, {"stage": tmp})) as stage:
                         B.build_staged(False, False)
                     staged_args = stage.call_args.args[2]
 
-                    with patch.multiple(B, STAGED=False, WSL=False, DOTNET=sys.executable), \
+                    with patch.multiple(B, STAGED=False, WSL=False), \
                          patch.object(B, "sh", return_value=B.subprocess.CompletedProcess([], 0, "", "")) as dotnet:
                         B.build(False, False)
                     windows_args = dotnet.call_args.args[0]

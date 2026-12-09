@@ -64,25 +64,11 @@ namespace JawaBench.BridgeTools
 
         // RimWorld 1.7 (Waylith) has no GraphicsFormatUtility, RenderTexture.depthStencilFormat or CubemapArray: no GPU
         // size or derived CPU copy size is computed there. Both are reported as null, including GPU buckets.
-#if JAWA_RW17
         internal const bool GpuBlind = true;
-#else
-        internal const bool GpuBlind = false;
-#endif
 
         internal static long TexMipChainBytes(int w, int h, int d, int mips, GraphicsFormat f, bool is3D)
         {
-#if JAWA_RW17
             return 0;
-#else
-            long total = 0;
-            for (int m = 0; m < Math.Max(1, mips); m++)
-            {
-                int mw = Math.Max(1, w >> m), mh = Math.Max(1, h >> m), md = is3D ? Math.Max(1, d >> m) : 1;
-                total += (long)GraphicsFormatUtility.ComputeMipmapSize(mw, mh, md, f);
-            }
-            return total;
-#endif
         }
 
         private static TexRow MeasureTexture(Texture t)
@@ -97,11 +83,7 @@ namespace JawaBench.BridgeTools
             {
                 case UnityEngine.Rendering.TextureDimension.Cube: r.layers = 6; break;
                 case UnityEngine.Rendering.TextureDimension.CubeArray:
-#if JAWA_RW17
                     r.layers = 6 * Math.Max(1, (t as RenderTexture)?.volumeDepth ?? 1); break;
-#else
-                    r.layers = 6 * Math.Max(1, (t as CubemapArray)?.cubemapCount ?? (t as RenderTexture)?.volumeDepth ?? 1); break;
-#endif
                 case UnityEngine.Rendering.TextureDimension.Tex2DArray:
                     r.layers = Math.Max(1, (t as Texture2DArray)?.depth ?? (t as RenderTexture)?.volumeDepth ?? 1); break;
                 case UnityEngine.Rendering.TextureDimension.Tex3D:
@@ -112,12 +94,7 @@ namespace JawaBench.BridgeTools
             {
                 if (!rt.IsCreated()) { r.how = "rt-not-created"; return r; }
                 long colour = f == GraphicsFormat.None ? 0 : TexMipChainBytes(r.w, r.h, depth, r.mips, f, is3D) * (is3D ? 1 : r.layers);
-                long ds = 0;
-#if !JAWA_RW17
-                if (rt.depthStencilFormat != GraphicsFormat.None)
-                    ds = (long)GraphicsFormatUtility.ComputeMipmapSize(r.w, r.h, rt.depthStencilFormat) * (is3D ? depth : r.layers);
-#endif
-                r.gpu = (colour + ds) * Math.Max(1, rt.antiAliasing);
+                r.gpu = colour * Math.Max(1, rt.antiAliasing);
                 r.how = "rt";
             }
             else if (f == GraphicsFormat.None)

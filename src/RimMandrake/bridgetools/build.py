@@ -63,8 +63,6 @@ PROJECT = os.path.join(HERE, "JawaBench.BridgeTools", "JawaBench.BridgeTools.csp
 ARTIFACT_DIR = os.path.join(HERE, "artifacts", "BridgeTools", "JawaBench")
 DLL_NAME = "JawaBench.BridgeTools.dll"
 
-DOTNET = os.path.join(os.path.expanduser("~"), ".dotnet", "dotnet.exe")
-
 # Two routes. Under Windows python (repo on D:) everything is a `C:\...` path and dotnet.exe
 # builds in place. Under WSL python3 from an ext4 clone (git_workflow_plan_2026-10-01.md §2.3),
 # dotnet.exe cannot build a `\\wsl.localhost` path, so the project is staged on D: by
@@ -82,13 +80,12 @@ GAME_ROOT = ("/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld" if STA
 BRIDGETOOLS_ROOT = os.path.join(GAME_ROOT, "BridgeTools")
 DEPLOY_DIR = os.path.join(BRIDGETOOLS_ROOT, "JawaBench")
 GAME = "a"      # the game the deploy is for: a is Steam's install above; b has its own (aim)
-# The RimWorld major.minor this build targets: the version its game expects (version_refusal sets it). 1.7 is the main
-# target since 2026-12-04: net10.0 against the 1.7 install's own assemblies (Assembly-CSharp.dll at the install root,
-# UnityStubs.dll) and RimBridgeServer's and Harmony's 1.7 folders, with the .NET 10 SDK (dotnet_for). 1.6 (net472) is
-# built only for a game that game_versions.json keeps on 1.6 (ArchSmall until Ignition's item closes, ct_000606)
+# The RimWorld major.minor this build targets: 1.7 only (version_refusal sets it). net10.0 against the 1.7 install's
+# own assemblies (Assembly-CSharp.dll at the install root, UnityStubs.dll) and RimBridgeServer's and Harmony's 1.7
+# folders, with the .NET 10 SDK (dotnet_for). The 1.6 (net472) companion branch was deleted once every game moved to 1.7
 # (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX).
 TARGET = None
-TARGETS = ("1.6", "1.7")
+TARGETS = ("1.7",)
 
 
 def _game_name():
@@ -163,11 +160,11 @@ DOTNET10_ENV = "RM_DOTNET10"     # a dotnet.exe with the .NET 10 SDK (a /mnt pat
 
 
 def dotnet_for(target):
-    """The dotnet.exe that builds `target`: None for 1.6 (each route's own default, SDK 8); for 1.7 RM_DOTNET10, else
-    <user>/.dotnet10/dotnet.exe. The SDK 10 is kept out of the shared <user>/.dotnet so every other build keeps SDK 8
-    (2026-12-04). Exits naming both places when none is there."""
+    """The dotnet.exe that builds `target` (1.7 only): RM_DOTNET10, else <user>/.dotnet10/dotnet.exe. The SDK 10 is kept
+    out of the shared <user>/.dotnet so every other build keeps SDK 8 (2026-12-04). Exits naming both places when none
+    is there, or when another target is requested."""
     if target != "1.7":
-        return None
+        sys.exit("BUILD REFUSED: the companion builds for RimWorld 1.7 only (got %r)" % (target,))
     env = os.environ.get(DOTNET10_ENV, "").strip()
     if env:
         if not os.path.isfile(env):
@@ -185,9 +182,8 @@ def dotnet_for(target):
 
 
 def _managed_ok(root):
-    """The install at root holds the assemblies the TARGET build compiles against."""
-    rel = ("Assembly-CSharp.dll",) if TARGET == "1.7" else ("RimWorldWin64_Data", "Managed", "Assembly-CSharp.dll")
-    return os.path.isfile(os.path.join(root, *rel))
+    """The install at root holds the 1.7 assemblies the companion compiles against."""
+    return os.path.isfile(os.path.join(root, "Assembly-CSharp.dll"))
 
 
 # Anything in this list appearing in the output folder is a build error, not a
@@ -329,7 +325,7 @@ def build(clean, gm):
             "    cd /mnt/d/Luke/dev/RimMandrake && python.exe src/RimMandrake/bridgetools/build.py\n"
             "dotnet.exe cannot accept a /mnt/... project path, and every deploy\n"
             "path in this script is Windows-native.")
-    dotnet = dotnet_for(TARGET) or DOTNET
+    dotnet = dotnet_for(TARGET)
     if not os.path.exists(dotnet):
         sys.exit("dotnet not found at %s (it is not on PATH by design)" % dotnet)
     if clean and os.path.isdir(ARTIFACT_DIR):

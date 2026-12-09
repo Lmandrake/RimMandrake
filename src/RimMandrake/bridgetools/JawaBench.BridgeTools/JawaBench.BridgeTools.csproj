@@ -23,31 +23,19 @@
   -->
 
   <!--
-    THE RIMWORLD THIS BUILD TARGETS: JawaRimWorld, 1.7 by default (bridgetools/build.py passes the version of the
-    game it builds for). 1.7 (Waylith) runs .NET 10: Assembly-CSharp.dll and UnityStubs.dll sit at the install root,
-    and RimBridgeServer and Harmony load their 1.7 folders, all net10.0. 1.6 runs Unity's Mono: net472 against
-    RimWorldWin64_Data\Managed. The 1.6 branch is kept only for a game that game_versions.json keeps on 1.6, and is
-    deleted when the last such game moves (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX).
-    JAWA_RW17 marks the code that differs.
+    THE RIMWORLD THIS BUILD TARGETS: RimWorld 1.7 (Waylith) only. 1.7 runs .NET 10: Assembly-CSharp.dll and
+    UnityStubs.dll sit at the install root, and RimBridgeServer and Harmony load their 1.7 folders, all net10.0.
+    The 1.6 (net472) branch was deleted once every game moved to 1.7
+    (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX).
   -->
   <PropertyGroup>
     <JawaRimWorld Condition="'$(JawaRimWorld)' == ''">1.7</JawaRimWorld>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(JawaRimWorld)' == '1.7'">
     <TargetFramework>net10.0</TargetFramework>
-    <DefineConstants>$(DefineConstants);JAWA_RW17</DefineConstants>
-    <!-- CA2255: JawaBenchInit's [ModuleInitializer] is how the companion starts inside a host it does not own; on
-         net472 the analyzer is not run. -->
+    <!-- CA2255: JawaBenchInit's [ModuleInitializer] is how the companion starts inside a host it does not own. -->
     <NoWarn>$(NoWarn);CA2255</NoWarn>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(JawaRimWorld)' == '1.6'">
-    <!-- Unity's Mono runtime. netstandard2.0 would compile but cannot reference
-         the game's net472 Assembly-CSharp without warnings we would then have
-         to suppress, so match the game exactly. -->
-    <TargetFramework>net472</TargetFramework>
-  </PropertyGroup>
-  <Target Name="JawaRimWorldUnknown" BeforeTargets="BeforeBuild" Condition="'$(JawaRimWorld)' != '1.7' and '$(JawaRimWorld)' != '1.6'">
-    <Error Text="JawaRimWorld='$(JawaRimWorld)': the companion builds for RimWorld 1.7 or 1.6 only." />
+  <Target Name="JawaRimWorldUnknown" BeforeTargets="BeforeBuild" Condition="'$(JawaRimWorld)' != '1.7'">
+    <Error Text="JawaRimWorld='$(JawaRimWorld)': the companion builds for RimWorld 1.7 only." />
   </Target>
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
@@ -64,8 +52,7 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-    <!-- Restore must work with no network: the net472 reference assemblies are
-         already in the local NuGet cache. -->
+    <!-- Restore must work with no network. -->
     <RestorePackagesPath Condition="'$(RestorePackagesPath)' == ''">$(UserProfile)\.nuget\packages</RestorePackagesPath>
   </PropertyGroup>
 
@@ -95,14 +82,13 @@
          dotnet build /p:RimWorldDir="D:\Games\RimWorld"  -->
   <PropertyGroup>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
-    <RimWorldManagedDir Condition="'$(JawaRimWorld)' == '1.7'">$(RimWorldDir)</RimWorldManagedDir>
-    <RimWorldManagedDir Condition="'$(JawaRimWorld)' == '1.6'">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
+    <RimWorldManagedDir>$(RimWorldDir)</RimWorldManagedDir>
     <!-- The SDK is not distributed as a nupkg in this checkout (the shipped
          RimBridgeServer-main has no Source/ tree, so scripts/pack-sdk.sh cannot
          run). Reference the assembly the game itself loads instead - which is
          also the exact version we will be hosted by, so a version skew between
          compile-time and run-time SDK is impossible by construction. -->
-    <RimBridgeSdkDir Condition="'$(RimBridgeSdkDir)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3727949765\$(JawaRimWorld)\Assemblies</RimBridgeSdkDir>
+    <RimBridgeSdkDir Condition="'$(RimBridgeSdkDir)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3727949765\1.7\Assemblies</RimBridgeSdkDir>
     <!-- 0Harmony, for JawaBenchArgGuard.cs (BRIDGE_DROPS_UNKNOWN_PARAMS_1) and
          JawaBenchHarmonyInspect.cs (WILD_ANIMALS_PADDED_LISTS_1) - the two isolated
          Harmony contact points. It comes from the Harmony mod (brrainz.harmony,
@@ -112,9 +98,8 @@
          runtime RimBridgeServer has ALREADY loaded 0Harmony (it applies its own patch
          classes), so shipping a second copy would give the process two HarmonyLib
          types and a patch registered against "ours" would not be the one that runs. -->
-    <!-- The Harmony mod's 2026-10-12 update dropped the "Current" folder (it ships 1.4..1.7 only): its folder of the
-         targeted version. -->
-    <HarmonyDir Condition="'$(HarmonyDir)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\$(JawaRimWorld)\Assemblies</HarmonyDir>
+    <!-- The Harmony mod's 2026-10-12 update dropped the "Current" folder (it ships 1.4..1.7 only): its 1.7 folder. -->
+    <HarmonyDir Condition="'$(HarmonyDir)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies</HarmonyDir>
     <!-- mandrake.rm.oracle is an ordinary RimWorld mod, deployed to the game's own
          Mods\ folder like any other, and loaded by the mod loader well before
          RimBridgeServer attaches its companions - so this resolves to the exact
@@ -196,7 +181,7 @@
 
   <!-- 1.7: every UnityEngine type the companion names is in UnityStubs.dll (the 1.7 loader redirects UnityEngine.* to
        it); Waylith.UnityCompat holds the engine side. -->
-  <ItemGroup Condition="'$(JawaRimWorld)' == '1.7'">
+  <ItemGroup>
     <Reference Include="UnityStubs">
       <HintPath>$(RimWorldManagedDir)\UnityStubs.dll</HintPath>
       <Private>false</Private>
@@ -207,41 +192,11 @@
     </Reference>
   </ItemGroup>
 
-  <ItemGroup Condition="'$(JawaRimWorld)' == '1.6'">
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(RimWorldManagedDir)\UnityEngine.CoreModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- review labels (JawaBenchReviewLabels.cs): GUI.color and TextAnchor -->
-    <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>$(RimWorldManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>$(RimWorldManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- artboard capture (JawaBenchArtboardTools.cs): Texture2D.EncodeToPNG -->
-    <Reference Include="UnityEngine.ImageConversionModule">
-      <HintPath>$(RimWorldManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <!-- texture memory census (JawaBenchTextureMemoryTools.cs): AssetBundle.GetAllAssetNames -->
-    <Reference Include="UnityEngine.AssetBundleModule">
-      <HintPath>$(RimWorldManagedDir)\UnityEngine.AssetBundleModule.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-  </ItemGroup>
-
   <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>$(HarmonyDir)\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(JawaRimWorld)' == '1.6'">
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- Fail loudly and early rather than emitting 400 "type not found" errors. -->

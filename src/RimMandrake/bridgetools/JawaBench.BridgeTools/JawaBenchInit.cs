@@ -38,11 +38,7 @@
 //
 // (The original reasoning, kept because it is still the right REASON to want this:) A
 // static ctor on the tools class fires on the first tool INVOCATION, which is too late to
-// prove a deploy took before anyone connects.
-// ⚠️ net472 has no ModuleInitializerAttribute in its reference assemblies, so it
-// is declared below. Roslyn honours a user-defined one as long as the full name
-// matches exactly; the csproj already sets LangVersion=latest, which is what
-// makes C# 9's module initializers available at all.
+// prove a deploy took before anyone connects. .NET 10 ships System.Runtime.CompilerServices.ModuleInitializerAttribute.
 //
 // ⛔ EVERYTHING HERE IS INSIDE A try/catch THAT SWALLOWS. A companion that throws
 // while announcing itself would be a worse failure than the silence it replaces.
@@ -52,21 +48,6 @@ using System.Linq;
 using System.Reflection;
 using RimBridgeServer.Sdk;
 using Verse;
-
-#if !JAWA_RW17   // .NET 10 (RimWorld 1.7) ships ModuleInitializerAttribute; a second one is CS0436
-namespace System.Runtime.CompilerServices
-{
-    /// <summary>
-    /// Present only because net472's reference assemblies do not ship it. Roslyn
-    /// matches this attribute BY FULL NAME, so it must stay in this namespace with
-    /// this exact name. ⛔ Do not "tidy" it into the JawaBench namespace.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Method, Inherited = false)]
-    internal sealed class ModuleInitializerAttribute : Attribute
-    {
-    }
-}
-#endif
 
 namespace JawaBench.BridgeTools
 {

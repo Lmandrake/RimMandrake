@@ -26,7 +26,7 @@ don't think we want 1.6 on SteveDesktop anymore, do we? Nor a bridge/companion f
 (RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX). The games' setting became 1.7, the
 companion's main target became 1.7 (net10.0), and the mods kept compiling against 1.6 through a second setting
 (strategy §6 of `design/specs/2026-12-03-rimworld-1-7-move/strategy.md`: our net472 DLLs load on 1.7 unchanged).
-ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the Conductor's act ct_000606).
+ArchSmall moved to 1.7 on 2026-12-05 (dc9276d9ae), leaving no game on 1.6, and the 1.6 companion branch was deleted.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -133,11 +133,11 @@ ArchSmall stays on 1.6 in `game_versions.json` until Ignition's item closes (the
   rules' target on that key has `alarm` true and the fixed name `OPS_RIMWORLD_VERSION_OFF_RESTORE`.
 - **the-companion-targets-the-version-its-game-expects.** `bridgetools/build.py` builds the companion for the
   `major.minor` that its game expects (`game_version.expected_for`: the game's line in `game_versions.json`, else the
-  games' setting), and only for 1.7 or 1.6. 1.7 is net10.0 against the install's own root assemblies
-  (`Assembly-CSharp.dll`, `UnityStubs.dll`) and RimBridgeServer's and Harmony's `1.7` folders, built with the .NET 10
-  SDK (`RM_DOTNET10`, else `<user>/.dotnet10/dotnet.exe`; kept apart from the shared `<user>/.dotnet`, so every other
-  build keeps SDK 8), with `JAWA_RW17` defined. 1.6 is net472, as before. A game whose install reads another version
-  than it expects is refused (the promise below).
+  games' setting), and only for 1.7 (the 1.6 net472 branch is deleted). 1.7 is net10.0 against the install's own root
+  assemblies (`Assembly-CSharp.dll`, `UnityStubs.dll`, `Waylith.UnityCompat.dll`) and RimBridgeServer's and Harmony's
+  `1.7` folders, built with the .NET 10 SDK (`RM_DOTNET10`, else `<user>/.dotnet10/dotnet.exe`; kept apart from the
+  shared `<user>/.dotnet`, so every other build keeps SDK 8). A game expecting 1.6 or whose install reads another
+  version than it expects is refused (the promise below).
 - **a-refresh-from-a-1-7-install-makes-a-whole-1-7-copy.** `game_instance.install(<game>, refresh=True)` from a 1.7
   install (it holds `RimWorld.exe` and no `RimWorldWin64.exe`), for a game that expects 1.7, copies every top-level file
   and the folders `Data`, `vulkan`, `BridgeTools` and `Mods`, and then deletes the 1.6 engine left in the copy
