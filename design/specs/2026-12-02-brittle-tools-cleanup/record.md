@@ -467,3 +467,16 @@ Fixed: 0df1f0d9327
 - **Cost:** The alarm `OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL` rang about every 11 minutes for an hour, with one incident (work_belt-20261204153840). The morning window could not name the breach.
 - **Act then:** The Conductor landed the six files (8a0b2ce5ac41) and deleted the clone. Ticket `RIMMANDRAKE_LAND_TRANSCRIPTS_OF_BORROWED_CLONE_RUNS_AT_END`, launched on SteveDesktop.
 - **Tools:** `src/RimMandrake/rimflow/detached_helper.py` (`return_clone`, `owns_clone`), `src/RimMandrake/Utils/scratch_clone.py` (`scratch_stranded`).
+
+## Reading of 2026-12-09: which forms repeat (Conductor)
+
+Counted from the `**Form:**` lines above (about 45 entries). Six classes recur; each is a clean-up of the class, not of a case.
+
+1. **A monitor or alarm rings from a stale, partial or false reading** (about 10 entries: one read error rings an outage, a lost git ref race fails a timer, an alarm recites an old refusal, the ticket lane rings for a done ticket, a wake line calls landed commits unlanded, a line states a false cause, the peek counts another scene's time, an end alarm counts a cut self-test's temp folder). Clean-up: one shared reading helper that retries once, separates "could not look" from "failed" (`distinguish-nothing-from-zero`), and rebuilds its reason from the live state, never from the oldest refusal.
+2. **A reaper or cleaner decides from the wrong signal** (age from rewritten stamps, a done item's note keeps a clone, an old folder after a disk move, an own-duty skipped behind a not-mine skip). Clean-up: one shared "is this thing live?" test (owner item open, process alive, last real work), used by every reaper.
+3. **A ledger or note write leaves the writer's clone dirty or loses a run's identity** (about 5 entries). Clean-up: one write path that lands and commits the line together, and run identity read only over the files the run reads.
+4. **A reader or guard is exact about form where meaning is enough** (an answer parser, the brief prose gate twice, a wildcard read by text, a pid-only stop verb twice). Clean-up: parse by meaning with a fallback, and exempt quoted owner words in prose gates.
+5. **A tool does more than it was asked** (`--help` writes a tracked file, a look-up backfills 11,714 events, a tool writes into the read-only mirror, a keep-forever switch with no end). Clean-up: every tool gets an argument parser, a dry-run default for bulk writes, and a reason and end date on every keep-forever.
+6. **A scheduler or launcher learns a host is down only by failing on it** (a fixer sent to the broken machine, one cause rings per ticket, full-host found by failed launch, a pending marker holds an item). Clean-up: a host-down state read before placement, one alarm per cause.
+
+Proposal for him: one clean-up item per class, in the order 1, 2, 3 (most entries and most Conductor hand acts), each built with its red test first. Not filed yet: his word decides whether to file them.
