@@ -11,6 +11,7 @@ Beside them: a sealed result names the provider and model that read, the repair 
 (an old record with no reader name is Codex's), and the Gemini transport keeps the packet blind.
 """
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -186,7 +187,7 @@ class RouteCases(Fixture):
         self.assertEqual(seen["kind"], "fresh_reader")
 
 
-class RepairGoesToTheReader(unittest.TestCase):
+class RepairGoesToTheReader(Fixture):
     def dispatch(self, record):
         with patch.object(B, "repair_with_codex", return_value="CODEX") as codex, \
                 patch("fresh_read_gemini.repair_with_gemini", return_value="GEMINI") as gemini:
@@ -200,8 +201,66 @@ class RepairGoesToTheReader(unittest.TestCase):
         self.assertEqual(self.dispatch({"reader": {"provider": "Codex", "model": "m"}}), ("CODEX", 1, 0))
         self.assertEqual(self.dispatch({}), ("CODEX", 1, 0))
 
+    def test_gemini_repair_resumes_the_sealed_session_and_checks_stamp_and_flag(self):
+        import fresh_read_gemini as G
+        import review_identity as RI
 
-class GeminiTransport(unittest.TestCase):
+        self.assertEqual(RI.maker_marks({"ANTIGRAVITY_CONVERSATION_ID": "g-conv-1"})["session"], "g-conv-1")
+        verdict = {"code.py": {"decision": "FIX", "case": "bad output", "repair": "fix output"}}
+        seen = {}
+        flag_next = [False]
+
+        def runner(argv, **kw):
+            seen["argv"], seen["kw"] = argv, kw
+            fixed = "print('repaired by gemini')\n"
+            (self.root / "code.py").write_text(fixed)
+            paths = ["code.py"]
+            if flag_next[0]:
+                flag = self.root / "infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl"
+                flag.parent.mkdir(parents=True, exist_ok=True)
+                flag.write_text(json.dumps({
+                    "path": "code.py", "event": "flag", "sha256": hashlib.sha256(fixed.encode()).hexdigest(),
+                }) + "\n")
+                paths.append(str(flag.relative_to(self.root)))
+            self.git("add", *paths)
+            self.git("commit", "-qm", "gemini repair", "-m", "Made-in-session: g-conv-1")
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            reply = json.dumps({"conversation_id": "g-conv-1", "status": "SUCCESS", "response": landed})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        # First seal the finding via read_fix, then run the real repair_with_gemini.
+        with self.assertRaises(B.CouldNotLook):
+            B.read_fix(self.root, self.store, self.sha, self.paths,
+                       lambda _: ("g-conv-1", verdict, {"provider": "Gemini", "model": "gemini-4-neon-high"}))
+        with patch.object(G, "local_agy", return_value="/x/agy"), \
+                patch.dict(os.environ, {"CLAUDE_SESSION_ID": "caller-claude", "RM_ROLE_UNIT": "rm-caller-1"}):
+            # Without a published flag, finish_repair refuses the repair.
+            with self.assertRaisesRegex(B.CouldNotLook, "missing a changed file or its published flag"):
+                B.read_fix(self.root, self.store, self.sha, self.paths,
+                           lambda _: self.fail("sealed finding must not be read again"),
+                           repair=lambda recs: G.repair_with_gemini(self.root, self.store, recs, runner=runner))
+            self.assertFalse(B.completed(self.store, self.sha, self.paths))
+            # With the flag published, the same repair_with_gemini completes the read.
+            flag_next[0] = True
+            B.read_fix(self.root, self.store, self.sha, self.paths,
+                       lambda _: self.fail("sealed finding must not be read again"),
+                       repair=lambda recs: G.repair_with_gemini(self.root, self.store, recs, runner=runner))
+        self.assertTrue(B.completed(self.store, self.sha, self.paths))
+        argv, kw = seen["argv"], seen["kw"]
+        self.assertEqual(argv[0], "/x/agy")
+        self.assertEqual(argv[argv.index("--conversation") + 1], "g-conv-1")
+        self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-neon-high")
+        prompt = [a for a in argv if a.startswith("--print=")][0]
+        self.assertIn("Your judgment is sealed.", prompt)
+        self.assertEqual(kw["cwd"], str(self.root))
+        self.assertEqual(kw["env"]["ANTIGRAVITY_CONVERSATION_ID"], "g-conv-1")
+        self.assertEqual(kw["env"]["RM_INLINE_READER_REPAIR"], "1")
+        self.assertNotIn("CLAUDE_SESSION_ID", kw["env"])
+        self.assertNotIn("RM_ROLE_UNIT", kw["env"])
+
+
+class GeminiTransport(Fixture):
     PACKET = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
 
     def run_read(self, stdout, rc=0, stderr=""):
@@ -283,6 +342,47 @@ class GeminiTransport(unittest.TestCase):
                 G.read_with_gemini(Path(t), self.PACKET, runner=lambda *a, **k: self.fail("nothing may run"),
                                    model="gemini-4-neon-high")
         self.assertIn("agy", str(raised.exception))
+
+    def test_default_agy_host_and_model_follow_live_line_and_env(self):
+        import fresh_read_gemini as G
+        import gemini_lane as GL
+        import live_line as LL
+
+        with patch.dict(os.environ, {"RM_FRESH_READER_AGY_HOST": "", "FRESH_READER_GEMINI_MODEL": ""}):
+            self.assertEqual(G.agy_host(), LL.HOSTS["archmagi"][1])
+            self.assertEqual(G.reader_model(), GL.DEFAULT_MODEL)
+        with patch.dict(os.environ, {"RM_FRESH_READER_AGY_HOST": "me@other",
+                                     "FRESH_READER_GEMINI_MODEL": "gemini-4-carbon-high"}):
+            self.assertEqual(G.agy_host(), "me@other")
+            self.assertEqual(G.reader_model(), "gemini-4-carbon-high")
+
+    def test_repair_with_no_local_agy_leaves_finding_sealed_and_resumes_where_agy_is(self):
+        import fresh_read_gemini as G
+
+        verdict = {"code.py": {"decision": "TEST GAP", "case": "missing check", "repair": "add check"}}
+        with patch.object(G, "local_agy", return_value=None):
+            with self.assertRaisesRegex(B.CouldNotLook, "needs agy in this clone's host"):
+                B.read_fix(self.root, self.store, self.sha, self.paths,
+                           lambda _: ("g-remote-1", verdict, {"provider": "Gemini", "model": "gemini-4-neon-high"}),
+                           repair=lambda recs: G.repair_with_gemini(
+                               self.root, self.store, recs, runner=lambda *a, **k: self.fail("no local agy")))
+        self.assertFalse(B.completed(self.store, self.sha, self.paths))
+        self.assertEqual(len(self.sealed()), 1, "the finding stays sealed while awaiting a host with agy")
+
+        def local_runner(argv, **kw):
+            (self.root / "selftest_code.py").write_text("assert True\n")
+            self.git("add", "selftest_code.py")
+            self.git("commit", "-qm", "cover gap", "-m", "Made-in-session: g-remote-1")
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            reply = json.dumps({"conversation_id": "g-remote-1", "status": "SUCCESS", "response": landed})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        with patch.object(G, "local_agy", return_value="/x/agy"):
+            B.read_fix(self.root, self.store, self.sha, self.paths,
+                       lambda _: self.fail("rerun on a host with agy must resume the sealed finding, not re-read"),
+                       repair=lambda recs: G.repair_with_gemini(self.root, self.store, recs, runner=local_runner))
+        self.assertTrue(B.completed(self.store, self.sha, self.paths))
 
 
 class GeminiRepair(unittest.TestCase):
