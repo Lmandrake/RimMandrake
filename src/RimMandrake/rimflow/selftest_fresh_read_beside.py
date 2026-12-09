@@ -182,10 +182,10 @@ class ReaderTests(unittest.TestCase):
         self._gemini_route_cases("RouteCases")
 
     def test_the_repair_goes_back_to_the_reader_that_sealed(self):
-        self._gemini_route_cases("RepairGoesToTheReader")
+        self._gemini_route_cases("RepairGoesToTheReader", "GeminiRepair")
 
     def test_the_gemini_reader_runs_where_agy_is(self):
-        self._gemini_route_cases("GeminiTransport")
+        self._gemini_route_cases("GeminiTransport", "GeminiRepair", "GeminiChoices")
 
     def test_flagged_files_are_skipped(self):
         flags = {"code.py": "older", "selftest_example.py": "present"}

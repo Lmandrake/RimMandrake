@@ -455,6 +455,30 @@ class GeminiRepair(unittest.TestCase):
         self.assertIn("quota", str(raised.exception))
 
 
+class GeminiChoices(unittest.TestCase):
+    def test_the_model_is_the_named_one_else_the_gemini_lanes_default(self):
+        import fresh_read_gemini as G
+        import gemini_lane as GL
+        with patch.dict(os.environ, {"FRESH_READER_GEMINI_MODEL": "gemini-4-carbon-low"}):
+            self.assertEqual(G.reader_model(), "gemini-4-carbon-low")
+        for blank in ("", "  "):
+            with patch.dict(os.environ, {"FRESH_READER_GEMINI_MODEL": blank}):
+                self.assertEqual(G.reader_model(), GL.DEFAULT_MODEL)
+        with patch.dict(os.environ):
+            os.environ.pop("FRESH_READER_GEMINI_MODEL", None)
+            self.assertEqual(G.reader_model(), GL.DEFAULT_MODEL)
+
+    def test_the_agy_host_is_the_named_one_else_the_archmagi_target_of_live_line(self):
+        import fresh_read_gemini as G
+        import live_line
+        with patch.dict(os.environ, {"RM_FRESH_READER_AGY_HOST": "me@elsewhere"}):
+            self.assertEqual(G.agy_host(), "me@elsewhere")
+        with patch.dict(os.environ):
+            os.environ.pop("RM_FRESH_READER_AGY_HOST", None)
+            self.assertEqual(G.agy_host(), live_line.HOSTS["archmagi"][1])
+            self.assertTrue(G.agy_host())
+
+
 def main():
     return 0 if unittest.main(module=__name__, exit=False, verbosity=2).result.wasSuccessful() else 1
 
