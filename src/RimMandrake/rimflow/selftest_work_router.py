@@ -1133,6 +1133,139 @@ def t_claude_start_pause_is_a_plan_wait():
     check.assertEqual(R.plan(snapshot(offers=[offer]))[0]["provider"], "Claude")
 
 
+def t_long_work_prefers_gemini_or_codex_near_claude_switch():
+    """RIMMANDRAKE_PREFER_CODEX_GEMINI_NEAR_CLAUDE_RESET_WORK_SURVIVES: in the hour before a planned Claude account
+    switch, unordered offline long work starts on Gemini (native agy pool only, never agy claude+gpt) or Codex
+    (only above its leave line with fresh meter and free slot), falling back to Claude when neither has room."""
+    check.assertEqual(R.PLANNED_SWITCH_WINDOW_S, 3600)
+
+    # 1. planned_claude_switch reads account_plan.decide / week_ahead on real plan data.
+    plan = copy.deepcopy(R.AP.first_plan())
+    acct_a, acct_b = R.AP.claude_accounts(plan)[:2]
+    plan["steps"] = [
+        {"name": acct_a, "use": acct_a, "leave": 50},
+        {"name": acct_b, "use": acct_b, "leave": 10},
+    ]
+    def _row(left, reset_at=RESET):
+        return {
+            "source": "MEASURED", "week_pct_left": left, "week_resets_at": R.AP.iso(reset_at),
+            "age_min": 2.0, "stale": False,
+        }
+    frame_near = {
+        "now": NOW, "live": acct_a, "burn_h": 2.0, "burn_live": {"rate": 2.0, "stale": False}, "entry": {},
+        "rows": {acct_a: _row(51.5), acct_b: _row(80.0)},  # 1.5 pts at 2 pts/h -> switch in <= 1 h
+        "state": {}, "markers": {}, "runs": [], "notice": {},
+    }
+    sw_near = R.planned_claude_switch(plan, frame_near, NOW)
+    check.assertIsNotNone(sw_near)
+    check.assertEqual((sw_near["from"], sw_near["to"]), (acct_a, acct_b), sw_near)
+    check.assertTrue(0 <= sw_near["at"] - NOW <= R.PLANNED_SWITCH_WINDOW_S, sw_near)
+
+    frame_far = dict(frame_near, rows={acct_a: _row(60.0), acct_b: _row(80.0)})  # 10 pts at 2 pts/h -> 5 h away
+    sw_far = R.planned_claude_switch(plan, frame_far, NOW)
+    check.assertIsNotNone(sw_far)
+    check.assertGreater(sw_far["at"] - NOW, R.PLANNED_SWITCH_WINDOW_S, sw_far)
+
+    frame_unmeasured = dict(frame_near, burn_h=None, burn_live=None)
+    check.assertIsNone(R.planned_claude_switch(plan, frame_unmeasured, NOW))
+
+    plan_held = copy.deepcopy(plan)
+    plan_held["holds"] = [{"id": "h1", "at": R.AP.iso(NOW - 60), "ends": R.AP.iso(NOW + 7200), "why": "fixture hold"}]
+    check.assertIsNone(R.planned_claude_switch(plan_held, frame_near, NOW))
+
+    frame_at_line = dict(frame_near, rows={acct_a: _row(50.0), acct_b: _row(80.0)})
+    sw_now = R.planned_claude_switch(plan, frame_at_line, NOW)
+    check.assertIsNotNone(sw_now)
+    check.assertEqual((sw_now["at"], sw_now["from"], sw_now["to"]), (NOW, acct_a, acct_b), sw_now)
+
+    # 2. Inside the hour before a planned switch: long offline Opus work goes to native Gemini (agy) first.
+    long_opus = {"item": "LONG_OPUS", "model": "opus", "read_only": False, "needs": "offline"}
+    s = snapshot(offers=[long_opus])
+    live_acct = s["machines"][R.ARCH]["live_account"]
+    sw = {"at": NOW + 1800, "from": live_acct, "to": "next_claude", "why": "its step is finished"}
+    s["planned_claude_switch"] = sw
+    s["accounts"]["agy"] = dict(meter(75.0), provider="Gemini", line=40.0, stale=False, periods=[], session={})
+    s["accounts"]["agy claude+gpt"] = dict(meter(10.0), provider="Claude", stale=False, periods=[],
+                                           session={"closed_until": NOW + 7200})
+    row, = R.plan(s)
+    check.assertEqual((row["provider"], row["machine"], row["account"]), ("Gemini", R.ARCH, "agy"), row)
+    check.assertTrue(str(row.get("model") or "").startswith("gemini-"), row)
+    check.assertIn("planned Claude switch", row["why"], row)
+
+    # 3. Limit B (agy 5-hour pool exhausted or agy at leave line or Gemini slots full): falls over to Codex,
+    # never touching agy claude+gpt.
+    for label, mutate in (
+        ("5h_closed", lambda snap: snap["accounts"]["agy"].update(session={"closed_until": NOW + 7200})),
+        ("at_line", lambda snap: snap["accounts"]["agy"].update(left=40.0, line=40.0)),
+        ("slots_full", lambda snap: snap["machines"][R.ARCH].update(gemini_why="its 4 Gemini slots are full")),
+    ):
+        s_cx = copy.deepcopy(s)
+        mutate(s_cx)
+        row_cx, = R.plan(s_cx)
+        check.assertEqual((row_cx["provider"], row_cx["machine"], row_cx["account"]), ("Codex", R.ARCH, "codex"),
+                          (label, row_cx))
+        check.assertIn("planned Claude switch", row_cx["why"], (label, row_cx))
+
+    # Sonnet/unset long work also falls over to Codex instead of the switching Claude account when Gemini is closed.
+    s_sonnet = copy.deepcopy(s)
+    s_sonnet["offers"] = [{"item": "LONG_SONNET", "model": "sonnet", "read_only": False, "needs": "offline"}]
+    s_sonnet["accounts"]["agy"]["session"] = {"closed_until": NOW + 7200}
+    row_sn, = R.plan(s_sonnet)
+    check.assertEqual((row_sn["provider"], row_sn["account"]), ("Codex", "codex"), row_sn)
+
+    # 4. Limit A (Codex stale/unmeasured, at/under leave line, or 0 free slots) + Gemini closed: falls back to Claude.
+    for label, mutate in (
+        ("codex_stale", lambda snap: snap["accounts"]["codex"].update(stale=True, left=None, state="ESTIMATE")),
+        ("codex_at_line", lambda snap: snap["accounts"]["codex"].update(left=25.0, line=25.0)),
+        ("codex_full", lambda snap: snap["lanes"]["Codex"]["slots"].update(build=0)),
+    ):
+        s_fb = copy.deepcopy(s)
+        s_fb["accounts"]["agy"]["session"] = {"closed_until": NOW + 7200}
+        mutate(s_fb)
+        row_fb, = R.plan(s_fb)
+        check.assertEqual(row_fb["provider"], "Claude", (label, row_fb))
+
+    # 5. Exclusions stay on Claude even inside the 1-hour switch window.
+    exclusions = [
+        {"item": "ORD_CLAUDE", "model": "opus", "provider_order": "claude", "needs": "offline"},
+        {"item": "KEEP_OPUS", "model": "opus", "keep_model": True, "needs": "offline"},
+        {"item": "BRIDGE", "model": "opus", "needs": "bridge"},
+        {"item": "JUDGE", "model": "opus", "blind_judge": True, "needs": "offline"},
+        {"item": "AFTER_GEM", "model": "opus", "after_gemini": True, "needs": "offline"},
+        {"item": "FABLE", "model": "claude-fable-5-2", "needs": "offline"},
+        {"item": "SHORT_OPUS", "model": "opus", "short": True, "needs": "offline"},
+        {"item": "PIN_SESS", "model": "opus", "pin_session": "sess-1", "needs": "offline"},
+    ]
+    s_ex = copy.deepcopy(s)
+    s_ex["offers"] = exclusions
+    rows_ex = {r["item"]: r for r in R.plan(s_ex)}
+    for ex in exclusions:
+        check.assertEqual(rows_ex[ex["item"]]["provider"], "Claude", (ex["item"], rows_ex[ex["item"]]))
+
+    # 6. Outside the 1-hour window (or past switch, or unaffected Claude host on another account): stays on Claude.
+    for label, sw_val in (
+        ("over_hour", {"at": NOW + 3601, "from": live_acct, "to": "next_claude", "why": "later"}),
+        ("past", {"at": NOW - 60, "from": live_acct, "to": "next_claude", "why": "stale"}),
+        ("none", None),
+    ):
+        s_out = copy.deepcopy(s)
+        s_out["planned_claude_switch"] = sw_val
+        row_out, = R.plan(s_out)
+        check.assertEqual(row_out["provider"], "Claude", (label, row_out))
+
+    s_other = copy.deepcopy(s)
+    s_other["accounts"]["other_claude"] = dict(meter(60.0), provider="Claude", line=10.0, stale=False, periods=[])
+    s_other["machines"][R.STEVE] = host("other_claude")
+    row_other, = R.plan(s_other)
+    check.assertEqual((row_other["provider"], row_other["machine"], row_other["account"]),
+                      ("Claude", R.STEVE, "other_claude"), row_other)
+
+    # 7. collect() carries planned_claude_switch from the account plan onto the snapshot.
+    with fixture_collection(), patch.object(R, "planned_claude_switch", return_value=sw):
+        collected = R.collect()
+    check.assertEqual(collected.get("planned_claude_switch"), sw)
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -1173,6 +1306,7 @@ def main():
         t_read_only_reads_follow_gemini_first_setting,
         t_read_only_read_waits_when_gemini_slots_are_full,
         t_claude_start_pause_is_a_plan_wait,
+        t_long_work_prefers_gemini_or_codex_near_claude_switch,
     )
     for test in tests:
         test()

@@ -39,6 +39,8 @@ UNMEASURED = "UNMEASURED"
 ARCH, STEVE = "Archmagi", "SteveDesktop"
 ACTIVE = ("launching", "running")
 SCREEN_ROWS = 3
+# budget: danger=starting long Claude work inside the hour before a planned Claude account switch loses the run when the switch stops live Claude processes; evidence=2026-12-02 switches at 12:05 PM and 12:11 PM stopped 5 and 6 Claude processes while 5 Codex and Gemini jobs ran through both; ends no work: prefers Gemini or Codex inside this lead window and falls back to Claude when neither has room
+PLANNED_SWITCH_WINDOW_S = 3600
 
 
 def number(value):
@@ -415,6 +417,42 @@ def claude_pause_of(cfg):
     return LD.claude_pause_reason(cfg)
 
 
+def planned_claude_switch(policy, frame, now=None):
+    """-> {at, from, to, why, source} for the next planned Claude account switch from the account plan, or None.
+
+    Reads account_plan.decide (active holds return None; an executing, draining, in-flight or pending switch returns
+    at=now) and account_plan.week_ahead (first forecasted switch event). Returns None when the plan or burn rate
+    cannot place a switch, so the router never invents a switch time."""
+    if not policy or not isinstance(frame, dict):
+        return None
+    at = frame.get("now") if now is None else now
+    if not number(at):
+        return None
+    live = frame.get("live")
+    if not live or live not in AP.claude_accounts(policy):
+        return None
+    dec = AP.decide(policy, frame, polled=True)
+    do = dec.get("do")
+    if do in ("passive", "skip"):
+        return None
+    from_acct = dec.get("account") or live
+    if do == "switch" or dec.get("drain_of") == "switch" or (do == "hold" and dec.get("to")):
+        return {"at": at, "from": from_acct, "to": dec.get("to"), "why": dec.get("why") or "planned switch",
+                "source": "decide"}
+    pending = dec.get("pending")
+    if isinstance(pending, dict) and pending.get("to"):
+        return {"at": at, "from": from_acct, "to": pending.get("to"),
+                "why": pending.get("why") or "pending switch", "source": "decide"}
+    stay = dec.get("week")
+    if stay is None:
+        stay = AP.week_ahead(policy, frame)
+    for ev in (stay or {}).get("events") or ():
+        if ev.get("kind") == "switch" and number(ev.get("at")) and ev["at"] >= at:
+            return {"at": ev["at"], "from": ev.get("from") or from_acct, "to": ev.get("to"),
+                    "why": ev.get("why") or "its step is finished", "source": "week_ahead"}
+    return None
+
+
 def _gemini_max_live():
     import control_settings as CS
     return CS.setting("ticket_lane.gemini_max_live")
@@ -756,6 +794,49 @@ def _sonnet_class_or_unset(model_name):
     if "opus" in low or "fable" in low:
         return False
     return "sonnet" in low or low.startswith("gemini-")
+
+
+def _is_fable_model(model_name):
+    return bool(model_name and "fable" in str(model_name).strip().lower())
+
+
+def _switch_label(sw, now):
+    from_acct, to_acct = sw.get("from"), sw.get("to")
+    pair = f"{from_acct} -> {to_acct}" if (from_acct and to_acct) else (to_acct or from_acct or "account switch")
+    if number(sw.get("at")) and number(now):
+        mins = max(0, round((sw["at"] - now) / 60))
+        when = "now" if mins == 0 else f"in {mins} min"
+        return f"{pair} {when}"
+    return pair
+
+
+def _imminent_claude_switch(snapshot, destinations, machines, accounts, offer, marks):
+    """-> planned switch dict when a planned Claude account switch is within PLANNED_SWITCH_WINDOW_S and affects
+    the candidate Claude hosts (no open Claude host is on an unaffected account), else None."""
+    sw = snapshot.get("planned_claude_switch")
+    now = snapshot.get("at")
+    if not isinstance(sw, dict) or not number(sw.get("at")) or not number(now):
+        return None
+    lead = sw["at"] - now
+    if not (0 <= lead <= PLANNED_SWITCH_WINDOW_S):
+        return None
+    from_acct = sw.get("from")
+    if from_acct:
+        has_affected = False
+        for name in destinations:
+            host = machines.get(name) or {}
+            account = host.get("live_account")
+            if account == from_acct:
+                has_affected = True
+                continue
+            if account:
+                cmark = _route_mark_for(marks, name, "Claude", account)
+                quota = accounts.get(account) or {}
+                if _claude_wait_reason(name, host, quota, offer, cmark) is None:
+                    return None
+        if not has_affected:
+            return None
+    return sw
 
 
 def _gemini_first_enabled(snapshot=None):
@@ -1286,7 +1367,7 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                               and not _is_reserved(offer))
         read_only_gemini_first = bool(offer.get("read_only")) and gf_on and base_unordered_agy
 
-        def _place_on_gemini(reason_mode):
+        def _place_on_gemini(reason_mode, switch_note=None):
             gm_model, gm_effort, gm_err = _resolve_offer_route_model("gemini", offer, agy_claude=agy_claude)
             g_tried = (_is_tried("gemini", gm_model, gm_effort)
                        if (gm_err is None and not agy_claude) else False)
@@ -1327,6 +1408,9 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                         placed_why = "ordered to Gemini and this machine has room"
                     elif reason_mode == "read_only_gemini_first":
                         placed_why = f"read-only work with {CL.GEMINI_FIRST} on and Gemini open"
+                    elif reason_mode == "near_claude_switch":
+                        placed_why = (f"planned Claude switch ({switch_note}); "
+                                      f"long offline work starts on Gemini ({name}) so it survives the switch")
                     elif offer.get("read_only"):
                         placed_why = "read-only work and this machine has Gemini sign-in evidence"
                     elif offer.get("has_check") is False:
@@ -1382,16 +1466,31 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                        if codex_tried else f"ordered to Codex; wait for {block}")
         else:
             unordered_agy = base_unordered_agy and _sonnet_class_or_unset(offer_model)
-            agy_eligible = (eff_ordered == "gemini" and (offline or (needs == "bridge" and agy_claude))) or unordered_agy
+            claude_destinations = (effective_machine_pin,) if effective_machine_pin else ((STEVE, ARCH) if offline else (ARCH,))
+            near_switch = None
+            if (base_unordered_agy and not offer.get("read_only") and not offer.get("short")
+                    and not pin_session and not offer.get("picture")
+                    and not is_blind and not _is_fable_model(offer_model)):
+                near_switch = _imminent_claude_switch(snapshot, claude_destinations, machines, accounts, offer, marks)
+            agy_eligible = (eff_ordered == "gemini" and (offline or (needs == "bridge" and agy_claude))) or unordered_agy or bool(near_switch)
             gm_model = gm_effort = gm_err = None
             gemini_tried = False
             gemini_waits = []
             if agy_eligible and not read_only_gemini_first:
-                placed_why, gm_model, gm_effort, gm_err, gemini_tried, gemini_waits = _place_on_gemini("default")
+                reason_mode = "near_claude_switch" if (near_switch and not unordered_agy and eff_ordered != "gemini") else "default"
+                sw_note = _switch_label(near_switch, snapshot.get("at")) if near_switch else None
+                placed_why, gm_model, gm_effort, gm_err, gemini_tried, gemini_waits = _place_on_gemini(reason_mode, switch_note=sw_note)
                 if placed_why is not None:
                     why = placed_why
+            if route["provider"] is None and near_switch:
+                if codex_tried:
+                    tried_skips.append(EF.route_key("codex", cx_model, cx_effort))
+                elif block is None and not cx_err:
+                    route.update(machine=codex_host, provider="Codex", account="codex", model=cx_model, effort=cx_effort)
+                    why = (f"planned Claude switch ({_switch_label(near_switch, snapshot.get('at'))}); "
+                           f"long offline work starts on Codex ({codex_host}) so it survives the switch")
             if route["provider"] is None:
-                destinations = (effective_machine_pin,) if effective_machine_pin else ((STEVE, ARCH) if offline else (ARCH,))
+                destinations = claude_destinations
                 cl_model, cl_effort, cl_err = _resolve_offer_route_model("claude", offer)
                 claude_tried = _is_tried("claude", cl_model, cl_effort) if cl_err is None else False
                 if eff_ordered == "gemini":
@@ -1878,6 +1977,8 @@ def collect():
     accounts = account_rows(policy, frame, raw, codex, stale, now, errors, agy=agy)
     burn = (read_value(errors, "Burn Mode", AP.burn_mode, policy, frame)
             if policy and frame is not None and raw is not None else None)
+    planned_switch = (read_value(errors, "Planned Claude switch", planned_claude_switch, policy, frame, now)
+                      if policy and frame is not None and raw is not None else None)
     dispatch = read_value(errors, "Claude lane", LD.saved_status)
     state = read_value(errors, "Codex lane", CL.saved_status)
     cfg = read_value(errors, "Dispatcher settings", LD.load_cfg)
@@ -1935,7 +2036,7 @@ def collect():
                 offers=offers, runs=runs, waits=waits, errors=errors,
                 whole_jobs=whole_job_rows(state, records), route_marks=route_marks or [],
                 reservations=reservations if reservations is not None else default_reservations(),
-                gemini_first=gf_on)
+                gemini_first=gf_on, planned_claude_switch=planned_switch)
 
 
 def pac(at, fmt="%a %H:%M %Z"):
