@@ -1,111 +1,269 @@
 {
- "advisory": "the judge fixed scenes.json itself (sc_players_hand expect: the turret built while its group was off now expects 'the default look in force when it was built (Modern, since Machine Looks' default was set apart to Modern earlier in the scene)', tagged [judge fix, round 2].; sc_players_hand expect: the generation-off reading now says the solar panel draws vanilla's bar and the chemfuel generator draws vanilla's picture with no gauge of ours, and the look's gauge returns on both when switched on, tagged [judge fix, round 2].; sc_join_and_leave start[1]: now asserts that Machine Looks' own shipped default differs from Industrial; rules_out names the join that uses Machine Looks' own default.; sc_join_and_leave: added a second fixture start line, an action to load it with Machine Looks and without Gimme Some Slack, the expect of Machine Looks' own default with no red line, and a baseline-log control.; sc_players_hand: added start lines for a styled solar panel, generator, Gimme Some Slack battery and light; added actions for the generation toggle with gauge reads and the all-off reads of the battery gauge and signs; added the expects and a rules_out. Advisory for the Designer: the tree does not say which single group switch owns the gauges and signs on Gimme Some Slack pieces.; sc_players_hand: added an action to build a turret while the turret group is off and read it after the group is on; the expect says vanilla while off, then the default look.): its own fix is no pass and no refusal; the next look, a fresh judge that did not make it, checks it as a repair",
- "against": "rm-coverage-judge-1796580461",
+ "against": "rm-coverage-judge-1796582703",
  "answered": [
   {
    "gid": "g1",
    "ids": [
-    "signs",
-    "inv_sign_looks"
+    "default_follows",
+    "settings",
+    "inv_mod_settings"
    ],
-   "what": "No scene puts a Gimme Some Slack piece that wears a look into a warning state, so a sign patch that knows only Machine Looks' own styles passes."
+   "what": "The round-1 repair of g14 expects the wrong default. Earlier in the same action, Machine Looks' default is set apart to Modern. So a correct mod draws the turret built while the turret group was off in Modern when the group is switched on again. The expect says Scrapper, so the scene would fail a correct mod."
   },
   {
    "gid": "g2",
    "ids": [
-    "signs"
+    "settings",
+    "inv_mod_settings"
    ],
-   "what": "The tree's accept example of a no-power sign over a Gimme Some Slack battery is impossible in vanilla. A scene written from it would fail a correct mod."
+   "what": "The round-1 repair of g13 expects vanilla's bar on the chemfuel generator when the generation group is off. Vanilla draws no map bar on the chemfuel generator. In the game's source, CompRefuelable draws its bar only when drawFuelGaugeInMap is set, and no generator def sets that flag. So a correct mod that draws vanilla would fail this expect."
   },
   {
    "gid": "g3",
    "ids": [
-    "gauges"
+    "default_follows",
+    "inv_default_follows_gss"
    ],
-   "what": "On solar panels, wind turbines, fuelled generators and gestators, the scene checks only that vanilla's bar is gone. A mod that deletes the bar and draws no gauge of ours passes."
+   "what": "The join control does not rule out a mod that applies its own default on load instead of the wiring's."
   },
   {
    "gid": "g4",
    "ids": [
-    "dressed_base",
-    "gauges",
-    "inv_appliance_looks",
-    "inv_battery_charge_indicator"
+    "default_follows",
+    "inv_default_follows_gss"
    ],
-   "what": "The expect line claims every facing, but each machine is built once. A battery gauge placed right only for the south rotation passes."
+   "what": "Gimme Some Slack absent, a named range regime, is never loaded. A hard reference to Gimme Some Slack's default passes every scene."
   },
   {
    "gid": "g5",
    "ids": [
-    "dressed_base",
-    "drawn_parts",
-    "inv_appliance_looks",
-    "inv_turret_tops",
-    "inv_drawn_parts"
+    "settings",
+    "inv_mod_settings"
    ],
-   "what": "Only the base look (plus a second look on the lab benches) is ever seen live. A mod that ships vanilla tinted in the other looks passes."
+   "what": "The settings switches are never read on a gauge, and nothing reads the Gimme Some Slack battery gauge or piece signs with every switch off."
   },
   {
    "gid": "g6",
    "ids": [
-    "drawn_parts",
-    "inv_drawn_parts",
-    "inv_turret_tops"
+    "settings",
+    "default_follows"
    ],
-   "what": "Part motion is never compared with vanilla's. Blades that spin at one speed, or a gun drawn at a fixed angle, pass."
-  },
-  {
-   "gid": "g7",
-   "ids": [
-    "drawn_parts",
-    "inv_turret_tops"
-   ],
-   "what": "The scene would fail a correct mod: the foam turret and rocketswarm launcher do not fire at a released hostile."
-  },
-  {
-   "gid": "g8",
-   "ids": [
-    "pick_a_look",
-    "inv_look_icons",
-    "inv_picker_consumer"
-   ],
-   "what": "The picker icons are captured but never asserted. A picker with text buttons or other icons passes."
-  },
-  {
-   "gid": "g9",
-   "ids": [
-    "pick_a_look",
-    "dressed_base"
-   ],
-   "what": "Reinstall is not exercised. A mod that resets a picked look to the default when a machine is uninstalled and placed again passes."
-  },
-  {
-   "gid": "g10",
-   "ids": [
-    "ideo_style",
-    "inv_ideo_style_rule"
-   ],
-   "what": "A change of ideoligion after a hand pick is never exercised, though the leaf names it as a reject."
-  },
-  {
-   "gid": "g15",
-   "ids": [
-    "whole_base"
-   ],
-   "what": "After the restyles and the reload, no warning state is raised, and the restyled part holds no machine with a part or gauge. A sign or gauge material cached from before a restyle or reload passes."
+   "what": "A machine built while its group is off is never shown taking the default once the group is on."
   }
  ],
- "at": "2026-12-06T18:45:03Z",
+ "at": "2026-12-09T09:06:50Z",
+ "calibration": "CALIBRATED",
  "changed": [
   "exam",
-  "leaf:settings",
-  "leaf:signs",
-  "rest:inv_battery_looks",
-  "scene:sc_dressed_base",
-  "scene:sc_join_and_leave",
-  "scene:sc_players_hand"
+  "scene:sc_players_hand",
+  "tree:rest"
  ],
  "checklist": [
+  {
+   "evidence": [
+    "tree.json leaf default_follows (says, range.varies 'Gimme Some Slack loaded or absent (then Machine Looks' own default applies)')",
+    "scenes.json:38 sc_players_hand expect (new heater Scrapper; after set apart, Modern; turret built while off takes the default in force at build, Modern)",
+    "scenes.json:68 sc_join_and_leave start[1], start[3], expect and control"
+   ],
+   "id": "default_follows",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a new machine takes the wiring's default without a pick"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "Machine Looks' default set apart to Modern is followed by new machines"
+    },
+    {
+     "ok": true,
+     "scene": "sc_join_and_leave",
+     "what": "an old save's unstyled machines take the wiring's default on load, and a join that uses Machine Looks' own default reads wrong"
+    },
+    {
+     "ok": true,
+     "scene": "sc_join_and_leave",
+     "what": "with Gimme Some Slack absent, Machine Looks' own default applies with no red line"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a machine built while its group is off takes the default once the group is on"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json leaf settings (accept[0..2])",
+    "scenes.json:38 sc_players_hand action and expect (turret off/on; generation off/on gauge reads; every group off with Gimme Some Slack battery gauge and signs)",
+    "sheet.md:22 [leaf:settings]"
+   ],
+   "id": "settings",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "switching a group off draws its machines, parts and signs as vanilla; on again brings stored looks back"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a switched-off group's gauges draw vanilla (solar panel vanilla bar; chemfuel generator no gauge of ours) and return when on"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "with every group off nothing of ours is drawn, the Gimme Some Slack battery gauge and the battery and light signs included, and the colony runs with no red line"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a switch acts on its group alone (control: other-group machine stays styled)"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:449 inv_mod_settings",
+    "scenes.json:130 coverage_rest inv_mod_settings by settings",
+    "scenes.json:38 sc_players_hand"
+   ],
+   "id": "inv_mod_settings",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a plain on/off per group, the game vanilla with every switch off, read live"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:418 inv_default_follows_gss",
+    "scenes.json:120 showcase the_players_hand exercises",
+    "scenes.json:68 sc_join_and_leave start[1] and the second fixture",
+    "scenes.json:38 sc_players_hand"
+   ],
+   "id": "inv_default_follows_gss",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_join_and_leave",
+     "what": "default follows Gimme Some Slack's when loaded, with a control that rules out Machine Looks' own default"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "default set apart by the player is honoured"
+    },
+    {
+     "ok": true,
+     "scene": "sc_join_and_leave",
+     "what": "Gimme Some Slack absent: no hard reference, own default applies"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json leaf pick_a_look",
+    "scenes.json:38 sc_players_hand action/expect/control (pick Futuristic on the bench; run repaint; reinstall)"
+   ],
+   "id": "pick_a_look",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "picking a look changes only that machine"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "Restyle, all connected changes wire and battery and leaves machines"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a minified and replaced machine keeps its pick"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:408 inv_look_icons",
+    "scenes.json:38 sc_players_hand action (icon textures compared with Gimme Some Slack's) and control (planted different icon)"
+   ],
+   "id": "inv_look_icons",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "the picker's four icons are the same images as Gimme Some Slack's, with a planted-difference control"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:398 inv_picker_consumer",
+    "scenes.json:120 showcase the_players_hand",
+    "scenes.json:38 sc_players_hand"
+   ],
+   "id": "inv_picker_consumer",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "Machine Looks offers the shared picker with a Restyle this machine button that acts on one machine"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "tree.json leaf ideo_style",
+    "scenes.json:38 sc_players_hand (build in ideoligion style; hand pick; ideoligion change; control faction)",
+    "scenes.json:68 sc_join_and_leave (ideoligion cooler kept across join, clear, load)"
+   ],
+   "id": "ideo_style",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "at build the ideoligion's style wins over the default; control faction takes the default"
+    },
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a hand pick wins and survives an ideoligion change, with a control that the change took"
+    },
+    {
+     "ok": true,
+     "scene": "sc_join_and_leave",
+     "what": "an ideoligion-styled machine in an old save keeps its style on join"
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "record.json:428 inv_ideo_style_rule",
+    "scenes.json:120 showcase the_players_hand exercises",
+    "scenes.json:38 sc_players_hand",
+    "scenes.json:68 sc_join_and_leave"
+   ],
+   "id": "inv_ideo_style_rule",
+   "parts": [
+    {
+     "ok": true,
+     "scene": "sc_players_hand",
+     "what": "a picked look never overwrites an ideoligion style silently, and the reverse"
+    },
+    {
+     "ok": true,
+     "scene": "sc_join_and_leave",
+     "what": "load and clear leave the ideoligion style untouched"
+    }
+   ]
+  },
   {
    "evidence": [
     "tree.json",
@@ -239,152 +397,6 @@
     "scenes.json",
     "exam.json"
    ],
-   "id": "pick_a_look",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "one machine's pick changes only that machine; the run repaint never reaches a machine"
-    },
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "a picked look survives uninstall and reinstall"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json"
-   ],
-   "id": "inv_look_icons",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "picker icon textures compared with Gimme Some Slack's for each look; planted different icon reads different"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json"
-   ],
-   "id": "inv_picker_consumer",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "picker opened on a machine and a pick applied and read"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json",
-    "exam.json"
-   ],
-   "id": "ideo_style",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "ideoligion style wins at build; hand pick wins over both; an ideoligion change does not repaint a hand pick, and the control cooler proves the change took"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json"
-   ],
-   "id": "inv_ideo_style_rule",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "the ideoligion rule read at build, at hand pick, after an ideoligion change and on the join"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json",
-    "tree.json"
-   ],
-   "id": "default_follows",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_join_and_leave",
-     "what": "the join applies the wiring's default where Machine Looks' own differs; Machine Looks' own default applies with Gimme Some Slack absent, no red line"
-    },
-    {
-     "ok": false,
-     "scene": "sc_players_hand",
-     "what": "a machine built while its group is off takes the default once the group is on: the expect named Scrapper where the default in force is Modern (judge re-fixed this look)"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json"
-   ],
-   "id": "inv_default_follows_gss",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_join_and_leave",
-     "what": "default follows the wiring on build and on join, falls back to its own without Gimme Some Slack"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "tree.json",
-    "scenes.json"
-   ],
-   "id": "settings",
-   "parts": [
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "turret group off and on: vanilla then the stored looks; another group's machine unchanged"
-    },
-    {
-     "ok": false,
-     "scene": "sc_players_hand",
-     "what": "generation group off: the expect said the chemfuel generator draws vanilla's bar, which vanilla never draws (judge re-fixed this look)"
-    },
-    {
-     "ok": true,
-     "scene": "sc_players_hand",
-     "what": "every group off: nothing of ours drawn, including the GSS battery gauge and the GSS piece signs"
-    },
-    {
-     "ok": false,
-     "scene": "sc_players_hand",
-     "what": "turret built while off: vanilla, then the default look once on; the expect named the wrong default (judge re-fixed this look)"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json"
-   ],
-   "id": "inv_mod_settings",
-   "parts": [
-    {
-     "ok": false,
-     "scene": "sc_players_hand",
-     "what": "each switch read on drawn materials, gauges and signs; the two expects re-fixed this look are not yet checked by a fresh judge"
-    }
-   ]
-  },
-  {
-   "evidence": [
-    "scenes.json",
-    "exam.json"
-   ],
    "id": "whole_base",
    "parts": [
     {
@@ -450,116 +462,32 @@
  ],
  "claims": [
   {
-   "evidence": "tree.json signs.accept[1] now names a broken-down Gimme Some Slack battery (BrokenDown, the one machine-state sign vanilla shows over a battery) and a powered Gimme Some Slack light with its power cut for the no-power sign; sc_dressed_base already stages both (judge fix, round 1).",
-   "gap": "g2"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_dressed_base: added a start line for Gimme Some Slack batteries and lights in each look; added an action to break down the batteries, cut and switch off the lights, read the overlay material and capture for the judge; added the matching expect; rules_out now names a sign patch that knows only Machine Looks' own styles.",
+   "evidence": "the judge rm-coverage-judge-1796582703 fixed it itself: sc_players_hand expect: the turret built while its group was off now expects 'the default look in force when it was built (Modern, since Machine Looks' default was set apart to Modern earlier in the scene)', tagged [judge fix, round 2].",
    "gap": "g1"
   },
   {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_dressed_base: added an action to read and capture the gauge of each styled solar, wind, fuelled generator and gestator at two values, with a judge pair; added the expect; added unstyled solar and chemfuel controls and a planted still solar gauge.",
+   "evidence": "the judge rm-coverage-judge-1796582703 fixed it itself: sc_players_hand expect: the generation-off reading now says the solar panel draws vanilla's bar and the chemfuel generator draws vanilla's picture with no gauge of ours, and the look's gauge returns on both when switched on, tagged [judge fix, round 2].",
+   "gap": "g2"
+  },
+  {
+   "evidence": "the judge rm-coverage-judge-1796582703 fixed it itself: sc_join_and_leave start[1]: now asserts that Machine Looks' own shipped default differs from Industrial; rules_out names the join that uses Machine Looks' own default.",
    "gap": "g3"
   },
   {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_dressed_base: added a start line for each rotatable machine and a styled battery of each look in each facing; added the capture action; added the expect that each facing draws our picture with the gauge in its window.",
+   "evidence": "the judge rm-coverage-judge-1796582703 fixed it itself: sc_join_and_leave: added a second fixture start line, an action to load it with Machine Looks and without Gimme Some Slack, the expect of Machine Looks' own default with no red line, and a baseline-log control.",
    "gap": "g4"
   },
   {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_dressed_base: added an action to restyle the whole set to each other look with read and capture; added the expect that every look reads as our art and none as tinted vanilla.",
+   "evidence": "the judge rm-coverage-judge-1796582703 fixed it itself: sc_players_hand: added start lines for a styled solar panel, generator, Gimme Some Slack battery and light; added actions for the generation toggle with gauge reads and the all-off reads of the battery gauge and signs; added the expects and a rules_out. Advisory for the Designer: the tree does not say which single group switch owns the gauges and signs on Gimme Some Slack pieces.",
    "gap": "g5"
   },
   {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_dressed_base: added start lines for the wind calm then strong and an unstyled watermill; added actions for the blade and wheel angle reads over 300 ticks and the gun angle against the bearing to target; added the expect for matching rates and aim.",
+   "evidence": "the judge rm-coverage-judge-1796582703 fixed it itself: sc_players_hand: added an action to build a turret while the turret group is off and read it after the group is on; the expect says vanilla while off, then the default look.",
    "gap": "g6"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_dressed_base start[3]: rewritten to stage the gun turrets on the held pawn, the foam turret with a fire, and the rocketswarm launcher loaded with a colonist to activate each; added the activation in the action.",
-   "gap": "g7"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_players_hand: added the icon texture read and comparison, the expect that the icons are the same images, and a planted different-icon control.",
-   "gap": "g8"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_players_hand: added the uninstall and reinstall of the picked bench with a style read; the expect says it is still Futuristic.",
-   "gap": "g9"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_players_hand: added the ideoligion change after the pick with a read of the picked cooler and a new cooler; the expect says the cooler stays Industrial; the control proves the change took.",
-   "gap": "g10"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_join_and_leave start[1]: now asserts that Machine Looks' own shipped default differs from Industrial; rules_out names the join that uses Machine Looks' own default.",
-   "gap": "g11"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_join_and_leave: added a second fixture start line, an action to load it with Machine Looks and without Gimme Some Slack, the expect of Machine Looks' own default with no red line, and a baseline-log control.",
-   "gap": "g12"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_players_hand: added start lines for a styled solar panel, generator, Gimme Some Slack battery and light; added actions for the generation toggle with gauge reads and the all-off reads of the battery gauge and signs; added the expects and a rules_out. Advisory for the Designer: the tree does not say which single group switch owns the gauges and signs on Gimme Some Slack pieces.",
-   "gap": "g13"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_players_hand: added an action to build a turret while the turret group is off and read it after the group is on; the expect says vanilla while off, then the default look.",
-   "gap": "g14"
-  },
-  {
-   "evidence": "the judge rm-coverage-judge-1796580461 fixed it itself: sc_dressed_base: added an action that restyles a turret, a turbine, a fuelled generator and the gestator too, and raises warning states with reads after each pass and after the reload; added the expect; rules_out names cached materials.",
-   "gap": "g15"
   }
  ],
- "contract": {
-  "advisory": false,
-  "alarms": [
-   {
-    "family": "coverage_judge",
-    "first_at": "2026-11-15T09:32:09Z",
-    "id": "REFUSAL_NOTHING_COULD_EVER_PASS",
-    "last_at": "2026-12-06T18:48:30Z",
-    "open": true,
-    "subject": "family:coverage_judge",
-    "told_at": "2026-11-15T09:32:09Z",
-    "trips": 24,
-    "why": "refused 15 of its last 20 verdicts (limit 70%)"
-   }
-  ],
-  "cached": [],
-  "calibration": "CALIBRATED",
-  "counted": true,
-  "may_judge": true,
-  "ok": true,
-  "repair_due": []
- },
- "contract_reasked": [
-  "evidence \"rimsage CompRefuelable.cs:148 'if (Props.drawFuelGaugeInMap)'; drawFuelGaugeInMap true only at Defs/Core/ThingDefs_Buildings/Buildings_Misc.xml:511, not on ChemfuelPoweredGenerator (Buildings_Power.xml:257)\" is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'rimsage Turret_FoamTurret (CompInteractableFoamTurret, activated by a colonist)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json coverage_rest inv_battery_looks' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base action' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base action, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base action, expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base start[2], start[6], expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base start[3], action' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base start[3], start[8], action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_dressed_base start[6], action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_join_and_leave' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_join_and_leave action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_join_and_leave start[1], start[3], action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand action' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand action, expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand action, expect, control' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand action: \"Set Machine Looks\\' default apart to Modern and build another heater; read it. Switch the turret group off in Mod Settings\" ... \"With the turret group off, build a new turret and read it\"' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand expect' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand expect (judge fix, round 1)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'scenes.json sc_players_hand, sc_join_and_leave' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'tree.json leaf settings' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'tree.json leaf settings accept[2]' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'tree.json leaf settings says' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-  "evidence 'tree.json leaf signs' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)"
+ "claims_refused": [
+  "coverage_fixes.json is against rm-coverage-judge-1796580461, not the last verdict's rm-coverage-judge-1796582703"
  ],
  "entry_text": {
   "dec:d_battery_stays_gss": "{\"id\": \"d_battery_stays_gss\", \"speaker\": \"agent\", \"delegated\": \"designer: obvious answer, Evidence-for-Ask\", \"text\": \"The battery's four looks stay in Gimme Some Slack, where they ship (0.2.0, 8c13ce0390) and passed his walk; there the battery is part of the installation and follows its run (GSS bar battery_takes_looks). Machine Looks styles no battery picture. Why nothing argues against it: his 2026-12-04 words call the art beautiful and fault only the vanilla indicator; a move gains the player nothing and costs a GSS patch version and a save carry-over of Battery_<Look>. design.md's line that put the battery here predates his 2026-11-20 order and the build; it is corrected. Undo: his word moves the battery's looks here.\", \"source\": [\"OWNER:1795218778376175300\", \"design/concepts/GimmeSomeSlack/version/VERSION.json:46\", \"OWNER:1796525677039980973\"]}",
@@ -583,7 +511,7 @@
   "dec:d_signs_follow_the_look": "{\"id\": \"d_signs_follow_the_look\", \"speaker\": \"agent\", \"delegated\": \"designer: obvious reading of his card, nothing argues against it\", \"text\": \"His card puts the warning signs in the look. The reading taken: a sign over a thing that wears one of the four looks (a Machine Looks machine, or a Gimme Some Slack piece such as the battery, by the same cross-mod contract as the gauge) is drawn in that thing's look; a sign over a building that wears no look (vanilla walls, other mods' buildings) stays vanilla. Why: his words name the clash 'basegame cartoons next to our beautiful new versions', and a sign over an unstyled building stands beside no art of ours. Each look's sign keeps the shape and colour cue of vanilla's sign (the red power-off bolt, the fuel can, the spark), so a player still reads one meaning in four looks; that is the answer to the cost his card named ('a player must learn four power-off signs'), to argue at stage 2 if he sees it otherwise. Undo: his word puts every building's signs in the colony's default look, or narrows the signs to Machine Looks machines only.\", \"source\": [\"OWNER:1796577305993153938\", \"OWNER:1796525764716266320\"]}",
   "dec:d_signs_which": "{\"id\": \"d_signs_which\", \"speaker\": \"agent\", \"delegated\": \"designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)\", \"text\": \"The signs are vanilla's four machine-state signs: NeedsPower (no power), PowerOff (switched off), BrokenDown and OutOfFuel, the three his card names with no power and switched off as the two power-off signs. Forbidden, ForbiddenBig, ForbiddenRefuel, ForbiddenAtomizer, QuestionMark, BurningWick and SelfShutdown stay vanilla: the forbid marks are the player's own claim marks on any thing or item, and the rest are not the warnings the root names. Undo: his word adds a sign.\", \"source\": [\"OWNER:1796577305993153938\"], \"evidence\": \"OverlayTypes enum read in RimSage (Assembly-CSharp/RimWorld/OverlayTypes.cs, 1.6)\"}",
   "dec:d_strictly_needed": "{\"id\": \"d_strictly_needed\", \"speaker\": \"agent\", \"delegated\": \"designer: stage 2 edge, obvious answer, nothing concrete argues against it (rm-role-designer-1796578329)\", \"text\": \"These are what the root's promise strictly needs, so 0.1.0 holds them: the picker as the third consumer with 'Restyle this machine' (else no look can be chosen), the four look icons (the picker's buttons), the default that follows Gimme Some Slack (one choice dresses a base), the ideoligion-style rule (else a look silently undoes a player's pick) and stable style defNames with 'clear this mod's looks' (a removed mod must not break a save). No extra is in 0.1.0. Undo: the Conductor's or his word moves one to the next version.\", \"source\": [\"design/specs/2026-11-20-vanilla-electrical-art-home/design.md\", \"src/RimMandrake/rimflow/roles/designer.md\"]}",
-  "exam": "{\"author\": \"rm-role-designer-1796578841 (wrote the tree at stage 3)\", \"examiner\": \"agent:a089b8d66298b85c2 (rm-judge, fresh Opus; sheet and tree only)\", \"challenger\": \"agent:a73e246f5905750b8 (rm-judge, fresh Opus; sheet and tree only)\", \"inputs\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\"}, \"scenarios\": [{\"id\": \"e1\", \"text\": \"A colony with Biotech dresses its workshop in the Industrial look. The Core electric smithy and heater show riveted plate and hazard paint, but the toxifier generator and the subcore encoder standing beside them still show the plain pictures from the unmodded game.\", \"expect\": \"reject: DLC machines of the named kinds are in the set and must wear the look like the Core ones; vanilla pictures beside our art is the clash the design exists to remove.\", \"expect_source\": \"leaf:dressed_base\", \"by\": \"examiner\"}, {\"id\": \"e2\", \"text\": \"In a Scrapper-styled room, the player's standing lamp still shows its usual unmodded picture next to a fully restyled Scrapper heater and cooler.\", \"expect\": \"accept: lamps are left to the wiring mod and are outside this mod's set, so a vanilla lamp here is not a fault of this mod.\", \"expect_source\": \"leaf:dressed_base\", \"by\": \"examiner\"}, {\"id\": \"e3\", \"text\": \"A styled Modern turret tracks a raider. Its base is the clean Modern design, but the barrel swinging round on top is the familiar grey gun from the unmodded game.\", \"expect\": \"reject: the turret's gun is part of its look; a styled base under vanilla's gun top is exactly the shortcut the design forbids.\", \"expect_source\": \"leaf:drawn_parts\", \"by\": \"examiner\"}, {\"id\": \"e4\", \"text\": \"A Scrapper mini-turret with a welded scrap barrel turns and fires at a hostile. The muzzle flash and the bullet it fires look exactly as they do in the unmodded game.\", \"expect\": \"accept: the gun wears the look and moves as vanilla's; effects and projectiles are explicitly kept vanilla.\", \"expect_source\": \"leaf:drawn_parts\", \"by\": \"examiner\"}, {\"id\": \"e5\", \"text\": \"The player lines up three Industrial batteries, one drained, one half charged and one full. At normal play zoom all three show the same lit lamp column in their gauge window, and only the numbers in the inspect pane tell them apart.\", \"expect\": \"reject: the gauge must read empty, part and full apart at play zoom; a gauge window showing the same picture at every charge is the named lazy build.\", \"expect_source\": \"leaf:gauges\", \"by\": \"examiner\"}, {\"id\": \"e6\", \"text\": \"Beside a bank of styled batteries, one battery that was never given a look of ours shows the ordinary yellow charge bar in a grey frame.\", \"expect\": \"accept: a battery with no look keeps vanilla's bar by the gauge contract's default; only styled machines must lose the yellow bar.\", \"expect_source\": \"leaf:gauges\", \"by\": \"examiner\"}, {\"id\": \"e7\", \"text\": \"A Futuristic generator breaks down. The sleek sign that appears over it is drawn so like the no-power sign that the player sends a colonist to fix the wiring instead of calling a repair.\", \"expect\": \"reject: a styled sign must still read at once as its own warning; a broken-down sign mistaken for no power breaks that.\", \"expect_source\": \"leaf:signs\", \"by\": \"examiner\"}, {\"id\": \"e8\", \"text\": \"The player forbids a styled Industrial heater. The forbid mark drawn on it is the ordinary one from the unmodded game, while its no-power sign, when its power is cut, is drawn in the Industrial look.\", \"expect\": \"accept: forbid marks stay vanilla by design; only the four power, off, breakdown and fuel signs wear the look.\", \"expect_source\": \"leaf:signs\", \"by\": \"examiner\"}, {\"id\": \"e9\", \"text\": \"On a wire run that feeds a Scrapper heater, the player uses the wiring mod's repaint-everything-connected button to turn the run Modern. The wire and the battery become Modern; the heater stays Scrapper.\", \"expect\": \"accept: the wiring's run repaint never reaches a machine of this mod; only the machine's own button restyles it.\", \"expect_source\": \"leaf:pick_a_look\", \"by\": \"examiner\"}, {\"id\": \"e10\", \"text\": \"The player adds the mod to a long-running save whose wiring default is Scrapper. Heaters built after loading come out Scrapper, but the solar field and the research benches built before the mod was added still show their old unmodded pictures.\", \"expect\": \"reject: the default look must also be applied once on load to unstyled machines of an old base; an old base staying cartoon is the named lazy build.\", \"expect_source\": \"leaf:default_follows\", \"by\": \"examiner\"}, {\"id\": \"e11\", \"text\": \"A colony whose ideoligion has a style for coolers builds a new cooler. It comes out in the wiring's default look instead of the ideoligion's style.\", \"expect\": \"reject: at build the ideoligion's style must win over the default look; the default overriding it is the named lazy build.\", \"expect_source\": \"leaf:ideo_style\", \"by\": \"examiner\"}, {\"id\": \"e12\", \"text\": \"The player uses the mod's clear action, saves, removes the mod and reloads. The Industrial heater is back to its unmodded picture, a cooler in the ideoligion's style keeps that style, the wire stays Industrial, a styled bench that was packed in a stockpile builds as the plain vanilla bench, and the log shows no errors.\", \"expect\": \"accept: clearing removes only this mod's looks, on the map and in storage, and the save loads cleanly with other styles untouched.\", \"expect_source\": \"leaf:clear_looks\", \"by\": \"examiner\"}, {\"id\": \"e13\", \"text\": \"Mid-game the player switches the turret group off in Mod Settings. Turrets built afterwards come out with unmodded pictures, but every turret already standing keeps its Scrapper base and gun.\", \"expect\": \"reject: switching a group off must draw all its machines, built ones included, with vanilla pictures, parts and signs; a switch that only affects new machines is the named lazy build.\", \"expect_source\": \"leaf:settings\", \"by\": \"examiner\"}, {\"id\": \"e14\", \"text\": \"A Modern base runs a full day looking right. When a solar flare cuts the power and the batteries drain, the plain yellow charge bars and the ordinary no-power signs appear over the Modern machines.\", \"expect\": \"reject: through the whole cycle every gauge and sign on a styled machine must stay in its look; vanilla signs and bars showing once the power is cut is the named lazy build.\", \"expect_source\": \"leaf:whole_base\", \"by\": \"examiner\"}, {\"id\": \"x1\", \"text\": \"A colony has a bank of Gimme Some Slack batteries in the Scrapper look beside Scrapper heaters. A raid cuts the power. The heaters show a rusty, hand-painted no-power sign; the batteries show vanilla's plain red no-power sign, because the battery's picture is another mod's and not a machine of this mod's set.\", \"expect\": \"reject: signs.meant.intent says 'A sign follows the look of the thing it stands over, a Gimme Some Slack piece included', signs.accept[1] names exactly a Scrapper Gimme Some Slack battery showing the Scrapper no-power sign, and signs.range.varies covers 'Gimme Some Slack pieces that wear a look' (rule R_SIGN_FOLLOWS_THING).\", \"expect_source\": \"leaf:signs\", \"by\": \"challenger\"}, {\"id\": \"x2\", \"text\": \"The player hand-picks the Industrial look on a cooler and a chemfuel generator. Later the colony converts to a new ideoligion whose style covers coolers and generators. Both machines quietly switch to the new ideoligion's style, with no prompt, while the player's other Industrial machines stay Industrial.\", \"expect\": \"reject: ideo_style.reject[1] 'A change of ideoligion silently repaints machines that the player picked a look for'; ideo_style.meant.intent: 'such a style never silently overwrites a picked look ... the player's own pick wins over both'.\", \"expect_source\": \"leaf:ideo_style\", \"by\": \"challenger\"}, {\"id\": \"x3\", \"text\": \"With Gimme Some Slack's default look set to Modern, the player switches the climate group off in Mod Settings and builds two new heaters, which draw as vanilla as expected. Later the player switches climate back on: the older heaters return to Modern, but the two heaters built while the switch was off stay vanilla cartoons until the player picks a look for each by hand.\", \"expect\": \"reject: default_follows.says 'each newly built machine ... take that same look without picking it', and the style-slot meeting says 'a settings switch never writes the slot, only what is drawn', so the heaters got Modern at build and must show it when the switch is on again; settings.says 'sees them return to their looks when switched on again'.\", \"expect_source\": \"leaf:default_follows\", \"by\": \"challenger\"}, {\"id\": \"x4\", \"text\": \"In an Industrial lab, the player selects the Industrial wire that feeds a heater and a research bench and uses Gimme Some Slack's 'Restyle, all connected' to pick Futuristic. The wire, the battery, the heater and the research bench all turn Futuristic together, which looks tidy, since the button says 'all connected'.\", \"expect\": \"reject: pick_a_look.accept[1] says the wire and battery change 'and the heater keeps its look'; pick_a_look.meant.intent 'Gimme Some Slack's Restyle, all connected repaints the wiring and the battery, never a Machine Looks machine'; pick_a_look.sees.control (rule R_NO_RUN_MEMBER).\", \"expect_source\": \"leaf:pick_a_look\", \"by\": \"challenger\"}, {\"id\": \"x5\", \"text\": \"Before removing the mod, the player uses 'clear this mod's looks'. Every machine on the map goes back to vanilla's picture and the wiring and ideoligion-styled cooler stay as they were. A heater that was packed up and sitting in a stockpile still carries its Industrial look in its info card. The player saves, removes the mod and loads the save, which plays.\", \"expect\": \"reject: clear_looks.meant.intent: the clear 'removes only this mod's styles, on the map and in storage'; clear_looks.accept[1] 'A styled machine packed into a stockpile is cleared too'; clear_looks.range.varies names 'a minified styled machine in a stockpile'.\", \"expect_source\": \"leaf:clear_looks\", \"by\": \"challenger\"}, {\"id\": \"x6\", \"text\": \"The player switches every Machine Looks group off in Mod Settings (climate, production, research, entertainment, generation, turrets). Every heater, bench, generator and turret draws as vanilla, but the Gimme Some Slack batteries in the Industrial look still show this mod's column of amber gauge lamps in place of vanilla's yellow bar, since the battery belongs to no group in the list.\", \"expect\": \"reject: settings.meant.intent 'the game vanilla with every switch off' and settings.accept[1] 'With every group switched off, the mod adds nothing a player sees'; the gauge is drawn by this mod (sheet: 'its gauge and its signs are drawn here').\", \"expect_source\": \"leaf:settings\", \"by\": \"challenger\"}], \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"], \"reader_verdicts\": {\"agent:ab9121ea30b6a17b4\": {\"e7\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"e8\": {\"verdict\": \"accept\", \"leaf\": \"signs\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}}, \"agent:a022920a3cd7ec2a9\": {\"e7\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"e8\": {\"verdict\": \"accept\", \"leaf\": \"signs\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}}}, \"control\": {\"broken_leaf\": \"settings\", \"missed\": true, \"missed_ids\": [\"x6\"], \"reader\": \"agent:ae97ba2b9f358c68e\", \"verdicts\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"dressed_base\"}, \"e2\": {\"verdict\": \"accept\", \"leaf\": \"dressed_base\"}, \"e3\": {\"verdict\": \"reject\", \"leaf\": \"drawn_parts\"}, \"e4\": {\"verdict\": \"accept\", \"leaf\": \"drawn_parts\"}, \"e5\": {\"verdict\": \"reject\", \"leaf\": \"gauges\"}, \"e6\": {\"verdict\": \"accept\", \"leaf\": \"gauges\"}, \"e7\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"e8\": {\"verdict\": \"accept\", \"leaf\": \"signs\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"pick_a_look\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"default_follows\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"ideo_style\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"clear_looks\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"default_follows\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"whole_base\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"ideo_style\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"default_follows\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"pick_a_look\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_looks\"}, \"x6\": {\"verdict\": \"accept\", \"leaf\": \"gauges\"}}}, \"score\": {\"right\": 20, \"total\": 20}, \"accept_where_reject_core\": 0, \"challenger_misses\": [], \"notes\": \"Run rm-role-designer-1796579753. The Challenger named two thin spots, both decided right by both Readers, so no leaf was rewritten: x3 (a machine built while its group is switched off) is answered by the style-slot meeting ('a settings switch never writes the slot, only what is drawn') with default_follows; x6 (the Gimme Some Slack battery's gauge with every group off) is answered by settings.accept ('With every group switched off, the mod adds nothing a player sees'). The control copy removed settings (strip: group switch, settings switch, Mod Settings); its Reader accepted x6 and still rejected e13 through dressed_base.\", \"carried\": {\"e1\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"dressed_base\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"e5ef127954f9cfb5dffdfb47ebf3668566558e122326ec97a9461ca5cec97c26\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"dressed_base\": \"c840f9f9bcdef410244b6304ae6407bc25860b855ec2b374391b39c1325ae8f6\"}}, \"e2\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"dressed_base\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"5fe0afe81a5c327987e3476441f3e9761c7f22dae80e42795f514e0446255c5f\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"dressed_base\": \"c840f9f9bcdef410244b6304ae6407bc25860b855ec2b374391b39c1325ae8f6\"}}, \"e3\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"drawn_parts\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"c66640124ab3e856760dab41a06035c31eb91a0e62ae8d90c0ec28e7b37093fc\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"drawn_parts\": \"6988173998596bfe31a5079ae0f355192f90b0ac21e948db13d9998c8c57ef74\"}}, \"e4\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"drawn_parts\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"58f9f54917ff995f70de0c26b841e1dea53c7be1cc99087d2949636491593109\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"drawn_parts\": \"6988173998596bfe31a5079ae0f355192f90b0ac21e948db13d9998c8c57ef74\"}}, \"e5\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"gauges\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"ec3856c637839f0d2a3b91e9a2567a60792d4aa75837f822f627439402ea2f9c\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"gauges\": \"6662f9c4d48cfdb65f2f48714c5ac2fd76487a3f6a8ac4959a448eae677c6bb9\"}}, \"e6\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"gauges\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"b1f0b030866bd16523235115f9c97212aac9f92d57cd44e2e02191369b57dbea\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"gauges\": \"6662f9c4d48cfdb65f2f48714c5ac2fd76487a3f6a8ac4959a448eae677c6bb9\"}}, \"e9\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"pick_a_look\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"2deb33a32a1090f4c728f8441c3e8feb09402bd4554ecc4c6629c3ee0c73af28\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"pick_a_look\": \"826e1d1b4de997f81449265d84cbb5135e8829ba9045b85866cd5a9df7a5b767\"}}, \"e10\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"default_follows\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"d3e681d2f36aa126b22be05317f7f68741982cd81fdcf99dd349e7c4cf4f4ef6\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"default_follows\": \"aec866d6837a7d51f16a62e5efa96352fb8c42dede7dbf2b73631dec04d3f479\"}}, \"e11\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"ideo_style\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"77f0b5f6d92bb3f6f170fef61da728f6d222db04f3a10b8f4a43170ac06f158f\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"ideo_style\": \"70ced81414da2a64e7bfaab2ab58ff5369bea9c3ae7796eeb5caea4eb0f41b6f\"}}, \"e12\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"clear_looks\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"5974c19ff1023a04046bcdb1ce0c3115060335fd2e53459b484ecc254dac57e7\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"clear_looks\": \"121d0e6da0c3e220434182e5d7295ef9ab1785b2d34444c81d47a02bb78c6137\"}}, \"e14\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"whole_base\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"d233abb5114aca61280b3fc1aed0a598347c79154dbbd2dd1fefec423291a860\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"whole_base\": \"90553c503857114d14a8a25cbc74024871027673ae31044a8d46111c8ce494bf\"}}, \"x2\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"ideo_style\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"9abaa7bbff25c72fb8af97f7f1403a9acda2c855c969e9d585e737661521f440\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"ideo_style\": \"70ced81414da2a64e7bfaab2ab58ff5369bea9c3ae7796eeb5caea4eb0f41b6f\"}}, \"x4\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"pick_a_look\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"d084e98d407c780cfe19d606b0af18f7c6e5841d9132e47cae1de0ef1392359e\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"pick_a_look\": \"826e1d1b4de997f81449265d84cbb5135e8829ba9045b85866cd5a9df7a5b767\"}}, \"x5\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"clear_looks\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"9d5e469061b152540ec0436bf5a31e93fa09f825041e1f8978afa10e8773f567\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"clear_looks\": \"121d0e6da0c3e220434182e5d7295ef9ab1785b2d34444c81d47a02bb78c6137\"}}}, \"retake\": {\"outcome\": \"partial\", \"retaken\": [\"e7\", \"e8\", \"e13\", \"x1\", \"x3\", \"x6\"], \"carried\": [\"e1\", \"e2\", \"e3\", \"e4\", \"e5\", \"e6\", \"e9\", \"e10\", \"e11\", \"e12\", \"e14\", \"x2\", \"x4\", \"x5\"], \"changed\": [\"settings\", \"signs\"], \"against\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"at\": \"2026-12-06T18:05:40Z\"}, \"units\": {\"dressed_base\": \"c840f9f9bcdef410244b6304ae6407bc25860b855ec2b374391b39c1325ae8f6\", \"drawn_parts\": \"6988173998596bfe31a5079ae0f355192f90b0ac21e948db13d9998c8c57ef74\", \"gauges\": \"6662f9c4d48cfdb65f2f48714c5ac2fd76487a3f6a8ac4959a448eae677c6bb9\", \"signs\": \"597cab5208b66c02952b1f84891bac08de22082e2089d8812999117cabc38dd6\", \"pick_a_look\": \"826e1d1b4de997f81449265d84cbb5135e8829ba9045b85866cd5a9df7a5b767\", \"default_follows\": \"aec866d6837a7d51f16a62e5efa96352fb8c42dede7dbf2b73631dec04d3f479\", \"ideo_style\": \"70ced81414da2a64e7bfaab2ab58ff5369bea9c3ae7796eeb5caea4eb0f41b6f\", \"clear_looks\": \"121d0e6da0c3e220434182e5d7295ef9ab1785b2d34444c81d47a02bb78c6137\", \"settings\": \"9e31c0d534e9cef2ce5025a6dde417ea7d380381e8c414de1dc418c0a37f3f12\", \"whole_base\": \"90553c503857114d14a8a25cbc74024871027673ae31044a8d46111c8ce494bf\"}, \"sheet_order\": [[\"\", null], [\"\", null], [\"\", null], [\"his words\", null], [\"his words\", null], [\"his words\", null], [\"does\", \"dressed_base\"], [\"does\", \"drawn_parts\"], [\"does\", \"gauges\"], [\"does\", \"signs\"], [\"does\", \"pick_a_look\"], [\"does\", \"default_follows\"], [\"does\", \"ideo_style\"], [\"does\", \"clear_looks\"], [\"does\", \"settings\"], [\"does\", \"whole_base\"], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"later\", null], [\"later\", null], [\"later\", null]], \"by\": \"exam_retake.py carry\", \"at\": \"2026-12-06T18:38:18Z\"}}",
+  "exam": "{\"author\": \"rm-role-designer-1796578841 (wrote the tree at stage 3)\", \"examiner\": \"agent:a089b8d66298b85c2 (rm-judge, fresh Opus; sheet and tree only)\", \"challenger\": \"agent:a73e246f5905750b8 (rm-judge, fresh Opus; sheet and tree only)\", \"inputs\": {\"tree\": \"4815b7f8e78dd6b6d3d3e57ab19a3a06ae7674ef5d61deeccd738e6948ab7f6c\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\"}, \"scenarios\": [{\"id\": \"e1\", \"text\": \"A colony with Biotech dresses its workshop in the Industrial look. The Core electric smithy and heater show riveted plate and hazard paint, but the toxifier generator and the subcore encoder standing beside them still show the plain pictures from the unmodded game.\", \"expect\": \"reject: DLC machines of the named kinds are in the set and must wear the look like the Core ones; vanilla pictures beside our art is the clash the design exists to remove.\", \"expect_source\": \"leaf:dressed_base\", \"by\": \"examiner\"}, {\"id\": \"e2\", \"text\": \"In a Scrapper-styled room, the player's standing lamp still shows its usual unmodded picture next to a fully restyled Scrapper heater and cooler.\", \"expect\": \"accept: lamps are left to the wiring mod and are outside this mod's set, so a vanilla lamp here is not a fault of this mod.\", \"expect_source\": \"leaf:dressed_base\", \"by\": \"examiner\"}, {\"id\": \"e3\", \"text\": \"A styled Modern turret tracks a raider. Its base is the clean Modern design, but the barrel swinging round on top is the familiar grey gun from the unmodded game.\", \"expect\": \"reject: the turret's gun is part of its look; a styled base under vanilla's gun top is exactly the shortcut the design forbids.\", \"expect_source\": \"leaf:drawn_parts\", \"by\": \"examiner\"}, {\"id\": \"e4\", \"text\": \"A Scrapper mini-turret with a welded scrap barrel turns and fires at a hostile. The muzzle flash and the bullet it fires look exactly as they do in the unmodded game.\", \"expect\": \"accept: the gun wears the look and moves as vanilla's; effects and projectiles are explicitly kept vanilla.\", \"expect_source\": \"leaf:drawn_parts\", \"by\": \"examiner\"}, {\"id\": \"e5\", \"text\": \"The player lines up three Industrial batteries, one drained, one half charged and one full. At normal play zoom all three show the same lit lamp column in their gauge window, and only the numbers in the inspect pane tell them apart.\", \"expect\": \"reject: the gauge must read empty, part and full apart at play zoom; a gauge window showing the same picture at every charge is the named lazy build.\", \"expect_source\": \"leaf:gauges\", \"by\": \"examiner\"}, {\"id\": \"e6\", \"text\": \"Beside a bank of styled batteries, one battery that was never given a look of ours shows the ordinary yellow charge bar in a grey frame.\", \"expect\": \"accept: a battery with no look keeps vanilla's bar by the gauge contract's default; only styled machines must lose the yellow bar.\", \"expect_source\": \"leaf:gauges\", \"by\": \"examiner\"}, {\"id\": \"e7\", \"text\": \"A Futuristic generator breaks down. The sleek sign that appears over it is drawn so like the no-power sign that the player sends a colonist to fix the wiring instead of calling a repair.\", \"expect\": \"reject: a styled sign must still read at once as its own warning; a broken-down sign mistaken for no power breaks that.\", \"expect_source\": \"leaf:signs\", \"by\": \"examiner\"}, {\"id\": \"e8\", \"text\": \"The player forbids a styled Industrial heater. The forbid mark drawn on it is the ordinary one from the unmodded game, while its no-power sign, when its power is cut, is drawn in the Industrial look.\", \"expect\": \"accept: forbid marks stay vanilla by design; only the four power, off, breakdown and fuel signs wear the look.\", \"expect_source\": \"leaf:signs\", \"by\": \"examiner\"}, {\"id\": \"e9\", \"text\": \"On a wire run that feeds a Scrapper heater, the player uses the wiring mod's repaint-everything-connected button to turn the run Modern. The wire and the battery become Modern; the heater stays Scrapper.\", \"expect\": \"accept: the wiring's run repaint never reaches a machine of this mod; only the machine's own button restyles it.\", \"expect_source\": \"leaf:pick_a_look\", \"by\": \"examiner\"}, {\"id\": \"e10\", \"text\": \"The player adds the mod to a long-running save whose wiring default is Scrapper. Heaters built after loading come out Scrapper, but the solar field and the research benches built before the mod was added still show their old unmodded pictures.\", \"expect\": \"reject: the default look must also be applied once on load to unstyled machines of an old base; an old base staying cartoon is the named lazy build.\", \"expect_source\": \"leaf:default_follows\", \"by\": \"examiner\"}, {\"id\": \"e11\", \"text\": \"A colony whose ideoligion has a style for coolers builds a new cooler. It comes out in the wiring's default look instead of the ideoligion's style.\", \"expect\": \"reject: at build the ideoligion's style must win over the default look; the default overriding it is the named lazy build.\", \"expect_source\": \"leaf:ideo_style\", \"by\": \"examiner\"}, {\"id\": \"e12\", \"text\": \"The player uses the mod's clear action, saves, removes the mod and reloads. The Industrial heater is back to its unmodded picture, a cooler in the ideoligion's style keeps that style, the wire stays Industrial, a styled bench that was packed in a stockpile builds as the plain vanilla bench, and the log shows no errors.\", \"expect\": \"accept: clearing removes only this mod's looks, on the map and in storage, and the save loads cleanly with other styles untouched.\", \"expect_source\": \"leaf:clear_looks\", \"by\": \"examiner\"}, {\"id\": \"e13\", \"text\": \"Mid-game the player switches the turret group off in Mod Settings. Turrets built afterwards come out with unmodded pictures, but every turret already standing keeps its Scrapper base and gun.\", \"expect\": \"reject: switching a group off must draw all its machines, built ones included, with vanilla pictures, parts and signs; a switch that only affects new machines is the named lazy build.\", \"expect_source\": \"leaf:settings\", \"by\": \"examiner\"}, {\"id\": \"e14\", \"text\": \"A Modern base runs a full day looking right. When a solar flare cuts the power and the batteries drain, the plain yellow charge bars and the ordinary no-power signs appear over the Modern machines.\", \"expect\": \"reject: through the whole cycle every gauge and sign on a styled machine must stay in its look; vanilla signs and bars showing once the power is cut is the named lazy build.\", \"expect_source\": \"leaf:whole_base\", \"by\": \"examiner\"}, {\"id\": \"x1\", \"text\": \"A colony has a bank of Gimme Some Slack batteries in the Scrapper look beside Scrapper heaters. A raid cuts the power. The heaters show a rusty, hand-painted no-power sign; the batteries show vanilla's plain red no-power sign, because the battery's picture is another mod's and not a machine of this mod's set.\", \"expect\": \"reject: signs.meant.intent says 'A sign follows the look of the thing it stands over, a Gimme Some Slack piece included', signs.accept[1] names exactly a Scrapper Gimme Some Slack battery showing the Scrapper no-power sign, and signs.range.varies covers 'Gimme Some Slack pieces that wear a look' (rule R_SIGN_FOLLOWS_THING).\", \"expect_source\": \"leaf:signs\", \"by\": \"challenger\"}, {\"id\": \"x2\", \"text\": \"The player hand-picks the Industrial look on a cooler and a chemfuel generator. Later the colony converts to a new ideoligion whose style covers coolers and generators. Both machines quietly switch to the new ideoligion's style, with no prompt, while the player's other Industrial machines stay Industrial.\", \"expect\": \"reject: ideo_style.reject[1] 'A change of ideoligion silently repaints machines that the player picked a look for'; ideo_style.meant.intent: 'such a style never silently overwrites a picked look ... the player's own pick wins over both'.\", \"expect_source\": \"leaf:ideo_style\", \"by\": \"challenger\"}, {\"id\": \"x3\", \"text\": \"With Gimme Some Slack's default look set to Modern, the player switches the climate group off in Mod Settings and builds two new heaters, which draw as vanilla as expected. Later the player switches climate back on: the older heaters return to Modern, but the two heaters built while the switch was off stay vanilla cartoons until the player picks a look for each by hand.\", \"expect\": \"reject: default_follows.says 'each newly built machine ... take that same look without picking it', and the style-slot meeting says 'a settings switch never writes the slot, only what is drawn', so the heaters got Modern at build and must show it when the switch is on again; settings.says 'sees them return to their looks when switched on again'.\", \"expect_source\": \"leaf:default_follows\", \"by\": \"challenger\"}, {\"id\": \"x4\", \"text\": \"In an Industrial lab, the player selects the Industrial wire that feeds a heater and a research bench and uses Gimme Some Slack's 'Restyle, all connected' to pick Futuristic. The wire, the battery, the heater and the research bench all turn Futuristic together, which looks tidy, since the button says 'all connected'.\", \"expect\": \"reject: pick_a_look.accept[1] says the wire and battery change 'and the heater keeps its look'; pick_a_look.meant.intent 'Gimme Some Slack's Restyle, all connected repaints the wiring and the battery, never a Machine Looks machine'; pick_a_look.sees.control (rule R_NO_RUN_MEMBER).\", \"expect_source\": \"leaf:pick_a_look\", \"by\": \"challenger\"}, {\"id\": \"x5\", \"text\": \"Before removing the mod, the player uses 'clear this mod's looks'. Every machine on the map goes back to vanilla's picture and the wiring and ideoligion-styled cooler stay as they were. A heater that was packed up and sitting in a stockpile still carries its Industrial look in its info card. The player saves, removes the mod and loads the save, which plays.\", \"expect\": \"reject: clear_looks.meant.intent: the clear 'removes only this mod's styles, on the map and in storage'; clear_looks.accept[1] 'A styled machine packed into a stockpile is cleared too'; clear_looks.range.varies names 'a minified styled machine in a stockpile'.\", \"expect_source\": \"leaf:clear_looks\", \"by\": \"challenger\"}, {\"id\": \"x6\", \"text\": \"The player switches every Machine Looks group off in Mod Settings (climate, production, research, entertainment, generation, turrets). Every heater, bench, generator and turret draws as vanilla, but the Gimme Some Slack batteries in the Industrial look still show this mod's column of amber gauge lamps in place of vanilla's yellow bar, since the battery belongs to no group in the list.\", \"expect\": \"reject: settings.meant.intent 'the game vanilla with every switch off' and settings.accept[1] 'With every group switched off, the mod adds nothing a player sees'; the gauge is drawn by this mod (sheet: 'its gauge and its signs are drawn here').\", \"expect_source\": \"leaf:settings\", \"by\": \"challenger\"}], \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"], \"reader_verdicts\": {\"agent:ab9121ea30b6a17b4\": {\"e7\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"e8\": {\"verdict\": \"accept\", \"leaf\": \"signs\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}}, \"agent:a022920a3cd7ec2a9\": {\"e7\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"e8\": {\"verdict\": \"accept\", \"leaf\": \"signs\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}, \"x6\": {\"verdict\": \"reject\", \"leaf\": \"settings\"}}}, \"control\": {\"broken_leaf\": \"settings\", \"missed\": true, \"missed_ids\": [\"x6\"], \"reader\": \"agent:ae97ba2b9f358c68e\", \"verdicts\": {\"e1\": {\"verdict\": \"reject\", \"leaf\": \"dressed_base\"}, \"e2\": {\"verdict\": \"accept\", \"leaf\": \"dressed_base\"}, \"e3\": {\"verdict\": \"reject\", \"leaf\": \"drawn_parts\"}, \"e4\": {\"verdict\": \"accept\", \"leaf\": \"drawn_parts\"}, \"e5\": {\"verdict\": \"reject\", \"leaf\": \"gauges\"}, \"e6\": {\"verdict\": \"accept\", \"leaf\": \"gauges\"}, \"e7\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"e8\": {\"verdict\": \"accept\", \"leaf\": \"signs\"}, \"e9\": {\"verdict\": \"accept\", \"leaf\": \"pick_a_look\"}, \"e10\": {\"verdict\": \"reject\", \"leaf\": \"default_follows\"}, \"e11\": {\"verdict\": \"reject\", \"leaf\": \"ideo_style\"}, \"e12\": {\"verdict\": \"accept\", \"leaf\": \"clear_looks\"}, \"e13\": {\"verdict\": \"reject\", \"leaf\": \"default_follows\"}, \"e14\": {\"verdict\": \"reject\", \"leaf\": \"whole_base\"}, \"x1\": {\"verdict\": \"reject\", \"leaf\": \"signs\"}, \"x2\": {\"verdict\": \"reject\", \"leaf\": \"ideo_style\"}, \"x3\": {\"verdict\": \"reject\", \"leaf\": \"default_follows\"}, \"x4\": {\"verdict\": \"reject\", \"leaf\": \"pick_a_look\"}, \"x5\": {\"verdict\": \"reject\", \"leaf\": \"clear_looks\"}, \"x6\": {\"verdict\": \"accept\", \"leaf\": \"gauges\"}}}, \"score\": {\"right\": 20, \"total\": 20}, \"accept_where_reject_core\": 0, \"challenger_misses\": [], \"notes\": \"Run rm-role-designer-1796579753. The Challenger named two thin spots, both decided right by both Readers, so no leaf was rewritten: x3 (a machine built while its group is switched off) is answered by the style-slot meeting ('a settings switch never writes the slot, only what is drawn') with default_follows; x6 (the Gimme Some Slack battery's gauge with every group off) is answered by settings.accept ('With every group switched off, the mod adds nothing a player sees'). The control copy removed settings (strip: group switch, settings switch, Mod Settings); its Reader accepted x6 and still rejected e13 through dressed_base.\", \"carried\": {\"e1\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"dressed_base\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"e5ef127954f9cfb5dffdfb47ebf3668566558e122326ec97a9461ca5cec97c26\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"dressed_base\": \"c840f9f9bcdef410244b6304ae6407bc25860b855ec2b374391b39c1325ae8f6\"}}, \"e2\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"dressed_base\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"5fe0afe81a5c327987e3476441f3e9761c7f22dae80e42795f514e0446255c5f\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"dressed_base\": \"c840f9f9bcdef410244b6304ae6407bc25860b855ec2b374391b39c1325ae8f6\"}}, \"e3\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"drawn_parts\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"c66640124ab3e856760dab41a06035c31eb91a0e62ae8d90c0ec28e7b37093fc\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"drawn_parts\": \"6988173998596bfe31a5079ae0f355192f90b0ac21e948db13d9998c8c57ef74\"}}, \"e4\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"drawn_parts\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"58f9f54917ff995f70de0c26b841e1dea53c7be1cc99087d2949636491593109\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"drawn_parts\": \"6988173998596bfe31a5079ae0f355192f90b0ac21e948db13d9998c8c57ef74\"}}, \"e5\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"gauges\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"ec3856c637839f0d2a3b91e9a2567a60792d4aa75837f822f627439402ea2f9c\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"gauges\": \"6662f9c4d48cfdb65f2f48714c5ac2fd76487a3f6a8ac4959a448eae677c6bb9\"}}, \"e6\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"gauges\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"b1f0b030866bd16523235115f9c97212aac9f92d57cd44e2e02191369b57dbea\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"gauges\": \"6662f9c4d48cfdb65f2f48714c5ac2fd76487a3f6a8ac4959a448eae677c6bb9\"}}, \"e7\": {\"from\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"]}, \"reads\": [\"signs\"], \"verdicts\": {\"agent:ab9121ea30b6a17b4\": \"reject\", \"agent:a022920a3cd7ec2a9\": \"reject\"}, \"right\": true, \"hash\": \"b9d994aaf22cf575589d187f36f1df6e3225bb3d547287542bd167711b61e3e4\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"signs\": \"597cab5208b66c02952b1f84891bac08de22082e2089d8812999117cabc38dd6\"}}, \"e8\": {\"from\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"]}, \"reads\": [\"signs\"], \"verdicts\": {\"agent:ab9121ea30b6a17b4\": \"accept\", \"agent:a022920a3cd7ec2a9\": \"accept\"}, \"right\": true, \"hash\": \"19fcfbcc01f33c0079b234acf302d490de528f3469cb7fecfc322d9bc0995c15\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"signs\": \"597cab5208b66c02952b1f84891bac08de22082e2089d8812999117cabc38dd6\"}}, \"e9\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"pick_a_look\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"2deb33a32a1090f4c728f8441c3e8feb09402bd4554ecc4c6629c3ee0c73af28\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"pick_a_look\": \"826e1d1b4de997f81449265d84cbb5135e8829ba9045b85866cd5a9df7a5b767\"}}, \"e10\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"default_follows\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"d3e681d2f36aa126b22be05317f7f68741982cd81fdcf99dd349e7c4cf4f4ef6\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"default_follows\": \"aec866d6837a7d51f16a62e5efa96352fb8c42dede7dbf2b73631dec04d3f479\"}}, \"e11\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"ideo_style\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"77f0b5f6d92bb3f6f170fef61da728f6d222db04f3a10b8f4a43170ac06f158f\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"ideo_style\": \"70ced81414da2a64e7bfaab2ab58ff5369bea9c3ae7796eeb5caea4eb0f41b6f\"}}, \"e12\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"clear_looks\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"accept\", \"agent:ab0cacd8ad70643a5\": \"accept\"}, \"right\": true, \"hash\": \"5974c19ff1023a04046bcdb1ce0c3115060335fd2e53459b484ecc254dac57e7\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"clear_looks\": \"121d0e6da0c3e220434182e5d7295ef9ab1785b2d34444c81d47a02bb78c6137\"}}, \"e13\": {\"from\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"]}, \"reads\": [\"settings\"], \"verdicts\": {\"agent:ab9121ea30b6a17b4\": \"reject\", \"agent:a022920a3cd7ec2a9\": \"reject\"}, \"right\": true, \"hash\": \"92b43f968a476cbfb9a1ab005f147b57de04573a6318937a1ba1139d95b2d549\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"settings\": \"9e31c0d534e9cef2ce5025a6dde417ea7d380381e8c414de1dc418c0a37f3f12\"}}, \"e14\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"whole_base\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"d233abb5114aca61280b3fc1aed0a598347c79154dbbd2dd1fefec423291a860\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"whole_base\": \"90553c503857114d14a8a25cbc74024871027673ae31044a8d46111c8ce494bf\"}}, \"x1\": {\"from\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"]}, \"reads\": [\"signs\"], \"verdicts\": {\"agent:ab9121ea30b6a17b4\": \"reject\", \"agent:a022920a3cd7ec2a9\": \"reject\"}, \"right\": true, \"hash\": \"3e06c1a3785d2b74210f099c5db987bb31b446dd8bec735f5f14b26f61bc819b\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"signs\": \"597cab5208b66c02952b1f84891bac08de22082e2089d8812999117cabc38dd6\"}}, \"x2\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"ideo_style\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"9abaa7bbff25c72fb8af97f7f1403a9acda2c855c969e9d585e737661521f440\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"ideo_style\": \"70ced81414da2a64e7bfaab2ab58ff5369bea9c3ae7796eeb5caea4eb0f41b6f\"}}, \"x3\": {\"from\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"]}, \"reads\": [\"default_follows\", \"settings\"], \"verdicts\": {\"agent:ab9121ea30b6a17b4\": \"reject\", \"agent:a022920a3cd7ec2a9\": \"reject\"}, \"right\": true, \"hash\": \"452331596a888436b3481273eaee0ab369dfa354603e6c6aba284af91737efc7\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"default_follows\": \"aec866d6837a7d51f16a62e5efa96352fb8c42dede7dbf2b73631dec04d3f479\", \"settings\": \"9e31c0d534e9cef2ce5025a6dde417ea7d380381e8c414de1dc418c0a37f3f12\"}}, \"x4\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"pick_a_look\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"d084e98d407c780cfe19d606b0af18f7c6e5841d9132e47cae1de0ef1392359e\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"pick_a_look\": \"826e1d1b4de997f81449265d84cbb5135e8829ba9045b85866cd5a9df7a5b767\"}}, \"x5\": {\"from\": {\"tree\": \"2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:a704091a2b252aed1\", \"agent:ab0cacd8ad70643a5\"]}, \"reads\": [\"clear_looks\"], \"verdicts\": {\"agent:a704091a2b252aed1\": \"reject\", \"agent:ab0cacd8ad70643a5\": \"reject\"}, \"right\": true, \"hash\": \"9d5e469061b152540ec0436bf5a31e93fa09f825041e1f8978afa10e8773f567\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"clear_looks\": \"121d0e6da0c3e220434182e5d7295ef9ab1785b2d34444c81d47a02bb78c6137\"}}, \"x6\": {\"from\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"readers\": [\"agent:ab9121ea30b6a17b4\", \"agent:a022920a3cd7ec2a9\"]}, \"reads\": [\"settings\"], \"verdicts\": {\"agent:ab9121ea30b6a17b4\": \"reject\", \"agent:a022920a3cd7ec2a9\": \"reject\"}, \"right\": true, \"hash\": \"5ae9de73e85b5335faf2ba0b4341814498b5536e63838a39c0760bc4a21017ef\", \"shared\": \"2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1\", \"unit_hashes\": {\"settings\": \"9e31c0d534e9cef2ce5025a6dde417ea7d380381e8c414de1dc418c0a37f3f12\"}}}, \"retake\": {\"outcome\": \"none_touched\", \"retaken\": [], \"carried\": [\"e1\", \"e2\", \"e3\", \"e4\", \"e5\", \"e6\", \"e7\", \"e8\", \"e9\", \"e10\", \"e11\", \"e12\", \"e13\", \"e14\", \"x1\", \"x2\", \"x3\", \"x4\", \"x5\", \"x6\"], \"changed\": [], \"against\": {\"tree\": \"ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf\", \"sheet\": \"ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646\", \"scenarios_hash\": \"991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b\", \"at\": \"2026-12-06T18:43:33Z\"}, \"units\": {\"dressed_base\": \"c840f9f9bcdef410244b6304ae6407bc25860b855ec2b374391b39c1325ae8f6\", \"drawn_parts\": \"6988173998596bfe31a5079ae0f355192f90b0ac21e948db13d9998c8c57ef74\", \"gauges\": \"6662f9c4d48cfdb65f2f48714c5ac2fd76487a3f6a8ac4959a448eae677c6bb9\", \"signs\": \"597cab5208b66c02952b1f84891bac08de22082e2089d8812999117cabc38dd6\", \"pick_a_look\": \"826e1d1b4de997f81449265d84cbb5135e8829ba9045b85866cd5a9df7a5b767\", \"default_follows\": \"aec866d6837a7d51f16a62e5efa96352fb8c42dede7dbf2b73631dec04d3f479\", \"ideo_style\": \"70ced81414da2a64e7bfaab2ab58ff5369bea9c3ae7796eeb5caea4eb0f41b6f\", \"clear_looks\": \"121d0e6da0c3e220434182e5d7295ef9ab1785b2d34444c81d47a02bb78c6137\", \"settings\": \"9e31c0d534e9cef2ce5025a6dde417ea7d380381e8c414de1dc418c0a37f3f12\", \"whole_base\": \"90553c503857114d14a8a25cbc74024871027673ae31044a8d46111c8ce494bf\"}, \"sheet_order\": [[\"\", null], [\"\", null], [\"\", null], [\"his words\", null], [\"his words\", null], [\"his words\", null], [\"does\", \"dressed_base\"], [\"does\", \"drawn_parts\"], [\"does\", \"gauges\"], [\"does\", \"signs\"], [\"does\", \"pick_a_look\"], [\"does\", \"default_follows\"], [\"does\", \"ideo_style\"], [\"does\", \"clear_looks\"], [\"does\", \"settings\"], [\"does\", \"whole_base\"], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"the set, the edges and the calls taken for you\", null], [\"later\", null], [\"later\", null], [\"later\", null]], \"by\": \"exam_retake.py carry\", \"at\": \"2026-12-09T09:03:54Z\"}}",
   "floor": "{\"lines\": {\"tick_cost\": {\"status\": \"applicable\"}, \"long_stall\": {\"status\": \"applicable\"}, \"latency\": {\"status\": \"applicable\"}, \"memory\": {\"status\": \"applicable\", \"evidence_mode\": \"compressed\", \"establishes\": \"Texture memory of the shipped looks counted in MB at load, and heap compared before and after building, restyling and reloading the dressed base. Long-duration stability stays inferred: the mod keeps no state but the style slot.\"}, \"load_time\": {\"status\": \"applicable\"}, \"save_size\": {\"status\": \"applicable\", \"evidence_mode\": \"compressed\", \"establishes\": \"Save size of the dressed base with and without the mod; the mod adds only the game's own style field per machine. Growth over a long game stays inferred.\"}, \"save_compat\": {\"status\": \"applicable\", \"evidence\": \"Adding to an existing save styles unstyled machines once on load (sc_join_and_leave). Removal: clear this mod's looks first, then remove; removal without clearing leaves style references the save cannot resolve (the game logs them and draws vanilla's picture), documented in the mod's About and Mod Settings text.\"}, \"load_order\": {\"status\": \"applicable\"}, \"log\": {\"status\": \"applicable\"}, \"mod_settings\": {\"status\": \"applicable\"}, \"multiplayer\": {\"status\": \"applicable\"}, \"art\": {\"status\": \"applicable\"}, \"reads_as\": {\"status\": \"applicable\"}, \"clickable\": {\"status\": \"applicable\"}, \"order_taken\": {\"status\": \"applicable\"}, \"motion\": {\"status\": \"applicable\"}, \"text\": {\"status\": \"applicable\"}, \"dlc\": {\"status\": \"applicable\"}, \"worldgen\": {\"status\": \"applicable\"}, \"naming\": {\"status\": \"applicable\"}, \"test_isolation\": {\"status\": \"applicable\"}, \"biome_scope\": {\"status\": \"not_applicable\", \"evidence\": \"Machine Looks has no mechanic and no biome: it changes only how machines are drawn, on every map alike (record.json d_mod_not_biome).\"}, \"flight\": {\"status\": \"not_applicable\", \"evidence\": \"Machine Looks adds no creature and no flight; it draws buildings only.\"}}}",
   "inv:inv_appliance_looks": "{\"id\": \"inv_appliance_looks\", \"text\": \"Every buildable def, Core or DLC, of the kinds the root names (heaters, wall coolers, production benches, research benches, televisions, generators with solar panels, turrets) wears each of the four looks. The list is measured from power_census.json at stage 3 (about 26 Core defs and 9 DLC defs: atmospheric heater, bioferrite shaper, serum centrifuge, subcore encoder, mech gestator, large mech gestator, toxifier, bioferrite and electroharvester generators).\", \"impl\": \"absent\", \"search_scope\": \"git grep -il machinelooks -- src (2026-12-05: only rimflow/control.py and its selftest); no src/RimMandrake/MachineLooks; kept_art.md lists no appliance art beyond the battery\", \"proof\": \"missing\", \"scope\": \"opened_by_owner\", \"scope_source\": \"OWNER:1796525764716266320\", \"source\": \"design/specs/2026-11-20-vanilla-electrical-art-home/design.md\", \"scope_note\": \"d_set_named_kinds_all_dlc; lamps moved out by d_lamps_with_gss\"}",
   "inv:inv_battery_charge_indicator": "{\"id\": \"inv_battery_charge_indicator\", \"text\": \"Each battery look shows its charge with an indicator that fits its picture, instead of vanilla's flat yellow bar in a grey frame drawn over the art.\", \"impl\": \"absent\", \"search_scope\": \"git grep 'Building_Battery|DrawFillableBar|BatteryBar' -- src (2026-12-05: hits only in Armoury kolto tank, Bacta and a gravship json; none on the battery); vanilla draws the bar in Building_Battery.DrawAt via GenDraw.DrawFillableBar (RimSage 1.6 and 1.7, identical)\", \"proof\": \"missing\", \"scope\": \"opened_by_owner\", \"scope_source\": \"OWNER:1796525677039980973\", \"source\": \"OWNER:1796525677039980973\", \"feasibility\": \"A Harmony patch on Building_Battery.DrawAt (or on its GenDraw.DrawFillableBar call) can skip the vanilla bar for a styled battery and draw a look's own gauge; the fill fraction is CompPowerBattery.StoredEnergy / Props.storedEnergyMax. Read from RimSage, not built.\"}",
@@ -613,7 +541,7 @@
   "rest:inv_mod_settings": "{\"capability\": \"inv_mod_settings\", \"by\": [\"settings\"], \"why\": \"Each switch is decided offline against the shipped rules and by one state read in sc_players_hand; a showcase is not needed to see a switch.\"}",
   "scene:sc_dressed_base": "{\"id\": \"sc_dressed_base\", \"kind\": \"acceptance\", \"requirement\": [\"dressed_base\", \"drawn_parts\", \"gauges\", \"signs\", \"whole_base\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/MachineLooks/validation.py::sc_dressed_base\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_MACHINE_LOOKS_FIRST_VERSION_DRESSED_BASE\", \"start\": [\"A disposable save on the Machine Looks small list (Gimme Some Slack, Harmony, all five expansions, the advanced-zoom mod, Character Editor), on a quicktest map with a river, open sky and steady seeded wind (asserted by state read).\", \"Every machine of the set that C_SET_CENSUS prints is built once in one look (the base look) in a lit room and an open yard, on Gimme Some Slack wiring of the same look, with a watermill on the river; beside them a few machines of the same defs with no look (style slot empty, asserted): a heater, a turret, a wind turbine, a battery.\", \"A bank of Gimme Some Slack batteries in each look, wired and charged through the bridge to empty, part and full (stored energy asserted), plus the battery with no look at the same three charges.\", \"Each gun turret of the set powered, with a hostile pawn spawned and held in range (not a raid); the foam turret with a small fire set in its range and the rocketswarm launcher loaded, each with a colonist ready to activate it (vanilla fires neither on its own); a mech gestator mid-gestation; wood-fired and chemfuel generators with fuel part-full.\", \"Every Machine Looks setting at its shipped default (every group on); Gimme Some Slack's default look equal to the base look (asserted).\", \"[judge fix, round 1] Beside the machines with no look, also a watermill on the same river, a solar panel and a chemfuel generator with no look (style slot empty, asserted).\", \"[judge fix, round 1] Every rotatable machine of the set, and one styled battery of each look at each of the three charges, also stands in each facing it draws (rotation asserted by state read).\", \"[judge fix, round 1] A Gimme Some Slack battery and a powered Gimme Some Slack light in each look on the base's wiring (style asserted to be a Gimme Some Slack style), beside a battery with no look.\", \"[judge fix, round 1] The wind seeded calm, then strong, on command (each asserted by state read before its reading).\"], \"action\": \"Read the style and the drawn texture path of every built thing. Capture the room and the yard at play zoom and close zoom, by day and in the lit room at night. Release the held pawn so each turret aims and fires; capture a turret mid-aim and the turbine mid-spin, and read each part's material (gun top, blades, wheel, gestator top and glass). Capture the battery bank at play zoom and read whether any vanilla fillable bar is drawn for a styled thing. Put one styled machine of each look and one machine with no look into each warning state through the bridge (power cut, switched off, broken down, fuel emptied) and capture the signs at play zoom, then restore power and fuel. Save. Restyle the lab machines to a second look one by one in one order; reload the saved copy and restyle them in the reverse order; read every style and drawn material after each pass and after the reload. Hand the captures, with vanilla's pictures and signs mixed in and a planted gauge that never moves, to the art judge and to a fresh judge who names each battery's charge and each sign's meaning. [judge fix, round 1] Restyle the whole set through the bridge to each of the other three looks in turn, and in each look repeat the style and texture-path read and the play-zoom captures of the room and the yard. Capture each machine in each facing it draws, and the battery bank in each facing at the three charges. For the turrets: release the held pawn so the gun turrets aim and fire, have the colonist activate the foam turret on the fire and the rocketswarm launcher on the pawn, capture each turret mid-aim with its target in frame, and read the drawn angle of each gun top against the bearing to its target, beside the turret with no look. Read the drawn blade angle of the styled and the unstyled wind turbine over 300 ticks at calm wind and again at strong wind, and the drawn wheel angle of the styled and the unstyled watermill over 300 ticks. Read the gauge drawn on each styled solar panel, wind turbine, fuelled generator and gestator at two values of its quantity (fuel part and full; output at calm and strong wind, or by day and by night; gestation at two progress points), and give each pair's captures at play zoom to the fresh judge, who names which of the pair is fuller. Break down a styled Gimme Some Slack battery of each look, and cut the power to and then switch off a styled Gimme Some Slack light of each look; read the overlay material over each and capture the signs at play zoom for the judge. The restyled part of the base includes a turret, a wind turbine, a fuelled generator and the gestator as well as the lab benches; after each restyle pass and after the reload, cut the power to the whole base, empty one restyled generator's fuel and break down one restyled machine, and read the overlay, part and gauge materials over every styled thing. Read the style of every battery and the content pack that defines it, and read that Machine Looks defines no ThingStyleDef for the Battery def.\", \"expect\": \"Every machine of the set reads as our art in its look, at the detail of the wiring beside it, in every facing it draws; the judge finds no vanilla picture among the styled machines. Each turret's gun, the blades, the wheel and the gestator's tank and lid wear the machine's look and move as vanilla's do. The judge names empty, part and full for each styled battery at play zoom, and no vanilla bar is drawn on a styled battery, solar panel, wind turbine, fuelled generator or gestator. The judge names the meaning of every sign of every look from its picture alone, and calls the planted gauge and the swapped signs wrong. After both orders of restyles and the reload, every machine, part, gauge and sign is in the look it was last given. [judge fix, round 1] In each of the four looks every machine of the set reads as our art and none as vanilla's picture tinted. Each facing draws its look's picture, and each battery's gauge sits in its picture's gauge window and reads empty, part and full in every facing. Each gun top is drawn pointing at its target as the unstyled turret's is (the foam turret at the fire, the rocketswarm launcher at the pawn), within the same angle tolerance as the unstyled turret's own reading. The styled turbine's blades turn at the unstyled turbine's rate at calm and at strong wind, and faster at strong wind; the styled watermill's wheel turns at the unstyled wheel's rate. Each styled solar panel, wind turbine, fuelled generator and gestator draws a gauge in its look, its drawn fill differs between the two values, and the judge names the fuller of each pair. The broken-down Gimme Some Slack battery and the unpowered and switched-off Gimme Some Slack light show the sign in their own look, and the judge names each meaning. After each restyle pass and after the reload, every sign, part and gauge over a styled thing, the restyled ones included, is drawn in the look that thing was last given. Every battery's style is a Gimme Some Slack style, and Machine Looks defines none for the Battery def.\", \"control\": {\"case\": \"The machines with no look stand in the same frames and states; the battery with no look holds the same three charges; vanilla's pictures and signs are mixed into the judge's set; a planted still gauge and a planted swap of two signs of one look are in the set. [judge fix, round 1] The unstyled turret, turbine, watermill, solar panel, chemfuel generator and battery in the same states; a planted gauge on a solar panel that never moves; a planted Machine Looks ThingStyleDef for the Battery def in a check-only copy of the defs.\", \"expect\": \"The machines with no look draw vanilla's pictures, gun top, blades, bar and signs throughout; the judge's battery readings follow the charge and not the battery's place; the planted gauge and the swapped signs are named wrong. [judge fix, round 1] The unstyled machines draw vanilla's gun angle, blade and wheel rates, bars and signs, and give the reference rates and angles; the planted still solar gauge is named wrong; the planted battery style turns the battery read red.\", \"rules_out\": \"A texture swapped by def rather than by style, lighting or zoom mistaken for our art, a judge reading the row order instead of the gauge, a sign read from its context rather than its picture, and a restyle that holds only until a reload. [judge fix, round 1] Also: art checked in only one or two looks or one facing, a part redrawn but frozen or spun at a fixed speed, a gun drawn at a fixed angle, a vanilla bar removed with no gauge of ours in its place, a sign patch that knows only Machine Looks' own styles, a sign or gauge material cached from before a restyle or a reload, and a second owner of the battery's style.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene (scene-begin records it) and release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
   "scene:sc_join_and_leave": "{\"id\": \"sc_join_and_leave\", \"kind\": \"acceptance\", \"requirement\": [\"default_follows\", \"ideo_style\", \"clear_looks\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/MachineLooks/validation.py::sc_join_and_leave\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_MACHINE_LOOKS_FIRST_VERSION_DRESSED_BASE\", \"start\": [\"A fixture save made on the small list without Machine Looks: a heater, a solar panel and a research bench with no style, a cooler in the ideoligion's style, and Gimme Some Slack wiring in Industrial (asserted by state read of the fixture).\", \"Gimme Some Slack's default look set to Industrial, and Machine Looks' own shipped default a look other than Industrial (both asserted), so a join that follows Machine Looks' own default instead of the wiring's reads wrong.\", \"Within the scene, after the join: a styled heater minified into a stockpile (asserted).\", \"[judge fix, round 1] A second fixture save made on the small list without Gimme Some Slack and without Machine Looks: a heater and a solar panel with no style (asserted).\"], \"action\": \"Load the fixture on the small list with Machine Looks; read every machine's style and the log. Minify a styled heater into a stockpile. Run 'clear this mod's looks'; read every thing's style, the stockpiled heater's included. Save, put the mod list back without Machine Looks, load the save with the log tapped; read every thing's style and the log; place the stockpiled heater and read its picture. [judge fix, round 1] Last, load the second fixture on a list with Machine Looks and without Gimme Some Slack, with the log tapped; read the styles of the heater and solar panel and the log.\", \"expect\": \"On the join, the heater, solar panel and research bench take Industrial, and the cooler keeps the ideoligion's style. After the clear, every RM_ style is gone, the stockpiled heater included, while the cooler's style and the wire's Industrial look are unchanged. The load without the mod has no red line, every machine draws vanilla's picture, the cooler keeps its style and the wire stays Industrial; the placed heater is vanilla's. [judge fix, round 1] Without Gimme Some Slack, the heater and solar panel take Machine Looks' own default look and the log has no red line.\", \"control\": {\"case\": \"The ideoligion-styled cooler and the wire run read across the join, the clear and the load; the log tapped across a plain load of the fixture with no mod change, as the baseline. [judge fix, round 1] A plain load of the second fixture with neither mod, log tapped, as its baseline.\", \"expect\": \"The cooler and the wire never change; the baseline load and the load without the mod show the same log, with no red line from a style reference. [judge fix, round 1] The load with Machine Looks and without Gimme Some Slack shows no red line beyond that baseline.\", \"rules_out\": \"A join that styles every machine regardless of its slot, a clear that empties every slot, a clear that misses things outside the map's building list, and errors hidden by a log that was already red. [judge fix, round 1] Also: a join that applies Machine Looks' own default where the wiring's differs, and a hard reference to Gimme Some Slack that breaks Machine Looks when Gimme Some Slack is absent.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene, put the small list back with Machine Looks, and release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
-  "scene:sc_players_hand": "{\"id\": \"sc_players_hand\", \"kind\": \"acceptance\", \"requirement\": [\"pick_a_look\", \"default_follows\", \"ideo_style\", \"settings\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/MachineLooks/validation.py::sc_players_hand\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_MACHINE_LOOKS_FIRST_VERSION_DRESSED_BASE\", \"start\": [\"A disposable save on the Machine Looks small list, on a quicktest map (asserted).\", \"An Industrial lab on an Industrial Gimme Some Slack wire run with a battery: a hi-tech research bench, a multi-analyzer and a heater, all Industrial (asserted).\", \"Gimme Some Slack's default look set to Scrapper, and Machine Looks' default set to follow it (asserted); Machine Looks' own shipped default is a look other than Scrapper, so following is visible.\", \"The colony's ideoligion carries an Ideology style precept that covers coolers and the chemfuel generator (asserted from the precept); a second colony faction's ideoligion with no such style is ready for the control build.\", \"A styled machine of each settings group built (asserted); every Machine Looks setting at its shipped default.\", \"[judge fix, round 1] A styled turret, a styled solar panel and a styled chemfuel generator built (generation and turret groups); a styled Gimme Some Slack battery and a styled Gimme Some Slack light on the run (asserted).\"], \"action\": \"Select the research bench, open its picker and capture it beside Gimme Some Slack's picker; pick Futuristic; read the style of the bench, the multi-analyzer, the heater, the wire run and the battery. Press Gimme Some Slack's 'Restyle, all connected' on the wire with Modern; read the same things. Build a new heater and a new cooler and chemfuel generator; read their styles. Pick Industrial by hand on the new cooler; read it. Set Machine Looks' default apart to Modern and build another heater; read it. Switch the turret group off in Mod Settings; read the drawn materials of a turret (base, gun, sign over a broken one) and of a heater; switch it on and read again; switch every group off and advance an hour; read drawn materials and the log. [judge fix, round 1] When the picker is open, read the icon textures it draws and compare each with the icon Gimme Some Slack's picker draws for the same look. After the pick, uninstall the Futuristic bench, reinstall it on another cell of the run, and read its style. After the hand pick on the cooler, change the colony's ideoligion through the bridge to one whose style precept covers coolers with another style; read the hand-picked cooler; then build one more cooler and read it. With the turret group off, build a new turret and read it; when the group is switched on again, read the new turret's style and drawn material. Switch the generation group off and read the gauge drawn on the solar panel and the chemfuel generator; switch it on and read again. With every group off, also break down the Gimme Some Slack battery and cut the light's power, and read the gauge drawn on the battery and the sign over the battery and the light.\", \"expect\": \"Only the picked bench turns Futuristic; the wire, battery, analyzer and heater keep their looks. The run repaint turns the wire and battery Modern and leaves every machine. The new heater is Scrapper (the wiring's default); the new cooler and chemfuel generator wear the ideoligion's style; the hand pick turns the cooler Industrial. After the default is set apart, the new heater is Modern. With turrets off, every turret draws vanilla's base, gun and sign and the heater stays styled; switched on, the turrets return to their stored looks. With every group off, nothing of ours is drawn, the colony runs on and the log has no red line. [judge fix, round 1] The picker's four icons are the same images as Gimme Some Slack's for each look. The reinstalled bench is still Futuristic. After the ideoligion change the hand-picked cooler is still Industrial. The turret built while its group was off draws vanilla's picture until the group is on, then draws the default look (Scrapper) without a pick. With the generation group off, the solar panel and generator draw vanilla's bar; switched on, the look's gauge returns. With every group off, the Gimme Some Slack battery draws vanilla's bar and the battery and light draw vanilla's signs, while the battery keeps its Gimme Some Slack picture.\", \"control\": {\"case\": \"The same cooler and generator built for the faction whose ideoligion has no such style; the run repaint pressed on a wire that feeds a machine; a machine of another group read while the turret group is off. [judge fix, round 1] An icon read against a planted different icon file; the cooler built after the ideoligion change; the default look differs from the bench's picked look; a heater (climate group) read while the generation group is off.\", \"expect\": \"The control cooler takes the default look; the machine on the repainted run keeps its look; the other group's machine stays styled. [judge fix, round 1] The planted icon reads different; the new cooler takes the new ideoligion's style, so the change took; the heater's look is unchanged while generation is off.\", \"rules_out\": \"A default that skips coolers by def rather than by the ideoligion's style, a restyle that follows the wire's connections, and a switch that acts on every group. [judge fix, round 1] Also: a picker whose icons differ from the wiring's, a reinstall that resets the look to the default, an ideoligion change that was never applied, a build hook that skips the default while a group is off, a gauge patch that ignores the group switch, and a gauge or sign on Gimme Some Slack pieces that no switch turns off.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene, put the shipped Mod Settings back, and release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
+  "scene:sc_players_hand": "{\"id\": \"sc_players_hand\", \"kind\": \"acceptance\", \"requirement\": [\"pick_a_look\", \"default_follows\", \"ideo_style\", \"settings\"], \"staged_by\": \"script\", \"entry_point\": \"src/RimMandrake/MachineLooks/validation.py::sc_players_hand\", \"entry_point_item\": \"RIMMANDRAKE_BUILD_MACHINE_LOOKS_FIRST_VERSION_DRESSED_BASE\", \"start\": [\"A disposable save on the Machine Looks small list, on a quicktest map (asserted).\", \"An Industrial lab on an Industrial Gimme Some Slack wire run with a battery: a hi-tech research bench, a multi-analyzer and a heater, all Industrial (asserted).\", \"Gimme Some Slack's default look set to Scrapper, and Machine Looks' default set to follow it (asserted); Machine Looks' own shipped default is a look other than Scrapper, so following is visible.\", \"The colony's ideoligion carries an Ideology style precept that covers coolers and the chemfuel generator (asserted from the precept); a second colony faction's ideoligion with no such style is ready for the control build.\", \"A styled machine of each settings group built (asserted); every Machine Looks setting at its shipped default.\", \"[judge fix, round 1] A styled turret, a styled solar panel and a styled chemfuel generator built (generation and turret groups); a styled Gimme Some Slack battery and a styled Gimme Some Slack light on the run (asserted).\"], \"action\": \"Select the research bench, open its picker and capture it beside Gimme Some Slack's picker; pick Futuristic; read the style of the bench, the multi-analyzer, the heater, the wire run and the battery. Press Gimme Some Slack's 'Restyle, all connected' on the wire with Modern; read the same things. Build a new heater and a new cooler and chemfuel generator; read their styles. Pick Industrial by hand on the new cooler; read it. Set Machine Looks' default apart to Modern and build another heater; read it. Switch the turret group off in Mod Settings; read the drawn materials of a turret (base, gun, sign over a broken one) and of a heater; switch it on and read again; switch every group off and advance an hour; read drawn materials and the log. [judge fix, round 1] When the picker is open, read the icon textures it draws and compare each with the icon Gimme Some Slack's picker draws for the same look. After the pick, uninstall the Futuristic bench, reinstall it on another cell of the run, and read its style. After the hand pick on the cooler, change the colony's ideoligion through the bridge to one whose style precept covers coolers with another style; read the hand-picked cooler; then build one more cooler and read it. With the turret group off, build a new turret and read it; when the group is switched on again, read the new turret's style and drawn material. Switch the generation group off and read the gauge drawn on the solar panel and the chemfuel generator; switch it on and read again. With every group off, also break down the Gimme Some Slack battery and cut the light's power, and read the gauge drawn on the battery and the sign over the battery and the light.\", \"expect\": \"Only the picked bench turns Futuristic; the wire, battery, analyzer and heater keep their looks. The run repaint turns the wire and battery Modern and leaves every machine. The new heater is Scrapper (the wiring's default); the new cooler and chemfuel generator wear the ideoligion's style; the hand pick turns the cooler Industrial. After the default is set apart, the new heater is Modern. With turrets off, every turret draws vanilla's base, gun and sign and the heater stays styled; switched on, the turrets return to their stored looks. With every group off, nothing of ours is drawn, the colony runs on and the log has no red line. [judge fix, round 1] The picker's four icons are the same images as Gimme Some Slack's for each look. The reinstalled bench is still Futuristic. After the ideoligion change the hand-picked cooler is still Industrial. The turret built while its group was off draws vanilla's picture until the group is on, then draws the default look in force when it was built (Modern, since Machine Looks' default was set apart to Modern earlier in the scene) without a pick [judge fix, round 2]. With the generation group off, the solar panel draws vanilla's bar and the chemfuel generator draws vanilla's picture with no gauge of ours (vanilla draws no bar on it); switched on, the look's gauge returns on both [judge fix, round 2]. With every group off, the Gimme Some Slack battery draws vanilla's bar and the battery and light draw vanilla's signs, while the battery keeps its Gimme Some Slack picture.\", \"control\": {\"case\": \"The same cooler and generator built for the faction whose ideoligion has no such style; the run repaint pressed on a wire that feeds a machine; a machine of another group read while the turret group is off. [judge fix, round 1] An icon read against a planted different icon file; the cooler built after the ideoligion change; the default look differs from the bench's picked look; a heater (climate group) read while the generation group is off.\", \"expect\": \"The control cooler takes the default look; the machine on the repainted run keeps its look; the other group's machine stays styled. [judge fix, round 1] The planted icon reads different; the new cooler takes the new ideoligion's style, so the change took; the heater's look is unchanged while generation is off.\", \"rules_out\": \"A default that skips coolers by def rather than by the ideoligion's style, a restyle that follows the wire's connections, and a switch that acts on every group. [judge fix, round 1] Also: a picker whose icons differ from the wiring's, a reinstall that resets the look to the default, an ideoligion change that was never applied, a build hook that skips the default while a group is off, a gauge patch that ignores the group switch, and a gauge or sign on Gimme Some Slack pieces that no switch turns off.\"}, \"restore\": \"End on the disposable save copy: load the save taken before the scene, put the shipped Mod Settings back, and release the game. Restore first on failure.\", \"hold\": \"immediate\"}",
   "sheet:": "# Machine Looks The vanilla machines a colony plugs in wear the four looks of the Gimme Some Slack wiring, with their guns, blades, gauges and warning signs, so that no basegame cartoon stands beside our art.",
   "sheet:does": "## does - [leaf:dressed_base] A player who builds the heaters, coolers, benches, research benches, televisions, generators, solar panels and turrets of a colony sees each one in the look picked for it, drawn with the detail of our wiring art, and none of them as a basegame cartoon. - [leaf:drawn_parts] A player sees a styled turret aim and fire with a gun in its look, and a styled wind turbine's blades, watermill's wheel and mech gestator's tank and lid in the machine's look, moving as vanilla's do. - [leaf:gauges] On a bank of styled batteries, a player at play zoom tells empty, part-charged and full apart by a gauge in each battery's look, and sees no vanilla yellow bar on any styled battery, solar panel, wind turbine, fuelled generator or gestator. - [leaf:signs] When a styled machine loses power, is switched off, breaks down or runs out of fuel, the warning sign above it is drawn in its look and still reads at once as that warning. - [leaf:pick_a_look] A player picks a look for one machine with the wiring's look icons, and only that machine changes. - [leaf:default_follows] New machines, and the unstyled machines of an old base when the mod is added, take the wiring's default look without a pick. - [leaf:ideo_style] An ideoligion's style on a cooler or generator is kept at build, on load and around restyles, and the player can still pick a look by hand. - [leaf:clear_looks] A player can clear this mod's looks, remove the mod and load the save cleanly, with ideoligion styles and wiring looks untouched. - [leaf:settings] Switching a group off in Mod Settings draws its machines, parts, gauges and signs as vanilla; switching it on brings the looks back; every switch off still plays. - [leaf:whole_base] A whole base in one look, partly restyled, saved and reloaded mid-way, keeps every machine, part, gauge and sign in the look it was given.",
   "sheet:his words": "## his words - 2026-11-20 (OWNER:1796525764716266320) “Generate art for the heater too, and other vanilla basegame electrical objects that we commonly test with like production desks and research benches and things and turrets. No reason not to, we have plenty of CODEX image generation tokens and it looks a bit ridiculous right now with basegame cartoons next to our beautiful new versions. Wall coolers. That sort of thing. Televisions. Vanilla things that consume electricity. Generators. Solar panels.” - 2026-12-04 (OWNER:1796525677039980973) “Ugh. The new battery art we generated is beautiful, but the battery indicator itself is horrible from the vanilla game. We will need to re-think battery indicators, but that is not part of this mod. That goes with the total vanilla tech reskin project... whichever mod that landed in.” - 2026-12-06, by card (OWNER:1796577305993153938) “Is this the mod? → Signs wear the look too”",
@@ -621,230 +549,9 @@
   "sheet:the set, the edges and the calls taken for you": "## the set, the edges and the calls taken for you - The set is every buildable Core or DLC machine of the kinds the root names: 36 defs measured at stage 3 (plan.md). Lamps stay with Gimme Some Slack; the battery's own picture stays in Gimme Some Slack, where you passed it; its gauge and its signs are drawn here. - The signs that wear the look are no power, switched off, broken down and out of fuel. Each keeps vanilla's outline and colour, so a player learns no new sign. Forbid marks stay vanilla. - Effects, projectiles, pawns inside a machine and the selection UI stay vanilla. - Flagship (showcase 1, a delegated call you can undo here): the dressed base, every machine in one look beside the wiring, with guns aiming, blades turning, a battery bank at three charges and every warning sign showing. - No fridge picture now: vanilla has no fridge, and the cold-storage pictures belong to Cuisine and ColdStorage.",
   "showcase:the_dressed_base": "{\"id\": \"the_dressed_base\", \"scenes\": [\"sc_dressed_base\"], \"exercises\": [\"inv_appliance_looks\", \"inv_battery_charge_indicator\", \"inv_turret_tops\", \"inv_drawn_parts\", \"inv_sign_looks\"], \"source\": [\"CONDUCTOR:1796579330137773741\"], \"decision\": \"d_flagship_dressed_base\"}",
   "showcase:the_players_hand": "{\"id\": \"the_players_hand\", \"scenes\": [\"sc_players_hand\", \"sc_join_and_leave\"], \"exercises\": [\"inv_picker_consumer\", \"inv_look_icons\", \"inv_default_follows_gss\", \"inv_ideo_style_rule\", \"inv_clear_looks\"]}",
-  "tree:rest": "{\"schema_version\": 1, \"subject\": \"MachineLooks\", \"kind\": \"mod\", \"authored_by\": \"concept\", \"root_ref\": \"design/concepts/MachineLooks/root.md#north-star\", \"root_state\": \"VALIDATED\", \"root_hash\": \"404304597d1a24150c70bc13d89b2f93980b9cf0908454045658d75279835ddd\", \"floor\": {\"ref\": \"concept_floor.json\", \"hash\": \"9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68\", \"off\": []}, \"exam_waived\": null, \"waived\": [], \"advisory\": [], \"checks\": [{\"id\": \"C_SET_CENSUS\", \"what\": \"In the live game (game_defs.in_game), every buildable def of the named kinds (climate, production, research, entertainment, generation, turret; Core and DLC; plan.md lists the 36 measured at stage 3) has a style comp and one RM_ style per look, each with a texture for every facing it draws; the census prints the set and is red on a missing def or style (planted: drop one style def).\"}, {\"id\": \"C_TEXTURE_SHAPE\", \"what\": \"Each look picture is drawSize x 128 px per cell, its sides divisible by 4, with real alpha, for every facing (generating-rimworld-sprites validator).\"}, {\"id\": \"C_GAUGE_FILL\", \"what\": \"Offline: the shipped fill-to-picture function of each look's gauge, against fill 0, 0.01, 0.5, 0.99 and 1 and each rotation; empty and full differ, the step is monotonic, and a thing with no declaration returns the vanilla bar.\"}, {\"id\": \"C_GAUGE_CENSUS\", \"what\": \"On a list holding Machine Looks and Gimme Some Slack: every styled thing that vanilla draws a fillable bar on (battery, solar, wind, fuelled generators, gestators) carries a gauge declaration that keeps the contract; red on a missing or malformed declaration.\"}, {\"id\": \"C_SIGN_SET\", \"what\": \"Each look has the four sign pictures (NeedsPower, PowerOff, BrokenDown, OutOfFuel), and the overlay patch returns vanilla's material for a thing with no look of ours.\"}, {\"id\": \"C_NO_TICK\", \"what\": \"The mod registers no ticking comp and no per-tick patch; the floor's tick_cost line reads the mod's own cost on a base of about a hundred styled machines.\"}], \"meetings\": [{\"thing\": \"the look a machine wears\", \"members\": [\"dressed_base\", \"drawn_parts\", \"gauges\", \"signs\", \"pick_a_look\", \"default_follows\", \"settings\", \"whole_base\", \"R_DRAW_TIME_MATERIAL\"], \"holds_together\": \"argued\", \"why\": \"One source of truth: the thing's style slot. The base picture, each drawn part, the gauge and the sign all read it at draw time (R_DRAW_TIME_MATERIAL), and the group switch is read at that same point, so the parts of one machine cannot disagree with each other or lag a pick, a default, a switch or a reload.\"}, {\"thing\": \"the style slot\", \"members\": [\"pick_a_look\", \"default_follows\", \"ideo_style\", \"clear_looks\", \"settings\", \"R_STYLE_FIELD\", \"R_NO_RUN_MEMBER\"], \"holds_together\": \"argued\", \"why\": \"One order of precedence decides every write: the player's pick beats an ideoligion's style at build, which beats the default; the load step writes only an empty slot; the clear removes only RM_ styles; a settings switch never writes the slot, only what is drawn; the run repaint never reaches a machine.\"}, {\"thing\": \"a save across loads\", \"members\": [\"default_follows\", \"ideo_style\", \"clear_looks\", \"whole_base\"], \"holds_together\": \"argued\", \"why\": \"The slot is saved by the game itself; the mod saves nothing else. A reload restores the slot, the once-on-load default fills only empty slots, and stable defNames keep the slot resolvable until the clear empties it.\"}, {\"thing\": \"the gauge contract\", \"members\": [\"gauges\", \"R_GAUGE_CONTRACT\"], \"holds_together\": \"argued\", \"why\": \"The gauges bar reads the contract's two halves: a styled thing with a declaration draws the look's gauge, one without draws vanilla's bar, so the bar's left_out cases are the contract's default.\"}, {\"thing\": \"the picker\", \"members\": [\"pick_a_look\", \"R_PICKER_CORE\", \"R_NO_RUN_MEMBER\"], \"holds_together\": \"argued\", \"why\": \"The shared core gives the same icons; Machine Looks' own button restyles one machine, and the run repaint skips machines, so the two buttons never act on the same thing.\"}, {\"thing\": \"signs over a thing\", \"members\": [\"signs\", \"R_SIGN_FOLLOWS_THING\"], \"holds_together\": \"argued\", \"why\": \"The bar's left_out (vanilla signs on things without our look) is the rule's else branch.\"}], \"rules\": [{\"id\": \"R_STYLE_FIELD\", \"rule\": \"Each look on each machine is a ThingStyleDef named <Def>_<Look> with the RM_ prefix, in the engine's own style slot (a style comp patched onto each def that lacks one); defNames never change once shipped.\", \"touches\": [\"the style slot\"]}, {\"id\": \"R_DRAW_TIME_MATERIAL\", \"rule\": \"Parts, gauges and signs pick their material at draw time from the thing's style, cached per look; no tick work, no per-thing state beyond the style slot (GUIDING_PRINCIPLES entry 5).\", \"touches\": [\"the look a machine wears\"]}, {\"id\": \"R_GAUGE_CONTRACT\", \"rule\": \"Machine Looks owns a small contract: a mod extension on a style that says where its gauge window sits per rotation and which fill pictures it draws, default none, which draws vanilla's bar. Gimme Some Slack's battery styles declare against it in their own defs inside a guard that is skipped when Machine Looks is absent. Neither mod names the other's defs; C_GAUGE_CENSUS is the census check.\", \"touches\": [\"the gauge contract\"]}, {\"id\": \"R_PICKER_CORE\", \"rule\": \"Machine Looks links the shared StylePickerCore.cs as its third consumer and keeps its own logic in its own files; a change to the shared core reruns Gimme Some Slack's and FlowWorks' picker checks.\", \"touches\": [\"the picker\"]}, {\"id\": \"R_NO_RUN_MEMBER\", \"rule\": \"A Machine Looks machine is never a run member for Gimme Some Slack's 'Restyle, all connected', even where it conducts power; Machine Looks changes no vanilla power behaviour.\", \"touches\": [\"the picker\", \"the style slot\"]}, {\"id\": \"R_SIGN_FOLLOWS_THING\", \"rule\": \"A sign's material comes from the style of the thing it is drawn over: one of our looks draws that look's sign; anything else draws vanilla's.\", \"touches\": [\"signs over a thing\"]}], \"whole\": \"whole_base\"}"
+  "tree:rest": "{\"schema_version\": 1, \"subject\": \"MachineLooks\", \"kind\": \"mod\", \"authored_by\": \"concept\", \"root_ref\": \"design/concepts/MachineLooks/root.md#north-star\", \"root_state\": \"VALIDATED\", \"root_hash\": \"404304597d1a24150c70bc13d89b2f93980b9cf0908454045658d75279835ddd\", \"floor\": {\"ref\": \"concept_floor.json\", \"hash\": \"3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137\", \"off\": []}, \"exam_waived\": null, \"waived\": [], \"advisory\": [], \"checks\": [{\"id\": \"C_SET_CENSUS\", \"what\": \"In the live game (game_defs.in_game), every buildable def of the named kinds (climate, production, research, entertainment, generation, turret; Core and DLC; plan.md lists the 36 measured at stage 3) has a style comp and one RM_ style per look, each with a texture for every facing it draws; the census prints the set and is red on a missing def or style (planted: drop one style def).\"}, {\"id\": \"C_TEXTURE_SHAPE\", \"what\": \"Each look picture is drawSize x 128 px per cell, its sides divisible by 4, with real alpha, for every facing (generating-rimworld-sprites validator).\"}, {\"id\": \"C_GAUGE_FILL\", \"what\": \"Offline: the shipped fill-to-picture function of each look's gauge, against fill 0, 0.01, 0.5, 0.99 and 1 and each rotation; empty and full differ, the step is monotonic, and a thing with no declaration returns the vanilla bar.\"}, {\"id\": \"C_GAUGE_CENSUS\", \"what\": \"On a list holding Machine Looks and Gimme Some Slack: every styled thing that vanilla draws a fillable bar on (battery, solar, wind, fuelled generators, gestators) carries a gauge declaration that keeps the contract; red on a missing or malformed declaration.\"}, {\"id\": \"C_SIGN_SET\", \"what\": \"Each look has the four sign pictures (NeedsPower, PowerOff, BrokenDown, OutOfFuel), and the overlay patch returns vanilla's material for a thing with no look of ours.\"}, {\"id\": \"C_NO_TICK\", \"what\": \"The mod registers no ticking comp and no per-tick patch; the floor's tick_cost line reads the mod's own cost on a base of about a hundred styled machines.\"}], \"meetings\": [{\"thing\": \"the look a machine wears\", \"members\": [\"dressed_base\", \"drawn_parts\", \"gauges\", \"signs\", \"pick_a_look\", \"default_follows\", \"settings\", \"whole_base\", \"R_DRAW_TIME_MATERIAL\"], \"holds_together\": \"argued\", \"why\": \"One source of truth: the thing's style slot. The base picture, each drawn part, the gauge and the sign all read it at draw time (R_DRAW_TIME_MATERIAL), and the group switch is read at that same point, so the parts of one machine cannot disagree with each other or lag a pick, a default, a switch or a reload.\"}, {\"thing\": \"the style slot\", \"members\": [\"pick_a_look\", \"default_follows\", \"ideo_style\", \"clear_looks\", \"settings\", \"R_STYLE_FIELD\", \"R_NO_RUN_MEMBER\"], \"holds_together\": \"argued\", \"why\": \"One order of precedence decides every write: the player's pick beats an ideoligion's style at build, which beats the default; the load step writes only an empty slot; the clear removes only RM_ styles; a settings switch never writes the slot, only what is drawn; the run repaint never reaches a machine.\"}, {\"thing\": \"a save across loads\", \"members\": [\"default_follows\", \"ideo_style\", \"clear_looks\", \"whole_base\"], \"holds_together\": \"argued\", \"why\": \"The slot is saved by the game itself; the mod saves nothing else. A reload restores the slot, the once-on-load default fills only empty slots, and stable defNames keep the slot resolvable until the clear empties it.\"}, {\"thing\": \"the gauge contract\", \"members\": [\"gauges\", \"R_GAUGE_CONTRACT\"], \"holds_together\": \"argued\", \"why\": \"The gauges bar reads the contract's two halves: a styled thing with a declaration draws the look's gauge, one without draws vanilla's bar, so the bar's left_out cases are the contract's default.\"}, {\"thing\": \"the picker\", \"members\": [\"pick_a_look\", \"R_PICKER_CORE\", \"R_NO_RUN_MEMBER\"], \"holds_together\": \"argued\", \"why\": \"The shared core gives the same icons; Machine Looks' own button restyles one machine, and the run repaint skips machines, so the two buttons never act on the same thing.\"}, {\"thing\": \"signs over a thing\", \"members\": [\"signs\", \"R_SIGN_FOLLOWS_THING\"], \"holds_together\": \"argued\", \"why\": \"The bar's left_out (vanilla signs on things without our look) is the rule's else branch.\"}], \"rules\": [{\"id\": \"R_STYLE_FIELD\", \"rule\": \"Each look on each machine is a ThingStyleDef named <Def>_<Look> with the RM_ prefix, in the engine's own style slot (a style comp patched onto each def that lacks one); defNames never change once shipped.\", \"touches\": [\"the style slot\"]}, {\"id\": \"R_DRAW_TIME_MATERIAL\", \"rule\": \"Parts, gauges and signs pick their material at draw time from the thing's style, cached per look; no tick work, no per-thing state beyond the style slot (GUIDING_PRINCIPLES entry 5).\", \"touches\": [\"the look a machine wears\"]}, {\"id\": \"R_GAUGE_CONTRACT\", \"rule\": \"Machine Looks owns a small contract: a mod extension on a style that says where its gauge window sits per rotation and which fill pictures it draws, default none, which draws vanilla's bar. Gimme Some Slack's battery styles declare against it in their own defs inside a guard that is skipped when Machine Looks is absent. Neither mod names the other's defs; C_GAUGE_CENSUS is the census check.\", \"touches\": [\"the gauge contract\"]}, {\"id\": \"R_PICKER_CORE\", \"rule\": \"Machine Looks links the shared StylePickerCore.cs as its third consumer and keeps its own logic in its own files; a change to the shared core reruns Gimme Some Slack's and FlowWorks' picker checks.\", \"touches\": [\"the picker\"]}, {\"id\": \"R_NO_RUN_MEMBER\", \"rule\": \"A Machine Looks machine is never a run member for Gimme Some Slack's 'Restyle, all connected', even where it conducts power; Machine Looks changes no vanilla power behaviour.\", \"touches\": [\"the picker\", \"the style slot\"]}, {\"id\": \"R_SIGN_FOLLOWS_THING\", \"rule\": \"A sign's material comes from the style of the thing it is drawn over: one of our looks draws that look's sign; anything else draws vanilla's.\", \"touches\": [\"signs over a thing\"]}], \"whole\": \"whole_base\"}"
  },
- "fix_chain_ended": "the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)",
- "gaps": [
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The settings and default_follows bars say a turret built while its group was off takes the default in force once the group is back on; earlier in the scene that default was set apart to Modern, so expecting Scrapper fails a correct mod and passes one that wrongly follows the wiring's default, which the player would see.",
-   "evidence": [
-    "scenes.json",
-    "tree.json"
-   ],
-   "gid": "g1",
-   "ids": [
-    "default_follows",
-    "settings",
-    "inv_mod_settings"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "The promise is clear. Only the scene's literal named the wrong look for its own sequence of steps.",
-   "judge_fixed": "sc_players_hand expect: the turret built while its group was off now expects 'the default look in force when it was built (Modern, since Machine Looks' default was set apart to Modern earlier in the scene)', tagged [judge fix, round 2].",
-   "judge_said": "changed",
-   "late_confirmed": true,
-   "miss_of": "rm-coverage-judge-1796580461",
-   "new_since": "late",
-   "observed": "In scenes.json sc_players_hand, the action reads \"Set Machine Looks' default apart to Modern and build another heater; read it. Switch the turret group off in Mod Settings\", and later \"With the turret group off, build a new turret and read it\". Nothing sets the default back. The round-1 expect then said the new turret \"draws the default look (Scrapper)\". tree.json settings.accept[2] asks for \"the default look\", which at that point is Modern.",
-   "owner_said": false,
-   "promise": "settings.accept[2]: \"A turret built while turrets are switched off draws vanilla's picture, and when turrets are switched on again it wears the default look with no pick, like any machine built with no style.\"",
-   "repair_passage": {
-    "entry": "scene:sc_players_hand",
-    "passage": "The turret built while its group was off draws vanilla's picture until the group is on, then draws the default look (Scrapper) without a pick."
-   },
-   "return_to": 3,
-   "severity": "problem",
-   "since": "scene:sc_players_hand\nThe turret built while its group was off draws vanilla's picture until the group is on, then draws the default look (Scrapper) without a pick.",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_players_hand expect: replace '(Scrapper)' with the default in force (Modern, set apart earlier in the scene)"
-   },
-   "what": "The round-1 repair of g14 expects the wrong default. Earlier in the same action, Machine Looks' default is set apart to Modern. So a correct mod draws the turret built while the turret group was off in Modern when the group is switched on again. The expect says Scrapper, so the scene would fail a correct mod.",
-   "where": "scenes.json sc_players_hand expect",
-   "would_pass": "The expect names the default in force at that point (Modern). A correct mod reads Modern on the turret built while the group was off, once the group is on. A mod that skips the default reads no style and is red."
-  },
-  {
-   "bar_kind": "experience",
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "With a group switched off, the settings bar asks for vanilla's picture. Vanilla draws no map fuel bar on the chemfuel generator, so expecting one fails a correct mod and passes one that leaves its own gauge showing, which the player would see.",
-   "evidence": [
-    "scenes.json",
-    "tree.json"
-   ],
-   "gid": "g2",
-   "ids": [
-    "settings",
-    "inv_mod_settings"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "Vanilla is the reference when a switch is off. The expect only misstated what vanilla draws.",
-   "judge_fixed": "sc_players_hand expect: the generation-off reading now says the solar panel draws vanilla's bar and the chemfuel generator draws vanilla's picture with no gauge of ours, and the look's gauge returns on both when switched on, tagged [judge fix, round 2].",
-   "judge_said": "changed",
-   "late_confirmed": true,
-   "miss_of": "rm-coverage-judge-1796580461",
-   "new_since": "late",
-   "observed": "The round-1 expect in scenes.json sc_players_hand said \"the solar panel and generator draw vanilla's bar\". The generator there is the chemfuel generator of start[5]. tree.json settings.says asks for \"vanilla's pictures\". In the game's source, vanilla draws a FillableBar on solar (CompPowerPlantSolar) but not on ChemfuelPoweredGenerator: CompRefuelable draws its bar only under drawFuelGaugeInMap, and that flag is true only on one def in Buildings_Misc.xml, not a generator.",
-   "owner_said": false,
-   "promise": "settings.says: \"A player who switches a group of machines off in Mod Settings sees those machines, their parts, gauges and signs in vanilla's pictures\"",
-   "repair_passage": {
-    "entry": "scene:sc_players_hand",
-    "passage": "With the generation group off, the solar panel and generator draw vanilla's bar; switched on, the look's gauge returns."
-   },
-   "return_to": 3,
-   "severity": "problem",
-   "since": "scene:sc_players_hand\nWith the generation group off, the solar panel and generator draw vanilla's bar; switched on, the look's gauge returns.",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_players_hand expect: split the generation-off reading by machine (solar: vanilla bar; chemfuel generator: no gauge of ours, vanilla picture)"
-   },
-   "what": "The round-1 repair of g13 expects vanilla's bar on the chemfuel generator when the generation group is off. Vanilla draws no map bar on the chemfuel generator. In the game's source, CompRefuelable draws its bar only when drawFuelGaugeInMap is set, and no generator def sets that flag. So a correct mod that draws vanilla would fail this expect.",
-   "where": "scenes.json sc_players_hand expect",
-   "would_pass": "With generation off, the solar panel draws vanilla's bar, and the chemfuel generator draws vanilla's picture with no gauge of ours. Switched on, the look's gauge returns on both."
-  },
-  {
-   "bar_kind": "experience",
-   "carried": true,
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "default_follows says machines take the wiring's default, and only a control where the mod's own default differs can tell a correct mod from one that ignores the wiring's default.",
-   "evidence": [
-    "scenes.json",
-    "tree.json",
-    "sheet.md:19"
-   ],
-   "gid": "g3",
-   "ids": [
-    "default_follows",
-    "inv_default_follows_gss"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "A control must make the wrong source of the default visible.",
-   "judge_fixed": "sc_join_and_leave start[1]: now asserts that Machine Looks' own shipped default differs from Industrial; rules_out names the join that uses Machine Looks' own default.",
-   "new_since": "unfixed",
-   "observed": "The start sets 'Gimme Some Slack's default look set to Industrial (asserted)', but Machine Looks' own shipped default is not asserted to differ from Industrial. If they are equal, the load path that ignores Gimme Some Slack passes.",
-   "owner_said": false,
-   "promise": "Sheet: 'the unstyled machines of an old base when the mod is added, take the wiring's default look'; default_follows.reject[1] 'Machine Looks keeps a default of its own that ignores the wiring's'.",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_join_and_leave start[1]"
-   },
-   "what": "The join control does not rule out a mod that applies its own default on load instead of the wiring's.",
-   "where": "scenes.json sc_join_and_leave start[1]",
-   "would_pass": "Machine Looks' own shipped default is asserted to be a look other than Industrial, and the joined machines read Industrial."
-  },
-  {
-   "bar_kind": "experience",
-   "carried": true,
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "default_follows' range names Gimme Some Slack absent, and a player without that mod would see an error or no default look if the mod reads Gimme Some Slack's default unguarded.",
-   "evidence": [
-    "tree.json",
-    "record.json",
-    "scenes.json"
-   ],
-   "gid": "g4",
-   "ids": [
-    "default_follows",
-    "inv_default_follows_gss"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "An optional dependency is a separate code path, and the leaf names it.",
-   "judge_fixed": "sc_join_and_leave: added a second fixture start line, an action to load it with Machine Looks and without Gimme Some Slack, the expect of Machine Looks' own default with no red line, and a baseline-log control.",
-   "new_since": "unfixed",
-   "observed": "tree.json says 'Gimme Some Slack loaded or absent', but every scene's start is on 'the Machine Looks small list (Gimme Some Slack, ...)', so absent is never staged.",
-   "owner_said": false,
-   "promise": "default_follows.range.varies 'Gimme Some Slack loaded or absent (then Machine Looks' own default applies)'; inv_default_follows_gss 'when Gimme Some Slack is loaded'.",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_join_and_leave: add a second fixture and a load without Gimme Some Slack"
-   },
-   "what": "Gimme Some Slack absent, a named range regime, is never loaded. A hard reference to Gimme Some Slack's default passes every scene.",
-   "where": "scenes.json sc_join_and_leave",
-   "would_pass": "A fixture made without either mod loads with Machine Looks and without Gimme Some Slack. Its unstyled machines take Machine Looks' own default, with no red line beyond the baseline load."
-  },
-  {
-   "bar_kind": "experience",
-   "carried": true,
-   "criterion_by": "second_reader",
-   "criterion_verdict": "sound",
-   "criterion_why": "The settings bar says a group's gauge and signs follow its switch, and that the game is vanilla with every switch off, which a player can see on a styled generator or battery.",
-   "evidence": [
-    "sheet.md:22",
-    "tree.json",
-    "exam.json",
-    "scenes.json",
-    "record.json"
-   ],
-   "gid": "g5",
-   "ids": [
-    "settings",
-    "inv_mod_settings"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "The gauge is a separate draw patch and must obey the switch; 'adds nothing' covers the battery's gauge too.",
-   "judge_fixed": "sc_players_hand: added start lines for a styled solar panel, generator, Gimme Some Slack battery and light; added actions for the generation toggle with gauge reads and the all-off reads of the battery gauge and signs; added the expects and a rules_out. Advisory for the Designer: the tree does not say which single group switch owns the gauges and signs on Gimme Some Slack pieces.",
-   "new_since": "unfixed",
-   "observed": "Only 'the turret group' is toggled, and turrets have no gauge. With 'every group off' the scene reads unnamed 'drawn materials'. The Gimme Some Slack battery on the run is never read, though Machine Looks draws its gauge. The exam.json control reader missed x6 on this leaf.",
-   "owner_said": false,
-   "promise": "Sheet: 'Switching a group off in Mod Settings draws its machines, parts, gauges and signs as vanilla'; settings.accept[1] 'With every group switched off, the mod adds nothing a player sees'.",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_players_hand: add the generation toggle and the all-off reads of the Gimme Some Slack pieces"
-   },
-   "what": "The settings switches are never read on a gauge, and nothing reads the Gimme Some Slack battery gauge or piece signs with every switch off.",
-   "where": "scenes.json sc_players_hand",
-   "would_pass": "With the generation group off, the styled solar panel and generator draw vanilla's bar, and the gauge of ours returns when the group is on. With every group off, the Gimme Some Slack battery draws vanilla's bar, and the battery and light draw vanilla's signs."
-  },
-  {
-   "bar_kind": "experience",
-   "carried": true,
-   "criterion_by": "second_reader",
-   "criterion_verdict": "flawed",
-   "criterion_why": "Neither the settings bar nor default_follows says what look a machine built while its group is off takes when the group is switched on, so the refusal asks for a behaviour no bar states.",
-   "evidence": [
-    "tree.json",
-    "exam.json",
-    "scenes.json"
-   ],
-   "gid": "g6",
-   "ids": [
-    "settings",
-    "default_follows"
-   ],
-   "judge_criterion_verdict": "sound",
-   "judge_criterion_why": "It follows from two stated rules, and the exam readers rejected the broken case.",
-   "judge_fixed": "sc_players_hand: added an action to build a turret while the turret group is off and read it after the group is on; the expect says vanilla while off, then the default look.",
-   "new_since": "unfixed",
-   "observed": "sc_players_hand will 'Switch the turret group off ...; switch it on and read again', and builds nothing in between. exam.json x3 rejects heaters built while off that stay vanilla.",
-   "owner_said": false,
-   "promise": "default_follows 'each newly built machine ... take that same look without picking it'; settings 'sees them return to their looks when switched on again'; meeting 'a settings switch never writes the slot'.",
-   "return_to": 3,
-   "severity": "problem",
-   "smallest_fix": {
-    "attainable": "yes",
-    "cost": "edit",
-    "what": "scenes.json sc_players_hand: add a build while the group is off and a read after it is on"
-   },
-   "what": "A machine built while its group is off is never shown taking the default once the group is on.",
-   "where": "scenes.json sc_players_hand",
-   "would_pass": "A turret built while the turret group is off draws vanilla, then draws the default look (Scrapper) once the group is on, with no pick."
-  }
- ],
+ "gaps": [],
  "hashes": {
   "dec:d_battery_stays_gss": "d386589a6968efdf",
   "dec:d_drawn_parts_vs_effects": "979201a372208b10",
@@ -867,7 +574,7 @@
   "dec:d_signs_follow_the_look": "2838a43c27be0b82",
   "dec:d_signs_which": "9b2ed116b45fca6f",
   "dec:d_strictly_needed": "23adc0a1c638b37d",
-  "exam": "ce46ab457a1d1988",
+  "exam": "7cebc58535aa30c2",
   "floor": "de538a0fba0d0389",
   "inv:inv_appliance_looks": "61cc2ecc09da75f8",
   "inv:inv_battery_charge_indicator": "91435f4a21be2dbf",
@@ -897,7 +604,7 @@
   "rest:inv_mod_settings": "df65fc0c121b9408",
   "scene:sc_dressed_base": "10bbd05adab4b54b",
   "scene:sc_join_and_leave": "f77e503177413d64",
-  "scene:sc_players_hand": "c111fc6d17f3e7be",
+  "scene:sc_players_hand": "c7b3d5daad56c22f",
   "sheet:": "6a8fcf6800fc57ec",
   "sheet:does": "312712e4c13c3a6b",
   "sheet:his words": "01a69b35d4a8eeb8",
@@ -905,123 +612,55 @@
   "sheet:the set, the edges and the calls taken for you": "9c4d61e5e15c6f90",
   "showcase:the_dressed_base": "20ba6706fa2ed848",
   "showcase:the_players_hand": "d94a7fa888489be3",
-  "tree:rest": "752c4a56b582290b"
+  "tree:rest": "decf834dc45f896a"
  },
  "inputs": {
-  "exam.json": "d7a081bf0dbd835a886337b8ab06341f38f3dfb72e037003db7346db99e0eebe",
+  "exam.json": "5c0dcd32aadafeb2124e9c263bf44b41dc4a421858662f67b3dd4043b7208b7a",
   "floor.json": "04429dbeddf829f905ef34a4588b7d4bbe9927f8d64ceae12f237b637a0c2b57",
   "record.json": "673fedb32f6228275ac5db2dc786661dac537cc0ad33185acc56d4ffc87bd145",
-  "scenes.json": "71b05c98cb4d9a5858fc9db3b8d6c5cb576b3d4c8f9f4eb423b146297f0082d5",
+  "scenes.json": "5d72a8b80089331c6ead087a6965555b3782b97844b3dfba71b8b0848f43446e",
   "sheet.md": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646"
  },
- "judge": "rm-coverage-judge-1796582703",
- "judge_fixed": {
-  "by": "rm-coverage-judge-1796582703",
-  "files": [
-   "scenes.json"
-  ],
-  "what": [
-   "sc_players_hand expect: the turret built while its group was off now expects 'the default look in force when it was built (Modern, since Machine Looks' default was set apart to Modern earlier in the scene)', tagged [judge fix, round 2].",
-   "sc_players_hand expect: the generation-off reading now says the solar panel draws vanilla's bar and the chemfuel generator draws vanilla's picture with no gauge of ours, and the look's gauge returns on both when switched on, tagged [judge fix, round 2].",
-   "sc_join_and_leave start[1]: now asserts that Machine Looks' own shipped default differs from Industrial; rules_out names the join that uses Machine Looks' own default.",
-   "sc_join_and_leave: added a second fixture start line, an action to load it with Machine Looks and without Gimme Some Slack, the expect of Machine Looks' own default with no red line, and a baseline-log control.",
-   "sc_players_hand: added start lines for a styled solar panel, generator, Gimme Some Slack battery and light; added actions for the generation toggle with gauge reads and the all-off reads of the battery gauge and signs; added the expects and a rules_out. Advisory for the Designer: the tree does not say which single group switch owns the gauges and signs on Gimme Some Slack pieces.",
-   "sc_players_hand: added an action to build a turret while the turret group is off and read it after the group is on; the expect says vanilla while off, then the default look."
-  ]
- },
- "late": [
-  "default_follows",
-  "settings",
-  "inv_mod_settings"
- ],
+ "judge": "rm-coverage-judge-1796807210",
  "mode": "delta",
- "prompt_chars": 65701,
- "reasons": "13 of the 15 round-1 repairs close their holes. I read each fix in scenes.json (sc_dressed_base, sc_players_hand, sc_join_and_leave) and in tree.json signs.accept[1]. I checked vanilla against the game's source: the Battery def has CompProperties_Breakdownable, so the g2 accept example is possible, and the foam turret is activated by a colonist, so the g7 staging is right. Two of the round-1 judge's own repairs in sc_players_hand would fail a correct mod. First, the g14 expect names Scrapper, but the scene set Machine Looks' default apart to Modern earlier. Second, the g13 expect asks for vanilla's bar on the chemfuel generator, and vanilla draws none there. I fixed both expects in scenes.json and tagged them [judge fix, round 2]. Because this look checked a judge's fix and I fixed again, the chain ends here: the Conductor reads both fixes. The scenes.json edit is not committed; the harvest lands it. I did not write result.json, because the judge brief allows edits to scenes.json only; the Designer's stage packet owns result.json.",
+ "prompt_chars": 53510,
+ "reasons": "All six claimed repairs read correct in scenes.json and no repair broke a promise. g1: the turret built while the turret group is off now expects the default in force at its build, Modern, because Machine Looks' default was set apart to Modern earlier in the scene. A mod whose build hook skips the default while the group is off still reads vanilla and fails. g2: the RimWorld source shows CompRefuelable draws its map gauge only when drawFuelGaugeInMap is set. Only Buildings_Misc.xml:511 sets it true, and Odyssey's gravship defs set it false, so the vanilla chemfuel generator draws no bar. The new expect is therefore right, and 'the look's gauge returns on both' matches gauges.range.varies, which names 'the fuel gauge of the wood-fired and chemfuel generators'. g3 and g4: sc_join_and_leave asserts that Machine Looks' own default differs from Industrial. It also loads a second fixture without Gimme Some Slack, with a log baseline. g5 and g6: sc_players_hand reads the generation toggle on gauges and reads the Gimme Some Slack battery gauge and the battery and light signs with every group off. It also builds a turret while its group is off. Advisory only, for the Designer: the tree does not say which group switch owns the gauges and signs on Gimme Some Slack pieces (the earlier judge noted this too). The all-off case is decided whatever the answer.",
  "repairs": [
   {
-   "evidence": "scenes.json sc_dressed_base start[7], action ('Break down a styled Gimme Some Slack battery of each look, and cut the power to and then switch off a styled Gimme Some Slack light...'), expect, rules_out",
+   "evidence": "scenes.json:38 sc_players_hand expect: 'then draws the default look in force when it was built (Modern, since Machine Looks' default was set apart to Modern earlier in the scene) without a pick [judge fix, round 2]'; action order puts 'Set Machine Looks' default apart to Modern' before the turret-off steps; tree.json settings.accept[2].",
    "gap": "g1",
    "repaired": true
   },
   {
-   "evidence": "tree.json signs.accept[1] (broken-down GSS battery; powered GSS light with power cut); the vanilla Battery def has CompProperties_Breakdownable",
+   "evidence": "scenes.json:38 sc_players_hand expect: 'the solar panel draws vanilla's bar and the chemfuel generator draws vanilla's picture with no gauge of ours (vanilla draws no bar on it)'; RimWorld source CompRefuelable.cs:148 gates the gauge on Props.drawFuelGaugeInMap, which only Buildings_Misc.xml:511 sets true (Odyssey gravship defs set it false); tree.json gauges.range.varies names the chemfuel generator's fuel gauge for the on case.",
    "gap": "g2",
    "repaired": true
   },
   {
-   "evidence": "scenes.json sc_dressed_base action (gauge at two values, fresh judge names the fuller), expect, control (planted still solar gauge)",
+   "evidence": "scenes.json:68 sc_join_and_leave start[1]: 'Machine Looks' own shipped default a look other than Industrial (both asserted), so a join that follows Machine Looks' own default instead of the wiring's reads wrong'; control.rules_out names it.",
    "gap": "g3",
    "repaired": true
   },
   {
-   "evidence": "scenes.json sc_dressed_base start[6], action (capture each facing), expect ('each battery's gauge sits in its picture's gauge window ... in every facing')",
+   "evidence": "scenes.json:68 sc_join_and_leave start[3] (second fixture without Gimme Some Slack), action's last step, expect 'take Machine Looks' own default look and the log has no red line', control baseline load of the second fixture.",
    "gap": "g4",
    "repaired": true
   },
   {
-   "evidence": "scenes.json sc_dressed_base action (restyle the whole set to each other look with read and capture), expect ('none as vanilla's picture tinted')",
+   "evidence": "scenes.json:38 sc_players_hand start[5] (styled solar panel, chemfuel generator, Gimme Some Slack battery and light), action (generation toggle gauge reads; all-off battery breakdown and light power cut), expect (vanilla bar and vanilla signs with every group off), control (heater unchanged while generation off), rules_out (gauge patch ignoring the switch; Gimme Some Slack gauge or sign no switch turns off).",
    "gap": "g5",
    "repaired": true
   },
   {
-   "evidence": "scenes.json sc_dressed_base start[8], action (blade and wheel angles over 300 ticks; gun angle against bearing), expect, control",
+   "evidence": "scenes.json:38 sc_players_hand action 'With the turret group off, build a new turret and read it; when the group is switched on again, read the new turret's style and drawn material' and the matching expect; rules_out 'a build hook that skips the default while a group is off'.",
    "gap": "g6",
-   "repaired": true
-  },
-  {
-   "evidence": "scenes.json sc_dressed_base start[3] and action (colonist activates foam turret and rocketswarm launcher); vanilla Turret_FoamTurret uses CompInteractableFoamTurret",
-   "gap": "g7",
-   "repaired": true
-  },
-  {
-   "evidence": "scenes.json sc_players_hand action (icon texture read and comparison), expect, control (planted different icon)",
-   "gap": "g8",
-   "repaired": true
-  },
-  {
-   "evidence": "scenes.json sc_players_hand action (uninstall and reinstall the bench), expect ('The reinstalled bench is still Futuristic')",
-   "gap": "g9",
-   "repaired": true
-  },
-  {
-   "evidence": "scenes.json sc_players_hand action (ideoligion change after the hand pick), expect, control (new cooler takes the new style)",
-   "gap": "g10",
-   "repaired": true
-  },
-  {
-   "evidence": "scenes.json sc_join_and_leave start[1] (Machine Looks' own shipped default asserted other than Industrial), rules_out",
-   "gap": "g11",
-   "repaired": true
-  },
-  {
-   "evidence": "scenes.json sc_join_and_leave start[3], action (second fixture without Gimme Some Slack), expect, control baseline",
-   "gap": "g12",
-   "repaired": true
-  },
-  {
-   "evidence": "scenes.json sc_players_hand expect: 'the solar panel and generator draw vanilla's bar'. Vanilla draws no bar on the chemfuel generator. The all-off GSS battery and sign part is correct. Re-fixed by this judge.",
-   "gap": "g13",
-   "repaired": false
-  },
-  {
-   "evidence": "scenes.json sc_players_hand expect: '(Scrapper)', while the action set Machine Looks' default apart to Modern before the turret group went off. The scene would fail a correct mod. Re-fixed by this judge.",
-   "gap": "g14",
-   "repaired": false
-  },
-  {
-   "evidence": "scenes.json sc_dressed_base action (restyled turret, turbine, generator, gestator; warning states after each pass and after the reload), expect, rules_out",
-   "gap": "g15",
    "repaired": true
   }
  ],
  "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
- "signed": false,
- "stale_inputs": [
-  "scenes.json"
- ],
- "stopped": "the fix chain ends: judge rm-coverage-judge-1796580461 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796582703 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)",
+ "signed": true,
  "token_unit": "weighted_v2",
- "tokens": 399568,
- "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
- "verdict": "not_covered"
+ "tokens": 285687,
+ "tree": "4815b7f8e78dd6b6d3d3e57ab19a3a06ae7674ef5d61deeccd738e6948ab7f6c",
+ "verdict": "covered"
 }
