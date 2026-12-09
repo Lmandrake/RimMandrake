@@ -7339,3 +7339,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/account_plan.seed.json` whole. Verified `_doc` matches the control-store home and machine-safety floors. Confirmed `account_plan.problems(plan)` returns no errors and `account_plan.first_plan()` matches accounts and steps. No significant findings. Marked clean at `18919c8cdeb` (`RESULT: 0 left of 2392 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 15:55:50 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED f9501f1a9 -> b02ad295f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2392 matched`: read 2191, flagged 198 — 1 `.py`: `src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py`; 1 `.md`: `design/specs/2026-12-01-fresh-read-beside-run/boundary.md`; 1 `.json`: `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_fresh_reader_gemini_route.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 scan of unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
