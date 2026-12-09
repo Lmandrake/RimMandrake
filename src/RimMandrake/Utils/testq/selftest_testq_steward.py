@@ -223,6 +223,34 @@ def t_the_watcher_ages_steward_json_from_its_write(W, T, now):
         W.S.dump({"first_seen": now, "incident": None}, T.q("steward_watch.json"))
 
 
+def t_the_steward_outwaits_a_watcher_pass(W, now, udir):
+    """2026-12-07 07:50:10-07:52:34 PST on Archmagi: a watcher pass held steward.lock 2 min 23 s; the tick's steward
+    step waited LOCK_WAIT_S (30 s), skipped, and wrote no heartbeat; the next tick ran 10 min, so the watcher cried
+    STALE_HEARTBEAT on a gap its own pass made (844 s; STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R3).
+    The steward's pass waits out any watcher pass; the watcher still skips a held lock and looks again next beat."""
+    import threading
+    watch_unit = open(os.path.join(udir, "testq-steward-watch.service")).read()
+    kill_s = int(watch_unit.split("TimeoutStartSec=")[1].split()[0])
+    check((getattr(W, "STEWARD_LOCK_WAIT_S", None) or 0) > kill_s,
+          "the steward waits for the lock longer than systemd lets a watcher pass live (%s s): %s"
+          % (kill_s, getattr(W, "STEWARD_LOCK_WAIT_S", None)))
+    real = W.LOCK_WAIT_S, getattr(W, "STEWARD_LOCK_WAIT_S", None)
+    fd = W.lock_open()
+    try:
+        W.LOCK_WAIT_S = 0.3  # budget: fixture
+        W.STEWARD_LOCK_WAIT_S = 10  # budget: fixture
+        check(W.watch_pass(now=now) is None, "the watcher skips while another pass holds the lock")
+        threading.Timer(1.0, fd.close).start()      # a watcher pass longer than LOCK_WAIT_S ends
+        t0 = time.monotonic()
+        rec = W.steward_pass(now=now, mods=["Mock"])
+        check(rec is not None and time.monotonic() - t0 >= 0.9,
+              "a steward pass waits out a watcher pass longer than LOCK_WAIT_S and writes its heartbeat: %s"
+              % (rec or {}).get("written"))
+    finally:
+        fd.close()
+        W.LOCK_WAIT_S, W.STEWARD_LOCK_WAIT_S = real
+
+
 def t_tick_unit_absent(W):
     """A machine with no testq-tick.timer unit (SteveDesktop: the tick runs on Archmagi) is an unknown state, never
     TICK_STOPPED. systemd answers `is-active` of a missing unit with "inactive" (exit 4), so the word alone is a false
@@ -1159,12 +1187,13 @@ def main():
             cli("drop", it_id, "--reason", "selftest", "--why", "selftest")
         reset()
         fd = W.lock_open()
+        real_waits = W.LOCK_WAIT_S, getattr(W, "STEWARD_LOCK_WAIT_S", None)
         try:
-            W.LOCK_WAIT_S = 0.3
+            W.LOCK_WAIT_S = W.STEWARD_LOCK_WAIT_S = 0.3  # budget: fixture
             check(W.steward_pass(now=base + 20000, mods=["Mock"]) is None, "a concurrent pass is refused by the lock")
         finally:
             fd.close()
-        W.LOCK_WAIT_S = 30
+        W.LOCK_WAIT_S, W.STEWARD_LOCK_WAIT_S = real_waits
         # a spawn that landed but whose incident never reached disk: the next pass finds the open item, no duplicate
         filler("INVALID", "HANG", base), filler("INVALID", "HANG", base)
         step(base + 30000)
@@ -1297,6 +1326,7 @@ def main():
         # ------------------------------------------------ units
         # the unit texts live in Utils/systemd/ since 76bd31f806 (testq.UNITS is gone: one home for every unit text)
         udir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "systemd")
+        t_the_steward_outwaits_a_watcher_pass(W, base + 40800, udir)
         UNITS = {n: open(os.path.join(udir, n)).read() for n in os.listdir(udir) if n.startswith("testq-")}
         units = UNITS.get("testq-tick.service", "")
         order = [units.find(x) for x in ("testq.py tick", "testq.py fill", "testq.py steward", "ingest.py")]

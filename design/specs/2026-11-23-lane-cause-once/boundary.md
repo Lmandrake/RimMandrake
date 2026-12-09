@@ -36,6 +36,9 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
 - **the-watcher-ages-steward-json-from-its-write.** `steward.json` carries `written`, the end of the pass that wrote it
   (the pass's `epoch` is its start, and a pass takes minutes). The watcher ages the record from `written`, and from
   `epoch` only when a record has no `written`.
+- **the-steward-outwaits-a-watcher-pass.** The steward's pass and the watcher's pass share one lock. A skipped steward
+  pass writes no heartbeat, so the steward's pass waits for the lock up to `STEWARD_LOCK_WAIT_S`, longer than the
+  watcher unit's `TimeoutStartSec`; the watcher still skips after `LOCK_WAIT_S` and looks again at its next beat.
 - **incident-lifecycle.** Recovery ends the incident and leaves its cause ticket on a named wait. A return lifts the wait and notes the same ticket at the first rung.
 - **pick-the-filler-has-not-seen.** A pick that the filler's last pass did not see (its `fill_seen.json` record names another verdict) is not a fault until `FILL_PASS_GRACE_S` passes with no newer filler pass. A pick that the filler chose and did not queue, or one with no filler record, is a fault at once.
 - **pick-of-a-mod-the-filler-did-not-walk-this-tick.** A filler record older than the last steward pass (`steward.json`

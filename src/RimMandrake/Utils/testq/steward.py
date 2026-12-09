@@ -134,7 +134,13 @@ MANUAL_PAUSE_S = 3600                       # section 6.1: "a pause with neither
 # budget: danger=a claim with no lease holds the escalation for ever; ends no work: the steward's clock runs again
 CLAIM_HOLD_S = 7200                         # a claim without a lease pauses the clock this long
 # budget: danger=two passes wait on each other; ends no work: the pass is skipped; the next timer beat runs it
-LOCK_WAIT_S = 30                            # a pass waits this long for the other pass, then skips
+LOCK_WAIT_S = 30                            # the watcher waits this long for the steward's pass, then skips
+# budget: danger=a lock held for good stalls the tick (the steward is a step of it); ends no work: the pass skips and the
+# watcher then cries STALE_HEARTBEAT; evidence=a watcher pass held the lock 143 s on 2026-12-07 07:50 PST and the steward
+# step that waited LOCK_WAIT_S skipped, writing no heartbeat (STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R3);
+# longest=215.8 s watcher pass (Archmagi user journal, 2026-11-29 to 2026-12-09); above the watcher unit's
+# TimeoutStartSec=900, so no live watcher pass outlasts it
+STEWARD_LOCK_WAIT_S = 2400                  # the steward's pass waits this long for a watcher pass, then skips
 # budget: danger=a dead steward goes unseen; ends no work: the watcher says that the steward is stale
 STALE_S = 300                               # the watcher: steward.json older than this
 LEDGER_ERR = "ledger unreadable: "          # inc["error"] prefix; ops_watch counts it as nobody escalating
@@ -1033,9 +1039,10 @@ def claim_cover(item_id, a, b, w=None):
     return int(total)
 
 
-def lock_open():
+def lock_open(wait_s=None):
     """The one lock around every state-changing pass (steward and watcher): -> an open file, or None if the other
-    pass still holds it after LOCK_WAIT_S."""
+    pass still holds it after wait_s (default LOCK_WAIT_S)."""
+    wait_s = LOCK_WAIT_S if wait_s is None else wait_s
     f = open(path("steward.lock"), "a")
     t0 = time.time()
     while True:
@@ -1043,7 +1050,7 @@ def lock_open():
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
             return f
         except OSError:
-            if time.time() - t0 >= LOCK_WAIT_S:
+            if time.time() - t0 >= wait_s:
                 f.close()
                 return None
             time.sleep(0.1)
@@ -1213,9 +1220,10 @@ def _escalate(inc, ls, now, last_item, src):
 
 
 def steward_pass(now=None, mods=None):
-    """One pass -> the steward.json record it wrote (None if another pass held the lock)."""
+    """One pass -> the steward.json record it wrote (None if another pass held the lock past STEWARD_LOCK_WAIT_S: a
+    skipped pass writes no heartbeat, so it waits out a watcher pass rather than skip)."""
     T.ensure_dirs()
-    lk = lock_open()
+    lk = lock_open(STEWARD_LOCK_WAIT_S)
     if lk is None:
         return None
     try:
