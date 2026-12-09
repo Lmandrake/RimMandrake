@@ -360,14 +360,14 @@ class GeminiTransport(Fixture):
         import fresh_read_gemini as G
 
         verdict = {"code.py": {"decision": "TEST GAP", "case": "missing check", "repair": "add check"}}
-        with patch.object(G, "local_agy", return_value=None):
-            with self.assertRaisesRegex(B.CouldNotLook, "needs agy in this clone's host"):
+        with patch.object(G, "local_agy", return_value=None), patch.object(G, "agy_host", return_value=None):
+            with self.assertRaisesRegex(B.CouldNotLook, "no agy here and no host"):
                 B.read_fix(self.root, self.store, self.sha, self.paths,
                            lambda _: ("g-remote-1", verdict, {"provider": "Gemini", "model": "gemini-4-neon-high"}),
                            repair=lambda recs: G.repair_with_gemini(
                                self.root, self.store, recs, runner=lambda *a, **k: self.fail("no local agy")))
         self.assertFalse(B.completed(self.store, self.sha, self.paths))
-        self.assertEqual(len(self.sealed()), 1, "the finding stays sealed while awaiting a host with agy")
+        self.assertEqual(len(self.sealed()), 1, "the finding stays sealed while no host has agy")
 
         def local_runner(argv, **kw):
             (self.root / "selftest_code.py").write_text("assert True\n")
@@ -426,8 +426,10 @@ class GeminiRepair(unittest.TestCase):
         self.assertEqual(calls["hand"], "the order", "the Conductor's order reaches the stop check of the repair")
         self.assertEqual(calls["finish"][4], "conv-7", "the continued conversation id is what finish_repair checks")
 
-    def test_with_no_agy_in_this_clones_host_the_repair_is_could_not_look_and_runs_nothing(self):
-        out, _ = self.repair(lambda *a, **k: self.fail("nothing may run"), agy=None)
+    def test_with_no_agy_here_and_no_host_the_repair_is_could_not_look_and_runs_nothing(self):
+        import fresh_read_gemini as G
+        with patch.object(G, "agy_host", return_value=None):
+            out, _ = self.repair(lambda *a, **k: self.fail("nothing may run"), agy=None)
         self.assertIsInstance(out, B.CouldNotLook)
         self.assertIn("agy", str(out))
 
@@ -453,6 +455,141 @@ class GeminiRepair(unittest.TestCase):
         with self.assertRaises(B.CouldNotLook) as raised:
             G.parse_reply(subprocess.CompletedProcess([], 0, reply, ""))
         self.assertIn("quota", str(raised.exception))
+
+
+class GeminiPatchBack(unittest.TestCase):
+    """The repair of a host with no local agy: agy works on its host in a throwaway checkout and the patch comes back."""
+    SHA = "a" * 40
+    RECORD = dict(GeminiRepair.RECORD, commit=SHA)
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name, "clone")
+        self.root.mkdir()
+        self.git("init", "-q")
+        self.git("config", "user.email", "t@example.net")
+        self.git("config", "user.name", "T")
+        (self.root / "code.py").write_text("print('one')\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "base")
+        (self.root / "code.py").write_text("print('two')\n")
+        self.patch = self.git("diff", "--binary")
+        self.git("checkout", "-q", "code.py")
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True)
+
+    def remote_output(self, reply, patch, rc=0, err=""):
+        return "\n===REPLY===\n%s\n===ERR===\n%s\n===RC %s===\n===PATCH===\n%s" % (reply, err, rc, patch)
+
+    def run_repair(self, stdout, publish_stdout="PUBLISHED " + "c" * 40, publish_rc=0, ssh_rc=0):
+        import fresh_read_gemini as G
+        calls = []
+
+        def runner(argv, **kw):
+            calls.append((argv, kw))
+            if argv[0] == "ssh":
+                return subprocess.CompletedProcess(argv, ssh_rc, stdout, "ssh said no" if ssh_rc else "")
+            if argv[0] == "./publish":
+                return subprocess.CompletedProcess(argv, publish_rc, publish_stdout, "")
+            return subprocess.run(argv, **kw)
+
+        finished = {}
+        with patch.dict(os.environ, {"CLAUDE_SESSION_ID": "fixer"}), patch.object(G, "local_agy", return_value=None), \
+                patch.object(G, "agy_host", return_value="someone@somewhere"), \
+                patch.object(G, "agy_clone", return_value="/the/clone"), \
+                patch.object(B, "check_stops", return_value=None), \
+                patch.object(B, "finish_repair", side_effect=lambda *a: finished.update(args=a) or "REPAIRED"):
+            try:
+                out = G.repair_with_gemini(self.root, Path("/store"), [dict(self.RECORD)], runner=runner)
+            except B.CouldNotLook as error:
+                out = error
+        return out, calls, finished
+
+    def reply(self, text="PATCHED"):
+        return json.dumps({"conversation_id": "conv-7", "status": "SUCCESS", "response": text})
+
+    def test_the_agy_host_repairs_in_a_throwaway_checkout_of_the_sealed_sha_and_the_caller_lands_the_patch(self):
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(), self.patch))
+        self.assertEqual(out, "REPAIRED")
+        ssh = calls[0][0]
+        self.assertEqual(ssh[0], "ssh")
+        self.assertIn("someone@somewhere", ssh)
+        script = ssh[-1]
+        self.assertIn("--conversation conv-7", script, "the sealed conversation continues")
+        self.assertIn("git checkout -q " + self.SHA, script, "the checkout is the sealed sha")
+        self.assertIn("/the/clone", script)
+        self.assertIn("Do not run ./publish", script, "the reader leaves the landing to the caller")
+        publish, kw = next(c for c in calls if c[0][0] == "./publish")
+        self.assertIn("code.py", publish)
+        self.assertEqual((self.root / "code.py").read_text(), "print('two')\n", "the patch is applied in the caller's clone")
+        self.assertEqual(kw["env"]["ANTIGRAVITY_CONVERSATION_ID"], "conv-7", "the publish stamps the reader")
+        self.assertNotIn("CLAUDE_SESSION_ID", kw["env"])
+        record_args = finished["args"]
+        self.assertEqual(record_args[4], "conv-7")
+        self.assertTrue(record_args[5].splitlines()[0] == "c" * 40, "the answer of the repair is the published sha")
+
+    def test_a_reader_that_withdraws_lands_nothing_and_its_lines_pass_through(self):
+        text = "WITHDRAWN code.py: the page states the opposite"
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(text), ""))
+        self.assertEqual(out, "REPAIRED")
+        self.assertFalse([c for c in calls if c[0][0] == "./publish"])
+        self.assertEqual(finished["args"][5], text)
+        self.assertEqual((self.root / "code.py").read_text(), "print('one')\n")
+
+    def test_a_failed_ssh_or_agy_or_publish_is_could_not_look_with_its_cause(self):
+        out, _, _ = self.run_repair("", ssh_rc=255)
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("ssh said no", str(out))
+        out, _, _ = self.run_repair(self.remote_output("", "", rc=1, err="agy quota gone"))
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("agy quota gone", str(out))
+        out, _, _ = self.run_repair(self.remote_output(self.reply(), self.patch, rc=1, err="agy died after replying"))
+        self.assertIsInstance(out, B.CouldNotLook, "a non-zero agy status is no repair, whatever its reply says")
+        self.assertIn("agy died after replying", str(out))
+        out, _, _ = self.run_repair("no markers at all")
+        self.assertIsInstance(out, B.CouldNotLook)
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(), self.patch), publish_stdout="REFUSED: red",
+                                               publish_rc=1)
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("REFUSED: red", str(out))
+        self.assertFalse(finished, "a repair that did not land completes nothing")
+
+    def test_a_patch_that_does_not_apply_is_could_not_look_and_publishes_nothing(self):
+        (self.root / "code.py").write_text("print('someone else changed it')\n")
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(), self.patch))
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("does not apply", str(out))
+        self.assertFalse([c for c in calls if c[0][0] == "./publish"])
+
+    def test_narration_around_the_contract_lines_of_a_repair_answer_is_dropped(self):
+        import fresh_read_gemini as G
+        sha = "d" * 40
+        chatty = "I am verifying the tests now.\n" + sha + "\nWITHDRAWN code.py: the page says so\nDone."
+        self.assertEqual(G.contract_lines(chatty), sha + "\nWITHDRAWN code.py: the page says so")
+        self.assertEqual(G.contract_lines("BLOCKED: ./publish refused"), "BLOCKED: ./publish refused",
+                         "with no contract line the answer stands whole, so the refusal is read")
+        text = "narration\nWITHDRAWN code.py: gone"
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(text), ""))
+        self.assertEqual(finished["args"][5], "WITHDRAWN code.py: gone")
+        seen = {}
+
+        def runner(argv, **kw):
+            seen["argv"] = argv
+            reply = json.dumps({"conversation_id": "conv-7", "status": "SUCCESS", "response": "ok, publishing\n" + sha})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        out, calls = GeminiRepair.repair(self, runner)
+        self.assertEqual(calls["finish"][5], sha, "the local repair's answer is cut to its contract lines too")
+
+    def test_the_remote_output_is_split_into_reply_error_status_and_patch(self):
+        import fresh_read_gemini as G
+        reply, err, rc, patch_text = G.split_remote(self.remote_output('{"a": 1}', "diff --git a b\n+x\n", rc=3, err="warn"))
+        self.assertEqual((reply, err, rc), ('{"a": 1}', "warn", "3"))
+        self.assertEqual(patch_text, "diff --git a b\n+x\n")
+        with self.assertRaises(B.CouldNotLook):
+            G.split_remote("===PATCH===\n===REPLY===\n")
 
 
 class GeminiChoices(unittest.TestCase):

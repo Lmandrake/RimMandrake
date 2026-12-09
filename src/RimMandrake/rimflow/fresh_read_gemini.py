@@ -9,7 +9,9 @@ stamp and the flag checks are the ones of fresh_read_beside.py; this module only
 
 Where agy runs: here when `agy` is installed here (`local_agy`), else on the host that holds it, over ssh
 (`agy_host`: RM_FRESH_READER_AGY_HOST, else the Archmagi target of live_line.HOSTS). The remote read sends the packet
-on stdin into a throwaway room; the repair needs the caller's clone, so it runs only where agy is local.
+on stdin into a throwaway room. The repair edits a clone: where agy is local it works in the caller's clone and publishes;
+otherwise it works in a throwaway checkout of the sealed sha on the agy host and hands the repair back as a patch,
+which the caller applies and publishes under the reader's conversation id (`patch_back`).
 """
 import json
 import os
@@ -53,6 +55,15 @@ def agy_host():
 def agy_args(prompt, model, resume=None):
     args = ["--print=" + prompt, "--model", model, "--output-format", "json", "--dangerously-skip-permissions"]
     return args + (["--conversation", resume] if resume else [])
+
+
+def contract_lines(answer):
+    """agy's `response` holds the text of the whole turn, narration between its tool calls included (the Codex reader's
+    answer is its last message only). The repair's contract lines are a full sha and `WITHDRAWN <path>: <why>`: keep
+    those; with none, the answer stands whole, so a refusal or a block is read as the reader wrote it."""
+    keep = [ln.strip() for ln in (answer or "").splitlines() if re.fullmatch(r"[0-9a-f]{40}", ln.strip())
+            or ln.strip().startswith("WITHDRAWN")]
+    return "\n".join(keep) if keep else (answer or "")
 
 
 def parse_reply(result, who="Gemini reader (agy)"):
@@ -131,19 +142,112 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
     return session, verdict_of(answer)
 
 
+PATCH_LAND = ("""This checkout is a throwaway copy of the fix. Do not run ./publish and do not commit: leave the repair, its tests and its
+flags (code_review_status.py flag) as changes of this checkout; the caller lands them as your repair. Do not start or file
+another reader. In the lines below, `the full published sha` means the word PATCHED.""",
+              "Return the word PATCHED after tests pass, with no other words than the lines below.")
+MARKS = ("===REPLY===", "===ERR===", "===RC ", "===PATCH===")
+REMOTE_REPAIR = r"""d=$(mktemp -d) || exit 97; trap 'rm -rf "$d"' EXIT
+src=%(src)s; url=$(git -C "$src" remote get-url origin) || exit 98
+key=$(git -C "$src" config core.sshCommand)
+git clone -q --shared --no-checkout "$src" "$d/r" && cd "$d/r" && git remote set-url origin "$url" \
+  && { [ -z "$key" ] || git config core.sshCommand "$key"; } && git fetch -q origin main && git checkout -q %(sha)s || exit 99
+PATH="$HOME/.local/bin:$PATH" agy %(args)s > "$d/reply.json" 2> "$d/err.txt"; rc=$?
+git add -A >/dev/null 2>&1
+printf '\n===REPLY===\n'; cat "$d/reply.json"; printf '\n===ERR===\n'; cat "$d/err.txt"; printf '\n===RC %%s===\n===PATCH===\n' "$rc"
+git diff --cached --binary %(sha)s
+"""
+
+
+def agy_clone():
+    """-> the path of a clone on the agy host to copy the sealed sha from: RM_FRESH_READER_AGY_CLONE, else the repo root
+    of the Gemini door's script (gemini_worker.DEFAULT_DOOR_CMD names it)."""
+    named = (os.environ.get("RM_FRESH_READER_AGY_CLONE") or "").strip()
+    if named:
+        return named
+    import gemini_worker as GW
+    return str(Path(GW.DEFAULT_DOOR_CMD[-1]).parents[3])
+
+
+def split_remote(text):
+    """-> (reply json text, stderr text, rc, patch text) of the output of REMOTE_REPAIR; CouldNotLook when a part is missing."""
+    positions = [text.find(m) for m in MARKS]
+    if min(positions) < 0 or positions != sorted(positions):
+        raise CouldNotLook("the Gemini repair on the agy host printed no reply and patch: " + text[-300:].strip())
+    cut = lambda a, b: text[positions[a] + len(MARKS[a]):positions[b]].strip("\n")    # noqa: E731
+    rc_end = text.index("===", positions[2] + len("===RC "))
+    return (cut(0, 1), cut(1, 2), text[positions[2] + len("===RC "):rc_end].strip(),
+            text[positions[3] + len(MARKS[3]):].lstrip("\n"))
+
+
+def land_patch(root, patch, session, msg, runner=subprocess.run):
+    """Apply the reader's patch in the caller's clone and ./publish it as the reader. -> the published sha."""
+    apply = runner(["git", "apply", "--binary", "--whitespace=nowarn", "-"], cwd=str(root), input=patch,
+                   capture_output=True, text=True, timeout=time_budget.CALL_S)
+    if apply.returncode:
+        raise CouldNotLook("the Gemini reader's patch does not apply in %s: %s" % (root, (apply.stderr or "").strip()))
+    names = runner(["git", "diff", "--name-only", "-z"], cwd=str(root), capture_output=True, text=True,
+                   timeout=time_budget.CALL_S).stdout
+    untracked = runner(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=str(root), capture_output=True,
+                       text=True, timeout=time_budget.CALL_S).stdout
+    paths = [p for p in (names + untracked).split("\0") if p]
+    if not paths:
+        raise CouldNotLook("the Gemini reader's patch changed no file")
+    env = dict(os.environ, RM_INLINE_READER_REPAIR="1", ANTIGRAVITY_CONVERSATION_ID=session)
+    for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
+                "CODEX_SESSION_ID", "CODEX_THREAD_ID"):
+        env.pop(var, None)
+    done = run_agy(runner, ["./publish", "-m", msg, *paths], "./publish of the Gemini repair", cwd=str(root), env=env,
+                   capture_output=True, text=True, timeout=time_budget.PUBLISH_S)
+    printed = re.findall(r"PUBLISHED\s+([0-9a-f]{40})", (done.stdout or "") + (done.stderr or ""))
+    if done.returncode or not printed:
+        raise CouldNotLook("./publish of the Gemini repair did not land: %s" % ((done.stderr or done.stdout or "")[-400:].strip()))
+    return printed[-1]
+
+
+def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run):
+    """The repair of a host with no local agy: agy resumes the sealed conversation in a throwaway checkout of `sha` on the
+    agy host; its patch comes back, and the caller applies and publishes it as the reader. -> (session, answer): the
+    answer is the published sha (and any `WITHDRAWN <path>:` lines), as the Codex repair's answer is."""
+    host = agy_host()
+    if not host:
+        raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
+    model = (record.get("reader") or {}).get("model") or reader_model()
+    prompt = beside.repair_prompt(root, sha, findings, stops, land=PATCH_LAND)
+    args = " ".join(shlex.quote(a) for a in agy_args(prompt, model, resume=record["session"]))
+    script = REMOTE_REPAIR % {"src": shlex.quote(agy_clone()), "sha": shlex.quote(sha), "args": args}
+    result = run_agy(runner, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script],
+                     "Gemini repair (agy over ssh to %s)" % host, capture_output=True, text=True,
+                     timeout=time_budget.PUBLISH_S)
+    if result.returncode:
+        raise CouldNotLook("Gemini repair (agy over ssh to %s) exited %s: %s" % (
+            host, result.returncode, (result.stderr or "").strip() or "no output"))
+    reply, err, rc, patch = split_remote(result.stdout or "")
+    session, answer = parse_reply(subprocess.CompletedProcess([], int(rc) if rc.isdigit() else 1, reply, err),
+                                  "Gemini repair (agy on %s)" % host)
+    answer = contract_lines(answer)
+    if not patch.strip():
+        return session, answer              # nothing to land: the reader withdrew its findings, or said why not
+    sha_landed = land_patch(root, patch, session, "fresh read repair of %s by the Gemini reader" % sha[:12], runner=runner)
+    rest = [ln for ln in answer.splitlines() if ln.strip().startswith("WITHDRAWN")]
+    return session, "\n".join([sha_landed, *rest])
+
+
 def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
-    """Continue the sealed reader conversation with tools, in the caller's clone: the repair prompt, the stamp check and
-    the flag checks are those of the Codex repair (beside.repair_prompt, beside.finish_repair)."""
+    """Continue the sealed reader conversation with tools. With agy local, in the caller's clone, which the reader
+    publishes from; with none, on the agy host in a throwaway checkout, its patch landed by the caller (`patch_back`).
+    The repair prompt, the stamp check and the flag checks are those of the Codex repair (beside.repair_prompt,
+    beside.finish_repair)."""
     record, = records
     findings = beside.repair_findings(record)
     sha = record["commit"]
     stops = beside.check_stops(findings, hand=hand)
     exe = local_agy()
-    if not exe:
-        raise CouldNotLook("the Gemini repair needs agy in this clone's host: the sealed finding waits for a host with agy "
-                           "(rerun `fresh_reader.py read` there), and the read of Codex's reader is the other way")
-    prompt = beside.repair_prompt(root, sha, findings, stops)
     branch, head = beside.git(root, "rev-parse", "--abbrev-ref", "HEAD"), beside.git(root, "rev-parse", "HEAD")
+    if not exe:
+        session, answer = patch_back(root, store, record, findings, sha, stops, runner=runner)
+        return beside.finish_repair(root, branch, head, record, session, answer)
+    prompt = beside.repair_prompt(root, sha, findings, stops)
     model = (record.get("reader") or {}).get("model") or reader_model()
     env = dict(os.environ, RM_INLINE_READER_REPAIR="1", ANTIGRAVITY_CONVERSATION_ID=record["session"],
                AUGUR_JOB_NAME=beside.job_name("Fresh read repair", findings, sha))
@@ -154,4 +258,4 @@ def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
                      cwd=str(root), env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                      timeout=time_budget.PUBLISH_S)
     session, answer = parse_reply(result, "Gemini repair (agy)")
-    return beside.finish_repair(root, branch, head, record, session, answer)
+    return beside.finish_repair(root, branch, head, record, session, contract_lines(answer))

@@ -620,20 +620,26 @@ def stop_rule(stops):
                                   "; ".join(stops["passed"]), order["why"], stops.get("act") or "(unnumbered)"))
 
 
-def repair_prompt(root, sha, findings, stops):
-    """-> the prompt that continues a sealed reader session into its repair (the same for every provider)."""
+LAND_BY_PUBLISH = ("""Fetch again, then publish the repair and
+its flags in one commit with ./publish and explicit paths.
+./publish can wait a long time for a tree-check slot. Wait for it to print PUBLISHED or a refusal;
+never end your turn while ./publish is still running. Do not start or file another reader.""",
+                   "Return the full published sha of your repair after tests pass, with no other words than the lines below.")
+
+
+def repair_prompt(root, sha, findings, stops, land=LAND_BY_PUBLISH):
+    """-> the prompt that continues a sealed reader session into its repair (the same for every provider). `land`: the
+    two passages that say how the repair lands (publish it, or leave it in the checkout for the caller to land)."""
     repo = str(root)
+    how, answer = land
     return f"""Your judgment is sealed. Repair only your sealed findings now in {repo}.
 You may now read the repo rules and run the scoped tests. For each significant finding, write and see its regression
 test fail first, then fix and see it pass. For a test gap, show red on a planted fault and green on the real code.
 Use code_review_status.py flag only on the files you significantly repaired. Fetch before you touch the files.
 If a peer changed the same file since {sha}, preserve their work and confirm that your finding still applies.
 Follow the live file holds. Continue your own unfinished repair from this session if there is one.
-Fetch again, then publish the repair and
-its flags in one commit with ./publish and explicit paths.
-./publish can wait a long time for a tree-check slot. Wait for it to print PUBLISHED or a refusal;
-never end your turn while ./publish is still running. Do not start or file another reader. {stop_rule(stops)}
-Return the full published sha of your repair after tests pass, with no other words than the lines below.
+{how} {stop_rule(stops)}
+{answer}
 If, after reading the rules and pages, you no longer hold a sealed finding (it reverses a promise that a page states),
 change nothing for that finding and name it on its own line: `WITHDRAWN <path>: <the promise and why the finding was
 wrong>`. Each finding that you still hold is repaired and published: then return the full published sha on the first
