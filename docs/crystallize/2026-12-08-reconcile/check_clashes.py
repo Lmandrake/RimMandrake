@@ -33,6 +33,27 @@ PRE_PART1_REF = "75bf94b103f"
 EXPECTED_NON_PIPELINE_SITUATIONS = 25
 NO_NEWER_SIDE_ROWS = frozenset((24, 25, 26, 32, 41, 42, 44, 48))
 
+# No-newer-side rows that were later ruled (Evidence-for-Ask, recorded in UNRESOLVED_REL §Rulings).
+# A ruled row passes only when its two disagreeing texts are no longer both present AND each
+# (file, clause) the ruling wrote is present, so deleting both sides cannot pass for a ruling.
+RULED_ROWS = {
+    24: [("infrastructure/agents/CHARTER.md",
+          "Put an idea for a mod's next version on that mod's next-version list")],
+    25: [("CLAUDE.md", "A one-line fix owes no page.")],
+    26: [("CLAUDE.md", "Pause for the user only with concrete evidence against the obvious answer that shows "
+                       "the user would answer much better than the Conductor."),
+         ("design/RimMandrake/delegation_policy.md",
+          "would give a much better answer than the Conductor's. Put that evidence on the ask")],
+    32: [("design/RimMandrake/biome_rulings.md",
+          "only the user, or the Conductor as a recorded act with its evidence")],
+    41: [("CLAUDE.md", "Send the formal design pass of commissioned work, a concept that the pipeline will build, to the Designer")],
+    42: [("infrastructure/agents/Agent_Policy.md",
+          "the read-only built-ins (`Explore`, `web-fetch`) may do read-only lookups")],
+    44: [("infrastructure/agents/Agent_Policy.md", "is a fresh escalation (§Effort), not a rerun")],
+    48: [("infrastructure/agents/Agent_Policy.md",
+          "The Conductor window starts each long wait in the background")],
+}
+
 # For rows where a side was edited by the pipeline-rulings commit (75bf94b103f) or reformatted into
 # bullets during consolidation without removing the disagreeing clause, match the core clash clause(s).
 CLAUSE_OVERRIDES = {
@@ -157,6 +178,8 @@ def evaluate(ref="WORKTREE", overrides=None, verbose=False):
     unsettled_situations = []
     conductor_listed_rows = []
     conductor_missing_rows = []
+    ruled_rows = []
+    ruled_faults = []
     settled_rows_count = 0
 
     for cluster, items in by_cluster.items():
@@ -171,7 +194,15 @@ def evaluate(ref="WORKTREE", overrides=None, verbose=False):
             has_b = any(clause_in_text(clause_b, get_file(f)) for f in files_b)
             both_present = has_a and has_b
 
-            if rno in NO_NEWER_SIDE_ROWS:
+            if rno in RULED_ROWS:
+                ruled_missing = [(f, c) for f, c in RULED_ROWS[rno] if not clause_in_text(c, get_file(f))]
+                listed = f"Row {rno}" in unresolved_doc
+                if both_present or ruled_missing or not listed:
+                    ruled_faults.append((rno, cluster, both_present, ruled_missing, listed))
+                    cluster_still_disagree_unlisted.append((rno, "ruled row not applied", has_a, has_b))
+                else:
+                    ruled_rows.append((rno, cluster))
+            elif rno in NO_NEWER_SIDE_ROWS:
                 # Check if both sides are listed in unresolved_clashes_for_conductor.md
                 listed_a = clause_in_text(clause_a, unresolved_doc)
                 listed_b = clause_in_text(clause_b, unresolved_doc)
@@ -254,6 +285,7 @@ def evaluate(ref="WORKTREE", overrides=None, verbose=False):
         not inventory_faults
         and len(unsettled_situations) == 0
         and len(conductor_missing_rows) == 0
+        and len(ruled_faults) == 0
         and len(false_line_faults) == 0
         and len(consolidation_faults) == 0
     )
@@ -266,6 +298,8 @@ def evaluate(ref="WORKTREE", overrides=None, verbose=False):
         "settled_rows_count": settled_rows_count,
         "conductor_listed_rows": conductor_listed_rows,
         "conductor_missing_rows": conductor_missing_rows,
+        "ruled_rows": ruled_rows,
+        "ruled_faults": ruled_faults,
         "false_line_faults": false_line_faults,
         "consolidation_faults": consolidation_faults,
         "ok": ok,
@@ -290,21 +324,42 @@ def run_selftest():
     # 2. Current working tree must be GREEN (0 unsettled, 8/8 listed for Conductor, 0 false lines, 0 consolidation faults).
     cur = evaluate(ref="WORKTREE")
     check(len(cur["unsettled_situations"]) == 0, f"worktree counts 0 unsettled situations (got {len(cur['unsettled_situations'])})")
-    check(len(cur["conductor_listed_rows"]) == 8, f"worktree preserves and lists all 8 no-newer-side items (got {len(cur['conductor_listed_rows'])})")
+    check(len(cur["conductor_listed_rows"]) + len(cur["ruled_rows"]) == 8,
+          f"worktree lists or rules all 8 no-newer-side items (listed {len(cur['conductor_listed_rows'])}, ruled {len(cur['ruled_rows'])})")
     check(not cur["false_line_faults"], f"worktree fixes both false lines (faults={cur['false_line_faults']})")
     check(not cur["consolidation_faults"], f"worktree consolidates who-decides into delegation_policy.md (faults={cur['consolidation_faults']})")
     check(cur["ok"], "worktree verdict is GREEN")
 
     # 3. Planted regression: restoring an old clashing text in PURPOSE.md must go RED.
+    # Row 46's CLAUDE.md side left CLAUDE.md when the root file shrank to pointers, so the plant
+    # restores both sides: the old PURPOSE.md and row 46's CLAUDE.md text appended to the worktree copy.
     old_purpose = load_file(PRE_PART1_REF, "PURPOSE.md")
-    planted_clash = evaluate(ref="WORKTREE", overrides={"PURPOSE.md": old_purpose})
+    with open(CLASHES_PATH, encoding="utf-8") as fh:
+        row46 = [json.loads(ln) for ln in fh if ln.strip()][45]
+    wt_claude = load_file("WORKTREE", "CLAUDE.md") or ""
+    planted_clash = evaluate(ref="WORKTREE", overrides={
+        "PURPOSE.md": old_purpose,
+        "CLAUDE.md": wt_claude + "\n- " + row46["b"]["text"] + "\n",
+    })
     check(len(planted_clash["unsettled_situations"]) == 1 and not planted_clash["ok"],
           "planted clash in PURPOSE.md is caught (RED, 1 unsettled situation)")
 
-    # 4. Planted regression: removing a Conductor-listed item from unresolved_clashes_for_conductor.md must go RED.
+    # 4. Planted regression: removing unresolved_clashes_for_conductor.md (the list and the rulings record) must go RED.
     planted_unlist = evaluate(ref="WORKTREE", overrides={UNRESOLVED_REL: ""})
-    check(len(planted_unlist["conductor_missing_rows"]) == 8 and not planted_unlist["ok"],
-          "planted omission of unresolved_clashes_for_conductor.md is caught (RED, 8 missing)")
+    check(len(planted_unlist["conductor_missing_rows"]) + len(planted_unlist["ruled_faults"]) == 8 and not planted_unlist["ok"],
+          "planted omission of unresolved_clashes_for_conductor.md is caught (RED, 8 missing or unrecorded)")
+
+    # 4b. Planted regressions on the rulings: the losing text restored, or the ruled text deleted, must go RED.
+    if RULED_ROWS:
+        rno = min(RULED_ROWS)
+        f, c = RULED_ROWS[rno][0]
+        wt = load_file("WORKTREE", f)
+        gone = evaluate(ref="WORKTREE", overrides={f: wt.replace(c, "")})
+        check(any(r[0] == rno for r in gone["ruled_faults"]) and not gone["ok"],
+              f"planted deletion of row {rno}'s ruled text is caught (RED)")
+        pre_doc = load_file(PRE_PART1_REF, "CLAUDE.md")
+        back = evaluate(ref="WORKTREE", overrides={"CLAUDE.md": pre_doc})
+        check(not back["ok"], "planted return of the pre-ruling CLAUDE.md is caught (RED)")
 
     # 5. Planted regression: restoring full text of who-decides in standing_rulings.md must go RED.
     old_sr = load_file(PRE_PART1_REF, "design/RimMandrake/standing_rulings.md")
@@ -349,6 +404,9 @@ def main(argv=None):
         f"no-newer-side clash items preserved in docs and listed for Conductor: "
         f"{len(res['conductor_listed_rows'])} / {len(NO_NEWER_SIDE_ROWS)}"
     )
+    print(f"no-newer-side clash items ruled and applied: {len(res['ruled_rows'])} / {len(RULED_ROWS)}")
+    for f in res["ruled_faults"]:
+        print("  RULED NOT APPLIED:", f)
     print(f"false-line faults: {len(res['false_line_faults'])}")
     for f in res["false_line_faults"]:
         print("  FALSE_LINE:", f)

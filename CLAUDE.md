@@ -35,7 +35,7 @@ These rules apply in every session, whatever the work.
 ### Builds run in the Maturation Pipeline
 
 - Run builds in the Maturation Pipelineᴸ (`design/specs/2026-11-13-maturation-pipeline.md`), helpers via `detached_helper.py`, and ops alarms via Operationsᴸ; older pipelines are retired (`selftest_retired_era_gone.py`, `selftest_retired_word_gone.py`).
-- Send design work to the Designerᴸ (`src/RimMandrake/rimflow/roles/designer.md`).
+- Send the formal design pass of commissioned work, a concept that the pipeline will build, to the Designerᴸ (`src/RimMandrake/rimflow/roles/designer.md`). Send other design work by `infrastructure/agents/Agent_Policy.md`.
 - Full text: `design/RimMandrake/standing_rulings.md` §The pipelines before the Maturation Pipeline are retired.
 
 ### Facts you cannot guess
@@ -79,7 +79,7 @@ These rules apply in every session, whatever the work.
 ### Stops that the work did not cause: system failures, pipeline defects and asks for the user
 
 - System failures spend no trial (`maturation_dispatch.py void`), the pipeline fixes its own known defects, and agents apply Evidence-for-Ask instead of pausing.
-- Pause only with concrete evidence against the obvious answer. Put that evidence in the question.
+- Pause for the user only with concrete evidence against the obvious answer that shows the user would answer much better than the Conductor. Put that evidence in the question.
 - Full text: `design/RimMandrake/standing_rulings.md` §Stops that the work did not cause and `design/RimMandrake/delegation_policy.md` §1.
 
 ### A fault of form is repaired where it is found; it never stops the work
@@ -315,49 +315,29 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### A fast add takes one small idea of the user's to the game
 
-- A fast add takes one small idea of the user for a mod in the Maturation Pipeline from the user's words to a tested change: one bar and one station at the end of the mod's walk map, which is the map the user walks at the stage `his_walk`. The mod does not move back a stage. The idea skips Stage 1 (the Designer), Stages 4 and 5 (the blind challenge) and the coverage judge.
-- The Conductor opens a fast add with one command: `python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said "<the user's words>" --design-file <F>`. The command files the ticket, writes the brief and launches one detached worker. With `--dry-run`, the command changes nothing.
-- The fast add lane refuses a current Design Version that is not locked (`VERSION.json` state), a held mod, a passed version and a bar with a number. An idea for a passed version goes on the mod's next-version list.
-- An idea is small when it is one mechanic or change, with one new bar, no new art and no change to the check of another bar. A count of lines or files never decides it.
-- A worker that finds the idea is not small runs `fast_add.py stop`. The idea then goes to the Designer.
-- First the offline cases go red. Then one live scene passes on the build and fails on a planted fault, with a row for each in the mod's `test_table.json`. Last, do one sealed fresh read (`fresh_reader.py read`).
+- A fast add takes one small idea of the user's for a locked mod in the Maturation Pipeline to one tested bar. The bar gets one station at the end of the mod's walk map, the game map that the user walks at the stage `his_walk`.
+- Open it with `python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said "<the user's words>" --design-file <F>` (`--dry-run` changes nothing).
+- The mod does not move back a stage. The idea skips the Designer, the blind challenge and the coverage judge.
+- An idea is small when it is one mechanic or change, with one new bar, no new art and no change to another bar's check. A count of lines or files never decides it. A worker that finds the idea is not small runs `fast_add.py stop`.
+- `fast_add.py status <ID>` closes the ticket when five records hold: green offline cases, the live scene's run (or UNRUN with its command), the locked bar, the station and a sealed fresh read. A sealed fresh read is the sealed result of `fresh_reader.py read`, or of a `judge_beside.py` look that covers the fix.
 - The user's look at the walk decides the idea.
-- Two writers on one mod are expected. The worker does not wait for the other run.
-- `fast_add.py status <ID>` closes the ticket when all of these hold: the offline cases pass, the live scene's run is recorded or UNRUN with its command, the bar is on the locked version, the station is on the walk map, and the sealed fresh read of the fix exists. A sealed look verdict from `judge_beside.py` that covers the fix can take the place of the fresh read.
 - Full text: `design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game. Page: `design/specs/2026-11-28-fast-add-lane/boundary.md`.
 
 ### Each mod version gets one blind round, on new tests only
 
-- The full pipeline runs one blind round (Stages 4 and 5) for each mod version.
-- The round challenges only the checks of the bars that are new or changed in that version.
-- Every bar is in scope in two cases: a first version, which has only new bars, and a version whose previous version cannot be read.
-- The judge repairs each Problem in the round, test first.
-- The round exits when it is done and each repair has its fresh validation.
-- A second round opens only on the Conductor's decision. A return to the stage after the round opens no round.
-- Full text: `design/RimMandrake/standing_rulings.md` §One blind round per mod version, new tests only.
+- Run one blind round (Stages 4 and 5) for each mod version. The round challenges only the checks of the version's new or changed bars. A second round opens only on the Conductor's decision. Full text: `design/RimMandrake/standing_rulings.md` §One blind round per mod version, new tests only.
 
 ### A stage is a report card; a run does not end for a stage
 
-- Use report cards in the full pipeline for every mod version. Each card has an exit check that a program reads.
-- A complete card is not a reason to end a run, to start a new run, to read the mod again or to load the game again.
-- One builder run holds a mod version from its first build card until its cards are complete or the run meets a real stop.
-- A real stop is one of these: the user's hold or a `pipe off`; the leave line of the account in `./acct`; the spend stop of the run or the stage ceiling; a system failure; nothing left but the user's walk or one of the user's other five acts.
-- On a full context, the run saves its state, and a fresh session of the same run goes on.
-- For a thing only a later stage can decide, and keeping untouched walked bars out of another look, see `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence and §A stage is a report card.
-- Start a judgeᴸ as a separate context beside the run.
-- A judge that refuses a mod for a fault of the mod fixes the fault, test first. A new judge that saw nothing of the fix or of the fixer's reasoning then validates the result. For a mod's line items, the judge loop runs until a judge passes; pipeline code and the coverage judge keep one look and one check of the repairs (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`; `design/specs/2026-11-13-maturation-pipeline.md`).
-- A new judge may be a fork of a prepared judge session. A prepared judge session has read its brief, the bars and the rules, and holds no evidence of the work.
-- Blind-review independence stays unchanged (`design/RimMandrake/delegation_policy.md` §4).
-- Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`. Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card.
+- Each stage of the full pipeline is a report card with an exit check that a program reads. A complete card is not a reason to end a run, to start a new run, to read the mod again or to load the game again.
+- One builder run holds a mod version from its first build card until its cards are complete or the run meets a real stop: the user's hold or a `pipe off`, the account's leave line, the spend stop of the run or the stage ceiling (the spend limit of one stage), a system failure, or nothing left but the user's walk or one of the user's other five acts.
+- Start each judgeᴸ as a separate context beside the run; blind-review independence stays unchanged (`design/RimMandrake/delegation_policy.md` §4).
+- A thing that only a later stage can decide never holds an earlier stage back (`design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence).
+- Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card. Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`.
 
 ### A small change can land after an offline check
 
-- Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`. A Tweak runs the related offline checks and lands with no blind read, code included. A Tweak that changes a mod's C# file marks that file unread on its receipt for `gemini_scan_census.py` (`design/specs/2026-12-01-tweak-process/boundary.md`; `design/specs/2026-12-03-gemini-scan-census/boundary.md`).
-- `./tweak` runs only the checks that its changed mod inputs need (XML parse, static-state, settings, launch gate, texture), one at a time. `./tweak` lands through the shared push lock, the pre-push hooks and the same-mod landing fence, and does not wait for a `./publish` tree-check slot.
-- Use `./publish` for pipeline files.
-- Use `--deploy <Game>` to plan and copy the landed mod to that game's Mods folder.
-- A Tweak adds zero bars and keeps the version, stage and walk state. A Tweak lands one receipt, `design/concepts/<Mod>/version/tweaks/<id>.json`, with the Design Version, paths, check readings, readers, date and deferred observations for a later large change. A look at gathered visual Tweaks (`walk_stage.py tweaks <Mod>`) is optional and creates no station.
-- Take an eligible new bar and station through fast add. Take failed bars, higher-risk changes and live evidence through the full pipeline.
+- Land a Tweak, a change that adds zero bars, with `./tweak <Mod> -m "<change>" <edited paths…>` (`--deploy <Game>` copies the landed mod to that game). A Tweak runs only the offline checks that its changed inputs need and lands with no blind read, code included; use `./publish` for pipeline files.
 - Full text: `design/RimMandrake/standing_rulings.md` §A small change can land after an offline check. Command and boundary: `design/specs/2026-12-01-tweak-process/`.
 
 ### A version heavy in visuals or UI offers the user an early look
@@ -366,32 +346,15 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### The test is built with the item; the live tests come last
 
-- The run that builds an item writes the item's offline selftest and the PASS and FAIL readings of its bar for the live plan's matrix; the dense live plan holds the scenarios (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 3; `design/specs/2026-12-03-live-plan-before-live-card/boundary.md`).
-- Take a mod version through four steps, in this order. Do not start a step before the step before it is complete. First, the build: all the code, defs and settings of the version. Second, the offline tests: all of them, green. Third, the live plan: one page, `design/concepts/<Mod>/version/live_plan.md`, landed. Last, the live pass: the first pass runs every scenario of the plan once, and the Stage 6 exit counts the newest standing verdict of each check from any visit (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6). A judge beside the game may fix the mod inside the pass, in the same game (§A fresh judge may judge beside the live game).
-- The live plan page holds three things, written before the run: a matrix of bars against scenarios, the smallest set of scenarios that decides every locked bar, and for each scenario the readings that mean PASS and FAIL. `live_plan.py draft <Mod>` writes the frame of the page. Check the page with `live_plan.py check <Mod>`.
-- Make each scenario dense. A dense scenario stages one place where many bars act at the same time, and it decides each of them. Scenarios may overlap.
-- `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads OPEN only when three things are true: the Offline build card is complete, the Blind challenge card is complete, and the live plan is landed and decides every locked bar. `maturation.py live-row` refuses a run that the gate refuses. The tick does not move a mod into in-game acceptance without the plan.
-- After a pass, make the repairs that the pass did not make offline, as one batch.
-- For a live pass, deploy the mod list in `design/concepts/<Mod>/version/small_list.json`.
-- Record each live run with `maturation.py live-row`. The Maturation Pipeline's in-game acceptance stage (Stage 6) counts that run.
-- If no game can take the pass, record each scenario UNRUN, with its command.
-- A fast add and a Tweak keep their own rules. A fast add's live scene joins the mod's live plan.
+- The run that builds an item writes its offline selftest and the PASS and FAIL readings of its bar for the live plan.
+- Take a mod version through four steps, each only after the step before it is complete: the build; the offline tests, all green; the live plan (`design/concepts/<Mod>/version/live_plan.md`, `live_plan.py draft|check <Mod>`), landed; the live pass on `small_list.json`, recorded with `maturation.py live-row`. When no game can take the pass, record each scenario UNRUN with its command (`maturation.py unrun`).
+- `report_cards.py live-gate <Mod>` reads OPEN only when the Offline build and Blind challenge cards are complete and the landed live plan decides every locked bar.
 - Full text: `design/RimMandrake/standing_rulings.md` §The test is built with the item.
 
 ### A fresh judge may judge beside the live game
 
-- A run that holds a game with a scene staged starts a fresh judge then: a run that did not make the work. Do not reload the game. Do not stage the scene again.
-- The fresh judge gets the captures, the state reads and the bar from `judge_beside.py`. The program builds the packet and takes the live evidence. No builder words enter.
-- Before its decision, every fresh judge gets nothing of the builder's reasoning, theory or verdict.
-- After its decision, a judge that refuses may ask questions and fix in the same game, test first.
-- A new fresh judge checks each repair.
-- The builder keeps the game until the last judge has decided.
-- For a mod's line items, repeat the judge loop via forks until a judge passes. Stop on any of these:
-  - a circle: a broken earlier fix, a repeated fault key, or line items that alternate on a shared file;
-  - the card's spend line (the stage ceiling, `stage_ceiling_tokens`);
-  - a real stop (`judge_beside.py`).
-- The rule of a fresh judge beside the live game does not change the blind round of a version (Stages 4 and 5), the fresh reader of a code fix or any other blind boundary (§Touching code has a cost).
-- The step, its mechanics and their cost: `src/RimMandrake/rimflow/roles/builder.md`, the block "The fresh judge beside the game". Full text: `design/RimMandrake/standing_rulings.md` §A fresh judge beside the live game.
+- A run that holds a game with a scene staged starts a fresh judge then, through `judge_beside.py`, without a reload or a second staging; the judge gets the captures, the state reads and the bar, and nothing of the builder's reasoning before its decision. The builder keeps the game until the last judge has decided.
+- Full text: `design/RimMandrake/standing_rulings.md` §A fresh judge beside the live game. Mechanics: `src/RimMandrake/rimflow/roles/builder.md`, the block "The fresh judge beside the game".
 
 ### Each design answers "offline simulation: yes or no, and why"
 
@@ -421,17 +384,14 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### Touching code has a cost; if you see it, do it
 
 - Apply Test 1 (worth the touch) before changing code and Test 2 (fix what you see in the same sitting, including wrong checks and polish on changed files); never file a ticket without test-2 evidence.
-- A blind judge that sees a fault fixes the fault in its run, test first. A new blind judge, a run that did not make the fix, then validates the fix. A judge that fixed is no longer blind to that fix. For a mod's line items, the judge loop repeats via forks until a judge passes (stopping only on a circle, the card's spend line or a real stop, `judge_beside.py`); for pipeline code, one fresh reader reads the fix once (no third read).
-- Full text: `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it.
+- A blind judge that sees a fault fixes the fault in its run, test first, and a new blind judge validates the fix. Full text: `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it.
 
 ### Code is clean when its promises are tested
 
 - Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages before code, and keep Gemini scanning unread pipeline files.
-- Before a run that fixes code ends, one fresh reader who did not make the fix reads the fixed file once. Run `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`, which runs the read, waits for its sealed result, and can run longer than the 10-minute limit of a tool call, so start it with a longer limit. A fix that already has the sealed verdict of a `judge_beside.py` look needs no second read. If the fresh reader finds nothing significant, the review is over.
-- If the fresh reader also finds a significant thing, the reader fixes it by the same test rule. Then the reader flags the file with `code_review_status.py flag <path> --why "…"`. Nobody reviews a FLAGGED file again. There is no third read.
-- Code with no page reads NO PAGE, not DIRTY, and gets its page when someone next changes it, or when it is on a mod's next-step path. Do not write pages for untouched code.
-- Codex and GPT may review pipeline code. Each such review uses `src/RimMandrake/rimflow/roles/code_review.md`, or a prompt that carries the same significance rule, stop level and polish route. A finding that is not significant is one line on `polish.md`, under the polish rule. Such a finding is never a ticket.
-- Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested and §A boundary page before pipeline code.
+- Before a run that fixes code ends, one fresh reader who did not make the fix reads the fixed files once: `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...` (start it with a limit longer than 10 minutes). A reader that also fixes runs `code_review_status.py flag <path> --why "…"`, and nobody reviews a FLAGGED file again; there is no third read.
+- Code with no page reads NO PAGE, not DIRTY. Mod code gets its page when someone next changes it, or when the next step of the mod's work runs through it. Pipeline code gets its page when someone next extends it: a new state, input form, read of the outside world, or verb that kills, deletes, locks or launches. A one-line fix owes no page. Do not write pages for untouched code.
+- Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested and §A boundary page before pipeline code (Codex and GPT reviews use `src/RimMandrake/rimflow/roles/code_review.md`).
 
 ### Wrap-up is a script, never a request
 

@@ -82,7 +82,7 @@
 
 - The ledger stamps the ruling seat automatically; `--reason` is the ruling itself. Meet the evidence bar before ending: done means proven, dead means probed.
 - For filtering stale/old work before acting or dropping, read `design/RimMandrake/standing_rulings.md` §Old work is filtered before any process takes it.
-- File an idea for a mod's next version as a Divergentᴸ change: a ticketᴸ with its acceptance test, for that version (`CLAUDE.md` §Each mod has its own Design Version).
+- Put an idea for a mod's next version on that mod's next-version list (`design/concepts/<Mod>/version/next_version/README.md`). Write the idea as a Divergent change, which moves the next version and never the current bars, with its acceptance test (`CLAUDE.md` §Each mod has its own Design Version; `design/RimMandrake/standing_rulings.md` §Mods keep their own state).
 - For nonbinding undesigned ideas (`design/pre_design_concepts/`), read `design/RimMandrake/standing_rulings.md` §Mods keep their own state.
 
 ## Done means running

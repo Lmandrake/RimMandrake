@@ -47,7 +47,7 @@
 
 | | Alias | For |
 |---|---|---|
-| **Fable 5.2** | `fable` | **The Conductor's window.** One agent finishing a whole mod against its checklist. Design from a blank page. A helper only for design work or for an extremely difficult problem. Never a fan-out helper, a rerun, a fleet worker or a game-waiter. Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`. Tell no agent its spend. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. |
+| **Fable 5.2** | `fable` | **The Conductor's window.** One agent finishing a whole mod against its checklist. Design from a blank page. A helper only for design work or for an extremely difficult problem. Never a fan-out helper, a rerun of the same job on the same model, a fleet worker or a game-waiter; the ladder's step to Fable 5.2 for a stuck worker is a fresh escalation (§Effort), not a rerun. Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`. Tell no agent its spend. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. |
 | **Opus 5.5** (+fast mode) | `opus` | **Design** that is not a blank page, always as a backgrounded subagent from the Conductor: design judgment, decision drafting, synthesis across contradictory evidence, rosters, specs, skill curation. **Complex code generation**: Harmony/C#, new systems, multi-file forensics, bridge writes, the frozen world. |
 | **Sonnet 5.5** | `sonnet` | **Well-defined coding with a checkable outcome**: patches, defs, deploys, quicktests, fixes that a selftest or validator proves. Log triage, interpretive sweeps, first drafts. **OS-level searches**: greps, globs, censuses, existence checks, inventories. The default for helpers that build. |
 
@@ -76,7 +76,7 @@
 ## Helpers in this repo
 
 - Use helpers by the method of the `efficient-subagents` skill, and by `agent-fanout-research` for a fan. This section adds what is true here.
-- **Spawn only the `rm-*` definitions** in `.claude/agents/`. Pick the type by its use:
+- **Spawn the `rm-*` definitions** in `.claude/agents/` for work; the read-only built-ins (`Explore`, `web-fetch`) may do read-only lookups. `.claude/hooks/block_unbounded_agent.py` refuses `general-purpose`, `claude`, a fork and an omitted type. Pick the `rm-*` type by its use:
 
   | type | use | model |
   |---|---|---|
@@ -98,7 +98,7 @@
 - **`infrastructure/state/code_review/<SEAT>.jsonl` is one shared file per seat; tag parallel helper marks and commit with `code_review_status.py commit`.** Pass `--tag <helper-id>` (or set `CODE_REVIEW_TAG=<helper-id>`) on `mark-clean`, `reopen`, `flag` and `unflag`, then run `python3 src/RimMandrake/Utils/code_review_status.py commit --tag <helper-id> -m "<subject>"` (and `./publish` with no paths to push). That commits only that helper's tagged lines from `<SEAT>.jsonl` and `flags/<SEAT>.jsonl` in a private git index, leaving other helpers' lines and the shared index untouched.
 - **Grep memory before relaying a fact about factions, biomes or rulingsᴸ to the user.**
 - **Debugging process:** follow `infrastructure/agents/CHARTER.md` §How we debug (`design/RimMandrake/debug_process.md`).
-- **The Conductor stays conversational.** Never block the user's window on long foreground waits (sleep/until loops, multi-minute checks). Never chain hidden steps. Push waits to the background. Answer the user in plain words first.
+- **The Conductor stays conversational.** Never block the user's window on long foreground waits (sleep/until loops, multi-minute checks). Never chain hidden steps. The Conductor window starts each long wait in the background, a fresh read (`fresh_reader.py read`) and a `./publish` included; a launched run waits for these in the foreground. Answer the user in plain words first.
 - **Before drafting from an item's text, check it against later rulings.** A brief can carry a mechanism that a later ruling by the user voided. Grep the item's design dir for an existing draft. Read the 'Ruled' headers of the later sibling passes first.
 - **Status lines, spare capacity, cards, sheet marks, and CLEAN readings:**
   - Status lines: `design/RimMandrake/standing_rulings.md` §A record that a pipeline component writes stands alone (do not write "No longer in the running list", which reads as lost or dropped).

@@ -348,7 +348,10 @@ def count_dates(path, ref="WORKTREE", text_override=None):
                         full = "/mnt/" + cand[0].lower() + "/" + cand[3:].replace("\\", "/")
                     else:
                         full = os.path.join(REPO, cand)
-                    if os.path.exists(full):
+                    # A Windows-drive path names another machine's disk as often as this one's
+                    # (D:\ClaudeWork on Archmagi is absent on SteveDesktop): a date inside such a
+                    # path is a file name, never provenance, so the verdict must not depend on the host.
+                    if os.path.exists(full) or re.match(r"^[A-Za-z]:\\", cand):
                         in_live_path = True
                     break
             if in_live_path:
@@ -443,6 +446,17 @@ def run_selftest(base_sha):
     mut_led["design/RimMandrake/standing_rulings.md"] += "\nLedger: RIMMANDRAKE_FAKE_ITEM\n"
     r_led = evaluate(base_sha, ref="WORKTREE", texts_override=mut_led)
     chk(not r_led["ok"] and r_led["sr"]["ledger_lines"] == 1, "planted Ledger: line turns check RED")
+
+    # A date inside a backticked Windows-drive path is a file name on any host; a bare date beside it is not
+    mut_win = dict(cur_texts)
+    mut_win["design/RimMandrake/standing_rulings.md"] += (
+        "\n- Its report is `Q:\\NoSuchHost\\run_2026-10-20\\a.json`.\n"
+    )
+    r_win = evaluate(base_sha, ref="WORKTREE", texts_override=mut_win)
+    chk(r_win["ok"], "a date inside a Windows path on no local disk stays GREEN")
+    mut_win["design/RimMandrake/standing_rulings.md"] += "\n- Ruled on 2026-11-19.\n"
+    r_win2 = evaluate(base_sha, ref="WORKTREE", texts_override=mut_win)
+    chk(not r_win2["ok"] and len(r_win2["sr"]["prose_dates"]) == 1, "a prose date beside a Windows path still turns check RED")
 
     print("SELFTEST:", "PASS" if not fails else f"FAIL ({len(fails)})")
     return 0 if not fails else 1
