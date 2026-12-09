@@ -129,6 +129,8 @@ class FakeBridge:
                 del self.pawns[kw["pawn"]]
             return {"success": True}
         if tool == "jawa/list_pawns":
+            if "list_pawns_blank" in self.faults and self.t > 0:
+                return {}
             return {"pawns": [{"id": k, "x": p["x"], "z": p["z"], "downed": p["downed"], "dead": False, "spawned": True,
                                "isPlayer": True} for k, p in self.pawns.items()]}
         if tool == "jawa/build_batch":
@@ -205,6 +207,12 @@ check("rescuer lying in a medical bed: COLONIST_OUT is UNMEASURED SITE",
 code, rows, res, B = run({"nobody_rescues", "no_census"})
 check("no bed census: COLONIST_OUT is UNMEASURED HARNESS",
       rows.get("RESCUE_COLONIST_OUT") == ("UNMEASURED", "HARNESS"), rows)
+
+# (7) unreadable list_pawns must not falsely mark the control colonist as moved/rescued
+code, rows, res, B = run({"nobody_rescues", "list_pawns_blank"})
+check("blank list_pawns: controlRescuedAt stays None and COLONIST_OUT is UNMEASURED SITE (not FAIL MOD)",
+      res["rows"][-1]["detail"].get("controlRescuedAt") is None and rows.get("RESCUE_COLONIST_OUT") == ("UNMEASURED", "SITE"),
+      (rows, res["rows"][-1]["detail"].get("controlRescuedAt")))
 
 # free_patient_beds unit
 check("free_patient_beds counts beds with an unowned slot only",

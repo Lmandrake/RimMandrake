@@ -128,8 +128,10 @@ def span_verdict(samples, from_cell, to_cell):
     are drawn on the ladder art's span (axis lo..hi +- SPAN_TOL), the on-span ticks are one contiguous run (enter once, exit
     once), and at most SPAN_SLOW_OFF ticks off the span move slower than half walking pace. No ladder step seen: UNMEASURED."""
     fc, tc = "%d,%d" % tuple(from_cell), "%d,%d" % tuple(to_cell)
-    step = [k for k in samples if k.get("cell") == fc and k.get("next") == tc and k.get("ladder", "none") != "none"]
-    done = any(k.get("cell") == tc for k in samples[samples.index(step[-1]) + 1:]) if step else False
+    step_idx = [i for i, k in enumerate(samples)
+                if k.get("cell") == fc and k.get("next") == tc and k.get("ladder", "none") != "none"]
+    step = [samples[i] for i in step_idx]
+    done = any(k.get("cell") == tc for k in samples[step_idx[-1] + 1:]) if step_idx else False
     if len(step) < 3:
         return "UNMEASURED", {"why": "the ladder step %s -> %s was not seen over 3+ ticks" % (fc, tc), "ticks": len(step),
                               "cells": sorted({k.get("cell") for k in samples})[:12]}
@@ -251,7 +253,7 @@ def maskswap_verdict(samples, rect, inside, outside, derives, orders, sealed):
     side = lambda xz: "W" if xz[0] < x0 else "E" if xz[0] >= x0 + w else None        # noqa: E731
     crossings, blind, flips, last = [], 0, 0, {}
     for step, pid, xz in samples:
-        if xz is None or xz[0] is None:
+        if xz is None or xz[0] is None or xz[1] is None:
             blind += 1
             continue
         if pid in inside and not on_floor(xz):
@@ -295,7 +297,21 @@ def haul_verdict(sealed_items, final_items, pit_rect, pile_rect):
     return "FAIL", "the Jade never reached the stockpile with the ramp built"
 
 
+def ladder_prison_verdict(s1, s2, ladder_placed):
+    """CLIMB_ladder_prison_door: without a ladder placed on the wall, a trapped colonist is SITE (UNMEASURED); with one,
+    FAIL wins over UNMEASURED so an unread second pawn never hides a mod failure."""
+    if not ladder_placed:
+        return "UNMEASURED"
+    if "FAIL" in (s1, s2):
+        return "FAIL"
+    if "UNMEASURED" in (s1, s2):
+        return "UNMEASURED"
+    return "PASS"
+
+
 def out_of(rect, xz):
+    if xz is None or xz[0] is None or xz[1] is None:
+        return True
     x0, z0, w, h = rect
     return not (x0 <= xz[0] < x0 + w and z0 <= xz[1] < z0 + h)
 
@@ -330,7 +346,7 @@ def walk_verdict(order_row, rect, want_out):
     pos = order_row.get("position") or order_row.get("end") or order_row.get("cell")
     if isinstance(pos, dict):
         pos = (pos.get("x"), pos.get("z"))
-    if not pos or pos[0] is None:
+    if not pos or pos[0] is None or pos[1] is None:
         return "UNMEASURED", {"why": "no end position in the order row", "order": order_row}
     ok = out_of(rect, pos) == want_out
     return ("PASS" if ok else "FAIL"), {"end": pos, "rect": rect, "wantOut": want_out}
@@ -451,7 +467,7 @@ def span_rows(B, P, row, spawn, dig, col_d):
     lad = B.call("jawa/spawn_batch", ops="RM_LadderPortable:%d,%d" % P(8, 8)) or {}
     col = spawn("Colonist", P(8, 8), "player")
     B.ticks(SETTLE)
-    if not lad.get("thingsPlaced") or not col or d1.get("success") is False:
+    if not lad.get("thingsPlaced") or not col or d1.get("success") is not True:
         for rid in ("CLIMB_ladder_span_D1_up", "CLIMB_ladder_span_D1_down"):
             row(rid, "UNMEASURED", "SITE", {"why": "D1 scene not staged", "ladder": {k: lad.get(k) for k in ("success", "thingsPlaced", "failed")},
                                             "colonist": col, "dig": str(d1)[:160]})
@@ -681,9 +697,7 @@ def main():
         kr, tr = climb("pawn:%s" % rat_d)
         s1, d1 = state_verdict(kc, want_trapped=False, want_pocket=True)
         s2, d2 = state_verdict(kr, want_trapped=True, want_pocket=True)
-        st = "PASS" if (s1, s2) == ("PASS", "PASS") else ("UNMEASURED" if "UNMEASURED" in (s1, s2) else "FAIL")
-        if not lad.get("thingsPlaced"):          # no ladder on the wall: a trapped colonist is the scene, not the mod
-            st = "UNMEASURED"
+        st = ladder_prison_verdict(s1, s2, lad.get("thingsPlaced"))
         row("CLIMB_ladder_prison_door", st, "MOD" if st != "UNMEASURED" or lad.get("thingsPlaced") else "SITE",
             {"colonist": d1, "rat": d2, "txt": [tc, tr], "ladder": {k: lad.get(k) for k in ("success", "thingsPlaced", "failed")}})
         # the ladder climb is drawn slow only on the ladder's art (RIMMANDRAKE_FIX_CLIMB_SLOW_OUTLASTS_LADDER)
@@ -735,10 +749,18 @@ def main():
         for rid, why in OWED.items():
             row(rid, "UNMEASURED", "OWED", {"why": why})
     finally:
-        for f, v in before.items():
-            if v is not None:
-                sset(f, v)
-        res["settings_restored"] = {f: sget(f) for f in FIELDS}
+        try:
+            for f, v in before.items():
+                if v is not None:
+                    sset(f, v)
+            res["settings_restored"] = {f: sget(f) for f in FIELDS}
+        except Exception as ex:  # noqa: BLE001
+            res["settings_restore_error"] = "RAISED %r" % ex
+        if "site_calm" in res:
+            try:
+                res["site_calm_restore"] = V.site_calm_restore(B)
+            except Exception as ex:  # noqa: BLE001
+                res["site_calm_restore"] = "RAISED %r" % ex
         save()
     if a.require:
         return require_exit(rows, a.require)

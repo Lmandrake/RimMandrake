@@ -113,20 +113,32 @@ def main():
         return 2
     b0, w0 = sget("suspensionBridgesBuildable"), sget("suspensionWeightCollapse")
     res["settingsBefore"] = {"buildable": b0, "weight": w0}
+    riders = []
     try:
         # --- buttons
-        on, on_t = shown_suspension()
-        sset("suspensionBridgesBuildable", False)
-        off, off_t = shown_suspension()
-        list_off = visible_suspension()
-        sset("suspensionBridgesBuildable", True if b0 is None else b0)
-        if on is None or off is None:
-            row("SB_settings_off_no_button", "UNMEASURED", "HARNESS", {"why": "ProofButtons did not answer BUTTONS (read on/off for the reply)", "on": on_t, "off": off_t})
-        elif not on:
-            row("SB_settings_off_no_button", "UNMEASURED", "HARNESS", {"why": "no suspension button shown even with the setting on", "on": on_t})
+        if b0 is None:
+            row("SB_settings_off_no_button", "UNMEASURED", "HARNESS", {"why": "suspensionBridgesBuildable prior unreadable; not flipped"})
         else:
-            row("SB_settings_off_no_button", "PASS" if not off else "FAIL", "MOD", {"shownOn": on, "shownOff": off, "readOff": off_t, "bridgeListOff": list_off})
+            set_on = sset("suspensionBridgesBuildable", True)
+            on, on_t = shown_suspension() if set_on.get("success") is True else (None, str(set_on)[:200])
+            set_off = sset("suspensionBridgesBuildable", False)
+            off, off_t = shown_suspension() if set_off.get("success") is True else (None, str(set_off)[:200])
+            list_off = visible_suspension() if set_off.get("success") is True else []
+            sset("suspensionBridgesBuildable", b0)
+            if set_off.get("success") is not True:
+                row("SB_settings_off_no_button", "UNMEASURED", "HARNESS", {"why": "failed to set suspensionBridgesBuildable=False", "setOff": str(set_off)[:200]})
+            elif off:
+                row("SB_settings_off_no_button", "FAIL", "MOD", {"shownOn": on, "shownOff": off, "readOff": off_t, "bridgeListOff": list_off})
+            elif set_on.get("success") is not True or on is None or off is None:
+                row("SB_settings_off_no_button", "UNMEASURED", "HARNESS", {"why": "ProofButtons did not answer BUTTONS (read on/off for the reply)", "on": on_t, "off": off_t})
+            elif not on:
+                row("SB_settings_off_no_button", "UNMEASURED", "HARNESS", {"why": "no suspension button shown even with the setting on", "on": on_t})
+            else:
+                row("SB_settings_off_no_button", "PASS", "MOD", {"shownOn": on, "shownOff": off, "readOff": off_t, "bridgeListOff": list_off})
         # --- weight
+        if w0 is None:
+            row("SB_settings_off_never_breaks", "UNMEASURED", "HARNESS", {"why": "suspensionWeightCollapse prior unreadable; not flipped"})
+            return V.rows_exit(rows)
         res["site_calm"] = V.site_calm(B)
         B.call("jawa/kill_hostiles")
         rect = (ox - 2, oz - 3, 12, 7)
@@ -135,15 +147,18 @@ def main():
         V.prepare_site(B, rect, site_rows, "sbw_site")
         if [r for r in site_rows if r.get("status") not in (None, "PASS")]:
             row("SB_settings_off_never_breaks", "UNMEASURED", "SITE", {"why": "site not prepared", "site": site_rows[:2]})
-            return 2
+            return V.rows_exit(rows)
         for i in range(1, 7):
             B.call("jawa/flowworks_excavation_drive", x=P(i, 0)[0], z=P(i, 0)[1], deepenLevels=8, setBodyWaterM=-1)
-        sset("suspensionWeightCollapse", False)
+        set_w = sset("suspensionWeightCollapse", False)
+        if set_w.get("success") is not True:
+            row("SB_settings_off_never_breaks", "UNMEASURED", "HARNESS", {"why": "failed to set suspensionWeightCollapse=False", "set": str(set_w)[:200]})
+            return V.rows_exit(rows)
         kb, tb = proof("ProofBuild", "%s;%s;timber;god" % (xz(P(0, 0)), xz(P(7, 0))))
         if kb.get("ok") != "True":
             row("SB_settings_off_never_breaks", "UNMEASURED", "SITE", {"why": "the span did not build", "build": tb})
-            return 2
-        riders, k1, t1 = [], {}, ""
+            return V.rows_exit(rows)
+        k1, t1 = {}, ""
         for k in range(16):      # first run: 8 colonists read 474 / 600 kg, never Over
             r = B.call("jawa/spawn_pawn", kindDef="Colonist", x=P(1 + k % 6, 0)[0], z=oz, faction="player", count=1) or {}
             pid = ((r.get("pawns") or [{}])[0]).get("id")
@@ -155,22 +170,27 @@ def main():
                 break
         if k1.get("state") != "Over":
             row("SB_settings_off_never_breaks", "UNMEASURED", "SITE", {"why": "the span never read Over", "span": t1})
-            return 2
+            return V.rows_exit(rows)
         stepped = B.call("rimworld/step_game_ticks", ticks=120, pauseFirst=True, timeoutMs=60000) or {}
         if stepped.get("success") is not True:     # GPT review 5.5: no ticks ran, so no load pass was exercised
             row("SB_settings_off_never_breaks", "UNMEASURED", "HARNESS", {"why": "step_game_ticks refused", "step": str(stepped)[:200]})
-            return 2
+            return V.rows_exit(rows)
         k2, t2 = proof("ProofSpan", xz(P(3, 0)))
+        if not t2.startswith("SPAN"):
+            row("SB_settings_off_never_breaks", "UNMEASURED", "HARNESS", {"why": "ProofSpan after 120 ticks did not answer SPAN", "overRead": t1, "after120": t2})
+            return V.rows_exit(rows)
         ps = {p.get("id"): p for p in (B.call("jawa/list_pawns", limit=400) or {}).get("pawns") or []}
         on_deck = [pid for pid in riders if (ps.get(pid) or {}).get("z") == oz and ox + 1 <= ((ps.get(pid) or {}).get("x") or -1) <= ox + 6]
         stands = k2.get("decks") == k1.get("decks") and k2.get("decks") not in (None, "0")
         row("SB_settings_off_never_breaks", "PASS" if stands else "FAIL", "MOD",
             {"overRead": t1, "after120": t2, "riders": riders, "ridersStillOnTheDeckRow": len(on_deck)})
+    finally:
         for pid in riders:
             B.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish", _answer=True)
-    finally:
-        sset("suspensionBridgesBuildable", True if b0 is None else b0)
-        sset("suspensionWeightCollapse", True if w0 is None else w0)
+        if b0 is not None:
+            sset("suspensionBridgesBuildable", b0)
+        if w0 is not None:
+            sset("suspensionWeightCollapse", w0)
         res["settingsAfter"] = {"buildable": sget("suspensionBridgesBuildable"), "weight": sget("suspensionWeightCollapse")}
         res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         save()

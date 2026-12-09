@@ -122,6 +122,29 @@ def main():
     check("R9 live proof reads the three Modern fittings", all(w in live for w in want),
           "missing %s" % [w for w in want if w not in live])
 
+    # R10 live proof verdict & doors-agree logic (offline unit checks)
+    sys.path.insert(0, os.path.join(HERE, "northstar"))
+    import style_readback_proof as SRP  # noqa: E402
+    r_ok = {"def": "RM_PipeFaucet", "style": "RM_PipeFaucet_Modern", "look": "Modern", "graphicPath": "Modern/x"}
+    r_wall = {"def": "Wall", "style": None}
+    cells = [(0, 0), (2, 0)]
+    ok_pairs = [((0, 0), {"success": True, "rows": [r_ok]}, "", {"success": True, "rows": [r_ok]}),
+                ((2, 0), {"success": True, "rows": [r_wall]}, "", {"success": True, "rows": [r_wall]})]
+    malformed_pairs = [((0, 0), {"success": True}, "", {"success": True}),
+                       ((2, 0), {"success": True}, "", {"success": True})]
+    diff_pairs = [((0, 0), {"success": True, "rows": [r_ok]}, "", {"success": True, "rows": [r_wall]}),
+                  ((2, 0), {"success": False}, "err", {"success": True, "rows": [r_wall]})]
+    r10_ok = (
+        SRP.verdict("SR1_faucet", "RM_PipeFaucet", "RM_PipeFaucet_Modern", r_ok)[0] == "PASS"
+        and SRP.verdict("SR1_faucet", "RM_PipeFaucet", "RM_PipeFaucet_Modern", dict(r_ok, look="Scrapper"))[0] == "FAIL"
+        and SRP.verdict("SR4_control_unstyled", "Wall", "-", r_wall)[0] == "PASS"
+        and SRP.verdict("SR4_control_unstyled", "Wall", "-", {"def": "Wall"})[0] == "UNMEASURED"
+        and SRP.doors_agree_verdict(cells, ok_pairs, want_n=2)[0] == "PASS"
+        and SRP.doors_agree_verdict(cells, malformed_pairs, want_n=2)[0] == "UNMEASURED"
+        and SRP.doors_agree_verdict(cells, diff_pairs, want_n=2)[0] == "FAIL"
+    )
+    check("R10 live proof verdict & doors_agree_verdict handle missing fields and FAIL precedence", r10_ok)
+
     # C1 can-fail: the instruments must see a planted defect
     planted = reader.replace("IntVec3? c = ParseCell(arg);", "IntVec3? c = ParseCell(arg); if (!HoseLook.IsStyled(null)) return null;", 1)
     bad_stamp = re.sub(r"^[0-9a-f]{64}(?= )", "0" * 64, stamp, count=1, flags=re.M)

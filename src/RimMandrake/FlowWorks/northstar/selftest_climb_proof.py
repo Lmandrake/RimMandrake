@@ -179,6 +179,27 @@ for k in gap[mid:mid + 5]:
 check("span: can-fail: an on-span run broken in two -> FAIL", C.span_verdict(gap, (20, 3), (19, 3))[0] == "FAIL")
 stall = up_new[:447] + [dict(up_new[446]) for _ in range(6)] + up_new[447:]   # parked off the art below the span
 check("span: can-fail: slow ticks off the art -> FAIL", C.span_verdict(stall, (20, 3), (19, 3))[0] == "FAIL")
+# duplicate sample before an earlier tc must not trick span_verdict via list.index()
+dup_step = C.parse("LCLIMB id=H cell=20,3 next=19,3 moving=True m=0.5 cost=10 walk=13 drawX=20.2 drawZ=3.2 "
+                   "ladder=RM_Ladder@20,3 axis=x lo=20.1 hi=20.4 onSpan=x")
+dup_tc = C.parse("LCLIMB id=H cell=19,3 next=18,3 moving=True m=0.5 cost=13 walk=13 drawX=19.0 drawZ=3.5 ladder=none")
+check("span: incomplete step after an earlier identical sample stays UNMEASURED",
+      C.span_verdict([dup_step, dup_tc, dict(dup_step), dict(dup_step), dict(dup_step)], (20, 3), (19, 3))[0] == "UNMEASURED")
+# FAIL wins over UNMEASURED when the ladder IS placed; missing ladder still forces UNMEASURED
+check("ladder prison: FAIL + UNMEASURED with ladder placed is FAIL, not UNMEASURED",
+      hasattr(C, "ladder_prison_verdict")
+      and C.ladder_prison_verdict("FAIL", "UNMEASURED", 1) == "FAIL"
+      and C.ladder_prison_verdict("UNMEASURED", "FAIL", 1) == "FAIL"
+      and C.ladder_prison_verdict("FAIL", "PASS", 0) == "UNMEASURED"
+      and C.ladder_prison_verdict("PASS", "PASS", 1) == "PASS")
+# partial coordinates (None z) never raise TypeError
+check("walk_verdict: missing z is UNMEASURED, never TypeError",
+      C.walk_verdict({"orderAccepted": True, "ticksElapsed": 10, "position": {"x": 12}}, R, True)[0] == "UNMEASURED")
+check("haul_verdict: item with missing z does not raise TypeError",
+      C.haul_verdict(jade(139, 123), [{"def_": "Jade", "x": 143}], PIT, PILE)[0] == "FAIL")
+_climb_src = open(C.__file__, encoding="utf-8").read()
+check("span_rows: D1 dig checks success is not True (fail-closed)", "d1.get(\"success\") is False" not in _climb_src)
+check("main finally restores site_calm", "site_calm_restore" in _climb_src)
 
 print("%s: %d failure(s)" % ("PASS" if not fails else "FAIL", len(fails)))
 sys.exit(1 if fails else 0)

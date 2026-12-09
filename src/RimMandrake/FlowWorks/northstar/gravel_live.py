@@ -223,11 +223,23 @@ def labour_verdict(t1, t4):
 
 
 def parse_ledger(resp):
+    if not isinstance(resp, dict) or resp.get("success") is False:
+        return None
     try:
-        v = (resp or {}).get("result")
-        return [int(x) for x in str(v).split(";")]
+        v = resp.get("result")
+        vals = [int(x) for x in str(v).split(";")]
+        return vals if len(vals) >= 5 else None
     except (TypeError, ValueError):
         return None
+
+
+def exit_code(rows):
+    """0 all PASS, 1 any FAIL, 2 empty or any UNMEASURED (with no FAIL)."""
+    if not rows:
+        return 2
+    if any(r.get("status") == "FAIL" for r in rows):
+        return 1
+    return 0 if all(r.get("status") == "PASS" for r in rows) else 2
 
 
 def _same_number(a, b):
@@ -777,7 +789,7 @@ def main():
                            and ("liquid=" + FRESH_WATER) in after)
                     row("GS_ice_melter_bill_fills_tank_10000", "PASS" if ok_ else "FAIL", "MOD", det)
 
-        return 0 if all(r["status"] == "PASS" for r in rows) else 1
+        return exit_code(rows)
     except MeasureError as e:
         unmeasured_rest("HARNESS", str(e))
         return 2
@@ -791,7 +803,9 @@ def main():
                 except Exception as ex:  # noqa: BLE001 -- restore every field, whatever one throws
                     print("RESTORE %s failed: %s" % (k, ex), flush=True)
         try:
-            bad = {k: sget(k) for k, v in before.items() if v is not None and str(sget(k)).lower() != str(v).lower()}
+            after_restore = {k: sget(k) for k, v in before.items() if v is not None}
+            bad = {k: cur for k, cur in after_restore.items()
+                   if str(cur).lower() != str(before[k]).lower() and not _same_number(cur, before[k])}
         except Exception as ex:  # noqa: BLE001
             bad = {"readback": str(ex)}
         res["settings_restore_failed"] = bad

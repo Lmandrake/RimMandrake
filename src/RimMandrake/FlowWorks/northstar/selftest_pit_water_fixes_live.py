@@ -45,6 +45,11 @@ check("cells: old (drafted not swimming)", W.v_all_cells(old)[0], "FAIL")
 bottom = [dict(c, arrived=(c["cell"][1] == 0)) for c in good]
 check("cells: old (floaters clamped to the bottom row)", W.v_all_cells(bottom)[0], "FAIL")
 check("cells: nothing ordered", W.v_all_cells([])[0], "UNMEASURED")
+check("cells: unanswered order (arrived=None) -> UNMEASURED",
+      W.v_all_cells([{"cell": (0, 0), "mode": "drafted", "arrived": None, "swims": None, "sink": None}])[0], "UNMEASURED")
+check("cells: measured FAIL outranks another cell's UNMEASURED",
+      W.v_all_cells([{"cell": (0, 0), "mode": "drafted", "arrived": False, "swims": None, "sink": None},
+                     {"cell": (0, 1), "mode": "drafted", "arrived": True, "swims": None, "sink": None}])[0], "FAIL")
 # wet pit enterable
 check("enter: fixed", W.v_enter(True, True)[0], "PASS")
 check("enter: old (no way in)", W.v_enter(False, False)[0], "FAIL")
@@ -63,6 +68,7 @@ check("click wired: fixed", W.v_click_wired(H("prefixes", CL), sinks, 10)[0], "P
 check("click wired: old (no prefix)", W.v_click_wired(H("prefixes"), sinks, 10)[0], "FAIL")
 check("click wired: dry rim (no sink) not discriminating", W.v_click_wired(H("prefixes", CL), {10: 0.0, 11: 0.0}, 10)[0], "FAIL")
 check("click wired: sink unread", W.v_click_wired(H("prefixes", CL), {10: None}, 10)[0], "UNMEASURED")
+check("click wired: missing prefix stays FAIL even if sink unread", W.v_click_wired(H("prefixes"), {10: None}, 10)[0], "FAIL")
 check("click e2e: fixed (walks to the drawn row)", W.v_click_e2e(10, 11, 11, True)[0], "PASS")
 check("click e2e: old (walks to the clicked row)", W.v_click_e2e(10, 11, 10, True)[0], "FAIL")
 check("click e2e: no move issued -> harness", W.v_click_e2e(10, 11, None, False)[0], "UNMEASURED")
@@ -94,6 +100,33 @@ _rc, _vc, _wp = _at('row("PWF_drafted_swimmer_all_cells"'), _at('vanish(ds, "PWF
 check("drafted swimmer vanished after its row, before the next spawn", 0 < _rc < _vc < _wp, True)
 # every row is mapped to an item
 check("every row names an item", sorted(k for k, v in W.ITEMS.items() if not v), [])
+# driver exit code and bare-filename save() check
+import contextlib, io, tempfile  # noqa: E402
+class _StubV:
+    @staticmethod
+    def _wait_playing(B, leave_s=0): return True, None
+    @staticmethod
+    def prepare_site(B, rect, rows, name): return True
+class _StubB:
+    def call(self, tool, **kw):
+        if tool == "jawa/harmony_patches":
+            return {"success": True, "methods": [{"postfixes": [], "prefixes": []}]}
+        if tool == "jawa/flowworks_excavation_drive":
+            return {"success": True}
+        return {"success": True}
+    def ticks(self, n): return {}
+with tempfile.TemporaryDirectory() as _td:
+    _cwd = os.getcwd()
+    try:
+        os.chdir(_td)
+        with contextlib.redirect_stdout(io.StringIO()):
+            _rc = W.main(["out.json"], bridge=_StubB(), validation=_StubV)
+        check("driver: bare filename saves and failing run exits non-zero (1)",
+              _rc == 1 and os.path.isfile(os.path.join(_td, "out.json")), _rc)
+    except TypeError as _ex:
+        check("driver: bare filename saves and failing run exits non-zero (1)", str(_ex), "rc==1")
+    finally:
+        os.chdir(_cwd)
 
 print("%d failure(s)" % len(fails))
 sys.exit(1 if fails else 0)

@@ -65,100 +65,118 @@ def main():
         row("XING_two_ladders_cross", "UNMEASURED", "HARNESS", {"why": "no game in Playing"})
         return 2
     res["site_calm"] = V.site_calm(B)
-    B.call("jawa/kill_hostiles")
-    rect = (ox, oz, 15, 15)
-    cx, cz = 7, 7
-    ring = [(x, z) for x in range(cx - 4, cx + 5) for z in range(cz - 4, cz + 5) if max(abs(x - cx), abs(z - cz)) >= 2]
-    site_rows = []
-    # a rerun on the same map would deepen the old cut again (D 8, not 4): the plot's dug state is reset first
-    B.call("jawa/static_call", type="RimMandrake.FlowWorks.RM_NorthstarProofs", method="ProofResetRect", args="%d;%d;%d;%d" % rect)
-    V.prepare_site(B, rect, site_rows, "xing_site")
-    if [r for r in site_rows if r.get("status") not in (None, "PASS")]:
-        for rid in ("XING_two_ladders_cross", "XING_one_ladder_no_cross"):
-            row(rid, "UNMEASURED", "SITE", {"why": "site not prepared", "site": site_rows[:2]})
-        return 2
-    misses = []
-    for x, z in ring:
-        r = B.call("jawa/flowworks_excavation_drive", x=P(x, z)[0], z=P(x, z)[1], deepenLevels=4, setBodyWaterM=-1) or {}
-        if r.get("depth") != 4:
-            misses.append((x, z, r.get("depth")))
-    if misses:
-        for rid in ("XING_two_ladders_cross", "XING_one_ladder_no_cross"):
-            row(rid, "UNMEASURED", "SITE", {"why": "trench not dug to D 4", "misses": misses[:6]})
-        return 2
-    lad = B.call("jawa/spawn_batch", ops="RM_Ladder:%d,%d;RM_Ladder:%d,%d" % (P(3, 7) + P(5, 7))) or {}
-    B.ticks(30)
-    ladders = (B.call("jawa/list_things", defName="RM_Ladder", rect="%d,%d,3,1" % P(3, 7), limit=5) or {}).get("things") or []
-    if len(ladders) != 2:
-        for rid in ("XING_two_ladders_cross", "XING_one_ladder_no_cross"):
-            row(rid, "UNMEASURED", "SITE", {"why": "two ladders did not stand", "spawn": str(lad)[:300], "ladders": ladders})
-        return 2
+    live_pawns = []
+    try:
+        B.call("jawa/kill_hostiles")
+        rect = (ox, oz, 15, 15)
+        cx, cz = 7, 7
+        ring = [(x, z) for x in range(cx - 4, cx + 5) for z in range(cz - 4, cz + 5) if max(abs(x - cx), abs(z - cz)) >= 2]
+        site_rows = []
+        # a rerun on the same map would deepen the old cut again (D 8, not 4): the plot's dug state is reset first
+        B.call("jawa/static_call", type="RimMandrake.FlowWorks.RM_NorthstarProofs", method="ProofResetRect", args="%d;%d;%d;%d" % rect)
+        V.prepare_site(B, rect, site_rows, "xing_site")
+        if [r for r in site_rows if r.get("status") not in (None, "PASS")]:
+            for rid in ("XING_two_ladders_cross", "XING_one_ladder_no_cross"):
+                row(rid, "UNMEASURED", "SITE", {"why": "site not prepared", "site": site_rows[:2]})
+            return 2
+        misses = []
+        for x, z in ring:
+            r = B.call("jawa/flowworks_excavation_drive", x=P(x, z)[0], z=P(x, z)[1], deepenLevels=4, setBodyWaterM=-1) or {}
+            if r.get("depth") != 4:
+                misses.append((x, z, r.get("depth")))
+        if misses:
+            for rid in ("XING_two_ladders_cross", "XING_one_ladder_no_cross"):
+                row(rid, "UNMEASURED", "SITE", {"why": "trench not dug to D 4", "misses": misses[:6]})
+            return 2
+        lad = B.call("jawa/spawn_batch", ops="RM_Ladder:%d,%d;RM_Ladder:%d,%d" % (P(3, 7) + P(5, 7))) or {}
+        B.ticks(30)
+        ladders = (B.call("jawa/list_things", defName="RM_Ladder", rect="%d,%d,3,1" % P(3, 7), limit=5) or {}).get("things") or []
+        if len(ladders) != 2:
+            for rid in ("XING_two_ladders_cross", "XING_one_ladder_no_cross"):
+                row(rid, "UNMEASURED", "SITE", {"why": "two ladders did not stand", "spawn": str(lad)[:300], "ladders": ladders})
+            return 2
 
-    def spawn(c):
-        r = B.call("jawa/spawn_pawn", kindDef="Colonist", x=c[0], z=c[1], faction="player", count=1) or {}
-        return ((r.get("pawns") or [{}])[0]).get("id")
+        def spawn(c):
+            r = B.call("jawa/spawn_pawn", kindDef="Colonist", x=c[0], z=c[1], faction="player", count=1) or {}
+            pid = ((r.get("pawns") or [{}])[0]).get("id")
+            if pid:
+                live_pawns.append(pid)
+            return pid
 
-    def order(pid, c):
-        o = B.call("jawa/order_pawn", pawnId=pid, x=c[0], z=c[1], waitTicks=WAIT, draft=True) or {}
-        for p in o.get("pawns") or []:
-            if p.get("id") == pid:
-                return dict(p, ticksElapsed=o.get("ticksElapsed")), o
-        return {}, o
+        def order(pid, c):
+            if not pid:
+                return {}, {"why": "no pawn spawned"}
+            o = B.call("jawa/order_pawn", pawnId=pid, x=c[0], z=c[1], waitTicks=WAIT, draft=True) or {}
+            for p in o.get("pawns") or []:
+                if p.get("id") == pid:
+                    return dict(p, ticksElapsed=o.get("ticksElapsed")), o
+            return {}, o
 
-    def end_of(p):
-        # order_pawn answers {"end": {"x", "z"}, "arrived", ...} (first live run read p["x"] and got None)
-        e = p.get("end") or {}
-        try:
-            return (int(e.get("x")), int(e.get("z")))
-        except (TypeError, ValueError, AttributeError):
-            return None
+        def end_of(p):
+            # order_pawn answers {"end": {"x", "z"}, "arrived", ...} (first live run read p["x"] and got None)
+            e = p.get("end") or {}
+            try:
+                return (int(e.get("x")), int(e.get("z")))
+            except (TypeError, ValueError, AttributeError):
+                return None
 
-    def in_trench(c):
-        return c is not None and (c[0] - ox, c[1] - oz) in ring
+        def in_trench(c):
+            return c is not None and (c[0] - ox, c[1] - oz) in ring
 
-    a_bank, b_bank = P(1, 7), P(7, 7)
-    c1 = spawn(a_bank)
-    B.ticks(2)
-    p1, raw1 = order(c1, b_bank)
-    e1 = end_of(p1)
-    if not p1:
-        row("XING_two_ladders_cross", "UNMEASURED", "HARNESS", {"why": "order_pawn returned no pawn", "raw": str(raw1)[:300]})
-    else:
-        row("XING_two_ladders_cross", "PASS" if e1 == b_bank else "FAIL", "MOD",
-            {"start": a_bank, "dest": b_bank, "end": e1, "ticksElapsed": p1.get("ticksElapsed"), "ladders": ladders,
-             "order": {k: v for k, v in p1.items() if k not in ("x", "z")}})
-    # can-fail: one ladder only
-    B.call("jawa/destroy_batch", rects="%d,%d,1,1" % P(5, 7), categories="Building")
-    B.ticks(30)
-    left = (B.call("jawa/list_things", defName="RM_Ladder", rect="%d,%d,3,1" % P(3, 7), limit=5) or {}).get("things") or []
-    c1x = c1
-    if c1x:      # the first colonist stands on the island: out of the way before the control
-        B.call("jawa/pawn_force_incapacitate", pawn=c1x, action="vanish")
-    c2 = spawn(P(1, 9))
-    B.ticks(2)
-    p2, raw2 = order(c2, b_bank)
-    e2 = end_of(p2)
-    if len(left) != 1 or not p2:
-        row("XING_one_ladder_no_cross", "UNMEASURED", "SITE", {"why": "the control scene did not stand", "laddersLeft": left,
-                                                               "raw": str(raw2)[:300]})
-    elif e2 is None or not (p2.get("ticksElapsed") or 0) > 0:
-        # GPT review 6.3: no end cell, or no ticks ran after the order: the pawn was never asked to try the crossing
-        row("XING_one_ladder_no_cross", "UNMEASURED", "HARNESS", {"why": "no end cell or no ticks elapsed after the order",
-                                                                  "end": e2, "ticksElapsed": p2.get("ticksElapsed"),
-                                                                  "raw": str(raw2)[:300]})
-    else:
-        good = e2 != b_bank and not in_trench(e2)
-        row("XING_one_ladder_no_cross", "PASS" if good else "FAIL", "MOD",
-            {"start": P(1, 9), "dest": b_bank, "end": e2, "inTrench": in_trench(e2), "ticksElapsed": p2.get("ticksElapsed"),
-             "laddersLeft": left})
-    for pid in (c1, c2):
-        if pid:
-            B.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish")
-    res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-    save()
-    bad = [r for r in rows if r["status"] != "PASS"]
-    print("trench crossing: %d rows, %d not PASS -> %s" % (len(rows), len(bad), out))
-    return 1 if any(r["status"] == "FAIL" for r in rows) else (2 if bad else 0)
+        a_bank, b_bank = P(1, 7), P(7, 7)
+        c1 = spawn(a_bank)
+        B.ticks(2)
+        p1, raw1 = order(c1, b_bank)
+        e1 = end_of(p1)
+        if not c1 or not p1:
+            row("XING_two_ladders_cross", "UNMEASURED", "HARNESS", {"why": "pawn did not spawn or order_pawn returned no pawn",
+                                                                    "pawn": c1, "raw": str(raw1)[:300]})
+        elif e1 is None or not (p1.get("ticksElapsed") or 0) > 0:
+            row("XING_two_ladders_cross", "UNMEASURED", "HARNESS", {"why": "no end cell or no ticks elapsed after the order",
+                                                                    "end": e1, "ticksElapsed": p1.get("ticksElapsed"),
+                                                                    "raw": str(raw1)[:300]})
+        else:
+            row("XING_two_ladders_cross", "PASS" if e1 == b_bank else "FAIL", "MOD",
+                {"start": a_bank, "dest": b_bank, "end": e1, "ticksElapsed": p1.get("ticksElapsed"), "ladders": ladders,
+                 "order": {k: v for k, v in p1.items() if k not in ("x", "z")}})
+        # can-fail: one ladder only
+        B.call("jawa/destroy_batch", rects="%d,%d,1,1" % P(5, 7), categories="Building")
+        B.ticks(30)
+        left = (B.call("jawa/list_things", defName="RM_Ladder", rect="%d,%d,3,1" % P(3, 7), limit=5) or {}).get("things") or []
+        if c1:      # the first colonist stands on the island: out of the way before the control
+            B.call("jawa/pawn_force_incapacitate", pawn=c1, action="vanish")
+            if c1 in live_pawns:
+                live_pawns.remove(c1)
+        c2 = spawn(P(1, 9))
+        B.ticks(2)
+        p2, raw2 = order(c2, b_bank)
+        e2 = end_of(p2)
+        if len(left) != 1 or not c2 or not p2:
+            row("XING_one_ladder_no_cross", "UNMEASURED", "SITE", {"why": "the control scene did not stand", "laddersLeft": left,
+                                                                   "pawn": c2, "raw": str(raw2)[:300]})
+        elif e2 is None or not (p2.get("ticksElapsed") or 0) > 0:
+            # GPT review 6.3: no end cell, or no ticks ran after the order: the pawn was never asked to try the crossing
+            row("XING_one_ladder_no_cross", "UNMEASURED", "HARNESS", {"why": "no end cell or no ticks elapsed after the order",
+                                                                      "end": e2, "ticksElapsed": p2.get("ticksElapsed"),
+                                                                      "raw": str(raw2)[:300]})
+        else:
+            good = e2 != b_bank and not in_trench(e2)
+            row("XING_one_ladder_no_cross", "PASS" if good else "FAIL", "MOD",
+                {"start": P(1, 9), "dest": b_bank, "end": e2, "inTrench": in_trench(e2), "ticksElapsed": p2.get("ticksElapsed"),
+                 "laddersLeft": left})
+        res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        save()
+        bad = [r for r in rows if r["status"] != "PASS"]
+        print("trench crossing: %d rows, %d not PASS -> %s" % (len(rows), len(bad), out))
+        return V.rows_exit(rows)
+    finally:
+        for pid in live_pawns:
+            try:
+                B.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish")
+            except Exception:  # noqa: BLE001
+                pass
+        res["site_calm_restore"] = V.site_calm_restore(B)
+        save()
 
 
 if __name__ == "__main__":

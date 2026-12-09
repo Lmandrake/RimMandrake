@@ -356,5 +356,28 @@ chk((_rr.get("MASKSWAP_no_wall_crossing") or {}).get("status") == "FAIL",
     "_run can-fail: a packless crosser, no ways, MASKSWAP FAILs, got %s" % (_rr.get("MASKSWAP_no_wall_crossing") or {}).get("status"))
 chk((_rr.get("RAID_LADDER_BREACH") or {}).get("status") == "FAIL",
     "_run can-fail: a packless crosser, no ladders, RAID_LADDER_BREACH FAILs, got %s" % (_rr.get("RAID_LADDER_BREACH") or {}).get("status"))
+# exit code: FAIL rows must exit 1, not 0; restore_storyteller catches raising bridge calls; scar_repair_verdict exact token match
+class RaisingBridge:
+    def call(self, tool, **kw):
+        raise RuntimeError("bridge dropped")
+try:
+    ok_rs, note_rs = R.restore_storyteller(RaisingBridge(), True)
+    chk(ok_rs is False and "RuntimeError" in note_rs, "restore_storyteller catches bridge exception (%r)" % note_rs)
+except RuntimeError:
+    chk(False, "restore_storyteller raised instead of returning (False, note)")
+chk(hasattr(R, "scar_repair_verdict")
+    and R.scar_repair_verdict({"1,2": "REPAIR accepted=True digTarget=10"}, {(1, 2): 1})[0] == "FAIL"
+    and R.scar_repair_verdict({"1,2": "ERROR RuntimeError: boom"}, {(1, 2): 4})[0] == "UNMEASURED"
+    and R.scar_repair_verdict({"1,2": "REPAIR accepted=False digTarget=4", "1,3": "ERROR x"}, {(1, 2): 4, (1, 3): 4})[0] == "FAIL"
+    and R.scar_repair_verdict({"1,2": "REPAIR accepted=True digTarget=4"}, {(1, 2): 4})[0] == "PASS",
+    "scar_repair_verdict: exact digTarget token match, ERROR->UNMEASURED, FAIL before UNMEASURED")
+chk(hasattr(R, "exit_code")
+    and R.exit_code([{"id": "A", "status": "PASS"}, {"id": "B", "status": "FAIL"}]) == 1
+    and R.exit_code([{"id": "A", "status": "PASS"}, {"id": "B", "status": "UNMEASURED"}]) == 0
+    and R.exit_code([{"id": "A", "status": "UNMEASURED"}]) == 2,
+    "exit_code: FAIL->1, PASS+UNMEASURED->0, all UNMEASURED->2")
+# refused jawa/list_things at the end of --trees must read UNMEASURED, never 0 trees -> PASS
+_src_rt = open(R.__file__, encoding="utf-8").read()
+chk('lt_t.get("success") is not True' in _src_rt, "trees: refused list_things fails closed (UNMEASURED), never counts 0 -> PASS")
 print("selftest_raid_trench: %s" % ("FAIL" if bad else "ok"))
 sys.exit(1 if bad else 0)

@@ -131,6 +131,34 @@ def main():
     if ('plot_vanish_ids(ctx["pawns"](), o, ctx.get("raid_island_colonists")' not in src
             or 'ctx["raid_island_colonists"] = [i for i in inside if i]' not in src):
         fails.append("_raid_variant no longer hands its island colonists to the next variant's plot sweep")
+    if "site_calm_restore" not in src:
+        fails.append("main() calls site_calm without restoring it via site_calm_restore in finally")
+    if 'kv.get("leaves") in ("0", None)' in src:
+        fails.append("LONG_SPAN_NOT_A_DRAWBRIDGE treats missing leaves (None) as PASS")
+    # _save_midraise must not crash with TypeError if k1 lacks progress (V.require records HARNESS and continues)
+    orig_fb = DP.FakeBridge
+    class _EmptyK1(orig_fb):
+        def __init__(self, faults=()):
+            orig_fb.__init__(self, faults)
+            self._leaf_reads = 0
+        def dproof(self, m, arg):
+            if m == "ProofLeaf" and arg != "-1,-1":
+                self._leaf_reads += 1
+                if self._leaf_reads == 1:
+                    return "LEAF none"
+            return orig_fb.dproof(self, m, arg)
+    DP.FakeBridge = _EmptyK1
+    try:
+        with tempfile.TemporaryDirectory() as d2:
+            rc_sm, got_sm, _ = run(d2, "sm_empty_k1", "--only", "SAVE_MIDRAISE")
+            r_sm = got_sm.get("SAVE_MIDRAISE") or {}
+            if r_sm.get("detail", {}).get("mock") != "UNMEASURED" or r_sm.get("class") != "HARNESS":
+                fails.append("SAVE_MIDRAISE empty k1: got %s/%s, want UNMEASURED/HARNESS"
+                             % (r_sm.get("detail", {}).get("mock"), r_sm.get("class")))
+    except TypeError as ex:
+        fails.append("SAVE_MIDRAISE crashed with TypeError when k1 had no progress: %s" % ex)
+    finally:
+        DP.FakeBridge = orig_fb
     for f in fails:
         print("FAIL " + f)
     print("drawbridge proof mock: %d rows, %d can-fail faults, %s" % (len(DP.ROW_IDS), len(CAN_FAIL), "ok" if not fails else "FAIL"))

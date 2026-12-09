@@ -118,8 +118,43 @@ def main():
         for k in ("PUMP_FULL_CANAL_SPILLS_SHEET", "LEDGER_CONSERVES_TO_THE_DL"):
             if got.get(k, {}).get("detail", {}).get("mock") != "UNMEASURED":
                 fails.append("probe_refused: %s mock %s, want UNMEASURED" % (k, got.get(k)))
+        # live jawa/map_info returns sizeX/sizeZ (not size/width/height): PERF_325 must see [325, 325] and score PASS
+        orig_fb = SP.FakeBridge
+        class _Map325(orig_fb):
+            def call(self, tool, **kw):
+                if tool == "jawa/map_info":
+                    return {"success": True, "sizeX": 325, "sizeZ": 325}
+                return orig_fb.call(self, tool, **kw)
+        SP.FakeBridge = _Map325
+        try:
+            _, _, _, res325 = run(d, "map325")
+            p325 = next((p for p in res325["perf"] if p["id"] == "PERF_325"), {})
+            if p325.get("detail", {}).get("map") != [325, 325] or p325.get("detail", {}).get("mock") != "PASS":
+                fails.append("PERF_325 with live sizeX/sizeZ: got map=%s mock=%s" % (
+                    p325.get("detail", {}).get("map"), p325.get("detail", {}).get("mock")))
+        finally:
+            SP.FakeBridge = orig_fb
+        # save_load must not crash with TypeError when jawa/time_clock returns {} (V.require records HARNESS and continues)
+        class _NoClock(orig_fb):
+            def call(self, tool, **kw):
+                if tool == "jawa/time_clock":
+                    return {"success": False, "error": "clock unread"}
+                return orig_fb.call(self, tool, **kw)
+        SP.FakeBridge = _NoClock
+        try:
+            _, got_nc, _, _ = run(d, "notimeclock", "--only", "SAVE_LOAD_CONTINUES_IDENTICAL")
+            r_nc = got_nc.get("SAVE_LOAD_CONTINUES_IDENTICAL") or {}
+            if r_nc.get("detail", {}).get("mock") != "UNMEASURED" or r_nc.get("class") != "HARNESS":
+                fails.append("SAVE_LOAD unread time_clock: got %s/%s, want UNMEASURED/HARNESS"
+                             % (r_nc.get("detail", {}).get("mock"), r_nc.get("class")))
+        except TypeError as ex:
+            fails.append("SAVE_LOAD crashed with TypeError when time_clock was unread: %s" % ex)
+        finally:
+            SP.FakeBridge = orig_fb
     # every RM_SheetProofs method the rows call is in the owed table
     src = open(os.path.join(HERE, "sheet_overflow_proof.py"), encoding="utf-8").read()
+    if '(th.get("ice") or 0) == 0' in src:
+        fails.append("freeze treats unread ice=None as thawed (0)")
     called = set(re.findall(r'sp\("(Proof\w+)"', src)) | set(re.findall(r'method="(ProofSheet\w+)"', src))
     called |= {m for m in re.findall(r'"(ProofSheet\w+)"', src)}
     unowed = sorted(m for m in called if m.startswith("ProofSheet") and m not in SP.OWED_PROOFS)

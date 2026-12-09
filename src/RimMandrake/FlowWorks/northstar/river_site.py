@@ -46,8 +46,9 @@ def river_candidates(rows):
     out = []
     for r in rows:
         try:
+            elev = r.get("elevation")
             if (r.get("hilliness") in ("Flat", "SmallHills") and float(r.get("swampiness") or 0) < 0.3
-                    and 0 <= float(r.get("elevation") or -1) < 600 and 14 <= float(r.get("temperature") or -99) <= 20
+                    and 0 <= float(-1 if elev in (None, "") else elev) < 600 and 14 <= float(r.get("temperature") or -99) <= 20
                     and 15 <= abs(float(r.get("lat") or 90)) <= 32
                     and r.get("biome") not in ("Ocean", "Lake", "SeaIce", "IceSheet", "Desert", "ExtremeDesert", "AridShrubland")):
                 out.append(int(r.get("tile") if r.get("tile") is not None else r.get("index")))
@@ -227,6 +228,9 @@ DRY = "--dry" in sys.argv     # the opposite site: NO river, for the plot/toggle
 
 
 def main():
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print(__doc__.strip())
+        return 0
     from rimdrive import Session
     with Session(lock=None) as s:
         # the colonists left on the map we are leaving: vanished once the new site stands. Left alone they starve or
@@ -363,12 +367,12 @@ def main():
         if d.get("success") is not True:          # hostiles/animals left on the "quiet" site would read as the mod's doing
             bad.append("destroy_bulk nonColonists refused: %s" % str(d)[:160])
         mi = s.call("jawa/map_info") or {}
-        if mi.get("success") is False:
+        if mi.get("success") is False or not mi.get("sizeX"):
             bad.append("map_info refused after the site was made (size/tile defaults used): %s" % str(mi)[:160])
         # OFF the extension plot grid (centred on the map, +-~56 cells) and DRAFTED: colonists spawned at the centre
         # wandered into the plots' pits and read as colonist_damaged "Blunt by nobody" (the mod's fall damage) in five
         # components (MEASURED 2026-10-06, map 5).
-        cx, cz = int(mi.get("sizeX", 250)) // 2, 30
+        cx, cz = int(mi.get("sizeX") or 250) // 2, 30
         new_ids = []
         for i in range(3):
             sp = s.call("jawa/spawn_pawn", kindDef="Colonist", x=cx + 2 * i, z=cz, faction="player", count=1) or {}

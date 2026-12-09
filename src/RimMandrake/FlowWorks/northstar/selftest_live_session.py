@@ -745,6 +745,41 @@ check(not getattr(s, "ssets", []) and r["status"] == "UNMEASURED" and any("pitGu
       "can-fail B2: an unread guardrail setting is not flipped, not restored to a guess, row UNMEASURED (ssets %s, %s)"
       % (getattr(s, "ssets", []), r["status"]))
 
+# B2 restore-open failure: if the second open_mod_settings (to flush the restored value) fails to open, disk2 must not
+# re-read the stale flipped file and report a false MOD FAIL.
+class RestoreOpenFailsSession(FakeEventSession):
+    _surface = "mod-settings:test"
+
+    def __init__(self, g):
+        FakeEventSession.__init__(self, g)
+        self.opens = 0
+
+    def sget(self, f):
+        return "True"
+
+    def sset(self, f, v):
+        return dict(success=True)
+
+    def call(self, tool, **kw):
+        if tool == "rimworld/open_mod_settings":
+            self.opens += 1
+            return dict(success=self.opens <= 2)   # 1st (labels) and 2nd (flip) open; 3rd (restore) fails
+        return FakeEventSession.call(self, tool, **kw)
+
+
+_orig_rsf = L.read_settings_file
+L.read_settings_file = lambda _s: "<pitGuardrailEnabled>False</pitGuardrailEnabled>"
+try:
+    _rg = FakeEventGame()
+    _rs = RestoreOpenFailsSession(_rg)
+    L.b2_settings_dialog(_rs)
+finally:
+    L.read_settings_file = _orig_rsf
+_rr = [x for x in _rg.rows if x["id"] == "B2_guardrail_disk_roundtrip"][-1]
+check(_rr["status"] == "UNMEASURED" and _rr["cls"] == "HARNESS",
+      "can-fail B2: a failed restore open_mod_settings is UNMEASURED/HARNESS, never a stale-disk MOD FAIL (%s/%s)"
+      % (_rr["status"], _rr["cls"]))
+
 # 8f. LIVE_SESSION_FIX_OUTRUNS_FOREGROUND_WINDOW: the ride holds the clock to RIDE_MIN_TICKS; resumable --state chunks
 class StopNowRideSession(RideSession):
     """Every other B4 block already finished: ride_stop is set from the first tick (ls_c3's 1,500-tick shared clock)."""

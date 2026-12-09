@@ -14,6 +14,7 @@ places what the plan says and reports what did not build.
 """
 import json
 import os
+import re
 
 TAG = "fw_review_r"
 SPAN_MAX = 40                 # RM_RiversSettings.ferryMaxSpan default: a rope longer than this is refused
@@ -236,12 +237,12 @@ def build(R, label_line):
     """Stage map R on the CURRENT map (river_site.py made it current). R is review_map.Review (calls, notes, say).
     -> (placed [(station, crossing, ops)] in R-number order, verify {"R<n>": dict})."""
     B = R.B
-    mi = B.call("jawa/map_info")
+    mi = B.call("jawa/map_info") or {}
     size = (int(mi.get("sizeX") or 0), int(mi.get("sizeZ") or mi.get("sizeY") or 0))
     if size[0] <= 2:
         raise SystemExit("map_info gave no size: %s" % str(mi)[:200])
-    prof = B.call("jawa/static_call", type="RimMandrake.FlowWorks.Rivers.RM_RiverWorksProof", method="ProofGrid", args="-")
-    if "current=" not in str(prof.get("result", "")) or "current=0" in str(prof.get("result", "")):
+    prof = B.call("jawa/static_call", type="RimMandrake.FlowWorks.Rivers.RM_RiverWorksProof", method="ProofGrid", args="-") or {}
+    if not re.search(r"\bcurrent=([1-9]\d*)\b", str(prof.get("result", ""))):
         raise SystemExit("map R needs a river with a current (run northstar/river_site.py first): %s" % str(prof)[:200])
     terr = read_terrain(B, size)
     placed, unplaced = plan(terr, size)
@@ -257,36 +258,42 @@ def build(R, label_line):
         B.call("jawa/destroy_batch", rects=rr, categories="Plant")
         B.call("jawa/set_fog", action="unfog", rect=rr)
         for t, (x, z) in o["terrain"]:
-            if R.call("jawa/set_terrain_batch", ops="%s:%d,%d,1,1" % (t, x, z)).get("success") is not True:
+            if (R.call("jawa/set_terrain_batch", ops="%s:%d,%d,1,1" % (t, x, z)) or {}).get("success") is not True:
                 sf.append("terrain %s@%d,%d" % (t, x, z))
         for dname, (x, z), rot, stuff in o["build"]:
             kw = dict(ops="%s:%d,%d" % (dname, x, z) + ("" if rot is None else ",%d" % rot), faction="player",
                       wipeExisting=False)
             if stuff:
                 kw["stuff"] = stuff
-            r = R.call("jawa/build_batch", **kw)
-            if r.get("survived") == 0:
+            r = R.call("jawa/build_batch", **kw) or {}
+            if r.get("survived") == 0 or (r.get("success") is not True and not r.get("survived")):
                 sf.append("build %s" % dname)
                 R.notes.append("R%d %s: %s not built %s" % (k + 1, st["id"], dname, (r.get("failed") or [])[:1]))
         for dname, (x, z), frac in o["hp"]:
-            th = B.call("jawa/list_things", defName=dname, rect="%d,%d,1,1" % (x, z), limit=3).get("things") or []
-            if th:
-                tid = str(th[0].get("id") or th[0].get("thingId"))
-                mx = B.call("jawa/set_thing_props", thing=tid).get("maxHitPoints")
-                if isinstance(mx, (int, float)) and mx > 0:
-                    R.call("jawa/set_thing_props", thing=tid, hitPoints=max(1, int(mx * frac)))
+            th = (B.call("jawa/list_things", defName=dname, rect="%d,%d,1,1" % (x, z), limit=3) or {}).get("things") or []
+            if not th:
+                sf.append("hp %s@%d,%d (not found)" % (dname, x, z))
+                continue
+            tid = str(th[0].get("id") or th[0].get("thingId"))
+            mx = (B.call("jawa/set_thing_props", thing=tid) or {}).get("maxHitPoints")
+            if not (isinstance(mx, (int, float)) and mx > 0):
+                sf.append("hp %s@%d,%d (no maxHitPoints)" % (dname, x, z))
+                continue
+            if (R.call("jawa/set_thing_props", thing=tid, hitPoints=max(1, int(mx * frac))) or {}).get("success") is not True:
+                sf.append("hp %s@%d,%d" % (dname, x, z))
         for dname, n_, (x, z) in o["items"]:
-            if R.call("rimworld/spawn_thing", defName=dname, stackCount=n_, x=x, z=z).get("success") is not True:
+            if (R.call("rimworld/spawn_thing", defName=dname, stackCount=n_, x=x, z=z) or {}).get("success") is not True:
                 sf.append("item %s@%d,%d" % (dname, x, z))
         for kind, (x, z), fac, role in o["pawns"]:
-            r = R.call("jawa/spawn_pawn", kindDef=kind, x=x, z=z, faction=fac, count=1)
+            r = R.call("jawa/spawn_pawn", kindDef=kind, x=x, z=z, faction=fac, count=1) or {}
             pid = (r.get("pawns") or [{}])[0].get("id") if r.get("pawns") else r.get("id")
             if pid is None:
                 sf.append("pawn %s@%d,%d" % (kind, x, z))
             if pid is not None and role == "drafted":
-                R.call("jawa/set_draft", pawnId=str(pid), drafted=True)
+                if (R.call("jawa/set_draft", pawnId=str(pid), drafted=True) or {}).get("success") is not True:
+                    sf.append("draft %s@%d,%d" % (kind, x, z))
             elif pid is not None and str(role).startswith("face:"):
-                rot = R.call("jawa/set_pawn_rotation", pawnId=str(pid), dir=role[5:], lockRotation=True)
+                rot = R.call("jawa/set_pawn_rotation", pawnId=str(pid), dir=role[5:], lockRotation=True) or {}
                 if rot.get("success") is not True:            # per-pawn "applied" lives in rot["pawns"], not top level
                     R.notes.append("R%d %s: %s not turned to face %s: %s" % (k + 1, st["id"], kind, role[5:], str(rot)[:160]))
     R.call("rimworld/pause_game", pause=True)
@@ -296,7 +303,7 @@ def build(R, label_line):
         xs = [c[1][0] for c in o["build"]] + [cr[0][0]]
         zs = [c[1][1] for c in o["build"]] + [cr[0][1]]
         rr = "%d,%d,%d,%d" % (min(xs), min(zs), max(xs) - min(xs) + 2, max(zs) - min(zs) + 2)
-        miss = missing_defs(need, B.call("jawa/list_things", rect=rr, limit=100).get("things") or []) if need else []
+        miss = missing_defs(need, (B.call("jawa/list_things", rect=rr, limit=100) or {}).get("things") or []) if need else []
         verify["R%d" % (k + 1)] = dict(id=st["id"], ok=river_verdict(bool(need), miss, staged_fail.get(k)), missing=miss,
                                        staging_failed=staged_fail.get(k) or [], at=cr[0], width=cr[2])
     labels(B, placed, label_line)
@@ -339,6 +346,8 @@ def labels(B, placed, label_line):
 
 def goto(B, placed, which):
     k = int(str(which).upper().lstrip("R")) - 1
+    if not (0 <= k < len(placed)):
+        raise ValueError("river station %r out of range (1..%d)" % (which, len(placed)))
     st, cr, o = placed[k]
     xs = [cr[0][0], cr[3][0], o["label"][0]]
     zs = [cr[0][1], cr[3][1], o["label"][1]]
@@ -360,7 +369,9 @@ def load_placed(path):
         raise SystemExit("map R was never built here (%s missing): run --rivers --build first" % path)
     by = {s["id"]: s for s in STATIONS}
     out = []
-    for r in json.load(open(path, encoding="utf-8")):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    for r in data:
         b, d, n, e = r["crossing"]
         out.append((by[r["id"]], (tuple(b), tuple(d), n, tuple(e)), dict(label=tuple(r["label"]))))
     return out

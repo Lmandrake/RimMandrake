@@ -27,6 +27,27 @@ check("can-fail: order refused", D.job_gate(P, {"accepted": False, "note": "x"})
 check("can-fail: probe tool missing", D.job_gate({"success": False, "message": "no tool"}, O)[0] is False)
 check("can-fail: empty", D.job_gate({}, {})[0] is False)
 
+# map_stone_verdict + exit_code: unreadable deepstone report is UNMEASURED (not MOD FAIL), and a failing
+# DS_map_has_deep_stone row must never exit 0 even when the cut row passes.
+check("map_stone_verdict: valid stone absent from surface -> PASS/MOD",
+      D.map_stone_verdict("DEEPSTONE Marble chunk=ChunkMarble", "SURFACE walls Granite:500 | ok")[:2] == ("PASS", "MOD"))
+check("map_stone_verdict: deep stone present on surface -> FAIL/MOD",
+      D.map_stone_verdict("DEEPSTONE Granite chunk=ChunkGranite", "SURFACE walls Granite:500 | ok")[:2] == ("FAIL", "MOD"))
+check("map_stone_verdict: DEEPSTONE none -> FAIL/MOD",
+      D.map_stone_verdict("DEEPSTONE none", "SURFACE walls Granite:500 | ok")[:2] == ("FAIL", "MOD"))
+check("map_stone_verdict: unreadable deepstone report -> UNMEASURED/HARNESS even when surface answers",
+      D.map_stone_verdict("None", "SURFACE walls Granite:500 | ok")[:2] == ("UNMEASURED", "HARNESS"))
+check("map_stone_verdict: no surface walls -> UNMEASURED/HARNESS",
+      D.map_stone_verdict("DEEPSTONE Marble chunk=ChunkMarble", "SURFACE walls none | ok")[:2] == ("UNMEASURED", "HARNESS"))
+check("exit_code: FAIL in earlier row beats PASS in later row -> 1",
+      D.exit_code([{"status": "FAIL"}, {"status": "PASS"}]) == 1)
+check("exit_code: UNMEASURED + PASS -> 2",
+      D.exit_code([{"status": "UNMEASURED"}, {"status": "PASS"}]) == 2)
+check("exit_code: FAIL beats UNMEASURED -> 1",
+      D.exit_code([{"status": "FAIL"}, {"status": "UNMEASURED"}]) == 1)
+check("exit_code: all PASS -> 0",
+      D.exit_code([{"status": "PASS"}, {"status": "PASS"}]) == 0)
+
 # DEEP_STONE_FIX_PROBE_NEVER_NAMES_PAWN: every B.call("jawa/<tool>", k=...) kwarg in deep_stone_live.py must be a real tool parameter.
 import ast, json  # noqa: E402
 _here = os.path.dirname(os.path.abspath(__file__))

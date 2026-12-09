@@ -57,43 +57,47 @@ def run(B, origin, rows=None):
         return B.call("jawa/order_pawn", pawnId=pid, x=c[0], z=c[1], waitTicks=WAIT, draft=True) or {}
 
     def outside(p):
-        return p != (None, None) and (p[0] - ox, p[1] - oz) not in pit
+        return p[0] is not None and p[1] is not None and (p[0] - ox, p[1] - oz) not in pit
 
     B.call("jawa/destroy_batch", rects="%d,%d,8,12" % (ox, oz), categories="All")
     B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,8,12" % (ox, oz))
     for c in pit:
         B.call("jawa/flowworks_excavation_drive", x=g(c)[0], z=g(c)[1], deepenLevels=PIT[4], setBodyWaterM=0.0)
     ex = B.call("jawa/flowworks_excavation_rect", x=g(pit[0])[0], z=g(pit[0])[1], w=PIT[2], h=PIT[3]) or {}
-    depths = sorted({r.get("d") for r in ex.get("rows") or []})
+    ex_rows = ex.get("rows") or []
+    depths = sorted({r.get("d") for r in ex_rows})
     r = B.call("jawa/spawn_pawn", kindDef="Colonist", x=g(START)[0], z=g(START)[1], faction="player", count=1) or {}
     pid = ((r.get("pawns") or [{}])[0]).get("id")
-    if depths != [PIT[4]] or pid is None:
-        row("S0SWIM_site", "UNMEASURED", dict(depths=depths, pawn=pid))
+    if len(ex_rows) != len(pit) or depths != [PIT[4]] or pid is None:
+        row("S0SWIM_site", "UNMEASURED", dict(depths=depths, cells=len(ex_rows), wantCells=len(pit), pawn=pid))
         return "UNMEASURED", rows
     pid = str(pid)
     row("S0SWIM_site", "PASS", dict(depths=depths, pawn=pid, pit=[g(c) for c in pit]))
     B.call("jawa/set_draft", pawnId=pid, drafted=True)
     o = order(pid, g(LIP))
     p0 = pos(pid)
-    if p0 == (None, None):                       # an unread position is ignorance, never "he stayed" (PASS) nor "he failed"
+    if None in p0:                       # an unread position is ignorance, never "he stayed" (PASS) nor "he failed"
         row("S0SWIM_dry_held", "UNMEASURED", dict(order=str(o)[:200], pos=p0))
         return "UNMEASURED", rows
     row("S0SWIM_dry_held", "PASS" if not outside(p0) else "FAIL",
-        dict(order=str(o)[:200], pos=p0, swim=B.call("jawa/static_call", type=SWIM, method="ProofSwim",
-                                                     args="%d,%d" % g(START)).get("result")))
+        dict(order=str(o)[:200], pos=p0, swim=(B.call("jawa/static_call", type=SWIM, method="ProofSwim",
+                                                      args="%d,%d" % g(START)) or {}).get("result")))
     if outside(p0):                              # a failed dry control: he is already out, so no flooded row can show a
         return "FAIL", rows                      # swim escape (review 4.3: it read PASS at 2 m)
     verdict = None
     for rid, level in (("S0SWIM_2m_out", 4), ("S0SWIM_brim_out", 8)):
         for c in pit:
             B.call("jawa/static_call", type=FLUID, method="ProofFillWithFluid", args="%d,%d,%g,%s" % (g(c) + (level * 0.5, W)))   # the stager takes metres
-        B.call("rimworld/step_game_ticks", ticks=120, pauseFirst=True)
+        stepped = B.call("rimworld/step_game_ticks", ticks=120, pauseFirst=True) or {}
+        if stepped.get("success") is not True:
+            row(rid, "UNMEASURED", dict(level=level, why="step_game_ticks refused", step=str(stepped)[:200]))
+            return "UNMEASURED", rows
         here = pos(pid)
-        sw = B.call("jawa/static_call", type=SWIM, method="ProofSwim", args="%d,%d" % here).get("result") \
-            if here[0] is not None else ""
+        sw = (B.call("jawa/static_call", type=SWIM, method="ProofSwim", args="%d,%d" % here) or {}).get("result") \
+            if None not in here else ""
         o = order(pid, g(LIP))
         p1 = pos(pid)
-        if p1 == (None, None):
+        if None in p1:
             row(rid, "UNMEASURED", dict(level=level, swim=sw, order=str(o)[:200], pos=p1))
             return "UNMEASURED", rows
         ok = outside(p1)

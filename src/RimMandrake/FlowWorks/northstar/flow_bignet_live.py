@@ -45,8 +45,11 @@ def main():
     V = PH.V
     B = PH.PB()
     st = json.load(open(a.state)) if os.path.exists(a.state) else {"script": "flow_bignet_live.py", "rows": []}
-    if a.phase != "site" and "inland" in st:
-        a.inland = st["inland"]          # a dig/pulse call without --inland would otherwise address the wrong plot
+    if a.phase != "site":
+        if "inland" in st:
+            a.inland = st["inland"]      # a dig/pulse call without --inland would otherwise address the wrong plot
+        if "size" in st:
+            a.size = int(st["size"])     # a dig/pulse call without --size would otherwise dig/poll the wrong far corner
 
     def save():
         with open(a.state + ".tmp", "w", encoding="utf-8") as f:
@@ -63,18 +66,25 @@ def main():
         # limitless by the wetness rule's movingWater clause with the shipped settings, and the plot sits well clear of
         # every map-edge sink band
         ox, oz = 106, 90
+    if a.phase != "site" and isinstance(st.get("origin"), list) and len(st["origin"]) == 2:
+        ox, oz = int(st["origin"][0]), int(st["origin"][1])
     if a.phase == "site":
         if a.fresh_map:
             B.call("rimworld/go_to_main_menu")
             B.call("rimworld/start_debug_game_ready", readiness="mapData", pauseIfNeeded=True, timeoutMs=280000)
         ok, _ = V._wait_playing(B, leave_s=0)
+        if not ok:
+            print("site UNMEASURED: no game in Playing", flush=True)
+            return 2
         st["site_calm"] = V.site_calm(B)
         # read the setting only once: a re-run of this phase would otherwise record the already-OFF value as the original
         if "wetness0" not in st:
             st["wetness0"] = (B.call("jawa/mod_settings_field", typeName=S_FW, action="get", field="wetnessCutoffEnabled") or {}).get("value")
         st["inland"] = a.inland
+        st.update(origin=[ox, oz], size=n)
         if not a.inland and st.get("wetness0") is not None:    # an unread prior is never flipped (it could not be put back)
-            # restore-check: ok the prior is saved in st["wetness0"] (state file) and the pulse phase, which ends the run, puts it back in a finally
+            save()
+            # restore-check: ok the prior is saved in st["wetness0"] (state file) before flipping, and pulse puts it back in finally
             B.call("jawa/mod_settings_field", typeName=S_FW, action="set", field="wetnessCutoffEnabled", value="False")
         rect = (0, oz - 2, ox + n + 2, n + 4) if not a.inland else (96, oz - 2, n + 14, n + 4)
         B.call("jawa/static_call", type=NSP, method="ProofResetRect", args="%d;%d;%d;%d" % rect)
@@ -128,16 +138,20 @@ def main():
             if not pulses:
                 break
     finally:
-        if st.get("wetness0") is not None:       # the prior only; an unread one was never flipped
-            B.call("jawa/mod_settings_field", typeName=S_FW, action="set", field="wetnessCutoffEnabled", value=str(st["wetness0"]))
+        if not a.inland and st.get("wetness0") is not None:    # restore only what --phase site flipped
+            try:
+                B.call("jawa/mod_settings_field", typeName=S_FW, action="set", field="wetnessCutoffEnabled", value=str(st["wetness0"]))
+            except Exception as ex:  # noqa: BLE001
+                print("RESTORE wetnessCutoffEnabled failed: %s" % ex, flush=True)
     summ = B.call("jawa/flowworks_excavation_report") or {}
     st["report"] = {k: summ.get(k) for k in list(summ.keys())[:20] if k not in ("operation", "state")}
     total = sum(b["pulses"] for b in batches)
-    cells = st["size"] ** 2
+    cells = int(st.get("size") or n) ** 2
     per = [b["msPerPulse"] for b in batches if b.get("msPerPulse")]
     # every way out of the loop (wet, out of time, a batch that ran no pulses) records the rows and restores the setting
     st["rows"] = [r_ for r_ in st["rows"] if not r_["id"].startswith("FLOW_BIGNET")]
-    st["rows"].append({"id": "FLOW_BIGNET_WETS_END_TO_END", "status": "PASS" if wet and cells > 6000 else "UNMEASURED" if not wet else "FAIL",
+    wets_status = "PASS" if wet and cells > 6000 else ("UNMEASURED" if not wet else "FAIL")
+    st["rows"].append({"id": "FLOW_BIGNET_WETS_END_TO_END", "status": wets_status,
                        "class": "MOD" if wet else "HARNESS", "item": ITEM,
                        "detail": {"cells": cells, "pulsesToFarCorner": total if wet else None, "pulsesRun": total, "farCorner": far,
                                   "dugRows": st.get("dugRows")}})
@@ -146,7 +160,7 @@ def main():
                                   "note": "flowworks_pulse wall time incl. the bridge round trip, per 500-pulse batch"}})
     save()
     print(json.dumps(st["rows"][-2:] if st["rows"] else {}, default=str)[:800])
-    return 0
+    return 0 if wets_status == "PASS" else (1 if wets_status == "FAIL" else 2)
 
 
 if __name__ == "__main__":

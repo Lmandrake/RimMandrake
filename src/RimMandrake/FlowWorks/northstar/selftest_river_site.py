@@ -335,6 +335,30 @@ except Exception as _e:
     _sb = "raised %s: %s" % (type(_e).__name__, _e)
 check("scenery_blockers can-fail: an unanswered list_things rejects the dry site, never crashes or reads clear",
       isinstance(_sb, list) and _sb and all("unanswered" in x for x in _sb), str(_sb)[:200])
+check("river_candidates keeps numeric elevation 0 (sea-level flat tile)",
+      R.river_candidates([{"tile": 7, "hilliness": "Flat", "swampiness": 0, "elevation": 0,
+                           "temperature": 16, "lat": 20, "biome": "TemperateForest"}]) == [7])
+
+
+class SecondMapInfoNoneWorld(FakeWorld):
+    """Candidate map_info succeeds, but post-site map_info is unanswered (None)."""
+    def __init__(self, tiles):
+        FakeWorld.__init__(self, tiles)
+        self.mi_n = 0
+
+    def call(self, tool, **kw):
+        if tool == "jawa/map_info":
+            self.mi_n += 1
+            if self.mi_n >= 2:
+                self.calls.append((tool, kw))
+                return None
+        return FakeWorld.call(self, tool, **kw)
+
+
+_wm = SecondMapInfoNoneWorld({102: (FAST, ["north", "west", "east"], False)})
+_rcm, _ = run_main(_wm)
+check("main can-fail: an unanswered post-site map_info fails the site (exit 3), never silently defaults sizeX",
+      _rcm == 3, "rc %s" % (_rcm,))
 # RIVER_SWEEP_FIX_COLONISTS_RETURN_AS_NPCS: the returns_home row's same-pawn predicate, on the live R3.c shape.
 _b = {"thingIdNumber": 54279, "thingId": "Human54279", "name": "Ann Lee", "kindDef": "Colonist", "faction": "PlayerColony",
       "apparel": [{"def": "Apparel_Pants"}, {"def": "Apparel_BasicShirt"}], "equipment": [{"def": "Gun_Revolver"}]}

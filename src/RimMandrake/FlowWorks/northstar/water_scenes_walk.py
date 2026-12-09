@@ -1273,14 +1273,15 @@ def run_S5(w):
     expect_line(w, "S5", "S5.a", "A: canal squares wet at once, most %d of 10; pulses where pond+canal != %d dL (+-%d): %s; a canal "
                 "square above 10,000 dL at: %s; not one run at: %s" % (
                     max(wetA), TOT_A, tolA, badA[:8] or "none", over[:8] or "none", brokenA[:8] or "none"),
-                None if not totA else (not badA and not over and not brokenA),
+                False if (badA or over or brokenA) else (None if len(totA) < len(h) or not all_read(h, g["canalA"]) else True),
                 level="level water wets all 10 at one depth (%s dL = 0.237 m each)" %
                 _r(exA_can))
     stA = [x["a"] for _, _, x in h if x["a"] is not None]
     pondA20 = h[20][2]["a"] if len(h) > 20 else None
+    canalA20_read = len(h) > 20 and all(dl_of(h[20][1], c) is not None for c in g["canalA"])
     expect_line(w, "S5", "S5.b", "pond A %s -> %s dL, lowest %s; at pulse 20 %s dL (doc: 312,632 dL at pulse 20, surface -0.263 m)" % (
         sA0, stA[-1] if stA else None, min(stA) if stA else None, pondA20),
-        None if not stA or sA0 is None or exA_pond is None else (
+        None if not stA or sA0 is None or exA_pond is None or pondA20 is None or not canalA20_read else (
             stA[-1] < sA0 and min(stA) >= 27 * LEVEL_UNITS - TOL_DL and near(pondA20, exA_pond * 9, 10)
             and all(near(dl_of(h[20][1], c), exA_can, 1) for c in g["canalA"])),
         level="pond %s dL (9 x %s), each canal square %s dL; surface -0.263 m" % (
@@ -1294,10 +1295,11 @@ def run_S5(w):
     cB10 = dl_sum(h[k10][1], g["canalB"])
     totB10 = None if cB10 is None or h[k10][2]["b"] is None else h[k10][2]["b"] + cB10
     wetB_ever = sorted({i + 1 for _, m, _ in h for i, c in enumerate(g["canalB"]) if wet(m, c)})
+    canalB14_read = h[k14][2]["b"] is not None and all(dl_of(h[k14][1], c) is not None for c in g["canalB"])
     expect_line(w, "S5", "S5.c", "B canal cells ever wet %s; pond B lowest %s dL (start %s); total at pulse 10 = %s dL; at pulse 14 canal "
                 "squares %s dL, pond %s dL" % (wetB_ever or "none", min(stB) if stB else None, sB0, totB10,
                                                dl_str(h[k14][1], g["canalB"]), h[k14][2]["b"]),
-                None if not stB or totB10 is None or exB_can is None else (
+                None if not stB or totB10 is None or exB_can is None or not canalB14_read else (
                     min(stB) >= 3 * LEVEL_UNITS - TOL_DL and near(totB10, TOT_B, 11)
                     and all(near(dl_of(h[k14][1], c), exB_can, 1) for c in g["canalB"]) and near(h[k14][2]["b"], exB_pond, 1)),
                 level="level water lays %s dL (4.5 cm) on all 10 squares, pond %s dL" % (

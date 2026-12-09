@@ -318,32 +318,39 @@ def main(argv=None):
         save()
         print("lines proof: %s missing -> every row UNMEASURED/HARNESS -> %s" % (LPROOF, out))
         return 2
-    if not a.mock:
-        rect = (max(ox - 14, 1), max(oz - 8, 1), 36, 116)
-        res["site_calm"] = V.site_calm(B)   # TESTENV_PREFLIGHT_HARDEN_TRISPIKE_AT_ARM: map-gen hostiles/hives stop safe_advance at arm
-        B.call("jawa/kill_hostiles")
-        B.call("jawa/static_call", type="RimMandrake.FlowWorks.RM_NorthstarProofs", method="ProofResetRect",
-               args="%d;%d;%d;%d" % rect)
-        site_rows = []
-        with V.scope("site"):
-            V.prepare_site(B, rect, site_rows, "lines_site")
-        bad = [r for r in site_rows if r.get("status") not in (None, "PASS")]
-        if bad:
-            for rid in only:
-                row(rid, "UNMEASURED", {"why": "site not prepared", "rect": rect, "site": bad[:3]}, cls="SITE")
-            return 2
-        B.call("rimworld/set_god_mode", enabled=True)
+    try:
+        if not a.mock:
+            rect = (max(ox - 14, 1), max(oz - 8, 1), 36, 116)
+            res["site_calm"] = V.site_calm(B)   # TESTENV_PREFLIGHT_HARDEN_TRISPIKE_AT_ARM: map-gen hostiles/hives stop safe_advance at arm
+            B.call("jawa/kill_hostiles")
+            B.call("jawa/static_call", type="RimMandrake.FlowWorks.RM_NorthstarProofs", method="ProofResetRect",
+                   args="%d;%d;%d;%d" % rect)
+            site_rows = []
+            with V.scope("site"):
+                V.prepare_site(B, rect, site_rows, "lines_site")
+            bad = [r for r in site_rows if r.get("status") not in (None, "PASS")]
+            if bad:
+                for rid in only:
+                    row(rid, "UNMEASURED", {"why": "site not prepared", "rect": rect, "site": bad[:3]}, cls="SITE")
+                return 2
+            B.call("rimworld/set_god_mode", enabled=True)
 
-    ctx = dict(a=a, B=B, P=P, xz=xz, row=row, lproof=lproof, sproof=sproof, dproof=dproof, counters=counters, delta=delta,
-               dig=dig, build=build, ticks=ticks, poll=poll, spawn=spawn, pawns=pawns, things=things, lamp_on=lamp_on, lamp_dark=lamp_dark,
-               trench=trench, lay=lay, hose=hose, power_line=power_line, res=res, save=save)
-    for rid in ROW_IDS:
-        if rid in only:
-            print("== row %s" % rid, flush=True)
-            with V.scope(rid):
-                SCENES[rid](ctx)
-    res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-    save()
+        ctx = dict(a=a, B=B, P=P, xz=xz, row=row, lproof=lproof, sproof=sproof, dproof=dproof, counters=counters, delta=delta,
+                   dig=dig, build=build, ticks=ticks, poll=poll, spawn=spawn, pawns=pawns, things=things, lamp_on=lamp_on, lamp_dark=lamp_dark,
+                   trench=trench, lay=lay, hose=hose, power_line=power_line, res=res, save=save)
+        for rid in ROW_IDS:
+            if rid in only:
+                print("== row %s" % rid, flush=True)
+                with V.scope(rid):
+                    SCENES[rid](ctx)
+    finally:
+        if "site_calm" in res:
+            try:
+                res["site_calm_restore"] = V.site_calm_restore(B)
+            except Exception as ex:  # noqa: BLE001 - a restore failure is recorded, never hides the rows
+                res["site_calm_restore"] = "RAISED %r" % ex
+        res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        save()
     if a.mock:
         bad = [r["id"] for r in rows if r["detail"].get("mock") != "PASS"]
         print("MOCK: lines proof: %d rows, mock verdicts not PASS: %s -> %s" % (len(rows), bad or "none", out))
@@ -493,7 +500,7 @@ def cord_deck_lamp(ctx):
     kc, tc = lproof("ProofCord", xz(P(2, 48)))
     kn, tn = lproof("ProofCord", xz(P(-3, 48)))
     kp, tp = lproof("ProofPower", xz(lamp))
-    good = bool(on) and kc.get("line") == "Lying_on_a_bridge_deck." and kp.get("net") == kn.get("net") != "-1"
+    good = bool(on) and kc.get("line") == "Lying_on_a_bridge_deck." and kp.get("net") is not None and kp.get("net") == kn.get("net") != "-1"
     row("CORD_DECK_LAMP_LIT", "PASS" if good else "FAIL",
         {"lampOn": bool(on), "poweredAfterTicks": waited, "deckCord": tc, "lamp": tp, "nearCord": tn})
 
@@ -626,7 +633,7 @@ def ladder_drain(ctx):
     V.require(up.get("success") is True and "raised=True" in str(up.get("result")), "the ladder was raised", up, cls="SITE")
     ctx["ticks"](300)
     kh1, th1 = ctx["hose"](reel)
-    stays = kh1.get("laid") == "True" and kh1.get("geom") == kh0.get("geom") and kh1.get("cut") == "False"
+    stays = kh1.get("laid") == "True" and kh0.get("geom") is not None and kh1.get("geom") == kh0.get("geom") and kh1.get("cut") == "False"
     good = kh0.get("laid") == "True" and (num(kh0, "ladders") or 0) >= 1 and drained and stays
     row("LADDER_HOSE_DRAINS_RAISED_STAYS", "PASS" if good else "FAIL",
         {"lay": ly, "hoseBefore": th0, "pumpPoweredAfterTicks": pw, "pit": [tw0, tw1], "tank": [u0, u1], "raise": up.get("result"),

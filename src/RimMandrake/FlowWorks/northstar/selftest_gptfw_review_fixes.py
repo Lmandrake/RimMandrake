@@ -42,6 +42,16 @@ def t_station_reach():
     check("5.4 an unread fill after the wait is no channel fall",
           S.moved(dict(good, kv={"tank": "RM_Liquid_Water:0"}, water1=[None, None])) == (False, 0))
     check("5.4 a real channel fall still moves", S.moved(dict(good, water1=[9, 12]))[0] is True)
+    # Scene A: unreadable rig / missing tank / dry channel is UNMEASURED/SITE, never a MOD FAIL
+    check("5.4 scene A tank=none with no draw -> UNMEASURED", S.grade_draws_at_4(none_tank)[:2] == ("UNMEASURED", "SITE"))
+    check("5.4 scene A dry channel with no draw -> UNMEASURED",
+          S.grade_draws_at_4(dict(good, water0=[0, 0], water1=[0, 0]))[:2] == ("UNMEASURED", "SITE"))
+    check("5.4 scene A readable rig with no draw -> FAIL", S.grade_draws_at_4(good)[:2] == ("FAIL", "MOD"))
+    # Scene B: a confirmed draw at 5 is FAIL/MOD even if one water cell was unread or power dropped
+    drew_blind = dict(good, kv={"tank": "RM_Liquid_Water:500", "running": "False"}, water1=[10, None])
+    check("5.4 scene B confirmed draw at 5 with unread cell -> FAIL (never hidden behind UNMEASURED)",
+          S.grade_skips_at_5(drew_blind)[:2] == ("FAIL", "MOD"))
+    check("5.4 scene B readable wet channel with no draw -> PASS", S.grade_skips_at_5(good)[:2] == ("PASS", "MOD"))
 
 
 def t_s3():

@@ -207,7 +207,10 @@ def restore_storyteller(B, prior):
     """Put enableStoryteller back to what the run found; -> (ok, note). Reads the reply back: a refused set is not a restore."""
     if prior is None:
         return False, "prior value was never read (UNMEASURED): storyteller left as the run set it"
-    r = B.call("jawa/debug_settings", action="set", field="enableStoryteller", value=bool(prior)) or {}
+    try:
+        r = B.call("jawa/debug_settings", action="set", field="enableStoryteller", value=bool(prior)) or {}
+    except Exception as ex:  # noqa: BLE001 - a failed restore is reported, never masks the body or skips save()
+        return False, "restore of enableStoryteller to %s raised %s: %s" % (prior, type(ex).__name__, ex)
     if r.get("success") is True and r.get("valueAfter") == bool(prior):
         return True, "enableStoryteller restored to %s" % prior
     return False, "restore of enableStoryteller to %s NOT confirmed: %s" % (prior, json.dumps(r, default=str)[:200])
@@ -419,6 +422,39 @@ def rule_verdict(kind, gate, filled, used_tick, idlers, left, shot):
     return "PASS" if not filled and not idlers and (left or shot) else "FAIL"
 
 
+def scar_repair_verdict(reps, dug):
+    """LADDER_PARITY_BREACH_SCAR_REPAIR -> (status, good_keys). Parses tokens so digTarget=1 never matches digTarget=10,
+    and distinguishes ERROR/REFUSED/unparsed replies (UNMEASURED) from measured failures (FAIL wins over UNMEASURED). Pure."""
+    if not reps:
+        return "UNMEASURED", []
+    good, failed, unmeasured = [], [], []
+    for k_, v_ in reps.items():
+        txt = str(v_ or "")
+        kv = dict(t_.split("=", 1) for t_ in txt.split() if "=" in t_)
+        want = dug.get(tuple(int(q) for q in k_.split(",")))
+        if txt.startswith(("ERROR ", "REFUSED")) or "accepted" not in kv or want is None:
+            unmeasured.append(k_)
+        elif kv.get("accepted") == "True" and kv.get("digTarget") == str(want):
+            good.append(k_)
+        else:
+            failed.append(k_)
+    if failed:
+        return "FAIL", good
+    if unmeasured:
+        return "UNMEASURED", good
+    return "PASS", good
+
+
+def exit_code(rows):
+    """1 on any FAIL; 2 if no verdict row passed (empty or all UNMEASURED); else 0. Pure."""
+    st = [r.get("status") for r in rows or [] if r.get("status") != "MEASURED"]
+    if "FAIL" in st:
+        return 1
+    if not st or "PASS" not in st:
+        return 2
+    return 0
+
+
 def set_setting(B, typ, field, value):
     """jawa/mod_settings_field set, then a get: (True, after) only when the read-back equals what was asked."""
     try:
@@ -508,6 +544,7 @@ def _run(argv, hold):
     res = {"script": "raid_trench_proof.py", "mode": "live", "rows": rows, "samples": samples, "log": log}
 
     def save():
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         with open(a.out + ".tmp", "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1, default=str)
         os.replace(a.out + ".tmp", a.out)
@@ -702,14 +739,16 @@ def _run(argv, hold):
     else:
         if a.carriers:
             res["ladderChance"] = parity(B, "chance:100")
-        fr = B.call("jawa/fire_raid", dryRun=False, points=a.points) or {}
-        say("raid fired: success=%s %s" % (fr.get("success"), json.dumps(fr, default=str)[:300]))
+        try:
+            fr = B.call("jawa/fire_raid", dryRun=False, points=a.points) or {}
+            say("raid fired: success=%s %s" % (fr.get("success"), json.dumps(fr, default=str)[:300]))
+            txt_c = parity(B, "carriers") if a.carriers else None
+        finally:
+            if a.carriers:
+                was = next((t_[4:] for t_ in str(res.get("ladderChance")).split() if t_.startswith("was=")), None)
+                res["ladderChanceRestore"] = parity(B, "chance:%s" % was) if was is not None else "NOT RESTORED (no prior read)"
         if a.carriers:
-            # PostProcessSpawnedPawns hands the ladders out as the raid spawns: read them now, then restore the chance
-            txt_c = parity(B, "carriers")
-            was = next((t_[4:] for t_ in str(res["ladderChance"]).split() if t_.startswith("was=")), None)
-            res["ladderChanceRestore"] = parity(B, "chance:%s" % was) if was is not None else "NOT RESTORED (no prior read)"
-            kv = dict(t_.split("=", 1) for t_ in txt_c.split() if "=" in t_)
+            kv = dict(t_.split("=", 1) for t_ in (txt_c or "").split() if "=" in t_)
             try:
                 nr, nc = int(kv.get("raiders")), int(kv.get("carriers"))
                 st_c = "PASS" if nr >= 2 and 1 <= nc < nr else "FAIL"
@@ -921,9 +960,8 @@ def _run(argv, hold):
     if filled:
         # LADDER_PARITY: each filled square carries its scar at the dug depth; the real designator orders it dug back
         reps = {"%d,%d" % (x, z): parity(B, "repair:%d,%d" % (x, z)) for x, z, _d in filled}
-        good = [k_ for k_, v_ in reps.items()
-                if "accepted=True" in v_ and "digTarget=%s" % dug.get(tuple(int(q) for q in k_.split(","))) in v_]
-        row("LADDER_PARITY_BREACH_SCAR_REPAIR", "PASS" if len(good) == len(reps) else "FAIL",
+        st_rep, _good = scar_repair_verdict(reps, dug)
+        row("LADDER_PARITY_BREACH_SCAR_REPAIR", st_rep,
             {"repairs": reps, "dug": {"%d,%d" % k_: v_ for k_, v_ in dug.items() if "%d,%d" % k_ in reps},
              "bar": "every filled square: Repair breach accepted, dig-to target = the depth it was dug to"})
     elif a.no_ladders and a.depth <= (fill_line or 0):
@@ -931,8 +969,14 @@ def _run(argv, hold):
     if a.trees:
         spots = res.get("treeSpots") or []
         try:
-            left = sum(1 for x_, z_ in spots if (B.call("jawa/list_things", defName=TREE_DEF, rect="%d,%d,1,1" % (x_, z_),
-                                                       limit=2) or {}).get("things"))
+            left = 0
+            for x_, z_ in spots:
+                lt_t = B.call("jawa/list_things", defName=TREE_DEF, rect="%d,%d,1,1" % (x_, z_), limit=2) or {}
+                if lt_t.get("success") is not True or not isinstance(lt_t.get("things"), list):
+                    left = None
+                    break
+                if lt_t["things"]:
+                    left += 1
             stumps = [t_.get("def") for x_, z_ in spots for t_ in (B.call("jawa/list_things", rect="%d,%d,1,1" % (x_, z_),
                       limit=5) or {}).get("things") or [] if "stump" in str(t_.get("def") or t_.get("defName")).lower()]
         except Exception as ex:  # noqa: BLE001 - an unknown-outcome client refuses later calls (see jobTrace)
@@ -953,7 +997,7 @@ def _run(argv, hold):
                     "raider used them (in the trench or on the island) -- no stall"})
     save()
     say("result: %s" % a.out)   # not relpath: under python.exe an out on D: vs a \\wsl.localhost REPO raises ValueError
-    return 0
+    return exit_code(rows)
 
 
 if __name__ == "__main__":

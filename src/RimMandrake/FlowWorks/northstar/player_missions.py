@@ -664,7 +664,7 @@ def read_dest_tanks(B, tank_def, dest):
     the tank's cell. The read is bound to the tank's ThingID: if the selection names other ThingIDs and not this
     one, the units belong to something else and the read is discarded (units None)."""
     lt = B.call("jawa/list_things", {"defName": tank_def, "rect": rect_str(dest), "limit": TANK_LIST_LIMIT})
-    if not isinstance(lt, dict) or "things" not in lt:
+    if not isinstance(lt, dict) or lt.get("success") is False or "things" not in lt:
         return None, False
     things = lt["things"] or []
     if "isCompleteList" in lt:
@@ -737,7 +737,7 @@ def prisoners_held(B):
     """Ids of the colony's prisoners now. Raises when the reply cannot say (no `pawns`, or a truncated page on
     which a prisoner could have fallen off) -- never an empty list that reads as "no prisoner"."""
     pr = B.call("jawa/pawn_roles", {"faction": "nonplayer", "limit": PRISONER_LIMIT})
-    if not isinstance(pr, dict) or "pawns" not in pr:
+    if not isinstance(pr, dict) or pr.get("success") is False or "pawns" not in pr:
         raise RuntimeError("pawn_roles answered without pawns: %s" % str(pr)[:200])
     if pr.get("truncated"):
         raise RuntimeError("pawn_roles truncated %s rows at limit=%d" % (pr["truncated"], PRISONER_LIMIT))
@@ -779,13 +779,19 @@ def goal_check(B, run):
             seen = track_prisoners(run.get("prisoner_seen"), held, t)
             kept = [i for i, f in seen.items() if t is not None and t - f >= g["hold_ticks"]]
             ev = {"prisoners": held, "firstSeenTick": seen, "now": t, "holdTicks": g["hold_ticks"], "heldLongEnough": kept}
+            if held and t is None:
+                ev["why"] = "rimworld/get_game_info gave no ticksGame while prisoners are held"
+                return "UNMEASURED", ev
             return ("PASS" if kept else "FAIL"), ev
         if g["kind"] == "chain":
             ev = {}
             far = rects[g["far_bank"]]
             col = B.call("rimworld/list_colonists", {"currentMapOnly": True})
-            across = [c.get("name") for c in (col.get("colonists") or [])
-                      if c.get("position") and in_rect(int(c["position"]["x"]), int(c["position"]["z"]), far)]
+            if not isinstance(col, dict) or col.get("success") is False or "colonists" not in col:
+                across = None
+            else:
+                across = [c.get("name") for c in (col.get("colonists") or [])
+                          if c.get("position") and in_rect(int(c["position"]["x"]), int(c["position"]["z"]), far)]
             ev["colonistsOnFarBank"] = across
             # includeCorpses: a dead colonist lies in a Corpse and is not in AllPawnsSpawned (JawaBenchTerrainTools.cs)
             pw = B.call("jawa/list_pawns", {"faction": "player", "includeHealth": True, "includeCorpses": True})
@@ -836,6 +842,9 @@ def goal_check(B, run):
             if gone:
                 ev["why"] = "colonists from the start roster are gone (dead and removed, or off the map): %s" % gone[:5]
                 return "FAIL", ev
+            if across is None and bool(best) and not hurt:
+                ev["why"] = "rimworld/list_colonists answered without colonists: far bank unread"
+                return "UNMEASURED", ev
             if hurt is None and bool(across) and bool(best):
                 ev["why"] = "jawa/list_pawns gave no pawns or no health block: injuries unread"
                 return "UNMEASURED", ev

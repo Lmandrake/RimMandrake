@@ -122,6 +122,18 @@ def new_lines(before, after):
     return out
 
 
+def merge_lines(seen, cur_new):
+    """Accumulate new lines across samples without double-counting lines still in the ring or losing expired ones."""
+    out = list(seen or [])
+    rem = list(seen or [])
+    for line in cur_new or []:
+        if line in rem:
+            rem.remove(line)
+        else:
+            out.append(line)
+    return out
+
+
 def escape_verdict(raised, lowered):
     """Pure verdict of the escape scene. Each phase: {"ladder": ProofLadder kv, "prisoner": bool read back, "startInPit": bool,
     "trail": [{"t", "inPit", "gone", "dead", "job"}], "escapeMsgs": int, "escapeJob": bool (a Goto sampled), "may":
@@ -144,6 +156,10 @@ def escape_verdict(raised, lowered):
             why = "the pawn is not the colony's prisoner (read back)"
         elif not trail:
             why = "no samples"
+        elif ph.get("startUnreadable") or any(s.get("unreadable") for s in trail):
+            det["why"] = "jawa/list_pawns unreadable"
+            rows.append((rid, "UNMEASURED", "HARNESS", det))
+            continue
         elif any(s.get("dead") for s in trail):
             why = "the prisoner died"
         elif not ph.get("startInPit"):
@@ -190,7 +206,10 @@ def run_escape(a, B, V, res, row, all_rows, step, P):
         return str(r.get("result") if r.get("result") is not None else "")
 
     def state():
-        ps = {p.get("id"): p for p in (B.call("jawa/list_pawns", limit=400, includeCorpses=True) or {}).get("pawns") or []}
+        lp = B.call("jawa/list_pawns", limit=400, includeCorpses=True)
+        if not isinstance(lp, dict) or lp.get("success") is False or "pawns" not in lp:
+            return {"unreadable": True, "gone": False, "inPit": None, "dead": False}
+        ps = {p.get("id"): p for p in lp.get("pawns") or []}
         p = ps.get(pid)
         if p is None:  # list_pawns lists spawned pawns and corpses: absent = off the map (an escape ends at the edge)
             return {"gone": True, "inPit": False, "dead": False}
@@ -207,6 +226,7 @@ def run_escape(a, B, V, res, row, all_rows, step, P):
         step(2)
         s0 = state()
         ph = {"ladder": ladder, "prisoner": is_prisoner, "startInPit": bool(s0.get("inPit") and not s0.get("gone")),
+              "startUnreadable": bool(s0.get("unreadable")),
               "may": kv(sc(LADP, "ProofLadderParity", "may:%d,%d,%d" % (num, foot[0], foot[1]))) if num else {}}
         before = escape_lines(B.call("rimworld/list_messages", limit=200))
         trail, t, msgs = [], 0, []
@@ -217,8 +237,9 @@ def run_escape(a, B, V, res, row, all_rows, step, P):
             pr = B.call("jawa/attack_target_probe", pawn=pid, maxDist=60, _answer=True) or {}
             s.update({"t": t, "job": pr.get("curJob")})
             trail.append(s)
-            msgs = new_lines(before, escape_lines(B.call("rimworld/list_messages", limit=200)))
-            if s.get("dead") or (stop_out and (msgs or s["job"] == "Goto") and (s["gone"] or not s["inPit"])):
+            msgs = merge_lines(msgs, new_lines(before, escape_lines(B.call("rimworld/list_messages", limit=200))))
+            if s.get("dead") or (stop_out and not s.get("unreadable") and (msgs or s["job"] == "Goto")
+                                 and (s["gone"] or not s["inPit"])):
                 break
         ph.update({"trail": trail, "escapeMsgs": len(msgs), "escapeText": msgs[:3],
                    "escapeJob": any(s_.get("job") == "Goto" for s_ in trail)})
@@ -356,9 +377,14 @@ def main(argv=None, bridge=None, validation=None):
                 hits.append((d, t.get("x"), t.get("z")))
         return hits
 
-    def victim_state(who=None):
-        ps = {p.get("id"): p for p in (B.call("jawa/list_pawns", limit=400, includeCorpses=True) or {}).get("pawns") or []}
-        p = ps.get(who or victim) or {}
+    def victim_state(who):
+        if not who:
+            return (None, None), None, None, None
+        lp = B.call("jawa/list_pawns", limit=400, includeCorpses=True)
+        if not isinstance(lp, dict) or lp.get("success") is False or "pawns" not in lp:
+            return (None, None), None, None, None
+        ps = {p.get("id"): p for p in lp.get("pawns") or []}
+        p = ps.get(who) or {}
         return (p.get("x"), p.get("z")), p.get("downed"), p.get("dead"), p.get("spawned")
     control_moved = None
 
@@ -368,9 +394,9 @@ def main(argv=None, bridge=None, validation=None):
         step(250)
         t += 250
         lad = ladder_in_pit()
-        pos, downed, dead, spawned = victim_state()
+        pos, downed, dead, spawned = victim_state(victim)
         cpos = victim_state(control)
-        if control_moved is None and (cpos[0] != P(13, 3) or cpos[3] is False):
+        if control_moved is None and ((cpos[0][0] is not None and cpos[0] != P(13, 3)) or cpos[3] is False):
             control_moved = t
         jobs = []
         for r_ in rescuers:

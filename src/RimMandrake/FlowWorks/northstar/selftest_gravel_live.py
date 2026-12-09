@@ -80,6 +80,14 @@ check("job_gate accepts the expected job", G.job_gate(P, {"accepted": True}, "RM
 check("job_gate refuses a different job", not G.job_gate(P, {"accepted": True}, "RM_DigCanalJob")[0])
 check("job_gate refuses a refused order", not G.job_gate(P, {"accepted": False}, "RM_FillInCanalJob")[0])
 
+check("parse_ledger: 5-column success parses to 5 ints", G.parse_ledger({"success": True, "result": "1;2;3;4;5"}) == [1, 2, 3, 4, 5])
+check("parse_ledger: failed response returns None", G.parse_ledger({"success": False, "result": "0;0;0;0;0"}) is None)
+check("parse_ledger: short (<5) ledger returns None instead of crashing index [3]/[4]", G.parse_ledger({"success": True, "result": "0;0;0"}) is None)
+check("exit_code: PASS + UNMEASURED -> 2, not 1", G.exit_code([{"status": "PASS"}, {"status": "UNMEASURED"}]) == 2)
+check("exit_code: FAIL beats UNMEASURED -> 1", G.exit_code([{"status": "UNMEASURED"}, {"status": "FAIL"}]) == 1)
+check("exit_code: empty rows -> 2, never vacuous 0", G.exit_code([]) == 2)
+check("exit_code: all PASS -> 0", G.exit_code([{"status": "PASS"}]) == 0)
+
 _here = os.path.dirname(os.path.abspath(__file__))
 _schemas = json.load(open(os.path.join(_here, "..", "..", "Utils", "northstar_driver", "tool_schemas.json")))["tools"]
 _tree = ast.parse(open(os.path.join(_here, "gravel_live.py")).read())

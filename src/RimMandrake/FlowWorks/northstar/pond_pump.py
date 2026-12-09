@@ -83,9 +83,18 @@ def refill_verdict(trace, s_after_draw, receded_after_draw):
     return ("PASS" if (s_max > s_after_draw + EPS and r_min < receded_after_draw) else "FAIL"), d
 
 
+def body_read(r):
+    """(ok, body_dict) from jawa/flowworks_body_report: ok=False on bridge error, ok=True with {} when the body is gone."""
+    if not isinstance(r, dict) or r.get("success") is not True:
+        return False, {}
+    return True, r.get("body") or {}
+
+
 def drain_verdict(trace, terrain_after, tank_full=False):
     """(drain status, stage status, detail) for phase C. trace: [{units, stock}] from before the first drain cycle to the
     end; terrain_after: {cell: terrainDefName} of the pond squares after the drain."""
+    if trace and (trace[-1].get("units") is None or trace[-1].get("stock") is None):
+        return "UNMEASURED", "UNMEASURED", {"why": "final tank/stock read in the drain window returned nothing"}
     pts = [t for t in trace if t.get("units") is not None and t.get("stock") is not None]
     if len(pts) < 2:
         return "UNMEASURED", "UNMEASURED", {"why": "fewer than two tank+stock reads in the drain window"}
@@ -117,7 +126,7 @@ def engine_gate(v):
 
 
 # ============================================================================ live
-def main():
+def main(argv=None, bridge=None, validation=None, powered=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=None)
     ap.add_argument("--origin", default="180,40")
@@ -126,16 +135,20 @@ def main():
     ap.add_argument("--refill-days", type=float, default=2.0)
     ap.add_argument("--drain", action="store_true", help="phase C (pump the pond dry) instead of phase B")
     ap.add_argument("--drain-cycles", type=int, default=120)
-    a = ap.parse_args()
-    import proof_hose as PH           # noqa: E402  (bridge-side imports only on a live run)
-    V = PH.V
+    a = ap.parse_args(argv)
+    if bridge is None or validation is None or powered is None:
+        import proof_hose as PH           # noqa: E402  (bridge-side imports only on a live run)
+    V = validation or PH.V
     S_FW = "RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings"
-    B = PH.PB()
+    B = bridge or PH.PB()
+    _powered = powered or PH._powered
     out = a.out or os.path.join(HERE, "pond_pump_result_%s.json" % time.strftime("%Y%m%dT%H%M%S"))
     rows = []
     res = {"script": "pond_pump.py", "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows, "args": vars(a)}
 
     def save():
+        if os.path.dirname(out):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out + ".tmp", "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1, default=str)
         os.replace(out + ".tmp", out)
@@ -193,8 +206,7 @@ def main():
     res["settings_before"] = before
 
     def body():
-        r = B.call("jawa/flowworks_body_report", x=probe[0], z=probe[1], classify=False) or {}
-        return r.get("body") or {}
+        return body_read(B.call("jawa/flowworks_body_report", x=probe[0], z=probe[1], classify=False))
 
     def units():
         r = B.hp("tank:%d,%d" % tank)
@@ -225,14 +237,14 @@ def main():
             row("POND_PUMP_pond_limited", "UNMEASURED", "SITE", {"body": b0})
             return 2
         row("POND_PUMP_pond_limited", "PASS", "SITE", {"body": b0})
-        bad = [f for f, v in (("refillEnabled", False), ("liquidPumpEnabled", True)) if sset(f, v).get("success") is False]
+        bad = [f for f, v in (("refillEnabled", False), ("liquidPumpEnabled", True)) if not sset(f, v).get("success")]
         if bad:        # refill left on during the draw would break conservation and read as a MOD FAIL
             row("POND_PUMP_draw_conserves", "UNMEASURED", "HARNESS", {"why": "mod_settings_field set refused", "fields": bad})
             return 2
         bb = B.call("jawa/build_batch", ops="RM_LiquidPump:%d,%d;Battery:%d,%d;RM_UniversalPipe:%d,%d;RM_UniversalPipe:%d,%d;"
                     "RM_LiquidTank:%d,%d" % (pump + battery + P(3, 8) + P(3, 9) + tank), faction="player", wipeExisting=False) or {}
         res["build"] = {k: bb.get(k) for k in ("success", "built", "failed")}
-        if bb.get("success") is False or bb.get("failed"):   # no pump/tank would read as "the tank gained nothing" = a MOD FAIL
+        if not bb.get("success") or bb.get("failed"):   # no pump/tank would read as "the tank gained nothing" = a MOD FAIL
             row("POND_PUMP_draw_conserves", "UNMEASURED", "SITE", {"why": "build_batch failed", "build": res["build"]})
             return 2
         B.ticks(2)
@@ -240,16 +252,17 @@ def main():
         bid = ((lt.get("things") or [{}])[0]).get("id")
         if bid is not None:
             B.call("jawa/battery_set", thing=bid, mode="setPct", value=1.0)
-        pw = PH._powered(B, pump)
+        pw = _powered(B, pump)
         res["pumpPoweredAfterTicks"] = pw
-        u0, s0b = units(), body()
-        s0 = s0b.get("stock")
-        trace = [{"tick": tg(), "units": u0, "stock": s0, "receded": s0b.get("recededCount")}]
+        u0 = units()
+        ok0, s0b = body()
+        s0 = s0b.get("stock") if ok0 else None
+        trace = [{"tick": tg(), "units": u0, "stock": s0, "bodyOk": ok0, "receded": s0b.get("recededCount")}]
         for _ in range(a.cycles):
             B.ticks(250)
-            bd = body()
-            trace.append({"tick": tg(), "units": units(), "stock": bd.get("stock"), "receded": bd.get("recededCount"),
-                          "pump": B.hp("pump:%d,%d" % pump).get("status")})
+            ok_b, bd = body()
+            trace.append({"tick": tg(), "units": units(), "stock": bd.get("stock") if ok_b else None, "bodyOk": ok_b,
+                          "receded": bd.get("recededCount"), "pump": B.hp("pump:%d,%d" % pump).get("status")})
         u1, s1 = trace[-1]["units"], trace[-1]["stock"]
         st, det = draw_verdict(u0, u1, s0, s1)
         if pw is None and st != "PASS":
@@ -259,16 +272,17 @@ def main():
         res["terrain_after_draw"] = terrain()
         if a.drain:
             # ---- phase C (POND_PUMP_FIX_LAST_DROP_COUNTS): pump the pond to its last decilitre
-            # from BEFORE phase A's first cycle (a small pond may already be dry); a body report with no body is a pumped-dry
-            # pond here (stock 0, bodyGone), the same reading the drain loop below gives it
-            tc = [dict(t_, stock=0.0, bodyGone=True) if t_.get("stock") is None and t_.get("units") is not None else dict(t_)
+            # from BEFORE phase A's first cycle (a small pond may already be dry); a successful body report with no body is a
+            # pumped-dry pond (stock 0, bodyGone), while a failed bridge call stays stock=None (UNMEASURED).
+            tc = [dict(t_, stock=0.0, bodyGone=True) if t_.get("bodyOk") and t_.get("stock") is None and t_.get("units") is not None else dict(t_)
                   for t_ in trace]
             still = 0
             for _ in range(a.drain_cycles):
                 B.ticks(250)
-                bd = body()
-                tc.append({"tick": tg(), "units": units(), "stock": bd.get("stock") if bd else 0.0,
-                           "bodyGone": not bd, "pump": B.hp("pump:%d,%d" % pump).get("status")})
+                ok_b, bd = body()
+                st_val = (bd.get("stock") if bd else 0.0) if ok_b else None
+                tc.append({"tick": tg(), "units": units(), "stock": st_val, "bodyOk": ok_b,
+                           "bodyGone": ok_b and not bd, "pump": B.hp("pump:%d,%d" % pump).get("status")})
                 if tc[-2]["stock"] is not None and tc[-2]["stock"] <= EPS:
                     break       # dry already (phase A emptied it): this read is the after-the-fact confirmation
                 if tc[-1]["stock"] is not None and tc[-1]["stock"] <= EPS:
@@ -289,17 +303,17 @@ def main():
         if gate:
             row("POND_PUMP_refill_rewets", gate, "SITE", gdet)
             return 2
-        bad = [f for f, v in (("liquidPumpEnabled", False),) if sset(f, v).get("success") is False]
+        bad = [f for f, v in (("liquidPumpEnabled", False),) if not sset(f, v).get("success")]
         if bad:
             row("POND_PUMP_refill_rewets", "UNMEASURED", "HARNESS", {"why": "pump could not be switched off", "fields": bad})
-            return 1
+            return 2
         B.ticks(260)
-        bd = body()
-        s_ad, r_ad = bd.get("stock"), bd.get("recededCount")
-        bad = [f for f, v in (("refillRateMultiplier", 5.0), ("refillEnabled", True)) if sset(f, v).get("success") is False]
+        ok_b, bd = body()
+        s_ad, r_ad = (bd.get("stock"), bd.get("recededCount")) if ok_b else (None, None)
+        bad = [f for f, v in (("refillRateMultiplier", 5.0), ("refillEnabled", True)) if not sset(f, v).get("success")]
         if bad:
             row("POND_PUMP_refill_rewets", "UNMEASURED", "HARNESS", {"why": "refill knobs not set", "fields": bad})
-            return 1
+            return 2
         tb = []
         left = int(a.refill_days * 60000)
         while left > 0:
@@ -310,9 +324,9 @@ def main():
                     B.call("jawa/pawn_need", pawn=p_["id"], action="need", need=need, level=1.0)
             B.ticks(min(5000, left))
             left -= 5000
-            bd = body()
-            tb.append({"tick": tg(), "stock": bd.get("stock"), "receded": bd.get("recededCount")})
-            if r_ad and bd.get("recededCount") is not None and bd["recededCount"] < r_ad:
+            ok_b, bd = body()
+            tb.append({"tick": tg(), "stock": bd.get("stock") if ok_b else None, "receded": bd.get("recededCount") if ok_b else None})
+            if r_ad and ok_b and bd.get("recededCount") is not None and bd["recededCount"] < r_ad:
                 break
         st, det = refill_verdict(tb, s_ad, r_ad)
         row("POND_PUMP_refill_rewets", st, "MOD", dict(det, trace=tb, tankAfter=units(), terrainAfter=terrain(),
@@ -320,7 +334,14 @@ def main():
         return 0 if all(r["status"] == "PASS" for r in rows if r["id"] in ("POND_PUMP_draw_conserves",
                                                                          "POND_PUMP_refill_rewets")) else 1
     finally:
-        res["settings_restored"] = {f: sset(f, before[f]).get("success") for f in FIELDS if before.get(f) is not None}
+        restored = {}
+        for f in FIELDS:
+            if before.get(f) is not None:
+                try:
+                    restored[f] = sset(f, before[f]).get("success")
+                except Exception as ex:  # noqa: BLE001
+                    restored[f] = repr(ex)
+        res["settings_restored"] = restored
         res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         save()
         print("result:", out)

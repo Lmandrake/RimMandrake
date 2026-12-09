@@ -590,7 +590,7 @@ def p_s1(s, P, sc):
         pts = [c for c in S.cells(plot["rect"]) if c not in body_cells]
         for (x, z), r in zip(pts, s.call_many([("jawa/flowworks_excavation_report", {"x": x, "z": z})
                                                for x, z in pts])):
-            if not isinstance(r, dict) or r.get("success") is False:
+            if not isinstance(r, dict) or r.get("success") is False or "depth" not in r:
                 raise RuntimeError("excavation_report %d,%d unreadable: %s" % (x, z, str(r)[:100]))
             if r.get("depth") or r.get("waterDl"):
                 bad.append("plot %s: %d,%d D=%s waterDl=%s" % (plot["id"], x, z, r.get("depth"), r.get("waterDl")))
@@ -641,6 +641,8 @@ def p_s3(s, P, sc):
     bad = ["%s=%s" % (k, r.get(k)) for k in ("excavatedCellCount", "sinkTransferredTotal", "overflowDestroyedTotal")
            if r.get(k) is None or float(r.get(k)) != 0.0]
     fl = _ok(s.call("jawa/list_things", defName="RM_FluidCanalFlood", limit=50), "list_things")
+    if "things" not in fl:
+        return row("P-S3", FAIL if bad else UNMEASURED, "; ".join(bad + ["list_things answered without things"]))
     if fl.get("isCompleteList") is False or fl.get("things"):
         bad.append("RM_FluidCanalFlood present: %d" % len(fl.get("things") or []))
     return row("P-S3", FAIL if bad else PASS, "; ".join(bad) or "no excavation, no flow totals, no flood Thing")
@@ -704,7 +706,9 @@ AUTOSAVE_OFF_DAYS = 14.0
 
 
 def p_e4(s, P, sc, fix=False):
-    pw = _ok(s.call("jawa/list_pawns", limit=500), "list_pawns").get("pawns") or []
+    lp = _ok(s.call("jawa/list_pawns", limit=500), "list_pawns")
+    pawns_unread = "pawns" not in lp
+    pw = (lp.get("pawns") or []) if not pawns_unread else []
     bad = ["map pawns present: %s" % [p.get("id") for p in pw][:5]] if pw else []
     prefs = S.read_prefs(P.prefs) if P.prefs and os.path.isfile(P.prefs) else {}
     a = prefs.get("autosaveIntervalDays")
@@ -715,13 +719,19 @@ def p_e4(s, P, sc, fix=False):
         _ok(s.call("jawa/prefs", autosaveIntervalDays=AUTOSAVE_OFF_DAYS), "prefs(autosaveIntervalDays)")
         prefs = S.read_prefs(P.prefs)
         a = prefs.get("autosaveIntervalDays")
+    unk = []
+    if pawns_unread:
+        unk.append("list_pawns answered without pawns")
     if a is None:
-        return row("P-E4", FAIL if bad else UNMEASURED, "; ".join(bad + ["autosave interval unreadable "
-                                                                         "(Prefs.xml autosaveIntervalDays)"]))
-    if float(a) < AUTOSAVE_OFF_DAYS:      # vanilla offers 0.05..14 days and jawa/prefs refuses 0: 14 is as off as it gets
+        unk.append("autosave interval unreadable (Prefs.xml autosaveIntervalDays)")
+    elif float(a) < AUTOSAVE_OFF_DAYS:      # vanilla offers 0.05..14 days and jawa/prefs refuses 0: 14 is as off as it gets
         bad.append("autosave every %s day(s) -- the working map must never be saved (want >= %s; jawa/prefs autosaveIntervalDays=14)"
                    % (a, AUTOSAVE_OFF_DAYS))
-    return row("P-E4", FAIL if bad else PASS, "; ".join(bad) or "roster empty; autosave off")
+    if bad:
+        return row("P-E4", FAIL, "; ".join(bad + unk))
+    if unk:
+        return row("P-E4", UNMEASURED, "; ".join(unk))
+    return row("P-E4", PASS, "roster empty; autosave off")
 
 
 def p_e5(s, P, sc, out_dir=None):
@@ -818,6 +828,9 @@ def run_live(s, P, seat, fix=False, only=None):
 
 
 def report(checks, allow_unmeasured=False, stream=sys.stdout):
+    if not checks:
+        stream.write("DIRTY SITE: 0 rows run\n")
+        return 1
     for c in checks:
         stream.write("%-10s %-4s %s\n" % (c.status, c.name, c.evidence))
     ok, bad, unk = verdict(checks, allow_unmeasured)
@@ -855,6 +868,11 @@ def main(argv=None):
     if a.cmd == "restore":
         print(json.dumps(S.restore_configs(a.manifest)))
         return 0
+    if a.only:
+        unknown = [r for r in a.only if r not in ROWS]
+        if unknown:
+            print("unknown --only row id(s): %s (known: %s)" % (", ".join(unknown), ", ".join(ROWS)))
+            return 2
     if a.sidecar:
         P.sidecar = a.sidecar
     if a.backup_manifest:

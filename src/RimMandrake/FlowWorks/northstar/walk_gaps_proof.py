@@ -173,7 +173,10 @@ def decon_verdict(before, after, cover_left, rider):
         return "UNMEASURED", "SITE"
     if before.get("held") != "False":
         return "UNMEASURED", "SITE"
-    fell = (num(after, "descents") or 0) - (num(before, "descents") or 0)
+    d0, d1 = num(before, "descents"), num(after, "descents")
+    if d0 is None or d1 is None or after.get("held") is None:
+        return "UNMEASURED", "HARNESS"
+    fell = d1 - d0
     named = str(rider).replace("Thing_", "") in str(after.get("last"))
     return ("PASS" if fell >= 1 and after.get("held") == "True" and named else "FAIL"), "MOD"
 
@@ -419,6 +422,8 @@ def main(argv=None):
                 json.dump(res, f, indent=1, default=str)
 
     def row(rid, st, det, cls="MOD"):
+        if rid not in only:
+            return
         st, cls, det = V.PRE.judge(st, cls, det)
         if st == "FAIL" and cls != "MOD":
             st = "UNMEASURED"
@@ -531,7 +536,13 @@ def main(argv=None):
         if mine:
             print("== scene %s (%s)" % (name, ",".join(mine)), flush=True)
             with V.scope(name):
-                fn(ctx, mine)
+                try:
+                    fn(ctx, mine)
+                except Exception as ex:  # noqa: BLE001 - a crashed scene is UNMEASURED/HARNESS, the run goes on
+                    done = {r["id"] for r in rows}
+                    for rid in mine:
+                        if rid not in done:
+                            row(rid, "UNMEASURED", {"why": "scene %s raised %r" % (name, ex)}, cls="HARNESS")
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     save()
     if a.mock:
@@ -565,7 +576,7 @@ def scene_cover(ctx, mine):
 
     def gone():
         lt = B.call("jawa/list_things", defName=COVER_DEF, rect="%d,%d,1,1" % cov, limit=1, _answer=True) or {}
-        return lt.get("success") is not False and not (lt.get("things") or [])
+        return lt.get("success") is True and isinstance(lt.get("things"), list) and not lt["things"]
     done, waited = ctx["poll"](gone, ctx["a"].job_ticks)
     ctx["ticks"](5)
     k1, t1 = ctx["trap"](rider)
@@ -718,9 +729,8 @@ def scene_tanks(ctx, mine):
     ctx["ticks"](300)
     u_b = units()
     if "TANKS_APART_HOLD" in mine:
-        st = "UNMEASURED" if None in u_a or None in u_b else ("PASS" if u_a == u_b else "FAIL")
-        row("TANKS_APART_HOLD", st, {"units": [u_a, u_b], "capacity": caps},
-            cls="MOD" if st != "UNMEASURED" else "HARNESS")
+        st_a, cls_a, d_a = tanks_verdict(u_a, u_b, caps)
+        row("TANKS_APART_HOLD", st_a, dict(d_a, units=[u_a, u_b], capacity=caps), cls=cls_a)
     ctx["build"](*["RM_UniversalPipe:%d,%d" % c for c in gap])
     ctx["ticks"](2)
     net = B.hp("net:%d,%d" % roots[0])

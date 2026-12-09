@@ -247,8 +247,8 @@ def style_group(w, gid, kind_label, base, size_, row, out_dir):
                 ok = None if None in rest else all(g == look for g in rest)
                 got = "%s (run: %s)" % (got, ", ".join(str(g) for g in rest))
         rots = [final_rot(w, d, c) if r["survived"] else None for r, c in zip(res, cells)]   # after the look was picked
-        if placed and ok is not None:        # every placed cell reads back the North we asked, as the module doc promises
-            ok = None if None in rots else (ok and all(q == 0 for q in rots))
+        if placed and ok:                    # every placed cell reads back North; a measured look DIFFERS stays DIFFERS
+            ok = None if None in rots else all(q == 0 for q in rots)
         caps.append("%s = %s (%s)" % (look, d, got))
         readings.append((status(ok), "%s %s: %d of %d placed; asked North -> reads %s; game reads look %s%s" % (
             d, look, sum(r["survived"] for r in res), len(res), ", ".join(C.rot_text(q) for q in rots), got,

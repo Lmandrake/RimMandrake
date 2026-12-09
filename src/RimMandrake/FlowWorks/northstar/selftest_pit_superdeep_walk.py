@@ -106,6 +106,8 @@ check("wallart blank", W.v_wallart("WALLS visible=True verts=0")[0], "FAIL")
 check("wallart refused", W.v_wallart("")[0], "UNMEASURED")
 check("parse_xz", (W.parse_xz("4,-2"), W.parse_xz({"x": 1, "z": 2}), W.parse_xz("x")), ((4, -2), (1, 2), None))
 check("flat strings", sorted(W.flat_strings({"a": ["x", {"b": "y"}], "n": 3})), ["x", "y"])
+check("worst: FAIL outranks UNMEASURED", W.worst("FAIL", "UNMEASURED"), "FAIL")
+check("worst: UNMEASURED outranks PASS", W.worst("PASS", "UNMEASURED"), "UNMEASURED")
 
 
 def mock_run(tmp, fault=""):
@@ -197,6 +199,23 @@ with tempfile.TemporaryDirectory() as tmp:
         st9 = {r["id"] for r in json.load(f)["rows"]}
     check("only S9", sorted(st9), ["PSW_flood_near_brim_exit", "PSW_flood_swims_cannot_climb",
                                    "PSW_flood_warned_before_under"])
+    # unknown --only station must be refused (not vacuous exit 0)
+    rc_bad = W.main(["--mock", "--out-dir", os.path.join(tmp, "only99"), "--only", "S99"])
+    check("unknown --only station refused (exit 2)", rc_bad, 2)
+    # empty list_messages reply ({} / None) must read as UNMEASURED, not FAIL MOD
+    orig_call = W.FakePit.call
+    def blank_msgs(self, tool, **kw):
+        if tool == "rimworld/list_messages":
+            return {}
+        return orig_call(self, tool, **kw)
+    W.FakePit.call = blank_msgs
+    try:
+        rc_m = W.main(["--mock", "--out-dir", os.path.join(tmp, "blank_msgs"), "--only", "S9"])
+        with open(os.path.join(tmp, "blank_msgs", "result.json"), encoding="utf-8") as f:
+            st_m = {r["id"]: r["status"] for r in json.load(f)["rows"]}
+        check("blank list_messages -> UNMEASURED (not FAIL)", st_m.get("PSW_flood_warned_before_under"), "UNMEASURED")
+    finally:
+        W.FakePit.call = orig_call
 
 
 # PITWALK_FIX_SHOT_RELPATH_ACROSS_MOUNTS: under python.exe the out dir (D:) and the repo (\\wsl.localhost) are on

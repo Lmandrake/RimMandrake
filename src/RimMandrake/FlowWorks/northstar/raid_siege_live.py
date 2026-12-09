@@ -130,40 +130,58 @@ def main():
     dec = {}
     for pid in raiders:
         d = B.call("jawa/static_call", type=RT, method="ProofDecision", args=pid, _answer=True) or {}
-        dec[pid] = str(d.get("result") or d.get("message"))[:160]
+        if d.get("success") is False or d.get("result") is None:
+            dec[pid] = None
+        else:
+            dec[pid] = str(d.get("result"))[:160]
     siege_lord = any(str(l.get("job")) == "LordJob_Siege" for l in lords2)
     if not siege_lord:
         both("UNMEASURED", "SITE", {"why": "the lord did not become LordJob_Siege", "lords": lords2, "setJob": str(sj)[:300]})
         return 2
-    row("RAID_SIEGE_DECIDES_SIEGE", "PASS" if all(v == "siege" for v in dec.values()) else "FAIL", "MOD", {"decisions": dec})
-    bad, seen_jobs, moved = [], {}, False
+    if any(v is not None and v != "siege" for v in dec.values()):
+        row("RAID_SIEGE_DECIDES_SIEGE", "FAIL", "MOD", {"decisions": dec})
+    elif not dec or any(v is None for v in dec.values()):
+        row("RAID_SIEGE_DECIDES_SIEGE", "UNMEASURED", "HARNESS", {"decisions": dec, "why": "ProofDecision unreadable"})
+    else:
+        row("RAID_SIEGE_DECIDES_SIEGE", "PASS", "MOD", {"decisions": dec})
+    bad, seen_jobs, moved, step_failed = [], {}, False, False
     first = {}
     t = 0
     while t < a.ticks:
-        step(250)
+        st_rep = step(250)
+        if st_rep.get("success") is not True:
+            step_failed = True
+            break
         t += 250
         for pid in raiders:
             pr = B.call("jawa/attack_target_probe", pawn=pid, maxDist=60, _answer=True) or {}
             pos = pr.get("position") or {}
             c = (pos.get("x"), pos.get("z"))
+            valid_pos = c[0] is not None and c[1] is not None
             job = pr.get("curJob")
-            seen_jobs[job] = seen_jobs.get(job, 0) + 1
-            if pid in first and c != first[pid]:
-                moved = True
-            first.setdefault(pid, c)
-            if job in TRENCH_JOBS or (c[0] is not None and cheb(c) in (5, 6)):
+            if job is not None:
+                seen_jobs[job] = seen_jobs.get(job, 0) + 1
+            if valid_pos:
+                if pid in first and c != first[pid]:
+                    moved = True
+                first.setdefault(pid, c)
+            if job in TRENCH_JOBS or (valid_pos and cheb(c) in (5, 6)):
                 bad.append((t, pid, c, job))
         save()
     det = {"bad": bad[:12], "jobsSeen": seen_jobs, "anyMoved": moved, "ticks": t, "decisions": dec}
-    if not moved:
+    if bad:
+        row("RAID_SIEGE_NO_TRENCH_JOBS", "FAIL", "MOD", det)
+    elif step_failed:
+        row("RAID_SIEGE_NO_TRENCH_JOBS", "UNMEASURED", "HARNESS", dict(det, why="step_game_ticks refused"))
+    elif not moved:
         row("RAID_SIEGE_NO_TRENCH_JOBS", "UNMEASURED", "SITE", dict(det, why="no siege pawn ever moved"))
     else:
-        row("RAID_SIEGE_NO_TRENCH_JOBS", "PASS" if not bad else "FAIL", "MOD", det)
+        row("RAID_SIEGE_NO_TRENCH_JOBS", "PASS", "MOD", det)
     for pid in raiders + cols:
         B.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish", _answer=True)
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     save()
-    return 0 if all(r["status"] == "PASS" for r in rows) else 1
+    return V.rows_exit(rows)
 
 
 if __name__ == "__main__":

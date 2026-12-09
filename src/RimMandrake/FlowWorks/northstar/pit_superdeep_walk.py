@@ -192,8 +192,8 @@ def fnum(v):
 
 
 def worst(*sts):
-    """Combine sub-verdicts: any UNMEASURED -> UNMEASURED (could not ask), else any FAIL -> FAIL, else PASS."""
-    return "UNMEASURED" if "UNMEASURED" in sts else "FAIL" if "FAIL" in sts else "PASS"
+    """Combine sub-verdicts: any FAIL -> FAIL (a measured failure is never hidden), else any UNMEASURED -> UNMEASURED, else PASS."""
+    return "FAIL" if "FAIL" in sts else "UNMEASURED" if "UNMEASURED" in sts else "PASS"
 
 
 def parse_xz(v):
@@ -842,6 +842,11 @@ def parse_args(argv=None):
 
 def main(argv=None):
     a = parse_args(argv)
+    only = {s.strip() for s in a.only.split(",") if s.strip()}
+    bad_only = sorted(only - set(STATIONS))
+    if bad_only:
+        print("unknown --only station(s): %s (known: %s)" % (", ".join(bad_only), ", ".join(STATIONS)))
+        return 2
     stamp = time.strftime("%Y%m%dT%H%M%S") + ("_mock" if a.mock else "")
     out_dir = a.out_dir or default_out(stamp)
     import fw_walk_common as C
@@ -849,7 +854,6 @@ def main(argv=None):
     if a.mock:
         w.B = FakePit([f for f in a.mock_fault.split(",") if f])
     B = w.B
-    only = {s.strip() for s in a.only.split(",") if s.strip()}
     want = lambda s: not only or s in only        # noqa: E731
     out = os.path.join(out_dir, "result.json")
     rows, groups = [], []
@@ -1278,8 +1282,13 @@ def main(argv=None):
             vanish(ctl)
             # the warning: endurance compressed (restored in finally), stepped WARN_STEP ticks at a time to the crossing
             warn_at = fnum(sget(S_SWIM, "swimWarnAt"))
-            mb = B.call("rimworld/list_messages", limit=200) or {}
-            msgs0 = list(flat_strings(mb)) if mb.get("success") is not False else None
+
+            def _read_msgs():
+                r = B.call("rimworld/list_messages", limit=200)
+                if not isinstance(r, dict) or r.get("success") is False or ("messages" not in r and r.get("success") is not True):
+                    return None
+                return list(flat_strings(r))
+            msgs0 = _read_msgs()
             sset(S_SWIM, "swimEnduranceHours", SWIM_ENDURANCE_FAST)
             trail = []
             for k in range(WARN_BUDGET // WARN_STEP):
@@ -1292,8 +1301,7 @@ def main(argv=None):
                 trail.append(((k + 1) * WARN_STEP, ex, xz, bool(pg.get("dead")), head))
                 if ex is not None and warn_at is not None and ex >= warn_at:
                     break
-            ma = B.call("rimworld/list_messages", limit=200) or {}
-            msgs1 = list(flat_strings(ma)) if ma.get("success") is not False else None
+            msgs1 = _read_msgs()
             st, det = v_warned(trail, warn_at, msgs0, msgs1, R(3, 13, 3, 3))
             if saved_swim.get("swimEnduranceHours") is not None:
                 sset(S_SWIM, "swimEnduranceHours", saved_swim["swimEnduranceHours"])
@@ -1319,12 +1327,21 @@ def main(argv=None):
     finally:
         for f, v in saved_fw.items():
             if v is not None:
-                sset(S_FW, f, v)
+                try:
+                    sset(S_FW, f, v)
+                except Exception as ex:  # noqa: BLE001
+                    res.setdefault("restoreErrors", []).append("%s: %r" % (f, ex))
         if saved_swim.get("swimEnduranceHours") is not None:
-            sset(S_SWIM, "swimEnduranceHours", saved_swim["swimEnduranceHours"])
-            res["swimEnduranceRestored"] = sget(S_SWIM, "swimEnduranceHours")
+            try:
+                sset(S_SWIM, "swimEnduranceHours", saved_swim["swimEnduranceHours"])
+                res["swimEnduranceRestored"] = sget(S_SWIM, "swimEnduranceHours")
+            except Exception as ex:  # noqa: BLE001
+                res.setdefault("restoreErrors", []).append("swimEnduranceHours: %r" % (ex,))
         if not a.mock:
-            B.call("jawa/debug_settings", action="set", field="enableStoryteller", value=True)
+            try:
+                B.call("jawa/debug_settings", action="set", field="enableStoryteller", value=True)
+            except Exception as ex:  # noqa: BLE001
+                res.setdefault("restoreErrors", []).append("enableStoryteller: %r" % (ex,))
         res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         res["summary"] = {s: sum(1 for r in rows if r["status"] == s) for s in ("PASS", "FAIL", "UNMEASURED")}
         try:
@@ -1350,7 +1367,7 @@ def main(argv=None):
             res["pictureError"] = repr(ex)
         save()
         print("result ->", out, res["summary"])
-    return 0 if res["summary"].get("FAIL", 0) == 0 and res["summary"].get("UNMEASURED", 0) == 0 else 1
+    return 0 if res["summary"].get("PASS", 0) > 0 and res["summary"].get("FAIL", 0) == 0 and res["summary"].get("UNMEASURED", 0) == 0 else 1
 
 
 if __name__ == "__main__":

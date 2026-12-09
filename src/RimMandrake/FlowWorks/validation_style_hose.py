@@ -216,16 +216,17 @@ def run_live(args):
     A.ticks(5)
     c = V.settle_census(lambda: H.hp("census"), lambda h: True)   # HOSE_PROOFS_FIX_STALE_LAYOK_AFTER_PEEK
     bad = [(l, r.get("reason")) for l, r in lays if not r.get("success")]
+    dl = c.get("defaultLook")
     off_default = 0
     for l, cell in zip(LOOKS, REELS):
         h = _find(c, cell)
         e = "not laid" if not h.get("laid") or not h.get("layOk") else _art_ok(h, l, True)
         if e:
             bad.append((l, e))
-        elif l != c.get("defaultLook"):
+        elif dl in LOOKS and l != dl:
             off_default += 1
-    V.row(rows, "R3_laid_out_per_look", "PASS" if not bad and off_default >= 3 else "FAIL", "MOD",
-          {"bad": bad, "reelsNotInDefaultLook": off_default, "defaultLook": c.get("defaultLook"),
+    V.row(rows, "R3_laid_out_per_look", "PASS" if not bad and dl in LOOKS and off_default >= 3 else "FAIL", "MOD",
+          {"bad": bad, "reelsNotInDefaultLook": off_default, "defaultLook": dl,
            "meaning": "PASS = each laid reel prints its look's EMPTY DRUM and its hose draws that look's pieces, including >= 3 reels whose look is not the global default"})
     res["census_laid"] = c
 
@@ -260,7 +261,7 @@ def run_live(args):
     A.ticks(5)
     c = V.settle_census(lambda: H.hp("census"), lambda h: True)   # HOSE_PROOFS_FIX_STALE_LAYOK_AFTER_PEEK
     moved = _find(c, REINSTALL_AT)
-    e = _art_ok(moved, "Industrial", True) if moved.get("laid") else "not laid after reinstall: %s" % lay2.get("reason")
+    e = _art_ok(moved, "Industrial", True) if moved.get("laid") and moved.get("layOk") else "not laid after reinstall: %s" % lay2.get("reason")
     ok = (ri.get("success") and ri.get("minifiedStyle") == "RM_HoseReel_Industrial" and moved.get("id") == ind.get("id")
           and moved.get("rawStyle") == "RM_HoseReel_Industrial" and not e)
     V.row(rows, "R6_reinstall_keeps_look", "PASS" if ok else "FAIL", "MOD",
@@ -275,8 +276,8 @@ def run_live(args):
     lg = _find(c, LEGACY_AT)
     dl = c.get("defaultLook")
     # the row claims the hose LAYS in the default look: a lay that failed must not pass on the stored art alone
-    e = ("no legacy reel" if not lg else _art_ok(lg, dl, True) if lg.get("laid") and lg.get("layOk") else "legacy reel not laid")
-    V.row(rows, "R7_legacy_reel_default_look", "PASS" if lg and lg.get("rawStyle") is None and lg.get("style") == "RM_HoseReel_%s" % dl and not e else "FAIL", "MOD",
+    e = ("no legacy reel" if not lg else "defaultLook missing" if dl not in LOOKS else _art_ok(lg, dl, True) if lg.get("laid") and lg.get("layOk") else "legacy reel not laid")
+    V.row(rows, "R7_legacy_reel_default_look", "PASS" if lg and dl in LOOKS and lg.get("rawStyle") is None and lg.get("style") == "RM_HoseReel_%s" % dl and not e else "FAIL", "MOD",
           {"build": bb.get("success"), "legacy": {k: lg.get(k) for k in ("rawStyle", "style", "look", "reelTex", "laid")}, "defaultLook": dl, "art": e,
            "meaning": "PASS = an unstyled reel stores NO style (an older save is unchanged) yet draws, and lays its hose in, the default look"})
     res["census_end"] = c
@@ -304,7 +305,10 @@ def _save_load(A, H, rows, name, before_c):
     with open(os.path.join(V.SAVES, name + ".rws"), "rb") as f:
         blob = f.read()
     saved_styles = {l: blob.count(("RM_HoseReel_%s" % l).encode()) for l in LOOKS}
-    A.call("rimworld/load_game", saveName=name)
+    load = A.call("rimworld/load_game", saveName=name)
+    if load.get("success") is not True:
+        V.row(rows, "R4_save_load_laid", "FAIL", "HARNESS", {"loadRefused": load})
+        return
     ok, waited = V._wait_playing(A)
     if not ok:
         V.row(rows, "R4_save_load_laid", "FAIL", "SITE", {"state": waited})

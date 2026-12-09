@@ -581,19 +581,20 @@ def review_class():
                     mock = isinstance(self.B, MockBridge)       # an offline run never writes the real priors file
                     pri = getattr(self, "_mock_priors", {}) if mock else load_setting_priors()
                     k = "%s|%s" % (typ, field)
-                    if k not in pri:      # first poke wins; written BEFORE the set, so `--restore-settings` has it whatever happens next
-                        pri[k] = (self.B.call("jawa/mod_settings_field", typeName=typ, action="get", field=field) or {}).get("value")
+                    if pri.get(k) is None:      # first readable prior wins; written BEFORE the set, so `--restore-settings` has it whatever happens next
+                        val = (self.B.call("jawa/mod_settings_field", typeName=typ, action="get", field=field) or {}).get("value")
+                        if val is None:
+                            self.notes.append("%s: setting %s NOT set: its current value is unreadable, so it could not be put back" % (n, field))
+                            continue
+                        pri[k] = val
                         if mock:
                             self._mock_priors = pri
                         else:
                             save_setting_priors(pri)
-                    if pri[k] is None:
-                        self.notes.append("%s: setting %s NOT set: its current value is unreadable, so it could not be put back" % (n, field))
-                        continue
                     # restore-check: ok the prior is recorded in the priors file just above; `scenarios_map.py --restore-settings` writes it back
                     self.call("jawa/mod_settings_field", typeName=typ, action="set", field=field, value=str(value))
                     back = (self.B.call("jawa/mod_settings_field", typeName=typ, action="get", field=field) or {}).get("value")
-                    if back is not None and str(back).lower() != str(value).lower():
+                    if back is None or str(back).lower() != str(value).lower():
                         self.notes.append("%s: setting %s reads back %r, wanted %r" % (n, field, back, value))
                 for c in u.get("after_soak", []):
                     args = c["fmt"].format(*["%d,%d" % (ox + cc[0], oz + cc[1]) for cc in c["cells"]])
@@ -662,9 +663,12 @@ def review_class():
         def build(self, placed):
             B = self.B
             optional = sorted({r[5] for p in placed for r in p["sc"]["setup"].get("optional_build", [])})
-            r = B.call("jawa/get_defs", defs=";".join("ThingDef/" + d for d in optional)) if optional else {}
-            missing = " ".join(str(m) for m in (r or {}).get("notFound") or [])
-            ok_opt = {d for d in optional if d not in missing}
+            r = (B.call("jawa/get_defs", defs=";".join("ThingDef/" + d for d in optional)) or {}) if optional else {}
+            if not optional or r.get("success") is not True:
+                ok_opt = set()
+            else:
+                missing = {str(m).split("/")[-1] for m in r.get("notFound") or []}
+                ok_opt = {d for d in optional if d not in missing}
             S = self.stations(placed)
             self.build_gallery(S)                        # review_map's staging, unchanged (calls late_hoses itself)
             for p in placed:
@@ -979,7 +983,7 @@ def run_river(B, terrain, size, log=None, soak=False):
     B.call("jawa/review_label", action="clear", tag=TAG)
     B.call("jawa/review_label", action="clear", tag=RV.TAG)   # the R1-R8 lines carry their own tag: re-adds piled up 8 a time
     lr = B.call("jawa/review_label", action="add", ops=lab, tag=TAG) or {}
-    if lr.get("success") is False:
+    if not lr.get("success"):
         R.notes.append("map R labels: %s" % json.dumps(lr)[:200])
     ops = r_sign_ops(placed, plan)
     sg = RM.place_signs(B, ops)
@@ -1095,87 +1099,91 @@ def found_map_r(B, max_tries=25):
     import extensions_rivers as RIV
     import review_map_rivers as RV
     import site_spec as SS
+    prev_allow = RS.ALLOW_NO_FAST
     RS.ALLOW_NO_FAST = True
-    out = dict(map_c=(B.call("jawa/map_info") or {}).get("mapId"), map_r=None, tile=None, problems=[])
-    path = os.path.join(os.environ.get("TEMP") or tempfile.gettempdir(), "scenarios_map_r_tiles.csv")
-    r = B.call("jawa/world_tile_export", path=path) or {}
-    if not r.get("success") or not os.path.isfile(path):
-        out["problems"].append("world_tile_export failed: %s" % str(r)[:200])
-        return out
-    with open(path, encoding="utf-8") as f:
-        cands = RS.river_candidates(list(csv.DictReader(f)))
-    river = []
-    for i in range(0, len(cands), 100):
-        wg = B.call("jawa/world_tile_get", tiles=",".join(str(t) for t in cands[i:i + 100])) or {}
-        river += [g for g in wg.get("tiles") or [] if int(g.get("riverCount") or 0) > 0]
-    print("map R: %d mild candidates, %d with a river" % (len(cands), len(river)))
-    tries, generated = 0, []
-    for row in river:
-        if tries >= max_tries:
-            break
-        t = int(row["tile"])
-        if not (B.call("jawa/colony_found", tile=t, faction="Player", name="FlowWorksCreek") or {}).get("success"):
-            continue
-        tries += 1
-        BW.close_naming_dialogs(B)
-        g = B.call("jawa/world_tile_map_generate", tile=t, suggestedMapParent="Settlement") or {}
-        mid = RS.generated_map_id(g)
-        fresh = bool(g.get("success")) and not g.get("wasAlreadyGenerated")
-        if fresh:
-            generated.append(t)
-
-        def drop(why, t=t, fresh=fresh):
-            print("map R: tile %s rejected: %s" % (t, why))
+    try:
+        out = dict(map_c=(B.call("jawa/map_info") or {}).get("mapId"), map_r=None, tile=None, problems=[])
+        path = os.path.join(os.environ.get("TEMP") or tempfile.gettempdir(), "scenarios_map_r_tiles.csv")
+        r = B.call("jawa/world_tile_export", path=path) or {}
+        if not r.get("success") or not os.path.isfile(path):
+            out["problems"].append("world_tile_export failed: %s" % str(r)[:200])
+            return out
+        with open(path, encoding="utf-8") as f:
+            cands = RS.river_candidates(list(csv.DictReader(f)))
+        river = []
+        for i in range(0, len(cands), 100):
+            wg = B.call("jawa/world_tile_get", tiles=",".join(str(t) for t in cands[i:i + 100])) or {}
+            river += [g for g in wg.get("tiles") or [] if int(g.get("riverCount") or 0) > 0]
+        print("map R: %d mild candidates, %d with a river" % (len(cands), len(river)))
+        tries, generated = 0, []
+        for row in river:
+            if tries >= max_tries:
+                break
+            t = int(row["tile"])
+            if not (B.call("jawa/colony_found", tile=t, faction="Player", name="FlowWorksCreek") or {}).get("success"):
+                continue
+            tries += 1
+            BW.close_naming_dialogs(B)
+            g = B.call("jawa/world_tile_map_generate", tile=t, suggestedMapParent="Settlement") or {}
+            mid = RS.generated_map_id(g)
+            fresh = bool(g.get("success")) and not g.get("wasAlreadyGenerated")
             if fresh:
-                B.call("jawa/settlement_remove", mode="map", tile=t, force=True)
-            remove_tile_settlement(B, t)
-        if mid is None:
-            drop("map generate refused or gave no mapId: %s" % str(g)[:160])
-            continue
-        BW.close_naming_dialogs(B)
-        if not (B.call("jawa/set_current_map", mapId=mid) or {}).get("success"):
-            drop("set_current_map refused")
-            continue
-        grid = str((B.call("jawa/static_call", type="RimMandrake.FlowWorks.Rivers.RM_RiverWorksProof", method="ProofGrid",
-                           args="-") or {}).get("result", ""))
-        kv = dict(q.split("=", 1) for q in grid.split() if "=" in q)
-        mi = B.call("jawa/map_info") or {}
-        size = (int(mi.get("sizeX", 250)), int(mi.get("sizeZ", mi.get("sizeY", 250))))
-        tb = B.call("jawa/get_terrain_batch", rects=RIV.edge_rects(size)) or {}
-        edges = RIV.moving_edges(SS.parse_ops(tb.get("ops")), size) if tb.get("success") else None
-        why = RS.river_reject(kv, edges, False, tile=t, map_tile=mi.get("tile"))
-        if not why:
-            terrain = RV.read_terrain(B, size)
-            c1, plan, unplaced, _ = placed_r(terrain, size, avoid=scenery_rects(B))
-            if c1 is None:
-                why = "no straight south bank for C1"
-            elif len(plan) < 6:
-                why = "only %d of 8 C11 crossings" % len(plan)
-        if why:
-            if mi.get("mapId") == mid:
-                use_map_id = out["map_c"]
-                if isinstance(use_map_id, int):
-                    B.call("jawa/set_current_map", mapId=use_map_id)
-            drop(why)
-            continue
-        out.update(map_r=mid, tile=t, size=size, terrain=terrain)
-        break
-    for m in RS.leftover_maps(RS.loaded_maps(B.call), out["map_r"], generated):
-        B.call("jawa/settlement_remove", mode="map", tile=m.get("tile"), force=True)
-        remove_tile_settlement(B, m.get("tile"))
-    if out["map_r"] is None:
-        if isinstance(out["map_c"], int):
-            B.call("jawa/set_current_map", mapId=out["map_c"])
-        out["problems"].append("no river tile qualified among %d tried" % tries)
+                generated.append(t)
+
+            def drop(why, t=t, fresh=fresh):
+                print("map R: tile %s rejected: %s" % (t, why))
+                if fresh:
+                    B.call("jawa/settlement_remove", mode="map", tile=t, force=True)
+                remove_tile_settlement(B, t)
+            if mid is None:
+                drop("map generate refused or gave no mapId: %s" % str(g)[:160])
+                continue
+            BW.close_naming_dialogs(B)
+            if not (B.call("jawa/set_current_map", mapId=mid) or {}).get("success"):
+                drop("set_current_map refused")
+                continue
+            grid = str((B.call("jawa/static_call", type="RimMandrake.FlowWorks.Rivers.RM_RiverWorksProof", method="ProofGrid",
+                               args="-") or {}).get("result", ""))
+            kv = dict(q.split("=", 1) for q in grid.split() if "=" in q)
+            mi = B.call("jawa/map_info") or {}
+            size = (int(mi.get("sizeX", 250)), int(mi.get("sizeZ", mi.get("sizeY", 250))))
+            tb = B.call("jawa/get_terrain_batch", rects=RIV.edge_rects(size)) or {}
+            edges = RIV.moving_edges(SS.parse_ops(tb.get("ops")), size) if tb.get("success") else None
+            why = RS.river_reject(kv, edges, False, tile=t, map_tile=mi.get("tile"))
+            if not why:
+                terrain = RV.read_terrain(B, size)
+                c1, plan, unplaced, _ = placed_r(terrain, size, avoid=scenery_rects(B))
+                if c1 is None:
+                    why = "no straight south bank for C1"
+                elif len(plan) < 6:
+                    why = "only %d of 8 C11 crossings" % len(plan)
+            if why:
+                if mi.get("mapId") == mid:
+                    use_map_id = out["map_c"]
+                    if isinstance(use_map_id, int):
+                        B.call("jawa/set_current_map", mapId=use_map_id)
+                drop(why)
+                continue
+            out.update(map_r=mid, tile=t, size=size, terrain=terrain)
+            break
+        for m in RS.leftover_maps(RS.loaded_maps(B.call), out["map_r"], generated):
+            B.call("jawa/settlement_remove", mode="map", tile=m.get("tile"), force=True)
+            remove_tile_settlement(B, m.get("tile"))
+        if out["map_r"] is None:
+            if isinstance(out["map_c"], int):
+                B.call("jawa/set_current_map", mapId=out["map_c"])
+            out["problems"].append("no river tile qualified among %d tried" % tries)
+            return out
+        B.call("jawa/set_current_map", mapId=out["map_r"])
+        B.call("jawa/weather_set", weather="Clear", lockWeather=True)
+        B.call("jawa/incident_queue_clear")
+        d = B.call("jawa/destroy_bulk", filter="nonColonists", dryRun=False) or {}
+        if d.get("success") is not True:
+            out["problems"].append("destroy_bulk nonColonists refused on map R: %s" % str(d)[:160])
+        B.call("jawa/set_fog", action="unfog", rect="0,0,%d,%d" % size)
         return out
-    B.call("jawa/set_current_map", mapId=out["map_r"])
-    B.call("jawa/weather_set", weather="Clear", lockWeather=True)
-    B.call("jawa/incident_queue_clear")
-    d = B.call("jawa/destroy_bulk", filter="nonColonists", dryRun=False) or {}
-    if d.get("success") is not True:
-        out["problems"].append("destroy_bulk nonColonists refused on map R: %s" % str(d)[:160])
-    B.call("jawa/set_fog", action="unfog", rect="0,0,%d,%d" % size)
-    return out
+    finally:
+        RS.ALLOW_NO_FAST = prev_allow
 
 
 def river_main(B, a):
@@ -1205,6 +1213,7 @@ def river_main(B, a):
                    **res.pop("placed"))
         with open(MAP_R_PLACED, "w", encoding="utf-8") as f:
             json.dump(doc, f, indent=1)
+        os.makedirs(os.path.join(REPO, "Transient"), exist_ok=True)
         with open(os.path.join(REPO, "Transient", "fw_scenarios_river_verify.json"), "w", encoding="utf-8") as f:
             json.dump(dict(res, founding=info.get("problems")), f, indent=1, default=str)
         v = res["verify"].get("C1", {})
@@ -1445,6 +1454,7 @@ def main(argv=None):
             res, B = offline_build(names | C.RUNTIME_GENERATED if a.mock else None, placed)
             river, BR = offline_river(names | C.RUNTIME_GENERATED if a.mock else None)
             if a.dry_run:
+                os.makedirs(os.path.join(REPO, "Transient"), exist_ok=True)
                 path = os.path.join(REPO, "Transient", "fw_scenarios_dryrun.txt")
                 with open(path, "w", encoding="utf-8") as f:
                     for tool, kw in B.calls + [("--- map R ---", {})] + BR.calls:
@@ -1483,11 +1493,12 @@ def main(argv=None):
             R0.fresh_map()
             R0.calm_at()
         verdict, rows = S0SWIM.run(B, STAGE0["rect"][:2])
+        os.makedirs(os.path.join(REPO, "Transient"), exist_ok=True)
         path = os.path.join(REPO, "Transient", "scenarios_stage0_%s.json" % time.strftime("%Y%m%dT%H%M%S"))
         with open(path, "w", encoding="utf-8") as f:
             json.dump(dict(verdict=verdict, rows=rows), f, indent=1, default=str)
         print("Stage 0 swim-out (LIVE): %s -> %s" % (verdict, path))
-        return 0 if verdict in ("PASS", "PASS_AT_BRIM") else 1
+        return 0 if verdict in ("PASS", "PASS_AT_BRIM") else (2 if verdict == "UNMEASURED" else 1)
     # ---------------------------------------------------------------- live
     from modcheck import reviewmap as RM
     B = RM.LiveBridge()
@@ -1503,6 +1514,7 @@ def main(argv=None):
         return 1
     if a.build:
         res = run_build(B, placed, a.log, fresh=a.fresh_map, soak=not a.no_soak, only=only)
+        os.makedirs(os.path.join(REPO, "Transient"), exist_ok=True)
         with open(os.path.join(REPO, "Transient", "fw_scenarios_verify.json"), "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1, default=str)
         bad, moved = run_problems(res["verify"], res["soak"])

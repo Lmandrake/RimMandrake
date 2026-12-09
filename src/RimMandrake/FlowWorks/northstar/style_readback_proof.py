@@ -52,10 +52,31 @@ def verdict(rid, defname, style, r):
     if r is None:
         return "FAIL", {"why": "no row for %s on its cell" % defname}
     if style == "-":
+        if "style" not in r:
+            return "UNMEASURED", {"why": "row omitted style field", "row": r}
         return ("PASS" if r.get("style") is None else "FAIL"), {"row": r}
     drawn = " ".join(str(r.get(k) or "") for k in ("graphicPath", "drawnTex"))
     ok = r.get("style") == style and r.get("look") == "Modern" and "Modern" in drawn
     return ("PASS" if ok else "FAIL"), {"row": r, "wantStyle": style, "drawnNamesModern": "Modern" in drawn}
+
+
+def doors_agree_verdict(cells, pairs, want_n=len(STAGED)):
+    """(status, detail) comparing (cell, static_dict, static_txt, hp_dict) across both doors."""
+    diffs, seen, silent = [], 0, []
+    for (x, z), s, stxt, h in pairs:
+        s, h = s or {}, h or {}
+        if s.get("success") is True and h.get("success") is True and isinstance(s.get("rows"), list) and isinstance(h.get("rows"), list):
+            seen += 1
+            if s.get("rows") != h.get("rows"):
+                diffs.append({"cell": [x, z], "static": s.get("rows"), "hoseprobe": h.get("rows")})
+        else:   # a door that did not answer (or omitted rows) is a measurement gap, never a disagreement or PASS
+            silent.append({"cell": [x, z], "static": str(stxt)[:160], "hoseprobe": str(h)[:160]})
+    det = {"cells": len(cells), "bothAnswered": seen, "diffs": diffs[:3], "silent": silent[:3]}
+    if diffs:
+        return "FAIL", det
+    if seen == len(cells) == want_n:
+        return "PASS", det
+    return "UNMEASURED", dict(det, why="not every staged cell answered through both doors")
 
 
 def exit_code(rows):
@@ -115,41 +136,35 @@ def main():
     B.call("jawa/set_terrain", x=site[0], z=site[1], terrainDef="Soil", width=site[2], height=site[3])
 
     cells = []
-    for i, (rid, defname, style) in enumerate(STAGED):
-        x, z = x0 + 2 * i, z0
-        made, txt = static("SpawnStyled", "%s,%s,%d,%d" % (defname, style, x, z))
-        res.setdefault("spawn", {})[rid] = txt[:400]
-        if not made.get("success"):
-            row(rid, "UNMEASURED", {"why": "staging refused", "answer": txt[:300]})
-            continue
-        cells.append((x, z))
-        got, gtxt = static("StyleRow", "%d,%d" % (x, z))
-        if not got.get("success"):
-            row(rid, "UNMEASURED", {"why": "StyleRow did not answer", "answer": gtxt[:300]})
-            continue
-        st, det = verdict(rid, defname, style, row_for(got, defname))
-        row(rid, st, det)
+    try:
+        for i, (rid, defname, style) in enumerate(STAGED):
+            x, z = x0 + 2 * i, z0
+            made, txt = static("SpawnStyled", "%s,%s,%d,%d" % (defname, style, x, z))
+            res.setdefault("spawn", {})[rid] = txt[:400]
+            if made.get("success") is not True:
+                row(rid, "UNMEASURED", {"why": "staging refused", "answer": txt[:300]})
+                continue
+            cells.append((x, z))
+            got, gtxt = static("StyleRow", "%d,%d" % (x, z))
+            if got.get("success") is not True:
+                row(rid, "UNMEASURED", {"why": "StyleRow did not answer", "answer": gtxt[:300]})
+                continue
+            st, det = verdict(rid, defname, style, row_for(got, defname))
+            row(rid, st, det)
 
-    diffs, seen, silent = [], 0, []
-    for x, z in cells:
-        s, stxt = static("StyleRow", "%d,%d" % (x, z))
-        h = B.hp("stylerow:%d,%d" % (x, z))
-        if s.get("success") and h.get("success"):
-            seen += 1
-            if s.get("rows") != h.get("rows"):
-                diffs.append({"cell": [x, z], "static": s.get("rows"), "hoseprobe": h.get("rows")})
-        else:   # a door that did not answer is a measurement gap, never a disagreement
-            silent.append({"cell": [x, z], "static": stxt[:160], "hoseprobe": str(h)[:160]})
-    det = {"cells": len(cells), "bothAnswered": seen, "diffs": diffs[:3], "silent": silent[:3]}
-    if diffs:
-        row("SR5_doors_agree", "FAIL", det)
-    elif seen == len(cells) == len(STAGED):
-        row("SR5_doors_agree", "PASS", det)
-    else:
-        row("SR5_doors_agree", "UNMEASURED", dict(det, why="not every staged cell answered through both doors"))
-
-    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-    save()
+        pairs = []
+        for x, z in cells:
+            s, stxt = static("StyleRow", "%d,%d" % (x, z))
+            h = B.hp("stylerow:%d,%d" % (x, z)) or {}
+            pairs.append(((x, z), s, stxt, h))
+        st, det = doors_agree_verdict(cells, pairs)
+        row("SR5_doors_agree", st, det)
+    finally:
+        try:
+            B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        except Exception:            # noqa: BLE001
+            pass
+        save()
     print("VERIFY " + " ".join("%s=%s" % (r["id"], r["status"]) for r in rows), flush=True)
     return exit_code(rows)
 

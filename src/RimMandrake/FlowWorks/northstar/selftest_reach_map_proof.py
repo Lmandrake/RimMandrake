@@ -29,6 +29,10 @@ check("can-fail: control both False (everything says no) is FAIL", R.pair_verdic
 check("A* finds the subject's route: the scene did not cut it: UNMEASURED SITE", R.pair_verdict(pr(True, True), pr(True, True)) == ("UNMEASURED", "SITE"))
 check("the veto never judged it: UNMEASURED SITE", R.pair_verdict(pr(False, False, scope="False"), pr(True, True)) == ("UNMEASURED", "SITE"))
 check("a REFUSED read: UNMEASURED", R.pair_verdict(R.parse("REFUSED: no such pawn"), pr(True, True))[0] == "UNMEASURED")
+check("can-fail: subject FAIL with unread control stays FAIL (FAIL before UNMEASURED)",
+      R.pair_verdict(pr(True, False), {}) == ("FAIL", "MOD"))
+check("subject PASS with unread control is UNMEASURED SITE (no vacuous PASS)",
+      R.pair_verdict(pr(False, False), {}) == ("UNMEASURED", "SITE"))
 check("no control (the swim row): agree alone", R.pair_verdict(pr(False, False, cls=16)) == ("PASS", "MOD"))
 check("non-swimmer bit read from cls", R.has_bit(pr(False, False, cls=18), 16) and not R.has_bit(pr(False, False, cls=2), 16))
 
@@ -57,6 +61,14 @@ check("a read without steppedFrames (pre-fix DLL): UNMEASURED HARNESS",
 check("no build in the window (nothing went stale): UNMEASURED SITE, never a vacuous PASS",
       R.throttle_verdict(rd(100, 5), rd(100, 80), 600)[:2] == ("UNMEASURED", "SITE"))
 check("the throttle row is a row", "REACH_THROTTLE_HOLDS" in R.ROW_IDS)
+check("locked count parser rejects REFUSED/empty/0 and accepts >=1",
+      hasattr(R, "is_locked_count")
+      and not R.is_locked_count("REFUSED: err") and not R.is_locked_count("") and not R.is_locked_count("0")
+      and not R.is_locked_count(None) and R.is_locked_count("1") and R.is_locked_count(2))
+_rm_src = open(R.__file__, encoding="utf-8").read()
+check("humanlikesSwim restore lives inside a try/finally",
+      'field="humanlikesSwim", value="False"' in _rm_src
+      and "finally:" in _rm_src.split('field="humanlikesSwim", value="False"', 1)[1].split('field="humanlikesSwim", value=str(hs)', 1)[0])
 src_wr = open(os.path.join(SRC, "Superdeep", "RM_WallReach.cs"), encoding="utf-8").read()
 check("ProofReach's timing line carries steppedFrames", '" steppedFrames=" + st.steppedFrames' in src_wr)
 
