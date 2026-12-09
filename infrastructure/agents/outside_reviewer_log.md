@@ -7178,3 +7178,12 @@ Outcome: CLEAN
 - what: Read updated `infrastructure/state/judge_calibration/set_down_judge.json` whole against `design/specs/2026-12-07-keep-judge-authority/boundary.md`, `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, `design/specs/2026-11-24-filing-gate/boundary.md`, and `src/RimMandrake/rimflow/set_down_calibration.py`. Valid JSON with 0 duplicate keys; `brief` names `roles/set_down_judge.md` and the 6 judge roots (`judge_argv,ask_model,digest,build_prompt,parse,judge`); `status` reads `CALIBRATED` and fresh (`stale=False`, `hash=d841f7a3fbf4680e` matches current `brief_hash`); all 26 planted cases match `set_down_cases.json` with `tolerate=3` and `last_run` agreement 26 of 26 (`exit=0`, 1 `could not judge` on pass case `n09`). `selftest_judge_authority.py`, `selftest_judge_calibration.py`, and `selftest_filing_gate.py` all passed (RC=0), and `code_review_status.py check` reads `CLEAN` on `judge_calibration_watch.py` (11/11) and `set_down_judge.py` (51/51). Marked clean at `e549dcaa317` (`RESULT: 0 left of 2382 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 12:56:23 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED ba9112a1b -> 07945644a`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2382 matched`: read 2187, flagged 195), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
