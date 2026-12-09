@@ -52,7 +52,7 @@
   "test_blob": "3edda7da214c160278d10f9cc0349a875413d09e"
  },
  "T_BURN_UPWIND_FIXTURE_OFFLINE": {
-  "at": "2026-12-07T10:04:15Z",
+  "at": "2026-12-09T21:07:00Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only upwind",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
   "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=PyrelandsFireFront.cs does not call RM_IgnitionIncomingFire.TryStart)",
@@ -62,7 +62,7 @@
   ],
   "patch_sha": "11ce68dd4576f571",
   "rc": 1,
-  "test_blob": "ee6577f90f666cf74f81eea21c7afcf8625fe968"
+  "test_blob": "90299be5409804127fa1ae038f8c2066fdacf0da"
  },
  "T_CONDITIONS_NOT_BIOME_OFFLINE": {
   "at": "2026-12-06T23:34:55Z",
@@ -210,7 +210,7 @@
   "test_blob": "c42de89c7d72ef7e68d403f4a08783b11a923da6"
  },
  "T_PYRELANDS_ONE_STORE_CENSUS_OFFLINE": {
-  "at": "2026-12-07T10:04:13Z",
+  "at": "2026-12-09T21:07:02Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only census",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
   "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=About/About.xml loadBefore contradicts the Ignition loadAfter requirement)",
@@ -220,7 +220,7 @@
   ],
   "patch_sha": "ea33d27adb16a28b",
   "rc": 1,
-  "test_blob": "ee6577f90f666cf74f81eea21c7afcf8625fe968"
+  "test_blob": "90299be5409804127fa1ae038f8c2066fdacf0da"
  },
  "T_ROOF_WITHER_OFFLINE": {
   "at": "2026-11-27T09:15:13Z",
@@ -288,7 +288,7 @@
   "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
  },
  "T_SITE": {
-  "at": "2026-12-07T16:12:36Z",
+  "at": "2026-12-09T21:07:16Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 2 failure(s)",
@@ -298,7 +298,7 @@
   ],
   "patch_sha": "8e3457b26ad8010b",
   "rc": 1,
-  "test_blob": "9efdee94a3be6879016275b4b6f052b5bfe4a54e"
+  "test_blob": "85777091a608e6aa6df06175ff7199fbf8eb39fd"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
