@@ -1,0 +1,25 @@
+# The publish door's own checks' bounded share of the machine (door_cgroup.py, publish.py _run_tree_checks).
+# Item RIMMANDRAKE_BOUND_DOOR_CHECKS_BY_CGROUP_NOT_LOAD_AVERAGE, plan
+# design/specs/2026-12-03-publish-gate-cost/03-merged.md A4: the operating system bounds the door's checks
+# (CPUQuota, MemoryMax, IOWeight) in place of the load-average cap on check slots.
+# Evidence 2026-12-03 SteveDesktop 8:53-9:07 PM PST: three wide publishes held slots, load 30.6 on 18 cores while
+# cpu pressure some avg10 was 4.5 and io pressure some avg10 74; one publish's six checks waited 1954 s in sum.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-door-checks.slice --apply
+[Unit]
+Description=RimMandrake publish door checks (bounded: CPUQuota, MemoryMax, IOWeight)
+
+[Slice]
+# budget: danger=unbounded door checks take the processors from live games and detached runs (2026-11-29: load 47
+# budget: under 3 publishes on Archmagi's 14 cores); evidence=checks_n() is half the cores (7 on Archmagi's 14, 9 on
+# budget: SteveDesktop's 18), so 700% keeps half of Archmagi (39% of SteveDesktop) for the rest of the machine
+CPUQuota=700%
+# budget: danger=runaway checks or their children exhaust VM memory (2026-11-29: ENOMEM on Archmagi under load);
+# budget: evidence=the largest of 33 selftest processes held 275 MiB (Archmagi 2026-12-02 5:48 PM PST); 8 GiB holds
+# budget: checks_n() concurrent checks with their children; a check past its memory is killed and reads UNMEASURED
+MemoryAccounting=yes
+MemoryMax=8G
+MemorySwapMax=1G
+# budget: danger=door checks saturate shared disk IO beside live runs and games (2026-11-24 SteveDesktop 100% busy;
+# budget: 2026-12-03 io pressure some avg10 74); evidence=weight 50 (against default 100) gives games and runs priority
+IOAccounting=yes
+IOWeight=50

@@ -1,0 +1,3 @@
+{
+  "glob": "src/RimMandrake/Utils/systemd/rm-door-checks.slice"
+}

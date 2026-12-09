@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_door_cgroup.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/Utils/door_cgroup.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/treecheck_slots.py",
+    "src/RimMandrake/Utils/test_budget.py",
+    "src/RimMandrake/Utils/systemd/rm-door-checks.slice",
+    "src/RimMandrake/Utils/systemd/ops_clocks.json",
+    "design/specs/2026-12-09-door-checks-cgroup/boundary.md"
+  ]
+}

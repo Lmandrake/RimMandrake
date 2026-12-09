@@ -656,8 +656,19 @@ def check_slot(root, what, throttle=None, load=None, deadline=None, recovery=Fal
         finally:
             g.drop()
         return
+    if load is False:
+        gate_load = None
+    elif load is not None:
+        gate_load = load
+    else:
+        try:
+            import door_cgroup
+        except ImportError:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import door_cgroup
+        gate_load = None if door_cgroup.bounded_info()[0] is not None else load_cap
     g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle,
-             load=load if load is not None else load_cap, n_env=None)
+             load=gate_load, n_env=None)
     g.deadline = deadline          # time.monotonic() past which the wait ends with PastDeadline (None: no end)
     try:
         g.take("checks of this publish (next: %s)" % what)

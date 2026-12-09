@@ -2846,7 +2846,7 @@ def nightly_door_checks(top, only=None, deadline=None, results=None, estimate=No
 
 
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
-                     nightly=False, unmeasured=None, deadline=None, estimate=None, max_workers=6,
+                     nightly=False, unmeasured=None, deadline=None, estimate=None, max_workers=None,
                      allow_mechanical=True, recovery=False):
     """Run a set of checks and distinguish comparable reds on the origin commit. deadline: None, or the time.monotonic()
     at which a test time budget ends (design/specs/2026-12-04-test-time-budgets/boundary.md): a check that has not
@@ -2855,11 +2855,19 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     its recorded seconds: with a deadline, a check whose recorded seconds no longer fit the time left is deferred at
     its start, not started and then cut (a_budgeted_check_starts_only_if_it_can_finish)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import door_cgroup          # OS cgroup slice (rm-door-checks.slice) in place of the load-average cap on check slots
     import progress_guard       # a hung check ends on no progress; a slow one on a loaded machine does not
     import treecheck_slots      # each check holds one of the machine's check slots while it runs, across all publishes
     from selftest_own_dirs import own_dir   # a check tree that names its owner (its name is historical: not only tests)
     limit = cfg.get("timeout_s", CHECK_CAP_S)
     env = door_env()
+    if door_cgroup.in_verifier_slice():
+        cgroup_info, cgroup_why = None, "already in rm-verifier.slice"
+    else:
+        cgroup_info, cgroup_why = door_cgroup.bounded_info()
+        if cgroup_info is None and not door_cgroup._disabled():
+            print("publish: door checks could not enter %s (%s); running on the load-average cap"
+                  % (door_cgroup.target_slice(), cgroup_why), file=sys.stderr, flush=True)
     result_cache = None
     reused = set()
     if what == "tree check" and not nightly and not recovery:
@@ -2969,8 +2977,13 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                     settings_report = os.path.join(tdir, "live_settings_reads")
                     e["RM_UNDER_SELFTEST"] = "1"
                 cap = limit if end is None else max(1.0, min(limit, end - time.monotonic()))
-                r = progress_guard.run(argv, cwd=tree, cap_s=cap,
-                                       env=_door_reads().hook_env(e, tree, rec, settings_report))
+                check_env = _door_reads().hook_env(e, tree, rec, settings_report)
+                if cgroup_info is not None:
+                    r, _rep, oom_why = door_cgroup.run(argv, cgroup_info, cap_s=cap, cwd=tree, env=check_env)
+                    if oom_why is not None:
+                        return c, None, oom_why, time.monotonic() - t0
+                else:
+                    r = progress_guard.run(argv, cwd=tree, cap_s=cap, env=check_env)
                 if settings_report and os.path.isfile(settings_report):
                     with open(settings_report, encoding="utf-8") as report:
                         return c, 1, report.read(), time.monotonic() - t0
@@ -2980,7 +2993,8 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
             except subprocess.TimeoutExpired as e:      # a Hung of the guard: it names which bound ended the check
                 return c, None, str(e), time.monotonic() - t0
     t0 = time.monotonic()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, int(max_workers))) as ex:
+    pool_n = max(1, int(max_workers if max_workers is not None else treecheck_slots.checks_n()))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=pool_n) as ex:
         res = list(ex.map(one, cfg["checks"]))
     for i, (c, rc, o, _t) in enumerate(res):   # again once, alone (the six at a time are over); its second reading stands
         if not nightly and died_on_enomem(rc, o):

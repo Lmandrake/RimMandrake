@@ -167,7 +167,9 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
 - **the-bound-is-sized-from-the-cores.** With no setting, `checks_n()` is half the machine's cores, at least 2 (7 on
   Archmagi's 14 cores). `RM_PUBLISH_CHECK_SLOTS` sets another number for one machine.
 - **checks-wait-while-the-machine-is-over-its-line.** Item: `RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37`.
-  While the machine's load is at or over its line and as many checks of any publishes hold a check slot as the
+  Unbounded fallback (when `rm-door-checks.slice` cgroup containment, `design/specs/2026-12-09-door-checks-cgroup/boundary.md`,
+  is unavailable or `RM_DOOR_CHECK_NO_CGROUP=1` is set; with the slice active, the OS slice bounds the checks and
+  `checks_n()` alone bounds check slots). While the machine's load is at or over its line and as many checks of any publishes hold a check slot as the
   door's own slots (`load_cap`, below), a check takes no free check slot. It waits, and its waiting line names the
   load, the line and that number. With one slot of its own (the case this test plants), the door runs one check at a
   time. Measured failure: Archmagi, 1:52 AM PST 2026-11-30, load 37.6 (1 min) and 28.6 (5 min) on 14

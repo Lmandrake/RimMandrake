@@ -861,7 +861,7 @@ def load_run(tmp, fake, n=3, hold=0.8, holders=0):
     while sum(1 for _t, k, _n in events(hlog) if k == "in") < holders and time.time() < deadline:
         time.sleep(0.05)
     env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="4",
-               TCSLOTS_FAKE_LOAD=fake)
+               TCSLOTS_FAKE_LOAD=fake, RM_DOOR_CHECK_NO_CGROUP="1")
     env.pop(TS.HELD_ENV, None)
     env.pop(CHECK_HELD, None)
     return d, log, hs, runner(d, n, hold, env)
@@ -1016,7 +1016,7 @@ def readings_run(tmp, readings, publishes=3, n=2, hold=1.0):
     d = probe_dir(tmp)
     log = os.path.join(tmp, "readings.log")
     env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="4",
-               TCSLOTS_FAKE_LOAD="readings", TCSLOTS_FAKE_READINGS=readings)
+               TCSLOTS_FAKE_LOAD="readings", TCSLOTS_FAKE_READINGS=readings, RM_DOOR_CHECK_NO_CGROUP="1")
     env.pop(TS.HELD_ENV, None)
     env.pop(CHECK_HELD, None)
     ps = [runner(d, n, hold, env) for _ in range(publishes)]

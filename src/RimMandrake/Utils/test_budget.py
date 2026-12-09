@@ -100,15 +100,19 @@ def budget_on(root=None, now=None):
 
 def workers_now(cap_fn=None, n_fn=None):
     """-> (n, why): the checks that may run at once on this machine now, for the fit: the door's pool (WORKERS), less
-    when the machine's check line allows fewer (treecheck_slots.checks_n, and the load cap treecheck_slots.load_cap that
-    gives as few as 1 at load). A fit on 6 workers where the line lets 1 run kept six times the checks that fit, and the
-    deadline then cut or deferred them (2026-12-06: 415 checks cut at the door's deadline, 6,422 s of check time lost;
-    the nightly's fit kept every test and 295 of 378 mod tests never started). Never raises."""
+    when the machine's check line allows fewer (treecheck_slots.checks_n). When rm-door-checks.slice bounds the door's
+    checks (door_cgroup.bounded_info), the OS slice replaces the load-average cap; only when uncontained (or when an
+    explicit cap_fn is given) does treecheck_slots.load_cap narrow the fit. Never raises."""
     import treecheck_slots as TS
     try:
         n = min(WORKERS, (n_fn or TS.checks_n)())
     except (OSError, ValueError) as e:
         return 1, "the check line could not be read (%s): 1 at a time" % e
+    if cap_fn is None:
+        import door_cgroup as DC
+        info, _why = DC.bounded_info()
+        if info is not None:
+            return max(1, n), "bounded by %s" % info["slice"]
     try:
         cap, why = (cap_fn or TS.load_cap)()
     except (OSError, ValueError, KeyError, IndexError, TypeError) as e:

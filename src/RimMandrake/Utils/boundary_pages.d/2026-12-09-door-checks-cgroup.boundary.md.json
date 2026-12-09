@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-09-door-checks-cgroup/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_door_cgroup.py"
+}
