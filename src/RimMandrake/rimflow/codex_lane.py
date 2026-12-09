@@ -877,9 +877,8 @@ DESKTOP_NO_FOLDER_S = 30 * 60
 # budget: send hides a dead worker, while ringing before a pass goes by (2026-12-08: alarm rang 8 min after send while
 # budget: last pass was 11:59 AM before the 12:13 PM send) wakes the Conductor prematurely.
 # budget: evidence=git log of infrastructure/agents/gemini_worker/{STATUS.md,whole_job_room.json} measured 2026-12-09;
-# budget: longest=8841s; 10 times that is 88410 s (~24.6 h).
-DESKTOP_PASS_GAP_MAX_S = 8841
-DESKTOP_NO_PASS_ALARM_S = 10 * DESKTOP_PASS_GAP_MAX_S
+# budget: longest=8841s; 10 times that is 88410 s (~24.6 h). Ends no work: only paces the unknown_run alarm.
+DESKTOP_NO_PASS_ALARM_S = 10 * 8841
 
 
 def desktop_awaiting_pass(rec, now):

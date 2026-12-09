@@ -275,6 +275,7 @@ _STATUS_LAST_PASS_RX = re.compile(r"(?im)^\s*-\s*\*\*Last pass:\*\*\s*(.+?)\s*$"
 _PACIFIC_PASS_RX = re.compile(
     r"^(\d{4}-\d{2}-\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?\s+(PST|PDT|UTC)$"
 )
+_ISO_PASS_RX = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$")
 
 
 def parse_status_last_pass(text):
@@ -293,13 +294,9 @@ def parse_status_last_pass(text):
         ymd, hh, mm, ss, tz_name = pm.groups()
         y, mo, d = (int(part) for part in ymd.split("-"))
         return datetime(y, mo, d, int(hh), int(mm), int(ss or 0), tzinfo=tz_map[tz_name]).timestamp()
-    try:
-        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    if parsed.tzinfo is None:
-        return None
-    return parsed.timestamp()
+    if _ISO_PASS_RX.match(raw):
+        return datetime.fromisoformat(raw.replace("Z", "+00:00")).timestamp()
+    return None
 
 
 def _desktop_last_pass_from_git(git):
@@ -313,11 +310,8 @@ def _desktop_last_pass_from_git(git):
     adv_read = git("log", "-n", "1", "--grep=^gemini-worker: advertise", "--format=%ct", "origin/main")
     if adv_read.returncode == 0:
         lines = (adv_read.stdout or "").strip().splitlines()
-        if lines:
-            try:
-                candidates.append(float(lines[0].strip()))
-            except ValueError:
-                pass
+        if lines and lines[0].strip().isdigit():
+            candidates.append(float(lines[0].strip()))
     return max(candidates) if candidates else None
 
 
