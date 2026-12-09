@@ -10,6 +10,8 @@ Refinery should almost certainly be around 2x4."*
 Folder of the defs below: `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\Defs\`. Folder of the C#:
 `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\Source\`.
 
+> **DECIDED 2026-12-09 (his words: "Go with the recommended values."):** every recommendation below stands, questions 1 to 5 of section 5 included. Goes in FlowWorks 0.2.0.
+
 ## The short answer
 
 | works | today | recommended | why |
