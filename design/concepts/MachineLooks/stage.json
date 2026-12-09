@@ -177,10 +177,17 @@
     "ref": "run rm-role-designer-1796582610",
     "stage": 5,
     "tokens": 0
+   },
+   {
+    "at": "2026-12-09T09:02:57Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796806667",
+    "stage": 3,
+    "tokens": 278849
    }
   ],
   "reserve": 60000,
-  "spent": 7185652
+  "spent": 7464501
  },
  "coverage_releases": [
   {
@@ -486,6 +493,30 @@
    "stage": 5,
    "what": "coverage_release",
    "why": "Conductor role read both judge fixes: round 1 (rm-coverage-judge-1796580461) closed 13 of 15 holes; round 2 (rm-coverage-judge-1796582703) corrected two of round 1's own expects, both sound: the turret built while its group was off takes Modern, the default set earlier in the same scene; vanilla ChemfuelPoweredGenerator's CompProperties_Refuelable sets no drawFuelGaugeInMap, so no vanilla bar is drawn there (RimSage). One look to check round 2's fix."
+  },
+  {
+   "at": "2026-12-07T08:03:12Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-09T08:58:07Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "7185652 of 4000000 spent; run rm-role-designer-1796806667 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-09T08:58:07Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1796806667, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-09T09:02:58Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1796806667: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS",
@@ -658,81 +689,48 @@
    "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
   },
   {
-   "at": "2026-12-06T18:34:51Z",
-   "inputs": {
-    "exam": "7d8f3d5e211e67d59d6f9c5142afd6373a281b628b40b5a2895329b249994082",
-    "floor": "04429dbeddf829f905ef34a4588b7d4bbe9927f8d64ceae12f237b637a0c2b57",
-    "owner": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328",
-    "root": "d85c5f77c22a066cef849c7035803db02d551dde00358154c2045ed703e81595",
-    "scenes": "71b05c98cb4d9a5858fc9db3b8d6c5cb576b3d4c8f9f4eb423b146297f0082d5",
-    "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
-    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf"
-   },
-   "manifest": {
-    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
-    "designer_scene_contract.md": "6c2c9ddd8c0e1d784660fd1b8d1d9479e10757f471124dacc4fd2e002fb8ed65",
-    "designer_write.md": "c97c5bac20083d5d6c474f01c6c1ff1de9db66915ea20e709a6ba1a384dbf026"
-   },
-   "outcome": "done",
-   "owner_uncited": [
-    "1796523970091861724"
-   ],
-   "pinned_at": {
-    "exam": "fd3e49459479ddf64ace17d89f03b23ca5c1416a",
-    "floor": "fd3e49459479ddf64ace17d89f03b23ca5c1416a",
-    "root": "fd3e49459479ddf64ace17d89f03b23ca5c1416a",
-    "scenes": "fd3e49459479ddf64ace17d89f03b23ca5c1416a",
-    "sheet": "fd3e49459479ddf64ace17d89f03b23ca5c1416a",
-    "tree": "fd3e49459479ddf64ace17d89f03b23ca5c1416a"
-   },
-   "quick_look": {
-    "offer": false,
-    "why": "nothing of Machine Looks is built (every in-scope inventory entry reads impl absent); there is no code to look at."
-   },
-   "run": "rm-role-designer-1796581140",
+   "at": "2026-12-07T08:03:12Z",
+   "outcome": "invalidated",
    "stage": 3,
-   "summary": "Stage 3 re-run after the stage-5 judge (rm-coverage-judge-1796580461) fixed scenes.json itself. The judge's scene fixes stand as written (lint PASS, scene contract and showcase set accepted: the_dressed_base 5 new, the_players_hand 5 new, overlap 0.00). The one gap it left to this stage, g2, is fixed in the tree: signs.accept[1] no longer pictures a no-power sign over a battery (vanilla's battery has no CompPowerTrader, so its only machine-state sign is broken down); it now pictures a broken-down Gimme Some Slack battery and a powered Gimme Some Slack light with its power cut. The second reader called g14's criterion flawed because no bar stated what a machine built while its group is off shows when the group is switched on; the settings bar now carries that accept picture (vanilla while off, then the default look with no pick), which follows from d_mid_save_and_styles. No bar's says changed; the sheet is unchanged. Claimed in coverage_fixes.json: g2 only (the judge-fixed gaps are left for the fresh judge to check as repairs)."
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
   },
   {
-   "at": "2026-12-06T18:43:33Z",
+   "at": "2026-12-09T09:02:57Z",
    "inputs": {
     "exam": "d7a081bf0dbd835a886337b8ab06341f38f3dfb72e037003db7346db99e0eebe",
     "floor": "04429dbeddf829f905ef34a4588b7d4bbe9927f8d64ceae12f237b637a0c2b57",
     "owner": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328",
     "root": "d85c5f77c22a066cef849c7035803db02d551dde00358154c2045ed703e81595",
-    "scenes": "71b05c98cb4d9a5858fc9db3b8d6c5cb576b3d4c8f9f4eb423b146297f0082d5",
+    "scenes": "5d72a8b80089331c6ead087a6965555b3782b97844b3dfba71b8b0848f43446e",
     "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
-    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf"
+    "tree": "4815b7f8e78dd6b6d3d3e57ab19a3a06ae7674ef5d61deeccd738e6948ab7f6c"
    },
    "manifest": {
-    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
-    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+    "designer.md": "dc9b740ef3d6ea6fa4dbe51fd1c685d223de91833f888c334d62ab288f8bcbdd",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
    },
    "outcome": "done",
    "owner_uncited": [
     "1796523970091861724"
    ],
    "pinned_at": {
-    "exam": "24e028c822b90aace79707404d4eb86437eac25e",
-    "floor": "24e028c822b90aace79707404d4eb86437eac25e",
-    "root": "24e028c822b90aace79707404d4eb86437eac25e",
-    "scenes": "24e028c822b90aace79707404d4eb86437eac25e",
-    "sheet": "24e028c822b90aace79707404d4eb86437eac25e",
-    "tree": "24e028c822b90aace79707404d4eb86437eac25e"
+    "exam": "645345f7516b2ee90448aec68dcac387c8f747f7",
+    "floor": "645345f7516b2ee90448aec68dcac387c8f747f7",
+    "root": "645345f7516b2ee90448aec68dcac387c8f747f7",
+    "scenes": "645345f7516b2ee90448aec68dcac387c8f747f7",
+    "sheet": "645345f7516b2ee90448aec68dcac387c8f747f7",
+    "tree": "645345f7516b2ee90448aec68dcac387c8f747f7"
    },
-   "quick_look": {
-    "offer": false,
-    "why": "No Machine Looks code exists (every in-scope inventory entry is impl absent); the battery's looks that are built ship in Gimme Some Slack and are out of scope here."
-   },
-   "run": "rm-role-designer-1796582087",
-   "stage": 4,
-   "summary": "Stage 4, Machine Looks: the Cold Reader exam passes again on the stage-3 repair (tree ed233c0d, sheet ac5e7178) by a PARTIAL retake (exam_retake.py plan: changed leaves settings and signs). Two fresh Readers (rm-judge Opus, sheet and tree only) retook e7 e8 e13 x1 x3 x6 and both matched every expect; 14 answers carried forward. Score 20/20, accept_where_reject_core 0, no Challenger miss. Control: a fresh exam-control copy without the settings leaf (strip: group switch, settings switch, Mod Settings); its Reader read all 20 and accepted x6 (the Gimme Some Slack battery gauge still drawn with every group off), sourced on settings, so the scenarios discriminate. exam_reads.json re-recorded."
+   "run": "rm-role-designer-1796806667",
+   "stage": 3,
+   "summary": "Stage 3 re-accepted after invalidation. The scenes changed after the earlier stage 3 acceptance only by the coverage judge's round 1 and round 2 fixes, which the Conductor released on 2026-12-06 (stage.json coverage_releases); showcases re-check accepted (the_dressed_base 5 new, the_players_hand 5 new, overlap 0). Lint refused one stale stamp: concept_floor.json changed on 2026-12-08 (75bf94b103) only in its _doc text (numeric lines advisory, no calibration owed). The tree was written again from its own content with concept_tree.py write, which pinned the current floor hash; no bar, check, rule or meeting changed (diff: floor.hash only). Lint (Gate A) PASS. No design added."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready",
  "voided": {
   "moved": [
