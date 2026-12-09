@@ -1,0 +1,2 @@
+A hand './acct switch <account> --now' on Archmagi sends a following machine a drain notice that says 'then it switches', but machine_switch acts only when that machine's account is at its line (d.under), so SteveDesktop refuses new Claude runs until the request ends (1 h on 2026-12-09) and never switches. Self-ends; a fix must decide first whether a hand switch should close SteveDesktop's windows.
+home: src/RimMandrake/Utils/account_plan.py
