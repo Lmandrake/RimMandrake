@@ -5768,9 +5768,13 @@ def restore_stale(root, depth=200):
         dirty -= set(git("diff", "--cached", "--name-only", "-z", "--no-renames", "HEAD"))
         # a runner clone's overlay (verified_pointer.py: the last-verified pointer's code, laid after each sync) is the
         # pointer's committed bytes by design, not a stale file: putting HEAD's back ran unverified code until the next
-        # sync laid it again, and cost a history read per overlaid path each tick (13 on Archmagi, 2026-12-05)
+        # sync laid it again, and cost a history read per overlaid path each tick (13 on Archmagi, 2026-12-05). Even if
+        # rm-verified-overlay.json missed a newly-protected file (e.g. displaced commit or kill before overlay.apply(),
+        # Archmagi 2026-12-09), pointer_code_paths still recognizes the pointer's bytes and leaves them untouched.
         import verified_pointer as VP
         dirty -= VP.laid_paths(root)
+        if dirty:
+            dirty -= VP.pointer_code_paths(root, dirty)
         back = []
         for path in sorted(dirty):
             full = os.path.join(root, path)

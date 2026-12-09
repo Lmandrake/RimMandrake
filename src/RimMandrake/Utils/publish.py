@@ -511,7 +511,17 @@ def _move_branch(top, head, target, *, moved_msg=None):
         if out(top, "rev-parse", "HEAD") != head:
             raise seat_sync.Refused("HEAD moved while reading the runner overlay. Re-run.")
         seat_sync._check_protected(g, head, target, overlay.protected)
-        note = seat_sync.reset_merging(g, head, target, protected=overlay.protected)
+        try:
+            note = seat_sync.reset_merging(g, head, target, protected=overlay.protected)
+        except seat_sync.Refused:
+            # If reset_merging moved HEAD to target under protected paths and then refused (e.g. _check_displaced),
+            # still record the overlay while HEAD == target so rm-verified-overlay.json stays current.
+            if run(top, "rev-parse", "HEAD", check=False).stdout.strip() == target:
+                try:
+                    overlay.apply(say=_say)
+                except (OSError, RuntimeError, subprocess.SubprocessError) as oe:
+                    _say("verified_pointer: WARNING: updating overlay after moved branch failed: %s" % oe)
+            raise
         try:
             overlay.apply(say=_say)
         except (OSError, RuntimeError, subprocess.SubprocessError) as e:

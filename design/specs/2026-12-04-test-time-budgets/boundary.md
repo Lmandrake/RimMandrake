@@ -176,6 +176,14 @@ A check holds a place inside a budget by its record: real catches per second of 
   newly-changed code path with unverified HEAD bytes, and never races a concurrent `seat_sync.py`. Incident: 8
   `rm-dirty-parked-hand` events in `/home/mandrake/rm/dispatch` on 2026-12-06
   (RIMMANDRAKE_FIND_WRITER_OF_NO_COMMIT_BYTES_IN_DISPATCH_RUNNER).
+- **runner_displaced_move_keeps_overlay_recorded.** When `seat_sync` or `publish._move_branch` moves `HEAD` to its
+  target under `overlay.protected` and then raises `Refused` (for example `seat_sync._check_displaced` pinning a
+  concurrent commit to `refs/rm-rescued/<sha>`), `overlay.apply()` still runs while `HEAD == target`, recording every
+  newly-protected code path in `rm-verified-overlay.json`, while the refusal itself still stands and exits non-zero. A
+  refusal before `HEAD` moves leaves `rm-verified-overlay.json` untouched. Incident: on 2026-12-09 06:51-06:53 AM PST
+  on Archmagi, displaced ledger commits `6a2d4325ac` and `d454c938a8` aborted `seat_sync` after moving `HEAD` past
+  `bf924e4eda`, skipping `overlay.apply()` so `rm-verified-overlay.json` missed 4 newly-protected files and
+  `restore_stale` exposed unverified code (`OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW`).
 - **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (today
   `ops_watch_rules.json`, read by `ops_watch.py`) takes the pointer's bytes while its code is held back, so old code
   never reads new rules. A change of the rules alone stays the newest. Such a file holds no pause and no hold.

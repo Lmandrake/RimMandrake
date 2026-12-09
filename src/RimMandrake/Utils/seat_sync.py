@@ -1090,7 +1090,19 @@ def _sync(g, a, seat, runner=None):
         if a.dry_run:
             print(f"WOULD SYNC {p['head'][:9]} -> {p['up'][:9]}")
             return 0
-        note = apply(g, p, seat, protected=protected)
+        try:
+            note = apply(g, p, seat, protected=protected)
+        except Refused:
+            # If apply() moved HEAD to target under protected paths and then refused (e.g. _check_displaced pinning a
+            # concurrent commit), still record the overlay while HEAD == target so rm-verified-overlay.json tracks every
+            # newly-protected code path (Archmagi 2026-12-09: OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW).
+            if overlay is not None and not a.dry_run and g.run("rev-parse", "HEAD", check=False).strip() == p["up"]:
+                try:
+                    finish()
+                except (OSError, RuntimeError, subprocess.SubprocessError) as oe:
+                    print(f"verified_pointer: WARNING: updating overlay after moved branch failed: {oe}",
+                          file=sys.stderr)
+            raise
         finish()
     except Refused as e:
         print(f"REFUSED: {e}")

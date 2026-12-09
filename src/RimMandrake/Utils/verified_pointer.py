@@ -264,6 +264,43 @@ def laid_paths(repo):
     return {p for p, entries in _owned_entries(doc).items() if _matches(_file_entry(repo, p), entries)}
 
 
+def pointer_code_paths(repo, paths, root=None):
+    """-> the subset of `paths` in a runner clone that are code paths (or held rules files) whose working-tree bytes
+    match the last-verified pointer's commit or the overlay record's pointer.
+    Danger it guards: if a sync or publish moved HEAD under protected paths and then aborted before overlay.apply()
+    wrote rm-verified-overlay.json (for example seat_sync._check_displaced or SIGKILL), the newly-protected files still
+    hold verified-pointer bytes on disk but are absent from laid_paths(repo); restore_stale then mistook them for stale
+    old versions and overwrote them with unverified HEAD bytes (Archmagi 2026-12-09 06:53 AM PST: 4 files overwritten
+    with unverified bf924e4eda, refusing every sync for 60+ minutes).
+    Returns an empty set for non-runner clones; raises RuntimeError if a runner clone's pointer or overlay record is
+    unreadable (could not look is never an empty set)."""
+    if not paths or not is_runner(repo):
+        return set()
+    candidates = [p for p in paths if is_code(p) or p in RULES_OF]
+    if not candidates:
+        return set()
+    pdoc, pwhy = read(root)
+    if pwhy and pwhy != "none yet":
+        raise RuntimeError(f"cannot read verified pointer: {pwhy}")
+    odoc, owhy = _read_json(_overlay_path(repo))
+    if owhy and owhy != "none yet":
+        raise RuntimeError(f"cannot read runner overlay: {owhy}")
+    revs = []
+    for rev in (pdoc.get("sha"), odoc.get("pointer")):
+        if isinstance(rev, str) and rev and rev not in revs and _has_commit(repo, rev):
+            revs.append(rev)
+    if not revs:
+        return set()
+    held = set()
+    for path in candidates:
+        here = _file_blob(repo, path)
+        if here is None:
+            continue
+        if any(_tree_entry(repo, rev, path)[1] == here for rev in revs):
+            held.add(path)
+    return held
+
+
 def _owned_entries(doc):
     owned = {}
     for entries in (doc.get("paths") or {}, doc.get("pending") or {}):

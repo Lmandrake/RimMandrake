@@ -357,7 +357,7 @@ def t_a_budgeted_check_starts_only_if_it_can_finish():
     real_mono, offset, entered = time.monotonic, [0.0], []
 
     @contextlib.contextmanager
-    def slow_slot(gate_dir, name, say_once=None, deadline=None):
+    def slow_slot(gate_dir, name, say_once=None, deadline=None, recovery=False):
         entered.append(name)
         offset[0] += 10.0
         yield
@@ -1331,6 +1331,106 @@ def t_runner_publish_keeps_verified_code():
     ok(read(os.path.join(runner, tool_rel)) == base_lines, "tool.py still holds pointer bytes after serialized rebase")
 
 
+def t_runner_displaced_move_keeps_overlay_recorded():
+    """Archmagi 2026-12-09 06:51-06:53 AM PST (OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW): when seat_sync or
+    publish._move_branch moves HEAD to target under overlay.protected and _check_displaced then raises Refused
+    (a concurrent commit landed on the branch during the move), overlay.apply() must still run while HEAD == target
+    so newly-protected code paths are recorded in rm-verified-overlay.json, while the displaced refusal still stands.
+    A refusal before HEAD moves must leave rm-verified-overlay.json untouched."""
+    import seat_sync
+    fresh_root()
+    _, work, runner, _ = runner_fixture()
+    git(runner, "config", VP.MARK_KEY, "true")
+
+    def land_work(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    old_rel = "src/RimMandrake/Utils/already_overlaid.py"
+    new_rel = "src/RimMandrake/Utils/newly_changed.py"
+    pub_rel = "src/RimMandrake/Utils/publish_newly_changed.py"
+    data_rel = "infrastructure/state/displaced_data.txt"
+    pointer = land_work({old_rel: "old v1\n", new_rel: "new v1\n", pub_rel: "pub v1\n", data_rel: "d1\n"}, "pointer")
+    VP.write(pointer, ROOT)
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0, "initial sync to pointer passes: %s" % out[-200:])
+
+    # Sync past c1 so old_rel is recorded in rm-verified-overlay.json.
+    land_work({old_rel: "old v2\n"}, "c1 old_rel changes")
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and old_rel in VP.laid_paths(runner), "old_rel overlaid at c1: %s" % out[-200:])
+
+    # 1) seat_sync: origin changes new_rel; a concurrent commit lands right before _reset_worktree moves HEAD,
+    # causing _check_displaced to raise Refused AFTER HEAD has moved to target.
+    c2 = land_work({new_rel: "new v2\n"}, "c2 new_rel changes")
+    real_reset_wt = seat_sync._reset_worktree
+    displaced_sha = {}
+
+    def commit_then_reset(g, head, target, protected):
+        write(os.path.join(runner, data_rel), "concurrent commit 1\n")
+        git(runner, "add", "--", data_rel)
+        git(runner, "commit", "-qm", "concurrent ledger commit during seat_sync", "--", data_rel)
+        displaced_sha["seat"] = git(runner, "rev-parse", "HEAD")
+        return real_reset_wt(g, head, target, protected)
+
+    seat_sync._reset_worktree = commit_then_reset
+    try:
+        rc, out = quiet(seat_sync.main, ["--repo", runner])
+    finally:
+        seat_sync._reset_worktree = real_reset_wt
+    ok(rc == 1 and "a commit landed during the move" in out,
+       "seat_sync still refuses on displaced commit (rc=%d): %s" % (rc, out[-300:]))
+    ok(git(runner, "rev-parse", "HEAD") == c2,
+       "seat_sync moved HEAD to c2 before _check_displaced raised")
+    ok(read(os.path.join(runner, new_rel)) == "new v1\n",
+       "new_rel keeps verified pointer bytes after displaced seat_sync")
+    ok(new_rel in VP.laid_paths(runner) and old_rel in VP.laid_paths(runner),
+       "displaced seat_sync still records newly-protected new_rel in rm-verified-overlay.json: %s"
+       % sorted(VP.laid_paths(runner)))
+    ok(git(runner, "rev-parse", "-q", "--verify", "refs/rm-rescued/" + displaced_sha["seat"]) == displaced_sha["seat"],
+       "displaced commit is still pinned under refs/rm-rescued/")
+
+    # 2) publish._move_branch: same displaced-commit sequence during a publish branch move.
+    c3 = land_work({pub_rel: "pub v2\n"}, "c3 pub_rel changes")
+    git(runner, "fetch", "-q", "origin")
+    head_before_pub = git(runner, "rev-parse", "HEAD")
+
+    def commit_then_reset_pub(g, head, target, protected):
+        write(os.path.join(runner, data_rel), "concurrent commit 2\n")
+        git(runner, "add", "--", data_rel)
+        git(runner, "commit", "-qm", "concurrent ledger commit during publish move", "--", data_rel)
+        displaced_sha["pub"] = git(runner, "rev-parse", "HEAD")
+        return real_reset_wt(g, head, target, protected)
+
+    seat_sync._reset_worktree = commit_then_reset_pub
+    pub_err = None
+    try:
+        quiet(P._move_branch, runner, head_before_pub, c3)
+    except Exception as exc:  # noqa: BLE001
+        pub_err = exc
+    finally:
+        seat_sync._reset_worktree = real_reset_wt
+    ok(pub_err is not None and "a commit landed during the move" in str(pub_err),
+       "publish._move_branch still raises displaced-commit refusal: %r" % (pub_err,))
+    ok(git(runner, "rev-parse", "HEAD") == c3 and read(os.path.join(runner, pub_rel)) == "pub v1\n",
+       "publish._move_branch kept pub_rel at verified pointer bytes after displaced move")
+    ok(pub_rel in VP.laid_paths(runner),
+       "displaced publish._move_branch still records pub_rel in rm-verified-overlay.json: %s"
+       % sorted(VP.laid_paths(runner)))
+
+    # 3) Stays green: a refusal BEFORE HEAD moves (real dirty overlap) does not overwrite rm-verified-overlay.json.
+    overlay_before = read(VP._overlay_path(runner))
+    land_work({data_rel: "upstream conflict line\n"}, "c4 data_rel upstream")
+    write(os.path.join(runner, data_rel), "local conflicting line\n")
+    rc4, out4 = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc4 == 1 and "overlap" in out4 and git(runner, "rev-parse", "HEAD") == c3,
+       "real dirty conflict refuses before moving HEAD (rc=%d): %s" % (rc4, out4[-200:]))
+    ok(read(VP._overlay_path(runner)) == overlay_before,
+       "refusal before HEAD moves leaves rm-verified-overlay.json untouched")
+
+
 def t_runner_clone_holds_rules_with_their_code():
     fresh_root()
     origin, work, runner, _ = runner_fixture()
@@ -1759,6 +1859,7 @@ def main():
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
+             t_runner_displaced_move_keeps_overlay_recorded,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

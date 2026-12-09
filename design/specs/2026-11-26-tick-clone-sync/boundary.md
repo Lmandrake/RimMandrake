@@ -66,6 +66,16 @@ shard, and the clone moved only when some other landing from it happened to run.
   (the owner's card of 2026-12-04, "Land first, pointer guards"). `restore_stale` leaves it. Before, each tick read the
   13 overlaid paths of `~/rm/dispatch` as stale old versions, ran a history read for each, and put HEAD's unverified
   bytes back until the next sync laid the overlay again (Archmagi, 2026-12-05 1:45 AM PST).
+- **restore-stale-leaves-unrecorded-pointer-code.** In a runner clone (`verified_pointer.is_runner`), any code path or
+  held rules file whose working-tree bytes match the last-verified pointer's commit or the overlay record's pointer
+  (`verified_pointer.pointer_code_paths`) is verified pointer code even when `rm-verified-overlay.json` is stale or
+  missing that path (for example after a displaced-commit refusal or a kill between `_reset_worktree` and
+  `overlay.apply()`). `restore_stale` leaves those paths untouched and returns `could_not_look` if the runner's pointer
+  or overlay record cannot be read. A genuinely stale older version of a code path (neither pointer), or a non-code
+  file, is still restored to HEAD. Incident: on 2026-12-09 06:51-06:53 AM PST on Archmagi, a displaced commit during
+  `seat_sync` left `HEAD` at `0dffde806a` while `rm-verified-overlay.json` still named `3102b7af53`; the next tick's
+  `restore_stale` overwrote `publish.py`, `seat_sync.py`, `selftest_test_budgets.py`, and `verified_pointer.py` with
+  unverified `bf924e4eda` bytes, which then refused every sync and ledger publish for over 60 minutes.
 - **restore-deleted-names-a-git-fault.** `restore_deleted` returns `probe_result.value` when git looked (`[]` when no
   missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
   `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of

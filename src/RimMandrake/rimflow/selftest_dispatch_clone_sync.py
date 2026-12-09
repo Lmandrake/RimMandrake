@@ -418,6 +418,83 @@ def t_restore_stale_leaves_the_verified_overlay():
         fx.close()
 
 
+def t_restore_stale_leaves_unrecorded_pointer_code():
+    """Archmagi 2026-12-09 06:51-06:53 AM PST (OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW): when seat_sync moved HEAD
+    past bf924e4eda under protected paths and then aborted on a displaced commit before overlay.apply() updated
+    rm-verified-overlay.json, the 4 newly-protected files still held the verified pointer's bytes on disk but were
+    absent from VP.laid_paths(). The next tick's restore_stale saw them as stale old versions and checked out
+    unverified HEAD (bf924e4eda) bytes, which refused every sync for 60+ minutes.
+    In a runner clone, restore_stale must leave any code/rules path whose bytes match the live or overlay pointer,
+    even when rm-verified-overlay.json does not list it; genuinely older non-pointer code and non-code files are
+    still restored; an unreadable pointer.json returns could_not_look."""
+    import json as _json
+    fx = Fixture("CloneSyncUnrecordedOverlayFixture")
+    code_ptr = "src/RimMandrake/Utils/unrecorded_verified.py"
+    code_old = "src/RimMandrake/Utils/genuinely_stale.py"
+    data_rel = "design/concepts/CloneSyncUnrecordedOverlayFixture/note.md"
+    rm_root = os.path.join(fx.tmp, "rm_root")
+    ptr_file = os.path.join(rm_root, "tip-check", "pointer.json")
+    os.makedirs(os.path.dirname(ptr_file), exist_ok=True)
+    saved_root = os.environ.get("PUBLISH_RM_ROOT")
+    try:
+        os.environ["PUBLISH_RM_ROOT"] = rm_root
+        _peer_writes(fx, code_old, "very old\n", "fixture: old version of genuinely_stale.py")
+        _peer_writes(fx, code_ptr, "verified pointer v1\n", "fixture: pointer version of unrecorded_verified.py")
+        _peer_writes(fx, code_old, "pointer version\n", "fixture: pointer version of genuinely_stale.py")
+        _peer_writes(fx, data_rel, "data v1\n", "fixture: pointer version of data file")
+        fx.git(fx.peer, "pull", "-q", "--ff-only", "origin", "main")
+        pointer_sha = fx.git(fx.peer, "rev-parse", "HEAD")
+        with open(ptr_file, "w", encoding="utf-8") as fh:
+            _json.dump({"sha": pointer_sha, "at": "2026-12-09T14:46:21+00:00", "why": "fixture"}, fh)
+        _peer_writes(fx, code_ptr, "unverified head v2\n", "fixture: unverified change to unrecorded_verified.py")
+        _peer_writes(fx, code_old, "unverified head v2\n", "fixture: unverified change to genuinely_stale.py")
+        _peer_writes(fx, data_rel, "data v2\n", "fixture: newer data file")
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        fx.git(fx.root, "config", "rm.runsVerified", "true")
+        # Simulate a stale overlay record missing code_ptr (HEAD moved, overlay.apply() never ran):
+        # - code_ptr holds the verified pointer's bytes (must NOT be overwritten with unverified HEAD)
+        # - code_old holds a genuinely older non-pointer version (MUST still be restored to HEAD)
+        # - data_rel is a non-code file holding an older version (MUST still be restored to HEAD)
+        with open(os.path.join(fx.root, code_ptr), "w", encoding="utf-8") as fh:
+            fh.write("verified pointer v1\n")
+        with open(os.path.join(fx.root, code_old), "w", encoding="utf-8") as fh:
+            fh.write("very old\n")
+        with open(os.path.join(fx.root, data_rel), "w", encoding="utf-8") as fh:
+            fh.write("data v1\n")
+        got = MD.restore_stale(fx.root)
+        with open(os.path.join(fx.root, code_ptr), encoding="utf-8") as fh:
+            ptr_now = fh.read()
+        with open(os.path.join(fx.root, code_old), encoding="utf-8") as fh:
+            old_now = fh.read()
+        with open(os.path.join(fx.root, data_rel), encoding="utf-8") as fh:
+            data_now = fh.read()
+        ok(got.ok and code_ptr not in got.value,
+           "restore_stale_leaves_unrecorded_pointer_code: unrecorded pointer code is not put back (%r)" % (got,))
+        ok(ptr_now == "verified pointer v1\n",
+           "restore_stale_leaves_unrecorded_pointer_code: unrecorded pointer code keeps verified bytes (%r)" % ptr_now)
+        ok(got.ok and code_old in got.value and old_now == "unverified head v2\n",
+           "restore_stale_leaves_unrecorded_pointer_code: genuinely stale non-pointer code is still restored (%r, %r)"
+           % (got, old_now))
+        ok(got.ok and data_rel in got.value and data_now == "data v2\n",
+           "restore_stale_leaves_unrecorded_pointer_code: non-code file holding older bytes is still restored (%r, %r)"
+           % (got, data_now))
+        # Unreadable pointer.json in a runner clone returns could_not_look instead of silently overwriting code.
+        with open(ptr_file, "w", encoding="utf-8") as fh:
+            fh.write("{corrupt json\n")
+        blind = MD.restore_stale(fx.root)
+        with open(os.path.join(fx.root, code_ptr), encoding="utf-8") as fh:
+            ptr_after_blind = fh.read()
+        ok(not blind.ok and getattr(blind, "kind", None) == "could_not_look" and ptr_after_blind == "verified pointer v1\n",
+           "restore_stale_leaves_unrecorded_pointer_code: unreadable pointer.json returns could_not_look and leaves "
+           "verified code untouched (%r, %r)" % (blind, ptr_after_blind))
+    finally:
+        if saved_root is None:
+            os.environ.pop("PUBLISH_RM_ROOT", None)
+        else:
+            os.environ["PUBLISH_RM_ROOT"] = saved_root
+        fx.close()
+
+
 def t_restore_deleted_names_a_git_fault():
     """restore_deleted tells 'nothing missing' (probe_result value([])) from a git failure (could_not_look), and
     sync_clone names that failure in its reading when seat_sync refused."""
@@ -475,6 +552,7 @@ def main(argv):
         t_sync_clone_drops_a_stale_old_version()
         t_restore_stale_reads_history_once_in_its_own_cgroup()
         t_restore_stale_leaves_the_verified_overlay()
+        t_restore_stale_leaves_unrecorded_pointer_code()
         t_restore_deleted_names_a_git_fault()
     finally:
         for k, v in saved.items():
