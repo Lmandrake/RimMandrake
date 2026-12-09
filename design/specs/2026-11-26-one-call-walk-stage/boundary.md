@@ -94,6 +94,12 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 - **a-composed-mod-deploys-through-its-compose.** A mod folded into the composed Biomes mod (Biomes.compose.json)
   is deployed with `--compose biomes`, and the other mods of a joint walk ride `--with`; a standalone mod uses `--mod`.
 - **an-unknown-game-is-refused-by-name.** `--game` with a name that is no game: exit 1, the name in the line.
+- **despite-hold-stages-under-a-pipe-hold.** With `pipe off game:<g>` set (as `conductor_cards/walk.md` orders before
+  staging a walk), `walk_stage.py` (and `walk_stage.py joint`) with `--despite-hold "<why>"` passes the pipe hold at
+  `game_lock.run`, `deploy_custom_mods.py --apply`, `game_instance.py stop` and `game_instance.py launch`, leaves the
+  `pipe off` switch set, and releases the driver lock when done. Without `--despite-hold` or with a blank reason it
+  still refuses (exit 75, naming `--despite-hold` when none was passed); another live driver's lock, his OWNER driver
+  lock and an unreadable control store still refuse even with `--despite-hold`.
 
 ### Station labels (the user, 2026-12-06: "You failed to title the stations and what is needed at each for testing purposes yet again. Permanently modify the human walk preparation script/save to include this from now on, and ensure they are updated with what is being tested now.")
 

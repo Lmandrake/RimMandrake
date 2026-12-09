@@ -16,7 +16,7 @@ an old-style release frees it.
     game_lock.py claim   ArchBig|ArchSmall --for "<what>" [--seat S] [--force WHY] [--flyer] [--despite-hold WHY]
                          [--with-owner "<his words>"]   (also on run: his sitting passes the pipe hold and a flight)
     game_lock.py release ArchBig|ArchSmall [--force WHY]      release what this process tree holds
-    game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] -- CMD [ARGS...]     hold for CMD's life
+    game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] [--despite-hold WHY] -- CMD [ARGS...]  hold for CMD's life
     game_lock.py mine    ArchBig|ArchSmall              0 this process drives it, 1 it does not, 2 could not look
 
 `run` aims CMD at the game it holds: a shell that names another game (or none, for ArchSmall) gets that game's
@@ -399,6 +399,7 @@ def _admission(g, purpose, seat, flyer, despite, with_owner):
     if cause:
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: " + cause)
     if hold:
+        despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
         despite = despite or ("with the owner: %s" % with_owner if with_owner else None)
         if not despite:
             return _res(False, EX_HIS, g, "HIS HOLD: pipe off game:%s: %s (what passes: `./pipe on game:%s --why "
@@ -574,7 +575,7 @@ def _data_root(env):
         return None
 
 
-def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None):
+def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None, despite=None):
     """Hold game g for CMD's life: the holder is THIS process, so the lock frees when CMD ends however it ends (exit,
     crash, SIGTERM or SIGINT forwarded and then released; SIGKILL of this process: its process is gone, so the game
     reads FREE at once). Children inherit the take (RM_HOST_GUARD_GEN). -> CMD's exit code, or a refusal's."""
@@ -608,7 +609,7 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None):
                     and driver_lock._alive(cur)[0]):
                 inherited = cur.get("generation")
         if inherited is None:
-            r = claim(g, purpose, seat=seat, force=force, flyer=flyer, identity=me, with_owner=with_owner)
+            r = claim(g, purpose, seat=seat, force=force, flyer=flyer, identity=me, despite=despite, with_owner=with_owner)
             if not r["ok"]:
                 sys.stderr.write(r["line"] + "\n")
                 return r["code"]
@@ -617,7 +618,7 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None):
             if not release_ours:
                 inherited = gen
         else:
-            refusal = _admission(g, purpose, (seat or default_seat()).upper(), flyer, None, with_owner)
+            refusal = _admission(g, purpose, (seat or default_seat()).upper(), flyer, despite, with_owner)
             if refusal:
                 sys.stderr.write(refusal["line"] + "\n")
                 return refusal["code"]
@@ -742,8 +743,8 @@ def main(argv=None):
             s.add_argument("--flyer", action="store_true", help="the work flies a flyer: his act only")
             s.add_argument("--with-owner", dest="with_owner", metavar="WORDS", default=None,
                            help="his words that he is present: passes the pipe hold and a flyer's flight; recorded on the lock")
-        if name == "claim":
-            s.add_argument("--despite-hold", dest="despite", metavar="WHY", help="claim despite the pipe game hold")
+            s.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
+                           help="act despite the pipe game hold")
     cmd = []
     if argv[:1] == ["run"] and "--" in argv:     # everything after `--` is CMD, whatever flags it carries
         i = argv.index("--")
@@ -770,7 +771,7 @@ def main(argv=None):
         return r["code"]
     if not cmd:
         ap.error("run needs a command after --")
-    return run(a.game, a.purpose, cmd, seat=a.seat, force=a.force, flyer=a.flyer, with_owner=a.with_owner)
+    return run(a.game, a.purpose, cmd, seat=a.seat, force=a.force, flyer=a.flyer, with_owner=a.with_owner, despite=a.despite)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 r"""walk_stage.py - stage a mod's walk on a named game in ONE command, with no model call.
 
-    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR]
+    python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR] [--despite-hold WHY]
     python3 src/RimMandrake/Utils/walk_stage.py accept <Mod> --game ArchSmall     the item's live acceptance, recorded
     python3 src/RimMandrake/Utils/walk_stage.py verify <Mod>                       read that record (the item's check)
-    python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game ArchSmall [--rebuild] [--save NAME]
+    python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game ArchSmall [--rebuild] [--save NAME] [--despite-hold WHY]
                                        one walk of several mods: the union of their small lists, each mod's stations
     python3 src/RimMandrake/Utils/walk_stage.py joint-offer                         the mods at his_walk, when two or more
 
@@ -574,10 +574,11 @@ def _now():
 
 
 class Run:
-    def __init__(self, mod, game, out, spec_path=None, rebuild=False, config=None, mods=None):
+    def __init__(self, mod, game, out, spec_path=None, rebuild=False, config=None, mods=None, despite=None):
         self.mods = list(mods or [])            # a joint walk: the mods; self.mod is then "A+B"
         self.mod, self.game, self.out = mod, game, out
         self.spec_path, self.rebuild, self.config_path = spec_path, rebuild, config
+        self.despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
         self.rows = []
         self.t = time.time()
 
@@ -636,10 +637,11 @@ class Run:
             return
         if rc not in (0, 1):
             raise Stop("deploy", "the plan failed (exit %d): %s" % (rc, text.strip().splitlines()[-1:] or ""))
-        rc, text = self.sh("deploy", base + ["--apply"])
+        apply_cmd = base + ["--apply"] + (["--despite-hold", self.despite] if self.despite else [])
+        rc, text = self.sh("deploy", apply_cmd)
         if "locked by the running" in text:
             self.stop_game("the deploy needs the DLL the game holds")
-            rc, text = self.sh("deploy", base + ["--apply"])
+            rc, text = self.sh("deploy", apply_cmd)
         if rc != 0:
             raise Stop("deploy", "--apply failed (exit %d): %s" % (rc, " | ".join(text.strip().splitlines()[-3:])))
         self.deployed_changed = True
@@ -656,7 +658,10 @@ class Run:
     def stop_game(self, why):
         if not self.is_up():
             return
-        rc, text = self.gi("stop", "--instance", self.letter, "--for", "walk_stage %s: %s" % (self.mod, why))
+        args = ["stop", "--instance", self.letter, "--for", "walk_stage %s: %s" % (self.mod, why)]
+        if self.despite:
+            args += ["--despite-hold", self.despite]
+        rc, text = self.gi(*args)
         if rc != 0:
             raise Stop("game", "the stop failed (exit %d): %s" % (rc, text.strip()), EX_BLIND if rc == 2 else EX_FAULT)
         self.row("stop", "stopped: %s" % why)
@@ -691,7 +696,8 @@ class Run:
                     rc, " | ".join(text.strip().splitlines()[-3:])))
         import game_instance as G
         self.log_mark = 0
-        rc, text = self.gi("launch", self.letter, "--wait", timeout=STEP_S + G.WAIT_S)
+        launch_args = ["launch", self.letter, "--wait"] + (["--despite-hold", self.despite] if self.despite else [])
+        rc, text = self.gi(*launch_args, timeout=STEP_S + G.WAIT_S)
         if rc != 0:
             raise Stop("game", "the launch failed (exit %d): %s" % (rc, text.strip()))
         self.launched = True
@@ -818,8 +824,10 @@ def stage_main(a):
         sys.stdout.flush()
         os.execve(sys.executable, [sys.executable, os.path.abspath(__file__)] + sys.argv[1:], env)
     mods = getattr(a, "mods", None) or []
+    despite = getattr(a, "despite", None)
+    despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
     out = a.out or os.path.join(_showings(), "walk_stage_%s_%s" % (re.sub(r"\W+", "_", a.mod), _now()))
-    R = Run(a.mod, game, out, a.spec, a.rebuild, a.config, mods=mods)
+    R = Run(a.mod, game, out, a.spec, a.rebuild, a.config, mods=mods, despite=despite)
     R.letter = letter
     try:
         if mods:
@@ -834,10 +842,16 @@ def stage_main(a):
             os.environ[LIST_ENV] = json.dumps({"want": R.want, "spec": R.spec, "rows": R.rows})
             os.environ[HELD_ENV] = "1"
             rc = game_lock.run(letter, "walk_stage %s (one-call walk staging)" % a.mod,
-                               [sys.executable, os.path.abspath(__file__)] + sys.argv[1:] + ["--out", out])
-            if rc == game_lock.EX_HELD or rc == game_lock.EX_HIS:
+                               [sys.executable, os.path.abspath(__file__)] + sys.argv[1:] + ["--out", out],
+                               despite=despite)
+            if rc == game_lock.EX_HELD:
                 print("NOT READY %s on %s: lock: the game is held (game_lock.py query %s); take another game" % (
                     a.mod, game, game), flush=True)
+                return EX_HELD
+            if rc == game_lock.EX_HIS:
+                hint = "" if despite else '; if staging under pipe off game:%s, pass --despite-hold "<why>"' % game
+                print("NOT READY %s on %s: lock: the game is under his hold (game_lock.py query %s)%s; take another game" % (
+                    a.mod, game, game, hint), flush=True)
                 return EX_HELD
             return rc
         got = json.loads(os.environ[LIST_ENV])
@@ -1343,6 +1357,8 @@ def main(argv=None):
         ap.add_argument("--rebuild", action="store_true", help="rebuild the joint map even when the save is on the list")
         ap.add_argument("--save", default=None, help="the joint save's name (default JOINT_<Mod>_<Mod>_WALK)")
         ap.add_argument("--out", default=None, help="the capture folder")
+        ap.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
+                        help="stage onto a game held by `pipe off game:<g>`, on purpose: why")
         a = ap.parse_args(argv[1:])
         a.mod, a.spec, a.config = "+".join(a.mods), None, None
         return stage_main(a)
@@ -1360,6 +1376,8 @@ def main(argv=None):
     ap.add_argument("--spec", default=None, help="a small_list.json to read instead of the mod's own (a test plants here)")
     ap.add_argument("--config", default=None, help="a walk_stage.json to read instead of the mod's own")
     ap.add_argument("--out", default=None, help="the capture folder (default: <data root>/showings/walk_stage_<Mod>_<time>)")
+    ap.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
+                    help="stage onto a game held by `pipe off game:<g>`, on purpose: why")
     return stage_main(ap.parse_args(argv))
 
 

@@ -97,9 +97,9 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   on a free Steve1 (measured 2026-11-28). When no root resolves, CMD runs as before.
 - **his-hold-refuses-with-exit-3.** `pipe off game:<g>`, his OWNER lock (live, or with its process gone, which a query
   cannot measure), and a flyer's flight each make `query` or `claim` exit 3 by name. His own claim for a flight passes.
-  `claim --despite-hold WHY` with a nonempty reason passes the pipe hold, reports the hold and the reason on stderr,
+  `claim` or `run --despite-hold WHY` with a nonempty reason passes the pipe hold, reports the hold and the reason on stderr,
   and leaves the switch set. A successful claim still records the driver for `query` to name. Another live driver's
-  lock, his OWNER lock, and an unreadable control store still refuse the claim. `claim` or `run --with-owner WORDS`
+  lock, his OWNER lock, and an unreadable control store still refuse the claim or run. `claim` or `run --with-owner WORDS`
   with nonempty words (his sitting, him present) passes the pipe hold and a flyer's flight, and records the words on
   the lock's purpose. His OWNER lock, another live driver and an unreadable store still refuse it.
 - **the-flight-guard-refuses-creature-flyers-only.** `flight_purpose` refuses a purpose about a pawn's flight (any flight

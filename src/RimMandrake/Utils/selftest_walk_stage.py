@@ -596,6 +596,179 @@ def t_the_ready_line_counts_the_labels():
     check("the_ready_line_counts_the_labels", "labels 9 placed" in part and "abc1234" in part, part)
 
 
+def t_despite_hold_stages_under_a_pipe_hold():
+    import io
+    import contextlib
+    import control
+    import driver_lock
+
+    with tempfile.TemporaryDirectory(prefix="st_walk_stage_hold_") as d:
+        lock = os.path.join(d, "DRIVER_LOCK.json")
+        db = os.path.join(d, "control.db")
+        os.makedirs(os.path.join(d, "instances", "b"))
+        os.makedirs(os.path.join(d, "items"))
+        control.init(db)
+        control.switch("game:a", True, "the user's walk", p=db)
+        cfg_path = os.path.join(d, "walk_stage.json")
+        cfg = {"save": "S", "stations": [{"name": "s1", "rect": [1, 2, 3, 4]}]}
+        with open(cfg_path, "w", encoding="utf-8") as f:
+            json.dump(cfg, f)
+        marker = os.path.join(d, "child_ran.json")
+        stub = os.path.join(d, "stub_child.py")
+        with open(stub, "w", encoding="utf-8") as f:
+            f.write(
+                "import json, os, sys\n"
+                "rec = {'argv': sys.argv[1:], 'held_env': os.environ.get(%r),\n"
+                "       'lock_exists': os.path.exists(%r)}\n"
+                "json.dump(rec, open(%r, 'w'))\n"
+                "sys.exit(0)\n" % (W.HELD_ENV, lock, marker)
+            )
+        base_env = {k: v for k, v in os.environ.items() if k not in (
+            W.AIMED_ENV, W.HELD_ENV, W.LIST_ENV, "RM_GAME_INSTANCE", "RM_GAME_USERDATA", "RM_GAME_LOGDIR",
+            "RM_HOST_GUARD_GEN", "RM_HOST_GUARD_GAME", "RM_DRIVER_PID", "RM_ROLE_UNIT", "RIMFLOW_BRIDGE_SEAT",
+            "MATURATION_BRIDGE_IDLE")}
+        base_env.update(
+            RIMFLOW_DRIVER_LOCK=lock, RM_INSTANCES_ROOT=os.path.join(d, "instances"), RM_CONTROL_DB=db,
+            RIMFLOW_LEDGER=os.path.join(d, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(d, "items"),
+            RIMFLOW_OWNER_ACT_STAMP=os.path.join(d, "stamp.json"), RIMFLOW_PROBE="no-reading",
+            RIMFLOW_BRIDGE_LOCK=os.path.join(d, "bridge.lock"), RIMFLOW_SEAT="BENCH", RM_HOST="archmagi",
+            RM_UNDER_SELFTEST="1",
+        )
+        base_env[W.AIMED_ENV] = "a"
+
+        def run_cli(argv, extra_env=None, joint_cfgs=None):
+            if os.path.exists(marker):
+                os.remove(marker)
+            env = dict(base_env, **(extra_env or {}))
+            out, err = io.StringIO(), io.StringIO()
+
+            def fake_list(self):
+                self.want, self.spec = list(LIST), {"tier": "t"}
+
+            patches = [
+                patch.dict(os.environ, env, clear=True),
+                patch.object(sys, "argv", ["walk_stage.py"] + list(argv)),
+                patch.object(W, "__file__", stub),
+                patch.object(W.Run, "the_list", fake_list),
+            ]
+            if joint_cfgs is not None:
+                patches.append(patch.object(W, "load_config", side_effect=lambda m, p=None: joint_cfgs[m]))
+            with contextlib.ExitStack() as stack:
+                for p in patches:
+                    stack.enter_context(p)
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    try:
+                        rc = W.main(argv)
+                    except SystemExit as e:
+                        rc = e.code if isinstance(e.code, int) else 2
+            ran = json.load(open(marker, encoding="utf-8")) if os.path.exists(marker) else None
+            return rc, out.getvalue(), err.getvalue(), ran
+
+        out_dir = os.path.join(d, "out")
+        base_args = ["M", "--game", "ArchBig", "--config", cfg_path, "--out", out_dir]
+
+        rc, text, err, ran = run_cli(base_args)
+        check("pipe_hold_refuses_without_despite_hold",
+              rc == W.EX_HELD and ran is None and not os.path.exists(lock)
+              and "NOT READY" in text and "--despite-hold" in text,
+              "rc=%s ran=%s text=%r err=%r" % (rc, ran, text, err))
+
+        rc, text, err, ran = run_cli(base_args + ["--despite-hold", "   "])
+        check("blank_despite_hold_refused",
+              rc == W.EX_HELD and ran is None and not os.path.exists(lock),
+              "rc=%s ran=%s text=%r err=%r" % (rc, ran, text, err))
+
+        rc, text, err, ran = run_cli(base_args + ["--despite-hold", "staging the user's walk"])
+        check("despite_hold_stages_under_pipe_hold",
+              rc == W.EX_OK and ran is not None and ran["lock_exists"] and ran["held_env"] == "1"
+              and not os.path.exists(lock) and control.game_held("a", p=db) is not None,
+              "rc=%s ran=%s lock=%s text=%r err=%r" % (rc, ran, os.path.exists(lock), text, err))
+
+        joint_cfgs = {
+            "M1": {"save": "S1", "stations": [{"name": "a", "rect": [1, 1, 2, 2]}]},
+            "M2": {"save": "S2", "stations": [{"name": "b", "rect": [10, 10, 2, 2]}]},
+        }
+        rc, text, err, ran = run_cli(["joint", "M1", "M2", "--game", "ArchBig", "--out", out_dir,
+                                      "--despite-hold", "staging joint walk"], joint_cfgs=joint_cfgs)
+        check("joint_despite_hold_stages_under_pipe_hold",
+              rc == W.EX_OK and ran is not None and ran["lock_exists"] and not os.path.exists(lock),
+              "rc=%s ran=%s text=%r err=%r" % (rc, ran, text, err))
+
+        sleeper = subprocess.Popen(["sleep", "300"])
+        try:
+            ident = {"pid": sleeper.pid, "start": driver_lock._proc_start(sleeper.pid),
+                     "boot_id": driver_lock.current_boot_id(), "platform": "wsl",
+                     "host": __import__("socket").gethostname()}
+            now = "2026-12-06T20:35:00Z"
+            owner_rec = {"seat": "OWNER", "purpose": "his walk", "identity": ident,
+                         "acquired": now, "heartbeat": now, "generation": 5}
+            with open(lock, "w", encoding="utf-8") as f:
+                json.dump(owner_rec, f)
+            rc, text, err, ran = run_cli(base_args + ["--despite-hold", "staging the user's walk"])
+            check("despite_hold_still_refuses_owner_lock",
+                  rc == W.EX_HELD and ran is None and json.load(open(lock, encoding="utf-8")) == owner_rec
+                  and "--despite-hold" not in text,
+                  "rc=%s ran=%s text=%r err=%r" % (rc, ran, text, err))
+
+            other_rec = dict(owner_rec, seat="BENCH", purpose="another live driver", generation=6)
+            with open(lock, "w", encoding="utf-8") as f:
+                json.dump(other_rec, f)
+            rc, text, err, ran = run_cli(base_args + ["--despite-hold", "staging the user's walk"])
+            check("despite_hold_still_refuses_live_driver_lock",
+                  rc == W.EX_HELD and ran is None and json.load(open(lock, encoding="utf-8")) == other_rec,
+                  "rc=%s ran=%s text=%r err=%r" % (rc, ran, text, err))
+        finally:
+            sleeper.kill()
+            sleeper.wait()
+            if os.path.exists(lock):
+                os.remove(lock)
+
+        rc, text, err, ran = run_cli(base_args + ["--despite-hold", "staging the user's walk"],
+                                     extra_env={"RM_CONTROL_DB": d})
+        check("despite_hold_still_refuses_unreadable_store",
+              rc == W.EX_BLIND and ran is None and "COULD NOT LOOK" in err,
+              "rc=%s ran=%s text=%r err=%r" % (rc, ran, text, err))
+
+        # Subprocess forwarding: deploy --apply (and retry after DLL stop), stop, launch
+        for despite_val in ("staging the user's walk", None):
+            try:
+                R = W.Run("M", "ArchBig", out_dir, despite=despite_val)
+            except TypeError as e:
+                check("run_accepts_despite_" + ("set" if despite_val else "none"), False, str(e))
+                continue
+            R.letter, R.want, R.spec = "a", list(LIST), {"tier": "t"}
+            seen = []
+
+            def fake_sh(step, argv, timeout=W.STEP_S):
+                seen.append((step, list(argv)))
+                if step == "deploy" and "--apply" not in argv:
+                    return 1, "1 file differs"
+                if step == "deploy" and sum(1 for s, a in seen if s == "deploy" and "--apply" in a) == 1:
+                    return 1, "locked by the running game"
+                if step == "game" and "pid" in argv:
+                    return (0, "1234") if any("deploy" == s for s, _ in seen) and not any("stop" in a for _, a in seen) else (1, "")
+                return 0, "ok"
+
+            with patch.object(R, "sh", side_effect=fake_sh), \
+                 patch.object(R, "modsconfig", return_value=list(LIST)), \
+                 patch.object(W, "deploy_args", return_value=["--mod", "M"]):
+                R.deploy()
+                R.game_up()
+            applies = [a for s, a in seen if s == "deploy" and "--apply" in a]
+            stops = [a for s, a in seen if s == "game" and "stop" in a]
+            launches = [a for s, a in seen if s == "game" and "launch" in a]
+            if despite_val:
+                has = lambda cmds: bool(cmds) and all("--despite-hold" in a and despite_val in a for a in cmds)
+                check("despite_hold_forwarded_to_deploy_stop_launch",
+                      len(applies) == 2 and has(applies) and has(stops) and has(launches),
+                      "applies=%s stops=%s launches=%s" % (applies, stops, launches))
+            else:
+                none = lambda cmds: bool(cmds) and all("--despite-hold" not in a for a in cmds)
+                check("no_despite_hold_omits_flag_from_deploy_stop_launch",
+                      len(applies) == 2 and none(applies) and none(stops) and none(launches),
+                      "applies=%s stops=%s launches=%s" % (applies, stops, launches))
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
@@ -608,7 +781,8 @@ def main():
               t_each_station_gets_a_label, t_a_label_holds_look_test_now_and_open,
               t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
-              t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels):
+              t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
+              t_despite_hold_stages_under_a_pipe_hold):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

@@ -319,9 +319,11 @@ def t_his_hold_refuses_with_exit_3():
     check(r.returncode == 0, "pipe off game:a leaves game b free", r.stdout)
     s = sleeper()
     args = ("claim", "ArchBig", "--for", "staging", "--despite-hold")
-    r = bx.gl(*args, "", pid=s.pid)
-    check(r.returncode == 3 and bx.lock() is None, "an empty --despite-hold reason leaves the claim refused",
-          r.stdout + r.stderr)
+    for blank in ("", "   "):
+        r = bx.gl(*args, blank, pid=s.pid)
+        check(r.returncode == 3 and bx.lock() is None,
+              "a blank --despite-hold reason (%r) leaves the claim refused" % blank,
+              r.stdout + r.stderr)
     r = bx.gl(*args, "why", pid=s.pid)
     check(r.returncode == 0 and "acting anyway: why" in r.stderr,
           "claim ArchBig --despite-hold why exits 0 and records why", r.stdout + r.stderr)
@@ -334,17 +336,37 @@ def t_his_hold_refuses_with_exit_3():
     r = bx.gl(*args, "why")
     check(r.returncode == 75 and bx.lock() == d_lock, "--despite-hold leaves another live driver's lock alone",
           r.stdout + r.stderr)
+    r = bx.gl("run", "ArchBig", "--for", "staging", "--despite-hold", "why", "--", sys.executable, "-c", "pass")
+    check(r.returncode == 75 and bx.lock() == d_lock, "run --despite-hold leaves another live driver's lock alone",
+          r.stdout + r.stderr)
     write_lock(bx.a, "OWNER", s.pid, "his walk")
     owner_lock = bx.lock()
     r = bx.gl(*args, "why")
     check(r.returncode == 3 and "OWNER" in r.stdout and bx.lock() == owner_lock,
           "--despite-hold leaves his OWNER lock alone", r.stdout + r.stderr)
+    r = bx.gl("run", "ArchBig", "--for", "staging", "--despite-hold", "why", "--", sys.executable, "-c", "pass")
+    check(r.returncode == 3 and bx.lock() == owner_lock, "run --despite-hold leaves his OWNER lock alone",
+          r.stdout + r.stderr)
     r = bx.gl(*args, "why", RM_CONTROL_DB=bx.d)
     check(r.returncode == 2 and "COULD NOT LOOK" in r.stdout, "--despite-hold needs a readable control store",
+          r.stdout + r.stderr)
+    r = bx.gl("run", "ArchBig", "--for", "staging", "--despite-hold", "why", "--", sys.executable, "-c", "pass",
+              RM_CONTROL_DB=bx.d)
+    check(r.returncode == 2 and "COULD NOT LOOK" in r.stderr, "run --despite-hold needs a readable control store",
           r.stdout + r.stderr)
     r = bx.gl("claim", "ArchBig", "--for", "his sitting", "--with-owner", "I am here")
     check(r.returncode == 3 and bx.lock() == owner_lock, "--with-owner leaves his OWNER lock alone", r.stdout + r.stderr)
     os.remove(bx.a)
+    for extra in ([], ["--despite-hold", ""], ["--despite-hold", "   "]):
+        r = bx.gl("run", "ArchBig", "--for", "staging", *extra, "--", sys.executable, "-c", "pass")
+        check(r.returncode == 3 and bx.lock() is None,
+              "run under pipe off without a nonempty --despite-hold (%r) exits 3" % (extra,), r.stdout + r.stderr)
+    r = bx.gl("run", "ArchBig", "--for", "staging", "--despite-hold", "staging his walk", "--",
+              sys.executable, "-c", "import json; d=json.load(open(%r)); assert d['seat']=='BENCH'" % bx.a)
+    check(r.returncode == 0 and bx.lock() is None and "acting anyway: staging his walk" in r.stderr
+          and C.game_held("a", p=bx.env["RM_CONTROL_DB"]) is not None,
+          "run --despite-hold passes the pipe hold, releases its lock, and leaves the switch set",
+          r.stdout + r.stderr)
     r = bx.gl("claim", "ArchBig", "--for", "his sitting", "--with-owner", "I am here", pid=s.pid)
     check(r.returncode == 0 and "I am here" in str((bx.lock() or {}).get("purpose")) and "with the owner" in r.stderr,
           "claim --with-owner WORDS passes the pipe hold and records his words on the lock", r.stdout + r.stderr)
