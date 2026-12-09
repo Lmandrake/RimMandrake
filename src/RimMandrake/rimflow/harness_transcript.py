@@ -1,16 +1,19 @@
 """harness_transcript.py: read the transcript of the run that is calling, whichever harness runs it. One door,
-`find(env)` and `entries(path, until)`, one small reader for each harness (Claude Code, Codex). Item
-RIMMANDRAKE_MAKE_PIPELINE_JOINTS_WORK_FOR_ANY_PROVIDER; page design/specs/2026-12-07-any-provider/census.md.
+`find(env)` and `entries(path, until)`, one small reader for each harness (Claude Code, Codex, agy). Items
+RIMMANDRAKE_MAKE_PIPELINE_JOINTS_WORK_FOR_ANY_PROVIDER, RIMMANDRAKE_GIVE_THE_SET_DOWN_JUDGE_A_READER_FOR_AGY;
+pages design/specs/2026-11-24-filing-gate/boundary.md, design/specs/2026-12-07-any-provider/census.md.
 
 Why: the set-down judge read only Claude Code's transcripts and answered "could not judge: off: no CLAUDECODE" to every
-Codex run (32 results in the judge log by 2026-12-07), so a Codex run's set-down passed unread. Each reader returns the
-same thing: a list of one-line entries (a tool call `$ cmd`, its output indented, the run's own words `»`), cut at the
-filing time. The harness `agy` (Gemini whole jobs) has no reader: `find` says so by name and never guesses.
+Codex run (32 results in the judge log by 2026-12-07), and later answered "could not judge" to every Gemini (`agy`) run
+because `agy` had no reader. Each reader returns the same thing: a list of one-line entries (a tool call `$ cmd`, its
+output indented, the run's own words `»`), cut at the filing time.
 """
 import glob
 import json
 import os
 import re
+import sqlite3
+import urllib.parse
 from datetime import datetime, timezone
 
 CLAUDE, CODEX, AGY, UNKNOWN = "claude", "codex", "agy", "unknown"
@@ -26,18 +29,22 @@ def one_line(text, n):
 
 CLAUDE_MARKS = ("CLAUDECODE", "CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_CODE_EXECPATH")
 CODEX_MARKS = ("CODEX_THREAD_ID", "CODEX_SESSION_ID", "CODEX_CI")
-RUN_MARKS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT")    # a run of the pipeline, harness unknown (agy, or a lost variable)
+AGY_MARKS = ("ANTIGRAVITY_CONVERSATION_ID", "ANTIGRAVITY_AGENT", "ANTIGRAVITY_AGENTAPI_EXE")
+RUN_MARKS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT")    # a run of the pipeline, harness unknown (a lost variable)
 
 
 def harness_of(env):
-    """Identify the harness from the job unit or environment. Claude Code wins over Codex when both marks are set.
-    "unknown" means a pipeline run with no harness mark. None means a bare shell."""
+    """Identify the harness from the job unit or environment. An explicit rm-gemini-job- unit is agy; otherwise
+    Claude Code wins over Codex and Codex over agy when marks collide. "unknown" means a pipeline run with no harness
+    mark. None means a bare shell."""
     if (env.get("RM_ROLE_UNIT") or "").startswith("rm-gemini-job-"):
         return AGY
     if any(env.get(k) for k in CLAUDE_MARKS):
         return CLAUDE
     if any(env.get(k) for k in CODEX_MARKS):
         return CODEX
+    if any(env.get(k) for k in AGY_MARKS):
+        return AGY
     if any(env.get(k) for k in RUN_MARKS):
         return UNKNOWN
     return None
@@ -47,23 +54,34 @@ def codex_home(env):
     return env.get("CODEX_HOME") or os.path.expanduser("~/.codex")
 
 
+def agy_home(env):
+    return (env.get("ANTIGRAVITY_APP_DATA_DIR") or "").strip() or os.path.expanduser("~/.gemini/antigravity-cli")
+
+
 def find(env):
     """-> (kind, path, why). kind is the harness (or None); path is the transcript of this process's run, or None with
     `why` naming what could not be found. Never raises."""
     kind = harness_of(env)
     if kind is None:
-        return None, None, "no harness is named in the environment (no CLAUDECODE, no CODEX_THREAD_ID)"
-    if kind == AGY:
-        return kind, None, "agy (Gemini whole jobs) has no transcript reader"
+        return None, None, ("no harness is named in the environment "
+                            "(no CLAUDECODE, no CODEX_THREAD_ID, no ANTIGRAVITY_CONVERSATION_ID)")
     try:
-        if kind == UNKNOWN:      # no mark names the harness: the newest recent transcript of this folder, either kind
-            for finder in (_find_claude, _find_codex):
-                p, why = finder(env)
+        if kind == UNKNOWN:      # no mark names the harness: the newest recent transcript of this folder, any kind
+            hits = []
+            for k, finder in ((CLAUDE, _find_claude), (CODEX, _find_codex), (AGY, _find_agy)):
+                p, _ = finder(env)
                 if p:
-                    return (CLAUDE if finder is _find_claude else CODEX), p, ""
-            return kind, None, "no harness mark in the environment, and no recent Claude or Codex transcript of folder %s" \
-                % os.getcwd()
-        return (kind,) + (_find_claude(env) if kind == CLAUDE else _find_codex(env))
+                    try:
+                        hits.append((os.path.getmtime(p), k, p))
+                    except OSError:
+                        hits.append((0, k, p))
+            if hits:
+                _, k, p = max(hits)
+                return k, p, ""
+            return kind, None, ("no harness mark in the environment, and no recent Claude, Codex or agy transcript "
+                                "of folder %s" % os.getcwd())
+        finder = {CLAUDE: _find_claude, CODEX: _find_codex, AGY: _find_agy}[kind]
+        return (kind,) + finder(env)
     except Exception as e:  # noqa: BLE001 - could not look: the judge cannot read the run, and says so
         return kind, None, "the transcript could not be looked for: %s: %s" % (type(e).__name__, e)
 
@@ -109,6 +127,65 @@ def _find_codex(env):
     return None, "no Codex rollout of thread %r (or of folder %s) was found under %s" % (tid, cwd, home)
 
 
+def _agy_tx_path(home, cid):
+    logs = os.path.join(home, "brain", cid, ".system_generated", "logs")
+    for name in ("transcript.jsonl", "transcript_full.jsonl"):
+        p = os.path.join(logs, name)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def _uri_realpath(uri):
+    if not isinstance(uri, str) or not uri:
+        return ""
+    path = urllib.parse.unquote(urllib.parse.urlparse(uri).path) if uri.startswith("file://") else uri
+    return os.path.realpath(path) if path else ""
+
+
+def _find_agy(env):
+    home = agy_home(env)
+    cid = (env.get("ANTIGRAVITY_CONVERSATION_ID") or "").strip()
+    if cid and SESSION_RE.match(cid):
+        p = _agy_tx_path(home, cid)
+        if p:
+            return p, ""
+    # No conversation id (or it names no transcript): the newest recent agy transcript of this folder via summaries db.
+    import time
+    cwd, now, best = os.path.realpath(os.getcwd()), time.time(), None
+    dbp = os.path.join(home, "conversation_summaries.db")
+    if os.path.isfile(dbp):
+        try:
+            con = sqlite3.connect("file:%s?mode=ro" % urllib.parse.quote(dbp, safe="/"), uri=True, timeout=2.0)
+            try:
+                rows = con.execute("SELECT conversation_id, workspace_uris FROM conversation_summaries").fetchall()
+            finally:
+                con.close()
+        except (sqlite3.Error, OSError):
+            rows = ()
+        for conv_id, raw_uris in rows:
+            if not isinstance(conv_id, str) or not SESSION_RE.match(conv_id):
+                continue
+            try:
+                uris = json.loads(raw_uris) if raw_uris else []
+            except ValueError:
+                continue
+            if not isinstance(uris, list) or not any(_uri_realpath(u) == cwd for u in uris):
+                continue
+            p = _agy_tx_path(home, conv_id)
+            if not p:
+                continue
+            try:
+                m = os.path.getmtime(p)
+            except OSError:
+                continue
+            if now - m <= CODEX_WINDOW_S and (best is None or m > best[0]):
+                best = (m, p)
+    if best:
+        return best[1], ""
+    return None, "no agy transcript of conversation %r (or of folder %s) was found under %s" % (cid, cwd, home)
+
+
 def entries(path, until=None):
     """-> the one-line entries of the run in `path` up to `until` (an ISO time). The format is read from the file's own
     first record, not from the caller's guess. Raises OSError when the file cannot be read."""
@@ -120,6 +197,8 @@ def entries(path, until=None):
         head = {}
     if isinstance(head, dict) and head.get("type") == "session_meta":
         return _codex_entries(path, until)
+    if isinstance(head, dict) and "step_index" in head and "created_at" in head:
+        return _agy_entries(path, until)
     return _claude_entries(path, until)
 
 
@@ -158,7 +237,7 @@ def _iso_time(stamp):
 
 
 def _after_filing(ev, cutoff):
-    stamp = ev.get("timestamp")
+    stamp = ev.get("timestamp") or ev.get("created_at")
     if cutoff is None or not isinstance(stamp, str):
         return False
     try:
@@ -240,4 +319,68 @@ def _codex_entries(path, until):
             say = one_line(_text_of(p.get("content")), SAY_CHARS)
             if say:
                 out.append("» " + say)
+    return out
+
+
+_AGY_HDR = re.compile(r"^(?:(?:Created|Completed) At:[^\n]*\r?\n)+")
+_AGY_PREVIEW = "Here is a preview with the middle of the output truncated:"
+_AGY_ARG_KEYS = ("Path", "path", "file_path", "Query", "query", "Url", "url",
+                 "Pattern", "pattern", "Description", "description", "TaskId", "Action", "Role", "Prompt")
+
+
+def _agy_arg(args, key):
+    v = args.get(key)
+    if v is None:
+        return ""
+    if isinstance(v, str):
+        try:
+            parsed = json.loads(v)
+            if isinstance(parsed, str):
+                return parsed
+        except ValueError:
+            pass
+        return v
+    return str(v)
+
+
+def _agy_call(tc):
+    name = tc.get("name") or "?"
+    args = tc.get("args") if isinstance(tc.get("args"), dict) else {}
+    if name == "run_command" or "CommandLine" in args:
+        cmd = _agy_arg(args, "CommandLine") or _agy_arg(args, "command")
+        return "$ " + one_line(cmd, CMD_CHARS)
+    for k in _AGY_ARG_KEYS:
+        val = _agy_arg(args, k)
+        if val:
+            return "%s %s" % (name, one_line(val, CMD_CHARS))
+    return "%s %s" % (name, one_line(json.dumps(args)[:CMD_CHARS], CMD_CHARS))
+
+
+def _agy_output(ev):
+    raw = _AGY_HDR.sub("", str(ev.get("content") or ""))
+    if _AGY_PREVIEW in raw:
+        raw = raw.split(_AGY_PREVIEW, 1)[1]
+    if not raw.strip() and ev.get("error"):
+        raw = str(ev.get("error"))
+    return one_line(raw, OUT_CHARS)
+
+
+def _agy_entries(path, until):
+    cutoff = _iso_time(until) if until else None
+    out = []
+    for ev in _lines(path):
+        if _after_filing(ev, cutoff):
+            break
+        t = ev.get("type")
+        if t == "PLANNER_RESPONSE":
+            say = one_line(ev.get("content"), SAY_CHARS)
+            if say:
+                out.append("» " + say)
+            for tc in ev.get("tool_calls") or ():
+                if isinstance(tc, dict):
+                    out.append(_agy_call(tc))
+        elif t == "GENERIC":
+            o = _agy_output(ev)
+            if o:
+                out.append("  " + o)
     return out

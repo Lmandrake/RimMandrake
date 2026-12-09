@@ -836,10 +836,186 @@ def t_a_codex_run_is_read_as_a_claude_run_is():
     check("find: a bare shell is no harness", kind is None and path is None and why, (kind, path, why))
 
 
+def agy_rows():
+    return [
+        {"step_index": 0, "source": "USER_EXPLICIT", "type": "USER_INPUT", "status": "DONE",
+         "created_at": "2026-12-09T14:00:00Z", "content": "USER-PROMPT-NOT-AN-ACT"},
+        {"step_index": 1, "source": "MODEL", "type": "PLANNER_RESPONSE", "status": "DONE",
+         "created_at": "2026-12-09T14:00:01Z", "model": "gemini-4-neon-high",
+         "thinking": "INTERNAL-THINKING-NOT-AN-ACT",
+         "content": "I will look at the scene log.",
+         "tool_calls": [
+             {"name": "run_command", "args": {"CommandLine": "\"grep -c Scar Player.log\"", "WaitMsBeforeAsync": "10000"}}
+         ]},
+        {"step_index": 2, "source": "MODEL", "type": "GENERIC", "status": "DONE",
+         "created_at": "2026-12-09T14:00:02Z",
+         "content": "Created At: 2026-12-09T06:00:02-08:00\nCompleted At: 2026-12-09T06:00:02-08:00\nCommand exited with code 0.\n\nCommand output:\n0\n"},
+        {"step_index": 3, "source": "MODEL", "type": "PLANNER_RESPONSE", "status": "DONE",
+         "created_at": "2026-12-09T14:00:03Z", "model": "gemini-4-neon-high",
+         "tool_calls": [
+             {"name": "read_file", "args": {"Path": "\"/repo/src/x.py\""}}
+         ]},
+        {"step_index": 4, "source": "MODEL", "type": "GENERIC", "status": "DONE",
+         "created_at": "2026-12-09T14:00:04Z",
+         "content": ("Created At: 2026-12-09T06:00:04-08:00\nCompleted At: 2026-12-09T06:00:04-08:00\n"
+                     "The tool's output was truncated due to being too long. You can find the full output in a file at file:///tmp/output.txt.\n\n"
+                     "Here is a preview with the middle of the output truncated:\nShowing lines 1-50 of 50\nLISTING-OF-THE-FILE\n")},
+        {"step_index": 5, "source": "MODEL", "type": "GENERIC", "status": "ERROR",
+         "created_at": "2026-12-09T14:00:05Z", "error": "file does not exist", "content": ""},
+        {"step_index": 6, "source": "SYSTEM", "type": "SYSTEM_MESSAGE", "status": "DONE",
+         "created_at": "2026-12-09T14:00:06Z", "content": "SYSTEM-NOISE"},
+        {"step_index": 7, "source": "SYSTEM", "type": "ERROR_MESSAGE", "status": "DONE",
+         "created_at": "2026-12-09T14:00:07Z", "error": "ERROR-NOISE"},
+        {"step_index": 8, "source": "SYSTEM", "type": "CHECKPOINT", "status": "DONE",
+         "created_at": "2026-12-09T14:00:08Z", "content": "CHECKPOINT-NOISE"},
+        {"step_index": 9, "source": "MODEL", "type": "PLANNER_RESPONSE", "status": "DONE",
+         "created_at": "2026-12-09T15:00:00Z", "model": "gemini-4-neon-high",
+         "tool_calls": [
+             {"name": "run_command", "args": {"CommandLine": "\"echo AFTER-THE-FILING\""}}
+         ]},
+    ]
+
+
+def _write_agy_db(app_dir, rows):
+    import sqlite3
+    dbp = os.path.join(app_dir, "conversation_summaries.db")
+    con = sqlite3.connect(dbp)
+    try:
+        con.execute("CREATE TABLE conversation_summaries (conversation_id text PRIMARY KEY, workspace_uris text NOT NULL, last_modified_time datetime NOT NULL)")
+        con.executemany("INSERT INTO conversation_summaries VALUES (?, ?, ?)", rows)
+        con.commit()
+    finally:
+        con.close()
+
+
+def _write_agy_transcript(app_dir, cid, rows):
+    logs = os.path.join(app_dir, "brain", cid, ".system_generated", "logs")
+    os.makedirs(logs, exist_ok=True)
+    return transcript(os.path.join(logs, "transcript.jsonl"), rows)
+
+
+def t_an_agy_run_is_read_as_a_claude_run_is():
+    import harness_transcript as HT
+    import set_down_judge as SJ
+    d = scratch("agy_read")
+    tp = transcript(os.path.join(d, "transcript.jsonl"), agy_rows())
+    dg, why = SJ.digest(tp, until="2026-12-09T14:30:00Z")
+    check("the digest holds an agy run's command, tool call, output, error and words",
+          dg and "$ grep -c Scar Player.log" in dg and "read_file /repo/src/x.py" in dg and
+          "» I will look at the scene log." in dg and "Command output: 0" in dg and
+          "LISTING-OF-THE-FILE" in dg and "file does not exist" in dg, (dg, why))
+    check("it strips headers and skips thinking, non-acts and acts after filing",
+          dg and "Created At:" not in dg and "INTERNAL-THINKING" not in dg and
+          "USER-PROMPT-NOT-AN-ACT" not in dg and "SYSTEM-NOISE" not in dg and
+          "ERROR-NOISE" not in dg and "CHECKPOINT-NOISE" not in dg and
+          "AFTER-THE-FILING" not in dg, dg)
+
+    app_dir = os.path.join(d, "agyhome")
+    cid = "61512adc-253a-440a-9dfc-69f9faee215a"
+    other_cid = "00000000-1111-2222-3333-444444444444"
+    txp = _write_agy_transcript(app_dir, cid, agy_rows())
+    _write_agy_transcript(app_dir, other_cid, agy_rows())
+    cwd_uri = json.dumps(["file://" + os.path.realpath(os.getcwd())])
+    other_uri = json.dumps(["file:///no/such/other/folder"])
+    _write_agy_db(app_dir, [
+        (cid, cwd_uri, "2026-12-09 14:35:41+00:00"),
+        (other_cid, other_uri, "2026-12-09 14:36:41+00:00"),
+    ])
+
+    kind, path, why = HT.find({"ANTIGRAVITY_CONVERSATION_ID": cid, "ANTIGRAVITY_APP_DATA_DIR": app_dir})
+    check("find: ANTIGRAVITY_CONVERSATION_ID names the agy transcript", (kind, path) == ("agy", txp), (kind, path, why))
+    kind, path, why = HT.find({"RM_ROLE_UNIT": "rm-codex-lane-some-gemini-job",
+                               "ANTIGRAVITY_CONVERSATION_ID": cid, "ANTIGRAVITY_APP_DATA_DIR": app_dir})
+    check("find: codex-lane Gemini job with ANTIGRAVITY_CONVERSATION_ID finds agy transcript",
+          (kind, path) == ("agy", txp), (kind, path, why))
+    kind, path, why = HT.find({"RM_ROLE_UNIT": "rm-gemini-job-X", "ANTIGRAVITY_APP_DATA_DIR": app_dir})
+    check("find: no conversation id falls back to this folder's newest recent agy transcript",
+          (kind, path) == ("agy", txp), (kind, path, why))
+    kind, path, why = HT.find({"ANTIGRAVITY_AGENT": "1", "ANTIGRAVITY_APP_DATA_DIR": app_dir})
+    check("find: ANTIGRAVITY_AGENT alone falls back to this folder's agy transcript",
+          (kind, path) == ("agy", txp), (kind, path, why))
+    with patch("harness_transcript._find_claude", return_value=(None, "no claude")), \
+            patch("harness_transcript._find_codex", return_value=(None, "no codex")):
+        kind, path, why = HT.find({"RM_ROLE_UNIT": UNIT, "ANTIGRAVITY_APP_DATA_DIR": app_dir})
+    check("find: unmarked pipeline run finds this folder's agy transcript",
+          (kind, path) == ("agy", txp), (kind, path, why))
+    kind, path, why = HT.find({"ANTIGRAVITY_CONVERSATION_ID": "99999999-aaaa-bbbb-cccc-dddddddddddd",
+                               "ANTIGRAVITY_APP_DATA_DIR": os.path.join(d, "none")})
+    check("find: a missing agy transcript says so by name",
+          kind == "agy" and path is None and "99999999-aaaa" in why and "agy" in why, (kind, path, why))
+
+    _agy_filing_door_refuses_with_a_calibrated_judge()
+
+
+def _agy_filing_door_refuses_with_a_calibrated_judge():
+    import harness_transcript as HT
+    import refusal_contract as RC
+    import set_down_judge as SJ
+
+    fresh_cli("agy_door")
+    env, d = cli_env("agy_door", unit="rm-gemini-job-door-1")
+    for mark in HT.CLAUDE_MARKS + HT.CODEX_MARKS:
+        env.pop(mark, None)
+    cid = "61512adc-253a-440a-9dfc-69f9faee215a"
+    app_dir = os.path.join(d, "agyhome")
+    rows = [dict(r) for r in agy_rows()[:-1]]
+    before_filing = (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat().replace("+00:00", "Z")
+    for row in rows:
+        row["created_at"] = before_filing
+    _write_agy_transcript(app_dir, cid, rows)
+
+    registry = os.path.join(d, "calibration.json")
+    brief = [os.path.relpath(SJ.BRIEF, REPO)]
+    with open(registry, "w", encoding="utf-8") as f:
+        json.dump({"families": {SJ.FAMILY: {
+            "status": "CALIBRATED", "brief": brief, "hash": RC.brief_hash(brief, REPO),
+        }}}, f)
+    prompt_path = os.path.join(d, "prompt.txt")
+    env.update(ANTIGRAVITY_APP_DATA_DIR=app_dir, ANTIGRAVITY_CONVERSATION_ID=cid, ANTIGRAVITY_AGENT="1",
+               RM_SET_DOWN_JUDGE="1", RM_JUDGE_CALIBRATION=registry, RM_CALIBRATION_ROOT=REPO)
+
+    bootstrap = """
+import json
+import sys
+from functools import partial
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path[:0] = sys.argv[1:3]
+import cli
+import set_down_judge as SJ
+
+def ask(prompt):
+    Path(sys.argv[3]).write_text(prompt, encoding="utf-8")
+    return json.dumps({"verdict": "REFUSED", "requirement": "fix-unknown",
+                       "missing": "no experiment was run", "next_act": "run the scene twice"})
+
+with patch("test_process.under_test", return_value=False), patch.object(SJ, "judge", partial(SJ.judge, ask=ask)):
+    sys.exit(cli.main(sys.argv[4:]))
+"""
+    r = subprocess.run([sys.executable, "-c", bootstrap, HERE, os.path.join(os.path.dirname(HERE), "Utils"),
+                        prompt_path, "file", ID, "--for", "CONDUCTOR", "--kind", "bug", "--title", "probe",
+                        "--not-now", THREE_THEORIES], env=env, cwd=REPO, capture_output=True, text=True,
+                       timeout=time_budget.RIMFLOW_S, stdin=subprocess.DEVNULL)
+    prompt = ""
+    if os.path.exists(prompt_path):
+        with open(prompt_path, encoding="utf-8") as f:
+            prompt = f.read()
+    check("the CLI judge receives the agy command and output",
+          "grep -c Scar Player.log" in prompt and "LISTING-OF-THE-FILE" in prompt, r.stdout + r.stderr)
+    check("the calibrated agy judgment refuses and writes no filing event",
+          r.returncode == 6 and "run the scene twice" in r.stdout and events(env, ID) == [],
+          (r.returncode, r.stdout, r.stderr))
+    left = FG.unresolved("rm-gemini-job-door-1", env["RM_DISPATCHER_STATE"])
+    check("the CLI records the agy judge's refusal", left and
+          [(row["id"], "no experiment was run" in row["why"]) for row in left] == [(ID, True)], left)
+
+
 def t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell():
     import set_down_judge as SJ
     with patch("test_process.under_test", return_value=False):
         for name, env in (("a Claude Code run", {"CLAUDECODE": "1"}), ("a Codex run", {"CODEX_THREAD_ID": "01a2-x"}),
+                          ("an agy run", {"ANTIGRAVITY_CONVERSATION_ID": "61512adc-253a-440a-9dfc-69f9faee215a"}),
                           ("a pipeline run of an unmarked harness", {"RM_ROLE_UNIT": UNIT}),
                           ("a Gemini whole job", {"RM_ROLE_UNIT": "rm-gemini-job-X"})):
             on, why = SJ.wanted(env)
@@ -848,6 +1024,8 @@ def t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell():
         check("the judge is off for a bare shell, and says so", not on and "off" in why, (on, why))
         on, why = SJ.wanted({"CODEX_THREAD_ID": "01a2-x", "RM_SET_DOWN_JUDGE": "0"})
         check("the switch turns it off for a Codex run", not on and "RM_SET_DOWN_JUDGE" in why, (on, why))
+        on, why = SJ.wanted({"ANTIGRAVITY_AGENT": "1", "RM_SET_DOWN_JUDGE": "0"})
+        check("the switch turns it off for an agy run", not on and "RM_SET_DOWN_JUDGE" in why, (on, why))
 
     _codex_filing_door_refuses_with_a_calibrated_judge()
 
@@ -859,7 +1037,7 @@ def _codex_filing_door_refuses_with_a_calibrated_judge():
 
     fresh_cli("codex_door")
     env, d = cli_env("codex_door")
-    for mark in HT.CLAUDE_MARKS:
+    for mark in HT.CLAUDE_MARKS + getattr(HT, "AGY_MARKS", ()):
         env.pop(mark, None)
     thread = "01a23b16-3381-71f2-a456-4cd2312cd6ef"
     home = os.path.join(d, "codexhome")
@@ -919,15 +1097,15 @@ with patch("test_process.under_test", return_value=False), patch.object(SJ, "jud
           [(row["id"], "no experiment was run" in row["why"]) for row in left] == [(ID, True)], left)
 
 
-def t_a_run_of_a_harness_with_no_reader_is_not_judged_by_guess():
+def t_an_agy_run_with_no_transcript_is_not_judged_by_guess():
     import set_down_judge as SJ
     d = scratch("noreader")
     tp = transcript(os.path.join(d, "rollout.jsonl"), codex_rows())
-    env = {"RM_ROLE_UNIT": "rm-gemini-job-X"}
+    env = {"RM_ROLE_UNIT": "rm-gemini-job-X", "ANTIGRAVITY_APP_DATA_DIR": os.path.join(d, "empty_agy")}
     with patch("harness_transcript._find_claude", return_value=(None, "no recent transcript")), \
             patch("harness_transcript._find_codex", return_value=(tp, "")):
         path, why = SJ.transcript_of_this_run(env)
-    check("Gemini names its unsupported harness even with a recent rollout in the folder",
+    check("an agy run with no agy transcript never borrows a Codex rollout from the folder",
           path is None and "agy" in why, (path, why))
 
 
@@ -1195,8 +1373,9 @@ def main():
         t_each_judgment_starts_fresh_with_the_earlier_refusals,
         t_a_judge_that_cannot_answer_passes_the_set_down_and_says_so,
         t_a_codex_run_is_read_as_a_claude_run_is,
+        t_an_agy_run_is_read_as_a_claude_run_is,
         t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell,
-        t_a_run_of_a_harness_with_no_reader_is_not_judged_by_guess,
+        t_an_agy_run_with_no_transcript_is_not_judged_by_guess,
         t_a_whole_job_of_codex_or_gemini_ends_naming_its_unresolved_refusals,
         t_the_judge_binds_only_when_calibrated,
         t_the_judge_is_told_no_spend,

@@ -104,8 +104,8 @@ def digest(path, until=None, max_chars=DIGEST_MAX_CHARS):
 
 
 def transcript_of_this_run(env=None):
-    """-> (the transcript path of the process that files, or None, why). The reader of its harness: Claude Code or Codex
-    (harness_transcript.find). A harness with no reader (agy) is named in `why`, never guessed."""
+    """-> (the transcript path of the process that files, or None, why). The reader of its harness: Claude Code, Codex
+    or agy (harness_transcript.find). When none is found, `why` names what was looked for."""
     env = os.environ if env is None else env
     kind, path, why = HT.find(env)
     return (path, "") if path else (None, why)
@@ -181,7 +181,8 @@ def wanted(env=None):
     except Exception:  # noqa: BLE001 - when it cannot be read, the judge stays off: a test must never spend
         return False, "off: test_process could not be read"
     if HT.harness_of(env) is None:
-        return False, "off: not inside a harness run (no CLAUDECODE, CODEX_THREAD_ID or RM_ROLE_UNIT)"
+        return False, ("off: not inside a harness run "
+                       "(no CLAUDECODE, CODEX_THREAD_ID, ANTIGRAVITY_CONVERSATION_ID or RM_ROLE_UNIT)")
     return True, ""
 
 
