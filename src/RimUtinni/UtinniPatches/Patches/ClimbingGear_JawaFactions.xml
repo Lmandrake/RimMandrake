@@ -10,13 +10,15 @@
     Deep Desert Tribes the vanilla TribeCivil FactionDef, relabelled by Patches/DeepDesertTribes.xml
   A faction-level RM_ClimbingGearChance: every humanlike pawn generated for the faction rolls it (FlowWorks'
   RM_Patch_GenerateGear_ClimbingGear; the gear is added only beside what is worn, so a warcasket that takes the belt slot
-  keeps it). The extension type lives in FlowWorks (mandrake.rm.flowworks), so the whole file is guarded on it: without
-  FlowWorks, an unknown modExtension class would discard the faction def.
+  keeps it). The extension type lives in FlowWorks (src/RimMandrake/FlowWorks/About/About.xml:
+  <name>FlowWorks: Earth &amp; Water</name>, packageId mandrake.rm.flowworks; verified 2026-12-09), so the whole file is
+  guarded on PatchOperationFindMod by About <name> (FindMod matches ModLister.HasActiveModWithName, never packageId):
+  without FlowWorks, an unknown modExtension class would discard the faction def.
 -->
 <Patch>
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>mandrake.rm.flowworks</li>
+      <li>FlowWorks: Earth &amp; Water</li>
     </mods>
     <match Class="PatchOperationSequence">
       <operations>

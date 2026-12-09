@@ -180,7 +180,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 {
                     Assert(up.Contains("defName=\"" + f + "\""), "named faction patched: " + f);
                 }
-                Assert(up.Contains("<li>mandrake.rm.flowworks</li>"), "can-fail: the Utinni patch is guarded on FlowWorks (the extension type)");
+                Assert(up.Contains("<li>FlowWorks: Earth &amp; Water</li>") && !up.Contains("<li>mandrake.rm.flowworks</li>"),
+                    "can-fail: the Utinni patch is guarded on FlowWorks' About <name>, not its packageId");
                 string mod = Src("RimMandrakeFlowWorksMod.cs");
                 Assert(mod.Contains("RM_WallClimbSettings.ExposeData();") && mod.Contains("RM_WallClimbSettings.DoSettingsSection);"), "settings scribed and drawn");
                 string csproj = Src("RimMandrake_FlowWorks.csproj");
