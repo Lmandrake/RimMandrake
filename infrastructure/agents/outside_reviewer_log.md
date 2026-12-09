@@ -7122,3 +7122,35 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 36fd3ec7c -> f4904111a`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2382 matched`: read 2183, flagged 195 — 1 `.md`: `design/specs/2026-12-07-keep-judge-authority/boundary.md`, and 3 `.json`: `infrastructure/state/judge_calibration/repaired_check.json`, `infrastructure/state/judge_calibration/set_down_judge.json`, `infrastructure/state/judge_calibration/walk_brief.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 scan of unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE design/specs/2026-12-07-keep-judge-authority/boundary.md   Wed Dec  9 12:29:40 PST 2026
+- files: design/specs/2026-12-07-keep-judge-authority/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-07-keep-judge-authority/boundary.md` whole alongside `src/RimMandrake/rimflow/judge_calibration_watch.py` (whole), `src/RimMandrake/rimflow/selftest_judge_authority.py` (whole), and `src/RimMandrake/rimflow/set_down_judge.py`. Verified all 11 promises match their named tests (`boundary_check.py`: `promises covered 11 of 11`, RC=0; `selftest_judge_authority.py`: `0 failure(s)`, RC=0; `code_review_status.py check src/RimMandrake/rimflow/judge_calibration_watch.py`: `CLEAN`, RC=0), limits match code (`TRIES=2`, `RETRY_S=21600`, `ALARM_AFTER_S=86400`), and `set_down_judge` extracted roots exclude `wanted`, `transcript_of_this_run`, `earlier_refusals`, `door_judge`, and `binding`. Marked clean at `cc5092b0ae2`.
+- landed: main (with this batch of 4 clean records, 2 polish lines, and log entries)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE infrastructure/state/judge_calibration/repaired_check.json   Wed Dec  9 12:29:40 PST 2026
+- files: infrastructure/state/judge_calibration/repaired_check.json
+- result: CLEAN
+- what: Read `repaired_check.json` whole against `design/specs/2026-12-02-look-judge-calibration/boundary.md`, `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, and `design/specs/2026-12-07-keep-judge-authority/boundary.md`. Valid JSON with 0 duplicate keys, `status` reads `CALIBRATED` and fresh (`d171e5d89115427b`, `stale=False`), both planted cases sealed as planted (`opus`, `--effort high`), `brief` names the 4 `judge_beside.py` roots, `timeout_s=10800`, and `selftest_look_judge_calibration.py`, `selftest_judge_calibration.py`, and `selftest_judge_authority.py` all passed. Added one polish line on `design/specs/2026-12-02-look-judge-calibration/polish.md` for stale `note` wording; marked clean at `cc5092b0ae2`.
+- landed: main (with this batch of 4 clean records, 2 polish lines, and log entries)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE infrastructure/state/judge_calibration/set_down_judge.json   Wed Dec  9 12:29:40 PST 2026
+- files: infrastructure/state/judge_calibration/set_down_judge.json
+- result: CLEAN
+- what: Read `set_down_judge.json` whole against `design/specs/2026-12-07-keep-judge-authority/boundary.md`, `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, `set_down_judge.py`, and `set_down_calibration.py`. Valid JSON with 0 duplicate keys, `brief` names `roles/set_down_judge.md` and the 6 judge roots of `set_down_judge.py` (excluding door plumbing), all 26 `planted` cases (`n01`..`n26`: 3 pass, 23 refuse) match `set_down_cases.json`, `tolerate=3` matches `BIND_TOLERATE`, `status` is `CALIBRATED` (`stale=True` at narrowed hash `d841f7a3fbf4680e` vs prior `08bd19a7caf2b9e3`, expected until watch recalibrates), and `selftest_judge_authority.py`, `selftest_judge_calibration.py`, and `selftest_filing_gate.py` all passed. Marked clean at `cc5092b0ae2`.
+- landed: main (with this batch of 4 clean records, 2 polish lines, and log entries)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE infrastructure/state/judge_calibration/walk_brief.json   Wed Dec  9 12:29:40 PST 2026
+- files: infrastructure/state/judge_calibration/walk_brief.json
+- result: CLEAN
+- what: Read `walk_brief.json` whole against `design/specs/2026-12-05-art-walk-look-calibration/boundary.md`, `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, and `design/specs/2026-12-07-keep-judge-authority/boundary.md`. Valid JSON with 0 duplicate keys, `status` reads `CALIBRATED` and fresh (`d171e5d89115427b`, `stale=False`), both planted cases sealed as planted (`opus`, `--effort high`), `brief` names the 4 `judge_beside.py` roots, `timeout_s=10800`, `code_review_status.py check` reads `CLEAN` (6 of 6 promises), and `selftest_art_walk_look_calibration.py`, `selftest_judge_calibration.py`, and `selftest_judge_authority.py` all passed. Added one polish line on `design/specs/2026-12-05-art-walk-look-calibration/polish.md` for stale `note` wording; marked clean at `cc5092b0ae2` (`RESULT: 0 left of 2382 matched`).
+- landed: main (with this batch of 4 clean records, 2 polish lines, and log entries)
+- machine: nothing
