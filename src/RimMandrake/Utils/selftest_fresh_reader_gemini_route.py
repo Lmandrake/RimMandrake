@@ -676,6 +676,20 @@ class GeminiChoices(unittest.TestCase):
             self.assertEqual(G.agy_host(), live_line.HOSTS["archmagi"][1])
             self.assertTrue(G.agy_host())
 
+    def test_the_agy_clone_is_the_named_one_else_the_clone_of_the_gemini_door_script(self):
+        import fresh_read_gemini as G
+        import gemini_worker as GW
+        with patch.dict(os.environ, {"RM_FRESH_READER_AGY_CLONE": "/custom/clone"}):
+            self.assertEqual(G.agy_clone(), "/custom/clone")
+        for blank in ("", "  "):
+            with patch.dict(os.environ, {"RM_FRESH_READER_AGY_CLONE": blank}):
+                self.assertEqual(str(Path(G.agy_clone()) / "src/RimMandrake/Utils/work_desktop_door.sh"),
+                                 GW.DEFAULT_DOOR_CMD[-1])
+        with patch.dict(os.environ):
+            os.environ.pop("RM_FRESH_READER_AGY_CLONE", None)
+            self.assertEqual(str(Path(G.agy_clone()) / "src/RimMandrake/Utils/work_desktop_door.sh"),
+                             GW.DEFAULT_DOOR_CMD[-1])
+
 
 def main():
     return 0 if unittest.main(module=__name__, exit=False, verbosity=2).result.wasSuccessful() else 1
