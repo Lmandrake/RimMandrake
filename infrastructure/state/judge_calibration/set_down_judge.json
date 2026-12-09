@@ -11,12 +11,12 @@
    "3 of the 26 that the Conductor classed legitimate (a named missing access, only his ear can judge, another mod's code)"
   ]
  },
- "hash": "d92a297bc7c3fac5",
+ "hash": "d841f7a3fbf4680e",
  "last_run": {
-  "at": "2026-12-09T20:23:35Z",
-  "cases": "1 of 26 planted case(s) came out the other way (n11), within the row's tolerate of 3",
+  "at": "2026-12-09T20:29:44Z",
+  "cases": "26 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "agreement 25 of 26; disagree: [11]; could not judge: 1",
+  "out": "agreement 26 of 26; disagree: none; could not judge: 1",
   "results": "26 case rows"
  },
  "model_check": [
