@@ -551,7 +551,8 @@ def analyse_trace(trace_dir, tree, own_tmp, test_rel, args, env, interpreter, pl
             continue
         if _under(p, tmp_roots) and not _under(p, (repo,)):
             if os.path.lexists(p):
-                if p not in tmp_roots and not _under(own, (p,)) and not _under(tdir, (p,)):
+                if (p not in tmp_roots and not _under(own, (p,)) and not _under(tdir, (p,))
+                        and not _under(repo, (p,))):
                     refused.append("shared_temp_probe:" + p)
                 continue
             absent.add(_key_path(p, repo))
