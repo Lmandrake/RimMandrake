@@ -288,8 +288,27 @@ class PushLock:
     opened (a read-only or missing RM_ROOT) is said on stderr in one line and the push goes on without it: could not
     look is not a refusal."""
 
-    def __init__(self):
-        self.path, self.fd = push_lock_path(), None
+    def __init__(self, *, priority=False):
+        self.path, self.priority, self.fd = push_lock_path(), priority, None
+        self.prio_path = self.path + ".recovery"
+
+    def _recovery_state(self):
+        """-> 'held' while a live recovery publisher waits for the push lock, 'free' otherwise, or 'unreadable'."""
+        try:
+            fd = os.open(self.prio_path, os.O_RDONLY)
+        except FileNotFoundError:
+            return "free"
+        except OSError:
+            return "unreadable"
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return "held"
+        except OSError:
+            return "unreadable"
+        finally:
+            os.close(fd)
+        return "free"
 
     def take(self):
         fd, whys = None, []
@@ -304,22 +323,47 @@ class PushLock:
             print("publish: could not open the push lock %s (%s); pushing without it" % (self.path, "; ".join(whys)),
                   file=sys.stderr, flush=True)
             return
+        pfd = None
+        if self.priority:
+            for flags in (os.O_CREAT | os.O_RDWR, os.O_RDONLY):
+                try:
+                    pfd = os.open(self.prio_path, flags, 0o644)
+                    break
+                except OSError:
+                    pass
+            if pfd is not None:
+                try:
+                    fcntl.flock(pfd, fcntl.LOCK_EX)
+                except OSError:
+                    os.close(pfd)
+                    pfd = None
         began, said = time.monotonic(), 0
-        while True:
-            try:
-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except BlockingIOError:
-                if time.monotonic() - began >= said + PUSH_LOCK_SAY_S:
-                    said += PUSH_LOCK_SAY_S
-                    print("publish: waiting %d s for the push lock %s, held by %s" % (
-                        time.monotonic() - began, self.path, self._holder() or "a publisher"), file=sys.stderr, flush=True)
-                time.sleep(0.05)
-            except OSError as e:                                   # a filesystem with no flock
-                os.close(fd)
-                print("publish: could not lock the push lock %s (%s); pushing without it" % (self.path, e.strerror or e),
-                      file=sys.stderr, flush=True)
-                return
+        try:
+            while True:
+                if not self.priority and self._recovery_state() == "held":
+                    if time.monotonic() - began >= said + PUSH_LOCK_SAY_S:
+                        said += PUSH_LOCK_SAY_S
+                        print("publish: waiting %d s for the push lock %s (yielding to a recovery publish)"
+                              % (time.monotonic() - began, self.path), file=sys.stderr, flush=True)
+                    time.sleep(0.05)
+                    continue
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() - began >= said + PUSH_LOCK_SAY_S:
+                        said += PUSH_LOCK_SAY_S
+                        print("publish: waiting %d s for the push lock %s, held by %s" % (
+                            time.monotonic() - began, self.path, self._holder() or "a publisher"), file=sys.stderr, flush=True)
+                    time.sleep(0.05)
+                except OSError as e:                                   # a filesystem with no flock
+                    os.close(fd)
+                    print("publish: could not lock the push lock %s (%s); pushing without it" % (self.path, e.strerror or e),
+                          file=sys.stderr, flush=True)
+                    return
+        finally:
+            if pfd is not None:
+                os.close(pfd)
         self.fd = fd
         try:
             os.ftruncate(fd, 0)
@@ -350,8 +394,8 @@ class PushLock:
 
 
 @contextlib.contextmanager
-def push_lock():
-    lk = PushLock()
+def push_lock(*, priority=False):
+    lk = PushLock(priority=priority)
     lk.take()
     try:
         yield lk
@@ -858,7 +902,7 @@ class Landed(str):
         return self
 
 
-def land(top, *, push_fence=None, prepare=None):
+def land(top, *, push_fence=None, prepare=None, priority=False):
     """Replay onto origin and push, retried while origin moves under it. Each try's fetch, replay and push hold the
     machine-wide push lock (push_lock); the classification and the pause between tries do not. A retry repeats only
     what the moved origin can change. A repair is prepared on the replay each time outside the machine lock.
@@ -867,7 +911,7 @@ def land(top, *, push_fence=None, prepare=None):
     guard_retried, fails, unconfirmed = False, 0, 0
     for attempt in itertools.count():
         stranded = landed = None
-        with push_lock() as lk:
+        with (push_lock(priority=True) if priority else push_lock()) as lk:
             try:
                 rebuilt = rebase(top)
                 if rebuilt:
@@ -965,7 +1009,7 @@ def _owed_lines(ours, base, theirs):
     return b"".join(new)
 
 
-def land_ledger(top, named, msg):
+def land_ledger(top, named, msg, *, priority=False):
     """Land ONLY these ledger shards' new lines on origin/main by plumbing: no clone lock, no local commit, no peer's
     commit, no whole-tree check (the list skips ledger shards anyway). Then level the clone when no publish holds it.
     -> the landed sha, or None when this cannot be done here (the caller takes the ordinary route).
@@ -1048,7 +1092,7 @@ def land_ledger(top, named, msg):
         return ("race" if moved else "unconfirmed"), None
     unconfirmed = 0
     for attempt in itertools.count():
-        with push_lock():
+        with (push_lock(priority=True) if priority else push_lock()):
             how, sha = one(attempt)
         if how in ("landed", "held"):
             _level_if_free(top)                          # outside the push lock: a sync is this clone's business
@@ -1105,14 +1149,25 @@ def judge_file_publication(paths):
         raise Refuse(str(exc)) from exc
 
 
-def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
+def _verify_recovery(recovery):
+    """Verify a --recovery incident claim against told.jsonl, raising Refuse with its path to pass when invalid."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import treecheck_slots
+    inc, why = treecheck_slots.verify_recovery_incident(recovery)
+    if inc is None:
+        raise Refuse(why)
+    return inc
+
+
+def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recovery=None):
     """Paths are relative to `cwd` (the caller's directory; defaults to the repo top). `ledger`: when every path is a
     ledger shard, land only their new lines, past the clone lock (land_ledger); anything else goes the ordinary way.
+    `recovery`: an open publish incident id to claim the reserved recovery slot, tree, check slots and push priority.
     Each call appends one line to the door's timing record (door_timing.py; door_keeps_a_timing_record)."""
     DT = _door_timing()
     rec, result = DT.begin(top), "ERROR: the publish ended without a result"
     try:
-        sha = _publish_once(top, paths, msg, cwd, ledger, push_fence=push_fence)
+        sha = _publish_once(top, paths, msg, cwd, ledger, push_fence=push_fence, recovery=recovery)
         result = "PUBLISHED %s" % sha if sha else "NOTHING PUBLISHED"
         return sha
     except Refuse as e:
@@ -1125,15 +1180,23 @@ def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
         DT.finish(rec, result)
 
 
-def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
+def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recovery=None):
     judge_room(cwd or top)
     guard_mnt(top)
+    recovery_verified = False
+    if recovery is not None:
+        inc = _verify_recovery(recovery)
+        recovery = inc["id"]
+        recovery_verified = True
+        _door_timing().note(recovery_incident=recovery)
+        print("publish: recovery route claimed for open publish incident %s (cause %s)"
+              % (recovery, inc.get("cause")), flush=True)
     with judge_file_publication(rel_paths(top, paths, cwd or top)):
         pass
     if ledger and paths and msg and msg.strip() and not door_skips():
         named = rel_paths(top, paths, cwd or top)
         if all(p.startswith(LEDGER_SHARDS) and p.endswith(".jsonl") for p in named) and not carried_prose_moves(top, named):
-            sha = land_ledger(top, named, msg if msg.endswith("\n") else msg + "\n")
+            sha = land_ledger(top, named, msg if msg.endswith("\n") else msg + "\n", priority=bool(recovery))
             if sha:
                 warn_owner_shard(top, named)
                 print("PUBLISHED %s" % sha)
@@ -1147,7 +1210,8 @@ def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
             with judge_file_publication([p for p in changed if p]), \
                  push_fence(head, up) if push_fence else contextlib.nullcontext():
                 yield
-        return _publish(top, paths, msg, cwd, push_fence=fence)
+        return _publish(top, paths, msg, cwd, push_fence=fence, recovery=recovery,
+                        _recovery_verified=recovery_verified)
 
 
 def warn_owner_shard(top, named):
@@ -1242,12 +1306,12 @@ def _tree_selected(top, changed, cfg, base, *, committed, bypass=True):
 
 
 def _run_selected_tree(top, changed, cfg, base, *, committed, forms=None, selected=None, deadline=None,
-                       estimate=None, allow_mechanical=True):
+                       estimate=None, allow_mechanical=True, recovery=False):
     if selected is None:
         selected = _tree_selected(top, changed, cfg, base, committed=committed)
     if selected:
         _run_tree_checks(top, dict(cfg, checks=selected), base=base, committed=committed, changed=changed, forms=forms,
-                         deadline=deadline, estimate=estimate, allow_mechanical=allow_mechanical)
+                         deadline=deadline, estimate=estimate, allow_mechanical=allow_mechanical, recovery=recovery)
 
 
 def tree_checks(top, changed, gate=None, *, landing=None):
@@ -1343,10 +1407,14 @@ def selection_tree(top, rev):
         yield room
 
 
-def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mechanical=True):
-    """Plan on the candidate, then take a wide slot only when pipeline tests will run. look: None, or a callable (the
-    publish's work_on_main_look) read at each wait report of the wide slot and before each check batch under it; a true
-    answer ends the door with treecheck_slots.LeftTheLine (no further check runs)."""
+def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mechanical=True, recovery=None,
+                _recovery_verified=False):
+    """Plan on the candidate, then take a wide slot only when pipeline tests will run (or the reserved recovery slot
+    when `recovery` names an open publish incident). look: None, or a callable (the publish's work_on_main_look) read
+    at each wait report of the slot and before each check batch under it; a true answer ends the door with
+    treecheck_slots.LeftTheLine (no further check runs)."""
+    if recovery is not None and not _recovery_verified:
+        recovery = _verify_recovery(recovery)["id"]
     cfg = _committed(top, TREE_CHECKS)
     pcfg = pipeline_cfg(top)
     if not cfg and not pcfg:
@@ -1385,12 +1453,15 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
         changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
     # a fixture repo, or a door run inside a selftest, never reads the machine's budget (a machine setting reaches every
     # door check the process starts: lesson 20261204T060515Z machine-setting-environment-reaches-every-door)
-    budget = door_budget(top) if (clone and not legacy and changed is not None and holds_the_door(top)
+    budget = door_budget(top) if (not recovery and clone and not legacy and changed is not None and holds_the_door(top)
                                   and not os.environ.get("RM_UNDER_SELFTEST")) else None
-    wide = takes_wide_slot(len(selected), bool(is_text)) and budget is None   # door_never_waits_for_a_slot
-    DT.note(lane="wide" if wide else "independent")
+    wide = not recovery and takes_wide_slot(len(selected), bool(is_text)) and budget is None   # door_never_waits_for_a_slot
+    DT.note(lane="recovery" if recovery else ("wide" if wide else "independent"))
     import treecheck_slots
-    if wide:
+    if recovery:
+        slot = treecheck_slots.recovery_gate(os.path.join(RM_ROOT, TREECHECK_GATE), look=look)
+        print("door: recovery route (%s), using the reserved recovery slot and tree" % recovery, flush=True)
+    elif wide:
         slot = treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE), look=look)
     else:
         slot = contextlib.nullcontext()
@@ -1400,8 +1471,8 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
             "%d pipeline test(s) selected, under the small-lane line of %d" % (len(selected), small_lane_max())),
             flush=True)
     def batch_look():
-        # a holder of the wide slot looks before each check batch: work that landed meanwhile frees the slot now
-        answer = look() if (look is not None and wide) else None
+        # a holder of the wide or recovery slot looks before each check batch: work that landed meanwhile frees the slot now
+        answer = look() if (look is not None and (wide or recovery)) else None
         if answer:
             raise treecheck_slots.LeftTheLine(answer)
     with slot as gate:
@@ -1412,7 +1483,8 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
             finally:        # a publish killed while it waits records the wait it had, not a measured zero
                 DT.add("slot_wait_s", time.monotonic() - t_slot)
             batch_look()
-        checkout = full_head_tree(top, rev=rev, what=what, lands=True, lane=None if wide else TEXT_LANE)
+        checkout = full_head_tree(top, rev=rev, what=what, lands=True,
+                                  lane=RECOVERY_LANE if recovery else (None if wide else TEXT_LANE))
         if budget is not None:
             _LANE_DEADLINE[0] = budget["deadline"]
             try:
@@ -1430,11 +1502,11 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
             return
         with checkout if clone else contextlib.nullcontext(top) as tree:
             _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms,
-                               allow_mechanical=allow_mechanical)
+                               allow_mechanical=allow_mechanical, recovery=bool(recovery))
             if selected:
                 batch_look()
                 run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed,
-                                      allow_mechanical=allow_mechanical)
+                                      allow_mechanical=allow_mechanical, recovery=bool(recovery))
 
 
 class NoTreeInBudget(Exception):
@@ -1831,10 +1903,10 @@ def _selected_pipeline(top, changed, cfg, base, rev="HEAD"):
 
 
 def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None, changed=None, deadline=None,
-                          estimate=None, allow_mechanical=True):
+                          estimate=None, allow_mechanical=True, recovery=False):
     return _run_tree_checks(top, {"checks": selected, "timeout_s": cfg.get("timeout_s", CHECK_CAP_S)},
                             what="pipeline check", base=base, committed=committed, forms=forms, changed=changed,
-                            deadline=deadline, estimate=estimate, allow_mechanical=allow_mechanical)
+                            deadline=deadline, estimate=estimate, allow_mechanical=allow_mechanical, recovery=recovery)
 
 
 def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=False):
@@ -2083,6 +2155,7 @@ CHECKTREE_KEPT_LOCK = CHECKTREE_KEPT + ".lock"
 # The independent kept tree for small publishes, beside the slot trees under kept_root().
 # Small publishes take turns here without holding a wide slot.
 TEXT_LANE = CHECKTREE_PREFIX + "text"
+RECOVERY_LANE = CHECKTREE_PREFIX + "recovery"
 # The read-record refresh's one tree (door_reads_refresh.py; page design/specs/2026-12-01-publish-door-delta/boundary.md)
 REFRESH_LANE = CHECKTREE_PREFIX + "refresh"
 # Set on a machine that keeps ONE check tree (SteveDesktop's testcentre_env.sh, with RM_TREECHECK_SLOTS=1; his card of
@@ -2478,7 +2551,8 @@ def full_head_tree(top, rev="HEAD", what="HEAD", lands=None, lane=None):
     for d in sorted({gitdir, fresh_dir}):
         for n in os.listdir(d):
             p = os.path.join(d, n)
-            if n.startswith(CHECKTREE_PREFIX) and n not in (CHECKTREE_KEPT, CHECKTREE_KEPT_LOCK) \
+            if n.startswith(CHECKTREE_PREFIX) and n not in (CHECKTREE_KEPT, CHECKTREE_KEPT_LOCK,
+                                                            RECOVERY_LANE, RECOVERY_LANE + ".lock") \
                     and not is_text_lane_name(n) \
                     and time.time() - os.path.getmtime(p) > CHECKTREE_STALE_S:
                 shutil.rmtree(p, ignore_errors=True)
@@ -2773,7 +2847,7 @@ def nightly_door_checks(top, only=None, deadline=None, results=None, estimate=No
 
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
                      nightly=False, unmeasured=None, deadline=None, estimate=None, max_workers=6,
-                     allow_mechanical=True):
+                     allow_mechanical=True, recovery=False):
     """Run a set of checks and distinguish comparable reds on the origin commit. deadline: None, or the time.monotonic()
     at which a test time budget ends (design/specs/2026-12-04-test-time-budgets/boundary.md): a check that has not
     started by then, or waits for a check slot past it, is deferred; one still running then is ended (UNMEASURED). The
@@ -2788,7 +2862,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     env = door_env()
     result_cache = None
     reused = set()
-    if what == "tree check" and not nightly:
+    if what == "tree check" and not nightly and not recovery:
         import door_result_cache
         cmode = door_result_cache.cache_mode(env)
         if cmode != "off":
@@ -2830,7 +2904,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
             return c, None, "deferred: its recorded seconds do not fit the time left", 0.0
 
         def run_slotted(extra_env=None, tmp_box=None):
-            with treecheck_slots.check_slot(check_gate, c["test"], say_once, deadline=end):
+            with treecheck_slots.check_slot(check_gate, c["test"], say_once, deadline=end, recovery=recovery):
                 waited = time.monotonic() - t_wait
                 if cannot_finish(c, end):
                     deferred.add(c["test"])
@@ -3266,8 +3340,11 @@ def _say_forms(forms, repaired, sha):
             form_line(check, output)
 
 
-def _publish(top, paths, msg, cwd=None, *, push_fence=None):
+def _publish(top, paths, msg, cwd=None, *, push_fence=None, recovery=None, _recovery_verified=False):
     plant_door(top)
+    if recovery is not None and not _recovery_verified:
+        recovery = _verify_recovery(recovery)["id"]
+        _recovery_verified = True
     skips = door_skips()
     if paths:
         if not msg or not msg.strip():
@@ -3312,7 +3389,8 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     import treecheck_slots
     try:
         polish_door_check(top)
-        door_checks(top, changed, landing=landing, forms=forms, look=work_on_main_look(top, checked_head))
+        door_checks(top, changed, landing=landing, forms=forms, look=work_on_main_look(top, checked_head),
+                    recovery=recovery, _recovery_verified=_recovery_verified)
         open_rec = _door_timing().current()     # the landing's tail, measured from here (door_counts_from_the_publish_start)
         if open_rec is not None and "_t0" in open_rec:
             _door_timing().note(checks_end_s=round(time.monotonic() - open_rec["_t0"], 2))
@@ -3344,13 +3422,16 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     base = run(top, "merge-base", head, track, check=False).stdout.strip() if ref_exists(top, track) else ""
     repair_results = {}
     options = {"push_fence": push_fence} if push_fence else {}
+    if recovery:
+        options["priority"] = True
     if any(os.path.basename(test) in MECHANICAL for test in forms):
         checked_tree = out(top, "rev-parse", landing[0] + "^{tree}")
 
         def prepare(candidate):
             if out(top, "rev-parse", candidate + "^{tree}") != checked_tree:
                 forms.clear()
-                door_checks(top, changed, landing=(candidate, "new replay"), forms=forms)
+                door_checks(top, changed, landing=(candidate, "new replay"), forms=forms,
+                            recovery=recovery, _recovery_verified=_recovery_verified)
             if not any(os.path.basename(test) in MECHANICAL for test in forms):
                 return candidate
             fixed, repaired = _repair_forms(top, changed, candidate, forms)
@@ -3497,6 +3578,8 @@ def build_parser():
                     help="the commit message; each further -m is one more paragraph, as in git commit")
     ap.add_argument("--ledger", action="store_true", help="land only the named ledger shards' new lines")
     ap.add_argument("-F", "--file", help="read the message from a file ('-' = stdin)")
+    ap.add_argument("--recovery", metavar="INCIDENT",
+                    help="use the reserved recovery slot, tree, check slots and push priority for an open publish incident")
     return ap
 
 
@@ -3511,7 +3594,7 @@ def main(argv=None):
         msg = sys.stdin.read() if a.file == "-" else open(a.file).read()
     try:
         judge_room(os.getcwd())
-        sha = publish(toplevel(), a.paths, msg, os.getcwd(), ledger=a.ledger)
+        sha = publish(toplevel(), a.paths, msg, os.getcwd(), ledger=a.ledger, recovery=a.recovery)
         if sha:
             print("close with: rimflow close <ID> --sha %s" % sha[:12])
             prose_after(toplevel())

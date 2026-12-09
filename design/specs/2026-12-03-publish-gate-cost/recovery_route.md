@@ -9,7 +9,25 @@ The exact commands that the Conductor used at 5:25 PM PST on 2026-12-03 are not 
 `door_fix_express` that landed `bdc15e7372bf` was removed afterwards. The commands below were run and timed on
 2026-12-03 by this item's run (part "Exercised" below).
 
-## Route 1: the same machine, a slot that no waiter can take
+## Built-in route: `./publish --recovery <incident_id>` (preferred since `RIMMANDRAKE_RESERVE_RECOVERY_SLOT_IN_GATE_CODE_REPAIR_ALWAYS_RUNS`)
+
+When an open publish incident is recorded in `told.jsonl` (cause `publish` or `tip_red`; check `rimflow incidents`),
+use the gate's reserved recovery route directly:
+
+    cd <the repair's clone>
+    ./publish --recovery <incident_id> -m "<item>: <the repair>" <paths>
+
+- Ordinary tree-check slots and ordinary check slots are counted apart from the reserved recovery slot
+  (`.treecheck-slots/recovery`, `.check-slots/recovery`, kept tree `rm-treecheck-recovery`).
+- The recovery publish takes its reserved tree slot, dedicated recovery tree, reserved check slots (default 2,
+  `RM_PUBLISH_RECOVERY_CHECK_SLOTS`, bypassing the load cap), and push-lock priority at once, even when every ordinary
+  slot is held and load is over the line.
+- At most one recovery publish runs at a time; ordinary waiters keep moving on the ordinary gates.
+- A `--recovery` claim with no open publish incident is refused before commit with its path to pass.
+- When the gate's own code or `told.jsonl` is broken so `--recovery` cannot run or verify, fall back to Route 1 or
+  Route 2 below.
+
+## Route 1: the same machine, a slot that no waiter can take (by-hand fallback)
 
 Since `f6b6c99df1`, a waiter takes a free slot that no live waiter ahead of it can take
 (`treecheck_slots.reach_of`; promise `a-wider-waiter-takes-a-slot-no-earlier-waiter-can-take`). A publish that sets a

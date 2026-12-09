@@ -37,6 +37,13 @@ with no such file (Archmagi) reads RM_TREECHECK_SLOTS from the environment, else
 
 Gate(look=...): a callable read at each wait report; a true answer ends the wait (LeftTheLine, the waiter's ticket
 removed): ./publish passes the look "is this publish's work already on origin/main" (landed_content.py).
+
+Reserved recovery route (RIMMANDRAKE_RESERVE_RECOVERY_SLOT_IN_GATE_CODE_REPAIR_ALWAYS_RUNS, plan 03-merged.md A2):
+ordinary slots and the reserved recovery slot are counted apart under `<root>/recovery`. A recovery publish naming an
+open publish incident (verify_recovery_incident: cause `publish` or `tip_red` in told.jsonl) takes the reserved
+recovery tree-check slot (recovery_gate, RECOVERY_SLOTS=1) and reserved recovery check slots (check_slot with
+recovery=True, recovery_checks_n(), bypassing the load cap) at once while ordinary slots stay full; at most one
+recovery publish runs at a time, and ordinary waiters still move on the ordinary gates.
 """
 import re
 import contextlib
@@ -66,6 +73,20 @@ CHECKS_ENV = "RM_PUBLISH_CHECK_SLOTS"
 CHECK_HELD_ENV = "RM_PUBLISH_CHECK_SLOT_HELD"   # in a check's env: its own door checks (a fixture publish) pass at once
 LOAD_GATE_ENV = "RM_PUBLISH_LOAD_GATE"          # "0": this machine's check line does not read the load
 _LANE_CFG = []                                  # list_dispatch.json, read once per process
+
+RECOVERY_DIR = "recovery"                       # subfolder under each gate root: counted apart from ordinary slots
+# budget: danger=unbounded concurrent recovery publishes recreate six-at-once disk saturation (2026-11-24, load 47,
+# budget: 148 min starvation) while ordinary slots are also full; evidence=design/specs/2026-12-03-publish-gate-cost/
+# budget: trial_two_slots.md (three trees on SteveDesktop raised load to 30.6 and did not shorten a publish): 1 at a time
+RECOVERY_SLOTS = 1
+# budget: danger=unbounded recovery checks beside full ordinary check slots could push the machine into ENOMEM
+# budget: (Archmagi 2026-11-29, load 37-50); evidence=trial_two_slots.md (2026-12-03 9:04 PM PST: a route-1 publish
+# budget: waited 0 s for its tree slot but 1954 s in sum for check slots under the load cap) and 2026-12-02 memory
+# budget: reading (275 MiB max per check, 4 GiB reserve): 2 reserved check slots run a gate repair past the load cap
+RECOVERY_CHECK_SLOTS = 2
+RECOVERY_CHECKS_ENV = "RM_PUBLISH_RECOVERY_CHECK_SLOTS"
+RECOVERY_INCIDENT_CAUSES = ("publish", "tip_red")
+RECOVERY_ROUTE_DOC = "design/specs/2026-12-03-publish-gate-cost/recovery_route.md"
 
 # budget: danger=over the launch line the door ran one check at a time while the processors were two-thirds idle, and
 # budget: ten landings waited (RIMMANDRAKE_FIX_DOOR_STARVED_BY_LOAD_LINE_PROCESSORS_IDLE, Archmagi 3:21 PM PST 2026-12-02:
@@ -247,6 +268,66 @@ def checks_n():
     except ValueError:
         print("treecheck_slots: %s=%r is not a number; using %d" % (CHECKS_ENV, v, dflt), file=sys.stderr, flush=True)
         return dflt
+
+
+def recovery_checks_n():
+    """The machine's reserved check slots for a recovery publish: RM_PUBLISH_RECOVERY_CHECK_SLOTS, else RECOVERY_CHECK_SLOTS."""
+    v = os.environ.get(RECOVERY_CHECKS_ENV, "").strip()
+    try:
+        return max(1, int(v)) if v else RECOVERY_CHECK_SLOTS
+    except ValueError:
+        print("treecheck_slots: %s=%r is not a number; using %d" % (RECOVERY_CHECKS_ENV, v, RECOVERY_CHECK_SLOTS),
+              file=sys.stderr, flush=True)
+        return RECOVERY_CHECK_SLOTS
+
+
+def verify_recovery_incident(incident_id, ops_dir=None):
+    """-> (incident dict, None) when `incident_id` names an open publish incident (cause in RECOVERY_INCIDENT_CAUSES)
+    in told.jsonl, else (None, refusal_msg) naming why and the path to pass."""
+    iid = (incident_id or "").strip()
+    if not iid:
+        return None, ("recovery claim refused: --recovery requires an open publish incident id (empty id given). "
+                      "Path to pass: run ./publish without --recovery for ordinary work, or run `rimflow incidents` "
+                      "to find an open publish incident id (cause %s)." % " or ".join(RECOVERY_INCIDENT_CAUSES))
+    try:
+        import incident as INC
+    except ImportError:
+        roots = [os.path.dirname(os.path.abspath(__file__))] + [p for p in list(sys.path) if p]
+        for d in roots:
+            cand = os.path.join(os.path.dirname(os.path.abspath(d)), "rimflow")
+            if os.path.isfile(os.path.join(cand, "incident.py")) and cand not in sys.path:
+                sys.path.insert(0, cand)
+                break
+        try:
+            import incident as INC
+        except ImportError as e:
+            return None, ("recovery claim refused: incident.py could not be imported (%s). Path to pass: run "
+                          "./publish without --recovery, or use route 2 in %s." % (e, RECOVERY_ROUTE_DOC))
+    path = INC.told_path(ops_dir)
+    rows = INC.read_rows(path)
+    if rows is None:
+        return None, ("recovery claim refused: the incident ledger %s could not be read (could not verify %r). "
+                      "Path to pass: repair %s, run ./publish without --recovery, or use route 2 in %s."
+                      % (path, iid, path, RECOVERY_ROUTE_DOC))
+    incs, _signals = INC.fold(rows)
+    open_pub = sorted(x["id"] for x in incs.values()
+                      if x.get("state") == "open" and x.get("cause") in RECOVERY_INCIDENT_CAUSES)
+    hint = (" Open publish incidents: %s." % ", ".join(open_pub)) if open_pub else " No publish incident is open."
+    inc = incs.get(iid)
+    if inc is None:
+        return None, ("recovery claim refused: %r is not a recorded incident in %s.%s Path to pass: run ./publish "
+                      "without --recovery for ordinary work, or pass an open publish incident id from `rimflow incidents` "
+                      "(or follow %s when the gate itself cannot record one)." % (iid, path, hint, RECOVERY_ROUTE_DOC))
+    if inc.get("state") != "open":
+        return None, ("recovery claim refused: incident %s is %s, not open.%s Path to pass: run ./publish without "
+                      "--recovery for ordinary work, or pass an open publish incident id from `rimflow incidents`."
+                      % (iid, inc.get("state") or "not open", hint))
+    if inc.get("cause") not in RECOVERY_INCIDENT_CAUSES:
+        return None, ("recovery claim refused: open incident %s has cause %r, not a publish incident (%s).%s "
+                      "Path to pass: run ./publish without --recovery for ordinary work, or pass an open publish "
+                      "incident id from `rimflow incidents`."
+                      % (iid, inc.get("cause"), ", ".join(RECOVERY_INCIDENT_CAUSES), hint))
+    return inc, None
 
 
 class Throttle:
@@ -547,14 +628,33 @@ class Gate:
         return False
 
 
+def recovery_gate(root, say_s=None, poll_s=POLL_S, out=None, look=None):
+    """The reserved tree-check gate under `root` for a recovery publish: RECOVERY_SLOTS (1) slot counted apart from
+    ordinary slots, so ordinary holders never block recovery and at most one recovery publish runs at once."""
+    return Gate(os.path.join(root, RECOVERY_DIR), n=RECOVERY_SLOTS, say_s=say_s, poll_s=poll_s, out=out,
+                held_env=HELD_ENV, noun="recovery tree-check slot", n_env=None, look=look)
+
+
 @contextlib.contextmanager
-def check_slot(root, what, throttle=None, load=None, deadline=None):
+def check_slot(root, what, throttle=None, load=None, deadline=None, recovery=False):
     """Hold one of the machine's checks_n() check slots under `root` for the with block (one door check). Waits first
     come first served, with no time limit; passes at once inside a held check slot (CHECK_HELD_ENV set: a check's own
     fixture publish). While the machine's load is at or over its line (load, default load_cap), it takes a free slot
-    only while fewer check slots than load_cap's cap are held. The holder puts CHECK_HELD_ENV in its check's env itself. Thread-safe: each call is its own gate."""
+    only while fewer check slots than load_cap's cap are held. With recovery=True, holds one of the machine's reserved
+    recovery_checks_n() check slots under <root>/recovery apart from ordinary check slots and bypassing the load cap.
+    The holder puts CHECK_HELD_ENV in its check's env itself. Thread-safe: each call is its own gate."""
     if os.environ.get(CHECK_HELD_ENV):
         yield
+        return
+    if recovery:
+        g = Gate(os.path.join(root, RECOVERY_DIR), n=recovery_checks_n(), held_env=None, noun="recovery check slot",
+                 throttle=throttle, load=None, n_env=None)
+        g.deadline = deadline
+        try:
+            g.take("checks of this publish (next: %s)" % what)
+            yield
+        finally:
+            g.drop()
         return
     g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle,
              load=load if load is not None else load_cap, n_env=None)

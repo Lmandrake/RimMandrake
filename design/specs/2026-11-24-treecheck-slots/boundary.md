@@ -1,8 +1,9 @@
 # BOUNDARY: ./publish's door checks queue for a per-machine slot, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/treecheck_slots.py` (`Gate`, `check_slot`, `checks_n`), used by
-`src/RimMandrake/Utils/publish.py` (`_publish`, `tree_checks`, `pipeline_checks`, and `_run_tree_checks`, through which
-every door check runs), and `src/RimMandrake/Utils/landed_content.py` (`on_main`, the look of a publish at origin/main).
+Code: `src/RimMandrake/Utils/treecheck_slots.py` (`Gate`, `recovery_gate`, `check_slot`, `checks_n`,
+`recovery_checks_n`, `verify_recovery_incident`), used by `src/RimMandrake/Utils/publish.py` (`_publish`, `PushLock`,
+`door_checks`, `tree_checks`, `pipeline_checks`, and `_run_tree_checks`, through which every door check runs), and
+`src/RimMandrake/Utils/landed_content.py` (`on_main`, the look of a publish at origin/main).
 Item: `RIMMANDRAKE_THROTTLE_TREECHECKS_WHEN_DISK_SATURATES_HANG_GUARDS_FIRE`,
 written 2026-11-24. On SteveDesktop, 2026-11-24 5:49 PM to 9:41 PM PST, nine detached runs each ended with `./publish`.
 Up to six door checks ran at once on one disk: the disk read 100% busy, load reached 47, one publish was starved for
@@ -203,6 +204,27 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   against `list_dispatch.json` `machine_load_per_core` times the cores (`machine_line.over_line`, the reading of
   `list_dispatch.machine_load` and of a hand launch's hold). `RM_PUBLISH_LOAD_GATE=0` turns the reading off for one
   machine.
+- **a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates.** Item
+  `RIMMANDRAKE_RESERVE_RECOVERY_SLOT_IN_GATE_CODE_REPAIR_ALWAYS_RUNS` (plan `03-merged.md` A2). Ordinary slots and the
+  reserved recovery slot are counted apart (`<root>/recovery` under both `.treecheck-slots` and `.check-slots`). While
+  ordinary publishes hold every ordinary tree-check slot AND every ordinary check slot (and even while machine load is
+  over the line), a publish naming an open publish incident (`./publish --recovery <incident_id>`) takes its reserved
+  recovery tree-check slot (`recovery_gate`), its dedicated kept recovery tree (`rm-treecheck-recovery`), and its
+  reserved recovery check slots (`recovery_checks_n()`, bypassing the load cap) at once, runs all of its checks, and
+  lands. Measured need: 2026-12-03 9:04 PM PST, a route-1 publish waited 0 s for its tree slot but 1954 s in sum for
+  check slots under the load cap (`design/specs/2026-12-03-publish-gate-cost/trial_two_slots.md`).
+- **at-most-one-recovery-publish-runs.** The reserved recovery tree-check gate holds `RECOVERY_SLOTS` (1) slot. When
+  two recovery publishes arrive at the same time, at most one runs its checks at once, the second waits in the recovery
+  queue, and both finish green.
+- **a-recovery-claim-without-open-incident-is-refused.** `verify_recovery_incident` checks `told.jsonl` before any
+  commit is made or any slot is taken. Only an open incident with cause `publish` or `tip_red` qualifies. An unknown
+  incident id, a closed publish incident, an open non-publish incident, an empty id, or an unreadable/torn `told.jsonl`
+  is refused before commit, with the cause and its path to pass (`./publish` without `--recovery`, `rimflow incidents`,
+  or `design/specs/2026-12-03-publish-gate-cost/recovery_route.md`).
+- **ordinary-waiters-still-move-beside-recovery.** Because the recovery tree-check slot, recovery tree, and recovery
+  check slots are separate from the ordinary ones, ordinary waiters in both lines still acquire ordinary slots and
+  complete while recovery holds its reserved slots. On the shared push lock (`PushLock(priority=True)`), a waiting
+  recovery publish goes next ahead of ordinary push waiters without stranding them once it finishes.
 
 ## LIMITS
 
@@ -263,8 +285,19 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   ends on it but the wait it answers.
 - **The wait itself has no limit.** It is a guard on progress: the line moves while the holders live, and each holder's
   work is bounded by the limits named above.
+- **`RECOVERY_SLOTS = 1` and `RECOVERY_CHECK_SLOTS = 2`** (`RM_PUBLISH_RECOVERY_CHECK_SLOTS` overrides the recovery
+  check slots). Danger: unbounded concurrent recovery publishes or unbounded recovery checks alongside full ordinary
+  slots could recreate the 2026-11-24 disk saturation (load 47, 148 min starvation) or 2026-11-29 ENOMEM (load 37-50).
+  Evidence: `design/specs/2026-12-03-publish-gate-cost/trial_two_slots.md` (three trees raised load to 30.6 and did not
+  shorten a publish; a route-1 publish waited 1954 s for check slots under the load cap) and the 2026-12-02 memory
+  reading (275 MiB max per check, 4 GiB reserve). One recovery publish with two reserved check slots guarantees a gate
+  repair always moves while capping its own footprint.
 
 ## PROOF
+
+- 2026-12-09 (`RIMMANDRAKE_RESERVE_RECOVERY_SLOT_IN_GATE_CODE_REPAIR_ALWAYS_RUNS`): all four recovery promises went red
+  on the code before the reserved recovery route (12 FAIL lines: `--recovery` unrecognized, `_run_tree_checks` and
+  `door_checks` lacked `recovery`, `push_lock` lacked `priority`), and all four are green on the implementation.
 
 - 2026-12-02, Archmagi (`RIMMANDRAKE_FIX_DOOR_STARVED_BY_LOAD_LINE_PROCESSORS_IDLE`): on the code before `load_cap`,
   `the-door-keeps-slots-of-its-own-while-the-processors-idle` was red (1 check at once, want 2 or 3) and

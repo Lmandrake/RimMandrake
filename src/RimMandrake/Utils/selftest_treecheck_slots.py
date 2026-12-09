@@ -61,6 +61,9 @@ os.environ.pop("PUBLISH_TEXT_TREES", None)
 # the machine's real load is not the load under test: the door subprocesses here run with the load gate off, and the
 # check runners (RUNNER) read the fake load that TCSLOTS_FAKE_LOAD names (default: under the line)
 os.environ["RM_PUBLISH_LOAD_GATE"] = "0"
+# these slot tests run N copies of identical probe.py checks to measure slot concurrency, not the result cache's
+# per-key execution lease (door_result_cache.py, landed 2026-12-09)
+os.environ["RM_DOOR_CACHE_MODE"] = "off"
 import publish as P  # noqa: E402  (after treecheck_slots is in sys.modules: publish uses the module under test)
 import time_budget  # noqa: E402
 P.RM_ROOT = BASE
@@ -768,7 +771,7 @@ def _kill_all(procs):
     for h in procs:
         if h.poll() is None:
             h.kill()
-        h.communicate()
+            h.communicate()
 
 
 def t_a_check_inside_a_held_check_slot_never_waits(tmp):
@@ -1361,6 +1364,323 @@ def t_a_slot_holder_looks_before_each_check_batch(tmp):
           "a-slot-holder-looks-before-each-check-batch: the slot is free and the branch is at origin's tip")
 
 
+# ---- reserved recovery slot (RIMMANDRAKE_RESERVE_RECOVERY_SLOT_IN_GATE_CODE_REPAIR_ALWAYS_RUNS) ---------------------
+
+def _write_told(ops_dir, rows):
+    """Write a fixture told.jsonl under ops_dir (never touching live /mnt/d/.../ops_watch)."""
+    os.makedirs(ops_dir, exist_ok=True)
+    p = os.path.join(ops_dir, "told.jsonl")
+    with open(p, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write((r if isinstance(r, str) else json.dumps(r, sort_keys=True)) + "\n")
+    return p
+
+
+def _open_incident(iid, cause="publish"):
+    return {"ev": "opened", "id": iid, "state": "open", "cause": cause, "class": "distressed",
+            "told_t": 1700000000, "told_at": "2026-12-03T21:00:00Z", "rung": 0, "reader": "Operations",
+            "metrics": {"publish:stuck": {"class": "distressed", "event": True}}, "items": []}
+
+
+RECOVERY_RUNNER = r'''
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("treecheck_slots", sys.argv[1]); m = importlib.util.module_from_spec(spec)
+sys.modules["treecheck_slots"] = m; spec.loader.exec_module(m)
+m.load_over = m.load_cap = lambda: (1, "fake: 1 min 40.0 on 14 cores, at or over the alarm line")
+sys.path.insert(0, sys.argv[2])
+import publish as P
+n, hold = int(sys.argv[4]), sys.argv[5]
+try:
+    P._run_tree_checks(sys.argv[3], {"timeout_s": 120, "checks": [{"test": "probe.py", "args": [hold, str(i)], "fix": "f"}
+                                                                  for i in range(n)]}, recovery=True)
+    print("RUNNER GREEN")
+except (P.Refuse, TypeError) as e:
+    print("RUNNER RED %s" % e)
+'''
+
+RECOVERY_DOOR = r'''
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("treecheck_slots", sys.argv[1]); m = importlib.util.module_from_spec(spec)
+sys.modules["treecheck_slots"] = m; spec.loader.exec_module(m)
+sys.path.insert(0, sys.argv[2])
+import publish as P
+try:
+    P.door_checks(sys.argv[3], ["pipe/a.py"], recovery=sys.argv[4])
+    print("DOOR GREEN")
+except (P.Refuse, TypeError) as e:
+    print("DOOR RED %s" % e)
+'''
+
+
+def t_a_recovery_publish_takes_reserved_slots_past_full_ordinary_gates(tmp):
+    """Ordinary publishes hold every ordinary tree-check slot AND every ordinary check slot; a publish naming an open
+    publish incident arrives and gets its reserved tree slot, its reserved tree, and its reserved check slots at once
+    (also past the load cap, bounded by recovery_checks_n)."""
+    work, _seed, _bare = wide_clone(tmp)
+    rm_root = os.path.join(tmp, "rm")
+    kept = os.path.join(tmp, "kept")
+    ops_dir = os.path.join(tmp, "ops_watch")
+    _write_told(ops_dir, [_open_incident("publish-20261203210400", cause="publish")])
+    tgate = os.path.join(rm_root, P.TREECHECK_GATE)
+    cgate = os.path.join(rm_root, getattr(P, "CHECK_GATE", ".check-slots"))
+    thlog, chlog = os.path.join(tmp, "th.log"), os.path.join(tmp, "ch.log")
+    plog = os.path.join(tmp, "p.log")
+    tholders = [drive(tgate, 2, "TH%d" % i, 600, thlog) for i in range(2)]
+    cholders = hold_check_slots(tmp, cgate, 2, chlog)
+    p = rp = None
+    try:
+        _wait_for(lambda: sum(1 for _t, k, _n in events(thlog) if k == "in") == 2, "fill ordinary tree slots")
+        check(sum(1 for _t, k, _n in events(chlog) if k == "in") == 2,
+              "a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates: sanity: both ordinary check slots held")
+        env = dict(os.environ, PUBLISH_RM_ROOT=rm_root, RM_TREECHECK_SLOTS="2", RM_PUBLISH_CHECK_SLOTS="2",
+                   PUBLISH_KEPT_ROOT=kept, RM_OPS_WATCH_DIR=ops_dir, TCSLOTS_PROBE_LOG=plog)
+        for k in (TS.HELD_ENV, CHECK_HELD, "TCSLOTS_LAND_FROM", "RM_PUBLISH_RECOVERY_CHECK_SLOTS"):
+            env.pop(k, None)
+        open(os.path.join(work, "pipe", "a.py"), "w").write("x = 99\n")
+        p = _pub(work, env, "--recovery", "publish-20261203210400", "-m", "gate repair", "pipe/a.py")
+        try:
+            # budget: danger=a recovery publish that waits on ordinary slots holds the test for 600 s; evidence=ordinary
+            # budget: publish takes 0.5 s in this fixture; longest=1s, 30x
+            out, rc = p.communicate(timeout=30)[0], p.returncode
+        except subprocess.TimeoutExpired:
+            p.kill()
+            out, rc = p.communicate()[0] + "\n(STILL WAITING after 30 s)", None
+        ran = open(plog).read().split() if os.path.exists(plog) else []
+        check(rc == 0 and "PUBLISHED" in out and "waiting" not in out and "tree" in ran and "pipe" in ran,
+              "a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates: recovery publish landed with all checks "
+              "while ordinary tree and check slots were full (rc %s, ran %r, out %r)" % (rc, ran, out.strip()[-400:]))
+        rec_lane = getattr(P, "RECOVERY_LANE", "rm-treecheck-recovery")
+        check(os.path.isdir(os.path.join(kept, rec_lane)) and ("the kept tree " + rec_lane) in out,
+              "a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates: ran on its reserved recovery tree (%r)"
+              % (sorted(os.listdir(kept)) if os.path.isdir(kept) else []))
+        # Also verify reserved check slots bypass the load cap while bounding recovery checks to recovery_checks_n() (2)
+        d = probe_dir(tmp)
+        rlog = os.path.join(tmp, "rchecks.log")
+        renv = dict(env, TCSLOTS_PROBE_LOG=rlog)
+        rp = subprocess.Popen([sys.executable, "-c", RECOVERY_RUNNER, UNDER, HERE, d, "4", "0.5"],
+                              env=renv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            # budget: danger=a recovery runner blocked by full ordinary check slots or load cap hangs for 600 s;
+            # budget: evidence=four 0.5 s probes on 2 reserved slots take ~1.1 s; longest=1.5s, 20x
+            rout = rp.communicate(timeout=30)[0]
+        except subprocess.TimeoutExpired:
+            rp.kill()
+            rout = rp.communicate()[0] + "\n(STILL WAITING after 30 s)"
+        revs = events(rlog)
+        rtop, rends = max_overlap(revs), sum(1 for e in revs if e[1] == "end")
+        check("RUNNER GREEN" in rout and rends == 4 and rtop == 2,
+              "a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates: recovery checks ran 2 at once past "
+              "full ordinary check slots and over-the-line load (top %d, ends %d, out %r)"
+              % (rtop, rends, rout.strip()[-300:]))
+        check(sum(1 for _t, k, _n in events(thlog) if k == "out") == 0
+              and sum(1 for _t, k, _n in events(chlog) if k == "out") == 0,
+              "a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates: ordinary holders stayed held throughout")
+    finally:
+        _kill_all(tholders + cholders + [x for x in (p, rp) if x is not None])
+
+
+RECOVERY_GATE_DRIVER = r'''
+import importlib.util, sys, time
+spec = importlib.util.spec_from_file_location("treecheck_slots", sys.argv[1]); m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+root, name, hold, log = sys.argv[2], sys.argv[3], float(sys.argv[4]), sys.argv[5]
+def w(s):
+    with open(log, "a") as f:
+        f.write("%s %s %.6f\n" % (s, name, time.time()))
+w("asked")
+with m.recovery_gate(root, say_s=0.5, poll_s=0.05) as g:
+    g.take("tree checks")
+    w("in"); time.sleep(hold); w("out")
+'''
+
+
+def t_at_most_one_recovery_publish_runs(tmp):
+    """Two recovery publishes arrive at once (with ordinary slots full): at most one recovery publish runs at a time
+    (both on the recovery tree-check gate itself and end-to-end through door_checks), and both finish green."""
+    repo = door_repo(tmp, pipeline=True)
+    cfg = json.load(open(os.path.join(repo, P.TREE_CHECKS)))
+    cfg["checks"] = []
+    json.dump(cfg, open(os.path.join(repo, P.TREE_CHECKS), "w"))
+    g("commit", "-qam", "only pipeline probes", cwd=repo)
+    rm_root = os.path.join(tmp, "rm")
+    ops_dir = os.path.join(tmp, "ops_watch")
+    _write_told(ops_dir, [_open_incident("publish-20261203210401", cause="publish")])
+    tgate, thlog = os.path.join(rm_root, P.TREECHECK_GATE), os.path.join(tmp, "th.log")
+    glog = os.path.join(tmp, "rec_gate.log")
+    tholders = [drive(tgate, 2, "TH%d" % i, 600, thlog) for i in range(2)]
+    log = os.path.join(tmp, "rec_serial.log")
+    gps, ps = [], []
+    try:
+        _wait_for(lambda: sum(1 for _t, k, _n in events(thlog) if k == "in") == 2, "fill ordinary tree slots")
+        # Direct gate check: two processes racing recovery_gate must never overlap
+        gps = [subprocess.Popen([sys.executable, "-c", RECOVERY_GATE_DRIVER, UNDER, tgate, "R%d" % i, "0.6", glog],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(2)]
+        for gp in gps:
+            finish(gp, "recovery-gate-serial")
+        gevs = events(glog)
+        gtop = max_overlap(gevs)
+        gins = sum(1 for e in gevs if e[1] == "in")
+        check(gins == 2 and gtop == 1,
+              "at-most-one-recovery-publish-runs: recovery_gate admits at most 1 holder at once (ins %d, top %d)"
+              % (gins, gtop))
+        env = dict(os.environ, PUBLISH_RM_ROOT=rm_root, RM_TREECHECK_SLOTS="2", RM_OPS_WATCH_DIR=ops_dir,
+                   TCSLOTS_PROBE_LOG=log)
+        for k in (TS.HELD_ENV, CHECK_HELD):
+            env.pop(k, None)
+        ps = [subprocess.Popen([sys.executable, "-c", RECOVERY_DOOR, UNDER, HERE, repo, "publish-20261203210401"],
+                               env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for _ in range(2)]
+        outs = [finish(p, "at-most-one-recovery-publish-runs") for p in ps]
+    finally:
+        _kill_all(tholders + gps + ps)
+    evs = events(log)
+    starts = sum(1 for e in evs if e[1] == "start")
+    top = max_overlap(evs)
+    check(starts == 2 and sum("DOOR GREEN" in o for o in outs) == 2,
+          "at-most-one-recovery-publish-runs: both recovery publishes ran and went green (starts %d, outs %r)"
+          % (starts, [o.strip().splitlines()[-1:] for o in outs]))
+    check(top == 1, "at-most-one-recovery-publish-runs: at most 1 recovery publish ran at once (%d)" % top)
+
+
+def t_a_recovery_claim_without_open_incident_is_refused(tmp):
+    """A recovery claim with no open publish incident (unknown id, closed publish incident, open non-publish incident,
+    empty id, unreadable told.jsonl) is refused before committing, with its path to pass; an open tip_red incident is
+    also accepted."""
+    work, _seed, _bare = wide_clone(tmp)
+    rm_root = os.path.join(tmp, "rm")
+    ops_dir = os.path.join(tmp, "ops_watch")
+    _write_told(ops_dir, [
+        _open_incident("publish-closed-1", cause="publish"),
+        {"ev": "closed", "id": "publish-closed-1", "state": "closed", "closed_t": 1700001000},
+        _open_incident("accounts-open-1", cause="accounts"),
+        _open_incident("tip_red-open-1", cause="tip_red"),
+    ])
+    env = dict(os.environ, PUBLISH_RM_ROOT=rm_root, RM_TREECHECK_SLOTS="1", RM_OPS_WATCH_DIR=ops_dir)
+    for k in (TS.HELD_ENV, CHECK_HELD):
+        env.pop(k, None)
+    head_before = _rev(work, "HEAD")
+    open(os.path.join(work, "pipe", "a.py"), "w").write("x = 77\n")
+    cases = [
+        ("unknown", "publish-does-not-exist", "not a recorded incident"),
+        ("closed", "publish-closed-1", "closed"),
+        ("non-publish", "accounts-open-1", "accounts"),
+        ("empty", "", "empty"),
+    ]
+    for label, iid, want_word in cases:
+        p = _pub(work, env, "--recovery", iid, "-m", "bad claim " + label, "pipe/a.py")
+        out = finish(p, "refuse-" + label)
+        rc = p.returncode
+        has_path = "without --recovery" in out and "rimflow incidents" in out
+        check(rc != 0 and "REFUSED" in out and want_word in out.lower() and has_path
+              and _rev(work, "HEAD") == head_before,
+              "a-recovery-claim-without-open-incident-is-refused: %s claim refused before commit with path to pass "
+              "(rc %s, head unchanged %s, out %r)" % (label, rc, _rev(work, "HEAD") == head_before, out.strip()[-300:]))
+    # Torn / unreadable told.jsonl
+    torn_dir = os.path.join(tmp, "ops_torn")
+    _write_told(torn_dir, ["{not valid json"])
+    p = _pub(work, dict(env, RM_OPS_WATCH_DIR=torn_dir), "--recovery", "publish-any", "-m", "torn", "pipe/a.py")
+    out = finish(p, "refuse-torn")
+    check(p.returncode != 0 and "REFUSED" in out and "could not be read" in out and "without --recovery" in out
+          and _rev(work, "HEAD") == head_before,
+          "a-recovery-claim-without-open-incident-is-refused: unreadable incident ledger refused with path to pass (%r)"
+          % out.strip()[-300:])
+    # Open tip_red incident is accepted as a publish incident
+    p = _pub(work, env, "--recovery", "tip_red-open-1", "-m", "tip red repair", "pipe/a.py")
+    out = finish(p, "accept-tip-red")
+    check(p.returncode == 0 and "PUBLISHED" in out,
+          "a-recovery-claim-without-open-incident-is-refused: open tip_red incident accepted (%r)" % out.strip()[-300:])
+
+
+def t_ordinary_waiters_still_move_beside_recovery(tmp):
+    """While a recovery publish holds its reserved recovery tree slot and recovery check slots, ordinary waiters in both
+    the ordinary tree-check line and ordinary check line still move as ordinary slots free; recovery also gets push-lock
+    priority without stranding ordinary publishers."""
+    work, _seed, _bare = wide_clone(tmp)
+    rm_root = os.path.join(tmp, "rm")
+    ops_dir = os.path.join(tmp, "ops_watch")
+    _write_told(ops_dir, [_open_incident("publish-20261203210402", cause="publish")])
+    tgate = os.path.join(rm_root, P.TREECHECK_GATE)
+    cgate = os.path.join(rm_root, getattr(P, "CHECK_GATE", ".check-slots"))
+    rgate = os.path.join(tgate, getattr(TS, "RECOVERY_DIR", "recovery"))
+    rcgate = os.path.join(cgate, getattr(TS, "RECOVERY_DIR", "recovery"))
+    thlog, rhlog, chlog, rchlog = (os.path.join(tmp, n) for n in ("th.log", "rh.log", "ch.log", "rch.log"))
+    plog = os.path.join(tmp, "ord_checks.log")
+    # Hold the reserved recovery tree slot and reserved recovery check slots throughout the test
+    rholder = drive(rgate, 1, "RH", 600, rhlog)
+    rcholders = hold_check_slots(tmp, rcgate, 2, rchlog)
+    tholder = drive(tgate, 1, "TH", 600, thlog)
+    cholder = drive(cgate, 1, "CH", 600, chlog)
+    ord_pub = ord_run = None
+    try:
+        _wait_for(lambda: any(k == "in" for _t, k, _n in events(rhlog)), "hold recovery tree slot")
+        _wait_for(lambda: any(k == "in" for _t, k, _n in events(thlog)), "hold ordinary tree slot")
+        _wait_for(lambda: any(k == "in" for _t, k, _n in events(chlog)), "hold ordinary check slot")
+        env = dict(os.environ, PUBLISH_RM_ROOT=rm_root, RM_TREECHECK_SLOTS="1", RM_PUBLISH_CHECK_SLOTS="1")
+        for k in (TS.HELD_ENV, CHECK_HELD):
+            env.pop(k, None)
+        open(os.path.join(work, "pipe", "a.py"), "w").write("x = 55\n")
+        ord_pub = _pub(work, env, "-m", "ordinary change", "pipe/a.py")
+        queue = Path(tgate, "queue")
+        _wait_for(lambda: any(queue.glob("[0-9]*-%d-*" % ord_pub.pid)), "queue ordinary publish")
+        # Release the ordinary tree and check holders while recovery holders STAY held
+        _kill_all([tholder, cholder])
+        out = finish(ord_pub, "ordinary-publish-moves")
+        check(ord_pub.returncode == 0 and "PUBLISHED" in out
+              and sum(1 for _t, k, _n in events(rhlog) if k == "out") == 0
+              and sum(1 for _t, k, _n in events(rchlog) if k == "out") == 0,
+              "ordinary-waiters-still-move-beside-recovery: ordinary publish moved and landed while recovery slots "
+              "stayed held (rc %s, out %r)" % (ord_pub.returncode, out.strip()[-300:]))
+        # Ordinary check runner also runs while recovery check slots stay held
+        d = probe_dir(tmp)
+        ord_run = runner(d, 2, 0.1, dict(env, TCSLOTS_PROBE_LOG=plog))
+        rout = finish(ord_run, "ordinary-checks-move")
+        check("RUNNER GREEN" in rout and sum(1 for e in events(plog) if e[1] == "end") == 2,
+              "ordinary-waiters-still-move-beside-recovery: ordinary check runner moved while recovery check slots "
+              "stayed held (%r)" % rout.strip()[-200:])
+        # PushLock priority: recovery acquires before an ordinary waiter, and ordinary still moves after
+        saved_root = P.RM_ROOT
+        P.RM_ROOT = rm_root
+        order, err = [], []
+        try:
+            holder_lk = P.PushLock()
+            holder_lk.take()
+            ord_ready, rec_ready = threading.Event(), threading.Event()
+
+            def take_ord():
+                try:
+                    ord_ready.set()
+                    with P.push_lock():
+                        order.append("ordinary")
+                except Exception as e:  # noqa: BLE001
+                    err.append("ord: %r" % e)
+
+            def take_rec():
+                try:
+                    rec_ready.set()
+                    with P.push_lock(priority=True):
+                        order.append("recovery")
+                except Exception as e:  # noqa: BLE001
+                    err.append("rec: %r" % e)
+
+            t_o = threading.Thread(target=take_ord, daemon=True)
+            t_r = threading.Thread(target=take_rec, daemon=True)
+            t_o.start()
+            ord_ready.wait(5)
+            time.sleep(0.15)
+            t_r.start()
+            rec_ready.wait(5)
+            time.sleep(0.15)
+            holder_lk.drop()
+            t_r.join(timeout=time_budget.CALL_S)
+            t_o.join(timeout=time_budget.CALL_S)
+        finally:
+            P.RM_ROOT = saved_root
+        check(order == ["recovery", "ordinary"] and not err,
+              "ordinary-waiters-still-move-beside-recovery: push lock gave priority to recovery then moved ordinary "
+              "(order %r, err %r)" % (order, err))
+    finally:
+        _kill_all([rholder, tholder, cholder] + rcholders + [x for x in (ord_pub, ord_run) if x is not None])
+
+
 def main():
     for t in (t_at_most_the_limit_run_at_once, t_waiters_go_first_come_first_served,
               t_a_wider_waiter_takes_a_slot_no_earlier_waiter_can_take, t_a_dead_holder_frees_its_slot,
@@ -1376,7 +1696,11 @@ def main():
               t_at_the_alarm_line_the_door_takes_one_slot, t_busy_processors_leave_the_door_one_slot,
               t_the_door_slots_read_idle_and_memory, t_live_idle_and_memory_reads_are_refused,
               t_a_waiter_reads_the_machine_count_at_each_report, t_a_waiting_publish_whose_work_is_on_main_ends_clean,
-              t_a_slot_holder_looks_before_each_check_batch):
+              t_a_slot_holder_looks_before_each_check_batch,
+              t_a_recovery_publish_takes_reserved_slots_past_full_ordinary_gates,
+              t_at_most_one_recovery_publish_runs,
+              t_a_recovery_claim_without_open_incident_is_refused,
+              t_ordinary_waiters_still_move_beside_recovery):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
@@ -1451,6 +1775,17 @@ PLANTS += [
     ("on-main-look-ignored", "a-waiting-publish-whose-work-is-on-main-ends-clean",
      '                    if answer:\n                        raise LeftTheLine(answer)\n',
      '                    if False:\n                        raise LeftTheLine(answer)\n'),
+    ("recovery-tree-slot-uses-ordinary", "a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates",
+     '    return Gate(os.path.join(root, RECOVERY_DIR), n=RECOVERY_SLOTS,',
+     '    return Gate(root, n=RECOVERY_SLOTS,'),
+    ("recovery-allows-two", "at-most-one-recovery-publish-runs",
+     'RECOVERY_SLOTS = 1', 'RECOVERY_SLOTS = 2'),
+    ("recovery-check-slot-uses-ordinary", "a-recovery-publish-takes-reserved-slots-past-full-ordinary-gates",
+     '    if recovery:\n        g = Gate(os.path.join(root, RECOVERY_DIR),',
+     '    if False and recovery:\n        g = Gate(os.path.join(root, RECOVERY_DIR),'),
+    ("recovery-incident-unverified", "a-recovery-claim-without-open-incident-is-refused",
+     '    if not iid:\n        return None,',
+     '    return {"id": iid or "fake", "state": "open", "cause": "publish"}, None\n    if not iid:\n        return None,'),
 ]
 UNPLANT_DROP = ('            os.close(self.fd)                            # closing releases the flock\n',
                 '            os.close(self.fd)\n            os.unlink(self.mpath)\n')
