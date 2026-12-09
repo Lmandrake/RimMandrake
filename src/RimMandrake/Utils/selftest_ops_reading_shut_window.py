@@ -52,8 +52,8 @@ def accounts(rows, lent=None):
         read_now=lambda now: {"accounts": {n: AU.derive_record(r, now) for n, r in rows.items()}},
         live_email=lambda: "s@x", registry=lambda: {"system": "s@x"})
     sys.modules["slot_allocator"] = types.SimpleNamespace(
-        slope=lambda *a: (None, 0, 0.0), load_rules=lambda: {"lent_accounts": lent or {}},
-        lent_allowance=lambda r, rules, now: (30.0, "open loan"))
+        slope=lambda *a: (None, 0, 0.0), lent_plan=lambda plan=None: ({}, None),
+        lent_set=lambda plan=None: set(lent or ()), loan=lambda plan, n, left, h, t: (30.0, "open loan", 24.0))
     try:
         return OW.c_accounts(NOW, OW.load_rules(), {})
     finally:
@@ -105,7 +105,7 @@ check("...and its why names the missing week figure, not the session window note
 
 # --- a lent account in the gap is judged by its loan, as outside it -----------------------------------------------------
 pts = accounts({"system": gap, "lentone": rec("lentone", READ, 50.0, RESET)},
-               lent={"lentone": {"max_used_by_us_pct": 48, "prefer_start_of_week_h": 48, "floor_pct_left": 10}})
+               lent={"lentone"})
 lr = pts.get("accounts.lentone.loan_runway") or {}
 check("reset gap, lent account: a loan runway is read and the week runway defers to it",
       lr.get("m") == "ESTIMATE" and lr.get("v") is not None

@@ -437,28 +437,31 @@ def codex_reading():
     """Use the Codex meter, never a Claude account's headroom, for an opted-in run."""
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "Utils"))
     import agent_runner
+    at_line = None
     try:
         p = agent_runner.quota_gate()
+    except agent_runner.AtLine as e:      # a measured reading the plan's line holds: the launch waits (codex_stop)
+        p, at_line = e.points, str(e)
     except agent_runner.Refused as e:
         return {"state": "UNMEASURED", "why": str(e)}
-    return {"state": "MEASURED", "account": None, "at": iso(time.time()),
-            "runway": p.get("codex.runway", {}).get("v"),
-            "week_left": 100 - p["codex.week_used_pct"]["v"],
-            "runway_m": p.get("codex.runway", {}).get("m", "UNMEASURED"), "week_left_m": "MEASURED"}
+    out = {"state": "MEASURED", "account": None, "at": iso(time.time()),
+           "runway": p.get("codex.runway", {}).get("v"),
+           "week_left": 100 - p["codex.week_used_pct"]["v"],
+           "runway_m": p.get("codex.runway", {}).get("m", "UNMEASURED"), "week_left_m": "MEASURED"}
+    if at_line:
+        out["at_line"] = at_line
+    return out
 
 
 def codex_stop(cfg, r):
-    """Pure. A Codex role's hard stop line: `codex_stop_week_left_pct` (DesignerCodex: 25, the brief of
-    RIMMANDRAKE_DRAFT_BIOME_DESIGNER_PASSES_WITH_CODEX_BEFORE_RESET: "stop launching drafts at 25% left"). Not a token
-    cap (those stay advisory): it keeps the week's Codex quota for the work already in the pipeline. -> why, or None."""
-    line = cfg.get("codex_stop_week_left_pct")
-    if cfg.get("runner") != "codex" or not _num(line) or r.get("state") != "MEASURED" or r.get("degraded"):
+    """Pure. A Codex role's launch waits while Codex is at or under its leave line: the account plan's answer that
+    codex_reading carries as `at_line` (`./acct can-use codex`; the line is a step of the plan, `./acct line codex N
+    --until-reset --why "..."`). No role holds a line of its own (item
+    RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS: DesignerCodex's 25 ignored the plan's 0 of a drain
+    day). Not a token cap (those stay advisory). -> why, or None."""
+    if cfg.get("runner") != "codex" or r.get("state") != "MEASURED" or r.get("degraded") or not r.get("at_line"):
         return None
-    left = r.get("week_left")
-    if _num(left) and left < line:
-        return "Codex week %.1f%% left, under the %g%% stop line (codex_stop_week_left_pct); held until the reset" % (
-            left, line)
-    return None
+    return "%s; held until the plan's line or the reading lets it run" % r["at_line"]
 
 
 def parse_slot(s):

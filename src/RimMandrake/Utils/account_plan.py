@@ -325,6 +325,8 @@ def problems(plan, writing=False) -> list:
     for a, c in accts.items():
         if not isinstance(c, dict) or c.get("kind") not in ("claude", "meter"):
             out.append(f"account {a}: `kind` must be claude or meter")
+        elif "lent" in c and c["lent"] is not True:
+            out.append(f"account {a}: `lent` is true or absent; repair: ./acct account unlend {a}")
     N = plan.get("numbers")
     if not isinstance(N, dict):
         return out + ["`numbers` is missing; repair: ./acct undo"]
@@ -1178,6 +1180,51 @@ def standing_line(plan, a, env=None):
     return None
 
 
+def lent_accounts(plan) -> set:
+    """The accounts of the plan that are lent to us (`"lent": true`, `./acct account lend <name>`): someone else's
+    account, drawn only above the line of its step and only after the owned accounts (account_pick)."""
+    return {a for a, c in plan["accounts"].items() if c.get("lent") is True}
+
+
+# budget: danger=a scan step longer than a step's open interval steps over it and reads the loan open past its end;
+# budget: evidence=a step's `when` window or line schedule moves its line at most at whole minutes, so a quarter hour
+# budget: finds every close a reader can act on, and bisection then places it within a second; ends no work (the scan
+# budget: stops at the reset)
+LOAN_SCAN_S = 15 * 60
+
+
+def loan(plan, a, left, hours_to_reset, now):
+    """The loan of lent account `a` now, from its step in the plan (the one home of its line: rule_of; a temporary line
+    `./acct line A N --until-reset`, a line schedule and a `when` window all decide here). -> (cap, why, open_h): cap,
+    the percent of its week we may still draw (left minus the line, 0 at or under it or with no step alive); open_h, the
+    hours until the loan closes at this level (no step alive, or a line at or over `left`), at most to the reset."""
+    if left is None or hours_to_reset is None:
+        return 0.0, "%s: lent account unmeasured, left alone" % a, 0.0
+    reset = now + hours_to_reset * 3600
+    env = Env(now, lambda x: left if x == a else None, lambda x: reset if x == a else None)
+    rl = rule_of(plan, a, env)
+    if rl is None:
+        return 0.0, "%s: no step of the account plan uses %s now (./acct plan)" % (a, a), 0.0
+    cap = max(0.0, left - rl["line"])
+    why = "%s: by the account plan's step %s: down to %s%% left" % (a, rl["step"], g(rl["line"]))
+    if cap <= 0:
+        return 0.0, why, 0.0
+    def shut(t):
+        r = rule_of(plan, a, Env(now + t, env.left, env.reset))
+        return r is None or r["line"] >= left
+    end = hours_to_reset * 3600
+    t = LOAN_SCAN_S
+    while t < end and not shut(t):
+        t += LOAN_SCAN_S
+    if t >= end:
+        return cap, why, hours_to_reset
+    lo, hi = t - LOAN_SCAN_S, t          # open at lo, shut at hi: place the close within a second
+    while hi - lo > 1:
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if shut(mid) else (mid, hi)
+    return cap, why, lo / 3600
+
+
 def order_now(plan, rules):
     out = []
     for s in plan["steps"]:
@@ -1987,14 +2034,17 @@ def can_use(plan, f, a, carried=False):
     return NO, "NO: %s has %s%% left, at or under its %s%% line%s" % (a, g(r["left"]), g(rl["line"]), tail)
 
 
-def meter_answer(a, now=None, slow=False):
+def meter_answer(a, now=None, slow=False, points=None):
     """`./acct can-use <a meter account>` for a program (Codex's door, the allocator's advice line). -> (OK | NO |
     COULD_NOT_LOOK, one line). slow: read the meter now (about 2 s); else the last timed pass's reading, which is could
-    not look once it is older than NOTICE_FRESH_S. No plan file is could not look: a caller then sends its job."""
+    not look once it is older than NOTICE_FRESH_S. points: Codex's meter as its caller just read it
+    (agent_runner.quota_gate), judged as given. No plan file is could not look: a caller then sends its job."""
     now = clock() if now is None else now
     plan, why = load_plan()
     if plan is None:
         return COULD_NOT_LOOK, "COULD NOT LOOK: " + why
+    if points is not None and a == "codex":
+        return can_use(plan, {"now": now, "rows": {}, "codex": meter_reading(points, now)}, a)
     if os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
         return can_use(plan, gather(now), a)
     if a == AGY:            # Gemini's reading is a file of Augur's: no slow meter, no cache
@@ -2958,6 +3008,17 @@ def change_of(a, now):
         return fn, {"hold": "hold", "pin": "pin %s" % getattr(a, "account", ""),
                     "switch": "switch to %s%s" % (getattr(a, "account", ""), " now" if getattr(a, "now", False) else
                                                   " when no run is live")}[c]
+    if c == "account" and a.act in ("lend", "unlend"):
+        def fn(p):
+            if a.name not in p["accounts"]:
+                raise Refused("%s is no account of the plan (%s)" % (a.name, ", ".join(p["accounts"])))
+            if a.act == "lend":
+                p["accounts"][a.name]["lent"] = True
+            else:
+                p["accounts"][a.name].pop("lent", None)
+            return p
+        return fn, "account %s %s: %s" % (a.act, a.name, "lent to us: drawn only above its line, after the owned "
+                                          "accounts" if a.act == "lend" else "our own")
     if c == "account":
         def fn(p):
             if a.name in p["accounts"]:
@@ -3417,7 +3478,8 @@ def parser():
     p.add_argument("--carried", action="store_true", help="the run is a continuation of a live run")
     p = sub.add_parser("account", parents=[who], help="add a meter account (a pool our work spends, paced by its "
                        "leave line); Claude accounts come from the account switcher")
-    p.add_argument("act", choices=("add",))
+    p.add_argument("act", choices=("add", "lend", "unlend"), help="add a meter account; lend|unlend: mark an account "
+                   "as lent to us (someone else's: drawn only above its line, after the owned ones) or as our own")
     p.add_argument("name")
     p.add_argument("--kind", default="meter", choices=("meter",))
     p = sub.add_parser("machine", parents=[who], help="a machine that gets this plan's decision for its account")

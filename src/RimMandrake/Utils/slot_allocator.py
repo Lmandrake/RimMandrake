@@ -1092,55 +1092,58 @@ def _lent_view(sp):
     return used, sp.get("pct_left"), sp.get("hours_to_reset"), sp.get("resets_at")
 
 
-def _plan_exception(name, now, h, plan=None):
-    """(step name, until, leave line) when a temporary rule of the account plan sets this account's line now, else
-    None. One source: the plan (./acct plan; plan_in_force, or `plan`, a seam), where a temporary rule is a step with
-    a life in front of the account's standing step (account_plan.temporary_line). Unreadable plan -> None: the
-    standing lent rule (the stricter one) applies."""
+def lent_plan(plan=None):
+    """(plan, None), or (None, why) when the account plan cannot be read. plan: a seam (a test's own plan)."""
+    if plan is not None:
+        return plan, None
     try:
         import account_plan as AP
-        if plan is None:
-            plan, _why = AP.plan_in_force()
-        return AP.temporary_line(plan, name, now, h) if plan is not None else None
-    except Exception:  # noqa: BLE001
+        return AP.plan_in_force()
+    except Exception as e:  # noqa: BLE001  a plan that broke is could not look, by name
+        return None, "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)
+
+
+def lent_set(plan=None):
+    """The accounts lent to us: the account plan's accounts marked lent (`./acct account lend <name>`), the one home of
+    the lent set. None when the plan cannot be read: no account can then be told lent from owned."""
+    plan, _why = lent_plan(plan)
+    if plan is None:
         return None
+    import account_plan as AP
+    return AP.lent_accounts(plan)
 
 
-def lent_allowance(sp, rules, now, plan=None):
-    """(max % of his week we may still draw now, why) for an account under lent_accounts, or (None, '') if none.
-    The owner's rule for a lent account (2026-10-27): only in the first prefer_start_of_week_h after his weekly reset,
-    at most max_used_by_us_pct of the week used (all of it counted as ours), never under the floor; 0 otherwise;
-    off-limits through off_limits_through. A temporary step of the account plan that sets his line (owner 2026-11-17,
-    steven until his reset: `./acct line A N --until-reset`) replaces the window and the cap with that line; the floor
-    and off_limits_through still bind. plan: the account plan to read (a seam; default plan_in_force)."""
-    pol = (rules.get("lent_accounts") or {}).get(sp.get("account"))
-    if not pol:
+def loan(plan, name, left, hours_to_reset, now):
+    """(cap, why, open_h): the loan of a lent account by the plan's step (account_plan.loan)."""
+    import account_plan as AP
+    return AP.loan(plan, name, left, hours_to_reset, now)
+
+
+def lent_allowance(sp, now, plan=None):
+    """(max % of his week we may still draw now, why) for an account lent to us, or (None, '') for an owned one.
+    The line is the account plan's, its one home (item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS:
+    slot_allocator.lent_accounts kept a second, stale copy of Steven's rule): the step that uses the account now, with
+    its line schedule, its `when` window and any temporary line (`./acct line A N --until-reset`); no step alive is 0.
+    An unmeasured reading is 0. A plan that cannot be read is 0 with COULD NOT LOOK: the account cannot be told owned,
+    so it is left alone. plan: the account plan to read (a seam; default plan_in_force)."""
+    name = sp.get("account")
+    plan, why = lent_plan(plan)
+    if plan is None:
+        return 0.0, f"{name}: {why if str(why).startswith('COULD NOT LOOK') else 'COULD NOT LOOK: ' + str(why)}; " \
+                    "it cannot be told owned, so it is left alone"
+    import account_plan as AP
+    if name not in AP.lent_accounts(plan):
         return None, ""
-    used, left, h, _ = _lent_view(sp)
-    name = sp["account"]
-    if left is None or used is None or h is None or sp.get("source", "MEASURED") not in ("MEASURED", "ESTIMATE"):
+    _used, left, h, _ = _lent_view(sp)
+    if left is None or h is None or sp.get("source", "MEASURED") not in ("MEASURED", "ESTIMATE"):
         return 0.0, f"{name}: lent account unmeasured, left alone"
-    off = epoch(pol.get("off_limits_through"))
-    if off is not None and now < off:
-        return 0.0, f"{name}: off-limits until {pol['off_limits_through']} (his rule: this week's share is already used)"
-    by_floor = left - pol["floor_pct_left"]
-    ex = _plan_exception(name, now, h, plan)
-    if ex is not None:
-        eid, until, line = ex
-        return max(0.0, min(by_floor, left - line)), (f"{name}: by the account plan's temporary step {eid} until {until}: "
-                                                      f"down to {line}% left, floor {pol['floor_pct_left']}%")
-    if h < 168 - pol["prefer_start_of_week_h"]:
-        return 0.0, (f"{name}: {h:.0f} h to his reset, outside the {pol['prefer_start_of_week_h']} h after it "
-                     "(owner 2026-10-27: his account only right after a fresh reset)")
-    cap = min(by_floor, pol["max_used_by_us_pct"] - used)
-    where = (f"fresh reset (first {pol['prefer_start_of_week_h']} h): up to {pol['max_used_by_us_pct']}% of his week used "
-             f"(counting all {used:.0f}% as ours), floor {pol['floor_pct_left']}%")
-    return max(0.0, cap), f"{name}: {where}"
+    cap, why, _open_h = loan(plan, name, left, h, now)
+    return cap, why
 
 
-def check_plan(sp, draw_pct, rules, now):
+def check_plan(sp, draw_pct, now, plan=None):
     """(ok, why) for a plan to draw draw_pct of an account's week. Refuses anything the lent rule forbids."""
-    cap, why = lent_allowance(sp, rules, now)
+    cap, why = lent_allowance(sp, now, plan)
     if cap is None:
         return True, f"{sp.get('account')}: no lent rule"
     if draw_pct > cap + 1e-9:
@@ -1148,18 +1151,16 @@ def check_plan(sp, draw_pct, rules, now):
     return True, f"ok: draw {draw_pct:.0f}% <= {cap:.0f}% allowed ({why})"
 
 
-def spare_line(sp, rules, now):
-    """A recommendation line for an account the seats do not burn, or None. Never switches anything."""
+def spare_line(sp, rules, now, plan=None):
+    """A recommendation line for an account the seats do not burn, or None. Never switches anything. plan: the account
+    plan (decide passes inp["plan"]; None reads plan_in_force)."""
     tail = (f", resets in {sp['hours_to_reset']:.0f} h" if sp.get("hours_to_reset") is not None else "") + \
         " (switching is a seat's call; never automatic)"
-    cap, why = lent_allowance(sp, rules, now)
+    cap, why = lent_allowance(sp, now, plan)
     if cap is not None:
         if cap < 1:
             return None
-        pol = rules["lent_accounts"][sp["account"]]
-        h = sp.get("hours_to_reset")
-        return f"spare: {sp['account']} may lend {cap:.0f}% of his week (fresh reset)" + \
-            f" [{why}]" + tail
+        return f"spare: {sp['account']} may lend {cap:.0f}% of his week" + f" [{why}]" + tail
     if sp["pct_left"] >= rules["spare"]["min_pct_left"]:
         return f"spare: {sp['account']} has {sp['pct_left']:.0f}% unused" + tail
     return None
@@ -1372,7 +1373,7 @@ def _decide_core(inp, state, rules, now, advisory=False):
         else:
             why.append(f"sitting used {max(drop, 0):.1f}% of the week (cap {cap:g}%)")
     for sp in inp.get("spare") or []:
-        rec = spare_line(sp, rules, now)
+        rec = spare_line(sp, rules, now, inp.get("plan"))
         if rec:
             why.append(rec)
     new_state = {"token_mode": mode, "since": since, "pending": pending, "queue_mode": queue_mode,
@@ -1546,7 +1547,7 @@ def main(argv=None):
         sp = {"account": a.account, "pct_left": acc.get("week_pct_left"), "pct_used": acc.get("week_pct_used"),
               "hours_to_reset": acc.get("hours_to_week_reset"), "resets_at": acc.get("week_resets_at"),
               "source": "STALE" if acc.get("stale") else acc.get("source")}
-        ok, why = check_plan(sp, a.draw, load_rules(), now)
+        ok, why = check_plan(sp, a.draw, now)
         print(why, file=sys.stdout if ok else sys.stderr)
         return 0 if ok else 2
     if a.cmd == "now":

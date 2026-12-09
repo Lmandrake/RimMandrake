@@ -43,20 +43,7 @@
     "raise_step": 1,
     "_doc": "R8: total fit = mean helpers running over the window x (sustainable %/h = % left / hours to reset) / measured %/h. Raised by at most raise_step per 15-min check; lowered at once."
   },
-  "spare": {"min_pct_left": 10, "_doc": "an account the seats do not burn, with no entry under lent_accounts, is named as a recommendation when it has this much left. Never switched automatically."},
-  "lent_accounts": {
-    "steven": {
-      "_owner": "[O] 2026-10-27, owner ruling (ledger note on LIVE_FIXER_DESIGN_ONE_SEAT_NO_SHUTTLE, 7a3e09b63f): 'Dispatcher can use Steve up to 50% after a fresh reset only.' (narrows his 2026-10-26 rule: 'Steven uses his for other things ... We don't ever want to crowd him out.')",
-      "max_used_by_us_pct": 48,
-      "_max_used_by_us_pct": "[O] 'up to 50%': at most 50% of his week used, all of it counted as ours (the meter cannot tell his use from ours; the side that never crowds him out). 48 since the card of 2026-10-28 10:20, Steven: 'Leave at 52% left' (now the account plan's steven step: ./acct plan).",
-      "prefer_start_of_week_h": 48,
-      "_prefer_start_of_week_h": "[O] 'after a fresh reset only'; the 48 h is [A] (the agent's reading of 'fresh reset'): we may draw only while at most 48 h have passed since his weekly reset (hours_to_reset >= 168-48); outside it the cap is 0. A hard limit.",
-      "floor_pct_left": 10,
-      "_floor_pct_left": "[A] safety floor: no plan may leave him under 10% of his week, ever.",
-      "off_limits_through": "2026-10-28T15:00:00-07:00",
-      "_off_limits_through": "[O] 'That has already happened this week, so we should simply leave Steve's account alone for now': off-limits until his weekly reset (account_usage week_resets_at 2026-10-28 15:00 PDT, read 2026-10-26 13:02). Set the next one only on his word."
-    }
-  },
+  "spare": {"min_pct_left": 10, "_doc": "an account the seats do not burn, that the account plan does not mark lent, is named as a recommendation when it has this much left. Never switched automatically."},
   "queue": {
     "paydown_enter": {"A1_gt": 100, "D1_ge": 10},
     "paydown_leave": {"A1_lt": 60, "D1_lt": 5}

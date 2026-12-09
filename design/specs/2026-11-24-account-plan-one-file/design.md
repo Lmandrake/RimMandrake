@@ -134,7 +134,7 @@ each such case as a wanted difference.
 | the `HOLD` file | a hand-made one is still obeyed and shown; `./acct hold` is the door |
 | the skill's rule table | the commands, with no number (done: `skills/rimflow-operations/SKILL.md` §2) |
 | `slot_rules.json` `ops.codex_*` | a pointer (`_codex`); the allocator's advice line and Codex's door read `./acct can-use codex` |
-| `slot_rules.json` `lent_accounts` | kept: the allocator's own draw check (`slot_allocator.py plan`); a temporary line comes from the plan file (`temporary_line`) |
+| `slot_rules.json` `lent_accounts` | retired 2026-12-09 (RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS): the lent set is the plan's accounts marked lent (`./acct account lend`), and the allocator's draw check (`slot_allocator.py plan`) reads the line of the account's step (`account_plan.loan`) |
 | `standing_rulings.md` prose (leave lines, reset day, "run to the line") | history; each rule is a field of the plan |
 | `account_handover.py` timers | deleted 2026-11-24; `./acct switch <account>` and `./acct step add ... --ends-at-reset` are the doors |
 

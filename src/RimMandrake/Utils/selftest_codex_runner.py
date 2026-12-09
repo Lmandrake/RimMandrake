@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Codex worker transport: opt-in, meter refusal, usage and unchanged stage acceptance."""
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -14,6 +16,7 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
 import agent_runner as AR
+import account_plan as AP
 import role_launch as RL
 import designer_stage as DS
 import maturation_autonomy as MA
@@ -31,9 +34,47 @@ class CodexRunnerTests(unittest.TestCase):
             with self.assertRaises(AR.Refused):
                 AR.quota_gate(p)
 
-    def test_quota_over_90(self):
-        with self.assertRaises(AR.Refused):
-            AR.quota_gate(meter(90.1))
+    # The Codex leave line has one home, the account plan (`./acct can-use codex`); the gate holds no number of its
+    # own (item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS: it refused at 90% used, beside the
+    # plan's 25% left and a DesignerCodex 25 in dispatcher_schedule.json).
+    def plan_with_codex_line(self, leave):
+        plan = AP.first_plan()
+        plan["steps"] = [s for s in plan["steps"] if s["use"] != "codex"] + [
+            {"name": "codex", "use": "codex", "leave": leave}]
+        return plan
+
+    def gate_on_plan(self, used, leave, **kw):
+        """The real plan answer (account_plan.meter_answer on the gate's own reading), on a plan whose Codex line is
+        `leave`. 100 h to the reset: outside the reset-day rule, which lifts the line."""
+        plan = self.plan_with_codex_line(leave)
+        pts = {"codex.week_used_pct": {"m": "MEASURED", "v": used}, "codex.hours_to_reset": {"m": "MEASURED", "v": 100}}
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RM_ACCOUNT_PLAN_DIR": d}), \
+                patch.object(AP, "load_plan", return_value=(plan, None)):
+            return AR.quota_gate(pts, **kw)
+
+    def test_quota_holds_at_the_plan_line(self):
+        with self.assertRaises(AR.AtLine) as c:
+            self.gate_on_plan(75.5, 25)          # 24.5% left, under the plan's 25% line
+        self.assertIsInstance(c.exception, AR.Refused)
+        self.assertIn("25% line", str(c.exception))
+        self.assertEqual(c.exception.points["codex.week_used_pct"]["v"], 75.5)
+        self.assertEqual(self.gate_on_plan(74, 25)["codex.week_used_pct"]["v"], 74)
+
+    def test_quota_has_no_line_of_its_own(self):
+        """A plan line of 5 lets 94% used through (the old gate refused over 90); a plan line of 50 holds 60% used."""
+        self.assertEqual(self.gate_on_plan(94, 5)["codex.week_used_pct"]["v"], 94)
+        with self.assertRaises(AR.AtLine):
+            self.gate_on_plan(60, 50)
+
+    def test_quota_plan_unreadable_sends_and_says_so(self):
+        """The one gate's rule (codex_advice): a plan that cannot be read is could not look, and the job is sent."""
+        pts = meter(95)
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RM_ACCOUNT_PLAN_DIR": d}), \
+                patch.object(AP, "load_plan", return_value=(None, "COULD NOT LOOK: control store unreadable (x)")):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(AR.quota_gate(pts), pts)
+        self.assertIn("COULD NOT LOOK", err.getvalue())
 
     def test_quota_normal(self):
         self.assertEqual(AR.quota_gate(meter(90)), meter(90))
@@ -87,11 +128,11 @@ class CodexRunnerTests(unittest.TestCase):
         reader, _ = self.seq(meter(40))
         self.assertEqual(AR.quota_gate(probe=lambda: self.fail("probed a fresh reading"), reader=reader), meter(40))
 
-    def test_over_90_after_probe_still_refuses(self):
+    def test_at_line_after_probe_still_refuses(self):
         reader, _ = self.seq(self.stale(), meter(95))
-        with self.assertRaises(AR.Refused) as c:
-            AR.quota_gate(probe=lambda: None, reader=reader)
-        self.assertIn("exceeds 90%", str(c.exception))
+        with self.assertRaises(AR.AtLine) as c:
+            AR.quota_gate(probe=lambda: None, reader=reader, answer=lambda pts: (AP.NO, "NO: codex has 5% left"))
+        self.assertIn("NO: codex has 5% left", str(c.exception))
 
     def test_unreadable_not_stale_never_probes(self):
         bad = ({}, {**meter(), "codex.week_used_pct": {"m": "MEASURED", "v": None}},
@@ -342,19 +383,28 @@ class CodexRunnerTests(unittest.TestCase):
 
 
     def test_codex_stop_line(self):
-        """DesignerCodex holds a launch under its codex_stop_week_left_pct line (25% of the week left); a Claude role,
-        an unset line, or an unmeasured or degraded reading is not held by it (the quota gate handles those)."""
-        cfg = {"runner": "codex", "codex_stop_week_left_pct": 25}
-        m = lambda left, **kw: dict({"state": "MEASURED", "week_left": left}, **kw)
-        self.assertIn("under the 25% stop line", RL.codex_stop(cfg, m(24.9)))
-        self.assertIsNone(RL.codex_stop(cfg, m(25)))
-        self.assertIsNone(RL.codex_stop(dict(cfg, runner="claude"), m(1)))
-        self.assertIsNone(RL.codex_stop({"runner": "codex"}, m(1)))
-        self.assertIsNone(RL.codex_stop(cfg, {"state": "UNMEASURED"}))
-        self.assertIsNone(RL.codex_stop(cfg, m(0.0, degraded="x")))
-        sch = json.load(open(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"))
-        dc = [r for r in sch["roles"] if r.get("name") == "DesignerCodex"][0]
-        self.assertEqual((dc["runner"], dc["sweeps_runner"], dc["codex_stop_week_left_pct"]), ("codex", "codex", 25))
+        """A Codex role holds its launch while the plan's line holds Codex (codex_reading carries the plan's answer as
+        at_line); a Claude role, an unmeasured or a degraded reading is not held by it. No role carries a line of its own:
+        dispatcher_schedule.json names none (item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS)."""
+        cfg = {"runner": "codex"}
+        m = lambda **kw: dict({"state": "MEASURED", "week_left": 24.5}, **kw)
+        why = "NO: codex has 24.5% left, at or under its 25% line"
+        self.assertIn(why, RL.codex_stop(cfg, m(at_line=why)))
+        self.assertIsNone(RL.codex_stop(cfg, m()))
+        self.assertIsNone(RL.codex_stop(dict(cfg, runner="claude"), m(at_line=why)))
+        self.assertIsNone(RL.codex_stop(cfg, {"state": "UNMEASURED", "at_line": why}))
+        self.assertIsNone(RL.codex_stop(cfg, m(at_line=why, degraded="x")))
+        with patch.object(AR, "quota_gate", side_effect=AR.AtLine(why, meter(75.5))):
+            r = RL.codex_reading()
+        self.assertEqual((r["state"], r["week_left"], r["at_line"]), ("MEASURED", 24.5, why))
+        with patch.object(AR, "quota_gate", side_effect=AR.Refused("Codex weekly meter unreadable: x")):
+            self.assertEqual(RL.codex_reading()["state"], "UNMEASURED")
+        for path in (FIXTURE_ROOT / "rimflow/dispatcher_schedule.json",
+                     HERE.parent / "rimflow/dispatcher_schedule.json"):
+            sch = json.load(open(path))
+            dc = [r for r in sch["roles"] if r.get("name") == "DesignerCodex"][0]
+            self.assertEqual((dc["runner"], dc["sweeps_runner"]), ("codex", "codex"))
+            self.assertFalse([k for r in sch["roles"] for k in r if "week_left" in k], path)
 
     def test_quota_uses_newest_account_reading_from_either_home(self):
         """The account meter is the newest reading in any known session folder; readings are never added."""

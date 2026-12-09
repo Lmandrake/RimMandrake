@@ -1042,7 +1042,8 @@ _saved = {m: sys.modules.get(m) for m in ("account_usage", "slot_allocator")}
 def _fake_accounts(accts):
     sys.modules["account_usage"] = types.SimpleNamespace(read_now=lambda now: {"accounts": accts}, live_email=lambda: "o@x",
                                                          registry=lambda: {"owned": "o@x", "lent": "l@x"})
-    sys.modules["slot_allocator"] = types.SimpleNamespace(slope=lambda *a: (None, 0, 0.0), load_rules=lambda: {})
+    sys.modules["slot_allocator"] = types.SimpleNamespace(slope=lambda *a: (None, 0, 0.0), lent_plan=lambda p=None: (
+        {"accounts": {}}, None), lent_set=lambda p=None: set(), loan=None)
 
 
 def _acct(used, h, src="MEASURED"):
@@ -1082,13 +1083,21 @@ try:
     # ------------------------------------------------------------ LENT_ALARM_MEASURE_THE_LOAN_NOT_WEEK
     sys.modules.pop("slot_allocator", None)
     _sa_real = _saved["slot_allocator"] or __import__("importlib").import_module("slot_allocator")
-    _LR = {"lent_accounts": {"lent": {"max_used_by_us_pct": 48, "prefer_start_of_week_h": 48, "floor_pct_left": 10}}}
+    # The loan is the line of the lent account's step in the account plan (its one home since
+    # RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS): here leave 52 while at most 48 h have passed since
+    # its reset, as Steven's first plan step; no evening share, so the numbers are the step's.
+    import account_plan as _AP
+    _PLAN = _AP.first_plan()
+    _PLAN["numbers"]["evening_share_pct"] = 0
+    _PLAN["accounts"]["lent"] = {"kind": "claude", "lent": True}
+    _PLAN["steps"].append({"name": "lent", "use": "lent", "leave": 52, "when": "hours_since_reset <= 48"})
+    def _fake_sa(plan, slope):
+        return types.SimpleNamespace(slope=slope, lent_plan=lambda p=None: (plan, None),
+                                     lent_set=_sa_real.lent_set, loan=_sa_real.loan)
     def _lent_pass(accts, slopes=None, email="o@x"):
         _fake_accounts(accts)
         sys.modules["account_usage"].live_email = lambda: email
-        sys.modules["slot_allocator"] = types.SimpleNamespace(
-            slope=lambda name, *a: (slopes or {}).get(name, (None, 0, 0.0)), load_rules=lambda: _LR,
-            lent_allowance=_sa_real.lent_allowance)
+        sys.modules["slot_allocator"] = _fake_sa(_PLAN, lambda name, *a: (slopes or {}).get(name, (None, 0, 0.0)))
         return OW.c_accounts(NOW, RULES, {})
     _AL = {"targets": [t for t in RULES["targets"] if "accounts." in t["key"] and "runway" in t["key"]]}
     def _alarmed(pts, key):
@@ -1133,10 +1142,9 @@ try:
     _fake_accounts({"lent": _acct(40.0, 20.0)})
     sys.modules["account_usage"].live_email = lambda: "l@x"
     _ex_until = __import__("datetime").datetime.fromtimestamp(NOW + 20 * 3600, __import__("datetime").timezone.utc).isoformat()
-    sys.modules["slot_allocator"] = types.SimpleNamespace(
-        slope=lambda *a: (1.0, 20, 6.0), load_rules=lambda: _LR,
-        lent_allowance=lambda sp, rules, now: (30.0, "lent: by the switching plan's exception EX until %s" % _ex_until),
-        _plan_exception=lambda name, now, h, plan=None: ("EX", _ex_until, 5))
+    _ex = dict(_PLAN, steps=[{"name": "EX", "use": "lent", "leave": 30, "from": _AP.iso(NOW - 3600), "ends": _ex_until}]
+               + _PLAN["steps"])
+    sys.modules["slot_allocator"] = _fake_sa(_ex, lambda *a: (1.0, 20, 6.0))
     _o = OW.c_accounts(NOW, RULES, {})
     check("lent: under the plan's temporary line the loan runs to that line's end (30 points, 1%/h, 20 h -> 1.5), not closed",
           _o["accounts.lent.loan_runway"]["v"] == 1.5 and _o["accounts.lent.loan_runway"]["m"] == "MEASURED"
@@ -1149,10 +1157,11 @@ try:
     check("lent: an owned account has no loan and keeps its week alarm",
           "accounts.owned.loan_runway" not in _lent_pass({"owned": _acct(90.0, 60.0)}))
     _fake_accounts({"lent": _acct(52.0, 93.0)})
-    sys.modules["slot_allocator"] = types.SimpleNamespace(slope=lambda *a: (0.7, 20, 6.0), load_rules=lambda: 1 / 0)
+    sys.modules["slot_allocator"] = _fake_sa(None, lambda *a: (0.7, 20, 6.0))
+    sys.modules["slot_allocator"].lent_plan = lambda p=None: (None, "COULD NOT LOOK: control store unreadable (x)")
     _o = OW.c_accounts(NOW, RULES, {})
-    check("lent: slot_rules unreadable is said aloud and the week judges, so the alarm fails loud",
-          "slot_rules" in _o["accounts._collector"]["why"] and _alarmed(_o, "accounts.lent.runway")[0], _o["accounts._collector"])
+    check("lent: the account plan unreadable is said aloud and the week judges, so the alarm fails loud",
+          "account plan" in _o["accounts._collector"]["why"] and _alarmed(_o, "accounts.lent.runway")[0], _o["accounts._collector"])
     # the 2026-10-31 second cause: a parked account whose reading lapses to ESTIMATE read as drawing at its week's average
     _est = _acct(80.0, 60.0, "ESTIMATE")
     _o = _lent_pass({"parked": _est}, {"parked": (0.0, 20, 6.0)})

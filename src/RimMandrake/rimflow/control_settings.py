@@ -53,6 +53,7 @@ STEPS = {
     "router-reservations": 2,
     "mod-auto-max-live": 2,
     "seat-window-models": 2,
+    "lane-flags": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -793,6 +794,36 @@ DECLARATIONS = registry((
                 "Easy tickets and fresh reads keep going to Gemini when an operator needs today's routes back.",
                 "The owner's order of 2026-12-05: easy code work and reads drain Gemini first; one switch turns it off.",
                 "gemini-first", _LANE, ("codex_lane", "gemini_first")),
+    # Its own step (lane-flags), for the same reason as gemini-first: the last list_dispatch.json switches outside the
+    # store (item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS, the tunables census of 2026-12-09).
+    Declaration("ticket_lane.claude_pause.on", ValueType("bool"), 2,
+                "Claude starts go on while the owner or the Conductor ordered the lane to start none until a reset.",
+                "The owner's order of 2026-12-08 paused Claude starts on both hosts until the system account reset.",
+                "lane-flags", _LANE, ("claude_pause", "on")),
+    Declaration("ticket_lane.claude_pause.reason", ValueType("str", bounds=(0, 2000)), 2,
+                "Operators lose the words and the reason of the Claude start pause.",
+                "The lane's wait rows and `list_dispatch.py status` quote the pause's reason.",
+                "lane-flags", _LANE, ("claude_pause", "reason")),
+    Declaration("ticket_lane.claude_pause.since", ValueType("str", bounds=(0, 64)), 2,
+                "The Restricted-now section cannot show when the Claude start pause began.",
+                "`list_dispatch.py pause claude on` stamps the start, as the other two pauses do.",
+                "lane-flags", _LANE, ("claude_pause", "since")),
+    Declaration("ticket_lane.claude_pause.until", ValueType("str", bounds=(0, 300)), 2,
+                "Operators cannot see when the Claude start pause is meant to end.",
+                "The 2026-12-08 pause named its end: the pace that lasts to the resets, at latest the system reset.",
+                "lane-flags", _LANE, ("claude_pause", "until")),
+    Declaration("ticket_lane.codex_lane.whole_first", ValueType("bool"), 2,
+                "Build tickets wait for a Claude slot while Codex or a host has room to take them whole.",
+                "The Codex lane sends a whole build job first when the machine is over its load line (codex_lane.plan).",
+                "lane-flags", _LANE, ("codex_lane", "whole_first")),
+    Declaration("ticket_lane.codex_lane.gemini", ValueType("bool"), 2,
+                "Fresh reads stay on Claude and Codex while Gemini on Archmagi has room for them.",
+                "codex_lane sends fresh reads to Gemini on Archmagi only while this switch is on.",
+                "lane-flags", _LANE, ("codex_lane", "gemini")),
+    Declaration("ticket_lane.codex_lane.climb", ValueType("bool"), 2,
+                "A failed route never climbs to the next provider or model, so a ticket circles on one route.",
+                "list_dispatch.climb_enabled reads it, default on; off keeps every ticket on its first route.",
+                "lane-flags", _LANE, ("codex_lane", "climb")),
     # Its own step, for the same reason as gemini-first.
     Declaration("ticket_lane.claude_for_mod_builds_only", ValueType("bool"), 2,
                 "The Claude account runs out before its reset when list tickets that Gemini could take start Claude runs.",
@@ -1117,23 +1148,9 @@ DECLARATIONS = registry((
                 "Recommending nearly empty spare accounts wastes operator switches.",
                 "Only recommend unburned spare accounts with at least 10% weekly quota left.",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("spare", "min_pct_left")),
-    Declaration("slot_allocator.lent_accounts",
-                ValueType("map", bounds=(0, 16), key_type=ValueType("str", bounds=(1, 64)),
-                          item=ValueType(
-                              "map",
-                              keys=("max_used_by_us_pct", "prefer_start_of_week_h", "floor_pct_left",
-                                    "off_limits_through"),
-                              fields=(
-                                  ("max_used_by_us_pct", ValueType("int", bounds=(0, 100))),
-                                  ("prefer_start_of_week_h", ValueType("int", bounds=(0, 168))),
-                                  ("floor_pct_left", ValueType("int", bounds=(0, 100))),
-                                  ("off_limits_through", ValueType("str", bounds=(0, 64))),
-                              ),
-                              required=("max_used_by_us_pct", "prefer_start_of_week_h", "floor_pct_left"),
-                          )), 3,
-                "Crowding out a lent account violates the owner's explicit cap and window for Steve's account.",
-                "Owner rulings 2026-10-27/28: Steve max 48% used, within 48 h of fresh reset, 10% safety floor.",
-                "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("lent_accounts",)),
+    # slot_allocator.lent_accounts is retired (RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS): a second,
+    # stale copy of Steven's rule beside his step in account_plan.steps. The lent set is account_plan.accounts `lent`;
+    # the line is the step's (slot_allocator.lent_allowance reads account_plan.loan). Its row stays (the census names it).
     Declaration("slot_allocator.queue.paydown_enter",
                 ValueType("map", keys=("A1_gt", "D1_ge"), item=ValueType("int", bounds=(0, 10000)),
                           required=("A1_gt", "D1_ge")), 3,
@@ -1485,11 +1502,15 @@ DECLARATIONS = registry((
                 "account-plan", "account_plan/plan.json", ("rev",)),
     Declaration("account_plan.accounts",
                 ValueType("map", bounds=(1, 32), key_type=ValueType("str", bounds=(1, 64)),
-                          item=ValueType("map", keys=("kind",),
-                                         fields=(("kind", ValueType("str", bounds=(1, 16))),),
+                          item=ValueType("map", keys=("kind", "lent"),
+                                         fields=(("kind", ValueType("str", bounds=(1, 16))),
+                                                 ("lent", ValueType("bool"))),
                                          required=("kind",))), 3,
-                "Dropping or misclassifying an account blinds the plan to its leave line or stops switches.",
-                "account_plan requires every account to declare its kind so leave lines and switches bind.",
+                "Dropping or misclassifying an account blinds the plan to its leave line or stops switches; an "
+                "account lent to us read as our own is drawn before the owned ones.",
+                "account_plan requires every account to declare its kind so leave lines and switches bind. `lent` "
+                "(./acct account lend) is the one home of the lent set since "
+                "RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS retired slot_allocator.lent_accounts.",
                 "account-plan", "account_plan/plan.json", ("accounts",)),
     Declaration("account_plan.steps",
                 ValueType("list", bounds=(1, 100), item=ValueType(
@@ -2006,6 +2027,8 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # The same for Claude for mod builds (item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS): on
     # from its landing; `./pipe set ticket_lane.claude_for_mod_builds_only false --why "..."` turns it off.
     (_LANE, ("claude_for_mod_builds_only",)): True,
+    # A Claude start pause that was never turned on from off carries no `since` (list_dispatch.set_pause stamps it).
+    (_LANE, ("claude_pause", "since")): "",
     # The router binds the ticket lanes (step 1 of the one decider): ships off; `./pipe set router.binds true --why "..."`
     # turns it on, and `./pipe set router.binds false --why "..."` gives every lane its own rule back.
     (_LANE, ("router_binds",)): False,

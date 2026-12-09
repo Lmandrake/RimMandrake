@@ -78,9 +78,14 @@ check("shipped slot_rules.json is sane: CRUISE n in [1, total_max], steps rise i
 # numbers pinned (testdata/slot_rules_pinned.json) and only the range check above reads his.
 R = pin_numbers(SHIPPED, json.loads((Path(__file__).resolve().parent / "testdata" / "slot_rules_pinned.json")
                                     .read_text(encoding="utf-8")))
-# the lent account keeps its shipped name and off-limits date; its numbers are pinned here (card 2026-10-28)
-R["lent_accounts"] = {n: dict(p, max_used_by_us_pct=48, prefer_start_of_week_h=48, floor_pct_left=10)
-                      for n, p in (SHIPPED.get("lent_accounts") or {}).items()}
+# The lent account's rule is its step in the account plan, its one home (RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_
+# CONFLICTS retired slot_allocator.lent_accounts): steven lent, leave 52 (at most 48% of his week used) while at most 48 h
+# have passed since his reset (card 2026-10-28), no evening share, so the numbers below are the step's.
+import account_plan as AP  # noqa: E402
+PLAN = AP.first_plan()
+PLAN["numbers"]["evening_share_pct"] = 0
+PLAN["steps"] = [s_ for s_ in PLAN["steps"] if s_["use"] != "steven"] + [
+    {"name": "steven", "use": "steven", "leave": 52, "when": "hours_since_reset <= 48"}]
 # This file pins the v2 share split it was written against (kept as the rollback rule); the live v3 split
 # (HELPER_BUDGET_MIGRATE_INTO_DISPATCHER) has its own test, selftest_slot_allocator_v3.py.
 R["split"] = {"rule": "share", "builder_share": 0.25}
@@ -188,40 +193,36 @@ r = d(override=ov(mode="ALMOST_OUT"))
 check("owner names ALMOST_OUT -> BENCH 1, MATURATION 0", seats(r) == (1, 0) and r["mode"].startswith("ALMOST_OUT"), (r["mode"], r["seats"]))
 r = d(override=ov(n=7), session_pct_used=95.0)
 check("the 5-hour brake binds even over the owner's word", seats(r) == (0, 0), r["seats"])
-# ---- lent account: steven (owner 13:10). The rules carry his numbers as data (pinned above to card 2026-10-28).
-pol = R["lent_accounts"]["steven"]
-check("rules data: steven floor 10%, at most 48% used by us (leave 52% left, card 2026-10-28), off-limits through his 10-28 reset",
-      pol["floor_pct_left"] == 10 and pol["max_used_by_us_pct"] == 48
-      and SA.epoch(pol["off_limits_through"]) == SA.epoch("2026-10-28T15:00:00-07:00"), pol)
+# ---- lent account: steven (owner 13:10). His rule is his step in the account plan (PLAN above).
+check("plan data: steven is lent, his step leaves 52% (at most 48% used, card 2026-10-28) inside 48 h of his reset",
+      SA.lent_set(PLAN) == {"steven"} and PLAN["steps"][-1]["leave"] == 52, (SA.lent_set(PLAN), PLAN["steps"][-1]))
 stv = lambda left, h: {"account": "steven", "pct_left": left, "pct_used": 100.0 - left, "hours_to_reset": h,  # noqa: E731
                        "resets_at": SA.iso_local(NOW + h * H), "source": "ESTIMATE"}
-r = d(spare=[stv(31.0, 49.9)])
-check("this week steven is off-limits: no spare line for him (today: 31% left)", "steven" not in r["why"], r["why"])
-ok, why = SA.check_plan(stv(31.0, 49.9), 1.0, R, NOW)
-check("this week any draw on steven is refused, even 1%", not ok and "off-limits" in why, why)
-R2 = json.loads(json.dumps(R))
-R2["lent_accounts"]["steven"]["off_limits_through"] = None
-cp = lambda left, h, draw: SA.check_plan(stv(left, h), draw, R2, NOW)[0]  # noqa: E731
-check("fresh reset (150 h to go), 80% left: up to 28% more is allowed (48% used cap)", cp(80, 150, 28) and not cp(80, 150, 29))
+r = d(spare=[stv(31.0, 49.9)], plan=PLAN)
+check("outside his window steven is off-limits: no spare line for him (31% left)", "steven" not in r["why"], r["why"])
+ok, why = SA.check_plan(stv(31.0, 49.9), 1.0, NOW, PLAN)
+check("outside his window any draw on steven is refused, even 1%", not ok and "no step" in why, why)
+cp = lambda left, h, draw: SA.check_plan(stv(left, h), draw, NOW, PLAN)[0]  # noqa: E731
+check("fresh reset (150 h to go), 80% left: up to 28% more is allowed (down to the step's 52)", cp(80, 150, 28) and not cp(80, 150, 29))
 check("10 h after reset with 20% used: allowed up to 48% used", cp(80, 158, 28) and not cp(80, 158, 29))
 check("edge: exactly 48 h after reset still in the window, just past it is 0", cp(80, 120, 28) and not cp(80, 119.9, 1))
 check("60 h after reset (108 h to go), 20% used: 0", not cp(80, 108, 1))
-check("30 h before reset, 20% used: 0 (end-of-week drawdown withdrawn)", not cp(80, 30, 1))
-check("near his reset (10 h), 31% left: 0, not down to the floor", not cp(31, 10, 1))
+check("30 h before reset, 20% used: 0 (no step of the plan opens it)", not cp(80, 30, 1))
+check("near his reset (10 h), 31% left: 0", not cp(31, 10, 1))
 check("fresh reset at 55% left: only 3% more (45% already used)", cp(55, 150, 3) and not cp(55, 150, 4))
 check("fresh reset at 31% left (69% used): nothing", not cp(31, 150, 1))
 bad = []
 for left in range(0, 101, 3):
     for h in (1, 10, 23, 24, 25, 60, 119, 120, 150, 167):
         for draw in range(1, 101, 2):
-            if cp(left, h, draw) and (left - draw < 10 or h < 120 or (100 - left) + draw > 48):
+            if cp(left, h, draw) and (left - draw < 52 or h < 120):
                 bad.append((left, h, draw))
-check("no accepted plan takes steven under 10%, over 48% used, or outside the 48 h after reset (sweep)", not bad, bad[:5])
-r = SA.decide(inp(spare=[stv(80.0, 150.0)]), {}, R2, NOW)
-check("a lent account is recommended only when the rule allows, naming the share", "steven may lend 28%" in r["why"]
-      and "fresh reset" in r["why"] and "never automatic" in r["why"], r["why"])
+check("no accepted plan takes steven under his step's line or outside its window (sweep)", not bad, bad[:5])
+r = SA.decide(inp(spare=[stv(80.0, 150.0)], plan=PLAN), {}, R, NOW)
+check("a lent account is recommended only when the plan allows, naming the share and the step",
+      "steven may lend 28%" in r["why"] and "step steven" in r["why"] and "never automatic" in r["why"], r["why"])
 r = d(spare=[{"account": "lukas", "pct_left": 7.0, "pct_used": 93.0, "hours_to_reset": 51.0},
-             {"account": "other", "pct_left": 40.0, "pct_used": 60.0, "hours_to_reset": 51.0}])
+             {"account": "other", "pct_left": 40.0, "pct_used": 60.0, "hours_to_reset": 51.0}], plan=PLAN)
 check("an owned spare is named over 10% left only", "other has 40% unused" in r["why"] and "lukas" not in r["why"], r["why"])
 p = subprocess.run([sys.executable, str(HERE / "slot_allocator.py"), "plan", "--help"], capture_output=True, text=True, timeout=60)
 check("CLI has a plan check for a lent account", p.returncode == 0 and "--draw" in p.stdout, p.stderr[-300:])
@@ -811,15 +812,15 @@ else:
     os.environ["RM_STREAMS_DIR"] = _sd_old
 # P1: a plan against a STALE/UNMEASURED reading is refused, never approved from an unusable number
 for _src in ("STALE", "UNMEASURED"):
-    ok, why = SA.check_plan(dict(stv(80.0, 150.0), source=_src), 10.0, R2, NOW)
+    ok, why = SA.check_plan(dict(stv(80.0, 150.0), source=_src), 10.0, NOW, PLAN)
     check(f"P1: check_plan refuses a {_src} reading of a lent account", not ok and "unmeasured" in why, why)
-ok, why = SA.check_plan(stv(80.0, 150.0), 10.0, R2, NOW)
+ok, why = SA.check_plan(stv(80.0, 150.0), 10.0, NOW, PLAN)
 check("P1 control: the same ESTIMATE reading is allowed", ok, why)
-_mn, _lr = SA.meter_now, SA.load_rules
+_mn, _lr, _lp = SA.meter_now, SA.load_rules, SA.lent_plan
+SA.lent_plan = lambda plan=None: (plan or PLAN, None)       # the CLI reads this plan, never the store's
 SA.meter_now = lambda now: {"accounts": {"steven": {"week_pct_left": 80.0, "week_pct_used": 20.0,
                                                     "hours_to_week_reset": 150.0, "source": "STALE",
                                                     "week_resets_at": SA.iso_local(NOW + 150 * H)}}}
-SA.load_rules = lambda: R2
 try:
     rc = SA.main(["plan", "--account", "steven", "--draw", "10"])
 finally:
@@ -848,7 +849,6 @@ check("S5: ... so the first MEASURED reading of the new week still ends ALMOST_O
 SA.meter_now = lambda now: {"accounts": {"steven": {"week_pct_left": 80.0, "week_pct_used": 20.0,
                                                     "hours_to_week_reset": 150.0, "source": "MEASURED", "stale": True,
                                                     "week_resets_at": SA.iso_local(NOW + 150 * H)}}}
-SA.load_rules = lambda: R2
 _s6_keys = ("RM_SLOT_PROJECTS", "RM_SLOT_OWNER_LEDGER", "RM_STREAMS_DIR", "RM_OPS_WATCH_DIR", "RM_CLAUDE_ACCOUNT")
 _s6_saved = {k: os.environ.get(k) for k in _s6_keys}
 os.environ.update(RM_SLOT_PROJECTS=str(tmp / "projects"), RM_SLOT_OWNER_LEDGER=str(owner),
@@ -856,9 +856,9 @@ os.environ.update(RM_SLOT_PROJECTS=str(tmp / "projects"), RM_SLOT_OWNER_LEDGER=s
                   RM_CLAUDE_ACCOUNT=AL.fake_switcher(_CA, "system"))
 try:
     rc = SA.main(["plan", "--account", "steven", "--draw", "10"])
-    g = SA.gather(NOW, R2)
+    g = SA.gather(NOW, R)
 finally:
-    SA.meter_now, SA.load_rules = _mn, _lr
+    SA.meter_now, SA.load_rules, SA.lent_plan = _mn, _lr, _lp
     for k, v in _s6_saved.items():
         if v is None:
             os.environ.pop(k, None)

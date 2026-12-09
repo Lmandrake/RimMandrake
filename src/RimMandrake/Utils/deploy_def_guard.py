@@ -53,8 +53,12 @@ import re
 import xml.etree.ElementTree as ET
 
 from deploy_listing import entry_stat, listed_folder
+import game_version as _GV
 
-GAME_VERSION = (1, 6)
+# The version whose load folders the games read: the one setting of the games (RimWorldExpectedVersion in
+# src/Directory.Build.props). An unreadable setting raises at import: a guard that guessed a version judged 1.7 games by
+# their 1.6 folders (RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS).
+GAME_VERSION = tuple(int(x) for x in _GV.expected().split("."))
 _VER = re.compile(r"^v?(\d+)\.(\d+)$")
 
 

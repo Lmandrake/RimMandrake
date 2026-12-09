@@ -5,7 +5,8 @@
 - The effort comes from `codex_effort` or `CODEX_EFFORT`. The default is high.
 - `codex_sandbox` / `CODEX_SANDBOX` defaults to workspace-write in code. On Archmagi, every agent gets `CODEX_SANDBOX=danger-full-access` from the environment. This setting widens only the sandbox. It lifts no other check.
 - Send each Codex run through the one Codex door: Dispatch `door_agent.py`, loaded by `src/RimMandrake/Utils/agent_runner.py`. Use only the one Codex sign-in.
-- The quota gate (`quota_gate` in `agent_runner.py`) requires the weekly `ops_watch.c_codex` meter to report MEASURED usage and a MEASURED reset. If the meter cannot be read, or reports >90% used, the launch is refused.
+- The quota gate (`quota_gate` in `agent_runner.py`) requires the weekly `ops_watch.c_codex` meter to report MEASURED usage and a MEASURED reset. If the meter cannot be read, the launch is refused.
+- The Codex leave line is a step of the account plan, its one home: `./acct can-use codex` answers, and `./acct line codex <percent> --until-reset --why "..."` changes it. At or under the line, the launch is refused (a role's launch waits). If the plan cannot be read, the launch goes on and says COULD NOT LOOK.
 - Each Codex run writes `<out>.events.jsonl` and `<out>.spend.json`. The spend file names the runner. Record missing usage as UNMEASURED. Never count Codex spend against a Claude budget.
 - Codex works directly in the clone.
 - Never relax the sandbox automatically. Never fall back to Claude.

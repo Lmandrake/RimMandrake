@@ -3,7 +3,8 @@
  "rev": 0,
  "accounts": {
   "steven": {
-   "kind": "claude"
+   "kind": "claude",
+   "lent": true
   },
   "system": {
    "kind": "claude"

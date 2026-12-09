@@ -418,33 +418,24 @@ def flat_rate(readings, now, flat_h=FLAT_H, recent_h=RECENT_H):
     return max(0.0, used - base) / ((now - base_t) / HOUR), since
 
 
-def loan_runway(name, reading, rate, how, src, lent_rules, allowance, live, now, exception=None):
-    """A lent account's runway against the loan (slot_rules.json lent_accounts), not the week. The rule stops our draw
-    at the end of his window or at the cap, so extrapolating to his weekly reset measures nothing of ours. Open loan:
-    x the hours left in the window that the allowance lasts at this burn. Closed loan (allowance 0: outside the window,
-    at the cap or floor, off-limits): nothing of ours to run out unless this machine is still on it, which is 0. The
-    meter cannot tell his use from ours, so a closed loan with a burn and no live login here is his week, not an alarm.
-    A temporary line of the account plan (exception(name, now, h) -> (id, until, line)) replaces the window: the loan is
-    open until that line's end (2026-11-25: steven's line ran to his reset, 8 h out, past his 48 h window, and read a
-    false closed 0).
+def loan_runway(name, reading, rate, how, src, loan, live, now):
+    """A lent account's runway against the loan, not the week. The loan is the line of the account's step in the
+    account plan (its one home; account_plan.loan): its line schedule, its `when` window and any temporary line decide
+    how much we may draw and until when, so extrapolating to his weekly reset measures nothing of ours. Open loan: x the
+    hours the loan stays open that the allowance lasts at this burn. Closed loan (allowance 0: no step alive, at or under
+    the line): nothing of ours to run out unless this machine is still on it, which is 0. The meter cannot tell his use
+    from ours, so a closed loan with a burn and no live login here is his week, not an alarm.
+    loan(name, left, h, now) -> (cap, why, open_h); None when the plan cannot be read.
     reading: {"left", "used", "h"}; live: this machine's account label, or None when unknown."""
     unit = "x the time to the end of the loan"
     def mark(v, why, **x):
         return M(v, unit, why=why, **x) if src == "MEASURED" else E(v, why + "; the reading is an ESTIMATE", unit, **x)
     h = reading["h"]
     if h is None:
-        return U("no reset time, so the lent window cannot be placed")
-    pol = lent_rules["lent_accounts"][name]
-    cap, why = allowance({"account": name, "pct_left": reading["left"], "pct_used": reading["used"], "hours_to_reset": h,
-                          "resets_at": None, "source": src}, lent_rules, now)
-    open_h = h - (168.0 - pol["prefer_start_of_week_h"])
-    try:
-        ex = exception(name, now, h) if exception is not None else None
-    except Exception:  # noqa: BLE001  an unreadable plan is no temporary line: the standing window (the stricter) binds
-        ex = None
-    end = epoch(ex[1]) if ex else None
-    if end is not None:
-        open_h = min(h, (end - now) / HOUR)
+        return U("no reset time, so the loan cannot be placed")
+    if loan is None:
+        return U("the account plan cannot be read, so the loan of %s is unknown" % name)
+    cap, why, open_h = loan(name, reading["left"], h, now)
     if cap > 0 and open_h > 0:
         rw = runway(cap, rate, open_h)
         if rw is None:
@@ -479,13 +470,13 @@ def c_accounts(now, rules, ctx):
         return {"accounts._collector": U("account_usage.read_now() returned no account")}
     fit = {"fit": rules.get("accounts_fit")}
     live = live_label(AU)
-    try:
-        lent_rules = SA.load_rules()
-        lent = set(lent_rules.get("lent_accounts") or {})
-    except Exception as e:  # noqa: BLE001  no lent set: every account stays judged by its week, which alarms early
-        lent_rules, lent = None, set()
-        out["accounts._collector"] = U("slot_rules.json unreadable, no account is judged by its loan: %s: %s"
-                                       % (type(e).__name__, str(e)))
+    plan, pwhy = SA.lent_plan()
+    if plan is None:    # no lent set: every account stays judged by its week, which alarms early
+        loan, lent = None, set()
+        out["accounts._collector"] = U("the account plan is unreadable, no account is judged by its loan: %s" % pwhy)
+    else:
+        lent = SA.lent_set(plan)
+        loan = lambda name, left, h, t: SA.loan(plan, name, left, h, t)  # noqa: E731
     def account(name, a):
         src = a.get("source") or "UNMEASURED"
         if a.get("stale"):
@@ -508,7 +499,7 @@ def c_accounts(now, rules, ctx):
             out[k + "runway"] = E(10.0, why + "; nothing spent yet reads the cap", "x the time to reset")
             if name in lent:
                 out[k + "loan_runway"] = loan_runway(name, {"left": 100.0, "used": 0.0, "h": h}, 0.0, why, "ESTIMATE",
-                                                     lent_rules, SA.lent_allowance, live, now, getattr(SA, "_plan_exception", None))
+                                                     loan, live, now)
                 out[k + "runway"]["judged_by"] = k + "loan_runway"
             return
         if src not in ("MEASURED", "ESTIMATE") or left is None:
@@ -563,7 +554,7 @@ def c_accounts(now, rules, ctx):
                                   "x the time to reset", rate_pct_h=round(rate, 3))
         if name in lent:
             out[k + "loan_runway"] = loan_runway(name, {"left": left, "used": 100.0 - left, "h": h}, rate, how, src,
-                                                 lent_rules, SA.lent_allowance, live, now, getattr(SA, "_plan_exception", None))
+                                                 loan, live, now)
             out[k + "runway"]["judged_by"] = k + "loan_runway"
     for name, a in sorted(acc.items()):
         try:

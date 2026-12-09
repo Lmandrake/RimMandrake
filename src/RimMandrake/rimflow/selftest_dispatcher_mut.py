@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """selftest_dispatcher_mut.py - tests written FROM the mutation survivors of dispatcher.py (item
 DISPATCHER_HARDEN_MUTATION_SURVIVORS, mutmut run 20261027b: 872 of 2071 mutants alive). Each block pins behaviour a
-survivor showed was unasserted: which account work runs on (account_gate.gate, incl. the lent-account rule: only the
-first prefer_start_of_week_h after the reset, at most max_used_by_us_pct, from slot_rules.json), the alarm cadence
+survivor showed was unasserted: which account work runs on (account_gate.gate, incl. the lent-account rule: the line
+of the lent account's step in the account plan, its window and its cap), the alarm cadence
 edges and note flags, withdraw()'s evidence order, stop-runs, decide.one_seat's verify/recover/ring paths, execute's
 side effects, tick and main. Boundaries are asserted on BOTH sides (n-1, n); clocks start away from 0 so a
 `now + x` mutant cannot hide behind x == 0. Reuses the fixtures of selftest_dispatcher.py."""
@@ -52,8 +52,8 @@ def run_gate(rule, accts, cur, now=None, st=None, kind="ring", lent="default", *
 
 
 def test_gate_lent_rule_steven():
-    """The Steven rule (owner 2026-10-27): his lent account is drawn only in the first 48 h after his weekly reset,
-    at most 50% of the week used (all counted as ours), never under the 10% floor; else the work waits (HOLD)."""
+    """The Steven rule (owner 2026-10-27), as his step in the account plan: his lent account is drawn only in the first
+    48 h after his weekly reset, at most 50% of the week used (all counted as ours); else the work waits (HOLD)."""
     lent = T.LENT_RULES
     fn = T.lent_fn()
     rule = dict(T.PICK_RULE)
@@ -81,23 +81,12 @@ def test_gate_lent_rule_steven():
     g, p, acts = go(10, 80, other=(3.0, 60, 20, "MEASURED"))
     check(not g and p["state"] == "SWITCH" and p["to"] == "b" and "lent account allowance" in p["why"],
           "Steven outside the window with an owned account fit -> SWITCH to it")
-    # the real rules file reads; its numbers are the owner's to tune (card 2026-10-28 10:20 set 48% / 48 h / 10%),
-    # so the shipped file is range-checked and the cases below run on its structure with those numbers pinned
-    shipped = json.load(open(str(FIXTURE_ROOT / "Utils/slot_rules.json")))
-    pols = list(shipped["lent_accounts"].values())
-    check(len(pols) == 1 and 0 < pols[0]["max_used_by_us_pct"] <= 100 and 0 < pols[0]["prefer_start_of_week_h"] <= 168
-          and 0 <= pols[0]["floor_pct_left"] < 100,
-          "slot_rules.json lent policy is sane: one lent account, used %% in (0,100], window in (0,168] h, floor in [0,100)")
-    name = list(shipped["lent_accounts"])[0]
-    real = dict(shipped, lent_accounts={name: dict(shipped["lent_accounts"][name], max_used_by_us_pct=48,
-                                                   prefer_start_of_week_h=48, floor_pct_left=10)})
-    after = RL.slot_epoch(T.DAY0, "12:00") + 30 * 86400      # long after off_limits_through
+    # Steven's own numbers (card 2026-10-28 10:20: 48% / 48 h) as his step in the plan: the gate decides by it
+    real = T.lent_fn(T.lent_plan(leave=52))
     for h, left, want in ((150, 80, True), (120, 90, True), (119, 90, False), (150, 40, False), (150, 55, False)):
-        accts = {name: (2.0, left, h, "MEASURED")}
-        _g, (g, p), _a, _s = run_gate(rule, accts, name, now=after, lent=(real, fn))
-        check(g is want, "slot_rules.json: %s at %dh to reset, %d%% left -> go=%s (got %s)" % ("lent", h, left, want, g))
-    _g, (g, p), _a, _s = run_gate(rule, {name: (2.0, 90, 150, "MEASURED")}, name, now=NOW, lent=(real, fn))
-    check((g, p["state"]) == (True, "KEEP") or p["state"] == "HOLD", "slot_rules.json off-limits clock readable")
+        accts = {"lent": (2.0, left, h, "MEASURED")}
+        _g, (g, p), _a, _s = run_gate(rule, accts, "lent", lent=(lent, real))
+        check(g is want, "plan step leave 52: %s at %dh to reset, %d%% left -> go=%s (got %s)" % ("lent", h, left, want, g))
 
 
 def test_gate_switch_alarm_and_ticket():
@@ -208,7 +197,7 @@ def test_gate_fallback_tickets_and_exact_text():
     ap = [x for x in acts if x["do"] == "account_pick"][0]
     check(ap["ticket"] == "AI" and ap["why"] == _r[1]["why"], "pick record: no ledger_item -> alarm_item; no '(was' text at all")
     accts = {"lent": (2.0, 40, 50, "MEASURED"), "b": (0.2, 5, 20, "MEASURED")}
-    blocked = (T.LENT_RULES, lambda view, rules, n: (0.0, "off-limits"))
+    blocked = (T.LENT_RULES, lambda view, n: (0.0, "off-limits"))
     _g, (go, p), acts, _s = run_gate(dict(rule, hold=[]), accts, "lent", lent=blocked, alarm_item="AI")
     al = [x for x in acts if x["do"] == "alarm"]
     check(al and al[0]["ticket"] == "AI" and "(held: nothing): " + p["why"] in al[0]["why"]
@@ -221,7 +210,7 @@ def test_gate_fallback_tickets_and_exact_text():
 def test_gate_hold_alarm_cadence():
     every = D.HOLD_ALARM_EVERY_S
     accts = {"lent": (2.0, 40, 50, "MEASURED"), "b": (0.2, 5, 20, "MEASURED")}
-    blocked = (T.LENT_RULES, lambda view, rules, n: (0.0, "off-limits"))
+    blocked = (T.LENT_RULES, lambda view, n: (0.0, "off-limits"))
 
     def hold(st, now, **kw):
         return run_gate(dict(T.PICK_RULE, ledger_item="LI"), accts, "lent", now=now, st=st, lent=blocked, **kw)

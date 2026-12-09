@@ -27,7 +27,7 @@ RULE = {"enabled": True, "act": "recommend", "hold": ["role_launch", "ring", "re
         "switch_when": {"runway_lt": 0.8, "week_left_pct_lt": 10},
         "target_min": {"runway_ge": 1.2, "week_left_pct_ge": 20, "m": ["MEASURED"]},
         "rank": "soonest_reset", "lent_min_draw_pct": 10}
-LENT = {"lent_accounts": {"borrowed": {}}}
+LENT = {"borrowed"}
 
 
 def status(accts, hours=None):
@@ -40,8 +40,8 @@ def status(accts, hours=None):
 
 
 def main():
-    off = lambda view, rules, now: (0.0, "off-limits")      # noqa: E731
-    ok = lambda view, rules, now: (50.0, "fine")            # noqa: E731
+    off = lambda view, now: (0.0, "off-limits")      # noqa: E731
+    ok = lambda view, now: (50.0, "fine")            # noqa: E731
     st = status({"borrowed": (2.0, 50), "mine": (0.2, 5)})
     p = AP.pick(RULE, st, "borrowed", LENT, off, NOW)
     check(p["state"] == "HOLD" and p["hold"], "lent current, off-limits, no other fit -> HOLD + hold (not KEEP)")
@@ -64,6 +64,7 @@ def main():
     p = AP.pick(real, status({"system": (0.23, 9), "lukas": (10.0, 100)}), "system", LENT, ok, NOW)
     check(p["state"] == "SWITCH" and p["to"] == "lukas", "real rule: system 9%% left -> SWITCH to lukas, got %s" % p["state"])
     priority(ok, off)
+    lent_from_the_plan()
     print("\n%s" % ("FAILED %d" % len(FAILS) if FAILS else "all passed"))
     sys.exit(1 if FAILS else 0)
 
@@ -86,7 +87,7 @@ def _priority(ok, off, d, json):
     with open(plan, "w") as f:
         json.dump({"order": ["steven", "system", "lukas"]}, f)
     rule = dict(RULE, priority_plan=plan)
-    lent = {"lent_accounts": {"steven": {}}}
+    lent = {"steven"}
     accts = {"lukas": (0.2, 5), "system": (3.0, 90), "steven": (3.0, 90), "zeta": (3.0, 90)}
     hours = {"system": 150, "steven": 160, "zeta": 2, "lukas": 1}
     p = AP.pick(rule, status(accts, hours), "lukas", lent, ok, NOW)
@@ -127,6 +128,70 @@ def _priority(ok, off, d, json):
             os.environ.pop("RM_ACCOUNT_PLAN_DIR")
         else:
             os.environ["RM_ACCOUNT_PLAN_DIR"] = had
+
+
+def lent_from_the_plan():
+    """Steven's protection has one home, the account plan (item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS:
+    slot_allocator.lent_accounts kept a second, stale copy: a 48 h window, a 48% cap, a 10% floor and an off-limits date
+    of 2026-10-28). The lent set is the plan's accounts marked lent; the line is the line of the account's step."""
+    import re
+    utils = os.path.join(AP.REPO, "src", "RimMandrake", "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import account_plan as PLAN
+    import slot_allocator as SA
+    import control_settings as S
+    plan = PLAN.first_plan()
+    plan["numbers"]["evening_share_pct"] = 0        # the line of the step alone, so the numbers below are exact
+    plan["steps"] = [s_ for s_ in plan["steps"] if s_["use"] != "steven"] + [
+        {"name": "steven", "use": "steven", "leave": 52, "when": "hours_since_reset <= 48"}]
+    check(plan["accounts"]["steven"].get("lent") is True and not PLAN.problems(plan),
+          "the first plan marks steven lent (account_plan.seed.json), and a lent flag is a valid plan")
+    check(SA.lent_set(plan) == {"steven"}, "the lent set is the plan's accounts marked lent: %s" % SA.lent_set(plan))
+    sp = lambda left, h, src="MEASURED": {"account": "steven", "pct_left": left, "pct_used": 100.0 - left,  # noqa: E731
+                                          "hours_to_reset": h, "resets_at": None, "source": src}
+    cap, why = SA.lent_allowance(sp(80, 150), NOW, plan)
+    check(cap == 28 and "steven" in why and "52% left" in why,
+          "in his window (18 h after his reset), 80%% left, step line 52: 28%% may be drawn (%s %s)" % (cap, why))
+    cap, why = SA.lent_allowance(sp(80, 100), NOW, plan)
+    check(cap == 0 and "no step" in why, "outside the step's `when` (68 h after his reset): 0 (%s %s)" % (cap, why))
+    tmp = dict(plan, steps=[{"name": "steven.T1", "use": "steven", "leave": 5, "ends_at_reset_of": "steven",
+                             "from": PLAN.iso(NOW - 3600)}] + plan["steps"])
+    cap, why = SA.lent_allowance(sp(12, 100), NOW, tmp)
+    check(cap == 7 and "steven.T1" in why,
+          "a temporary line of 5 binds as the plan says, no second floor of 10 under it: 7%% of 12%% (%s %s)" % (cap, why))
+    moved = json.loads(json.dumps(plan))
+    moved["steps"][-1]["leave"] = 40
+    check(SA.lent_allowance(sp(80, 150), NOW, moved)[0] == 40, "the step's line moves the allowance (leave 40: 40%)")
+    owned = json.loads(json.dumps(plan))
+    owned["accounts"]["steven"].pop("lent")
+    check(SA.lent_allowance(sp(80, 150), NOW, owned) == (None, "") and SA.lent_set(owned) == set(),
+          "an account the plan does not mark lent is owned: no lent rule")
+    for src in ("STALE", "UNMEASURED"):
+        cap, why = SA.lent_allowance(sp(80, 150, src), NOW, plan)
+        check(cap == 0 and "unmeasured" in why, "a %s reading of a lent account is 0 (%s)" % (src, why))
+    cap, why, open_h = PLAN.loan(plan, "steven", 80, 150, NOW)
+    check(abs(open_h - 30) <= 0.25, "the loan stays open until the step's window closes (48 h after the reset): %s h" % open_h)
+    ok, why = SA.check_plan(sp(80, 150), 28, NOW, plan)
+    check(ok and not SA.check_plan(sp(80, 150), 29, NOW, plan)[0], "check_plan reads the plan's allowance: %s" % why)
+    real_lent_plan = SA.lent_plan
+    SA.lent_plan = lambda plan=None: (None, "COULD NOT LOOK: control store unreadable (x)")
+    try:
+        cap, why = SA.lent_allowance(sp(80, 150), NOW)
+        check(cap == 0 and "COULD NOT LOOK" in why, "an unreadable plan leaves an account alone: %s" % why)
+        lent, fn = AP.load_lent()
+        check(lent is None and fn is not None, "load_lent: an unreadable plan is no lent set")
+        p = AP.pick(RULE, status({"borrowed": (2.0, 50), "mine": (0.2, 5)}), "mine", lent, fn, NOW)
+        check(p["state"] == "UNMEASURED" and p["to"] is None,
+              "pick: no lent set -> no switch is recommended (fail closed): %s" % p["why"])
+    finally:
+        SA.lent_plan = real_lent_plan
+    src = open(SA.__file__, encoding="utf-8").read()
+    check(not re.search(r"max_used_by_us_pct|prefer_start_of_week_h|floor_pct_left|off_limits_through", src),
+          "slot_allocator.py holds no number of the old lent rule")
+    check("slot_allocator.lent_accounts" not in S.DECLARATIONS, "the store declares no slot_allocator.lent_accounts")
+    check(S.DECLARATIONS["account_plan.accounts"].value_type.checked({"steven": {"kind": "claude", "lent": True}})
+          == {"steven": {"kind": "claude", "lent": True}}, "the store's account_plan.accounts takes the lent flag")
 
 
 if __name__ == "__main__":

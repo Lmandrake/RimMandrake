@@ -56,6 +56,10 @@ def pin_numbers(shipped, pinned):
 R = pin_numbers(copy.deepcopy(SA.load_rules()),
                 json.loads((HERE / "testdata" / "slot_rules_pinned.json").read_text(encoding="utf-8")))
 R["split"] = {"rule": "v3", "conductor_session_n": 3}
+# bench_min is a unit projection of afk_min (control_settings.SETTING_ALIASES; one clock since commit 3185c3eebb), and
+# slot_allocator.presence reads afk_min: the pin's afk_min 60 beside bench_min 30 named two clocks, so the window case
+# below (45 min) read BENCH. The cases were written on the 30 min window.
+R["presence"] = dict(R["presence"], bench_min=30, afk_min=30)
 R["advisory"] = {"enabled": False}   # the paced seats (the pace math); the advisory pass is tested below with RA
 
 

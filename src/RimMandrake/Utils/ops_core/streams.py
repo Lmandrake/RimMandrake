@@ -594,10 +594,11 @@ def pacing(now, write=True):
         dec = SA.publish(now, rules) if write else SA.compute(now, rules)  # compute+write under one lock
         inp = dec.get("inputs") or {}
         accs = []
+        plan, _pwhy = SA.lent_plan()      # one plan read for every account's lent rule
         for name, a in sorted(((SA.meter_now(now) or {}).get("accounts") or {}).items()):
             sp = {"account": name, "pct_left": a.get("week_pct_left"), "pct_used": a.get("week_pct_used"),
                   "hours_to_reset": a.get("hours_to_week_reset"), "resets_at": a.get("week_resets_at")}
-            _cap, rule = SA.lent_allowance(sp, rules, now)
+            _cap, rule = SA.lent_allowance(sp, now, plan)
             accs.append({"name": name, "pct_left": a.get("week_pct_left"), "hours_to_reset": a.get("hours_to_week_reset"),
                          "source": a.get("source") if not a.get("stale") else "STALE", "burn": name == inp.get("account"),
                          "rule": rule or None})

@@ -32,8 +32,8 @@ Paths: repo clone `/home/mandrake/rm/bench`; Dispatcher state `/mnt/d/ClaudeWork
 ## 1. Pre-flight (all from `$B`; stop at the first failure)
 
 1. **Account.** `claude-account status` (use `--json` for a machine read: key `live`, `accounts`). Proves: the line marked `*` is
-   the live account and it is an **owned** one. Lent accounts are the keys of `lent_accounts` in `src/RimMandrake/Utils/slot_rules.json`
-   (`python3 -c "import json;print(list(json.load(open('src/RimMandrake/Utils/slot_rules.json'))['lent_accounts']))"`; today: `steven`).
+   the live account and it is an **owned** one. Lent accounts are the account plan's accounts marked lent
+   (`./acct plan`; `python3 -c "import sys;sys.path.insert(0,'src/RimMandrake/Utils');import slot_allocator as S;print(S.lent_set())"`; today: `steven`).
    Live on a lent account (or the line is not `ok`) = **STOP and decide with Mandrake**; do not switch accounts yourself
    (`claude-account use` closes every window on the machine, DISARMED guard applies). Today: live `system`, owned, ok.
 2. **Selftests green** (6 files, one command):

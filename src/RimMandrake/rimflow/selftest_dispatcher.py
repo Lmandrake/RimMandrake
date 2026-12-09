@@ -1584,8 +1584,21 @@ def test_review_r():
 # ---------------------------------------------------------------- account first (DISPATCHER_BUILD_PICK_ACCOUNT_FIRST)
 import account_pick as AP  # noqa: E402
 
-LENT_RULES = {"lent_accounts": {"lent": {"max_used_by_us_pct": 50, "floor_pct_left": 10,
-                                         "prefer_start_of_week_h": 48}}}
+# The lent set and its line live in the account plan (one home since RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_
+# CONFLICTS): account `lent` marked lent, its step leaves 50 (at most 50% of its week used) while at most 48 h have
+# passed since its reset; no evening share, so the numbers are the step's.
+LENT_RULES = {"lent"}
+
+
+def lent_plan(leave=50, when="hours_since_reset <= 48"):
+    sys.path.append(os.path.join(os.path.dirname(HERE), "Utils"))
+    import account_plan
+    plan = account_plan.first_plan()
+    plan["numbers"]["evening_share_pct"] = 0
+    plan["accounts"]["lent"] = {"kind": "claude", "lent": True}
+    if leave is not None:
+        plan["steps"].append({"name": "lent", "use": "lent", "leave": leave, "when": when})
+    return plan
 PICK_RULE = {"enabled": True, "act": "recommend", "hold": ["role_launch", "ring", "recover"],
              "switch_when": {"runway_lt": 0.8, "week_left_pct_lt": 10},
              "target_min": {"runway_ge": 1.2, "week_left_pct_ge": 20, "m": ["MEASURED"]},
@@ -1602,10 +1615,11 @@ def accounts_status(now, accts, age_s=300):
     return {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - age_s)), "alarms": {}, "points": pts}
 
 
-def lent_fn():
+def lent_fn(plan=None):
     sys.path.append(os.path.join(os.path.dirname(HERE), "Utils"))
     import slot_allocator
-    return slot_allocator.lent_allowance
+    plan = lent_plan() if plan is None else plan
+    return lambda view, now: slot_allocator.lent_allowance(view, now, plan)
 
 
 def test_account_pick_rule():
@@ -1640,9 +1654,9 @@ def test_account_pick_rule():
     check(AP.pick(PICK_RULE, st, "a", LENT_RULES, fn, now)["state"] == "UNMEASURED", "pick: stale reading -> "
           "UNMEASURED")
     check(pk(three, lent=None)["state"] == "UNMEASURED" and pk(three, lent=None)["hold"],
-          "pick: lent rules unreadable, no lent set ever read -> no switch, HELD (fail closed, review U N1)")
+          "pick: lent set unreadable, no lent set ever read -> no switch, HELD (fail closed, review U N1)")
     check(pk(three, allowance=None)["state"] == "UNMEASURED", "pick: allocator not importable -> no switch")
-    # lent accounts: data rule (<= 50% of his week used, only right after his reset, never under the 10% floor)
+    # lent accounts: the plan's step (<= 50% of his week used, only right after his reset)
     p = pk({"a": (0.3, 30, 50, "MEASURED"), "lent": (5.0, 80, 5, "MEASURED"), "b": (3.0, 60, 100, "MEASURED")})
     check(p["to"] == "b", "pick: an owned account goes before a lent one, even one resetting sooner")
     p = pk({"a": (0.3, 30, 50, "MEASURED"), "lent": (5.0, 80, 150, "MEASURED")})
@@ -1660,31 +1674,33 @@ def test_account_pick_rule():
     check(p["state"] == "KEEP", "pick: 60 h after his reset, 20% used -> refused (outside the fresh-reset window)")
     p = pk({"a": (0.3, 30, 50, "MEASURED"), "lent": (5.0, 15, 10, "MEASURED")})
     check(p["state"] == "KEEP", "pick: near his reset, 15% left -> refused")
-    off = {"lent_accounts": {"lent": dict(LENT_RULES["lent_accounts"]["lent"],
-                                          off_limits_through="2099-01-01T00:00:00-07:00")}}
-    check(pk({"a": (0.3, 30, 50, "MEASURED"), "lent": (5.0, 90, 150, "MEASURED")}, lent=off)["state"] == "KEEP",
-          "pick: lent account off-limits -> never a target")
+    check(pk({"a": (0.3, 30, 50, "MEASURED"), "lent": (5.0, 90, 150, "MEASURED")},
+             allowance=lent_fn(lent_plan(leave=None)))["state"] == "KEEP",
+          "pick: a lent account no step of the plan uses (off-limits) -> never a target")
     p = pk({"lent": (5.0, 45, 150, "MEASURED"), "b": (3.0, 60, 20, "MEASURED")}, cur="lent")
     check(p["to"] == "b" and "lent account allowance" in p["why"], "pick: ON a lent account past its allowance -> "
           "switch to an owned one")
     check(AP.validate(PICK_RULE) == [], "rule: the test rule validates")
     check(len(AP.validate(dict(PICK_RULE, act="switch", hold=["x"], rank="r"))) == 3, "rule: act switch / bad hold / "
           "bad rank are refused")
-    # the real schedule: the rule is data, enabled, valid, and its lent rules are the allocator's file with the
-    # owner's lent line (50% / 10% floor); no account is named in the schedule block
+    # the real schedule: the rule is data, enabled and valid; the lent set is the account plan's (load_lent reads it, never
+    # a path in the schedule); no account is named in the schedule block
     sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     rule = sch.get("account_pick") or {}
-    check(rule.get("enabled") and AP.validate(rule) == [], "schedule: account_pick enabled and valid")
-    rules, fn2 = AP.load_lent(rule)
-    pols = list(((rules or {}).get("lent_accounts") or {}).values())
-    # the owner's ceiling is "up to 50%"; the plan may sit under it (48 since his 2026-10-28 card), never over it.
-    # The floor is his to tune (10 today): only its range is checked here
-    check(fn2 is not None and any(isinstance(p.get("max_used_by_us_pct"), (int, float))
-                                  and 0 < p["max_used_by_us_pct"] <= 50
-                                  and isinstance(p.get("floor_pct_left"), (int, float)) and 0 <= p["floor_pct_left"] < 100
-                                  for p in pols),
-          "schedule: lent_rules loads the allocator's lent_accounts (<= 50% early, a floor in [0,100)) and lent_allowance")
-    names = set(rules.get("lent_accounts") or {}) if rules else set()
+    check(rule.get("enabled") and AP.validate(rule) == [] and "lent_rules" not in rule,
+          "schedule: account_pick enabled and valid, with no lent_rules pointer (the plan is the one home)")
+    import slot_allocator as SA
+    real_lent_plan = SA.lent_plan
+    SA.lent_plan = lambda plan=None: (lent_plan() if plan is None else plan, None)
+    try:
+        names, fn2 = AP.load_lent(rule)
+        cap = fn2({"account": "lent", "pct_left": 80.0, "pct_used": 20.0, "hours_to_reset": 150.0, "resets_at": None},
+                  now)[0] if fn2 else None
+    finally:
+        SA.lent_plan = real_lent_plan
+    check(names == {"lent", "steven"} and cap == 30, "schedule: load_lent reads the plan's lent set (the first plan "
+          "marks steven lent) and its step's allowance (%s, %s)" % (names, cap))
+    names = set(names or ()) - {"lent"}     # the test's own account label is a word of the code, not an account name
     blob = json.dumps(rule)
     check(not any(n in blob for n in names), "schedule: the account_pick block names no account")
     code = open(os.path.join(HERE, "account_pick.py")).read()
@@ -1947,7 +1963,7 @@ def test_account_hold_dispatch():
 
     def hobs(t):
         o = pobs(t, accts, cur="lent")
-        o["roles"]["lent"] = lambda: (LENT_RULES, lambda view, rules, n: (0.0, "off-limits"))
+        o["roles"]["lent"] = lambda: (LENT_RULES, lambda view, n: (0.0, "off-limits"))
         return o
     st = fresh()
     a = D.decide(sch, st, hobs(now), now, True)

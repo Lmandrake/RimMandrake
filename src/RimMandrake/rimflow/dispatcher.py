@@ -1349,12 +1349,12 @@ def account_gate(sch, st, obs, now, act):
                      "why": "account_pick rule unusable, nothing held: " + "; ".join(bad)}
             else:
                 current = ro["account"]()
-                lent_rules, allowance = ro["lent"]() if ro.get("lent") else AP.load_lent(rule)
+                lent, allowance = ro["lent"]() if ro.get("lent") else AP.load_lent(rule)
                 # one staleness line for the pick and the role gates: the schedule's (review T, F10)
                 eff = dict(rule, ops_stale_s=sch["ops_stale_s"]) if "ops_stale_s" in sch else rule
-                if isinstance(lent_rules, dict):     # the last lent set read: N1 holds on it while the rules are unreadable
-                    st["account_lent_known"] = sorted(AP.lent_set(lent_rules))
-                p = AP.pick(eff, ro["ops"](), current, lent_rules, allowance, now, st.get("account_lent_known"))
+                if lent is not None:     # the last lent set read: N1 holds on it while the plan is unreadable
+                    st["account_lent_known"] = sorted(AP.lent_set(lent))
+                p = AP.pick(eff, ro["ops"](), current, lent, allowance, now, st.get("account_lent_known"))
             cache["p"] = p
             prev = (st.get("account_pick") or {}).get("key")
             changed = prev != p["key"]
@@ -2564,8 +2564,8 @@ def login_obs(sch):
             live = ro["account"]() if ro.get("account") else None
             live = live.get("account") if isinstance(live, dict) else live
             rule = sch.get("account_pick") or {}
-            rules = AP.load_lent(rule)[0]
-            return live, AP.lent_set(rules) if isinstance(rules, dict) else None
+            lent = AP.load_lent(rule)[0]
+            return live, AP.lent_set(lent) if lent is not None else None
         except Exception:  # noqa: BLE001 - the alarm says UNMEASURED; nothing may be picked on an unknown reading
             return None, None
     return {"probe": lambda: LW.probe(claude_exe(), cfg["probe_timeout_s"]), "account": account,

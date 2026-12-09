@@ -1078,7 +1078,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
-                     "mod-auto-max-live", "seat-window-models",
+                     "mod-auto-max-live", "seat-window-models", "lane-flags",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)
@@ -1225,7 +1225,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
-                     "mod-auto-max-live", "seat-window-models",
+                     "mod-auto-max-live", "seat-window-models", "lane-flags",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)
@@ -1341,11 +1341,14 @@ def _run_slot_replay(rules, t0):
         state = dec["state"]
         out.append({k: dec[k] for k in ("mode", "token_mode", "queue_mode", "presence",
                                         "n_total", "seats", "n", "why", "ops")})
-    # Also exercise lent_allowance on steven inside and outside his 48 h fresh-reset window.
+    # Also exercise lent_allowance on steven inside and outside his 48 h fresh-reset window: his rule is his step in the
+    # account plan (the first plan's), the one home since RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS.
+    import account_plan as AP
+    plan = AP.first_plan()
     lent_in = SA.lent_allowance({"account": "steven", "pct_left": 80.0, "pct_used": 20.0,
-                                 "hours_to_reset": 150.0, "resets_at": None}, rules, t0)
+                                 "hours_to_reset": 150.0, "resets_at": None}, t0, plan)
     lent_out = SA.lent_allowance({"account": "steven", "pct_left": 80.0, "pct_used": 20.0,
-                                  "hours_to_reset": 50.0, "resets_at": None}, rules, t0)
+                                  "hours_to_reset": 50.0, "resets_at": None}, t0, plan)
     return out, lent_in, lent_out
 
 
@@ -1382,11 +1385,16 @@ def t_the_slot_allocator_reads_the_store(tmp):
                      "test live bind", p=db)
         assert SC.pool_floor_bytes() == 250 * 10**9
         assert SA.load_rules()["total_max"] == 8
-        lent_rules, fn = AP.load_lent({"lent_rules": "src/RimMandrake/Utils/slot_rules.json"})
-        assert fn is SA.lent_allowance and "steven" in (lent_rules or {}).get("lent_accounts", {})
-        # Verify blind_core reads slot_allocator.lent_accounts from the store.
+        # The lent set is the account plan's (account_plan.accounts `lent`), never slot_rules.json: with no plan rows in
+        # this store there is no lent set (fail closed); with them, steven is lent and blind_core names every account.
+        lent, fn = AP.load_lent({})
+        assert fn is not None and lent is None, lent
         sys.path.insert(0, str(ROOT / "src/RimMandrake/contracts"))
         import blind_core as BC
+        refused(BC.RegistryUnavailable, lambda: BC.account_keys(), "account_plan.accounts")
+        S.seed_fixture_store(db, steps=["account-plan"])
+        lent, fn = AP.load_lent({})
+        assert lent == {"steven"} and fn is not None, lent
         assert "steven" in BC.account_keys()
         # Verify pre-store file exists in repo per Group 3 life cycle.
         assert (ROOT / "src/RimMandrake/Utils/slot_rules.json.pre-store").is_file()

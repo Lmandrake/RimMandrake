@@ -59,9 +59,33 @@ def _stale(points):
     return p.get("m") == "ESTIMATE" and type(v) in (int, float) and math.isfinite(v) and v >= 0
 
 
-def quota_gate(points=None, probe=None, reader=None):
-    """probe/reader are injectable. The default probe fires only when the gate read the meter itself (points None)
-    or the caller passed a probe; a caller-supplied snapshot is otherwise judged as given. At most one probe."""
+class AtLine(Refused):
+    """Codex is at or under its leave line in the account plan. `points`: the meter reading the plan judged."""
+
+    def __init__(self, why, points):
+        super().__init__(why)
+        self.points = points
+
+
+def plan_answer(points):
+    """-> (account_plan OK | NO | COULD_NOT_LOOK, one line): the account plan's answer to `./acct can-use codex` on this
+    reading. The Codex leave line has one home, a step of the account plan (`./acct line codex N --until-reset --why
+    "..."`); this gate holds no number of its own. A test child that names no plan folder of its own never reads the
+    live plan (codex_advice.advice, the same rule)."""
+    import account_plan as AP
+    if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
+        return AP.COULD_NOT_LOOK, "COULD NOT LOOK: selftest child: the live account plan is not read"
+    try:
+        return AP.meter_answer("codex", points=points)
+    except Exception as e:  # noqa: BLE001  a plan that broke is could not look, by name
+        return AP.COULD_NOT_LOOK, "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)
+
+
+def quota_gate(points=None, probe=None, reader=None, answer=None):
+    """probe/reader/answer are injectable. The default probe fires only when the gate read the meter itself (points
+    None) or the caller passed a probe; a caller-supplied snapshot is otherwise judged as given. At most one probe.
+    answer(points) -> (rc, line): the plan's answer (plan_answer). At or under the plan's line: AtLine. A plan that
+    cannot be read: the call runs and stderr says COULD NOT LOOK (codex_advice.gate, the one rule for Codex callers)."""
     reader = reader or _read_meter
     from_meter = points is None
     if from_meter:
@@ -85,8 +109,13 @@ def quota_gate(points=None, probe=None, reader=None):
         raise Refused("Codex weekly meter unreadable: %s %s" % bad)
     if points["codex.hours_to_reset"]["v"] <= 0:
         raise Refused("Codex weekly reset unreadable")
-    if points["codex.week_used_pct"]["v"] > 90:
-        raise Refused("Codex weekly quota exceeds 90%")
+    import account_plan as AP
+    rc, line = (answer or plan_answer)(points)
+    if rc == AP.NO:
+        raise AtLine("Codex at its leave line in the account plan: %s" % line, points)
+    if rc != AP.OK:
+        print("[codex] %s; the job is sent" % (line if str(line).startswith("COULD NOT LOOK") else
+                                              "COULD NOT LOOK: " + str(line)), file=sys.stderr)
     return points
 
 

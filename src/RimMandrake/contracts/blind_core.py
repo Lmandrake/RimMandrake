@@ -55,15 +55,18 @@ class RegistryUnavailable(RuntimeError):
     """An account rule file could not be read: no blind page may be built (the name set would be incomplete)."""
 
 
-def _store_lent_accounts():
+STORE_ACCOUNTS = "account_plan.accounts"     # every account of the plan, lent ones included (their one home)
+
+
+def _store_accounts():
     import control as C
     import control_settings as S
     try:
-        v = S.setting("slot_allocator.lent_accounts")
+        v = S.setting(STORE_ACCOUNTS)
     except (S.SettingUnreadable, S.SettingMissing, C.Refused) as e:
-        raise RegistryUnavailable("account rules unreadable: control store slot_allocator.lent_accounts: %s" % e) from e
+        raise RegistryUnavailable("account rules unreadable: control store %s: %s" % (STORE_ACCOUNTS, e)) from e
     if not isinstance(v, dict):
-        raise RegistryUnavailable("account rules malformed: slot_allocator.lent_accounts")
+        raise RegistryUnavailable("account rules malformed: %s" % STORE_ACCOUNTS)
     return v
 
 
@@ -71,7 +74,7 @@ def _stamp():
     out = []
     for rule in RULE_FILES:
         if os.path.realpath(rule) == _DEFAULT_SLOT_RULES:
-            out.append(("store:slot_allocator.lent_accounts", tuple(sorted(_store_lent_accounts().keys())), 0))
+            out.append(("store:" + STORE_ACCOUNTS, tuple(sorted(_store_accounts().keys())), 0))
             continue
         fn = settings_path(rule)
         try:
@@ -83,15 +86,16 @@ def _stamp():
 
 
 def _registry():
-    """Lower-case account and model names: ACCOUNT_NAMES plus every key of RULE_FILES' `lent_accounts` / `accounts`.
+    """Lower-case account and model names: ACCOUNT_NAMES plus every account of the account plan (the store's
+    account_plan.accounts, read in place of slot_rules.json) and every key of the other RULE_FILES' `accounts`.
     Re-read whenever a rule file changes (path, mtime, size); a missing or unreadable file RAISES RegistryUnavailable:
     an incomplete name set never builds a page (fail closed)."""
     stamp = _stamp()
     if stamp not in _names_cache:
         names, keys = set(ACCOUNT_NAMES), set()
         for fn, _mtime, _size in stamp:
-            if fn == "store:slot_allocator.lent_accounts":
-                d = {"lent_accounts": _store_lent_accounts()}
+            if fn == "store:" + STORE_ACCOUNTS:
+                d = {"accounts": _store_accounts()}
             else:
                 try:
                     with open(fn, encoding="utf-8") as f:

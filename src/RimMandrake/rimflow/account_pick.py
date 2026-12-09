@@ -15,20 +15,20 @@ A program, not a judgement: pick() applies the schedule's `account_pick` rule to
               account is fit: nothing listed under `hold` is released (never burn an off-limits account). The
               dispatcher must alarm it (account_gate alarms SWITCH/UNMEASURED today: item filed).
   UNMEASURED  the machine's own account or its reading is unknown: KEEP it and alarm, never guess. A candidate whose
-              points are not in `target_min.m` (MEASURED by default) is not a candidate. On a LENT account (the lent
-              rules' set, or the last set read when the rules are unreadable now: `known_lent`) an UNMEASURED pick
+              points are not in `target_min.m` (MEASURED by default) is not a candidate. On a LENT account (the account
+              plan's lent set, or the last set read when the plan is unreadable now: `known_lent`) an UNMEASURED pick
               HOLDS (`hold` true) and is alarmed: an unmeasured lent account is never drawn on (review U N1). The
-              rules unreadable with no set ever read: the machine's account cannot be told owned, so it holds too
+              plan unreadable with no set ever read: the machine's account cannot be told owned, so it holds too
               (fail closed). An unresolved machine account keeps (never guess).
 
-Lent accounts (the owner's rule for an account that belongs to someone else: at most max_used_by_us_pct of his week
-only in the first prefer_start_of_week_h after his reset, never under floor_pct_left, off-limits through a date) are DATA in `lent_rules`
-(slot_rules.json `lent_accounts`, the one copy the slot allocator reads too) and are judged by the allocator's own
-slot_allocator.lent_allowance, never a second copy of the rule. A lent account is a candidate only when no owned
-account is (standing_rulings.md §Account and capacity budget: lent only after the owned ones are depleted) and its
-allowance is at least `lent_min_draw_pct`; a lent account the machine is ON is switched away from when its
-allowance falls under that line. The lent rules unreadable (or the allocator not importable) -> no account can be
-told lent from owned, so no switch is recommended at all (fail closed) and that is alarmed.
+Lent accounts (an account that belongs to someone else) are the account plan's accounts marked lent (`./acct account
+lend <name>`), and the line we may draw one down to is the line of its step in the plan, the one home of that rule
+(item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS retired slot_allocator.lent_accounts, a second and
+stale copy). They are judged by the allocator's own slot_allocator.lent_allowance, never a second copy of the rule. A lent
+account is a candidate only when no owned account is (standing_rulings.md §Account and capacity budget: lent only after
+the owned ones are depleted) and its allowance is at least `lent_min_draw_pct`; a lent account the machine is ON is
+switched away from when its allowance falls under that line. The plan unreadable (or the allocator not importable) -> no
+account can be told lent from owned, so no switch is recommended at all (fail closed) and that is alarmed.
 
 Ranking among fit candidates: the order of the account plan (`./acct plan`; read through account_plan.rules_now, so
 the one plan file answers; the rule's `priority_plan` names a JSON file with an `order` in its place, a test's seam):
@@ -76,33 +76,24 @@ def lent_view(label, reading, h):
             "hours_to_reset": h, "resets_at": None}
 
 
-def load_lent(rule):
-    """-> (slot rules dict | None when unreadable, lent_allowance | None when not importable)."""
-    path = (rule or {}).get("lent_rules") or ""
-    path = RL.wsl_path(path)
-    if path and not os.path.isabs(path):
-        path = os.path.join(REPO, path)
+LENT_SOURCE = "the account plan's lent accounts (./acct plan)"
+
+
+def load_lent(rule=None):
+    """-> (the lent account labels | None when the account plan is unreadable, allowance(view, now) | None when the
+    allocator is not importable). One plan read for the set and every allowance of this pick. `rule` is unused: the lent
+    set and its lines have one home, the account plan."""
     utils = os.path.join(REPO, "src", "RimMandrake", "Utils")
     if utils not in sys.path:
         sys.path.append(utils)
     try:
         import slot_allocator
-        fn = slot_allocator.lent_allowance
     except Exception:  # noqa: BLE001 - any import failure means the rule cannot be applied: fail closed
-        slot_allocator = None
-        fn = None
-    default_rules = os.path.realpath(os.path.join(utils, "slot_rules.json"))
-    try:
-        if path and os.path.realpath(path) == default_rules:
-            rules = slot_allocator.load_rules() if slot_allocator is not None else None
-        else:
-            with open(path, encoding="utf-8") as f:
-                rules = json.load(f)
-        if not isinstance(rules, dict) or not isinstance(rules.get("lent_accounts", {}), dict):
-            rules = None
-    except Exception:  # noqa: BLE001 - unreadable rules or store fails closed
-        rules = None
-    return rules, fn
+        return None, None
+    plan, _why = slot_allocator.lent_plan()
+    if plan is None:
+        return None, (lambda view, now: slot_allocator.lent_allowance(view, now))
+    return slot_allocator.lent_set(plan), (lambda view, now: slot_allocator.lent_allowance(view, now, plan))
 
 
 def load_priority(rule):
@@ -129,17 +120,18 @@ def load_priority(rule):
     return order
 
 
-def lent_set(lent_rules, known_lent=None):
-    """The lent account labels: the readable rules' set, else the last set read (`known_lent`), else None (unknown)."""
-    if isinstance(lent_rules, dict):
-        return set(lent_rules.get("lent_accounts") or {})
+def lent_set(lent, known_lent=None):
+    """The lent account labels: the set read (load_lent), else the last set read (`known_lent`), else None (unknown)."""
+    if lent is not None:
+        return set(lent)
     return None if known_lent is None else set(known_lent)
 
 
-def pick(rule, status, current, lent_rules, allowance, now, known_lent=None):
-    """Pure. -> {"state", "account", "to", "hold", "why", "key", "candidates"}. known_lent: the lent labels last read
-    (the caller's cache), used only while the lent rules are unreadable."""
-    lents = lent_set(lent_rules, known_lent)
+def pick(rule, status, current, lent, allowance, now, known_lent=None):
+    """Pure. -> {"state", "account", "to", "hold", "why", "key", "candidates"}. lent: the lent account labels
+    (load_lent), None when unreadable; allowance(view, now) -> (cap, why). known_lent: the lent labels last read (the
+    caller's cache), used only while the lent set is unreadable."""
+    lents = lent_set(lent, known_lent)
 
     def out(state, why, to=None, cands=()):
         # act "recommend" (the only one built): the work waits for the switch. HOLD: the machine is on a lent
@@ -158,12 +150,11 @@ def pick(rule, status, current, lent_rules, allowance, now, known_lent=None):
     cur = RL.ops_reading(status, current, now, rule.get("ops_stale_s", RL.OPS_STALE_S))
     if cur["state"] != "MEASURED":
         return out("UNMEASURED", "keep the current account, its reading is UNMEASURED: %s" % cur["why"])
-    if lent_rules is None or allowance is None:
-        return out("UNMEASURED", "keep %s: the lent-account rules (%s) are %s, so no account can be told lent from "
-                   "owned and no switch is recommended" % (current, rule.get("lent_rules"),
-                                                           "unreadable" if lent_rules is None
-                                                           else "not applicable (slot_allocator not importable)"))
-    lent = lent_rules.get("lent_accounts") or {}
+    if lent is None or allowance is None:
+        return out("UNMEASURED", "keep %s: %s %s, so no account can be told lent from owned and no switch is "
+                   "recommended" % (current, LENT_SOURCE, "are unreadable" if lent is None
+                                    else "cannot be applied (slot_allocator not importable)"))
+    lent = set(lent)
     sw = rule.get("switch_when") or {}
     tgt = rule.get("target_min") or {}
     min_draw = rule.get("lent_min_draw_pct", 0)
@@ -173,7 +164,7 @@ def pick(rule, status, current, lent_rules, allowance, now, known_lent=None):
     if "week_left_pct_lt" in sw and cur["week_left"] < sw["week_left_pct_lt"]:
         under.append("week left %.0f%% < %s%%" % (cur["week_left"], sw["week_left_pct_lt"]))
     if current in lent:
-        cap, cwhy = allowance(lent_view(current, cur, hours_to_reset(status, current)), lent_rules, now)
+        cap, cwhy = allowance(lent_view(current, cur, hours_to_reset(status, current)), now)
         if cap is None or cap <= 0 or cap < min_draw:  # 0 is off-limits whatever the line says
             under.append("lent account allowance %s%% < %s%% (%s)" % (
                 "?" if cap is None else "%.0f" % cap, min_draw, cwhy))
@@ -198,7 +189,7 @@ def pick(rule, status, current, lent_rules, allowance, now, known_lent=None):
         h = hours_to_reset(status, label)
         c = {"account": label, "runway": r["runway"], "week_left": r["week_left"], "hours_to_reset": h}
         if label in lent:
-            cap, lwhy = allowance(lent_view(label, r, h), lent_rules, now)
+            cap, lwhy = allowance(lent_view(label, r, h), now)
             if cap is None or cap <= 0 or cap < min_draw:
                 refused.append("%s lent, allowance %s%% < %s%% (%s)" % (
                     label, "?" if cap is None else "%.0f" % cap, min_draw, lwhy))

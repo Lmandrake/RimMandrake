@@ -182,6 +182,21 @@ def dangling_alias_cases(tmp):
     ]
 
 
+def game_version_cases():
+    """The guard reads the game's load folders as the games run them: the version of the props file
+    (game_version.expected(), 1.7 since 2026-12-04), never a second copy of it (item
+    RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS: the guard said 1.6 on 1.7 games)."""
+    import game_version as GV
+    want = tuple(int(x) for x in GV.expected().split("."))
+    files = {"About/About.xml": "a", "1.6/Defs/x.xml": "b", "1.7/Defs/x.xml": "c", "Common/Defs/y.xml": "d"}
+    newest = "%d.%d" % want
+    return [
+        ("the guard's game version is the props file's (%s)" % newest, G.GAME_VERSION == want),
+        ("a mod with 1.6 and 1.7 folders loads the %s folder in the game copy" % newest,
+         G.load_roots(files) == ["", "Common", newest]),
+    ]
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="defguard-")
     try:
@@ -243,7 +258,7 @@ def main():
             ("after: guard clean for the moved mods", "! " not in out_after.split("def guard")[1]
              .split("\n\n")[0] if "def guard" in out_after else False),
             ("--with without --compose is an argparse error", str(rc_w).startswith("exit")),
-        ] + same_mod_cases(tmp) + dangling_alias_cases(tmp)
+        ] + same_mod_cases(tmp) + dangling_alias_cases(tmp) + game_version_cases()
         bad = 0
         for label, ok in cases:
             bad += not ok
