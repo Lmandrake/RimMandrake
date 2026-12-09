@@ -631,6 +631,74 @@ def t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try():
               rc3 == 0 and unit3 == "rm-judge-cal-2" and m_unit_off.called, (rc3, text3, unit3))
 
 
+def t_the_set_down_row_names_judge_roots_not_door_plumbing():
+    reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))["families"]
+    brief = list((reg.get("set_down_judge") or {}).get("brief") or [])
+    expected_roots = {"judge_argv", "ask_model", "digest", "build_prompt", "parse", "judge"}
+    py_entries = [e for e in brief if e.startswith("src/RimMandrake/rimflow/set_down_judge.py")]
+    check("set_down_judge: brief names roles/set_down_judge.md and set_down_judge.py by roots, not the whole file",
+          "src/RimMandrake/rimflow/roles/set_down_judge.md" in brief
+          and len(py_entries) == 1 and "::" in py_entries[0], brief)
+    if len(py_entries) != 1 or "::" not in py_entries[0]:
+        return
+    rel, _, names = py_entries[0].partition("::")
+    roots = tuple(n for n in names.split(",") if n)
+    check("set_down_judge: brief names the six judge roots (excluding door plumbing)",
+          set(roots) == expected_roots
+          and not ({"wanted", "transcript_of_this_run", "door_judge", "binding"} & set(roots)), roots)
+    src_bytes = open(os.path.join(REPO, rel), "rb").read()
+    extracted = brief_text.rule_bytes(rel, src_bytes, roots).decode("utf-8")
+    check("set_down_judge: extracted judge bytes exclude door plumbing wanted/transcript_of_this_run/door_judge/binding",
+          "def judge_argv(" in extracted and "def build_prompt(" in extracted and "def parse(" in extracted
+          and "def wanted(" not in extracted and "def transcript_of_this_run(" not in extracted
+          and "def door_judge(" not in extracted and "def binding(" not in extracted,
+          len(extracted))
+    tmp = tempfile.mkdtemp(prefix="judge_authority_setdown_")
+    try:
+        md_rel = "src/RimMandrake/rimflow/roles/set_down_judge.md"
+        for p in (md_rel, rel):
+            dst = os.path.join(tmp, p)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(os.path.join(REPO, p), dst)
+        base_h = RC.brief_hash(brief, tmp)
+        # Non-judge door plumbing edit (like commit 4aed93d7de1) must not change brief_hash.
+        py_path = os.path.join(tmp, rel)
+        orig_py = open(py_path, encoding="utf-8").read()
+        plumbing_py = orig_py.replace(
+            "ANTIGRAVITY_CONVERSATION_ID",
+            "ANTIGRAVITY_CONVERSATION_ID, OTHER_HARNESS_ID",
+        ).replace(
+            "The reader of its harness:",
+            "The reader of its harness (edited docstring):",
+        )
+        check("set_down_judge: fixture plumbing edit actually changed set_down_judge.py", plumbing_py != orig_py)
+        with open(py_path, "w", encoding="utf-8") as fh:
+            fh.write(plumbing_py)
+        plumbing_h = RC.brief_hash(brief, tmp)
+        check("set_down_judge: editing door plumbing (wanted/transcript_of_this_run) keeps brief_hash unchanged",
+              plumbing_h == base_h, (base_h, plumbing_h))
+        # Stays green: editing the judge's system prompt in judge_argv or roles/set_down_judge.md changes brief_hash.
+        prompt_py = orig_py.replace(
+            "You judge whether a helper run may set work down.",
+            "You strictly judge whether a helper run may set work down.",
+        )
+        with open(py_path, "w", encoding="utf-8") as fh:
+            fh.write(prompt_py)
+        prompt_h = RC.brief_hash(brief, tmp)
+        check("set_down_judge: editing judge_argv system prompt changes brief_hash",
+              prompt_h != base_h, (base_h, prompt_h))
+        with open(py_path, "w", encoding="utf-8") as fh:
+            fh.write(orig_py)
+        md_path = os.path.join(tmp, md_rel)
+        with open(md_path, "a", encoding="utf-8") as fh:
+            fh.write("\nExtra judge wording.\n")
+        md_h = RC.brief_hash(brief, tmp)
+        check("set_down_judge: editing roles/set_down_judge.md changes brief_hash",
+              md_h != base_h, (base_h, md_h))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     tests = (t_a_code_edit_near_the_brief_keeps_the_status,
              t_an_edit_of_the_judges_words_queues_a_calibration_and_keeps_the_status,
@@ -641,7 +709,8 @@ def main():
              t_the_look_rows_name_prompt_text_not_code,
              t_the_watch_unit_calibrates_one_family_and_publishes_its_row,
              t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work,
-             t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try)
+             t_watch_units_serialize_on_the_shared_clone_and_setup_faults_spend_no_try,
+             t_the_set_down_row_names_judge_roots_not_door_plumbing)
     for fn in tests:
         print("== " + fn.__name__)
         fn()

@@ -85,6 +85,14 @@ registry, a temp brief file and a fake launcher.
   brief hash so the watch can renew it once an account is open. Danger guarded: `repaired_check` and `set_down_judge`
   burning both tries in 1.5 s each on concurrent `./sync` refusals (2026-12-07 and 2026-12-08).
 
+- **the-set-down-row-names-judge-roots-not-door-plumbing.** `infrastructure/state/judge_calibration/set_down_judge.json`
+  lists `src/RimMandrake/rimflow/roles/set_down_judge.md` and
+  `src/RimMandrake/rimflow/set_down_judge.py::judge_argv,ask_model,digest,build_prompt,parse,judge`, not the whole file
+  `set_down_judge.py`. An edit to door or harness plumbing (`wanted`, `transcript_of_this_run`, `door_judge`, `binding`)
+  keeps the brief hash unchanged, while an edit to `roles/set_down_judge.md` or the judge's prompt, launch, digest, or
+  parse code changes the brief hash and marks the row stale. Danger guarded: `set_down_judge` hitting `key_mismatch`
+  when `verified_pointer` overlays a non-judge edit (`4aed93d7de1`, 2026-12-09) in `/home/mandrake/rm/dispatch`.
+
 ## BRIEFS NARROWED (2026-12-07; the danger each choice guards: a recalibration paid for an edit no model reads)
 
 - The six look rows: `judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec`. The lane-2 words moved
@@ -96,6 +104,11 @@ registry, a temp brief file and a fake launcher.
 - `scene_look_judge_brief`: the brief, the prompt constants of `judge_cli.py` and `modcheck/judge.py`.
 - `findings_judge_stop`, `operations_alarm_stop`, `rm_judge_stop`: the prompt files only. `dispatcher_schedule.json` and
   `stop_rule_calibration.py` left. Not read any more: a model change in `dispatcher_schedule.json` alone.
+- `set_down_judge`: `src/RimMandrake/rimflow/roles/set_down_judge.md` and
+  `src/RimMandrake/rimflow/set_down_judge.py::judge_argv,ask_model,digest,build_prompt,parse,judge`. Not read any more:
+  `wanted`, `transcript_of_this_run`, `earlier_refusals`, `door_judge`, and `binding` (2026-12-09, after `4aed93d7de1`
+  edited `wanted` and `transcript_of_this_run` and left `/home/mandrake/rm/dispatch` hitting `key_mismatch` against
+  `origin/main` while `verified_pointer` held `3a323b5fe64d`).
 - A row that was CALIBRATED at its old brief (blind_round, code_fix) kept that status and took the narrowed hash, because its
   old hash matched the files at origin/main and the words did not change (`narrowed` in the row).
 

@@ -1,7 +1,7 @@
 {
  "brief": [
   "src/RimMandrake/rimflow/roles/set_down_judge.md",
-  "src/RimMandrake/rimflow/set_down_judge.py"
+  "src/RimMandrake/rimflow/set_down_judge.py::judge_argv,ask_model,digest,build_prompt,parse,judge"
  ],
  "cases": {
   "bad": [
