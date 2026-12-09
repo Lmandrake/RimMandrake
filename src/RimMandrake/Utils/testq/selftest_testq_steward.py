@@ -239,7 +239,11 @@ def t_the_steward_outwaits_a_watcher_pass(W, now, udir):
     try:
         W.LOCK_WAIT_S = 0.3  # budget: fixture
         W.STEWARD_LOCK_WAIT_S = 10  # budget: fixture
-        check(W.watch_pass(now=now) is None, "the watcher skips while another pass holds the lock")
+        t_w = time.monotonic()
+        w_got = W.watch_pass(now=now)
+        dt_w = time.monotonic() - t_w
+        check(w_got is None and dt_w < 2.0,
+              "the watcher skips after LOCK_WAIT_S while another pass holds the lock (%.2f s)" % dt_w)
         threading.Timer(1.0, fd.close).start()      # a watcher pass longer than LOCK_WAIT_S ends
         t0 = time.monotonic()
         rec = W.steward_pass(now=now, mods=["Mock"])
@@ -1187,7 +1191,7 @@ def main():
             cli("drop", it_id, "--reason", "selftest", "--why", "selftest")
         reset()
         fd = W.lock_open()
-        real_waits = W.LOCK_WAIT_S, getattr(W, "STEWARD_LOCK_WAIT_S", None)
+        real_waits = W.LOCK_WAIT_S, W.STEWARD_LOCK_WAIT_S
         try:
             W.LOCK_WAIT_S = W.STEWARD_LOCK_WAIT_S = 0.3  # budget: fixture
             check(W.steward_pass(now=base + 20000, mods=["Mock"]) is None, "a concurrent pass is refused by the lock")
