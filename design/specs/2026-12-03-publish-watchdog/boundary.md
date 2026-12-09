@@ -1,17 +1,21 @@
-# BOUNDARY: the publish watchdog, an observer outside every run, Design Version 0.1.0
+# BOUNDARY: the publish watchdog, an observer outside every run, Design Version 0.2.0
 
-Code: `src/RimMandrake/rimflow/publish_watchdog.py` (`Ticker.tick`, `read_gate`, `work_on_main`, `Ticker.relay_host`),
+Code: `src/RimMandrake/rimflow/publish_watchdog.py` (`Ticker.tick`, `read_gate`, `work_on_main`, `Ticker.relay_host`,
+`read_verifier`, `reclaim_tree`, `acquire_tree_lease`, `write_fenced`),
 `src/RimMandrake/Utils/landed_content.py` (`on_main`), and the units `src/RimMandrake/Utils/systemd/rm-publish-watchdog.service`
 and `.timer`. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_publish_watchdog.py`.
 
-Item `RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN`; plan `design/specs/2026-12-03-publish-gate-cost/03-merged.md`
-part 1, A5. The owner, 2026-12-03: "this must never happen again. It's not even CPU bound". Measured that evening on
-SteveDesktop: publishes held the only check slot for over 60 minutes, and waited up to 105 minutes, with their work
-already on origin/main; after the count went from 1 to 2 at 8:25 PM PST three waiters kept 1 slot while slot 1 stood
-free. Nobody outside an agent run read the line: the Conductor read both machines by hand each half hour.
+Items `RIMMANDRAKE_END_PUBLISH_WAIT_WHEN_WORK_ALREADY_ON_MAIN` and
+`RIMMANDRAKE_WATCH_PUBLISH_LINE_OUTSIDE_RUNS_TWO_MINUTES_NO_PROGRESS`; plan
+`design/specs/2026-12-03-publish-gate-cost/03-merged.md` part 1, A5. The owner, 2026-12-03: "this must never happen
+again. It's not even CPU bound". Measured that evening on SteveDesktop: publishes held the only check slot for over 60
+minutes, and waited up to 105 minutes, with their work already on origin/main; after the count went from 1 to 2 at
+8:25 PM PST three waiters kept 1 slot while slot 1 stood free. Nobody outside an agent run read the line: the Conductor
+read both machines by hand each half hour.
 
-Offline simulation: yes. The tests stand a gate folder, real flock holders, real git clones and a bare origin in a temp
-folder, and drive `Ticker` with a fixed clock, a recording killer and a fake ssh. The real code runs; nothing is copied.
+Offline simulation: yes. The tests stand a gate folder, real flock holders, kept trees with fence files, fake `/proc`
+entries, verifier readings, real git clones and a bare origin in a temp folder, and drive `Ticker` with a fixed clock,
+a recording killer, an injectable verifier act and a fake ssh. The real code runs; nothing is copied.
 
 ## ACCEPTS
 
@@ -72,17 +76,51 @@ folder, and drive `Ticker` with a fixed clock, a recording killer and a fake ssh
   still relayed. Found by the fresh read of `b50587ee5656` (it read "0 new line(s)"); repaired in `26d3893877f`.
 - **the-service-runs-a-watchdog-tick.** The shipped `rm-publish-watchdog.service` runs `publish_watchdog.py tick` with
   the machine's `dispatch` clone as `--main-repo`. A unit that ran `show` would exit 0 and read nothing.
+- **oldest-waiting-ticket-age-is-read-and-acted-on.** Each tick computes `oldest_wait_s` from the oldest live waiting
+  ticket in each gate's queue (0 when empty) and records it in `reading.json`. When all wide slots are held and the
+  oldest live waiter has waited at least `STUCK_S`, the watchdog inspects the active holders and emits one explicit
+  `wait-line-aged` outcome naming the waiter, wait age, queue length, and blocking holders (once per ticket).
+- **slot-holder-without-progress-for-two-minutes-raises.** Each tick tracks every live wide-slot holder's progress
+  (new lines/bytes in the door-timing log `publish_door.jsonl`, new check output lines on the holder's `fd/1`/`fd/2` or
+  configured check log, or changing `.check-slots` activity for that pid, reading `<proc_root>` so tests use a fake
+  `/proc`). Progress resets the holder's clock; `NO_PROGRESS_S` (120 s) without a new door-timing or check line
+  triggers a reconcile and raises one explicit `holder-no-progress` outcome (once per stall until progress resumes, when
+  one recovery line says so).
+- **verifier-oldest-uncovered-age-is-read-and-acted-on.** When `<rm_root>/door-reads-refresh` exists (on the real
+  machines `/home/mandrake/rm/door-reads-refresh/reading.json`), each tick reads `oldest_uncovered_s` and its timestamp
+  `at`. When `oldest_uncovered_s` exceeds `VERIFIER_MAX_UNCOVERED_S` (900 s), or the reading is missing, unreadable,
+  unparseable, or older than `VERIFIER_MAX_AGE_S` (3600 s), the watchdog runs its one automatic verifier act (kicking
+  `rm-door-reads-refresh.service` on live runs, injectable in tests) and emits one explicit outcome
+  (`verifier-uncovered-aged` or `verifier-unknown`, reading `UNKNOWN`, never free/ok); recovery emits one clear line.
+- **each-reading-has-explicit-outcome-and-unreachable-reads-unknown.** `reading.json` records a `readings` map covering
+  `oldest_wait`, `holder_progress`, `dead_holder`, `verifier`, and (when relaying) `remote`, each with explicit
+  `status`, `act`, and `outcome`. An unreachable machine or unreadable gate reads `UNKNOWN` (`"unknown"` in `gates` and
+  `relayed`), never free or ok.
+- **fenced-tree-reclaim-never-yields-two-writers.** Kept-tree reclamation (`reclaim_tree`) and worker tree leases
+  (`acquire_tree_lease`, `write_fenced`) share the tree's inode-preserving `<tree>.lock` (never unlinked) and monotonic
+  epoch file `<tree>.fence`. A worker that dies and restarts while the watchdog reclaims its tree never yields two
+  concurrent writers: if the restarted worker holds `<tree>.lock` first, reclamation skips cleanly (`skipped-held`);
+  while the watchdog holds `<tree>.lock`, it advances the epoch, cleans stale `.git/*.lock` files, blocks concurrent
+  leases, and invalidates any stale pre-reclaim lease (`FenceViolation`). Clearing a dead wide-slot holder triggers
+  fenced reclamation of its kept tree when present.
 
 ## LIMITS
 
 - **`STUCK_S = 600`.** Danger: a waiter beside a free slot waited unseen (SteveDesktop, 2026-12-03, up to 105 min).
   Evidence: a waiter whose reach allows takes a free slot within `POLL_S` (0.2 s); ten minutes is the brief's line, far
   past any take. It ends no work: it only decides when a line is said.
+- **`NO_PROGRESS_S = 120`.** Danger: a stalled slot holder holds the publish line silently (`03-merged.md` A5, two
+  minutes without progress triggers reconcile). Evidence: SteveDesktop 2026-12-03 stall where holders sat for 60+ min
+  without finishing; healthy checks emit check/timing lines well within 2 minutes. Ends no work: reconciles and raises
+  an explicit outcome line.
+- **`VERIFIER_MAX_UNCOVERED_S = 900`, `VERIFIER_MAX_AGE_S = 3600`.** Danger: stale or stopped tip verifier leaves B1
+  coverage blind (`02a-gpt-blind.md` 15 min uncovered threshold; `RIMMANDRAKE_OPEN_GATE_CAPACITY_AND_TIP_VERIFIER_TONIGHT`
+  1 h max reading age). Ends no work: triggers verifier kick and raises an explicit outcome line.
 - **`CONFIRM_S = 50`.** Ends no work by itself: an act needs two looks this far apart. The fixed `./publish` leaves the
   line by itself at its next wait report (`SAY_S`, 30 s), so the watchdog acts only on a publish that does not (the code
   before, or a holder inside a long check batch).
-- **`SSH_S = 60`, `FETCH_S = 120`, `landed_content.GIT_TIMEOUT_S = 120`.** Hang guards on one call each (class ssh,
-  git). A call that does not end reads unknown or could not look; the tick goes on.
+- **`SSH_S = 60`, `FETCH_S = 120`, `VERIFIER_KICK_S = 30`, `landed_content.GIT_TIMEOUT_S = 120`.** Hang guards on one
+  call each (class ssh, git, systemctl). A call that does not end reads unknown or could not look; the tick goes on.
 - **The unit's `TimeoutStartSec`.** A hang guard on one tick (its comment names the measured run).
 
 ## PROOF
@@ -92,3 +130,8 @@ folder, and drive `Ticker` with a fixed clock, a recording killer and a fake ssh
   `dead-ticket-kept`, `stuck-said-every-tick`, `killed-at-first-look`, `cherry-decides`, `unknown-reads-free`,
   `relay-repeats`, `unmarked-record-said`) are each caught by the red of their promise, 9 of 9 (see the item's notes for
   the readings).
+- 2026-12-09, Archmagi (`RIMMANDRAKE_WATCH_PUBLISH_LINE_OUTSIDE_RUNS_TWO_MINUTES_NO_PROGRESS`): the 5 new offline
+  promises (fake clock + fake `/proc`: oldest waiting ticket age, 2-minute no-progress detection on door-timing/check
+  lines, verifier `oldest_uncovered_s` in `door-reads-refresh/reading.json`, explicit outcomes with unreachable =
+  `UNKNOWN`, and fenced kept-tree reclamation) went red on parent (5 FAIL), green on fix (14/14 promises covered, 0
+  red), and `--mutants` caught 25 of 25 plants.
