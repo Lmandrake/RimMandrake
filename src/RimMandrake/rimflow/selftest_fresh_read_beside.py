@@ -187,6 +187,9 @@ class ReaderTests(unittest.TestCase):
     def test_the_gemini_reader_runs_where_agy_is(self):
         self._gemini_route_cases("GeminiTransport", "GeminiRepair", "GeminiChoices")
 
+    def test_every_sealed_caller_gets_the_gemini_route(self):
+        self._gemini_route_cases("SealedCallers")
+
     def test_flagged_files_are_skipped(self):
         flags = {"code.py": "older", "selftest_example.py": "present"}
         unflagged = "other.py"
@@ -1191,6 +1194,10 @@ def t_the_gemini_reader_runs_where_agy_is():
     return ReaderTests("test_the_gemini_reader_runs_where_agy_is")
 
 
+def t_every_sealed_caller_gets_the_gemini_route():
+    return ReaderTests("test_every_sealed_caller_gets_the_gemini_route")
+
+
 def t_a_withdrawn_finding_ends_the_read():
     return ReaderTests("test_a_withdrawn_finding_ends_the_read_without_a_repair")
 
@@ -1254,6 +1261,7 @@ def main():
         t_a_sealed_record_names_the_provider_and_model_that_read(),
         t_the_repair_goes_back_to_the_reader_that_sealed(),
         t_the_gemini_reader_runs_where_agy_is(),
+        t_every_sealed_caller_gets_the_gemini_route(),
         t_a_withdrawn_finding_ends_the_read(),
         t_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired(),
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),

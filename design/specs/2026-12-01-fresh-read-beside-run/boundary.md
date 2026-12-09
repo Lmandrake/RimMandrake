@@ -117,6 +117,7 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   the finding stays sealed. Only the contract lines of the reader's answer count (a full sha, `WITHDRAWN <path>:` lines):
   agy's reply holds the narration between its tool calls too. The model is `FRESH_READER_GEMINI_MODEL`, else the
   Gemini lane's default.
+- **every-sealed-caller-gets-the-gemini-route.** `fresh_read_beside.py` itself exposes both sealed providers (`SEALED_PROVIDERS = ("codex", "gemini")`) through `read_with_gemini`, `repair_with_gemini`, `read_sealed` and `repair_sealed`, so every caller gets Gemini for both the sealed read and the sealed repair. `fresh_reader.py` routes both reads and repairs through `read_sealed` and `repair_sealed`; `tweak.py` routes both Codex and Gemini snapshot rereads through `read_sealed` and seals the provider on its receipt; `fast_add.py` accepts a Gemini-sealed read (PASS or repaired FIX) to clear the fresh-reader requirement. Item RIMMANDRAKE_EXTEND_FRESH_READER_TO_GEMINI_EQUAL_TO_CODEX (owner's widening order of 2026-12-09).
 
 ## LIFE CYCLES
 

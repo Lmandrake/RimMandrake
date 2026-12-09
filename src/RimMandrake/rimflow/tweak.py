@@ -595,9 +595,9 @@ needed. If the patch needs a different lane return {"decision":"refuse","case":"
 def provider_read(provider, packet):
     if isinstance(packet, dict):
         brief = "Read only the fixed files in the snapshot against their promises and tests. No tools.\n" + REVIEW_RULE
-        if provider == "codex":
-            _, value = FRB.read_with_codex(FRB.record_store(), packet, brief=brief,
-                                           name=FRB.job_name("Tweak review", packet.get("requested") or ()))
+        if provider in FRB.SEALED_PROVIDERS:
+            _, value = FRB.read_sealed(FRB.record_store(), packet, provider=provider, brief=brief,
+                                       name=FRB.job_name("Tweak review", packet.get("requested") or ()))
             return review_value(provider, value)
         prompt_text = brief + "\nRead the following snapshot. Return only the JSON verdict requested in your brief.\n" + json.dumps(packet)
     else:

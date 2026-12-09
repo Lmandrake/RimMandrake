@@ -533,6 +533,9 @@ def prepared_session(store, room, brief):
         return session
 
 
+SEALED_PROVIDERS = ("codex", "gemini")
+
+
 def read_with_codex(store, packet, *, brief=BRIEF, name=None):
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
     room = store / "room"
@@ -549,6 +552,25 @@ def read_with_codex(store, packet, *, brief=BRIEF, name=None):
     if text.startswith("```") and text.endswith("```"):
         text = text.partition("\n")[2][:-3].strip()
     return session, json.loads(text)
+
+
+def read_with_gemini(store, packet, *, brief=BRIEF, name=None, model=None, runner=None):
+    """One blind sealed read on Gemini (agy); delegates to fresh_read_gemini so every caller of this module gets it."""
+    import fresh_read_gemini as gemini
+    kw = {"brief": brief, "name": name, "model": model}
+    if runner is not None:
+        kw["runner"] = runner
+    return gemini.read_with_gemini(store, packet, **kw)
+
+
+def read_sealed(store, packet, *, provider="codex", brief=BRIEF, name=None, model=None, runner=None):
+    """Run one blind sealed read on `provider` ("codex" or "gemini"). -> (session, verdict dict)."""
+    who = str(provider or "codex").strip().lower()
+    if who == "codex":
+        return read_with_codex(store, packet, brief=brief, name=name)
+    if who == "gemini":
+        return read_with_gemini(store, packet, brief=brief, name=name, model=model, runner=runner)
+    raise CouldNotLook("no sealed reader on provider %r" % (provider,))
 
 
 class Withdrawn:
@@ -663,6 +685,28 @@ def repair_with_codex(root, store, records, hand=None):
     session, answer = codex_call(store / "room", prompt, resume=record["session"],
                                  name=job_name("Fresh read repair", findings, sha))
     return finish_repair(root, branch, head, record, session, answer)
+
+
+def repair_with_gemini(root, store, records, hand=None, runner=None):
+    """Continue a Gemini sealed reader session into its repair; delegates to fresh_read_gemini."""
+    import fresh_read_gemini as gemini
+    kw = {"hand": hand}
+    if runner is not None:
+        kw["runner"] = runner
+    return gemini.repair_with_gemini(root, store, records, **kw)
+
+
+def repair_sealed(root, store, records, hand=None, runner=None):
+    """Continue a sealed reader session into its repair on the provider that sealed it (default Codex for records
+    written before the Gemini route)."""
+    if not records:
+        raise CouldNotLook("no sealed record to repair")
+    who = str(((records[0].get("reader") or {}).get("provider")) or "codex").strip().lower()
+    if who == "codex":
+        return repair_with_codex(root, store, records, hand=hand)
+    if who == "gemini":
+        return repair_with_gemini(root, store, records, hand=hand, runner=runner)
+    raise CouldNotLook("no sealed repair on provider %r" % (who,))
 
 
 def finish_repair(root, branch, head, record, session, answer):

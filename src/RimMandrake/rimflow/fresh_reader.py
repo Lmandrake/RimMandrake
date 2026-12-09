@@ -326,7 +326,7 @@ def completed_paths(root, sha, paths):
     return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in normed)
 
 
-PROVIDERS = ("codex", "gemini")     # the order of asking: Codex first, as before; Gemini when Codex cannot read
+PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Codex first, as before; Gemini when Codex cannot read
 
 
 def provider_model(provider):
@@ -422,21 +422,14 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
 
 
 def reader_call(provider, packet, route, store, name):
-    """Run the reader of `provider` on the packet. -> (session, verdict)."""
-    if provider == "gemini":
-        import fresh_read_gemini as G
-        return G.read_with_gemini(store, packet, name=name, model=route.get("model"))
-    return beside.read_with_codex(store, packet, name=name)
+    """Run the reader of `provider` on the packet through fresh_read_beside. -> (session, verdict)."""
+    return beside.read_sealed(store, packet, provider=provider, name=name, model=route.get("model"))
 
 
 def repair_for(root, store, records, hand=None):
-    """The repair goes back to the provider that read: its sealed record names it, and a record with no reader name is
-    Codex's (every record before the Gemini route)."""
-    who = str(((records[0].get("reader") or {}).get("provider")) or "codex").lower()
-    if who == "gemini":
-        import fresh_read_gemini as G
-        return G.repair_with_gemini(root, store, records, hand=hand)
-    return beside.repair_with_codex(root, store, records, hand=hand)
+    """The repair goes back to the provider that read through fresh_read_beside: its sealed record names it, and a
+    record with no reader name is Codex's (every record before the Gemini route)."""
+    return beside.repair_sealed(root, store, records, hand=hand)
 
 
 def read_published(root, sha, paths, hand=None, router_fx=None):
