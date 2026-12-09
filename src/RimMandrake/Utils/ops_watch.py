@@ -2541,8 +2541,12 @@ def _c_disk(now, rules, ctx, f_pool, f_scr, f_seat):
                                               floor_gb=pr["floor_gb"], root_free_gb=pr["root_free_gb"])
                                             if pr.get("margin_gb") is not None else U(pr.get("floor_error") or "no floor", "GB"))
         out["disk.pool_oldest_h"] = M(pr["oldest_h"], "hours since the oldest pool clone was made")
+        # holds: what the reader saw in each stranded clone, so a one-pass ring can be told from real work afterwards
+        # (work_belt-20261209112455: two clean clones read stranded once, and the row kept only their paths)
+        holds = {r["path"]: r.get("holds") for r in ss.get("rows") or () if r.get("stranded")}
+        holds.update({r["name"]: r.get("unpushed") for r in pr.get("clones") or () if r.get("stranded")})
         out["disk.pool_breach"] = M(pr["breach"] + len(ss["stranded"]), "pool breaches: over count, under the disk floor, stranded unpushed clones",
-                                    stranded=pr["stranded"] + ss["stranded"], unpushed=pr["unpushed"])
+                                    stranded=pr["stranded"] + ss["stranded"], unpushed=pr["unpushed"], holds=holds)
     except Exception as e:
         out["disk.pool_breach"] = M(9999, "pool breaches", why="pool unreadable: %s" % str(e))
     out.update(f_seat.result())

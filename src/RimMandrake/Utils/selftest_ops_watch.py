@@ -438,6 +438,11 @@ import scratch_clone as _sc
 _sr._MIRROR_TIPS = _sc._MAIN_PRINTS = None
 dk = OW.c_disk(NOW, RULES, {})
 check("disk: a stranded clone under rm/scratch raises disk.pool_breach", dk["disk.pool_breach"]["v"] == 1, dk["disk.pool_breach"])
+# work_belt-20261209112455: one pass read two clean clones stranded and the series kept only their paths, so nobody could
+# say afterwards what the reader saw. The series row keeps each stranded clone's holds.
+check("disk: the breach row keeps what each stranded clone holds",
+      (dk["disk.pool_breach"].get("x") or {}).get("holds", {}).get(str(TMP / "scr" / "b")) == ["1 commit(s) on no remote"],
+      dk["disk.pool_breach"])
 shutil.rmtree(TMP / "scr")
 for _i in range(3):
     subprocess.run(["git", "init", "-q", str(TMP / "pool" / ("c%d" % _i))], check=True)
