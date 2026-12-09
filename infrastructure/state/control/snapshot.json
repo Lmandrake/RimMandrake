@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796806708.8806016,
+ "last_act_at": 1796808145.6318643,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 843,
+ "rev": 854,
  "schema": 1,
- "sent_at": 1796807528.9392624,
- "sent_at_utc": "2026-12-09T09:12:08Z",
+ "sent_at": 1796808428.940731,
+ "sent_at_utc": "2026-12-09T09:27:08Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -810,16 +810,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000769",
-   "at_pacific": "2026-12-07 02:35:02 AM PST",
-   "date": "2026-12-07",
-   "layer": "control",
-   "said": null,
-   "scope": "codex_lane:mod_builds_only",
-   "until": null,
-   "why": "test"
-  },
   {
    "act": "ct_000001",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
