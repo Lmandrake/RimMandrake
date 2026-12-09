@@ -197,6 +197,20 @@ def game_version_cases():
     ]
 
 
+def prune_depth_cases(tmp):
+    """NON_DEF_DIRS are folders of a load root that never hold a def file; a folder of that name under Defs/ does
+    (Defs/Sounds/*.xml), and the guard walks it in a game copy that is not a target (polish line of
+    design/specs/2026-11-27-deploy-listing)."""
+    root = os.path.join(tmp, "prune_depth")
+    for rel in ("Defs/Sounds/a.xml", "1.7/Defs/Textures/b.xml", "Textures/c.xml", "1.7/Sounds/d.xml"):
+        write(os.path.join(root, rel), "<Defs/>\n")
+    got = set(G.xml_files(root, prune=G.NON_DEF_DIRS))
+    return [("a def folder named like a non-def folder is walked (Defs/Sounds, 1.7/Defs/Textures)",
+             {"Defs/Sounds/a.xml", "1.7/Defs/Textures/b.xml"} <= got),
+            ("a non-def folder of a load root is still pruned (Textures, 1.7/Sounds)",
+             not ({"Textures/c.xml", "1.7/Sounds/d.xml"} & got))]
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="defguard-")
     try:
@@ -258,7 +272,7 @@ def main():
             ("after: guard clean for the moved mods", "! " not in out_after.split("def guard")[1]
              .split("\n\n")[0] if "def guard" in out_after else False),
             ("--with without --compose is an argparse error", str(rc_w).startswith("exit")),
-        ] + same_mod_cases(tmp) + dangling_alias_cases(tmp) + game_version_cases()
+        ] + same_mod_cases(tmp) + dangling_alias_cases(tmp) + game_version_cases() + prune_depth_cases(tmp)
         bad = 0
         for label, ok in cases:
             bad += not ok

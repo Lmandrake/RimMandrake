@@ -1,5 +1,5 @@
 {
- "_doc": "The FIRST plan file (./acct init writes it), and the rules of a timed pass that finds no valid plan file and no accepted revision in history.jsonl (account_plan.plan_in_force). After the first write the plan file is the one home: account_plan.py reads this file only for those two. Each number's danger and evidence: design/specs/2026-11-24-account-plan-one-file/boundary.md LIMITS.",
+ "_doc": "The FIRST plan (account_plan.first_plan): what `./acct init` writes into the control store. After that write the store's account_plan.* rows are the one home; a timed pass that cannot read them gets no plan from this file (account_plan.plan_in_force returns none, and the pass acts on the code's machine-safety floors). Each number's danger and evidence: design/specs/2026-11-24-account-plan-one-file/boundary.md LIMITS.",
  "plan": {
   "schema": 1,
   "rev": 0,

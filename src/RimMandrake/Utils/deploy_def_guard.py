@@ -96,12 +96,15 @@ def xml_files(root, prune=(), *, def_stats=None):
     while stack:
         rel_dir = stack.pop()
         folder = os.path.join(root, rel_dir) if rel_dir else root
-        in_defs = def_stats is not None and "Defs" in rel_dir.split(os.sep)
+        under_defs = "Defs" in rel_dir.split(os.sep)
+        in_defs = def_stats is not None and under_defs
+        # `prune` names folders of a load root; under Defs/ a folder of that name holds defs (Defs/Sounds/*.xml)
+        here_skip = DEPLOY_EXCLUDE_DIRS if under_defs else skip
         with listed_folder(folder, missing_ok=not rel_dir) as (fd, entries):
             for e in entries:
                 try:
                     if e.is_dir():
-                        if e.name not in skip and not e.is_symlink():
+                        if e.name not in here_skip and not e.is_symlink():
                             stack.append(os.path.join(rel_dir, e.name))
                     elif e.name.lower().endswith(".xml") and e.is_file():
                         path = os.path.join(folder, e.name)
