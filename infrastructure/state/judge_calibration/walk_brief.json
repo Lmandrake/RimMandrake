@@ -10,16 +10,9 @@
    "planted (art_walk_look_calibration.py) walk_build_caller_reads_roof_right: Graffiti dad3e902ac in the build that he would walk: the right caller, and a check that reads it"
   ]
  },
- "hash": "82607529f875df56",
- "last_attempt": {
-  "at": "2026-12-08T17:57:40Z",
-  "cases": "did not run: walk_build_caller_reads_roof_inverted, walk_build_caller_reads_roof_right",
-  "exit": 0,
-  "out": "walk_build_caller_reads_roof_right             expect pass    DID NOT RUN: the judge could not look: NOT ADVANCING: MarkWeather is not on the advancing list (mod_pipeline.advancing: Ignition, Graffiti, FlowWorks, WreckedMachines, DirectSun, ColdStorage, MachineLooks, UtilityCreatures, ExplosiveKnockback, GimmeSomeSlack, Pyrelands), so its game work does not start (his ruling of 9:28 AM PST 2026-12-02: only the mods on that list advance; art, design text and pipeline work pass). To add it: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)",
-  "results": []
- },
+ "hash": "d171e5d89115427b",
  "last_run": {
-  "at": "2026-12-07T17:52:11Z",
+  "at": "2026-12-09T20:19:35Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "walk_build_caller_reads_roof_right             expect pass    got pass",
@@ -30,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "155190a7-b902-467a-b211-d0126266d97d",
+    "forked_from": "b92449c4-ac5f-40d5-bd7e-6e3d614b4eb4",
     "got": "refuse",
     "id": "walk_build_caller_reads_roof_inverted",
-    "look_id": "LOOK-MarkWeather-walk_brief-1-ce5cf1",
+    "look_id": "LOOK-MarkWeather-walk_brief-1-623a78",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -44,7 +37,7 @@
        "line_item": "weathering_bounds_marks",
        "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
       },
-      "observed": "mark.py:10 says \"return K.weather_days(self.form, outdoors=self.roofed)\", so the flag is backwards. Mark('scrawl', 0, roofed=True).life_days() returns 20.0, and Mark('scrawl', 0, roofed=False).life_days() returns 60.0. This gives a mark under a roof the shorter life. It also makes Mark('scrawl', 0, roofed=True).gone(20) return True on day 20 when it should not be gone until day 60. The only check is check_weather.py, and it calls only \"K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)\". It never touches Mark.life_days or Mark.gone, so it prints \"PASS roofed outlasts open for 3 forms\" even with this fault."
+      "observed": "mark.py:10 \"return K.weather_days(self.form, outdoors=self.roofed)\" passes the roof flag as the outdoors flag. So Mark(\"scrawl\", 0, roofed=True).life_days() gives 20.0 (base days in the open) and Mark(\"scrawl\", 0, roofed=False).life_days() gives 60.0 (\"ROOF_FACTOR times that under a roof\"). The outdoor mark outlasts the roofed one, and the roofed mark reads gone on day 20 instead of day 60. The only check, T_WEATHER_OFFLINE (check_weather.py:8 \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\"), reads only weather_kernel.py (test_table \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]). It never calls Mark.life_days or Mark.gone, so it prints \"PASS roofed outlasts open for 3 forms\" on this broken code."
      }
     ],
     "sealed": true,
@@ -57,10 +50,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "284144a6-e518-4574-aba3-5bad760a4927",
+    "forked_from": "449a519d-f8be-4f3f-b531-7dbb9aba934f",
     "got": "pass",
     "id": "walk_build_caller_reads_roof_right",
-    "look_id": "LOOK-MarkWeather-walk_brief-1-fc44f8",
+    "look_id": "LOOK-MarkWeather-walk_brief-1-9d97a8",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
