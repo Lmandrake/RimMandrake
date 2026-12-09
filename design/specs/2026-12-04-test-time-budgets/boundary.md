@@ -141,6 +141,12 @@ A check holds a place inside a budget by its record: real catches per second of 
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
   pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. A non-file at a
   code path, or one that a hand changed during the sync itself, is left alone, and the overlay says so.
+- **runner_code_ref_reads_overlay_pointer.** `verified_pointer.running_code_ref(repo)` returns a `probe_result.Answer`:
+  `value(pointer)` when a runner clone (`rm.runsVerified=true`) holds overlaid code (or an unupdated overlay `head`)
+  behind `HEAD`, `value("HEAD")` when the clone is not a runner clone, has no overlay, has `HEAD` at or behind
+  `pointer`, or has zero overlaid paths at a matching `head`, and `could_not_look(cause)` when a runner clone's overlay
+  is unreadable, corrupt, missing its pointer commit, or diverged from `HEAD`. Callers checking whether a landed commit
+  runs on disk (`deadman_check.deployed_fix`, `ops_watch.code_holds`) compare against this ref rather than `HEAD`.
 - **runner_clone_leaves_mod_code_at_head.** A mod's own folder is the mod's build, not the pipeline's code. The overlay
   leaves at HEAD's bytes every path under `src/RimMandrake/<Folder>/` whose folder name starts with a capital letter
   (except `Utils`), and every path under `src/` outside `src/RimMandrake/`. So a mod's certificate reads the same in

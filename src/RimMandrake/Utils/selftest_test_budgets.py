@@ -986,6 +986,55 @@ def t_runner_clone_runs_verified_code():
        "a hand edit is never overwritten: %s" % kept)
 
 
+def t_runner_code_ref_reads_overlay_pointer():
+    fresh_root()
+    origin, work, runner, v1 = runner_fixture()
+    git(runner, "pull", "-q", "--ff-only", "origin", "main")
+    v2 = git(runner, "rev-parse", "HEAD")
+    # Non-runner clone runs HEAD's code.
+    got = VP.running_code_ref(work)
+    ok(got.ok and got.value == "HEAD", "non-runner clone reports HEAD: %r" % (got,))
+    git(runner, "config", VP.MARK_KEY, "true")
+    # Runner clone before any overlay is laid runs HEAD's code.
+    got = VP.running_code_ref(runner)
+    ok(got.ok and got.value == "HEAD", "runner clone with no overlay reports HEAD: %r" % (got,))
+    # Runner clone with overlay at v1 while HEAD is v2 reports v1.
+    VP.write(v1, ROOT)
+    quiet(VP.lay, runner, ROOT)
+    got = VP.running_code_ref(runner)
+    ok(got.ok and got.value == v1, "runner clone with v1 overlay over v2 HEAD reports v1: %r" % (got,))
+    # Data-only commit v3 on top of v2: with pointer moved to v2, paths is empty and head matches, so HEAD runs.
+    write(os.path.join(work, "infrastructure/state/data.txt"), "d3\n")
+    git(work, "add", "infrastructure/state/data.txt")
+    git(work, "commit", "-qm", "data only")
+    git(work, "push", "-q", "origin", "main")
+    git(runner, "pull", "-q", "--ff-only", "origin", "main")
+    v3 = git(runner, "rev-parse", "HEAD")
+    # Before re-laying overlay, overlay head (v2) != current HEAD (v3), so ref stays v1.
+    got = VP.running_code_ref(runner)
+    ok(got.ok and got.value == v1, "un-synced overlay head keeps pointer v1: %r" % (got,))
+    VP.write(v2, ROOT)
+    quiet(VP.lay, runner, ROOT)
+    got = VP.running_code_ref(runner)
+    ok(got.ok and got.value == "HEAD", "pointer v2 with only data commit v3 ahead (0 overlaid paths) reports HEAD: %r" % (got,))
+    # Overlay record with empty paths but stale head (HEAD moved past code commit without apply) still reports pointer.
+    ov = os.path.join(runner, ".git", VP.OVERLAY_FILE)
+    write(ov, json.dumps({"pointer": v1, "head": v1, "at": "", "paths": {}}))
+    got = VP.running_code_ref(runner)
+    ok(got.ok and got.value == v1, "stale overlay head with empty paths keeps pointer v1: %r" % (got,))
+    # Corrupt overlay record in a runner clone returns could_not_look.
+    write(ov, "{corrupt\n")
+    got = VP.running_code_ref(runner)
+    ok(not got.ok and got.kind == "could_not_look", "corrupt overlay record returns could_not_look: %r" % (got,))
+    os.remove(ov)
+    # HEAD behind pointer (empty overlay) reports HEAD.
+    git(runner, "reset", "-q", "--hard", v1)
+    VP.write(v3, ROOT)
+    quiet(VP.lay, runner, ROOT)
+    got = VP.running_code_ref(runner)
+    ok(got.ok and got.value == "HEAD", "HEAD behind pointer reports HEAD: %r" % (got,))
+
+
 def t_runner_clone_leaves_mod_code_at_head():
     """A mod's own folder is the mod's build, never the pipeline's code: the overlay leaves it at HEAD's bytes, so every
     clone hashes a mod's deciders alike. RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_EIGHT: the dispatch clone
@@ -1858,7 +1907,7 @@ def main():
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
-             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
+             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_displaced_move_keeps_overlay_recorded,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,

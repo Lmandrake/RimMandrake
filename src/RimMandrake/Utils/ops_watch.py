@@ -4963,13 +4963,19 @@ def stale_for_close(point, closes):
 
 
 def code_holds(root, sha):
-    """-> True when commit `sha` is in the history of `root`'s HEAD (the code that runs there), False when the clone knows
-    the commit and HEAD lacks it, None when it cannot say (no sha, no repo, a commit this clone does not know, git
-    failing). OPS_STEVE_SEATS_RESTORE_QTWK_NZXC: only False holds a reopen; None judges as before."""
+    """-> True when commit `sha` is in the history of the code running in `root` (`verified_pointer.running_code_ref`,
+    the overlay pointer in a runner clone, else HEAD), False when the clone knows the commit and the running code
+    lacks it, None when it cannot say (no sha, no repo, unreadable runner overlay, a commit this clone does not know,
+    git failing). OPS_STEVE_SEATS_RESTORE_QTWK_NZXC: only False holds a reopen; None judges as before."""
     if not sha or not isinstance(sha, str):
         return None
+    import verified_pointer as VP
+    ref_ans = VP.running_code_ref(str(root))
+    if not ref_ans.ok:
+        return None
+    ref = ref_ans.value
     try:
-        r = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True,
+        r = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", sha, ref], capture_output=True,
                            text=True, timeout=60, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.TimeoutExpired):
         return None

@@ -264,6 +264,46 @@ def laid_paths(repo):
     return {p for p, entries in _owned_entries(doc).items() if _matches(_file_entry(repo, p), entries)}
 
 
+def running_code_ref(repo):
+    """-> probe_result.Answer: value('HEAD' or overlay pointer sha) for the git ref whose pipeline code runs in
+    `repo`, or could_not_look(cause) when a runner clone's overlay or git state cannot be read.
+
+    In a runner clone (`rm.runsVerified=true`), `HEAD` moves ahead with data while pipeline code stays overlaid at
+    `rm-verified-overlay.json`'s `pointer`. Callers that ask whether a landed commit runs on disk
+    (`deadman_check.deployed_fix`, `ops_watch.code_holds`) compare against this ref rather than `HEAD`."""
+    rimflow_dir = os.path.join(HERE, "..", "rimflow")
+    if rimflow_dir not in sys.path:
+        sys.path.insert(0, rimflow_dir)
+    import probe_result as PR
+
+    try:
+        if not is_runner(repo):
+            return PR.value("HEAD")
+        doc, failure = _read_json(_overlay_path(repo))
+    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+        return PR.could_not_look(f"cannot read runner overlay state for {repo}: {e}")
+    if failure == "none yet":
+        return PR.value("HEAD")
+    if failure:
+        return PR.could_not_look(f"runner overlay unreadable for {repo}: {failure}")
+    ptr = doc.get("pointer")
+    if not isinstance(ptr, str) or not ptr:
+        return PR.could_not_look(f"runner overlay for {repo} lacks a pointer commit")
+    try:
+        head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+        return PR.could_not_look(f"cannot read HEAD of {repo}: {e}")
+    if not head or not _has_commit(repo, ptr):
+        return PR.could_not_look(f"runner overlay pointer {ptr[:12]} is not a commit in {repo}")
+    if head == ptr or _git(repo, "merge-base", "--is-ancestor", head, ptr, check=False).returncode == 0:
+        return PR.value("HEAD")
+    if _git(repo, "merge-base", "--is-ancestor", ptr, head, check=False).returncode != 0:
+        return PR.could_not_look(f"runner overlay pointer {ptr[:12]} is not an ancestor of HEAD {head[:12]}")
+    if doc.get("paths") or doc.get("pending") or doc.get("head") != head:
+        return PR.value(ptr)
+    return PR.value("HEAD")
+
+
 def pointer_code_paths(repo, paths, root=None):
     """-> the subset of `paths` in a runner clone that are code paths (or held rules files) whose working-tree bytes
     match the last-verified pointer's commit or the overlay record's pointer.

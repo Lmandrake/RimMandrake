@@ -75,3 +75,12 @@ LIVE_RESTORE_* tickets in 30 minutes. One timer stopped under 45 fixes reopened 
   `rm-maturation-dispatch.timer`'s `reading.json` went 2800 s stale; 22 promises written with `/mnt/d/...` grouped into
   `LIVE_RESTORE_RM_MATURATION_DISPATCH`, while `RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING` used
   `D:\...` for the same file and reopened alone as a separate death.
+- **deployed-fix-checks-runner-overlay-pointer.** `deployed_fix` (called by `_confirmed_failures` in `sweep`) checks
+  whether a closed fix `sha` is an ancestor of the runner clone's running code commit
+  (`verified_pointer.running_code_ref`), not `HEAD`. When a runner clone (`rm.runsVerified=true`) holds an older
+  verified-pointer overlay behind `HEAD`, `deployed_fix` returns `False` for commits after the overlay pointer so
+  `sweep` keeps the item pending and never reopens it; once the overlay pointer includes `sha` (or on a non-runner
+  clone), `deployed_fix` returns `True`. An unreadable overlay in a runner clone returns `False`. Why: on 2026-12-09,
+  `RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND` closed at `793013eb2b2d` while `/home/mandrake/rm/dispatch`
+  ran the `3a323b5fe64d` overlay; `deployed_fix` checked `HEAD`, falsely read the fix as deployed, and reopened the
+  item at 09:48 PST.

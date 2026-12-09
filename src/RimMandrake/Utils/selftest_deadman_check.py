@@ -693,6 +693,91 @@ def t_pending_members_do_not_clear_a_shared_outage():
     DM.sweep_file().unlink(missing_ok=True)
 
 
+def t_deployed_fix_checks_runner_overlay_pointer():
+    """2026-12-09 (RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND): the fix closed at 793013eb2b2d while
+    /home/mandrake/rm/dispatch was a verified-pointer runner clone (rm.runsVerified=true) whose HEAD held 793013eb2b2d
+    but whose overlay still ran 3a323b5fe64d. deployed_fix checked HEAD instead of the overlay pointer, read the fix
+    as deployed, and reopened the item after two sweeps."""
+    import subprocess as SP
+    import verified_pointer as VP
+
+    DM.sweep_file().unlink(missing_ok=True)
+    repo = TMP / "runner_overlay_repo"
+    rm_root = TMP / "runner_overlay_root"
+    repo.mkdir(parents=True, exist_ok=True)
+    rm_root.mkdir(parents=True, exist_ok=True)
+
+    def git(*a):
+        return SP.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                      capture_output=True, text=True, check=True, timeout=60).stdout.strip()
+
+    git("init", "-q", "-b", "main")
+    code = repo / "src/RimMandrake/Utils/account_plan.py"
+    code.parent.mkdir(parents=True, exist_ok=True)
+    code.write_text("v = 1\n", encoding="utf-8")
+    git("add", "src/RimMandrake/Utils/account_plan.py")
+    git("commit", "-qm", "v1: before fix")
+    v1 = git("rev-parse", "HEAD")
+
+    code.write_text("v = 2\n", encoding="utf-8")
+    git("add", "src/RimMandrake/Utils/account_plan.py")
+    git("commit", "-qm", "v2: landed fix")
+    v2 = git("rev-parse", "HEAD")
+
+    git("config", VP.MARK_KEY, "true")
+    VP.write(v1, str(rm_root), why="fixture pointer at v1")
+    n_laid, why = VP.lay(str(repo), str(rm_root), say=lambda _m: None)
+    check(why is None and n_laid == 1,
+          "deployed-fix-checks-runner-overlay-pointer: fixture laid v1 overlay over v2 HEAD (%r, %r)" % (n_laid, why))
+
+    fake_here = repo / "src/RimMandrake/Utils"
+    line = "unit=account-plan.timer reading=/tmp/mod_live_count.json max_age=20m"
+    it = It(live=line)
+    it.closed_sha = v2
+    calls = []
+
+    def filer(todo, _conf):
+        calls.extend(todo)
+        return {}
+
+    keep_here = DM.HERE
+    try:
+        DM.HERE = fake_here
+        check(DM.deployed_fix(v2, line) is False,
+              "deployed-fix-checks-runner-overlay-pointer: v2 in HEAD but absent from v1 overlay is not deployed")
+        check(DM.deployed_fix(v1, line) is True,
+              "deployed-fix-checks-runner-overlay-pointer: v1 present in the v1 overlay is deployed")
+        r1 = DM.sweep(NOW, filer, {"FIX": it}, [], {}, lambda _l: "reading stale")
+        r2 = DM.sweep(NOW + 900, filer, {"FIX": it}, [], {}, lambda _l: "reading stale")
+        check(not calls and r1["pending"] == ["FIX"] and r2["pending"] == ["FIX"],
+              "deployed-fix-checks-runner-overlay-pointer: two sweeps on overlaid runner keep item pending, no reopen")
+
+        # Advance the verified pointer to v2: now v2 really runs and two consecutive failures reopen it.
+        VP.write(v2, str(rm_root), why="fixture pointer at v2")
+        VP.lay(str(repo), str(rm_root), say=lambda _m: None)
+        check(DM.deployed_fix(v2, line) is True,
+              "deployed-fix-checks-runner-overlay-pointer: once overlay pointer reaches v2, deployed_fix is True")
+        DM.sweep(NOW + 1800, filer, {"FIX": it}, [], {}, lambda _l: "reading stale")
+        check(not calls, "deployed-fix-checks-runner-overlay-pointer: first deployed failure starts streak")
+        DM.sweep(NOW + 2700, filer, {"FIX": it}, [], {}, lambda _l: "reading stale")
+        check([c["item"] for c in calls] == ["FIX"],
+              "deployed-fix-checks-runner-overlay-pointer: second deployed failure reopens the item")
+
+        # Corrupt overlay record in a runner clone fails closed (False), never falsely reopening.
+        (repo / ".git" / VP.OVERLAY_FILE).write_text("{corrupt\n", encoding="utf-8")
+        check(DM.deployed_fix(v2, line) is False,
+              "deployed-fix-checks-runner-overlay-pointer: unreadable overlay in runner clone returns False")
+
+        # Non-runner clone uses HEAD directly (must stay green).
+        (repo / ".git" / VP.OVERLAY_FILE).unlink()
+        git("config", "--unset", VP.MARK_KEY)
+        check(DM.deployed_fix(v2, line) is True,
+              "deployed-fix-checks-runner-overlay-pointer: non-runner clone checks HEAD")
+    finally:
+        DM.HERE = keep_here
+        DM.sweep_file().unlink(missing_ok=True)
+
+
 def main():
     j = DM.judge({"ops_watch": NOW - 600, "dispatcher": NOW - 60}, NOW)
     check(j == {"ops_watch": None, "dispatcher": None}, "fresh stamps: both alive")
@@ -757,7 +842,8 @@ def main():
               t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item, t_a_stale_reading_is_no_restart_wait,
               t_a_timer_awaiting_its_first_firing_after_boot_waits, t_windows_and_wsl_paths_group_into_one_outage,
               t_remote_stevedesktop_deployment_is_read_from_runner,
-              t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage):
+              t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage,
+              t_deployed_fix_checks_runner_overlay_pointer):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises on the base code is a red, not a crash of the rest

@@ -135,8 +135,47 @@ def test_code_holds_on_real_git():
     ok(holds(repo, None) is None and holds(TMP / "no_repo", base) is None, "no sha, or no repo: unknown (None)")
 
 
+def test_code_holds_reads_runner_overlay_pointer():
+    import verified_pointer as VP
+    repo = TMP / "runner_repo"
+    rm_root = TMP / "runner_root"
+    repo.mkdir()
+    rm_root.mkdir()
+
+    def git(*a):
+        return subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                              capture_output=True, text=True, check=True).stdout.strip()
+
+    git("init", "-q", "-b", "main")
+    code = repo / "src/RimMandrake/Utils/sample.py"
+    code.parent.mkdir(parents=True, exist_ok=True)
+    code.write_text("x = 1\n", encoding="utf-8")
+    git("add", "src/RimMandrake/Utils/sample.py")
+    git("commit", "-qm", "v1")
+    v1 = git("rev-parse", "HEAD")
+
+    code.write_text("x = 2\n", encoding="utf-8")
+    git("add", "src/RimMandrake/Utils/sample.py")
+    git("commit", "-qm", "v2")
+    v2 = git("rev-parse", "HEAD")
+
+    git("config", VP.MARK_KEY, "true")
+    VP.write(v1, str(rm_root), why="fixture v1")
+    VP.lay(str(repo), str(rm_root), say=lambda _m: None)
+    ok(OW.code_holds(repo, v1) is True, "runner clone with v1 overlay holds v1")
+    ok(OW.code_holds(repo, v2) is False, "runner clone with v1 overlay over v2 HEAD lacks v2")
+
+    (repo / ".git" / VP.OVERLAY_FILE).write_text("{corrupt\n", encoding="utf-8")
+    ok(OW.code_holds(repo, v2) is None, "corrupt overlay in runner clone returns None (unknown)")
+
+    (repo / ".git" / VP.OVERLAY_FILE).unlink()
+    git("config", "--unset", VP.MARK_KEY)
+    ok(OW.code_holds(repo, v2) is True, "non-runner clone holds HEAD commit v2")
+
+
 if __name__ == "__main__":
-    for fn in (test_instance_holds_until_deployed, test_unknown_is_unchanged, test_code_holds_on_real_git):
+    for fn in (test_instance_holds_until_deployed, test_unknown_is_unchanged, test_code_holds_on_real_git,
+               test_code_holds_reads_runner_overlay_pointer):
         fn()
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     sys.exit(1 if FAILS else 0)

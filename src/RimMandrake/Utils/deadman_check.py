@@ -544,7 +544,9 @@ def known_ids():
 
 
 def deployed_fix(sha, line):
-    """The dispatch checkout runs the watches. Read the explicit host when the promise names one."""
+    """The dispatch checkout runs the watches. Read the explicit host when the promise names one.
+    In a local runner clone (`rm.runsVerified=true`), compare against the running code ref
+    (`verified_pointer.running_code_ref`) so an unpromoted fix in HEAD behind an older overlay is not read as deployed."""
     import live_line
     try:
         host = live_line.parse(line).get("host")
@@ -553,7 +555,14 @@ def deployed_fix(sha, line):
             repo = "/home/mandrake/rm/runner"
         else:
             repo = str(HERE.parents[2]) if runner is subprocess.run else "/home/mandrake/rm/dispatch"
-        return runner(["git", "-C", repo, "merge-base", "--is-ancestor", sha, "HEAD"],
+        ref = "HEAD"
+        if runner is subprocess.run:
+            import verified_pointer as VP
+            ref_ans = VP.running_code_ref(repo)
+            if not ref_ans.ok:
+                return False
+            ref = ref_ans.value
+        return runner(["git", "-C", repo, "merge-base", "--is-ancestor", sha, ref],
                       capture_output=True, timeout=60, stdin=subprocess.DEVNULL).returncode == 0
     except (OSError, ValueError, subprocess.SubprocessError):
         return False
