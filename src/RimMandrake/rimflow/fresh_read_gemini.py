@@ -68,9 +68,9 @@ def parse_reply(result, who="Gemini reader (agy)"):
     said = "; ".join(x for x in (err, (reply or {}).get("response") if isinstance(reply, dict) and
                                  reply.get("status") != "SUCCESS" else None) if x)
     if result.returncode or not isinstance(reply, dict):
-        raise CouldNotLook("%s exited %s: %s" % (who, result.returncode, said or out[-300:] or "no output"))
+        raise CouldNotLook("%s exited %s: %s" % (who, result.returncode, said or out[-300:] or "no output"))  # cut-ok: error tail
     if reply.get("status") != "SUCCESS" or not reply.get("conversation_id") or not isinstance(reply.get("response"), str):
-        raise CouldNotLook("%s returned no result (status %s): %s" % (who, reply.get("status"), said or out[-300:]))
+        raise CouldNotLook("%s returned no result (status %s): %s" % (who, reply.get("status"), said or out[-300:]))  # cut-ok: error tail
     return reply["conversation_id"], reply["response"]
 
 
@@ -86,7 +86,7 @@ def verdict_of(text):
             continue
         if isinstance(value, dict):
             return value
-    raise CouldNotLook("the Gemini reader's answer is no JSON verdict: " + text[:200])
+    raise CouldNotLook("the Gemini reader's answer is no JSON verdict: " + text[:200])  # cut-ok: error preview
 
 
 def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner=subprocess.run):
