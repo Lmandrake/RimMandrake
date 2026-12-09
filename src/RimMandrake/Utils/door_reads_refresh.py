@@ -87,6 +87,16 @@ def _write_json(path, doc):
     os.replace(tmp, path)
 
 
+def _beat(state_path):
+    """A batch ended: restart the age of reading.json, the unit's live reading. A pass of hundreds of tests runs for
+    hours and writes the reading only at its end; on 2026-12-08 the live check (max_age 2h) read that healthy run as
+    broken. The content stays the last finished reading; only its age says "a refresh is alive". Absent: nothing to age."""
+    try:
+        os.utime(os.path.join(os.path.dirname(state_path), "reading.json"))
+    except OSError:
+        pass
+
+
 def _read_json(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -414,6 +424,7 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
             done.update(c["test"] for c in part)
             state["done"] = sorted(done)
             _write_json(state_path, state)
+            _beat(state_path)
         after = _states(store, todo, blobs)
         reading["made_fresh"] = sum(after[c["test"]] == "fresh" for c in todo)
 

@@ -529,6 +529,32 @@ def t_refresh_rechecks_load_between_batches():
         assert "load rose after the first batch" in (reading["stopped"] or ""), reading
 
 
+def t_a_long_refresh_pass_keeps_its_reading_alive():
+    """A refresh pass of hundreds of tests runs for hours and writes reading.json only at its end. On 2026-12-08 the live
+    check of rm-door-reads-refresh.timer (reading max_age=2h) read the healthy, still-running refresh as broken: the
+    reading was 8976 s old. Each batch is a sign of life, so the reading's age must restart at every batch."""
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        run_refresh(tmp, work)
+        reading_path = Path(tmp, RR.STATE, "reading.json")
+        push_change(seed, "lib_a.py", "A = 2\n", "change lib_a")
+        push_change(seed, "lib_b.py", "B = 2\n", "change lib_b")
+        long_ago = time.time() - 3 * 3600
+        os.utime(reading_path, (long_ago, long_ago))
+        ages, real_run = [], RR._run
+
+        def run_batch(tree, checks, timeout_s):
+            ages.append(time.time() - reading_path.stat().st_mtime)
+            return real_run(tree, checks, timeout_s)
+
+        with patch.object(RR, "_run", run_batch):
+            reading, _ = run_refresh(tmp, work, batch=1)
+        assert sorted(reading["ran"]) == ["t_a.py", "t_b.py"] and len(ages) == 2, (reading, ages)
+        assert ages[1] < 600, "the reading was %d s old while the refresh was still running its second batch" % ages[1]
+
+
 def t_refresh_records_checkout_failure():
     import door_reads_refresh as RR
 
@@ -652,7 +678,7 @@ TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_o
          t_a_refused_publish_is_recorded, t_record_failure_never_stops_a_publish, t_no_record_from_a_fixture_by_default, t_record_warning_failure_never_escapes,
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
          t_refresh_red_is_not_a_failed_unit, t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
-         t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
+         t_refresh_records_checkout_failure, t_a_long_refresh_pass_keeps_its_reading_alive, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
          t_refresh_runs_under_the_door_bypass, t_refresh_finishes_a_pass_on_one_tip, t_refresh_yields_to_a_waiting_tip_check,
          t_refresh_reads_its_oldest_uncovered_landing, t_a_bounded_refresh_runs_past_the_load_line,
          t_a_bounded_run_keeps_its_flag_from_its_tests, t_footer_lands_pipeline_code_once)
@@ -690,6 +716,7 @@ def mutants():
         (t_refresh_makes_stale_records_fresh, patch.object(RR.DR, "freshness", lambda *a: ("fresh", None))),
         (t_refresh_red_raises_the_alarm_with_its_range, patch.object(RR, "_run", lambda *a: ({}, set()))),
         (t_refresh_runs_only_under_the_load_line, patch.object(RR, "_load_stop", lambda bounded_run=None: None)),
+        (t_a_long_refresh_pass_keeps_its_reading_alive, patch.object(RR, "_beat", lambda state_path: None)),
         (t_refresh_takes_no_tree_check_slot, patch.object(RR.P, "full_head_tree", tree_in_a_slot)),
         (t_refresh_retries_a_lost_fetch_race, patch.object(RR, "FETCH_TRIES", 1)),
         (t_footer_lands_pipeline_code_once, patch.object(DH, "FOOTER", DH.FOOTER.replace("Land pipeline code once",
