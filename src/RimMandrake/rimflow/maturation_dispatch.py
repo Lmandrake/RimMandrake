@@ -3599,11 +3599,18 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
         if r.returncode:
             raise RuntimeError("calibrate exit %d: %s" % (r.returncode, res["out"]))
         status = {}
+        stale = {}
         for fam in families:
             with open(os.path.join(clone, reg, fam + ".json"), encoding="utf-8") as fh:
                 row_data = json.load(fh)
-                status[fam] = (row_data.get("status") if isinstance(row_data, dict) else None) or "UNTESTED"
+            if isinstance(row_data, dict):
+                status[fam] = row_data.get("status") or "UNTESTED"
+                stale[fam] = bool(row_data.get("hash") != RCON.brief_hash(row_data.get("brief") or [], clone))
+            else:
+                status[fam] = "UNTESTED"
+                stale[fam] = True
         res["status"] = status
+        res["stale"] = stale
         g = runner(["git", "status", "--porcelain", "--untracked-files=no"], cwd=clone, timeout=120, **kw)  # budget: class=call
         if g.returncode:
             raise RuntimeError("git status exit %d: %s" % (g.returncode, g.stderr))
@@ -3626,11 +3633,21 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
                    "before it launches a card look (RIMMANDRAKE_FIX_BLIND_LOOK_REFUSED_EVERY_BAR_ON_PACKET_FAULTS), "
                    "at the code the tick runs (%s)." % (code or "HEAD"))
             if watch:
-                msg = ("judge calibration: %s calibrated after its words changed (%s; dispatch unit %s)"
-                       % (",".join(families), ", ".join("%s %s" % kv for kv in sorted(status.items())), unit))
-                why = ("judge_calibration_watch.py started this unit because the judge's own words changed since its last "
-                       "calibration (RIMMANDRAKE_KEEP_JUDGE_AUTHORITY_WHEN_A_NEARBY_FILE_CHANGES); the row keeps its "
-                       "earned status until this run ends, and only a FAILED result removes it.")
+                if any(stale.values()):
+                    parts = ["%s %s%s" % (k, v, " (stale: no verdict)" if stale.get(k) else "")
+                             for k, v in sorted(status.items())]
+                    msg = ("judge calibration: %s attempt recorded with no verdict (%s; dispatch unit %s)"
+                           % (",".join(families), ", ".join(parts), unit))
+                    why = ("judge_calibration_watch.py started this unit because the judge's own words changed since "
+                           "its last calibration (RIMMANDRAKE_KEEP_JUDGE_AUTHORITY_WHEN_A_NEARBY_FILE_CHANGES); the "
+                           "attempt gave no verdict, so the row records last_attempt and keeps its earlier status "
+                           "until renewed.")
+                else:
+                    msg = ("judge calibration: %s calibrated after its words changed (%s; dispatch unit %s)"
+                           % (",".join(families), ", ".join("%s %s" % kv for kv in sorted(status.items())), unit))
+                    why = ("judge_calibration_watch.py started this unit because the judge's own words changed since its last "
+                           "calibration (RIMMANDRAKE_KEEP_JUDGE_AUTHORITY_WHEN_A_NEARBY_FILE_CHANGES); the row keeps its "
+                           "earned status until this run ends, and only a FAILED result removes it.")
             p = runner(["./publish", "-m", msg, "-m", why] + rels,
                        cwd=clone, timeout=21600, **kw)  # budget: class=publish
             out = (p.stdout or "") + (p.stderr or "")

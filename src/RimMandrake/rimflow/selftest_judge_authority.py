@@ -339,9 +339,13 @@ def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
             json.dump({"brief": ["src/words.md"], "status": "CALIBRATED", "hash": "old"}, f)
         calls = []
 
+        brief_h = RC.brief_hash(["src/words.md"], clone)
+
         def run(argv, cwd=None, **kw):
             calls.append(list(argv))
             if "calibrate" in argv:
+                with open(os.path.join(clone, reg, "fam.json"), "w") as fh:
+                    json.dump({"brief": ["src/words.md"], "status": "CALIBRATED", "hash": brief_h}, fh)
                 return subprocess.CompletedProcess(argv, 0, "fam CALIBRATED\n", "")
             if argv[:2] == ["git", "status"]:
                 return subprocess.CompletedProcess(argv, 0, " M %s/fam.json\n M %s/other.json\n M design/specs/x/judge_agreement.md\n" % (reg, reg), "")
@@ -356,7 +360,9 @@ def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
         check("the watch unit calibrates its one family at the key the watch computed and publishes only that row",
               res["published"] == "abc1234" and not res["error"] and len(pub) == 1
               and "%s/fam.json" % reg in pub[0] and "%s/other.json" % reg not in pub[0]
-              and "judge calibration" in pub[0][2] and [a for a in calls if "calibrate" in a][0][-2:] == ["--model", "fam"],
+              and "calibrated after its words changed" in pub[0][2]
+              and res.get("stale") == {"fam": False}
+              and [a for a in calls if "calibrate" in a][0][-2:] == ["--model", "fam"],
               (res, calls))
         back = [a for a in calls if a[:2] == ["git", "checkout"]]
         check("a tracked file that the calibrate run rewrote outside the row (the agreement table) goes back to HEAD, so the "
@@ -366,6 +372,32 @@ def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
         check("its result is in the watch's own folder, not the card look's result.json",
               os.path.isfile(os.path.join(MD.watch_cal_dir(), "fam.json"))
               and not os.path.isfile(os.path.join(MD.look_cal_dir(), "result.json")))
+        # When calibrate records only last_attempt and leaves hash stale (no verdict, like Dec 8 live_game/walk_brief),
+        # look_cal_worker marks the family stale and does not publish a false "calibrated after its words changed" message.
+        calls.clear()
+        with open(os.path.join(clone, reg, "fam.json"), "w") as fh:
+            json.dump({"brief": ["src/words.md"], "status": "CALIBRATED", "hash": "old"}, fh)
+
+        def run_no_verdict(argv, cwd=None, **kw):
+            calls.append(list(argv))
+            if "calibrate" in argv:
+                with open(os.path.join(clone, reg, "fam.json"), "w") as fh:
+                    json.dump({"brief": ["src/words.md"], "status": "CALIBRATED", "hash": "old",
+                               "last_attempt": {"cases": "did not run: case_1"}}, fh)
+                return subprocess.CompletedProcess(argv, 0, "fam CALIBRATED (stale)\n", "")
+            if argv[:2] == ["git", "status"]:
+                return subprocess.CompletedProcess(argv, 0, " M %s/fam.json\n" % reg, "")
+            if argv[0] == "./publish":
+                return subprocess.CompletedProcess(argv, 0, "PUBLISHED def5678\n", "")
+            raise AssertionError(argv)
+        res_nv = MD.look_cal_worker(["fam"], key, "rm-judge-cal-nv", runner=run_no_verdict,
+                                    take=lambda item: (clone, "made"), watch=True)
+        pub_nv = [a for a in calls if a[0] == "./publish"]
+        check("a watch unit that recorded only last_attempt marks stale and never claims calibrated after its words changed",
+              res_nv["published"] == "def5678" and res_nv.get("stale") == {"fam": True}
+              and len(pub_nv) == 1 and "attempt recorded with no verdict" in pub_nv[0][2]
+              and "stale" in pub_nv[0][2] and "calibrated after its words changed" not in pub_nv[0][2],
+              (res_nv, pub_nv))
         calls.clear()
         bad = MD.look_cal_worker(["fam"], "fam:0000000000000000", "rm-judge-cal-2", runner=run,
                                  take=lambda item: (clone, "made"), watch=True)
@@ -417,12 +449,22 @@ def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
             "machines": {
                 "Archmagi": {"live_account": "steven", "free_slots": 4, "gate": True, "gate_why": None,
                              "load_open": True, "gemini_account": None, "gemini_why": "off"},
+                "SteveDesktop": {"live_account": "steven", "free_slots": 4, "gate": True, "gate_why": None,
+                                 "load_open": True, "gemini_account": None, "gemini_why": "off"},
             },
             "lanes": {}, "route_marks": [], "reservations": [],
         }
+        local_host = JB._local_machine() if hasattr(JB, "_local_machine") else WR.ARCH
+        peer_host = WR.STEVE if local_host == WR.ARCH else WR.ARCH
 
         with patch.object(WR, "collect", return_value=snap), \
                 patch("test_process.under_test", return_value=False):
+            # 0. Pipeline calibration routes to the local host where judge_beside._judge_process actually launches Claude
+            p_route = JB.route_judge_look("PitFittings", "live_game", model="opus", game="saved-captures",
+                                          work="pipeline", snapshot=snap)
+            check("pipeline calibration pins its route to the local host (%s), not peer %s" % (local_host, peer_host),
+                  p_route.get("machine") == local_host and p_route.get("provider") == "Claude", p_route)
+
             # 1. Planted calibrations for non-advancing mods (PitFittings, MarkWeather, DrakeFacings) pass and seal verdicts
             for fam, helper in (("live_game", SLJ), ("repaired_check", SLJ), ("blind_round", SLJ),
                                 ("code_fix", SLJ), ("walk_brief", SAW), ("art", SAW)):
@@ -484,22 +526,26 @@ def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
                       and any("selftest global stop" in ln for ln in lines),
                       (st, why, len(fake.calls), lines))
 
-            # 6. claude_pause in the router snapshot refuses before JB.prepare launches any model call
+            # 6. claude_pause on the local host refuses before JB.prepare launches any model call, even when the peer
+            # host is open (a local _judge_process run must never bypass the local host's pause or account line).
             C.switch("all", False, "lift selftest global stop", p=db)
             paused_snap = json.loads(json.dumps(snap))
-            paused_snap["machines"]["Archmagi"]["claude_pause"] = "Claude start pause: on (selftest)"
-            paused_snap["machines"]["SteveDesktop"] = {
-                "live_account": "steven", "free_slots": 4, "gate": True, "gate_why": None,
-                "load_open": True, "gemini_account": None, "gemini_why": "off",
-                "claude_pause": "Claude start pause: on (selftest)",
-            }
+            paused_snap["machines"][local_host]["claude_pause"] = "Claude start pause: on (selftest)"
+            paused_snap["machines"][peer_host].pop("claude_pause", None)
             with patch.object(WR, "collect", return_value=paused_snap):
                 for fam, helper in (("live_game", SLJ), ("walk_brief", SAW)):
                     st, why, _res, fake, lines, code = helper.run_family(fam, lambda bad: "right")
-                    check("%s: claude_pause refuses before JB.prepare launches any model call" % fam,
+                    check("%s: local claude_pause refuses before JB.prepare launches any model call (even with peer open)" % fam,
                           code == 0 and st == "UNTESTED" and fake.calls == []
                           and any("Claude start pause" in ln for ln in lines),
                           (st, why, len(fake.calls), lines))
+            # Stays green: a pause only on the peer host does not block pipeline calibration on the open local host.
+            peer_paused_snap = json.loads(json.dumps(snap))
+            peer_paused_snap["machines"][peer_host]["claude_pause"] = "Claude start pause: on (peer only)"
+            with patch.object(WR, "collect", return_value=peer_paused_snap):
+                st_ok, why_ok, _res_ok, _fake_ok, lines_ok, code_ok = SLJ.run_family("live_game", lambda bad: "right")
+                check("live_game: peer-only claude_pause still allows pipeline calibration on the open local host",
+                      code_ok == 0 and st_ok == "CALIBRATED", (st_ok, why_ok, lines_ok))
 
             # 7. Real game JB.prepare for a non-advancing mod is refused NOT ADVANCING before launching any model call
             C.switch("mod:PitFittings", False, "lift selftest mod pause", p=db)

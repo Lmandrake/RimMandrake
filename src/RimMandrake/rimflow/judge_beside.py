@@ -772,6 +772,15 @@ def _collect_maker_sessions(maker_session=None, base_env=None):
     return out
 
 
+def _local_machine():
+    """-> work_router machine name for this host ('Archmagi' or 'SteveDesktop')."""
+    import socket
+    import work_router as WR
+
+    host = socket.gethostname().strip().lower()
+    return WR.STEVE if "steve" in host else WR.ARCH
+
+
 def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=None, maker_session=None,
                      work=None, binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None):
     """Ask the work router for a blind judge route when `router.binds` is on (Step 3).
@@ -800,6 +809,10 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
         pins["game"] = game
     if machine:
         pins["machine"] = machine
+    elif is_pipeline:
+        # Pipeline calibrations launch `_judge_process` locally on this host, so route against this host's own
+        # pause and account state rather than borrowing room from a peer host.
+        pins["machine"] = _local_machine()
     req = {
         "item": f"judge:{mod}:{kind}",
         "kind": "judge",

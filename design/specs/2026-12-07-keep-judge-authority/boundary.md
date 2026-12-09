@@ -58,20 +58,24 @@ registry, a temp brief file and a fake launcher.
 
 - **the-watch-unit-calibrates-one-family-and-publishes-its-row.** The watch unit (`maturation_dispatch.py
   look-cal <family> --watch`, `look_cal_worker(..., watch=True)`) checks that the clone's brief hash matches the
-  watch key before spending. The watch unit then runs `calibrate --model <family>`, publishes only that family's row,
-  and writes the result under the watch's own folder, never the card look's `result.json`.
+  watch key before spending. The watch unit then runs `calibrate --model <family>`, records each family's post-run
+  `stale` state against the clone's brief hash, publishes only that family's row, and writes the result under the
+  watch's own folder, never the card look's `result.json`. When an attempt gives no verdict, the row records only
+  `last_attempt` and stays stale. The publish message then reports an attempt with no verdict instead of claiming the
+  family calibrated after its words changed.
 
 - **a-planted-look-calibration-passes-the-one-mod-rule-as-pipeline-work.** A look calibration on planted cases
   (`look_judge_calibration.py`, `art_walk_look_calibration.py`) routes through `judge_beside.prepare` and
-  `judge_beside.look` with `work="pipeline"`, no pinned live game, and no mod or stage game-content scope, so it
-  passes `one_mod_rule` and mod/stage pauses even when its fixture mod (`PitFittings`, `MarkWeather`, `DrakeFacings`)
+  `judge_beside.look` with `work="pipeline"`, no pinned live game, no mod or stage game-content scope, and the local
+  host pinned as `machine` when no explicit machine is given (since `judge_beside._judge_process` runs locally), so
+  it passes `one_mod_rule` and mod/stage pauses even when its fixture mod (`PitFittings`, `MarkWeather`, `DrakeFacings`)
   is not on `mod_pipeline.advancing` and runs to a sealed verdict; watch units (`maturation_dispatch.look_cal_unit(...,
   watch=True)`) likewise launch with `work="pipeline"` and no `stage:blind_challenge` scope. Real game work of the same
   mod (without `work="pipeline"`, in both `prepare` and `look`) is still refused `NOT ADVANCING`, and global stops
-  (`pipe off all`) or `claude_pause` refuse in `prepare` before launching any model call. Danger guarded: incident
-  `refusals-20261209115519` (2026-12-09), where `router.binds=true` refused `live_game` and `walk_brief` calibrations
-  as `NOT ADVANCING` after `JB.prepare` had already spent ~100 s of Claude Opus calls on each, and pinned `live_game`'s
-  fake `saved-captures` game.
+  (`pipe off all`) or `claude_pause` on the local host refuse in `prepare` before launching any model call even when
+  a peer host is open. Danger guarded: incident `refusals-20261209115519` (2026-12-09), where `router.binds=true`
+  refused `live_game` and `walk_brief` calibrations as `NOT ADVANCING` after `JB.prepare` had already spent ~100 s of
+  Claude Opus calls on each, and pinned `live_game`'s fake `saved-captures` game.
 
 - **watch-units-serialize-on-the-shared-clone-and-setup-faults-spend-no-try.** `judge_calibration_watch.tick` starts at
   most one watch calibration unit at a time across all families, so concurrent units never collide on the shared pool
