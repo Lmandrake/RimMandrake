@@ -415,7 +415,7 @@ def run_case(family, case, runner, pins=None):
                     else:
                         root, commit = fixture_repo(tmp, blind_files(case, "blind_challenge" if family == "blind_round"
                                                                      else "offline_build"))
-                    prep = JB.prepare(root, mod, family, commit, MODEL, watch)
+                    prep = JB.prepare(root, mod, family, commit, MODEL, watch, work="pipeline")
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
                         rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, room=room,
                                       cycle=1 if family == "blind_round" else None,
@@ -430,7 +430,7 @@ def run_case(family, case, runner, pins=None):
                     options = {"bridge": scene, "game_lock": scene, "scene_contract": contract,
                                "deployed_build": scene.build, "mod_list_hash": "saved", "evidence_roots": [folder],
                                "applicable": contract["bars"]}
-                    prep = JB.prepare(root, mod, family, commit, MODEL, watch)
+                    prep = JB.prepare(root, mod, family, commit, MODEL, watch, game=GAME, work="pipeline")
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
                         rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, game=GAME, scene=SCENE,
                                       look_options=options, room=room, work="pipeline")

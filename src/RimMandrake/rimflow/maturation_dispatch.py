@@ -3489,8 +3489,11 @@ def look_cal_unit(families, key, runner=None, now=None, code=None, watch=False):
             "--", sys.executable, os.path.abspath(__file__), "look-cal", ",".join(families), "--key", key, "--unit", unit] + (
                 ["--code", code] if code else []) + (["--watch"] if watch else [])
     import control as C     # the one admission point (control.py)
+    spec = {"family": "look_cal", "unit": unit, "work": "pipeline"}
+    if not watch:
+        spec["stage"] = "blind_challenge"
     try:
-        r = C.launch_unit(argv, {"family": "look_cal", "unit": unit, "stage": "blind_challenge"}, runner=runner,
+        r = C.launch_unit(argv, spec, runner=runner,
                           capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)  # budget: class=call
     except (OSError, subprocess.SubprocessError) as e:
         return 1, "systemd-run failed: %s: %s" % (type(e).__name__, e), None

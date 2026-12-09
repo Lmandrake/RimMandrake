@@ -447,7 +447,27 @@ def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
                 check("real game look for non-advancing %s (%s) is still refused NOT ADVANCING" % (mod, kind),
                       "NOT ADVANCING" in err and mod in err, err)
 
-            # 4. Global stop (`pipe off all`) still refuses pipeline work
+            # 4. Stage and mod game-content pauses (`pipe off stage:in_game`, `stage:blind_challenge`, `mod:<fixture>`)
+            # do not block pipeline calibrations, and watch look_cal_unit passes `pipe off stage:blind_challenge`.
+            import maturation_dispatch as MD
+            import subprocess
+            C.switch("stage:in_game", True, "selftest stage in_game pause", p=db)
+            C.switch("stage:blind_challenge", True, "selftest stage blind pause", p=db)
+            for mod in ("PitFittings", "MarkWeather", "DrakeFacings"):
+                C.switch("mod:" + mod, True, "selftest game-content pause", p=db)
+            for fam, helper in (("live_game", SLJ), ("blind_round", SLJ), ("walk_brief", SAW), ("art", SAW)):
+                st, why, _res, _fake, lines, code = helper.run_family(fam, lambda bad: "right")
+                check("%s: pipeline calibration passes stage and mod game-content pauses" % fam,
+                      code == 0 and st == "CALIBRATED", (st, why, lines))
+            rc_w, text_w, unit_w = MD.look_cal_unit(
+                ["live_game"], "live_game:abc",
+                runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "", ""),
+                now=NOW, watch=True,
+            )
+            check("watch look_cal_unit passes pipe off stage:blind_challenge as pipeline work",
+                  rc_w == 0 and unit_w == "rm-judge-cal-%d" % NOW, (rc_w, text_w, unit_w))
+
+            # 5. Global stop (`pipe off all`) refuses pipeline calibration BEFORE JB.prepare launches any model call
             C.switch("all", True, "selftest global stop", p=db)
             err = ""
             try:
@@ -457,6 +477,42 @@ def t_a_planted_look_calibration_passes_the_one_mod_rule_as_pipeline_work():
                 err = str(e)
             check("global pipe off all still blocks pipeline calibration",
                   "selftest global stop" in err, err)
+            for fam, helper in (("live_game", SLJ), ("walk_brief", SAW)):
+                st, why, _res, fake, lines, code = helper.run_family(fam, lambda bad: "right")
+                check("%s: pipe off all refuses before JB.prepare launches any model call" % fam,
+                      code == 0 and st == "UNTESTED" and fake.calls == []
+                      and any("selftest global stop" in ln for ln in lines),
+                      (st, why, len(fake.calls), lines))
+
+            # 6. claude_pause in the router snapshot refuses before JB.prepare launches any model call
+            C.switch("all", False, "lift selftest global stop", p=db)
+            paused_snap = json.loads(json.dumps(snap))
+            paused_snap["machines"]["Archmagi"]["claude_pause"] = "Claude start pause: on (selftest)"
+            paused_snap["machines"]["SteveDesktop"] = {
+                "live_account": "steven", "free_slots": 4, "gate": True, "gate_why": None,
+                "load_open": True, "gemini_account": None, "gemini_why": "off",
+                "claude_pause": "Claude start pause: on (selftest)",
+            }
+            with patch.object(WR, "collect", return_value=paused_snap):
+                for fam, helper in (("live_game", SLJ), ("walk_brief", SAW)):
+                    st, why, _res, fake, lines, code = helper.run_family(fam, lambda bad: "right")
+                    check("%s: claude_pause refuses before JB.prepare launches any model call" % fam,
+                          code == 0 and st == "UNTESTED" and fake.calls == []
+                          and any("Claude start pause" in ln for ln in lines),
+                          (st, why, len(fake.calls), lines))
+
+            # 7. Real game JB.prepare for a non-advancing mod is refused NOT ADVANCING before launching any model call
+            C.switch("mod:PitFittings", False, "lift selftest mod pause", p=db)
+            C.switch("stage:in_game", False, "lift selftest stage pause", p=db)
+            seen_prep = []
+            err = ""
+            try:
+                JB.prepare(tmp, "PitFittings", "live_game", "deadbeef", "opus",
+                           lambda *a, **kw: seen_prep.append((a, kw)), game="ArchBig")
+            except JB.Refused as e:
+                err = str(e)
+            check("real game JB.prepare for non-advancing PitFittings is refused NOT ADVANCING with zero model calls",
+                  "NOT ADVANCING" in err and seen_prep == [], (err, seen_prep))
     finally:
         for k, v in saved.items():
             if v is None:

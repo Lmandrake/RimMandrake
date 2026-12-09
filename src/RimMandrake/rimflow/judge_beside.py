@@ -803,8 +803,8 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
     req = {
         "item": f"judge:{mod}:{kind}",
         "kind": "judge",
-        "mod": mod,
-        "stage": "blind_challenge" if kind == "blind_round" else ("in_game" if kind in ("live_game", "walk_brief") else None),
+        "mod": None if is_pipeline else mod,
+        "stage": None if is_pipeline else ("blind_challenge" if kind == "blind_round" else ("in_game" if kind in ("live_game", "walk_brief") else None)),
         "needs": "offline" if is_pipeline else ("bridge" if (kind in ("live_game", "walk_brief") or game) else "offline"),
         "blind_judge": True,
         "maker_session": makers,
@@ -3200,7 +3200,17 @@ LANE2_SUFFIX = ("\nRerun the scoped offline deciders and plant faults to show th
                 "instead of editing the judged code. Work inside this room.")
 
 
-def prepare(root, mod, kind, commit, model, runner):
+def prepare(root, mod, kind, commit, model, runner, *, game=None, work=None, router_fx=None):
+    rfx = dict(router_fx or {})
+    routed = route_judge_look(
+        mod, kind, model=model, game=game, machine=rfx.get("machine"),
+        work=work if work is not None else rfx.get("work"),
+        binds=rfx.get("router_binds")() if callable(rfx.get("router_binds")) else rfx.get("binds"),
+        snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"), stops=rfx.get("stops"),
+        game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
+    )
+    if routed.get("bound"):
+        model = routed.get("model") or model
     store = os.path.join(look_store(), mod, kind)
     os.makedirs(store, mode=0o700, exist_ok=True)
     path = os.path.join(store, "prepared.json")
@@ -4068,7 +4078,7 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
     fix_tests = []
     try:
         with tempfile.TemporaryDirectory(prefix="loop-", dir=store) as room:
-            prep = prepare(root, mod, kind, commit, model, runner)
+            prep = prepare(root, mod, kind, commit, model, runner, game=game)
             first = inspect(commit, prep, room, None)
             round_records.append(first)
             if first.get("verdict") != "REFUSE" or not first.get("starts_fix"):
@@ -4532,7 +4542,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take)
                 print(json.dumps(verdict, sort_keys=True))
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
-            prep = prepare(root, a.mod, a.kind, commit, a.model, runner)
+            prep = prepare(root, a.mod, a.kind, commit, a.model, runner, game=getattr(a, "game", None))
             if a.cmd == "prepare":
                 print("PREPARED %s %s" % (a.mod, a.kind))
                 return 0

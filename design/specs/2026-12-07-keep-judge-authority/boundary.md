@@ -27,8 +27,8 @@ registry, a temp brief file and a fake launcher.
 ## DOES NOT SURVIVE (not promised)
 
 - A change to the judge's inputs that the brief list does not name (the room builder, the packet fields, the model flag
-  outside the launch spec). It keeps the status and starts no run. Name such code as a root when it is the judge's words.
-- A recalibration unit killed by a system failure. It spends no try (its key stays at the same tries); the day-long alarm
+  outside the launch spec). The row keeps the status and starts no run. Name such code as a root when it is the judge's words.
+- A recalibration unit killed by a system failure. That killed unit spends no try (its key stays at the same tries); the day-long alarm
   rings if the row stays unfinished.
 
 ## PROMISES (each one is owed a check of the same name)
@@ -56,18 +56,22 @@ registry, a temp brief file and a fake launcher.
   (`*_calibration.py`, `look_judge_calibration.py`); the six look rows name `judge_beside.py` by the roots that hold the
   judge's words (`JUDGE_INSTRUCTIONS`, the lane-2 text, `judge_launch_spec`), not `prepare,look`.
 
-- **the-watch-unit-calibrates-one-family-and-publishes-its-row.** The unit the watch starts (`maturation_dispatch.py
-  look-cal <family> --watch`, `look_cal_worker(..., watch=True)`) checks that its clone's brief hash for that family is the
-  key the watch computed (else it spends nothing), runs `calibrate --model <family>`, publishes only that family's row, and
-  writes its result under the watch's own folder, never the card look's `result.json`.
+- **the-watch-unit-calibrates-one-family-and-publishes-its-row.** The watch unit (`maturation_dispatch.py
+  look-cal <family> --watch`, `look_cal_worker(..., watch=True)`) checks that the clone's brief hash matches the
+  watch key before spending. The watch unit then runs `calibrate --model <family>`, publishes only that family's row,
+  and writes the result under the watch's own folder, never the card look's `result.json`.
 
 - **a-planted-look-calibration-passes-the-one-mod-rule-as-pipeline-work.** A look calibration on planted cases
-  (`look_judge_calibration.py`, `art_walk_look_calibration.py`) routes through `judge_beside.look` with `work="pipeline"`
-  and no pinned live game, so it passes `one_mod_rule` even when its fixture mod (`PitFittings`, `MarkWeather`,
-  `DrakeFacings`) is not on `mod_pipeline.advancing` and runs to a sealed verdict. Real game work of the same mod
-  (without `work="pipeline"`) is still refused `NOT ADVANCING`, and global stops (`pipe off all`) still bind pipeline
-  work. Danger guarded: incident `refusals-20261209115519` (2026-12-09), where `router.binds=true` refused `live_game`
-  and `walk_brief` calibrations as `NOT ADVANCING` and pinned `live_game`'s fake `saved-captures` game.
+  (`look_judge_calibration.py`, `art_walk_look_calibration.py`) routes through `judge_beside.prepare` and
+  `judge_beside.look` with `work="pipeline"`, no pinned live game, and no mod or stage game-content scope, so it
+  passes `one_mod_rule` and mod/stage pauses even when its fixture mod (`PitFittings`, `MarkWeather`, `DrakeFacings`)
+  is not on `mod_pipeline.advancing` and runs to a sealed verdict; watch units (`maturation_dispatch.look_cal_unit(...,
+  watch=True)`) likewise launch with `work="pipeline"` and no `stage:blind_challenge` scope. Real game work of the same
+  mod (without `work="pipeline"`, in both `prepare` and `look`) is still refused `NOT ADVANCING`, and global stops
+  (`pipe off all`) or `claude_pause` refuse in `prepare` before launching any model call. Danger guarded: incident
+  `refusals-20261209115519` (2026-12-09), where `router.binds=true` refused `live_game` and `walk_brief` calibrations
+  as `NOT ADVANCING` after `JB.prepare` had already spent ~100 s of Claude Opus calls on each, and pinned `live_game`'s
+  fake `saved-captures` game.
 
 - **watch-units-serialize-on-the-shared-clone-and-setup-faults-spend-no-try.** `judge_calibration_watch.tick` starts at
   most one watch calibration unit at a time across all families, so concurrent units never collide on the shared pool
