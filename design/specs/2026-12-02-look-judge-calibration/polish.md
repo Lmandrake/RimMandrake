@@ -21,3 +21,5 @@ One line per claim, beside `boundary.md`. Nothing here is owed for Ignition 0.1.
   `set(LJ.FAMILIES) == {"blind_round", "live_game", "code_fix", "repaired_check"}` instead of looping only over
   `LJ.FAMILIES`; compare the prepared session's `--model` and effort against `"opus"` rather than `LJ.MODEL`; and
   exercise a VOID look (a judge transcript reading outside its room) in `t_a_case_the_judge_could_not_run_leaves_it_untested`.
+
+- `infrastructure/state/judge_calibration/live_game.json` (`note`) still says `brief` includes the calibration program and resets on case edits, predating the 2026-12-07 narrowing.

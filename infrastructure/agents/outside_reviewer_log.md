@@ -7105,3 +7105,11 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/list_dispatch.json` whole against all three boundary pages that name it (`design/specs/2026-11-23-list-dispatch/boundary.md`, `design/specs/2026-11-23-list-shape/boundary.md`, `design/specs/2026-12-02-bundle-options/boundary.md`), alongside `list_dispatch.py` (`load_cfg`, `set_pause`, `claude_pause_reason`) and its tests. Verified `code_review_status.py check` reads `CLEAN` (RC=0: 75/75 promises in `selftest_list_dispatch.py`, 26/26 in `selftest_list_shape.py`, 8/8 in `selftest_kind_bundles.py`), JSON parses with 0 duplicate keys, `claude_pause` is a single-line object with boolean `on: false`, no `since` while off, `claude_pause_reason` returns `None`, `set_pause` round-trips cleanly, `load_cfg()` overlays `control.db` cleanly with 0 unmoved `control_settings` keys left in the file, all regexes compile, and `shape_from` has `_shape_from_doc` with `shape_grace_h` absent. Marked clean at `b7a27682915`; `gemini_scan_census.py --list` exits 0 (`RESULT: 0 left of 2382 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE infrastructure/state/judge_calibration/live_game.json   Wed Dec  9 12:16:38 PST 2026
+- files: infrastructure/state/judge_calibration/live_game.json
+- result: CLEAN
+- what: Read `live_game.json` whole against the look-judge, registry-folder, and judge-authority boundary pages. Status reads `CALIBRATED` and fresh (`d171e5d89115427b`), both planted cases sealed as planted, and all three selftests passed. Added one polish line for stale `note` wording; marked clean at `3bc7aafe0f3` (`RESULT: 0 left of 2382 matched`).
+- landed: main (1 clean record, 1 polish line, and this log entry)
+- machine: nothing
