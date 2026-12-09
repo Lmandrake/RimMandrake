@@ -339,6 +339,18 @@
   "why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING: a mod has had no running unit, no pause and no owner stop for 10 minutes (it waits on nothing named); `maturation_dispatch.py status` names it"
  },
  {
+  "key": "maturation.placeholder_switches",
+  "op": ">",
+  "value": 0,
+  "alarm": true,
+  "tag": "CONTROL_PLACEHOLDER",
+  "name": "OPS_CONTROL_PLACEHOLDER_SWITCH",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "a live control switch whose reason is a placeholder word ('test', 'tmp') or empty: a test act leaked into the live store holds a live scope unseen (ct_000769, why 'test', held codex_lane:mod_builds_only from 2026-12-07 02:35 PST until the Conductor's hand undo ct_000845, 2026-12-09 01:13 PST); the point's x.said names each act; undo it with ./pipe, or give it its real reason; one fixed id, a repeat reopens it"
+ },
+ {
   "key": "maturation.hand_acts_overdue",
   "op": ">",
   "value": 0,

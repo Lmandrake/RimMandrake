@@ -4137,6 +4137,32 @@ def list_gate_blind(now):
 
 
 LIST_IDLE_KEY = "maturation.list_idle_room_held"
+PLACEHOLDER_KEY = "maturation.placeholder_switches"
+PLACEHOLDER_WHYS = {"", "test", "testing", "tmp", "temp", "x", "xx", "xxx", "foo", "bar", "debug", "todo", "wip", "asdf"}
+
+
+def placeholder_switches(now, rows=None, reader=None):
+    """PLACEHOLDER_KEY: live control switches whose reason is a placeholder word or empty. Its alarm
+    OPS_CONTROL_PLACEHOLDER_SWITCH fires past 0. Danger: a test act leaked into the live store holds a live scope unseen
+    (ct_000769, why 'test', held codex_lane:mod_builds_only two days until the Conductor's hand undo ct_000845,
+    2026-12-09). A store that cannot be read is UNMEASURED, never 0."""
+    if rows is None:
+        try:
+            if reader is None:
+                rf = str(HERE.parent / "rimflow")
+                if rf not in sys.path:
+                    sys.path.insert(0, rf)
+                import control as C
+                reader = C.switches
+            rows = reader()
+        except Exception as e:  # noqa: BLE001  one point's fault never stops the family
+            return U("control switches unreadable: %s: %s" % (type(e).__name__, e), "switches")
+    bad = [r for r in rows if re.sub(r"[^a-z]", "", str(r.get("why") or "").lower()) in PLACEHOLDER_WHYS]
+    if not bad:
+        return M(0, "switches")
+    return M(len(bad), "switches", acts=",".join(str(r.get("act")) for r in bad[:6]),
+             said="; ".join("%s on %s by %s (why %r)" % (r.get("act"), r.get("scope"), r.get("who"), r.get("why"))
+                            for r in bad[:4]))
 
 
 def list_idle_room(now):
@@ -4256,6 +4282,7 @@ def c_maturation(now, rules, ctx):
             out[INGAME_VISIT_STUCK_KEY] = U("in-game visit progress unreadable: %s: %s" % (type(e).__name__, e))
     out[LIST_BLIND_KEY] = list_gate_blind(now)      # its own reading: a fault of the mod step's reading never blanks it
     out[LIST_IDLE_KEY] = list_idle_room(now)        # the same reading.json, its idle_room block
+    out[PLACEHOLDER_KEY] = placeholder_switches(now)  # its own reading: the control store's live switches
     try:                                            # its own reading too: the journal, not the step's reading.json
         out[TICK_PEAK_KEY] = tick_peak_reading(now)
     except Exception as e:  # noqa: BLE001  one point's fault never stops the family
