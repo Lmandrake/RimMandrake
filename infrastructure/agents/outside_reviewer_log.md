@@ -7154,3 +7154,11 @@ Outcome: CLEAN
 - what: Read `walk_brief.json` whole against `design/specs/2026-12-05-art-walk-look-calibration/boundary.md`, `design/specs/2026-11-30-judge-calibration-folder/boundary.md`, and `design/specs/2026-12-07-keep-judge-authority/boundary.md`. Valid JSON with 0 duplicate keys, `status` reads `CALIBRATED` and fresh (`d171e5d89115427b`, `stale=False`), both planted cases sealed as planted (`opus`, `--effort high`), `brief` names the 4 `judge_beside.py` roots, `timeout_s=10800`, `code_review_status.py check` reads `CLEAN` (6 of 6 promises), and `selftest_art_walk_look_calibration.py`, `selftest_judge_calibration.py`, and `selftest_judge_authority.py` all passed. Added one polish line on `design/specs/2026-12-05-art-walk-look-calibration/polish.md` for stale `note` wording; marked clean at `cc5092b0ae2` (`RESULT: 0 left of 2382 matched`).
 - landed: main (with this batch of 4 clean records, 2 polish lines, and log entries)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE infrastructure/state/judge_calibration/set_down_judge.json   Wed Dec  9 12:32:17 PST 2026
+- files: infrastructure/state/judge_calibration/set_down_judge.json
+- result: CLEAN
+- what: Read updated `set_down_judge.json` whole against the judge-authority and registry-folder boundary pages. Valid JSON with 0 duplicate keys; `brief` names `roles/set_down_judge.md` and the 6 judge roots. All 26 planted cases match `set_down_cases.json` with `tolerate=3` and `last_run` agreement 25 of 26 (exit 0). Status reads `CALIBRATED` and `stale=True` (`d92a297bc7c3fac5` vs `d841f7a3fbf4680e`), and both selftests passed. Marked clean at `2e2e738c928` (`RESULT: 0 left of 2382 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
