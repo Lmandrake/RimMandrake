@@ -605,6 +605,7 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
     """RIMMANDRAKE_FIND_WHY_ROUTER_SENDS_WORK_DESKTOP_NOTHING (2026-12-07 1:00 AM PST): the plan named Archmagi for 11
     Gemini rows and the Work Desktop for none while Archmagi's 4 Gemini slots were full and the Work Desktop had room.
     Archmagi takes Gemini work while its own lane slots have room; then the Work Desktop, up to its own slots."""
+    import control_snapshot
     import gemini_lane
     import test_process
     import whole_jobs
@@ -628,7 +629,10 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
                     patch.object(R.CL, "saved_status", return_value=lane), \
                     patch.object(gemini_lane, "desktop_room", return_value=dict(load=2, cores=16, why=None)), \
                     patch.object(test_process, "under_test", return_value=False), \
+                    patch.object(control_snapshot, "use_snapshot", return_value=False), \
                     patch.object(whole_jobs, "read_room", return_value=dict(why="Gemini CLI or sign-in marker is missing")):
+                # under_test False turns on SteveDesktop's snapshot read (control_snapshot.use_snapshot), which would
+                # read Archmagi's pushed slot counts instead of the ones this test set in its own store
                 s["machines"] = R.machines_of(dispatch, cfg, None, None, NOW, s["errors"])
             return {r["item"]: r for r in R.plan(s)}
 

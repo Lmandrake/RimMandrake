@@ -72,6 +72,11 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
   the Conductor instead of starting a fresh run on another provider or model.
 - **holds_and_stops_bind.** An owner hold (`mod_owner_hold`), a `./pipe` stop (`control.blocked`), a game lock, or an
   account at its leave line blocks the start and returns its exact reason; no route is granted and nothing starts.
+  A start that carries an ordered fix (`ordered_fix`: the WHY string of `--ordered-fix` or `fresh_reader.py read
+  --ordered`, or the order that `fresh_read_beside.check_stops` resolved for a launched run) is not refused as held by
+  a `pipe off <Mod>` row: the `./pipe` stop check decides it with the order (`control.ordered_fix_passes`). His owner
+  hold and an unreadable store still refuse it. `selftest_step_three.py::t_ordered_fix_passes_a_pipe_off_never_his_hold`
+  and `selftest_fresh_read_beside.py::test_the_order_check_stops_resolved_reaches_the_router`.
 
 ## LIMITS
 

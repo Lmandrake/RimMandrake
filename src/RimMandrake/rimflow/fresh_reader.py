@@ -326,12 +326,13 @@ def completed_paths(root, sha, paths):
     return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in normed)
 
 
-def route_fresh_read(root, sha, paths, *, hand=None, maker_sessions=None, router_fx=None):
+def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=None, router_fx=None):
     """Ask the work router for a blind fresh-reader route when `router.binds` is on (Step 3).
 
     With `router.binds` off, returns the unbound Codex reader route as today without calling the router.
     With `router.binds` on, excludes all maker sessions (commit trailers + current env + explicit), checks holds/stops,
-    and raises `beside.CouldNotLook` if no route is open.
+    and raises `beside.CouldNotLook` if no route is open. `order`: the ordered fix `check_stops` resolved (a launched
+    run's own order, which `hand` never carries); the router passes a mod's pipe off by it, never his hold.
     """
     import work_router as WR
     from review_identity import SESSION_ENVS, parse_makers
@@ -383,7 +384,7 @@ def route_fresh_read(root, sha, paths, *, hand=None, maker_sessions=None, router
         "mod": mods[0] if mods else None,
         "mods": mods,
         "maker_session": makers,
-        "ordered_fix": hand,
+        "ordered_fix": order or hand,
     }
     if "router_route" in rfx:
         route = rfx["router_route"](req)
@@ -415,8 +416,8 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
     if not owed:
         print("No paths need a fresh read.")
         return 0
-    beside.check_stops(owed, hand=hand)
-    route = route_fresh_read(root, full, owed, hand=hand, router_fx=router_fx)
+    gate = beside.check_stops(owed, hand=hand)
+    route = route_fresh_read(root, full, owed, hand=hand, order=(gate or {}).get("order"), router_fx=router_fx)
     name = beside.job_name("Fresh read", owed, full)
     rfx = dict(router_fx or {})
     if "reader" in rfx:

@@ -405,6 +405,33 @@ def t_holds_and_stops_bind():
     assert r_green["provider"] is not None, r_green
 
 
+def t_ordered_fix_passes_a_pipe_off_never_his_hold():
+    """holds_and_stops_bind, the ordered fix: a fresh read that carries an ordered fix (a WHY string from the Conductor
+    window, or the order dict a launched run's gate resolved) is not refused as held by a `pipe off <Mod>` row; the stop
+    check decides it with the order. His owner hold and an unreadable store still refuse it, and so does a pipe off when
+    no order is given (item RIMMANDRAKE_FIX_ROUTER_REFUSES_ORDERED_READ_ON_OFF_MOD)."""
+    import control as C
+    snap = _snapshot(codex_open=True)
+    off = lambda m: {"mod": m, "said": "paused", "control": True, "act": "ct_1", "at_pacific": "now"}
+    stops = lambda spec: None if C.valid_order(spec.get("ordered_fix")) else "pipe off mod:Pyrelands (maintenance)"
+    base = {"item": "X", "kind": "fresh_reader", "provider_order": "codex", "needs": "offline", "mod": "Pyrelands",
+            "mods": ["Pyrelands"], "read_only": True, "fresh_reader": True, "blind_judge": True}
+    for order in ("the owner ordered it", {"why": "the owner ordered it", "by": "conductor"}):
+        r = R.route_start(dict(base, ordered_fix=order), snapshot=snap, binds=True, holds=off, stops=stops)
+        assert not r.get("held") and not r.get("stopped") and r["provider"], (order, r)
+    r = R.route_start(dict(base), snapshot=snap, binds=True, holds=off, stops=stops)
+    assert r["provider"] is None and (r.get("held") or r.get("stopped")), r
+    for blank in ("", "  ", {"by": "conductor"}):
+        r = R.route_start(dict(base, ordered_fix=blank), snapshot=snap, binds=True, holds=off, stops=stops)
+        assert r["provider"] is None, (blank, r)
+    owner = lambda m: {"mod": m, "date": "2026-12-01", "said": "hold it"}
+    r = R.route_start(dict(base, ordered_fix="why"), snapshot=snap, binds=True, holds=owner, stops=stops)
+    assert r["provider"] is None and r.get("held") and "hold it" in r["why"], r
+    unread = lambda m: {"mod": m, "said": "db locked", "control": True, "unreadable": True}
+    r = R.route_start(dict(base, ordered_fix="why"), snapshot=snap, binds=True, holds=unread, stops=stops)
+    assert r["provider"] is None and r.get("held"), r
+
+
 def t_fast_add_forwards_the_worker_route_once():
     """A SteveDesktop worker must receive the picked route and skip the launcher's routing pass."""
     from selftest_fast_add import fake_root, opened
@@ -455,6 +482,7 @@ def main():
         t_pin_is_never_moved,
         t_mod_run_climb_is_effort_only,
         t_holds_and_stops_bind,
+        t_ordered_fix_passes_a_pipe_off_never_his_hold,
         t_fast_add_forwards_the_worker_route_once,
         t_fresh_reader_routes_its_prepared_codex_reader,
     ]

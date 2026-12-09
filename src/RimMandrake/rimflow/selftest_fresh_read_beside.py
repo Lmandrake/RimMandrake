@@ -181,6 +181,24 @@ class ReaderTests(unittest.TestCase):
                     check_stops.assert_not_called()
                     read_fix.assert_not_called()
 
+    def test_the_order_check_stops_resolved_reaches_the_router(self):
+        # A launched run carries its ordered fix from its launch (no --ordered): check_stops resolves it, and the router
+        # must see the same order, or it refuses the read as held by the mod's pipe off (item
+        # RIMMANDRAKE_FIX_ROUTER_REFUSES_ORDERED_READ_ON_OFF_MOD).
+        order = {"why": "the owner ordered it", "by": "conductor", "mods": ["Pyrelands"], "unit": "rm-x"}
+        for gate, hand, want in (({"order": order, "passed": ["mod:Pyrelands"], "act": "ct_9"}, None, order),
+                                 (None, None, None), (None, "a hand why", None)):
+            with self.subTest(gate=gate, hand=hand), \
+                    patch.object(FR, "flag_kind", return_value=None), \
+                    patch.object(self.module, "record_store", return_value=self.store), \
+                    patch.object(self.module, "check_stops", return_value=gate), \
+                    patch.object(FR, "route_fresh_read", return_value={"provider": "Codex"}) as route, \
+                    patch.object(self.module, "read_fix"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(FR.read_published(self.root, self.sha, self.paths, hand=hand), 0)
+                self.assertEqual(route.call_args.kwargs.get("order"), want)
+                self.assertEqual(route.call_args.kwargs.get("hand"), hand)
+
     def test_a_fix_cannot_be_read_in_its_maker_session(self):
         self.git("commit", "--allow-empty", "-qm", "Fix", "-m", "Made-in-session: writer")
         self.sha = self.git("rev-parse", "HEAD")

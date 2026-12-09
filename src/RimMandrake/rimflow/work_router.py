@@ -1557,23 +1557,41 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     return dict(route, why=why)
 
 
-def _check_start_hold(mod, holds=None):
-    """-> refusal text when `mod` carries an owner hold (or holds cannot be read), else None."""
+def _order_of(value):
+    """-> the request's ordered fix as control reads one ({"why": ...}), or None. A launch or the Conductor window gives
+    the WHY as a string (`--ordered-fix`, `fresh_reader.py read --ordered`); a gate that resolved a launched run's own
+    order gives its dict. The router only reads the order; the gates record its pass. Pure."""
+    if isinstance(value, str):
+        return {"why": value.strip()} if value.strip() else None
+    if isinstance(value, dict) and isinstance(value.get("why"), str) and value["why"].strip():
+        return value
+    return None
+
+
+def _passed_by_order(got, order):
+    """-> True when hold row `got` is a readable `pipe off <Mod>` row (control layer) and the start carries an ordered
+    fix: the stop check then decides it with the order (control.ordered_fix_passes). His owner hold never. Pure."""
+    return bool(order) and isinstance(got, dict) and bool(got.get("control")) and not got.get("unreadable")
+
+
+def _check_start_hold(mod, holds=None, order=None):
+    """-> refusal text when `mod` carries an owner hold (or holds cannot be read), else None. A `pipe off <Mod>` row
+    under an ordered fix is left to the stop check (item RIMMANDRAKE_FIX_ROUTER_REFUSES_ORDERED_READ_ON_OFF_MOD)."""
     if not mod:
         return None
     if holds is not None:
         got = holds(mod) if callable(holds) else (holds.get(mod) if isinstance(holds, dict) else holds)
-        if not got:
+        if not got or _passed_by_order(got, order):
             return None
         if isinstance(got, dict):
-            return f"{mod} is held: {got.get('why') or got.get('reason') or got}"
+            return f"{mod} is held: {got.get('why') or got.get('reason') or got.get('said') or got}"
         return str(got)
     import mod_owner_hold as H
     try:
         got = H.held(mod)
     except H.Unreadable as exc:
         return f"{CNL}: owner holds for {mod}: {exc}"
-    if not got:
+    if not got or _passed_by_order(got, order):
         return None
     return f"{mod} is held: {H.status(got)}"
 
@@ -1596,8 +1614,8 @@ def _check_start_stop(request, pin_game=None, stops=None):
         spec["role"] = request["role"]
     if request.get("despite_off"):
         spec["despite_off"] = request["despite_off"]
-    if request.get("ordered_fix"):
-        spec["ordered_fix"] = request["ordered_fix"]
+    if _order_of(request.get("ordered_fix")):
+        spec["ordered_fix"] = _order_of(request["ordered_fix"])
     if request.get("work"):
         spec["work"] = request["work"]
     if stops is not None:
@@ -1674,7 +1692,9 @@ def route_start(request, *, snapshot=None, marks=None, reservations=None, binds=
         offer["needs"] = "bridge"
 
     # Owner holds, ./pipe stops and game locks bind BEFORE routing.
-    hold_why = None if req.get("work") in ("art", "design", "pipeline") else _check_start_hold(req.get("mod"), holds=holds)
+    order = _order_of(req.get("ordered_fix"))
+    hold_why = None if req.get("work") in ("art", "design", "pipeline") else _check_start_hold(
+        req.get("mod"), holds=holds, order=order)
     if hold_why:
         offer["owner_hold"] = hold_why
     else:
