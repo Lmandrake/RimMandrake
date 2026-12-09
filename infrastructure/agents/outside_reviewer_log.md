@@ -6746,3 +6746,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 5750e20dd`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2360 matched`: read 2164, flagged 195 — `design/specs/2026-12-07-keep-judge-authority/boundary.md`). Proceeding to Kind 3 unread pipeline file `design/specs/2026-12-07-keep-judge-authority/boundary.md`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE design/specs/2026-12-07-keep-judge-authority/boundary.md   Wed Dec  9 04:28:01 PST 2026
+- files: design/specs/2026-12-07-keep-judge-authority/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-07-keep-judge-authority/boundary.md` whole alongside `src/RimMandrake/rimflow/judge_calibration_watch.py`, `src/RimMandrake/rimflow/refusal_contract.py` (`status`, `stale`, `calibrate`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`look_cal_unit`, `look_cal_worker`, `watch_cal_dir`), `src/RimMandrake/rimflow/judge_beside.py` (`route_judge_look`), `src/RimMandrake/rimflow/look_judge_calibration.py`, `src/RimMandrake/rimflow/art_walk_look_calibration.py`, and `src/RimMandrake/rimflow/selftest_judge_authority.py`. Verified all 10 promises match 1:1 with `selftest_judge_authority.py` (`boundary_check.py`: `promises covered 10 of 10`; `selftest_judge_authority.py`: `0 failure(s)`), `code_review_status.py check` reads `CLEAN` on both `judge_calibration_watch.py` and `refusal_contract.py`, and all named constants (`TRIES=2`, `RETRY_S=21600`, `ALARM_AFTER_S=86400`), fixture mods (`PitFittings`, `MarkWeather`, `DrakeFacings`), and narrowed registry briefs hold. Marked clean; `gemini_scan_census.py --list` now exits 0 (`RESULT: 0 left of 2360 matched`).
+- landed: main (with this log entry)
+- machine: nothing
