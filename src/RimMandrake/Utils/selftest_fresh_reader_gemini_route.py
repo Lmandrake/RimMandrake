@@ -591,6 +591,67 @@ class GeminiPatchBack(unittest.TestCase):
         with self.assertRaises(B.CouldNotLook):
             G.split_remote("===PATCH===\n===REPLY===\n")
 
+    def test_split_remote_ignores_marker_strings_quoted_inside_reply_json(self):
+        import fresh_read_gemini as G
+        reply = self.reply("Fixed ===ERR=== and ===RC 0=== and ===PATCH=== handling.\nPATCHED")
+        got_reply, got_err, got_rc, got_patch = G.split_remote(self.remote_output(reply, self.patch, rc=0, err="warn"))
+        self.assertEqual((got_reply, got_err, got_rc, got_patch), (reply, "warn", "0", self.patch))
+        out, calls, finished = self.run_repair(self.remote_output(reply, self.patch))
+        self.assertEqual(out, "REPAIRED")
+        self.assertEqual(finished["args"][5], "c" * 40)
+
+    def test_land_patch_publishes_only_the_patches_paths_not_callers_dirty_or_untracked_files(self):
+        (self.root / "other.py").write_text("print('base')\n")
+        self.git("add", "other.py")
+        self.git("commit", "-qm", "add other")
+        (self.root / "other.py").write_text("print('caller wip')\n")
+        (self.root / "notes.txt").write_text("caller scratch\n")
+        out, calls, _ = self.run_repair(self.remote_output(self.reply(), self.patch))
+        self.assertEqual(out, "REPAIRED")
+        publish, _ = next(c for c in calls if c[0][0] == "./publish")
+        self.assertIn("code.py", publish)
+        self.assertNotIn("other.py", publish, "caller's dirty file must not be published as the reader's repair")
+        self.assertNotIn("notes.txt", publish, "caller's untracked file must not be published as the reader's repair")
+
+    def test_a_refused_publish_reverts_the_applied_patch_so_retry_can_apply(self):
+        (self.root / "other.py").write_text("print('keep me')\n")
+        self.git("add", "other.py")
+        self.git("commit", "-qm", "add other")
+        (self.root / "code.py").write_text("print('two')\n")
+        (self.root / "new_test.py").write_text("assert True\n")
+        self.git("add", "code.py", "new_test.py")
+        patch_with_new = self.git("diff", "--cached", "--binary")
+        self.git("reset", "-q", "--hard", "HEAD")
+        (self.root / "other.py").write_text("print('caller wip')\n")
+        out, _, finished = self.run_repair(self.remote_output(self.reply(), patch_with_new),
+                                           publish_stdout="REFUSED: red", publish_rc=1)
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertFalse(finished)
+        self.assertEqual((self.root / "code.py").read_text(), "print('one')\n", "refused publish must revert tracked edits")
+        self.assertFalse((self.root / "new_test.py").exists(), "refused publish must remove newly created patch files")
+        self.assertEqual((self.root / "other.py").read_text(), "print('caller wip')\n", "rollback must keep caller edits")
+        out2, calls2, _ = self.run_repair(self.remote_output(self.reply(), patch_with_new))
+        self.assertEqual(out2, "REPAIRED", "a retry after refused publish must apply cleanly")
+        publish, _ = next(c for c in calls2 if c[0][0] == "./publish")
+        self.assertIn("code.py", publish)
+        self.assertIn("new_test.py", publish)
+        self.assertNotIn("other.py", publish)
+
+    def test_a_blocked_or_withdrawn_answer_with_a_nonempty_patch_lands_nothing(self):
+        for text in ("BLOCKED: tests failed on code.py", "WITHDRAWN code.py: boundary promises the opposite"):
+            with self.subTest(text=text):
+                out, calls, finished = self.run_repair(self.remote_output(self.reply(text), self.patch))
+                self.assertEqual(out, "REPAIRED")
+                self.assertFalse([c for c in calls if c[0][0] == "./publish"],
+                                 "must not publish when reader did not answer PATCHED")
+                self.assertEqual((self.root / "code.py").read_text(), "print('one')\n")
+                self.assertEqual(finished["args"][5], text)
+        partial = "Ran tests.\nPATCHED\nWITHDRAWN other.py: not a finding"
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(partial), self.patch))
+        self.assertEqual(out, "REPAIRED")
+        self.assertTrue([c for c in calls if c[0][0] == "./publish"])
+        self.assertEqual(finished["args"][5], "c" * 40 + "\nWITHDRAWN other.py: not a finding")
+
 
 class GeminiChoices(unittest.TestCase):
     def test_the_model_is_the_named_one_else_the_gemini_lanes_default(self):

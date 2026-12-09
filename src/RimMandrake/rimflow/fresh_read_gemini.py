@@ -171,37 +171,62 @@ def agy_clone():
 
 def split_remote(text):
     """-> (reply json text, stderr text, rc, patch text) of the output of REMOTE_REPAIR; CouldNotLook when a part is missing."""
-    positions = [text.find(m) for m in MARKS]
-    if min(positions) < 0 or positions != sorted(positions):
+    m_reply = re.search(r"(?m)^===REPLY===$", text)
+    m_err = re.search(r"(?m)^===ERR===$", text[m_reply.end():]) if m_reply else None
+    err_start = m_reply.end() + m_err.start() if m_err else -1
+    err_end = m_reply.end() + m_err.end() if m_err else -1
+    m_rc = re.search(r"(?m)^===RC ([^\n=]+)===\n===PATCH===$", text[err_end:]) if m_err else None
+    if not (m_reply and m_err and m_rc):
         raise CouldNotLook("the Gemini repair on the agy host printed no reply and patch: " + text[-300:].strip())
-    cut = lambda a, b: text[positions[a] + len(MARKS[a]):positions[b]].strip("\n")    # noqa: E731
-    rc_end = text.index("===", positions[2] + len("===RC "))
-    return (cut(0, 1), cut(1, 2), text[positions[2] + len("===RC "):rc_end].strip(),
-            text[positions[3] + len(MARKS[3]):].lstrip("\n"))
+    rc_start = err_end + m_rc.start()
+    patch_start = err_end + m_rc.end()
+    return (text[m_reply.end():err_start].strip("\n"), text[err_end:rc_start].strip("\n"),
+            m_rc.group(1).strip(), text[patch_start:].lstrip("\n"))
+
+
+def patch_paths(patch, root, runner=subprocess.run):
+    """-> the repo-relative paths touched by `patch`, from `git apply --numstat -z -` (never the caller's own dirty files)."""
+    paths = []
+    for extra in ([], ["-R"]):
+        stat = run_agy(runner, ["git", "apply", *extra, "--numstat", "-z", "-"], "git apply --numstat",
+                       cwd=str(root), input=patch, capture_output=True, text=True, timeout=time_budget.CALL_S)
+        if stat.returncode:
+            raise CouldNotLook("the Gemini reader's patch could not be read in %s: %s"
+                               % (root, (stat.stderr or "").strip()))
+        for tok in stat.stdout.split("\0"):
+            parts = tok.split("\t", 2)
+            if len(parts) == 3 and parts[2]:
+                paths.append(parts[2])
+    return list(dict.fromkeys(paths))
 
 
 def land_patch(root, patch, session, msg, runner=subprocess.run):
     """Apply the reader's patch in the caller's clone and ./publish it as the reader. -> the published sha."""
-    apply = runner(["git", "apply", "--binary", "--whitespace=nowarn", "-"], cwd=str(root), input=patch,
-                   capture_output=True, text=True, timeout=time_budget.CALL_S)
-    if apply.returncode:
-        raise CouldNotLook("the Gemini reader's patch does not apply in %s: %s" % (root, (apply.stderr or "").strip()))
-    names = runner(["git", "diff", "--name-only", "-z"], cwd=str(root), capture_output=True, text=True,
-                   timeout=time_budget.CALL_S).stdout
-    untracked = runner(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=str(root), capture_output=True,
-                       text=True, timeout=time_budget.CALL_S).stdout
-    paths = [p for p in (names + untracked).split("\0") if p]
+    paths = patch_paths(patch, root, runner=runner)
     if not paths:
         raise CouldNotLook("the Gemini reader's patch changed no file")
+    apply = run_agy(runner, ["git", "apply", "--binary", "--whitespace=nowarn", "-"], "git apply of the Gemini repair",
+                    cwd=str(root), input=patch, capture_output=True, text=True, timeout=time_budget.CALL_S)
+    if apply.returncode:
+        raise CouldNotLook("the Gemini reader's patch does not apply in %s: %s" % (root, (apply.stderr or "").strip()))
     env = dict(os.environ, RM_INLINE_READER_REPAIR="1", ANTIGRAVITY_CONVERSATION_ID=session)
     for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
                 "CODEX_SESSION_ID", "CODEX_THREAD_ID"):
         env.pop(var, None)
-    done = run_agy(runner, ["./publish", "-m", msg, *paths], "./publish of the Gemini repair", cwd=str(root), env=env,
-                   capture_output=True, text=True, timeout=time_budget.PUBLISH_S)
-    printed = re.findall(r"PUBLISHED\s+([0-9a-f]{40})", (done.stdout or "") + (done.stderr or ""))
-    if done.returncode or not printed:
-        raise CouldNotLook("./publish of the Gemini repair did not land: %s" % ((done.stderr or done.stdout or "")[-400:].strip()))
+    try:
+        done = run_agy(runner, ["./publish", "-m", msg, *paths], "./publish of the Gemini repair", cwd=str(root),
+                       env=env, capture_output=True, text=True, timeout=time_budget.PUBLISH_S)
+        printed = re.findall(r"PUBLISHED\s+([0-9a-f]{40})", (done.stdout or "") + (done.stderr or ""))
+        if done.returncode or not printed:
+            raise CouldNotLook("./publish of the Gemini repair did not land: %s"
+                               % ((done.stderr or done.stdout or "")[-400:].strip()))
+    except BaseException:
+        try:
+            runner(["git", "apply", "-R", "--binary", "--whitespace=nowarn", "-"], cwd=str(root), input=patch,
+                   capture_output=True, text=True, timeout=time_budget.CALL_S)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        raise
     return printed[-1]
 
 
@@ -223,10 +248,11 @@ def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run)
         raise CouldNotLook("Gemini repair (agy over ssh to %s) exited %s: %s" % (
             host, result.returncode, (result.stderr or "").strip() or "no output"))
     reply, err, rc, patch = split_remote(result.stdout or "")
-    session, answer = parse_reply(subprocess.CompletedProcess([], int(rc) if rc.isdigit() else 1, reply, err),
-                                  "Gemini repair (agy on %s)" % host)
-    answer = contract_lines(answer)
-    if not patch.strip():
+    session, raw_answer = parse_reply(subprocess.CompletedProcess([], int(rc) if rc.isdigit() else 1, reply, err),
+                                      "Gemini repair (agy on %s)" % host)
+    answer = contract_lines(raw_answer)
+    patched = any(ln.strip() == "PATCHED" for ln in (raw_answer or "").splitlines())
+    if not patch.strip() or not patched:
         return session, answer              # nothing to land: the reader withdrew its findings, or said why not
     sha_landed = land_patch(root, patch, session, "fresh read repair of %s by the Gemini reader" % sha[:12], runner=runner)
     rest = [ln for ln in answer.splitlines() if ln.strip().startswith("WITHDRAWN")]
