@@ -6854,4 +6854,13 @@ Outcome: CLEAN
 - machine: nothing
 
 
+## SCAN_UNREAD_PIPELINE door-checks-cgroup cluster and treecheck-slots boundary (10 files)   Wed Dec  9 07:15:38 PST 2026
+- files: src/RimMandrake/Utils/door_cgroup.py, src/RimMandrake/Utils/selftest_door_cgroup.py, src/RimMandrake/Utils/systemd/rm-door-checks.slice, design/specs/2026-11-24-treecheck-slots/boundary.md, design/specs/2026-12-09-door-checks-cgroup/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-09-door-checks-cgroup.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.door_cgroup.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.selftest_door_cgroup.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.systemd.rm-door-checks.slice.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_door_cgroup.py.json
+- result: CLEAN
+- what: Read all 10 newly landed files whole alongside `publish.py:2848-3030`, `treecheck_slots.py:638-677`, and `test_budget.py:101-120`. Verified `design/specs/2026-12-09-door-checks-cgroup/boundary.md` (`boundary_check.py`: `promises covered 7 of 7`; `selftest_door_cgroup.py`: `GREEN: 0 red`, exercising real `systemd-run --user --scope` containment, planted load 40 with 7 concurrent checks, OOM containment with sibling survival, normal red refusal, clean `door_reads_hook` via `python3 -I`, `cgroup.kill` reaping detached descendants on timeout, and unbounded fallback + `rm-verifier.slice` isolation). Verified `rm-door-checks.slice` bounds (`CPUQuota=700%`, `MemoryMax=8G`, `MemorySwapMax=1G`, `IOWeight=50`) match the page, all 5 JSON metadata files parse cleanly and match their targets, and `design/specs/2026-11-24-treecheck-slots/boundary.md` passes `boundary_check.py` (`promises covered 31 of 31`). Marked all 10 files clean at `470fc4935bf`; `gemini_scan_census.py --list` now exits 0 (`RESULT: 0 left of 2377 matched`).
+- landed: main (10 clean records and this log entry)
+- machine: nothing
+
+
+
 
