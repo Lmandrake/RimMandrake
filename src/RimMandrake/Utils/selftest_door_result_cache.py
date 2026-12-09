@@ -711,6 +711,43 @@ print("ok opaque")
         check(err4 is not None and "iso_check.py" in err4,
               f"publish enforce misses and refuses when input changes ({err4!r})")
 
+        # A selftest_* whole-tree check (armed with RM_TEST_LIVE_SETTINGS_REPORT by publish.py) must not inherit
+        # live_settings_guard's startup probes of fleet settings files or ~/.local/state/rimmandrake/ live files.
+        _write(os.path.join(tree, "spec.txt"), "clean\n")
+        unrelated_settings = os.path.join(tree, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json")
+        _write(unrelated_settings, '{"v": 1}\n')
+        _write(os.path.join(tree, "selftest_iso_check.py"), """with open("spec.txt") as f:
+    assert f.read().strip() == "clean"
+print("ok selftest iso")
+""")
+        cfg_st = {
+            "timeout_s": 30,
+            "skip_when_only": [],
+            "checks": [
+                {"test": "selftest_iso_check.py", "fix": "fix-st", "inputs": ["spec.txt"]},
+            ],
+        }
+        _write(os.path.join(tree, P.TREE_CHECKS), json.dumps(cfg_st))
+        err_s1, out_s1 = call_tree("shadow")
+        check(err_s1 is None and "1 green" in out_s1,
+              f"publish shadow records selftest_* check ({err_s1!r}, {out_s1.strip()!r})")
+        bpath_st = C.DoorResultCache(cache_dir, mode="shadow")._bucket_path(
+            "selftest_iso_check.py", (), C.platform_fingerprint()
+        )
+        recs_st = C.DoorResultCache(cache_dir, mode="shadow")._load_bucket(bpath_st)
+        m_st = recs_st[0]["manifest"] if recs_st else {}
+        bad_probes = [
+            k for k in list(m_st.get("probes", {})) + list(m_st.get("absent", ()))
+            if "dispatcher_schedule.json" in k or ".local/state/rimmandrake" in k
+        ]
+        check(bool(recs_st) and not bad_probes,
+              f"selftest_* check manifest excludes live_settings_guard startup probes (leaked={bad_probes[:4]})")
+        # Editing an unrelated fleet settings file must still reuse selftest_iso_check.py in enforce mode
+        _write(unrelated_settings, '{"v": 2, "extra": "changed-size"}\n')
+        err_s2, out_s2 = call_tree("enforce")
+        check(err_s2 is None and "1 reused" in out_s2,
+              f"publish enforce reuses selftest_* check after unrelated fleet settings change ({err_s2!r}, {out_s2.strip()!r})")
+
 
 def main():
     t_shadow_mode_verifies_and_evicts_disagreement()
