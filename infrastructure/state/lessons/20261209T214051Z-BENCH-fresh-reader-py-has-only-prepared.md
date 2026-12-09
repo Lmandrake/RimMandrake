@@ -1,0 +1,3 @@
+fresh_reader.py has only the prepared Codex reader (design/specs/2026-12-01-fresh-read-beside-run/boundary.md §Provider, no measured reservation recorded). When Codex's allowance is spent it reads COULD NOT LOOK for every code fix until the reset, and a run must either wait or use an unsealed reader. On 2026-12-09 a run used an Opus rm-builder subagent, briefed with the files only, as the unsealed fresh reader; it found and fixed two significant faults. A Claude fallback reader would remove the wait (standing_rulings.md §Any provider can do any pipeline job).
+item: RIMMANDRAKE_REVISIT_GUIDING_DOCS_CRYSTALLIZATION_AFTER_RESET
+home: design/specs/2026-12-01-fresh-read-beside-run/boundary.md
