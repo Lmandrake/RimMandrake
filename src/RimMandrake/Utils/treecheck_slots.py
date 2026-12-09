@@ -413,7 +413,7 @@ def reach_of(path, n_env=SLOTS_ENV, default=SLOTS):
 
 class Gate:
     def __init__(self, root, n=None, say_s=None, poll_s=POLL_S, out=None, held_env=HELD_ENV, noun="tree-check slot",
-                 throttle=None, load=None, n_env=SLOTS_ENV, look=None):
+                 throttle=None, load=None, n_env=SLOTS_ENV, look=None, cancel=None):
         """held_env: the variable a holder sets in its process (so its children pass at once), or None for a gate one
         thread of many holds (check_slot: the holder passes its children the variable itself). throttle: a Throttle
         shared by the gates of one publish, so they say one line between them. load: None, or a callable -> (over,
@@ -421,12 +421,13 @@ class Gate:
         gate takes no free slot while k slots are held. n_env: the variable that sets the count of a waiter of the code
         before, whose ticket is empty (reach_of), or None (then such a waiter keeps every slot behind it). n None: the
         machine's count (slots_n of the RM_ROOT that holds `root`), read again at each wait report. look: None, or a
-        callable read at each wait report; a true answer ends the wait with LeftTheLine(answer)."""
+        callable read at each wait report; a true answer ends the wait with LeftTheLine(answer). cancel: None, or a
+        fast local callable checked on each poll; a true answer ends the wait immediately with LeftTheLine(answer)."""
         self.rm_root = os.path.dirname(os.path.abspath(root))
         self.reread = n is None
         self.root, self.n, self.n_env = root, n if n is not None else slots_n(self.rm_root), n_env
         self.say_s, self.poll_s, self.out = SAY_S if say_s is None else say_s, poll_s, out or sys.stderr
-        self.look, self.look_said = look, False
+        self.look, self.look_said, self.cancel = look, False, cancel
         self.held_env, self.noun, self.throttle, self.load = held_env, noun, throttle, load
         self.fd, self.ours, self.blind_said = None, False, False
         self.deadline = None            # time.monotonic() past which take() raises PastDeadline (a test time budget)
@@ -556,6 +557,10 @@ class Gate:
         began, said = time.monotonic(), None
         try:
             while self.fd is None:
+                if self.cancel is not None:
+                    why = self.cancel()
+                    if why:
+                        raise LeftTheLine(why)
                 cap, over = self._read_load()
                 with self._admission_lock():
                     live = self._live_tickets(qdir, mine)
@@ -593,6 +598,10 @@ class Gate:
                                 % (now, self.noun, ahead, len(h), ", ".join("pid " + x for x in h) or "none", what,
                                    tail)):
                         said = now if said is None else said + self.say_s
+                if self.cancel is not None:
+                    why = self.cancel()
+                    if why:
+                        raise LeftTheLine(why)
                 time.sleep(self.poll_s)
         except OSError as e:                             # the line could not be read: could not look, not a refusal
             self.say("could not read the %s line %s (%s); running the %s without it" % (self.noun, self.root, e, what))

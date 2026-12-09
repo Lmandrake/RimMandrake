@@ -45,6 +45,7 @@ import contextlib
 import fcntl
 import fnmatch
 import glob
+import inspect
 import io
 import itertools
 import json
@@ -519,7 +520,30 @@ def _move_branch(top, head, target, *, moved_msg=None):
         return note
 
 
-def rebase(top):
+def _fetch(top, *, check=True):
+    """Fetch origin serialized per clone (avoiding concurrent refs/remotes/origin/main.lock races across pinned jobs
+    in the same clone) and retrying a transient ref-lock loss against external fetchers."""
+    gd = out(top, "rev-parse", "--absolute-git-dir")
+    lk_path = os.path.join(gd, "publish-fetch.lock")
+    fd = os.open(lk_path, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        for attempt in range(3):
+            r = run(top, "fetch", "-q", REMOTE, check=False)
+            if r.returncode == 0:
+                return r
+            err = (r.stderr or r.stdout or "").lower()
+            if attempt < 2 and ("cannot lock ref" in err or "incorrect old value" in err or ".lock" in err):
+                time.sleep(0.05 * (attempt + 1))
+                continue
+            if check:
+                raise Refuse("git fetch -q %s failed: %s" % (REMOTE, (r.stderr or r.stdout).strip()))
+            return r
+    finally:
+        os.close(fd)
+
+
+def rebase(top, pinned=None):
     """Replay the local commits onto origin/main WITHOUT touching the working tree's dirty files.
 
     `git pull --rebase` refuses on any unstaged change, and `--autostash` re-applies it afterwards, which in a dirty
@@ -528,14 +552,28 @@ def rebase(top):
     (plumbing: no index, no worktree), and the branch moves there with `git reset --keep`, which rewrites only
     files that differ between the old HEAD and the new tip (upstream's changes) and refuses rather than overwrite
     a dirty one. reset_merging first carries dirty files and shards past that refusal. Your commit is intact on HEAD
-    after any refusal."""
-    run(top, "fetch", "-q", REMOTE, check=False)
+    after any refusal. When `pinned` is set, replay `pinned` instead of HEAD; if HEAD moved after the ask, raise
+    Stranded(tip) so land() pushes the pinned replay without moving the clone's branch."""
+    _fetch(top, check=False)
     _, track, _ = target_ref(top)
     rebuilt = set()
     if not ref_exists(top, track):
+        if pinned is not None:
+            cur_head = out(top, "rev-parse", "HEAD")
+            if cur_head != pinned:
+                raise Stranded("HEAD moved from %s to %s after the ask; landed pinned commit %s without moving this "
+                               "clone's branch." % (pinned[:12], cur_head[:12], pinned[:12]), pinned)
         return rebuilt
-    up, head = out(top, "rev-parse", track), out(top, "rev-parse", "HEAD")
+    up = out(top, "rev-parse", track)
+    cur_head = out(top, "rev-parse", "HEAD")
+    head = pinned if pinned is not None else cur_head
     tip, rebuilt, _up = replay_current(top, track, up, head)
+    if pinned is not None and cur_head != pinned:
+        msg = ("HEAD moved from %s to %s after the ask; landed pinned commit %s without moving this clone's branch."
+               % (pinned[:12], cur_head[:12], pinned[:12]))
+        if rebuilt:
+            raise Refuse(msg + " A DLL rebuild requires moving the branch.")
+        raise Stranded(msg, tip)
     if tip == head:
         return rebuilt
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -545,11 +583,16 @@ def rebase(top):
     if before_reset:
         before_reset()
     try:
-        note = _move_branch(
-            top, head, tip,
-            moved_msg="HEAD moved from %s to %%s while the replay ran (a commit landed in this clone from outside "
-                      "this publish). Not resetting: that would discard it. Nothing was lost; re-run ./publish."
-                      % head[:12])
+        with clone_lock(top) if pinned is not None else contextlib.nullcontext():
+            note = _move_branch(
+                top, head, tip,
+                moved_msg="HEAD moved from %s to %%s while the replay ran (a commit landed in this clone from outside "
+                          "this publish). Not resetting: that would discard it. Nothing was lost; re-run ./publish."
+                          % head[:12])
+    except Refuse as e:
+        if pinned is not None and not rebuilt and "HEAD moved" in str(e):
+            raise Stranded(str(e), tip) from e
+        raise
     except seat_sync.DirtyConflict as e:
         msg = ("origin/main changed a file with uncommitted edits, and they really overlap, so this clone's branch was "
                "not moved. Your commit is intact on HEAD and the edit was not touched. Commit or move that edit, then "
@@ -902,26 +945,32 @@ class Landed(str):
         return self
 
 
-def land(top, *, push_fence=None, prepare=None, priority=False):
+def land(top, *, push_fence=None, prepare=None, priority=False, pinned=None, recheck=None):
     """Replay onto origin and push, retried while origin moves under it. Each try's fetch, replay and push hold the
     machine-wide push lock (push_lock); the classification and the pause between tries do not. A retry repeats only
     what the moved origin can change. A repair is prepared on the replay each time outside the machine lock.
-    -> a Landed sha."""
+    `pinned`: when set, replay and push that commit rather than HEAD if HEAD moved after the ask. `recheck`: callable
+    (candidate, up) run outside push_lock when origin moved since the door checks finished. -> a Landed sha."""
     dest, track, label = target_ref(top)
     guard_retried, fails, unconfirmed = False, 0, 0
     for attempt in itertools.count():
         stranded = landed = None
         with (push_lock(priority=True) if priority else push_lock()) as lk:
             try:
-                rebuilt = rebase(top)
+                rebuilt = rebase(top, pinned=pinned)
                 if rebuilt:
-                    with lk.released():                  # minutes of msbuild: the machine's other publishers push
+                    with lk.released(), (clone_lock(top) if pinned is not None else contextlib.nullcontext()):
                         rebuild_dlls(top, rebuilt)
                 head = out(top, "rev-parse", "HEAD")
+                if pinned is not None and not ref_exists(top, track):
+                    head = pinned
             except Stranded as s:
                 stranded, head = s, s.tip                # land the replay; only this clone's branch waits
             up = out(top, "rev-parse", track) if ref_exists(top, track) else None
             unrepaired = head
+            if recheck is not None and up and not (label == BRANCH and is_ancestor(top, head, track)):
+                with lk.released():
+                    recheck(head, up)
             if prepare is not None:
                 with lk.released():
                     head = prepare(head)
@@ -936,7 +985,7 @@ def land(top, *, push_fence=None, prepare=None, priority=False):
                     r = run(top, "push", "-q", REMOTE, "%s:%s" % (head, dest), check=False)
                 # On success the fetch levels the tracking ref; on failure it is the ambiguity check before any retry:
                 # the remote may have taken it before we gave up.
-                run(top, "fetch", "-q", REMOTE, check=False)
+                _fetch(top, check=False)
                 if not r.returncode:
                     landed = "pushed"
                 elif ref_exists(top, track) and is_ancestor(top, head, track):
@@ -948,7 +997,8 @@ def land(top, *, push_fence=None, prepare=None, priority=False):
                 moved = ref_exists(top, track) and out(top, "rev-parse", track) != up
         if landed:
             if not stranded and head != unrepaired:
-                stranded = _carry_landed_repair(top, unrepaired, head)
+                with clone_lock(top) if pinned is not None else contextlib.nullcontext():
+                    stranded = _carry_landed_repair(top, unrepaired, head)
             warn_stranded(stranded)
             return Landed(head, landed != "nothing local left to push")
         if moved and label == BRANCH:
@@ -967,7 +1017,8 @@ def land(top, *, push_fence=None, prepare=None, priority=False):
             guard_retried = True
             print("pre-push %s refused %s; rebuilding from committed source and retrying once"
                   % (GUARD_TAG, ", ".join(sorted(bad))))
-            rebuild_dlls(top, bad)
+            with clone_lock(top) if pinned is not None else contextlib.nullcontext():
+                rebuild_dlls(top, bad)
             continue
         race = moved or re.search(r"non-fast-forward|fetch first|\[rejected\]|failed to update ref", err)
         if not race and re.search(r"^pre-push REFUSED", err, re.M):
@@ -1159,17 +1210,38 @@ def _verify_recovery(recovery):
     return inc
 
 
-def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recovery=None):
+def _publish_job():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import publish_job
+    return publish_job
+
+
+def _pin_ref(top, job_id, sha):
+    if job_id and sha:
+        run(top, "update-ref", "refs/publish-jobs/%s" % job_id, sha, check=False)
+
+
+def _unpin_ref(top, job_id):
+    if job_id:
+        run(top, "update-ref", "-d", "refs/publish-jobs/%s" % job_id, check=False)
+
+
+def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recovery=None, pinned=None):
     """Paths are relative to `cwd` (the caller's directory; defaults to the repo top). `ledger`: when every path is a
     ledger shard, land only their new lines, past the clone lock (land_ledger); anything else goes the ordinary way.
     `recovery`: an open publish incident id to claim the reserved recovery slot, tree, check slots and push priority.
+    `pinned`: optional commit SHA pinned for this publish job.
     Each call appends one line to the door's timing record (door_timing.py; door_keeps_a_timing_record)."""
     DT = _door_timing()
+    PJ = _publish_job()
     rec, result = DT.begin(top), "ERROR: the publish ended without a result"
     try:
-        sha = _publish_once(top, paths, msg, cwd, ledger, push_fence=push_fence, recovery=recovery)
+        sha = _publish_once(top, paths, msg, cwd, ledger, push_fence=push_fence, recovery=recovery, pinned=pinned)
         result = "PUBLISHED %s" % sha if sha else "NOTHING PUBLISHED"
         return sha
+    except PJ.JobReplaced as e:
+        result = "REPLACED: %s" % e.by
+        raise
     except Refuse as e:
         result = DT.result_of_refusal(e)
         raise
@@ -1180,7 +1252,7 @@ def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recover
         DT.finish(rec, result)
 
 
-def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recovery=None):
+def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, recovery=None, pinned=None):
     judge_room(cwd or top)
     guard_mnt(top)
     recovery_verified = False
@@ -1201,17 +1273,17 @@ def _publish_once(top, paths, msg, cwd=None, ledger=False, *, push_fence=None, r
                 warn_owner_shard(top, named)
                 print("PUBLISHED %s" % sha)
                 return sha
-    with clone_lock(top):
-        @contextlib.contextmanager
-        def fence(head, up):
-            cmd = ("diff", "--name-only", "--no-renames", "-z", up, head) if up else (
-                "ls-tree", "-r", "--name-only", "-z", head)
-            changed = run(top, *cmd).stdout.split("\0")
-            with judge_file_publication([p for p in changed if p]), \
-                 push_fence(head, up) if push_fence else contextlib.nullcontext():
-                yield
-        return _publish(top, paths, msg, cwd, push_fence=fence, recovery=recovery,
-                        _recovery_verified=recovery_verified)
+
+    @contextlib.contextmanager
+    def fence(head, up):
+        cmd = ("diff", "--name-only", "--no-renames", "-z", up, head) if up else (
+            "ls-tree", "-r", "--name-only", "-z", head)
+        changed = run(top, *cmd).stdout.split("\0")
+        with judge_file_publication([p for p in changed if p]), \
+             push_fence(head, up) if push_fence else contextlib.nullcontext():
+            yield
+    return _publish(top, paths, msg, cwd, push_fence=fence, recovery=recovery,
+                    _recovery_verified=recovery_verified, pinned=pinned)
 
 
 def warn_owner_shard(top, named):
@@ -1273,9 +1345,9 @@ def tree_selection(top, changed, cfg, *, missing=(), modes=None):
     return selected
 
 
-def changed_modes(top, base):
+def changed_modes(top, base, rev="HEAD"):
     """True path set for new, removed and mode-changed files in the candidate."""
-    r = run(top, "diff", "--raw", "-z", "--no-renames", base, "HEAD", check=False)
+    r = run(top, "diff", "--raw", "-z", "--no-renames", base, rev, check=False)
     if r.returncode:
         return None
     fields = r.stdout.split("\0")
@@ -1287,18 +1359,18 @@ def changed_modes(top, base):
     return modes
 
 
-def _tree_selected(top, changed, cfg, base, *, committed, bypass=True):
+def _tree_selected(top, changed, cfg, base, *, committed, bypass=True, rev="HEAD"):
     """-> the whole-tree checks the change selects ([] when none or skipped; the reason is printed). bypass=False: the
     door's bypass does not apply (the tip check runs what the door skipped: tip_check_runs_under_the_door_bypass)."""
-    if not cfg or changed == [] or (changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()))):
+    if not cfg or changed == [] or (changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()), rev=rev)):
         return []
     skip = door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", top) if bypass else ""
     if skip:
         print("tree checks SKIPPED by RM_PUBLISH_SKIP_TREE_CHECKS: %s" % skip)
         return []
-    listed = _gained_or_lost(top, base[0]) if base[0] and committed else None
+    listed = _gained_or_lost(top, base[0], rev) if base[0] and committed else None
     missing = {p for p in listed or () if p.endswith(".py") and not os.path.exists(os.path.join(top, p))}
-    modes = changed_modes(top, base[0]) if base[0] and committed else None
+    modes = changed_modes(top, base[0], rev) if base[0] and committed else None
     selected = tree_selection(top, changed, cfg, missing=missing, modes=modes)
     if not selected:
         print("tree checks: no check reads a changed path")
@@ -1333,7 +1405,7 @@ def tree_checks(top, changed, gate=None, *, landing=None):
         return _run_selected_tree(full, changed, _committed(full, TREE_CHECKS), base, committed=True)
 
 
-def runs_no_tree_check(top, changed, skip_globs):
+def runs_no_tree_check(top, changed, skip_globs, rev="HEAD"):
     """True when every changed path is a skip_when_only path or the old half of a close's prose move: items/<ID>.md that
     HEAD no longer holds, with items/closed/<ID>.md in the same change (skip_when_only names items/closed/*.md). So the
     publish of `rimflow close`, a ledger line and that move, takes no tree-check slot
@@ -1345,25 +1417,26 @@ def runs_no_tree_check(top, changed, skip_globs):
             continue
         rest = p[len(ITEMS_DIR):] if p.startswith(ITEMS_DIR) else ""
         if not (rest.endswith(".md") and "/" not in rest and ITEMS_DIR + "closed/" + rest in ch
-                and run(top, "cat-file", "-e", "HEAD:" + p, check=False).returncode != 0):
+                and run(top, "cat-file", "-e", "%s:%s" % (rev, p), check=False).returncode != 0):
             return False
     return True
 
 
-def landing_rev(top, *, require_fetch=False):
-    """-> (rev, what): HEAD or its replay onto origin/main, with no move of the branch, index or working tree.
+def landing_rev(top, *, require_fetch=False, head_rev="HEAD"):
+    """-> (rev, what): head_rev or its replay onto origin/main, with no move of the branch, index or working tree.
     Publish requires a fresh fetch before checking the replay. Standalone whole-tree checks can use the last
     tracking ref if a fetch fails. A replay that cannot be made raises Refuse before either door runs."""
-    run(top, "fetch", "-q", REMOTE, check=require_fetch)
+    _fetch(top, check=require_fetch)
     _, track, _label = target_ref(top)
+    label = "HEAD" if head_rev == "HEAD" else head_rev[:12]
     if not ref_exists(top, track):
-        return "HEAD", "HEAD"
-    up, head = out(top, "rev-parse", track), out(top, "rev-parse", "HEAD")
+        return head_rev, label
+    up, head = out(top, "rev-parse", track), out(top, "rev-parse", head_rev)
     try:
         tip, _rebuilt, up = replay_current(top, track, up, head, say=lambda *_a: None)
     except subprocess.SubprocessError as e:
-        raise Refuse("replaying HEAD onto origin/main %s failed: %s" % (up[:12], e)) from e
-    return (head, "HEAD") if tip == head else (tip, "HEAD replayed onto origin/main %s" % up[:12])
+        raise Refuse("replaying %s onto origin/main %s failed: %s" % (label, up[:12], e)) from e
+    return (head, label) if tip == head else (tip, "%s replayed onto origin/main %s" % (label, up[:12]))
 
 
 def replay_current(top, track, up, head, say=print):
@@ -1373,7 +1446,7 @@ def replay_current(top, track, up, head, say=print):
             tip, rebuilt = replay(top, up, head, say=say)
             return tip, rebuilt, up
         except ReplayConflict as error:
-            if run(top, "fetch", "-q", REMOTE, check=False).returncode:
+            if _fetch(top, check=False).returncode:
                 raise
             fresh = out(top, "rev-parse", track)
             if fresh == up or not run(top, "diff", "--quiet", up, fresh, "--", *error.paths, check=False).returncode:
@@ -1407,12 +1480,65 @@ def selection_tree(top, rev):
         yield room
 
 
+# budget: danger=running slow whole-tree checks outside the wide slot reproduces the wide queue (02-gpt.md A3); ends no work: classifies form checks as inexpensive enough to run before waiting for a wide slot
+EARLY_FORM_MAX_S = 5.0
+
+
+def _is_early_form_check(check):
+    """True when `check` is an inexpensive form check suitable to run before waiting for a wide slot."""
+    return check.get("form") is True and float(check.get("seconds", 0) or 0) <= EARLY_FORM_MAX_S
+
+
+def _diff_paths(top, old_rev, new_rev):
+    """-> sorted repo-relative paths changed between old_rev and new_rev, or None when git cannot say."""
+    r = run(top, "diff", "--name-only", "--no-renames", "-z", old_rev, new_rev, check=False)
+    if r.returncode:
+        return None
+    return sorted({p for p in (r.stdout or "").split("\0") if p})
+
+
+def _touched_pipeline_checks(tree, checks, moved_paths, moved_listed, store):
+    """-> subset of previously-checked pipeline `checks` whose inputs `moved_paths` touched."""
+    if not checks:
+        return []
+    if moved_paths is None or any(p.startswith(PIPELINE_TESTS) for p in moved_paths):
+        return list(checks)
+    if not moved_paths:
+        return []
+    from shared_lists import row_name
+    DR = _door_reads()
+    paths = set(moved_paths) | set(moved_listed or ())
+    names = paths if moved_listed is None else set(moved_listed)
+    missing = {p for p in (moved_listed or ()) if p.endswith(".py") and not os.path.exists(os.path.join(tree, p))}
+    code_changes = {p for p in paths if p.endswith((".py", ".json"))}
+    touched = []
+    for c in checks:
+        test = c["test"]
+        row = os.path.join(PIPELINE_TESTS, "tests", row_name(test))
+        if (test in paths or row in paths
+                or any(fnmatch.fnmatchcase(p, g) for g in c.get("inputs", ()) for p in paths)
+                or DR.observed_input(store, test, paths, names)):
+            touched.append(c)
+            continue
+        if code_changes:
+            try:
+                reads = door_inputs(tree, test, missing, strict=True)
+            except (OSError, SyntaxError, ValueError):
+                touched.append(c)
+            else:
+                if reads & code_changes:
+                    touched.append(c)
+    return touched
+
+
 def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mechanical=True, recovery=None,
-                _recovery_verified=False):
-    """Plan on the candidate, then take a wide slot only when pipeline tests will run (or the reserved recovery slot
-    when `recovery` names an open publish incident). look: None, or a callable (the publish's work_on_main_look) read
-    at each wait report of the slot and before each check batch under it; a true answer ends the door with
-    treecheck_slots.LeftTheLine (no further check runs)."""
+                _recovery_verified=False, head_rev="HEAD", job_id=None, job_dir=None, check_state=None):
+    """Plan on the candidate, run cheap form checks before any wide-slot wait, take a wide slot only when pipeline
+    tests will run (enforcing one wide job per run and replacing any unstarted queued wide job of the same run, or
+    taking the reserved recovery slot when `recovery` names an open publish incident), and re-run any check whose
+    inputs an origin/main move touched against the commit that lands. look: None, or a callable (the publish's
+    work_on_main_look) read at each wait report of the slot and before each check batch under it; a true answer ends
+    the door with treecheck_slots.LeftTheLine (no further check runs)."""
     if recovery is not None and not _recovery_verified:
         recovery = _verify_recovery(recovery)["id"]
     cfg = _committed(top, TREE_CHECKS)
@@ -1420,20 +1546,26 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
     if not cfg and not pcfg:
         return tree_checks(top, changed, landing=landing)
     clone = is_clone_top(top)
-    rev, what = (landing or landing_rev(top)) if clone else ("HEAD", "working tree")
+    _, track, _label = target_ref(top)
+    rev, what = (landing or landing_rev(top, head_rev=head_rev)) if clone else ("HEAD", "working tree")
     base = door_base(top, rev) if clone else (None, "no committed origin")
+    early_up = out(top, "rev-parse", track) if (clone and ref_exists(top, track)) else None
     legacy = legacy_pipeline_selection()
-    if clone and base[0] and changed is not None:
-        delta = run(top, "diff", "--name-only", "--no-renames", "-z", base[0], rev, check=False)
+
+    def _delta_changed(b, r, cur):
+        if not (clone and b[0] and cur is not None):
+            return cur
+        delta = run(top, "diff", "--name-only", "--no-renames", "-z", b[0], r, check=False)
         if delta.returncode:
-            changed = None
-        else:
-            paths = set(filter(None, delta.stdout.split("\0")))
-            changed = sorted(paths.union(changed) if legacy else paths)
+            return None
+        paths = set(filter(None, delta.stdout.split("\0")))
+        return sorted(paths.union(cur) if legacy else paths)
+
+    changed = _delta_changed(base, rev, changed)
     DT = _door_timing()
     DT.note(candidate=rev, base=base[0], changed_paths=changed)
     skip_pipe = door_bypass("RM_PUBLISH_SKIP_PIPELINE_CHECKS", top)
-    if cfg and changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ())):
+    if cfg and changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()), rev=head_rev):
         if not pipeline_scope(changed, pcfg) and (not clone or
                 run(top, "diff", "--quiet", rev, "--", TREE_CHECKS, PIPELINE_TESTS, check=False).returncode == 0):
             return
@@ -1445,10 +1577,12 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
         planning = contextlib.nullcontext(top)
     with planning as tree:
         cfg, pcfg = _committed(tree, TREE_CHECKS), pipeline_cfg(tree)
+        plan_rev = "HEAD" if tree != top else rev
         in_pipeline = pipeline_scope(changed, pcfg) if legacy else bool(pcfg and changed != [])
         if in_pipeline and skip_pipe:
             print("pipeline checks SKIPPED by RM_PUBLISH_SKIP_PIPELINE_CHECKS: %s" % skip_pipe)
-        selected = selected_pipeline(tree, changed, pcfg, base, rev) if in_pipeline and not skip_pipe else []
+        selected = selected_pipeline(tree, changed, pcfg, base, plan_rev) if in_pipeline and not skip_pipe else []
+        planned_tree_sel = _tree_selected(tree, changed, cfg, base, committed=clone, rev=plan_rev)
     is_text = (legacy or not selected) and cfg and text_only(
         changed, cfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ()) if pcfg else ())
     # a fixture repo, or a door run inside a selftest, never reads the machine's budget (a machine setting reaches every
@@ -1458,55 +1592,163 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
     wide = not recovery and takes_wide_slot(len(selected), bool(is_text)) and budget is None   # door_never_waits_for_a_slot
     DT.note(lane="recovery" if recovery else ("wide" if wide else "independent"))
     import treecheck_slots
-    if recovery:
-        slot = treecheck_slots.recovery_gate(os.path.join(RM_ROOT, TREECHECK_GATE), look=look)
-        print("door: recovery route (%s), using the reserved recovery slot and tree" % recovery, flush=True)
-    elif wide:
-        slot = treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE), look=look)
-    else:
-        slot = contextlib.nullcontext()
-        print("door: %s, using the independent tree lane" % (
-            "a text-only change" if is_text else "no pipeline test selected" if not selected else
-            "%d pipeline test(s) selected; the budget takes no wide slot" % len(selected) if budget is not None else
-            "%d pipeline test(s) selected, under the small-lane line of %d" % (len(selected), small_lane_max())),
-            flush=True)
+    PJ = _publish_job()
+    # A3: run inexpensive form checks BEFORE entering the wide-slot queue, so form faults refuse in seconds.
+    early_ran, early_ran_names = [], set()
+    if wide and clone:
+        early_checks = [c for c in planned_tree_sel if _is_early_form_check(c)]
+        if early_checks:
+            with full_head_tree(top, rev=rev, what=what, lands=True, lane=TEXT_LANE) as etree:
+                _run_selected_tree(etree, changed, _committed(etree, TREE_CHECKS), base, committed=clone, forms=forms,
+                                   selected=early_checks, allow_mechanical=allow_mechanical, recovery=False)
+            early_ran = list(early_checks)
+            early_ran_names = {c["test"] for c in early_ran}
+
     def batch_look():
         # a holder of the wide or recovery slot looks before each check batch: work that landed meanwhile frees the slot now
         answer = look() if (look is not None and (wide or recovery)) else None
         if answer:
             raise treecheck_slots.LeftTheLine(answer)
-    with slot as gate:
-        if gate is not None:
+
+    if not wide:
+        if recovery:
+            slot = treecheck_slots.recovery_gate(os.path.join(RM_ROOT, TREECHECK_GATE), look=look)
+            print("door: recovery route (%s), using the reserved recovery slot and tree" % recovery, flush=True)
+        else:
+            slot = contextlib.nullcontext()
+            print("door: %s, using the independent tree lane" % (
+                "a text-only change" if is_text else "no pipeline test selected" if not selected else
+                "%d pipeline test(s) selected; the budget takes no wide slot" % len(selected) if budget is not None else
+                "%d pipeline test(s) selected, under the small-lane line of %d" % (len(selected), small_lane_max())),
+                flush=True)
+        with slot as gate:
+            if gate is not None:
+                t_slot = time.monotonic()
+                try:
+                    gate.take("tree checks")
+                finally:        # a publish killed while it waits records the wait it had, not a measured zero
+                    DT.add("slot_wait_s", time.monotonic() - t_slot)
+                batch_look()
+            checkout = full_head_tree(top, rev=rev, what=what, lands=True,
+                                      lane=RECOVERY_LANE if recovery else TEXT_LANE)
+            if budget is not None:
+                _LANE_DEADLINE[0] = budget["deadline"]
+                try:
+                    with checkout as tree:
+                        _LANE_DEADLINE[0] = None
+                        _budgeted_checks(tree, changed, base, selected, pcfg, budget, committed=clone, forms=forms,
+                                         allow_mechanical=allow_mechanical)
+                except NoTreeInBudget as e:
+                    names = sorted({c["test"] for c in selected})
+                    print("door budget: %s; the tree checks and %d pipeline test(s) are DEFERRED to the tip check, and the "
+                          "publish lands" % (e, len(names)))
+                    DT.note(deferred=names + ["(every selected tree check)"])
+                finally:
+                    _LANE_DEADLINE[0] = None
+                return
+            with checkout if clone else contextlib.nullcontext(top) as tree:
+                tcfg = _committed(tree, TREE_CHECKS)
+                all_tree_sel = _tree_selected(tree, changed, tcfg, base, committed=clone)
+                _run_selected_tree(tree, changed, tcfg, base, committed=clone, forms=forms, selected=all_tree_sel,
+                                   allow_mechanical=allow_mechanical, recovery=bool(recovery))
+                if selected:
+                    batch_look()
+                    run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed,
+                                          allow_mechanical=allow_mechanical, recovery=bool(recovery))
+            if check_state is not None:
+                check_state.update(up=early_up, rev=rev, tree_checks=all_tree_sel, pipeline_checks=selected,
+                                   changed=changed, allow_mechanical=allow_mechanical, recovery=bool(recovery))
+        return
+
+    # Wide lane: for publish jobs (job_id set), enforce one wide job per run and let a later ask replace an unstarted
+    # queued job of the same run. Direct door_checks() calls with no job_id use the machine gate directly.
+    rq = PJ.RunWideQueue(RM_ROOT, PJ.run_id(top)) if job_id is not None else None
+    if rq is not None:
+        rq.enqueue(job_id, job_dir, head_rev)
+    slot = None
+    try:
+        while True:
+            if rq is not None:
+                rq.wait_for_running_turn(job_id, job_dir)
+                def _cancel():
+                    by = rq.check_replaced(job_id, job_dir)
+                    return PJ.Replaced(by) if by else None
+            else:
+                _cancel = None
+            slot = treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE), look=look, cancel=_cancel)
             t_slot = time.monotonic()
             try:
-                gate.take("tree checks")
+                slot.take("tree checks")
+            except treecheck_slots.LeftTheLine as e:
+                slot.drop()
+                slot = None
+                if isinstance(e.args[0], PJ.Replaced):
+                    raise PJ.JobReplaced(job_id, e.args[0].by) from e
+                raise
             finally:        # a publish killed while it waits records the wait it had, not a measured zero
                 DT.add("slot_wait_s", time.monotonic() - t_slot)
-            batch_look()
-        checkout = full_head_tree(top, rev=rev, what=what, lands=True,
-                                  lane=RECOVERY_LANE if recovery else (None if wide else TEXT_LANE))
-        if budget is not None:
-            _LANE_DEADLINE[0] = budget["deadline"]
-            try:
-                with checkout as tree:
-                    _LANE_DEADLINE[0] = None
-                    _budgeted_checks(tree, changed, base, selected, pcfg, budget, committed=clone, forms=forms,
-                                     allow_mechanical=allow_mechanical)
-            except NoTreeInBudget as e:
-                names = sorted({c["test"] for c in selected})
-                print("door budget: %s; the tree checks and %d pipeline test(s) are DEFERRED to the tip check, and the "
-                      "publish lands" % (e, len(names)))
-                DT.note(deferred=names + ["(every selected tree check)"])
-            finally:
-                _LANE_DEADLINE[0] = None
-            return
+            if rq is None:
+                break
+            started, why = rq.try_start(job_id, job_dir, head_rev)
+            if started:
+                break
+            slot.drop()
+            slot = None
+            if why and why.startswith("running:"):
+                continue
+            raise PJ.JobReplaced(job_id, why)
+        batch_look()
+        # A3: if origin/main moved after early checks finished, replay onto the new origin/main and re-run every
+        # early check whose inputs the move touched against the commit that lands.
+        up_now = early_up
+        if clone and early_up:
+            _fetch(top, check=False)
+            if ref_exists(top, track):
+                up_now = out(top, "rev-parse", track)
+        origin_moved = bool(clone and early_up and up_now and up_now != early_up)
+        moved_paths, moved_modes, moved_listed = None, None, None
+        if origin_moved:
+            moved_paths = _diff_paths(top, early_up, up_now)
+            moved_modes = changed_modes(top, early_up, up_now)
+            moved_listed = _gained_or_lost(top, early_up, up_now)
+            rev, what = landing_rev(top, require_fetch=False, head_rev=head_rev)
+            base = door_base(top, rev)
+            changed = _delta_changed(base, rev, changed)
+            DT.note(candidate=rev, base=base[0], changed_paths=changed)
+        checkout = full_head_tree(top, rev=rev, what=what, lands=True, lane=None)
         with checkout if clone else contextlib.nullcontext(top) as tree:
-            _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms,
-                               allow_mechanical=allow_mechanical, recovery=bool(recovery))
+            tree_cfg = _committed(tree, TREE_CHECKS)
+            tree_pcfg = pipeline_cfg(tree)
+            all_tree_sel = _tree_selected(tree, changed, tree_cfg, base, committed=clone)
+            if origin_moved:
+                moved_missing = {p for p in (moved_listed or ()) if p.endswith(".py")
+                                 and not os.path.exists(os.path.join(tree, p))}
+                touched_early = tree_selection(tree, moved_paths, {"checks": early_ran},
+                                               missing=moved_missing, modes=moved_modes) if early_ran else []
+                touched_names = {c["test"] for c in touched_early}
+                if forms is not None:
+                    for t in touched_names:
+                        forms.pop(t, None)
+                to_run_tree = [c for c in all_tree_sel
+                               if (c["test"] not in early_ran_names) or (c["test"] in touched_names)]
+                in_pipeline = pipeline_scope(changed, tree_pcfg) if legacy else bool(tree_pcfg and changed != [])
+                selected = selected_pipeline(tree, changed, tree_pcfg, base, "HEAD") if in_pipeline and not skip_pipe else []
+            else:
+                to_run_tree = [c for c in all_tree_sel if c["test"] not in early_ran_names]
+            _run_selected_tree(tree, changed, tree_cfg, base, committed=clone, forms=forms, selected=to_run_tree,
+                               allow_mechanical=allow_mechanical, recovery=False)
             if selected:
                 batch_look()
-                run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed,
-                                      allow_mechanical=allow_mechanical, recovery=bool(recovery))
+                run_selected_pipeline(tree, selected, tree_pcfg, base, committed=clone, forms=forms, changed=changed,
+                                      allow_mechanical=allow_mechanical, recovery=False)
+        if check_state is not None:
+            check_state.update(up=up_now, rev=rev, tree_checks=all_tree_sel, pipeline_checks=selected,
+                               changed=changed, allow_mechanical=allow_mechanical, recovery=False)
+    finally:
+        if slot is not None:
+            slot.drop()
+        if rq is not None:
+            rq.finish(job_id)
 
 
 class NoTreeInBudget(Exception):
@@ -1616,13 +1858,13 @@ def text_only(changed, skip_globs, pipeline_globs):
                               and not any(fnmatch.fnmatch(p, g) for g in pipeline_globs) for p in rest)
 
 
-def polish_door_check(top):
+def polish_door_check(top, rev="HEAD"):
     """A helper run's new polish.md line about a file it changed, with no `risk:` part, is returned to the run with the
     rule (polish_door.py; CLAUDE.md §Touching code has a cost). The landing continues."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import polish_door
     _, track, _label = target_ref(top)
-    msg = polish_door.check(top, track)
+    msg = polish_door.check(top, track, rev=rev)
     if msg:
         form_line({"test": "polish_door.py", "fix": "do the polish and remove its line"}, " ".join(msg.split()))
 
@@ -3144,13 +3386,13 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     return wall
 
 
-def _changed_since_origin(top):
-    """-> the paths HEAD's local commits touch, or None when there is no origin/main to diff against (unknown, which the
+def _changed_since_origin(top, rev="HEAD"):
+    """-> the paths `rev`'s local commits touch, or None when there is no origin/main to diff against (unknown, which the
     checks treat as 'run everything', never as 'nothing changed')."""
     _, track, _label = target_ref(top)
     if not ref_exists(top, track):
         return None
-    r = run(top, "diff", "--name-only", "--no-renames", "-z", "%s...HEAD" % track, check=False)
+    r = run(top, "diff", "--name-only", "--no-renames", "-z", "%s...%s" % (track, rev), check=False)
     return [p for p in (r.stdout or "").split("\0") if p] if r.returncode == 0 else None
 
 
@@ -3354,133 +3596,233 @@ def _say_forms(forms, repaired, sha):
             form_line(check, output)
 
 
-def _publish(top, paths, msg, cwd=None, *, push_fence=None, recovery=None, _recovery_verified=False):
+def _recheck_on_origin_move(top, check_state, forms):
+    """Return a recheck(candidate, up_now) hook for land() that re-runs only the checks whose inputs origin/main's
+    move touched since the door checks finished, against the commit that lands."""
+    def recheck(candidate, up_now):
+        prev_up = check_state.get("up")
+        if not prev_up or up_now == prev_up:
+            return
+        moved_paths = _diff_paths(top, prev_up, up_now)
+        moved_modes = changed_modes(top, prev_up, up_now)
+        moved_listed = _gained_or_lost(top, prev_up, up_now)
+        base = door_base(top, candidate)
+        prev_tree = list(check_state.get("tree_checks") or ())
+        prev_pipe = list(check_state.get("pipeline_checks") or ())
+        skip_mech = {t for t in (forms or ()) if os.path.basename(t) in MECHANICAL}
+        allow_mech = check_state.get("allow_mechanical", True)
+        is_recovery = bool(check_state.get("recovery"))
+        cfg_changed = moved_paths is None or any(
+            p == TREE_CHECKS or p.startswith(PIPELINE_TESTS) for p in moved_paths)
+        if not cfg_changed and not prev_tree and not prev_pipe:
+            check_state["up"] = up_now
+            check_state["rev"] = candidate
+            return
+        lane = RECOVERY_LANE if is_recovery else TEXT_LANE
+        with full_head_tree(top, rev=candidate, what="new replay", lands=True, lane=lane) as tree:
+            tcfg = _committed(tree, TREE_CHECKS)
+            pcfg = pipeline_cfg(tree)
+            moved_missing = {p for p in (moved_listed or ()) if p.endswith(".py")
+                             and not os.path.exists(os.path.join(tree, p))}
+            if cfg_changed:
+                delta = _diff_paths(top, base[0], candidate) if base[0] else None
+                to_run_tree = _tree_selected(tree, delta, tcfg, base, committed=True) if tcfg else []
+                in_pipe = bool(pcfg and delta != [])
+                skip_pipe = door_bypass("RM_PUBLISH_SKIP_PIPELINE_CHECKS", top)
+                to_run_pipe = selected_pipeline(tree, delta, pcfg, base, "HEAD") if in_pipe and not skip_pipe else []
+                changed_now = delta
+            else:
+                to_run_tree = tree_selection(tree, moved_paths, {"checks": prev_tree},
+                                             missing=moved_missing, modes=moved_modes) if prev_tree else []
+                store = os.path.join(RM_ROOT, DOOR_READS)
+                to_run_pipe = _touched_pipeline_checks(tree, prev_pipe, moved_paths, moved_listed, store)
+                changed_now = _diff_paths(top, base[0], candidate) if base[0] else check_state.get("changed")
+            to_run_tree = [c for c in to_run_tree if c["test"] not in skip_mech]
+            if to_run_tree and tcfg:
+                if forms is not None:
+                    for c in to_run_tree:
+                        forms.pop(c["test"], None)
+                _run_selected_tree(tree, changed_now, tcfg, base, committed=True, forms=forms,
+                                   selected=to_run_tree, allow_mechanical=allow_mech, recovery=is_recovery)
+            if to_run_pipe and pcfg:
+                run_selected_pipeline(tree, to_run_pipe, pcfg, base, committed=True, forms=forms,
+                                      changed=changed_now, allow_mechanical=allow_mech, recovery=is_recovery)
+        check_state["up"] = up_now
+        check_state["rev"] = candidate
+        if cfg_changed:
+            check_state["tree_checks"] = to_run_tree
+            check_state["pipeline_checks"] = to_run_pipe
+    return recheck
+
+
+def _publish(top, paths, msg, cwd=None, *, push_fence=None, recovery=None, _recovery_verified=False, pinned=None):
     plant_door(top)
     if recovery is not None and not _recovery_verified:
         recovery = _verify_recovery(recovery)["id"]
         _recovery_verified = True
+    PJ = _publish_job()
+    active = PJ.active_job()
+    job_id = active["id"] if active else None
+    job_dir = active["dir"] if active else None
+    pinned_mode = pinned is not None or active is not None
+    with contextlib.nullcontext() if pinned_mode else clone_lock(top):
+        return _publish_body(top, paths, msg, cwd, push_fence=push_fence, recovery=recovery,
+                             _recovery_verified=_recovery_verified, pinned=pinned,
+                             PJ=PJ, active=active, job_id=job_id, job_dir=job_dir, pinned_mode=pinned_mode)
+
+
+def _publish_body(top, paths, msg, cwd, *, push_fence, recovery, _recovery_verified, pinned,
+                  PJ, active, job_id, job_dir, pinned_mode):
     skips = door_skips()
-    if paths:
-        if not msg or not msg.strip():
-            raise Refuse("a message is required (-m or -F)")
-        named = rel_paths(top, paths, cwd or top)
-        carried = carried_prose_moves(top, named)
-        if carried:
-            print("carried with the ledger shard (rimflow close moved the prose): %s" % ", ".join(carried))
-            named = sorted(set(named) | set(carried))
-        with judge_file_publication(named):
-            made = commit(top, named, with_maker_trailers(top, with_skip_trailers(
-                top, msg if msg.endswith("\n") else msg + "\n", skips)))
-        if not made:
-            print("no change in the named paths; pushing any local commits")
-        warn_owner_shard(top, named)
-    else:
-        named, made = [], None
-    if skips and not made:
-        raise Refuse("%s is set, but this landing makes no commit of its own to carry the reason (no paths named, or "
-                     "nothing changed in them): name the paths, so the skip is recorded on the landed commit"
-                     % ", ".join(v for v, _ in skips))
-    if skips:
-        # only this run's commit carries the reason: an earlier local commit would pass the door unrecorded. Read a
-        # fresh origin (a stale tracking ref called an already-pushed commit unpublished); unreadable is a refusal.
-        # (If the replay drops ours as already upstream, nothing lands under the skip, so no record is owed.)
-        _, track, _label = target_ref(top)
-        fetched = run(top, "fetch", "-q", REMOTE, check=False).returncode == 0 and ref_exists(top, track)
-        if not fetched or not is_ancestor(top, made + "~1", track):
-            raise Refuse("%s is set, but %s (%s)"
-                         % (", ".join(v for v, _ in skips),
-                            "earlier local commits sit under this run's commit and would land past the door with no "
-                            "record: publish them first, without the skip" if fetched else
-                            "%s could not be fetched, so whether earlier local commits would land past the door with no "
-                            "record cannot be told" % track, _undo(top, made, named)))
-    # A landing conflict leaves the local commit intact, as it does in land(). Check before entering the
-    # door's rollback scope or asking for a check slot, including when no whole-tree check is selected.
-    checked_head = out(top, "rev-parse", "HEAD")
-    landing = landing_rev(top, require_fetch=True)
-    changed = _changed_since_origin(top)
-    forms = {}
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import treecheck_slots
+    pin_id = None
+    with clone_lock(top) if pinned_mode else contextlib.nullcontext():
+        if paths:
+            if not msg or not msg.strip():
+                raise Refuse("a message is required (-m or -F)")
+            named = rel_paths(top, paths, cwd or top)
+            carried = carried_prose_moves(top, named)
+            if carried:
+                print("carried with the ledger shard (rimflow close moved the prose): %s" % ", ".join(carried))
+                named = sorted(set(named) | set(carried))
+            with judge_file_publication(named):
+                made = commit(top, named, with_maker_trailers(top, with_skip_trailers(
+                    top, msg if msg.endswith("\n") else msg + "\n", skips)))
+            if not made:
+                print("no change in the named paths; pushing any local commits")
+            warn_owner_shard(top, named)
+        else:
+            named, made = [], None
+        if skips and not made:
+            raise Refuse("%s is set, but this landing makes no commit of its own to carry the reason (no paths named, or "
+                         "nothing changed in them): name the paths, so the skip is recorded on the landed commit"
+                         % ", ".join(v for v, _ in skips))
+        if skips:
+            # only this run's commit carries the reason: an earlier local commit would pass the door unrecorded. Read a
+            # fresh origin (a stale tracking ref called an already-pushed commit unpublished); unreadable is a refusal.
+            # (If the replay drops ours as already upstream, nothing lands under the skip, so no record is owed.)
+            _, track, _label = target_ref(top)
+            fetched = _fetch(top, check=False).returncode == 0 and ref_exists(top, track)
+            if not fetched or not is_ancestor(top, made + "~1", track):
+                raise Refuse("%s is set, but %s (%s)"
+                             % (", ".join(v for v, _ in skips),
+                                "earlier local commits sit under this run's commit and would land past the door with no "
+                                "record: publish them first, without the skip" if fetched else
+                                "%s could not be fetched, so whether earlier local commits would land past the door with no "
+                                "record cannot be told" % track, _undo(top, made, named)))
+        asked_commit = (pinned if pinned is not None else
+                        made if made else
+                        (active.get("asked_commit") if active and active.get("asked_commit")
+                         else out(top, "rev-parse", "HEAD")))
+        if pinned_mode:
+            pin_id = job_id or ("inline-%d-%d" % (time.time_ns(), os.getpid()))
+            _pin_ref(top, pin_id, asked_commit)
+            if active:
+                PJ.record_asked_commit(asked_commit)
     try:
-        polish_door_check(top)
-        door_checks(top, changed, landing=landing, forms=forms, look=work_on_main_look(top, checked_head),
-                    recovery=recovery, _recovery_verified=_recovery_verified)
-        open_rec = _door_timing().current()     # the landing's tail, measured from here (door_counts_from_the_publish_start)
-        if open_rec is not None and "_t0" in open_rec:
-            _door_timing().note(checks_end_s=round(time.monotonic() - open_rec["_t0"], 2))
-    except treecheck_slots.LeftTheLine as e:
-        return _end_on_main(top, checked_head, e.args[0])
-    except Refuse as e:
-        _say_forms(forms, {}, None)
-        if e.form_only:
-            where = "this run's commit %s stays on HEAD" % made[:12] if made else "HEAD stays as it is"
-            raise Refuse("%s\n    (a fault of form: %s. Repair what each fix line names, "
-                         "then ./publish again with the repaired paths)" % (e, where),
-                         reds=e.reds, outputs=e.outputs, form_only=True) from e
-        if not made:
+        # A landing conflict leaves the local commit intact, as it does in land(). Check before entering the
+        # door's rollback scope or asking for a check slot, including when no whole-tree check is selected.
+        checked_head = asked_commit
+        landing = landing_rev(top, require_fetch=True, head_rev=asked_commit)
+        changed = _changed_since_origin(top, rev=asked_commit)
+        forms = {}
+        check_state = {}
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import treecheck_slots
+        try:
+            polish_door_check(top, rev=asked_commit)
+            door_checks(top, changed, landing=landing, forms=forms,
+                        look=work_on_main_look(top, checked_head, pinned=pinned_mode),
+                        recovery=recovery, _recovery_verified=_recovery_verified,
+                        head_rev=asked_commit, job_id=job_id, job_dir=job_dir, check_state=check_state)
+            open_rec = _door_timing().current()     # the landing's tail, measured from here (door_counts_from_the_publish_start)
+            if open_rec is not None and "_t0" in open_rec:
+                _door_timing().note(checks_end_s=round(time.monotonic() - open_rec["_t0"], 2))
+        except treecheck_slots.LeftTheLine as e:
+            return _end_on_main(top, checked_head, e.args[0])
+        except Refuse as e:
+            _say_forms(forms, {}, None)
+            if e.form_only:
+                where = "this run's commit %s stays on HEAD" % made[:12] if made else "HEAD stays as it is"
+                raise Refuse("%s\n    (a fault of form: %s. Repair what each fix line names, "
+                             "then ./publish again with the repaired paths)" % (e, where),
+                             reds=e.reds, outputs=e.outputs, form_only=True) from e
+            if not made:
+                raise
+            # RIMMANDRAKE_UNDO_REFUSED_PUBLISH_COMMIT_NEXT_RUN_LANDED_IT: a refused commit left on HEAD was pushed by the next
+            # publish ("no change in the named paths; pushing any local commits"), the refused file in it (2026-11-17): undo it,
+            # so HEAD, the index and the working tree are as they were before this run
+            with clone_lock(top) if pinned_mode else contextlib.nullcontext():
+                undone = _undo(top, made, named)
+            raise Refuse("%s\n    (%s; fix, then publish again)" % (e, undone),
+                         reds=e.reds, outputs=e.outputs) from e
+        _fetch(top, check=True)
+        _, track, label = target_ref(top)
+        if pinned_mode:
+            head = asked_commit
+        else:
+            head = out(top, "rev-parse", "HEAD")
+            if head != checked_head:
+                raise Refuse("HEAD moved from %s to %s while the door checks ran (another writer in this clone?). "
+                             "Not landing %s: it did not pass the door. Re-run ./publish."
+                             % (checked_head[:12], head[:12], head[:12]))
+        if label == BRANCH and is_ancestor(top, head, track) and not made:
+            raise Refuse("nothing to publish: HEAD is already on origin/main")
+        base = run(top, "merge-base", head, track, check=False).stdout.strip() if ref_exists(top, track) else ""
+        repair_results = {}
+        options = {"push_fence": push_fence} if push_fence else {}
+        if recovery:
+            options["priority"] = True
+        land_params = inspect.signature(land).parameters
+        if pinned_mode and "pinned" in land_params:
+            options["pinned"] = asked_commit
+        if check_state.get("up") and "recheck" in land_params:
+            options["recheck"] = _recheck_on_origin_move(top, check_state, forms)
+        if any(os.path.basename(test) in MECHANICAL for test in forms):
+            checked_tree = out(top, "rev-parse", (check_state.get("rev") or landing[0]) + "^{tree}")
+
+            def prepare(candidate):
+                if out(top, "rev-parse", candidate + "^{tree}") != checked_tree:
+                    forms.clear()
+                    door_checks(top, changed, landing=(candidate, "new replay"), forms=forms,
+                                recovery=recovery, _recovery_verified=_recovery_verified, head_rev=asked_commit)
+                if not any(os.path.basename(test) in MECHANICAL for test in forms):
+                    return candidate
+                fixed, repaired = _repair_forms(top, changed, candidate, forms)
+                repair_results[fixed] = repaired
+                return fixed
+
+            options["prepare"] = prepare
+        sha = None
+        try:
+            sha = land(top, **options)
+        except Refuse as e:
+            if e.form_only and "a fault of form:" not in str(e):
+                head_now = out(top, "rev-parse", "HEAD")
+                raise Refuse("%s\n    (a fault of form: this run's commit %s stays on HEAD. Repair what each fix line names, "
+                             "then ./publish again with the repaired paths)" % (e, head_now[:12]),
+                             reds=e.reds, outputs=e.outputs, form_only=True) from e
             raise
-        # RIMMANDRAKE_UNDO_REFUSED_PUBLISH_COMMIT_NEXT_RUN_LANDED_IT: a refused commit left on HEAD was pushed by the next
-        # publish ("no change in the named paths; pushing any local commits"), the refused file in it (2026-11-17): undo it,
-        # so HEAD, the index and the working tree are as they were before this run
-        raise Refuse("%s\n    (%s; fix, then publish again)" % (e, _undo(top, made, named)),
-                     reds=e.reds, outputs=e.outputs) from e
-    run(top, "fetch", "-q", REMOTE)
-    _, track, label = target_ref(top)
-    head = out(top, "rev-parse", "HEAD")
-    if head != checked_head:
-        raise Refuse("HEAD moved from %s to %s while the door checks ran (another writer in this clone?). "
-                     "Not landing %s: it did not pass the door. Re-run ./publish."
-                     % (checked_head[:12], head[:12], head[:12]))
-    if label == BRANCH and is_ancestor(top, head, track) and not made:
-        raise Refuse("nothing to publish: HEAD is already on origin/main")
-    base = run(top, "merge-base", head, track, check=False).stdout.strip() if ref_exists(top, track) else ""
-    repair_results = {}
-    options = {"push_fence": push_fence} if push_fence else {}
-    if recovery:
-        options["priority"] = True
-    if any(os.path.basename(test) in MECHANICAL for test in forms):
-        checked_tree = out(top, "rev-parse", landing[0] + "^{tree}")
-
-        def prepare(candidate):
-            if out(top, "rev-parse", candidate + "^{tree}") != checked_tree:
-                forms.clear()
-                door_checks(top, changed, landing=(candidate, "new replay"), forms=forms,
-                            recovery=recovery, _recovery_verified=_recovery_verified)
-            if not any(os.path.basename(test) in MECHANICAL for test in forms):
-                return candidate
-            fixed, repaired = _repair_forms(top, changed, candidate, forms)
-            repair_results[fixed] = repaired
-            return fixed
-
-        options["prepare"] = prepare
-    sha = None
-    try:
-        sha = land(top, **options)
-    except Refuse as e:
-        if e.form_only and "a fault of form:" not in str(e):
-            head_now = out(top, "rev-parse", "HEAD")
-            raise Refuse("%s\n    (a fault of form: this run's commit %s stays on HEAD. Repair what each fix line names, "
-                         "then ./publish again with the repaired paths)" % (e, head_now[:12]),
-                         reds=e.reds, outputs=e.outputs, form_only=True) from e
-        raise
+        finally:
+            _say_forms(forms, repair_results.get(sha, {}), sha)
+        carrier = _carrier(top, made, base, sha, named) if made and base else ""
+        if carrier is None:
+            # 2026-12-02: another writer switched this clone's branch while the checks waited; land() pushed nothing of
+            # this run and the line said PUBLISHED with origin's sha
+            raise Refuse("this run's commit %s is not in what landed (%s..%s): HEAD moved during this publish (another "
+                         "writer in this clone?). Nothing of it reached origin. It is still in this clone: check out your "
+                         "branch, `git cherry-pick %s` if it is gone from it, and run ./publish again."
+                         % (made[:12], base[:12], str(sha)[:12], made[:12]))
+        PROSE_RANGE[:] = [base, head, sha] if base else []
+        if not getattr(sha, "pushed", True):           # a stand-in land() of a selftest returns a plain sha
+            # origin held the run's commit already, so `sha` is origin's tip, maybe another writer's later commit: the line
+            # names the run's own landed commit (RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP)
+            sha = carrier or sha
+        sha = str(sha)
+        print("PUBLISHED %s%s" % (sha, "" if label == BRANCH else "  (on %s)" % label))
+        return sha
     finally:
-        _say_forms(forms, repair_results.get(sha, {}), sha)
-    carrier = _carrier(top, made, base, sha, named) if made and base else ""
-    if carrier is None:
-        # 2026-12-02: another writer switched this clone's branch while the checks waited; land() pushed nothing of
-        # this run and the line said PUBLISHED with origin's sha
-        raise Refuse("this run's commit %s is not in what landed (%s..%s): HEAD moved during this publish (another "
-                     "writer in this clone?). Nothing of it reached origin. It is still in this clone: check out your "
-                     "branch, `git cherry-pick %s` if it is gone from it, and run ./publish again."
-                     % (made[:12], base[:12], str(sha)[:12], made[:12]))
-    PROSE_RANGE[:] = [base, head, sha] if base else []
-    if not getattr(sha, "pushed", True):           # a stand-in land() of a selftest returns a plain sha
-        # origin held the run's commit already, so `sha` is origin's tip, maybe another writer's later commit: the line
-        # names the run's own landed commit (RIMMANDRAKE_PRINT_PUBLISHED_SHA_OF_RUN_NOT_LATER_TIP)
-        sha = carrier or sha
-    sha = str(sha)
-    print("PUBLISHED %s%s" % (sha, "" if label == BRANCH else "  (on %s)" % label))
-    return sha
+        if pin_id:
+            _unpin_ref(top, pin_id)
 
 
 class OnMain(collections.namedtuple("OnMain", "sha label why")):
@@ -3489,15 +3831,15 @@ class OnMain(collections.namedtuple("OnMain", "sha label why")):
         return "this publish's work is already on %s at %s (%s)" % (self.label, self.sha[:12], self.why)
 
 
-def work_on_main_look(top, head):
+def work_on_main_look(top, head, *, pinned=False):
     """-> a callable that fetches origin and answers OnMain when every path that `head`'s own commits change holds the
     same content at origin/main (landed_content.on_main: content, not `git cherry`), else None. A fetch or a read that
     fails answers None: could not look keeps the publish in the line. Only on the branch (a submit ref is not main)."""
     def look():
-        if out(top, "rev-parse", "HEAD") != head:
+        if not pinned and out(top, "rev-parse", "HEAD") != head:
             return None                                   # HEAD moved: _publish refuses that after the door
         _, track, label = target_ref(top)
-        if label != BRANCH or run(top, "fetch", "-q", REMOTE, check=False).returncode or not ref_exists(top, track):
+        if label != BRANCH or _fetch(top, check=False).returncode or not ref_exists(top, track):
             return None
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import landed_content
@@ -3614,6 +3956,9 @@ def main(argv=None):
             prose_after(toplevel())
             direct_after(toplevel())
         return 0
+    except _publish_job().JobReplaced as e:
+        print(str(e), flush=True)
+        return _publish_job().REPLACED_EXIT
     except IndexLockHeld as e:
         print("REFUSED (index lock held): %s" % e, file=sys.stderr)
         return LOCK_HELD_EXIT

@@ -13,6 +13,8 @@ State: <git dir>/publish-jobs/<time_ns>-<pid>/ in the clone: job.json (the call)
 worker), out.log, err.log, message.txt (an `-F -` message), result.json ({"rc": N}, written by the worker as it ends),
 reported (a caller printed the end). Page: design/specs/2026-11-29-publish-outlives-its-caller/boundary.md.
 """
+import collections
+import fcntl
 import hashlib
 import json
 import os
@@ -30,15 +32,223 @@ PUBLISH_PY = os.path.join(HERE, "publish.py")
 JOB_ENV = "PUBLISH_JOB"             # set only for the worker; the worker removes it, so its checks never see it
 INLINE_ENV = "PUBLISH_INLINE"
 JOBS = "publish-jobs"
+RUN_JOBS = ".publish-run-jobs"      # under RM_ROOT: per-run wide job admission and replacement state
 DIED_EXIT = 6                       # the worker ended with no exit code (SIGKILL, the machine)
+REPLACED_EXIT = 7                   # a later ask replaced this unstarted job under a new job identity
 NO_START_EXIT = 5                   # the worker never wrote its pid: could not look
 POLL_S = 0.05                       # ends no work: how often a caller reads the worker's output
+RUN_POLL_S = 0.1                    # ends no work: how often a queued wide job checks its run's active wide job
+RUN_SAY_S = 30.0                    # ends no work: how often a queued wide job prints its wait line
 # budget: danger=a worker that never starts (exec failed, fork refused) holds its caller with no end; evidence=none seen;
 # budget: longest=0.1s (fork and exec at load 30, 2026-11-29; START_S is over 100 times it)
 START_S = 30
 KEEP_S = 14 * 86400                 # ends no work: an unread ended job's record is removed after this (disk only)
 READ_KEEP_S = 86400                 # ends no work: a read job's record goes sooner (every rimflow --publish makes one)
 NOTE_S = 6 * 3600                   # ends no work: an unread end of another call is named for this long
+_ACTIVE_JOB = None                  # in-process worker context (never placed in os.environ so checks never see it)
+
+
+class Replaced(collections.namedtuple("Replaced", "by")):
+    """Marker returned when an unstarted queued job is replaced by a later ask under a new job identity."""
+    def __str__(self):
+        return "replaced by job %s" % self.by
+
+
+class JobReplaced(Exception):
+    """Raised in a queued worker when a later ask replaces it before it starts."""
+    def __init__(self, job_id, by):
+        self.job_id, self.by = job_id, by
+        super().__init__("REPLACED: job %s was replaced by job %s" % (job_id, by))
+
+
+def active_job():
+    """-> the active worker's job dict {id, dir, asked_commit}, or None when running inline."""
+    return _ACTIVE_JOB
+
+
+def record_asked_commit(sha):
+    """Persist the commit pinned for the active job into its job.json."""
+    if not _ACTIVE_JOB or not sha:
+        return
+    _ACTIVE_JOB["asked_commit"] = sha
+    path = os.path.join(_ACTIVE_JOB["dir"], "job.json")
+    try:
+        meta = json.loads(_read(path, "{}") or "{}")
+        if not isinstance(meta, dict):
+            meta = {}
+        meta["asked_commit"] = sha
+        _write(path, json.dumps(meta))
+    except (OSError, ValueError):
+        pass
+
+
+def run_id(top):
+    """-> the logical run identity for wide-job admission (cross-clone when a run unit is set, else clone path)."""
+    for k in ("RM_PUBLISH_RUN", "RM_ROLE_UNIT", "RM_DETACHED_UNIT"):
+        v = os.environ.get(k, "").strip()
+        if v:
+            return "run:" + v
+    return "clone:" + os.path.realpath(top)
+
+
+class RunWideQueue:
+    """Per-run wide-job coordinator under <RM_ROOT>/.publish-run-jobs/.
+
+    Enforces two A3 invariants atomically across clones of the same run:
+    - One wide job per run: at most one wide job of a run holds a wide slot at a time.
+    - A later ask replaces an unstarted (queued) job of the same run under a new job identity; the replaced job
+      leaves the queue and reports REPLACED. A job that has already started (running) is never replaced.
+    """
+
+    def __init__(self, rm_root, rid):
+        self.root = os.path.join(rm_root, RUN_JOBS)
+        self.replaced_dir = os.path.join(self.root, "replaced")
+        self.rid = rid
+        h = hashlib.sha1(rid.encode("utf-8", "surrogateescape")).hexdigest()[:16]  # cut-ok: fixed-length filename hash
+        self.lock_path = os.path.join(self.root, h + ".lock")
+        self.state_path = os.path.join(self.root, h + ".json")
+
+    def _replaced_file(self, job_id):
+        return os.path.join(self.replaced_dir, "%s.json" % job_id)
+
+    def _entry_alive(self, entry):
+        if not isinstance(entry, dict):
+            return False
+        pid, start = entry.get("pid"), entry.get("start")
+        if not isinstance(pid, int) or not start:
+            return False
+        try:
+            return _start_ticks(pid) == start
+        except OSError:
+            return True  # could not look at /proc: conservatively treat as alive
+
+    def _load(self):
+        try:
+            with open(self.state_path, encoding="utf-8") as f:
+                data = json.load(f)
+        except FileNotFoundError:
+            data = {}
+        except ValueError:
+            data = {}
+        if not isinstance(data, dict):
+            data = {}
+        state = {"run": self.rid, "running": data.get("running"), "queued": data.get("queued")}
+        for k in ("running", "queued"):
+            if state[k] is not None and not self._entry_alive(state[k]):
+                state[k] = None
+        return state
+
+    def _save(self, state):
+        _write(self.state_path, json.dumps(state))
+
+    def _mark_replaced(self, old_entry, new_job_id):
+        payload = json.dumps({"replaced_by": new_job_id, "at": time.time()})
+        os.makedirs(self.replaced_dir, exist_ok=True)
+        _write(self._replaced_file(old_entry["job_id"]), payload)
+        old_dir = old_entry.get("job_dir")
+        if old_dir and os.path.isdir(old_dir):
+            _write(os.path.join(old_dir, "replaced.json"), payload)
+
+    def _locked(self):
+        os.makedirs(self.root, exist_ok=True)
+        fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o644)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        return fd
+
+    def check_replaced(self, job_id, job_dir=None):
+        """-> replacing job_id if this job was replaced before starting, else None."""
+        paths = ([os.path.join(job_dir, "replaced.json")] if job_dir else []) + [self._replaced_file(job_id)]
+        for p in paths:
+            try:
+                with open(p, encoding="utf-8") as f:
+                    data = json.load(f)
+                if isinstance(data, dict) and data.get("replaced_by"):
+                    return data["replaced_by"]
+            except FileNotFoundError:
+                continue
+            except ValueError:
+                continue
+        return None
+
+    def enqueue(self, job_id, job_dir, asked_commit):
+        """Register job_id as this run's queued wide job, replacing any unstarted queued job of this run."""
+        fd = self._locked()
+        try:
+            state = self._load()
+            replaced_old = None
+            old = state.get("queued")
+            if old is not None and old.get("job_id") != job_id:
+                self._mark_replaced(old, job_id)
+                replaced_old = old.get("job_id")
+            state["queued"] = {
+                "job_id": job_id, "job_dir": job_dir, "pid": os.getpid(),
+                "start": _start_ticks(os.getpid()), "asked_commit": asked_commit,
+            }
+            self._save(state)
+            return replaced_old, state.get("running")
+        finally:
+            os.close(fd)
+
+    def wait_for_running_turn(self, job_id, job_dir=None):
+        """Wait until this run has no other live wide job running, raising JobReplaced if superseded while waiting."""
+        began, said = time.monotonic(), None
+        while True:
+            by = self.check_replaced(job_id, job_dir)
+            if by:
+                raise JobReplaced(job_id, by)
+            fd = self._locked()
+            try:
+                state = self._load()
+                running = state.get("running")
+                if running is None or running.get("job_id") == job_id:
+                    return
+                r_id, r_pid = running.get("job_id", "?"), running.get("pid", "?")
+            finally:
+                os.close(fd)
+            now = time.monotonic() - began
+            if said is None or now >= said + RUN_SAY_S:
+                said = now if said is None else said + RUN_SAY_S
+                _say("waiting %d s for this run's wide job %s (pid %s) to finish (one wide job per run)"
+                     % (now, r_id, r_pid), err=True)
+            time.sleep(RUN_POLL_S)
+
+    def try_start(self, job_id, job_dir=None, asked_commit=None):
+        """Atomically promote job_id from queued to running after taking a machine wide slot.
+        -> (True, None) when started, (False, replacing_job_id) when replaced, or (False, 'running:<id>')."""
+        fd = self._locked()
+        try:
+            by = self.check_replaced(job_id, job_dir)
+            if by:
+                return False, by
+            state = self._load()
+            running = state.get("running")
+            if running is not None and running.get("job_id") != job_id:
+                return False, "running:" + str(running.get("job_id", "?"))
+            state["running"] = {
+                "job_id": job_id, "job_dir": job_dir, "pid": os.getpid(),
+                "start": _start_ticks(os.getpid()), "asked_commit": asked_commit,
+            }
+            if state.get("queued") and state["queued"].get("job_id") == job_id:
+                state["queued"] = None
+            self._save(state)
+            return True, None
+        finally:
+            os.close(fd)
+
+    def finish(self, job_id):
+        """Clear job_id from running/queued when it exits."""
+        fd = self._locked()
+        try:
+            state = self._load()
+            changed = False
+            for k in ("running", "queued"):
+                if state.get(k) and state[k].get("job_id") == job_id:
+                    state[k] = None
+                    changed = True
+            if changed:
+                self._save(state)
+        finally:
+            os.close(fd)
 
 
 def _start_ticks(pid):
@@ -141,6 +351,8 @@ class Job:
         sha = next((ln.split()[1] for ln in out.splitlines() if ln.startswith("PUBLISHED ") and len(ln.split()) > 1), None)
         if r is None:
             return "is running" if self.alive() else "ended with no exit code (killed)"
+        if r.get("status") == "REPLACED":
+            return "REPLACED by %s" % r.get("replaced_by", "a later job")
         if r.get("rc") == 0 and sha:
             return "landed %s" % sha
         return "ended with exit %s" % r.get("rc")
@@ -307,9 +519,66 @@ def _caller_signals(job):
     signal.signal(signal.SIGINT, stop)
 
 
+def _positional_paths(argv):
+    """-> positional path arguments in publish argv (ignoring -m/-F options and flags)."""
+    paths, i = [], 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--":
+            paths.extend(argv[i + 1:])
+            break
+        if a in ("-m", "--message", "-F", "--file", "--recovery"):
+            i += 2
+            continue
+        if a.startswith(("-m", "--message=", "-F", "--file=", "--recovery=")) or a.startswith("-"):
+            i += 1
+            continue
+        paths.append(a)
+        i += 1
+    return paths
+
+
+def _head_sha(cwd):
+    r = subprocess.run(["git", "rev-parse", "-q", "--verify", "HEAD"], cwd=cwd, capture_output=True, text=True,
+                       timeout=GIT_DIR_TIMEOUT_S)
+    return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+
+
+def _paths_have_uncommitted(cwd, paths):
+    if not paths:
+        return False
+    r = subprocess.run(["git", "status", "--porcelain", "--", *paths], cwd=cwd, capture_output=True, text=True,
+                       timeout=GIT_DIR_TIMEOUT_S)
+    return r.returncode == 0 and bool(r.stdout.strip())
+
+
+def _is_same_ask(job, cwd, paths, head):
+    """True when a new call with the same call_key is asking about the same commit/state (follow), not a later ask."""
+    if not paths:
+        asked = job.meta.get("asked_commit")
+        if asked and head and head != asked:
+            return False
+        return True
+    return not _paths_have_uncommitted(cwd, paths)
+
+
+def _pin_job_ref(cwd, job_id, sha):
+    if not sha:
+        return
+    subprocess.run(["git", "update-ref", "refs/publish-jobs/%s" % job_id, sha], cwd=cwd,
+                   capture_output=True, text=True, timeout=GIT_DIR_TIMEOUT_S)
+
+
 def run_worker(argv, main):
     """The worker side: run publish.main and write the exit code where the callers read it."""
+    global _ACTIVE_JOB
     d = os.environ.pop(JOB_ENV)
+    try:
+        meta = json.loads(_read(os.path.join(d, "job.json"), "{}") or "{}")
+    except ValueError:
+        meta = {}
+    _ACTIVE_JOB = {"id": os.path.basename(d), "dir": d,
+                   "asked_commit": meta.get("asked_commit") if isinstance(meta, dict) else None}
     rc = 1
     try:
         rc = main(argv)
@@ -318,10 +587,22 @@ def run_worker(argv, main):
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
         raise
     finally:
+        _ACTIVE_JOB = None
         try:
             sys.stdout.flush()
             sys.stderr.flush()
-            _write(os.path.join(d, "result.json"), json.dumps({"rc": rc, "ended": time.time()}))
+            res = {"rc": rc, "ended": time.time()}
+            rep_txt = _read(os.path.join(d, "replaced.json"))
+            if rep_txt:
+                try:
+                    rep = json.loads(rep_txt)
+                    if isinstance(rep, dict) and rep.get("replaced_by"):
+                        res["status"] = "REPLACED"
+                        res["replaced_by"] = rep["replaced_by"]
+                        res["rc"] = REPLACED_EXIT
+                except ValueError:
+                    pass
+            _write(os.path.join(d, "result.json"), json.dumps(res))
         except OSError:
             pass
 
@@ -340,6 +621,8 @@ def entry(argv, main):
     stdin_at = stdin_file_arg(argv)
     msg = sys.stdin.read() if stdin_at is not None else None
     key = call_key(cwd, argv, msg)
+    paths = _positional_paths(argv)
+    head = _head_sha(cwd)
     try:
         os.makedirs(root, exist_ok=True)
         jobs = _prune(_jobs(root))
@@ -351,7 +634,7 @@ def entry(argv, main):
             argv[stdin_at[0]:stdin_at[1]] = ["-m", msg]
         return main(argv)
     for j in jobs:
-        if j.reported() or j.meta.get("key") != key:
+        if j.reported() or j.meta.get("key") != key or not _is_same_ask(j, cwd, paths, head):
             continue
         r = j.result()
         if r is None and j.alive():
@@ -365,6 +648,10 @@ def entry(argv, main):
             _say("this same call already ran (started %s) and nobody read its end; its output follows"
                  % j.meta.get("started", "?"))
             return Follow(j).to_end()
+        if r is not None and r.get("status") == "REPLACED":
+            _say("this same call was REPLACED by %s (started %s); its output follows"
+                 % (r.get("replaced_by", "a later job"), j.meta.get("started", "?")))
+            return Follow(j).to_end()
         _say("this same call ran before (started %s) and %s; running it again" % (j.meta.get("started", "?"), j.summary()))
         j.mark_reported()
     now = time.time()
@@ -373,14 +660,21 @@ def entry(argv, main):
             continue
         _say("another ./publish in this clone (%s, started %s) %s" % (
             " ".join(j.meta.get("argv", []))[:160], j.meta.get("started", "?"), j.summary()))   # cut-ok: a one-line note naming a call, not stored text
-    job = Job(os.path.join(root, "%d-%d" % (time.time_ns(), os.getpid())))
+    job_id = "%d-%d" % (time.time_ns(), os.getpid())
+    job = Job(os.path.join(root, job_id))
     os.makedirs(job.dir)
+    asked_commit = head if (not paths and head) else None
+    if asked_commit:
+        _pin_job_ref(cwd, job_id, asked_commit)
     wargv = list(argv)
     if msg is not None:
         _write(job.path("message.txt"), msg)
         wargv[stdin_at[0]:stdin_at[1]] = ["-F", job.path("message.txt")]
-    _write(job.path("job.json"), json.dumps({"key": key, "argv": list(argv), "cwd": cwd, "caller": os.getpid(),
-                                             "started": time.strftime("%Y-%m-%d %H:%M:%S %Z")}))
+    _write(job.path("job.json"), json.dumps({
+        "id": job_id, "key": key, "argv": list(argv), "cwd": cwd, "caller": os.getpid(),
+        "asked_commit": asked_commit, "paths": paths, "run": run_id(cwd),
+        "started": time.strftime("%Y-%m-%d %H:%M:%S %Z"),
+    }))
     job.meta = json.loads(_read(job.path("job.json")))
     _caller_signals(job)
     if not _spawn(job, wargv):

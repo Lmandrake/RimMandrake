@@ -78,3 +78,19 @@ kills the caller as a tool limit does (SIGKILL of its process group and of every
 - **a-second-m-is-a-paragraph.** `-m SUBJECT -m BODY` lands SUBJECT as the commit's subject and BODY as a paragraph
   under it, as `git commit` does. Failure that happened: the parser kept only the last `-m`, so fa04fa200c (2026-11-21)
   and 45be1b0118 (2026-12-03) landed a body line as their subject, with no item name.
+- **a-queued-job-lands-its-asked-commit.** A publish job pins the commit that was asked for (the commit it creates for
+  named paths, or `HEAD` at ask time for bare `./publish`). If the clone's `HEAD` moves after the ask while the job is
+  queued, the job lands its pinned commit without moving the clone's branch or discarding the new `HEAD`
+  (`design/specs/2026-12-03-publish-gate-cost/03-merged.md` A3).
+- **a-later-ask-replaces-an-unstarted-job.** A later wide ask from the same run replaces a job that has not yet
+  started its wide checks, under a new job identity; the replaced job leaves the queue without running its wide checks,
+  exits non-zero (`REPLACED_EXIT`), and reports `REPLACED` in its output and `result.json`. A job that has already
+  started is never replaced.
+- **origin-move-after-early-checks-reruns-touched-checks.** Inexpensive form checks (`form: true`, `seconds <=
+  EARLY_FORM_MAX_S`) run before a wide publish waits for a wide slot. When `origin/main` moves after early checks
+  (or door checks) finish, the door replays the pinned commit onto the new `origin/main` and re-runs every check whose
+  inputs the move touched against the commit that lands, refusing if the landing combination fails while skipping
+  untouched early checks.
+- **one-wide-job-per-run.** At most one wide job per logical run (`RM_PUBLISH_RUN` / `RM_ROLE_UNIT` /
+  `RM_DETACHED_UNIT`, or the clone path when unset) holds a wide slot at a time, even across multiple clones of the
+  same run. Another run can take other free wide slots concurrently.

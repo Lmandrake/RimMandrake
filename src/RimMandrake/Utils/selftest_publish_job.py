@@ -68,14 +68,14 @@ def g(*a, cwd):
     return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
 
-def clone(tmp):
+def clone(tmp, *, checks=None, extra_files=None):
     """Return a work clone whose source edit selects one pipeline probe and takes the tree-check slot."""
     bare, seed, work = (os.path.join(tmp, n) for n in ("origin.git", "seed", "work"))
     g("init", "-q", "--bare", "-b", "main", bare, cwd=tmp)
     g("clone", "-q", bare, seed, cwd=tmp)
     real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
     os.makedirs(os.path.join(seed, os.path.dirname(TREE_CHECKS)))
-    json.dump({"timeout_s": 120, "skip_when_only": real["skip_when_only"], "checks": []},
+    json.dump({"timeout_s": 120, "skip_when_only": real["skip_when_only"], "checks": list(checks or [])},
               open(os.path.join(seed, TREE_CHECKS), "w"))
     shared_lists.write_pipeline_tests(seed, {"pipeline_files": ["src/*.py"], "tests": [
         {"test": "probe.py", "inputs": ["src/*.py"]},
@@ -83,6 +83,10 @@ def clone(tmp):
     open(os.path.join(seed, "probe.py"), "w").write(PROBE)
     os.makedirs(os.path.join(seed, "src"), exist_ok=True)
     open(os.path.join(seed, "src", "x.py"), "w").write("x = 1\n")
+    for rel, content in (extra_files or {}).items():
+        full = os.path.join(seed, rel)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        open(full, "w").write(content)
     for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("core.hooksPath", "/dev/null")):
         g("config", k, v, cwd=seed)
     g("add", "-A", cwd=seed)
@@ -94,12 +98,15 @@ def clone(tmp):
     return work, bare
 
 
-def env_for(tmp):
+def env_for(tmp, extra=None):
     # PUBLISH_SMALL_LANE_MAX=1: the one pipeline test here stands for a wide publish that waits for the held slot
     e = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="1", PUBJOB_PROBE_LOG=os.path.join(tmp, "probe.log"),
-             PUBLISH_SMALL_LANE_MAX="1")
-    for k in ("RM_TREECHECK_SLOT_HELD", "PUBLISH_INLINE", "PUBLISH_JOB"):
+             PUBLISH_SMALL_LANE_MAX="1", RM_PUBLISH_LOAD_GATE="0")
+    for k in ("RM_TREECHECK_SLOT_HELD", "PUBLISH_INLINE", "PUBLISH_JOB", "RM_ROLE_UNIT", "RM_DETACHED_UNIT",
+              "RM_PUBLISH_RUN"):
         e.pop(k, None)
+    if extra:
+        e.update(extra)
     return e
 
 
@@ -144,11 +151,11 @@ def descendants(pid):
     return out
 
 
-def start_caller(work, tmp, args, name):
+def start_caller(work, tmp, args, name, extra_env=None):
     """A shell that runs ./publish, as the tool's Bash call does: its own process group, its output in a file."""
     log = os.path.join(tmp, name + ".log")
     cmd = "%s %s %s" % (sys.executable, PUBLISH_PY, " ".join(_q(a) for a in args))
-    p = subprocess.Popen(["bash", "-c", cmd], cwd=work, env=env_for(tmp), stdout=open(log, "w"),
+    p = subprocess.Popen(["bash", "-c", cmd], cwd=work, env=env_for(tmp, extra_env), stdout=open(log, "w"),
                          stderr=subprocess.STDOUT, start_new_session=True)
     return p, log
 
@@ -376,12 +383,319 @@ def t_a_second_m_is_a_paragraph(tmp):
           "body %r)" % (r.returncode, g("log", "-1", "--format=%s", "main", cwd=bare), body))
 
 
+def t_a_queued_job_lands_its_asked_commit(tmp):
+    """A3: a queued publish job whose clone's HEAD moves after the ask lands the asked commit, not the new HEAD."""
+    work, bare = clone(tmp)
+    h = hold(tmp)
+    try:
+        open(os.path.join(work, "src", "x.py"), "a").write("asked = 1\n")
+        p, log = start_caller(work, tmp, ["-m", "asked commit", "src/x.py"], "asked")
+        check(wait_text(log, "for a tree-check slot"),
+              "sanity: the asked job waits for the held slot (%r)" % open(log).read()[-300:])
+        asked_head = g("rev-parse", "HEAD", cwd=work)
+        # Clone's HEAD moves after the ask while the job is queued.
+        open(os.path.join(work, "src", "x.py"), "a").write("later_unasked = 2\n")
+        g("add", "--", "src/x.py", cwd=work)
+        g("commit", "-q", "-m", "later unasked commit", cwd=work)
+        new_head = g("rev-parse", "HEAD", cwd=work)
+        check(new_head != asked_head, "sanity: HEAD moved after the ask")
+    finally:
+        h.kill()
+        h.wait()
+    try:
+        rc = p.wait(timeout=CALL_S)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        rc = None
+    out = open(log).read()
+    origin_tip = g("rev-parse", "main", cwd=bare)
+    origin_x = g("show", "main:src/x.py", cwd=bare)
+    origin_subj = g("log", "-1", "--format=%s", "main", cwd=bare)
+    check(rc == 0 and ("PUBLISHED " + origin_tip) in out,
+          "a-queued-job-lands-its-asked-commit: queued job lands cleanly after HEAD moved (rc %s, out %r)"
+          % (rc, out[-400:]))
+    check("asked = 1" in origin_x and "later_unasked = 2" not in origin_x and origin_subj == "asked commit",
+          "a-queued-job-lands-its-asked-commit: origin/main received the asked commit, not the new HEAD "
+          "(subj %r, src/x.py %r)" % (origin_subj, origin_x))
+    check(g("rev-parse", "HEAD", cwd=work) == new_head,
+          "a-queued-job-lands-its-asked-commit: clone HEAD stays on the unasked commit (nothing discarded)")
+
+    # Part 2: bare ./publish (no paths) pins HEAD at ask time; a further commit made while queued does not ride along.
+    h2 = hold(tmp)
+    try:
+        p2, log2 = start_caller(work, tmp, [], "asked_bare")
+        check(wait_text(log2, "for a tree-check slot"),
+              "sanity: bare ./publish waits for the held slot (%r)" % open(log2).read()[-300:])
+        open(os.path.join(work, "src", "x.py"), "a").write("third_unasked = 3\n")
+        g("add", "--", "src/x.py", cwd=work)
+        g("commit", "-q", "-m", "third unasked commit", cwd=work)
+        third_head = g("rev-parse", "HEAD", cwd=work)
+    finally:
+        h2.kill()
+        h2.wait()
+    try:
+        rc2 = p2.wait(timeout=CALL_S)
+    except subprocess.TimeoutExpired:
+        p2.kill()
+        rc2 = None
+    out2 = open(log2).read()
+    origin_x2 = g("show", "main:src/x.py", cwd=bare)
+    origin_subj2 = g("log", "-1", "--format=%s", "main", cwd=bare)
+    check(rc2 == 0 and "PUBLISHED " in out2 and "later_unasked = 2" in origin_x2
+          and "third_unasked = 3" not in origin_x2 and origin_subj2 == "later unasked commit"
+          and g("rev-parse", "HEAD", cwd=work) == third_head,
+          "a-queued-job-lands-its-asked-commit: bare ./publish lands its pinned HEAD, not the later commit "
+          "(rc2 %s, subj %r, x %r)" % (rc2, origin_subj2, origin_x2))
+
+
+def t_a_later_ask_replaces_an_unstarted_job(tmp):
+    """A3: a later ask replaces a job that has not started, under a new job identity, and the replaced job reports
+    REPLACED; a job that has already started is not replaced."""
+    work, bare = clone(tmp)
+    h = hold(tmp)
+    p1 = p2 = None
+    try:
+        open(os.path.join(work, "src", "x.py"), "a").write("v1 = 1\n")
+        p1, log1 = start_caller(work, tmp, ["-m", "ask one", "src/x.py"], "ask1")
+        check(wait_text(log1, "for a tree-check slot"),
+              "sanity: ask one waits for the held slot (%r)" % open(log1).read()[-300:])
+        jobs_dir = os.path.join(work, ".git", "publish-jobs")
+        first_ids = sorted(os.listdir(jobs_dir))
+        check(len(first_ids) == 1, "sanity: one job record created for ask one (%s)" % first_ids)
+        first_id = first_ids[0]
+
+        # Later ask arrives while ask one is still queued (has not started).
+        open(os.path.join(work, "src", "x.py"), "a").write("v2 = 2\n")
+        p2, log2 = start_caller(work, tmp, ["-m", "ask two", "src/x.py"], "ask2")
+        check(wait_text(log2, "for a tree-check slot"),
+              "a-later-ask-replaces-an-unstarted-job: ask two enters the queue (%r)" % open(log2).read()[-300:])
+        try:
+            rc1 = p1.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            p1.kill()
+            rc1 = None
+        out1 = open(log1).read()
+        all_ids = sorted(os.listdir(jobs_dir))
+        second_ids = [j for j in all_ids if j != first_id]
+        check(len(second_ids) == 1, "a-later-ask-replaces-an-unstarted-job: ask two has a new job identity (%s)" % all_ids)
+        second_id = second_ids[0] if second_ids else ""
+        res1_path = os.path.join(jobs_dir, first_id, "result.json")
+        res1 = json.load(open(res1_path)) if os.path.exists(res1_path) else {}
+        check(rc1 not in (None, 0) and "REPLACED" in out1 and res1.get("status") == "REPLACED"
+              and res1.get("replaced_by") == second_id,
+              "a-later-ask-replaces-an-unstarted-job: replaced job exits non-zero and reports REPLACED "
+              "(rc1 %s, res1 %r, out1 %r)" % (rc1, res1, out1[-300:]))
+    finally:
+        h.kill()
+        h.wait()
+        if p1 is not None and p1.poll() is None:
+            p1.kill()
+    try:
+        rc2 = p2.wait(timeout=CALL_S) if p2 is not None else None
+    except subprocess.TimeoutExpired:
+        p2.kill()
+        rc2 = None
+    out2 = open(log2).read() if p2 is not None else ""
+    origin_x = g("show", "main:src/x.py", cwd=bare)
+    origin_subj = g("log", "-1", "--format=%s", "main", cwd=bare)
+    check(rc2 == 0 and "PUBLISHED " in out2 and "v2 = 2" in origin_x and origin_subj == "ask two",
+          "a-later-ask-replaces-an-unstarted-job: ask two lands its commit (rc2 %s, subj %r, out2 %r)"
+          % (rc2, origin_subj, out2[-300:]))
+    check(len(probes(tmp)) == 1,
+          "a-later-ask-replaces-an-unstarted-job: replaced job never ran the wide probe (%s)" % probes(tmp))
+
+
+def t_origin_move_after_early_checks_reruns_touched_checks(tmp):
+    """A3: cheap form checks run before the wide-slot wait; when origin/main moves after early checks finished, the
+    door re-runs only the checks whose inputs the move touched against the commit that lands (and refuses if the
+    combination fails)."""
+    touched_log = os.path.join(tmp, "touched.log")
+    untouched_log = os.path.join(tmp, "untouched.log")
+    touched_py = (
+        "import os, sys\n"
+        "a = open('a.txt').read().strip()\n"
+        "x = open('src/x.py').read().strip()\n"
+        "with open(%r, 'a') as f:\n"
+        "    f.write(a + '|' + ('mine2' if 'mine = 2' in x else 'mine' if 'mine' in x else 'base') + '\\n')\n"
+        "if a == 'BREAK_WITH_MINE' and 'mine = 2' in x:\n"
+        "    print('FAIL touched interaction red')\n"
+        "    sys.exit(1)\n"
+        "print('touched green')\n"
+    ) % touched_log
+    untouched_py = (
+        "with open(%r, 'a') as f:\n"
+        "    f.write(open('b.txt').read().strip() + '\\n')\n"
+        "print('untouched green')\n"
+    ) % untouched_log
+    checks = [
+        {"test": "form_touched.py", "form": True, "seconds": 0.2, "inputs": ["a.txt", "src/*.py"], "fix": "fix a"},
+        {"test": "form_untouched.py", "form": True, "seconds": 0.2, "inputs": ["b.txt", "src/*.py"], "fix": "fix b"},
+    ]
+    work, bare = clone(tmp, checks=checks, extra_files={
+        "form_touched.py": touched_py,
+        "form_untouched.py": untouched_py,
+        "a.txt": "a0\n",
+        "b.txt": "b0\n",
+    })
+    peer = os.path.join(tmp, "peer")
+    g("clone", "-q", bare, peer, cwd=tmp)
+    for k, v in (("user.name", "p"), ("user.email", "p@example.invalid"), ("core.hooksPath", "/dev/null")):
+        g("config", k, v, cwd=peer)
+
+    # Part 1: origin/main moves a.txt (touched) after early checks pass; form_touched re-runs against the landing
+    # commit and sees a1 + mine; form_untouched does NOT re-run.
+    h = hold(tmp)
+    try:
+        open(os.path.join(work, "src", "x.py"), "a").write("mine = 1\n")
+        p, log = start_caller(work, tmp, ["-m", "mine passes with a1", "src/x.py"], "early1")
+        check(wait_text(log, "for a tree-check slot"),
+              "sanity: early1 waits for the held slot (%r)" % open(log).read()[-300:])
+        early_t = open(touched_log).read().splitlines() if os.path.exists(touched_log) else []
+        early_u = open(untouched_log).read().splitlines() if os.path.exists(untouched_log) else []
+        check(early_t == ["a0|mine"] and early_u == ["b0"],
+              "origin-move-after-early-checks-reruns-touched-checks: cheap form checks ran before the wide-slot wait "
+              "(touched=%s, untouched=%s)" % (early_t, early_u))
+        # Peer advances origin/main on a.txt while early1 waits for the wide slot.
+        open(os.path.join(peer, "a.txt"), "w").write("a1\n")
+        g("commit", "-q", "-am", "peer moves a.txt", cwd=peer)
+        g("push", "-q", "origin", "HEAD:main", cwd=peer)
+    finally:
+        h.kill()
+        h.wait()
+    try:
+        rc = p.wait(timeout=CALL_S)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        rc = None
+    out = open(log).read()
+    after_t = open(touched_log).read().splitlines() if os.path.exists(touched_log) else []
+    after_u = open(untouched_log).read().splitlines() if os.path.exists(untouched_log) else []
+    check(rc == 0 and "PUBLISHED " in out and after_t == ["a0|mine", "a1|mine"] and after_u == ["b0"],
+          "origin-move-after-early-checks-reruns-touched-checks: touched early check re-ran against the landing "
+          "commit and untouched did not (rc %s, touched=%s, untouched=%s, out=%r)"
+          % (rc, after_t, after_u, out[-300:]))
+
+    # Part 2: origin/main moves a.txt so the combined landing commit fails form_touched (while origin/main alone passes).
+    # The door re-runs form_touched against the landing commit and refuses.
+    h2 = hold(tmp)
+    try:
+        open(os.path.join(work, "src", "x.py"), "a").write("mine = 2\n")
+        p2, log2 = start_caller(work, tmp, ["-m", "mine breaks with origin", "src/x.py"], "early2")
+        check(wait_text(log2, "for a tree-check slot"),
+              "sanity: early2 waits for the held slot (%r)" % open(log2).read()[-300:])
+        g("pull", "-q", "--rebase", cwd=peer)
+        open(os.path.join(peer, "a.txt"), "w").write("BREAK_WITH_MINE\n")
+        g("commit", "-q", "-am", "peer breaks interaction", cwd=peer)
+        g("push", "-q", "origin", "HEAD:main", cwd=peer)
+        tip_before = g("rev-parse", "main", cwd=bare)
+    finally:
+        h2.kill()
+        h2.wait()
+    try:
+        rc2 = p2.wait(timeout=CALL_S)
+    except subprocess.TimeoutExpired:
+        p2.kill()
+        rc2 = None
+    out2 = open(log2).read()
+    check(rc2 == 2 and "REFUSED" in out2 and "form_touched.py" in out2
+          and g("rev-parse", "main", cwd=bare) == tip_before,
+          "origin-move-after-early-checks-reruns-touched-checks: red interaction after origin move refuses landing "
+          "(rc2 %s, out2 %r)" % (rc2, out2[-400:]))
+
+
+def t_one_wide_job_per_run(tmp):
+    """A3: one wide job per run across clones; a second wide ask from the same run does not take a second wide slot
+    while the first is running (and does not replace a started job), while a different run can take the free slot."""
+    pause_flag = os.path.join(tmp, "pause.flag")
+    entered_1 = os.path.join(tmp, "entered_1.flag")
+    entered_2 = os.path.join(tmp, "entered_2.flag")
+    entered_other = os.path.join(tmp, "entered_other.flag")
+    open(pause_flag, "w").write("hold")
+    pause_probe = (
+        "import os, time\n"
+        "if os.path.exists('src/job1.py') and not os.path.exists(%r):\n"
+        "    open(%r, 'w').write('in')\n"
+        "    end = time.monotonic() + 60\n"
+        "    while os.path.exists(%r) and time.monotonic() < end:\n"
+        "        time.sleep(0.05)\n"
+        "if os.path.exists('src/job2.py'):\n"
+        "    open(%r, 'w').write('in')\n"
+        "if os.path.exists('src/other_run.py'):\n"
+        "    open(%r, 'w').write('in')\n"
+        "print('probe green')\n"
+    ) % (entered_1, entered_1, pause_flag, entered_2, entered_other)
+
+    work1, bare = clone(tmp, extra_files={"probe.py": pause_probe})
+    work2 = os.path.join(tmp, "work2")
+    work3 = os.path.join(tmp, "work3")
+    for w in (work2, work3):
+        g("clone", "-q", bare, w, cwd=tmp)
+        for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("core.hooksPath", "/dev/null")):
+            g("config", k, v, cwd=w)
+
+    # Give this test its own RM_ROOT with 2 wide slots.
+    rm_root = os.path.join(tmp, "rm_root")
+    os.makedirs(rm_root, exist_ok=True)
+    run_a = {"PUBLISH_RM_ROOT": rm_root, "RM_TREECHECK_SLOTS": "2", "RM_ROLE_UNIT": "rm-test-run-alpha"}
+    run_b = {"PUBLISH_RM_ROOT": rm_root, "RM_TREECHECK_SLOTS": "2", "RM_ROLE_UNIT": "rm-test-run-beta"}
+
+    open(os.path.join(work1, "src", "job1.py"), "w").write("job1 = 1\n")
+    p1, log1 = start_caller(work1, tmp, ["-m", "run alpha job1", "src/job1.py"], "run_a1", extra_env=run_a)
+    deadline = time.time() + 20
+    while not os.path.exists(entered_1) and time.time() < deadline:
+        time.sleep(0.05)
+    check(os.path.exists(entered_1), "sanity: job1 of run alpha entered wide checks (%r)" % open(log1).read()[-300:])
+
+    # Start job2 of the SAME run (run alpha) from a DIFFERENT clone (work2) while slot 1 is free.
+    open(os.path.join(work2, "src", "job2.py"), "w").write("job2 = 2\n")
+    p2, log2 = start_caller(work2, tmp, ["-m", "run alpha job2", "src/job2.py"], "run_a2", extra_env=run_a)
+
+    # Meanwhile, a DIFFERENT run (run beta) CAN take slot 1 concurrently and finish while job1 still runs!
+    open(os.path.join(work3, "src", "other_run.py"), "w").write("other_run = 3\n")
+    p3, log3 = start_caller(work3, tmp, ["-m", "run beta other", "src/other_run.py"], "run_b", extra_env=run_b)
+    try:
+        rc3 = p3.wait(timeout=30)
+    except subprocess.TimeoutExpired:
+        p3.kill()
+        rc3 = None
+    # By the time run beta finished in slot 1, job2 of run alpha MUST STILL NOT have entered wide checks!
+    check(os.path.exists(entered_other) and rc3 == 0,
+          "one-wide-job-per-run: another run uses the second wide slot concurrently (rc3 %s, log3 %r)"
+          % (rc3, open(log3).read()[-300:]))
+    check(not os.path.exists(entered_2) and p1.poll() is None,
+          "one-wide-job-per-run: a second wide job of the same run (even in another clone) does not run concurrently "
+          "with or replace the started job (entered_2=%s, p1_poll=%s, log2=%r)"
+          % (os.path.exists(entered_2), p1.poll(), open(log2).read()[-300:]))
+
+    # Release job1: job1 finishes, then job2 starts and finishes.
+    os.unlink(pause_flag)
+    try:
+        rc1 = p1.wait(timeout=CALL_S)
+    except subprocess.TimeoutExpired:
+        p1.kill()
+        rc1 = None
+    try:
+        rc2 = p2.wait(timeout=CALL_S)
+    except subprocess.TimeoutExpired:
+        p2.kill()
+        rc2 = None
+    check(rc1 == 0 and "PUBLISHED " in open(log1).read(),
+          "one-wide-job-per-run: started job1 finishes and lands (rc1 %s, log1 %r)" % (rc1, open(log1).read()[-300:]))
+    check(rc2 == 0 and os.path.exists(entered_2) and "PUBLISHED " in open(log2).read(),
+          "one-wide-job-per-run: queued job2 runs after job1 finishes and lands (rc2 %s, entered_2=%s, log2 %r)"
+          % (rc2, os.path.exists(entered_2), open(log2).read()[-300:]))
+
+
 def main():
     for t in (t_a_killed_caller_still_lands, t_a_second_call_reports_the_end, t_a_read_end_is_not_read_again,
               t_a_second_call_follows_a_running_publish, t_a_refusal_keeps_its_exit_and_its_stream,
               t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker, t_a_second_m_is_a_paragraph,
               t_follow_result_during_drain,
-              t_start_ticks_distinguishes_blind_from_gone):
+              t_start_ticks_distinguishes_blind_from_gone,
+              t_a_queued_job_lands_its_asked_commit,
+              t_a_later_ask_replaces_an_unstarted_job,
+              t_origin_move_after_early_checks_reruns_touched_checks,
+              t_one_wide_job_per_run):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)

@@ -61,9 +61,9 @@ def _git(top, *a):
     return subprocess.run(["git", *a], cwd=top, capture_output=True, text=True, timeout=time_budget.CALL_S)
 
 
-def added_lines(top, track):
+def added_lines(top, track, rev="HEAD"):
     """-> [(polish path, line)]: the bullet lines that the local commits since `track` add to any polish.md."""
-    r = _git(top, "diff", "-U0", "--no-color", "%s...HEAD" % track, "--", "*polish.md")
+    r = _git(top, "diff", "-U0", "--no-color", "%s...%s" % (track, rev), "--", "*polish.md")
     out, cur = [], None
     for ln in (r.stdout or "").splitlines():
         if ln.startswith("+++ "):
@@ -73,18 +73,18 @@ def added_lines(top, track):
     return out
 
 
-def changed_paths(top, track):
-    r = _git(top, "diff", "--name-only", "%s...HEAD" % track)
+def changed_paths(top, track, rev="HEAD"):
+    r = _git(top, "diff", "--name-only", "%s...%s" % (track, rev))
     return [p for p in (r.stdout or "").splitlines() if p]
 
 
-def check(top, track, env=None):
+def check(top, track, env=None, rev="HEAD"):
     """-> the advisory text, or None (not a helper run, no new polish line, or every new line may stay)."""
     if not helper_run(env):
         return None
     if _git(top, "rev-parse", "--verify", "-q", track).returncode:
         return None                                   # no origin to diff against: the run's own changes are unknown
-    hits = returned(added_lines(top, track), changed_paths(top, track))
+    hits = returned(added_lines(top, track, rev), changed_paths(top, track, rev))
     if not hits:
         return None
     rows = "\n".join("      %s: %s  (names %s, which this run changed)" % h for h in hits)

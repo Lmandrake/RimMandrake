@@ -81,6 +81,14 @@
    "n": 1,
    "why": "polls a unit's state after a start"
   },
+  "src/RimMandrake/Utils/publish.py::_fetch::attempt < 2": {
+   "n": 1,
+   "why": "the last-try test of the same git fetch ref-lock race loop; no work trial is charged"
+  },
+  "src/RimMandrake/Utils/publish.py::_fetch::for attempt in range(3)": {
+   "n": 1,
+   "why": "git fetch ref-update races with a peer's fetch or push in the same clone; retries a transient ref-lock error and charges no work trial"
+  },
   "src/RimMandrake/Utils/publish.py::land::fails < PUSH_FAIL_TRIES": {
    "n": 1,
    "why": "failed pushes while origin did not move; on giving up the commit stays intact on HEAD and the refusal names git's words, nothing is charged"
