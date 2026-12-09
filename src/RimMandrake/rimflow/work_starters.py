@@ -261,6 +261,8 @@ PROGRAM_VERBS = {
 # a start call, in a file not named here, is a fault of the census.
 # "<file>" names a whole file; "<file>::<function>" names one function of a starter's file.
 NOT_STARTERS = {
+    "Utils/door_cgroup.py::_scope_argv": "it wraps one publish door check in a transient memory scope for its caller "
+                                          "(./publish, the tip verifier): a bound on a check already started, no new job",
     "Utils/clone_mem_probe.py": "a probe that a person runs: it starts a transient unit only to measure a clone's memory",
     "Utils/focus_probe.py": "a probe that a person runs against a game window",
     "Utils/game_instance.py": "the game door itself (`game_instance.py launch <name>`): a person or a starter calls it",
@@ -283,6 +285,9 @@ NOT_STARTERS = {
                                         "load holds); a starter that runs it is read through PROGRAM_VERBS",
     "rimflow/fast_add.py": "the Conductor's command (fast_add.py open)",
     "rimflow/preflight_backtest.py": "a backtest that plants a fake launch; it starts nothing",
+    "rimflow/publish_watchdog.py::_kick_verifier": "it starts the tip verifier's door-reads refresh unit when the "
+                                                   "verifier lags: a repair of a reading (offline checks), no run, job "
+                                                   "or game visit",
     "rimflow/seat_restart.py": "it restarts a seat window that was already running, on the seat's own handoff or a "
                                "person's order",
     "rimflow/work_bundle.py::bundle_command": "a person's command (work_bundle.py bundle)",
