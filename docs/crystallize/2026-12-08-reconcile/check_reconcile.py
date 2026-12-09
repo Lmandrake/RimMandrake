@@ -71,10 +71,17 @@ POINTER_CUES = (
     "for ",
 )
 
-# Overlap indices (0-based in overlaps.jsonl) whose both texts are explicitly preserved
-# for the Conductor by check_clashes.py (NO_NEWER_SIDE_ROWS: clashes rows 24, 25, 26, 48)
-# or are pure routing-meta lines (owner == "fits none").
-PRESERVED_CLASH_OVERLAPS = frozenset({56, 143, 152, 204})
+sys.path.insert(0, HERE)
+from check_clashes import RULED_ROWS  # noqa: E402  (same folder; one record of which clash rows are ruled)
+
+# Overlap index (0-based in overlaps.jsonl) -> the no-newer-side clash row (1-based in clashes.jsonl,
+# check_clashes.py NO_NEWER_SIDE_ROWS) whose two texts it carries. While that row is unruled both
+# texts are preserved for the Conductor, so the overlap is exempt; once the row is ruled
+# (check_clashes.py RULED_ROWS) the overlap is an ordinary rule and counts like any other.
+PRESERVED_CLASH_OVERLAPS = {56: 25, 143: 24, 152: 26, 204: 48}
+
+# The commit whose CLAUDE.md kept ruled clash rows 25 and 26 as full text (selftest plant).
+STALE_EXEMPTION_REF = "69b00355072f"
 
 
 def norm_words(text):
@@ -320,7 +327,7 @@ def check_overlaps(base_sha, ref="WORKTREE", texts_override=None, verbose=False)
         if len(files_full) >= 2 and has_cross_file_overlap(file_units):
             if row.get("pipeline"):
                 pipe_hits.append((idx, row["rule"], owner, files_full))
-            elif idx in PRESERVED_CLASH_OVERLAPS:
+            elif PRESERVED_CLASH_OVERLAPS.get(idx) is not None and PRESERVED_CLASH_OVERLAPS[idx] not in RULED_ROWS:
                 preserved_hits.append((idx, row["rule"], owner, files_full))
             else:
                 non_pipe_hits.append((idx, row["rule"], owner, files_full))
@@ -348,10 +355,12 @@ def count_dates(path, ref="WORKTREE", text_override=None):
                         full = "/mnt/" + cand[0].lower() + "/" + cand[3:].replace("\\", "/")
                     else:
                         full = os.path.join(REPO, cand)
-                    # A Windows-drive path names another machine's disk as often as this one's
-                    # (D:\ClaudeWork on Archmagi is absent on SteveDesktop): a date inside such a
-                    # path is a file name, never provenance, so the verdict must not depend on the host.
-                    if os.path.exists(full) or re.match(r"^[A-Za-z]:\\", cand):
+                    # A path outside the repo (Windows drive, home-relative, absolute) names another
+                    # machine's disk as often as this one's (D:\ClaudeWork on Archmagi is absent on
+                    # SteveDesktop; ~/dev/Dispatch exists on Archmagi only): a date inside such a path
+                    # is a file name, never provenance, so the verdict must not depend on the host.
+                    outside_repo = bool(re.match(r"^[A-Za-z]:\\", cand)) or cand.startswith(("~", "/"))
+                    if outside_repo or os.path.exists(full):
                         in_live_path = True
                     break
             if in_live_path:
@@ -458,6 +467,27 @@ def run_selftest(base_sha):
     r_win2 = evaluate(base_sha, ref="WORKTREE", texts_override=mut_win)
     chk(not r_win2["ok"] and len(r_win2["sr"]["prose_dates"]) == 1, "a prose date beside a Windows path still turns check RED")
 
+    # A home-relative or absolute path names a disk outside the repo, present on one host and absent on
+    # another (`~/dev/Dispatch/...` exists on Archmagi only): a date inside it is a file name on any host.
+    mut_home = dict(cur_texts)
+    mut_home["design/RimMandrake/standing_rulings.md"] += (
+        "\n- Its page is `~/no_such_dir_fresh_read/specs/2026-11-23-x/boundary.md` and its log is "
+        "`/no_such_root_fresh_read/run_2026-10-21/a.log`.\n"
+    )
+    r_home = evaluate(base_sha, ref="WORKTREE", texts_override=mut_home)
+    chk(r_home["ok"] and len(r_home["sr"]["live_path_dates"]) == len(cur["sr"]["live_path_dates"]) + 2,
+        "dates inside a home or absolute path on no local disk stay GREEN")
+
+    # A preserved clash overlap is exempt only while its clash row is unruled: the CLAUDE.md of 69b00355
+    # kept the "code with no page" rule (overlap 56, clash row 25, ruled) as full text beside standing_rulings.md.
+    ruled_ovs = sorted(i for i, r in PRESERVED_CLASH_OVERLAPS.items() if r in RULED_ROWS)
+    mut_ruled = dict(cur_texts)
+    mut_ruled["CLAUDE.md"] = read_doc("CLAUDE.md", ref=STALE_EXEMPTION_REF)
+    r_ruled = evaluate(base_sha, ref="WORKTREE", texts_override=mut_ruled)
+    hit = {h[0] for h in r_ruled["non_pipe"]}
+    chk(56 in ruled_ovs and 56 in hit and not r_ruled["ok"],
+        f"a ruled clash's overlap is not exempt (ruled overlaps {ruled_ovs}, counted {sorted(hit & set(ruled_ovs))})")
+
     print("SELFTEST:", "PASS" if not fails else f"FAIL ({len(fails)})")
     return 0 if not fails else 1
 
@@ -477,7 +507,8 @@ def main(argv=None):
     sr = res["sr"]
     print(f"ref: {args.ref}")
     print(f"overlaps (non-pipeline, 2+ files full text): {len(res['non_pipe'])} / {res['total_ovs'] - 20} (target 0)")
-    print(f"overlaps (preserved no-newer-side clashes):  {len(res['preserved'])} / {len(PRESERVED_CLASH_OVERLAPS)}")
+    n_unruled = sum(1 for r in PRESERVED_CLASH_OVERLAPS.values() if r not in RULED_ROWS)
+    print(f"overlaps (preserved no-newer-side clashes):  {len(res['preserved'])} / {n_unruled} unruled")
     print(f"overlaps (pipeline:pending, left alone):     {len(res['pipe'])} / 20")
     print(
         f"standing_rulings.md provenance: raw_dates={sr['raw_dates']} "

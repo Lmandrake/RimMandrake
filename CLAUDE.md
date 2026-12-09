@@ -79,8 +79,7 @@ These rules apply in every session, whatever the work.
 ### Stops that the work did not cause: system failures, pipeline defects and asks for the user
 
 - System failures spend no trial (`maturation_dispatch.py void`), the pipeline fixes its own known defects, and agents apply Evidence-for-Ask instead of pausing.
-- Pause for the user only with concrete evidence against the obvious answer that shows the user would answer much better than the Conductor. Put that evidence in the question.
-- Full text: `design/RimMandrake/standing_rulings.md` §Stops that the work did not cause and `design/RimMandrake/delegation_policy.md` §1.
+- Pause for the user only with concrete evidence against the obvious answer that shows the user would answer much better than the Conductor. Put that evidence in the question. Full text: `design/RimMandrake/standing_rulings.md` §Stops that the work did not cause and `design/RimMandrake/delegation_policy.md` §1.
 
 ### A fault of form is repaired where it is found; it never stops the work
 
@@ -390,7 +389,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages before code, and keep Gemini scanning unread pipeline files.
 - Before a run that fixes code ends, one fresh reader who did not make the fix reads the fixed files once: `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...` (start it with a limit longer than 10 minutes). A reader that also fixes runs `code_review_status.py flag <path> --why "…"`, and nobody reviews a FLAGGED file again; there is no third read.
-- Code with no page reads NO PAGE, not DIRTY. Mod code gets its page when someone next changes it, or when the next step of the mod's work runs through it. Pipeline code gets its page when someone next extends it: a new state, input form, read of the outside world, or verb that kills, deletes, locks or launches. A one-line fix owes no page. Do not write pages for untouched code.
+- Code with no page reads NO PAGE, not DIRTY, and pipeline code gets its page only when someone next extends it. A one-line fix owes no page.
 - Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested and §A boundary page before pipeline code (Codex and GPT reviews use `src/RimMandrake/rimflow/roles/code_review.md`).
 
 ### Wrap-up is a script, never a request
