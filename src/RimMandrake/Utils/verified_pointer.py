@@ -701,6 +701,14 @@ def _stem_of(path):
     return os.path.basename(os.path.dirname(path)) if base == "__init__.py" else base[:-3]
 
 
+def _is_test_file(path):
+    """A selftest is run by a person or a check, never imported by a tick or a command. Danger it guards: a refusal
+    for a test caller (2026-12-09 14:54Z: a new selftest beside a held ops_watch.py) blocks the whole Dispatcher
+    clone's sync, "guards: NO", for a file whose only harm is one red test that clears when the pointer passes it."""
+    base = os.path.basename(path)
+    return base.startswith(("selftest_", "test_"))
+
+
 def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_py, hand_paths=()):
     """Check that Python files in the post-overlay tree import together and no overlaid/dropped file breaks a caller's
     imports or module attribute accesses. -> sorted list of (caller_path, callee_path, detail)."""
@@ -816,6 +824,8 @@ def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_
 
     problems = set()
     for caller in sorted(candidates):
+        if _is_test_file(caller):
+            continue
         src = read_source(caller)
         if not src:
             continue

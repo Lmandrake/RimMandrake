@@ -1194,6 +1194,37 @@ def t_runner_overlay_refuses_incompatible_imports():
         quiet(seat_sync.main, ["--repo", runner, "--dry-run"])
         ok(len(read_alarms()) == before_count, "dry-run sync writes no alarm")
 
+        # 5) 2026-12-09 14:54Z live alarm: a NEW selftest at HEAD used placeholder_switches of ops_watch.py, which the
+        # overlay held at the pointer's older bytes; the whole Dispatcher sync was refused for a file no tick imports.
+        # A test caller is not a refusal: only code that a tick or a command imports can die of a held callee.
+        git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        quiet(VP.give_back, runner)
+        v4 = land({ff_rel: "def refusal():\n    return 'r'\n\ndef landing():\n    return 'ok'\n\ndef extra():\n    return 1\n",
+                   cb_rel: "from form_fault import refusal\n"}, "v4 form_fault grows extra()")
+        VP.write(v4, ROOT)
+        v5 = land({ff_rel: "def refusal():\n    return 'r'\n\ndef landing():\n    return 'ok'\n\ndef extra():\n    return 1\n"
+                           "\ndef newer():\n    return 2\n",
+                   "src/RimMandrake/rimflow/selftest_uses_newer.py": "import form_fault as FF\n\nassert FF.newer() == 2\n"},
+                  "v5 new selftest uses newer(), held callee lacks it")
+        git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        before_count = len(read_alarms())
+        (n5, why5), _ = quiet(VP.lay, runner, ROOT)
+        ok(why5 is None and len(read_alarms()) == before_count,
+           "a new selftest that calls a function the held callee lacks is no refusal and no alarm: n=%s why=%r" % (n5, why5))
+        ok(os.path.isfile(os.path.join(runner, "src/RimMandrake/rimflow/selftest_uses_newer.py")),
+           "the new selftest stays at HEAD's bytes beside the held callee")
+        # The same call from a non-test module stays refused (the 2026-12-05 harm).
+        v6 = land({"src/RimMandrake/rimflow/tick_like.py": "import form_fault as FF\n\ndef go():\n    return FF.newer()\n"},
+                  "v6 a tick-like module uses newer()")
+        git(runner, "pull", "-q", "--ff-only", "origin", "main")
+        refused6 = None
+        try:
+            quiet(VP.lay, runner, ROOT)
+        except Exception as exc:  # noqa: BLE001
+            refused6 = exc
+        ok(refused6 is not None and "tick_like.py" in str(refused6) and ff_rel in str(refused6),
+           "a non-test module calling the held callee's missing function is still refused: %r" % (refused6,))
+
 
 def t_runner_publish_keeps_verified_code():
     """RIMMANDRAKE_FIND_WRITER_OF_NO_COMMIT_BYTES_IN_DISPATCH_RUNNER: publish.py's branch moves (rebase,
