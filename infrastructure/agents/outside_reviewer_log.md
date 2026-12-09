@@ -7038,3 +7038,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-19-one-fault-one-ticket/boundary.md` whole alongside `src/RimMandrake/Utils/deadman_check.py` (whole), `src/RimMandrake/Utils/selftest_deadman_check.py` (whole), and `src/RimMandrake/Utils/verified_pointer.py` (`running_code_ref`). Verified all 13 promises match their named tests (`boundary_check.py`: `promises covered 13 of 13`, RC=0; `selftest_deadman_check.py`: `0 failure(s)`, RC=0; `code_review_status.py check src/RimMandrake/Utils/deadman_check.py`: `CLEAN` across both boundary pages), including `deployed-fix-checks-runner-overlay-pointer` (overlaid runner keeps post-pointer fix pending across sweeps, advancing pointer to `v2` restores reopening on two failures, corrupt overlay returns `False`, and non-runner clone checks `HEAD`). Marked clean at `7c1f82970fa`; `gemini_scan_census.py --list` exits 0 (`RESULT: 0 left of 2382 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 10:41:15 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC f2d1769e6`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2382 matched`: read 2187, flagged 195), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
