@@ -177,7 +177,7 @@ def split_remote(text):
     err_end = m_reply.end() + m_err.end() if m_err else -1
     m_rc = re.search(r"(?m)^===RC ([^\n=]+)===\n===PATCH===$", text[err_end:]) if m_err else None
     if not (m_reply and m_err and m_rc):
-        raise CouldNotLook("the Gemini repair on the agy host printed no reply and patch: " + text[-300:].strip())
+        raise CouldNotLook("the Gemini repair on the agy host printed no reply and patch: " + text[-300:].strip())  # cut-ok: error tail
     rc_start = err_end + m_rc.start()
     patch_start = err_end + m_rc.end()
     return (text[m_reply.end():err_start].strip("\n"), text[err_end:rc_start].strip("\n"),
@@ -219,7 +219,7 @@ def land_patch(root, patch, session, msg, runner=subprocess.run):
         printed = re.findall(r"PUBLISHED\s+([0-9a-f]{40})", (done.stdout or "") + (done.stderr or ""))
         if done.returncode or not printed:
             raise CouldNotLook("./publish of the Gemini repair did not land: %s"
-                               % ((done.stderr or done.stdout or "")[-400:].strip()))
+                               % ((done.stderr or done.stdout or "")[-400:].strip()))  # cut-ok: error tail
     except BaseException:
         try:
             runner(["git", "apply", "-R", "--binary", "--whitespace=nowarn", "-"], cwd=str(root), input=patch,
