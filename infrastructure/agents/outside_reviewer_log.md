@@ -7321,3 +7321,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-26-tick-clone-sync/boundary.md` whole alongside `src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py`, `src/RimMandrake/rimflow/maturation_dispatch.py` (`seat_sync`, `unlanded_ledger_mods`, `restore_deleted`, `restore_stale`, `history_blobs`, `sync_clone`, `land_ledger`), and `src/RimMandrake/Utils/verified_pointer.py` (`laid_paths`, `pointer_code_paths`). Verified all 11 promises (including `restore-deleted-leaves-the-verified-overlay` and `restore-stale-leaves-unrecorded-pointer-code`) hold in code and have matching passing tests (`boundary_check.py`: `promises covered 11 of 11`, RC=0; `selftest_dispatch_clone_sync.py`: `ALL PASS`, RC=0). No significant findings. Marked clean at `413c4d1999b` (`RESULT: 0 left of 2392 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE control-settings and settings fixtures (7 files)   Wed Dec  9 15:43:06 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py, src/RimMandrake/Utils/account_plan.seed.json, src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json, src/RimMandrake/rimflow/fixtures/settings/account_plan/plan.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/alarm_routes.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/dispatcher_schedule.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json
+- result: CLEAN
+- what: Read all 7 files whole alongside `design/specs/2026-11-29-one-control-store/boundary.md`. Verified `selftest_control_settings.py` covers all 34 promises of `boundary.md` (`boundary_check.py`: `promises covered 34 of 34`, RC=0) and passes end-to-end (`34 settings promises passed`, RC=0), including isolated temp-dir stores, offline sweeps, snapshot push/staleness, Windows `fcntl`-less import, Group 3 replays/unmigrate, and canonical/derived alias mirrors. Verified all 6 JSON files parse cleanly and match their schemas and safety brake floors (`account_plan.seed.json` and `fixtures/settings/account_plan/plan.json` match across accounts, steps, and brake floors; `slot_rules.json`, `alarm_routes.json`, `dispatcher_schedule.json`, and `list_dispatch.json` validate cleanly against their readers and sweeps). No significant findings. Marked all 7 files clean at `75e65c42408` (`RESULT: 0 left of 2392 matched`).
+- landed: main (7 clean records and this log entry)
+- machine: nothing
