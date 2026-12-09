@@ -1166,6 +1166,10 @@ def t_every_codex_call_carries_a_name_in_words_for_the_fleet_page():
     return ReaderTests("test_every_codex_call_carries_a_name_in_words_for_the_fleet_page")
 
 
+def t_a_failed_codex_call_names_its_cause():
+    return ReaderTests("test_a_failed_codex_call_names_its_cause")
+
+
 def t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first():
     return ReaderTests("test_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first")
 
@@ -1187,6 +1191,7 @@ def main():
         t_the_mod_packet_contains_no_result_or_lock_history(),
         t_the_command_reads_beside_any_provider(),
         t_flagged_files_are_skipped(),
+        ReaderTests("test_the_order_check_stops_resolved_reaches_the_router"),
         t_only_a_sealed_decision_counts(),
         ReaderTests("test_a_fix_cannot_be_read_in_its_maker_session"),
         t_a_second_fix_ends_the_read(),
@@ -1196,7 +1201,7 @@ def main():
         ReaderTests("test_a_gap_keeps_its_file_unflagged"),
         ReaderTests("test_a_gap_repair_demonstrates_red_before_publishing"),
         ReaderTests("test_blind_provider_refuses_a_tool_result"),
-        ReaderTests("test_a_failed_codex_call_names_its_cause"),
+        t_a_failed_codex_call_names_its_cause(),
         ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
         t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
         t_a_repair_keeps_the_callers_branch_and_unpublished_commit(),
