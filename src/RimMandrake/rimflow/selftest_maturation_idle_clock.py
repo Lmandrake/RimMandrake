@@ -263,7 +263,23 @@ def main():
            % (r_c1["idle_owed_max_min"], r_c1["mods"][MOD]["decision"], r_c2["idle_owed_max_min"],
               r_c3["idle_owed_max_min"]))
 
-        # 5b. reading() excludes klass="held" (not_advancing, control_off) and klass="rested" directly.
+        # 5b. A discovered mod can reach the launch gate before it joins the advancing list.
+        _reset()
+        cfg_held = _cfg(advancing=[], max_live=1)
+        discovery = {"autonomy": True, "discovered": lambda: [MOD], "seed": lambda *a: None}
+        r_n1 = _run_tick(cfg_held, _facts(T0 - 120 * 60), T0, **discovery)
+        r_n2 = _run_tick(cfg_held, _facts(T0 - 120 * 60), T0 + 70 * 60, **discovery)
+        r_n3 = _run_tick(cfg, _facts(T0 - 120 * 60), T0 + 71 * 60)
+        ok("held_not_advancing_excluded_and_benched",
+           all(r["mods"][MOD]["decision"] == "not_advancing" and r["idle_owed_max_min"] == 0
+               and r["idle_owed_mods"] == [] for r in (r_n1, r_n2))
+           and r_n3["mods"][MOD]["decision"] == "slots_full"
+           and r_n3["idle_owed_max_min"] <= 1 and r_n3["idle_owed_mods"] == [],
+           "expected two held ticks and <=1 idle min after joining; got %s/%s -> %s, idle %s/%s -> %s"
+           % tuple([r["mods"][MOD]["decision"] for r in (r_n1, r_n2, r_n3)]
+                   + [r["idle_owed_max_min"] for r in (r_n1, r_n2, r_n3)]))
+
+        # 5c. reading() excludes klass="held" (not_advancing, control_off) and klass="rested" directly.
         r_held = MD.reading(cfg, [
             {"mod": MOD, "stage": "offline_build", "owed": "build", "live": [],
              "decision": "not_advancing", "klass": "held", "idle_min": 240},

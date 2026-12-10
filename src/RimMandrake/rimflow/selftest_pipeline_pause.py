@@ -30,6 +30,7 @@ import subprocess
 import sys
 import tempfile
 import contextlib
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -345,13 +346,11 @@ def main():
                "a %s pause file reads PAUSED: nothing launches, the why says it cannot be read" % what)
         ok(RL.pipeline_held("Designer", {}, None, CLOCK, lambda **k: acts.append(k)) and
            any(a.get("do") == "alarm" for a in acts), "the Dispatcher holds on an unreadable pause file, alarmed")
-        os.chmod(sd, 0o600)     # the folder unreadable: the file cannot be proved absent
-        try:
-            st_blind = PP.state(CLOCK)
-        finally:
-            os.chmod(sd, 0o755)
-        ok(bool(st_blind.get("error")) and PP.reason(st_blind), "a pause file behind an unreadable folder reads "
-           "PAUSED, not absent (%s)" % st_blind.get("error"))
+        # Simulate denied traversal at the legacy pause file read, including when run as root.
+        with patch.object(PP, "open", create=True, side_effect=PermissionError("test directory access denied")):
+            st_blind = PP.state(CLOCK, p=pf)
+        ok("PermissionError" in (st_blind.get("error") or "") and PP.reason(st_blind),
+           "a pause file behind an unreadable folder reads PAUSED (%s)" % st_blind.get("error"))
         # the pause verbs write the control store (pause = `pipe off`): a torn retired pause.json does not stop them,
         # and it still reads PAUSED until it is repaired (an unreadable store is never read as "not paused")
         out = io.StringIO()
