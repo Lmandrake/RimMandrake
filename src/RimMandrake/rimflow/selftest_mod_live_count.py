@@ -239,6 +239,16 @@ def t_supply_counts_the_whole_claude_pool():
     assert s["pool_usable_pts"] == 195.5, s
 
 
+def t_codex_gemini_agy_are_not_in_the_count():
+    """Promise: codex_gemini_agy_are_not_in_the_count (the frame holds codex at 50% and agy at 80%; the plan has a codex
+    step; none of the three enters the pool, and the pool is the same with them absent)."""
+    s = _pool_case(lukas_row=_lukas_estimate())
+    claude = set(AP.claude_accounts(_make_plan()))
+    assert {x["account"] for x in s["pool"]} <= claude, s["pool"]
+    assert not {"codex", "agy", "gemini"} & {x["account"] for x in s["pool"] + s["pool_left_out"]}, s
+    assert s["pool_usable_pts"] == 225.5, s
+
+
 def t_load_cap_bounds_slots_by_machine_headroom():
     """Promise: load_cap_bounds_slots_by_machine_headroom."""
     # 14 cores * 1.25 = 17.5 launch line, load_per_run = 2.0.
@@ -486,6 +496,7 @@ def main():
     tests = [
         t_supply_cap_follows_account_runway_and_gate,
         t_supply_counts_the_whole_claude_pool,
+        t_codex_gemini_agy_are_not_in_the_count,
         t_load_cap_bounds_slots_by_machine_headroom,
         t_demand_counts_live_plus_waiting_claude_mod_work,
         t_auto_max_live_never_mutates_plan_or_triggers_hand_act,
