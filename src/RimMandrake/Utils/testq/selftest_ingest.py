@@ -189,6 +189,16 @@ def fresh_lock_checks():
 
 
 def publish_checks():
+    # a long finding keeps its head (code, path, start of the line): its tail alone named nothing on 2026-12-10, when a
+    # refused HEAD held the dispatch clone 15 min and the cause could not be read back
+    long = ('print("NOT_APPEND events/RUNNER.jsonl:7 " + "x" * 900)\nprint("FROZEN events/OWNER.jsonl:0 y")\n'
+            'print("ledger_lint: 2 findings over 1 commit")\nimport sys\nsys.exit(1)\n')
+    out, root, disp, sh = publish_sandbox(conflict=False, lint=long)
+    try:
+        check("NOT_APPEND events/RUNNER.jsonl:7" in out and "FROZEN events/OWNER.jsonl:0" in out and len(out) < 900,
+              "a long lint finding is named by its head, and so is the next one (%r)" % out[:200])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
     out, root, disp, sh = publish_sandbox(conflict=False, lint=LINT_REFUSE)
     try:
         sh("fetch", "-q", "origin", cwd=disp)

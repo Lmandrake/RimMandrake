@@ -1179,7 +1179,8 @@ def lint_refusal(rev="HEAD"):
     if r.returncode == 0 and finished:
         return None
     lines = [ln.strip() for ln in out.splitlines() if ln.strip() and not ln.startswith("note:")]
-    return ("exit %d: " % r.returncode) + " | ".join(lines[-4:])[-300:]
+    # each of the last lines keeps its HEAD (the code and the path): one long ledger line must not push them all out
+    return ("exit %d: " % r.returncode) + " | ".join(ln[:160] for ln in lines[-4:])   # cut-ok: a refusal line
 
 
 def unpublished(shard_rel=SHARD_REL):
