@@ -18,6 +18,7 @@ the plot (the first walk save of 0.4.0 hid the pond line of station 50 behind th
 Prints one row per read: PASS / FAIL / COULD NOT LOOK. Exit 0 all PASS, 1 any FAIL, 2 could not stage or read."""
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -125,11 +126,40 @@ def stage(B):
         B.ticks(4)
 
 
+def read_floor(B):
+    name = "49 live strip sparks, dead strip does not"
+    expected_live = {(FX + 3 + i, LIVE_ROW) for i in range(FLOOR)}
+    expected_dead = {(FX + 3 + i, DEAD_ROW) for i in range(FLOOR)}
+    expected = expected_live | expected_dead
+
+    floors = B.call("jawa/list_things", defName="RM_ShockFloor", rect=rect_s(F_RECT), limit=F_RECT[2] * F_RECT[3])
+    if floors.get("success") is not True or floors.get("isCompleteList") is not True:
+        row(name, "COULD NOT LOOK", {"floors": floors})
+        return
+    present = {(t["x"], t["z"]) for t in floors["things"]}
+    missing = expected - present
+    if missing:
+        row(name, "FAIL", {"missing": sorted(missing)})
+        return
+
+    width = B.call("jawa/map_info").get("sizeX")
+    comp = B.call("jawa/map_comp_read", comp="RM_MapComponent_Aerial", members="shockFloorCells")
+    rendered = (comp.get("values") or {}).get("shockFloorCells")
+    # The bridge renders dictionary entries as [cellIndex, thing] and appends a count when truncated.
+    entry = r"\[(\d+), [^\[\]]+\]"
+    if (type(width) is not int or width <= max(x for x, _ in expected) or
+            comp.get("success") is not True or not isinstance(rendered, str) or
+            not re.fullmatch(r"\[(?:" + entry + r"(?:, " + entry + r")*)?\]", rendered)):
+        row(name, "COULD NOT LOOK", {"sizeX": width, "contacts": comp})
+        return
+    live_indices = {int(index) for index in re.findall(entry, rendered)}
+    live = {(x, z) for x, z in expected if z * width + x in live_indices}
+    row(name, "PASS" if live == expected_live else "FAIL",
+        {"north_dead": sorted(expected_live - live), "south_live": sorted(live & expected_dead)})
+
+
 def read(B):
-    sf = B.ap("shockfloor")
-    live_n = sf.get("liveCells")
-    row("49 live strip sparks, dead strip does not", "PASS" if live_n == FLOOR else "FAIL" if isinstance(live_n, int) else "COULD NOT LOOK",
-        {"shockfloor": sf, "want_live": FLOOR})
+    read_floor(B)
     pond = B.ap("liquidat:%d,%d" % (WX + 7, POND_Z))
     sea = B.ap("liquidat:%d,%d" % (WX + 11, SEA_Z))
     ok = pond.get("live") is True and "Electrified:" in (pond.get("inspect") or "") and sea.get("live") is True and \

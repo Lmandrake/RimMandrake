@@ -45,7 +45,10 @@ def main():
     print("%s planted 60 degree corner: worst %.1f deg (a kink at %.0f or more)" % ("PASS" if ok else "FAIL", worst, VA.KINK_DEG))
     if not ok:
         fails.append("planted")
-    return 1 if fails else 0
+    # CordShapeAudit.KinkDeg is the C# cutoff. Both fixtures can still pass if only the Python cutoff drifts.
+    cutoff_ok = VA.KINK_DEG == 50.0
+    print("%s kink cutoff: %g deg (C# 50)" % ("PASS" if cutoff_ok else "FAIL", VA.KINK_DEG))
+    return 1 if fails or not cutoff_ok else 0
 
 
 if __name__ == "__main__":
