@@ -130,7 +130,8 @@ def a1(b):
     things = list(r.get("things") or [])
     # Junk the roster does not name at all: any artificial building whose def starts with Ancient and is in no kind.
     g = b.call("jawa/list_things", group="BuildingArtificial", limit=20000) or {}
-    if not isinstance(g, dict) or g.get("isCompleteList") is False:
+    if (not isinstance(g, dict) or g.get("success") is False or "scanned" not in g
+            or "things" not in g or g.get("isCompleteList") is False):
         return "UNMEASURED", ["the BuildingArtificial sweep gave no complete reading: %r" % (str(g)[:200],)]
     things += [t for t in g.get("things") or [] if str(t.get("def") or "").startswith("Ancient") and t.get("def") not in family]
     v, lines = judge(things, kept, cut)
@@ -168,6 +169,7 @@ def shot(b, x0, z0, root, name):
     if not src or not os.path.exists(src):
         return None, "no capture file: %s" % str(r)[:200]
     dst = os.path.join(REPO, "Transient", name + ".png")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
     time.sleep(1.0)       # take_screenshot names files by the second
     try:
@@ -244,6 +246,66 @@ def selftest():
         got = judge(things, kept, cut)[0]
         print("%s  %s (got %s)" % ("ok  " if got == want else "FAIL", name, got))
         bad += got != want
+    import tempfile
+    import time as _time
+
+    class _FakeBridge:
+        def __init__(self, responses):
+            self._responses = responses
+
+        def call(self, method, **kw):
+            fn = self._responses.get(method)
+            return fn(**kw) if callable(fn) else fn
+
+    for label, g_resp, want in [
+        ("a1() refuses None BuildingArtificial response", None, "UNMEASURED"),
+        ("a1() refuses empty BuildingArtificial response", {}, "UNMEASURED"),
+        ("a1() refuses error BuildingArtificial response", {"success": False, "error": "No current map"}, "UNMEASURED"),
+        ("a1() refuses truncated BuildingArtificial response", {"success": True, "scanned": 50, "things": [], "isCompleteList": False}, "UNMEASURED"),
+        ("a1() accepts empty valid BuildingArtificial response", {"success": True, "scanned": 0, "things": [], "isCompleteList": True}, "PASS"),
+    ]:
+        def _list_things(g_resp=g_resp, **kw):
+            if kw.get("group") == "BuildingArtificial":
+                return g_resp
+            return {"success": True, "scanned": 100, "things": ok(8), "isCompleteList": True}
+
+        fb = _FakeBridge({
+            "jawa/map_info": {"success": True, "sizeX": 250},
+            "jawa/list_things": _list_things,
+            "jawa/running_mods": {"loaded": {"gameVersion": "1.7.0"}},
+        })
+        saved_extra = dict(EXTRA)
+        try:
+            got = a1(fb)[0]
+        finally:
+            EXTRA.clear()
+            EXTRA.update(saved_extra)
+        print("%s  %s (got %s)" % ("ok  " if got == want else "FAIL", label, got))
+        bad += got != want
+
+    global REPO
+    saved_repo, saved_sleep = REPO, _time.sleep
+    shot_ok, shot_detail = False, ""
+    try:
+        from PIL import Image
+        with tempfile.TemporaryDirectory(prefix="junk_shot_test_") as td:
+            src_png = os.path.join(td, "capture.png")
+            Image.new("RGB", (SHOT_W * PLAY_PX, SHOT_H * PLAY_PX)).save(src_png)
+            REPO = os.path.join(td, "fresh_repo")
+            _time.sleep = lambda _s: None
+            fb = _FakeBridge({"rimworld/screenshot_cell_rect": {"path": src_png}})
+            try:
+                got_path, got_ppc = shot(fb, 10, 10, 17.0, "junk_roster_live_S1")
+                want_path = os.path.join(REPO, "Transient", "junk_roster_live_S1.png")
+                shot_ok = got_path == want_path and os.path.isfile(want_path) and got_ppc == float(PLAY_PX)
+                shot_detail = "got %r, %r" % (got_path, got_ppc)
+            except Exception as e:  # noqa: BLE001 - regression check captures FileNotFoundError as FAIL
+                shot_detail = "%s: %s" % (type(e).__name__, e)
+    finally:
+        REPO = saved_repo
+        _time.sleep = saved_sleep
+    print("%s  shot() creates missing Transient/ before copying capture (%s)" % ("ok  " if shot_ok else "FAIL", shot_detail))
+    bad += not shot_ok
     print("selftest %s" % ("passed" if not bad else "FAILED"))
     return 1 if bad else 0
 
