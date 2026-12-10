@@ -19,7 +19,8 @@ spec design/specs/2026-11-13-maturation-pipeline.md, Stage 6 exit and Stage 7):
   python3 src/RimMandrake/rimflow/build_match.py check --mod M [--visit N]
       reads each check's last row (visit N's, else the latest earlier visit's) against the walk build (the labelled
       savegame its Exit block names, read on Archmagi): one line per check, then cases read, how many count, the checks
-      to run by name, and the worst; exit 0 only when every one counts and the walk folder is the current source
+      to run by name, and the worst; exit 0 only when every one counts and the walk folder is the current source.
+      An unreadable walk prints WAIT, counts nothing, and orders only the source-related reruns already known.
   python3 src/RimMandrake/rimflow/build_match.py walk-reading --mod M --savegame PATH
       when his word passed the build match (no visit names the walk build): appends the staged walk's build, read from
       files only (the deployed folder, Version.txt, the save's and ModsConfig's lists), to the arrival's walk reading
@@ -1188,8 +1189,9 @@ def visit_relation(root, mod, tests, last, runner=None):
 def compare(tests, last_rows, walk, tiers, relation=None, deploy=None):
     """tests: [(id, spec)]; last_rows: {id: the last row or None}; relation: rerun_relation.relate's reading; deploy:
     the one act owed when the walk folder is not the current source (None when it is). -> {rows: {id: {counts, why,
-    full}}, read, count, rerun, worst, deploy, undeclared, unreadable}."""
-    out = {"rows": {}, "rerun": [], "worst": None, "standin": walk.get("standin"), "walk_why": list(walk.get("why") or []),
+    full}}, read, count, rerun, waiting, worst, deploy, undeclared, unreadable}. waiting rows count nothing until
+    the walk can be read, but that missing reading alone does not order their rerun."""
+    out = {"rows": {}, "rerun": [], "waiting": [], "worst": None, "standin": walk.get("standin"), "walk_why": list(walk.get("why") or []),
            "walk": {k: walk.get(k) for k in ("game", "mod_hash", "game_build", "active_mods", "standin")},
            "deploy": deploy, "undeclared": list((relation or {}).get("undeclared") or []),
            "unreadable": list((relation or {}).get("unreadable") or []), "new": (relation or {}).get("new")}
@@ -1201,10 +1203,18 @@ def compare(tests, last_rows, walk, tiers, relation=None, deploy=None):
         out["rows"][t] = {"counts": ok, "why": why, "full": is_full(spec),
                           "relation": (((relation or {}).get("rows") or {}).get(t) or {}).get("state")}
         if not ok:
-            out["rerun"].append(t)
+            rel = (((relation or {}).get("rows") or {}).get(t) or {})
+            # No walk save exists during much of a sitting. That missing reading counts nothing, but is not
+            # evidence that an untouched source check must run again (GSS faba43d998: 159 became 234).
+            if walk.get("why") and last_rows.get(t) and rel.get("state") not in ("touched", "unreadable"):
+                out["waiting"].append(t)
+            else:
+                out["rerun"].append(t)
+                if walk.get("why"):
+                    out["rows"][t]["why"] = rel.get("why") or "no row for this check"
             out["worst"] = out["worst"] or "%s: %s" % (t, why)
     out["read"] = len(tests)
-    out["count"] = out["read"] - len(out["rerun"])
+    out["count"] = sum(x["counts"] for x in out["rows"].values())
     known = {t for t, _ in tests}
     out["unmatched"] = sum(len(v) if k == "" else 1 for k, v in last_rows.items() if k not in known)
     return out
@@ -1221,7 +1231,8 @@ def summary(res):
         LIMIT, res["worst"] or "none (every one counts)",
         "; %d row(s) name no check in the test table (read, not counted)" % res["unmatched"]
         if res.get("unmatched") else "",
-        "; walk from stand-in %s" % res["standin"] if res.get("standin") else "")
+        ("; %d waiting for a readable walk (no rerun ordered)" % len(res["waiting"]) if res.get("waiting") else "")
+        + ("; walk from stand-in %s" % res["standin"] if res.get("standin") else ""))
 
 
 def last_rows(rows):
@@ -1603,14 +1614,16 @@ def main(argv=None):
     blk = M.ingame_exit_block(M.read_text(args.root, args.mod, "%s/visit_%d/SUMMARY.md" % (M.INGAME_DIR, n))) or {}
     res = check_visit(args.root, args.mod, n, tt, blk.get("savegame"))
     for t, x in res["rows"].items():
-        if not x["counts"]:
+        if t in res["rerun"]:
             print("RERUN  %s%s: %s" % (t, " (full list)" if x["full"] else "", x["why"]))
+    if res.get("walk_why"):
+        print("WAIT  read the walk build: %s" % "; ".join(res["walk_why"]))
     for f in res.get("undeclared") or []:
         print("UNDECLARED  %s: changed, and no check declares it" % f)
     if res.get("deploy"):
         print("DEPLOY  %s" % res["deploy"])
     print(summary(res))
-    return 0 if not res["rerun"] and res["read"] and not res.get("deploy") else 1
+    return 0 if not res["rerun"] and res["read"] and not res.get("deploy") and not res.get("walk_why") else 1
 
 
 if __name__ == "__main__":

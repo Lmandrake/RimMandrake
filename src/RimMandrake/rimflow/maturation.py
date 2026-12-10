@@ -6869,7 +6869,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             BLIND_MATCH if BM.could_not_look(e) else "the build match could not run ", type(e).__name__, e))
     out["build_match"] = bm
     bm_rerun = [t for t in ((bm or {}).get("rerun") or []) if lines_.get(t, {}).get("count") != "his_walk"]
-    if bm and not one and not bm_rerun and not bm.get("deploy"):
+    if bm and not one and not bm_rerun and not bm.get("deploy") and not bm.get("walk_why"):
         out["build"] = BM.source_sha(root, mod)       # every row counts on the source now: that is the build
     elif not one and not bm:
         why.append("the rows name more than one build (mod_sha %s) and no build match read them" % ", ".join(shas))
@@ -8414,11 +8414,15 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
               "%d check(s) keep their PASS from an earlier visit, because the change since that row's commit touches "
               "nothing they read or exercise (`python3 src/RimMandrake/rimflow/rerun_relation.py --mod %s` names "
               "them and the change). Do not run them. If you change the mod in the sitting, run "
-              "`python3 src/RimMandrake/rimflow/build_match.py check --mod %s` and run only the checks it names."
+              "`python3 src/RimMandrake/rimflow/rerun_relation.py --mod %s` and run only the checks it names."
               % (len(counted), mod, mod) if counted else
               "This is the first visit, or no earlier row still counts, so every check runs. If you change the mod in "
-              "the sitting, run `python3 src/RimMandrake/rimflow/build_match.py check --mod %s` and run again only "
+              "the sitting, run `python3 src/RimMandrake/rimflow/rerun_relation.py --mod %s` and run again only "
               "the checks it names." % mod) + (" %s" % f["to_run_why"] if f.get("to_run_why") else ""), "",
+          "The source relation reads the newest rows of this visit too. Keep failed or unrun checks owed separately. "
+          "The walk build check is for the exit after the walk save exists; an unreadable walk orders no full pass. "
+          "For a shared command, use its existing selectors to run the selected blocks. A shared command does not "
+          "owe unrelated one-off checks. A site repair reruns only scenes that used the faulty site.", "",
           "Run each with its exact command. Batch them: one dense prepared map holds many checks at once (the mod's own "
           "proof script builds it). %s" % ("%d need%s the full list (%s); run %s last, in one load." % (
               len(full), "s" if len(full) == 1 else "", ", ".join(full), "it" if len(full) == 1 else "those")
@@ -8495,13 +8499,13 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "What each class does here (`read_ingame_exit` reads these row fields):",
           "- **Mod wrong, and you can fix it** (`class: \"MOD\"` on the failed row): fix it in the sitting, after the "
           "pass, in one batch with the other fixes. Write the before/after test first and see it red on the parent, fix the mod, see it green, commit, redeploy, and re-run "
-          "the checks that the fix touches on the fixed build (`build_match.py check` names them; every other row still "
+          "the checks that the fix touches on the fixed build (`python3 src/RimMandrake/rimflow/rerun_relation.py --mod %s` names them; every other row still "
           "counts). Write the re-run row of this check with `mod_fix`: `{\"commit\": <sha>, \"unit\": "
           "<your unit>, \"red\": {\"cmd\": ..., \"rc\": <non-zero>, \"on\": <parent>}, \"green\": {\"cmd\": ..., "
           "\"rc\": 0, \"on\": <sha>}}`. Then one fresh reader, a run that did not make the fix, reads only that fix, "
           "once, and writes `%s/%s` (`{\"fix\": <sha>, \"reader\": <its unit>, \"verdict\": \"sound\"|\"unsound\", "
           "\"why\"}`); the steward run that reads this visit is that reader. Never write that file yourself." % (
-              vdir, FIX_REVIEWS),
+              mod, vdir, FIX_REVIEWS),
           "- **Mod wrong, and you cannot fix it in the sitting**: the row stays FAIL; say why on the row (`unfixed`: no "
           "tools; the cause still unknown after a sincere attempt, with each thing that you tried; another run holds "
           "the files; one of his six acts; a north-star bar). A known fix is never a reason. It goes "
