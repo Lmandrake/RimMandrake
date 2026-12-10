@@ -1,5 +1,6 @@
 {
  "aliases": [],
+ "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: 2 not_covered verdicts (limit 2); judging stopped on GelatinousSlime (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -135,10 +136,24 @@
     "ref": "rm-coverage-judge-1796897315",
     "stage": 5,
     "tokens": 18172
+   },
+   {
+    "at": "2026-12-10T10:38:34Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796898987",
+    "stage": 5,
+    "tokens": 343340
+   },
+   {
+    "at": "2026-12-10T10:39:00Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796898987-reader",
+    "stage": 5,
+    "tokens": 121825
    }
   ],
   "reserve": 60000,
-  "spent": 3740889
+  "spent": 4206054
  },
  "coverage_rounds": [
   {
@@ -308,8 +323,66 @@
    "unplaced": 0,
    "verdict": "malformed",
    "void_system": null
+  },
+  {
+   "at": "2026-12-10T10:36:27Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 10,
+   "ids": [
+    "actual_vault_breach",
+    "archive_selection",
+    "chosen_gene_journey",
+    "chunk_shelf",
+    "chunk_weapon",
+    "dissolution",
+    "farm_conversion",
+    "farm_ruins",
+    "feature_settings",
+    "friend_rescue",
+    "harvested_chunk",
+    "legacy_ground_flora",
+    "ordinary_absorption",
+    "seeker_scanner",
+    "settings_and_scope",
+    "slime_breach_api",
+    "slimification_ladder",
+    "titan_engulf",
+    "useful_body",
+    "visitor_ecology",
+    "warnings"
+   ],
+   "judge": "rm-coverage-judge-1796898987",
+   "judge_fixed": false,
+   "late": [
+    "dissolution",
+    "ordinary_absorption"
+   ],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 1,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {
+    "unfixed": 10
+   },
+   "tokens": 343340,
+   "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
   }
  ],
+ "coverage_stop": {
+  "at": "2026-12-10T10:39:02Z",
+  "why": "2 not_covered verdicts (limit 2)"
+ },
  "history": [
   {
    "at": "2026-11-16T01:31:20Z",
@@ -640,6 +713,24 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designercodex-1796897259 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
+  },
+  {
+   "at": "2026-12-10T10:36:13Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796898908, stage 5, budget 199111"
+  },
+  {
+   "at": "2026-12-10T10:39:02Z",
+   "stage": 5,
+   "what": "coverage_stop",
+   "why": "REFUSAL_NOTHING_COULD_EVER_PASS: 2 not_covered verdicts (limit 2); judging stopped on GelatinousSlime (coverage_judge.py release <dir> --why ... grants one more look)"
+  },
+  {
+   "at": "2026-12-10T10:39:09Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1796898908 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -975,6 +1066,16 @@
     "no result.json (a closing message is not a result)",
     "Codex transport failed: no Codex transport result"
    ]
+  },
+  {
+   "at": "2026-12-10T10:39:09Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1796898908",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
   }
  ],
  "runner": "codex",
@@ -1129,10 +1230,15 @@
    "run": "rm-role-designercodex-1796897259",
    "runner": "codex",
    "usage": "UNMEASURED"
+  },
+  {
+   "run": "rm-role-designercodex-1796898908",
+   "runner": "codex",
+   "usage": "UNMEASURED"
   }
  ],
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready"
+ "status": "blocked"
 }
