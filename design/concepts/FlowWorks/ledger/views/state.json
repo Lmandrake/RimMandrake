@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "5add90b44e631b2d944a7db511605d311b1d693b6ede7958ac06fa41a7f0c61d",
+  "body_sha256": "7f2e61a263dad5e8c475972f4c49f933b85994d0800b12784441d2c6c9f10236",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -55,7 +55,7 @@
    "HOLDER.run-1795954221": 3372,
    "HOLDER.run-1796630038": 11260,
    "HOLDER.run-1796662380": 951,
-   "HOLDER.run-1796871856": 1686,
+   "HOLDER.run-1796871856": 3442,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1458,11 +1458,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796662380",
-   "done": "visit 1 steward: 895dafde23 read sound (fix_reviews.jsonl); road back in_game -> offline_build for 5 undecided bars",
-   "next": "fixer: work RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP test first, rebuild the DLL, record the five checks UNRUN",
-   "ruled_out": "no mod-wrong line left open in visit 1; visit test repairs 7826baf9fd and ce80672d76 tighten, not weaken",
-   "ts": "2026-12-07T17:03:07Z"
+   "by": "HOLDER.run-1796871856",
+   "done": "Stage 3 exits met; live plan c0b87a9436; 49 changed stage-6 checks PASS as early rows (bb7a6adf30, bd0f57d466)",
+   "next": "run the game-side mutation census with the repaired copy (b208d8a9c7) and commit version/mutation_census.json",
+   "ruled_out": "the ArchBig driver read LCB as flyer flight: EK knockback is no flyer; LCB ran and passed",
+   "ts": "2026-12-10T06:26:40Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1914,7 +1914,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2209,
+  "events": 2214,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8160,7 +8160,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-10T04:47:54Z",
+   "last": "2026-12-10T06:26:40Z",
    "lease": "run-1796871856",
    "released": false,
    "token": 76

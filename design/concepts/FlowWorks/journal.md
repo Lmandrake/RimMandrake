@@ -745,3 +745,9 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-09 7:24 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-09 7:24 PM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-12-09 10:10 PM PST, Stage 3 builder run, then the early live pass (RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO, BENCH)
+- Census: a fresh reader brought `version/build_state.md` up to date through 4f448bc657 (fe6dffdc60); mod_built reads BUILT, 80 rows. Certificate: `maturation.py certificate FlowWorks --run` re-stamped 82 offline tests on build 4de678289279 (4cabaa5281); 78 bars certified. Bars not runnable: 0 before, 0 after.
+- Live plan landed (c0b87a9436): 7 scenarios over the 63 stage-6 checks, the matrix covering all 80 locked bars.
+- Early live pass (bb7a6adf30, bd0f57d466): build_match named 49 stage-6 checks to run again after the DLL rebuild. All 49 read PASS as early rows on FlowWorks 7769d1ff6e: ArchBig on flowworks_list (37) plus sc_lake_endless (fw_gss_sitting) and LCB (explosiveknockback_visit, EK proof build, release DLL put back); ArchSmall on flowworks (10). The planted twins of the five rebuilt proofs each read FAIL. sc_moat_walkers PASS (he swam). build_match counts none until visit 2 has its walk save.
+- Pipeline fixes in the same run: selftest_list_dispatch.py no longer opens the live list_dispatch.json (c0b87a9436); mutation_census copies the sibling folders a mod's build files name (b208d8a9c7). Each had its fresh read, and each reader repaired a test gap (63533eca76, 90ebd891e9).
