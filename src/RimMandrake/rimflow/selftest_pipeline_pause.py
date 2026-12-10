@@ -88,8 +88,8 @@ def main():
                 rows.append({"mod": mod, "stage": "offline_build", "decision": "live", "why": "a run is live",
                              "live": ["rm-detached-fake-live"]})
             elif mod == "ModIdle":
-                rows.append({"mod": mod, "stage": "offline_build", "decision": "slots_full", "owed": "build",
-                             "idle_min": 999, "why": "no free slot", "waits_on": "a free slot"})
+                rows.append({"mod": mod, "stage": "offline_build", "decision": "queued", "owed": "build",
+                             "idle_min": 999, "why": "work owed, nothing launched", "waits_on": "launch"})
             elif mod == "ModSettle" and now < SETTLE_AT:
                 rows.append({"mod": mod, "stage": "offline_build", "decision": "settling", "why": "a run ended"})
             else:

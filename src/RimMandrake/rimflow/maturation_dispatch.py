@@ -6797,7 +6797,8 @@ def prioritise(cfg, st, facts, rows, launches, root=None):
                 ahead.append(mod)
                 continue
             launches = [m for m in launches if m != mod]
-            row.update(decision="slots_full", aut=None, waits_on=cert_red_waits(row, ahead) if row.get("cert_reds")
+            row.update(decision="slots_full", slots_occupied=bool(taken > 0), aut=None,
+                       waits_on=cert_red_waits(row, ahead) if row.get("cert_reds")
                        else "a free slot%s" % (" (launch priority: %s first)" % ", ".join(ahead) if ahead else ""),
                 why="%d live Claude runs on advancing mods%s, the most is %d; it was: %s" % (
                     base, " plus %s ahead of it on the advancing list (launch priority)" % ", ".join(ahead)
@@ -6818,6 +6819,7 @@ def prioritise(cfg, st, facts, rows, launches, root=None):
             ok, why = AUT._gate(cfg, s, trial, taken, ver)
             if ok:
                 trial.pop("waits_on", None)
+                trial.pop("slots_occupied", None)
                 trial.update(decision=aut, why="its %s run on %s, first on the advancing list for the slot%s" % (
                     aut, trial.get("fix_item") or trial.get("steward_kind"),
                     "; it was for: %s" % trial["steward_why"] if trial.get("steward_why") else ""))
@@ -7439,19 +7441,52 @@ def reap_dead(seen, now, reap=None, boot=None, record=None):
     return said
 
 
-def _is_idle_owed(r):
+def _row_takes_claude_slot(r):
+    """True when row `r` currently holds or claims a Claude advancing-mod run slot."""
+    non_claude = set(r.get("non_claude_live") or ())
+    live = r.get("live")
+    if isinstance(live, list):
+        if any(isinstance(u, str) and u and u not in non_claude and not u.startswith(NON_CLAUDE_UNIT_PREFIXES)
+               for u in live):
+            return True
+    if r.get("decision") in ("launched", "would_launch", "settling"):
+        if (not r.get("whole_job") and not r.get("cert_rerun_key")
+                and not r.get("game_deploy_start") and not r.get("beside")):
+            return True
+    return False
+
+
+def _slots_occupied(r, rows=None):
+    """True when a `slots_full` row is queued behind live, launching, or settling Claude advancing-mod runs filling
+    the slot cap, rather than held at zero capacity (`max_live == 0` with no Claude advancing-mod run live)."""
+    if r.get("decision") != "slots_full":
+        return False
+    if "slots_occupied" in r:
+        return bool(r["slots_occupied"])
+    why = str(r.get("why") or "")
+    m = re.match(r"^\s*(\d+)\s+live Claude runs on advancing mods", why)
+    if m:
+        return int(m.group(1)) > 0 or " ahead of it on the advancing list" in why
+    if rows:
+        return any(x.get("mod") != r.get("mod") and _row_takes_claude_slot(x) for x in rows)
+    return False
+
+
+def _is_idle_owed(r, rows=None):
     """True when row `r` is an advancing offline-build mod currently counted as idle-owed (nothing running, nothing
-    launched, not paused/held/owner/planned/rested/settling/whole_job_queued)."""
+    launched, not paused/held/owner/planned/rested/settling/whole_job_queued, and not queued at `slots_full` behind
+    active Claude advancing-mod runs filling the slot cap)."""
     return (r.get("stage") == "offline_build"
             and r.get("owed") in OWED
             and not r.get("live")
             and r.get("decision") not in NON_IDLE_DECISIONS
             and r.get("klass") not in NON_IDLE_KLASSES
-            and not r.get("pipeline_paused"))
+            and not r.get("pipeline_paused")
+            and not _slots_occupied(r, rows))
 
 
 def reading(cfg, rows, now):
-    owed = [r for r in rows if _is_idle_owed(r)]
+    owed = [r for r in rows if _is_idle_owed(r, rows)]
     mx = max([r.get("idle_min") or 0 for r in owed] or [0])
     over = [r["mod"] for r in owed if (r.get("idle_min") or 0) > cfg.get("idle_alarm_min", 60)]
     return {"schema": 1, "at": now, "at_pac": pac(now), "enabled": bool(cfg.get("enabled")),
@@ -8702,10 +8737,11 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         book_refunds(st, rows, now)
     AUT.classify(cfg, st, rows, now)
     # Every mod not currently counted as idle-owed stops its idle clock here so non-idle time (paused/blind/stopped,
-    # held/control_off/not_advancing, owner, planned, rested, launched by autonomy, live, whole_job_queued, settling)
-    # is never billed as idle minutes when it later returns to waiting (OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH).
+    # held/control_off/not_advancing, owner, planned, rested, launched by autonomy, live, whole_job_queued, settling,
+    # or slots_full queued behind active Claude advancing-mod runs filling max_live) is never billed as idle minutes
+    # when it later returns to waiting (OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH).
     for r in rows:
-        if not _is_idle_owed(r):
+        if not _is_idle_owed(r, rows):
             bench(st, [r["mod"]], now)
             if "idle_min" in r:
                 r["idle_min"] = 0

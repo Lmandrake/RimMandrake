@@ -3,8 +3,8 @@
 
 Guards the whole class of false MATURATION_IDLE readings in maturation_dispatch.py where non-idle time
 (live runs with delayed host_end/last_end, paused/blind/stopped mods, held/control_off/not_advancing mods,
-queued whole jobs, owner holds, or pipeline pauses) leaks into `idle_owed_max_min` once the mod returns
-to waiting:
+queued whole jobs, owner holds, pipeline pauses, or slots_full queued behind active Claude advancing-mod
+runs filling max_live) leaks into `idle_owed_max_min` or alarms while the pipeline is working at capacity:
   1. Outage 1 (2026-12-06 07:27 PST, GimmeSomeSlack 86..94 min): a live run ends before host_end updates
      last_end; the mod must not fall back to an older benched_at/last_end/since.
   2. Late-arriving last_end: once a newer last_end arrives on a later tick, an existing stale owed_since
@@ -18,8 +18,13 @@ to waiting:
   6. Queued whole job (`whole_job_queued`): neither alarms while queued nor bills queued time if dropped
      back to waiting.
   7. Owner hold and pipeline pause (original 2026-12-05 WreckedMachines 121 min ring): preserved.
-  8. Positive control: a genuinely idle advancing mod (slots_full, never held/paused, or sitting past
-     60 min after unpausing) still reads its full idle minutes and alarms past idle_alarm_min.
+  8. Positive control: a genuinely idle advancing mod (zero-capacity slots_full with nothing running,
+     or sitting past 60 min after unpausing) still reads its full idle minutes and alarms past idle_alarm_min.
+  9. Outage 5/6 (2026-12-09 22:06 / 22:40 PST, LeaningScrub 67..111 min): a mod held at `slots_full`
+     behind active Claude advancing-mod runs filling `max_live` (or launch-priority slots in `prioritise()`)
+     keeps `decision == "slots_full"` for demand counting, reads 0 idle, does not bill queued time when
+     its wait later changes, and never masks another genuinely idle mod; meanwhile zero-capacity `slots_full`
+     (`max_live == 0` with 0 Claude runs live, even beside a non-Claude run) still alarms.
 
 Runs completely offline in an isolated temp tree; touches no live state or repo ledger.
 """
@@ -48,7 +53,7 @@ os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ["RM_OWNER_HOLD_FILE"] = os.path.join(TMP, "mod_owner_hold.json")
 os.environ["RM_PIPELINE_PAUSE_FILE"] = os.path.join(TMP, "pause.json")
 os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "control.sqlite")
-os.environ["RM_CONTROL_MODS"] = "Alpha"
+os.environ["RM_CONTROL_MODS"] = "Alpha,Beta,Gamma"
 os.environ["MATURATION_NOW_OUT"] = os.path.join(TMP, "page")
 os.environ["RM_STAGE_LAND"] = "1"
 for _sub in ("disp", "mstate", "list_disp", "refusals", "ops", "wb", "page", "repo"):
@@ -101,38 +106,44 @@ def _cfg(**kw):
     return c
 
 
-def _facts(since_t, live=(), last_end=None, owed="build", refused=("b1",), table_error=None,
-           whole_queued=(), whole_live=()):
+def _mod_facts(mod, since_t, stage="offline_build", live=(), last_end=None, owed="build", refused=("b1",),
+               table_error=None, whole_queued=(), whole_live=()):
     ids = None if table_error else list(refused)
     return {
-        MOD: {
-            "mod": MOD,
-            "version": "0.1.0",
-            "stage": "offline_build",
-            "since": _iso(since_t),
-            "owed": owed,
-            "build_refusals": [],
-            "refused_bars": ids,
-            "bar_fp": {x: "fp-" + x for x in (ids or [])},
-            "table_error": table_error,
-            "other_refusals": [],
-            "observed": {},
-            "hand_steps": [],
-            "live_units": list(live),
-            "last_end": last_end,
-            "stage_runs": {},
-            "box_runs": {},
-            "run_tokens": {},
-            "ended_runs": [],
-            "runs_seen": [],
-            "dead_unfinished": [],
-            "killed": {},
-            "arrived": {"offline_build": since_t},
-            "whole_queued": list(whole_queued),
-            "whole_live": list(whole_live),
-            "whole_by_item": {},
-            "ingame_live_other": [],
-        }
+        "mod": mod,
+        "version": "0.1.0",
+        "stage": stage,
+        "since": _iso(since_t),
+        "owed": owed,
+        "build_refusals": [],
+        "refused_bars": ids,
+        "bar_fp": {x: "fp-" + x for x in (ids or [])},
+        "table_error": table_error,
+        "other_refusals": [],
+        "observed": {},
+        "hand_steps": [],
+        "live_units": list(live),
+        "last_end": last_end,
+        "stage_runs": {},
+        "box_runs": {},
+        "run_tokens": {},
+        "ended_runs": [],
+        "runs_seen": [],
+        "dead_unfinished": [],
+        "killed": {},
+        "arrived": {stage: since_t},
+        "whole_queued": list(whole_queued),
+        "whole_live": list(whole_live),
+        "whole_by_item": {},
+        "ingame_live_other": [],
+    }
+
+
+def _facts(since_t, live=(), last_end=None, owed="build", refused=("b1",), table_error=None,
+           whole_queued=(), whole_live=()):
+    return {
+        MOD: _mod_facts(MOD, since_t, live=live, last_end=last_end, owed=owed, refused=refused,
+                        table_error=table_error, whole_queued=whole_queued, whole_live=whole_live)
     }
 
 
@@ -158,6 +169,9 @@ def _fx(facts_fn, **extra):
         "hands": None,
         "rescue": None,
         "page_wake": lambda: None,
+        "file": lambda item, title, why, **kw: "filed %s" % item,
+        "publish": lambda: "pushed",
+        "launch": lambda *a, **kw: "LAUNCHED rm-detached-selftest-1",
     }
     base.update(extra)
     return base
@@ -313,6 +327,117 @@ def main():
            and r_u2["idle_owed_max_min"] == 65 and r_u2["idle_owed_mods"] == [MOD],
            "expected 1 (clear) -> 65 (alarm) after unpause + 65m slots_full, got %s (%s) -> %s (%s)"
            % (r_u1["idle_owed_max_min"], r_u1["idle_owed_mods"], r_u2["idle_owed_max_min"], r_u2["idle_owed_mods"]))
+
+        # 9. Outage 5/6 replay (LeaningScrub, 2026-12-09 22:06 / 22:40 PST: 67..111 min):
+        #    Beta (in_game) and Gamma (blind_challenge) fill max_live=2 with live Claude runs;
+        #    Alpha (offline_build) waits at slots_full for 110 min. Decision stays slots_full for demand
+        #    counting, idle_owed_max_min stays 0, and queued time is benched so a later real wait starts fresh.
+        _reset()
+        cfg_two = _cfg(advancing=["Beta", "Gamma", MOD], max_live=2)
+        f_full = {
+            "Beta": _mod_facts("Beta", T0 - 180 * 60, stage="in_game", owed="run",
+                               live=["rm-detached-bench-beta-1"], refused=()),
+            "Gamma": _mod_facts("Gamma", T0 - 120 * 60, stage="blind_challenge", owed="cycle",
+                                live=["rm-card-look-gamma-1"], refused=()),
+            MOD: _mod_facts(MOD, T0 - 120 * 60, stage="offline_build", owed="build", refused=("b1",)),
+        }
+        r_f1 = _run_tick(cfg_two, f_full, T0)
+        r_f2 = _run_tick(cfg_two, f_full, T0 + 110 * 60)
+        ok("occupied_slots_full_does_not_count_as_idle",
+           r_f1["mods"][MOD]["decision"] == "slots_full"
+           and r_f2["mods"][MOD]["decision"] == "slots_full"
+           and r_f1["idle_owed_max_min"] == 0 and r_f1["idle_owed_mods"] == []
+           and r_f2["idle_owed_max_min"] == 0 and r_f2["idle_owed_mods"] == [],
+           "occupied slots_full (2/2 live Claude runs) expected dec=slots_full and 0 -> 0 idle, got dec=%s/%s idle=%s (%s) -> %s (%s)"
+           % (r_f1["mods"][MOD]["decision"], r_f2["mods"][MOD]["decision"],
+              r_f1["idle_owed_max_min"], r_f1["idle_owed_mods"],
+              r_f2["idle_owed_max_min"], r_f2["idle_owed_mods"]))
+
+        # Transition from occupied slots_full to a real non-capacity wait (account_hold) starts the idle clock fresh
+        # (never bills the 110 min spent queued behind live runs) and alarms once the real wait passes 60 min.
+        r_aft1 = _run_tick(cfg_two, {MOD: _mod_facts(MOD, T0 - 120 * 60)}, T0 + 111 * 60,
+                           account=lambda: (False, "account paused"))
+        r_aft2 = _run_tick(cfg_two, {MOD: _mod_facts(MOD, T0 - 120 * 60)}, T0 + 175 * 60,
+                           account=lambda: (False, "account paused"))
+        ok("occupied_slots_full_does_not_bill_queued_time_when_wait_changes",
+           r_aft1["mods"][MOD]["decision"] == "account_hold"
+           and r_aft1["idle_owed_max_min"] <= 1 and r_aft1["idle_owed_mods"] == []
+           and r_aft2["idle_owed_max_min"] == 65 and r_aft2["idle_owed_mods"] == [MOD],
+           "after 110m occupied slots_full -> account_hold expected <=1 -> 65 min, got %s (%s) -> %s (%s)"
+           % (r_aft1["idle_owed_max_min"], r_aft1["idle_owed_mods"],
+              r_aft2["idle_owed_max_min"], r_aft2["idle_owed_mods"]))
+
+        # 10. prioritise() launch-priority slots_full (base=0, higher-priority settling mod takes max_live=1):
+        #     the lower-priority offline_build mod queued behind it reads 0 idle.
+        _reset()
+        with open(os.path.join(MD.sdir(), "state.json"), "w", encoding="utf-8") as fh:
+            json.dump({"mods": {"Beta": {"watch": {"unit": "rm-detached-beta-1", "refused": 2, "ids": ["b1", "b2"]}}}}, fh)
+        cfg_prio = _cfg(advancing=["Beta", MOD], max_live=1, settle_s=300)
+        f_prio = {
+            "Beta": _mod_facts("Beta", T0 - 120 * 60, stage="offline_build", owed="build",
+                               live=[], last_end=T0 - 60, refused=("b1",)),
+            MOD: _mod_facts(MOD, T0 - 120 * 60, stage="offline_build", owed="build",
+                            live=[], refused=("b1",)),
+        }
+        r_pr = _run_tick(cfg_prio, f_prio, T0)
+        ok("prioritise_slot_queue_does_not_count_as_idle",
+           r_pr["mods"]["Beta"]["decision"] == "settling"
+           and r_pr["mods"][MOD]["decision"] == "slots_full"
+           and r_pr["idle_owed_max_min"] == 0 and r_pr["idle_owed_mods"] == [],
+           "priority slots_full behind settling mod expected 0 idle, got Beta=%s Alpha=%s idle=%s (%s)"
+           % (r_pr["mods"]["Beta"]["decision"], r_pr["mods"][MOD]["decision"],
+              r_pr["idle_owed_max_min"], r_pr["idle_owed_mods"]))
+
+        # 11. Occupied slots_full on one mod does NOT mask another genuinely idle mod (reading() check).
+        r_mix = MD.reading(cfg_two, [
+            {"mod": "Beta", "stage": "in_game", "owed": "run", "live": ["rm-detached-bench-beta-1"],
+             "decision": "live", "klass": "wait"},
+            {"mod": MOD, "stage": "offline_build", "owed": "build", "live": [],
+             "decision": "slots_full", "klass": "wait",
+             "why": "1 live Claude runs on advancing mods, the most is 1", "idle_min": 110},
+            {"mod": "Gamma", "stage": "offline_build", "owed": "build", "live": [],
+             "decision": "repairing", "klass": "wait", "why": "landing_wait", "idle_min": 75},
+        ], T0)
+        ok("occupied_slots_full_does_not_mask_other_idle_mod",
+           r_mix["idle_owed_max_min"] == 75 and r_mix["idle_owed_mods"] == ["Gamma"],
+           "expected Gamma 75 min while Alpha is queued at occupied slots_full, got %s (%s)"
+           % (r_mix["idle_owed_max_min"], r_mix["idle_owed_mods"]))
+
+        # 12. Zero-capacity slots_full (max_live=0, 0 live Claude runs) STILL alarms even if another mod has a
+        #     non-Claude (Gemini/Codex) live unit.
+        _reset()
+        cfg_zero = _cfg(advancing=["Beta", MOD], max_live=0)
+        f_zero = {
+            "Beta": _mod_facts("Beta", T0 - 120 * 60, stage="offline_build", owed="build",
+                               live=["rm-gemini-job-beta1"], refused=("b1",)),
+            MOD: _mod_facts(MOD, T0 - 90 * 60, stage="offline_build", owed="build",
+                            live=[], refused=("b1",)),
+        }
+        r_z = _run_tick(cfg_zero, f_zero, T0)
+        ok("zero_capacity_slots_full_with_non_claude_live_still_alarms",
+           r_z["mods"][MOD]["decision"] == "slots_full"
+           and r_z["idle_owed_max_min"] == 90 and r_z["idle_owed_mods"] == [MOD],
+           "max_live=0 with 0 live Claude runs (only Gemini live on Beta) must still alarm at 90 min, got %s (%s)"
+           % (r_z["idle_owed_max_min"], r_z["idle_owed_mods"]))
+
+        # 13. Direct reading() distinguishes occupied slots_full (0) from zero-capacity slots_full (alarms).
+        r_dir_occ = MD.reading(cfg_two, [
+            {"mod": "Beta", "stage": "in_game", "owed": "run", "live": ["rm-detached-bench-beta-1"],
+             "decision": "live", "klass": "wait"},
+            {"mod": MOD, "stage": "offline_build", "owed": "build", "live": [],
+             "decision": "slots_full", "klass": "wait", "idle_min": 110},
+        ], T0)
+        r_dir_zero = MD.reading(cfg_zero, [
+            {"mod": MOD, "stage": "offline_build", "owed": "build", "live": [],
+             "decision": "slots_full", "klass": "wait",
+             "why": "0 live Claude runs on advancing mods, the most is 0", "idle_min": 95},
+        ], T0)
+        ok("reading_distinguishes_occupied_vs_zero_slots_full",
+           r_dir_occ["idle_owed_max_min"] == 0 and r_dir_occ["idle_owed_mods"] == []
+           and r_dir_zero["idle_owed_max_min"] == 95 and r_dir_zero["idle_owed_mods"] == [MOD],
+           "expected occupied=0 ([]) and zero=95 ([Alpha]), got occ=%s (%s) zero=%s (%s)"
+           % (r_dir_occ["idle_owed_max_min"], r_dir_occ["idle_owed_mods"],
+              r_dir_zero["idle_owed_max_min"], r_dir_zero["idle_owed_mods"]))
     finally:
         MD.OH.load = saved_oh_load
         MD.record_spend = saved_record_spend
