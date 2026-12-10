@@ -21,9 +21,17 @@ Item: `RIMMANDRAKE_DELIVER_EASY_SPOT_STOP_TWO_RUNS_NEVER_SAW_IT`.
 - **a-remote-stop-reaches-the-next-tool-call.** An Archmagi stop for a detached unit with no record there reaches the
   SteveDesktop store. The next PostToolUse hook gives the unit the stop order, names its item and asks it to write
   where it is. The host store records that the hook saw the order.
-- **an-ended-run-reports-an-unseen-order.** `pipe show` reports “the run ended before it saw the order” for a writing
-  stop with no hook receipt when the run has ended. This also covers a stop booked after its run's end and an old row
-  on the wrong host whose named unit has an end receipt on its own host.
+- **an-ended-run-reports-an-unseen-order.** `pipe show --all` reports “the run ended before it saw the order” for a
+  writing stop with no hook receipt when the run has ended. This also covers a stop booked after its run's end and an old
+  row on the wrong host whose named unit has an end receipt on its own host.
+- **a-state-reading-hides-an-order-on-an-ended-run.** `pipe show` (also read by `./now` and the state block of the
+  run-end wake) prints a stop order only while the order can still act: the run is live, or its end is not yet known.
+  An order on an ended run stays in the store and leaves the printed state. One line `stop orders kept, not shown: N on
+  ended runs (./pipe show --all prints each)` says how many; no such line prints when N is 0. A store with many ended
+  orders and one live order prints one `stop order` line.
+- **a-warn-order-on-a-run-ended-elsewhere-reads-as-ended.** A `warn` order with no run ID, whose detached unit has an
+  end receipt on another host, reads as ended (counted, not shown), not `pending (seen not yet)`. The end receipt is read
+  for `warn` orders as for the other modes. A `warn` order whose unit shows no end stays on the reading.
 - **a-relay-with-no-run-fails.** When both stores lack the detached unit, the command reports that there is no run
   and returns failure.
 - **a-reason-starting-with-dashes-reaches-the-host.** A reason beginning with `--` arrives as the reason text and

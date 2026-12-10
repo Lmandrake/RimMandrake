@@ -96,13 +96,53 @@ def t_an_ended_run_reports_an_unseen_order():
                        (UNIT, "at_easy_spot", act["id"], WHY, act["at"]))
         assert f"stop order at_easy_spot on {UNIT}: delivery unconfirmed (no run receipt)" in C.show(p=arch)
         C.ended(C.run_state(UNIT, steve)["id"], "success", p=steve)
-        lines = C.show(p=arch)
+        assert not [x for x in C.show(p=arch) if x.startswith("stop order ")], C.show(p=arch)
+        lines = C.show(p=arch, all_stops=True)
         for unit, count in ((local, 2), (UNIT, 1)):
             status = [line for line in lines if line.startswith(f"stop order at_easy_spot on {unit}:")]
             assert len(status) == count and all(ENDED in line for line in status), status
         assert not C.stop_order_active(late["id"], local, p=arch)
         for db, unit in ((arch, local), (steve, UNIT)):
             assert C.hook(p=db, unit=unit) == (0, "")
+
+
+def t_a_state_reading_hides_an_order_on_an_ended_run():
+    with stop_world() as (arch, _steve, _copy):
+        ended = []
+        for n in range(30):
+            unit = f"rm-detached-bench-ended-probe-{n}"
+            run = start_run(arch, unit)
+            C.stop(unit, "at_easy_spot", WHY, p=arch)
+            C.ended(run, "success", p=arch)
+            ended.append(unit)
+        live = "rm-detached-bench-live-probe"
+        start_run(arch, live)
+        C.stop(live, "at_easy_spot", WHY, p=arch)
+        shown = [x for x in C.show(p=arch) if x.startswith("stop order ")]
+        assert len(shown) == 1 and live in shown[0], shown
+        counted = [x for x in C.show(p=arch) if x.startswith("stop orders kept, not shown")]
+        assert len(counted) == 1 and ": 30 on ended runs" in counted[0] and "pipe show --all" in counted[0], counted
+        every = [x for x in C.show(p=arch, all_stops=True) if x.startswith("stop order ")]
+        assert len(every) == 31 and sum(ENDED in x for x in every) == 30, len(every)
+        assert not [x for x in C.show(p=arch, all_stops=True) if x.startswith("stop orders kept")]
+
+
+def t_no_count_line_when_no_order_is_kept():
+    with stop_world() as (arch, _steve, _copy):
+        assert not [x for x in C.show(p=arch) if x.startswith("stop order ")]
+
+
+def t_a_warn_order_on_a_run_ended_elsewhere_reads_as_ended():
+    with stop_world() as (arch, steve, _copy):
+        with C.txn(arch) as db:
+            act = C._act(db, "stop", "unit:" + UNIT, None, {}, WHY)
+            db.execute("INSERT INTO stops (unit, mode, act, why, at, state) VALUES (?,?,?,?,?,'pending')",
+                       (UNIT, "warn", act["id"], WHY, act["at"]))
+        live = [x for x in C.show(p=arch) if x.startswith("stop order warn on " + UNIT)]
+        assert len(live) == 1 and "pending (seen not yet)" not in live[0], live   # the run is live: it stays
+        C.ended(C.run_state(UNIT, steve)["id"], "success", p=steve)
+        assert not [x for x in C.show(p=arch) if x.startswith("stop order ")], C.show(p=arch)
+        assert any(x.startswith("stop orders kept, not shown: 1 on ended runs") for x in C.show(p=arch))
 
 
 def t_a_relay_with_no_run_fails():
@@ -128,6 +168,8 @@ def t_a_reason_starting_with_dashes_reaches_the_host():
 
 def main():
     for test in (t_a_remote_stop_reaches_the_next_tool_call, t_an_ended_run_reports_an_unseen_order,
+                 t_a_state_reading_hides_an_order_on_an_ended_run, t_no_count_line_when_no_order_is_kept,
+                 t_a_warn_order_on_a_run_ended_elsewhere_reads_as_ended,
                  t_a_relay_with_no_run_fails, t_a_reason_starting_with_dashes_reaches_the_host):
         test()
         print(f"ok   {test.__name__}")

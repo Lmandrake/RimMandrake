@@ -3884,8 +3884,10 @@ def _switches_of_copy(now):
     return rows, doc["rev"], None
 
 
-def show(mod=None, p=None, now=None, as_json=False):
-    """-> lines (one screen): every live switch, the live runs, the look accounts and the tick's last decision."""
+def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
+    """-> lines (one screen): every live switch, the live runs, the look accounts and the tick's last decision. A stop
+    order prints only while it can still act (its run is live, or its end is not yet known); orders on ended runs are
+    kept in the store and counted in one line, and `all_stops` prints each (page 2026-12-03-easy-spot-stop-delivery)."""
     now = time.time() if now is None else now
     c = read(p)
     try:
@@ -3925,7 +3927,7 @@ def show(mod=None, p=None, now=None, as_json=False):
             order.update(state="done", ended_at=run_ended)
     stops = [s for s in stops if s["state"] != "done" or (s["seen_at"] is None and s["mode"] != "warn")]
     unbound = {s["id"]: s for s in stops if s["state"] == "pending" and s["seen_at"] is None and s["run"] is None
-               and s["unit"].startswith("rm-detached-") and s["mode"] != "warn"}
+               and s["unit"].startswith("rm-detached-")}
     if unbound and (HOST_RUNNER is not None or (not test_process() and is_live(p))):
         import run_host
         ends = run_host.peer_end_receipts({s["unit"] for s in unbound.values()}, socket.gethostname(),
@@ -3952,6 +3954,9 @@ def show(mod=None, p=None, now=None, as_json=False):
         mods = list(tickmods)
         mods += [m for m in known_mods(advancing_only=True) if m not in mods]
         mods += sorted({s["scope"][4:] for s in sw if s["scope"].startswith("mod:")} - set(mods))
+    kept = [s for s in stops if s["state"] == "done"]      # an order on an ended run: kept in the store, not shown
+    if not all_stops:
+        stops = [s for s in stops if s["state"] != "done"]
     if as_json:
         return [json.dumps({"rev": r0, "switches": sw, "live": live, "stops": stops,
                             "looks": {"%s@%s" % k: v for k, v in accts.items()}, "flags": flags,
@@ -4009,6 +4014,8 @@ def show(mod=None, p=None, now=None, as_json=False):
         else:
             status = "%s (seen %s)" % (s["state"], pac(s["seen_at"]) if s["seen_at"] else "not yet")
         out.append("stop order %s on %s: %s" % (s["mode"], s["unit"], status))
+    if kept and not all_stops:
+        out.append("stop orders kept, not shown: %d on ended runs (./pipe show --all prints each)" % len(kept))
     for r in nf:
         if not mod or r["mod"] == key(mod):
             out.append("system faults 24 h: %s %d (alarm at %d; void spend is not the mod's)" % (r["mod"], r["n"],
@@ -4641,6 +4648,7 @@ def main(argv=None):
     p = sub.add_parser("show")
     p.add_argument("mod", nargs="?")
     p.add_argument("--json", action="store_true", dest="json2")
+    p.add_argument("--all", action="store_true", dest="all_stops", help="also print each stop order on an ended run")
     p = sub.add_parser("why")
     p.add_argument("mod")
     p = sub.add_parser("log")
@@ -4734,7 +4742,7 @@ def main(argv=None):
         elif o.verb == "stop":
             code, lines = cmd_stop(o)
         elif o.verb == "show":
-            lines = show(o.mod, as_json=as_json)
+            lines = show(o.mod, as_json=as_json, all_stops=o.all_stops)
         elif o.verb == "why":
             lines = [why(o.mod)]
         elif o.verb == "log":
