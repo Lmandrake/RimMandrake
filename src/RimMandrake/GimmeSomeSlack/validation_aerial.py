@@ -2718,13 +2718,17 @@ def SF1_shock_floor_live_and_dead(B, rows):
     dead_ok = sf_dead.get("liveCells", -1) == 0 and _zaps_same(f2, f3)
     V.row(rows, "SF1_dead_floor_harmless", *_counted_or(f2, f3, _spawned_or(sp2, "PASS" if dead_ok else "FAIL")),
           {"shockfloor_dead": sf_dead, "floorZapsBefore": f2, "floorZapsAfter": f3, "before": z2, "after": z3, "spawn": sp2})
-    # Unpowered floor (shock floors enabled, the in-line switch opened: the floor's net has no battery) -> zero zaps.
+    # Unpowered floor (shock floors enabled, the in-line switch opened: the floor's net has no battery) -> no live cell
+    # (no spark) and zero shock-floor zaps. PF_G_DEAD_FLOOR_ZAPS (powered ignored in RebuildShockFloorContacts) leaves the
+    # unpowered floor live and sparking while its zap path still refuses: liveCells is the reading that sees it
+    # (planted alone on ArchSmall, 2026-12-10).
     # SF1_dead_floor_harmless reaches a dead floor through the setting only, so a rule that ignored grid power was never
     # seen live (blind cycle 1 plant PF_G_DEAD_FLOOR_ZAPS; visit 1, 2026-12-10)
     B.ap("set:shockFloorsEnabled=true")
     fl = B.probe("flick:%d,%d=off" % sw_pos)
     B.ticks(8)
     V.VC.remove_intruders(B)
+    sf_unp = B.ap("shockfloor")             # the open switch leaves the floor's net with no power: no live cell, no spark
     z4, f4 = B.ap("zapstats"), _floor_zaps(B)
     sp3 = _spawn_one(B, "Muffalo", sf_cells[1], "none")
     B.ticks(16)
@@ -2733,8 +2737,9 @@ def SF1_shock_floor_live_and_dead(B, rows):
     if not (isinstance(fl, dict) and fl.get("success") and fl.get("on") is False):
         V.row(rows, "SF1_unpowered_floor_harmless", "UNMEASURED", "HARNESS", {"flick": fl})
     else:
-        V.row(rows, "SF1_unpowered_floor_harmless", *_counted_or(f4, f5, _spawned_or(sp3, "PASS" if _zaps_same(f4, f5) else "FAIL")),
-              {"flick": fl, "floorZapsBefore": f4, "floorZapsAfter": f5, "before": z4, "after": z5, "spawn": sp3})
+        V.row(rows, "SF1_unpowered_floor_harmless", *_counted_or(f4, f5, _spawned_or(sp3, "PASS" if (_zaps_same(f4, f5) and (sf_unp or {}).get("liveCells", -1) == 0) else "FAIL")),
+              {"flick": fl, "shockfloor_unpowered": sf_unp, "floorZapsBefore": f4, "floorZapsAfter": f5, "before": z4, "after": z5,
+               "spawn": sp3})
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "SF1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
