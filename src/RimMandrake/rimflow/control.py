@@ -4400,21 +4400,23 @@ def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None, o
 
 
 def _unit_held_here(r):
-    """True when a unit stop's run is this machine's: it killed something, cancelled an unstarted run, or has a detached
-    record here. A detached unit that none of these holds may be a launch cut off here that lives on a host (its kill read
-    only a stand-in row: `nothing was running in it`, 2026-12-09), so the hosts are asked. Any other target is as before."""
+    """A probe_result answer: value(True) when a unit stop's run is this machine's (it killed something, cancelled an
+    unstarted run, or has a detached record here), value(False) when it is not, could_not_look when the record here cannot be
+    read. A detached unit that none of these holds may be a launch cut off here that lives on a host (its kill read only a
+    stand-in row: `nothing was running in it`, 2026-12-09), so the hosts are asked; they are asked too when the record could
+    not be read, never concluding "held here". Any other target is as before."""
     if not r["scope"].startswith("unit:"):
-        return False
+        return P.value(False)
     if r["cancelled"] or any(u.get("dead") for u in r["units"]):
-        return True
+        return P.value(True)
     unit = r["scope"][5:]
     if not unit.startswith("rm-detached-"):
-        return bool(r["units"])
+        return P.value(bool(r["units"]))
     try:
         import detached_helper as DH
-        return isinstance(DH.read_record(unit, create=False), dict)
-    except Exception:  # noqa: BLE001 - could not look: ask the hosts too, never conclude "held here"
-        return False
+        return P.value(isinstance(DH.read_record(unit, create=False), dict))
+    except Exception as e:  # noqa: BLE001 - could not look: ask the hosts too, never conclude "held here"
+        return P.could_not_look("%s: %s" % (type(e).__name__, e))
 
 
 def cmd_stop(o):
@@ -4456,8 +4458,11 @@ def cmd_stop(o):
         return OK, lines
     bad = [u for u in r["units"] if not u.get("ok")]
     # a unit target goes on to the hosts only when no run of it lives here (a host run whose record this machine lacks)
-    far_ok, far = (True, []) if _unit_held_here(r) else host_stops(
+    held = _unit_held_here(r)
+    far_ok, far = (True, []) if held.kind == "value" and held.value else host_stops(
         o.target, mode, o.why, end=then == "end", idem=o.idem, options=options)
+    if held.kind != "value":
+        far = ["COULD NOT LOOK at this machine's record of %s (%s): the hosts were asked too" % (o.target, held.cause)] + far
     head = "%s stop %s (%s%s): %s" % (r["scope"], "--" + mode.replace("_", "-"), "named" if named else
                                       "NO MODE GIVEN: the default; always name one", "" if r["store"] else
                                       "; STORE UNREADABLE: %s" % r.get("store_err"),

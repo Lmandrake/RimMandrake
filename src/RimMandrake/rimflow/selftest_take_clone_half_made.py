@@ -304,6 +304,46 @@ def t_a_half_made_clone_is_never_copied_to_another_disk(w):
           % line[:160])
 
 
+def t_a_disk_that_cannot_be_read_is_could_not_look_not_another_disk(w):
+    """_same_filesystem: an os.stat that fails is neither "same disk" nor "another disk" (could-not-look); the half-made clone
+    stays on the pool's own disk and the line says the disk could not be read."""
+    import probe_result as PR
+    same = DH._same_filesystem(w.pool, os.path.join(w.pool, "never-made", "deeper"))
+    check(isinstance(same, PR.Answer) and same.kind == "value" and same.value is True, "a readable disk: value(True) (%r)" % (same,))
+    d = w.whole_clone("L_STATFAIL")
+    with open(os.path.join(d, "notes.md"), "w") as fh:
+        fh.write("not committed\n")
+    os.remove(os.path.join(d, "sync"))
+    real_stat, real_same, armed = os.stat, DH._same_filesystem, []
+
+    def stat(p, *a, **k):
+        if armed and os.fspath(p) == d:
+            raise OSError("planted: cannot stat")
+        return real_stat(p, *a, **k)
+
+    def same(*a, **k):      # the stat fails only inside the disk question, not in the clone checks around it
+        os.stat = stat
+        armed.append(1)
+        try:
+            return real_same(*a, **k)
+        finally:
+            armed.clear()
+            os.stat = real_stat
+    DH._same_filesystem = same
+    try:
+        blind = same(d, w.retired)
+        got, line = w.take("L_STATFAIL")
+    finally:
+        DH._same_filesystem = real_same
+        os.stat = real_stat
+    check(getattr(blind, "kind", None) == "could_not_look" and "planted" in (blind.cause or ""),
+          "a stat that fails: could_not_look naming the cause, not False (%r)" % (blind,))
+    kept = w.aside(os.path.join(w.pool, "retired-trees"), "L_STATFAIL")
+    check(got == d and kept and os.path.isfile(os.path.join(w.pool, "retired-trees", kept[0], "notes.md")) and
+          "COULD NOT LOOK" in line and "\n" not in line.strip(),
+          "a stat that fails: the work is kept whole on the pool's disk and the line says COULD NOT LOOK (%s)" % line[:200])
+
+
 def t_a_launch_says_what_it_does_before_a_slow_step(w):
     import contextlib
     import io
@@ -369,6 +409,7 @@ def main():
         t_a_stale_lock_file_never_blocks_a_launch(w)
         t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w)
         t_a_half_made_clone_is_never_copied_to_another_disk(w)
+        t_a_disk_that_cannot_be_read_is_could_not_look_not_another_disk(w)
         t_a_launch_says_what_it_does_before_a_slow_step(w)
     print("%s: %d failure(s) of %d checks read (cases: complete, half-made no work, all files deleted, local commit, "
           "changed file, untracked file, no .git (full and empty), stale lock, set-aside reading)"

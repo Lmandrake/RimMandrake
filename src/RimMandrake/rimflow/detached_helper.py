@@ -769,32 +769,40 @@ def move_half_made_aside(dest, name, runner=subprocess.run, now=None):
     if not is_git and not os.listdir(dest):
         os.rmdir(dest)
         return "an empty directory stood where the clone goes: taken away"
+    unread = ""
     if clone_holds_work(dest, runner) if is_git else True:
         target = os.path.join(retired_trees_root(), "%s.halfcheckout-%s" % (name, stamp))
         why = "holds work" if is_git else "is no git clone"
-        if not _same_filesystem(dest, os.path.dirname(target)):
+        same = _same_filesystem(dest, os.path.dirname(target))
+        if same.kind != "value" or not same.value:
             # A move across filesystems is a file-by-file copy: 2026-12-09, a cut-off launch's half-made clone went to
-            # /mnt/d and the copy outlasted every retry. The work is kept whole on the pool's own disk instead.
+            # /mnt/d and the copy outlasted every retry. The work is kept whole on the pool's own disk instead, also when
+            # the disks could not be read (a rename that may cross is never risked): the line says so.
             target = os.path.join(pool_root(), "retired-trees", "%s.halfcheckout-%s" % (name, stamp))
+            if same.kind != "value":
+                unread = " (COULD NOT LOOK at the disks, so kept on the pool's own: %s)" % same.cause
     else:
         target = "%s.halfcheckout-%s" % (dest, stamp)
         why = "holds no work"
     os.makedirs(os.path.dirname(target), exist_ok=True)
     os.rename(dest, target)     # never shutil.move: it copies when the rename crosses a filesystem
-    return "%s %s, moved aside to %s" % (dest, why, target)
+    return "%s %s, moved aside to %s%s" % (dest, why, target, unread)
 
 
 def _same_filesystem(path, folder):
-    """True when a rename of `path` into `folder` (made if absent, judged by its nearest existing parent) stays on one disk."""
+    """A probe_result answer: value(True/False) when a rename of `path` into `folder` (made if absent, judged by its nearest
+    existing parent) does or does not stay on one disk; could_not_look when a disk cannot be read (a stat fails). The caller
+    never reads a blind answer as "another disk" or as "the same disk"."""
+    import probe_result as PR
     while folder and not os.path.exists(folder):
         up = os.path.dirname(folder)
         if up == folder:
             break
         folder = up
     try:
-        return os.stat(path).st_dev == os.stat(folder).st_dev
-    except OSError:
-        return False
+        return PR.value(os.stat(path).st_dev == os.stat(folder).st_dev)
+    except OSError as e:
+        return PR.could_not_look("%s: %s" % (type(e).__name__, e))
 
 
 def say(line):

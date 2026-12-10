@@ -693,6 +693,27 @@ def t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it():
                 code, lines = control.cmd_stop(o)
             assert code == control.OK and not ran, ("a unit killed locally sent a host stop", code, ran, lines)
             del ran[:]
+            # the record here cannot be read: that is neither "held here" nor "not held here" (could-not-look), the hosts
+            # are asked and the stop says what it could not see
+            o.target = "rm-detached-bench-unreadable-1"
+            held = control._unit_held_here({"scope": "unit:" + o.target, "cancelled": [], "units": []})
+            assert not isinstance(held, bool), ("an unreadable record read as a plain answer", held)
+            with patch.object(DH, "read_record", side_effect=OSError("record unreadable")):
+                held = control._unit_held_here({"scope": "unit:" + o.target, "cancelled": [], "units": []})
+                assert getattr(held, "kind", None) == "could_not_look" and "unreadable" in held.cause, held
+            reads = []
+
+            def unreadable_after_remote_stop(*a, **k):     # remote_stop's own read comes first and finds no record
+                reads.append(1)
+                if len(reads) == 1:
+                    return None
+                raise OSError("record unreadable")
+            with patch.object(DH, "read_record", side_effect=unreadable_after_remote_stop):
+                code, lines = control.cmd_stop(o)
+            text = "\n".join(lines)
+            assert ran and any(o.target in c for c in ran), ("an unreadable record did not ask the hosts", ran, text)
+            assert "COULD NOT LOOK at this machine's record" in text and o.target in text, text
+            del ran[:]
             o.target = UNIT
             with patch.dict(os.environ, {"RM_STOP_HERE": "1"}):
                 code, lines = control.cmd_stop(o)
