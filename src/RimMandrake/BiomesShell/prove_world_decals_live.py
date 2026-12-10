@@ -273,6 +273,28 @@ def selftest():
         ok_cf = rc_cf == 2 and "jawa/world_tile_set" in commit_calls[3:] and not os.path.exists(res_cf)
         bad += not ok_cf
         print(("ok  " if ok_cf else "FAIL") + " %-62s exit %d calls=%s" % ("stage: failed commit restores, exits 2, skips RESULT", rc_cf, commit_calls))
+        current = dict(rows[2])
+        writes = []
+
+        def fake_lost_reply(tool, **p):
+            if tool == "jawa/static_call":
+                return {"result": P}
+            if tool == "jawa/world_tile_get":
+                return {"tiles": [dict(current)]}
+            if tool == "jawa/world_tile_set":
+                current.update(biome=p["biome"], hilliness=p["hilliness"])
+                writes.append(p["biome"])
+                if len(writes) == 1:
+                    return {"success": False, "unconfirmed": True, "error": "reply timed out"}
+            return {"success": True}
+
+        res_lost = os.path.join(d, "stage_lost_reply.json")
+        code = stage(call=fake_lost_reply, result_path=res_lost, sleep=lambda _: None)
+        restored = (code == 2 and current == rows[2] and writes == [STAGE_BIOME, rows[2]["biome"]]
+                    and not os.path.exists(res_lost))
+        bad += not restored
+        print(("ok  " if restored else "FAIL") + " stage: applied write with lost reply is restored")
+
     print("RESULT %s: %d judge cases + Info source + staging and verdict cases, %d wrong" % ("PASS" if not bad else "FAIL", len(CASES), bad))
     return 1 if bad else 0
 
@@ -325,18 +347,20 @@ def _connect():
             r = subprocess.run(["python.exe", client, "--timeout", "300", "--call", tool, "--json", json.dumps(p)] + flag,
                                capture_output=True, text=True, timeout=330, stdin=subprocess.DEVNULL)
         except (OSError, ValueError, subprocess.TimeoutExpired) as e:
-            return {"success": False, "error": "the bridge call did not finish: %s" % e}
+            return {"success": False, "unconfirmed": True, "error": "the bridge call did not finish: %s" % e}
         if r.returncode:
-            return {"success": False, "error": "bridge call exit %d: %s" % (r.returncode, (r.stderr or r.stdout)[:400])}
+            return {"success": False, "unconfirmed": True, "error": "bridge call exit %d: %s" % (r.returncode, (r.stderr or r.stdout)[:400])}
         try:
             r = json.loads(r.stdout)
         except ValueError:
-            return {"success": False, "error": "not JSON: %s" % r.stdout[:300]}
+            return {"success": False, "unconfirmed": True, "error": "not JSON: %s" % r.stdout[:300]}
         if isinstance(r, dict) and r.get("content"):
             try:
                 r = json.loads(r["content"][0]["text"])
             except (ValueError, KeyError, IndexError, TypeError):
                 pass
+        if tool == "jawa/world_tile_set" and (not isinstance(r, dict) or "success" not in r):
+            return {"success": False, "unconfirmed": True, "error": "no write status in bridge reply"}
         return r if isinstance(r, dict) else {"result": r}
     return call
 
@@ -350,6 +374,13 @@ def game_name():
 
 def _static(call, method, args):
     return json.dumps(call("jawa/static_call", type=T, method=method, args=args))
+
+
+def restore_tiles(call, before):
+    replies = [call("jawa/world_tile_set", tiles=",".join(map(str, tiles)), biome=biome, hilliness=hill)
+               for (biome, hill), tiles in restore_groups(before).items()]
+    replies.append(call("jawa/world_commit"))
+    return replies
 
 
 def stage(call=None, result_path=RESULT, sleep=time.sleep):
@@ -367,7 +398,16 @@ def stage(call=None, result_path=RESULT, sleep=time.sleep):
     before = [r for r in rows if r["tile"] in ids]
     w = call("jawa/world_tile_set", tiles=",".join(map(str, ids)), biome=STAGE_BIOME, hilliness="Flat")
     if not w.get("success"):
-        print("UNMEASURED: the world refused the staging write (a canonical save refuses it): %s" % json.dumps(w)[:300])
+        if w.get("unconfirmed"):
+            print("UNMEASURED: staging write unconfirmed: %s" % json.dumps(w)[:300])
+            readback = call("jawa/world_tile_get", range="0-%d" % (SCAN - 1), limit=SCAN)
+            current = {r["tile"]: r for r in readback.get("tiles") or []}
+            changed = [r for r in before if any(current.get(r["tile"], {}).get(key) != r[key]
+                                                for key in ("biome", "hilliness"))]
+            if changed and not restore_ok(restore_tiles(call, changed)):
+                print("WARNING: tiles %s may not be restored" % [r["tile"] for r in changed])
+        else:
+            print("UNMEASURED: the world refused the staging write (a canonical save refuses it): %s" % json.dumps(w)[:300])
         return 2
     readings, code, line = [], 2, "UNMEASURED: not run"
     try:
@@ -395,9 +435,7 @@ def stage(call=None, result_path=RESULT, sleep=time.sleep):
         code = 1 if 1 in codes else (2 if 2 in codes else 0)
         line = "PASS" if code == 0 else ("FAIL" if code == 1 else "UNMEASURED") + ": " + " | ".join(r["verdict"] for r in readings)
     finally:
-        back = [call("jawa/world_tile_set", tiles=",".join(map(str, tl)), biome=biome, hilliness=hill)
-                for (biome, hill), tl in restore_groups(before).items()]
-        back.append(call("jawa/world_commit"))
+        back = restore_tiles(call, before)
         call("jawa/world_view", show=False)
         restored = restore_ok(back)
         print(("restored tiles %s" % ids) if restored else

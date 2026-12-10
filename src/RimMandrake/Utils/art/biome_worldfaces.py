@@ -535,12 +535,20 @@ def check_dir(d, from_src=False):
             mod, name = v[6][0]; p = os.path.join(REPO, "src", mod, "Textures/World/Biomes", name + ".png")
         else:
             p = os.path.join(d, "tex", k + ".png")
-        im = Image.open(p); a = np.asarray(im.convert("RGB")) if im.mode == "RGB" else None
-        if a is None: res[k] = {"bad": [f"mode {im.mode}"]}; fails += 1; continue
+        with Image.open(p) as im:
+            if im.mode != "RGB":
+                res[k] = {"bad": [f"mode {im.mode}"]}
+                fails += 1
+                continue
+            if im.size != (N, N):
+                res[k] = {"bad": [f"shape {(im.height, im.width, 3)}"]}
+                fails += 1
+                continue
+            a = np.asarray(im)
         st = stats(a); st["bad"] = verdict(k, st, a.shape); res[k] = st
         if k in LAND and k not in KEEP_OVERRIDE and k not in LOOKC:
             st["bad"].append("no look C row (world_decal_rows.json: a row with face_key %s and a face)" % k)
-        if from_src and k in LOOKC and k not in KEEP_OVERRIDE and a.shape == (N, N, 3):
+        if from_src and k in LOOKC and k not in KEEP_OVERRIDE:
             drift = float(np.abs(a.astype(float) - make(k).astype(float)).mean())
             st["drift"] = round(drift, 2)
             if drift > DRIFT_MAX:
@@ -555,7 +563,7 @@ def check_dir(d, from_src=False):
     pairs = neighbour_pairs(); nb = []
     for (a, b), n in sorted(pairs.items(), key=lambda t: -t[1]):
         if n < 5: continue
-        if "mean" not in res[a] or "mean" not in res[b]:   # a face that failed to load as RGB: already counted, cannot be measured
+        if "mean" not in res[a] or "mean" not in res[b]:   # a face with invalid mode or dimensions: already counted, cannot be measured
             nb.append({"a": a, "b": b, "edges": n, "dE": None, "ok": False}); continue
         de = float(np.linalg.norm(lab(res[a]["mean"]) - lab(res[b]["mean"])))
         nb.append({"a": a, "b": b, "edges": n, "dE": round(de, 1), "ok": de >= NEIGHBOUR_MIN_DE})
@@ -598,7 +606,7 @@ def report(res, nb, fails):
     for k, st in res.items():
         if st.get("bad"): print("FAIL", k, st["bad"])
     sds = [v["sd"] for v in res.values() if "sd" in v]; blks = [v["blk"] for v in res.values() if "blk" in v]
-    print(f"faces {len(res)}  sd {min(sds)}-{max(sds)}  blk max {max(blks)}  "
+    print(f"faces {len(res)}  sd {min(sds, default='UNMEASURED')}-{max(sds, default='UNMEASURED')}  blk max {max(blks, default='UNMEASURED')}  "
           f"neighbour pairs {len(nb)} (min dE {min((x['dE'] for x in nb if x['dE'] is not None), default='UNMEASURED')})  fails {fails}")
     for x in nb:
         if not x["ok"]: print("NEIGHBOUR", x)

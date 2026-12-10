@@ -29,14 +29,24 @@ def faces():
             if not os.path.exists(os.path.join(REPO, rel)):
                 missing.append(rel)
     if missing:
-        try:   # a hung git (a held index lock) must not hang the check; ls-files takes well under 1 s
-            listed = subprocess.run(["git", "-C", REPO, "ls-files", "--error-unmatch"] + missing, capture_output=True,
-                                    timeout=60).returncode == 0
-        except subprocess.TimeoutExpired:
-            listed = True   # could not tell: read as could not look, never as "not installed"
-        for m in missing:
-            print(("COULD NOT LOOK (listed by git, not on disk) " if listed else "FAIL not installed ") + m)
-        return 2 if listed else 1
+        try:
+            result = subprocess.run(["git", "-C", REPO, "--literal-pathspecs", "ls-files", "-z", "--", *missing],
+                                    capture_output=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            result = None
+        if result is None or result.returncode:
+            for path in missing:
+                print("COULD NOT LOOK (git tracking status unavailable) " + path)
+            return 2
+        listed = set(os.fsdecode(result.stdout).split("\0"))
+        failed = False
+        for path in missing:
+            if path in listed:
+                print("COULD NOT LOOK (listed by git, not on disk) " + path)
+            else:
+                print("FAIL not installed " + path)
+                failed = True
+        return 1 if failed else 2
     res, nb, fails = BW.check_dir(None, from_src=True)
     BW.report(res, nb, fails)
     return 1 if fails else 0

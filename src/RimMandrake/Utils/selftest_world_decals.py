@@ -355,6 +355,12 @@ def check_generator():
             im.save(p)
             if not W.check_atlas(p):
                 errs.append("contract check accepted a bad atlas (%s)" % n)
+        near_white = Image.new("RGBA", (256, 256))
+        ImageDraw.Draw(near_white).ellipse((68, 68, 188, 188), fill=(210, 210, 210, 255))
+        p = os.path.join(tmp, "bad_near_white.png")
+        near_white.save(p)
+        if not any("near-white" in error for error in W.check_atlas(p)):
+            errs.append("contract check accepted a near-white glyph")
         # the accent and the per-glyph palette reach the pixels: a mound with a pure-red accent shows red that the plain
         # mound lacks, and "mound@v" draws the mound shape in the variant's body colours
         base = {"grid": 2, "glyphs": ["mound"], "palette": {"body": ["#303030", "#606060", "#909090"], "shadow": "#101010"}}
@@ -368,6 +374,38 @@ def check_generator():
         if not green(var) > 1000:
             errs.append("glyph_palette variant 'mound@v' is not drawn in its own colours (%d green px)" % green(var))
     return errs
+
+
+def check_unreadable_atlas():
+    from pathlib import Path
+    import world_decal_atlas as W
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "empty.png"
+        path.touch()
+        try:
+            return [] if W.check_atlas(path) else ["empty PNG passed"]
+        except OSError as e:
+            return ["empty PNG raised instead of returning a violation: %s" % e]
+
+
+def check_review_spacing(dec):
+    from unittest.mock import patch
+    import numpy as np
+    from PIL import Image
+    import world_glyphs_review as R
+
+    face = np.zeros((R.N, R.N, 3), dtype=np.uint8)
+    atlas = Image.new("RGBA", (256, 256), "red")
+    zoom = R.ZOOMS[0]
+    d = Decals(dec)
+    with patch.object(Image.Image, "alpha_composite", autospec=True) as composite:
+        R.render(face, face, atlas, d, *zoom[1:])
+    want = round(d.size * zoom[1] * 1.612)
+    actual = {call.args[1].size for call in composite.call_args_list}
+    if actual != {(want, want)}:
+        return ["close glyph sizes %s, expected %dx%d" % (actual, want, want)]
+    return []
 
 
 def main():
@@ -385,6 +423,9 @@ def main():
     report("source", check_source(mod, look, dec, proj))
     report("arithmetic (200,000 tiles, altitudes 100..1100)", check_math(Decals(dec)))
     report("generator + contract check", check_generator())
+
+    report("unreadable atlas", check_unreadable_atlas())
+    report("review glyph spacing", check_review_spacing(dec))
 
     plants = [
         ("default drift", lambda: check_source(mod.replace('"worldBiomeDecals", true', '"worldBiomeDecals", false'), look, dec, proj)),
@@ -432,7 +473,7 @@ def main():
         print(("ok  " if e else "FAIL") + " plant '%s' %s" % (name, "caught" if e else "NOT caught"))
     total = len(plants) + 3
     fails += total - caught
-    print("RESULT %s: %d checks, %d plants caught of %d" % ("PASS" if not fails else "FAIL", 3, caught, total))
+    print("RESULT %s: %d checks, %d plants caught of %d" % ("PASS" if not fails else "FAIL", 5, caught, total))
     return 1 if fails else 0
 
 

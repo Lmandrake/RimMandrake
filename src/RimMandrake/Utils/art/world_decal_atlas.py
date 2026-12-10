@@ -466,15 +466,19 @@ def atlas(row, name):
 def check_atlas(path):
     """Return a list of contract violations for one PNG (empty = passes)."""
     errs = []
-    im = Image.open(path)
-    if im.mode != "RGBA":
-        errs.append("mode %s, not RGBA" % im.mode)
-        im = im.convert("RGBA")
-    w, h = im.size
-    if w != h or w % CELL or (w // CELL) not in SIDES:
-        return errs + ["%dx%d is not a square %s atlas of %d px cells" % (w, h, "/".join(str(CELL * s) for s in SIDES), CELL)]
+    try:
+        with Image.open(path) as im:
+            if im.mode != "RGBA":
+                errs.append("mode %s, not RGBA" % im.mode)
+            w, h = im.size
+            if w != h or w % CELL or (w // CELL) not in SIDES:
+                return errs + ["%dx%d is not a square %s atlas of %d px cells" %
+                               (w, h, "/".join(str(CELL * s) for s in SIDES), CELL)]
+            pixels = np.asarray(im if im.mode == "RGBA" else im.convert("RGBA"))
+    except (OSError, SyntaxError, Image.DecompressionBombError) as e:
+        return errs + ["cannot read atlas: %s" % e]
     side = w // CELL
-    a = np.asarray(im)[..., 3]
+    a = pixels[..., 3]
     for k in range(side * side):
         c = a[(k // side) * CELL:(k // side + 1) * CELL, (k % side) * CELL:(k % side + 1) * CELL]
         rim = np.concatenate([c[:MARGIN].ravel(), c[-MARGIN:].ravel(), c[:, :MARGIN].ravel(), c[:, -MARGIN:].ravel()])
@@ -487,7 +491,7 @@ def check_atlas(path):
             errs.append("cell %d: a block, not a glyph (%.1f%% covered)" % (k, cover * 100))
         if c.max() < 200:
             errs.append("cell %d: never opaque (max alpha %d)" % (k, c.max()))
-        rgb = np.asarray(im)[(k // side) * CELL:(k // side + 1) * CELL, (k % side) * CELL:(k % side + 1) * CELL, :3]
+        rgb = pixels[(k // side) * CELL:(k // side + 1) * CELL, (k % side) * CELL:(k % side + 1) * CELL, :3]
         solid = c > 200
         white = (rgb[solid].min(axis=1) >= WHITE_MIN).mean() if solid.any() else 0.0
         if white > WHITE_SHARE:

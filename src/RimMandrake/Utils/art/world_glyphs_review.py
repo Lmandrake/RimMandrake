@@ -73,9 +73,10 @@ def render(face, nface, atlas_img, D, circ, ss, alt):
     m = (np.asarray(m, np.float32) / 255.0)[..., None]
     img = face[v, u].astype(np.float32) * (1 - m) + nface[v, u].astype(np.float32) * m
     out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGBA")
+    tile_spacing = size * 1.612  # RM_WorldLook.TileSpacingOf for a regular hex
     a = D.fade(alt)
     if a > 0.001:
-        cl = cells(atlas_img); gpx = max(2, int(round(D.size * spacing)))
+        cl = cells(atlas_img); gpx = max(2, int(round(D.size * tile_spacing)))
         scaled = [c.resize((gpx, gpx), Image.LANCZOS) for c in cl]
         if a < 0.999:
             scaled = [Image.fromarray(np.dstack([np.asarray(c)[..., :3], (np.asarray(c)[..., 3] * a).astype(np.uint8)]), "RGBA")
@@ -90,7 +91,7 @@ def render(face, nface, atlas_img, D, circ, ss, alt):
             n = D.count(t)
             for k in range(n):
                 ang, rad = D.slot(t, k, n)
-                gx = cx + math.cos(ang) * rad * spacing; gy = cy + math.sin(ang) * rad * spacing
+                gx = cx + math.cos(ang) * rad * tile_spacing; gy = cy + math.sin(ang) * rad * tile_spacing
                 g = scaled[D.cell(t, k, len(scaled))]
                 ox, oy = int(gx - gpx / 2), int(gy - gpx / 2)
                 if 0 <= ox and 0 <= oy and ox + gpx <= W and oy + gpx <= Hh:
