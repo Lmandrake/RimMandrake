@@ -2440,10 +2440,19 @@ def scene_look_menu_icons(B, V, rows):
     UNMEASURED until a judge reads the capture)."""
     return _own_scene("sc_look_menu_icons", "look_menu_icons", B, V, rows, [])
 
-def scene_wall_lamp_looks(B, V, rows):
+def scene_wall_lamp_looks(B, V, rows, phase="all"):
     """0.2.0 sc_wall_lamp_looks (bar wall_lamp_takes_looks): scene_rows.wall_lamp_looks, decided by WALL_LAMP_ROWS (its shot row stays
-    UNMEASURED until a judge reads the capture)."""
-    return _own_scene("sc_wall_lamp_looks", "wall_lamp_looks", B, V, rows, [])
+    UNMEASURED until a judge reads the capture). --phase stage stops before the line's restyle, where the live look's earlier state
+    line_industrial is sealed; --phase finish then restyles the line and reads the rest. A phase is decided by its own rows."""
+    if phase == "all":
+        return _own_scene("sc_wall_lamp_looks", "wall_lamp_looks", B, V, rows, [])
+    sys.path.insert(0, os.path.join(HERE, "northstar"))
+    import scene_rows
+    scene_rows.wall_lamp_looks(B, V, rows, [], phase=phase)
+    want = scene_rows.WALL_LAMP_STAGE_ROWS if phase == "stage" else scene_rows.WALL_LAMP_FINISH_ROWS
+    status, detail = scene_verdict("sc_wall_lamp_looks", rows, want=want)
+    V.row(rows, "SCENE_sc_wall_lamp_looks_" + phase, status, "MOD" if status in ("PASS", "FAIL") else "HARNESS", detail)
+    return status
 
 def ST5_every_switch_off_vanilla_power(B, V, rows):
     """0.3.0 sc_every_switch_off (bar every_switch_off_vanilla_power): scene_rows.every_switch_off, decided by EVERY_OFF_ROWS.
@@ -2515,15 +2524,21 @@ ONE_SCENES = ("ST5_every_switch_off_vanilla_power", "ST6_shock_switch", "ST6_zer
               "scene_restyle_whole_line", "scene_look_menu_icons", "scene_wall_lamp_looks")
 
 
-def run_one_scene(name, out=None):
+PHASED_SCENES = ("scene_wall_lamp_looks",)   # scenes whose live look seals an earlier state between two phases
+
+
+def run_one_scene(name, out=None, phase=None):
     """--scene NAME: run one scene that builds its own site, on the live game; rows to northstar/validation_scene_<name>_<stamp>.json."""
     if name not in ONE_SCENES:
         print("no such self-built scene %r; one of %s" % (name, ", ".join(ONE_SCENES)))
         return 2
+    if phase and name not in PHASED_SCENES:
+        print("--phase is for %s only" % ", ".join(PHASED_SCENES))
+        return 2
     import validation_aerial as VA
     import validation as V_self
     rows = []
-    status = globals()[name](VA.A(), V_self, rows)
+    status = globals()[name](VA.A(), V_self, rows, *([phase] if phase else []))
     os.makedirs(os.path.join(HERE, "northstar"), exist_ok=True)
     out = out or os.path.join(HERE, "northstar", "validation_scene_%s_%s.json" % (name, time.strftime("%Y%m%dT%H%M%S")))
     with open(out, "w", encoding="utf-8") as f:
@@ -2575,9 +2590,11 @@ def main(argv=None):
     ap.add_argument("--rows-json", default=None, metavar="-",
                     help="offline tier, then print its rows as one 'ROWS_JSON <json>' line (the suite's WSL hop)")
     ap.add_argument("--scene", default=None, metavar="ENTRY", help="run one self-built 0.1.1 scene live (%s)" % ", ".join(ONE_SCENES))
+    ap.add_argument("--phase", default=None, choices=("stage", "finish"),
+                    help="with --scene %s: stage = up to the line's restyle (seal line_industrial then), finish = the rest" % ", ".join(PHASED_SCENES))
     a = ap.parse_args(argv)
     if a.scene:
-        return run_one_scene(a.scene, a.out)
+        return run_one_scene(a.scene, a.out, a.phase)
     if a.scenes_from:
         return scenes_from(a.scenes_from)
     if a.rows_json:

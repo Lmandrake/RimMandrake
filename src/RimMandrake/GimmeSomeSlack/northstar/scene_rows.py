@@ -1024,8 +1024,10 @@ def no_roof_over_pole(B, V, rows):
 RESTYLE_LINE_ROWS = ["SC_restyle_line_staged", "SC_restyle_whole_line_from_pole", "SC_restyle_whole_line_from_switch",
                      "SC_restyle_whole_line_from_bracket", "SC_restyle_whole_line_from_cord", "SC_restyle_cut_span_ends_line"]
 LOOK_ICON_ROWS = ["SC_look_icons_build_menu", "SC_look_icons_restyle_menus", "SC_look_icons_same_picture", "SC_look_icons_shot"]
-WALL_LAMP_ROWS = ["SC_wall_lamp_draws_each_look", "SC_wall_lamp_every_facing", "SC_wall_lamp_points_out", "SC_wall_lamp_follows_line_restyle",
-                  "SC_wall_lamp_master_off_vanilla", "SC_wall_lamp_shot"]
+WALL_LAMP_STAGE_ROWS = ["SC_wall_lamp_draws_each_look", "SC_wall_lamp_every_facing", "SC_wall_lamp_points_out",
+                        "SC_wall_lamp_each_look_each_facing"]
+WALL_LAMP_FINISH_ROWS = ["SC_wall_lamp_follows_line_restyle", "SC_wall_lamp_master_off_vanilla", "SC_wall_lamp_shot"]
+WALL_LAMP_ROWS = WALL_LAMP_STAGE_ROWS + WALL_LAMP_FINISH_ROWS
 LOOK_NAMES = ("Scrapper", "Industrial", "Modern", "Futuristic")
 
 
@@ -1201,74 +1203,135 @@ def wall_lamp_points_verdict(lamps):
     return bad
 
 
-def wall_lamp_looks(B, V, rows, log):
-    """sc_wall_lamp_looks (bar wall_lamp_takes_looks): a steel wall with a floor cord along it; four wall lamps on it, one per look (the
-    build menu's pick, cplace), a fifth in Industrial and a standing lamp in Industrial on the same cord; wall lamps facing east, west and
-    south on their own walls, each given a look by its Restyle (clamp). Reads (cstyles lamps): each draws its look's wall lamp, the picture
-    that points away from its wall, base on the face; the cord
-    restyled All connected Industrial -> Modern takes the two Industrial lamps along and leaves the Scrapper and Futuristic ones; the
-    master switch off draws every wall lamp vanilla (then restored). A capture is kept for the judge. Rows: WALL_LAMP_ROWS."""
+def wall_lamp_layout():
+    """-> the cells of sc_wall_lamp_looks, from SC0: the one place that both phases of the scene read them."""
     x, z = SC0
+    lay = {"wall": _line(x + 2, z + 8, x + 24, z + 8) + _line(x + 26, z + 2, x + 26, z + 7),
+           "cord": _line(x + 2, z + 6, x + 24, z + 6),
+           "each": {(x + 3 + 4 * i, z + 7): look for i, look in enumerate(LOOK_NAMES)},
+           "follow": (x + 21, z + 7), "stand": (x + 18, z + 5),
+           # built in the line's look from the build menu, then given its own look by its Restyle button (clamp)
+           "button": ((x + 19, z + 7), "Scrapper"),
+           "facing": {(x + 25, z + 4): "Futuristic", (x + 27, z + 4): "Industrial", (x + 6, z + 9): "Modern"},
+           "rect": (x, z, 30, 12)}
+    # the facings matrix: each look on one wall cell with a lamp on each side, rotation = the side its wall is on. It stands
+    # 10 cells from the cord's end, past the 6 cells a lamp's power reaches, so it hooks to no run and no restyle moves it.
+    matrix = {}
+    for i, look in enumerate(LOOK_NAMES):
+        cx, cz = x + 35 + 5 * i, z + 4
+        lay["wall"].append((cx, cz))
+        for rot, cell in ((0, (cx, cz - 1)), (1, (cx - 1, cz)), (2, (cx, cz + 1)), (3, (cx + 1, cz))):
+            matrix[cell] = (look, rot)
+    lay["matrix"], lay["matrix_rect"] = matrix, (x + 33, z + 2, 20, 5)
+    return lay
+
+
+def wall_lamp_looks(B, V, rows, log, phase="all"):
+    """sc_wall_lamp_looks (bar wall_lamp_takes_looks): a steel wall with a floor cord along it, laid Industrial; four wall lamps on it, one per
+    look (the build menu's pick, cplace), a fifth in Industrial, a sixth built Industrial and given Scrapper by its Restyle (clamp), and a
+    standing lamp in Industrial on the same cord; wall lamps facing east, west and south on their own walls, each given a look by its
+    Restyle; and a matrix of the four looks at the four facings on its own walls, hooked to no run. Reads (cstyles lamps): each draws its
+    look's wall lamp, the picture that points away from its wall, base on the face; the cord restyled All connected Industrial -> Modern
+    takes the Industrial lamps along and leaves the Scrapper and Futuristic ones; the master switch off draws every wall lamp vanilla (then
+    restored). Captures are kept for the judge.
+    phase "stage" builds and reads up to the line's restyle: the earlier state line_industrial of the live look
+    (version/judge_look_scenes.json) is sealed then; phase "finish" restyles the line and reads the rest; "all" runs both.
+    Rows: WALL_LAMP_STAGE_ROWS, then WALL_LAMP_FINISH_ROWS."""
+    if phase in ("all", "stage"):
+        _wall_lamp_stage(B, V, rows)
+    if phase in ("all", "finish"):
+        _wall_lamp_finish(B, V, rows, log)
+
+
+def _wall_lamp_stage(B, V, rows):
+    lay = wall_lamp_layout()
     _site(B, V)
-    wall = _line(x + 2, z + 8, x + 24, z + 8) + _line(x + 26, z + 2, x + 26, z + 7)
-    cord = _line(x + 2, z + 6, x + 24, z + 6)
-    B.call("jawa/build_batch", ops=V.ops("Wall", wall), stuff="Steel", faction="player", wipeExisting=False)
+    cord, each, follow, stand, facing = lay["cord"], lay["each"], lay["follow"], lay["stand"], lay["facing"]
+    (button, button_look), matrix = lay["button"], lay["matrix"]
+    B.call("jawa/build_batch", ops=V.ops("Wall", lay["wall"]), stuff="Steel", faction="player", wipeExisting=False)
     B.ap("cline:PowerConduit:Industrial:%d,%d:%d,%d:god" % (cord[0] + cord[-1]))
-    each = {(x + 3 + 4 * i, z + 7): look for i, look in enumerate(LOOK_NAMES)}
-    follow, stand = (x + 21, z + 7), (x + 18, z + 5)
     placed = [B.ap("cplace:WallLamp:%s:%d,%d:god" % (look, c[0], c[1])) for c, look in each.items()]
     placed.append(B.ap("cplace:WallLamp:Industrial:%d,%d:god" % follow))
+    placed.append(B.ap("cplace:WallLamp:Industrial:%d,%d:god" % button))
     placed.append(B.ap("cplace:StandingLamp:Industrial:%d,%d:god" % stand))
-    # facings: east (wall to its east), west (wall to its west), south (the long wall to its south); built bare, then given a look
-    east, west, south = (x + 25, z + 4), (x + 27, z + 4), (x + 6, z + 9)
-    B.call("jawa/build_batch", ops="WallLamp:%d,%d,1;WallLamp:%d,%d,3;WallLamp:%d,%d,2" % (east + west + south), faction="player", wipeExisting=False)
+    # facings: east (wall to its east), west (wall to its west), south (the long wall to its south); built bare, then given a look;
+    # the matrix the same way, one lamp per look and facing
+    B.call("jawa/build_batch", ops=";".join("WallLamp:%d,%d,%d" % (c[0], c[1], r) for c, r in
+                                            [(c, rot) for c, rot in zip(facing, (1, 3, 2))] + [(c, lr[1]) for c, lr in matrix.items()]),
+           faction="player", wipeExisting=False)
     B.ticks(2)
-    facing = {east: "Futuristic", west: "Industrial", south: "Modern"}
     styled = [B.ap("clamp:%d,%d:%s" % (c[0], c[1], look)) for c, look in facing.items()]
+    if placed[-2].get("success"):      # a lamp the mod refused to place has no Restyle button to press
+        styled.append(B.ap("clamp:%d,%d:%s" % (button[0], button[1], button_look)))
+    styled += [B.ap("clamp:%d,%d:%s" % (c[0], c[1], lr[0])) for c, lr in matrix.items()]
     B.ap("cprocess")
     B.ticks(2)
-    rect = (x, z, 30, 12)
-    r, _, lamps = _styles(B, rect)
+    r, _, lamps = _styles(B, lay["rect"])
+    rm, _, mlamps = _styles(B, lay["matrix_rect"])
     # a wall lamp the mod does not style is refused by name (cplace: "not a stage-2 styled def", clamp: "no styled floor lamp
     # there"): that is the mod's fault and reads FAIL; any other refusal leaves the site unstaged (UNMEASURED)
     mod_refused = [p.get("error") for p in placed + styled if "not a stage-2 styled def" in (p.get("error") or "")
                    or "no styled floor lamp" in (p.get("error") or "")]
     site_err = [p.get("error") for p in placed + styled if not p.get("success") and p.get("error") not in mod_refused]
-    site_ok = not site_err and bool(r.get("success"))
-    st = (lambda bad: "UNMEASURED" if not site_ok else "FAIL" if bad or mod_refused or len(lamps) != 9 else "PASS")
-    bad = wall_lamp_verdict(lamps, {**each, follow: "Industrial"})
-    V.row(rows, "SC_wall_lamp_draws_each_look", st(bad), "MOD" if site_ok else "SITE",
+    site_ok = not site_err and bool(r.get("success")) and bool(rm.get("success"))
+    st = (lambda bad, n, want: "UNMEASURED" if not site_ok else "FAIL" if bad or mod_refused or n != want else "PASS")
+    bad = wall_lamp_verdict(lamps, {**each, follow: "Industrial", button: button_look})
+    V.row(rows, "SC_wall_lamp_draws_each_look", st(bad, len(lamps), 10), "MOD" if site_ok else "SITE",
           {"wrong": bad, "refusedByMod": mod_refused, "siteErrors": site_err, "lamps": len(lamps)})
     badf = wall_lamp_verdict(lamps, facing)
     rots = {c: (lamps.get(c) or {}).get("rot") for c in facing}
-    V.row(rows, "SC_wall_lamp_every_facing", st(badf), "MOD" if site_ok else "SITE",
+    V.row(rows, "SC_wall_lamp_every_facing", st(badf, len(lamps), 10), "MOD" if site_ok else "SITE",
           {"wrong": badf, "rots": {str(k): v for k, v in rots.items()}, "refusedByMod": mod_refused})
     badp = wall_lamp_points_verdict(lamps)
     nrot = len({l.get("rot") for l in lamps.values() if l.get("def") == "WallLamp" and l.get("look")})
     V.row(rows, "SC_wall_lamp_points_out", "UNMEASURED" if badp is None or not site_ok or (nrot < 4 and not mod_refused) else "FAIL" if badp or mod_refused else "PASS",
           "SITE" if not site_ok else "HARNESS" if badp is None else "MOD", {"wrong": badp, "facings": nrot, "refusedByMod": mod_refused})
+    # the matrix: every look at every facing draws its look's wall lamp, pointing away from its wall
+    badm = wall_lamp_verdict(mlamps, {c: lr[0] for c, lr in matrix.items()})
+    badm += [(c, "rot", (mlamps.get(c) or {}).get("rot"), lr[1]) for c, lr in matrix.items() if (mlamps.get(c) or {}).get("rot") != lr[1]]
+    badmp = wall_lamp_points_verdict(mlamps)
+    V.row(rows, "SC_wall_lamp_each_look_each_facing", "UNMEASURED" if not site_ok or badmp is None else
+          "FAIL" if badm or badmp or mod_refused or len(mlamps) != 16 else "PASS",
+          "SITE" if not site_ok else "HARNESS" if badmp is None else "MOD",
+          {"wrong": badm, "pointsWrong": badmp, "lamps": len(mlamps), "refusedByMod": mod_refused})
+
+
+def _wall_lamp_finish(B, V, rows, log):
+    lay = wall_lamp_layout()
+    cord, follow, stand, rect = lay["cord"], lay["follow"], lay["stand"], lay["rect"]
+    (button, button_look), (x, z) = lay["button"], SC0
+    r, _, lamps = _styles(B, rect)
+    rm, _, mlamps = _styles(B, lay["matrix_rect"])
+    site_ok = bool(r.get("success")) and bool(rm.get("success")) and len(lamps) == 10 and len(mlamps) == 16
     rr = B.ap("crestyle:%d,%d:Modern" % cord[5])
     B.ap("cprocess")
     B.ticks(2)
     _, _, lamps = _styles(B, rect)
-    # the two Industrial lamps on the cord follow it; Scrapper and Futuristic were given looks no piece drew, so they keep them
-    want = {follow: "Modern", (x + 7, z + 7): "Modern", (x + 3, z + 7): "Scrapper", (x + 15, z + 7): "Futuristic", (x + 11, z + 7): "Modern"}
-    badr = wall_lamp_verdict(lamps, want)
+    _, _, mlamps = _styles(B, lay["matrix_rect"])
+    # the Industrial lamps on the cord follow it; Scrapper and Futuristic were given looks no piece drew, so they keep them, and so
+    # does the lamp whose Restyle gave it its own look; the matrix hooks to no run and keeps every look
+    want = {follow: "Modern", (x + 7, z + 7): "Modern", (x + 3, z + 7): "Scrapper", (x + 15, z + 7): "Futuristic", (x + 11, z + 7): "Modern",
+            button: button_look}
+    badr = wall_lamp_verdict(lamps, want) + wall_lamp_verdict(mlamps, {c: lr[0] for c, lr in lay["matrix"].items()})
     st_ok = (lamps.get(stand) or {}).get("look") == "Modern"
     V.row(rows, "SC_wall_lamp_follows_line_restyle", "UNMEASURED" if not (site_ok and rr.get("success")) else ("PASS" if not badr and st_ok else "FAIL"),
           "SITE" if not site_ok else "HARNESS" if not rr.get("success") else "MOD",
           {"restyle": rr, "wrong": badr, "standingLampLook": (lamps.get(stand) or {}).get("look")})
-    V.frame_fit(B, (x, z, 30, 12))
-    dst = V.shot(B, "sc_wall_lamp_looks", (x, z, 30, 12), log)
+    V.frame_fit(B, rect)
+    dst = [V.shot(B, "sc_wall_lamp_looks", rect, log)]
+    V.frame_fit(B, lay["matrix_rect"])
+    dst.append(V.shot(B, "sc_wall_lamp_looks_matrix", lay["matrix_rect"], log))
     off = B.probe("set:enabled=False")
     try:
         B.ticks(2)
         _, _, lamps = _styles(B, rect)
-        wl = {c: None for c, l in lamps.items() if l.get("def") == "WallLamp"}
-        badv = wall_lamp_verdict(lamps, wl)
-        seen = site_ok and off.get("success") and (wl or mod_refused)
-        V.row(rows, "SC_wall_lamp_master_off_vanilla", "UNMEASURED" if not seen else ("PASS" if not badv and not mod_refused else "FAIL"),
-              "SITE" if not site_ok else "HARNESS" if not seen else "MOD", {"set": off, "wallLamps": len(wl), "wrong": badv, "refusedByMod": mod_refused})
+        _, _, mlamps = _styles(B, lay["matrix_rect"])
+        every = {**lamps, **mlamps}
+        wl = {c: None for c, l in every.items() if l.get("def") == "WallLamp"}
+        badv = wall_lamp_verdict(every, wl)
+        seen = site_ok and off.get("success") and wl
+        V.row(rows, "SC_wall_lamp_master_off_vanilla", "UNMEASURED" if not seen else ("PASS" if not badv and len(wl) == 25 else "FAIL"),
+              "SITE" if not site_ok else "HARNESS" if not seen else "MOD", {"set": off, "wallLamps": len(wl), "wrong": badv})
     finally:
         B.probe("set:enabled=True")
     V.row(rows, "SC_wall_lamp_shot", "UNMEASURED", "LOOK",

@@ -3,7 +3,9 @@
 that the wall-lamp scene makes (scene_rows.wall_lamp_looks: set:enabled=False, two ticks to redraw), and read the answer.
 It stages the earlier state `master_off` of the live look sc_wall_lamp_looks (version/judge_look_scenes.json `states`):
 
-    python.exe src/RimMandrake/GimmeSomeSlack/validation.py --scene scene_wall_lamp_looks --out <json>
+    python.exe src/RimMandrake/GimmeSomeSlack/validation.py --scene scene_wall_lamp_looks --phase stage --out <json>
+    python3 src/RimMandrake/rimflow/judge_beside.py capture GimmeSomeSlack --sha <commit> --scene sc_wall_lamp_looks --state line_industrial
+    python.exe src/RimMandrake/GimmeSomeSlack/validation.py --scene scene_wall_lamp_looks --phase finish --out <json>
     python.exe src/RimMandrake/GimmeSomeSlack/live_probes/master_switch_live.py off
     python3 src/RimMandrake/rimflow/judge_beside.py capture GimmeSomeSlack --sha <commit> --scene sc_wall_lamp_looks --state master_off
     python.exe src/RimMandrake/GimmeSomeSlack/live_probes/master_switch_live.py on
