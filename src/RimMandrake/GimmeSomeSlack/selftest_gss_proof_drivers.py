@@ -197,6 +197,8 @@ def t_m21():
         check("M21d live cut span ON (540 verts) passes", A.drip_verdict(live_on, True)[:2] == ("PASS", "MOD"))
         check("M21 a span with no UV cut (verts == 2 x points, the 1.7 clamp fault) fails",
               A.drip_verdict([dict(live_on[0], verts=288)], True)[:2] == ("FAIL", "MOD"))
+        check("M21 one UV cut station cannot cover three 12-cell strands",
+              A.drip_verdict([dict(live_on[0], verts=290)], True)[:2] == ("FAIL", "MOD"))
         check("M21 odd vertex excess fails", A.drip_verdict([dict(live_on[0], verts=541)], True)[:2] == ("FAIL", "MOD"))
         check("M21 far too many cut stations fails", A.drip_verdict([dict(live_on[0], verts=288 + 2 * 400)], True)[:2] == ("FAIL", "MOD"))
         check("M21 verts missing fails", A.drip_verdict([dict(live_on[0], verts=None)], True)[:2] == ("FAIL", "MOD"))
