@@ -700,6 +700,12 @@
    "stage": 5,
    "what": "close",
    "why": "run rm-role-designer-1795781541: stage 5 done"
+  },
+  {
+   "at": "2026-12-10T18:07:24Z",
+   "stage": 5,
+   "what": "locked_change",
+   "why": "the Conductor: three Wrecked Machines bar texts repaired in record.json; no bar loosened; his model word of 2026-11-27 taken in; re-pinned stage 2 (owner); stage 4 (owner); sources OWNER:1795811668404982083"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST",
@@ -889,7 +895,7 @@
    "inputs": {
     "exam": null,
     "floor": null,
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "owner": "7b065cbc112f06ad62df217adf501d59cf5d830830383c4ba955abc65151b175",
     "root": "2206e1bda9cdc3c4fe6140349d03b94ac5f0411bbae1716f7610005b7b15ea71",
     "scenes": null,
     "sheet": null,
@@ -900,7 +906,9 @@
     "designer_dialogue.md": "83bf743a11d9c04907ac4b1124a66121599d41c2e873011d6b978ea146111758"
    },
    "outcome": "done",
-   "owner_uncited": [],
+   "owner_uncited": [
+    "1795811668404982083"
+   ],
    "pinned_at": {
     "exam": "7e69c7b552dbfd4b38c6639740d6736b971021cc",
     "floor": "7e69c7b552dbfd4b38c6639740d6736b971021cc",
@@ -909,6 +917,17 @@
     "sheet": "7e69c7b552dbfd4b38c6639740d6736b971021cc",
     "tree": "7e69c7b552dbfd4b38c6639740d6736b971021cc"
    },
+   "repinned": [
+    {
+     "at": "2026-12-10T18:07:24Z",
+     "inputs": [
+      "owner"
+     ],
+     "sources": [
+      "OWNER:1795811668404982083"
+     ]
+    }
+   ],
    "run": "rm-role-designer-1795769705",
    "stage": 2,
    "summary": "Stage 2 is done: no ask is open and no core contradiction is unresolved. His answer '1: b.' (OWNER:1795769070699312426) is taken in: plasteel is the recipe of the Refurbished alloy forge. He picked (b) and not (c), so the late plasteel research project and the two forge settings end with the forge's onboarding; 'Durasteel earlier, plasteel later' holds through the repair levels. Measured from the factory mod's defs: the forge has six processes, and in a game with this mod and the factory mod alone the Kludged forge makes at most obsidian (in the campaign also durasteel, after the Armoury's change). The first look at the built mod (the Conductor's findings note, BENCH event 1795766557136982102) is taken in as d_first_look_read: a shade of one picture does not tell two levels apart; a repair today is a pick from the Factory build tab, and a colonist takes the wreck apart before the frame is built; Research Reinvented's study needs a field research kit and an order for every session; the smelter wreck cannot be carried. Three calls were taken without a card, shown to him on design/concepts/WreckedMachines/turn_05.md and logged for his digest (OWNER event 1795770570858909459): (A) a repair is ordered on the machine and made on the machine, the machine stays in sight at its lower level until the work is complete, a cancelled repair never costs the colony the machine, and no level of an onboarded machine is in the build menu; (B) while a machine's Mod Settings line is on, the world hands out no working one, the base game's vanometric power cell and psychic emanator included (today the base game gives each as a reward, as exotic trader stock and as map loot: measured); (C) gravlite sits with plasteel on the Refurbished forge. Call B is the one to show him first: the Designer's first draft left the base game's cell in the world, a fresh Opus reader (aa3f32904cbb116b2) struck that on his words 'used only for comparison', the Designer reversed it, and a second reader (af92389435438039f) passed the page. It changes the base game for a stranger and he can undo it with one line. Read from the base game's source and not yet seen in play: that a cancelled repair order loses the wreck. Still owed before a bar leans on it: a look at the base game's own study on a building. One fault of the built mod is recorded for the build's first live visit (c_bolt_on_powered_machine: a no-power mark on the Refurbished smelter while it reads powered). The four words 'but notified or built' are still not read. No word of his on the 9 captures of the first look is on the ledger yet; a word from him reopens this stage. Next: stage 3 writes the sheet, the tree of bars, the plan and the scenes."
@@ -1014,7 +1033,7 @@
    "inputs": {
     "exam": "d1e83ff7f55d4aa0cf38bfc72f2b909f74893c059c5d00e835b5f13352b0e744",
     "floor": "e1538f124ba31c45f00e55dbd41247e6ba60b1244f260ff0a092c8fd0558d67d",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "owner": "7b065cbc112f06ad62df217adf501d59cf5d830830383c4ba955abc65151b175",
     "root": "2206e1bda9cdc3c4fe6140349d03b94ac5f0411bbae1716f7610005b7b15ea71",
     "scenes": "e0140af7d38bcafbf78b867dbef6fc24eb07e9168a6d29839cb2623695979db3",
     "sheet": "54d5b95f8740e13b653085b43646689e12c9f1cb43fe467de69626b0eecb00bc",
@@ -1025,7 +1044,9 @@
     "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
    },
    "outcome": "done",
-   "owner_uncited": [],
+   "owner_uncited": [
+    "1795811668404982083"
+   ],
    "pinned_at": {
     "exam": "a9b9f8456aefd2d994cbc0d1d2217c99286ab67a",
     "floor": "a9b9f8456aefd2d994cbc0d1d2217c99286ab67a",
@@ -1038,6 +1059,17 @@
     "offer": false,
     "why": "no question goes to him at this stage; the first look of 2026-11-26 was played and its readings are in the design (record decision d_first_look_read)"
    },
+   "repinned": [
+    {
+     "at": "2026-12-10T18:07:24Z",
+     "inputs": [
+      "owner"
+     ],
+     "sources": [
+      "OWNER:1795811668404982083"
+     ]
+    }
+   ],
    "run": "rm-role-designer-1795781357",
    "stage": 4,
    "summary": "Stage 4 closed again without a retake: the exam of 2026-11-27 stands. The coverage judge's repair changed scenes.json only; the tree (480772ae49ee) and the sheet (54d5b95f8740) are the ones on which the exam was held, and a Reader never sees scenes.json. Measured in this run: `exam_retake.py plan` answered NONE_TOUCHED (nothing that any of the 20 scenarios read changed); `exam_retake.py carry` on an empty answer file restamped exam.json and carried all 20 answers, each marked with the exam that it came from; `exam_retake.py record` wrote the read map again (20 scenarios over 12 bars). The score is unchanged: 20 of 20, no accept where a core bar rejects, no Challenger miss, and the control Reader's miss of e13 stands. No Examiner, Challenger, Reader or control Reader ran in this run. No bar, rule, scene or sheet line changed. Written by this run: exam.json (restamped), exam_reads.json, exam_retake_plan.json, record decision d_stage4_exam_carried and a section of log.md. Not done by this run: nothing was asked of him; the next act is stage 5's fresh judge look at the repaired scenes. His reaction to the 9 captures of the first look is still not on the ledger; a word from him reopens stage 2."
