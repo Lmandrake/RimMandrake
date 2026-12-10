@@ -57,6 +57,22 @@ def check_empty_map():
     return None
 
 
+def check_empty_map_refuses_failed_unfog():
+    class FogFailure(Fake):
+        def call(self, tool, args, check=False):
+            if tool == "jawa/set_fog" and args.get("action") == "unfogAll":
+                return {"success": False, "error": "The operation did not finish within 60000 ms."}
+            return super().call(tool, args, check)
+
+    try:
+        stage_map.empty_map(FogFailure(), 100, 100, lambda s: None)
+    except stage_map.Stop as e:
+        if e.code == 1 and "unfogAll" in e.why and "60000 ms" in e.why:
+            return None
+        return "unfog failure was not reported as a refusal: %s" % e
+    return "empty_map accepted an unfog failure"
+
+
 def check_outer_unquotes_env():
     captured = {}
 
@@ -161,7 +177,12 @@ def check_large_empty_map_uses_complete_disjoint_chunks():
         if covered & cells:return 'chunks overlap'
         covered |= cells
     if covered != {(x,z) for x in range(214) for z in range(164)}:return 'chunks leave holes'
-    if len(clears) != len(paints) or len(paints)<2:return 'clears are not partitioned with the paint'
+    clear_rects = sorted(a["rect"] for a in clears)
+    paint_rects = sorted(a["ops"].split(":", 1)[1] for a in paints)
+    if clear_rects != paint_rects:
+        return "clear rectangles do not match paint rectangles"
+    if any(a.get("dryRun") is not False for a in clears):
+        return "a clear did not request actual destruction"
     return None
 
 
@@ -179,6 +200,7 @@ def check_slow_generation_gets_the_sdk_operation_window():
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
+        ("empty_map refuses failed unfog", check_empty_map_refuses_failed_unfog),
         ("large empty maps have complete disjoint chunks", check_large_empty_map_uses_complete_disjoint_chunks),
         ("late generation finalizes only a confirmed map", check_generation_timeout_recovers_only_a_confirmed_map),
         ("slow generation keeps its result", check_slow_generation_gets_the_sdk_operation_window),

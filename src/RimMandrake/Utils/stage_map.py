@@ -142,11 +142,10 @@ def empty_map(c, sx, sz, say):
             destroyed += cl.get('destroyedCount', 0)
             rows += (te.get('readBack') or {}).get('rows', 0)
             terrain_ok = terrain_ok and (te.get('readBack') or {}).get('ok') is True
-    fog = call(c, "jawa/set_fog", action="unfogAll")
+    must(call(c, "jawa/set_fog", action="unfogAll"), "set_fog unfogAll")
     left = pawns_on(c)
-    say("emptied: %d pawn(s) vanished, %s thing(s) cleared, terrain %s on %s cell(s) (read-back ok=%s), fog %s, %d pawn(s) left, %.1f s"
-        % (gone, destroyed, TERRAIN, rows, terrain_ok,
-           "lifted" if fog.get("success") is not False else "NOT lifted: %s" % str(fog), len(left), time.time() - t0))
+    say("emptied: %d pawn(s) vanished, %s thing(s) cleared, terrain %s on %s cell(s) (read-back ok=%s), fog lifted, %d pawn(s) left, %.1f s"
+        % (gone, destroyed, TERRAIN, rows, terrain_ok, len(left), time.time() - t0))
     return left
 
 
