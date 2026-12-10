@@ -438,6 +438,180 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1794846919: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T04:20:13Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: tree, scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T04:20:13Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796876377, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:20:21Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796876377 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:22:57Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796876550, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:23:05Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796876550 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:27:10Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796876787, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:27:19Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796876787 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:35:22Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796876965, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:35:27Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796876965 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:38:38Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796877451, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:38:43Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796877451 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:41:53Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796877657, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:42:00Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796877657 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:47:03Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796877953, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:47:10Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796877953 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:52:24Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796878268, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:52:29Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796878268 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:56:01Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796878501, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:56:06Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796878501 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T04:59:46Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796878698, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T04:59:52Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796878698 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T05:03:40Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796878969, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T05:03:46Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796878969 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T05:06:50Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796879176, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T05:06:55Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796879176 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T05:11:04Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796879394, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T05:11:13Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796879394 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T05:13:54Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796879606, stage 3, budget 407632"
+  },
+  {
+   "at": "2026-12-10T05:13:59Z",
+   "stage": 3,
+   "what": "abort",
+   "why": "run rm-role-designercodex-1796879606 never launched; nothing charged"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CAULDRON_DESIGNER_ON_CODEX_RANKED_SECOND",
@@ -575,60 +749,6 @@
    ]
   },
   {
-   "at": "2026-11-16T12:23:10Z",
-   "inputs": {
-    "exam": null,
-    "floor": "66359ed7392ca235e47204d7acf0624a637bf1e395cfa787ab7a9801777e82a9",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "0d9b9f345bd9417cf140faf8a80a8902aa5bd8b2c4f2f09dd31ba86fe3bde7f3",
-    "scenes": "454f335eb2ed461a7d6fa3ce2f647dda3b889099c4bf3d891709dc523b43c56a",
-    "sheet": "eebcb801c9c6701a58cde69dc5d1e70507a0c8fcc11060ad8357b0a535b7beec",
-    "tree": "df3cf3deca74edc45f8d2733aa8d14d46f8bcd856d45c4762a8e75384b35b7ff"
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_scene_contract.md": "76f5d3ebf79e4cee4cfb9962f33e61d478decfd2236504e78bd08e95d95752d7",
-    "designer_write.md": "84139dc63d0722043e1523968bdd6c8222d64684c0613e0e1f0acf1911d20941"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "quick_look": {
-    "offer": true,
-    "scene": "First inspect an intact disposable RM_TestSite_cauldron_v3, then time falter with exposed/roofed/fully sealed workers, follow thornwood and ordinary rig study/research into tap/Filter-Works supplies, and use separate connected-water gas lanes with gap/straight/diagonal controls and ExplosiveKnockback. Candidate fingerprints and durable recovery are prerequisites; this run performs no live scene.",
-    "settles": [
-     "gap_falter_duration",
-     "gap_sealed_protection",
-     "gap_pool_binding",
-     "gap_gas_continuity",
-     "existing forest and production appearance"
-    ]
-   },
-   "run": "rm-role-designercodex-1794831672",
-   "stage": 3,
-   "summary": "Revalidated all 19 rejection reasons after the published concept-clone artifact-resolution repair. The existing plan, scenes and adopted cauldron_experience root are intact. Gate A and ordered showcases pass with 17 leaves, 35 planned scenes, 5 showcases and all 67 mandatory capabilities covered. Scene entry points and construction gaps remain filed and unimplemented. Runtime behavior remains unverified."
-  },
-  {
-   "at": "2026-11-16T13:17:43Z",
-   "inputs": {
-    "exam": "e17b4ae5ef61e3dfd2086fe26e923d202287985626ded802900829db0ff4e5b8",
-    "floor": "66359ed7392ca235e47204d7acf0624a637bf1e395cfa787ab7a9801777e82a9",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "0d9b9f345bd9417cf140faf8a80a8902aa5bd8b2c4f2f09dd31ba86fe3bde7f3",
-    "scenes": "454f335eb2ed461a7d6fa3ce2f647dda3b889099c4bf3d891709dc523b43c56a",
-    "sheet": "eebcb801c9c6701a58cde69dc5d1e70507a0c8fcc11060ad8357b0a535b7beec",
-    "tree": "df3cf3deca74edc45f8d2733aa8d14d46f8bcd856d45c4762a8e75384b35b7ff"
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_exam.md": "de16443a97b34d590c9997247a53b9fec8da93ad2756b211d0ead83dc04621a6"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "run": "rm-role-designercodex-1794834300",
-   "stage": 4,
-   "summary": "Cold Reader exam passed against frozen tree and sheet hashes. Both independent final Opus Readers matched all 30 expectations, zero core false accepts, no Challenger misses. The program-generated falter-warning control missed e05 and c03. Inherited-stdin prompt contamination was corrected with fresh Reader/control retries and exact-prompt audits. All helper usage including retries was charged. Runtime scenes remain unrun and scenario caveats are recorded."
-  },
-  {
    "at": "2026-11-16T14:13:50Z",
    "outcome": "rejected",
    "run": "rm-role-designercodex-1794838000",
@@ -684,37 +804,10 @@
    "to": 3
   },
   {
-   "at": "2026-11-16T16:45:53Z",
-   "inputs": {
-    "exam": "e17b4ae5ef61e3dfd2086fe26e923d202287985626ded802900829db0ff4e5b8",
-    "floor": "66359ed7392ca235e47204d7acf0624a637bf1e395cfa787ab7a9801777e82a9",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "0d9b9f345bd9417cf140faf8a80a8902aa5bd8b2c4f2f09dd31ba86fe3bde7f3",
-    "scenes": "8e1c71b594e5f31f1f4c90b85def05292a372e2a641cdf2b27f127329de0731e",
-    "sheet": "7d429862b7a78178931a91d9bac198250f35a4738632e862ce99f47c03a4e41f",
-    "tree": "48e466ce17547f5e06aa4732edca0b8c7c5d588dc1c4e17a3d4aeacb1bad651a"
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_scene_contract.md": "76f5d3ebf79e4cee4cfb9962f33e61d478decfd2236504e78bd08e95d95752d7",
-    "designer_write.md": "84139dc63d0722043e1523968bdd6c8222d64684c0613e0e1f0acf1911d20941"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "quick_look": {
-    "offer": true,
-    "scene": "On a disposable RM_TestSite_cauldron_v3 inspect the intact forest and actual pools first, then required eskith warning, exposed/roofed/crafted fully sealed workers, thornwood and normal rig study/research into tap/Filter-Works supplies. Separate connected-water gas lanes use maintained gaps and straight/diagonal barriers with ExplosiveKnockback. Planned owner-review scenes retain named keeper saves and explicit release/recovery; no live action occurs in this run.",
-    "settles": [
-     "existing forest and pool appearance",
-     "gap_falter_duration",
-     "gap_sealed_protection",
-     "gap_pool_binding",
-     "gap_gas_continuity"
-    ]
-   },
-   "run": "rm-role-designercodex-1794846919",
+   "at": "2026-12-10T04:20:13Z",
+   "outcome": "invalidated",
    "stage": 3,
-   "summary": "Fixed all eight blocking Stage-3 gaps from rm-coverage-judge-1794844087 and wrote coverage_fixes.json against that judge. Eighteen leaves, thirty-six planned scenes (35 acceptance/interaction, one independent exploration), seven explicit owner-review holds, five unchanged ordered showcases and all 67 mandatory capabilities covered. Preserved six advisory findings and existing owner rulings. Gate A, scene/floor checks and showcases pass. Existing script-work item is amended; no runtime scenes ran. Tree/sheet edits invalidate the historical exam: the launcher must advance to Stage 4 for the required fresh independent exam before any coverage re-judge or lock. No signature or certification is asserted."
+   "why": "inputs changed since stage 3 was accepted: tree, scenes; back to stage 3"
   }
  ],
  "runner": "codex",
@@ -817,6 +910,6 @@
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 3,
  "status": "ready"
 }
