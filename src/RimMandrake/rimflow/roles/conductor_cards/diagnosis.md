@@ -10,8 +10,9 @@ Your first line to the user goes at once; the diagnosis follows.
 3. Does the same fault wait in another place? Probe for it now.
 4. Which work is wasteful until the fix lands? Stop it (`pipeline.md`, name the stop mode), or send the live run an
    order (`control.order_runs`, mode `warn`).
-5. Which ticket fixes the cause, with which acceptance test, and who runs it? Launch it in this turn (`brief.md`).
-   Tell the user its cost while it runs. Only the user's six acts hold a launch.
+5. Which fix removes the cause, with which test? Start it in this turn on a detached direct worker, no ticket
+   (`brief.md`). Tell the user its cost while it runs. Only the user's six acts hold a launch. Then take a reading
+   that shows the fault is gone.
 
 The third rescue, return or voided pass of one mod at one stage: stop single rescues. Attack the stage: a blind
 adversary on its records, and what each pass bought.

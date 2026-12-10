@@ -28,8 +28,8 @@ What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
   of the picked option, the user's words and the other options. A bare `--by-card` takes the card that the user just answered.
 - A brief for a by-card item pastes the picked description word for word
   (`python3 src/RimMandrake/rimflow/card_capture.py show <ID>`). Each "needs X" in it is work the builder owes.
-- The user's ruling: write it to the ledger with its flag, then carry it into each file that says otherwise, or file that
-  work as an item. An instruction: a ticket for the right seat (`rimflow namecheck`, `rimflow spawn --for …`).
+- The user's ruling: write it to the ledger with its flag, then carry it into each file that says otherwise on a detached
+  direct worker. An instruction: known work goes on the direct line; set-down work is a ticket (`rimflow spawn`).
 
 ## Status, when asked
 - "What needs me?": read the ledger, the items, `ps` and `./game`. Answer in a few ranked lines, your recommendation

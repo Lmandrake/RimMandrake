@@ -207,7 +207,7 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
 ## Job kind: def audit
 
 - Read each mod's XML for four faults that the game hides. Each fault loads with no error and does nothing. You change no file of a mod.
-- The Conductor turns each finding into a ticket for the mod's next run.
+- The Conductor starts the fix of each finding on a detached direct worker; a finding on a held mod waits as a ticket.
 - Input: the XML files of one mod: each `*.xml` under its folder, a folder under `src/` that holds `About/About.xml`
   (for example `src/RimMandrake/Pyrelands/`). Parse each file as XML, never by counting text. The facts behind the
   four checks: `skills/rimworld-modding/references/project-engine-facts.md`, `design/RimMandrake/biome_rulings.md` and

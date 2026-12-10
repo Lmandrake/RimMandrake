@@ -464,12 +464,11 @@ Nothing changes in what Operations watches.
 
 What that means, for every agent and program in the pipeline (the tick, the steward, a judge, a fixer, a builder, a Conductor helper):
 
-- The agent or program finds a defect in the **pipeline itself** (its code, tools, records, tests, status page). When the defect has a clear cause and a known fix, the finder does four things in the same run:
-  - it files the ticket with its acceptance test;
+- The agent or program finds a defect in the **pipeline itself** (its code, tools, records, tests, status page). When the defect has a clear cause and a known fix, the finder does three things in the same run, with no ticket (the ruling of 2026-12-09: a known fix is done now; a ticket is only for set-down work, `design/RimMandrake/standing_rulings.md` §Touching code has a cost):
   - it does the fix (tests first);
   - it publishes;
   - it says so in its report.
-- A program does a deterministic fix itself and logs the fix. When the fix needs a model, the program files the ticket. The program then launches a fixer on that ticket itself, inside its live and spend caps. Nothing waits for a hand.
+- A program does a deterministic fix itself and logs the fix. When the fix needs a model, the program starts one worker on the fix itself, inside its live and spend caps, and writes one line to the Conductor log. Nothing waits for a hand.
 - The agent or program hands off only in one of these cases. The ticket then carries the evidence and what was tried.
   - The fix is not known.
   - The fix is outside its tools. (The fix needs the game and the agent holds no bridge, or the fix needs him under `delegation_policy.md` §2.)

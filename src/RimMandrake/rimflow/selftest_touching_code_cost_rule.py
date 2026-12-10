@@ -6,6 +6,7 @@ card, "Stop rule in every judge brief (Recommended)" (item RIMMANDRAKE_ENACT_TOU
 design/RimMandrake/standing_rulings.md §Touching code has a cost; if you see it, do it).
 
 - PRESENT: each file carries the words of the two tests, or its stopping level.
+- The ruling of 2026-12-09 (a known fix is done now, by every role; never a ticket for it) is pinned PRESENT and ABSENT.
 - The extension of 2026-11-20 (a wrong check is repaired or removed in the sitting) is pinned the same way (WRONG).
 - ABSENT: the lines that the ruling made false stay deleted (the CHARTER's "File a
   ticket only for a fix that is not small", the agents' "Do not pick up more work.", designer.md's "The Conductor
@@ -28,7 +29,7 @@ AGENT_PINS = [RULE.split(";")[0], "Test 1, before you touch code", "Test 2: ",
 PRESENT = {
     "design/RimMandrake/standing_rulings.md": [
         "## " + RULE,
-        "**Test 1, the worth of the touch, asked before the touch.**", "**Test 2, if you see it, do it.**",
+        "**Test 1, the worth of the touch, asked before the touch.**", "**Test 2, if you see it, do it", "Never file a ticket for a known fix.",
         "**Test 1 comes first.**", "Until a calibration run checks a brief's stop rule, that rule is only words",
         "Hand off only with the evidence that §" + RULE + " lists"],
     "infrastructure/agents/CHARTER.md": ["standing_rulings.md` §" + RULE],
@@ -83,6 +84,14 @@ ABSENT.update({
     "src/RimMandrake/rimflow/maturation_dispatch.py": ["each failed line item down its road back"],
 })
 # the follow-up ruling of 2026-11-20 deleted "set aside" for a check no bar needs ("The next judge will hit it again")
+# the ruling of 2026-12-09 (a known fix is done now; a ticket is only for set-down work) deleted the lines that sent a
+# known fix to a ticket. Danger: another pipeline takes the ticket and duplicates, or nobody takes it and the filer waits.
+for path, words in {"design/RimMandrake/standing_rulings.md": ["Hand it off with a ticket (carrying both",
+                                                               "File the ticket with its acceptance test. Then do the fix",
+                                                               "files the ticket and launches a fixer on the ticket"],
+                    "src/RimMandrake/rimflow/roles/conductor_cards/diagnosis.md": ["Which ticket fixes the cause"],
+                    "src/RimMandrake/rimflow/roles/designer.md": ["File the fault as a system item with its acceptance test"]}.items():
+    ABSENT.setdefault(path, []).extend(words)
 for path, words in {"design/RimMandrake/standing_rulings.md": ["set it aside as not counted, with one line on the polish"],
                     "infrastructure/agents/CHARTER.md": ["or set aside with one polish line when no bar needs it"],
                     "design/specs/2026-11-13-maturation-pipeline.md": ["it is set aside with one polish line"]}.items():

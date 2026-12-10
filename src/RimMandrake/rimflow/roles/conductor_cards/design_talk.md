@@ -16,8 +16,8 @@ scope of a next version. Invoke `effort-high` first.
 
 ## Keep the user's words
 - Record each ruling with the user's words, `--owner-said`. Quote them; never rewrite them.
-- Carry the ruling into each file that says otherwise (`~/dev/MandrakeWorkflows/skills/deciding-and-superseding/SKILL.md`),
-  or file that work as an item.
+- Carry the ruling into each file that says otherwise (`~/dev/MandrakeWorkflows/skills/deciding-and-superseding/SKILL.md`)
+  on a detached direct worker.
 - A canon line goes into `canon.yml`. Never change `canon.yml` to fit a doc.
 - `design/**` is yours to edit as your act (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`).
 

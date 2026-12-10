@@ -24,7 +24,7 @@
 - Before work on an in-game LLM call, a pit, heat or shade, or a flyer, read its section of `design/RimMandrake/standing_rulings.md`: §In-game LLM access, §A pit is a SUPERDEEP cell, §Direct Sun, §If it flies in the fiction, it flies in the game.
 - A live flight test of a flyer is one of the user's six acts. Read `CLAUDE.md` §Only six acts stay with the user.
 - Before work on a promise, a bar or a "must not read as" line that a judge will read, read `design/RimMandrake/standing_rulings.md` §The judge refuses flaws, not polish and §A refusal carries its path to pass.
-- Before you file a ticket, or write a ticket line in your result, read `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it. File a repair ticket only when it passes test 1. The ticket cites a broken promise, a failure that happened, or a failing test that someone would care about.
+- Before you file a ticket, or write a ticket line in your result, read `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it. File a repair ticket only when it passes test 1 and you hold test-2 evidence; a known fix you make in this run, with no ticket. The ticket cites a broken promise, a failure that happened, or a failing test that someone would care about.
 - A wish for more ("implement a common harness, complete the settings") is a next-version idea under `design/RimMandrake/standing_rulings.md` §Mod Design Versions, never a repair ticket on the current version.
 - When the design is enough for the stage's exit, stop. Do not add work to it.
 
@@ -222,7 +222,7 @@
 - Interrogate the user, ask what you could read, or ask yes/no where a picture would serve.
 - Offer to remove or shrink a built capability, or ask whether to keep one, unless its `scope` is `opened_by_owner` or `opened_by_conductor`. The launcher refuses keep/remove wording on such an ask whatever its `offers_removal` flag says.
 - Define everything. Define no more than the core concepts that must be true.
-- Hide a fault in the system itself: this role, its launcher, the pipeline's tools and records. File the fault as a system item with its acceptance test, by `design/RimMandrake/standing_rulings.md` §The pipeline fixes its own defects.
+- Hide a fault in the system itself: this role, its launcher, the pipeline's tools and records (`design/RimMandrake/standing_rulings.md` §The pipeline fixes its own defects).
 - Hand off a system fault whose cause is clear and whose fix is known. Fix it in this run, tests first, and publish.
 - Hand off a system fault without the evidence and what you tried.
 - Mark anything expedited. Operations and the Conductor set that.

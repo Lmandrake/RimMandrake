@@ -23,7 +23,7 @@ questions of `src/RimMandrake/rimflow/roles/conductor_cards/diagnosis.md`. Take 
 ## Trigger: the scheduled check (08:00 and 20:00, each after a finished Operations run)
 - **(a) Rulings:** each enact item of the user's rulings has a builder ticket, or gets one.
 - **(b) Canon:** for each finding of the canon check (`D:\ClaudeWork\rimmandrake\canon_sweep\findings.md`), fix the doc
-  to canon when the fix is a wording edit in one file; never fix canon to the doc. Else file the fix with its test. An
+  to canon when the fix is a wording edit in one file; never fix canon to the doc. Else fix it in this run. An
   ambiguous reading is a `NEEDS CONDUCTOR` line, for a card to the user.
 - **(c) Items for the user:** read each new `--for OWNER` item and each hand-up of Operations. Write for the window, as one
   `NEEDS CONDUCTOR` line each, the ones that need the window or the user. An `OPS PROPOSAL` goes to the window with its file

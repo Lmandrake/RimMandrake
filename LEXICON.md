@@ -82,7 +82,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 |---|---|
 | **Seat** | A name that signs ledger writes: BENCH (the Conductor), OWNER, RUNNER, DISPATCHER. "A seat" in a rule is the window, role or helper that signs with that name (`src/RimMandrake/rimflow/cli.py`, `--seat`). |
 | **Helper** | A run that the Conductor or the pipeline starts with `src/RimMandrake/rimflow/detached_helper.py`. |
-| **Item** | One entry of the rimflow ledger, shown by `rimflow show <ID>`; "ticket" is the same thing. |
+| **Item** | One entry of the rimflow ledger, shown by `rimflow show <ID>`; "ticket" is the same thing, except a direct-line record, which is a record and not a ticket. |
 | **Card** | A question to the user with options that the user picks from; the pick is in the card store (`src/RimMandrake/rimflow/card_capture.py`). |
 | **The user's six acts** | A live flight test of a flyer (a human runs it), a replacement of art that the user kept, the pass at the user's walk, a money spend, publication outside the private repos, the start of faction work (`CLAUDE.md` §Only six acts stay his). |
 | **Tick** | One timed run of the pipeline: `maturation_dispatch.py tick`. In a game sentence, a tick is the game's own time step. |
@@ -102,7 +102,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Test 1** | The question before any touch of code: would someone care about the fix (`CLAUDE.md` §Touching code has a cost). |
 | **Test-2 evidence** | The only reasons to hand a fault on instead of fixing it in the run: a verdict that must stay independent, no tool or access, a fix not known after a real attempt, one of the user's six acts or a north-star bar, files that another live run holds (`CLAUDE.md` §Touching code has a cost, test 2; `src/RimMandrake/rimflow/fixer_rule.py` `EVIDENCE`). |
 | **Polish line** | One line on a `polish.md` beside a boundary page or in a mod's `version/`: a small change that is not owed now. The polish rule of `CLAUDE.md` §Touching code has a cost says when one may stay. |
-| **Direct line** | Known work that the user or the Conductor sees, decides, builds and fixes in the sitting, with no ticket (`CLAUDE.md` §Known work is done directly). A job not finished in the sitting is one item of kind `direct` on the Workshop list, marked `mine` or `open`: `rimflow direct open`, `mark` and `close` (`src/RimMandrake/rimflow/direct_line.py`). |
+| **Direct line** | Known work that is done now, with no ticket: by the worker that sees it, or by one detached worker that the Conductor starts in the same turn (`CLAUDE.md` §Known work is done directly). A job not finished in the sitting is one item of kind `direct` on the Workshop list, marked `mine` or `open`: `rimflow direct open`, `mark` and `close` (`src/RimMandrake/rimflow/direct_line.py`). |
 | **Account lines** | The order of the accounts and the leave line of each one in the account plan (`./acct plan` prints them; `src/RimMandrake/Utils/account_plan.py`). |
 | **Load line of a machine** | The load average per core at which a machine starts no new run: `ticket_lane.machine_load_per_core` in `./pipe settings`, read by `src/RimMandrake/Utils/maturation_restricted.py`. |
 | **Spend stop of a run** | The dollar cap at which `src/RimMandrake/rimflow/spend_watchdog.py` stops a launched run from outside. The launch states it; the run is never told it (`CLAUDE.md` §No launched agent is told its spend). |

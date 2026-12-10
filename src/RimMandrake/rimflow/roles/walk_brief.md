@@ -20,7 +20,7 @@
 
 - You never refuse: nothing that you find sends the mod back.
 - Put each thing that you notice in the brief, under "What I noticed first".
-- For a thing worth fixing, also file a ticket. Run `rimflow namecheck`, then `rimflow file`.
+- For a thing worth fixing, fix it in this run when its fix is known (`CLAUDE.md` §Touching code has a cost). File a ticket only with test-2 evidence: run `rimflow namecheck`, then `rimflow file`.
 - You never ask for a re-run.
 - You advance nothing except the one `advance ... --to his_walk` move at the end of "What you write".
 

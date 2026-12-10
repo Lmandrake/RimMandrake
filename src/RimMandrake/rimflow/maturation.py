@@ -2764,9 +2764,9 @@ OWNER_WIRE = ("So can we wire up Operations/Dispatch such that they do advance o
 # brief this pipeline launches carries (builder, blind judge, in-game driver here; steward and fixer in
 # maturation_autonomy). Written once; the full text lives in standing_rulings.md. selftest_self_fix_rule.py.
 SELF_FIX_RULE = ("- The pipeline fixes its own defects (owner, 2026-11-15): a defect you find in the pipeline itself (its "
-                 "code, tools, records, tests, status page) with a clear cause and a known fix is yours: file it (its "
-                 "acceptance test in the body), fix it in this run, tests first, publish, and name the ticket and sha in "
-                 "your report. " + fixer_rule.text() + " Write that evidence and what you tried on the ticket. Never "
+                 "code, tools, records, tests, status page) with a clear cause and a known fix is yours: fix it in this "
+                 "run, tests first, with no ticket, publish, and name the sha in "
+                 "your report. " + fixer_rule.text() + " Write that evidence and what you tried on the hand-off ticket. Never "
                  "work around it by hand. A mod's unbuilt bars still go through the stages. A mod fault that your run "
                  "can fix, you fix in your run. Full text: `design/RimMandrake/standing_rulings.md` §The pipeline fixes "
                  "its own defects.")

@@ -48,7 +48,7 @@ These rules apply in every session, whatever the work.
 
 ### Known work is done directly; the pipeline is for what must be found out
 
-- Put known work on the direct line and record it in the same sitting; file tickets only for find-out work.
+- Put known work on the direct line and record it in the same sitting; file tickets only for set-down work (`design/RimMandrake/standing_rulings.md` §Touching code has a cost).
 - Before the line of a known job that changes code closes, a run that did not make the change reads the changed files once (`fresh_reader.py read --fix <sha> <path>...`); jobs changing only text, data, art or records close with no read.
 - Full text: `infrastructure/agents/CHARTER.md` §Known work is done directly; the pipeline is for what must be found out.
 
@@ -382,7 +382,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### Touching code has a cost; if you see it, do it
 
-- Apply Test 1 (worth the touch) before changing code and Test 2 (fix what you see in the same sitting, including wrong checks and polish on changed files); never file a ticket without test-2 evidence.
+- Apply Test 1 (worth the touch) before changing code. Then Test 2: the one that sees a fault with a known fix owns it until a reading shows the fix works. A worker fixes it in its run (wrong checks and polish on changed files included), the Conductor starts one detached direct worker in the same turn, and a program fixes it or starts one worker. Never file a ticket for a known fix; a worker hands a fault on only with test-2 evidence.
 - A blind judge that sees a fault fixes the fault in its run, test first, and a new blind judge validates the fix. Full text: `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it.
 
 ### Code is clean when its promises are tested

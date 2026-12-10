@@ -1,7 +1,7 @@
 # Card: a brief for a worker that you launch
 
-Read this card before you launch a worker by hand. Do small deterministic acts yourself (a close, a one-file fix, a
-resume): never launch a worker for an act that costs less than its brief.
+Read this card before you launch a worker by hand. Do small deterministic acts yourself (a close, a resume), never a
+fix: never launch a worker for an act that costs less than its brief.
 
 ## The launch
 - `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F> --model

@@ -164,20 +164,25 @@
 
 ## Touching code has a cost; if you see it, do it
 
-- **Who this binds:** every fixer, reviewer, judge, and pipeline monitor (Operations, ops alarm filers, findings judge, sweeps), including pre-existing open tickets.
+- **Who this binds:** every agent and program that sees a fault: each worker in a run, the Conductor, and each program (the tick, the tip check, ops watch, Operations, the findings judge, sweeps), including pre-existing open tickets.
 - **Test 1, the worth of the touch, asked before the touch.** Change code, a def, a test, a hook, or a brief only when someone would care about the fix—namely when at least one holds:
   - the finding is significant (§Code is clean when its promises are tested) and ordinary operation reaches it (a repo call site, documented command, player game, or later run produces the input);
   - a failure happened (a run, test, player-visible fault, or user report);
   - the ticket carries a red test demonstrating misbehavior (a wrong result or failure, read by a judge; a red test that merely restates the ticket is not a go).
 - **A real chance of voiding a run is always worth the touch:** a void is a killed, timed-out, or never-started run, a lost trial, or lost work. "Real" means an observed failure or a concrete case in normal use—never an imagined fault. A rare failure listed under `DOES NOT SURVIVE` (§A boundary page before pipeline code) is not worth a touch until it happens once.
 - **A finding that fails Test 1 gets no ticket:** if it is in a file your run changed, do it under the polish rule below; otherwise add one line to `polish.md` beside its page (or one line in your report if no page exists). Drop an open ticket that fails Test 1 with reason `not worth the touch: <why>` (dropping unworthy touches is not trimming worthy work to save spend).
-- **Test 2, if you see it, do it.** Whoever finds a fault that passes Test 1 is its fixer, small or not: write the failing test, fix it, see the test pass, and publish in the same run. Hand it off with a ticket (carrying both the evidence and the proposed fix) only with Test-2 evidence (`src/RimMandrake/rimflow/fixer_rule.py`):
+- **Test 2, if you see it, do it: a known fix is done now.** The one that sees a fault that passes Test 1 and whose fix is known owns the fault, small or not, until a reading shows that the fix works:
+  - A worker in a run (fixer, builder, judge, driver, reader, steward, helper): write the failing test, fix it, see the test pass, and publish in the same run.
+  - The Conductor: in the same turn, start one detached worker on the direct line (`detached_helper.py launch --direct "<job>"`), with no ticket. Then read the end of that run and take a reading that shows the fault is gone. The Conductor window writes no code and starts no in-window subagent (a window that holds work cannot restart).
+  - A program (the tick, the tip check, ops watch, a sweep): do a deterministic fix itself and log it. When the fix needs a model, the program starts one worker on the fix itself and writes one line to the Conductor log.
+- **A worker hands a fault on** (as a ticket that carries the evidence and the proposed fix) only with Test-2 evidence (`src/RimMandrake/rimflow/fixer_rule.py`):
   - your verdict must stay independent of the work (does not stop a blind judge from fixing test-first so a new blind judge can validate);
   - you lack tools or access (read-only role, or live-only fault with no bridge);
   - the fix is unknown after a real attempt (name what you tried);
   - it requires one of the user's six acts or changes a north-star bar (loosening a bar is a Conductor act);
   - another live run holds the files.
   A large task, long run, or full context is never Test-2 evidence; a fresh session continues from your notes.
+- **A ticket is only for work that is set down:** (a) big or long work whose resources and schedule are not yet known; (b) research or exploration whose result decides the rest; (c) work that waits for one of the user's six acts, a hold, or a named event. Never file a ticket for a known fix. Such a ticket has three dangers: another pipeline takes it and makes a duplicate; nobody takes it and the filer waits; the pipeline that the ticket repairs is the one that must work it. A ticket carries its acceptance test; a known fix has its red-then-green test in the run that makes it. A direct-line record (`rimflow direct open`, one ledger line marked `mine`) is a record, not a ticket: the lane launches nothing on it.
 - **Test 1 comes first.** "If you see it, do it" never licenses a touch that fails Test 1.
 - **The polish rule:**
   - A run that changed a file does that file's polish before its fresh read so polish adds no second read.
@@ -200,7 +205,7 @@
 - **Which change gets a blind read:** a Tweak runs its offline checks and lands with no blind read, code included (`design/specs/2026-12-01-tweak-process/boundary.md`). A Tweak that changes a mod's C# file marks that file unread on its receipt for `gemini_scan_census.py` (`design/specs/2026-12-03-gemini-scan-census/boundary.md`). On the direct line, a known job that changes code gets one fresh read, and one that changes only text, data, art or records gets none (`design/specs/2026-12-05-direct-line/boundary.md`). The pipeline is NOT to be used to "bless" a small change.
   - A non-code small change (defs, art, settings, text or a read-back) is checked on the spot (offline checks, a hash, a read or a single bridge call) and closed in one command: `rimflow close <ID> --sha <sha> --evidence "<what ran and its result>"`. The command records the pass and the close together.
   - A seat or helper that finds why an item is stuck makes the fix, runs the remaining check, and closes the item with that evidence instead of writing a diagnosis or `NEXT:` onto the ticket. Never queue, unhold, or re-release an item for a check alone; return an item to the pipeline only when real build work remains.
-- Scope: every fixer, builder, reviewer, judge, driver, and pipeline monitor.
+- Scope: every worker, the Conductor, and every program that sees a fault.
 - Checked by: `src/RimMandrake/rimflow/selftest_touching_code_cost_rule.py`, `src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py`, and `src/RimMandrake/Utils/polish_door.py`.
 - Root line: `CLAUDE.md` §Touching code has a cost; if you see it, do it.
 
@@ -364,7 +369,7 @@
   - the **danger** guarded (what goes wrong without the limit);
   - the **evidence** that the danger occurs (an incident, measurement, record, lesson, or concrete case in normal use; one occurrence suffices to keep a guard, while adding a new guard requires evidence it improves outcomes on average).
 - Remove any limit that cannot name both—never tune it upward. If the danger is real but no evidence supports a fixed default level, remove the default and let the caller pass the bound per job (`detached_helper.py launch --budget-usd`, and `--resume` carries the earlier run's cap). When evidence exists, keep the guard as cheap as possible with no needless ceremony.
-- A limit in pipeline machinery without a named danger is a pipeline defect: file it with its acceptance test and remove it in the same run (§The pipeline fixes its own defects), or hand off with Test-2 evidence if outside your tools.
+- A limit in pipeline machinery without a named danger is a pipeline defect: remove it in the same run, test first, with no ticket (§The pipeline fixes its own defects), or hand off with Test-2 evidence if outside your tools.
 - **What this rule does not lift** (already grounded by standing rulings; changeable only by the user or by the Conductor with evidence per `delegation_policy.md` §2):
   - the user's mod holds, OWNER bridge hold (duration in the control store, `./pipe settings`), and `./pipe` stops;
   - the hard per-run spend stop (§No launched agent is told its spend; only an unmeasured default level falls under this rule);
@@ -652,19 +657,19 @@ This section covers three cases: §No trial is spent by a system failure, §The 
 
 ### The pipeline fixes its own defects
 
-For the Conductor, a known defect in the pipeline's own code goes on the direct line (`infrastructure/agents/CHARTER.md` §Known work is done directly): fix it in the sitting with no ticket and report in one line in words.
+For the Conductor, a known defect in the pipeline's own code goes on the direct line: start one detached direct worker on it in the same turn, with no ticket, and report in one line in words (§Touching code has a cost, Test 2).
 
 For every pipeline agent and program — the tick `maturation_dispatch`, `maturation_autonomy`, the steward (the run that `maturation_autonomy` starts to do the Conductor's old hand step on a mod), a judge, a fixer, a builder, the Designer's runs, and a Conductor helper — the pipeline fixes its own defects once detected:
 - The rule covers a defect found in the **pipeline itself**: its code, tools, records, tests, status page. The defect has a clear cause and a known fix.
-  - File the ticket with its acceptance test. Then do the fix in the same run, tests first.
-  - Publish, and in the pipeline report name the ticket id and sha (the Conductor's direct-line fixes follow `CHARTER.md` §Posture instead).
-  - When the fix is deterministic, a program does the fix itself and logs it. When the fix needs a model, the program itself files the ticket and launches a fixer on the ticket, inside its own caps.
+  - Do the fix in the same run, tests first, with no ticket.
+  - Publish, and in the pipeline report name the sha.
+  - When the fix is deterministic, a program does the fix itself and logs it. When the fix needs a model, the program starts one worker on the fix itself, inside its own caps, and writes one line to the Conductor log.
 - Hand off only with the evidence that §Touching code has a cost; if you see it, do it lists under its test 2:
   - the fix is not known after a real attempt: name what you tried;
   - the fix is outside the agent's tools (it needs the game and the agent holds no bridge, or it needs the user under `delegation_policy.md` §2);
   - the fix would change a north-star bar;
   - the fix touches files that another live run holds.
-- Then the ticket carries the evidence and what was tried.
+- Then the hand-off ticket carries the evidence and what was tried.
 - A defect must pass test 1 of that section (worth the touch) before anyone fixes or files it.
 - A workaround by hand without the permanent fix is not allowed.
 - A mod's unbuilt bars still go through the stages. A mod fault that your run can fix, you fix in your run (§Touching code has a cost, a fault is fixed in the sitting). The rule is about the pipeline's own machinery.

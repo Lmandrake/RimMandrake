@@ -21,7 +21,7 @@
 ## Known work is done directly; the pipeline is for what must be found out
 
 - The user decides what is right for the game; when away, the Conductor decides (`design/RimMandrake/delegation_policy.md` §2). The pipeline is automation and decides nothing about what is right.
-- Pick the line for work by one test: is the right act already known? Known work goes on the direct line at once (where the user and the Conductor see, decide, build and fix). Tickets are only for work that must still be found out by the pipeline.
+- Pick the line for work by one test: is the right act already known? Known work goes on the direct line at once: the one that sees it does it now (a worker in its run, the Conductor through one detached direct worker). Tickets are only for work that is set down (`design/RimMandrake/standing_rulings.md` §Touching code has a cost).
 - Find-out work keeps the current pipeline process until the 14-day `direct_record.py count` table is before the Conductor and the user.
 - Normal operations (standard pipeline events, standard processes, frequent occurrences) never need the user or the Conductor to step in; both are for extraordinary things. When one of them is there, that person's act counts and replaces pipeline ceremony.
 - Bring direct work into the record in the same sitting. The records are the single sources of truth: the mod's own state (version, bars, test rows, description), tickets, and pipeline component pages. Close finished tickets and correct changed ones. Neither line does work again because the other line did not tell it. When direct work and a pipeline record disagree, the record is wrong: correct it. No pipeline gate refuses, delays, repeats or judges again what the direct line did.
@@ -41,7 +41,7 @@
 - The user's word closes, opens or overrides anything, instantly and without re-derivation, except opting work out of rigor (the user opts work into rigor, never out). When the user says a thing is validated, it is validated.
 - A tool's override for an act the user asked for is `--owner-said "<the user's words>"`.
 - When the user is present, do what the user says. For calls outside the six acts, follow `design/RimMandrake/delegation_policy.md` §1 and §2.
-- **See it, fix it, then.** Every seatᴸ and helper makes a known, small fix on the spot (a proof argument, live line, timeout, packageId, worded criterion, or unanswered hold whose answer exists), publishes it, runs the remaining check, and closes the item. Never write a diagnosis onto a ticket in place of the fix, and send an item back to a build only if real build work remains.
+- **See it, fix it, then.** Every seatᴸ and helper makes a known fix on the spot (a proof argument, live line, timeout, packageId, worded criterion, or unanswered hold whose answer exists), publishes it, runs the remaining check, and closes the item. The Conductor seat starts it on a detached direct worker in the same turn. Never write a diagnosis onto a ticket in place of the fix, and send an item back to a build only if real build work remains.
 - For Tweaks, direct-line reads, Test 1 / Test 2 ("Touching code has a cost; if you see it, do it"), wrong-check repairs, and in-sitting mod fixes, read `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it and §A small change can land after an offline check.
 - For live-game fixes taking any free game, read `design/RimMandrake/standing_rulings.md` §There are several live games and §The bridge is passed through one file.
 
