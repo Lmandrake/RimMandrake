@@ -2979,6 +2979,11 @@ LIVE_KINDS_RULE = "\n".join([
     "`forbidden` (the list of forbidden effects seen; `[]` for none). SUCCESS goes with verdict PASS. MOD FAILURE goes "
     "with FAIL and class MOD. TO HIS EYE goes with verdict TO HIS EYE and needs an independent grant (to_his_eye.py). Every other outcome goes with UNMEASURED; add class HARNESS or SITE to an APPARATUS FAULT "
     "only when the check or the scene itself is wrong.",
+    "- TO HIS EYE records completion of the program's part, with the bar owed at his walk. The driver records "
+    "`built_by` (the check and scene maker run identities), `program_readings` (nonempty id, verdict, evidence objects), "
+    "`open_errors: []` and `cause_known: true` on the source row. Only an independent judge or the Conductor grants "
+    "the outcome with `to_his_eye.py grant`; the grant supplies one yes-or-no question, measurements, leaning, "
+    "runs, hours and pictures. See design/specs/2026-12-10-to-his-eye/boundary.md.",
     "- ENVIRONMENT FAULT only when the record shows that something outside the tested behaviour spoiled the opportunity. "
     "If the mod could have spoiled it: UNRESOLVED. A forbidden effect is a MOD FAILURE in any run. An UNRESOLVED run "
     "holds the scene's pass until someone classes it: that person adds to the row `classed`: `{\"outcome\", \"why\" (six "

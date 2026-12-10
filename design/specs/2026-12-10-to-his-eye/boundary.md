@@ -10,14 +10,14 @@ Tests: `src/RimMandrake/rimflow/selftest_to_his_eye.py`.
 A live row with `program_readings` (a nonempty list of id, verdict, evidence), `built_by`
 (the check and scene makers' run identities), `open_errors` (an explicit empty list), and
 `cause_known: true`. The source fields are evidence records, never a substitute for running the check.
-A grant adds `to_his_eye`: check, built_by, granted_by, role (judge or conductor),
+A grant adds `to_his_eye`: check, mod_sha, built_by, granted_by, role (judge or conductor),
 program_readings, open_errors, cause_known, category (taste, tuning, art or behaviour),
 question, measured, leaning, reason, runs, hours, look_seconds and pictures.
 The question is one yes-or-no question; the remaining look takes less than a minute.
 
 `to_his_eye.py grant MOD CHECK --details FILE [--judge LOOK_ID]` appends a row to the
 latest visit. Without `--judge`, only the Conductor window may grant. A judge grant
-uses the named valid sealed verdict and its session identity. Source readings and maker
+uses the named valid sealed verdict and its session identity. The seal binds the source measurements and mod_sha, even when the look ran at a later pipeline commit. Source readings and maker
 identities come from the check's row, never from the details file. The command writes
 no pass at his walk. `check FILE` validates a complete recorded row without writing.
 

@@ -1492,7 +1492,7 @@ def eye_context(root, mod, table, scope):
     for check, row in rows.items():
         decides = [b["id"] for b in bars if check in b.get("decides", []) and b.get("id") in scope]
         if decides and row.get("program_readings"):
-            out[check] = {k: row.get(k) for k in ("built_by", "program_readings", "open_errors", "cause_known",
+            out[check] = {k: row.get(k) for k in ("mod_sha", "built_by", "program_readings", "open_errors", "cause_known",
                                                "forbidden", "outcome", "verdict")}
             out[check]["bars"] = decides
     return out
@@ -2038,10 +2038,10 @@ def run_look(
             room_repairs = 0
             total_reask_spend = 0
 
-            def _prepare_and_check(raw_v, cur_given):
+            def _prepare_and_check(raw_v, cur_given, reply=None):
                 cur_given = dict(cur_given, eye_checks=eye_context(root, mod, test_table, computed_scope)
                                  if kind in ("live_game", "art", "walk_brief") else {},
-                                 judge_run=res.get("session_id") or ("sess-" + look_id),
+                                 judge_run=(reply or res).get("session_id") or ("sess-" + look_id),
                                  maker_runs=_collect_maker_sessions())
                 norm_v, reclassed = normalize_and_classify_verdict(
                     raw_v, scope=computed_scope, bars=bars, kind=kind, round_checks_map=rc_map,
@@ -2080,7 +2080,7 @@ def run_look(
                     if stopped_rec is None:
                         continue
                     return stopped_rec
-                verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res2.get("verdict_obj"), given)
+                verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res2.get("verdict_obj"), given, res2)
                 if errs:
                     verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
                 if errs:
@@ -2114,7 +2114,7 @@ def run_look(
                         retake_outer = True
                         break
                     return stopped_rec
-                verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res_rep.get("verdict_obj"), given)
+                verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res_rep.get("verdict_obj"), given, res_rep)
                 set_aside = []
                 if errs:
                     verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
@@ -2127,7 +2127,9 @@ def run_look(
 
             judge_ctx = session_context_tokens(res, transcript=res.get("transcript"))
             judge_session = {
-                "session_id": res.get("session_id") or ("sess-" + look_id),
+                "session_id": ((verdict_obj.get("to_his_eye") or [{}])[0].get("granted_by")
+                               if normalize_verdict_word(verdict_obj.get("verdict")) == "TO HIS EYE"
+                               else res.get("session_id") or ("sess-" + look_id)),
                 "given_packet": True,
                 "verdict_returned": True,
                 "forked_from": fork_sid,

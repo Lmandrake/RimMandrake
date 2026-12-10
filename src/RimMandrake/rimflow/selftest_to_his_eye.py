@@ -33,7 +33,7 @@ def source():
 
 
 def grant():
-    return dict(details(), check='c1', built_by=['scene-maker', 'check-maker'], granted_by='judge-session', role='judge',
+    return dict(details(), check='c1', mod_sha=S.SHA, built_by=['scene-maker', 'check-maker'], granted_by='judge-session', role='judge',
                 program_readings=source()['program_readings'], open_errors=[], cause_known=True)
 
 
@@ -165,7 +165,7 @@ def t_sealed_grant_command():
     given = dict(criteria={'b_one': 'lamps'}, eye_checks={'c1': source()}, judge_run='judge-session')
     verdict = dict(verdict='TO HIS EYE', to_his_eye=[dict(details(), check='c1', clause='b_one')])
     CASE.assertEqual(JB.validate_verdict(verdict, given), [])
-    verdict.update(look_id='judge-1', kind='live_game', commit=S.SHA, judge_session={'session_id': 'judge-session'})
+    verdict.update(look_id='judge-1', kind='live_game', commit='abcd1234', judge_session={'session_id': 'judge-session'})
     JB.seal_verdict(root, S.MOD, verdict)
     p = Path(root) / 'details.json'; p.write_text('{}')
     args = ['grant', S.MOD, 'c1', '--details', str(p), '--judge', 'judge-1']

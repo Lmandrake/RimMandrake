@@ -18,7 +18,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 WORD = 'TO HIS EYE'
-SOURCE_FIELDS = ('built_by', 'program_readings', 'open_errors', 'cause_known')
+SOURCE_FIELDS = ('mod_sha', 'built_by', 'program_readings', 'open_errors', 'cause_known')
 DETAIL_FIELDS = ('category', 'question', 'measured', 'leaning', 'reason', 'runs', 'hours', 'look_seconds', 'pictures')
 
 
@@ -243,8 +243,6 @@ def main(argv=None, *, root=ROOT, env=None):
             if not candidates:
                 raise ValueError('judge verdict has no valid seal')
             verdict = candidates[-1]
-            if not LK.same_build(source, {'mod_sha': verdict.get('commit')}):
-                raise ValueError('judge verdict is on another build')
             entries = [g for g in verdict.get('to_his_eye', []) if g.get('check') == a.check]
             if not entries:
                 raise ValueError('judge did not grant TO HIS EYE to this check')
