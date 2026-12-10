@@ -19,6 +19,26 @@ Status: IN PROGRESS (skeleton written 2026-12-10 before the first live call).
 - Running proof_all with its offline gate (the scenes need rows O1-O8) for the 7 scene checks that read them.
 - 02:00 PST: 35 rows written for this run (visit-row, identity tier gimmesomeslack, mod_sha 32cd5261eea, game build 1.7.5028).
 
+## Continuation 1 (run rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796897629, ArchSmall)
+- 02:20 PST: the previous run's orphan bundle held only a ledger line already on origin; nothing restored.
+- Harness/site repairs (no mod file changed), each read red on a plant and green on the real build:
+  - P_M21c/P_M21d (HARNESS, 23fc635d31): the vertex rule predated the UV cut (5d1919f666); ribbon_verts_ok counts the cut
+    stations. Red: the live span reading with the cut removed (selftest); green: proof gss_v1_g.
+  - P_S12c/P_S12e (SITE, 3fffd90bb5): 'Auto-link selected' links by hand and 0.4.0's wireWorkIsJob left the spans Planned;
+    the scenes link with instant wire work. Red: GSS_PLANT_S12=split (style_plant.json); green: style_real.json.
+  - sc_zap_bodies_live (SITE, 284645e82c + 3fffd90bb5): bodies cross a live fallen wire, a weak-heart colonist is staged,
+    healthy bodies are healed first (2 of 60 spawned colonists carry HeartArteryBlockage, measured), each pawn's own zap is
+    declared to the clock governor. Red: GSS_PLANT_ZAP=shockoff; green: zap-bodies-real.json.
+  - Fresh read of the three (Codex, 3fffd90bb5): TEST GAP in the M21 selftest and FIX in S12e (both planned spans must be
+    Up); the reader repaired both (c89fb3bee8). Proof gss_v1_h on tier gimmesomeslack_flowworks: 178/179 PASS (S12e,
+    SC_under_liquid_pit, SC_shock_reach_deck_cord_per_value PASS), D2 FAIL on F51_T12_S3 again.
+- D2 hunt: the fresh and running keys differ only in the end's live letter (fresh L, running D): a stale piece, not an
+  order-dependent lay. The hunt run rm-detached-bench-rimmandrake-hunt-cord-builder-fresh-diff-1796897973 landed the mod
+  fix faba43d998 (the poll watches every cell a key reads) at 03:04 PST. build_match then names all 234 checks: the whole
+  visit reruns on the fixed build. 03:33 PST: fixed DLL deployed on ArchSmall (tier gimmesomeslack_flowworks), full proof
+  running (gss_v1_i); then the ~29 one-off scripts.
+- The test lane's visit feed refuses GimmeSomeSlack now (host facts: mods absent on SteveDesktop for the Ignition check).
+
 ## What ran here and what it read (ArchSmall, tier gimmesomeslack, scratch /mnt/d/ClaudeWork/scratch/gss_v1_*)
 - PASS (20): sc_statics_new_game; sc_conduit_invisible, sc_cords_slack, sc_save_reload_wire_down (proof with its offline
   gate, gss_v1_c); the gravship set after the staging repair: P_GS1 on/off, P_GS2, P_GS3, sc_ship_ground_wire_snaps (GS4),
