@@ -14875,3 +14875,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_MATURATION_MOD_STALLED_KHOT_RRON","text":"ops_watch: cleared at 2026-12-10T07:13:30Z (maturation.stalled now 0)","ts":"2026-12-10T07:13:52Z","tsn":1796886832725618312}
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"broken","detail":"Ops alarm RIMWORLD_VERSION_OFF: games off the expected RimWorld version: Workshop mod rw.mod.simplestairs (3526906079) on Archmagi, loaded by ArchSmall, lost Ri","ts":"2026-12-10T07:16:31Z","tsn":1796886991037831713}
 {"seat":"RUNNER","event":"raise","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-10T07:16:42Z","tsn":1796887002874211864}
+{"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","ts":"2026-12-10T07:18:26Z","tsn":1796887106972344835}
