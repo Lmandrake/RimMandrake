@@ -29,6 +29,7 @@ EK = "src/RimMandrake/ExplosiveKnockback/"
 GSS = "src/RimMandrake/GimmeSomeSlack/"
 PYRE = "src/RimMandrake/Pyrelands/"
 EK_BIOME = "AridShrubland"
+PYRE_BIOME = "RM_Pyrelands"
 SITE = "src/RimMandrake/Utils/testq/stage6_site.py"
 LIVE_SITE = "python.exe src/RimMandrake/Utils/live_site.py"
 # budget: danger=live_site refuses an old test game as a colony; ends no work: a tick count that the site check is given
@@ -171,7 +172,10 @@ def _exit012(tid, spec):
     if not lines:
         return None
     f = spec["file"].replace("\\", "/")
-    return {"key": "exit012:" + f, "read": "exit012", "tier": "pyrelands", "build": "release", "site": "game",
+    # wind_burn_live lights its strips on the current map and reads it as Pyrelands ground: its site is that biome (a
+    # quicktest RM_TheRot map read FAIL 6 of 11, J20261210T101143Z-90cb02, OPS_INGAME_VISIT_NO_PROGRESS_FYQL)
+    site = "biome:" + PYRE_BIOME if f.endswith("/wind_burn_live.py") else "game"
+    return {"key": "exit012:" + f, "read": "exit012", "tier": "pyrelands", "build": "release", "site": site,
             "steps": [("python.exe -u %s %s" % (f, x)).strip() for x in lines]}
 
 

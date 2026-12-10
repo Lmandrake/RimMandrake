@@ -226,11 +226,15 @@ def verdict_rows(f, r, b, c):
 
 # the strips (run at x 60, z 30/80/130, black rain at z 180) with their 4-cell bare ring reach cell x 124 and z 204
 STRIPS_REACH = (60 + STRIP_W + 4, 180 + STRIP_H + 4)
+PYRE_BIOME = "RM_Pyrelands"
 
 
 def map_holds_strips(info):
-    """jawa/map_info -> None when the current map holds every strip and its ring, else why not. The test lane runs this
-    scene on any map that is up (OPS_INGAME_VISIT_NO_PROGRESS_FYQL); rows read off the map would be a FAIL of nothing."""
+    """jawa/map_info -> None when the current map is Pyrelands and holds every strip and its ring, else why not. The test
+    lane runs this scene on the map it makes (OPS_INGAME_VISIT_NO_PROGRESS_FYQL); rows read on other ground or off the map
+    would be a FAIL of nothing (a quicktest RM_TheRot map read FAIL 6 of 11, J20261210T101143Z-90cb02)."""
+    if (info or {}).get("mapBiome") != PYRE_BIOME:
+        return "the map's biome is %s, not %s" % ((info or {}).get("mapBiome"), PYRE_BIOME)
     try:
         sx, sz = int((info or {}).get("sizeX")), int((info or {}).get("sizeZ"))
     except (TypeError, ValueError):

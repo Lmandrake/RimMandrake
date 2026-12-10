@@ -115,8 +115,8 @@ def live_start_and_restore(*, wrong_wind=False, refuse_restore=False):
                 return {"countMatched": 0}
             if tool == "jawa/map_fire":
                 return {"firesStarted": 9}
-            if tool == "jawa/map_info":         # a 250 x 250 map holds every strip (map_holds_strips)
-                return {"sizeX": 250, "sizeZ": 250}
+            if tool == "jawa/map_info":         # a 250 x 250 Pyrelands map holds every strip (map_holds_strips)
+                return {"sizeX": 250, "sizeZ": 250, "mapBiome": "RM_Pyrelands"}
 
     @contextlib.contextmanager
     def snapshot(*_):
@@ -410,14 +410,21 @@ check(min_lean > 0, "the burn runs further downwind than upwind at every bearing
 check(on_outer < off_outer, "the widest sideways burn with the wind (%d fires in the outer lanes) stays below the narrowest "
       "with it off (%d) | %d wind cases, 12 off" % (on_outer, off_outer, n))
 
-print("-- 6. the site: the test lane runs the scene on any map that is up (OPS_INGAME_VISIT_NO_PROGRESS_FYQL); a map too small "
-      "for the strips is could-not-look (the scene raises, the lane reads UNMEASURED), never rows read off the map")
+print("-- 6. the site: the test lane runs the scene on the map it makes (OPS_INGAME_VISIT_NO_PROGRESS_FYQL); a map that is not "
+      "Pyrelands, or too small for the strips, is could-not-look (the scene raises, the lane reads UNMEASURED), never rows "
+      "read on the wrong ground (a quicktest RM_TheRot map read FAIL 6 of 11, J20261210T101143Z-90cb02)")
 holds = getattr(W, "map_holds_strips", None)
-check(callable(holds) and holds({"sizeX": 250, "sizeZ": 250}) is None and holds({"sizeX": 125, "sizeZ": 205}) is None,
-      "a 250 x 250 map, and the smallest that holds every strip and its ring (125 x 205), hold the scene")
-check(callable(holds) and all(holds(m) for m in ({"sizeX": 150, "sizeZ": 150}, {"sizeX": 124, "sizeZ": 250},
-                                                  {"sizeX": 250, "sizeZ": 204}, {}, {"sizeX": None})),
+P = "RM_Pyrelands"
+check(callable(holds) and holds({"sizeX": 250, "sizeZ": 250, "mapBiome": P}) is None
+      and holds({"sizeX": 125, "sizeZ": 205, "mapBiome": P}) is None,
+      "a 250 x 250 Pyrelands map, and the smallest that holds every strip and its ring (125 x 205), hold the scene")
+check(callable(holds) and all(holds(m) for m in ({"sizeX": 150, "sizeZ": 150, "mapBiome": P},
+                                                  {"sizeX": 124, "sizeZ": 250, "mapBiome": P},
+                                                  {"sizeX": 250, "sizeZ": 204, "mapBiome": P}, {}, {"sizeX": None})),
       "a 150 x 150 quicktest map, one cell short either way, or an unreadable size is refused with its reason")
+check(callable(holds) and holds({"sizeX": 250, "sizeZ": 250, "mapBiome": "RM_TheRot"})
+      and holds({"sizeX": 250, "sizeZ": 250}),
+      "a map of another biome, or of an unread biome, is refused with its reason")
 
 print("%d of %d ok" % (total - bad, total))
 sys.exit(1 if bad else 0)

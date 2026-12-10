@@ -340,16 +340,16 @@
   "test_blob": "267c1a91dc552ca06187302071f5c7c0f96a3db3"
  },
  "T_WIND_BURN_ROWS_OFFLINE": {
-  "at": "2026-12-10T09:44:43Z",
+  "at": "2026-12-10T10:32:41Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
-  "last": "48 of 49 ok",
-  "patch": "diff --git a/src/RimMandrake/Pyrelands/wind_burn_live.py b/src/RimMandrake/Pyrelands/wind_burn_live.py\n--- a/src/RimMandrake/Pyrelands/wind_burn_live.py\n+++ b/src/RimMandrake/Pyrelands/wind_burn_live.py\n@@ -235,7 +235,7 @@\n         sx, sz = int((info or {}).get(\"sizeX\")), int((info or {}).get(\"sizeZ\"))\n     except (TypeError, ValueError):\n         return \"the map's size is unreadable (%s)\" % (info,)\n-    if sx < STRIPS_REACH[0] or sz < STRIPS_REACH[1]:\n+    if False:\n         return \"the map is %d x %d; the strips need at least %d x %d\" % (sx, sz, STRIPS_REACH[0], STRIPS_REACH[1])\n     return None\n \n",
+  "last": "49 of 50 ok",
+  "patch": "diff --git a/src/RimMandrake/Pyrelands/wind_burn_live.py b/src/RimMandrake/Pyrelands/wind_burn_live.py\n--- a/src/RimMandrake/Pyrelands/wind_burn_live.py\n+++ b/src/RimMandrake/Pyrelands/wind_burn_live.py\n@@ -233,7 +233,7 @@\n     \"\"\"jawa/map_info -> None when the current map is Pyrelands and holds every strip and its ring, else why not. The test\n     lane runs this scene on the map it makes (OPS_INGAME_VISIT_NO_PROGRESS_FYQL); rows read on other ground or off the map\n     would be a FAIL of nothing (a quicktest RM_TheRot map read FAIL 6 of 11, J20261210T101143Z-90cb02).\"\"\"\n-    if (info or {}).get(\"mapBiome\") != PYRE_BIOME:\n+    if False:\n         return \"the map's biome is %s, not %s\" % ((info or {}).get(\"mapBiome\"), PYRE_BIOME)\n     try:\n         sx, sz = int((info or {}).get(\"sizeX\")), int((info or {}).get(\"sizeZ\"))\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/wind_burn_live.py"
   ],
-  "patch_sha": "54051b10e0ba90c7",
+  "patch_sha": "34c803c33940d0c7",
   "rc": 1,
-  "test_blob": "c8bf9e35e1a1005847d1a44d71a34bb6ae11c793"
+  "test_blob": "89cee19c5ce0ad6434f33e94b95aa686ca38b126"
  }
 }
