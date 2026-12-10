@@ -12,7 +12,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`: "Yes, lock the other four mods").
   Code exists and is large: `src/RimMandrake/FlowWorks/` (C# mod, a 325+ case C# SelfTest, about 168 Python selftests,
   a northstar proof harness).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-09 7:34 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 7, the walk brief, since 2026-12-10 2:02 PM PST (`version/stage_record.json`).
 - **Bars:** 55 = 28 inventory rows of `record.json` + 27 leaves of `tree.json` (`coverage_judge.required_ids()`); 59 at the
   lock, his card of 2026-11-14 added `inv_geyser_tub` and `inv_liquid_coating` (61), and his card of 2026-11-14 ~9:43 PM
   PST moved the four wetting bars to 0.2.0 (57), and his word of 2026-11-23 ~11:05 PM PST moved the raid proof to 0.2.0
@@ -23,7 +23,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Held look statements for this mod:** 103 rows in five files of `design/RimMandrake/validation_holding/` (2026-11-12:
   56 rows; 2026-11-13 morning: 18; 2026-11-13 dig interface: 2; 2026-11-13 evening: 5; 2026-11-14: 22); 83 are placed
   in `version/test_table.json`, all 103 placed. [measured, preflight C8, 2:40 PM PST]
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-09 7:34 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-10 2:02 PM PST).
 
 ### The vision (his root paragraph, approved 2026-11-04, OWNER:1793794915205594887; eight lines in `version/vision.md`)
 
@@ -751,3 +751,15 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Live plan landed (c0b87a9436): 7 scenarios over the 63 stage-6 checks, the matrix covering all 80 locked bars.
 - Early live pass (bb7a6adf30, bd0f57d466): build_match named 49 stage-6 checks to run again after the DLL rebuild. All 49 read PASS as early rows on FlowWorks 7769d1ff6e: ArchBig on flowworks_list (37) plus sc_lake_endless (fw_gss_sitting) and LCB (explosiveknockback_visit, EK proof build, release DLL put back); ArchSmall on flowworks (10). The planted twins of the five rebuilt proofs each read FAIL. sc_moat_walkers PASS (he swam). build_match counts none until visit 2 has its walk save.
 - Pipeline fixes in the same run: selftest_list_dispatch.py no longer opens the live list_dispatch.json (c0b87a9436); mutation_census copies the sibling folders a mod's build files name (b208d8a9c7). Each had its fresh read, and each reader repaired a test gap (63533eca76, 90ebd891e9).
+
+### 2026-12-10 2:02 PM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by RUNNER)
+
+- Why: In-game acceptance complete: in-game visit 2: exit met (62 of 62 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_canal_film_crops, sc_pool_intake_lift, sc_pump_station_gain, sc_rain_fills_moat, sc_tar_sheet_fire; strange things all explained or filed; savegame D:\ClaudeWork\rimmandrake\instances\b\Saves\FLOWWORKS_WALK_V020_VISIT2_20261210.rws; PAUSED: raid tests wait for the tools: sc_raid_finds_its_way; open bars: raiders_find_their_own_way)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: the program's reading of the exit on c1e05e005b67: in-game visit 2: exit met (62 of 62 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_canal_film_crops, sc_pool_intake_lift, sc_pump_station_gain, sc_rain_fills_moat, sc_tar_sheet_fire; strange things all explained or filed; savegame D:\ClaudeWork\rimmandrake\instances\b\Saves\FLOWWORKS_WALK_V020_VISIT2_20261210.rws; PAUSED: raid tests wait for the tools: sc_raid_finds_its_way; open bars: raiders_find_their_own_way)
+- Card: in_game
+- Card by: program
+- Card commit: c1e05e005b67d01698746d1cd0abec4384de03ed
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-09 7:34 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-09 7:34 PM PST).
+- Record: `version/stage_record.json`.
