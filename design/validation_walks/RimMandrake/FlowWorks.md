@@ -512,9 +512,17 @@ moved into the north star; one remains.
     level itself (59,870 dL), one refresh after the draw.
   - RULED OUT: "a swimmer stuck in the water at z=63 is the moat holding him by design". The same film draw closed the
     exit; on the repaired build he leaves on the far bank (`scene_fixed_1.json`, arrived True).
-  - STILL OPEN, own item (`RIMMANDRAKE_HUNT_FILM_DRAW_CLOSES_BRIM_FULL_PONDS`): 4 cm covers a wide body
-    for about a day without refill. The film takes 3 cm from a 3x3 pond, 5 cm from a 1-wide canal and 11-12 cm from a 1x1
-    pit (`e4_rate_film_on.json`); a brim-full 1.5 m pond reads "no way in" after the first pulse.
+  - The wider region, repaired in the same sitting (`RIMMANDRAKE_HUNT_FILM_DRAW_CLOSES_BRIM_FULL_PONDS`): the film takes
+    3 cm from a 3x3 pond, 5 cm from a 1-wide canal and 11-12 cm from a 1x1 pit at its first pulse, and more each day
+    (`e4_rate_film_on.json`), so a brim-full 1.5 m pond stood under 1.5 m, still showed the ChestDeep look, and read "no way
+    in". The chest-deep lift now starts where the look does (1.25 m, `RM_SwimMath.WadeLiftMinWaterMetres`;
+    `WATERED_PIT_water_that_shows_chest_deep_lifts_the_climb`). Live pair on Steve1: a 1x1 pit at 1.38 m read climb depth 3
+    and the ordered colonist stood in Wait (`p1_before.json`); on the new build it read depth 1 and he went in and came out
+    (`p2_after.json`).
+  - RULED OUT: a larger fixed tolerance, or judging the level plus the film's water. The film's draw keeps growing with no
+    refill (a 1x1 pit about 30 cm a day), so no fixed amount holds, and water the film lost is truly gone.
+  - NOT COVERED, by choice: a body filled to exactly the 1.0 m climb limit (the moat as staged) holds for the 4 cm tolerance
+    only, about two days of film draw with no rain; after that the water is truly lower than a person climbs.
 - ✅ **The DRAFT banner that used to open `## north star` was false and is deleted** (2026-09-17).
   It said the checklist "has never bound" while `state: VALIDATED` sat three lines above it, and
   a note here instructed the reader ⛔ *not* to tidy it, because correcting it would revert his

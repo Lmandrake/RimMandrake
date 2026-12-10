@@ -407,7 +407,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(!RM_PitTrapMath.StepAllowed(0, 3, K), "can-fail: and a dry 3-notch pit is no way in for a person");
                 int lift = RM_SwimMath.DugWadeLiftDepth(true, true, 3, 1.5, 3);
                 Assert(lift == 0 && RM_PitTrapMath.StepAllowed(0, RM_SwimMath.ClimbDepthWithSwim(3, lift), K), "the owner's brim-full 1.5 m pit is level: a way in");
-                Assert(RM_SwimMath.DugWadeLiftDepth(true, true, 3, 1.499, 2) == -1, "under the ChestDeep rung: the pit rule stands");
+                Assert(RM_SwimMath.DugWadeLiftDepth(true, true, 3, 1.249, 2) == -1, "under the ChestDeep look (1.25 m): the pit rule stands");
+                Assert(RM_SwimMath.DugWadeLiftDepth(true, true, 3, 1.499, 2) == 1, "water that shows the ChestDeep look lifts, one notch down");
                 Assert(RM_SwimMath.DugWadeLiftDepth(true, true, 6, 1.5, 3) == 3 && !RM_PitTrapMath.StepAllowed(0, 3, K),
                     "a 3 m sheer pit with 1.5 m of water still has 1.5 m of wall: still held");
                 Assert(RM_SwimMath.DugWadeLiftDepth(true, false, 3, 1.5, 3) == -1 && RM_SwimMath.DugWadeLiftDepth(false, true, 3, 1.5, 3) == -1,
@@ -466,8 +467,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_SwimMath.DugSwimCode(true, 8, 6 * U - T - 1) == 3 * 2 + 1 && !RM_PitTrapMath.StepAllowed(0, 3, K),
                     "can-fail: a decilitre past the tolerance the water is truly lower: 1.5 m of wall, a cliff again");
                 Assert(RM_SwimMath.DugSwimCode(true, 6, 49000) == 2 * 2 + 1, "2.45 m in a 3 m pit still reads 4 notches: a part notch never lifts the surface");
-                Assert(RM_SwimMath.DugSwimCode(true, 4, 4 * U - T - 1) == 1 * 2 && RM_SwimMath.DugSwimCode(true, 3, 3 * U - T - 1) == -1,
-                    "can-fail: past the tolerance 2.0 m is no longer swum and 1.5 m no longer lifts");
+                Assert(RM_SwimMath.DugSwimCode(true, 4, 4 * U - T - 1) == 1 * 2 && RM_SwimMath.DugSwimCode(true, 3, 3 * U - T - 1) == 1 * 2,
+                    "can-fail: past the tolerance 2.0 m is no longer swum, and a 1.5 m pond reads one notch down (it still shows chest-deep)");
                 // not covered, on purpose (live 2026-12-10): a 1x1 pit lost 2,189 dL to the film at its first draw
                 Assert(RM_SwimMath.DugSwimCode(true, 8, 6 * U - 2189) == 3 * 2 + 1, "a 1x1 pit's draw is past the tolerance: the notch rule decides");
                 Assert(RM_SwimMath.SurfaceJudgedDl(0) == 0 && RM_SwimMath.DugSwimCode(true, 4, 0) == -1 && RM_SwimMath.SurfaceWaterNotches(0) == 0,
@@ -484,6 +485,39 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(drawn == 2, "a swimmer in the film-debited moat draws two notches down, got " + drawn);
                 pawn.Swimming = false;
                 Assert(DrawHollowHarness.DrawHollow(pawn, moat, cell) == 8, "a non-swimming pawn stays on the floor");
+            });
+            // Same sitting, the wider region (Steve1 2026-12-10, e4_rate_film_on.json): the canal film draws a small body well
+            // past 4 cm and keeps drawing (a 1x1 pit lost 2,189-2,388 dL at the first pulse; a 3x3 pond about 1,480 dL a day).
+            // A brim-full 1.5 m pond then stood at 1.38-1.47 m: the square still SHOWED the ChestDeep look (RM_LevelSolve.LookBand
+            // is the nearest band, 1.25-1.75 m) while the climb rule asked for 1.5 m exactly and answered "no way in", the owner's
+            // WATERED_PIT_FIX_NO_WAY_IN fault again. The lift now starts where the look does: water that shows chest-deep lifts.
+            Case("WATERED_PIT_water_that_shows_chest_deep_lifts_the_climb", () =>
+            {
+                const int K = 2;
+                long U = RM_LevelSolve.U;
+                long edge = (long)Math.Round(RM_SwimMath.WadeLiftMinWaterMetres / RM_LevelSolve.MetresPerUnit);
+                Assert(RM_LevelSolve.LookBand(edge) == (int)RM_WaterLadder.Rung.ChestDeep && RM_LevelSolve.LookBand(edge - 1) == (int)RM_WaterLadder.Rung.ChestDeep - 1,
+                    "can-fail: the lift starts at the least water that shows the ChestDeep look, got " + edge + " dL");
+                foreach (long lost in new[] { 2189L, 2388L, 597L + 1480L, U / 2 })
+                {
+                    int code = RM_SwimMath.DugSwimCode(true, 3, 3 * U - lost);
+                    Assert(code == 1 * 2 && RM_PitTrapMath.StepAllowed(0, code >> 1, K),
+                        "can-fail: a brim-full 1.5 m pond that lost " + lost + " dL to the canal film still shows chest-deep: a way in, one notch down, not swum: code " + code);
+                }
+                Assert(RM_SwimMath.DugSwimCode(true, 3, edge) == 1 * 2, "at the look's edge (1.25 m) the water lifts");
+                Assert(RM_SwimMath.DugSwimCode(true, 3, edge - RM_SwimMath.SurfaceToleranceDl - 1) == -1,
+                    "can-fail: water that shows the Shallow look lifts nobody: the pit rule stands");
+                Assert(RM_SwimMath.DugSwimCode(true, 4, 26000) == 2 * 2 && RM_PitTrapMath.StepAllowed(0, 2, K), "1.3 m of water in a 2 m pit: 1 m judged to the surface, a way in");
+                Assert(RM_SwimMath.DugSwimCode(true, 6, 26000) == 4 * 2 && !RM_PitTrapMath.StepAllowed(0, 4, K), "1.3 m of water in a 3 m pit still holds");
+                Assert((RM_SwimMath.DugSwimCode(true, 4, 4 * U - 2189) & 1) == 0 && RM_SwimMath.DugSwimCode(true, 4, 4 * U - 2189) == 1 * 2,
+                    "only 2 m and deeper is SWUM (owner R12): 1.89 m lifts and is waded");
+                Assert(RM_SwimMath.DugSwimCode(false, 3, 3 * U - 2189) == -1, "never for an unswimmable liquid");
+                // the judged climb is never shallower than the true wall above the water
+                for (long dl = edge; dl <= 3 * U; dl += 137)
+                {
+                    int code = RM_SwimMath.DugSwimCode(true, 3, dl);
+                    Assert(code >= 0 && (code >> 1) * U + RM_SwimMath.SurfaceToleranceDl >= 3 * U - dl, "at " + dl + " dL the judged climb covers the true wall");
+                }
             });
             // Review day 2 (2026-10-17): drowning in wadeable natural water (a downed person in 0.5 m shallows) is an open owner
             // question; it stays shipped ON, but one setting must turn it off ALONE (deep water and pits keep the rule).

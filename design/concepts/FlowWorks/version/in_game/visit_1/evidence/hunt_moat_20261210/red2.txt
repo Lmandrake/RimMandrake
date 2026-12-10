@@ -1,0 +1,22 @@
+waitalive: job hunt_moat_red2, pid 1366, output /mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796898400/hunt_moat_red2/out
+| D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\HoseShadowHarness.cs(108,116): warning CS0414: The field 'Component.lastPortStubs' is assigned but its value is never used [D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\RimMandrakeFlowWorks.SelfTest.csproj]
+| D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\HoseShadowHarness.cs(108,79): warning CS0414: The field 'Component.lastSpigotCouplings' is assigned but its value is never used [D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\RimMandrakeFlowWorks.SelfTest.csproj]
+| D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\HoseShadowHarness.cs(108,100): warning CS0414: The field 'Component.lastDepthDraws' is assigned but its value is never used [D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\RimMandrakeFlowWorks.SelfTest.csproj]
+| D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\HoseShadowHarness.cs(109,106): warning CS0414: The field 'Component.lastDeferredMates' is assigned but its value is never used [D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\RimMandrakeFlowWorks.SelfTest.csproj]
+| D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\PumpOutflowHarness.cs(290,53): warning CS0414: The field 'Building_LiquidPump.warning' is assigned but its value is never used [D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\RimMandrakeFlowWorks.SelfTest.csproj]
+| D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\HoseShadowHarness.cs(109,13): warning CS0414: The field 'Component.lastMateJoins' is assigned but its value is never used [D:\RimTest\data\build\selftest_RimMandrakeFlowWorks.SelfTest_d8e34beb\src\RimMandrake\FlowWorks\Source\SelfTest\RimMandrakeFlowWorks.SelfTest.csproj]
+| fuzz total: 0 cases, 0 steps, 0.00 s
+| kernel total: 0 scenes, 0 pulses, 0.00 s
+| FAIL  WATERED_PIT_water_that_shows_chest_deep_lifts_the_climb
+|         can-fail: the lift starts at the least water that shows the ChestDeep look, got 30000 dL
+| 
+| 0/1 passed
+| 
+| hose suites (moved from Gimme Some Slack's SelfTest):
+| hose: 0/0 assertions passed (moved from Gimme Some Slack: 0; new: 0)
+| --only WATERED_PIT_water_that_shows_chest_deep_lifts_the_climb: 1 case(s) and 0 hose suite(s) ran, 1627 filtered out
+| 
+| FAILING CHECKS (rc 1):
+|   FAIL  WATERED_PIT_water_that_shows_chest_deep_lifts_the_climb
+|   can-fail: the lift starts at the least water that shows the ChestDeep look, got 30000 dL
+waitalive: FINISHED rc=1 | job hunt_moat_red2, output /mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796898400/hunt_moat_red2/out

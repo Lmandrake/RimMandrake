@@ -315,8 +315,12 @@ namespace RimMandrake.FlowWorks
 		/// (RM_WaterChestDeepStill, 3 notches). Owner 2026-10-24: "for water 1.5m in a 1.5m pit, there is 'no way in.' ... it
 		/// should be traversible as swimming if walking is no longer allowed." Chest-deep water carries a pawn up to its surface,
 		/// so a brim-full 1.5 m pit is level with the ground; the SWIM set (path cost, non-swimmer closure, swim pose by depth)
-		/// stays at <see cref="SwimMinWaterMetres"/>.</summary>
-		public const double WadeLiftMinWaterMetres = 1.5;
+		/// stays at <see cref="SwimMinWaterMetres"/>.
+		/// The line is where the square starts to SHOW the ChestDeep look (RM_LevelSolve.LookBand, the nearest band: 1.25 m
+		/// and deeper), not 1.5 m exactly: the canal film draws a small body 3-12 cm at its first pulse and more each day
+		/// (live 2026-12-10), so a brim-full 1.5 m pond stood at 1.4 m, still showed chest-deep water, and read "no way in"
+		/// again. The climb itself stays whole notches down to the surface, never shallower than the true wall.</summary>
+		public const double WadeLiftMinWaterMetres = 1.25;
 
 		/// <summary>The climb depth of a dug square holding <see cref="WadeLiftMinWaterMetres"/> or more of swimmable water:
 		/// the hole minus its whole notches of water (as <see cref="DugSwimClimbDepth"/>); -1 = the pit rules stand.</summary>
@@ -400,7 +404,7 @@ namespace RimMandrake.FlowWorks
 			double metres = RM_LevelSolve.Metres(SurfaceJudgedDl(dl));
 			int whole = SurfaceWaterNotches(dl);
 			int s = DugSwimClimbDepth(true, swimmable, hole, metres, whole);
-			// WATERED_PIT_FIX_NO_WAY_IN: chest-deep (1.5 m) water already lifts the climb to its surface; only 2 m+ is SWUM
+			// WATERED_PIT_FIX_NO_WAY_IN: water that shows chest-deep (1.25 m and deeper) already lifts the climb to its surface; only 2 m+ is SWUM
 			int lift = s >= 0 ? s : DugWadeLiftDepth(true, swimmable, hole, metres, whole);
 			return lift >= 0 ? lift * 2 + (s >= 0 ? 1 : 0) : -1;
 		}
