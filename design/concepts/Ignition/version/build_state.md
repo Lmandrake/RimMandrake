@@ -49,6 +49,13 @@ Read again 2026-12-10 (a run that did not write the code) against 4e7e1eac06..a1
 loads: InitWind registers the biome's prevailing wind only when no save is loading, and FinalizeInit registers it for a
 loaded map, once): rows wind_prevailing_wander and save_rebuild updated; bar_incoming_fire_from_upwind read, unchanged
 (the biome wind it names still registers, now at FinalizeInit on a loaded map); no saved field changed.
+Read again 2026-12-10 (a run that did not write the code) against 6394b6cfe6..baa256ee4a (1870276283, c05f905e72,
+ef09a9b4ad, baa256ee4a, from the Pyrelands in-game visit: the native toxic environment resistance read reaches every pawn,
+an animal too, not only one that wears gear; a health condition's declared RM_SmokeProtectionExtension raises breath and
+eye protection; MarkBurned spares a plant born after the cell's fire and a plant that is no fuel): rows native_protection,
+c_breathingharm, eyes_sight and black_burn_scar updated; bar_breathing_eyes and edge_feed read, unchanged; no saved field
+changed. These are Game-layer reads with no offline case; their deciding readings are Pyrelands' live checks
+(validation.burrowers, validation.scorchfruit_fire_born, validation.fire_tick_effects), red on the parents, green owed live.
 
 - `UNREAD` rows are looks and live readings; the live plan (`live_plan.md`) and the early-look save decide them.
 - `partial` rows that remain name art (its own class of work, `CLAUDE.md` §Art), a cost that the live pass measures first,
@@ -90,7 +97,7 @@ Counts: UNREAD 6, built 115, partial 6.
 | flagship_scene | plan intro | Windy grass fire beside a colony: flame shows wind, crew contains, flank turns, shelter, sweep and recover. | built | the rows above |
 | early_look_keeper | plan Early look | One keeper with a grid key for the stations and a shimmer-court view; optional. | UNREAD: a staging act, needs the live game | src/RimMandrake/Ignition/scenes/sc_shimmer.py (scene exists) |
 | black_prefer_spent | plan Scope | During escape prefer nearby cooled spent fuel when route and destination are breathable, cool and passable. | built | Game/Black.cs:BlackRefugeFor, RefugeCellAt, WalkedRouteAirSafe, FlameNear; the pick is Kernel/RM_IgnitionContractsKernel.cs RM_BlackSafetyKernel.RefugePick (IsRefuge); offline case black/smoke_retreat_never_ends_on_unsafe_black (SelfTest/BlackTests.cs) |
-| black_burn_scar | plan Scope | Mark spent ground with the burn scar itself. | built | Game/Fire.cs:MarkBurned (Filth_Ash) |
+| black_burn_scar | plan Scope | Mark spent ground with the burn scar itself. | built | Game/Fire.cs:MarkBurned (Filth_Ash); the spent cell's non-tree plant burns away unless it sprang up after the cell's fire or is no fuel (BaseFlammability <= 0, FuelAt's own test), so another mod's fire-born pod stays |
 | black_reassess | plan Scope | Reassess if a plume, hot wall or new fire makes the black unsafe. | built | Game/Black.cs ReassessFlees |
 | black_fallback | plan Scope | With no safe black, ordinary safe routes stay in play. | built | Game/Black.cs:Patch_FleeUtility_FleeLargeFireJob (keeps vanilla target) |
 | one_sim_per_map | plan Scope | One simulation per active map and one current wind read. | built | Game/RM_IgnitionMapComponent.cs:MapComponentTick |
@@ -140,9 +147,9 @@ Counts: UNREAD 6, built 115, partial 6.
 | room_store | plan Plumes | Roof/head/low store per connected space; smoke collects high first. | built | Kernel/RM_RoomExchangeKernel.cs:ClosedRoomKey,RetainStores (a closed room's store keyed by its lowest cell, not vanilla's Room.ID; a store whose space is gone is dropped; a small pocket's port moves at most its own volume); Game/Air.cs:BuildRooms |
 | room_ports | plan Plumes | Every source needs a way out: open door for a campfire, chimney/smoke hole for more; doors admit outside smoke; sealed clean room shelters. | built | Game/Air.cs:BuildRooms (RM_CompRoomVent, doors); a door or breach reads and withdraws only the outside smoke that has a clear line to its outside cell, a chimney or smoke hole reads the overhead air (Kernel/RM_RoomExchangeKernel.cs:StepWithPlumes,ExchangesFromRoof; Kernel/RM_PlumeKernel.cs:Withdraw,WallBetween) |
 | health_escalation | plan Plumes | Cough, eye sting/watering, choking or retreat, collapse. | built | Defs RM_SmokeInhalation,RM_EyeSting; Game/Breathing.cs |
-| eyes_sight | plan Plumes | Eyes read current irritant, ease in clean air, cut native Sight and aim; goggles protect. | built | Defs RM_EyeSting capMods; RM_SmokeGoggles; RM_SmokeProtectionExtension |
+| eyes_sight | plan Plumes | Eyes read current irritant, ease in clean air, cut native Sight and aim; goggles protect. | built | Defs RM_EyeSting capMods; RM_SmokeGoggles; RM_SmokeProtectionExtension on worn gear or on a health condition (Game/Breathing.cs:ReadGear) |
 | retreat_letter | plan Plumes | Pawns seek safer air; early actionable letter; latch episode, clear after recovery, save the latch. | built | Game/Breathing.cs:MaybeAvoid,Patch_RCellFinder_CanWanderToCell_Harm; Game/Comps.cs:RM_CompBreathingWatch (episodeOpen,warned saved) |
-| native_protection | plan Plumes | Reuse native protection reads; one exposure decision per pawn per sample; harmful air can kill. | built | Game/Breathing.cs:Sample,NoteDeath (a death counts as smoke or native gas by the lethal hediff, Game/Patches.cs) |
+| native_protection | plan Plumes | Reuse native protection reads; one exposure decision per pawn per sample; harmful air can kill. | built | Game/Breathing.cs:Sample,NoteDeath (a death counts as smoke or native gas by the lethal hediff, Game/Patches.cs); Game/Breathing.cs:ReadGear reads ToxicEnvironmentResistance for every pawn, an animal with no apparel too (gene, race, health condition or gear; capped 0.95) |
 | vanilla_gas_effects | plan Plumes | Vanilla gases keep their own effects; BlindSmoke harmless to breath. | built | ToxGas harm is vanilla's alone (HarmDose) |
 | lungless_eyes | plan Plumes | Lungless immune to lung dose; closed, protected eyes use their own protection; exposure bounded. | built | lungless skip the dose; shut eyes use their own protection |
 | cover_baseline | plan Vanilla smoke baseline | Ignition smoke joins vanilla's single BlindSmoke factor and LOS validator once; exemptions kept; four line cases checked. | built | Game/Cover.cs (3 patches) |
@@ -183,7 +190,7 @@ Counts: UNREAD 6, built 115, partial 6.
 | c_wind | contract Wind | Read vector/calm at cell and tick; register local sources, prevailing, forcing and gust bounds; neutral when off. | built | RegisterGustBound (Game/Wind.cs; RM_ContractRules.BoundGust) |
 | c_gassource | contract GasSource | Register emission identity, kind, rate, reachable cells; per-kind harm, cue and flash eligibility; native adapter. | built | RegisterGasSource (Game/GasAndHazard.cs; RM_ContractRules.GasPerCell); native GasGrid adapter |
 | c_ignitionlaw | contract IgnitionLaw | Submit fire attempts; read fuel/wetness/suppression/depth; accept declared fuel/liquid/creature sources; HeatSource. | built (fixture-only callers) | Game/Fire.cs:SubmitFireAttempt,DeclareSpill,DeclareGroundFuel; Game/Jobs.cs:RefusalReason; HeatAshSky.cs:RegisterHeatSource |
-| c_breathingharm | contract BreathingHarm | Head-height exposure with native gear reads; eye coverage separate; never double-charge. | built | HarmDose: no double charge |
+| c_breathingharm | contract BreathingHarm | Head-height exposure with native gear reads; eye coverage separate; never double-charge. | built | HarmDose: no double charge; another mod declares a sheltering health condition by RM_SmokeProtectionExtension on its HediffDef (breath and eye protection read in Game/Breathing.cs:ReadGear; Pyrelands RM_Burrowed is the first declarer) |
 | c_ashandburn | contract AshAndBurn | Read front, count/centre, burned cells, timing, cause/actor; register ash fall and soot; Dunes burial; recent-burn reads. | built | burn read, recent burn, Dunes burial |
 | c_smokesource | contract SmokeSource | Declare emissions with material/mass/heat/height; sample one state for density, optics, eyes, breath; draw matches. | built | declare, sample and paint |
 | c_airwave | contract AirWave | Query air-connected cells and attenuation; receive deduped blast notice; publish one flash notice per group. | built | RM_IgnitionAirWave.Reach and .Flash |
