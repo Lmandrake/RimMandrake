@@ -1,0 +1,3 @@
+A detached holder run's lease.renew lines are written only into its clone's ledger shard; when the run ends without publishing them, the clone is bundled as an orphan and origin shows the lease idle since its last landed event, so the next continuation's modledger append is refused 'lease lapsed' even within 45 minutes of the last real renew. Restore the renew lines from the orphan bundle (git apply --include=<the HOLDER shard> <bundle>/diff.patch) before the checkpoint; never self-grant a lease (grant is DISPATCH's act).
+item: RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR
+home: skills/using-rimflow
