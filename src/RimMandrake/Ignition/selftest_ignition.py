@@ -276,6 +276,19 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
             "public partial class RM_IgnitionMapComponent {\n" + "\n".join(methods) + "\n}}",
             encoding="utf-8",
         )
+        wind = (game / "Wind.cs").read_text(encoding="utf-8")
+        methods = []
+        for signature in ("private void InitWind()", "private void RegisterBiomeWind()",
+                          "public void RegisterPrevailingBearing(", "private void ExposeWind()"):
+            start = wind.index(signature)
+            methods.append(wind[start:wind.index("\n        }", start) + len("\n        }")])
+        start = wind.index("public class RM_IgnitionBiomeWind")
+        extension = wind[start:wind.index("\n    }", start) + len("\n    }")]
+        (folder / "WindLoad.cs").write_text(
+            "using Verse; namespace RimMandrake.Ignition {\n" + extension
+            + "\npublic partial class RM_IgnitionMapComponent {\n" + "\n".join(methods) + "\n}}",
+            encoding="utf-8",
+        )
         soot = (game / "Soot.cs").read_text(encoding="utf-8")
         start = soot.index("        private void LaySoot(")
         end = soot.index("        private static void SootPawn(", start)

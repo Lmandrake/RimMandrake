@@ -9,6 +9,24 @@ var before = new RM_IgnitionMapComponent(map);
 
 switch (args[0])
 {
+    case "load_biome":
+        var extension = new RM_IgnitionBiomeWind { prevailingBearingDegrees = 137f, prevailingBias = 0.625f };
+        var biome = new RimWorld.BiomeDef { defName = "WindFixture", Extension = extension };
+        var loadingMap = new Map { TileBiome = biome };
+        var loaded = new RM_IgnitionMapComponent(loadingMap);
+        try
+        {
+            Scribe.mode = LoadSaveMode.LoadingVars;
+            loaded.ExposeData();
+        }
+        finally { Scribe.mode = LoadSaveMode.Inactive; }
+        if (loadingMap.BiomeReads != 0)
+            throw new Exception("LoadingVars read the biome.");
+        loaded.FinalizeInit();
+        var prevailing = loaded.ReadPrevailing("biome:WindFixture");
+        if (!prevailing.Enabled || prevailing.BearingDegrees != 137 || prevailing.Bias != 0.625)
+            throw new Exception("Finalization did not register the biome's configured bearing and bias.");
+        break;
     case "soot_reach":
         before.FinalizeInit();
         before.CheckSootReach();
@@ -122,15 +140,17 @@ namespace RimMandrake.Ignition
         }
 
         private static void LookPuffs(ref List<SmokePuff> puffs, string label) { }
-        private void InitWind() { }
-        private void RegisterBiomeWind() { }
+        private RM_WindKernel windKernel;
+        private ulong wanderRng;
+        private double weatherBearing;
+        private readonly Dictionary<string, PrevailingWindSpec> prevailingRegs = new Dictionary<string, PrevailingWindSpec>();
+        public PrevailingWindSpec ReadPrevailing(string id) => prevailingRegs.GetValueOrDefault(id);
         private void InitFire() { }
         private void InitBurnRecord() { }
         private void InitAir() { }
         private void InitHeat() { }
         private void InitAsh() { }
         private void AfterLoadFire() { }
-        private void ExposeWind() { }
         private void ExposeFire() { }
         private void ExposeBurnRecord() { }
         private void ExposeHeat() { }
@@ -183,6 +203,19 @@ namespace Verse
     }
     public partial class Map
     {
+        public int uniqueID = 1;
+        public int BiomeReads;
+        public RimWorld.BiomeDef TileBiome;
+        public RimWorld.BiomeDef Biome
+        {
+            get
+            {
+                BiomeReads++;
+                if (Scribe.mode == LoadSaveMode.LoadingVars)
+                    throw new InvalidOperationException("The world tile is unavailable during LoadingVars.");
+                return TileBiome;
+            }
+        }
         public MapComponent Component;
         public IntVec3 Size = new IntVec3(34, 0, 17);
         public GasGrid gasGrid = new GasGrid();
@@ -210,6 +243,8 @@ namespace Verse
         public IntVec3(int x, int y, int z) { this.x = x; this.z = z; }
         public bool InBounds(Map map) => x >= 0 && z >= 0 && x < map.Size.x && z < map.Size.z;
     }
+    public class DefModExtension { }
+    public static class Scribe_Values { public static void Look<T>(ref T value, string label) { } }
     public enum LoadSaveMode { Inactive, Saving, LoadingVars }
     public enum LookMode { Value }
     public static class Scribe { public static LoadSaveMode mode; }
@@ -319,4 +354,15 @@ namespace UnityEngine
     }
     public struct Vector3 { public Vector3(float x, float y, float z) { } }
     public static class Mathf { public static float Abs(float value) => Math.Abs(value); }
+}
+
+
+namespace RimWorld
+{
+    public class BiomeDef
+    {
+        public string defName;
+        public Verse.DefModExtension Extension;
+        public T GetModExtension<T>() where T : Verse.DefModExtension => Extension as T;
+    }
 }

@@ -449,4 +449,5 @@
   <Import Project="TankTheftHarness.targets"/>
   <ItemGroup><Compile Include="HoseShadowHarness.cs"/></ItemGroup>
   <Import Project="HoseShadowHarness.targets"/>
+  <Import Project="DrawHollowHarness.targets"/>
 </Project>

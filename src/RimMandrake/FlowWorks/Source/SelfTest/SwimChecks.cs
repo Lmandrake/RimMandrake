@@ -477,9 +477,13 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string sm = RiverSwitchFlipChecks.Src("RM_SwimMath.cs");
                 RiverSwitchFlipChecks.Has(sm, @"double metres = RM_LevelSolve\.Metres\(SurfaceJudgedDl\(dl\)\);\s*int whole = SurfaceWaterNotches\(dl\);",
                     "DugSwimCode judges the tolerant surface");
-                string dd = RiverSwitchFlipChecks.Src(Path.Combine("Superdeep", "RM_PitDepthDraw.cs"));
-                Assert(dd.Contains("return RM_SwimMath.SurfaceDrawDepth(h, RM_SwimMath.SurfaceWaterNotches(ex.WaterDlAt(c)));"),
-                    "a swimmer is drawn at the surface the climb rule judges");
+                var moat = new DrawHollowHarness.RM_MapComponent_Excavation { Hole = 8, WaterDl = 59870 };
+                var pawn = new DrawHollowHarness.Pawn { Swimming = true };
+                var cell = new DrawHollowHarness.IntVec3();
+                int drawn = DrawHollowHarness.DrawHollow(pawn, moat, cell);
+                Assert(drawn == 2, "a swimmer in the film-debited moat draws two notches down, got " + drawn);
+                pawn.Swimming = false;
+                Assert(DrawHollowHarness.DrawHollow(pawn, moat, cell) == 8, "a non-swimming pawn stays on the floor");
             });
             // Review day 2 (2026-10-17): drowning in wadeable natural water (a downed person in 0.5 m shallows) is an open owner
             // question; it stays shipped ON, but one setting must turn it off ALONE (deep water and pits keep the rule).
@@ -977,6 +981,37 @@ namespace RimMandrake.FlowWorks.SelfTest
             if (x > 0) yield return c - 1;
             if (z + 1 < h) yield return c + w;
             if (z > 0) yield return c - w;
+        }
+    }
+}
+
+namespace RimMandrake.FlowWorks.SelfTest
+{
+    internal static partial class DrawHollowHarness
+    {
+        internal struct IntVec3 { }
+
+        internal sealed class Pawn
+        {
+            public bool Swimming;
+        }
+
+        internal sealed class RM_MapComponent_Excavation
+        {
+            public int Hole;
+            public long WaterDl;
+
+            public int HollowDepthAt(IntVec3 cell) => Hole;
+            public long WaterDlAt(IntVec3 cell) => WaterDl;
+        }
+
+        // The pose decision belongs to the game. Supply its result and exercise the shipping depth selection.
+        private static class Swimming
+        {
+            internal static class RM_Patch_Pawn_SwimPose
+            {
+                public static bool SwimsAt(Pawn pawn, IntVec3 cell) => pawn.Swimming;
+            }
         }
     }
 }

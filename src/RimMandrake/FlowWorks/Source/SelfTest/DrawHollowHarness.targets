@@ -1,0 +1,36 @@
+<Project>
+  <!-- Compile the whole shipping DrawHollow method against the explicit doubles in SwimChecks.cs. -->
+  <UsingTask TaskName="ExtractDrawHollow" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Source ParameterType="System.String" Required="true" />
+      <Output ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        string source = File.ReadAllText(Source);
+        const string signature = "public static int DrawHollow(";
+        int start = source.IndexOf(signature, StringComparison.Ordinal);
+        int open = start < 0 ? -1 : source.IndexOf('{', start + signature.Length);
+        int depth = 0, end = -1;
+        for (int i = open; i >= 0 && i < source.Length; i++)
+        {
+          if (source[i] == '{') depth++;
+          else if (source[i] == '}' && --depth == 0) { end = i; break; }
+        }
+        if (end < 0) { Log.LogError("DrawHollow method missing or unbalanced in " + Source); return false; }
+        Directory.CreateDirectory(Path.GetDirectoryName(Output));
+        File.WriteAllText(Output, "namespace RimMandrake.FlowWorks.SelfTest { internal static partial class DrawHollowHarness {\n"
+            + source.Substring(start, end + 1 - start) + "\n} }");
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="ExtractDrawHollow" BeforeTargets="CoreCompile">
+    <ExtractDrawHollow Source="$(MSBuildProjectDirectory)/../Superdeep/RM_PitDepthDraw.cs"
+                       Output="$(MSBuildProjectDirectory)/$(IntermediateOutputPath)DrawHollow.g.cs"/>
+    <ItemGroup>
+      <Compile Include="$(MSBuildProjectDirectory)/$(IntermediateOutputPath)DrawHollow.g.cs"/>
+    </ItemGroup>
+  </Target>
+</Project>

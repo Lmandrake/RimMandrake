@@ -20,7 +20,8 @@ What must hold in the source (comments and strings blanked):
   2. FinalizeInit calls RegisterBiomeWind() after EnsureInit(): a loaded map gets its biome's wind once its tile exists
      (ExposeData sets `initialized`, so EnsureInit does not run InitWind again after a load).
   3. RegisterBiomeWind() is where the biome's wind is registered.
-Each check is shown able to fail on a planted break of the text. Exit 0 green, 1 red.
+The game smoke harness also runs the shipping load and registration methods with a biome
+whose bearing differs from the default. Exit 0 green, 1 red.
 
     python3 src/RimMandrake/Ignition/selftest_load_never_reads_biome.py
 """
@@ -117,6 +118,12 @@ def main():
         got = faults(w2, c2)
         check("load_never_reads_biome/" + name, changed and any(want in g for g in got),
               "the planted break was %s" % ("not seen: %s" % got if changed else "not plantable (the shipped text lacks the line)"))
+    from selftest_ignition import check_game_smoke, find_dotnet
+
+    dotnet = find_dotnet()
+    check("load_never_reads_biome/behavior", bool(dotnet) and check_game_smoke(dotnet, "load_biome"),
+          "expected zero reads during LoadingVars and the configured bearing after finalization"
+          if dotnet else "dotnet SDK unavailable")
     print("%d fail(s)" % len(fails))
     return 1 if fails else 0
 
