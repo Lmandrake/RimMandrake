@@ -108,7 +108,7 @@ class PowershellTarget:
             parts.append("Copy-Item -LiteralPath %s -Destination (Join-Path $t %s) -Force" % (_q(w), _q(name)))
         r = self._run("; ".join(parts))
         if r.returncode != 0:
-            raise OSError("powershell copy failed: " + (r.stderr or r.stdout).strip()[:300])
+            raise OSError("powershell copy failed: " + " ".join((r.stderr or r.stdout).split()))
 
 
 def make_target(path):
