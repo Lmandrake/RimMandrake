@@ -214,12 +214,12 @@ def main():
     #    our own BiomeDefs (biome_rulings.md: never point our own content at a donor def). In-game visit 1 of Stage 6
     #    read no home at all for either species.
     import re as _re
-    own_biomes = set()
+    own_biomes = {}
     for path in glob.glob(os.path.join(HERE, "..", "*", "Defs", "**", "*.xml"), recursive=True):
         try:
             for bd in ET.parse(path).getroot().iter("BiomeDef"):
                 if bd.findtext("defName"):
-                    own_biomes.add(bd.findtext("defName").strip())
+                    own_biomes[bd.findtext("defName").strip()] = bd
         except ET.ParseError:
             continue
     for dn, hits in biome_hits.items():
@@ -230,6 +230,18 @@ def main():
         m = _re.search(r'BiomeDef\[defName="([^"]+)"\]', hits[0][1])
         if not m or m.group(1) not in own_biomes:
             bad.append(f"{dn}'s home {hits[0][1]} is not one of our own BiomeDefs")
+            continue
+        # The patch is success=Always, so a home biome with no <wildAnimals> node takes the add silently and the
+        # species never spawns wild; a home with no positive animalDensity spawns no wild animal at all.
+        home = own_biomes[m.group(1)]
+        if home.find("wildAnimals") is None:
+            bad.append(f"{dn}'s home {m.group(1)} has no <wildAnimals> node; the Always patch would add nothing")
+        try:
+            density = float((home.findtext("animalDensity") or "").strip())
+        except ValueError:
+            density = 0.0
+        if not math.isfinite(density) or density <= 0:
+            bad.append(f"{dn}'s home {m.group(1)} has no positive animalDensity; no wild animal spawns there")
 
     print(f"METRICS[species_defs]: cases_read={cases} worst_faults={len(bad)} limit=0")
     for line in bad:
