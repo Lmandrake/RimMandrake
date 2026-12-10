@@ -56,12 +56,55 @@ class Refused(Exception):
 
 
 def _git_env() -> dict:
-    """os.environ as of THIS call plus GIT_LITERAL_PATHSPECS=1: every path this tool hands git is a real repo path,
-    never a pattern, so `a[b].txt` must not also match `ab.txt` (review 2026-10-26, SEAT_SYNC_HARDEN_LITERAL_PATHSPECS)."""
-    return {**os.environ, "GIT_LITERAL_PATHSPECS": "1"}
+    """os.environ as of THIS call plus GIT_LITERAL_PATHSPECS=1 and GIT_OPTIONAL_LOCKS=0: every path this tool hands
+    git is a real repo path, never a pattern, so `a[b].txt` must not also match `ab.txt` (review 2026-10-26,
+    SEAT_SYNC_HARDEN_LITERAL_PATHSPECS), and read-only git calls never contend on .git/index.lock."""
+    return {**os.environ, "GIT_LITERAL_PATHSPECS": "1", "GIT_OPTIONAL_LOCKS": "0"}
 
 
 GIT_TIMEOUT_S = float(os.environ.get("SEAT_SYNC_GIT_TIMEOUT", "300"))   # one git call (fetch/push included); bounded, never a stall
+
+# Transient lock retry bounds for index/ref mutations and fetch. Danger guarded: an unbounded wait hangs rm-seat-sync.lock
+# when a killed git leaves a stale .git/index.lock (same danger as publish.py LOCK_WAIT_S), while zero retries abort
+# mid-move under normal timer traffic in /home/mandrake/rm/dispatch (2026-12-09 23:11:53 PST: read-tree -m -u succeeded
+# and reset --mixed hit index.lock, leaving 5 files staged under unmoved HEAD; 23:43:33 PST: concurrent fetch lost ref
+# update). 12 tries (~3.25 s) outlasts a peer git status/commit (~0.1-1 s) without stalling on a stale lock.
+LOCK_RETRY_TRIES = 12
+LOCK_RETRY_STEP_S = 0.05
+LOCK_RETRY_CAP_S = 0.5
+FETCH_RETRY_TRIES = 5
+
+
+def _is_lock_error(msg: str) -> bool:
+    low = msg.lower()
+    return ("index.lock" in low
+            or "cannot lock ref" in low
+            or "incorrect old value" in low
+            or ("unable to create" in low and ".lock" in low))
+
+
+def _run_lock_retry(g: "Git", *a, inp: str | None = None, tries: int = LOCK_RETRY_TRIES) -> str:
+    for attempt in range(tries):
+        try:
+            return g.run(*a, inp=inp)
+        except Refused as e:
+            if attempt + 1 < tries and _is_lock_error(str(e)):
+                time.sleep(min(LOCK_RETRY_STEP_S * (attempt + 1), LOCK_RETRY_CAP_S))
+                continue
+            raise
+
+
+def _fetch(g: "Git") -> None:
+    """Fetch origin serialized on publish-fetch.lock (shared with publish._fetch) and retrying transient ref-update
+    races ('incorrect old value provided', 'cannot lock ref', '.lock')."""
+    gd = g.run("rev-parse", "--absolute-git-dir").strip()
+    lk_path = os.path.join(gd, "publish-fetch.lock")
+    fd = os.open(lk_path, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        _run_lock_retry(g, "fetch", "-q", "origin", tries=FETCH_RETRY_TRIES)
+    finally:
+        os.close(fd)
 
 
 def _run_group(argv, inp=None, **kw):
@@ -342,9 +385,20 @@ def reset_keep(g: Git, head: str, target: str, keep: list[str] | None = None, pr
     return note
 
 
+def _index_entries(g: Git, paths: list[str]) -> dict[str, str]:
+    """path -> 'mode blob' currently in .git/index for each path in `paths` (absent paths omitted)."""
+    out: dict[str, str] = {}
+    for i in range(0, len(paths), 500):
+        for rec in g.lines("ls-files", "-s", "-z", "--", *paths[i:i + 500]):
+            meta, p = rec.split("\t", 1)
+            mode, sha = meta.split()[:2]
+            out[p] = f"{mode} {sha}"
+    return out
+
+
 def _reset_worktree(g: Git, head: str, target: str, protected) -> None:
     if not protected:
-        g.run("reset", "-q", "--keep", target)
+        _run_lock_retry(g, "reset", "-q", "--keep", target)
         return
     # Use the target's entries on both sides of the worktree update for protected paths. Git then carries their
     # working files through even when the target deletes a path. The mixed reset updates only the index and refs.
@@ -354,8 +408,32 @@ def _reset_worktree(g: Git, head: str, target: str, protected) -> None:
         g.run("reset", "-q", target, "--pathspec-from-file=-", "--pathspec-file-nul",
               inp="\0".join(sorted(protected)) + "\0", index=index)
         base = g.run("write-tree", index=index).strip()
-    g.run("read-tree", "-m", "-u", base, target)
-    g.run("reset", "-q", "--mixed", "--no-refresh", target)
+    diff_bt = g.lines("diff-tree", "-r", "--name-only", "-z", "--no-renames", base, target)
+    pre_idx = _index_entries(g, diff_bt) if diff_bt else {}
+    _run_lock_retry(g, "read-tree", "-m", "-u", base, target)
+    try:
+        _run_lock_retry(g, "reset", "-q", "--mixed", "--no-refresh", target)
+    except Refused as e:
+        # read-tree -m -u already wrote target's non-protected files into both .git/index and the working tree without
+        # moving HEAD. If reset --mixed refused before moving HEAD to target, roll back only the paths read-tree moved
+        # (pre_idx != target), leaving protected paths and carried items untouched for reset_merging's own rollback
+        # (Archmagi 2026-12-09 23:11:53 PST: OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW).
+        if g.run("rev-parse", "HEAD", check=False).strip() != target and diff_bt:
+            target_entries = g.entries(target, diff_bt)
+            to_revert = [p for p in diff_bt if pre_idx.get(p) != target_entries.get(p)]
+            if to_revert:
+                try:
+                    with tempfile.TemporaryDirectory(prefix="rm-sync-rollback-",
+                                                     dir=os.path.dirname(sync_lock_path(g))) as tmp:
+                        rb_index = os.path.join(tmp, "index")
+                        g.run("read-tree", target, index=rb_index)
+                        g.run("reset", "-q", base, "--pathspec-from-file=-", "--pathspec-file-nul",
+                              inp="\0".join(sorted(to_revert)) + "\0", index=rb_index)
+                        rollback_tree = g.run("write-tree", index=rb_index).strip()
+                    _run_lock_retry(g, "read-tree", "-m", "-u", target, rollback_tree)
+                except Refused as rbe:
+                    raise Refused(f"{e} (rollback of worktree/index after read-tree also failed: {rbe})") from e
+        raise
 
 
 def _reset_keep_moved(g: Git, head: str, target: str, keep: list[str], protected=()) -> str:
@@ -372,11 +450,12 @@ def _reset_keep_moved(g: Git, head: str, target: str, keep: list[str], protected
             dst.parent.mkdir(parents=True, exist_ok=True)
             os.rename(os.path.join(g.repo, k), dst)
             moved.append(k)
-        g.run("rm", "-q", "--cached", "--ignore-unmatch", "--pathspec-from-file=-", "--pathspec-file-nul", inp=nul)
+        _run_lock_retry(g, "rm", "-q", "--cached", "--ignore-unmatch", "--pathspec-from-file=-", "--pathspec-file-nul",
+                        inp=nul)
         try:
             _reset_worktree(g, head, target, protected)
         except Refused:
-            g.run("reset", "-q", "--pathspec-from-file=-", "--pathspec-file-nul", inp=nul)
+            _run_lock_retry(g, "reset", "-q", "--pathspec-from-file=-", "--pathspec-file-nul", inp=nul)
             raise
     finally:
         stuck = [k for k in moved if not _restore_noreplace(aside / k, Path(g.repo) / k)]
@@ -815,15 +894,18 @@ def reset_merging(g: Git, head: str, target: str, keep: list[str] | None = None,
         if g.run("rev-parse", "HEAD").strip() != head:
             raise Refused(f"HEAD moved under the merge of {len(items)} dirty file(s); not resetting. Nothing was lost; "
                           f"re-run.")
-        g.run("update-index", "-z", "--index-info",
-              inp="".join(f"{it['mode']} {it['blob']}\t{it['path']}\0" for it in items))
+        _run_lock_retry(g, "update-index", "-z", "--index-info",
+                        inp="".join(f"{it['mode']} {it['blob']}\t{it['path']}\0" for it in items))
         try:
             note = reset(g, head, target, keep)
-        except Refused:
+        except Refused as re_err:
             if g.run("rev-parse", "HEAD").strip() == head:   # only the old HEAD owns the pre-carry index
                 back = "".join((f"{it['index'].split()[0]} {it['index'].split()[1]}\t{it['path']}\0" if it["index"]
                                 else f"0 {'0' * 40}\t{it['path']}\0") for it in items)
-                g.run("update-index", "-z", "--index-info", inp=back)
+                try:
+                    _run_lock_retry(g, "update-index", "-z", "--index-info", inp=back)
+                except Refused as ue:
+                    raise Refused(f"{re_err} (index restore for carried paths also failed: {ue})") from re_err
             raise
     except Refused as e:
         # Undo only while HEAD is still the one we carried from. A concurrent checkout can write the same bytes
@@ -1055,7 +1137,7 @@ def _main_locked(g, a) -> int:
 def _sync(g, a, seat, runner=None):
     try:
         if not a.no_fetch:
-            g.run("fetch", "-q", "origin")
+            _fetch(g)
         overlay = None
         if runner is not None:
             head = g.run("rev-parse", "HEAD").strip()

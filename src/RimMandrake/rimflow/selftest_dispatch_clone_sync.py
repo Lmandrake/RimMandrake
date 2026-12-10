@@ -697,6 +697,111 @@ def t_stale_clone_names_sync_cause():
            "stale_clone_names_sync_cause: no cause clause when clone_sync is absent (%s)" % plain)
 
 
+def t_sync_clone_survives_reset_lock_and_fetch_race():
+    """OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW (Archmagi 2026-12-09 23:11:53 PST and 23:43:33 PST):
+    Under verified_pointer protected paths, a failed reset --mixed after read-tree -m -u base target must roll back
+    read-tree's index/worktree changes (and retry transient .git/index.lock contention) instead of leaving target blobs
+    staged under an unmoved HEAD where every next sync_clone wedges on 'really overlap upstream's change'. Concurrent
+    fetch ref-update races ('incorrect old value provided') also retry cleanly."""
+    import json as _json
+    utils_dir = os.path.join(os.path.dirname(HERE), "Utils")
+    if utils_dir not in sys.path:
+        sys.path.insert(0, utils_dir)
+    import seat_sync as SS
+
+    fx = Fixture("CloneSyncResetLockFixture")
+    code_rel = "src/RimMandrake/rimflow/protected_guard_mod.py"
+    shard_rel = "infrastructure/state/ledger/events/OWNER.jsonl"
+    ctrl_rel = "infrastructure/state/control/snapshot.json"
+    add_rel = "design/specs/reset_rollback_probe.md"
+    rm_root = os.path.join(fx.tmp, "rm_root")
+    ptr_file = os.path.join(rm_root, "tip-check", "pointer.json")
+    os.makedirs(os.path.dirname(ptr_file), exist_ok=True)
+    saved_root = os.environ.get("PUBLISH_RM_ROOT")
+    saved_step = getattr(SS, "LOCK_RETRY_STEP_S", None)
+    try:
+        os.environ["PUBLISH_RM_ROOT"] = rm_root
+        _peer_writes(fx, code_rel, "verified v1\n", "fixture: add protected code")
+        _peer_writes(fx, shard_rel, '{"e":1}\n', "fixture: add OWNER shard")
+        _peer_writes(fx, ctrl_rel, '{"rev":1}\n', "fixture: add snapshot")
+        fx.git(fx.peer, "pull", "-q", "--ff-only", "origin", "main")
+        ptr_sha = fx.git(fx.peer, "rev-parse", "HEAD")
+        with open(ptr_file, "w", encoding="utf-8") as fh:
+            _json.dump({"sha": ptr_sha, "at": "2026-12-10T07:00:00+00:00", "why": "fixture"}, fh)
+        fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        fx.git(fx.root, "config", "rm.runsVerified", "true")
+
+        # Advance origin: protected code + union shard + modified control file + added spec file.
+        _peer_writes(fx, code_rel, "unverified v2\n", "fixture: unverified code change")
+        _peer_writes(fx, shard_rel, '{"e":1}\n{"e":2}\n', "fixture: shard append 2")
+        _peer_writes(fx, ctrl_rel, '{"rev":2}\n', "fixture: snapshot rev 2")
+        _peer_writes(fx, add_rel, "# added spec\n", "fixture: add spec")
+
+        head_before = fx.git(fx.root, "rev-parse", "HEAD")
+        real_run = SS.Git.run
+
+        def fail_mixed(self, *a, **kw):
+            if len(a) >= 3 and a[0] == "reset" and "--mixed" in a:
+                raise SS.Refused("git reset -q --mixed failed: fatal: simulated ref failure")
+            return real_run(self, *a, **kw)
+
+        SS.Git.run = fail_mixed
+        try:
+            rc_fail = SS.main(["--repo", fx.root])
+        finally:
+            SS.Git.run = real_run
+
+        staged = [p for p in (fx.git(fx.root, "diff", "--cached", "--name-only", "HEAD") or "").splitlines() if p]
+        ok(rc_fail == 1 and fx.git(fx.root, "rev-parse", "HEAD") == head_before,
+           "sync_clone_survives_reset_lock_and_fetch_race: simulated reset --mixed refusal leaves HEAD unmoved")
+        ok(not staged and not os.path.exists(os.path.join(fx.root, add_rel)),
+           "sync_clone_survives_reset_lock_and_fetch_race: rollback leaves no staged files or stray added file "
+           "(staged=%r, added_exists=%s)" % (staged, os.path.exists(os.path.join(fx.root, add_rel))))
+
+        # Origin advances again on shard + control file, then transient index.lock + fetch race happen during sync.
+        _peer_writes(fx, shard_rel, '{"e":1}\n{"e":2}\n{"e":3}\n', "fixture: shard append 3")
+        _peer_writes(fx, ctrl_rel, '{"rev":3}\n', "fixture: snapshot rev 3")
+
+        fetch_races, lock_races = [0], [0]
+
+        def flaky(self, *a, **kw):
+            if a and a[0] == "fetch" and fetch_races[0] < 1:
+                fetch_races[0] += 1
+                raise SS.Refused(
+                    "git fetch -q origin failed: error: fetching ref refs/remotes/origin/main failed: "
+                    "incorrect old value provided"
+                )
+            if len(a) >= 3 and a[0] == "reset" and "--mixed" in a and lock_races[0] < 1:
+                lock_races[0] += 1
+                raise SS.Refused(
+                    "git reset -q --mixed failed: fatal: Unable to create '%s/.git/index.lock': File exists." % fx.root
+                )
+            return real_run(self, *a, **kw)
+
+        SS.Git.run = flaky
+        if saved_step is not None:
+            SS.LOCK_RETRY_STEP_S = 0.001
+        try:
+            rc_ok = SS.main(["--repo", fx.root])
+        finally:
+            SS.Git.run = real_run
+            if saved_step is not None:
+                SS.LOCK_RETRY_STEP_S = saved_step
+
+        counts = fx.git(fx.root, "rev-list", "--left-right", "--count", "HEAD...origin/main")
+        ok(rc_ok == 0 and counts == "0\t0" and fetch_races[0] == 1 and lock_races[0] == 1,
+           "sync_clone_survives_reset_lock_and_fetch_race: clone moves level through transient fetch/index.lock "
+           "(rc=%d, counts=%r, fetch_races=%d, lock_races=%d)" % (rc_ok, counts, fetch_races[0], lock_races[0]))
+        ok(open(os.path.join(fx.root, code_rel), encoding="utf-8").read() == "verified v1\n",
+           "sync_clone_survives_reset_lock_and_fetch_race: protected code keeps verified pointer bytes")
+    finally:
+        if saved_root is None:
+            os.environ.pop("PUBLISH_RM_ROOT", None)
+        else:
+            os.environ["PUBLISH_RM_ROOT"] = saved_root
+        fx.close()
+
+
 def main(argv):
     global MD
     if "--at" in argv:
@@ -717,6 +822,7 @@ def main(argv):
         t_restore_deleted_leaves_the_verified_overlay()
         t_restore_deleted_names_a_git_fault()
         t_stale_clone_names_sync_cause()
+        t_sync_clone_survives_reset_lock_and_fetch_race()
     finally:
         for k, v in saved.items():
             if v is not None:

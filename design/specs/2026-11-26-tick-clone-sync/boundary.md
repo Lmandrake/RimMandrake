@@ -91,5 +91,14 @@ shard, and the clone moved only when some other landing from it happened to run.
   empty cause clause is added. Incident: on 2026-12-09 the dispatch clone stood behind for over 36 minutes on an
   overlay import mismatch while the `stale_clone` line named only the behind count
   (`RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE`).
+- **sync-clone-survives-reset-lock-and-fetch-race.** When a runner clone moves under `verified_pointer` protected
+  paths, `seat_sync._reset_worktree` retries transient `.git/index.lock` contention on `read-tree`, `reset --mixed`,
+  and `update-index`. If `reset --mixed` still refuses before `HEAD` moves, `_reset_worktree` rolls back
+  `read-tree -m -u`'s index and working-tree changes so no target blobs stay staged under the old `HEAD`.
+  `seat_sync` also takes `publish-fetch.lock` and retries transient `incorrect old value provided` or
+  `cannot lock ref` fetch races. Incident: on 2026-12-09 23:11:53 PST on Archmagi, a failed `reset --mixed` after
+  `read-tree -m -u` left five `d56dcaeba2` files staged under `70648074da` and wedged `/home/mandrake/rm/dispatch`
+  73 commits behind. At 23:43:33 PST an unlocked `git fetch` also refused on `incorrect old value provided`
+  (`OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW`).
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

@@ -2383,6 +2383,155 @@ def t_runner_displaced_move_keeps_overlay_recorded():
        "refusal before HEAD moves leaves rm-verified-overlay.json untouched")
 
 
+def t_runner_reset_worktree_rolls_back_on_mixed_reset_failure():
+    """OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW (Archmagi 2026-12-09 23:11:53 PST):
+    When _reset_worktree runs under overlay.protected, read-tree -m -u base target writes target's files to both
+    .git/index and the working tree before reset --mixed moves HEAD. If reset --mixed fails:
+      1) transient .git/index.lock contention is retried and completes the move cleanly;
+      2) a persistent refusal before HEAD moves rolls back every non-protected, non-carried path read-tree moved
+         (added, modified, deleted) in both .git/index and the working tree, keeping protected pointer bytes,
+         carried union-shard inodes, and unrelated dirty edits intact, so later syncs move level instead of wedging
+         on a third version in the index;
+      3) seat_sync retries transient fetch ref-update races ('incorrect old value provided')."""
+    fresh_root()
+    origin, work, runner, _ = runner_fixture()
+    git(runner, "config", VP.MARK_KEY, "true")
+    import seat_sync
+
+    def land_work(files, msg, deletes=()):
+        for rel, body in files.items():
+            write(os.path.join(work, rel), body)
+        for rel in deletes:
+            p = os.path.join(work, rel)
+            if os.path.exists(p):
+                os.remove(p)
+        git(work, "add", "-A")
+        git(work, "commit", "-qm", msg)
+        git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    code_rel = "src/RimMandrake/Utils/overlaid_guard.py"
+    shard_rel = "infrastructure/state/ledger/events/OWNER.jsonl"
+    mod_rel = "infrastructure/state/control/snapshot.json"
+    del_rel = "infrastructure/state/old_note.txt"
+    add_rel = "design/specs/pointer_new_design.md"
+    unrel_rel = "infrastructure/state/unrelated_dirty.txt"
+
+    pointer = land_work({
+        ".gitattributes": "infrastructure/state/ledger/events/*.jsonl merge=union\n",
+        code_rel: "ptr v1\n",
+        shard_rel: '{"e":1}\n',
+        mod_rel: '{"rev":1}\n',
+        del_rel: "old note\n",
+        unrel_rel: "base unrelated\n",
+    }, "pointer")
+    VP.write(pointer, ROOT)
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0, "initial runner sync to pointer passes: %s" % out[-200:])
+
+    # Unrelated dirty edit that must survive rollback untouched.
+    write(os.path.join(runner, unrel_rel), "local unrelated edit\n")
+
+    # Upstream advances: changes protected code, appends to shard, adds add_rel, modifies mod_rel, deletes del_rel.
+    head_before = git(runner, "rev-parse", "HEAD")
+    shard_ino_before = os.stat(os.path.join(runner, shard_rel)).st_ino
+    c1 = land_work({
+        code_rel: "unverified v2\n",
+        shard_rel: '{"e":1}\n{"e":2}\n',
+        mod_rel: '{"rev":2}\n',
+        add_rel: "# added by c1\n",
+    }, "c1 upstream changes", deletes=(del_rel,))
+
+    # 1) Persistent reset --mixed failure after read-tree -m -u succeeded: rollback must restore index & worktree.
+    real_git_run = seat_sync.Git.run
+    mixed_calls = []
+
+    def fail_mixed_reset(self, *a, **kw):
+        if len(a) >= 3 and a[0] == "reset" and "--mixed" in a:
+            mixed_calls.append(a)
+            raise seat_sync.Refused("git reset -q --mixed failed: fatal: simulated ref lock refusal")
+        return real_git_run(self, *a, **kw)
+
+    seat_sync.Git.run = fail_mixed_reset
+    try:
+        rc1, out1 = quiet(seat_sync.main, ["--repo", runner])
+    finally:
+        seat_sync.Git.run = real_git_run
+
+    ok(rc1 == 1 and mixed_calls, "simulated reset --mixed refusal fails sync (rc=%d, calls=%d): %s"
+       % (rc1, len(mixed_calls), out1[-200:]))
+    ok(git(runner, "rev-parse", "HEAD") == head_before, "HEAD stayed at head_before after reset --mixed failure")
+    staged_after = git(runner, "diff", "--cached", "--name-only", "HEAD").splitlines()
+    ok(not staged_after, "no files remain staged in .git/index after reset --mixed rollback: %r" % (staged_after,))
+    ok(not os.path.exists(os.path.join(runner, add_rel)),
+       "added file %s was removed from worktree on rollback" % add_rel)
+    ok(read(os.path.join(runner, mod_rel)) == '{"rev":1}\n',
+       "modified file %s was restored to head bytes on rollback" % mod_rel)
+    ok(os.path.exists(os.path.join(runner, del_rel)) and read(os.path.join(runner, del_rel)) == "old note\n",
+       "deleted file %s was restored to head bytes on rollback" % del_rel)
+    ok(read(os.path.join(runner, shard_rel)) == '{"e":1}\n'
+       and os.stat(os.path.join(runner, shard_rel)).st_ino == shard_ino_before,
+       "carried union shard %s rolled back to head bytes keeping its inode" % shard_rel)
+    ok(read(os.path.join(runner, code_rel)) == "ptr v1\n",
+       "protected code %s kept verified pointer bytes on rollback" % code_rel)
+    ok(read(os.path.join(runner, unrel_rel)) == "local unrelated edit\n",
+       "unrelated dirty edit %s stayed untouched on rollback" % unrel_rel)
+
+    # Origin advances again on the same files (the exact sequence that wedged Archmagi on 2026-12-09).
+    c2 = land_work({
+        shard_rel: '{"e":1}\n{"e":2}\n{"e":3}\n',
+        mod_rel: '{"rev":3}\n',
+    }, "c2 further upstream edits")
+
+    # 2) Transient index.lock on reset --mixed + transient fetch race both retry and complete cleanly.
+    fetch_fails = [0]
+    lock_fails = [0]
+    saved_step = getattr(seat_sync, "LOCK_RETRY_STEP_S", None)
+
+    def flaky_locks(self, *a, **kw):
+        if a and a[0] == "fetch" and fetch_fails[0] < 2:
+            fetch_fails[0] += 1
+            raise seat_sync.Refused(
+                "git fetch -q origin failed: error: fetching ref refs/remotes/origin/main failed: "
+                "incorrect old value provided"
+            )
+        if len(a) >= 3 and a[0] == "reset" and "--mixed" in a and lock_fails[0] < 2:
+            lock_fails[0] += 1
+            raise seat_sync.Refused(
+                "git reset -q --mixed failed: fatal: Unable to create '%s/.git/index.lock': File exists." % runner
+            )
+        return real_git_run(self, *a, **kw)
+
+    seat_sync.Git.run = flaky_locks
+    if saved_step is not None:
+        seat_sync.LOCK_RETRY_STEP_S = 0.001
+    try:
+        rc2, out2 = quiet(seat_sync.main, ["--repo", runner])
+    finally:
+        seat_sync.Git.run = real_git_run
+        if saved_step is not None:
+            seat_sync.LOCK_RETRY_STEP_S = saved_step
+
+    ok(rc2 == 0 and fetch_fails[0] == 2 and lock_fails[0] == 2,
+       "transient fetch race and index.lock on reset --mixed retry and succeed (rc=%d, f=%d, l=%d): %s"
+       % (rc2, fetch_fails[0], lock_fails[0], out2[-250:]))
+    ok(git(runner, "rev-parse", "HEAD") == c2, "runner moved level to c2 after retry")
+    ok(read(os.path.join(runner, code_rel)) == "ptr v1\n" and code_rel in VP.laid_paths(runner),
+       "protected code kept verified pointer bytes and overlay record after retry")
+    ok(read(os.path.join(runner, mod_rel)) == '{"rev":3}\n' and read(os.path.join(runner, add_rel)) == "# added by c1\n"
+       and not os.path.exists(os.path.join(runner, del_rel)),
+       "data files hold c2 bytes after retry")
+    ok(read(os.path.join(runner, unrel_rel)) == "local unrelated edit\n",
+       "unrelated dirty edit survived sync")
+
+    # 3) Stays green: a real dirty overlap on mod_rel still refuses and keeps local bytes.
+    write(os.path.join(runner, mod_rel), '{"rev":999,"local":true}\n')
+    land_work({mod_rel: '{"rev":4}\n'}, "c3 conflicting edit")
+    rc3, out3 = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc3 == 1 and "overlap" in out3 and read(os.path.join(runner, mod_rel)) == '{"rev":999,"local":true}\n',
+       "real dirty overlap still refuses and preserves local bytes (rc=%d): %s" % (rc3, out3[-200:]))
+
+
 def t_runner_clone_holds_rules_with_their_code():
     fresh_root()
     origin, work, runner, _ = runner_fixture()
@@ -2818,6 +2967,7 @@ def main():
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_displaced_move_keeps_overlay_recorded,
+             t_runner_reset_worktree_rolls_back_on_mixed_reset_failure,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

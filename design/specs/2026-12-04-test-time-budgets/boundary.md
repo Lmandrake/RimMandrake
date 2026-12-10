@@ -341,6 +341,18 @@ A check holds a place inside a budget by its record: real catches per second of 
   on Archmagi, displaced ledger commits `6a2d4325ac` and `d454c938a8` aborted `seat_sync` after moving `HEAD` past
   `bf924e4eda`, skipping `overlay.apply()` so `rm-verified-overlay.json` missed 4 newly-protected files and
   `restore_stale` exposed unverified code (`OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW`).
+- **runner_reset_worktree_rolls_back_on_mixed_reset_failure.** In `seat_sync._reset_worktree` under
+  `overlay.protected`, transient `.git/index.lock` or ref-lock contention on `read-tree`, `reset --mixed`, or
+  `update-index` is retried so brief concurrent git locks complete the branch move. If `reset --mixed` still refuses
+  before `HEAD` moves to `target`, `_reset_worktree` rolls back every non-protected, non-carried path that
+  `read-tree -m -u` added, modified, or deleted (restoring both `.git/index` and the working tree to `head`), while
+  leaving `overlay.protected` paths at their verified pointer bytes, carried union shards to `reset_merging`'s own
+  inode-preserving rollback, and unrelated dirty edits untouched, so a later sync moves level instead of wedging on a
+  third version in the index. `seat_sync` also serializes `git fetch` on `publish-fetch.lock` and retries transient
+  `incorrect old value provided` / `cannot lock ref` races. Incident: on 2026-12-09 23:11:53 PST on Archmagi,
+  `read-tree -m -u` wrote `d56dcaeba2`'s files (`design.md`, `acts.jsonl`, `snapshot.json`, `OWNER.jsonl`,
+  `UNSEATED.jsonl`) into `.git/index` and the worktree while `reset --mixed` failed under `HEAD` `70648074da`, wedging
+  `/home/mandrake/rm/dispatch` 73 commits behind (`OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW`).
 - **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (today
   `ops_watch_rules.json`, read by `ops_watch.py`) takes the pointer's bytes while its code is held back, so old code
   never reads new rules. A change of the rules alone stays the newest. Such a file holds no pause and no hold.
