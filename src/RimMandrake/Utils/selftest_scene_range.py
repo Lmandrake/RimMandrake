@@ -73,6 +73,36 @@ class RangeTests(unittest.TestCase):
             self.assertEqual(game.calls[0][0], 'build')
             self.assertNotIn(('load', 'stale'), game.calls)
 
+    def test_live_plan_edit_invalidates_range_fingerprint(self):
+        from unittest.mock import patch
+        import range_live
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            version = root / 'design' / 'concepts' / 'Example' / 'version'
+            version.mkdir(parents=True)
+            for name in ('range.json', 'locked_bars.json', 'small_list.json'):
+                (version / name).write_text('{}', encoding='utf-8')
+
+            module = root / 'example_scene.py'
+            module.write_text('', encoding='utf-8')
+            specification = spec()
+            for row in specification['scenes']:
+                row['module'] = module.name
+
+            source = root / 'src' / 'RimMandrake'
+            source.mkdir(parents=True)
+            utils = source / 'Utils'
+            utils.symlink_to(range_live.HERE, target_is_directory=True)
+            (source / 'bridgetools').symlink_to(range_live.HERE.parent / 'bridgetools', target_is_directory=True)
+
+            plan = version / 'live_plan.md'
+            plan.write_text('# Live plan\n- Bar a: wall remains intact.\n', encoding='utf-8')
+            with patch.object(range_live, 'HERE', utils):
+                before = range_live.input_hash(root, 'Example', specification)
+                plan.write_text('# Live plan\n- Bar a: wall loses no hit points.\n', encoding='utf-8')
+                self.assertNotEqual(before, range_live.input_hash(root, 'Example', specification))
+
     def test_rehearsal_records_each_bar(self):
         game = Game()
         out = R.rehearse(game, spec(), 'hash')
