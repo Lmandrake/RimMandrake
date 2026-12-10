@@ -37,7 +37,7 @@
           <ThingDef ParentName="RM_WreckFamily_Carapace" MayRequire="mandrake.rm.biomes">
             <defName>RUT_FallLineWreckCarapace</defName>
             <label>fallen Imperial droid shell</label>
-            <description>The black shell of an Imperial service droid, thrown clear of whatever it fell in. Its photoreceptor is dark, but the casing is whole. Deconstruct it for valuable resources.</description>
+            <description>The black shell of an Imperial service droid, thrown clear of whatever it fell in. Its photoreceptor is dark and its casing is split down one side. Deconstruct it for valuable resources.</description>
             <graphicData>
               <texPath>Things/Building/Wrecks/RUT_FallLineWreckCarapace</texPath>
             </graphicData>
