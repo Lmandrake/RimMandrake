@@ -15,6 +15,8 @@ import io
 import json
 import os
 import sys
+import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -23,8 +25,9 @@ import gss_reset_all_live as G  # noqa: E402
 
 
 class Fake:
-    def __init__(self, fault=None):
+    def __init__(self, fault, screenshot):
         self.fault, self.mod, self.frame = fault, None, 0
+        self.screenshot = screenshot
         self.vals = {}
         for c in P.CASES:
             self.vals[(c["settings"], c["master"][0])] = "True"
@@ -73,32 +76,40 @@ class Fake:
                 self.vals[(s, which)] = "False" if self.vals[(s, which)] == "True" else "True"
             return {"success": True}
         if tool == "rimworld/take_screenshot":
-            return {"success": True, "path": None}
+            return {"success": True, "path": self.screenshot}
         return {"success": True}
 
 
 def run(fault):
-    f = Fake(fault)
-    G.connect = lambda: f.call
-    P.G.connect = G.connect
-    P.time.sleep = lambda s: None
-    out = os.path.join(os.environ.get("TMPDIR", "/tmp"), "skit_a2_selftest_%s" % (fault or "honest"), "A2.json")
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        sys.argv = ["x", out]
-        rc = P.main()
-    with open(out) as h:
-        rep = json.load(h)
-    return rc, rep, f.vals == f.before, buf.getvalue()
+    with tempfile.TemporaryDirectory(prefix="skit_a2_selftest_") as temp:
+        root = Path(temp)
+        screenshot = root / "bridge.png"
+        screenshot_bytes = b"bridge screenshot fixture"
+        screenshot.write_bytes(screenshot_bytes)
+        f = Fake(fault, str(screenshot) if fault is None else None)
+        G.connect = lambda: f.call
+        P.G.connect = G.connect
+        P.time.sleep = lambda s: None
+        out = root / "report" / "A2.json"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            sys.argv = ["x", str(out)]
+            rc = P.main()
+        with out.open() as h:
+            rep = json.load(h)
+        captures = [out.parent / ("%s_%s.png" % (case["name"], tag))
+                    for case in P.CASES for tag in ("off", "tooltip")]
+        captured = all(path.is_file() and path.read_bytes() == screenshot_bytes for path in captures)
+        return rc, rep, f.vals == f.before, captured, buf.getvalue()
 
 
 def main():
     bad = []
 
     def expect(fault, rc_want, test):
-        rc, rep, restored, text = run(fault)
-        ok = rc == rc_want and test(rep) and restored
-        print("%-9s rc=%d verdict=%s restored=%s %s" % (fault or "honest", rc, rep.get("verdict"), restored, "ok" if ok else "WRONG"))
+        rc, rep, restored, captured, text = run(fault)
+        ok = rc == rc_want and test(rep) and restored and (fault is not None or captured)
+        print("%-9s rc=%d verdict=%s restored=%s captures=%s %s" % (fault or "honest", rc, rep.get("verdict"), restored, captured, "ok" if ok else "WRONG"))
         if not ok:
             bad.append(fault or "honest")
             print(text[-1500:])

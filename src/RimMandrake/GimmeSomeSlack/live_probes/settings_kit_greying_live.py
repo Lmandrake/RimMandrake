@@ -46,11 +46,12 @@ def is_true(v):
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else None
     out_dir = os.path.dirname(os.path.abspath(out_path)) if out_path else None
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     report = {"started": time.strftime("%Y-%m-%dT%H:%M:%S"), "cases": {}, "unmeasured": [], "errors": []}
 
     def save():
         if out_path:
-            os.makedirs(out_dir, exist_ok=True)
             with open(out_path, "w", encoding="utf-8") as h:
                 json.dump(report, h, indent=1, default=str)
 
