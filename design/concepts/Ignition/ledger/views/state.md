@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":30112,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959} body_sha256=f98e12ea2a2a40b172a28b3b469372d5e71fa455cba68c19b05071de3c33ce5e -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":30112,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"STEWARD":1256} body_sha256=197ccff40ef195cccff046caec9e1586c88a74975a117e37136907ddf0d3da30 -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage blind_challenge · 257 events in 18 shards · reducer 1
+version 0.2.0 · stage blind_challenge · 258 events in 19 shards · reducer 1
 holder lease run-1796583631, token 21, last active 2026-12-06T19:13:09Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 608468 of ceiling 400000 — ROTATE DUE
 
@@ -9,7 +9,7 @@ holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 608468 of ceiling 4
 - next: let the Dispatch tick autoexit Ignition 0.2.0 to blind_challenge
 - ruled out: STOPPED EARLY, PIPELINE DEFECT: the bar waited on Pyrelands (WRONG KIND OF WORK), now a filled record gap
 
-## Open findings (11)
+## Open findings (12)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
   proposed fix: Use the locked [Ignition plan](../../../design/concepts/Ignition/plan.md), the contracts, the test table and the walk stations. Start when the Conductor admits the version after its readiness list reads READY. One holder builds the complete version through the report cards with its usual stops and independent looks.
   accept: Pass the shipped-kernel and census checks and make each locked bar's selected scene runnable. - Record each later card's evidence on the actual build. A new check catches its planted fault before acceptance.
@@ -43,6 +43,9 @@ holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 608468 of ceiling 4
 - finding:RIMMANDRAKE_WRITE_ELEMENT_SUBTITLES_FLOWWORKS_IGNITION_HE_RULED [claimed_fixed, problem] by BACKFILL, 2026-12-02T20:23:40Z: Owed by the Conductor: write his ruling of about 9:08 PM PST 2026-11-30 into the designs. The two mods keep their names and each carries a subtitle of its elements: 'FlowWorks: Earth & Water' and 'Ignition: Fire & Air'.
   accept: none, an owed design text
   holder: 'FlowWorks: Earth & Water' and 'Ignition: Fire & Air' (adc34f981189)
+- finding:RIMMANDRAKE_BOUND_IGNITION_WILDFIRE_MAPCOMP_STALLS_ONE_SECOND [open, problem] by STEWARD, 2026-12-10T14:47:01Z: On a 2255-fire Pyrelands wildfire (J20261210T131902Z-e8967f.a1, tick 431001), jawa/map_comp_timing measured RM_IgnitionMapComponent at 1709.6 ms/125 ticks (99% of mapComp, maxMs 631.54; TPS log 631-1305 ms every 60 ticks, 22.6 TPS). WriteAirFields WallBetween and ShowAsh full-set scans dominate.
+  proposed fix: Stagger or bound Air.WriteAirFields plume evaluation and track dirty cells in HeatAshSky.ShowAsh so a 2000-fire Pyrelands wildfire avoids 600-1300 ms 60-tick stalls.
+  accept: jawa/map_comp_timing over 120 ticks on a 2000-fire Pyrelands wildfire map reports RM_IgnitionMapComponent maxMs below 100 ms plus an offline benchmark on RM_PlumeKernel and RM_AshKernel.
 
 ## Traps (2) — what a reader would otherwise get wrong
 - trap:ash-burial-keeps-sand-eligibility (Source/Game/HeatAshSky.cs BuryAt; scenes/sc_ash.py): Ash keeps Moving Dunes' sand eligibility (plan.md §Scope): nothing in the home area, storage, forbidden or reserved is buried. An ash scene stages its stacks out of the home area (OutsideHome fixture); 'nothing buried' on a staged home area is SITE, never MOD (0187fe65 vs b7f57b81).
@@ -109,6 +112,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 257 events (views/history.md; never read whole)
+- the full history: 258 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T19:24:13Z.1796585053188806326 (modledger.py since --mod Ignition t=2026-12-06T19:24:13Z.1796585053188806326 prints what changed after this packet)
+cursor: t=2026-12-10T14:47:01Z.1796914021705162763 (modledger.py since --mod Ignition t=2026-12-10T14:47:01Z.1796914021705162763 prints what changed after this packet)

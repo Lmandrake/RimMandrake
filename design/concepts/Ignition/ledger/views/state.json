@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "ebd6714f14b0039c5eb62c2bab14a1fa75273e0ed8a906caf079311f784d414b",
+  "body_sha256": "5876ebf9062f327624b65d8162a3c7ca67ca142c6f57bd6ec442e8022cba9970",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -20,7 +20,8 @@
    "HOLDER.run-1796551533": 2007,
    "HOLDER.run-1796560662": 802,
    "HOLDER.run-1796562181": 742,
-   "HOLDER.run-1796583631": 959
+   "HOLDER.run-1796583631": 959,
+   "STEWARD": 1256
   }
  },
  "state": {
@@ -376,10 +377,27 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 257,
+  "events": 258,
   "exit_claims": [],
   "fenced": [],
   "findings": {
+   "finding:RIMMANDRAKE_BOUND_IGNITION_WILDFIRE_MAPCOMP_STALLS_ONE_SECOND": {
+    "accept": "jawa/map_comp_timing over 120 ticks on a 2000-fire Pyrelands wildfire map reports RM_IgnitionMapComponent maxMs below 100 ms plus an offline benchmark on RM_PlumeKernel and RM_AshKernel.",
+    "bars": [],
+    "by": "STEWARD",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "Stagger or bound Air.WriteAirFields plume evaluation and track dirty cells in HeatAshSky.ShowAsh so a 2000-fire Pyrelands wildfire avoids 600-1300 ms 60-tick stalls.",
+    "status": "open",
+    "tags": [
+     "live",
+     "perf"
+    ],
+    "text": "On a 2255-fire Pyrelands wildfire (J20261210T131902Z-e8967f.a1, tick 431001), jawa/map_comp_timing measured RM_IgnitionMapComponent at 1709.6 ms/125 ticks (99% of mapComp, maxMs 631.54; TPS log 631-1305 ms every 60 ticks, 22.6 TPS). WriteAirFields WallBetween and ShowAsh full-set scans dominate.",
+    "ts": "2026-12-10T14:47:01Z",
+    "version": "0.2.0"
+   },
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
     "accept": "none, a reading and a talk",
     "bars": [],
@@ -757,7 +775,8 @@
    "HOLDER.run-1796551533",
    "HOLDER.run-1796560662",
    "HOLDER.run-1796562181",
-   "HOLDER.run-1796583631"
+   "HOLDER.run-1796583631",
+   "STEWARD"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
