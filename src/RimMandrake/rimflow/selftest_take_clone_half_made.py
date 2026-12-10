@@ -172,7 +172,7 @@ def case_half_with_untracked_file(w):
           "half-made clone with an untracked file: kept in retired-trees (%s)" % line[:120])
 
 
-def case_half_with_unreadable_git(w):
+def case_half_with_corrupt_git(w):
     # .git exists so git is consulted, but git cannot read it (exits 128, empty stdout): unreadable git counts as work
     d = w.dest("F2_BADGIT")
     os.makedirs(os.path.join(d, ".git"))
@@ -246,6 +246,7 @@ def t_a_half_made_clone_holding_work_is_never_destroyed(w):
     case_half_with_commit(w)
     case_half_with_changed_file(w)
     case_half_with_untracked_file(w)
+    case_half_with_corrupt_git(w)
     case_half_with_unreadable_git(w)
 
 

@@ -564,6 +564,10 @@ def t_a_scope_stop_reaches_each_host_run(_hostname):
         control.HOST_RUNNER = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "", "")
         code, lines = control.cmd_stop(o("item:SILENT"))
         assert code != control.OK and "SteveDesktop: COULD NOT LOOK" in "\n".join(lines), lines
+        control.HOST_RUNNER = lambda argv, **kw: subprocess.CompletedProcess(argv, 1, "SURVIVED: pids [1]", "")
+        code, lines = control.cmd_stop(o("item:FAIL"))
+        text = "\n".join(lines)
+        assert code != control.OK and "NOT DONE" in text and "SURVIVED: pids [1]" in text, (code, lines)
         control.HOST_RUNNER = host_down
         code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
         assert code != control.OK and ran and "COULD NOT LOOK" in "\n".join(lines), lines
