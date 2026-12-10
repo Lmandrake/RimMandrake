@@ -1,6 +1,7 @@
 # WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-20261210-091417
 
-State: done. 1 member, 1 closed (8a2b28e9fc, ring class tool-fault).
+State: restart 1 (2026-12-10 05:06 AM PST), working. 1 member, closed once (8a2b28e9fc, ring class tool-fault), then
+reopened by the live sweep on FlowWorks visit 2 (9 bridge checks owed, none run for 7.9 h).
 
 - `OPS_INGAME_VISIT_NO_PROGRESS_FYQL`: class REAL. The ring (Pyrelands visit 1: 1 bridge check owed, none run 4.8 h)
   read true state, and two tool faults fed it:
@@ -29,7 +30,19 @@ After the site fix:
 
 Not explained (hunt stopped, record here): Pyrelands' queue place moved 00:57 -> 02:20 PST while it read `live`
 (02:15-02:24, the two lane jobs); ticks.jsonl keeps decision/aut/klass only, so its `owed` in that window is not on
-record. FlowWorks' testq blocks read stale on unchanged code (testq_blocks.py check); FlowWorks' files belong to its
-live autobuild run.
+record.
 
-Next: nothing in this bundle.
+Restart 1 (FlowWorks visit 2, 05:08 PST on):
+- The queue place holds: FlowWorks is first (19:35 PST) through five cert reruns. No Arch driver started since the
+  clock began at 21:28 PST because: its own autobuild held the mod until 02:11; a zero-token cert rerun ran after
+  each of its own Test Pilot fixes (03:51, 04:39, 04:47); and both Arch games went to other visits while FlowWorks
+  was in a rerun (Pyrelands on ArchBig at 04:35, GimmeSomeSlack continuation 2 on ArchSmall at 04:54).
+- Tool fault: the 9 owed checks had no Steve lane route. `sc_pit_crowd` is a concept scene registered from its own
+  file (pit_crowd_live.py), and the concept route took concept_scenes.py only. Fixed 79c07927fe (test red first;
+  FlowWorks blocks 52 of 64).
+- The other 8 stay with an Arch driver: sc_tank_port_first_hose names ArchBig's fixture saves, LCB needs the EK proof
+  build, WATER_ONE_SURFACE needs the walk save, PIT_LOOK_1114 its sitting save, sc_ladder_weight runs through
+  scene.py accept on ArchSmall, and OL_OWNER_LOOK_READS, LIVE_SLUICE_LIFT and sc_tar_sheet_fire make their own
+  sites by bespoke steps. That wait is a true reading: it ends when an Arch game frees.
+
+Next: the fresh read of 79c07927fe; the lane run of sc_pit_crowd once Archmagi's verified pointer passes 79c07927fe.
