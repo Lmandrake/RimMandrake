@@ -82,10 +82,16 @@ def main():
     body = patch_class(text, r"typeof\(AnimalPenUtility\),\s*nameof\(AnimalPenUtility\.GetPenAnimalShouldBeTakenTo\)")
     if body is None:
         bad.append("no Harmony patch of AnimalPenUtility.GetPenAnimalShouldBeTakenTo")
-    elif ("HasActiveCommand" not in body or not re.search(r"__result\s*=\s*null", body)
-          or "PatchFeature" not in body or "commandsEnabled" not in body):
-        bad.append("the GetPenAnimalShouldBeTakenTo patch does not answer no pen while a command is active, switched "
-                   "by commandsEnabled")
+    else:
+        preserves_vanilla = re.search(
+            r"if\s*\(\s*__result\s*==\s*null\s*\|\|\s*!UtilityCreaturesSettings\.commandsEnabled\s*"
+            r"\|\|\s*animal\s*==\s*null\s*\)\s*\{\s*return;\s*\}", body)
+        active_only = re.search(
+            r"if\s*\(\s*comp\s*!=\s*null\s*&&\s*comp\.HasActiveCommand\s*\)\s*"
+            r"\{\s*__result\s*=\s*null;\s*\}", body)
+        if not preserves_vanilla or not active_only or "PatchFeature" not in body:
+            bad.append("the GetPenAnimalShouldBeTakenTo patch does not answer no pen while a command is active, "
+                       "switched by commandsEnabled")
     print("METRICS[command_leaves_pen]: cases_read=%d worst_faults=%d limit=0" % (cases, len(bad)))
     for b in bad:
         print("FAIL:", b, file=sys.stderr)
