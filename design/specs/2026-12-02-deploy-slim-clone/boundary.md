@@ -26,7 +26,8 @@ Archmagi).
 
 ## PROMISES (each one is owed a test of the same name)
 
-- **a-slim-clone-is-made-full-before-the-plan.** When `SRC_ROOT` lies inside `ROOT`, `ROOT` is a slim clone and the run is not a `--gate`
+- **a-slim-clone-is-made-full-before-the-plan.** When the run needs the caller's media, `SRC_ROOT` lies inside `ROOT`,
+  `ROOT` is a slim clone and the run is not a `--gate`
   plan, `main()` makes `ROOT` full (`scratch_clone.shape`) before any plan, `--pull` or `--apply`, and prints one line that says so. A
   full clone is left alone, with no line.
 - **a-run-that-stops-before-the-plan-never-widens.** The repair runs after the argument checks and after the game's
