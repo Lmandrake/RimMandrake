@@ -47,9 +47,10 @@ def replay(fixture, policy=None):
     judge=fixture['judge']; jt=started.get(judge,{}).get('at'); reqs={r['item']:r for r in requests}
     later=[r for r in requests if r['kind']=='review' and r['at']>reqs[judge]['at']]
     overtook=[r['item'] for r in later if r['item'] in started and (jt is None or started[r['item']]['at']<=jt)]
+    observed = [r for r in later if r.get('observed_start') is not None]
     return dict(schema='waiting-starts/1',window=fixture['window'],judge=judge,judge_start=jt,
                 judge_wait_s=None if jt is None else jt-reqs[judge]['at'],acceptance=jt is not None and not overtook,
-                reviews_overtaking=overtook,reviews_postponed=sum(r['item'] not in started or started[r['item']]['at']>r['observed_start'] for r in later),
+                reviews_overtaking=overtook,reviews_postponed=sum(r['item'] not in started or started[r['item']]['at']>r['observed_start'] for r in observed),
                 started=started,waiting=list(pending),gaps=fixture['gaps'],policy=policy,
                 freeze_diagnostic=freeze_replay(fixture,policy) if policy and policy.get('enabled') else None)
 
@@ -62,9 +63,14 @@ def freeze_replay(fixture, policy):
     """
     import waiting_starts as W
     events=[]
+    missing_observed_starts=[]
     for r in fixture['requests']:
         if r['kind']=='review' and W.rank(r,{})['rank']=='E':
-            events.append((r['at'],'start',r))
+            observed_start = r.get('observed_start')
+            if observed_start is None:
+                missing_observed_starts.append(r['item'])
+                continue
+            events.append((observed_start,'start',r))
             if r.get('ended_at'): events.append((r['ended_at'],'end',r))
     for r in fixture.get('judge_refusals') or []:
         events.append((datetime.fromisoformat(r['at'].replace('Z','+00:00')).timestamp(),'wait',r))
@@ -83,7 +89,8 @@ def freeze_replay(fixture, policy):
         elif kind=='load': reading=r
         if reading:
             W.maintain(s,snapshot(at,reading,[],policy),policy,effect=lambda *a:(True,'offline recorded-schedule diagnostic'))
-    return dict(label='historical schedule, no predicted load relief or provider survival',events=s['events'])
+    return dict(label='historical schedule, no predicted load relief or provider survival',events=s['events'],
+                missing_observed_starts=missing_observed_starts)
 
 
 if __name__=='__main__':

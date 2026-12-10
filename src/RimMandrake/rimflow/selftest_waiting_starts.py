@@ -187,10 +187,82 @@ def t_freeze_end_is_system_failure():
                 check.assertFalse(reading.counts)
             check.assertFalse(W.read(p)['frozen']);check.assertTrue(files)
             # A provider timeout reported after thaw still belongs to the freeze, not to the job's work.
-            state=W.empty();state['exposed']={'rm-review':{'at':1000}};W.save(state,p)
+            state=W.empty();state['exposed']={'rm-review':{'at':1000,'thawed_at':1100}};W.save(state,p)
+            check.assertIn('review freeze',W.freeze_cause('rm-review',ended_at=1050,path=p))
+            W.journal_end('rm-review',False,ended_at=1050,path=p)
             check.assertIn('review freeze',W.freeze_cause('rm-review',path=p))
-            W.journal_end('rm-review',False,path=p)
-            check.assertIn('review freeze',W.freeze_cause('rm-review',path=p))
+
+def t_failure_after_thaw_counts_normally():
+    unit = 'rm-review'
+    state = W.empty()
+    state['running'][unit] = dict(machine='Archmagi', rank='E', rank_kind='review')
+    state['waiting']['judge'] = dict(offer('judge', 'A'), rank='A',
+                                    load_since=600, load_wait_machines=['Archmagi'])
+    effect = lambda *args: (True, 'ok')
+    W.maintain(state, snap(at=1000, load=25), P, effect)
+    state['waiting'].clear()
+    W.maintain(state, snap(at=1100, load=1), P, effect)
+    with TemporaryDirectory() as t:
+        path = Path(t) / 'waiting.json'
+        W.save(state, path)
+        rec = dict(unit=unit, request={})
+        result = dict(outcome='failed')
+        with patch('route_journal.safe_record_end') as journal:
+            check.assertFalse(W.restart_frozen({'items': {}}, 'job', rec, result,
+                                               {'ended_at': 1600}, 1700, path=path))
+            journal.assert_not_called()
+            cst = {'items': {'job': rec}}
+            check.assertTrue(W.restart_frozen(cst, 'job', rec, result,
+                                              {'ended_at': 1050}, 1700, path=path))
+            check.assertIn('review freeze', journal.call_args.kwargs['cause'])
+
+
+def t_replay_freezes_only_after_observed_start():
+    review = dict(offer('rm-late-review'), at=1000, observed_start=1300, machine='Archmagi')
+    missing = dict(review, item='rm-unobserved-review', observed_start=None)
+    wait = datetime.fromtimestamp(800, timezone.utc)
+    load = dict(machine='Archmagi', load=25, line=17.5)
+    fixture = dict(judge='judge', requests=[review, missing],
+                   judge_refusals=[dict(at=wait.isoformat(), why='load average')],
+                   loads=[dict(load, at=wait.timestamp() + n)
+                          for n in (0, 400, 600)])
+    diagnostic = Replay.freeze_replay(fixture, P)
+    check.assertEqual([(e['unit'], e['at']) for e in diagnostic['events']], [('rm-late-review', 1300)])
+    check.assertEqual(diagnostic['missing_observed_starts'], ['rm-unobserved-review'])
+
+
+def t_journal_preserves_success_alias_after_freeze():
+    import route_journal as RJ
+    with TemporaryDirectory() as t:
+        path = Path(t) / 'waiting.json'
+        journal_path = str(Path(t) / 'routes.jsonl')
+        unit = 'rm-review'
+        state = W.empty()
+        state['frozen'][unit] = {'at': 1000}
+        W.save(state, path)
+        with patch.dict(os.environ, {'RM_WAITING_STARTS_STATE': str(path)}), patch.object(W, 'policy', return_value=P):
+            RJ.record_start(job='job', unit=unit, now=900, path=journal_path)
+            row = RJ.record_end(job='job', unit=unit, outcome='done', now=1050, path=journal_path)
+            check.assertEqual(row['outcome'], RJ.OUTCOME_LANDED_FIRST)
+            check.assertIsNone(W.freeze_cause(unit, path=path))
+
+
+def t_detached_own_answer_counts_after_freeze():
+    import run_void as RV
+    unit = 'rm-review'
+    with TemporaryDirectory() as t:
+        path = Path(t) / 'waiting.json'
+        state = W.empty()
+        state['exposed'] = {unit: {'at': 1000, 'thawed_at': 1100}}
+        W.save(state, path)
+        rec = dict(unit=unit, status='finished', result='unknown (- -)', ended=1050)
+        book = dict(launches=[dict(unit=unit, at=900)])
+        with patch.dict(os.environ, {'RM_WAITING_STARTS_STATE': str(path)}):
+            RV.sync_system({'mods': {'Mod': book}}, lambda _: rec, now=1700)
+        check.assertEqual(book['launches'], [dict(unit=unit, at=900)])
+        check.assertEqual(book['void_seen'][unit], 'counted')
+        check.assertEqual(RV.faults(book), 0)
+
 
 def t_oldest_design_and_review_shown():
     """oldest_design_and_review_shown: status includes each oldest wait's age and reason with no age promotion."""
@@ -272,12 +344,16 @@ def main():
     t_freeze_only_e()
     t_thaw_when_room_returns()
     t_freeze_end_is_system_failure()
+    t_failure_after_thaw_counts_normally()
+    t_replay_freezes_only_after_observed_start()
+    t_journal_preserves_success_alias_after_freeze()
+    t_detached_own_answer_counts_after_freeze()
     t_oldest_design_and_review_shown()
     t_switch_off_is_unchanged()
     t_keeper_asks_the_router()
     t_designer_and_coverage_ask()
     t_review_with_a_close_gate_is_not_e()
-    print('PASS: '+str(15))
+    print('PASS: '+str(19))
     return 0
 
 

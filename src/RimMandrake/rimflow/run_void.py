@@ -541,11 +541,12 @@ def system_cause(rec, runner=None):
         return ""
     if rec.get("status") == "launch_failed" or rec.get("state") == "launch_failed":   # real records: the word is in `status` (`state` is a folder path); the old reading stays
         return "its launch never started (%s)" % str(rec.get("result") or rec.get("why") or rec.get("err") or "launch_failed")
-    import waiting_starts as WS
-    frozen = WS.freeze_cause(rec.get("unit") or "")
-    if frozen and rec.get("status") == "finished" and not str(rec.get("result") or "").startswith("success"):
-        return frozen
     res = str(rec.get("result") or "")
+    if rec.get("status") == "finished" and not res.startswith(("success", "unknown (")):
+        import waiting_starts as WS
+        frozen = WS.freeze_cause(rec.get("unit") or "", ended_at=rec.get("ended"))
+        if frozen:
+            return frozen
     if res.startswith("killed"):
         return "killed with no result JSON (%s)" % res
     if rec.get("status") in ("launching", "running"):

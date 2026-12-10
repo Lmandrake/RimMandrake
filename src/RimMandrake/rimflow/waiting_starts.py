@@ -264,8 +264,12 @@ def maintain(s, snap, p, effect=systemctl, checkpoint=None):
         if ok:
             if verb=='freeze':
                 s['frozen'][unit]=event
-                s.setdefault('exposed',{})[unit]=event
-            else: s['frozen'].pop(unit,None)
+                s.setdefault('exposed',{})[unit]=dict(event)
+            else:
+                s['frozen'].pop(unit,None)
+                exposure = s.get('exposed', {}).get(unit)
+                if exposure:
+                    exposure['thawed_at'] = now
         elif verb=='freeze':
             s['frozen'].pop(unit,None)
         if checkpoint: checkpoint(s)
@@ -326,27 +330,45 @@ def started(item, unit, machine, *, request=None, path=None):
             s['running'][unit]=dict(req,machine=machine)
 
 
-def freeze_cause(unit, *, path=None):
-    """A failed end while the cgroup was frozen belongs to the system, never to the work."""
+def _freeze_at(s, unit, ended_at):
+    for name in (unit, unit.removesuffix('.service')):
+        active = s['frozen'].get(name)
+        if active and (not number(ended_at) or active['at'] <= ended_at):
+            return active['at']
+        exposure = s.get('exposed', {}).get(name)
+        if not exposure or not number(ended_at):
+            continue
+        thawed_at = exposure.get('thawed_at')
+        if number(thawed_at) and exposure['at'] <= ended_at <= thawed_at:
+            return exposure['at']
+    return None
+
+
+def freeze_cause(unit, *, ended_at=None, path=None):
+    """Attribute an observed end to a freeze that covered it."""
     try:
-        s=read(path);units=(unit,unit.removesuffix('.service'))
-        lost=next((s.get('lost',{}).get(u) for u in units if s.get('lost',{}).get(u)),None)
-        if lost: return lost
-        e=next((s['frozen'].get(u) or s.get('exposed',{}).get(u) for u in units
-                if s['frozen'].get(u) or s.get('exposed',{}).get(u)),None)
-    except (OSError,ValueError): return None
-    return 'system failure during review freeze at '+str(e['at']) if e else None
+        s = read(path)
+        units = (unit, unit.removesuffix('.service'))
+        lost = next((s.get('lost', {}).get(u) for u in units if s.get('lost', {}).get(u)), None)
+        if lost:
+            return lost
+        at = _freeze_at(s, unit, ended_at)
+    except (OSError, ValueError):
+        return None
+    return 'system failure during review freeze at ' + str(at) if at is not None else None
 
 
-def journal_end(unit, success, *, path=None):
-    if not Path(path or state_path()).exists(): return
+def journal_end(unit, success, *, ended_at=None, path=None):
+    if not unit or not Path(path or state_path()).exists():
+        return
     with transaction(path) as s:
-        e=s['frozen'].get(unit) or s.get('exposed',{}).get(unit)
-        if e and not success:
-            s.setdefault('lost',{})[unit]='system failure during review freeze at '+str(e['at'])
-        s['running'].pop(unit,None)
-        s['frozen'].pop(unit,None)
-        s.get('exposed',{}).pop(unit,None)
+        at = _freeze_at(s, unit, ended_at)
+        if at is not None and not success:
+            s.setdefault('lost', {})[unit] = 'system failure during review freeze at ' + str(at)
+        for name in (unit, unit.removesuffix('.service')):
+            s['running'].pop(name, None)
+            s['frozen'].pop(name, None)
+            s.get('exposed', {}).pop(name, None)
 
 
 def ended(unit, *, path=None):
@@ -357,11 +379,11 @@ def ended(unit, *, path=None):
 
 
 def restart_frozen(cst, iid, rec, result, end, now, *, path=None, files=None):
-    cause=freeze_cause(rec.get('unit') or '',path=path)
+    cause=freeze_cause(rec.get('unit') or '', ended_at=(end or {}).get('ended_at'), path=path)
     successful=isinstance(result,dict) and (result.get('state')=='whole_returned' or result.get('outcome')=='done')
     if not cause or successful: return False
     import route_journal as RJ
-    RJ.safe_record_end(unit=rec['unit'],job=iid,outcome=RJ.OUTCOME_KILLED_SYSTEM,cause=cause,now=now)
+    RJ.safe_record_end(unit=rec['unit'],job=iid,outcome=RJ.OUTCOME_KILLED_SYSTEM,cause=cause,now=(end or {}).get('ended_at') or now)
     if files: files(iid,(rec.get('request') or {}).get('paths') or [],False)
     cst['items'][iid]={**{k:rec[k] for k in ('request','queued_at','direct','whole','routes_tried','voids') if k in rec},
                        'state':'queued','at':now,'why':cause,'system_failure':True}

@@ -430,11 +430,12 @@ def record_end(*, unit=None, job=None, outcome=None, cause="", landed_sha=None, 
     try:
         import waiting_starts as WS
         if WS.policy().get("enabled"):
-            frozen = WS.freeze_cause(unit_s or "")
-            success = outcome in (OUTCOME_LANDED_FIRST, OUTCOME_LANDED_CLIMB)
+            ended_at = float(now) if isinstance(now, (int, float)) else _epoch(now if now is not None else ended_iso)
+            frozen = WS.freeze_cause(unit_s or "", ended_at=ended_at)
+            success = normalize_outcome(outcome) in (OUTCOME_LANDED_FIRST, OUTCOME_LANDED_CLIMB)
             if frozen and not success:
                 outcome, cause_s = OUTCOME_KILLED_SYSTEM, frozen
-            WS.journal_end(unit_s, success)
+            WS.journal_end(unit_s, success, ended_at=ended_at)
     except (OSError, ValueError) as exc:
         print("waiting-start end receipt: " + str(exc), file=sys.stderr)
 
