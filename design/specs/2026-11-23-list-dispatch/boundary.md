@@ -260,6 +260,11 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   `max_live`, load, `load_line` and machine line, and each host's facts (live runs, week left, clones its disk holds)
   with its `max_live` and `min_left_pct`. A fact that could not be read stays None, never 0. The Maturation Pipeline
   page draws each machine's room from it (`maturation_nonmod.machines`).
+- **a-host-row-carries-its-load-and-machine-line.** Each remote host in `cfg["hosts"]` is probed for its OS load
+  (max of 1 and 5 minute load averages) and core count (`list_dispatch.host_load`, using `machine_line.REMOTE_CMD`),
+  and `list_dispatch.machine_reading` publishes `load`, `cores`, and `machine_line` (`machine_load_per_core * cores`)
+  on that host's row in `reading.json`. Unreadable values stay `None` with `load_why`, never 0. Item
+  `RIMMANDRAKE_FIND_WHY_ROUTER_READS_NO_LOAD_ON_STEVEDESKTOP`. Tested by `t_a_host_row_carries_its_load_and_machine_line`.
 - **a-chain-counts-only-links-that-a-lane-run-filed.** `chain_stop` guards the lane feeding itself: a lane run that
   files an item that the lane then works. A link of the item's `caused_by` chain counts the parent's lane runs only when
   a lane run on that parent filed the child (the filing's role unit is one of the parent's attempts); a child filed by a

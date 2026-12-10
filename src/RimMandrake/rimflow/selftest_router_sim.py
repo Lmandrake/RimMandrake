@@ -222,8 +222,9 @@ def t_simulation_isolates_live_host_state():
     for expected in case["expect"]:
         check.assertIn(expected, sim.trace, sim.trace)
 
-    # Live repo whole_job_room.json, Augur snapshot, and SteveDesktop SSH room must never be read.
+    # Live repo whole_job_room.json, Augur snapshot, and SteveDesktop SSH room/load must never be read.
     with patch.object(S.CL, "saved_status", side_effect=fail_live_read), \
+            patch.object(S.LD, "host_load", side_effect=fail_live_read), \
             patch.object(gemini_lane, "desktop_room", side_effect=fail_live_read), \
             patch.object(S.R, "antigravity_reading", side_effect=fail_live_read), \
             patch.object(S.R.AS, "read_codex", side_effect=fail_live_read), \

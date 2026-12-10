@@ -209,6 +209,8 @@ class Simulation:
                         items={})
         notice = steve.notice if steve.follows else {"at": AP.iso(self.now), "account": steve.account}
         load = R.PR.value(arch.load) if arch.up and arch.load is not None else R.PR.could_not_look("load unavailable")
+        steve_load = (R.PR.value({"load": steve.load, "cores": steve.cores})
+                      if steve.up and steve.load is not None and steve.cores else R.PR.could_not_look("SteveDesktop unreachable"))
         remote = R.PR.value(notice) if steve.up else R.PR.could_not_look("SteveDesktop unreachable")
         gemini = R.PR.value("agy") if arch.up and arch.gemini else R.PR.empty()
         lane = {"items": {iid: {"state": "sent", "kind": "gemini", "host": None if a.host == ARCH else a.host}
@@ -216,6 +218,7 @@ class Simulation:
         steve_room = ({"load": steve.load, "cores": steve.cores, "why": None}
                       if steve.up and steve.gemini else {"why": "Gemini CLI or sign-in marker is missing"})
         with patch.object(LD, "load_now", return_value=load), \
+                patch.object(LD, "host_load", return_value=steve_load), \
                 patch.object(R, "object_file", return_value=remote), \
                 patch.object(R, "gemini_account", return_value=gemini), \
                 patch.object(R.CL, "saved_status", return_value=lane), \

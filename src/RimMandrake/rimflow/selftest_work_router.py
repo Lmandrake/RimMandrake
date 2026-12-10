@@ -294,6 +294,7 @@ def t_gemini_room_does_not_reopen_steve_claude_route():
                                       R.STEVE: dict(live=0, max_live=2, gate=True,
                                                     codex=dict(load=20, cores=18))})
     with patch.object(R.LD, "load_now", return_value=R.PR.value(1)), \
+            patch.object(R.LD, "host_load", return_value=R.PR.value({"load": 20, "cores": 18})), \
             patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
             patch.object(R, "gemini_account", return_value=R.PR.empty()), \
             patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")), \
@@ -624,6 +625,7 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
             lane = {"items": {"G%d" % i: dict(state="sent", kind="gemini", host=host) for i, host in enumerate(sent)}}
             s = snapshot(offers=offers)
             with patch.object(R.LD, "load_now", return_value=R.PR.value(1)), \
+                    patch.object(R.LD, "host_load", return_value=R.PR.could_not_look("stubbed")), \
                     patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
                     patch.object(R, "gemini_account", return_value=R.PR.value("agy")), \
                     patch.object(R.CL, "saved_status", return_value=lane), \
@@ -1270,6 +1272,104 @@ def t_long_work_prefers_gemini_or_codex_near_claude_switch():
     check.assertEqual(collected.get("planned_claude_switch"), sw)
 
 
+def t_reachable_machine_carries_load_and_line():
+    """RIMMANDRAKE_FIND_WHY_ROUTER_READS_NO_LOAD_ON_STEVEDESKTOP: SteveDesktop's machine row carries numeric load and
+    load_line (from live host_load when not under test, or from dispatch machine_reading / codex fallback), so a pinned
+    hand launch under waiting_policy is admitted rather than refused 'COULD NOT LOOK: machine load or machine line'."""
+    import gemini_lane
+    import test_process
+    import whole_jobs
+
+    cfg = dict(machine_load_per_core=1.25, hosts={R.STEVE: dict(max_live=6, min_left_pct=5)})
+    # 1. End-to-end from list_dispatch.machine_reading -> work_router.machines_of -> _route_offer under waiting_policy.
+    facts = dict(items={}, runs={}, load=4.0, cores=14,
+                 hosts={R.STEVE: dict(live=0, left=80.0, pool_more=3, account="steven", gate=True,
+                                      gate_why="yes", load=5.5, cores=18)})
+    dispatch = dict(at=NOW, machines=R.LD.machine_reading(cfg, facts))
+    errors = {}
+    with patch.object(R.LD, "load_now", return_value=R.PR.value(4.0)), \
+            patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+            patch.object(R, "gemini_account", return_value=R.PR.empty()), \
+            patch.object(R.CL, "saved_status", return_value={"items": {}}), \
+            patch.object(R.CL, "desktop_landed", return_value={}), \
+            patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")):
+        machines = R.machines_of(dispatch, cfg, {"live": "steven"}, None, NOW, errors)
+    check.assertEqual(machines[R.STEVE]["load"], 5.5, machines[R.STEVE])
+    check.assertEqual(machines[R.STEVE]["load_line"], 22.5, machines[R.STEVE])
+    check.assertTrue(machines[R.STEVE]["load_open"], machines[R.STEVE])
+    check.assertNotIn(f"{R.STEVE} load", errors, errors)
+
+    # Under waiting_policy enabled, a hand launch pinned to SteveDesktop is admitted (never COULD NOT LOOK).
+    s = snapshot()
+    s["machines"] = machines
+    s["waiting_policy"] = dict(enabled=True, c_share=0.88, d_share=0.79, e_share=0.58, freeze_wait_s=300.0)
+    offer = dict(item="HAND_STEVE", kind="hand_launch", needs="offline", provider_order="claude",
+                 model="opus", pins=dict(machine=R.STEVE))
+    routed = R._route_offer(offer, s)
+    check.assertEqual((routed["provider"], routed["machine"]), ("Claude", R.STEVE), routed)
+
+    # 2. Even when reading.json (dispatch) lacks SteveDesktop load/cores/machine_line, live machines_of reads host_load.
+    stale_dispatch = dict(at=NOW, machines={R.ARCH: dict(live=0, max_live=2, cores=14, machine_line=17.5),
+                                            R.STEVE: dict(live=2, max_live=6, gate=True, gate_why="yes")})
+    errors_live = {}
+    with patch.object(R.LD, "load_now", return_value=R.PR.value(4.0)), \
+            patch.object(R.LD, "host_load", return_value=R.PR.value({"load": 6.25, "cores": 18})), \
+            patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+            patch.object(R, "gemini_account", return_value=R.PR.empty()), \
+            patch.object(R.CL, "saved_status", return_value={"items": {}}), \
+            patch.object(R.CL, "desktop_landed", return_value={}), \
+            patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")), \
+            patch.object(test_process, "under_test", return_value=False), \
+            patch.object(whole_jobs, "read_room", return_value=dict(why="Gemini CLI or sign-in marker is missing")):
+        machines_live = R.machines_of(stale_dispatch, cfg, {"live": "steven"}, None, NOW, errors_live)
+    check.assertEqual(machines_live[R.STEVE]["load"], 6.25, machines_live[R.STEVE])
+    check.assertEqual(machines_live[R.STEVE]["load_line"], 22.5, machines_live[R.STEVE])
+    check.assertTrue(machines_live[R.STEVE]["load_open"], machines_live[R.STEVE])
+    check.assertNotIn(f"{R.STEVE} load", errors_live, errors_live)
+
+
+def t_reachable_machine_without_load_fails_check():
+    """machine_load_check goes red whenever a reachable machine has no numeric load or load_line reading, and stays
+    green when every reachable machine carries both readings (even over its line) or when an unreachable machine has none."""
+    # Red: reachable SteveDesktop with null load/load_line (exact 2026-12-10 12:33 PM PST symptom).
+    broken = snapshot()
+    broken["machines"][R.STEVE].update(live=2, gate=True, load=None, load_line=None, load_open=None)
+    broken["errors"][f"{R.STEVE} load"] = "COULD NOT LOOK: the dispatcher publishes no remote load"
+    bad = R.machine_load_check(broken)
+    check.assertTrue(bad and any(R.STEVE in line and "load" in line and "load_line" in line for line in bad), bad)
+
+    # Red: reachable Archmagi with missing load_line.
+    broken_arch = snapshot()
+    broken_arch["machines"][R.ARCH].update(load=4.0, load_line=None)
+    bad_arch = R.machine_load_check(broken_arch)
+    check.assertTrue(bad_arch and any(R.ARCH in line and "load_line" in line for line in bad_arch), bad_arch)
+
+    # Red: explicit reachable={STEVE: True} catches missing load even when live/gate are None.
+    quiet_steve = snapshot()
+    quiet_steve["machines"][R.STEVE].update(live=None, gate=None, load=None, load_line=None)
+    bad_explicit = R.machine_load_check(quiet_steve, reachable={R.ARCH: True, R.STEVE: True})
+    check.assertTrue(bad_explicit and any(R.STEVE in line for line in bad_explicit), bad_explicit)
+
+    # Stays green: all reachable machines carry numeric load and load_line (including over load line).
+    healthy = snapshot()
+    healthy["machines"][R.ARCH].update(load=25.0, load_line=17.5, load_open=False)
+    healthy["machines"][R.STEVE].update(live=2, gate=True, load=5.5, load_line=22.5, load_open=True)
+    check.assertEqual(R.machine_load_check(healthy, reachable={R.ARCH: True, R.STEVE: True}), [])
+
+    # Stays green: genuinely unreachable SteveDesktop with null load/load_line does not false-alarm.
+    unreachable = snapshot()
+    unreachable["machines"][R.ARCH].update(load=4.0, load_line=17.5, load_open=True)
+    unreachable["machines"][R.STEVE].update(live=None, gate=None, load=None, load_line=None)
+    check.assertEqual(R.machine_load_check(unreachable, reachable={R.ARCH: True, R.STEVE: False}), [])
+    check.assertEqual(R.machine_load_check(unreachable), [])
+
+    # CLI check-loads returns 1 on a reachable machine missing load/load_line and 0 when healthy.
+    with patch.object(R, "collect", return_value=broken):
+        check.assertEqual(R.main(["check-loads"]), 1)
+    with patch.object(R, "collect", return_value=healthy):
+        check.assertEqual(R.main(["check-loads"]), 0)
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -1311,6 +1411,8 @@ def main():
         t_read_only_read_waits_when_gemini_slots_are_full,
         t_claude_start_pause_is_a_plan_wait,
         t_long_work_prefers_gemini_or_codex_near_claude_switch,
+        t_reachable_machine_carries_load_and_line,
+        t_reachable_machine_without_load_fails_check,
     )
     for test in tests:
         test()

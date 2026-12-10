@@ -465,6 +465,7 @@ def _gemini_desktop_max_live():
 
 
 def machines_of(dispatch, cfg, frame, policy, now, errors):
+    import machine_line as ML
     from gemini_lane import WORK_DESKTOP, desktop_room
     from test_process import under_test
     from whole_jobs import read_room, room_refusal
@@ -472,6 +473,7 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
     machines = {}
     published = (dispatch or {}).get("machines") or {}
     arch_load = LD.load_now()
+    steve_load = None if under_test() else LD.host_load(STEVE)
     local = {"account": frame.get("live"), "at": now} if frame is not None else None
     remote = read_value(errors, f"{STEVE} account notice", object_file,
                         AP.plan_dir() / "machine.stevedesktop.json")
@@ -492,12 +494,13 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
             account = None
         if free is None:
             errors[f"{host} slots"] = f"{CNL}: the dispatcher published no live count or slot limit"
-        load = arch_load.value if host == ARCH and arch_load.ok else row.get("load")
-        if load is None:
-            reason = arch_load.cause if host == ARCH else "the dispatcher publishes no remote load"
-            errors[f"{host} load"] = f"{CNL}: {reason}"
         if host == ARCH:
-            over, why, blind = LD.machine_load(cfg or {}, load, row.get("cores") or os.cpu_count())
+            load = arch_load.value if arch_load.ok else row.get("load")
+            if not number(load):
+                load = None
+                errors[f"{host} load"] = f"{CNL}: {arch_load.cause}"
+            cores = row.get("cores") or os.cpu_count()
+            over, why, blind = LD.machine_load(cfg or {}, load, cores)
             load_open = None if blind or cfg is None or load is None else not over
             decision = (read_value(errors, f"{host} account gate", AP.can_use, policy, frame, account)
                         if policy and account else None)
@@ -505,17 +508,34 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
             gate = None if verdict in (None, AP.COULD_NOT_LOOK) else verdict == AP.OK
         else:
             cx = row.get("codex") or {}
-            if number(cx.get("load")):
-                load = cx["load"]
-            over, why, blind = LD.machine_load(cfg or {}, load, cx.get("cores"))
+            if steve_load is not None:
+                if steve_load.ok:
+                    load = steve_load.value.get("load")
+                    cores = steve_load.value.get("cores")
+                else:
+                    load, cores = None, None
+                if not number(load):
+                    load = None
+                    errors[f"{host} load"] = f"{CNL}: {steve_load.cause}"
+            else:
+                load = row.get("load") if number(row.get("load")) else (cx.get("load") if number(cx.get("load")) else None)
+                rcores = row.get("cores")
+                cores = rcores if type(rcores) is int and rcores > 0 else cx.get("cores")
+                if not number(load):
+                    load = None
+                    reason = row.get("load_why") or "the dispatcher publishes no remote load"
+                    errors[f"{host} load"] = f"{CNL}: {reason}"
+            over, why, blind = LD.machine_load(cfg or {}, load, cores)
             load_open = None if blind or load is None else not over
             refusal = AP.notice_refusal(notice, now)
             gate_why = notice_gap or refusal or row.get("gate_why")
             gate = (False if refusal else row.get("gate")) if AP.fresh_record(notice, now) else None
+        computed_line, _, _ = ML.line_of(cores, cfg or {})
+        load_line = computed_line if number(computed_line) else (row.get("machine_line") if number(row.get("machine_line")) else None)
         if gate is None and not notice_gap:
             errors.setdefault(f"{host} account gate", f"{CNL}: {gate_why or 'no current plan decision'}")
         machines[host] = dict(live_account=account, account_at=LP.epoch(notice.get("at")) if notice is not None else None, load=load,
-                              load_line=row.get("machine_line"), load_open=load_open, load_why=why,
+                              load_line=load_line, load_open=load_open, load_why=why,
                               live=live, free_slots=free, slots_at=(dispatch or {}).get("at"), slots_stale=not recent,
                               account_stale=host == STEVE and not AP.fresh_record(notice, now),
                               gate=gate, gate_why=gate_why, codex=row.get("codex"),
@@ -542,7 +562,6 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
                     machines[ARCH]["gemini_why"] = full
                 else:
                     wait = wait or full
-    import machine_line as ML
     desktop_line, _, _ = ML.line_of(room.get("cores"), cfg or {})
     machines[WORK_DESKTOP] = dict(load=room.get("load"), load_line=desktop_line, load_open=not wait, gemini_why=wait,
                                   gemini_account=None if wait else "agy")
@@ -555,6 +574,52 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
         else:
             machines[STEVE]["gemini_why"] = errors[f"{STEVE} Gemini room"]
     return machines
+
+
+def _machine_reachable(name, host, reachable=None):
+    """-> True when machine `name` is known to be reachable in a router snapshot, False when unreachable."""
+    if reachable is not None and name in reachable:
+        return bool(reachable[name])
+    if name == ARCH:
+        return True
+    if name == STEVE:
+        return host.get("live") is not None or host.get("gate") is not None
+    return False
+
+
+def machine_load_check(snapshot, *, reachable=None):
+    """-> list of failure lines for reachable machines lacking a finite numeric load or load_line.
+    Empty list when every reachable machine carries both readings (even when over its line)."""
+    machines = (snapshot or {}).get("machines") or {}
+    errors = (snapshot or {}).get("errors") or {}
+    failures = []
+    for name in (ARCH, STEVE):
+        if name not in machines:
+            if name == ARCH or (reachable is not None and reachable.get(name)):
+                failures.append(f"{name}: machine row is missing from router snapshot")
+            continue
+        host = machines[name] or {}
+        if not _machine_reachable(name, host, reachable=reachable):
+            continue
+        missing = [k for k in ("load", "load_line") if not number(host.get(k))]
+        if missing:
+            cause = errors.get(f"{name} load") or host.get("load_why") or "no cause recorded"
+            failures.append(f"{name}: reachable machine has no {', '.join(missing)} reading ({cause})")
+    return failures
+
+
+def _probe_remote_reachable(host, runner=subprocess.run):
+    """-> True when `host` answers a quick ssh echo probe, False otherwise."""
+    import run_host
+    target = run_host.door(host)
+    if not target:
+        return False
+    try:
+        r = runner(run_host._ssh(target, "echo up"), stdin=subprocess.DEVNULL,
+                   capture_output=True, text=True, timeout=15)
+        return r.returncode == 0 and (r.stdout or "").strip() == "up"
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def workshop_host(provider, cfg, facts, offer, placed=None, exclude=None):
@@ -2542,6 +2607,7 @@ def main(argv=None):
     subs = parser.add_subparsers(dest="command", required=True)
     for command in ("snapshot", "page"):
         subs.add_parser(command)
+    subs.add_parser("check-loads", help="exit 1 when any reachable machine has no load or load_line reading")
     plan_p = subs.add_parser("plan")
     plan_p.add_argument("--admit", action="store_true", help="apply the shared waiting queue before a lane starts work")
     plan_p.add_argument("--bundles", help="JSON file (or '-' for stdin) of grouped work bundles to route once each")
@@ -2612,6 +2678,19 @@ def main(argv=None):
         print(json.dumps(replay(object_file(args.fixture or REPLAY_FIXTURE)), indent=2, allow_nan=False))
         return 0
     snapshot = collect()
+    if args.command == "check-loads":
+        from test_process import under_test
+        reach = None if under_test() else {ARCH: True, STEVE: _probe_remote_reachable(STEVE)}
+        failures = machine_load_check(snapshot, reachable=reach)
+        if failures:
+            for line in failures:
+                print(line, file=sys.stderr)
+            return 1
+        parts = [f"{n} load={h.get('load')} line={h.get('load_line')}"
+                 for n, h in (snapshot.get("machines") or {}).items()
+                 if n in (ARCH, STEVE) and _machine_reachable(n, h or {}, reachable=reach)]
+        print("OK: " + ", ".join(parts))
+        return 0
     if args.command == "agreement":
         path = os.environ.get("RM_ROUTER_PLAN_LOG")
         if not path or not os.path.exists(path):

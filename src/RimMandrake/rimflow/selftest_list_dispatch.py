@@ -627,6 +627,7 @@ def t_the_reading_says_each_machines_room():
                               (None, None, "the host's count cannot be read: no count, never the lane's 1")):
         with patch.object(run_host, "live_units", return_value=there), \
                 patch.object(ld, "pool_room", return_value=PR.value({"more": 3, "why": "x"})), \
+                patch.object(ld, "host_load", return_value=PR.value({"load": 4.0, "cores": 18})), \
                 patch.object(run_host, "read_facts", return_value={}), \
                 patch.object(run_host, "host_gate", return_value=(True, "ok")):
             got = ld.host_facts(hc, {"SteveDesktop": 1})["SteveDesktop"]["live"]
@@ -643,6 +644,49 @@ def t_the_reading_says_each_machines_room():
           "need": lambda *a: None, "close": lambda *a: (0, ""), "effect": lambda *a: (0, "")}
     rd = LD().tick(hcfg, apply=False, fx=fx, now=NOW)
     chk(lambda: set(rd.get("machines") or {}) == {"Archmagi", "SteveDesktop"}, "the reading carries both machines")
+
+
+def t_a_host_row_carries_its_load_and_machine_line():
+    """Each reachable remote host row in reading.json carries its measured load (max of 1 and 5 min averages),
+    core count, and machine_line (machine_load_per_core * cores). An unreachable host stays None with load_why."""
+    import subprocess
+    import run_host
+    import probe_result as PR
+
+    ld = LD()
+    fake_ok = lambda argv, **k: subprocess.CompletedProcess(argv, 0, "4.20 5.56 7.00 2/300 123\n18\n", "")
+    fake_bad = lambda argv, **k: subprocess.CompletedProcess(argv, 255, "", "ssh: connection refused")
+    pr_ok = ld.host_load("SteveDesktop", runner=fake_ok)
+    chk(lambda: pr_ok.ok and pr_ok.value == {"load": 5.56, "cores": 18}, "host_load parses loadavg+nproc (%r)" % (pr_ok,))
+    pr_bad = ld.host_load("SteveDesktop", runner=fake_bad)
+    chk(lambda: not pr_bad.ok and "connection refused" in pr_bad.cause, "host_load reports ssh failure (%r)" % (pr_bad,))
+
+    hc = {"hosts": {"SteveDesktop": {"max_live": 6, "min_left_pct": 5}}, "machine_load_per_core": 1.25}
+    with patch.object(run_host, "live_units", return_value=2), \
+            patch.object(ld, "pool_room", return_value=PR.value({"more": 3, "why": None})), \
+            patch.object(ld, "host_load", return_value=PR.value({"load": 5.56, "cores": 18})), \
+            patch.object(run_host, "read_facts", return_value={"account": "steven"}), \
+            patch.object(run_host, "host_gate", return_value=(True, "yes")):
+        hf = ld.host_facts(hc, {"SteveDesktop": 1})
+    chk(lambda: hf["SteveDesktop"].get("load") == 5.56 and hf["SteveDesktop"].get("cores") == 18
+        and hf["SteveDesktop"].get("load_why") is None, "host_facts keeps host load and cores (%r)" % (hf,))
+
+    facts = {"items": {}, "runs": {}, "load": 6.6, "cores": 14, "hosts": hf}
+    m = ld.machine_reading(hc, facts)
+    chk(lambda: m["SteveDesktop"].get("load") == 5.56 and m["SteveDesktop"].get("cores") == 18
+        and m["SteveDesktop"].get("machine_line") == 22.5,
+        "machine_reading publishes SteveDesktop load, cores, and machine_line (%r)" % (m.get("SteveDesktop"),))
+
+    # Codex fallback when top-level load/cores are absent still yields machine_line; unread stays None.
+    m_cx = ld.machine_reading(hc, {"items": {}, "runs": {}, "load": 6.6, "cores": 14,
+                                   "hosts": {"SteveDesktop": {"live": 0, "codex": {"load": 9.5, "cores": 18}}}})
+    chk(lambda: m_cx["SteveDesktop"].get("load") == 9.5 and m_cx["SteveDesktop"].get("cores") == 18
+        and m_cx["SteveDesktop"].get("machine_line") == 22.5,
+        "machine_reading derives machine_line from codex fallback (%r)" % (m_cx.get("SteveDesktop"),))
+    m_none = ld.machine_reading(hc, {"items": {}, "runs": {}, "load": 6.6, "cores": 14,
+                                     "hosts": {"SteveDesktop": {"live": None, "load": None, "cores": None}}})
+    chk(lambda: m_none["SteveDesktop"].get("load") is None and m_none["SteveDesktop"].get("machine_line") is None,
+        "unread host load stays None (%r)" % (m_none.get("SteveDesktop"),))
 
 
 def t_a_chain_counts_only_links_that_a_lane_run_filed():
@@ -3451,6 +3495,7 @@ def main():
               t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing,
               t_a_launch_refused_for_disk_room_is_a_wait,
               t_a_host_reads_its_clone_room_fresh_at_the_tick,
+              t_a_host_row_carries_its_load_and_machine_line,
               t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop):
         try:
             t()

@@ -591,14 +591,41 @@ def pool_room(host, runner=subprocess.run):
         host, rec.get("fresh_error") or "no fresh reading", rec.get("timer_error") or timer.get("verdict")))
 
 
+def host_load(host, runner=subprocess.run):
+    """-> probe_result of {"load": max(load1, load5), "cores": int}, or could_not_look(cause). Reads the host's
+    /proc/loadavg and core count over ssh via machine_line.REMOTE_CMD."""
+    import machine_line
+    import probe_result as PR
+    import run_host
+    import time_budget
+
+    target = run_host.door(host)
+    if not target:
+        return PR.could_not_look("no ssh door to %s" % host)
+    try:
+        r = runner(run_host._ssh(target, machine_line.REMOTE_CMD), stdin=subprocess.DEVNULL,
+                   capture_output=True, text=True, timeout=time_budget.CALL_S)
+    except (OSError, subprocess.SubprocessError) as e:
+        return PR.could_not_look("reading machine load on %s: %s: %s" % (host, type(e).__name__, e))
+    if r.returncode:
+        detail = ((r.stderr or "") + (r.stdout or "")).strip()
+        return PR.could_not_look("reading machine load on %s exited %s%s" % (
+            host, r.returncode, (": " + detail) if detail else ""))
+    measured = machine_line.parse(r.stdout)
+    if "could_not_look" in measured:
+        return PR.could_not_look("machine load on %s: %s" % (host, measured["could_not_look"]))
+    return PR.value({"load": max(measured["load1"], measured["load5"]), "cores": measured["cores"]})
+
+
 def host_facts(cfg, live, runner=None):
-    """{host: {"live", "left", "left_why", "pool_more", "pool_why", "gate", "gate_why"}}: live lane runs per host (from
-    _runs), the week left on the host's live account, read from account_usage's latest readings by the name the host
-    itself reports, the helper clones its disk still holds (pool_room), and the host's own account gate
-    (run_host.host_gate)."""
+    """{host: {"live", "left", "left_why", "pool_more", "pool_why", "load", "cores", "load_why", "gate", "gate_why"}}:
+    live lane runs per host (from _runs), the week left on the host's live account, read from account_usage's latest
+    readings by the name the host itself reports, the helper clones its disk still holds (pool_room), its OS load and
+    core count (host_load), and the host's own account gate (run_host.host_gate)."""
     out = {}
     for name in (cfg.get("hosts") or {}):
-        d = {"live": live.get(name, 0), "left": None, "left_why": None, "pool_more": None}
+        d = {"live": live.get(name, 0), "left": None, "left_why": None, "pool_more": None,
+             "load": None, "cores": None, "load_why": None}
         try:
             import run_host
             # every Claude run on the host counts, not only the lane runs this machine recorded (2026-11-24: 9 there
@@ -619,6 +646,14 @@ def host_facts(cfg, live, runner=None):
                 d["left"] = AU.week_left_for(row)[0]
         except Exception as e:  # noqa: BLE001 - could not look: no room
             d["left_why"] = "%s: %s" % (type(e).__name__, e)
+        try:
+            hl = host_load(name, **({"runner": runner} if runner else {}))
+            if hl.ok:
+                d["load"], d["cores"], d["load_why"] = hl.value["load"], hl.value["cores"], None
+            else:
+                d["load_why"] = hl.cause
+        except Exception as e:  # noqa: BLE001 - could not look: stays None
+            d["load_why"] = "%s: %s" % (type(e).__name__, e)
         try:
             import run_host
             d["gate"], d["gate_why"] = run_host.host_gate(name, **({"runner": runner} if runner else {}))
@@ -665,16 +700,24 @@ def own_live(facts):
 def machine_reading(cfg, facts):
     """-> {machine: its room as this tick measured it}, for the page (maturation_nonmod.machines). Archmagi: its own
     live lane runs, max_live, load, load_line and machine line; each host of cfg["hosts"]: its facts (None where they
-    could not be read) with its max_live and min_left_pct. Pure."""
-    per, cores = cfg.get("machine_load_per_core"), (facts or {}).get("cores")
+    could not be read) with its max_live, min_left_pct, load, cores and machine line. Pure."""
+    import machine_line as ML
+    cores = (facts or {}).get("cores")
     out = {"Archmagi": {"live": own_live(facts) if (facts or {}).get("items") is not None else None,
                         "max_live": int(cfg.get("max_live", 2)), "load": (facts or {}).get("load"),
                         "load_line": cfg.get("load_line"), "cores": cores,
-                        "machine_line": float(per) * int(cores) if per and cores else None}}
+                        "machine_line": ML.line_of(cores, cfg)[0]}}
     for name, hc in sorted((cfg.get("hosts") or {}).items()):
-        f = ((facts or {}).get("hosts") or {}).get(name)
-        out[name] = dict({"live": None, "left": None, "left_why": "the host's facts were not read", "pool_more": None},
-                         **(f or {}), max_live=int(hc.get("max_live", 0)), min_left_pct=float(hc.get("min_left_pct", 5)))
+        f = ((facts or {}).get("hosts") or {}).get(name) or {}
+        cx = f.get("codex") if isinstance(f.get("codex"), dict) else {}
+        hload = f.get("load") if f.get("load") is not None else cx.get("load")
+        hcores = f.get("cores") if f.get("cores") is not None else cx.get("cores")
+        hline = ML.line_of(hcores, cfg)[0]
+        row = dict({"live": None, "left": None, "left_why": "the host's facts were not read", "pool_more": None,
+                    "load": None, "cores": None, "machine_line": None}, **f)
+        row.update(load=hload, cores=hcores, machine_line=hline,
+                   max_live=int(hc.get("max_live", 0)), min_left_pct=float(hc.get("min_left_pct", 5)))
+        out[name] = row
     return out
 
 
