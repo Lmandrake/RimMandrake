@@ -163,3 +163,9 @@ cannot replace a setup fault with a second refusal.
 checks a mech cast member. The pen tool selects animals and humanlikes. A skipped
 cast member instead receives an ordered Wait with zero ticks advanced; its job
 and saved position are read back before staging can complete.
+
+**test_fast_rehearsal_clock_is_explicit_and_cannot_drive_a_visit** checks the
+library's faster PLAY arms as rehearsal clocks. The record names the selected
+speed. Rehearsal measures the instrument and writes no mod acceptance verdict;
+a visit and each null interval retain Normal. The interface rejects an alternate
+clock on a visit before loading the range.

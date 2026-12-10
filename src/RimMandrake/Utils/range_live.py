@@ -390,8 +390,8 @@ def main(argv=None):
     ap.add_argument('--game')
     ap.add_argument('--why')
     ap.add_argument('--scene', help='visit only this scenario of the saved range')
-    ap.add_argument('--speed', choices=['Normal', 'Step'], default='Normal',
-                    help='rehearsal clock only; Step measures staging/readability and never a mod acceptance verdict')
+    ap.add_argument('--speed', choices=['Normal', 'Fast', 'Superfast', 'Ultrafast', 'Step'], default='Normal',
+                    help='rehearsal clock only; alternate speeds measure readability and never a mod acceptance verdict')
     args = ap.parse_args(argv)
     verb = args.verb if args.verb in ('rehearse', 'visit', 'plant-fire') else 'rehearse'
     command = 'python3 src/RimMandrake/Utils/range_live.py %s %s --game %s' % (verb, args.mod, args.game or '<free-game>')
@@ -416,7 +416,7 @@ def main(argv=None):
         if not args.game:
             ap.error('--game names the free game')
         if args.speed != 'Normal' and args.verb != 'rehearse':
-            ap.error('--speed Step is for rehearsal only')
+            ap.error('alternate --speed is for rehearsal only')
         if args.verb == 'visit':
             import report_cards
             gate = report_cards.live_gate(str(ROOT), args.mod)
