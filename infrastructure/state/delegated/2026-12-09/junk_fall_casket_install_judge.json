@@ -1,0 +1,416 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "judge": "rm-judge fresh, did not make the art",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "date": "2026-12-09",
+ "verdicts": [
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+   "sha256": "15f8a896707341e48febe6c8466ff5d9c2df4a76393f1a7c39a968f2e4c571f7",
+   "target_def": "RUT_FallWreck_Hull",
+   "facing": "single (Graphic_Random variant)",
+   "verdict": "KEEP",
+   "reasons": [
+    "Reads as a curved hull rib: arched frame under torn plate, the Imperial crest stencilled on the plate; Star Wars scavenger junk at a glance",
+    "B1/B1a: painterly grey plate, soft shading, no drawn keyline",
+    "B2: at 32 px/cell (64x64) pale-grey plate with a dark interior and char reads as a few bold shapes, clearly apart from both mid-brown (110,85,60) and sand (212,196,160); neither grey-mud fault (views/playzoom_32px_x3.png)",
+    "B3: same family as the kept fresh Fall Line hull siblings (grey Imperial plate, char, 512 px, fills the 2x2); the lighter, cleaner weathering is what 'fresh, no rust' asks for, not a different hand (views/siblings_top_candidates_bottom_sand.png)",
+    "D2: 512 px = 2 cells x 256, generous",
+    "D3: alpha bbox reaches within ~5-55 px of every edge, fills the 2x2 footprint, no overflow",
+    "D4: real alpha, corners transparent, no backdrop, halo or ground shadow",
+    "E1/E2: original art, not the borrowed Odyssey/vanilla ShipChunk_Mech it replaces",
+    "Register (fall_line.md \u00a79, reference only): fresh, no rust, no sand drift; ablative char present"
+   ],
+   "notes": [
+    "polish: torn plate edges are bright white and thin, they read a little like foil rather than thick hull plate",
+    "polish: alpha is 253-254 across the body (not 255); invisible in game"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+   "sha256": "edf6bbd5a94ca88b733a3adb5adcfc0031717a0aff78212dd73f43f189b4387c",
+   "target_def": "RUT_FallWreck_Hull",
+   "facing": "single (Graphic_Random variant)",
+   "verdict": "KEEP",
+   "reasons": [
+    "Reads as a hull rib: open lattice frame with two torn plates, each with an Imperial roundel; clearly a different variant from A in the same set",
+    "B1/B1a: painterly grey plate, soft shading, no drawn keyline",
+    "B2: at 32 px/cell (64x64) pale-grey plate with a dark interior and char reads as a few bold shapes, clearly apart from both mid-brown (110,85,60) and sand (212,196,160); neither grey-mud fault (views/playzoom_32px_x3.png)",
+    "B3: same family as the kept fresh Fall Line hull siblings (grey Imperial plate, char, 512 px, fills the 2x2); the lighter, cleaner weathering is what 'fresh, no rust' asks for, not a different hand (views/siblings_top_candidates_bottom_sand.png)",
+    "D2: 512 px = 2 cells x 256, generous",
+    "D3: alpha bbox reaches within ~5-55 px of every edge, fills the 2x2 footprint, no overflow",
+    "D4: real alpha, corners transparent, no backdrop, halo or ground shadow",
+    "E1/E2: original art, not the borrowed Odyssey/vanilla ShipChunk_Mech it replaces",
+    "Register (fall_line.md \u00a79, reference only): fresh, no rust, no sand drift; ablative char present"
+   ],
+   "notes": [
+    "polish: roundel is a simplified Imperial cog; the foil-white torn edges as on A"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+   "sha256": "ecf363c8a0ca15f5d33f65811ab20a006269cae30c18999413dd390f8741bb73",
+   "target_def": "RUT_FallWreck_Cargo",
+   "facing": "single (Graphic_Random variant)",
+   "verdict": "KEEP",
+   "reasons": [
+    "Reads as a burst cargo section: cutaway of racks with crates (yellow-striped cases are the one warm accent), torn grey shell",
+    "B1/B1a: painterly grey plate, soft shading, no drawn keyline",
+    "B2: at 32 px/cell (64x64) pale-grey plate with a dark interior and char reads as a few bold shapes, clearly apart from both mid-brown (110,85,60) and sand (212,196,160); neither grey-mud fault (views/playzoom_32px_x3.png)",
+    "B3: same family as the kept fresh Fall Line hull siblings (grey Imperial plate, char, 512 px, fills the 2x2); the lighter, cleaner weathering is what 'fresh, no rust' asks for, not a different hand (views/siblings_top_candidates_bottom_sand.png)",
+    "D2: 512 px = 2 cells x 256, generous",
+    "D3: alpha bbox reaches within ~5-55 px of every edge, fills the 2x2 footprint, no overflow",
+    "D4: real alpha, corners transparent, no backdrop, halo or ground shadow",
+    "E1/E2: original art, not the borrowed Odyssey/vanilla ShipChunk_Mech it replaces",
+    "Register (fall_line.md \u00a79, reference only): fresh, no rust, no sand drift; ablative char present"
+   ],
+   "notes": [
+    "polish: the stencil is a generic toothed gear, not an Imperial mark; an Imperial crest or Aurebesh stencil would make the Star Wars read stronger (proposal, no clause)",
+    "polish: foil-white torn edges"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+   "sha256": "7203b0ed05aed783be61ea716830b09031a077d0c60a231ab671e50b083f3994",
+   "target_def": "RUT_FallWreck_Cargo",
+   "facing": "single (Graphic_Random variant)",
+   "verdict": "KEEP",
+   "reasons": [
+    "Reads as a burst cargo section: torn-open container with racked crates, charred aft end; distinct variant from A",
+    "B1/B1a: painterly grey plate, soft shading, no drawn keyline",
+    "B2: at 32 px/cell (64x64) pale-grey plate with a dark interior and char reads as a few bold shapes, clearly apart from both mid-brown (110,85,60) and sand (212,196,160); neither grey-mud fault (views/playzoom_32px_x3.png)",
+    "B3: same family as the kept fresh Fall Line hull siblings (grey Imperial plate, char, 512 px, fills the 2x2); the lighter, cleaner weathering is what 'fresh, no rust' asks for, not a different hand (views/siblings_top_candidates_bottom_sand.png)",
+    "D2: 512 px = 2 cells x 256, generous",
+    "D3: alpha bbox reaches within ~5-55 px of every edge, fills the 2x2 footprint, no overflow",
+    "D4: real alpha, corners transparent, no backdrop, halo or ground shadow",
+    "E1/E2: original art, not the borrowed Odyssey/vanilla ShipChunk_Mech it replaces",
+    "Register (fall_line.md \u00a79, reference only): fresh, no rust, no sand drift; ablative char present"
+   ],
+   "notes": [
+    "polish: generic toothed-gear stencil as on A"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+   "sha256": "7c82a65517f97d64ac801001a2b57b5e9042d9111dcc95aa46342a5dee0fc39c",
+   "target_def": "RUT_FallWreck_Tank",
+   "facing": "single (Graphic_Random variant)",
+   "verdict": "KEEP",
+   "reasons": [
+    "Reads as a ruptured cylinder: domed end cap, banded body, burst end with snapped pipes; matches 'wrecked fuel cylinder'",
+    "B1/B1a: painterly grey plate, soft shading, no drawn keyline",
+    "B2: at 32 px/cell (64x64) pale-grey plate with a dark interior and char reads as a few bold shapes, clearly apart from both mid-brown (110,85,60) and sand (212,196,160); neither grey-mud fault (views/playzoom_32px_x3.png)",
+    "B3: same family as the kept fresh Fall Line hull siblings (grey Imperial plate, char, 512 px, fills the 2x2); the lighter, cleaner weathering is what 'fresh, no rust' asks for, not a different hand (views/siblings_top_candidates_bottom_sand.png)",
+    "D2: 512 px = 2 cells x 256, generous",
+    "D3: alpha bbox reaches within ~5-55 px of every edge, fills the 2x2 footprint, no overflow",
+    "D4: real alpha, corners transparent, no backdrop, halo or ground shadow",
+    "E1/E2: original art, not the borrowed Odyssey/vanilla ShipChunk_Mech it replaces",
+    "Register (fall_line.md \u00a79, reference only): fresh, no rust, no sand drift; ablative char present"
+   ],
+   "notes": [
+    "polish: the domed nose makes it read slightly like a torpedo or missile casing",
+    "polish: generic gear stencil",
+    "C6 not engaged: open bores only on snapped pipe ends that turn toward the camera"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+   "sha256": "45a5dd8ef3136aca7c7864efc2a8a1f7da7e9488977eef24d80fdb3c7b6de318",
+   "target_def": "RUT_FallWreck_Tank",
+   "facing": "single (Graphic_Random variant)",
+   "verdict": "KEEP",
+   "reasons": [
+    "Reads as a ruptured fuel cylinder: blown-out end, flanged cap, dangling feed pipes",
+    "B1/B1a: painterly grey plate, soft shading, no drawn keyline",
+    "B2: at 32 px/cell (64x64) pale-grey plate with a dark interior and char reads as a few bold shapes, clearly apart from both mid-brown (110,85,60) and sand (212,196,160); neither grey-mud fault (views/playzoom_32px_x3.png)",
+    "B3: same family as the kept fresh Fall Line hull siblings (grey Imperial plate, char, 512 px, fills the 2x2); the lighter, cleaner weathering is what 'fresh, no rust' asks for, not a different hand (views/siblings_top_candidates_bottom_sand.png)",
+    "D2: 512 px = 2 cells x 256, generous",
+    "D3: alpha bbox reaches within ~5-55 px of every edge, fills the 2x2 footprint, no overflow",
+    "D4: real alpha, corners transparent, no backdrop, halo or ground shadow",
+    "E1/E2: original art, not the borrowed Odyssey/vanilla ShipChunk_Mech it replaces",
+    "Register (fall_line.md \u00a79, reference only): fresh, no rust, no sand drift; ablative char present"
+   ],
+   "notes": [
+    "polish: at play zoom the three dangling pipes read a little like legs (beetle-like); shorter or tucked pipes would remove that",
+    "polish: generic gear stencil"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+   "sha256": "982092f0aa60e763df741dca04a4daaa79daf723e4683635554f41952a5c1a3b",
+   "target_def": "RSW_RakatanStasisCasket_* (Wrecked/Kludged/Refurbished/Original, one Graphic_Multi set)",
+   "facing": "south",
+   "verdict": "KEEP",
+   "reasons": [
+    "C3: a low lying casket in RimWorld's flat-furniture convention (bed/casket): lit top face brightest (the field), unforeshortened grid; acceptable",
+    "A: the Rakata canon folder's Must show lines cover the species; none applies to furniture. Its architecture note (smooth, organic-industrial, few right angles) is met by the curved ribbed frame and rounded ends (advisory)",
+    "B1/B1a: painterly, no keyline",
+    "B2: at 32 px/cell the bronze frame and blue field read as bold shapes on brown and sand, untinted and under the Kludged (160,152,140) and Wrecked (105,98,90) tints; Wrecked goes dark but stays a distinct dark shape, fitting 'its field went dark' (views/playzoom_32px_x3.png)",
+    "B4: frame reads as aged bronze-dark metal, not paint",
+    "C2: same palette, frame design, width (77 px) across facings",
+    "D2/D3: 128x256 / 256x128 for drawSize (1,2), inside the 1x2 footprint",
+    "D4: real alpha, no backdrop or shadow",
+    "E1/E2: original art replacing the vanilla AncientCryptosleepPod borrow"
+   ],
+   "notes": [
+    "polish: pure plan view with no south front band; a thin lit end band would follow the building-camera note for boxy things",
+    "polish: body length 206 px of 256 (0.4 cell slack along the footprint) against east's 249"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+   "sha256": "10c041d5bd44e53892e39a31152f887d465870fcd6bb38973968f8041a2c65d9",
+   "target_def": "RSW_RakatanStasisCasket_* (Wrecked/Kludged/Refurbished/Original, one Graphic_Multi set)",
+   "facing": "north",
+   "verdict": "KEEP",
+   "reasons": [
+    "Same object as south, plan view, matching frame, vents and field",
+    "A: the Rakata canon folder's Must show lines cover the species; none applies to furniture. Its architecture note (smooth, organic-industrial, few right angles) is met by the curved ribbed frame and rounded ends (advisory)",
+    "B1/B1a: painterly, no keyline",
+    "B2: at 32 px/cell the bronze frame and blue field read as bold shapes on brown and sand, untinted and under the Kludged (160,152,140) and Wrecked (105,98,90) tints; Wrecked goes dark but stays a distinct dark shape, fitting 'its field went dark' (views/playzoom_32px_x3.png)",
+    "B4: frame reads as aged bronze-dark metal, not paint",
+    "C2: same palette, frame design, width (77 px) across facings",
+    "D2/D3: 128x256 / 256x128 for drawSize (1,2), inside the 1x2 footprint",
+    "D4: real alpha, no backdrop or shadow",
+    "E1/E2: original art replacing the vanilla AncientCryptosleepPod borrow"
+   ],
+   "notes": [
+    "polish: body 224 px long against south's 206 (+9%); not visible as a size change at play zoom"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png",
+   "sha256": "5035de96b72ed0bc42e7a3001c497a308493fcbc2337cdae55d72d3781915ab1",
+   "target_def": "RSW_RakatanStasisCasket_* (Wrecked/Kludged/Refurbished/Original, one Graphic_Multi set)",
+   "facing": "east",
+   "verdict": "KEEP",
+   "reasons": [
+    "Not the south rotated: an own drawing (mean abs diff 22 against south rotated 90 or 270), same frame vocabulary (ribbed end strips, dark corner blocks, side vents, blue field) and same top-left-free even light; reads as the same casket turned",
+    "A: the Rakata canon folder's Must show lines cover the species; none applies to furniture. Its architecture note (smooth, organic-industrial, few right angles) is met by the curved ribbed frame and rounded ends (advisory)",
+    "B1/B1a: painterly, no keyline",
+    "B2: at 32 px/cell the bronze frame and blue field read as bold shapes on brown and sand, untinted and under the Kludged (160,152,140) and Wrecked (105,98,90) tints; Wrecked goes dark but stays a distinct dark shape, fitting 'its field went dark' (views/playzoom_32px_x3.png)",
+    "B4: frame reads as aged bronze-dark metal, not paint",
+    "C2: same palette, frame design, width (77 px) across facings",
+    "D2/D3: 128x256 / 256x128 for drawSize (1,2), inside the 1x2 footprint",
+    "D4: real alpha, no backdrop or shadow",
+    "E1/E2: original art replacing the vanilla AncientCryptosleepPod borrow"
+   ],
+   "notes": [
+    "polish: body 249 px long against south's 206 (+21%), so the casket grows by ~0.3 cell when rotated; at play zoom 62 px against 52. Not 'huge' (C2), but a regen could trim east to ~210-225 px length",
+    "polish: east adds a central circle in the field that south and north lack",
+    "polish: 1248 near-invisible residue pixels (alpha 1-4) above and below the body; clean the alpha"
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "def": "RUT_FallWreck_Hull",
+   "verdict": "KEEP",
+   "why": "Both variants read at play zoom as a torn Imperial hull rib (crest on grey plate over an arched frame), fresh (char, no rust or sand), fill the 2x2, and match the kept Fall Line hull siblings."
+  },
+  {
+   "def": "RUT_FallWreck_Cargo",
+   "verdict": "KEEP",
+   "why": "Both variants read as a burst cargo section with racked crates, legible on brown and sand, same hand and size class as the siblings; generic gear stencil is polish."
+  },
+  {
+   "def": "RUT_FallWreck_Tank",
+   "verdict": "KEEP",
+   "why": "Both variants read as a ruptured fuel cylinder with snapped pipes, legible at play zoom; torpedo-like nose (A) and leg-like pipes (B) are polish."
+  },
+  {
+   "def": "RSW_RakatanStasisCasket_*",
+   "verdict": "KEEP",
+   "why": "South, north and east read as one bronze-framed blue-field casket; east is its own drawing, not the south rotated; legible under all grade tints. East ~21% longer than south is polish, not a C2 'huge' facing."
+  }
+ ],
+ "inputs": [
+  "Not given: a true-scale panel beside a vanilla human and the user's verbatim notes. For buildings whose drawSize equals the footprint the scale is fixed by the def, so neither decides a verdict; the parent's brief note 'FRESH-fallen Imperial debris (no rust, no sand drift)' was applied as the subject note.",
+  "Brief factual error flagged: design/Jawa/worldbuilding/fall_line.md does not exist; the register read is design/Jawa/worldbuilding/biomes/fall_line.md.",
+  "Derived views: /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/views/ (playzoom_32px_x3.png, siblings_top_candidates_bottom_sand.png, casket_set_sand_2x.png, casket_SN_3x_dark.png, casket_E_4x_dark.png)."
+ ],
+ "proposals": [
+  "Fall Line register asks for heat-blued metal; none of these (nor the kept siblings) shows it. If the user wants it, it is a new line, not a refusal."
+ ],
+ "contract": {
+  "family": "art_judge_brief",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "C3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "E1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Hull_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Cargo_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_A.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RUT_FallWreck_Tank_B.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_south.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v1_north.png",
+     "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/art/RSW_RakatanStasisCasket_v2_east.png"
+    ]
+   }
+  ],
+  "refusals": []
+ },
+ "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+ "question": "May the six RUT_FallWreck_* renders and the Rakatan casket set (v1 south, v1 north, v2 east) be installed in place of the borrowed vanilla textures that the 2026-12-05 roster judge refused (E1/E2)?",
+ "sources": {
+  "RUT_FallWreck_*": "Archmagi artpipe _artsrc/<job>/<job>.png (jobs of infrastructure/artpipe/art_lists/judge_wreck_roster_redo_2026-12-05.json)",
+  "casket v1 south/north": "art store sha 982092f0aa60..., 10c041d5bd44...",
+  "casket v2 east": "Archmagi artpipe _artsrc/RSW_RakatanStasisCasket_v2_east/"
+ }
+}

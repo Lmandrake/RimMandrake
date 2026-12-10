@@ -19,11 +19,10 @@
   - Restoration: with Wrecked Machines, Patches/RSW_RakatanStasisLadder.xml lets you build Kludged over Wrecked and
     Original over a lower grade (Original hidden unless Wrecked Machines' "allow full restoration" is on).
 
-  ART: the vault draws our own Rakatan vault (Textures/Things/Building/Rakatan/, the renders commissioned for
-  COLD_STORAGE_STASIS_BUILD_RAKATAN_CHAMBERS). INTERIM ART: the casket still draws vanilla's ancient cryptosleep pod
-  until its own art lands: its renders RSW_RakatanStasisCasket_v1 are portrait in every facing, and a (1,2) building's
-  east texture is drawn in a 2x1 box, so its east side view is owed (item RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM).
-  No geometric placeholder ships.
+  ART: the vault and the casket draw our own Rakatan art (Textures/Things/Building/Rakatan/, the renders commissioned for
+  COLD_STORAGE_STASIS_BUILD_RAKATAN_CHAMBERS). The casket's south and north are portrait (128x256); its east is a separate
+  landscape side view (256x128), because a (1,2) building's east texture is drawn in a 2x1 box. Fresh judge KEEP:
+  infrastructure/state/delegated/2026-12-09/junk_fall_casket_install_judge.json. No geometric placeholder ships.
 -->
 <Defs>
 
@@ -47,7 +46,7 @@
   <!-- ================= CASKET ((1,2)) ================= -->
   <ThingDef Name="RSW_RakatanStasisCasketBase" ParentName="RM_ColdStorageUnitBase" Abstract="True" MayRequire="mandrake.rm.coldstorage">
     <graphicData>
-      <texPath>Things/Building/Ruins/AncientCryptosleepPod</texPath>
+      <texPath>Things/Building/Rakatan/RSW_RakatanStasisCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
     </graphicData>
@@ -75,7 +74,7 @@
     <label>wrecked Rakatan stasis casket</label>
     <description>A Rakatan stasis casket from the frozen vaults of Belsavis: a coffin-sized chamber that wraps what it holds in a field older than the Republic. Its field went dark long ago, its seals are cracked and whatever it held is dust. The field emitters are not ruined past saving.\n\nStudy it to learn Rakatan stasis, or build a better grade over it.</description>
     <graphicData>
-      <texPath>Things/Building/Ruins/AncientCryptosleepPod</texPath>
+      <texPath>Things/Building/Rakatan/RSW_RakatanStasisCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
       <color>(105,98,90)</color>

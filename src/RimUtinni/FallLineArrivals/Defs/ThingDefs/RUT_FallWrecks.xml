@@ -12,7 +12,7 @@
     <label>wrecked hull rib</label>
     <description>A curved rib of somebody else's hull, torn off on the way down. Mynocks cling to it the way they clung to the ship.\n\nDeconstruct it for salvage. Until then, ship-vermin keep coming out of it.</description>
     <graphicData>
-      <texPath>Things/Building/MechanoidShipChunk</texPath>
+      <texPath>Things/Building/Wrecks/RUT_FallWreck_Hull</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
     <tickerType>Normal</tickerType>
@@ -65,7 +65,7 @@
     <label>wrecked cargo section</label>
     <description>A crumpled cargo section, its hatches burst. Whatever it carried, scavrats and womp rats now nest in what is left.\n\nDeconstruct it for salvage. Until then, ship-vermin keep coming out of it.</description>
     <graphicData>
-      <texPath>Things/Building/MechanoidShipChunk</texPath>
+      <texPath>Things/Building/Wrecks/RUT_FallWreck_Cargo</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
     <tickerType>Normal</tickerType>
@@ -116,7 +116,7 @@
     <label>wrecked fuel cylinder</label>
     <description>A ruptured fuel cylinder from a ship that did not make it. It still sweats chemfuel, and the zhakkas that drink it nest in the seams.\n\nDeconstruct it for salvage. Until then, ship-vermin keep coming out of it.</description>
     <graphicData>
-      <texPath>Things/Building/MechanoidShipChunk</texPath>
+      <texPath>Things/Building/Wrecks/RUT_FallWreck_Tank</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
     <tickerType>Normal</tickerType>
