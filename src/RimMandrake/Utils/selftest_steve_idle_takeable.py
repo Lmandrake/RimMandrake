@@ -346,6 +346,13 @@ def t_nothing_takeable_is_quiet():
         check(p.get("m") == "MEASURED" and p.get("v") == 0 and (p.get("x") or {}).get("state") == "quiet",
               "nothing-takeable-is-quiet: %s reads 0 quiet (%s %s %s)" % (label, p.get("m"), p.get("v"),
                                                                        (p.get("x") or {}).get("state")))
+    reset()
+    dispatch(one({"p0": ["pc0", "pc1"]}))
+    done(job("J-partial", "Pyrelands", ["pc0"]), "DONE", NOW - 20 * 60)
+    p = read("only one of two chains DONE since opening")
+    x = p.get("x") or {}
+    check(p.get("m") == "MEASURED" and x.get("state") == "waiting" and x.get("waiting") == {"Pyrelands": 1},
+          "nothing-takeable-is-quiet: a check with one unfinished chain still waits (%s)" % p)
     # the mutant's guard: a chain DONE BEFORE the opening drains nothing
     reset()
     dispatch(one())
