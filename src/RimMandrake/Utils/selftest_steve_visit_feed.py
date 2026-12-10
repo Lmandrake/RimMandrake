@@ -141,9 +141,10 @@ def t_a_waiting_check_is_queued_ahead_of_filler():
     F.running(F.job("J-fill", "CrackedLands", ["claim_crew"], by="BENCH.filler"))
     step()
     p = F.read("filler on CrackedLands, one check waits, after one tick")
-    check((p.get("x") or {}).get("state") == "busy" and len(visit_jobs()) == 1,
-          "a-waiting-check-is-queued-ahead-of-filler: beside a filler job on another mod (%s, %d queued)"
-          % ((p.get("x") or {}).get("state"), len(visit_jobs())))
+    js = visit_jobs()
+    check((p.get("x") or {}).get("state") == "busy" and len(js) == 1 and js[0].get("priority", 0) == 40,
+          "a-waiting-check-is-queued-ahead-of-filler: beside a filler job on another mod (%s, priorities %s)"
+          % ((p.get("x") or {}).get("state"), [j.get("priority") for j in js]))
     # a second tick queues no second job while the first waits or runs, even for another waiting mod
     F.reset()
     F.dispatch(F.today())
