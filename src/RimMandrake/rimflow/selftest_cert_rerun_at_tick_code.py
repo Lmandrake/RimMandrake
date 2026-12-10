@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -56,13 +57,15 @@ def unit_argv_carries_code():
     ok(seen and "--code" not in seen[0], "no code read: the unit runs at its clone's HEAD, as before")
 
 
-def worker_lays_then_restores():
+def worker_lays_then_restores(*, replay=False, failure=False):
     d = tempfile.mkdtemp(prefix="cert_rerun_code_")
     was = os.environ.get("RM_MATURATION_DISPATCH_DIR")
     os.environ["RM_MATURATION_DISPATCH_DIR"] = d
     clone = os.path.join(d, "clone")
     os.makedirs(os.path.join(clone, "design", "concepts", MOD, "version"))
     open(os.path.join(clone, "design", "concepts", MOD, "version", "test_table.json"), "w").write("{}")
+    table = "design/concepts/%s/version/test_table.json" % MOD
+    red_seen = "design/concepts/%s/version/evidence/red_seen.json" % MOD
     ran = []
 
     def runner(argv, **k):
@@ -73,9 +76,17 @@ def worker_lays_then_restores():
         if argv[:2] == ["git", "ls-tree"]:
             return subprocess.CompletedProcess(argv, 0, "\0".join(LAID) + "\0", "")
         if "certificate" in argv:
-            return subprocess.CompletedProcess(argv, 0, json.dumps({"ok": True, "rows": [], "run": {"ran": 1}}), "")
+            if failure:
+                return subprocess.CompletedProcess(argv, 1, "", "certificate failed")
+            rows = [{"status": "REFUSED", "clause": "red_seen"}] if replay else []
+            verdict = {"ok": not replay, "rows": rows, "run": {"ran": 1}}
+            return subprocess.CompletedProcess(argv, 0, json.dumps(verdict), "")
+        if "red-seen" in argv and "--replay" in argv:
+            verdict = {"replayed": 1, "certificate": {"ok": True, "rows": []}}
+            return subprocess.CompletedProcess(argv, 0, json.dumps(verdict), "")
         if argv[:2] == ["git", "status"]:
-            return subprocess.CompletedProcess(argv, 0, " M design/concepts/%s/version/test_table.json\n" % MOD, "")
+            dirty = [table, red_seen] if replay else [table]
+            return subprocess.CompletedProcess(argv, 0, "".join(" M %s\n" % path for path in dirty), "")
         if argv and argv[0] == "./publish":
             return subprocess.CompletedProcess(argv, 0, "PUBLISHED 0123abcd\n", "")
         return subprocess.CompletedProcess(argv, 0, "", "")
@@ -104,13 +115,36 @@ def worker_lays_then_restores():
                                                                                        else ran))
     ok(lay is not None and "src/RimMandrake/WreckedMachines/x.py" not in ran[lay],
        "a mod's own file is never laid: the tick reads the mod at HEAD")
-    ok(back is not None and pub is not None and cert < back < pub and set(LAID) <= set(ran[back]),
+    if failure:
+        ok(cert is not None and back is not None and cert < back and set(LAID) <= set(ran[back]),
+           "a certificate failure restores the laid code")
+        ok("certificate failed" in (res.get("error") or "") and pub is None,
+           "a certificate failure reports its error without publishing")
+        return
+    if replay:
+        replay_at = at(lambda a: "red-seen" in a and "--replay" in a)
+        ok(cert is not None and replay_at is not None and back is not None and cert < replay_at < back,
+           "the red-seen replay runs while the tick's code is laid")
+    ok(cert is not None and back is not None and pub is not None and cert < back < pub
+       and set(LAID) <= set(ran[back]),
        "the clone's own code goes back before the publish (%s)" % (ran[back] if back is not None else "no checkout HEAD"))
-    ok(pub is not None and ran[pub][-1:] == ["design/concepts/%s/version/test_table.json" % MOD]
-       and not any(p in ran[pub] for p in LAID), "the publish names the table alone, never a laid code file")
+    expected_paths = [table, red_seen] if replay else [table]
+    ok(pub is not None and ran[pub][3:] == expected_paths,
+       "the publish names only the changed records (%s)" % expected_paths)
     ok(res.get("code") == CODE and res.get("laid") == len(LAID) and not res.get("error"),
        "the result names the code it stamped at and how many files it laid (%s)" % {k: res.get(k) for k in
                                                                                      ("code", "laid", "error")})
+
+
+def command_hands_the_code_to_worker():
+    with patch.object(MD, "cert_rerun_worker", return_value={"error": None}) as worker:
+        try:
+            rc = MD.main(["cert-rerun", MOD, "--key", "k1", "--unit", "u", "--code", CODE])
+        except SystemExit as exc:
+            ok(False, "the cert-rerun command accepts --code (%s)" % exc)
+            return
+    ok(rc == 0 and worker.call_args_list == [((MOD, "k1", "u"), {"code": CODE})],
+       "the cert-rerun command passes --code to the worker (%s)" % worker.call_args_list)
 
 
 def launch_hands_the_code():
@@ -136,6 +170,9 @@ def launch_hands_the_code():
 def main():
     unit_argv_carries_code()
     worker_lays_then_restores()
+    worker_lays_then_restores(replay=True)
+    worker_lays_then_restores(failure=True)
+    command_hands_the_code_to_worker()
     launch_hands_the_code()
     print("%d failed" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
