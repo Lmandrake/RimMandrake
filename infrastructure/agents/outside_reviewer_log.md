@@ -8275,3 +8275,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 70a265054 -> 890ba7358`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2402 matched`: `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_deploy_reads_holds.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 digest bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE judge-deploy-reads-holds (1 file)   Thu Dec 10 09:13:32 PST 2026
+- files: src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_deploy_reads_holds.py.json
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_deploy_reads_holds.py.json` against `design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md` and `design/specs/2026-12-04-tests-name-their-part/boundary.md` alongside `src/RimMandrake/rimflow/selftest_judge_deploy_reads_holds.py` (`6/6 PASS`, `0 failed`, RC=0, `0.81s` runtime) and `judge_beside.deployed_commit`. Verified filename matches `shared_lists.row_name`, `shared_lists.read_pipeline_tests` reads cleanly with no twin, narrow `inputs` (`judge_beside.py`, `deploy_custom_mods.py`) cover the exercised modules and pass `tests_name_their_part.py file` (`0 refused`), and `seconds: 3` fits runtime. Marked clean at `b5b7d4371d2` (`RESULT: 0 left of 2402 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
