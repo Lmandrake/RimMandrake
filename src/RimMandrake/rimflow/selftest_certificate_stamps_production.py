@@ -320,6 +320,33 @@ def t_run_offline_batches_only_lists():
         shutil.rmtree(d)
 
 
+def t_run_offline_batch_stamps_the_build_at_start():
+    d = fixture()
+    try:
+        p = batch_fixture(d)
+        with open(p, encoding="utf-8") as f:
+            tests = json.load(f)["tests"]
+        members = ("T_ONE", "T_TWO")
+        before = {tid: JC.test_build(d, tests[tid]) for tid in members}
+
+        def runner(command, **kwargs):
+            if "Stock*,Lake*,Pond*" in command:
+                touch(d, "Source/RM_Stock.cs")
+            return R(0)
+
+        JC.run_offline(d, "Fix", runner=runner)
+        with open(p, encoding="utf-8") as f:
+            tests = json.load(f)["tests"]
+        for tid in members:
+            stamp = tests[tid]["runs_today"]
+            ok(stamp.get("batch") and stamp["result"] == "PASS" and stamp["build"] == before[tid],
+               "%s stamps the build from before the successful batch changed the source" % tid)
+            ok(stamp["build"] != JC.test_build(d, tests[tid]),
+               "%s has a stale stamp after the source changes during the batch" % tid)
+    finally:
+        shutil.rmtree(d)
+
+
 def t_run_offline_batch_red_runs_each_alone():
     d = fixture()
     try:
@@ -345,7 +372,7 @@ def main():
               t_test_build_keeps_a_production_declaration, t_test_build_stamps_the_mod_for_test_files,
               t_test_build_skips_media_in_declared_dirs, t_test_build_skips_the_certificates_own_records,
               t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
-              t_run_offline_batches_only_lists,
+              t_run_offline_batches_only_lists, t_run_offline_batch_stamps_the_build_at_start,
               t_run_offline_batch_red_runs_each_alone):
         print(t.__name__[2:].replace("_", "-"))
         try:
