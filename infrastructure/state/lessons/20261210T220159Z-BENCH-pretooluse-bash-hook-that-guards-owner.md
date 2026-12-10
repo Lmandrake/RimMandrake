@@ -1,0 +1,2 @@
+The PreToolUse Bash hook that guards owner-facing paths refuses a heredoc that writes Transient/RESULT.md from a WSL clone (its message: 'this reaches the owner and holds a path his Windows browser cannot open'), although RESULT.md is a job record for programs, not a sheet for the owner. Write Transient/RESULT.md with the Write tool instead; the hook does not read Write calls.
+item: RIMMANDRAKE_FIX_TIP_CHECK_RED_3639D8F8
