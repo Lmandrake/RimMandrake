@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "DirectSun",
   "version": "0.1.0",
-  "stage": "offline_build",
-  "stage_label": "Offline build (Stage 3)",
-  "since": "2026-12-05T21:19:09-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "blind_challenge",
+  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
+  "since": "2026-12-10T04:07:16-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-11-27T21:58:11-08:00",
@@ -15,8 +15,8 @@
     "run_records": "read"
   },
   "cycles": {
-    "visit": 0,
-    "total": 0
+    "visit": 1,
+    "total": 1
   },
   "pre_human_arrivals": 0,
   "moves": [
@@ -73,6 +73,31 @@
         "version",
         "hold",
         "preflight_record"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-10T04:07:16-08:00",
+      "by": "BENCH",
+      "why": "steward run RIMMANDRAKE_CONFIRM_DIRECTSUN_OFFLINE_BUILD_HAND_STEPS: only hand step walk_bars_confirmed was left; read and holds",
+      "unit": "rm-detached-bench-rimmandrake-confirm-directsun-offline-bu-1796904242",
+      "item": "RIMMANDRAKE_CONFIRM_DIRECTSUN_OFFLINE_BUILD_HAND_STEPS",
+      "confirmed": {
+        "steward_confirms": "inv_drawn_crown_shadow: read its deciders in version/test_table.json. sc_mountain_band_drawn: scene entry in scenes.json (kind acceptance, staged_by script, with its foil 'Drawn shadows on the ground' off); entry point live_direct_sun_scenes.py::scene_mountain_band_drawn exists, compiles, raises no MISSING TOOL; the bridge reads it calls (RM_ShadeOverlay.DrawnShadowCells, CrownShadowReport with bandDrawn) exist in RM_ShadeOverlay.cs; its script item RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL is done; it is runnable, UNRUN, owed to Stage 6. Support T_TREE_CROWNS rerun now: ALL PASS rc 0, its planted drawn_shadow fault caught. sc_greatbole_review is the owner's stage-8 look (hold owner_review, save CROWN_SHADOW_GREATBOLE_REVIEW). Verdict: holds; only his look waits."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "walk_bars_confirmed",
+        "game_side_build",
+        "mod_built",
+        "table_version",
+        "one_round",
+        "judge_certificate"
       ]
     }
   ],

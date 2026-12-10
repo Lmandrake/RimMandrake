@@ -13,8 +13,8 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 9:19 PM PST).
-- **Stage now:** Stage 3, offline build, since 2026-12-05 9:19 PM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-10 4:07 AM PST).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-10 4:07 AM PST (`version/stage_record.json`).
 - **Mod:** no shipping folder of its own. The code is in `src/RimMandrake/CreatureBehaviors` (a member of
   `mandrake.rm.biomes`, namespace `RimMandrake.CreatureBehaviors`); the shade-gear defs in
   `src/RimMandrake/EnvironmentalHazards`; the air-heat defs in TheForge, TerminalBiomes and Greentide.
@@ -94,3 +94,13 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - Bars not runnable: 16 before, 0 non-walk bars after (36/37 runnable; only `inv_drawn_crown_shadow` has stage-8 owner look `sc_greatbole_review`).
 - Owed next (independent acts): fresh census for `version/build_state.md` (`mod_built.py`), fresh code read (`fresh_reader.py`),
   Conductor confirmation of stage-8 walk bar `inv_drawn_crown_shadow`, and the Stage 6 live pass on a free game.
+
+### 2026-12-10 4:07 AM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by BENCH)
+
+- Why: steward run RIMMANDRAKE_CONFIRM_DIRECTSUN_OFFLINE_BUILD_HAND_STEPS: only hand step walk_bars_confirmed was left; read and holds
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, walk_bars_confirmed, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: inv_drawn_crown_shadow: read its deciders in version/test_table.json. sc_mountain_band_drawn: scene entry in scenes.json (kind acceptance, staged_by script, with its foil 'Drawn shadows on the ground' off); entry point live_direct_sun_scenes.py::scene_mountain_band_drawn exists, compiles, raises no MISSING TOOL; the bridge reads it calls (RM_ShadeOverlay.DrawnShadowCells, CrownShadowReport with bandDrawn) exist in RM_ShadeOverlay.cs; its script item RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL is done; it is runnable, UNRUN, owed to Stage 6. Support T_TREE_CROWNS rerun now: ALL PASS rc 0, its planted drawn_shadow fault caught. sc_greatbole_review is the owner's stage-8 look (hold owner_review, save CROWN_SHADOW_GREATBOLE_REVIEW). Verdict: holds; only his look waits.
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-05 9:19 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 9:19 PM PST).
+- Record: `version/stage_record.json`.
