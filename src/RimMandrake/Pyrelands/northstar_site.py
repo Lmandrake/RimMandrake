@@ -788,12 +788,12 @@ def main(argv=None):
     ap.add_argument("--tag", help="fixture name suffix for a rebuild whose Pyrelands def fingerprint is unchanged "
                                   "(e.g. 'anima0' after the MandrakePatches anima block); --reload-only needs it too")
     a = ap.parse_args(argv)
-    if a.work is None:
-        from rmpaths import rm_str      # raises by name when no agent storage root is set: no repo fallback
-        a.work = rm_str("scratch", "pyrelands_sites")
     if a.plan or a.site is None:
         print(STEPS)
         return 0
+    if not a.reload_only and a.work is None:
+        from rmpaths import rm_str      # raises by name when no agent storage root is set: no repo fallback
+        a.work = rm_str("scratch", "pyrelands_sites")
     from northstar_driver.session import FastSession
     from game_paths import SAVES
     s = FastSession(strict=False)

@@ -1426,6 +1426,83 @@ def test_plan_offline():
     check("northstar_site --plan prints the recipe offline", rc == 0 and "world_tile_map_generate" in buf.getvalue())
 
 
+def test_main_work_root_deferred():
+    """--plan, no-arg, and --reload-only never touch --work and must work without an agent storage root; a site build
+    without --work still refuses with RmDataRootUnset before opening FastSession."""
+    import rmpaths
+    import northstar_driver.session as nds
+
+    old_rm = os.environ.pop(rmpaths.ENV_VAR, None)
+    old_ls = os.environ.pop(rmpaths.LODESTAR_ENV, None)
+    old_helper = rmpaths.AGENT_STORAGE
+    old_fs = nds.FastSession
+    old_reload = S.reload_fixture
+    rmpaths.AGENT_STORAGE = "/nonexistent/agent_storage.py"
+    rmpaths._resolve.cache_clear()
+    opened = []
+    reloaded = []
+
+    class _FakeSession(object):
+        def __init__(self, strict=False):
+            opened.append(strict)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def _fake_reload(s, name, tile, map_id=None, **kw):
+        reloaded.append((name, tile, map_id))
+        return {"mapId": 2, "tile": tile, "mapBiome": P.BIOME, "outdoorTempNow": 50.0}
+
+    try:
+        nds.FastSession = _FakeSession
+        S.reload_fixture = _fake_reload
+
+        try:
+            with quiet() as buf:
+                rc = S.main(["--plan"])
+            check("--plan works with no agent storage root", rc == 0 and "world_tile_map_generate" in buf.getvalue(), rc)
+        except Exception as ex:
+            check("--plan works with no agent storage root", False, repr(ex))
+
+        try:
+            with quiet() as buf:
+                rc = S.main([])
+            check("no-arg prints recipe with no agent storage root",
+                  rc == 0 and "world_tile_map_generate" in buf.getvalue(), rc)
+        except Exception as ex:
+            check("no-arg prints recipe with no agent storage root", False, repr(ex))
+
+        try:
+            with quiet() as buf:
+                rc = S.main(["--site", "1", "--fingerprint", "abcdef123456", "--reload-only", "--tile", "5"])
+            check("--reload-only works with no agent storage root",
+                  rc == 0 and reloaded == [("NS_Pyrelands_site_1_abcdef123456", 5, None)], (rc, reloaded))
+        except Exception as ex:
+            check("--reload-only works with no agent storage root", False, repr(ex))
+
+        opened.clear()
+        err = None
+        try:
+            with quiet():
+                S.main(["--site", "1", "--fingerprint", "abcdef123456"])
+        except Exception as ex:
+            err = ex
+        check("site build without --work still refuses with RmDataRootUnset before opening FastSession",
+              isinstance(err, rmpaths.RmDataRootUnset) and not opened, (repr(err), opened))
+    finally:
+        nds.FastSession = old_fs
+        S.reload_fixture = old_reload
+        rmpaths.AGENT_STORAGE = old_helper
+        if old_rm is not None:
+            os.environ[rmpaths.ENV_VAR] = old_rm
+        if old_ls is not None:
+            os.environ[rmpaths.LODESTAR_ENV] = old_ls
+        rmpaths._resolve.cache_clear()
+
+
 def test_menu_guard_refuses_foreign_client():
     """MAP_DROP_DIAGNOSE_MENU_MIDRUN_GHOST: no go_to_main_menu while another pid is mid-run."""
     import json as _j, subprocess as _sp, tempfile as _t, time
@@ -2205,7 +2282,7 @@ def main():
     for t in (test_tier, test_manifests_match_suite, test_defaults_match_source, test_gate_a, test_gate_b,
               test_gate_c, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
               test_suite_reads_no_genstep_as_a_thing, test_suite_wait_names_colony_and_reasserts_site,
-              test_harness_fixes_2026_10_12, test_probe_skips_rock_and_food_and_clock, test_fixture_tag, test_tick_rate_probe_math, test_plan_offline, test_menu_guard_refuses_foreign_client,
+              test_harness_fixes_2026_10_12, test_probe_skips_rock_and_food_and_clock, test_fixture_tag, test_tick_rate_probe_math, test_plan_offline, test_main_work_root_deferred, test_menu_guard_refuses_foreign_client,
               test_ash_control_and_herd_drive_2026_10_14, test_herd_window_from_measured_pace_2026_11_15,
               test_heat_guard_2026_10_15,
               test_furnace_heat_and_sleep_2026_11_08, test_on_site_finds_the_site_2026_11_12,
