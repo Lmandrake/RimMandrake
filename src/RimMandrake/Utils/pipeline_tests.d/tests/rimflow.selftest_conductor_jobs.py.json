@@ -5,6 +5,7 @@
     "src/RimMandrake/rimflow/run_*_job.py",
     "src/RimMandrake/rimflow/job_clone_return.py",
     "src/RimMandrake/rimflow/run_store.py",
-    "src/RimMandrake/rimflow/clone_park.py"
+    "src/RimMandrake/rimflow/clone_park.py",
+    "src/RimMandrake/Utils/scratch_reap.py"
   ]
 }

@@ -48,7 +48,8 @@ def job_fixture():
         systemctl.write_text('#!/bin/sh\nprintf "%s" "$TEST_JOB_UNITS"\n')
         systemctl.chmod(0o755)
         with patch.dict(os.environ, {"RM_SCRATCH_ROOT": str(pool), "RM_RUNS_ROOT": str(base / "runs"),
-                                     "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"], "TEST_JOB_UNITS": ""}):
+                                     "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"], "TEST_JOB_UNITS": "", "SCRATCH_REAP_SCAN": str(base),
+                                     "RM_UNDER_SELFTEST": "1"}):
             yield job, clone, remote
 
 
@@ -142,6 +143,47 @@ def t_an_owned_clone_returns_with_its_work_saved():
             assert receipt["state"] == "runner failed" and not clone.exists(), receipt
         else:
             raise AssertionError("an unreadable progress file was reported as empty")
+
+
+def t_job_end_return_survives_hook_cleanup_failure():
+    import stop_hold
+    for runner in (codex, gemini):
+        with job_fixture() as (job, clone, _):
+            with patch.object(stop_hold, "cleanup_repo_hooks", side_effect=OSError("hook cleanup failed")):
+                try:
+                    run_job(runner, job, clone)
+                except OSError as exc:
+                    assert str(exc) == "hook cleanup failed", exc
+                else:
+                    raise AssertionError("the cleanup error was lost")
+            assert not clone.exists(), "fully pushed clone survived job end after hook cleanup failed"
+            receipt = json.loads((job / "done.json").read_text())
+            assert receipt["clone_return"]["status"] == "freed", receipt
+            assert receipt["clone_return"].get("bundle"), "remaining hook files need preservation"
+
+
+def t_an_object_lender_stays_for_its_borrower():
+    import job_clone_return as J
+    import scratch_reap
+    with job_fixture() as (job, clone, _):
+        borrower = job.parent.parent / "replay"
+        git(job.parent, "clone", "--shared", str(clone), str(borrower))
+        before = git(borrower, "show", "HEAD:tracked")
+        returned = run_job(codex, job, clone)["clone_return"]
+        assert returned["status"] == "kept" and clone.is_dir(), returned
+        assert str(borrower) in returned["reason"], returned
+        assert git(borrower, "show", "HEAD:tracked") == before
+        # Repointing a borrower to an independent remote releases the lender.
+        (borrower / ".git/objects/info/alternates").write_text(str(job.parent.parent / "remote.git/objects") + "\n")
+        with patch.object(scratch_reap, "Borrows") as scan:
+            scan.return_value.hold = ["borrower map unreadable"]
+            scan.return_value.of.return_value = []
+            returned = J.return_clone(str(clone), job)
+        assert returned["status"] == "kept" and clone.is_dir(), returned
+        assert "borrower map unreadable" in returned["reason"], returned
+        returned = run_job(codex, job, clone)["clone_return"]
+        assert returned["status"] == "freed" and not clone.exists(), returned
+        assert git(borrower, "show", "HEAD:tracked") == before
 
 
 def t_a_clone_stays_when_return_is_unsafe():
@@ -303,6 +345,7 @@ def t_gemini_model_txt_admits_listed_claude_and_refuses_unknown():
 
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
+                 t_job_end_return_survives_hook_cleanup_failure, t_an_object_lender_stays_for_its_borrower,
                  t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
                  t_whole_job_clones_fetch_current_source, t_codex_entry_point_passes_the_named_sandbox,
                  t_gemini_continues_after_progress, t_a_resumed_gemini_job_preserves_earlier_rounds,

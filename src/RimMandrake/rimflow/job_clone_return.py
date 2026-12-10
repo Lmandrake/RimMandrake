@@ -168,6 +168,17 @@ def return_clone(clone, job, item=None):
 
         if why := keep_reason(clone, job):
             raise RuntimeError(why)
+        # A replay/check clone can still need this clone's objects after the job's own processes exit.
+        # Use the reaper's map: an unreadable map keeps the lender, just as an unreadable live-use check does.
+        utils = str(Path(__file__).resolve().parent.parent / "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        import scratch_reap
+        borrowers = scratch_reap.Borrows()
+        if reasons := borrowers.hold + borrowers.of(clone):
+            raise RuntimeError("; ".join(reasons))
+        if why := keep_reason(clone, job):
+            raise RuntimeError(why)
         if why := clone_park.remove_tree(str(clone)):
             raise RuntimeError(f"removal failed: {why}")
         return dict(saved, status="freed")

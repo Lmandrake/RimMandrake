@@ -73,10 +73,12 @@ def run(job, *, canary=None):
                              os.path.join(job, "spend.json"), sandbox=sb, timeout=WHOLE_JOB_HANG_S, **named)
             result = {"run": repr(r), "ok": not r.get("is_error")}
     finally:
-        if hook_token is not None:
-            import stop_hold
-            stop_hold.cleanup_repo_hooks(hook_token)
-        finish_job(job, clone, result, borrowed=fixed is not None)
+        try:
+            if hook_token is not None:
+                import stop_hold
+                stop_hold.cleanup_repo_hooks(hook_token)
+        finally:
+            finish_job(job, clone, result, borrowed=fixed is not None)
     print("DONE", clone, fulltext.clip(result["run"], 600, os.path.join(job, "done.json")))
     return result
 

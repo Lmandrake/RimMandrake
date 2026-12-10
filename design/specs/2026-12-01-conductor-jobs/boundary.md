@@ -5,12 +5,12 @@ Code: `src/RimMandrake/rimflow/run_codex_job.py`, `src/RimMandrake/rimflow/run_g
 
 ## Accepts
 
-The launcher passes one job folder. It holds `item.txt` and `prompt.md`, with optional `{clone}` and `{job}`
+The launcher passes one job folder. The job folder holds `item.txt` and `prompt.md`, with optional `{clone}` and `{job}`
 substitutions. Codex also reads `whole.txt` and `sandbox.txt`. Gemini also reads `model.txt` and can resume a clone
 named in `clone.txt`. Either runner accepts a borrowed working directory in `cwd.txt`.
 
 The runners write `clone.txt` and `done.json`. Codex keeps `result.json`, `events.jsonl` and `spend.json`.
-Gemini keeps each round's answer and stderr, plus `rounds.jsonl`. It ends on `DONE.md`, a round without a new
+Gemini keeps each round's answer and stderr, plus `rounds.jsonl`. Gemini ends on `DONE.md`, a round without a new
 `progress.md` line, or a provider call that hits the whole-job hang guard. The `done.json` receipt retains the provider
 result and adds `clone_return` with a status and any recovery paths or reason.
 
@@ -27,6 +27,8 @@ process, so the runner checks for both before saving and again before removal.
   The bundle also carries staged, untracked and ignored work under the detached-run rules. The receipt names the paths.
 - **a clone stays when return is unsafe.** A live process, another active job unit, a Git operation, or a failed
   preservation step keeps the clone. The receipt gives the reason.
+- **t_job_end_return_survives_hook_cleanup_failure.** An ended, fully pushed job still returns its owned clone when removal of temporary harness hooks fails. The return preserves any remaining hook files and records the receipt before the cleanup error propagates.
+- **t_an_object_lender_stays_for_its_borrower.** Return keeps a clone while another repository borrows its objects, and keeps the clone when the borrower map cannot be read. The scratch reaper's borrower scan supplies the evidence before removal. The reaper remains available for ordering returns after borrowers finish.
 - **a borrowed directory stays.** With `cwd.txt`, either runner uses that directory and reports it as borrowed.
 - **whole_job_clones_fetch_current_source.** Both runners fetch origin when making a new clone. On December 1,
   both routed canary clones missed the published acceptance test because the local mirror was behind.

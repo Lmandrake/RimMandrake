@@ -74,10 +74,12 @@ def run(job, *, canary=None):
             rnd, state = run_rounds(job, clone, model)
             result = {"rounds": rnd, "state": state, "model": model, "account": pool, "ok": state.startswith("done")}
     finally:
-        if hook_token is not None:
-            import stop_hold
-            stop_hold.cleanup_repo_hooks(hook_token)
-        finish_job(job, clone, result, borrowed=fixed is not None)
+        try:
+            if hook_token is not None:
+                import stop_hold
+                stop_hold.cleanup_repo_hooks(hook_token)
+        finally:
+            finish_job(job, clone, result, borrowed=fixed is not None)
     print("ENDED", state, clone)
     return result
 
