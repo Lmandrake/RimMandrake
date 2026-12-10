@@ -3331,6 +3331,13 @@ def _bar_words(root, mod, commit, tt, items):
 
 
 def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=None):
+    tt, owed = _look_owed(root, mod, kind, commit, current_build=current_build, mod_list_hash=mod_list_hash)
+    bars = _bar_words(root, mod, commit, tt, owed)
+    return tt, owed, bars
+
+
+def _look_owed(root, mod, kind, commit, *, current_build=None, mod_list_hash=None):
+    """-> (test table at the commit, the bars this look owes)."""
     import maturation as M
     import report_cards as RC
     import overmeasure as OM
@@ -3356,8 +3363,7 @@ def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=No
     owed = compute_scope(items, round_scope=scope["in"], last_passes=last_passes, walk_passes=earlier,
                          touched=reads, kind=kind, current_build=current_build,
                          mod_list_hash=mod_list_hash)["owed"]
-    bars = _bar_words(root, mod, commit, tt, owed)
-    return tt, owed, bars
+    return tt, owed
 
 
 def _repair_readings(row):
@@ -5060,6 +5066,82 @@ def built_or_refuse(root, mod, commit):
     raise CouldNotLook(MB.summary(mb, mod))
 
 
+def _read_path(raw):
+    """-> the repo path a declared `reads`/`file` value names (rerun_relation._clean: its `::` parts and its prose in
+    brackets are cut), or "" when it names no one file or folder (`none`, a glob)."""
+    import rerun_relation as RR
+    path = RR._clean(raw)
+    return "" if path in ("", RR.NONE) or any(ch in path for ch in "*?") else path
+
+
+def dry_room_faults(root, mod, kind, commit, *, current_build=None, mod_list_hash=None):
+    """-> [{"bar", "what", "value", "file", "field"}]: each input of the look's room that names no file at `commit`.
+    The same resolution that `look` and `build_room` run, with no model and no game: the bar sources that
+    `_bar_words` reads, and the `reads`/`file` paths of the checks that decide or support an owed bar (build_room
+    skips a read that is absent, so only this check sees it). A check of stage 8 (his walk) reads no file. Raises
+    CouldNotLook when git or the table cannot be read, then builds the room in a throwaway folder: its Refused and
+    CouldNotLook go up as they are. Design: design/specs/2026-12-03-mod-built-check/boundary.md, "A look's room is
+    built dry"."""
+    tt, owed = _look_owed(root, mod, kind, commit, current_build=current_build, mod_list_hash=mod_list_hash)
+    prefix = "design/concepts/%s/" % mod
+    table_bars = {bar["id"]: bar for bar in tt.get("bars", []) if isinstance(bar, dict) and bar.get("id")}
+    tests = tt.get("tests") or {}
+    if isinstance(tests, list):
+        tests = {t.get("id"): t for t in tests if isinstance(t, dict) and t.get("id")}
+    faults, seen = [], {}
+
+    def real(rel):
+        if rel not in seen:
+            ent = git_ls_tree(root, commit, rel)
+            if _is_blind(ent):
+                raise CouldNotLook(ent.cause)
+            seen[rel] = bool(ent)
+        return seen[rel]
+    for item in owed:
+        bar = table_bars.get(item) or {}
+        for source in _bar_source_paths(bar):
+            rel = prefix + _check_safe_rel(source)
+            if not real(rel):
+                faults.append({"bar": item, "what": "bar source", "value": source, "file": rel, "field": "source"})
+        for tid in [*(bar.get("decides") or ()), *(bar.get("supports") or ())]:
+            spec = tests.get(tid)
+            if not isinstance(spec, dict) or str(spec.get("stage")) == "8":
+                continue
+            for field, raw in [("reads", r) for r in spec.get("reads") or ()] + [("file", spec.get("file"))]:
+                if not (isinstance(raw, str) and raw.strip()) or raw.strip().startswith("(") or not _read_path(raw):
+                    continue
+                rel = _check_safe_rel(_read_path(raw))
+                if not real(rel) and not any(f["file"] == rel and f["bar"] == item for f in faults):
+                    faults.append({"bar": item, "what": "check %s %s" % (tid, field), "value": raw, "file": rel,
+                                   "field": field})
+    if faults:
+        return faults
+    os.makedirs(look_store(), mode=0o700, exist_ok=True)
+    room = tempfile.mkdtemp(prefix="dry-room-", dir=look_store())
+    try:
+        build_room(root, commit, mod, kind, room, owed, test_table=tt, bars=_bar_words(root, mod, commit, tt, owed))
+    finally:
+        shutil.rmtree(room, ignore_errors=True)
+    return []
+
+
+def dry_room_or_refuse(root, mod, kind, commit):
+    """Every look starts only when its room builds dry (`dry_room_faults`). Raises Refused with a form refusal: each
+    bad value with its bar and file, and the one REPAIR line (the fault is in the test table, never in the mod, so it
+    is repaired where it is found and spends no try)."""
+    import form_fault as FF
+    faults = dry_room_faults(root, mod, kind, commit)
+    if not faults:
+        return
+    table = "design/concepts/%s/version/test_table.json" % mod
+    what = "the %s look of %s cannot build its room at %s: %s" % (
+        kind, mod, commit[:12], "; ".join("bar %s: %s %r names no file (%s at %s)" % (
+            f["bar"], f["what"], f["value"], f["file"], commit[:12]) for f in faults))
+    raise Refused(FF.refusal(what, "in %s set each value above to a file that exists at the judged commit (a bar's "
+                             "`source` is a .json under design/concepts/%s/; a check's `reads` and `file` are repo paths), "
+                             "or remove it; commit and publish it, then start the look again" % (table, mod)))
+
+
 def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -5113,6 +5195,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
             commit = published_commit(root, head.decode().strip())
             if a.cmd == "look" and a.kind in BUILT_LOOKS:
                 built_or_refuse(root, a.mod, commit)
+            if a.cmd == "look":
+                dry_room_or_refuse(root, a.mod, a.kind, commit)
             if a.cmd == "look" and a.cycle:
                 if a.kind != "blind_round" or a.cap_tokens is None or not math.isfinite(a.cap_tokens) or a.cap_tokens <= 0:
                     raise Refused("a blind stage look needs its cycle and spend line")

@@ -1,7 +1,7 @@
 # BOUNDARY: a mod is built before its Offline build card completes, before a blind or live look, and before a live run (mod_built.py; report_cards.py `reread_met`, `read_states`, `live_gate`; maturation.py the Stage 3 exit clause `mod_built`; judge_beside.py `look`), Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/mod_built.py` (new), `src/RimMandrake/rimflow/report_cards.py`,
-`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/rimflow/judge_beside.py` (`main` and `run_card_remediation`),
+`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/rimflow/judge_beside.py` (`main`, `run_card_remediation`, `dry_room_faults`, `dry_room_or_refuse`),
 `src/RimMandrake/rimflow/maturation_dispatch.py` (`launch_card_look`), `src/RimMandrake/rimflow/roles/builder.md` (the
 block "The census beside the build"). Tests of the
 same names: `src/RimMandrake/rimflow/selftest_mod_built.py`. Item:
@@ -129,6 +129,22 @@ spaces; a state word in another case or with `_` or `-` for the space (`Built`, 
 - **a-look-starts-only-on-a-built-mod.** `judge_beside.py look <Mod> blind_round|live_game` exits 2 and launches
   nothing while the reading at the look's commit is not BUILT, and prints the faults and the path to pass; the tick's
   `maturation_dispatch.launch_card_look` starts no unit then and returns the same text.
+- **a-look-room-is-built-dry-before-a-look-launches.** (Item `RIMMANDRAKE_BUILD_LOOK_ROOM_DRY_BEFORE_A_LOOK_SPENDS_TRIES`;
+  DirectSun's blind look STOPPED three times on 2026-12-10 on one data fault, a bar `source` that named no file, found
+  each time by a launched look that spent an automatic try.) Before a look of any kind (`blind_round`, `live_game`,
+  `code_fix`, `repaired_check`, `art`, `walk_brief`) starts a judge, `judge_beside.dry_room_or_refuse` resolves the
+  inputs of its room at the judged commit, with no model and no game: each owed bar's `source` file (the one `_bar_words`
+  reads), each `reads` and `file` path of the checks that decide or support an owed bar (`build_room` skips an absent
+  read, so this is the only place it is seen; a check of stage 8 and a path in parentheses read no file), then it builds
+  the room in a throwaway folder. A value that names no file at the commit is refused as a fault of FORM
+  (`form_fault.refusal`): the text names the bar, the bad value, its file, and one `REPAIR:` line that names
+  `design/concepts/<Mod>/version/test_table.json` as the file to fix. `judge_beside.py look` exits 2 and launches
+  nothing; `maturation_dispatch.launch_card_look` starts no unit, and the dispatch loop (`card_look_refusal_spends`) books
+  no failed try for a form refusal, as it books none for a wait: `form_repair_rows` then owes the repair run, never a
+  `real_stop` of the mod. A sound table builds its room and is not refused. Danger guarded: a launched look that stops on
+  an unreadable input spends an automatic try, a judge launch and a cycle to find what a program finds with git alone.
+  Not covered: a path that exists but holds the wrong thing (a blind judge reads that); `prepare` (it starts no judge
+  on inputs); the lane-1 kernel and settings paths of a cycle (`read_lane_one`), which read the mod's own source.
 - **a-code-home-names-the-folders.** A mod with `code_home.json` is read in the folders it names: BUILT when they hold
   its build; a change outside every `only` leaves the census fresh, a change inside one makes it stale. A
   `code_home.json` that does not parse, names a folder that is not `src/<tier>/<Name>` or is absent, or has an `only`

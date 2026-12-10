@@ -64,6 +64,14 @@ generator (`design/concepts/DirectSun/version/make_test_table.py`). This program
 - **a-whole-unit-declaration-is-refused.** A test that declares a folder, `*` or a whole tree with no `whole_why` is a
   refusal with route `Stage 2` (the rule of `design/specs/2026-12-04-tests-name-their-part/boundary.md`); the same row
   with `whole_why` passes.
+- **a-bar-source-names-a-real-file.** A bar whose `source` (one or several, joined with `+`) names a `.json` that does
+  not exist under `design/concepts/<Mod>/` is a `bar_sources_real` refusal with route `Stage 2`: the line names the bar,
+  the evidence names the value and its path, the smallest fix names `version/test_table.json`. The bare names `record`
+  and `tree` read as `record.json` and `tree.json` (the look reader accepts them), an `OWNER:` label and a value that
+  is no `.json` are provenance and are not read. The same input is resolved again at the judged commit before any look
+  starts (`judge_beside.dry_room_or_refuse`, page `design/specs/2026-12-03-mod-built-check/boundary.md`), because a
+  table can change after this stage. (DirectSun 0.1.0 blind look, 2026-12-10: three launched looks STOPPED on one such
+  value, each spending an automatic try.)
 - **a-design-fault-routes-to-stage-one.** A locked file that no longer hashes to its pin in `bars.md`, an unlocked
   `VERSION.json`, and a `record.json` evidence path that is not real are each a refusal with route `Stage 1`.
 - **a-legacy-ledger-item-passes.** An item recorded only in `infrastructure/state/ledger/events.jsonl` (and not in any

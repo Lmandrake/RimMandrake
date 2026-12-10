@@ -384,6 +384,23 @@ def preflight(root, mod, run_tests=True, runner=run_command):
     check("record_evidence", "every record.json impl_evidence path and item is real", f, "%d evidence entries" % n,
           notes=notes)
 
+    # bar_sources_real (a bar's `source` is read by every look's room, judge_beside._bar_words; a value that names no
+    # file stopped DirectSun's blind look three times on 2026-12-10, each launched look spending an automatic try)
+    f, n, notes = [], 0, None
+    if table_absent:
+        notes = "no test_table.json: skipped"
+    for b in B:
+        for src in (x.strip() for x in str(b.get("source") or "").split("+") if x.strip()):
+            src = src + ".json" if src in ("record", "tree") else src     # the two bare names the look reader accepts
+            if src.startswith("OWNER:") or not src.endswith(".json"):
+                continue                                                    # a provenance label, not a file
+            n += 1
+            if not real(root, con + "/" + src):
+                f.append(("bar %s" % b.get("id"), "source %r names no file (%s/%s)" % (src, con, src),
+                          "in %s/test_table.json set the bar's `source` to a .json that exists under %s/, or remove it"
+                          % (ver, con), S2))
+    check("bar_sources_real", "every bar source names a file of the concept folder", f, "%d bar sources" % n, notes=notes)
+
     # offline_green
     f, verdict = [], None
     built = [(tid, x) for tid, x in sorted(T.items()) if x.get("kind") == "offline" and not x.get("new")]

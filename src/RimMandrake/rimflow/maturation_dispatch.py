@@ -3534,6 +3534,15 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
     return res
 
 
+def card_look_refusal_spends(text, wait=None):
+    """-> True when a card look's refused launch books a failed try. A wait spends none (AUT.wait_refusal), and a form
+    refusal (form_fault.refusal: the fault is in an input and it names its REPAIR) spends none either: the repair run
+    fixes the input and the look starts again."""
+    if wait is None:
+        wait = AUT.wait_refusal(text)
+    return not (wait or str(text or "").startswith(FF.FORM_HEAD))
+
+
 def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_session=None, router_fx=None):
     import control as C
     import judge_beside as JB
@@ -3571,6 +3580,12 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_se
         except JB.Refused as exc:
             return 2, "The blind look of %s was refused by the router: %s" % (mod, exc), None
         model = jroute.get("model") or model
+    try:    # the room builds dry before the unit starts: an input it cannot read is found here and spends no try
+        JB.dry_room_or_refuse(root, mod, "blind_round", sha)
+    except JB.Refused as exc:
+        return 2, str(exc), None
+    except JB.CouldNotLook as exc:
+        return 2, "The blind look of %s did not start: %s" % (mod, exc), None
     unit = "rm-card-look-%s-%d-%s" % (mod.lower(), cycle, sha[:12])
     store = JB.look_store()
     os.makedirs(store, exist_ok=True)
@@ -7064,7 +7079,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 done.append(row)
             else:
                 wait = AUT.wait_refusal(text)
-                if not wait:
+                if card_look_refusal_spends(text, wait):
                     book.append(dict(entry, failed=text or "judge service exited %s" % rc, never_started=True,
                                      tries=int(prior.get("tries") or 0) + 1, code=cfg.get("_code")))
                 elif prior:

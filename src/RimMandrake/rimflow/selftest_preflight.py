@@ -395,13 +395,34 @@ def t_a_legacy_ledger_item_passes():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_a_bar_source_names_a_real_file():
+    for source, good in (("nosuch.json", False), ("record", True), ("record.json", True), ("record+tree", False),
+                         ("OWNER: the owner said so", True)):
+        tt = table()
+        tt["bars"][1]["source"] = source
+        root = fixture(tt)
+        try:
+            rc, pf = run(root)
+            if good:
+                ok(rc == 0 and pf and pf["verdict"] == "pass", "bar source %r: verdict pass, exit 0 (%s)" % (
+                    source, (pf or {}).get("refusals")))
+            else:
+                name = source.split("+")[-1] if "+" in source else source
+                ok(rc == 1 and has(pf, "bar_sources_real", "Stage 2", "b2") and has(pf, "bar_sources_real", "Stage 2", name)
+                   and any("test_table.json" in r["smallest_fix"] for r in pf["refusals"] if r["check"] == "bar_sources_real"),
+                   "bar source %r: a Stage 2 refusal naming the bar, the value and the file to fix, exit 1 (%s)" % (
+                       source, (pf or {}).get("refusals")))
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     for c in (t_a_sound_table_passes, t_work_owed_to_the_build_routes_to_stage_three,
               t_a_table_fault_routes_to_stage_two, t_a_table_missing_runnable_flags_routes_to_stage_two,
               t_a_support_only_scene_routes_to_stage_two,
               t_an_interaction_removed_or_moved_scene_passes,
               t_a_whole_unit_declaration_is_refused,
-              t_a_design_fault_routes_to_stage_one, t_a_legacy_ledger_item_passes,
+              t_a_design_fault_routes_to_stage_one, t_a_legacy_ledger_item_passes, t_a_bar_source_names_a_real_file,
               t_could_not_look_is_not_a_verdict, t_an_absent_table_routes_to_stage_two, t_no_run_is_unmeasured):
         c()
     print("%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))

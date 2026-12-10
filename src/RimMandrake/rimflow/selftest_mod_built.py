@@ -712,6 +712,64 @@ def t_a_path_check_starts_one_git_process():
         got, want, spawned)
 
 
+def _planted_table(source=None, reads=None):
+    """FixMod's table with one planted input fault: bar `fire` names `source`, check T_K reads `reads`."""
+    tt = json.loads(BASE[CON + "/version/test_table.json"])
+    if source:
+        tt["bars"][0]["source"] = source
+    if reads:
+        tt["tests"]["T_K"]["reads"] = reads
+    return json.dumps(tt)
+
+
+def t_a_look_room_is_built_dry_before_a_look_launches():
+    import form_fault as FF
+    import judge_beside as JB
+    import maturation_dispatch as MD
+    R = repo()
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    calls = []
+
+    def runner(*a, **k):
+        calls.append(a)
+        raise OSError("RUNNER CALLED")
+    blocked = _CONTROL.blocked
+    _CONTROL.blocked = lambda *_a, **_k: None
+    out = []
+    try:
+        for label, table in (("source", _planted_table(source="nosuch.json")),
+                             ("reads", _planted_table(reads=["design/nothing/here.py"]))):
+            R.put({CON + "/version/test_table.json": table})
+            bad = R.commit("a table that names no file: " + label)
+            git(R.root, "update-ref", "refs/remotes/origin/main", bad)
+            rc_l, why_l, unit_l = MD.launch_card_look(R.root, MOD, "opus", 1, 1000.0, 0.0, runner=runner)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rcs = [JB.main(["look", MOD, kind, "--sha", bad],
+                               root=R.root, runner=runner) for kind in ("blind_round", "live_game", "art", "walk_brief")]
+            out.append((label, rc_l, unit_l, why_l, rcs, err.getvalue()))
+        # a sound table builds the room dry and is not refused by it
+        R.put({CON + "/version/test_table.json": BASE[CON + "/version/test_table.json"]})
+        good = R.commit("the sound table")
+        git(R.root, "update-ref", "refs/remotes/origin/main", good)
+        dry = JB.dry_room_faults(R.root, MOD, "blind_round", good)
+    finally:
+        _CONTROL.blocked = blocked
+    want = {"source": ("fire", "nosuch.json", CON + "/nosuch.json"),
+            "reads": ("smoke", "design/nothing/here.py", "design/nothing/here.py")}
+    ok = not calls and dry == []
+    for label, rc_l, unit_l, why_l, rcs, err in out:
+        ident, value, path = want[label]
+        for text in (why_l, err):
+            ok = ok and text.count("REPAIR:") >= 1 and ident in text and value in text and path in text
+            ok = ok and CON + "/version/test_table.json" in text.split("REPAIR:", 1)[1]
+            ok = ok and FF.fault_class(text) == "form"
+        ok = ok and rc_l == 2 and unit_l is None and why_l.startswith(FF.FORM_HEAD) and set(rcs) == {2}
+    # a refused-for-form launch books no failed try; a failure of substance still does
+    ok = ok and MD.card_look_refusal_spends(why_l) is False and MD.card_look_refusal_spends("judge service exited 1")
+    return ok, (calls, dry, [(l, r, u, w[:400], rc, e[:400]) for l, r, u, w, rc, e in out])
+
+
 def main():
     tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale,
              t_a_change_to_the_offline_tests_leaves_the_page_fresh, t_a_not_built_row_is_red,
@@ -721,7 +779,8 @@ def main():
              t_the_offline_build_exit_reads_it, t_show_names_the_reading_on_the_offline_card,
              t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod,
              t_a_code_home_names_the_folders, t_a_judge_loop_fix_keeps_the_page_fresh,
-             t_remediation_refuses_stale_census_before_validation, t_a_path_check_starts_one_git_process)
+             t_remediation_refuses_stale_census_before_validation, t_a_path_check_starts_one_git_process,
+             t_a_look_room_is_built_dry_before_a_look_launches)
     failed = 0
     for t in tests:
         try:

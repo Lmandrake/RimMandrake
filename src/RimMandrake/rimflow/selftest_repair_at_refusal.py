@@ -848,7 +848,8 @@ def t_a_card_look_waits_for_the_push_of_its_commit():
         started.append(argv)
         return subprocess.CompletedProcess(argv, 0, "", "")
 
-    with mock.patch.object(JB, "built_or_refuse", lambda *a, **k: None):
+    with mock.patch.object(JB, "built_or_refuse", lambda *a, **k: None), \
+            mock.patch.object(JB, "dry_room_or_refuse", lambda *a, **k: None):     # this test reads the push wait only
         rc1, text1, unit1 = MD.launch_card_look(repo, "ExplosiveKnockback", "opus", 1, 1000, NOW, runner=runner)
         n1 = len(started)
         _git(repo, "update-ref", "refs/remotes/origin/main", local)
