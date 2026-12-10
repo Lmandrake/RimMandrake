@@ -70,7 +70,7 @@
 
 Only **two** open items in the entire ledger have `blocked_on` pointing to any of these 42 items:
 
-1. **`BIOME_SPRINT_PROVE_SCRUB_SETS_PACE`** (`ready`, `blocked_kind=item`, `blocked_on=CAULDRON_MECHANICS_BUILD_1`) — this is the obsolete 2026-10-15 pre-Maturation sprint umbrella (*"Next sprint: Cauldron, Contagion and LeaningScrub fully to done"*, Relentless era). **Action when dropping `#27 CAULDRON_MECHANICS_BUILD_1`:** also drop `BIOME_SPRINT_PROVE_SCRUB_SETS_PACE` so dropping `#27` does not leave an obsolete sprint umbrella unblocked and pickable.
+1. **`BIOME_SPRINT_PROVE_SCRUB_SETS_PACE`** (`ready`, `blocked_kind=item`, `blocked_on=CAULDRON_MECHANICS_BUILD_1`) — this is the obsolete 2026-10-15 pre-Maturation sprint umbrella (*"Next sprint: Cauldron, Contagion and LeaningScrub fully to done"*, from the retired Relentless era). **Action when dropping `#27 CAULDRON_MECHANICS_BUILD_1`:** also drop `BIOME_SPRINT_PROVE_SCRUB_SETS_PACE` so dropping `#27` does not leave an obsolete sprint umbrella unblocked and pickable.
 2. **`WARSCAR_AEROSOL_SCREEN_1`** (`validated`, `blocked_kind=item`, `blocked_on=WARSCAR_RAINBOW_POOLS_1`) — stays validly blocked because `#14 WARSCAR_RAINBOW_POOLS_1` is kept as `BLOCK --kind external` (both belong to Warscar 0.2.0 in `design/concepts/Warscar/cleanse/next_version.md`).
 
 All other 40 items have **zero** `blocked_on` dependents.
