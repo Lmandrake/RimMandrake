@@ -1,0 +1,266 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "judge": "rm-judge fresh, did not make the work",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "date": "2026-12-10",
+ "game_version": "1.7.5028 rev893",
+ "job": "J20261210T075306Z-b9a287",
+ "question": "On a map made fresh on the RimWorld 1.7 build, at play zoom (32 px/cell), do the map-scatter wrecks read as Star Wars scavenger junk? Name each wreck that does not. Owner 2026-09-12: \"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused\".",
+ "overall": {
+  "verdict": "PASS",
+  "why": "18 framed wrecks, 8 defs. None reads as a tank, truck, car or other Earth junk. 15 read as Star Wars scavenger junk: the fallen walker set clearly, the sandcrawler treads and TIE-shaped wheels well, and the girder frame and drive bogie generically but plausibly. 3 are UNDECIDED: two sub-cell AncientWheel fragments too small and dim to read, and one RM_RotWreckHull that the Rot's digestion makes into a shapeless lump at play zoom. These are legibility or polish matters, not a broken promise. Scope: this verdict covers only the 8 defs in the three windows. The census lists other junk on the map that no window framed (AncientTank x2, AncientWarwalkerClaw, AncientWarwalkerTorso, ShipChunk x3, AncientPipelineSection x3, AncientGenerator, AncientBarrel, AncientCryptosleepCasket x6 and others). This look judges none of them, so AncientTank, the def most likely to read as a tank, is unjudged here."
+ },
+ "looks": [
+  {
+   "picture": "D:\\ClaudeWork\\scratch\\judge_wreck_roster_r2\\live5\\junk_roster_live_S1_1.png",
+   "sha256": "d030249dbc92c184f251aa27678d24797b901d2c8190027f2fc6b990428c4fd1",
+   "window": "x 47 z 199, 30 x 18 cells, 32 px/cell",
+   "wrecks": [
+    {
+     "def": "AncientGiantWheel",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(57,214), variant 02: rust-orange tread drum, about 2 cells. At play zoom it reads as a heavy track section. On a Jawa map that means a sandcrawler tread, not a car tyre."
+    },
+    {
+     "def": "AncientGiantWheel",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(69,210), variant 02 again, a second sandcrawler tread drum. Same reading. It stands well apart from the grey-brown ground."
+    },
+    {
+     "def": "AncientGiantWheel",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(49,211), variant 04: a wheel with two upright fin panels. Its silhouette reads as a broken TIE body or a curled droid, clearly Star Wars hardware."
+    },
+    {
+     "def": "AncientGiantWheel",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(52,212), variant 01: two spoked discs joined by a lattice strut. It is the weakest of the set: at a glance it can pass for a heavy wheel-axle. But the |=| silhouette of two panels on a strut is the TIE wing-pair shape, and nothing about it reads as a car, truck or tank. Kept, with a polish line."
+    },
+    {
+     "def": "AncientWheel",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(49,209), variant 03: a small pale upright leg with a tread foot. It reads as a droid leg (astromech style), though small (about 1 cell)."
+    },
+    {
+     "def": "AncientWheel",
+     "verdict": "UNDECIDED",
+     "why": "Cell ~(47,216), at the window's top-left corner: an under-one-cell tan wedge on dark soil, probably variant 06. At 32 px/cell it is only a lump of scrap, too small and dim to call either way."
+    },
+    {
+     "def": "RM_RotWreckFrame",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(56,210): a rust-orange box of girders, about 1.5 cells. It reads as a bare salvage frame, the used-universe scrap a scavenger strips. It carries no Earth-vehicle cue. It is generic rather than iconic (see notes)."
+    },
+    {
+     "def": "AncientExostriderLeg",
+     "verdict": "READS_STAR_WARS",
+     "why": "Two legs at the window's bottom-right edge, cells ~(76,201-202), each clipped by the frame. The visible jointed limbs with feet match the walker leg seen whole in look 2. They read as walker legs."
+    }
+   ],
+   "notes": [
+    "The 3 black-keylined lumps beside the treads and the brown lumps at the top right are not in the window's junk list: they are rocks or chunks, not judged.",
+    "The window's 9 junk things are all accounted for: 4 giant wheels, 2 wheels, 1 frame, 2 legs."
+   ]
+  },
+  {
+   "picture": "D:\\ClaudeWork\\scratch\\judge_wreck_roster_r2\\live5\\junk_roster_live_S1_2.png",
+   "sha256": "ea827b35d83aced097077af177a4f5d2dde9382352a1a80c5f7f40b4e711500a",
+   "window": "x 78 z 187, 30 x 18 cells, 32 px/cell",
+   "wrecks": [
+    {
+     "def": "AncientExostriderRemains",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(79,202): a broken armoured hull block with a top hatch ring and torn hip sockets. Next to the head and leg, it reads as a downed Imperial walker's body."
+    },
+    {
+     "def": "AncientExostriderHead",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(82,202): an angular wedge head with a slit viewport. This is the clearest Star Wars read on the map: an AT-AT/AT-M6 style walker head. It is sand-weathered tan, not Imperial grey, which fits age."
+    },
+    {
+     "def": "AncientExostriderLeg",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(80,200): a jointed walker leg with a broad foot, laid flat. It reads as a walker limb."
+    },
+    {
+     "def": "AncientExostriderCannon",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(79,204), clipped by the window's left edge. The visible part is a twin-barrel heavy cannon. Beside the head it reads as the walker's back cannon. Judged on the visible part."
+    },
+    {
+     "def": "RM_RotWreckFrame",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(103,196): the second rust girder frame, the same reading as in look 1."
+    },
+    {
+     "def": "RM_RotWreckHull",
+     "verdict": "UNDECIDED",
+     "why": "Cell ~(107,194): at play zoom this is a ~1.4-cell orange and bone lump with no hull outline. The source texture shows a grey hull plate eaten by purple and yellow growth. In game it renders orange, and the plate is not legible. It reads as 'something rotting', neither as Star Wars hull nor as an Earth vehicle. This capture cannot decide the question for it."
+    }
+   ],
+   "notes": [
+    "The giant wasp-like animal is a creature, not junk.",
+    "The small pale item at the top edge, near pixel (655,15), has a black keyline and is not in the window's junk list. It is an item or chunk and was not judged.",
+    "All 6 listed junk things are accounted for."
+   ]
+  },
+  {
+   "picture": "D:\\ClaudeWork\\scratch\\judge_wreck_roster_r2\\live5\\junk_roster_live_S1_3.png",
+   "sha256": "974b602d437fc946eb6fe7223d2c74685e498263c88e22cacd31a598739282ce",
+   "window": "x 52 z 217, 30 x 18 cells, 32 px/cell",
+   "wrecks": [
+    {
+     "def": "AncientGiantWheel",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(66,226), variant 06: a pale panelled torus, about 2 cells. It reads as a starship ring or engine collar, sci-fi salvage and not a tyre."
+    },
+    {
+     "def": "AncientGiantWheel",
+     "verdict": "READS_STAR_WARS",
+     "why": "Cell ~(64,224), variant 07: two wheels around a central armoured housing, about 1.7 cells. It reads as a heavy droid or crawler drive bogie. Its Star Wars cue is moderate, and it has no car, truck or tank reading."
+    },
+    {
+     "def": "AncientWheel",
+     "verdict": "UNDECIDED",
+     "why": "Cell ~(66,232): an under-one-cell pale wedge in the dark band beside the rock wall, likely variant 06. Too small and dim at 32 px/cell to read as anything more than scrap."
+    }
+   ],
+   "notes": [
+    "The keylined dark lumps at the bottom left and top right are rocks, not judged.",
+    "All 3 listed junk things are accounted for."
+   ]
+  }
+ ],
+ "named_wrecks_that_do_not_read": [],
+ "proposals": [
+  "polish: AncientGiantWheel variant 01 (two spoked discs on a lattice strut) is the one wreck that can pass for a plain wheel-axle at a glance. Hexagonal rather than round panels and a ball hub at the centre would lock in the TIE reading.",
+  "polish: RM_RotWreckHull renders as a shapeless orange and bone lump at 32 px/cell. Letting one bold, straight, grey hull-plate edge survive the digestion would keep it legible as a wreck at play zoom (B2, advisory).",
+  "polish: AncientWheel scrap fragments (variant 06 here) are under one cell and dim on dark soil. A lighter value or a bolder single shape would help them read at play zoom.",
+  "coverage, not a refusal: the defs on this map that no window framed (AncientTank, AncientWarwalkerClaw/Torso, ShipChunk, AncientPipelineSection, AncientGenerator) need their own play-zoom framing before anyone can claim the whole scatter reads as Star Wars."
+ ],
+ "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+ "evidence_readings": {
+  "S1": {
+   "clause": "S1",
+   "verdict": "CAPTURED",
+   "lines": [
+    "rootSize 11.26; plants cleared per window (window + 8 cells): [398, 348, 184]",
+    "look 1: window x 47 z 199, 30 x 18 cells, 32.0 px per cell, junk in view 9: AncientExostriderLeg, AncientGiantWheel, AncientWheel, RM_RotWreckFrame",
+    "look 2: window x 78 z 187, 30 x 18 cells, 32.0 px per cell, junk in view 6: AncientExostriderCannon, AncientExostriderHead, AncientExostriderLeg, AncientExostriderRemains, RM_RotWreckFrame, RM_RotWreckHull",
+    "look 3: window x 52 z 217, 30 x 18 cells, 32.0 px per cell, junk in view 3: AncientGiantWheel, AncientWheel"
+   ],
+   "game_version": "1.7.5028 rev893",
+   "root_size": 11.26,
+   "plants_cleared": [
+    398,
+    348,
+    184
+   ],
+   "looks": [
+    {
+     "picture": "Transient\\junk_roster_live_S1_1.png",
+     "window": [
+      47,
+      199,
+      30,
+      18
+     ],
+     "px_per_cell": 32.0,
+     "junk_in_view": [
+      "AncientExostriderLeg",
+      "AncientExostriderLeg",
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientWheel",
+      "AncientWheel",
+      "RM_RotWreckFrame"
+     ]
+    },
+    {
+     "picture": "Transient\\junk_roster_live_S1_2.png",
+     "window": [
+      78,
+      187,
+      30,
+      18
+     ],
+     "px_per_cell": 32.0,
+     "junk_in_view": [
+      "AncientExostriderCannon",
+      "AncientExostriderHead",
+      "AncientExostriderLeg",
+      "AncientExostriderRemains",
+      "RM_RotWreckFrame",
+      "RM_RotWreckHull"
+     ]
+    },
+    {
+     "picture": "Transient\\junk_roster_live_S1_3.png",
+     "window": [
+      52,
+      217,
+      30,
+      18
+     ],
+     "px_per_cell": 32.0,
+     "junk_in_view": [
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientWheel"
+     ]
+    }
+   ]
+  },
+  "A1": {
+   "clause": "A1",
+   "verdict": "PASS",
+   "lines": [
+    "scanned 47245",
+    "game version 1.7.5028 rev893",
+    "junk things 248, defs 31: AncientBarrel=1, AncientBed=1, AncientCryptosleepCasket=6, AncientExostriderCannon=1, AncientExostriderHead=1, AncientExostriderLeg=3, AncientExostriderRemains=1, AncientFence=25, AncientGenerator=1, AncientGiantWheel=6, AncientHermeticCrate=1, AncientMechDropBeacon=1, AncientPipelineSection=3, AncientRazorWire=3, AncientSecurityTurret=1, AncientShipBeacon=2, AncientTank=2, AncientWarwalkerClaw=1, AncientWarwalkerTorso=1, AncientWheel=3, ChunkMechanoidSlag=10, Column=2, Door=6, RM_RotWreckFrame=5, RM_RotWreckHull=5, Sarcophagus=2, ShipChunk=3, SteleLarge=1, Table2x2c=5, Urn=3, Wall=142"
+   ],
+   "game_version": "1.7.5028 rev893",
+   "defs": [
+    "AncientBarrel",
+    "AncientBed",
+    "AncientCryptosleepCasket",
+    "AncientExostriderCannon",
+    "AncientExostriderHead",
+    "AncientExostriderLeg",
+    "AncientExostriderRemains",
+    "AncientFence",
+    "AncientGenerator",
+    "AncientGiantWheel",
+    "AncientHermeticCrate",
+    "AncientMechDropBeacon",
+    "AncientPipelineSection",
+    "AncientRazorWire",
+    "AncientSecurityTurret",
+    "AncientShipBeacon",
+    "AncientTank",
+    "AncientWarwalkerClaw",
+    "AncientWarwalkerTorso",
+    "AncientWheel",
+    "ChunkMechanoidSlag",
+    "Column",
+    "Door",
+    "RM_RotWreckFrame",
+    "RM_RotWreckHull",
+    "Sarcophagus",
+    "ShipChunk",
+    "SteleLarge",
+    "Table2x2c",
+    "Urn",
+    "Wall"
+   ]
+  }
+ },
+ "evidence_pictures": "Steve2 runner clone ~/rm/runner_b/Transient/junk_roster_live_S1_{1,2,3}.png (copies /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live5/)",
+ "history": [
+  "2026-12-09 junk_fresh_map_play_zoom_canopy_undecided.json: canopy hid the walker and car frame",
+  "2026-12-09 junk_fresh_map_play_zoom_refused_walker.json: vanilla exostrider refused; fixed by the AT-M6 reskin, be15f5c7b4 (judge delegated/2026-12-10/junk_fallen_walker_reskin_judge.json)",
+  "defs on the map that no window framed (AncientTank and others) were each judged at full size on the 2026-12-05 roster contact sheet (delegated/2026-12-05/junk_roster_contact_sheet.json); its one AncientTank refusal, variant 02, is retired (f2a8ea4b79)"
+ ]
+}

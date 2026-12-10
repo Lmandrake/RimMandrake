@@ -165,6 +165,47 @@
     "Urn",
     "Wall"
    ]
+  },
+  {
+   "job": "J20261210T075306Z-b9a287",
+   "host": "SteveDesktop (Steve2)",
+   "tier": "mods__mandrake_rsw_patches__mandrake_rsw_starwarsraces__mandrake_rut_falllinearrivals",
+   "source_sha": "be15f5c7b43dd464cda90aebddcea34c2581cd27",
+   "map": "quicktest",
+   "game_version": "1.7.5028 rev893",
+   "defs": [
+    "AncientBarrel",
+    "AncientBed",
+    "AncientCryptosleepCasket",
+    "AncientExostriderCannon",
+    "AncientExostriderHead",
+    "AncientExostriderLeg",
+    "AncientExostriderRemains",
+    "AncientFence",
+    "AncientGenerator",
+    "AncientGiantWheel",
+    "AncientHermeticCrate",
+    "AncientMechDropBeacon",
+    "AncientPipelineSection",
+    "AncientRazorWire",
+    "AncientSecurityTurret",
+    "AncientShipBeacon",
+    "AncientTank",
+    "AncientWarwalkerClaw",
+    "AncientWarwalkerTorso",
+    "AncientWheel",
+    "ChunkMechanoidSlag",
+    "Column",
+    "Door",
+    "RM_RotWreckFrame",
+    "RM_RotWreckHull",
+    "Sarcophagus",
+    "ShipChunk",
+    "SteleLarge",
+    "Table2x2c",
+    "Urn",
+    "Wall"
+   ]
   }
  ]
 }

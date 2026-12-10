@@ -1,0 +1,77 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "judge": "rm-judge fresh, did not make the art",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "brief_git_sha": "be15f5c7b4",
+ "date": "2026-12-10",
+ "verdicts": [
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/raw/RSW_RakatanStasisVault_v3_south.png",
+   "sha256": "a47e6e6b321ee836408736eeb70770267371b0372b6636ad6e5fed59250a4930",
+   "target_def": "RSW_RakatanStasisVault_* (south)",
+   "verdict": "KEEP",
+   "reasons": [
+    "D2 pass: 512x512 for drawSize (3,3), about 171 px per cell, above the 384 px floor; it replaces a 256 px picture, so it up-resolves.",
+    "Faithful successor (A1 redraw-from-kept rule, B3): the same vault as the installed south: bronze-grey carved block, central dome, segmented violet emitter ring on a ribbed cross strap, violet side and vertical slits, dark front band and plinth at the south edge. No design change.",
+    "C3 pass: the same boxy building-camera view as the installed south (lit top, front band at the bottom edge).",
+    "D3/D4 pass: solid subject (alpha>=32) 459x449 px, 25-33 px inside every canvas edge (the installed south sat 13-19 px in on 256 px, the same proportion); no backdrop, halo or ground shadow (alpha>0 beyond 4 px of the solid body: 73 px, all alpha 1).",
+    "B1/B1a pass: painterly material rendering, no drawn keyline; B4 the colour reads as weathered bronze and stone, not paint.",
+    "B2 pass: at 96 px for the whole vault on mid-brown and on sand the block, dome and violet ring read as a few bold shapes clearly apart from the ground; under the Wrecked tint the body goes darker than both grounds and the ring and cross still show."
+   ],
+   "notes": [
+    "polish: interior alpha is 250-254, not 255 (about 1-2% translucent); the installed 256 px set has the same property, and it is invisible at play zoom.",
+    "polish: the lit violet ring also stands for the Wrecked state, whose description says the field 'went dark long ago'; the (105,98,90) tint dims it (carried over from the installed design, which the earlier judge passed).",
+    "No true-scale panel beside a vanilla human was given; for a building whose drawSize equals its (3,3) footprint the scale is fixed by the def, so this does not decide the verdict (D1 judged on the 128 px/cell footprint grid and the 32 px/cell views).",
+    "Views: /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/compare_installed_top_v3_bottom.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/playzoom96_x2.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/v3_wrecked_tint_on_brown_full.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/v3_footprint_grid_128ppc.png"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/raw/RSW_RakatanStasisVault_v3_north.png",
+   "sha256": "f90c9e810fd24a774e9788b179514d751a817c4f88cda07e78a8c2233f7360bf",
+   "target_def": "RSW_RakatanStasisVault_* (north)",
+   "verdict": "KEEP",
+   "reasons": [
+    "D2 pass: 512x512, about 171 px per cell.",
+    "Faithful successor (B3): the same object as the installed north: dome, segmented violet ring with top and bottom slits, side slits, carved corner posts, front band and plinth. No design change.",
+    "C2 pass: 443x437 px against south 459x449 (about 3% smaller; the installed north was about 7% smaller, so v3 closes the gap the earlier judge noted as polish); same palette (mean RGB 77,65,59 against south 78,65,57).",
+    "C1/C3: a building has no face; the north view keeps the same building-camera convention as the installed north, which passed.",
+    "D3/D4 pass: 31-44 px inside every edge; no halo (163 px of alpha 1 beyond 4 px of the body).",
+    "B1a, B2 pass as for south: reads at 96 px on mid-brown and sand, also under the Wrecked tint."
+   ],
+   "notes": [
+    "polish: the north is drawn about 3% smaller than the south and sits 44 px above the bottom edge against 30 px for south; not visible at play zoom.",
+    "polish: interior alpha is 250-254, not 255 (about 1-2% translucent); the installed 256 px set has the same property, and it is invisible at play zoom.",
+    "polish: the lit violet ring also stands for the Wrecked state, whose description says the field 'went dark long ago'; the (105,98,90) tint dims it (carried over from the installed design, which the earlier judge passed).",
+    "No true-scale panel beside a vanilla human was given; for a building whose drawSize equals its (3,3) footprint the scale is fixed by the def, so this does not decide the verdict (D1 judged on the 128 px/cell footprint grid and the 32 px/cell views).",
+    "Views: /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/compare_installed_top_v3_bottom.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/playzoom96_x2.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/v3_wrecked_tint_on_brown_full.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/v3_footprint_grid_128ppc.png"
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/raw/RSW_RakatanStasisVault_v3_east.png",
+   "sha256": "be33288ed110923ea4057cf5335d1218309d98d42726c81dbc68c1b0dd338117",
+   "target_def": "RSW_RakatanStasisVault_* (east; west mirrors east)",
+   "verdict": "KEEP",
+   "reasons": [
+    "D2 pass: 512x512, about 171 px per cell.",
+    "Faithful successor (B3): the same object as the installed east, slightly greyer than the south exactly as the installed east was (mean RGB 69,60,55 against 78,65,57; installed 60,54,52 against 68,59,53).",
+    "C2 pass: 450x442 px, between north and south; the mirrored west reads as the same object at 96 px.",
+    "D3/D4 pass: 30-37 px inside every edge; no halo (46 px of alpha 1 beyond 4 px of the body).",
+    "B1a, B2 pass as for south. Agrees with the earlier judge's KEEP of this same file (same sha256)."
+   ],
+   "notes": [
+    "polish: interior alpha is 250-254, not 255 (about 1-2% translucent); the installed 256 px set has the same property, and it is invisible at play zoom.",
+    "polish: the lit violet ring also stands for the Wrecked state, whose description says the field 'went dark long ago'; the (105,98,90) tint dims it (carried over from the installed design, which the earlier judge passed).",
+    "No true-scale panel beside a vanilla human was given; for a building whose drawSize equals its (3,3) footprint the scale is fixed by the def, so this does not decide the verdict (D1 judged on the 128 px/cell footprint grid and the 32 px/cell views).",
+    "Views: /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/compare_installed_top_v3_bottom.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/playzoom96_x2.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/v3_wrecked_tint_on_brown_full.png, /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/vault/views/v3_footprint_grid_128ppc.png"
+   ]
+  }
+ ],
+ "set": {
+  "verdict": "KEEP",
+  "why": "One object in three facings (C2, B3): sizes within 3-4% (449/437/442 px tall), one palette and one ornament set, every facing 25-44 px inside the canvas. Each is a faithful 512 px successor of the installed 256 px design that the earlier judge passed on design and refused only for D2; v3 meets D2 and changes no design. It reads at 32 px/cell on mid-brown and sand, also under the Wrecked (105,98,90) tint. The rakata canon has no Must show line for furniture (A2 n/a); the canon architecture paragraph (pale, few right angles) is guidance, and B5 bars a palette refusal."
+ },
+ "proposals": [],
+ "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+ "source": "Archmagi artpipe _artsrc/RSW_RakatanStasisVault_v3_<facing>/ (jobs of infrastructure/artpipe/art_lists/remove_art_block_redraws_2026-12-05.json)",
+ "validator_record": "The art daemon refused v3 south/north (validate_sprite.py: subject height over the reference by 2.5% of canvas, danger 'art outside the footprint overlaps neighbouring buildings'). Its reference was the installed 256 px set being replaced, whose subject fills ~85%. Read again against the set's kept v3 east (same render, same 512 canvas): PASS for both (1 WARN, faint fringe pixels). The danger measured directly: drawSize (3,3) equals the footprint and every solid subject sits 25-44 px inside the 512 canvas, so no art reaches a neighbour cell. facing_view_fit.py fit: no facing scaled, no flag."
+}
