@@ -2485,7 +2485,8 @@ def _leak_child(family):
     """A child of this selftest with NO test mark in its environment and no selftest name: the shape of 2026-11-21's
     leak (a selftest's helper reached the real launcher). -> (what the child said, whether systemd-run was reached)."""
     path, mark = _fake_systemd_run("child-" + family)
-    env = {k: v for k, v in os.environ.items() if k not in ("RM_UNDER_SELFTEST", "RM_OWNER_HOLD_FILE", "RM_DISPATCHER_STATE")}
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("RM_UNDER_SELFTEST", "RM_CONTROL_MODS", "RM_OWNER_HOLD_FILE", "RM_DISPATCHER_STATE")}
     r = subprocess.run([PY, "-c", LEAK_CHILD % {"here": HERE, "family": family}], capture_output=True, text=True,
                        timeout=60, env=dict(env, PATH=path))
     return (r.stdout or "").strip() + (r.stderr or "")[-300:], os.path.exists(mark)
@@ -2518,6 +2519,9 @@ def t_a_test_process_starts_no_real_unit():
     check(not own.refused and not patched.refused,
           "a launch that passes runner=, or runs under a replaced subprocess.run, is the test's own act and goes through",
           (getattr(own, "why", None), getattr(patched, "why", None)))
+    from test_process import _test_program
+    check(_test_program([PY, "-W", "ignore", __file__]),
+          "a hand-run selftest with a separate warning option is recognized in its child's ancestry")
     out, reached = _leak_child("detached")
     check(out.startswith("REFUSED") and "test process" in out and not reached,
           "a child of a selftest, with no mark in its environment, starts no real pipeline unit", (out, reached))

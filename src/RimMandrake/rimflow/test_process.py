@@ -46,7 +46,11 @@ def _test_program(argv):
     """True when argv is a Python run of selftest*.py or run_selftests.py (the script, not text after -c or -m)."""
     if not argv or not os.path.basename(argv[0]).startswith("python"):
         return False
-    for a in argv[1:]:
+    args = iter(argv[1:])
+    for a in args:
+        if a == "-W":
+            next(args, None)
+            continue
         if a in ("-c", "-m"):
             return False
         if not a.startswith("-"):
