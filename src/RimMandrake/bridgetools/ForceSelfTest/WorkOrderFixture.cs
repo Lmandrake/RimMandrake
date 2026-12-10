@@ -1,4 +1,5 @@
-// The Python runner inserts the production StartGiven body in this fixture.
+// NOT-COMPILED: this source template is deliberately excluded from the raw project.
+// selftest_scene_force.py inserts the production StartGiven body and stages the generated copy via CoreDir.
 using System;
 using System.Collections.Generic;
 using System.Linq;
