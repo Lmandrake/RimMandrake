@@ -33,7 +33,7 @@ CONTRACT (stated before the first run)
   KIND B (stochastic): every catch of tar and grass is a vanilla-chance roll (RM_SheetFluidMath.CreepingCatchChance, about
             4% a 60-tick check; vanilla Fire.TrySpread), and nothing in the scene can hold a roll still without stepping past
             the decision the scene tests. (b) misses on a healthy build when the first square burns out before its one roll
-            lands (about 2% at 2.5 cm); (c) misses when tar's rolls land fast and grass's slow (rare: tar reaching square 10
+            lands (about 13% at 2.5 cm: 0.96^50; that run reads UNMEASURED, see verdicts); (c) misses when tar's rolls land fast and grass's slow (rare: tar reaching square 10
             in 6,000 ticks needs 9 rolls in about 100 checks). Budget: 3 runs; one SUCCESS passes, with no MOD FAILURE.
 Planted (blind challenge cycle 5, lane2/planted_faults.json, built into a DLL and deployed): PF_SHEETFIRE_TAR_FIRE_BESIDE_
 LIGHTS_AT_ONCE must FAIL (a); PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK must FAIL (c) (tar catches every 60-tick check: about
@@ -78,14 +78,27 @@ def front(reached, cells):
     return max(got) if got else -1
 
 
-def verdicts(probe_lit, t_reach, g_reach):
+def verdicts(probe_lit, t_reach, g_reach, lit_out=None):
     """The three claims from the readings (pure). probe_lit: the probe tar square read burning right after the fire beside
-    it spawned. t_reach / g_reach: {index: first tick a reading saw that cell reached}. -> [(id, status, detail)]."""
+    it spawned. t_reach / g_reach: {index: first tick a reading saw that cell reached}. lit_out: the first read (ticks after
+    the light) that saw the lit first tar square no longer burning while the second was still unreached, or None.
+    (b)'s opportunity is the lit square burning while its catch rolls land: a 2.5 cm square burns about 3,000 ticks (500 dL
+    at one 10,000 dL notch a day, RM_FireMath.TicksPerCanalLevel), so a healthy build misses all 50 of its 4% rolls in about
+    0.96^50 = 13% of runs (FlowWorks visit 2, 2026-12-10: run 1 of three missed). A square that burned out before any catch
+    is that spoiled opportunity: UNMEASURED, never PASS. A square still burning at the race's end with no catch: FAIL.
+    -> [(id, status, detail)]."""
     out = [("TS_a_fire_beside_tar_not_at_once", "FAIL" if probe_lit else "PASS",
             "probe tar %s right after the fire beside it spawned" % ("BURNING" if probe_lit else "unlit"))]
-    out.append(("TS_b_tar_sheet_creeps", "PASS" if 1 in t_reach else "FAIL",
-                "tar front reached square %d in %d ticks (square 2 at %s)" % (max(t_reach) + 1 if t_reach else 0, RACE_TICKS,
-                                                                            t_reach.get(1))))
+    said = "tar front reached square %d in %d ticks (square 2 at %s)" % (max(t_reach) + 1 if t_reach else 0, RACE_TICKS,
+                                                                       t_reach.get(1))
+    if 1 in t_reach:
+        out.append(("TS_b_tar_sheet_creeps", "PASS", said))
+    elif lit_out is not None:
+        out.append(("TS_b_tar_sheet_creeps", "UNMEASURED", "%s; the lit square burned out by tick %d before a catch roll "
+                    "landed: the opportunity spoiled (kind B), run the scene again" % (said, lit_out)))
+    else:
+        out.append(("TS_b_tar_sheet_creeps", "FAIL", "%s; the lit square burned the whole race and never lit its "
+                    "neighbour" % said))
     t_end, g_end = t_reach.get(N - 1), g_reach.get(N - 1)
     whoosh = t_end is not None and (g_end is None or t_end < g_end)
     out.append(("TS_c_tar_no_sooner_than_grass", "FAIL" if whoosh else "PASS",
@@ -184,6 +197,7 @@ def main(argv=None):
         if not (s0 and s0["burning"]) or f0 is None or grass_cells()[0] not in f0:
             raise V2.Abort("SITE: a strip's west end did not light: tar %s, grass fire %s" % (s0, f0))
         t_reach, g_reach = {0: 0}, {0: 0}
+        lit_out = None                  # (b)'s opportunity: the lit square still burning until the second square catches
         done = 0
         while done < RACE_TICKS:
             V2._direct_step(B, READ_EVERY, 120000, "tar_sheet_fire")
@@ -196,6 +210,12 @@ def main(argv=None):
                     raise V2.Abort("HARNESS: tar square %s unreadable at tick %d" % (c, done))
                 if s["burning"]:      # burning, never "dl fell": the sheet's own spread to the dry squares beside lowers dl
                     t_reach[k] = done   # a 2.5 cm square burns about 3,000 ticks, so no 250-tick read misses one alight
+            if 1 not in t_reach and lit_out is None:
+                s0 = _sheet_cell(B, tar_cells()[0])
+                if s0 is None:
+                    raise V2.Abort("HARNESS: the lit tar square %s unreadable at tick %d" % (tar_cells()[0], done))
+                if not s0["burning"]:
+                    lit_out = done
             fires = V2._things_at(B, "Fire", grass_cells())
             grass = _grass_at(B, grass_cells())
             if fires is None or grass is None:
@@ -206,8 +226,8 @@ def main(argv=None):
             trace.append((done, max(t_reach), max(g_reach)))
             if N - 1 in t_reach and N - 1 in g_reach:
                 break
-        res["t_reach"], res["g_reach"] = t_reach, g_reach
-        for cid, st, detail in verdicts(probe_lit, t_reach, g_reach):
+        res["t_reach"], res["g_reach"], res["lit_out"] = t_reach, g_reach, lit_out
+        for cid, st, detail in verdicts(probe_lit, t_reach, g_reach, lit_out):
             L.row(cid, st == "PASS", "MOD" if st == "FAIL" else "", detail, status=st)
     except V2.Abort as ex:
         cls = "SITE" if str(ex).startswith("SITE") else "HARNESS"
