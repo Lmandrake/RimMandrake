@@ -33,7 +33,7 @@ model.project_slots = lambda: _SLOTS     # one registry read: each call stats a 
 LONG_MOD = "TheVeryLongestConceivableModNameForTests"       # 40 chars, past every real concept name
 assert len(LONG_MOD) == 40
 KINDS = ("exit_not_met", "exit_met", "ready", "hand_step", "chain", "exam_retake", "designer_locked", "stage",
-         "builder_stalled", "cycle_unfinished", "batch_fix", "preflight_table", "some_new_kind")
+         "builder_stalled", "cycle_unfinished", "batch_fix", "preflight_table", "live_plan", "some_new_kind")
 NUMBERED = ("exit_not_met", "exit_met", "cycle_unfinished", "batch_fix")
 STAGED = ("ready", "hand_step", "stage")
 TESTS = ("sc_walk", "sc_first_visit_slack_line_sags_under_a_pawn_and_springs_back", "x")
