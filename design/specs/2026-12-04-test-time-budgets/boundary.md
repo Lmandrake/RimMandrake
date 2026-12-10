@@ -183,9 +183,11 @@ A check holds a place inside a budget by its record: real catches per second of 
   that red's fix ticket, with no wait for a lane pick: once per new red and pointer it lifts a stop on the ticket
   (`list_dispatch.py clear`) and raises it to the head of the line (`rimflow raise`); on every reading it starts the
   Workshop Pipeline's run-now on the ticket (`list_dispatch.py tick --apply --only <ticket>`) in its own transient
-  user unit (`systemd-run --user`, `rm-tip-rescue-<hash>`), and does not wait for it. The run-now keeps every gate of
-  the lane (a live run, the slots, a hold, a `pipe off`) and goes to Claude (list_dispatch's run-now rule); a raised
-  ticket that the run-now cannot place goes first at the lane's next full tick, where every provider can take it. Each
+  user unit launched through `control.launch_unit` (`family: list_dispatch`, `item: <ticket>`, `reuse_name: True`,
+  unit `rm-tip-rescue-<hash>`), and does not wait for it. So `pipe off` (`all`, `family:list_dispatch`, `item:<ticket>`)
+  and a live rescue unit refuse before `systemd-run` runs, and the run-now keeps every gate of the lane (a live run,
+  the slots, a hold, a `pipe off`) and goes to Claude (list_dispatch's run-now rule); a raised ticket that the run-now
+  cannot place goes first at the lane's next full tick, where every provider can take it. Each
   reading also writes one line to the Conductor log (`TIP CHECK RESCUE:`), with the pointer's sha and age, the red, its
   ticket, what the start did, and the danger the line guards: the dispatcher and the runner clones run the pointer's
   code, so every repair that needs a later commit waits until the pointer passes it. A second reading with the pointer

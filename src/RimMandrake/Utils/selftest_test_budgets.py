@@ -1046,21 +1046,53 @@ def t_tip_check_rescues_a_held_pointer_at_once():
     at = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - 3 * 3600))
     VP._write_json(os.path.join(ROOT, VP.POINTER_REL), {"sha": "c" * 40, "at": at})
     item = TC.fix_item("check_a.py")
-    quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, True, run=fake_run, log_path=log)
-    joined = [" ".join(a) for a in argvs]
-    ok(any("list_dispatch.py clear " + item in j for j in joined), "a new red lifts the ticket's stop: %s" % joined)
-    ok(any(" raise " + item in j for j in joined), "a new red raises the ticket: %s" % joined)
-    ok(any(j.startswith("systemd-run --user") and "tick --apply --only " + item in j for j in joined),
-       "the run-now starts in its own user unit: %s" % joined)
-    argvs.clear()
-    quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
-    joined = [" ".join(a) for a in argvs]
-    ok(not any(" clear " in j or " raise " in j for j in joined) and any("--only " + item in j for j in joined),
-       "a later reading starts the run-now again, with no second clear or raise: %s" % joined)
-    lines = [ln for ln in open(log).read().splitlines() if "TIP CHECK RESCUE" in ln]
-    ok(len(lines) == 2, "one Conductor log line per reading: %s" % lines)
-    ok(lines and all("cccccccccccc" in ln and "3h" in ln and "danger" in ln.lower() for ln in lines),
-       "each line names the pointer, its age and the danger it guards: %s" % lines)
+    rf = os.path.join(HERE, "..", "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import control as C
+    cdb = os.path.join(TMP, "rescue_control.db")
+    if os.path.exists(cdb):
+        os.unlink(cdb)
+    C.init(cdb, seed_settings=False, seed_owner_holds=False)
+    with mock.patch.dict(os.environ, {"RM_CONTROL_DB": cdb, "RM_CONTROL_UNSEEDED": "1"}):
+        quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, True, run=fake_run, log_path=log)
+        joined = [" ".join(a) for a in argvs]
+        ok(any("list_dispatch.py clear " + item in j for j in joined), "a new red lifts the ticket's stop: %s" % joined)
+        ok(any(" raise " + item in j for j in joined), "a new red raises the ticket: %s" % joined)
+        ok(any(j.startswith("systemd-run --user") and "tick --apply --only " + item in j for j in joined),
+           "the run-now starts in its own user unit: %s" % joined)
+        ok(any("ExecCondition=" in j and "ExecStopPost=" in j for j in joined),
+           "the rescue unit carries control.launch_unit hooks: %s" % joined)
+        argvs.clear()
+        quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
+        joined = [" ".join(a) for a in argvs]
+        ok(not any(" clear " in j or " raise " in j for j in joined) and any("--only " + item in j for j in joined),
+           "a later reading starts the run-now again, with no second clear or raise: %s" % joined)
+        lines = [ln for ln in open(log).read().splitlines() if "TIP CHECK RESCUE" in ln]
+        ok(len(lines) == 2, "one Conductor log line per reading: %s" % lines)
+        ok(lines and all("cccccccccccc" in ln and "3h" in ln and "danger" in ln.lower() for ln in lines),
+           "each line names the pointer, its age and the danger it guards: %s" % lines)
+        # control.launch_unit reuse_name: live unit refused as DUPLICATE; ended unit admitted again
+        unit = TC.RESCUE_UNIT + TC.hashlib.sha1(item.encode()).hexdigest()[:8]
+        st = C.run_state(unit, p=cdb)
+        C.condition(st["id"], p=cdb)
+        argvs.clear()
+        did_dup, _ = quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
+        ok(not argvs and "refused by control" in did_dup and "DUPLICATE" in did_dup,
+           "a live rescue unit refuses a duplicate before systemd-run: %r %s" % (did_dup, argvs))
+        C.ended(st["id"], "success/exited/0", p=cdb)
+        argvs.clear()
+        did_again, _ = quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
+        ok(len(argvs) == 1 and did_again.startswith("started "),
+           "after the previous rescue unit ends, reuse_name admits the next reading: %r" % did_again)
+        # pipe off scopes refuse before systemd-run runs
+        for scope in ("all", "family:list_dispatch", "item:" + item):
+            C.switch(scope, True, "test rescue off", p=cdb)
+            argvs.clear()
+            did_off, _ = quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
+            ok(not argvs and "refused by control" in did_off,
+               "pipe off %s refuses rescue before systemd-run: %r %s" % (scope, did_off, argvs))
+            C.switch(scope, False, "test rescue on", p=cdb)
 
 
 def t_tip_check_runs_under_the_door_bypass():

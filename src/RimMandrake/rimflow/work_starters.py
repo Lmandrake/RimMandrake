@@ -224,6 +224,14 @@ STARTERS = {
                             "pauses it",
                "account_line": "it runs Gemini through agy (checked by agy models), not the Claude or Codex accounts "
                                "that account_plan meters"}},
+    "tip_check_rescue": {
+        "file": "Utils/tip_check.py", "path": ["start_rescue"],
+        "what": "the tip check's held-pointer rescue (rm-tip-rescue-*): lifts stop, raises ticket, and runs the "
+                "Workshop Pipeline's run-now on the red check's fix ticket",
+        "reads": {"owner_hold": "mod_owner_hold.load", "game_pause": "list_dispatch._game_pause_setting",
+                  "review_pause": "list_dispatch._pause_setting", "raid_pause": "raid_pause.paused",
+                  "pipe_off": "control.admit", "host_switch": "host_work_switch.switched",
+                  "load_line": "machine_line.loadavg", "account_line": "account_plan.launch_gate"}},
 }
 
 # ---- what makes a start ---------------------------------------------------------------------------------------------
@@ -255,6 +263,7 @@ START_ARGV = tuple(tuple(form.split()) for form in (
 PROGRAM_VERBS = {
     ("detached_helper.py", "launch"): ("detached_helper.launch", "detached_helper.hand_park_hold",
                                        "detached_helper.hand_load_hold", "detached_helper.launch_on_host"),
+    ("list_dispatch.py", "tick"): ("list_dispatch.tick",),
 }
 
 # Files whose start calls are not a starter's, with the reason. A function that no starter's path reaches and that makes

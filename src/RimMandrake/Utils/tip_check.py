@@ -232,11 +232,12 @@ def rescue(top, root, test, item, pointer, first, say=print):
     return start_rescue(top, root, test, item, pointer, first, say=say)
 
 
-def start_rescue(top, root, test, item, pointer, first, run=subprocess.run, log_path=None, say=print):
-    """The fix run of a red that holds the pointer, with no wait for a lane pick: in one transient user unit, the stop
-    lifted and the ticket raised (first reading of this red and pointer only), then the Workshop Pipeline's run-now on
-    the ticket (every gate of the lane still applies). Then one Conductor log line with the pointer's age and the danger
-    it guards. -> what the start did (one line)."""
+def start_rescue(top, root, test, item, pointer, first, run=None, log_path=None, say=print):
+    """The fix run of a red that holds the pointer, with no wait for a lane pick: in one transient user unit launched
+    through control.launch_unit (family list_dispatch, reuse_name), the stop lifted and the ticket raised (first reading
+    of this red and pointer only), then the Workshop Pipeline's run-now on the ticket (every gate of the lane still
+    applies). Then one Conductor log line with the pointer's age and the danger it guards. -> what the start did (one
+    line)."""
     rimflow = os.path.join(top, "src", "RimMandrake", "rimflow")
     ld, cli = os.path.join(rimflow, "list_dispatch.py"), os.path.join(rimflow, "cli.py")
     why = "tip check: the new red %s holds the verified pointer at %s" % (test, (pointer or "none")[:12])
@@ -244,20 +245,29 @@ def start_rescue(top, root, test, item, pointer, first, run=subprocess.run, log_
     if first:
         steps += [[sys.executable, ld, "clear", item, "--why", why],
                   [sys.executable, cli, "raise", item, "--why", why, "--publish"]]
-    steps.append([sys.executable, ld, "tick", "--apply", "--only", item])
+    steps.append([sys.executable, os.path.join(rimflow, "list_dispatch.py"), "tick", "--apply", "--only", item])
     script = "; ".join(shlex.join(s) for s in steps)
     unit = RESCUE_UNIT + hashlib.sha1(item.encode()).hexdigest()[:8]
-    argv = ["systemd-run", "--user", "--collect", "--unit", unit, "--working-directory", top,
+    args = ["--user", "--collect", "--working-directory", top,
             "-p", "MemoryMax=2G", "-E", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "-E", "PYTHONUNBUFFERED=1",
             "-E", "RM_ROLE_UNIT=rm-list-dispatch.service", "-E", "RIMFLOW_SEAT=RUNNER",
-            "-E", "RM_FILING_PROGRAM=tip_check", "/bin/sh", "-c", script]
+            "-E", "RM_FILING_PROGRAM=tip_check", "--", "/bin/sh", "-c", script]
+    rf = os.path.join(HERE, "..", "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import control as C
+    spec = {"family": "list_dispatch", "unit": unit, "item": item, "reuse_name": True}
     try:
-        r = run(argv, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
-        did = ("started %s (%s)" % (unit, "stop lifted, raised, run-now" if first else "run-now")
-               if r.returncode == 0 else
-               "not started: systemd-run exited %d: %s" % (r.returncode,
-                                                            ((r.stderr or r.stdout or "").strip().splitlines()
-                                                             or ["no output"])[-1][:200]))   # cut-ok: one line
+        r = C.launch_unit(args, spec, runner=run, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
+        if getattr(r, "refused", False):
+            why_ref = getattr(r, "why", None) or ((r.stderr or r.stdout or "").strip().splitlines() or ["refused"])[-1]
+            did = "not started: refused by control: %s" % str(why_ref)[:200]   # cut-ok: one line
+        elif r.returncode == 0:
+            did = "started %s (%s)" % (unit, "stop lifted, raised, run-now" if first else "run-now")
+        else:
+            did = "not started: systemd-run exited %d: %s" % (r.returncode,
+                                                              ((r.stderr or r.stdout or "").strip().splitlines()
+                                                               or ["no output"])[-1][:200])   # cut-ok: one line
     except (OSError, subprocess.SubprocessError) as e:
         did = "not started: %s" % e
     doc, _why = VP.read(root)
