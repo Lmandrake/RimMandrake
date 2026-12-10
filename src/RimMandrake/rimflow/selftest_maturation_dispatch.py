@@ -3281,6 +3281,178 @@ def off_cert_rerun_main():
     return 1 if FAILS else 0
 
 
+def superseded_item_lifts_whole_job_stop():
+    """RIMMANDRAKE_LIFT_WHOLE_JOB_STOP_WHEN_ITS_ITEM_IS_SUPERSEDED: a whole_job_failed stop drops on the next tick when
+    its item is done, dropped or superseded on the ledger; while the item is open (or the ledger cannot be read) it
+    stays; readiness_stop_row and held_rows read such a stop as a row."""
+    FAILS.clear()
+    now = CLOCK
+    mod = "FlowWorks"
+    item_sup = "RIMMANDRAKE_WATCH_FLOWWORKS_MOAT_WALKER"
+    item_done = "RIMMANDRAKE_WATCH_FLOWWORKS_DONE_ITEM"
+    item_drop = "RIMMANDRAKE_WATCH_FLOWWORKS_DROP_ITEM"
+    d = tempfile.mkdtemp(prefix="whole_job_stop_lift_")
+    saved = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT", "RM_OWNER_HOLD_FILE",
+                                            "RM_MATURATION_DISPATCH_DIR")}
+    try:
+        db = C.init(os.path.join(d, "control.db"), seed_settings=True)
+        hf = os.path.join(d, "mod_owner_hold.json")
+        with open(hf, "w", encoding="utf-8") as fh:
+            json.dump({"holds": []}, fh)
+        sd = os.path.join(d, "state")
+        os.makedirs(sd, exist_ok=True)
+        ledger_dir = os.path.join(d, "infrastructure", "state", "ledger", "events")
+        os.makedirs(ledger_dir, exist_ok=True)
+        shard = os.path.join(ledger_dir, "BENCH.jsonl")
+
+        def append_event(ev):
+            with open(shard, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(ev) + "\n")
+
+        append_event({"seat": "BENCH", "event": "file", "id": item_sup, "title": "moat walker", "tsn": 100})
+        append_event({"seat": "BENCH", "event": "file", "id": item_done, "title": "done item", "tsn": 101})
+        append_event({"seat": "BENCH", "event": "close", "id": item_done, "sha": "abc1234", "tsn": 102})
+        append_event({"seat": "BENCH", "event": "file", "id": item_drop, "title": "drop item", "tsn": 103})
+        append_event({"seat": "BENCH", "event": "drop", "id": item_drop, "why": "stale", "tsn": 104})
+
+        os.environ["RM_CONTROL_DB"] = db
+        os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        os.environ["RM_OWNER_HOLD_FILE"] = hf
+        os.environ["RM_MATURATION_DISPATCH_DIR"] = sd
+        cfg = dict(load_cfg(), advancing=[mod], enabled=True, max_live=2, launch_tries=3,
+                   build_provider="gemini", steward_provider="claude")
+
+        def plant_stop(item_id, whole_failed=True, unit="rm-codex-lane-rimmandrake-watch-flowworks-moat-walker-1796662613"):
+            stop = {
+                "ids": ["mod_built"], "at": now - 7200, "item": item_id, "provider": "gemini",
+                "why": "run %s (gemini whole job) ended and refused bars 1 -> 1; not falling back to Claude" % unit
+                if whole_failed else "run %s ended and refused bars 1 -> 1" % unit,
+            }
+            if whole_failed:
+                stop["whole_job_failed"] = True
+            st_obj = {"mods": {mod: {"stopped": stop, "launches": [{"unit": unit, "item": item_id, "refused": 1}]}}}
+            with open(os.path.join(sd, "state.json"), "w", encoding="utf-8") as fh:
+                json.dump(st_obj, fh)
+
+        def make_fx(extra=None):
+            sends = []
+            base = {
+                "autonomy": False, "convergence": no_convergence,
+                "facts": lambda: {mod: {"mod": mod, "stage": "offline_build", "version": "0.2.0", "owed": "build",
+                                        "refused_bars": ["mod_built"], "other_refusals": [], "live_units": [],
+                                        "stage_runs": {}, "run_tokens": {}, "bar_fp": {}}},
+                "account": lambda: (True, "ok"), "releases": lambda: [], "known": lambda: set(),
+                "clone": lambda: (0, 0), "clone_head": lambda: "abcdef1234567890",
+                "pause": lambda t: {}, "pins": lambda: {}, "build_provider": "gemini",
+                "steward_provider": "claude", "pipe_off_end": lambda t: ([], None),
+                "whole_state": lambda: {"items": {}, "fleet": [], "unread": None},
+                "whole_room": lambda host, prov: {"load": 1.0, "cores": 14, "why": None},
+                "host_switch": lambda host: None,
+                "brief": lambda r, m, b=None: "test brief for %s" % m,
+                "file": lambda item, title, why, **kw: (True, "filed %s" % item),
+                "whole_send": lambda item, prov, brief="", **kw: (
+                    sends.append((item, prov)) or {"item": item, "decision": "queued", "unit": "rm-gemini-job-test01",
+                                                   "host": "Archmagi", "attempt": item + "-01", "why": "room"}),
+                "conductor_log": os.path.join(d, "conductor.log"),
+                "page_trigger": lambda: None,
+            }
+            if extra:
+                base.update(extra)
+            return base, sends
+
+        # 1. Open item: whole_job_failed stop stays at the next tick
+        plant_stop(item_sup, whole_failed=True)
+        fx1, sends1 = make_fx()
+        rd1 = MD.tick(d, cfg, True, fx=fx1, now=now, page=False)
+        st1 = MD.read_state(os.path.join(sd, "state.json"))
+        ok(rd1["mods"][mod]["decision"] == "stopped" and not sends1 and st1["mods"][mod].get("stopped"),
+           "whole_job_failed stop with open item stays stopped (dec=%r sends=%r stopped=%r)"
+           % (rd1["mods"][mod].get("decision"), sends1, bool(st1["mods"][mod].get("stopped"))))
+
+        # Readiness row reads the open stop as BLOCKS
+        r_open = MD.readiness_stop_row(mod, root=d, state_path=os.path.join(sd, "state.json"))
+        ok(r_open["status"] == "blocks" and r_open["whole_job_failed"] and item_sup in r_open["markdown_row"]
+           and "BLOCKS" in r_open["reading"],
+           "readiness_stop_row reads open whole_job_failed stop as BLOCKS row (got %r)" % (r_open,))
+
+        # Parked mod (pipe off FlowWorks) still surfaces standing stop in held_rows
+        C.switch("mod:" + mod, True, "Game content work is paused", p=db)
+        fx_off, _ = make_fx()
+        rd_off = MD.tick(d, cfg, False, fx=fx_off, now=now + 10, page=False)
+        off_row = rd_off["mods"][mod]
+        ok(off_row.get("decision") == "owner_hold" and isinstance(off_row.get("stopped"), dict)
+           and "standing stop" in str(off_row.get("status") or ""),
+           "held_rows surfaces standing stop on a parked mod (got %r)" % (off_row,))
+        C.switch("mod:" + mod, False, "lift for test", p=db)
+
+        # 2. Item superseded: whole_job_failed stop lifts at the next tick (and readiness row reads lifts_next_tick)
+        append_event({"seat": "OWNER", "event": "supersede", "id": item_sup,
+                      "by": "RIMMANDRAKE_TOLERATE_FILM_DEBIT_IN_SWIM_DEPTH_MOAT_PASSABLE", "tsn": 200})
+        r_sup = MD.readiness_stop_row(mod, root=d, state_path=os.path.join(sd, "state.json"))
+        ok(r_sup["status"] == "lifts_next_tick" and r_sup["item_ended"] is True and item_sup in r_sup["markdown_row"],
+           "readiness_stop_row reads superseded whole_job_failed stop as lifts_next_tick (got %r)" % (r_sup,))
+
+        fx2, sends2 = make_fx()
+        rd2 = MD.tick(d, cfg, True, fx=fx2, now=now + 60, page=False)
+        st2 = MD.read_state(os.path.join(sd, "state.json"))
+        ok(rd2["mods"][mod]["decision"] == "launched" and len(sends2) == 1
+           and not st2["mods"][mod].get("stopped")
+           and item_sup in str(rd2["mods"][mod].get("stop_lifted") or ""),
+           "whole_job_failed stop lifts on next tick once item is superseded (dec=%r sends=%r lifted=%r stopped=%r)"
+           % (rd2["mods"][mod].get("decision"), sends2, rd2["mods"][mod].get("stop_lifted"),
+              st2["mods"][mod].get("stopped")))
+
+        # Readiness row reads clear once stop is lifted
+        r_clr = MD.readiness_stop_row(mod, root=d, state_path=os.path.join(sd, "state.json"))
+        ok(r_clr["status"] == "clear" and not r_clr["stopped"],
+           "readiness_stop_row reads clear once stop is lifted (got %r)" % (r_clr,))
+
+        # 3. Done and dropped items also lift whole_job_failed stop
+        for label, iid in (("done", item_done), ("dropped", item_drop)):
+            plant_stop(iid, whole_failed=True)
+            fx_t, sends_t = make_fx()
+            rd_t = MD.tick(d, cfg, True, fx=fx_t, now=now + 120, page=False)
+            st_t = MD.read_state(os.path.join(sd, "state.json"))
+            ok(rd_t["mods"][mod]["decision"] == "launched" and len(sends_t) == 1
+               and not st_t["mods"][mod].get("stopped"),
+               "whole_job_failed stop lifts when item is %s (dec=%r sends=%r)" % (label, rd_t["mods"][mod].get("decision"), sends_t))
+
+        # 4. Unreadable ledger never drops the stop (fail closed)
+        plant_stop(item_sup, whole_failed=True)
+
+        def boom(_ids):
+            raise OSError("ledger unreadable")
+
+        fx_err, sends_err = make_fx({"ended": boom})
+        rd_err = MD.tick(d, cfg, True, fx=fx_err, now=now + 180, page=False)
+        st_err = MD.read_state(os.path.join(sd, "state.json"))
+        ok(rd_err["mods"][mod]["decision"] == "stopped" and not sends_err and st_err["mods"][mod].get("stopped"),
+           "unreadable ledger keeps whole_job_failed stop (dec=%r sends=%r)" % (rd_err["mods"][mod].get("decision"), sends_err))
+        r_unr = MD.readiness_stop_row(mod, root=d, state_path=os.path.join(sd, "state.json"), fx={"ended": boom})
+        ok(r_unr["status"] == "could_not_look" and "COULD NOT LOOK" in r_unr["reading"],
+           "readiness_stop_row reports could_not_look when ledger cannot be read (got %r)" % (r_unr,))
+        r_miss = MD.readiness_stop_row(mod, root=d, state_path=os.path.join(d, "missing_state.json"))
+        ok(r_miss["status"] == "could_not_look" and "COULD NOT LOOK" in r_miss["reading"],
+           "readiness_stop_row reports could_not_look when state.json is absent (got %r)" % (r_miss,))
+
+        # 5. Non-whole_job_failed stop stays stopped even if its item is superseded
+        plant_stop(item_sup, whole_failed=False)
+        fx_cl, sends_cl = make_fx()
+        rd_cl = MD.tick(d, cfg, True, fx=fx_cl, now=now + 240, page=False)
+        st_cl = MD.read_state(os.path.join(sd, "state.json"))
+        ok(rd_cl["mods"][mod]["decision"] == "stopped" and not sends_cl and st_cl["mods"][mod].get("stopped"),
+           "non-whole_job_failed stop stays stopped even when its item is superseded (dec=%r)" % rd_cl["mods"][mod].get("decision"))
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(d, ignore_errors=True)
+    print("whole job stop lift: %d failed" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
 def fixture_holds(holds=()):
     """Give mod_owner_hold.py the holds selected by this case. The suite also brings its own control store because
     the hold reader merges both sources."""
@@ -3309,6 +3481,8 @@ if __name__ == "__main__":
             sys.exit(cert_rerun_main())
         if "--off-cert-rerun" in sys.argv[1:]:
             sys.exit(off_cert_rerun_main())
+        if "--whole-job-stop" in sys.argv[1:]:
+            sys.exit(superseded_item_lifts_whole_job_stop())
         if "--cert-rerun-gates" in sys.argv[1:]:
             sys.exit(cert_rerun_gates_main())
         if "--cert-red-gates" in sys.argv[1:]:
@@ -3338,6 +3512,7 @@ if __name__ == "__main__":
         rc = item_names_main() or rc
         rc = cert_rerun_main() or rc
         rc = off_cert_rerun_main() or rc
+        rc = superseded_item_lifts_whole_job_stop() or rc
         rc = cert_rerun_gates_main() or rc
         rc = cert_red_gates_main() or rc
         rc = cert_blind_exit_main() or rc

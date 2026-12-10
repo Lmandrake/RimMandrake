@@ -754,6 +754,90 @@ def post_provider_stops(st, rows, now, rd, fx=None):
     return out
 
 
+def _whole_job_item_ended(item, root=None, fx=None):
+    """-> (True|False|None, cause): whether `item` is done, dropped or superseded on the ledger.
+    None means the ledger could not be read (cause names why): could not look never lifts a stop."""
+    if not item:
+        return False, None
+    ended_fn = (fx or {}).get("ended") or (lambda ids: M.ledger_ended(root or REPO, ids))
+    try:
+        ended = ended_fn([item])
+    except Exception as e:  # noqa: BLE001 - could not look never lifts a stop
+        return None, "%s: %s" % (type(e).__name__, e)
+    return (item in (ended if ended is not None else set())), None
+
+
+def readiness_stop_row(mod, st=None, *, root=None, state_path=None, fx=None):
+    """Read any standing `stopped` state for `mod` in maturation_dispatch state.json as a readiness-list row.
+    -> {component, mod, stopped, whole_job_failed, item, item_ended, why, reading, status, markdown_row}.
+    An absent or unreadable state.json or ledger returns status='could_not_look' (never clear)."""
+    comp = "Dispatch standing stop"
+    mod_key = OH.key(mod)
+    if st is None:
+        sp = state_path or os.path.join(sdir(), "state.json")
+        if not os.path.isfile(sp):
+            ev = "state.json is absent at %s (dispatch state not read here)" % sp
+            rd = "COULD NOT LOOK (%s)" % ev
+            return {"component": comp, "mod": mod_key, "stopped": None, "whole_job_failed": False,
+                    "item": None, "item_ended": None, "why": ev, "reading": rd, "status": "could_not_look",
+                    "markdown_row": "| %s | %s | %s |" % (comp, ev, rd)}
+        try:
+            st = read_state(sp)
+        except (OSError, ValueError, RuntimeError) as e:
+            ev = "state.json at %s could not be read (%s)" % (sp, e)
+            rd = "COULD NOT LOOK (%s)" % ev
+            return {"component": comp, "mod": mod_key, "stopped": None, "whole_job_failed": False,
+                    "item": None, "item_ended": None, "why": ev, "reading": rd, "status": "could_not_look",
+                    "markdown_row": "| %s | %s | %s |" % (comp, ev, rd)}
+    mods_map = st.get("mods") if isinstance(st, dict) else None
+    entry = None
+    if isinstance(mods_map, dict):
+        if mod in mods_map and isinstance(mods_map[mod], dict):
+            entry = mods_map[mod]
+        else:
+            for k, v in mods_map.items():
+                if OH.key(k) == mod_key and isinstance(v, dict):
+                    entry = v
+                    break
+    stop = entry.get("stopped") if isinstance(entry, dict) else None
+    if not isinstance(stop, dict) or not stop:
+        ev = "No standing stop on %s in maturation_dispatch state.json." % mod_key
+        rd = "Looked. Clear."
+        return {"component": comp, "mod": mod_key, "stopped": False, "whole_job_failed": False,
+                "item": None, "item_ended": None, "why": None, "reading": rd, "status": "clear",
+                "markdown_row": "| %s | %s | %s |" % (comp, ev, rd)}
+    why = str(stop.get("why") or "stopped").replace("|", "/")
+    wj = bool(stop.get("whole_job_failed"))
+    item = stop.get("item")
+    if wj and item:
+        ended, err = _whole_job_item_ended(item, root=root, fx=fx)
+        if ended is None:
+            ev = "whole_job_failed stop on %s (item %s: %s); ledger unreadable (%s)." % (mod_key, item, why, err)
+            rd = "COULD NOT LOOK: standing whole_job_failed stop on %s; ledger unreadable (%s)" % (item, err)
+            return {"component": comp, "mod": mod_key, "stopped": True, "whole_job_failed": True,
+                    "item": item, "item_ended": None, "why": why, "reading": rd, "status": "could_not_look",
+                    "markdown_row": "| %s | %s | %s |" % (comp, ev, rd)}
+        if ended is True:
+            ev = "whole_job_failed stop on %s (item %s: %s); item %s is done, dropped or superseded." % (
+                mod_key, item, why, item)
+            rd = "STALE STOP (lifts at next tick): item %s is done, dropped or superseded." % item
+            return {"component": comp, "mod": mod_key, "stopped": True, "whole_job_failed": True,
+                    "item": item, "item_ended": True, "why": why, "reading": rd, "status": "lifts_next_tick",
+                    "markdown_row": "| %s | %s | %s |" % (comp, ev, rd)}
+        ev = "whole_job_failed stop on %s (item %s is still open): %s." % (mod_key, item, why)
+        rd = "BLOCKS: standing whole_job_failed stop on open item %s (`maturation_dispatch.py clear %s --why ...`)." % (
+            item, mod_key)
+        return {"component": comp, "mod": mod_key, "stopped": True, "whole_job_failed": True,
+                "item": item, "item_ended": False, "why": why, "reading": rd, "status": "blocks",
+                "markdown_row": "| %s | %s | %s |" % (comp, ev, rd)}
+    kind = "whole_job_failed stop" if wj else "standing stop"
+    ev = "%s on %s: %s." % (kind, mod_key, why)
+    rd = "BLOCKS: %s on %s (`maturation_dispatch.py clear %s --why ...`)." % (kind, mod_key, mod_key)
+    return {"component": comp, "mod": mod_key, "stopped": True, "whole_job_failed": wj,
+            "item": item, "item_ended": None, "why": why, "reading": rd, "status": "blocks",
+            "markdown_row": "| %s | %s | %s |" % (comp, ev, rd)}
+
+
 def sdir():
     d = os.environ.get("RM_MATURATION_DISPATCH_DIR")
     if not d:
@@ -2625,6 +2709,14 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             s.pop("stopped")
             row["stop_lifted"], stop = "the pipeline's code changed since the failed launch (%s -> %s)" % (
                 str(stop["code"])[:10], str(cfg["_code"])[:10]), None
+        if stop and stop.get("whole_job_failed") and stop.get("item"):
+            wj_ended, _wj_err = _whole_job_item_ended(stop["item"], root=(fx or {}).get("_root"), fx=fx)
+            if wj_ended is True:
+                wj_item = stop["item"]
+                s.pop("stopped")
+                if isinstance(s.get("whole_job_retry"), dict) and s["whole_job_retry"].get("item") == wj_item:
+                    s.pop("whole_job_retry", None)
+                row["stop_lifted"], stop = "its whole-job item %s is done, dropped or superseded" % wj_item, None
         # a stop lifts only when refused bars were resolved (the set shrank); a renamed id is not a resolution
         if stop and not (isinstance(ids, list) and isinstance(stop.get("ids"), list)
                          and set(ids) < set(stop["ids"])):
@@ -2686,7 +2778,11 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             wj_retry = s.get("whole_job_retry")
             if (isinstance(wj_retry, dict) and wj_retry.get("provider") == prov
                     and wj_retry.get("ids") == ids and wj_retry.get("item")):
-                row["whole_job_retry"] = dict(wj_retry)
+                retry_ended, _ = _whole_job_item_ended(wj_retry["item"], root=(fx or {}).get("_root"), fx=fx)
+                if retry_ended is True:
+                    s.pop("whole_job_retry", None)
+                else:
+                    row["whole_job_retry"] = dict(wj_retry)
             put("launch", "%d bars refused as build work%s, sending to %s as a whole job" % (
                 n, ", this run takes a batch of %d" % len(batch) if row.get("batch") else "", prov))
             launches.append(mod)
@@ -7355,8 +7451,8 @@ def reading(cfg, rows, now):
                                                        "non_claude_live", "idle_min", "stage_tokens", "stage_live",
                                                        "cycle", "visit", "exit", "klass", "stop_lifted", "batch",
                                                        "launch", "pipeline_paused", "build_provider",
-                                                       "steward_provider")
-                                if k != "non_claude_live" or r.get(k)}
+                                                       "steward_provider", "stopped")
+                                if k not in ("non_claude_live", "stopped") or r.get(k)}
                      for r in rows}}
 
 
@@ -8004,32 +8100,59 @@ def decide_off_cert_rerun(root, cfg, st, facts, off_mods, now):
     return rows, launches
 
 
-def held_rows(holds, facts):
+def _standing_stop_for(st, mod):
+    """-> a copy of `mod`'s standing stopped dict in state.json, or None."""
+    if not isinstance(st, dict):
+        return None
+    mods_map = st.get("mods")
+    if not isinstance(mods_map, dict):
+        return None
+    mod_key = OH.key(mod)
+    entry = mods_map.get(mod)
+    if not isinstance(entry, dict):
+        entry = next((v for k, v in mods_map.items() if OH.key(k) == mod_key and isinstance(v, dict)), None)
+    stop = entry.get("stopped") if isinstance(entry, dict) else None
+    return dict(stop) if isinstance(stop, dict) and stop else None
+
+
+def held_rows(holds, facts, st=None):
     """One row per mod the owner holds (mod_owner_hold.py): decision owner_hold, klass held, status HELD BY OWNER with his
-    words, date and lift command. A run live on it is named and left to finish."""
+    words, date and lift command. A run live on it is named and left to finish; a standing stop in state.json is surfaced."""
     out = []
     for mod, h in sorted(holds.items()):
         f = next((v for k, v in facts.items() if OH.key(k) == mod), None) or {}
         live = [u for u in f.get("live_units") or [] if isinstance(u, str)]
         nc = [u for u in live if is_non_claude_unit(u, f)]
+        stop = _standing_stop_for(st, mod)
         txt = OH.status(h) + ("; %s live on it, allowed to finish" % ", ".join(live) if live else "")
-        out.append({"mod": mod, "stage": f.get("stage", UNM), "live": live, "decision": "owner_hold", "klass": "held",
-                    "status": txt, "why": txt, **({"non_claude_live": nc} if nc else {})})
+        if stop:
+            txt += "; standing stop: %s" % (stop.get("why") or "stopped")
+        row = {"mod": mod, "stage": f.get("stage", UNM), "live": live, "decision": "owner_hold", "klass": "held",
+               "status": txt, "why": txt, **({"non_claude_live": nc} if nc else {})}
+        if stop:
+            row["stopped"] = stop
+        out.append(row)
     return out
 
 
-def paused_rows(pz, mods, facts):
+def paused_rows(pz, mods, facts, st=None):
     """One row per mod paused alone (pipeline_pause.py): decision pipeline_paused, class planned (no alarm), the why,
-    who and until; a run live on it is named and left to finish."""
+    who and until; a run live on it is named and left to finish; a standing stop in state.json is surfaced."""
     out = []
     for mod in mods:
         f = facts.get(mod) or {}
         live = [u for u in f.get("live_units") or [] if isinstance(u, str)]
         nc = [u for u in live if is_non_claude_unit(u, f)]
+        stop = _standing_stop_for(st, mod)
         txt = PP.reason(pz, mod) + ("; %s live on it, allowed to finish" % ", ".join(live) if live else "")
-        out.append({"mod": mod, "stage": f.get("stage", UNM), "live": live, "decision": "pipeline_paused",
-                    "klass": "planned", "pipeline_paused": txt, "status": txt, "why": txt,
-                    **({"non_claude_live": nc} if nc else {})})
+        if stop:
+            txt += "; standing stop: %s" % (stop.get("why") or "stopped")
+        row = {"mod": mod, "stage": f.get("stage", UNM), "live": live, "decision": "pipeline_paused",
+               "klass": "planned", "pipeline_paused": txt, "status": txt, "why": txt,
+               **({"non_claude_live": nc} if nc else {})}
+        if stop:
+            row["stopped"] = stop
+        out.append(row)
     return out
 
 
@@ -8465,7 +8588,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             print("report_cards: kill splits not read: %s: %s" % (type(e).__name__, e), flush=True)
     lines_said = size_spend_lines(root, cfg, st, now, fx) if apply and aut and (not fx or "spend_lines" in fx) \
         else None
-    rows, launches = decide(cfg, st, facts, now, account, bridge=fx.get("bridge"), releases=releases, fx=fx)
+    decide_fx = fx if "_root" in fx else dict(fx, _root=root)
+    rows, launches = decide(cfg, st, facts, now, account, bridge=fx.get("bridge"), releases=releases, fx=decide_fx)
     if aut:
         rows, launches = AUT.resolve(root, cfg, st, facts, rows, launches, now, fx)
         rows, launches = pilot_holders(root, cfg, st, facts, rows, launches, now, dict(fx, account=lambda: account))
@@ -8558,9 +8682,9 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     for r in rows:      # the forecast's and the status's word for what a launch row starts (launch_kind)
         if r.get("decision") in ("would_launch", "launched"):
             r["launch"] = launch_kind(cfg, r, root)
-    rows += paused_rows(pz, paused_alone, facts)
+    rows += paused_rows(pz, paused_alone, facts, st=st)
     handled = {OH.key(r["mod"]) for r in rows}
-    rows += held_rows({m: h for m, h in holds.items() if m not in handled}, facts)
+    rows += held_rows({m: h for m, h in holds.items() if m not in handled}, facts, st=st)
     if apply and aut:
         AUT.post_cards(rows, st, now, fx)
     rd = AUT.annotate(reading(cfg, rows, now), rows)
@@ -8954,6 +9078,9 @@ def main(argv=None):
                    "rm-maturation-page.timer builds it in its own cgroup)")
     t.add_argument("--no-page", action="store_true", help=argparse.SUPPRESS)    # the default now; kept for old callers
     sub.add_parser("status")
+    rd_p = sub.add_parser("readiness", help="print a mod's Dispatch standing-stop row for its readiness list")
+    rd_p.add_argument("mod")
+    rd_p.add_argument("--json", action="store_true")
     c = sub.add_parser("clear")
     c.add_argument("mod")
     c.add_argument("--why", required=True)
@@ -9110,6 +9237,10 @@ def main(argv=None):
             print("no reading yet")
             return 1
         print("\n".join(status_lines(rd, time.time())))
+        return 0
+    if o.cmd == "readiness":
+        row = readiness_stop_row(o.mod, root=os.path.abspath(o.root))
+        print(json.dumps(row, indent=1, sort_keys=True) if o.json else row["markdown_row"])
         return 0
     if o.cmd == "release":
         import doorbell

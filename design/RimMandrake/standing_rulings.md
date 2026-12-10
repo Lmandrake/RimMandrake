@@ -725,7 +725,7 @@ For every pipeline agent and program — the tick `maturation_dispatch`, `matura
 ## No mod runs forward on a broken pipeline
 
 - While any open Maturation Pipeline ticket classed `BLOCKS` lies on a mod's path, no agent or program advances that mod. Never switch a stage on, release a ceiling, or launch a pipeline build, fix, or in-game visit for it. Direct-line work by the user or Conductor obeys the six acts, holds, account lines, and brakes and likewise does not switch a blocked mod's pipeline stage on or release its ceiling. Never ask the user whether to run a mod before its readiness list reads `READY`.
-- **Readiness list:** list every pipeline component on the mod's path in order (judges and road-back included), record whether each component was actually inspected ("could not look" prevents `READY`), and class every open pipeline ticket as:
+- **Readiness list:** list every pipeline component on the mod's path in order (judges, road-back, and the mod's Dispatch standing `stopped` state read via `python3 src/RimMandrake/rimflow/maturation_dispatch.py readiness <Mod>` included), record whether each component was actually inspected ("could not look" prevents `READY`), include any standing `whole_job_failed` or other Dispatch stop as a row (an open standing stop or unreadable Dispatch state prevents `READY`; a `whole_job_failed` stop whose item is done, dropped, or superseded lifts at the next tick), and class every open pipeline ticket as:
   - `BLOCKS`: can cause a wrong verdict, lost trial, ghost run (recorded started but absent in systemd), or stuck stage;
   - `RARE`: rare failure listed under `DOES NOT SURVIVE` (§A boundary page before pipeline code);
   - `NOT ON PATH`: unreachable by this run.

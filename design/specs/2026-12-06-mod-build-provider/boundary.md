@@ -2,7 +2,8 @@
 
 Code: `src/RimMandrake/rimflow/control_settings.py` (declaration `mod_pipeline.build_provider`, step
 `mod-build-provider`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`build_provider`, `read_build_provider`,
-`overlay_whole_jobs`, `check_provider_hosts`, Stage 3 whole-job decision, send, live/queued tracking, end reading,
+`overlay_whole_jobs`, `check_provider_hosts`, `_whole_job_item_ended`, `readiness_stop_row`, `readiness` CLI,
+`held_rows`/`paused_rows` standing-stop surfacing, Stage 3 whole-job decision, send, live/queued tracking, end reading,
 Conductor stops, `cert_red_decide`/`cert_launch` whole-job routing, and `pilot_launch` Stage 3 routing),
 `src/RimMandrake/rimflow/maturation.py` (`launch_mod` Stage 3 refusal when `build_provider` is non-Claude),
 `src/RimMandrake/rimflow/maturation_autonomy.py` (`whole_job_queued` wait class, no Claude steward on
@@ -76,6 +77,13 @@ Anything else is outside.
   starts zero Claude builders, sends one whole job on tick/cert/pilot paths, refuses Claude admission/start/continuation
   while still admitting stewards and judging stages, and `./pipe why <Mod>` explicitly warns when the live dispatch
   clone's overlaid code predates `mod_pipeline.build_provider`.
+- **superseded-item-lifts-whole-job-stop.** A `whole_job_failed` stop in `state.json` drops automatically at the next
+  tick when its item is done, dropped, or superseded on the ledger, and stays while its item is open or the ledger
+  cannot be read.
+- **readiness-row-reads-whole-job-stop.** `maturation_dispatch.readiness_stop_row` (and `maturation_dispatch.py readiness <Mod>`)
+  reads a standing `whole_job_failed` stop as a readiness-list row (`blocks` while its item is open, `lifts_next_tick`
+  once its item is done, dropped, or superseded, `could_not_look` when `state.json` or the ledger cannot be read,
+  `clear` when no stop stands), and `held_rows`/`paused_rows` surface a standing stop on parked mods.
 
 ## LIMITS
 
@@ -83,7 +91,8 @@ Anything else is outside.
   fails on every tick in an unattended loop, spending Gemini/Codex quota with no progress. Evidence: the ticket
   requirement ("or the whole job failed twice on the same ticket, the tick says so by name on ./pipe why <Mod> and posts
   it for the Conductor; it does not start Claude by itself") and `codex_lane.GEMINI_TRIES = 2`. Ends no work permanently:
-  `maturation_dispatch.py clear <Mod> --why "..."` lifts the stop.
+  `maturation_dispatch.py clear <Mod> --why "..."` lifts the stop, and the tick drops it automatically when its item is
+  done, dropped, or superseded on the ledger.
 - **settle-wait.** Uses the existing `mod_pipeline.settle_s` (180 s) so a just-ended whole job's published commits reach
   the dispatch clone before the tick judges its refused bars.
 

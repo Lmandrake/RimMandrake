@@ -768,6 +768,84 @@ def t_ignition_one_bars_launch_paths_obey_build_provider():
         cleanup_env(root, saved)
 
 
+def t_superseded_item_lifts_whole_job_stop():
+    root, db, sd, clog, saved = make_env()
+    try:
+        S.set_values({"mod_pipeline.build_provider": "gemini"}, "test superseded whole-job stop lift", p=db)
+        ended_ids = set()
+        base, world, fx, run_tick = make_harness(root, sd, clog, autonomy=False)
+        fx["ended"] = lambda ids: set(ids) & ended_ids
+
+        # Tick 1 + 2 + 3: drive into a whole_job_failed stop on FlowWorks
+        run_tick(apply=True, at=0)
+        item = world["whole_sends"][0]["item"]
+        world["whole_lane"][item].update(state="whole_returned", outcome="error", ended=CLOCK + 30, why="fail 1")
+        run_tick(apply=True, at=300)
+        world["whole_lane"][item].update(state="whole_returned", outcome="error", ended=CLOCK + 350, why="fail 2")
+        rd_stop = run_tick(apply=True, at=650)
+        ok(rd_stop["mods"]["FlowWorks"]["decision"] == "stopped",
+           "precondition: two whole-job failures put FlowWorks into stopped (dec=%r)" % rd_stop["mods"]["FlowWorks"].get("decision"))
+
+        # Tick 4: item still open -> stays stopped, no new send
+        rd_open = run_tick(apply=True, at=750)
+        ok(rd_open["mods"]["FlowWorks"]["decision"] == "stopped" and len(world["whole_sends"]) == 2,
+           "while item is open, whole_job_failed stop stays (dec=%r sends=%d)"
+           % (rd_open["mods"]["FlowWorks"].get("decision"), len(world["whole_sends"])))
+
+        # Tick 5: item superseded/done/dropped -> lifts stop and sends fresh whole job without Claude fallback
+        ended_ids.add(item)
+        rd_lift = run_tick(apply=True, at=850)
+        ok(rd_lift["mods"]["FlowWorks"]["decision"] == "launched" and len(world["whole_sends"]) == 3
+           and len(world["claude_launches"]) == 0
+           and item in str(rd_lift["mods"]["FlowWorks"].get("stop_lifted") or ""),
+           "once item is ended, whole_job_failed stop lifts and launches next whole job (dec=%r sends=%d lifted=%r)"
+           % (rd_lift["mods"]["FlowWorks"].get("decision"), len(world["whole_sends"]),
+              rd_lift["mods"]["FlowWorks"].get("stop_lifted")))
+    finally:
+        cleanup_env(root, saved)
+
+
+def t_readiness_row_reads_whole_job_stop():
+    root, db, sd, clog, saved = make_env()
+    try:
+        S.set_values({"mod_pipeline.build_provider": "gemini"}, "test readiness row reads whole-job stop", p=db)
+        ended_ids = set()
+        sp = os.path.join(sd, "state.json")
+        item = "RIMMANDRAKE_WATCH_FLOWWORKS_MOAT_WALKER"
+        with open(sp, "w", encoding="utf-8") as fh:
+            json.dump({"mods": {"FlowWorks": {"stopped": {
+                "ids": ["mod_built"], "at": CLOCK - 3600, "whole_job_failed": True, "item": item,
+                "provider": "gemini", "why": "gemini whole job failed 2 times",
+            }}}}, fh)
+
+        row_open = MD.readiness_stop_row("FlowWorks", root=root, state_path=sp,
+                                         fx={"ended": lambda ids: set(ids) & ended_ids})
+        ok(row_open["status"] == "blocks" and "BLOCKS" in row_open["reading"] and item in row_open["markdown_row"],
+           "readiness_stop_row marks open whole_job_failed stop BLOCKS (got %r)" % (row_open,))
+
+        ended_ids.add(item)
+        row_sup = MD.readiness_stop_row("FlowWorks", root=root, state_path=sp,
+                                        fx={"ended": lambda ids: set(ids) & ended_ids})
+        ok(row_sup["status"] == "lifts_next_tick" and row_sup["item_ended"] is True and item in row_sup["markdown_row"],
+           "readiness_stop_row marks ended whole_job_failed stop lifts_next_tick (got %r)" % (row_sup,))
+
+        row_missing = MD.readiness_stop_row("FlowWorks", root=root, state_path=os.path.join(root, "absent_state.json"))
+        ok(row_missing["status"] == "could_not_look" and "COULD NOT LOOK" in row_missing["reading"],
+           "readiness_stop_row marks absent state.json could_not_look (got %r)" % (row_missing,))
+
+        # CLI `maturation_dispatch.py readiness FlowWorks --json` outputs the same row
+        os.environ["RM_MATURATION_DISPATCH_DIR"] = sd
+        buf = []
+        with patch.object(MD, "_whole_job_item_ended", lambda iid, **kw: (False, None)), \
+             patch("builtins.print", lambda *a, **k: buf.append(" ".join(str(x) for x in a))):
+            rc = MD.main(["--root", root, "readiness", "FlowWorks", "--json"])
+        cli_row = json.loads("\n".join(buf)) if buf else {}
+        ok(rc == 0 and cli_row.get("status") == "blocks" and cli_row.get("item") == item,
+           "maturation_dispatch.py readiness FlowWorks --json prints the stop row (rc=%r row=%r)" % (rc, cli_row))
+    finally:
+        cleanup_env(root, saved)
+
+
 def main():
     t_setting_gemini_sends_whole_job_no_claude_launch()
     t_setting_unset_or_claude_keeps_claude_launch()
@@ -780,6 +858,8 @@ def main():
     t_pipe_why_and_maturation_page_name_build_provider()
     t_map_by_mod_with_default_resolves_per_mod()
     t_ignition_one_bars_launch_paths_obey_build_provider()
+    t_superseded_item_lifts_whole_job_stop()
+    t_readiness_row_reads_whole_job_stop()
     print("\n%s (%d failures)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 
