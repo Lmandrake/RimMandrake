@@ -408,6 +408,33 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   well-formed refusals. The input-coverage error (given inputs in no evidence) names no refusal and becomes a form
   note (`form_notes`). The look still stops, as before, when another error names no refusal or no well-formed refusal
   is left.
+- **a-clause-repeated-with-one-verdict-is-kept-once.**
+  Two refusal records of one clause that give the same `criterion_verdict` are one refusal said twice. Before the contract
+  check the tool merges them into one record (`refusal_contract.merge_repeated_clauses`): the evidence of both, the
+  `observed`, `would_pass`, `criterion_why` and fix of each joined, the heavier fix cost, the key of the first (the others
+  in `also_keyed`). It counts one refusal of the bar, asks the judge nothing, and notes the merge in `evidence_repaired`.
+  (Ignition blind look rm-card-look-ignition-1-217d2cbdd869, 2026-12-10: two sound records of `each_effect_once` stopped
+  the look after 880,929 weighted tokens.)
+- **a-clause-repeated-with-differing-verdicts-goes-back-to-the-judge.**
+  Records of one clause with different `criterion_verdict` are never merged, because the tool does not choose a verdict
+  for the judge. The one re-ask names each such record by its index, gives the clause and the verdict each record says,
+  and carries a `REPAIR:` line (return one record for the clause). A clause still repeated after the re-ask is set aside
+  with its form errors like any malformed refusal (`refusals_set_aside`).
+- **a-neutral-reader-with-no-verdict-is-asked-again.**
+  The neutral reader of a bar's words is told that no tool or file exists and that only the words are judged. A reply
+  holds its verdict in any of these forms: JSON as the whole reply, in a fenced block or inside prose, under
+  `criterion_verdict` or `verdict`; no prose word is read as a verdict. A reply with none is asked once more with a
+  `REPAIR:` line; none again gives `{"criterion_verdict": None, "unread": <why>}`, never a made-up verdict and never a
+  stop. (Ignition rm-card-look-ignition-1-6f7ab0f585eb, 2026-12-10: the reader answered with tool calls and the look
+  stopped after 1,354,741 weighted tokens.)
+- **an-unread-neutral-read-does-not-stop-the-loop-and-is-asked-again.**
+  In the judge loop an UNREAD neutral read is neither sound nor flawed: the bar is not stopped, the alarm of the bar's
+  refusal stays as it rang, and the neutral reader is asked again at the next refusal of that bar until it gives a verdict.
+- **a-look-that-ended-on-a-wait-spends-no-trial.**
+  A router wait inside a look (`RouteWait`: no room, a hold or a stop) ends the look with cause `wait`, not `real_stop`.
+  The tick starts a fresh look after it even when the visit's tries are spent, and the relaunch's book entry does not
+  count the waiting look in `stopped_before`. (Ignition rm-card-look-ignition-1-87f2479a46f8, 2026-12-10, 0 tokens, was
+  counted as one of three tries; with the two stops above the tries were spent.)
 - **an-input-coverage-error-alone-becomes-a-form-note.**
   After the one re-ask, when every refusal is well-formed and the only remaining contract error is
   `coverage: given inputs in no passed or refused evidence`, the look seals with those refusals and records the

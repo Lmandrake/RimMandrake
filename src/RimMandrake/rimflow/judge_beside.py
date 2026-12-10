@@ -1397,6 +1397,13 @@ def _validate_non_refusal_verdict(verdict, given, decision):
     return errs
 
 
+def merge_repeated_clauses(verdict_obj):
+    """Two refusal records of one clause with one criterion_verdict become one (refusal_contract.merge_repeated_clauses).
+    -> (verdict, notes)."""
+    import refusal_contract as RC_MOD
+    return RC_MOD.merge_repeated_clauses(verdict_obj)
+
+
 def validate_verdict(verdict, given):
     """Validate a judge's verdict across all verdict classes (PASS, REFUSE, COULD NOT LOOK, LATER STAGE,
     BAR FLAWED, POLISH) against refusal_contract.check + fault keys on every real refusal.
@@ -1915,7 +1922,8 @@ def run_look(
                 norm_v, reclassed = normalize_and_classify_verdict(
                     raw_v, scope=computed_scope, bars=bars, kind=kind, round_checks_map=rc_map,
                 )
-                ev_rep = expand_folder_evidence(norm_v, cur_given) + repair_fault_classes(norm_v)
+                norm_v, merged = merge_repeated_clauses(norm_v)
+                ev_rep = expand_folder_evidence(norm_v, cur_given) + repair_fault_classes(norm_v) + merged
                 v_errs = validate_verdict(norm_v, cur_given)
                 return norm_v, reclassed, ev_rep, v_errs
 
@@ -2489,6 +2497,7 @@ def run_judge_loop(
     needs_conductor = []
     alarms = []
     neutral_reads = []
+    neutral_unread = set()      # bars whose neutral read came back UNREAD: asked again at their next refusal
     looks = []
     rounds = 0
     dead_readings = []
@@ -2663,16 +2672,24 @@ def run_judge_loop(
             fkey = fault_key_tuple(ref)
             # The store decides when a bar's refusal count calls the neutral fixer and alarm.
             bar_refusals[li] = int(bar_refusals.get(li, 0)) + 1
-            if bar_refusals[li] == CS.setting("judge.bar_refusals"):
-                alarm_why = "refusal %d of bar %s in version on %s" % (bar_refusals[li], li, mod)
-                alarms.append({"id": "REFUSAL_NOTHING_COULD_EVER_PASS", "bar": li, "why": alarm_why})
-                if alarm_fn:
-                    alarm_fn(li, alarm_why)
+            at_limit = bar_refusals[li] == CS.setting("judge.bar_refusals")
+            if at_limit or li in neutral_unread:
+                if at_limit:
+                    alarm_why = "refusal %d of bar %s in version on %s" % (bar_refusals[li], li, mod)
+                    alarms.append({"id": "REFUSAL_NOTHING_COULD_EVER_PASS", "bar": li, "why": alarm_why})
+                    if alarm_fn:
+                        alarm_fn(li, alarm_why)
                 nf_verdict = "sound"
                 if neutral_fixer_fn:
                     nf_res = neutral_fixer_fn(li, ref, list(looks))
                     neutral_reads.append({"bar": li, "result": nf_res})
                     nf_verdict = (nf_res or {}).get("criterion_verdict", "sound") if isinstance(nf_res, dict) else str(nf_res)
+                    if isinstance(nf_res, dict) and nf_res.get("unread"):
+                        # an UNREAD read is neither sound nor flawed: nothing stops, and the next refusal of the bar asks again
+                        neutral_unread.add(li)
+                        nf_verdict = "sound"
+                    else:
+                        neutral_unread.discard(li)
                 if nf_verdict != "sound":
                     msg = "%s: neutral fixer read criterion %s at refusal %d (%s)" % (mod, nf_verdict, bar_refusals[li], li)
                     passed.discard(li)
@@ -3847,6 +3864,55 @@ def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
     return bounded
 
 
+NEUTRAL_VERDICTS = ("sound", "flawed", "unattainable")
+
+
+def _neutral_verdict(result):
+    """The criterion verdict that a neutral reader's reply holds, in any of these forms: the whole reply or a fenced block
+    as JSON, or a JSON object inside prose; the key `criterion_verdict` or `verdict`. -> the answer dict with
+    `criterion_verdict` set, or None when the reply holds none (no word of prose is read as a verdict)."""
+    def of(obj):
+        if isinstance(obj, dict):
+            word = obj.get("criterion_verdict") or obj.get("verdict")
+            if word in NEUTRAL_VERDICTS:
+                return dict(obj, criterion_verdict=word)
+        return None
+    found = of(_json_answer(result))
+    if found:
+        return found
+    text, decoder = str(result.get("result") or ""), json.JSONDecoder()
+    for at in (m.start() for m in re.finditer(r"\{", text)):
+        try:
+            found = of(decoder.raw_decode(text[at:])[0])
+        except ValueError:
+            continue
+        if found:
+            return found
+    return None
+
+
+def neutral_read(item, bars, kind, model, store, runner):
+    """The neutral reader's read of a bar's locked words (no tool, no file). -> the answer dict (criterion_verdict sound,
+    flawed or unattainable, and a reason). A reply with no verdict is a fault of form: the reader is asked once more,
+    with a REPAIR line, and a reply with none again gives {"criterion_verdict": None, "unread": <why>}: never a made-up
+    verdict, and never a stop (Ignition look rm-card-look-ignition-1-6f7ab0f585eb, 2026-12-10: the reader answered with
+    tool calls for a room it did not have, and 1,354,741 weighted tokens ended with no verdict)."""
+    ask = ("Review whether the locked criterion is clear and attainable. No tool, file or room exists for this read: the "
+           "words below are all you have, and you judge only whether those words are clear and attainable. Reply with "
+           "only a JSON object with criterion_verdict (sound, flawed, or unattainable) and a reason.\n%s"
+           % json.dumps(bars[item]))
+    repair = ("\nREPAIR: your last answer held no criterion_verdict. Answer again with only the JSON object "
+              '{"criterion_verdict": "sound" | "flawed" | "unattainable", "reason": "..."}; call no tool.')
+    for prompt in (ask, ask + repair):
+        with tempfile.TemporaryDirectory(prefix="criterion-", dir=store) as folder:
+            launch = judge_launch_spec(folder, kind, model=model)
+            result = _judge_process([*launch["argv"], "--tools", ""], folder, launch["env"], prompt, runner)
+        answer = _neutral_verdict(result)
+        if answer:
+            return answer
+    return {"criterion_verdict": None, "unread": "the neutral reader returned no criterion verdict after one more ask"}
+
+
 def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                          fixer_clone=None, take=None, game=None, scene=None, scene_at=None, build_at=None):
     """Production transport for the mod judge loop. Only sealed refusals can start a repair."""
@@ -4096,16 +4162,7 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 holds.release(item)
 
     def neutral(item, _, __):
-        with tempfile.TemporaryDirectory(prefix="criterion-", dir=store) as folder:
-            launch = judge_launch_spec(folder, kind, model=model)
-            prompt = ("Review whether the locked criterion is clear and attainable. Return a JSON object with "
-                      "criterion_verdict (sound, flawed, or unattainable) and a reason.\n%s"
-                      % json.dumps(bars[item]))
-            answer = _json_answer(_judge_process([*launch["argv"], "--tools", ""], folder, launch["env"],
-                                                   prompt, runner))
-        if not isinstance(answer, dict) or answer.get("criterion_verdict") not in ("sound", "flawed", "unattainable"):
-            raise CouldNotLook("the neutral reader returned no criterion verdict")
-        return answer
+        return neutral_read(item, bars, kind, model, store, runner)
 
     def touched(before, after):
         import report_cards as RC
@@ -4152,6 +4209,8 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
         details = {key: loop[key] for key in ("stopped", "needs_conductor", "alarms", "neutral_reads")}
     except LoopStop as exc:
         cause, details = exc.cause, {"why": str(exc)}
+    except RouteWait as exc:        # no room, a hold or a stop: it ends by itself and spends no trial of the look
+        cause, details = "wait", {"why": str(exc)}
     except (Refused, CouldNotLook, OSError, ValueError, C.Unreadable, RL.UnknownModel, subprocess.SubprocessError) as exc:
         cause, details = "real_stop", {"why": str(exc)}
     finally:

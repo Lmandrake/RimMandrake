@@ -4763,9 +4763,14 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     if retry:
         row["retry_of"] = dict(retry)
         row["retry_kind"] = retry_kind
+        if retry_kind == "stopped" and (end or {}).get("cause") == "wait":
+            row["retry_wait"] = True        # the look it follows ended on a wait: it spent no trial (card_look_entry)
     if retry_kind == "stopped" and look_answered(retry, end):
         again = ", a fresh look after look %s ended %s and a clear answered it" % (
             retry.get("unit"), (end or {}).get("cause") or "-")
+    elif retry_kind == "stopped" and row.get("retry_wait"):
+        again = ", a fresh look after look %s ended on a wait (%s); no trial spent" % (
+            retry.get("unit"), str((end or {}).get("why") or "-"))
     elif retry_kind == "stopped":
         what = ("an uncalibrated refusal" if (end or {}).get("cause") == "uncalibrated_refusal"
                 else "a real stop")
@@ -4980,6 +4985,8 @@ def look_retriable(cfg, x, end, mod=None):
     did not judge the mod to its end, so a fresh look on HEAD goes on (CLAUDE.md §A stage is a report card: the loop
     repeats until a judge passes). A circle, a loop reading and the card's spend line are the loop's own stops: never
     retried (look_stop_said)."""
+    if end and end.get("cause") == "wait" and not x.get("failed"):
+        return True         # a wait ends by itself and spends no trial (standing_rulings.md §No trial is spent by a system failure)
     return bool(end and end.get("cause") in ("real_stop", "uncalibrated_refusal") and not x.get("failed")
                 and AUT.tries_left(cfg, mod, len(x.get("stopped_before") or []) + 1))
 
@@ -5035,7 +5042,7 @@ def card_look_entry(row, now, unit):
         if prior.get(key):
             entry[key] = list(prior[key])
     kind = row.get("retry_kind")
-    if prior.get("unit") and kind in ("killed", "stopped"):
+    if prior.get("unit") and kind in ("killed", "stopped") and not (kind == "stopped" and row.get("retry_wait")):
         key = kind + "_before"
         entry[key] = list(entry.get(key) or []) + [prior["unit"]]
     if unit:

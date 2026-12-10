@@ -2059,6 +2059,200 @@ def t_a_refusal_still_malformed_after_the_reask_is_set_aside():
               "refusals only still refuses (%s)" % (len(kept.get("refusals") or []), len(aside), lone.get("refused", lone)))
 
 
+def _repeated_clause_look(second_changes, reask=None):
+    """A look whose first answer holds two refusal records of clause B1 (and a well-formed B2 one when `reask` is
+    'with_b2'). -> (result or {'refused': text}, the retry_errors of each call)."""
+    root, sha, tt = _make_mod_repo()
+    crit = {"B1": "B1: works cleanly"}
+    if reask == "with_b2":
+        crit["B2"] = "B2: stays quiet"
+    calls = []
+
+    def two_records():
+        v = _valid_refusal(sha)
+        second = _valid_refusal(sha)["refusals"][0]
+        second["observed"] = "Kernel class ok method also returns wrong number under second input"
+        second["key"] = {"line_item": "B1", "target_id": "second_input", "fault_class": "wrong value"}
+        second.update(second_changes)
+        v["refusals"].append(second)
+        return v
+
+    def runner(packet, launch, attempt, retry_errors):
+        calls.append(retry_errors)
+        v = two_records()
+        if retry_errors is not None and reask == "one_record":
+            v = _valid_refusal(sha)
+        if reask == "with_b2":
+            v["refusals"].append(_valid_refusal(sha, clause="B2", crit_text="B2: stays quiet")["refusals"][0])
+        return {"verdict_obj": v, "usage": {"input_tokens": 100, "output_tokens": 10}}
+    try:
+        res = JB.run_look(
+            root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), list(crit),
+            "roles/code_review.md", crit, runner, test_table=tt,
+            given_builder=lambda pkt: {"sha": sha, "criteria": crit,
+                                       "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]})
+    except JB.Refused as exc:
+        res = {"refused": str(exc)}
+    return res, calls
+
+
+def t_a_clause_repeated_with_one_verdict_is_kept_once():
+    """A fault of form is repaired where it is found (standing_rulings.md). Measured 2026-12-10 PST: the Ignition blind
+    look rm-card-look-ignition-1-217d2cbdd869 (880,929 weighted tokens) got two refusal records of clause each_effect_once,
+    both criterion_verdict sound and each with its own observed, evidence and fix; after the one re-ask 'one record per
+    clause; repeated: each_effect_once' stopped the look as a real stop. Two records of one clause with one
+    criterion_verdict are one refusal said twice: the tool merges them (observed, evidence, would_pass and fixes of both
+    kept, one record, one counted refusal), notes it in evidence_repaired, and asks nothing."""
+    res, calls = _repeated_clause_look({})
+    refs = res.get("refusals") or []
+    one = refs[0] if len(refs) == 1 else {}
+    return ok(calls == [None] and res.get("verdict") == "REFUSE" and len(refs) == 1 and one.get("clause") == "B1"
+              and "returns wrong number when called" in str(one.get("observed"))
+              and "also returns wrong number under second input" in str(one.get("observed"))
+              and "second_input" in json.dumps(one.get("also_keyed"))
+              and any("B1" in n and "merged" in n for n in res.get("evidence_repaired") or []),
+              "a-clause-repeated-with-one-verdict-is-kept-once: no re-ask, one record keeps both observed texts "
+              "(res=%s, calls=%s)" % (res.get("refused") or [r.get("clause") for r in refs], calls))
+
+
+def t_a_clause_repeated_with_differing_verdicts_goes_back_to_the_judge():
+    """Two records of one clause whose criterion_verdict differ (sound / flawed) are a contradiction the tool will not
+    settle for the judge (a repair never invents a verdict): the one re-ask carries a REPAIR line that names the clause
+    and the verdict of each record, the judge's single record is taken, and a clause still repeated after the re-ask is set
+    aside with its form errors while the look goes on with the well-formed refusals."""
+    differ = {"criterion_verdict": "flawed", "criterion_why": "The bar names no case a reader could decide on."}
+    res, calls = _repeated_clause_look(differ, reask="one_record")
+    asked = " ".join(str(e) for e in (calls[1] if len(calls) == 2 and calls[1] else []))
+    back_ok = (len(calls) == 2 and "REPAIR:" in asked and "B1" in asked and "sound" in asked and "flawed" in asked
+               and res.get("verdict") == "REFUSE" and [r.get("clause") for r in res.get("refusals") or []] == ["B1"])
+    res2, calls2 = _repeated_clause_look(differ, reask="with_b2")
+    aside = res2.get("refusals_set_aside") or []
+    return ok(back_ok and len(calls2) == 2 and res2.get("verdict") == "REFUSE"
+              and [r.get("clause") for r in res2.get("refusals") or []] == ["B2"] and len(aside) == 2
+              and all("REPAIR:" in " ".join(a["form_errors"]) for a in aside),
+              "a-clause-repeated-with-differing-verdicts-goes-back-to-the-judge: REPAIR line to the judge (%s); still "
+              "repeated -> both set aside, B2 goes on (res2=%s)" % (asked[:200], res2.get("refused") or len(aside)))
+
+
+class _NeutralAnswers:
+    """Stands for judge_beside._judge_process: gives the next answer text to each neutral read."""
+    def __init__(self, texts):
+        self.texts, self.prompts = list(texts), []
+
+    def __call__(self, argv, cwd, env, prompt, runner, **kw):
+        self.prompts.append(prompt)
+        return {"result": self.texts.pop(0)}
+
+
+def t_a_neutral_reader_with_no_verdict_is_asked_again():
+    """Measured 2026-12-10 PST: the Ignition blind look rm-card-look-ignition-1-6f7ab0f585eb (1,354,741 weighted tokens)
+    reached the third refusal of each_effect_once; its neutral reader (no tools) answered with tool calls for a room it
+    does not have (its transcript: an empty message, then four Bash calls as text) and the look stopped with 'the neutral
+    reader returned no criterion verdict'. The ask now says that no tool or file exists and that only the words are
+    judged; a verdict held in another form (prose around the JSON, key 'verdict') is read; an answer with none is asked
+    once again with a REPAIR line; an answer with none after that is an UNREAD read, never a made-up verdict."""
+    verdict = '{"criterion_verdict": "sound", "reason": "clear"}'
+    calls = []
+    with patch.object(JB, "judge_launch_spec", return_value={"argv": ["claude"], "env": {}}), \
+            patch.object(JB.tempfile, "TemporaryDirectory", lambda **kw: _TempDir()):
+        def read(texts):
+            fake = _NeutralAnswers(texts)
+            with patch.object(JB, "_judge_process", fake):
+                try:
+                    return JB.neutral_read("B1", {"B1": "works"}, "blind_round", "opus", _TMP, None), fake.prompts
+                except JB.CouldNotLook as exc:
+                    return {"raised": str(exc)}, fake.prompts
+        tool_calls = "<invoke name=\"Bash\"><parameter name=\"command\">ls</parameter></invoke>"
+        again, p_again = read([tool_calls, verdict])
+        prose, p_prose = read(["My reading: " + verdict + " That is all."])
+        said_verdict, _ = read(['{"verdict": "flawed", "reason": "vague"}'])
+        none_twice, p_none = read([tool_calls, tool_calls])
+    first = p_again[0] if p_again else ""
+    return ok(again.get("criterion_verdict") == "sound" and len(p_again) == 2 and "REPAIR:" in p_again[1]
+              and "no tool" in first.lower() and prose.get("criterion_verdict") == "sound" and len(p_prose) == 1
+              and said_verdict.get("criterion_verdict") == "flawed"
+              and none_twice.get("criterion_verdict") is None and none_twice.get("unread") and len(p_none) == 2,
+              "a-neutral-reader-with-no-verdict-is-asked-again: asked again (%d asks), prose read, verdict key read, "
+              "twice none -> unread (%s)" % (len(p_again), none_twice))
+
+
+class _TempDir:
+    def __enter__(self):
+        return tempfile.mkdtemp(dir=_TMP)
+
+    def __exit__(self, *a):
+        return False
+
+
+def t_an_unread_neutral_read_does_not_stop_the_loop_and_is_asked_again():
+    """The loop never reads an UNREAD neutral read as sound or as flawed: it stops nothing, keeps the alarm of the bar's
+    refusal, and asks the neutral reader again at the bar's next refusal until it returns a verdict."""
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    reads = iter([{"criterion_verdict": None, "unread": "no verdict twice"}, {"criterion_verdict": "sound"}])
+    asked = []
+    verdicts = iter([
+        {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.U1", "refusals": [_loop_ref("B1", "case_one")]},
+        {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.U2", "refusals": [_loop_ref("B1", "case_two")]},
+        {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.U3"}])
+
+    def neutral(*a):
+        asked.append(a[0])
+        return next(reads)
+
+    def mod_fixer(refusal, launch, judge_session_id, commit, refusals=None):
+        return {"commit": "b" * 40, "published_from": clone, "changed_files": ["Kernel.cs"],
+                "test_id": "T_%d" % len(asked), "red_on_judged": True, "green_on_fix": True}
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], tempfile.mkdtemp(dir=_TMP),
+                            "roles/code_review.md", {"B1": "works"}, lambda **kw: next(verdicts),
+                            mod_fixer_fn=mod_fixer, neutral_fixer_fn=neutral, fixer_clone=clone,
+                            prior_bar_refusals={"B1": JB.CS.setting("judge.bar_refusals") - 1})
+    return ok(asked == ["B1", "B1"] and out["passed"] == ["B1"] and not out["stopped"] and len(out["alarms"]) == 1
+              and not out["needs_conductor"],
+              "an-unread-neutral-read-does-not-stop-the-loop-and-is-asked-again: asked %s, passed %s, stopped %s, "
+              "alarms %d" % (asked, out["passed"], out["stopped"], len(out["alarms"])))
+
+
+def t_a_look_that_ended_on_a_wait_spends_no_trial():
+    """Measured 2026-12-10 PST: Ignition's look rm-card-look-ignition-1-87f2479a46f8 ended on 'wait for a Claude host with
+    room on its plan account' (0 tokens, cause real_stop) and was counted as one of the visit's three tries; with the two
+    stops of the same night the tries were spent and nothing launched. A wait ends by itself and spends no trial
+    (standing_rulings.md §No trial is spent by a system failure): the look records it as cause wait, the tick starts a fresh
+    look even with its tries spent, and the relaunch's book entry does not count it."""
+    unit = "rm-card-look-testmod-1-aaaaaaaaaaaa"
+    at0 = NOW - 7200
+    wait_end = {"kind": "judge_loop", "look_kind": "blind_round", "mod": MOD, "cause": "wait", "unit": unit,
+                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 3600)), "commit": "b" * 40,
+                "looks": [], "repairs": [], "why": "wait for a Claude host with room on its plan account"}
+    x = {"cycle": 1, "visit_id": "0.3.0#1", "at": at0, "program_look": True, "unit": unit, "cap_tokens": 1_000_000,
+         "stopped_before": ["rm-x1", "rm-x2"]}
+    rows, launches = MD.decide(cfg(), {"mods": {MOD: {"blind_auto": [dict(x)]}}},
+                               {MOD: blind_facts(live_units=[], look_ends=[wait_end], look_rows=[])}, NOW)
+    row = rows[0]
+    entry = MD.card_look_entry(dict(row, cycle=1, cap=5), NOW, "rm-new")
+    stop_end = dict(wait_end, cause="real_stop")
+    rows2, launches2 = MD.decide(cfg(), {"mods": {MOD: {"blind_auto": [dict(x)]}}},
+                                 {MOD: blind_facts(live_units=[], look_ends=[stop_end], look_rows=[])}, NOW)
+    # the loop itself: a router wait inside the look is recorded as cause wait, not real_stop
+    root = tempfile.mkdtemp(dir=_TMP)
+    old_prepare = JB.prepare
+
+    def waiting(*a, **k):
+        raise JB.RouteWait("wait for a Claude host with room on its plan account")
+    JB.prepare = waiting
+    try:
+        out = JB.run_card_remediation(root, MOD, "blind_round", "a" * 40, "opus", None, None)
+    finally:
+        JB.prepare = old_prepare
+    rec = [json.loads(l) for l in open(os.path.join(root, "design", "concepts", MOD, JB.SEALED_REL)) if l.strip()]
+    return ok(row["decision"] == "launch" and MOD in launches and row.get("retry_wait") is True
+              and entry.get("stopped_before") == ["rm-x1", "rm-x2"] and "no trial spent" in str(row.get("why"))
+              and rows2[0]["decision"] == "stopped" and not launches2
+              and [r.get("cause") for r in rec] == ["wait"] and out.get("verdict") == "STOPPED",
+              "a-look-that-ended-on-a-wait-spends-no-trial: wait -> fresh look (%s), tries kept %s; the same look as a "
+              "real_stop with the tries spent still stops (%s); the loop writes %s" % (
+                  row["decision"], entry.get("stopped_before"), rows2[0]["decision"], [r.get("cause") for r in rec]))
+
+
 def t_a_cited_folder_is_read_as_the_given_files_in_it():
     """Measured 2026-12-06: the third WreckedMachines blind look (rm-card-look-wreckedmachines-1-d4ff897a0339) cited a
     folder in 18 of its 29 refusals ('src/RimMandrake/WreckedMachines/Defs/ThoughtDefs'); each was 'not one of the inputs',
@@ -4748,6 +4942,11 @@ def main(argv=None):
              t_the_verdict_is_sealed_before_any_exchange,
              t_a_refusal_is_a_record_of_the_refusal_contract,
              t_a_refusal_still_malformed_after_the_reask_is_set_aside,
+             t_a_clause_repeated_with_one_verdict_is_kept_once,
+             t_a_clause_repeated_with_differing_verdicts_goes_back_to_the_judge,
+             t_a_neutral_reader_with_no_verdict_is_asked_again,
+             t_an_unread_neutral_read_does_not_stop_the_loop_and_is_asked_again,
+             t_a_look_that_ended_on_a_wait_spends_no_trial,
              t_an_input_coverage_error_alone_becomes_a_form_note,
              t_a_look_classes_missing_inputs_later_stage_flawed_bars_and_polish,
              t_a_cited_folder_is_read_as_the_given_files_in_it,

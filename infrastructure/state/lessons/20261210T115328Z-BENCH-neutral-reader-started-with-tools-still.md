@@ -1,0 +1,1 @@
+A neutral reader started with --tools "" still answered with tool calls as text when its prompt gave only a bar's words (Ignition 2026-12-10); say in the ask that no tool or file exists, read the verdict from any JSON form, and ask once more with a REPAIR line.

@@ -273,6 +273,60 @@ def _evidence(rec):
     return [str(e) for e in ev] if isinstance(ev, list) else []
 
 
+def _joined(parts, sep=" | "):
+    out = []
+    for part in parts:
+        text = str(part or "").strip()
+        if text and text not in out:
+            out.append(text)
+    return sep.join(out)
+
+
+def merge_repeated_clauses(verdict):
+    """A fault of form is repaired where it is found (standing_rulings.md): two refusal records of one clause that give
+    the same criterion_verdict are one refusal said twice, so they become one record that loses nothing: the evidence
+    of both (in order), the observed, would_pass, criterion_why and fix of each joined, the heavier fix cost, 'no' when
+    either fix is unattainable, and the key of the first (the other keys stay in `also_keyed`). Records that give
+    different criterion_verdict stay as they are: no verdict is invented, `check` returns them to the judge.
+    -> (the verdict with the merged list, notes 'clause X: merged N records ...'). The input is not changed."""
+    refs = verdict.get("refusals") if isinstance(verdict, dict) else None
+    if not isinstance(refs, list):
+        return verdict, []
+    groups = {}
+    for i, rec in enumerate(refs):
+        if isinstance(rec, dict) and str(rec.get("clause") or ""):
+            groups.setdefault((str(rec["clause"]), str(rec.get("criterion_verdict") or ""),
+                               str(rec.get("criterion_hash") or "")), []).append(i)
+    merge = {g: ix for g, ix in groups.items() if len(ix) > 1}
+    if not merge:
+        return verdict, []
+    drop, into, notes = set(), {}, []
+    for (clause, said, _), ix in merge.items():
+        recs = [refs[i] for i in ix]
+        one = dict(recs[0])
+        evs = []
+        for r in recs:
+            evs.extend(e for e in _evidence(r) if e not in evs)
+        one["evidence"] = evs
+        for f in ("observed", "would_pass", "criterion_why"):
+            one[f] = _joined(r.get(f) for r in recs)
+        fixes = [r.get("smallest_fix") for r in recs if isinstance(r.get("smallest_fix"), dict)]
+        if fixes:
+            costs = [f.get("cost") for f in fixes if f.get("cost") in COSTS]
+            one["smallest_fix"] = {"what": _joined(f.get("what") for f in fixes),
+                                   "attainable": "no" if any(f.get("attainable") == "no" for f in fixes) else
+                                   fixes[0].get("attainable"),
+                                   "cost": max(costs, key=COSTS.index) if costs else fixes[0].get("cost")}
+        keys = [r.get("key") for r in recs[1:] if isinstance(r.get("key"), dict) and r.get("key") != recs[0].get("key")]
+        if keys:
+            one["also_keyed"] = keys
+        into[ix[0]] = one
+        drop.update(ix[1:])
+        notes.append("clause %s: merged %d records of one criterion_verdict (%s) into one" % (clause, len(ix), said or "none"))
+    out = dict(verdict, refusals=[into.get(i, r) for i, r in enumerate(refs) if i not in drop])
+    return out, notes
+
+
 def _passed(verdict):
     out = []
     for p in verdict.get("passed") or []:
@@ -459,9 +513,15 @@ def check(verdict, given=None, prior=0):
     overlap_pass = sorted(passed_set & set(bucket_clauses))
     if overlap_pass:
         errs.append("clauses both passed and classed otherwise: %s" % ", ".join(overlap_pass))
-    dup = sorted(c for c, n in clauses.items() if n > 1)
-    if dup:
-        errs.append("one record per clause; repeated: %s" % ", ".join(dup))
+    for c in sorted(c for c, n in clauses.items() if n > 1):
+        at = [i for i, r in enumerate(refs) if isinstance(r, dict) and str(r.get("clause") or "") == c]
+        said = ", ".join("refusal %d says %s" % (i, refs[i].get("criterion_verdict") or "no criterion_verdict")
+                         for i in at)
+        for i in at:
+            errs.append(
+                "refusal %d (%s): one record per clause; repeated: %s (%s). REPAIR: return ONE record for clause %s that "
+                "holds the observed, evidence and fix of all of these and one criterion_verdict"
+                % (i, c, c, said, c))
     unjudged = sorted(set(crit) - set(clauses) - passed_set - set(bucket_clauses))
     if unjudged:
         errs.append("coverage: clauses neither passed nor refused: %s" % ", ".join(unjudged))
