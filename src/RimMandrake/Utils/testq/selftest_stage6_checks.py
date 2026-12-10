@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -503,6 +504,22 @@ def t_the_feed_sends_one_tier_at_a_time():
                            "abcdef1", False, {})
     check(out["state"] == "queued" and sent[0].visit == 9 and sent[0].checks == sorted(ids)[0] and sent[0].chains is None
           and sent[0].by == "BENCH.visit", n + "the job carries its visit and its checks")
+
+    keyed = {"proof_check": dict(fw, build="proof"), "release_check": fw}
+    w, _, _ = feed(keyed)
+    check(w.get("FlowWorks", {}).get("groups") == {
+        ("flowworks", "proof"): ["proof_check"],
+        ("flowworks", "release"): ["release_check"],
+    }, n + "different builds on the same tier form separate groups")
+
+    def route(mod, tid, spec, root):
+        return dict(keyed[tid], key=tid), None
+
+    sent.clear()
+    with patch.object(SC, "route", route), patch.object(VF, "runs_per_job", return_value=2):
+        out = VF._send_scripts(FT, "FlowWorks", w["FlowWorks"], "abcdef1", False, {})
+    check(out and out["state"] == "queued" and len(sent) == 1 and sent[0].checks in keyed,
+          n + "one submission takes checks from only one build group")
 
 
 def t_the_filler_does_not_repeat_a_chain_in_flight():
