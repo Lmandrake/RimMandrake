@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "Gemini",
+    "models_reported": [
+     "Gemini 4 Neon (High)"
+    ],
+    "transport": "saved blind independent batch; no Claude invocation",
+    "source_review": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/final_review.json",
+    "assembly_verification": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/postfix_verification.json",
+    "unchanged_source_hashes": true
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_EvaporativeCrock",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "machine@v4",
+   "sha": "8ae37e8a0465"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182",
+  "scale.png": "c424e96c21258f028134a97fcbbd67e47f272efe6bed90e9000ac47450c857f0",
+  "assembled_1.png": "0e822f49d6c97040d8a1b56c67935a28f1af1153b17fc629bc375babbbc9b153",
+  "facings.png": "67174e14f3e91fd451726c1952198b96cd9ace93de45d84ddd6f14980cb04772"
+ },
+ "source_sha256": {
+  "south": "1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182",
+  "scale": "4e91b70114c0ee173b4ebe7e81e167bc8959dbe14aa843c5b1cceaf6788f6c64",
+  "assembled_1": "0e822f49d6c97040d8a1b56c67935a28f1af1153b17fc629bc375babbbc9b153"
+ }
+}

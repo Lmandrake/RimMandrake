@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "Gemini",
+    "models_reported": [
+     "Gemini 4 Neon (High)"
+    ],
+    "transport": "saved blind independent batch; no Claude invocation",
+    "source_review": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/final_review.json",
+    "assembly_verification": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/postfix_verification.json",
+    "unchanged_source_hashes": true
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_CoolingSupplyUnit",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "machine@v4",
+   "sha": "8ae37e8a0465"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c94740d090aac5d9497de3383e4303485cb480179bbf1ed8efe4520c6f5d2b4e",
+  "east.png": "686809969fb4312f3b21f8d85857d3b9a9ae6f369c12f65a11a6d94454dce8d0",
+  "north.png": "84ca78e3ce604604047383ea126abd0ed8a8931c26f641b37dc1469bf6963e9c",
+  "scale.png": "ff8d1aa3ab3da38f04a4e52e3f415ba69ddaaca31d53cc3d99aa0d077b26c2c8",
+  "assembled_1.png": "67e79841813aff0fc7309ed6559a4c2f7404f9adcc6164fb6457434960ff5e3e",
+  "assembled_2.png": "17db13795658ca1328f2210110b62dabc5c1b044cdfdaa848547255f6b607888",
+  "assembled_3.png": "6e1b2ca98d0f9667fb4b1dafb3589d0145a170ca6cda65645f56ceed9f4c2276",
+  "facings.png": "a0a12cb75253c81e353c850a986bbbe2abe39e1c2294fe3ccf212df4f36c3d34"
+ },
+ "source_sha256": {
+  "south": "58c2874230005cf8642a52aa123b3c34bfa14a4c366f32e644d89ab409e7a5f4",
+  "east": "1bd1954de26b8b667a07a5302b2a4f96abf464ad08056a862007bdfc6d3182b5",
+  "north": "992477532e92594b6c86ca103ea2c6d7e2414d4825c70e234c5f4b7e1d4b797f",
+  "scale": "3a734d74ea8a656728ff055f3cb320d926c7f22d9feaf2bf67ca8dbb3549b56e",
+  "assembled_1": "67e79841813aff0fc7309ed6559a4c2f7404f9adcc6164fb6457434960ff5e3e",
+  "assembled_2": "17db13795658ca1328f2210110b62dabc5c1b044cdfdaa848547255f6b607888",
+  "assembled_3": "6e1b2ca98d0f9667fb4b1dafb3589d0145a170ca6cda65645f56ceed9f4c2276"
+ }
+}

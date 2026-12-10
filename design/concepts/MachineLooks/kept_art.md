@@ -10,8 +10,7 @@ mod's `Textures/RimMandrake/`.
 **Read again 2026-12-05:** the eight battery pictures (four looks, north and east) are installed in **Gimme Some Slack**
 0.2.0, not in Machine Looks: `src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Styles/<Look>/Battery_{north,east}.png`,
 ThingStyleDefs `Battery_<Look>` in `src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml`, commit
-`8c13ce0390` (2026-11-24, his order of that day, art ledger `install` events). The look icons and the fridge pictures are
-installed nowhere.
+`8c13ce0390` (2026-11-24, his order of that day, art ledger `install` events). The look icons remained uninstalled at that reading. The cold-storage installation below supersedes the fridge inventory.
 
 ## Battery (vanilla `Battery`, drawSize 2x3; 128 px per cell: north/south 256x384, east 384x256)
 
@@ -49,19 +48,26 @@ mod ships its own copy at its own texPath root). That third copy is not yet in t
 
 The 13 original artpipe renders of 2026-10-26 are preserved at the SHA values below. On 2026-12-10 an independent
 Gemini 4 Neon inspection refused every original for texture defects, including camera and facing errors. The
-formal record is `infrastructure/state/delegated/2026-12-10/ColdStorageLadder.json`. The machine evaluation runner
-holds all five subjects as HOLD_INPUT until real assembled captures exist
-(`infrastructure/state/art_eval/runs/coldstorage_ladder_20261210_input/decisions.jsonl`). No original was accepted or
-left installed. The five defs still use their vanilla stand-ins. Corrected redraw instructions are in
-`infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json`; each finished redraw needs evaluation
-before install. This work belongs to ColdStorage, as `record.json` decision `d_fridge_not_now` states.
+formal record is `infrastructure/state/delegated/2026-12-10/ColdStorageLadder.json`. The initial machine evaluation correctly held all five subjects for missing assembled captures
+(`infrastructure/state/art_eval/runs/coldstorage_ladder_20261210_input/decisions.jsonl`). No original was accepted.
+The first corrected batch passed seven textures and refused six facing errors
+(`infrastructure/state/delegated/2026-12-10/ColdStorageLadderRound1.json`); the second batch repaired those six.
+Final independent Gemini 4 Neon review accepted all thirteen source textures and all five assembled machines.
+The current five ACCEPT decisions are
+`infrastructure/state/art_eval/runs/coldstorage_ladder_20261210_current_home/decisions.jsonl`.
+The complete review and mechanical repair verification are preserved in
+`infrastructure/state/delegated/2026-12-10/ColdStorageLadderFinal.json`.
 
-The first corrected batch completed thirteen renders. Its independent offline review passed seven textures and
-refused six facing errors (`infrastructure/state/delegated/2026-12-10/ColdStorageLadderRound1.json`).
-The seven passes are texture evidence only; all five machines still need assembled captures. The six targeted
-repairs are `infrastructure/artpipe/art_lists/coldstorage_ladder_facing_repairs_2026-12-10.json`.
+All thirteen replacements now ship in `src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/`.
+The concurrent home move renamed `RM_EvaporativeCrock` to `RSW_EvaporativeCrock`; all five appliances belong to
+`mandrake.rsw.coldstorage`. The selected job/hash/path inventory is
+`design/concepts/ColdStorage/version/ladder_selected_art_2026-12-10.json`.
+Installation fits the supply unit to its 1x1 footprint and the chamber to its 2x2 footprint. The crock is fixed upright
+and ignores material tint, while preserving its Stony material choice and 25-block cost. These rendering repairs
+were verified in actual game captures. The sheet offers only the independently accepted own-art set for each appliance;
+owner decisions remain prefills. This art belongs to ColdStorage, not Machine Looks.
 
-| def (mod) | facing | size | art-store sha | borrows today | verdict |
+| def (mod) | facing | size | art-store sha | former borrowed root | verdict |
 |---|---|---|---|---|---|
 | RM_EvaporativeCrock (ColdStorage, RM) | single | 512x512 | df418b34029fa83a19c034b0d4e66812ecdfbc655a7ab19e868423db1ab62076 | PlantPot | REDO |
 | RSW_CoolingChamber (Cuisine, RSW) | east | 1024x1024 | 873f938ec28ccf8ba7c4f6f1f31b8c36e4c40c447a14fcea84e85588d4581804 | ShelfSmall | REDO |
@@ -77,9 +83,9 @@ repairs are `infrastructure/artpipe/art_lists/coldstorage_ladder_facing_repairs_
 | RSW_CryoUnit | north | 512x1024 | 0b733ce41a4bd3793b5725fa0487c2b94ca1cac9d59d686456ac77ea148f63e4 | ShipCryptosleepCasket | REDO |
 | RSW_CryoUnit | south | 512x1024 | 9fc77b721e9715b73db6d334082e7d7790d2d21a7c0069c1b3a15c244fce4655 | ShipCryptosleepCasket | REDO |
 
-The 2026-11-27 def dump and deployed XML agree on the current draw sizes: crock 1x1, supply unit 2x2, wall unit 1x1,
+The 2026-11-27 def dump and deployed XML agreed on the former draw sizes: crock 1x1, supply unit 2x2, wall unit 1x1,
 chamber 4x4, cryo unit 1x2. Their footprints are respectively 1x1, 1x1, 1x1, 2x2 and 1x2. The supply unit and chamber
-still carry the oversized shelf draw sizes; the accepted-art installation must fit the new pictures to their footprints.
+carried oversized shelf draw sizes; installation now fits the new pictures to their footprints.
 The cryo east redraw uses a landscape canvas, with portrait canvases for north and south. Original input canvas sizes
 in the table remain the sizes actually recovered, including the refused portrait cryo east.
 

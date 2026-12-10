@@ -1,0 +1,119 @@
+[
+  {
+    "job": "coldstorage_ladder_20261210_r1_RM_EvaporativeCrock",
+    "subject": "RSW_EvaporativeCrock",
+    "facing": "single",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RM_EvaporativeCrock.png",
+    "sha": "1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182",
+    "source_subject": "RM_EvaporativeCrock",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_EvaporativeCrock.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r2_RSW_CoolingChamber_eastfix_east",
+    "subject": "RSW_CoolingChamber",
+    "facing": "east",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r2/coldstorage_ladder_20261210_r2_RSW_CoolingChamber_eastfix_east.png",
+    "sha": "14c693d8a3b2628d55c6a1bc96c9f5ab4b2e82da37bf6643a212c818def08902",
+    "source_subject": "RSW_CoolingChamber",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingChamber_east.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r2_RSW_CoolingChamber_northfix_north",
+    "subject": "RSW_CoolingChamber",
+    "facing": "north",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r2/coldstorage_ladder_20261210_r2_RSW_CoolingChamber_northfix_north.png",
+    "sha": "8f63b569afd1fa649abe6789eb00df151548961b12560d0d989a1ac04415dc27",
+    "source_subject": "RSW_CoolingChamber",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingChamber_north.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south",
+    "subject": "RSW_CoolingChamber",
+    "facing": "south",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south.png",
+    "sha": "c15b81ea37dc0fe11668a20ecb32abd7d2bd392d0fdbbb43686a145b45ca33da",
+    "source_subject": "RSW_CoolingChamber",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingChamber_south.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r2_RSW_CoolingSupplyUnit_eastfix_east",
+    "subject": "RSW_CoolingSupplyUnit",
+    "facing": "east",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r2/coldstorage_ladder_20261210_r2_RSW_CoolingSupplyUnit_eastfix_east.png",
+    "sha": "1bd1954de26b8b667a07a5302b2a4f96abf464ad08056a862007bdfc6d3182b5",
+    "source_subject": "RSW_CoolingSupplyUnit",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingSupplyUnit_east.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north",
+    "subject": "RSW_CoolingSupplyUnit",
+    "facing": "north",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north.png",
+    "sha": "992477532e92594b6c86ca103ea2c6d7e2414d4825c70e234c5f4b7e1d4b797f",
+    "source_subject": "RSW_CoolingSupplyUnit",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingSupplyUnit_north.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south",
+    "subject": "RSW_CoolingSupplyUnit",
+    "facing": "south",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south.png",
+    "sha": "58c2874230005cf8642a52aa123b3c34bfa14a4c366f32e644d89ab409e7a5f4",
+    "source_subject": "RSW_CoolingSupplyUnit",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingSupplyUnit_south.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_eastfix_east",
+    "subject": "RSW_CoolingUnit_Wall",
+    "facing": "east",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r2/coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_eastfix_east.png",
+    "sha": "53eb727ade21ad45f46b060f12e7440e103775220a8d86d20f0ea4217187ac28",
+    "source_subject": "RSW_CoolingUnit_Wall",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingUnit_Wall_east.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_northfix_north",
+    "subject": "RSW_CoolingUnit_Wall",
+    "facing": "north",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r2/coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_northfix_north.png",
+    "sha": "fa64bf297e2ccd2b32636c9a9eecd4344bc89bc9accb72aefda90be265e87b7f",
+    "source_subject": "RSW_CoolingUnit_Wall",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingUnit_Wall_north.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south",
+    "subject": "RSW_CoolingUnit_Wall",
+    "facing": "south",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south.png",
+    "sha": "9c3c970d79c998438d661e3ef5d138a78267d1923eb878c7757301068a2f96ca",
+    "source_subject": "RSW_CoolingUnit_Wall",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CoolingUnit_Wall_south.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r2_RSW_CryoUnit_northfix_north",
+    "subject": "RSW_CryoUnit",
+    "facing": "north",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r2/coldstorage_ladder_20261210_r2_RSW_CryoUnit_northfix_north.png",
+    "sha": "5508625baaa5f37df7738644098eadaa6928c4279e4398bc1c9e6763a44f9a35",
+    "source_subject": "RSW_CryoUnit",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CryoUnit_north.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south",
+    "subject": "RSW_CryoUnit",
+    "facing": "south",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south.png",
+    "sha": "edc058d524b2dd339be1f91189d3f3815aae0f864d1c89c401d10cae9739bc40",
+    "source_subject": "RSW_CryoUnit",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CryoUnit_south.png"
+  },
+  {
+    "job": "coldstorage_ladder_20261210_r1_RSW_CryoUnit_east",
+    "subject": "RSW_CryoUnit",
+    "facing": "east",
+    "path": "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_east.png",
+    "sha": "b702f5dd33a2080edc1567b21453c35166692249c4280969fd46237643206b71",
+    "source_subject": "RSW_CryoUnit",
+    "dest": "src/RimStarWars/ColdStorage/Textures/RimStarWars/ColdStorage/Buildings/RSW_CryoUnit_east.png"
+  }
+]

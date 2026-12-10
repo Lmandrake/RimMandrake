@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "Gemini",
+    "models_reported": [
+     "Gemini 4 Neon (High)"
+    ],
+    "transport": "saved blind independent batch; no Claude invocation",
+    "source_review": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/final_review.json",
+    "assembly_verification": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/postfix_verification.json",
+    "unchanged_source_hashes": true
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_CoolingChamber",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "machine@v4",
+   "sha": "8ae37e8a0465"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c15b81ea37dc0fe11668a20ecb32abd7d2bd392d0fdbbb43686a145b45ca33da",
+  "east.png": "e445c67bee8f7c7b869ad243323edcbd4215dee2e5e34d2e62e0a5fa58294ff4",
+  "north.png": "36eebb875605baa3de0febf6f8d8c54cbca72e4a676e83fe39546f217650d64f",
+  "scale.png": "31c67fa1be5bda11aa7e4543734db18e49e58f95d68a2d6b8a4b046299a965d2",
+  "assembled_1.png": "01afb4c639589ea3318ab8ed3494141865e70addfebbc8e208d193f904cb8ce6",
+  "assembled_2.png": "9a623f97216447ecadea9c7f875144218d13c1762618e971db7e49338501805c",
+  "assembled_3.png": "c3faa64429d35f2cfd7fe11cf8dad08c35846df247f07d4911c4eb5b4db1547f",
+  "facings.png": "5ae47794f2e7ae7830d5db70175b57d1008b17b6f42ff5f1b32a77df46b7411c"
+ },
+ "source_sha256": {
+  "south": "c15b81ea37dc0fe11668a20ecb32abd7d2bd392d0fdbbb43686a145b45ca33da",
+  "east": "14c693d8a3b2628d55c6a1bc96c9f5ab4b2e82da37bf6643a212c818def08902",
+  "north": "8f63b569afd1fa649abe6789eb00df151548961b12560d0d989a1ac04415dc27",
+  "scale": "49401408bfbac553175801232751cb81dd79eb6536b2d04347092154db7ad389",
+  "assembled_1": "01afb4c639589ea3318ab8ed3494141865e70addfebbc8e208d193f904cb8ce6",
+  "assembled_2": "9a623f97216447ecadea9c7f875144218d13c1762618e971db7e49338501805c",
+  "assembled_3": "c3faa64429d35f2cfd7fe11cf8dad08c35846df247f07d4911c4eb5b4db1547f"
+ }
+}

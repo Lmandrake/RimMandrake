@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   The Star Wars cooling-unit ladder (design/RimStarWars/cold_storage_line_2026-10-26.md §3.1,
-  COLD_STORAGE_COOLERS_BUILD_RSW_LADDER). Every def here runs on the Cold Storage engine (mandrake.rsw.coldstorage):
-  each carries, so without the engine the whole ladder silently stays out and
-  Cuisine loads as before (a loadAfter, never a modDependency).
+  COLD_STORAGE_COOLERS_BUILD_RSW_LADDER). The cooling ladder and its shared engine ship together in
+  RimStarWars: Cold Storage (mandrake.rsw.coldstorage).
 
   Coarse setpoints (three detents: Cool / Cold / Deep) and a frost-up chance (vanilla breakdown: the unit warms until
   a pawn repairs it). Per-unit Mod Settings in Cold Storage: buildable on/off; the chamber can burn chemfuel instead
   of power; wall units block light and are airtight by switch.
 
-  INTERIM ART: each unit draws a vanilla texture until its own art lands (art queue, LADDER item). No geometric
-  placeholder ships (placeholder_lint, owner 2026-10-07).
+  Each unit uses its independently reviewed own-art facing set.
 -->
 <Defs>
 
@@ -67,9 +65,9 @@
     <label>cooling supply unit</label>
     <description>A small powered food cooler of the kind found in galley corners and starliner cabins. Keeps what it holds at about -5 C. Set against a nutrient paste dispenser it serves as a hopper.</description>
     <graphicData>
-      <texPath>Things/Building/Furniture/ShelfSmall</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_CoolingSupplyUnit</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2,2)</drawSize>
+      <drawSize>(1,1)</drawSize>
     </graphicData>
     <size>(1,1)</size>
     <costList>
@@ -114,7 +112,7 @@
     <label>wall cooling unit</label>
     <description>A cooling unit built into a wall, as in a moisture farm kitchen. It replaces a wall section, holds food in the wall itself at down to -8 C, and opens onto the room it faces.</description>
     <graphicData>
-      <texPath>Things/Building/Misc/TempControl/Cooler</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_CoolingUnit_Wall</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -173,9 +171,9 @@
        DRINKS_CHILLER_FIX_COMPS_DROP_STYLEABLE. -->
   <ThingDef Name="RSW_CoolingChamberBase" ParentName="RSW_CoolingUnitBase" Abstract="True">
     <graphicData>
-      <texPath>Things/Building/Furniture/ShelfSmall</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_CoolingChamber</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(4,4)</drawSize>
+      <drawSize>(2,2)</drawSize>
     </graphicData>
     <size>(2,2)</size>
     <costList>
@@ -228,7 +226,7 @@
   <!-- COLD_STORAGE_CHAMBER_BUILD_DRINKS_CHILLER (design §3.1, "drinks-chiller label variant"): the cooling chamber
        stocked for a cantina, like the drinks chillers of The Acolyte and the Outlander Club. Same body, power and
        range as the chamber, but it starts at the Cool detent (4 C, chilled rather than frozen) and its default
-       filter takes drinks only. The player can widen the filter like any shelf. Interim art: the chamber's. -->
+       filter takes drinks only. The player can widen the filter like any shelf. Shares the chamber's art. -->
   <ThingDef ParentName="RSW_CoolingChamberBase">
     <defName>RSW_DrinksChiller</defName>
     <label>drinks chiller</label>
@@ -275,7 +273,7 @@
     <label>cryo unit</label>
     <description>A cryogenic cargo unit that freighters use to keep foodstuffs fresh across long hauls. Holds what it carries at down to -25 C, cold enough to frost-age delicacies.</description>
     <graphicData>
-      <texPath>Things/Building/Ship/ShipCryptosleepCasket</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_CryoUnit</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
     </graphicData>

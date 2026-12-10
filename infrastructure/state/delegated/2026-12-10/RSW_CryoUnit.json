@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "Gemini",
+    "models_reported": [
+     "Gemini 4 Neon (High)"
+    ],
+    "transport": "saved blind independent batch; no Claude invocation",
+    "source_review": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/final_review.json",
+    "assembly_verification": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/postfix_verification.json",
+    "unchanged_source_hashes": true
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_CryoUnit",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "machine@v4",
+   "sha": "8ae37e8a0465"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "de02d2bd016f7dbad4882e486dcf55f98688633afb5eb802781dc20a1efe7aa5",
+  "east.png": "07079bfbb47d3719425bbd534229912c5bd17d33bc2f713af56c43c1f7dd4ac3",
+  "north.png": "17c683597132a31940c82f2c8a6490e67d24714b151a52f469106b05cfdb9f63",
+  "scale.png": "f6868a24de091d1d595930a15538d8964925b257ba600da81bff86fc1019a792",
+  "assembled_1.png": "3aa070bc17fa281200814210656eb8d72426486748a957f5f3fd0b21694f7875",
+  "assembled_2.png": "aa1d76c04ee26fd21b29cb38abe7400befe597aac0a6c60d3e319a1088d39372",
+  "assembled_3.png": "4348215f2ba0d50a28f505b75736c3a390c5c53c483eabe9b0da6c247637fc21",
+  "facings.png": "620af96a5513937a313b96109ca9cf7fc3e55050f409ce15692375f1799e594e"
+ },
+ "source_sha256": {
+  "south": "edc058d524b2dd339be1f91189d3f3815aae0f864d1c89c401d10cae9739bc40",
+  "east": "b702f5dd33a2080edc1567b21453c35166692249c4280969fd46237643206b71",
+  "north": "5508625baaa5f37df7738644098eadaa6928c4279e4398bc1c9e6763a44f9a35",
+  "scale": "53b8c6b1e4be2127bad351a33471bb8e9a85cebf133a8adf035e67ba22f7a30b",
+  "assembled_1": "3aa070bc17fa281200814210656eb8d72426486748a957f5f3fd0b21694f7875",
+  "assembled_2": "aa1d76c04ee26fd21b29cb38abe7400befe597aac0a6c60d3e319a1088d39372",
+  "assembled_3": "4348215f2ba0d50a28f505b75736c3a390c5c53c483eabe9b0da6c247637fc21"
+ }
+}

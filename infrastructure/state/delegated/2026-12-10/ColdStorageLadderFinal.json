@@ -1,0 +1,794 @@
+{
+  "original_final_review": {
+    "judge_model": "Gemini 4 Neon (High)",
+    "evaluated_at": "2026-12-10",
+    "run_root": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f",
+    "brief": "design/RimMandrake/art_judge_brief.md",
+    "template_version": "machine@v4",
+    "severity_policy_version": "severity@v9",
+    "images": [
+      {
+        "defName": "RM_EvaporativeCrock",
+        "facing": "single",
+        "sha": "1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182",
+        "verdict": "PASS",
+        "evidence": "Original 512x512 RGBA (_artsrc/coldstorage_ladder_20261210_r1_RM_EvaporativeCrock.png, matching candidate/src and sheet img/1ad0cdd7219fb70c8d29_full.png byte-for-byte) depicts a painterly upright terracotta double clay pot (zeer pot) with wet granular sand packed between the inner and outer walls, darker damp wicking patches on the lower outer belly, and a pale woven linen cloth draped over the upper-right rim with a darker wet lower edge. Outer rim ellipse ratio is ~0.58 (~257x445 px), matching the ~35-degree orthographic building camera (C3) with lit top rims and clean front curve. No black outline (B1a), authentic terracotta/sand/linen material rendering (B4), clean real alpha (border_max=1, corners_max=0, no halo/ground shadow, D4), fits 1x1 footprint well (bbox 23..483 x 46..498, 452 px visible height, D3), and reads clearly at 32 px/cell and 18 px/cell (_full.png, B2). Capture/def distinction: graphics.json confirms RM_EvaporativeCrock (512x512, badTex=false) loaded; live_report.json's EMPTY flag (1.8% fg) is an automated 8x5 (40-cell) station-crop threshold artifact, not a blank texture. However, assembled_1.png renders the crock 180 degrees upside down and darkened by BlocksSandstone tinting because stage_ops.txt spawned rot=south|stuff=BlocksSandstone and ColdStorage_Units.xml inherits rotatable=true from StorageShelfBase with Graphic_Single (default drawRotated=true) and stuffCategories=Stony without rotatable=false or drawRotated=false; this is a def/capture issue, not a drawing fault.",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingSupplyUnit",
+        "facing": "south",
+        "sha": "58c2874230005cf8642a52aa123b3c34bfa14a4c366f32e644d89ab409e7a5f4",
+        "verdict": "PASS",
+        "evidence": "Original 512x512 RGBA shows a compact rounded warm cream/off-white enameled metal galley cooler on two charcoal rubber feet, with a frosted pale-blue lid gasket and delicate frost fringe, centered brushed-metal latch/clasp straddling the seam, glowing cyan status LED to the right of the latch, and a recessed 4-slat grey louver vent grille below. Fixed ~35-degree building camera with lit rounded lid and front face (C3), painterly enameled metal without black outlines (B1, B1a, B4), clean real alpha (border_max=0, D4), inside 1x1 footprint (bbox 50..461 x 109..461, visible height 352 px, D3), crisp at 32 px/cell (_full.png, B2), and renders cleanly next to NutrientPasteDispenser and colonist in assembled_3.png (badTex=false; live_report OFF_CELL/HOLE flags are 8x5 multi-thing crop artifacts).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingSupplyUnit",
+        "facing": "east",
+        "sha": "1bd1954de26b8b667a07a5302b2a4f96abf464ad08056a862007bdfc6d3182b5",
+        "verdict": "PASS",
+        "evidence": "Original 512x512 RGBA shows the exact same cream enameled cooler rotated 90 degrees so the front faces east (right): smooth side wall facing south, matching frosted gasket seam, matching two charcoal feet, and the central front clasp cleanly protruding in side profile on the right (east) edge while the recessed front grille stays flush. Same ~35-degree camera (C3), visible height 355 px (within 1% of south, C2), clean alpha (border_max=0, D4), fits 1x1 footprint (bbox 53..463 x 107..462, D3), legible at 32 px/cell (B2), and renders cleanly beside NutrientPasteDispenser in assembled_1.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingSupplyUnit",
+        "facing": "north",
+        "sha": "992477532e92594b6c86ca103ea2c6d7e2414d4825c70e234c5f4b7e1d4b797f",
+        "verdict": "PASS",
+        "evidence": "Original 512x512 RGBA shows the same cream enameled cooler rotated 180 degrees so the front faces north (away from camera): smooth rear wall facing south with no front hardware erroneously shown, matching frosted lid seam and two charcoal feet. Same ~35-degree camera (C3), visible height 349 px (2% spread across all three facings, C2), clean alpha (border_max=0, D4), fits 1x1 footprint (bbox 50..455 x 110..459, D3), legible at 32 px/cell (B2), and renders cleanly in assembled_2.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingUnit_Wall",
+        "facing": "south",
+        "sha": "9c3c970d79c998438d661e3ef5d138a78267d1923eb878c7757301068a2f96ca",
+        "verdict": "PASS",
+        "evidence": "Original 512x512 RGBA shows a 1x1 wall-replacing moisture-farm kitchen cooling unit: weathered off-white plaster/ceramic housing with chipped edge wear and dark grey lower skirt band, recessed insulated hatch door with frosted perimeter gasket, heavy vertical metal hinge barrel on viewer's left, horizontal lever latch on viewer's right, glowing cyan status LED top-right, recessed 3-slat upper louver, and riveted metal panel below. Lit top face plus front vertical wall band (C3; mild 1-point top taper matches adjacent vanilla walls cleanly), painterly material finish without black outlines (B1, B1a, B4), clean alpha (border_max=1, D4), bbox 20..492 x 30..483 (453 px height, ~90% cell fill, D3), legible at 32 px/cell (B2), and sits cleanly inline between east/west sandstone walls in assembled_3.png and wall_context.png (badTex=false; minor polish note: ~5-7 px transparent padding leaves a thin soil hairline against adjacent full-bleed wall tiles).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingUnit_Wall",
+        "facing": "east",
+        "sha": "53eb727ade21ad45f46b060f12e7440e103775220a8d86d20f0ea4217187ac28",
+        "verdict": "PASS",
+        "evidence": "Original 512x512 RGBA shows the same weathered plaster/ceramic wall-replacing cube with matching dark grey lower skirt band and chipped top edge, rotated 90 degrees so the door faces east (right). On the right (east) edge, the frosted door perimeter, foreground vertical hinge barrel (geometrically exact: the west-side hinge of the south-facing door rotates to the south/foreground side when facing east), and lever latch tip behind it protrude cleanly in profile. Visible height 456 px (within 1% of south, C2), clean alpha (border_max=1, D4), bbox 18..501 x 28..484 (D3), legible at 32 px/cell (B2), and aligns inline between north/south sandstone walls in assembled_1.png and wall_context.png (badTex=false; minor polish note: rear exhaust flange from north is effectively flush on the west edge, and ~5-7 px cell padding leaves a thin soil hairline against adjacent walls).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingUnit_Wall",
+        "facing": "north",
+        "sha": "fa64bf297e2ccd2b32636c9a9eecd4344bc89bc9accb72aefda90be265e87b7f",
+        "verdict": "PASS",
+        "evidence": "Original 512x512 RGBA shows the same weathered wall-replacing cube rotated 180 degrees so the door opens north (away from camera): frosted door rim peeks cleanly along the far north top edge, while the south-facing rear wall displays a bolted grey rectangular louvered exhaust vent with frost flecks above the matching dark grey lower skirt band. Visible height 463 px (2% spread across all three facings, C2), consistent camera and weathering (C3), clean alpha (border_max=2, corners_max=0, D4), bbox 18..494 x 23..486 (D3), legible at 32 px/cell (B2), and sits cleanly between east/west sandstone walls in assembled_2.png and wall_context.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingChamber",
+        "facing": "south",
+        "sha": "c15b81ea37dc0fe11668a20ecb32abd7d2bd392d0fdbbb43686a145b45ca33da",
+        "verdict": "PASS",
+        "evidence": "Original 1024x1024 RGBA shows a 2x2 walk-in insulated larder chamber with four-panel ribbed cream-white composite roof, thick frost/snow seams along roof borders and cross-ribs, vertical wall mullions with dark grey base feet, centered chamfered dark-grey walk-in freezer door (two hinges left, two heavy lever latches right), and rooftop condenser unit with recessed circular 6-blade fan (ellipse ratio ~0.53, matching ~35-degree building camera C3), three front-right louvers, west-side junction box, and dual curved coolant pipes jogging from condenser front-left into the top of the door frame. Painterly material rendering with no black outlines (B1, B1a, B4), clean real alpha (border_max=1, D4), fits 2x2 footprint cleanly (bbox 77..947 x 66..960, visible height 894 px, D3), reads crisply at 32 px/cell and 18 px/cell (_full.png, B2), and renders accurately at 2x2 beside colonist in assembled_3.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingChamber",
+        "facing": "east",
+        "sha": "14c693d8a3b2628d55c6a1bc96c9f5ab4b2e82da37bf6643a212c818def08902",
+        "verdict": "PASS",
+        "evidence": "Original 1024x1024 RGBA shows the same 2x2 cooling chamber rotated 90 degrees so the door faces east (right): blank 3-rib south side wall, chamfered door frame and dual locking levers visible in side profile on the right (east) edge, rooftop condenser fan with matching ~35-degree ellipse (C3), condenser junction box cleanly rotated to the south (camera-facing) side, and dual clamped coolant pipes running east across the roof and curving down over the east edge above the door. Visible height 891 px (0% spread across facings, C2), clean alpha (border_max=1, D4), fits 2x2 footprint (bbox 74..950 x 64..955, D3), legible at 32 px/cell (B2), and renders cleanly in assembled_1.png (badTex=false). Minor non-blocking polish note: a small ~15 px vertical grey flange appears on the condenser's west (rear-left) edge that is absent on the smooth rear condenser face in north (nearly invisible at 128 ppc and invisible at 32 ppc).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CoolingChamber",
+        "facing": "north",
+        "sha": "8f63b569afd1fa649abe6789eb00df151548961b12560d0d989a1ac04415dc27",
+        "verdict": "PASS",
+        "evidence": "Original 1024x1024 RGBA shows the same 2x2 cooling chamber rotated 180 degrees so the door faces north (away from camera): blank 3-rib rear wall facing south, top of north door frame peeking over the north roof parapet, rooftop condenser with matching ~35-degree fan ellipse (C3), side junction box rotated cleanly to the east (right) side, and dual coolant pipes exiting the condenser's north-right side and jogging left into the north doorway centerline (geometrically exact 180-degree counterpart of south). Visible height 892 px (0% spread, C2), clean alpha (border_max=1, D4), fits 2x2 footprint (bbox 75..950 x 61..953, D3), legible at 32 px/cell (B2), and renders cleanly in assembled_2.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CryoUnit",
+        "facing": "south",
+        "sha": "edc058d524b2dd339be1f91189d3f3815aae0f864d1c89c401d10cae9739bc40",
+        "verdict": "PASS",
+        "evidence": "Original 512x1024 RGBA shows a 1x2 spacer cryogenic cargo chest in brushed steel-grey/plasteel with chamfered ends, glowing ice-blue frosted viewport lid spanned by two dark buckled retaining straps, crystalline frost along edges, angled control console at the south end (cyan status screen, cyan and grey buttons, two horizontal cyan LED bars on vertical lower front face, three top vent slots), and dual frosted pale-blue coolant canisters with curved grey feeder pipes mounted on the west (left) side of the console. Elevated building camera shows both the long lit top lid and full vertical front console/canister elevation (C3), painterly brushed metal/frost with no black outlines (B1, B1a, B4), clean alpha (border_max=1, D4), fits 1x2 footprint cleanly (bbox 30..483 x 27..996, visible height 969 px, D3), crisp at 32 px/cell and 18 px/cell (_full.png, B2), and renders cleanly at 1x2 in assembled_2.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CryoUnit",
+        "facing": "east",
+        "sha": "b702f5dd33a2080edc1567b21453c35166692249c4280969fd46237643206b71",
+        "verdict": "PASS",
+        "evidence": "Original 1024x512 RGBA shows the exact same cryogenic cargo chest rotated 90 degrees onto its 2x1 horizontal footprint with the control console facing east (right): clear ~35-degree building camera showing both the foreshortened frosted ice-blue top lid and full vertical steel-grey side wall with both buckled retaining straps, dual frosted coolant canisters with curved feeder pipes accurately rotated onto the south (camera-facing) side of the console, and identical angled cyan display, buttons, twin LED bars, and 3 top vents on the east end. Major-axis length is 963 px (bbox 28..991 x 71..440), matching south (969 px) and north (973 px) within 1%; the 369 px vertical height (and card height_spread_flag=164%) is strictly the expected 1x2-to-2x1 rectangular footprint rotation under ~35-degree projection, not a size jump (C2). Clean alpha (border_max=1, D4), legible at 32 px/cell (B2), and renders cleanly at 2x1 in assembled_3.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      },
+      {
+        "defName": "RSW_CryoUnit",
+        "facing": "north",
+        "sha": "5508625baaa5f37df7738644098eadaa6928c4279e4398bc1c9e6763a44f9a35",
+        "verdict": "PASS",
+        "evidence": "Original 512x1024 RGBA shows the exact same 1x2 cryogenic cargo chest rotated 180 degrees so the control console faces north (top, away from camera): chamfered grey rear end-wall with visible bevel and vertical back panel faces south, matching glowing frosted viewport and buckled retaining straps span the body, console hood with three vent slots sits at the north end, and the dual frosted coolant canisters with curved grey pipes accurately rotate to the north-east (top-right) side (exact 180-degree counterpart of south's south-west side). Visible height 973 px (within 0.4% of south, C2), consistent elevated camera (C3), clean alpha (border_max=1, D4), fits 1x2 footprint (bbox 28..485 x 25..998, D3), legible at 32 px/cell (B2), and renders cleanly at 1x2 in assembled_1.png (badTex=false).",
+        "violations": [],
+        "smallest_fix": null
+      }
+    ],
+    "subjects": {
+      "RM_EvaporativeCrock": {
+        "schema": "rm-art-eval/opus@v1",
+        "subject": "RM_EvaporativeCrock",
+        "observed": {
+          "south.png": "A painterly terracotta double-walled clay pot (zeer pot) viewed from an elevated ~35-degree angle: concentric outer and inner terracotta rims with damp granular brown sand packed between the walls, darker wet moisture patches across the lower exterior clay belly, and a folded pale woven linen cloth draped over the upper-right rim with a visibly darker damp lower edge. Clean transparent background, no outline.",
+          "facings.png": "Single facing labelled south on transparent checkerboard, confirming clean cut-out edges with zero backdrop, halo, or painted shadow.",
+          "scale.png": "Placed in a 1x1 cell beside a vanilla human at true scale: waist-high clay crock filling ~90% of its 1x1 cell cleanly; at 32 px/cell the double rim, terracotta warmth, and pale cloth remain immediately readable against brown ground.",
+          "coldstorage_ladder_20261210_r1_RM_EvaporativeCrock_full.png": "Full zoom strip (256, 32, and 18 px/cell) shows crisp brushwork at max zoom and strong warm-terracotta/pale-cloth silhouette contrast against dirt even at 32 and 18 px/cell.",
+          "assembled_1.png": "In-game capture on soil beside a colonist at 128 px/cell: the crock visibly renders at 1x1 scale with no badTex, but appears rotated 180 degrees upside down (cloth at bottom-left, belly at top) and heavily darkened to muddy brown due to stage_ops.txt spawning rot=south|stuff=BlocksSandstone on a Graphic_Single def inheriting rotatable=true and stuffCategories=Stony without rotatable=false/drawRotated=false."
+        },
+        "nearest_earth_animal": null,
+        "checklist": {
+          "CAMERA": {
+            "status": "ok",
+            "seen": "Elevated ~35-degree orthographic building view: outer round rim forms a ~0.58 ellipse (~257x445 px) with lit top rims and visible front clay belly, neither straight overhead nor flat side elevation."
+          },
+          "LAYERS": {
+            "status": "ok",
+            "seen": "In assembled_1.png the crock draws cleanly on the ground building layer without z-fighting or bad occlusion; the 180-degree upside-down orientation and dark sandstone tint are XML def/staging bugs (Graphic_Single with rot=south and stuff=BlocksSandstone), not a layering or drawing fault."
+          },
+          "ROTATIONS": {
+            "status": "ok",
+            "seen": "RM_EvaporativeCrock uses Graphic_Single (one fixed facing, no multi-facing textures). Its single design is radially coherent as a cylindrical double clay pot with top-draped damp cloth and requires no alternate facings; the in-game 180-degree flip in assembled_1.png is caused by ColdStorage_Units.xml inheriting rotatable=true without rotatable=false/drawRotated=false (a def fix, not an art defect)."
+          },
+          "SIGNATURE": {
+            "status": "ok",
+            "seen": "Unmistakably shows every defining feature of the description: double clay pot, wet sand packed between the walls, damp clay wicking patches, and wet evaporative cloth over the rim."
+          },
+          "MATERIAL": {
+            "status": "ok",
+            "seen": "Reads authentically as porous unglazed terracotta clay, moist granular sand, and woven linen dampened at the hem \u2014 real material shading, not flat paint."
+          },
+          "FOOTPRINT": {
+            "status": "ok",
+            "seen": "Sits cleanly inside its 1x1 cell (bbox 23..483 x 46..498 in 512x512, visible height 452 px), neither overflowing nor floating tiny."
+          },
+          "ALPHA": {
+            "status": "ok",
+            "seen": "Clean real alpha cut-out (border_max=1, corners_max=0) on checkerboard and soil, with no baked backdrop, halo, or painted floor shadow."
+          },
+          "OURS": {
+            "status": "ok",
+            "seen": "Original painterly own-art texture (not the vanilla plant-pot donor stand-in mentioned in XML comments)."
+          },
+          "LEGIBLE": {
+            "status": "ok",
+            "seen": "At 32 px/cell and 18 px/cell (_full.png), the warm terracotta rim, inner pot cavity, and pale cloth separate cleanly from the brown ground."
+          }
+        },
+        "findings": [],
+        "overall": "good",
+        "needs_call_why": null,
+        "proposals": [
+          "XML def fix (not an art redraw): add <rotatable>false</rotatable> and/or <graphicData><drawRotated>false</drawRotated></graphicData> to RM_EvaporativeCrock in ColdStorage_Units.xml so RimWorld never flips the Graphic_Single sprite 180 degrees upside down when placed facing south (as seen in assembled_1.png).",
+          "XML/material review (not an art redraw): RM_EvaporativeCrock defines <stuffCategories><li>Stony</li></stuffCategories>, which multiplied the full-color terracotta PNG by BlocksSandstone into dark muddy brown in assembled_1.png; consider either disabling stuff-color tinting (e.g. non-tinted clay costList or CutoutComplex mask) or author a greyscale stuff-tinted texture if stone recoloring is intended."
+        ]
+      },
+      "RSW_CoolingSupplyUnit": {
+        "schema": "rm-art-eval/opus@v1",
+        "subject": "RSW_CoolingSupplyUnit",
+        "observed": {
+          "south.png": "Compact rounded off-white/cream enameled metal galley cooler on two dark charcoal rubber feet, frosted pale-blue lid gasket with fine frost fringe, central brushed-metal clasp straddling the seam, glowing cyan LED indicator right of the clasp, and recessed grey 4-slat louver grille below. Clean transparent background, no black outline.",
+          "east.png": "Same rounded cream enameled cooler turned 90 degrees so front faces east (right): smooth painted side panel facing south, matching frosted gasket seam, two dark feet, and the central front clasp visible cleanly in side profile on the right edge.",
+          "north.png": "Same rounded cream enameled cooler turned 180 degrees so front faces north (away from camera): smooth rear panel facing south, matching frosted gasket seam, two dark feet, no front hardware shown on back.",
+          "facings.png": "South, east, and north share identical scale (352/355/349 px, 2% spread), palette, lighting, and clean alpha on checkerboard.",
+          "scale.png": "Sits inside its 1x1 cell beside a vanilla human at waist height, matching a compact galley mini-fridge; cleanly readable at 32 px/cell.",
+          "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south_full.png": "High-zoom brushwork and 32/18 px/cell south views show clear contrast against brown dirt with latch, cyan light, and dark vent grille still readable.",
+          "coldstorage_ladder_20261210_r2_RSW_CoolingSupplyUnit_eastfix_east_full.png": "East view holds crisp contrast and frost band at 32 and 18 px/cell with side clasp nub visible.",
+          "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north_full.png": "North view holds crisp off-white block and frost band contrast at 32 and 18 px/cell.",
+          "assembled_1.png": "In-game east facing placed 1 cell west of a vanilla NutrientPasteDispenser beside a colonist: crisp 1x1 alignment with clasp facing east toward the dispenser, no clipping or halo.",
+          "assembled_2.png": "In-game north facing beside NutrientPasteDispenser and colonist: clean rear view at 1x1 scale.",
+          "assembled_3.png": "In-game south facing beside NutrientPasteDispenser and colonist: front clasp, cyan indicator, and vent grille read sharply on soil."
+        },
+        "nearest_earth_animal": null,
+        "checklist": {
+          "CAMERA": {
+            "status": "ok",
+            "seen": "Consistent ~35-degree orthographic building camera across south, east, and north with lit rounded top lid and vertical lower body band."
+          },
+          "LAYERS": {
+            "status": "ok",
+            "seen": "In assembled_1/2/3.png, all three rotations sit cleanly on soil beside the NutrientPasteDispenser and colonist with correct draw order and zero overlap glitches."
+          },
+          "ROTATIONS": {
+            "status": "ok",
+            "seen": "Same cooler body, cream enamel palette, frost gasket, feet, and height (352/355/349 px, 2% spread) across all three facings; front latch rotates cleanly into east right-edge profile and out of sight on north."
+          },
+          "SIGNATURE": {
+            "status": "ok",
+            "seen": "Clearly reads as a small powered galley food cooler (insulated latched lid with frost line, cyan power LED, cooling louver grille)."
+          },
+          "MATERIAL": {
+            "status": "ok",
+            "seen": "Painterly cream enameled metal, matte rubber feet, brushed steel clasp, and crystalline frost seam read as real materials rather than flat cel paint."
+          },
+          "FOOTPRINT": {
+            "status": "ok",
+            "seen": "Sits neatly inside its 1x1 cell (bbox ~50..463 x 107..462 in 512x512) at believable mini-fridge scale next to a human and paste dispenser."
+          },
+          "ALPHA": {
+            "status": "ok",
+            "seen": "Clean real alpha on all three facings (border_max=0, corners_max=0) with zero backdrop, halo, or painted shadow."
+          },
+          "OURS": {
+            "status": "ok",
+            "seen": "Original own-art sprites; no donor or vanilla placeholder."
+          },
+          "LEGIBLE": {
+            "status": "ok",
+            "seen": "Bright off-white body, blue-white frost seam, and dark front grille/feet read clearly at 32 px/cell and 18 px/cell on brown soil."
+          }
+        },
+        "findings": [],
+        "overall": "good",
+        "needs_call_why": null,
+        "proposals": []
+      },
+      "RSW_CoolingUnit_Wall": {
+        "schema": "rm-art-eval/opus@v1",
+        "subject": "RSW_CoolingUnit_Wall",
+        "observed": {
+          "south.png": "Weathered off-white plaster/ceramic wall-replacing cube with chipped corners and dark grey lower baseboard band; recessed insulated hatch door framed by pale frost, vertical heavy metal hinge barrel on left, horizontal lever latch on right, glowing cyan LED top-right, recessed 3-slat upper vent, and riveted metal lower plate. No black outline.",
+          "east.png": "Same weathered plaster/ceramic cube with identical dark grey base band and chipped top edge rotated 90 degrees so the door faces east (right): frosted door rim, foreground vertical hinge barrel, and latch handle tip protrude cleanly along the right edge.",
+          "north.png": "Same weathered cube rotated 180 degrees so the door opens north: frosted door edge peeks along the far north top rim, while the south-facing rear wall holds a bolted rectangular grey louvered exhaust vent with light frost flecks.",
+          "facings.png": "All three facings match closely in height (453/456/463 px, 2% spread), dark skirt alignment, weathering palette, and clean alpha on checkerboard.",
+          "scale.png": "Sits inside its 1x1 cell at full wall-block stature beside a vanilla human; door, vent, and frost rim remain readable at 32 px/cell.",
+          "wall_context.png": "Composite of the three in-game wall-context captures (east between north/south walls, north and south between east/west walls); note the panel image has an unused top checkerboard band above the capture strip.",
+          "assembled_1.png": "In-game east facing inline between north and south sandstone walls: door hardware faces east cleanly; ~5-7 px transparent canvas padding leaves a narrow hairline of brown soil at the north/south wall seams.",
+          "assembled_2.png": "In-game north facing inline between west and east sandstone walls: rear exhaust vent faces south cleanly with a thin soil hairline at the left/right wall seams.",
+          "assembled_3.png": "In-game south facing inline between west and east sandstone walls: front hatch door opens south cleanly with a thin soil hairline at the left/right wall seams.",
+          "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south_full.png": "South play-zoom strip shows unmistakable recessed door, vent, and cyan LED at 32 and 18 px/cell.",
+          "coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_eastfix_east_full.png": "East play-zoom strip shows crisp light-cream wall block with dark base band and side hinge silhouette clearly distinct from brown dirt.",
+          "coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_northfix_north_full.png": "North play-zoom strip clearly shows rear louvered vent on weathered cream block at 32 and 18 px/cell."
+        },
+        "nearest_earth_animal": null,
+        "checklist": {
+          "CAMERA": {
+            "status": "ok",
+            "seen": "Consistent elevated building view across all three facings showing lit top face plus front vertical band (mild 1-point top taper integrates naturally with adjacent vanilla walls)."
+          },
+          "WALL_LEAN": {
+            "status": "ok",
+            "seen": "In wall_context.png and assembled_1/2/3.png, this unit replaces a 1x1 wall section rather than leaning on a wall; each facing aligns properly inline with its wall run and opens onto the intended room side (south opens south, east opens east with foreground hinge + latch on right edge, north opens north with rear exhaust facing south)."
+          },
+          "WALL_AXIS": {
+            "status": "n/a",
+            "seen": "Not applicable: RSW_CoolingUnit_Wall replaces a 1x1 wall section and is not a wall-climbing ladder or vertical pit fixture."
+          },
+          "LAYERS": {
+            "status": "ok",
+            "seen": "Draws cleanly at wall level between adjacent sandstone walls in assembled_1/2/3.png with no bad occlusion or z-fighting."
+          },
+          "ROTATIONS": {
+            "status": "ok",
+            "seen": "Same weathered off-white/grey wall block across south, east, and north (453/456/463 px, 2% spread); west hinge on south rotates geometrically to foreground right edge on east, and frosted door rim peeks at far north edge on north."
+          },
+          "SIGNATURE": {
+            "status": "ok",
+            "seen": "Clearly depicts a moisture-farm kitchen cooling unit built into a wall section with insulated frosted hatch door, handle, indicator, and rear cooling exhaust vent."
+          },
+          "MATERIAL": {
+            "status": "ok",
+            "seen": "Weathered chipped plaster/stucco, dark grey composite base skirt, brushed steel hardware, and crystalline frost read as tangible materials rather than flat paint."
+          },
+          "FOOTPRINT": {
+            "status": "ok",
+            "seen": "Fills ~90% of its 1x1 cell (bbox ~18..501 x 23..486 in 512x512) without overflowing or floating tiny; thin ~5-7 px cell-edge padding leaves a slight soil seam against adjacent full-bleed walls (polish-level only)."
+          },
+          "ALPHA": {
+            "status": "ok",
+            "seen": "Clean real alpha cut-out on all three facings (border_max <= 2, corners_max=0), no baked backdrop or floor shadow."
+          },
+          "OURS": {
+            "status": "ok",
+            "seen": "Original own-art sprites; no donor or placeholder art."
+          },
+          "LEGIBLE": {
+            "status": "ok",
+            "seen": "Bright weathered cream housing, dark lower skirt, recessed front hatch, and rear vent read clearly at 32 px/cell and 18 px/cell."
+          }
+        },
+        "findings": [],
+        "overall": "good",
+        "needs_call_why": null,
+        "proposals": [
+          "Optional polish: extending the opaque wall-block body closer to the 512x512 canvas edges (~96-98% fill instead of ~90%) would close the thin ~5-7 px soil hairline visible between RSW_CoolingUnit_Wall and adjacent full-bleed vanilla Wall tiles in assembled_1/2/3.png."
+        ]
+      },
+      "RSW_CoolingChamber": {
+        "schema": "rm-art-eval/opus@v1",
+        "subject": "RSW_CoolingChamber",
+        "observed": {
+          "south.png": "2x2 walk-in insulated larder chamber with four-panel ribbed cream-white roof, thick frost/snow buildup along roof seams and cross-ribs, vertical wall mullions on dark grey feet, centered dark-grey framed walk-in freezer door (left hinges, two right lever latches), and rooftop condenser unit with recessed circular 6-blade fan (~0.53 ellipse), three front-right louvers, west-side grey junction box, and dual curved coolant pipes routing into the top of the door frame.",
+          "east.png": "Same 2x2 chamber rotated 90 degrees so the door faces east (right): blank 3-rib south side wall, door frame and dual latch levers visible in right-edge profile, condenser junction box rotated to the south face, and clamped dual coolant pipes running east across the roof and curving down over the east edge; tiny ~15 px vertical grey flange also visible on condenser west-left edge.",
+          "north.png": "Same 2x2 chamber rotated 180 degrees so the door faces north: blank 3-rib rear wall facing south, top of north door frame peeking at north roof parapet, condenser junction box rotated to east (right) side, and dual coolant pipes exiting north-right of condenser and jogging left into the north doorway centerline.",
+          "facings.png": "South, east, and north align almost identically in height (894/891/892 px, 0% spread), roof rib geometry, frost texture, and clean alpha on checkerboard.",
+          "scale.png": "2x2 footprint beside a vanilla human reads convincingly as a walk-in cold room taller and broader than a colonist; fan, pipes, and door stay legible at 32 px/cell.",
+          "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south_full.png": "South strip reads unmistakably as a frosted walk-in larder with rooftop chiller and freezer door down to 32 and 18 px/cell.",
+          "coldstorage_ladder_20261210_r2_RSW_CoolingChamber_eastfix_east_full.png": "East strip clearly shows rooftop fan, east-running coolant pipes, and side wall mullions down to 32 and 18 px/cell.",
+          "coldstorage_ladder_20261210_r2_RSW_CoolingChamber_northfix_north_full.png": "North strip clearly shows rooftop fan and north-running coolant pipes down to 32 and 18 px/cell.",
+          "assembled_1.png": "In-game east facing on soil beside colonist at 2x2 footprint: crisp contrast, clean alpha, zero clipping.",
+          "assembled_2.png": "In-game north facing on soil beside colonist at 2x2 footprint: clean rear view and rooftop hardware.",
+          "assembled_3.png": "In-game south facing on soil beside colonist at 2x2 footprint: walk-in door, coolant piping, and frosted seams read sharply."
+        },
+        "nearest_earth_animal": null,
+        "checklist": {
+          "CAMERA": {
+            "status": "ok",
+            "seen": "Consistent ~35-degree orthographic building camera across all three facings: rooftop circular fan shroud renders as a ~0.53 ellipse with lit roof panels and vertical front wall band."
+          },
+          "LAYERS": {
+            "status": "ok",
+            "seen": "All three in-game assembled captures render cleanly on soil beside colonists with proper layering and zero clipping."
+          },
+          "ROTATIONS": {
+            "status": "ok",
+            "seen": "Exact same 2x2 chamber chassis, height (894/891/892 px, 0% spread), palette, and hardware across rotations: door, dual coolant pipes, and condenser junction box rotate consistently through 90 and 180 degrees (only a tiny ~15 px rear-left condenser flange in east is absent on north, negligible at play zoom)."
+          },
+          "SIGNATURE": {
+            "status": "ok",
+            "seen": "Unmistakably reads as a walk-in cooling chamber / larder with heavy walk-in freezer door, frosted insulated panels, rooftop condenser fan, and refrigerant pipes."
+          },
+          "MATERIAL": {
+            "status": "ok",
+            "seen": "Weathered off-white insulated composite panels, brushed grey steel door frame/piping, and granular rime frost read as authentic materials."
+          },
+          "FOOTPRINT": {
+            "status": "ok",
+            "seen": "Sits cleanly within its 2x2 cell footprint (bbox ~74..950 x 61..960 in 1024x1024), neither overflowing nor floating tiny."
+          },
+          "ALPHA": {
+            "status": "ok",
+            "seen": "Clean real alpha cut-out across all three facings (border_max=1), with no backdrop, halo, or painted floor shadow."
+          },
+          "OURS": {
+            "status": "ok",
+            "seen": "Original own-art sprites; no donor or vanilla placeholder."
+          },
+          "LEGIBLE": {
+            "status": "ok",
+            "seen": "Strong value contrast against soil; rooftop fan, pipes, frosted seams, and doorway remain legible at 32 px/cell and 18 px/cell."
+          }
+        },
+        "findings": [],
+        "overall": "good",
+        "needs_call_why": null,
+        "proposals": [
+          "Tiny non-blocking polish: removing the ~15 px grey flange on the west (rear-left) side of the rooftop condenser in RSW_CoolingChamber_east would make the condenser's rear face 100% identical to its smooth rear face in north."
+        ]
+      },
+      "RSW_CryoUnit": {
+        "schema": "rm-art-eval/opus@v1",
+        "subject": "RSW_CryoUnit",
+        "observed": {
+          "south.png": "1x2 spacer cryogenic cargo chest in brushed steel-grey/plasteel with chamfered ends, glowing ice-blue frosted viewport lid crossed by two dark buckled retaining straps, crystalline frost on corners, angled control console at south end (cyan status display, cyan and grey buttons, twin cyan LED bars on lower vertical face, 3 top vent slots), and dual frosted pale-blue coolant canisters with curved grey feeder pipes mounted on the west (left) side of the console.",
+          "east.png": "Same cryogenic cargo chest rotated 90 degrees onto its 2x1 horizontal footprint with console facing east (right): lit frosted ice-blue lid and full steel-grey vertical side wall showing both strap buckles, dual frosted coolant canisters with curved pipes cleanly rotated to the south (camera-facing) side of the console, and identical angled cyan screen, buttons, twin LED bars, and 3 top vents on the east end.",
+          "north.png": "Same 1x2 cryogenic cargo chest rotated 180 degrees so console faces north (away from camera): chamfered grey rear end-wall with bevel and vertical back panel faces south, matching glowing frosted lid and buckled straps, console hood with 3 vent slots at north end, and dual frosted coolant canisters with curved grey pipes accurately rotated to the north-east (top-right) side.",
+          "facings.png": "South (512x1024), east (1024x512), and north (512x1024) show the exact same hardware, palette, frost crystals, and major-axis length (~969/963/973 px, <1% spread) across the 1x2/2x1 rotation.",
+          "scale.png": "1x2 footprint beside a vanilla human reads convincingly as a heavy freighter cryogenic cargo unit; glowing ice-blue viewport and dark straps stay sharp at 32 px/cell.",
+          "coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south_full.png": "South strip retains crisp cryo-glass glow, straps, canisters, and console details down to 32 and 18 px/cell.",
+          "coldstorage_ladder_20261210_r1_RSW_CryoUnit_east_full.png": "East 2x1 strip reads unmistakably as a horizontal frosted cryo casket with side buckles, canisters, and east console down to 32 and 18 px/cell.",
+          "coldstorage_ladder_20261210_r2_RSW_CryoUnit_northfix_north_full.png": "North 1x2 strip retains crisp frosted glass, straps, rear chamfer, and north-east canisters down to 32 and 18 px/cell.",
+          "assembled_1.png": "In-game north facing on soil beside colonist at 1x2 footprint: sharp metal/ice contrast, clean alpha, proper placement.",
+          "assembled_2.png": "In-game south facing on soil beside colonist at 1x2 footprint: console, canisters, and frosted viewport read cleanly.",
+          "assembled_3.png": "In-game east facing on soil beside colonist at 2x1 footprint: horizontal orientation renders accurately with zero clipping or distortion."
+        },
+        "nearest_earth_animal": null,
+        "checklist": {
+          "CAMERA": {
+            "status": "ok",
+            "seen": "Consistent ~35-degree elevated building camera: east clearly shows foreshortened lit top lid plus vertical side wall; south shows full vertical front console and upright canisters; north shows beveled/vertical rear end-wall."
+          },
+          "LAYERS": {
+            "status": "ok",
+            "seen": "All three in-game assembled captures render cleanly on soil beside colonists at exact 1x2 / 2x1 drawRects with no layering errors."
+          },
+          "ROTATIONS": {
+            "status": "ok",
+            "seen": "Same steel-grey/ice-blue cryo cargo unit across all three facings: console, 3 top vents, dual straps/buckles, and dual coolant canisters rotate accurately (west of south console -> south of east console -> north-east of north console). Card's 164% height_spread_flag is purely the rectangular 1x2-to-2x1 aspect swap; major-axis length matches within 1% (969/963/973 px)."
+          },
+          "SIGNATURE": {
+            "status": "ok",
+            "seen": "Clearly depicts a spacer cryogenic freighter cargo unit with heavy clamped hull, frosted glowing deep-cold viewport, cryogenic canisters, and status console."
+          },
+          "MATERIAL": {
+            "status": "ok",
+            "seen": "Brushed steel/plasteel panels, matte dark straps, translucent frosted ice glass, and crystalline rime frost read as authentic materials without black outlines."
+          },
+          "FOOTPRINT": {
+            "status": "ok",
+            "seen": "Fits cleanly inside 1x2 (south/north bbox ~28..485 x 25..998) and 2x1 (east bbox 28..991 x 71..440) cells without overflowing or floating tiny."
+          },
+          "ALPHA": {
+            "status": "ok",
+            "seen": "Clean real alpha cut-out across all three facings (border_max=1), with no backdrop, halo, or painted shadow."
+          },
+          "OURS": {
+            "status": "ok",
+            "seen": "Original own-art sprites; no donor or vanilla placeholder."
+          },
+          "LEGIBLE": {
+            "status": "ok",
+            "seen": "Glowing pale-cyan viewport framed by dark steel straps and frosted edges pops cleanly against brown soil even at 32 px/cell and 18 px/cell."
+          }
+        },
+        "findings": [],
+        "overall": "good",
+        "needs_call_why": null,
+        "proposals": []
+      }
+    },
+    "sheet_review": {
+      "status": "READ",
+      "sheet_path": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_20261210_sheet_2026-12-10.html",
+      "decisions_path": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_20261210_sheet_2026-12-10.decisions.json",
+      "images_checked": 36,
+      "all_images_resolved": true,
+      "all_candidates_same_object": true,
+      "true_scale_matches_dump_and_captures": true,
+      "no_refused_candidate_offered": true,
+      "no_repeated_owner_ruling": true,
+      "controls_and_effects_assessment": {
+        "static_controls_inspected": "HTML/JS statically includes per-row decision buttons (A/redo/hold with hotkeys 1/r/h), per-row Art review question buttons (keep: 'Use this own-art set', should_regen: 'Redraw this appliance', other: 'Something else (write a note)') with dashed agent-guess styling (bs-qguess) distinct from owner answers, free-text note boxes, copy JSON (#copyJson), link file (#linkBtn), next undecided (g), grid/list toggle (v), keyboard help (?), brief fold (#fold), and a prefill-state companion decisions.json.",
+        "effect_and_copy_issues": [
+          "All 5 rows carry a malformed creature-template effect string: 'building \u00b7  \u00b7 commonality None \u00b7 1 picture set(s)' (empty middle field and irrelevant 'commonality None').",
+          "All 5 rows label their building graphic slot as 'ITEM' ('the item as it lies on the ground') instead of a building slot.",
+          "All 5 rows have stale question.why text: 'Selected own-art set; independent machine evaluation is in progress.'",
+          "All 4 RSW_* rows carry canonTag 'canon not yet checked' even though these invented cooling appliances have no canon-library entry.",
+          "CONFIG.briefHtml and subtitle retain generic creature/biome boilerplate ('ADULT \u00b7 MALE', 'FLYING', 'CATCH ITEM', 'desert sitting 1', 'ModsConfig.FULL.LATEST.xml')."
+        ],
+        "browser_runtime_verification": "UNKNOWN (not executed in a live or headless browser): actual browser DOM layout, CSS overflow/wrapping, lightbox click-to-full-image zoom behavior, keyboard shortcuts, clipboard copy JSON, and File System Access API file-linking were not tested at runtime."
+      },
+      "rows": [
+        {
+          "id": "RM_EvaporativeCrock",
+          "label": "Evaporative crock",
+          "verdict": "FLAG",
+          "note": "All local images resolve and match selected sha 1ad0cdd7219f (single facing, 512x512, 1x1 true scale at 512 ppc on measured soil RGB [94,77,62], no refused candidate, no prior owner ruling). FLAGGED because the sheet previews the crock upright and bright terracotta as 'IN GAME', whereas the actual live capture (assembled_1.png, rot=south|stuff=BlocksSandstone) renders it 180 degrees upside down and darkened muddy brown due to ColdStorage_Units.xml inheriting rotatable=true with Graphic_Single and stuffCategories=Stony (XML def fix needed before shipping). Also has shared boilerplate metadata glitches: malformed effect ('building \u00b7  \u00b7 commonality None \u00b7 1 picture set(s)'), slot labelled 'ITEM' ('the item as it lies on the ground'), and stale question.why ('independent machine evaluation is in progress')."
+        },
+        {
+          "id": "RSW_CoolingSupplyUnit",
+          "label": "Cooling supply unit",
+          "verdict": "OK",
+          "note": "All 3 facings (south/east/north, 512x512) and true-scale panels resolve, depict the same cooler, match selected SHAs byte-for-byte, agree with live dump/captures (1x1, 512 ppc), offer no refused candidate, and repeat no prior owner ruling. Non-blocking sheet-copy issues noted in caught: malformed effect string ('building \u00b7  \u00b7 commonality None \u00b7 1 picture set(s)'), slot labelled 'ITEM', canonTag 'canon not yet checked', and stale question.why."
+        },
+        {
+          "id": "RSW_CoolingUnit_Wall",
+          "label": "Wall cooling unit",
+          "verdict": "OK",
+          "note": "All 3 facings (south/east/north, 512x512) and true-scale panels resolve, depict the same wall-replacing unit, match selected SHAs byte-for-byte, agree with live dump/captures (1x1, 512 ppc), offer no refused candidate, and repeat no prior owner ruling. Non-blocking sheet-copy issues noted in caught: malformed effect string, slot labelled 'ITEM', canonTag 'canon not yet checked', and stale question.why."
+        },
+        {
+          "id": "RSW_CoolingChamber",
+          "label": "Cooling chamber",
+          "verdict": "OK",
+          "note": "All 3 facings (south/east/north, 1024x1024) and true-scale panels resolve, depict the same 2x2 chamber, match selected SHAs byte-for-byte, agree with live dump/captures (2x2, 512 ppc), offer no refused candidate, and repeat no prior owner ruling. Non-blocking sheet-copy issues noted in caught: malformed effect string, slot labelled 'ITEM', canonTag 'canon not yet checked', and stale question.why."
+        },
+        {
+          "id": "RSW_CryoUnit",
+          "label": "Cryo unit",
+          "verdict": "OK",
+          "note": "All 3 facings (south/north 512x1024, east 1024x512) and true-scale panels resolve, depict the same 1x2 cryo cargo unit, match selected SHAs byte-for-byte, agree with live dump/captures (1x2, 512 ppc), offer no refused candidate, and repeat no prior owner ruling. Non-blocking sheet-copy issues noted in caught: malformed effect string, slot labelled 'ITEM', canonTag 'canon not yet checked', and stale question.why."
+        }
+      ],
+      "caught": [
+        "RM_EvaporativeCrock live-capture vs sheet-preview mismatch: sheet shows upright untinted terracotta as IN GAME, but assembled_1.png renders the crock 180 degrees upside down and darkened by BlocksSandstone stuff tinting due to ColdStorage_Units.xml missing rotatable=false/drawRotated=false and declaring stuffCategories=Stony.",
+        "Malformed effect text on all 5 building rows ('building \u00b7  \u00b7 commonality None \u00b7 1 picture set(s)') with an empty middle segment and creature-spawn 'commonality None'.",
+        "Wrong slot metadata on all 5 building rows ('ITEM' / 'the item as it lies on the ground' instead of a building graphic slot).",
+        "Stale question.why ('independent machine evaluation is in progress') on all 5 rows and inaccurate canonTag ('canon not yet checked') on all 4 invented RSW_* appliances.",
+        "Live browser runtime behavior (DOM layout, click/hotkey handlers, lightbox zoom, file-link save, clipboard export) was not tested and remains unverified."
+      ],
+      "dropped": [],
+      "missing_inputs": [
+        "All 13 file paths recorded inside selected-inventory.json under /home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/{r1,r2}/ are absent on disk; however, all 13 original-size sources at the card .spec.json _artsrc paths, all 13 candidate/src textures, and all 13 sheet img/*_full.png copies exist on disk and match every selected-inventory.json SHA256 byte-for-byte.",
+        "No live or headless browser session was available to verify interactive JavaScript controls and runtime layout of the HTML review sheet."
+      ],
+      "criteria_assessment": [
+        {
+          "criterion": "machine@v4 (module: structure) + severity@v9",
+          "verdict": "sound_with_refinements",
+          "why": "Omitting BORE and PORTS via module:structure fits port-less cold-storage appliances cleanly, and camera/rotation/footprint/alpha/material/legibility rules distinguished drawing quality accurately across all 13 sprites."
+        },
+        {
+          "criterion": "machine@v4 ROTATIONS on Graphic_Single buildings",
+          "verdict": "needs_refinement",
+          "why": "ROTATIONS has no 'when' guard, so policy.opus_band treats status='n/a' as incomplete (WEAK) even for single-facing Graphic_Single buildings like RM_EvaporativeCrock. Explicitly assessing single-facing coherence under ROTATIONS works here, but adding single-facing guidance or a multi-facing guard would prevent spurious WEAK bands."
+        },
+        {
+          "criterion": "machine@v4 WALL_AXIS on wall-replacing buildings",
+          "verdict": "needs_refinement",
+          "why": "WALL_AXIS specifically checks pit-climbing wall ladders (axis running away from the wall rim) and does not apply to wall-replacing 1x1 appliances (canPlaceOverWall=true) like RSW_CoolingUnit_Wall; a dedicated wall-seam/inline-alignment check for wall-replacing buildings would be more directly useful."
+        },
+        {
+          "criterion": "cards.py height_spread_flag on rectangular multi-cell buildings",
+          "verdict": "flawed_for_rectangular_buildings",
+          "why": "Comparing raw vertical pixel height across south/north (1x2, 969/973 px) and east (2x1, 369 px) flagged RSW_CryoUnit at 164% spread despite <1% major-axis variation (969/963/973 px). Rectangular multi-cell buildings should normalize height spread by per-facing drawSize."
+        },
+        {
+          "criterion": "live_report.json artboard tier-A checks (EMPTY/OFF_CELL/HOLE)",
+          "verdict": "noisy_on_multi_thing_stations",
+          "why": "Computing foreground fraction, centroid offset, and enclosed holes across an 8x5 (40-cell) station crop containing both building and separated colonist/context flagged 13/13 stations (0 passed tier-A) as false positives while failing to flag RM_EvaporativeCrock's genuine 180-degree XML rotation inversion in assembled_1.png."
+        }
+      ]
+    },
+    "caught": [
+      "RM_EvaporativeCrock live-capture vs sheet-preview mismatch: sheet shows upright untinted terracotta as IN GAME, but assembled_1.png renders the crock 180 degrees upside down and darkened by BlocksSandstone stuff tinting due to ColdStorage_Units.xml missing rotatable=false/drawRotated=false and declaring stuffCategories=Stony.",
+      "Malformed effect text on all 5 building rows ('building \u00b7  \u00b7 commonality None \u00b7 1 picture set(s)') with an empty middle segment and creature-spawn 'commonality None'.",
+      "Wrong slot metadata on all 5 building rows ('ITEM' / 'the item as it lies on the ground' instead of a building graphic slot).",
+      "Stale question.why ('independent machine evaluation is in progress') on all 5 rows and inaccurate canonTag ('canon not yet checked') on all 4 invented RSW_* appliances.",
+      "Live browser runtime behavior (DOM layout, click/hotkey handlers, lightbox zoom, file-link save, clipboard export) was not tested and remains unverified."
+    ],
+    "dropped": [],
+    "missing_inputs": [
+      "All 13 file paths recorded inside selected-inventory.json under /home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/{r1,r2}/ are absent on disk; however, all 13 original-size sources at the card .spec.json _artsrc paths, all 13 candidate/src textures, and all 13 sheet img/*_full.png copies exist on disk and match every selected-inventory.json SHA256 byte-for-byte.",
+      "No live or headless browser session was available to verify interactive JavaScript controls and runtime layout of the HTML review sheet."
+    ],
+    "criteria_assessment": [
+      {
+        "criterion": "machine@v4 (module: structure) + severity@v9",
+        "verdict": "sound_with_refinements",
+        "why": "Omitting BORE and PORTS via module:structure fits port-less cold-storage appliances cleanly, and camera/rotation/footprint/alpha/material/legibility rules distinguished drawing quality accurately across all 13 sprites."
+      },
+      {
+        "criterion": "machine@v4 ROTATIONS on Graphic_Single buildings",
+        "verdict": "needs_refinement",
+        "why": "ROTATIONS has no 'when' guard, so policy.opus_band treats status='n/a' as incomplete (WEAK) even for single-facing Graphic_Single buildings like RM_EvaporativeCrock. Explicitly assessing single-facing coherence under ROTATIONS works here, but adding single-facing guidance or a multi-facing guard would prevent spurious WEAK bands."
+      },
+      {
+        "criterion": "machine@v4 WALL_AXIS on wall-replacing buildings",
+        "verdict": "needs_refinement",
+        "why": "WALL_AXIS specifically checks pit-climbing wall ladders (axis running away from the wall rim) and does not apply to wall-replacing 1x1 appliances (canPlaceOverWall=true) like RSW_CoolingUnit_Wall; a dedicated wall-seam/inline-alignment check for wall-replacing buildings would be more directly useful."
+      },
+      {
+        "criterion": "cards.py height_spread_flag on rectangular multi-cell buildings",
+        "verdict": "flawed_for_rectangular_buildings",
+        "why": "Comparing raw vertical pixel height across south/north (1x2, 969/973 px) and east (2x1, 369 px) flagged RSW_CryoUnit at 164% spread despite <1% major-axis variation (969/963/973 px). Rectangular multi-cell buildings should normalize height spread by per-facing drawSize."
+      },
+      {
+        "criterion": "live_report.json artboard tier-A checks (EMPTY/OFF_CELL/HOLE)",
+        "verdict": "noisy_on_multi_thing_stations",
+        "why": "Computing foreground fraction, centroid offset, and enclosed holes across an 8x5 (40-cell) station crop containing both building and separated colonist/context flagged 13/13 stations (0 passed tier-A) as false positives while failing to flag RM_EvaporativeCrock's genuine 180-degree XML rotation inversion in assembled_1.png."
+      }
+    ]
+  },
+  "mechanical_repair_verification": {
+    "judge_model": "Gemini 4 Neon (High)",
+    "verified_at": "2026-12-10",
+    "mode": "mechanical_repair_verification",
+    "rescore_performed": false,
+    "run_root": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f",
+    "original_review": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/final_review.json",
+    "postfix_inputs": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/postfix_inputs.json",
+    "relocation_verified": {
+      "packageId": "mandrake.rsw.coldstorage",
+      "modName": "RimStarWars: Cold Storage",
+      "crock_renamed_from": "RM_EvaporativeCrock",
+      "crock_renamed_to": "RSW_EvaporativeCrock",
+      "all_13_approved_texture_hashes_unchanged": true,
+      "all_13_current_candidate_textures_match_approved_hashes": true,
+      "all_13_current_cards_sources_match_approved_hashes": true,
+      "all_13_live_graphics_resolved_without_badTex": true,
+      "all_5_assembled_machines_retain_approved_textures_and_geometry": true,
+      "evidence_paths": [
+        "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/new-home-selected-inventory.json",
+        "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_cards/RSW_EvaporativeCrock/card.json",
+        "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_cards/RSW_CoolingSupplyUnit/card.json",
+        "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_cards/RSW_CoolingUnit_Wall/card.json",
+        "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_cards/RSW_CoolingChamber/card.json",
+        "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_cards/RSW_CryoUnit/card.json",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/live_defs.json",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/graphics.json",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/live_report.json",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_EvaporativeCrock_single.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingSupplyUnit_south.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingSupplyUnit_east.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingSupplyUnit_north.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingUnit_Wall_south.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingUnit_Wall_east.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingUnit_Wall_north.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingChamber_south.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingChamber_east.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CoolingChamber_north.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CryoUnit_south.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CryoUnit_east.png",
+        "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_CryoUnit_north.png"
+      ]
+    },
+    "fixed_faults": {
+      "crock_upright_orientation_in_capture": {
+        "repaired": true,
+        "observed": "In c_current/crops/RSW_EvaporativeCrock_single.png (spawned with rot=south|stuff=BlocksSandstone in stage_ops.txt), the evaporative crock renders upright matching its unchanged source texture (sha 1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182): pale folded linen cloth draped over the upper-right rim, concentric inner/outer terracotta rims on top, darker wet clay patches on the lower belly.",
+        "evidence_paths": [
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_EvaporativeCrock_single.png",
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/stage_ops.txt",
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_cards/RSW_EvaporativeCrock/card.json"
+        ]
+      },
+      "crock_untinted_terracotta_palette_in_capture": {
+        "repaired": true,
+        "observed": "Despite spawning with stuff=BlocksSandstone, the crock renders in its natural warm terracotta clay and pale linen palette matching the unchanged source PNG, with clear contrast against brown soil (live_report.json no longer flags EMPTY on RSW_EvaporativeCrock_single).",
+        "evidence_paths": [
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops/RSW_EvaporativeCrock_single.png",
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/stage_ops.txt",
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/live_report.json"
+        ]
+      },
+      "crock_engine_flags_rotatable_drawRotated_ignoreThingDrawColor": {
+        "repaired": true,
+        "observed": "Both source XML (ColdStorage_Units.xml lines 16-22) and live runtime dump (live_defs.json ThingDef/RSW_EvaporativeCrock) confirm rotatable=false, graphicData.drawRotated=false, and graphicData.ignoreThingDrawColor=true with graphicClass=Graphic_Single and drawSize=(1,1).",
+        "evidence_paths": [
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_candidate/src/RimStarWars/ColdStorage/Defs/ColdStorage_Units.xml",
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/live_defs.json"
+        ]
+      },
+      "crock_material_inputs_preserved": {
+        "repaired": true,
+        "observed": "Both source XML (ColdStorage_Units.xml lines 23-26) and live runtime dump (live_defs.json lines 79-82) preserve stuffCategories=['Stony'] and costStuffCount=25 unchanged.",
+        "evidence_paths": [
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_candidate/src/RimStarWars/ColdStorage/Defs/ColdStorage_Units.xml",
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/live_defs.json"
+        ]
+      },
+      "all_five_machines_assembled_continuity_after_relocation": {
+        "repaired": true,
+        "observed": "All 13 assembled captures across RSW_EvaporativeCrock (1x1), RSW_CoolingSupplyUnit (1x1 beside NutrientPasteDispenser), RSW_CoolingUnit_Wall (1x1 inline between sandstone walls), RSW_CoolingChamber (2x2), and RSW_CryoUnit (1x2 and 2x1) visually retain their approved textures, facings, and geometry; graphics.json confirms all 13 loaded from RimStarWars/ColdStorage/Buildings/* with badTex=false and exact dimensions.",
+        "evidence_paths": [
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/graphics.json",
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/live_defs.json",
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/current_candidate/src/RimStarWars/ColdStorage/Defs/RSW_CoolingUnits.xml",
+          "/mnt/d/ClaudeWork/rimmandrake/scratch/coldstorage_ladder_74fcf35f/c_current/crops"
+        ]
+      },
+      "sheet_effect_copy_fixed": {
+        "repaired": true,
+        "observed": "All 5 rows in the rebuilt sheet now read 'building \u00b7 1 picture set(s)'; the empty middle separator and 'commonality None' are gone.",
+        "evidence_paths": [
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_current_home_20261210_sheet_2026-12-10.html"
+        ]
+      },
+      "sheet_slot_label_and_desc_fixed": {
+        "repaired": true,
+        "observed": "All 5 rows now label their graphic slot as label='BUILDING', kind='building', desc='the building placed on its footprint' instead of 'ITEM' / 'the item as it lies on the ground'.",
+        "evidence_paths": [
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_current_home_20261210_sheet_2026-12-10.html"
+        ]
+      },
+      "sheet_canonTag_fixed": {
+        "repaired": true,
+        "observed": "All 5 rows (including all 4 previously flagged RSW_* units) now read canonTag='no canon-library entry for this subject \u2014 judge on its own' instead of 'canon not yet checked'.",
+        "evidence_paths": [
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_current_home_20261210_sheet_2026-12-10.html"
+        ]
+      },
+      "sheet_question_why_updated": {
+        "repaired": true,
+        "observed": "All 5 rows now read question.why='Selected own-art set from the completed independent texture review.' instead of the stale 'independent machine evaluation is in progress.'",
+        "evidence_paths": [
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_current_home_20261210_sheet_2026-12-10.html"
+        ]
+      },
+      "sheet_all_local_images_resolve_and_match_hashes": {
+        "repaired": true,
+        "observed": "All 36 local img/ references in the rebuilt HTML exist on disk (missing=0), and all 13 facing hashes in ITEMS match the approved 13 texture hashes from final_review.json.",
+        "evidence_paths": [
+          "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_current_home_20261210_sheet_2026-12-10.html"
+        ]
+      }
+    },
+    "sheet_prereview": {
+      "sheet_path": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/harness/Transient/biome_ffar/coldstorage_ladder_current_home_20261210_sheet_2026-12-10.html",
+      "images_checked": 36,
+      "missing_images": 0,
+      "rows": [
+        {
+          "id": "RSW_EvaporativeCrock",
+          "label": "Evaporative crock",
+          "verdict": "FIXED",
+          "note": "Upgraded from FLAG to FIXED. Sheet preview (upright untinted terracotta, single facing sha 1ad0cdd7219f, 1x1 true scale at 512 ppc) now matches the live assembled capture (c_current/crops/RSW_EvaporativeCrock_single.png spawned rot=south|stuff=BlocksSandstone) after setting rotatable=false, drawRotated=false, and ignoreThingDrawColor=true while preserving Stony/25. All four prior sheet copy faults fixed (effect='building \u00b7 1 picture set(s)', slot='BUILDING' / 'the building placed on its footprint', canonTag='no canon-library entry for this subject \u2014 judge on its own', question.why='Selected own-art set from the completed independent texture review.'). Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' due to default ModsConfig during sheet generation, though live_defs.json and graphics.json confirm it loads live in the capture instance."
+        },
+        {
+          "id": "RSW_CoolingSupplyUnit",
+          "label": "Cooling supply unit",
+          "verdict": "OK",
+          "note": "Retains approved 3-facing texture set (south 58c287423000, east 1bd1954de26b, north 992477532e92) and 1x1 geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current)."
+        },
+        {
+          "id": "RSW_CoolingUnit_Wall",
+          "label": "Wall cooling unit",
+          "verdict": "OK",
+          "note": "Retains approved 3-facing texture set (south 9c3c970d79c9, east 53eb727ade21, north fa64bf297e2c) and 1x1 inline wall geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current)."
+        },
+        {
+          "id": "RSW_CoolingChamber",
+          "label": "Cooling chamber",
+          "verdict": "OK",
+          "note": "Retains approved 3-facing texture set (south c15b81ea37dc, east 14c693d8a3b2, north 8f63b569afd1) and 2x2 walk-in geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current)."
+        },
+        {
+          "id": "RSW_CryoUnit",
+          "label": "Cryo unit",
+          "verdict": "OK",
+          "note": "Retains approved 3-facing texture set (south edc058d524b2, east b702f5dd33a2, north 5508625baaa5) and 1x2 / 2x1 geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current)."
+        }
+      ],
+      "caught": [
+        "All 5 rebuilt sheet rows display column A label 'shipped, not loaded \u2014 ColdStorage' because art_sheet.py checked against a mod list without mandrake.rsw.coldstorage active; live_defs.json and graphics.json confirm all 5 defs and all 13 textures load cleanly in the actual capture instance.",
+        "new-home-selected-inventory.json still lists historical conductor_jobs/... paths that do not exist on disk alongside the valid dest paths; all 13 texture files at current_candidate/src/RimStarWars/ColdStorage/Textures/... and in current_cards exist and match the approved SHA256 hashes byte-for-byte.",
+        "Browser runtime behavior (DOM rendering, click/hotkey handlers, lightbox zoom, file-link save, clipboard export) was not tested in a live browser."
+      ],
+      "dropped": []
+    },
+    "updated_crock_opus_protocol": {
+      "schema": "rm-art-eval/opus@v1",
+      "subject": "RSW_EvaporativeCrock",
+      "observed": {
+        "south.png": "Unchanged approved source texture (sha 1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182): painterly terracotta double-walled clay pot (zeer pot) viewed from an elevated ~35-degree angle with concentric outer and inner terracotta rims, damp granular brown sand packed between the walls, darker wet moisture patches across the lower exterior clay belly, and a folded pale woven linen cloth draped over the upper-right rim with a darker wet lower edge. Clean transparent background, no outline.",
+        "facings.png": "Single facing labelled south on transparent checkerboard, confirming clean cut-out edges with zero backdrop, halo, or painted shadow.",
+        "scale.png": "Placed in a 1x1 cell beside a vanilla human at true scale: waist-high clay crock filling ~90% of its 1x1 cell cleanly; at 32 px/cell the double rim, terracotta warmth, and pale cloth remain immediately readable against brown ground.",
+        "assembled_1.png": "Post-fix in-game capture (c_current/crops/RSW_EvaporativeCrock_single.png, sha 0e822f49d6c97040d8a1b56c67935a28f1af1153b17fc629bc375babbbc9b153) spawned with rot=south|stuff=BlocksSandstone on soil beside a colonist at 128 px/cell: the crock now renders upright matching its unchanged source orientation (pale cloth draped at upper-right rim, open double rim at top, rounded terracotta belly at bottom) and untinted in warm terracotta and pale linen (rotatable=false, drawRotated=false, ignoreThingDrawColor=true verified in ColdStorage_Units.xml and live_defs.json; Stony/25 cost preserved). Clean 1x1 footprint, crisp contrast on soil, no badTex, no EMPTY artboard flag."
+      },
+      "nearest_earth_animal": null,
+      "checklist": {
+        "CAMERA": {
+          "status": "ok",
+          "seen": "Unchanged approved texture (sha 1ad0cdd7219f): elevated ~35-degree orthographic building view with ~0.58 outer rim ellipse, lit top rims, and visible front clay belly."
+        },
+        "LAYERS": {
+          "status": "ok",
+          "seen": "In post-fix assembled_1.png (c_current/crops/RSW_EvaporativeCrock_single.png), the crock draws cleanly on the ground building layer upright and untinted, with crisp contrast against soil and no z-fighting or bad occlusion."
+        },
+        "ROTATIONS": {
+          "status": "ok",
+          "seen": "RSW_EvaporativeCrock uses Graphic_Single with rotatable=false and drawRotated=false (verified in ColdStorage_Units.xml and live_defs.json). Its single fixed design is radially coherent as a cylindrical double clay pot with top-draped damp cloth, and post-fix assembled_1.png confirms it stays upright even when spawned at rot=south."
+        },
+        "SIGNATURE": {
+          "status": "ok",
+          "seen": "Unchanged approved texture unmistakably shows the double clay pot, wet sand packed between the walls, damp clay wicking patches, and wet evaporative cloth over the rim."
+        },
+        "MATERIAL": {
+          "status": "ok",
+          "seen": "Unchanged approved texture reads authentically as porous unglazed terracotta clay, moist granular sand, and woven linen dampened at the hem; ignoreThingDrawColor=true preserves this material palette in-game even when built from BlocksSandstone."
+        },
+        "FOOTPRINT": {
+          "status": "ok",
+          "seen": "Sits cleanly inside its 1x1 cell (bbox 23..483 x 46..498 in 512x512, visible height 452 px) both on the card scale panel and in post-fix assembled_1.png."
+        },
+        "ALPHA": {
+          "status": "ok",
+          "seen": "Unchanged approved texture has clean real alpha cut-out (border_max=1, corners_max=0) on checkerboard and soil, with no baked backdrop, halo, or painted floor shadow."
+        },
+        "OURS": {
+          "status": "ok",
+          "seen": "Original painterly own-art texture; no donor stand-in."
+        },
+        "LEGIBLE": {
+          "status": "ok",
+          "seen": "At 32 px/cell, 18 px/cell, and in post-fix assembled_1.png at 128 px/cell, the untinted warm terracotta rim, inner cavity, and pale cloth separate cleanly from brown soil."
+        }
+      },
+      "findings": [],
+      "overall": "good",
+      "needs_call_why": null,
+      "proposals": []
+    }
+  }
+}

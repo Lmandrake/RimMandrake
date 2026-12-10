@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Generic cold storage units (design/RimStarWars/cold_storage_line_2026-10-26.md §3.1). No Star Wars words here:
-       the Star Wars ladder lives in mandrake.rsw.cuisine. -->
+  <!-- Cold-storage units in RimStarWars: Cold Storage (design/RimStarWars/cold_storage_line_2026-10-26.md §3.1). -->
 
   <!-- The evaporative crock (a zeer pot): a day-one cold box that needs no power. Its water evaporates and cools what
        it holds up to 12 C below the room, at full strength on a tile with 400 mm of rain a year or less, fading to
        nothing at 1600 mm, and not at all while it rains (the engine's humidity proxy is the tile's rainfall).
        Water comes from FlowWorks bottles (a MayRequire filter); without FlowWorks the crock needs no water at all
-       (ColdStorageStartup strips an empty refuelable comp).
-       INTERIM ART: the vanilla plant pot texture until the crock's own art lands (art queue, LADDER item). -->
+       (ColdStorageStartup strips an empty refuelable comp). -->
   <ThingDef ParentName="RSW_ColdStorageUnitBase">
     <defName>RSW_EvaporativeCrock</defName>
     <label>evaporative crock</label>
     <description>A double clay pot with wet sand between the walls. As the water evaporates it cools what is stored inside, up to 12 degrees below the room. It works best in dry country and not at all in the rain, and someone has to bring it water every couple of days.</description>
     <graphicData>
-      <texPath>Things/Building/Furniture/PlantPot</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_EvaporativeCrock</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawRotated>false</drawRotated>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
       <drawSize>(1,1)</drawSize>
     </graphicData>
     <size>(1,1)</size>
+    <rotatable>false</rotatable>
     <stuffCategories Inherit="False">
       <li>Stony</li>
     </stuffCategories>

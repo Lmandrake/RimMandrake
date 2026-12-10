@@ -1,0 +1,13 @@
+{
+ "run_id": "coldstorage_ladder_20261210_current_home",
+ "test": false,
+ "started": "2026-12-10T12:16:19-08:00",
+ "subjects": [
+  "RSW_CoolingChamber",
+  "RSW_CoolingSupplyUnit",
+  "RSW_CoolingUnit_Wall",
+  "RSW_CryoUnit",
+  "RSW_EvaporativeCrock"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

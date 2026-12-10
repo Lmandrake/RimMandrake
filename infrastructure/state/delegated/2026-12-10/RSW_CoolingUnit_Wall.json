@@ -1,0 +1,73 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "provider": "Gemini",
+    "models_reported": [
+     "Gemini 4 Neon (High)"
+    ],
+    "transport": "saved blind independent batch; no Claude invocation",
+    "source_review": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/final_review.json",
+    "assembly_verification": "/home/mandrake/rm/runs/coldstorage_ladder_74fcf35f/postfix_verification.json",
+    "unchanged_source_hashes": true
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_CoolingUnit_Wall",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "machine@v4",
+   "sha": "8ae37e8a0465"
+  },
+  "severity": {
+   "tag": "severity@v9",
+   "sha": "b49e7a92005e"
+  }
+ },
+ "image_sha256": {
+  "south.png": "42f605dcd3fef0cf8213f6fd33349095405dc7364571a0d3c146408fe81bba5c",
+  "east.png": "968b1b37be053cd93ab29f125667e87a8217f5511694cdb1eba62f905a4fa2e1",
+  "north.png": "74b5c576eb393ed871bcdaab7fa256b365dc2cb8e050839f59562b93359e8b51",
+  "scale.png": "af073211df6e9045b6f17142ad3a9d770c1a8e247ebf08e1bddbc6eab9f6e456",
+  "assembled_1.png": "882e55402ebbb92a6257dcdd28a955400fa3fc5d718c2d5c35942615175b6296",
+  "assembled_2.png": "05fab65a3f5c92980eccfea756defcb6a9624d38418898436a86ed496918cc2d",
+  "assembled_3.png": "24938822c33e34cafd2f90799322ba174b0897406617a7647d58640438a27428",
+  "wall_context.png": "833c84384d32e1c6a119ddc03eeb2dd49f2b56e832f91e2fe0f469e3a8f4d3ae",
+  "facings.png": "5601fdb57aa72f31dc48ce8d160e6a2590658ddd91ff8306a184574504b0d0ae"
+ },
+ "source_sha256": {
+  "south": "9c3c970d79c998438d661e3ef5d138a78267d1923eb878c7757301068a2f96ca",
+  "east": "53eb727ade21ad45f46b060f12e7440e103775220a8d86d20f0ea4217187ac28",
+  "north": "fa64bf297e2ccd2b32636c9a9eecd4344bc89bc9accb72aefda90be265e87b7f",
+  "scale": "b131ddcf5ecef3be60e4eabc631cabd6959908648feaf31b29b7e804c8755b44",
+  "assembled_1": "882e55402ebbb92a6257dcdd28a955400fa3fc5d718c2d5c35942615175b6296",
+  "assembled_2": "05fab65a3f5c92980eccfea756defcb6a9624d38418898436a86ed496918cc2d",
+  "assembled_3": "24938822c33e34cafd2f90799322ba174b0897406617a7647d58640438a27428",
+  "wall_context": "6dfdeda17d0e276e303890e4ad4e172a740defd15cc60bf37ab9a23f6e218749"
+ }
+}
