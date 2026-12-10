@@ -1,6 +1,6 @@
 # WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-20261210-091417
 
-State: working. 1 member.
+State: done. 1 member, 1 closed (8a2b28e9fc, ring class tool-fault).
 
 - `OPS_INGAME_VISIT_NO_PROGRESS_FYQL`: class REAL. The ring (Pyrelands visit 1: 1 bridge check owed, none run 4.8 h)
   read true state, and two tool faults fed it:
@@ -17,13 +17,19 @@ State: working. 1 member.
   ring goes on as a true reading for UtilityCreatures (driver live since 00:32, debugging, no rows yet) and
   FlowWorks (visit 2, 2 bridge checks, autobuild live).
 
-Open:
-- 03f6cb6577 goes live when rm-tip-check moves the verified pointer past it (held at 9468c3dd20 on UNMEASURED
-  checks). Then: `testq.py submit Pyrelands --checks sc_fire_walks_with_wind --visit 1 --purpose commission ...`.
-- The FAIL row of J20261210T101143Z-90cb02, once ingested into
-  design/concepts/Pyrelands/version/in_game/visit_1/rows.jsonl, is classed ENVIRONMENT FAULT (spoiled_by: the
-  quicktest RM_TheRot site), per live_kinds.
-- Pyrelands' queue place moved 00:57 -> 02:20 while it read `live` (02:15-02:24, the two lane jobs); its `owed` in
-  that window is not recorded (ticks.jsonl keeps decision/aut/klass only). Hunt stopped there.
-- FlowWorks' testq blocks read stale on unchanged code (testq_blocks.py check); FlowWorks' files belong to its live
-  autobuild run.
+After the site fix:
+- Lane run J20261210T113915Z-6ed184 made a 250x250 RM_Pyrelands map; stage6_site refused it for hostile insects
+  (UNMEASURED). 35d7ada819 sweeps the site. Lane run J20261210T123636Z-00a444 on the swept Pyrelands map read a real
+  verdict: FAIL 8 of 11 (F and R lean downwind, control and black rain ok; the three "a line, never a flood" rows
+  fail: 568 and 545 fires against a limit of 60). That row is the Pyrelands visit's own reading, for its reader.
+- The RM_TheRot FAIL row (visit_1/rows.jsonl, J20261210T101143Z-90cb02) is classed ENVIRONMENT FAULT (23c2ee8ea8).
+- Fresh read of 35d7ada819 sealed two TEST GAPs; the reader repaired both at f69cc37422 (both tests green).
+- Pyrelands now has its own Arch driver (launched about 04:32 PST); UtilityCreatures' visit ended (exit not met).
+  The ring that remains is FlowWorks visit 2 (9 bridge checks), waiting on its own autobuild and cert rerun.
+
+Not explained (hunt stopped, record here): Pyrelands' queue place moved 00:57 -> 02:20 PST while it read `live`
+(02:15-02:24, the two lane jobs); ticks.jsonl keeps decision/aut/klass only, so its `owed` in that window is not on
+record. FlowWorks' testq blocks read stale on unchanged code (testq_blocks.py check); FlowWorks' files belong to its
+live autobuild run.
+
+Next: nothing in this bundle.

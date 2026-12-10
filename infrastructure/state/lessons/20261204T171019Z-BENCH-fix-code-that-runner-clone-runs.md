@@ -20,6 +20,8 @@ A landed change to ticket-lane code reaches the timers only after the tip check 
 Measured again 2026-12-06: fix 1bce2a1fdc landed 10:26 AM PST, the pointer took it at 11:26 AM, and in that hour the old code stopped UtilityCreatures and GimmeSomeSlack. Before you judge live tick behaviour after a fix, check that the pointer (verified_pointer.py show) holds your sha.
 
 Seen again 2026-12-07: git status in /home/mandrake/rm/dispatch lists every commit past the pointer as a modified file (HEAD follows origin/main, the files stay at the pointer), and a new subcommand a unit calls fails there (argparse: invalid choice) until the pointer passes the commit. Do not read those files as a broken sync.
+
+Seen again 2026-12-10: a testq submit from SteveDesktop forwards to ~/rm/dispatch and is REFUSED with the old route's reason until the overlay is re-laid past the fix; a tip-check round with UNMEASURED checks leaves the pointer where it was (reading.json moved: False). Grep the dispatch tree for the change before resubmitting.
 item: RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/clone-landing-commits/SKILL.md
