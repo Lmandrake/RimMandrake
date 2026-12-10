@@ -129,7 +129,14 @@ def t_a_state_reading_hides_an_order_on_an_ended_run():
 
 def t_no_count_line_when_no_order_is_kept():
     with stop_world() as (arch, _steve, _copy):
-        assert not [x for x in C.show(p=arch) if x.startswith("stop order ")]
+        empty = C.show(p=arch)
+        assert not [x for x in empty if x.startswith(("stop order ", "stop orders kept"))], empty
+        live = "rm-detached-bench-live-only-probe"
+        start_run(arch, live)
+        C.stop(live, "at_easy_spot", WHY, p=arch)
+        active = C.show(p=arch)
+        assert [x for x in active if x.startswith("stop order ") and live in x], active
+        assert not [x for x in active if x.startswith("stop orders kept")], active
 
 
 def t_a_warn_order_on_a_run_ended_elsewhere_reads_as_ended():
