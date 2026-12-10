@@ -8,7 +8,7 @@
   "scenes": [
     {
       "id": "observer_recovery",
-      "kind": "acceptance",
+      "kind": "exploration",
       "staged_by": "script",
       "entry_point": "src/RimMandrake/Cauldron/validation.py::scene_observer_recovery",
       "entry_point_item": "CAULDRON_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
@@ -27,10 +27,8 @@
       "hold": "immediate",
       "exercises": [],
       "status": "planned_unrun",
-      "requirement": [
-        "scene_observer"
-      ],
-      "implementation_items": []
+      "implementation_items": [],
+      "question": "Can the named proof instruments distinguish a known runtime change, an absent read and the wrong loaded assembly, and can the harness recover the entry state after interruption?"
     },
     {
       "id": "arrival_identity",
@@ -847,8 +845,8 @@
         "expect": "the workers take load",
         "rules_out": "a bloom that harms nobody"
       },
-      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs. Required owner review for connected_gas: retain keeper save RM_Cauldron_review_gas_chain, the separate entry checkpoint, settings backup, actor/cell manifest and tick-keyed captures. At the declared review checkpoint pause and scene-hold --until \"owner finishes gas_chain review or explicitly releases this hold\" naming that keeper. The keeper includes a pre-action branch for replay of transient cues; resume_walk includes its midway save and second-order branch so the owner can perform the actions. After that review end reload the entry checkpoint, restore external settings, verify the manifest and scene-end. Never overwrite the entry checkpoint with the keeper.",
-      "hold": "immediate",
+      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs. Preserve the separate RM_Cauldron_review_routine_day keeper and the entry checkpoint. Keep the pre-order branch and tick-keyed results for the completed orders and the exposed comparison so the owner can inspect them or replay the orders. Pause there and scene-hold until the owner finishes routine_day review or explicitly releases it. After release reload the entry checkpoint, restore settings, verify the entry manifest and scene-end.",
+      "hold": "owner_review",
       "exercises": [],
       "status": "planned_unrun",
       "requirement": [
@@ -866,7 +864,7 @@
       ],
       "staged_by": "script",
       "entry_point_item": "RIMMANDRAKE_SCRIPT_CAULDRON_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
-      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs. Required owner review for connected_gas: retain keeper save RM_Cauldron_review_gas_chain, the separate entry checkpoint, settings backup, actor/cell manifest and tick-keyed captures. At the declared review checkpoint pause and scene-hold --until \"owner finishes gas_chain review or explicitly releases this hold\" naming that keeper. The keeper includes a pre-action branch for replay of transient cues; resume_walk includes its midway save and second-order branch so the owner can perform the actions. After that review end reload the entry checkpoint, restore external settings, verify the manifest and scene-end. Never overwrite the entry checkpoint with the keeper.",
+      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs.",
       "exercises": [],
       "status": "planned_unrun",
       "implementation_items": [],
@@ -896,7 +894,7 @@
       ],
       "staged_by": "script",
       "entry_point_item": "RIMMANDRAKE_SCRIPT_CAULDRON_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
-      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs. Required owner review for connected_gas: retain keeper save RM_Cauldron_review_gas_chain, the separate entry checkpoint, settings backup, actor/cell manifest and tick-keyed captures. At the declared review checkpoint pause and scene-hold --until \"owner finishes gas_chain review or explicitly releases this hold\" naming that keeper. The keeper includes a pre-action branch for replay of transient cues; resume_walk includes its midway save and second-order branch so the owner can perform the actions. After that review end reload the entry checkpoint, restore external settings, verify the manifest and scene-end. Never overwrite the entry checkpoint with the keeper.",
+      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs.",
       "exercises": [],
       "status": "planned_unrun",
       "implementation_items": [],
@@ -936,7 +934,7 @@
         "expect": "the digests differ",
         "rules_out": "a digest that reads equal whatever was saved"
       },
-      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs. Required owner review for connected_gas: retain keeper save RM_Cauldron_review_gas_chain, the separate entry checkpoint, settings backup, actor/cell manifest and tick-keyed captures. At the declared review checkpoint pause and scene-hold --until \"owner finishes gas_chain review or explicitly releases this hold\" naming that keeper. The keeper includes a pre-action branch for replay of transient cues; resume_walk includes its midway save and second-order branch so the owner can perform the actions. After that review end reload the entry checkpoint, restore external settings, verify the manifest and scene-end. Never overwrite the entry checkpoint with the keeper.",
+      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs.",
       "hold": "immediate",
       "exercises": [],
       "status": "planned_unrun",
@@ -967,8 +965,8 @@
         "expect": "the wood is missing",
         "rules_out": "a comparison that credits products already there"
       },
-      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs. Required owner review for connected_gas: retain keeper save RM_Cauldron_review_gas_chain, the separate entry checkpoint, settings backup, actor/cell manifest and tick-keyed captures. At the declared review checkpoint pause and scene-hold --until \"owner finishes gas_chain review or explicitly releases this hold\" naming that keeper. The keeper includes a pre-action branch for replay of transient cues; resume_walk includes its midway save and second-order branch so the owner can perform the actions. After that review end reload the entry checkpoint, restore external settings, verify the manifest and scene-end. Never overwrite the entry checkpoint with the keeper.",
-      "hold": "immediate",
+      "restore": "Before any persistent mutation, including preflight weather/storyteller/incident changes, record scene-begin with a durable entry save, settings backup and map/global/actor/inventory manifest. On success, failure or interruption reload the exact entry checkpoint, restore external settings and compare the manifest, save-folder diff and running candidate; close with scene-end only after match. If intentionally retained for review, scene-hold with the keeper save and named review end instead. Missing recovery blocks further concept runs. Preserve the separate RM_Cauldron_review_resume_walk_second_order keeper and the entry checkpoint. Keep the reloaded branch with the ripe tree and ready tap before either order, together with the prior mid-warning state digest, so the owner can perform resumed work in both orders. Pause there and scene-hold until the owner finishes resume_walk_second_order review or explicitly releases it. After release reload the entry checkpoint, restore settings, verify the entry manifest and scene-end.",
+      "hold": "owner_review",
       "exercises": [],
       "status": "planned_unrun",
       "requirement": [
@@ -1400,5 +1398,5 @@
       "why": "Causal injury and ordinary healing need longitudinal body/part reads, not another scenic display."
     }
   ],
-  "revised_by": "rm-role-designercodex-1794846919"
+  "revised_by": "rm-role-designercodex-1796891658"
 }

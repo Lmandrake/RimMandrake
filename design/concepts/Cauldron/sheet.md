@@ -6,24 +6,23 @@
 
 ## does
 
-- [leaf:mineral_forest] A rainless mineral forest with distinguishable dark soils, mineral bodies and chemistry-shaped weather and growth. Sources: CONDUCTOR:1794804951784038130; OWNER:1792370870264139349; OWNER:1792525010750756319.
-- [leaf:pool_chemistry] Site pools keep their actual hazardous chemistry through contact, filling, pumping and processing. Sources: OWNER:1793251119194850898.
-- [leaf:falter_warning] A readable vent lull and eligible native stillness give about one in-game hour before full bloom. Sources: OWNER:1792108481222070856.
-- [leaf:ambient_protection] Roof and complete environmental seal protect workers from ambient bloom and acid; material immunity and direct liquid contact are checked separately. The plate-only door is normally built and opened; dedicated containers and suit/helmet are crafted and used, and ambient acid affects eligible bodies across factions. Sources: CONDUCTOR:1794804951784038130; record d_stage2_protection_routes.
-- [leaf:persistent_metal] Metal poisoning persists through ordinary care, departure and reload until advanced medical treatment purges it. Sources: OWNER:1794373071501926623.
-- [leaf:permanent_acid] Actual acid can leave permanent disfigurement and sensory-organ damage after ordinary healing. Sources: OWNER:1794373071501926623.
-- [leaf:thornwood_work] Slow completed thornwood work pays wood and growth-scaled metal, with truthful assay and flecks. Sources: CONDUCTOR:1794804951784038130; record edge_forestry.
-- [leaf:rhossak_renewal] Bound rhossak seed and root groves; seedless galled animals bind and yield edible galls. Sources: OWNER:1792460018243907000.
-- [leaf:wildlife_livelihood] Current mineral flora and fauna supply actual food, useful products and distinct dangers through ordinary play. Sources: CONDUCTOR:1794804951784038130; record edge_wildlife.
-- [leaf:vent_competition] Wild vexxiss compete for vents and pry ordinary taps; lined taps resist, while tame shearing supplies vexxith. Their water poisoning, response to fire and original igniters, and identifiable expiring tracks remain distinct behaviours. Drinking-off stops its walk/drink; warden or retaliation off cancels an existing retaliation before another hit. Sources: CONDUCTOR:1794804951784038130; record edge_wildlife.
-- [leaf:connected_gas] One spark carries through connected gas over water, stops at gaps and sealed barriers and survives mid-chain reload. Sources: OWNER:1794373071501926623; OWNER:1792114302644040420.
-- [leaf:explosive_displacement] Gas blasts visibly throw identified nearby goods through ExplosiveKnockback. Sources: OWNER:1794373071501926623; OWNER:1794468874358971350.
-- [leaf:filter_industry] Rig study and normal research lead to powered cartridge-fed condensate refining and toxic or acid water detoxification without silent stock loss. Sources: OWNER:1792111463695647001; CONDUCTOR:1794804951784038130.
-- [leaf:supported_ecology] The current neighbouring and Utinni cast, Oomo meditation shrine and suush floating capability remain available in their supported contexts. AcousticScanner readings, stalled terminator growth and the Scarlands aerosol-screen response use their existing service owners and provider guards. Sources: record inventory shared_cast, campaign_cast, oomo_shrine, suush_flight, scanner_payload, growth_stalled, aerosol_neighbour.
-- [leaf:settings_control] Persistent usable settings control each named effect at its stated application point; all-off and re-enable preserve saved stock and health. Sources: record edge_settings; inherited mod_settings floor.
-- [leaf:prepared_day] A prepared forty-colonist routine supports useful industry and manageable work while exposed expeditions and wildlife still carry risk. Sources: OWNER:1794373071501926623; CONDUCTOR:1794804951784038130.
-
-- [leaf:cauldron_walk] Reload midway through work, repeat forestry and production, then perform protection, water and forestry in a second order without losing saved health, fluids, vents, grove binding or discovery. Sources: CONDUCTOR:1794804951784038130; designer_write.md walk requirement.
+- [leaf:mineral_forest] On arrival the player sees a rainless mineral forest with distinguishable dark soils, readable dry weather and gardens shaped by vents and dangerous shores.
+- [leaf:pool_chemistry] The player can recognize dangerous site pools and carry or pump their actual hazardous liquid into storage and treatment.
+- [leaf:falter_warning] The player sees weather change vent breathing and can lead workers to shelter when faltering vents and nearby idle natives warn of a coming bloom.
+- [leaf:ambient_protection] The player can shelter or seal workers against ambient bloom and acid and can use normally built or crafted vexxith doors, containers, gear and ship protection where acid would damage ordinary equipment.
+- [leaf:persistent_metal] The player sees heavy-metal poisoning persist after leaving exposure until a completed advanced medical purge clears it.
+- [leaf:permanent_acid] The player can see acid leave permanent disfigurement and sensory-organ damage after ordinary healing.
+- [leaf:thornwood_work] The player can choose thornwood by growth, assay and installed flecks and earn wood and growth-scaled metal from slow completed harvesting.
+- [leaf:rhossak_renewal] The player can see rhossak bind to thornwood and renew the grove through rest and gathering, while bound seedless galled animals provide edible galls.
+- [leaf:wildlife_livelihood] The player can obtain useful food and material from mineral flora and fauna through ordinary work and encounter the distinct dangers of handling them.
+- [leaf:vent_competition] The player can manage wild vexxiss drinking and prying at vents, read their tracks, water poisoning and fire response, and obtain vexxith through tame shearing, with separate controls that stop active drinking or retaliation.
+- [leaf:connected_gas] From one spark the player sees connected vent gas burn across ground and water and leave toxic smoke, with clear gaps and sealed barriers stopping the flame.
+- [leaf:explosive_displacement] The player sees ignited vent gas burst dramatically and throw nearby goods through ExplosiveKnockback.
+- [leaf:filter_industry] The player studies the corroded rig and researches powered, cartridge-fed Filter-Works that turn tapped condensate into useful reagent and dangerous water into fresh water.
+- [leaf:supported_ecology] In their supported contexts the player encounters the neighbouring and Utinni cast, floating suush, Oomo meditation and lore, scanner readings, stalled terminator growth and the Scarlands aerosol response.
+- [leaf:settings_control] The player can find and use persistent feature settings, see when changes apply and toggle optional effects without losing saved stock or curing lasting harm.
+- [leaf:prepared_day] With shelter, gear and real supplies, the player can keep ordinary food, forestry, hauling and water work going through bloom while exposure and wild vent competition still require choices.
+- [leaf:cauldron_walk] The player can reload midway through Cauldron work, repeat the core work and change its order while keeping saved health, fluids, vents, grove binding and discovery.
 
 ## does not
 
@@ -42,6 +41,7 @@
 
 ## delegated
 
+- Warning interval settled by OWNER:1792108481222070856 at about one in-game hour.
 - Adopted root: record d_stage1_root, CONDUCTOR:1794804951784038130, evidence-for-ask. The exact text is in root.md.
 - Flagship prepared_livelihood: record d_flagship_prepared_livelihood, CONDUCTOR:1794817206876916259, evidence-for-ask.
 - Agent-derived acceptance scenes, supporting coverage and construction order implement the settled direction. No new owner words, waiver, signature or first-touch certification is supplied.

@@ -3,35 +3,35 @@
   "claims": [
     {
       "gap": "g1",
-      "evidence": "scenes.json: arrival_identity, falter_hour, ambient_routes, gas_chain, gas_displacement, routine_day and resume_walk each have hold owner_review and restore naming an individual RM_Cauldron_review_<scene> keeper, replay checkpoint, explicit owner-finished/released review end and verified entry recovery. tree.json retains their seven owner_part yes declarations."
+      "evidence": "tree.json retains all seven owner-review obligations. scenes.json holds arrival_identity, falter_hour, ambient_routes, gas_chain, gas_displacement, routine_day and resume_walk_second_order at named owner_review keepers with explicit release and journaled recovery. The second-order keeper lets the owner perform both orders after reloading."
     },
     {
       "gap": "g2",
-      "evidence": "sheet.md: does now carries leaf:cauldron_walk and expands leaf:vent_competition with water poisoning, fire/original-igniter response, identifiable expiring tracks and separate drink/retaliation cancellation."
+      "evidence": "sheet.md has a does line for cauldron_walk. The vent_competition line names vent drinking/prying, poison, fire response, identifiable tracks, tame shearing and separate live cancellation controls. tree.json and water_fire_tracks carry the full cause and timing."
     },
     {
       "gap": "g3",
-      "evidence": "tree.json: supported_ecology experience/scenario names all seven existing capabilities and their provider-owned intent. scenes.json: supported_integrations and optional_services cite only supported_ecology; sheet.md: does and pruning carry the leaf. State-only suush checking preserves owner-present visible-motion review."
+      "evidence": "supported_ecology states intent and player-facing effects for all seven supported integration and optional-service capabilities. supported_integrations and optional_services cite it, test their presence guards and use a state-only reading for suush flight."
     },
     {
       "gap": "g4",
-      "evidence": "scenes.json: mapgen_vents_gardens start/action/expect/control explicitly cover natural vents, safe arrival/separation, mixed states, blowout memory/reload, shore nettles, state-keyed rings, eligible wild non-tree replacement, protected cells, component orders, generation gates and idempotent vent generation. tree.json: mineral_forest scenario cites it. Counts/radii/chances are not pinned."
+      "evidence": "mapgen_vents_gardens cites mineral_forest and asserts production local-map creation of spaced natural vents, state-keyed rings, shore gardens and remembered blowouts. Asserted starting state, protected-cell and off controls, callback-order checks and idempotence distinguish it from the later sampler. Rates and spacing figures are observations."
     },
     {
       "gap": "g7",
-      "evidence": "scenes.json: falter_hour requires eskith flock in start, observes normal activity/resolved art and falter stillness/resumption in action/expect; two matched-state non-bloom weathers give different measured output, with ventWeatherEnabled-off control. tree.json: falter_warning scenario states these checks. No flock size, variant count or output multiplier is a bar."
+      "evidence": "falter_hour starts with an awake wild eskith flock and reads normal activity, stillness and resumption. It compares actual vent output in matched non-bloom weather states with a scaling-off control. falter_warning carries these readings and the owner-ruled interval."
     },
     {
       "gap": "g8",
-      "evidence": "scenes.json: water_fire_tracks starts an unfinished feature-issued AttackMelee, switches warden and attacks-igniter off independently, expects job-end at the first pawn job update before a further hit, and controls with stays-on and drinking-only-off arms. vent_competition retains independent walk/drink cancellation and points to that melee verdict. tree.json: vent_competition scenario/oracle/false_pass state the requirement."
+      "evidence": "water_fire_tracks starts with an unfinished feature-issued melee retaliation and requires it to end at the first pawn job update before another hit after each relevant switch is turned off. Enabled and vent-drink-only-off controls distinguish cancellation from natural completion or cancelling the wrong job."
     },
     {
       "gap": "g9",
-      "evidence": "tree.json: thornwood_work has no age-coat clause or acceptance dependency. scenes.json: trunk_coat_check is exploration with a question, no requirement and no coverage exercises; UNBUILT has no core verdict. sheet.md: open explains absent/unopened coat versus required installed flecks. plan.md retains the separate design/build item without opening scope."
+      "evidence": "trunk_coat_check asks an independent exploration question with no requirement or coverage exercises. UNBUILT has no core verdict. sheet.md names the absent, unopened coat and the required installed assay flecks. mineral_forest and thornwood_work are decided without coat availability."
     },
     {
       "gap": "g11",
-      "evidence": "scenes.json: material_routes normally places/builds/opens plate-only door, completes dedicated bottle/bucket/barrel and suit/helmet recipes, traces ingredients/new outputs and uses them, with forbidden-stuff/missing-input/incomplete-work controls. ambient_routes includes crafted gear and exposed/protected player, visitor and hostile subjects under ambient acid. tree.json: ambient_protection scenario and sheet.md does state these routes. Heat-insulation numeric readback remains advisory under the independent criterion reading."
+      "evidence": "material_routes requires normal placement, construction and opening of the vexxith door, actual dedicated container and suit/helmet bills and use of their outputs, plus matched ambient-acid ship parts with hull-liner, vexxith and exposed ordinary arms. ambient_routes tests crafted gear and exposed/protected subjects across factions. Declared heat-insulation and hull figures remain regression readings."
     }
   ]
 }

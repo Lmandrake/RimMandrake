@@ -264,6 +264,17 @@
         "infrastructure/state/items/CAULDRON_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER.md"
       ],
       "text": "Reworked all eight blocking experience gaps g1,g2,g3,g4,g7,g8,g9,g11 against rm-coverage-judge-1794844087 in one batch. Added seven planned owner-review holds, sheet walk and full vexxiss behaviour, supported_ecology intent, causal local map-generation scene, required eskith/weather-output observation, defined live retaliation cancellation, separate nonaccepting coat exploration and normal material acquisition/use with all-faction ambient acid. Preserved six advisory findings and all owner rulings; no numeric tuning or variant-count demand is promoted. Eighteen leaves, thirty-six planned scenes, five showcases and sixty-seven mandatory capabilities. Updated the existing script item, without implementing or running it. Prior exam is historical and a fresh Stage-4 exam must follow launcher acceptance. No coverage signature or runtime certification."
+    },
+    {
+      "id": "d_stage3_reopen",
+      "speaker": "agent",
+      "text": "Carried the settled player promises into six-part bars and converted the existing observer instrument into a regression check. Pinned the current floor without applying next-version conversions. The short routine-day and second-order scenes retain separate owner-review keepers. Existing scene scripts and live evidence remain pending. The current tree and sheet need a fresh independent exam at Stage 4.",
+      "source": [
+        "design/concepts/Cauldron/coverage_fixes.json",
+        "design/concepts/Cauldron/plan.md",
+        "src/RimMandrake/rimflow/concept_floor.json",
+        "design/specs/2026-11-21-guiding-principles/conversion_list.md"
+      ]
     }
   ],
   "asks": [
@@ -1565,7 +1576,7 @@
       "source": [
         "ITEM:DARK_FLORA_FIX_WILTS_WITHOUT_A_SUN",
         "src/RimMandrake/Cauldron/Defs/ThingDefs_Plants/RM_CauldronFlora.xml",
-        "design/Jawa/worldbuilding/biomes/cauldron.md"
+        "design/concepts/Cauldron/design.md"
       ],
       "speaker": "agent",
       "status": "resolved",
@@ -3796,5 +3807,63 @@
       "g14"
     ],
     "exam_status": "Prior exam invalidated by changed tree and sheet; fresh Stage 4 required."
-  }
+  },
+  "owner_elsewhere_reviewed": [
+    {
+      "source": "OWNER:1792619046168516860",
+      "not_design_input": "Titan passage belongs to the separate roster item CAULDRON_TITAN_POPULATE_POT_WITHOUT_A_LID. The general direction gives no Cauldron creature or passer choice for these settled bars."
+    },
+    {
+      "source": "OWNER:1792851925476725922",
+      "not_design_input": "Instruction to update pipeline tuning and enact it. It supplies no Cauldron play requirement."
+    },
+    {
+      "source": "OWNER:1793237487903810438",
+      "not_design_input": "Soil item seat reassignment during the FOUNDRY cutover. Existing kept soil art remains governed by its own ruling."
+    },
+    {
+      "source": "OWNER:1793237487986579977",
+      "not_design_input": "Titan-passage item seat reassignment during the FOUNDRY cutover."
+    },
+    {
+      "source": "OWNER:1793682010877115054",
+      "not_design_input": "FOUNDRY retirement reassigns the enrichment live proof item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682010927337898",
+      "not_design_input": "FOUNDRY retirement reassigns the enrichment visuals item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682011689732721",
+      "not_design_input": "FOUNDRY retirement reassigns the assay flecks item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682012932979787",
+      "not_design_input": "FOUNDRY retirement reassigns the kept-art digest item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682014120316571",
+      "not_design_input": "FOUNDRY retirement reassigns the mechanics item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682014376783950",
+      "not_design_input": "FOUNDRY retirement reassigns the soils item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682014492589941",
+      "not_design_input": "FOUNDRY retirement reassigns the roster boundary item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682014762470745",
+      "not_design_input": "FOUNDRY retirement reassigns the vent enrichment item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682014774317076",
+      "not_design_input": "FOUNDRY retirement reassigns the Titan passage item to BENCH. The card settles the seat."
+    },
+    {
+      "source": "OWNER:1793682014883166800",
+      "not_design_input": "FOUNDRY retirement reassigns the trunk deposits item to BENCH. The card settles the seat."
+    }
+  ]
 }
