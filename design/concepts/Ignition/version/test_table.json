@@ -606,11 +606,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 44.96,
+    "seconds": 44.83,
     "last": "IGNITION_SELFTEST: PASS (11/11 checks passed)",
-    "at": "2026-12-08T22:15:30Z",
+    "at": "2026-12-10T13:16:52Z",
     "result": "PASS",
-    "build": "eeddf9d34933f91aeddd",
+    "build": "58d9c958e98163636d55",
     "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
     "margins": []
    },
@@ -1031,11 +1031,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.31,
+    "seconds": 0.24,
     "last": "HANDOFF_CENSUS: PASS (8 of 8 rows hold; 7 effects, 1 declarations)",
-    "at": "2026-12-10T10:44:50Z",
+    "at": "2026-12-10T13:16:53Z",
     "result": "PASS",
-    "build": "dfd1d03956804df944bc",
+    "build": "35c0688ae0f6b76cb91b",
     "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
     "margins": []
    },
