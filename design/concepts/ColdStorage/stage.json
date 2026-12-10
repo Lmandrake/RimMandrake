@@ -2,9 +2,17 @@
  "aliases": [],
  "budget": {
   "cap": 4000000,
-  "charges": [],
+  "charges": [
+   {
+    "at": "2026-12-10T17:22:58Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796922595",
+    "stage": 0,
+    "tokens": 1008850
+   }
+  ],
   "reserve": 60000,
-  "spent": 0
+  "spent": 1008850
  },
  "history": [
   {
@@ -12,14 +20,65 @@
    "stage": 0,
    "what": "init",
    "why": "stage 0, budget 4000000 (reserve 60000)"
+  },
+  {
+   "at": "2026-12-10T17:10:34Z",
+   "stage": 0,
+   "what": "open",
+   "why": "run rm-role-designer-1796922595, stage 0, budget 4000000"
+  },
+  {
+   "at": "2026-12-10T17:23:03Z",
+   "stage": 1,
+   "what": "close",
+   "why": "run rm-role-designer-1796922595: stage 0 done"
   }
  ],
  "item": "COLDSTORAGE_DESIGN_FIRST_TOUCH",
  "mod": "ColdStorage",
  "recovery": [],
- "results": [],
+ "results": [
+  {
+   "at": "2026-12-10T17:23:02Z",
+   "inputs": {
+    "exam": null,
+    "floor": null,
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": null,
+    "scenes": null,
+    "sheet": null,
+    "tree": null
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_grounding.md": "9b8a83e5bcde9e847cf26932c06ef132b8fc570b2f0d42badfced030e4288fea",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "35508127b084e3cbde3f5bfc85e7a555ed944aee",
+    "floor": "35508127b084e3cbde3f5bfc85e7a555ed944aee",
+    "root": "35508127b084e3cbde3f5bfc85e7a555ed944aee",
+    "scenes": "35508127b084e3cbde3f5bfc85e7a555ed944aee",
+    "sheet": "35508127b084e3cbde3f5bfc85e7a555ed944aee",
+    "tree": "35508127b084e3cbde3f5bfc85e7a555ed944aee"
+   },
+   "quick_look": {
+    "offer": true,
+    "scene": "small list with Cold Storage and Cuisine: a 25 C room where each cooling unit (supply unit, wall unit, chamber, cryo unit) holds meat beside meat on the floor, the evaporative crock in dry air, and a Kludged stasis locker; he sees whether the units read as fridges of ours and which experience he pictures as the mod",
+    "settles": [
+     "a_root"
+    ]
+   },
+   "run": "rm-role-designer-1796922595",
+   "stage": 0,
+   "summary": "Stage 0 read of ColdStorage on its own (his word of 2026-12-10, filed as OWNER:1796922831599479798 on COLDSTORAGE_DESIGN_FIRST_TOUCH because no ledger event carried it). Inventory: 21 capabilities, every one built and offline-proven (selftest_coldstorage.py 214 passed 0 failed, 2026-12-10 09:13 PST), none run live. The home of the cooling ladder is settled (d_ladder_home): RSW_CoolingUnits.xml stays in Cuisine's package and ColdStorage claims that one file through design/concepts/ColdStorage/code_home.json, the pipeline's form for a mod built inside another's folder; the readiness row 'Two packages' no longer blocks. Cuisine's carbon press, Rakatan skin, dishes and VCE reskin, TheSump's tar vat and RUT's loot stay their mods' (neighbours). Script audit: the live proof is C# in the shipped DLL, A2 stages a locker grade no player finds, A6 has no control, and the crock, frost-up, settings-off and Cuisine-absent cases are unstaged. One draft ask for stage 1: the root, fridge parity against the whole preservation line his 2026-10-26 words name. Stage 1 should offer a live walk first (the mod has code)."
+  }
+ ],
+ "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 0,
+ "stage": 1,
  "status": "ready"
 }
