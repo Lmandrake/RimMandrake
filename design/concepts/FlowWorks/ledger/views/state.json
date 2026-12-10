@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "7f2e61a263dad5e8c475972f4c49f933b85994d0800b12784441d2c6c9f10236",
+  "body_sha256": "5fa0f03aa79e23a92a2055485a02dbc3a10169c9611da30c2941bb849bc9726a",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -55,7 +55,7 @@
    "HOLDER.run-1795954221": 3372,
    "HOLDER.run-1796630038": 11260,
    "HOLDER.run-1796662380": 951,
-   "HOLDER.run-1796871856": 3442,
+   "HOLDER.run-1796871856": 8013,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1459,10 +1459,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1796871856",
-   "done": "Stage 3 exits met; live plan c0b87a9436; 49 changed stage-6 checks PASS as early rows (bb7a6adf30, bd0f57d466)",
-   "next": "run the game-side mutation census with the repaired copy (b208d8a9c7) and commit version/mutation_census.json",
-   "ruled_out": "the ArchBig driver read LCB as flyer flight: EK knockback is no flyer; LCB ran and passed",
-   "ts": "2026-12-10T06:26:40Z"
+   "done": "Stage 3 exits met; live plan; 49 changed stage-6 checks PASS as early rows; census copy fixed; census runs on unit rm-fw-mutation-census",
+   "next": "Stage 6 driver: stage the visit-2 walk save so build_match counts the early rows",
+   "ruled_out": "census sibling scanners (14 of 26) lose to copying all of src (23 of 26)",
+   "ts": "2026-12-10T10:10:37Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1914,7 +1914,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2214,
+  "events": 2228,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8160,7 +8160,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-10T06:26:40Z",
+   "last": "2026-12-10T10:10:37Z",
    "lease": "run-1796871856",
    "released": false,
    "token": 76
