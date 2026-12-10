@@ -247,10 +247,17 @@
     "ref": "run rm-role-designer-1794861312",
     "stage": 3,
     "tokens": 500000
+   },
+   {
+    "at": "2026-12-10T04:26:29Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796876059",
+    "stage": 3,
+    "tokens": 867259
    }
   ],
   "reserve": 60000,
-  "spent": 12518230
+  "spent": 13385489
  },
  "coverage_releases": [
   {
@@ -805,11 +812,28 @@
    "stage": 3,
    "what": "retry",
    "why": "run rm-role-designer-1794861312 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-10T04:15:24Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "12518230 of 4000000 spent; run rm-role-designer-1796876059 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-10T04:15:24Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1796876059, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-10T04:26:31Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1796876059: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
  "mod": "Contagion",
- "pending_decision": "root validation: concept_tree.py gate refuses on two counts, 'root is not VALIDATED (state: is DRAFT)' and 'no coverage signature'. The walk design/validation_walks/RimMandrake/Contagion.md was never validated before stage 3 wrote the tree, so the write that stamps root_hash must reopen stages 3 and 4 (designer_lock.md step 1); validating binds north-star bars, which is his word only. Carried for the stage-3 rework in the same pass: coverage verdict rm-coverage-judge-1794788108 (not_covered, advisory: uncalibrated brief) lists 31 gaps g1-g31, every one return_to 3. 30 call their criterion sound and are Designer fixes: g1 shelter_in_lead has no colonist-shelter behaviour behind it; g2 Coalescence absorption control; g3 genome_brings_tissue stages no wanted part or miss; g4 tells control; g5 showcases claim capabilities their scenes never touch; g6 cast_lives_here passes with half the cast absent; g7 sunbeam_weapon firing; g8 visitor dose, leaker exemption, reactive sprint target; g9 Repulsor sky and beam capture; g10 flora flesh and haze baseline; g11 wombpod_hatch; g12 birth_safety; g13 genome extract/inject/gestation/natural_match parts, c_open_fixes asserted first; g14 helix_trade, draftprint and contract parts; g15 bloom, burn_clock, unfinished parts; g16 biome-def parts and RustPuff guard; g17 wrecks; g18 scanner_payload coverage_rest; g19 legacy_placement_worker coverage_rest; g20 flyer flip-book claim for four flyers; g21 settings switch list; g22 flora yields and inedibility; g23 refuge_is_shade and one_dash_at_cost contract defects; g24 walk restore reloads the wrong save; g25 sheet does-list lacks the walk leaf; g26 coalescence_formation is only ever placed by hand; g28 touched exposure beyond open Bloom and touched_reads_early; g29 mulched_soil never built into soil; g30 zhooliza has no leaf, scene or owed build item; g31 preburn_dive counter-movement and bodyprints ridge husks. g27 (limb_still_grows and the five limbs) calls its criterion flawed and goes to the criteria fixer; it also collides with his 2026-11-15 ruling (OWNER:1794772416196929336) that the grown-limb work is not in 0.1.0, so stage 3 should take limb_still_grows out of the 0.1.0 tree rather than repair it. Stage 3 writes coverage_fixes.json against rm-coverage-judge-1794788108 claiming each gap it fixes.",
  "recovery": [],
  "results": [
   {
@@ -1087,12 +1111,46 @@
    "why": [
     "no result.json (a closing message is not a result)"
    ]
+  },
+  {
+   "at": "2026-12-10T04:26:30Z",
+   "inputs": {
+    "exam": "5980bdb1c7dbfbbd4ab8a4da9ebaeb77f8e2f65d017a6e2763dc921ce3ec4221",
+    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
+    "scenes": "0c8a42acbfb3d96b4af9d7b6195cd172f6a5bb0ddeadff74be572c10134a5f42",
+    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
+    "tree": "f7de2ecb28de24b17e1730490da2a21f26da1441d960173a64d30697eb2b9579"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "16874443cd857c00de93f75737dc54de2c61c6f5",
+    "floor": "16874443cd857c00de93f75737dc54de2c61c6f5",
+    "root": "16874443cd857c00de93f75737dc54de2c61c6f5",
+    "scenes": "16874443cd857c00de93f75737dc54de2c61c6f5",
+    "sheet": "16874443cd857c00de93f75737dc54de2c61c6f5",
+    "tree": "16874443cd857c00de93f75737dc54de2c61c6f5"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "This run rewrote the design text only; no question is put to him, and the live walk is already offered through the scenes."
+   },
+   "run": "rm-role-designer-1796876059",
+   "stage": 3,
+   "summary": "Stage 3 rework. tree.json was stale on two counts: it carried old-kind leaves (experience/false_pass/red), which the writer now refuses for a mod, and its floor stamp predated the current concept_floor.json. Rewrote all 25 leaves as six-part bars under the same ids (scenes' requirements still bind), walk_red_lid as the one whole bar, with 8 checks, 13 rules and 9 argued meetings; concept_tree.py write PASS, lint (Gate A) PASS, showcases accepted (4). Scope follows his rulings in record.json: the Coalescence, Grown Limbs and Helix trade are 0.2.0 and switched off (R_scope, C_deferred_off); Repulsor, Dive and Bodyprints stay. The Designer Cleanse proposal was not applied (cleanse_plan.py check reads CHANGED_SINCE_APPROVAL). Def-read leaves now state player experiences, with def reads in sees and checks. sheet.md: every bar on a does line; floor and advisory tags moved off it. plan.md: stale Coalescence/limb lines corrected, offline simulation answer and Early look line added. record.json: owner_elsewhere_reviewed (7) and old_rulings_reviewed (2, homed in R_naming). The root-validation return in the packet is settled: the walk was validated at db22459dac (d_walk_bars_delegated), and coverage_fixes.json already claims the 25 gaps of the latest verdict rm-coverage-judge-1794821839; the 1794788108 gaps were claimed by run rm-role-designer-1794819648."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 3,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }
