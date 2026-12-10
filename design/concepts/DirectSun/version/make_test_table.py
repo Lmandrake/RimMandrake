@@ -224,7 +224,7 @@ ORDER = {"4-5": 1, "6": 2, "8": 3}
 BARS_BASE = []
 for bid, dec, sup in BARS:
     src = "tree" if bid in LEAVES else "record"
-    BARS_BASE.append(dict(id=bid, source=src, kind=("live" if LEAVES[bid].get("live_only") else "offline_first")
+    BARS_BASE.append(dict(id=bid, source=src + ".json", kind=("live" if LEAVES[bid].get("live_only") else "offline_first")
                           if src == "tree" else "inventory",
                           proves_at=max((T[d]["stage"] for d in dec), key=lambda s: ORDER[s]), decides=dec, supports=sup,
                           offline_decides=[d for d in dec if T[d]["kind"] == "offline"]))

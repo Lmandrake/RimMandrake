@@ -1,7 +1,7 @@
 {
  "mod": "DirectSun",
  "version": "0.1.0",
- "made": "2026-12-06T09:10:40Z",
+ "made": "2026-12-10T21:42:29Z",
  "made_by": "design/concepts/DirectSun/version/make_test_table.py (no model)",
  "stages": {
   "4-5": "offline",
@@ -1346,7 +1346,7 @@
  "bars": [
   {
    "id": "inv_direct_sun_heat",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1368,7 +1368,7 @@
   },
   {
    "id": "inv_fixed_sun",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1386,7 +1386,7 @@
   },
   {
    "id": "inv_cover",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1403,7 +1403,7 @@
   },
   {
    "id": "inv_wall_lee",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1423,7 +1423,7 @@
   },
   {
    "id": "inv_standing_lee_casters",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1438,7 +1438,7 @@
   },
   {
    "id": "inv_tree_crowns",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1457,7 +1457,7 @@
   },
   {
    "id": "inv_shade_readable",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1474,7 +1474,7 @@
   },
   {
    "id": "inv_drawn_crown_shadow",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "8",
    "decides": [
@@ -1492,7 +1492,7 @@
   },
   {
    "id": "inv_mountain_shade",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1514,7 +1514,7 @@
   },
   {
    "id": "inv_air_heat",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1532,7 +1532,7 @@
   },
   {
    "id": "inv_moving_shade",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1549,7 +1549,7 @@
   },
   {
    "id": "inv_shade_hop",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1566,7 +1566,7 @@
   },
   {
    "id": "inv_sand_glare",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1584,7 +1584,7 @@
   },
   {
    "id": "inv_mirage",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1601,7 +1601,7 @@
   },
   {
    "id": "inv_shade_haze",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1619,7 +1619,7 @@
   },
   {
    "id": "inv_sun_pathing",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1636,7 +1636,7 @@
   },
   {
    "id": "inv_decoy_tarp",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1654,7 +1654,7 @@
   },
   {
    "id": "inv_shade_lessons",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "4-5",
    "decides": [
@@ -1673,7 +1673,7 @@
   },
   {
    "id": "inv_sky_light",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1691,7 +1691,7 @@
   },
   {
    "id": "inv_settings",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1711,7 +1711,7 @@
   },
   {
    "id": "inv_legacy_strip",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "4-5",
    "decides": [
@@ -1728,7 +1728,7 @@
   },
   {
    "id": "inv_shade_takes_light",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -1749,7 +1749,7 @@
   },
   {
    "id": "sun_felt_by_height",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "offline_first",
    "proves_at": "6",
    "decides": [
@@ -1767,7 +1767,7 @@
   },
   {
    "id": "sun_stands_still",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "offline_first",
    "proves_at": "6",
    "decides": [
@@ -1785,7 +1785,7 @@
   },
   {
    "id": "cover_takes_sun",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1803,7 +1803,7 @@
   },
   {
    "id": "solid_things_cast_lee",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1822,7 +1822,7 @@
   },
   {
    "id": "crowns_shade_ground",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1841,7 +1841,7 @@
   },
   {
    "id": "mountain_long_shadow",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1865,7 +1865,7 @@
   },
   {
    "id": "mountain_band_drawn",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1883,7 +1883,7 @@
   },
   {
    "id": "shade_takes_light",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1905,7 +1905,7 @@
   },
   {
    "id": "shade_readable",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1922,7 +1922,7 @@
   },
   {
    "id": "animals_dash_shade",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1939,7 +1939,7 @@
   },
   {
    "id": "colonists_keep_to_shade",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -1956,7 +1956,7 @@
   },
   {
    "id": "sand_glare",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "offline_first",
    "proves_at": "6",
    "decides": [
@@ -1974,7 +1974,7 @@
   },
   {
    "id": "one_rule_every_map",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "offline_first",
    "proves_at": "6",
    "decides": [
@@ -1997,7 +1997,7 @@
   },
   {
    "id": "switches_off_cleanly",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [
@@ -2017,7 +2017,7 @@
   },
   {
    "id": "whole_camp_under_the_mountain",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live",
    "proves_at": "6",
    "decides": [

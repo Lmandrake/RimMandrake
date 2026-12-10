@@ -307,6 +307,13 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The judge beside the run
 
+- **bar-source-aliases-build-the-room.**
+  The look reader resolves bar sources `record` and `tree` to `record.json` and `tree.json` at the judged commit,
+  prints the form repair, reads the bar's words and builds the room. A change to either resolved file owes a new
+  look. This guards the three DirectSun looks stopped before room construction by a missing `.json` suffix.
+- **bar-source-labels-are-not-files.**
+  The look reader reads JSON file sources, including `tree.json + record.json`, and keeps `OWNER:<id>` and prose
+  sources as provenance labels. Labels use the bar's supplied text or id and cause no `git show` of a label.
 - **the-room-holds-only-its-allowed-list.**
   A room built for a look holds the files of its kind's allowed list at the judged commit and no other file.
   (Planted: a `polish.md` line with an earlier verdict, a folder of an earlier blind cycle and a `fault_*.patch` in

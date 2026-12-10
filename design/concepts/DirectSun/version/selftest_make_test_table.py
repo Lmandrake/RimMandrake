@@ -42,6 +42,7 @@ def main():
     for cid in ("C_no_biome_input", "C_cast_length"):
         assert tests[cid]["new"] and tests[cid]["owed_by"], tests[cid]
     cover_scene_entry_is_detected()
+    bar_sources_name_files()
     reader_reads_the_table()
     print("ALL PASS")
 
@@ -61,6 +62,13 @@ def cover_scene_entry_is_detected():
 
     with patch("builtins.open", open_without_cover_entry):
         assert maker()["out"]["tests"][row]["entry_written"] is False, row
+
+
+def bar_sources_name_files():
+    # A source is read with git show by the blind look; a bare record stopped three real looks.
+    for bar in maker()["out"]["bars"]:
+        assert bar["source"] in ("record.json", "tree.json"), bar
+        assert (HERE.parent / bar["source"]).is_file(), bar
 
 
 def reader_reads_the_table():

@@ -1452,6 +1452,41 @@ class FakeGameLock:
         self.current[game] = prev_holder
 
 
+def t_bar_source_aliases_build_the_room():
+    """Guard the observed DirectSun real_stop: a missing suffix must not spend a look."""
+    root, _, tt = _make_mod_repo()
+    prefix = "design/concepts/%s/" % MOD
+    commit_file(root, prefix + "record.json", json.dumps({"inventory": [{"id": "B1", "what": "record words"}]}))
+    commit_file(root, prefix + "tree.json", json.dumps({"leaves": [{"id": "B2", "what": "tree words"}]}))
+    tt["bars"] = [{"id": "B1", "source": "record", "decides": ["B1"]},
+                  {"id": "B2", "source": "tree", "decides": ["B1"]}]
+    sha = commit_file(root, prefix + "version/test_table.json", json.dumps(tt))
+    table, scope, words = JB.look_inputs(root, MOD, "blind_round", sha)
+    room = tempfile.mkdtemp(prefix="alias_room_", dir=_TMP)
+    JB.build_room(root, sha, MOD, "blind_round", room, scope, test_table=table, bars=words)
+    ok(words == {"B1": "record words", "B2": "tree words"},
+       "bar-source-aliases-build-the-room: record and tree read the committed JSON words and build a room")
+    later = commit_file(root, prefix + "record.json",
+                        json.dumps({"inventory": [{"id": "B1", "what": "changed record words"}]}))
+    ok(JB._item_touched_since(root, MOD, tt, {b["id"]: b for b in tt["bars"]}, "B1", sha, later) is True,
+       "bar-source-aliases-build-the-room: a changed aliased file owes another look")
+
+
+def t_bar_source_labels_are_not_files():
+    root, _, tt = _make_mod_repo()
+    prefix = "design/concepts/%s/" % MOD
+    commit_file(root, prefix + "record.json", json.dumps({"inventory": [{"id": "B1", "what": "record words"}]}))
+    commit_file(root, prefix + "tree.json", json.dumps({"leaves": [{"id": "B2", "what": "tree words"}]}))
+    tt["bars"] = [{"id": "B1", "source": "record.json"},
+                  {"id": "B2", "source": "tree.json + record.json"},
+                  {"id": "B3", "source": "OWNER:example", "text": "owner words"},
+                  {"id": "B4", "source": "the owner's walk", "text": "walk words"}]
+    sha = commit_file(root, prefix + "version/test_table.json", json.dumps(tt))
+    _, _, words = JB.look_inputs(root, MOD, "blind_round", sha)
+    ok(words == {"B1": "record words", "B2": "tree words", "B3": "owner words", "B4": "walk words"},
+       "bar-source-labels-are-not-files: JSON paths, combined sources, OWNER provenance and prose keep their words")
+
+
 def t_the_room_holds_only_its_allowed_list():
     root, sha, tt = _make_mod_repo()
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
@@ -5050,6 +5085,7 @@ def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
     tests = [t_only_rejects_unknown_test_names,
+             t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
              t_a_blind_round_owes_only_the_round_scope,
              t_no_card_look_starts_under_an_uncalibrated_brief,

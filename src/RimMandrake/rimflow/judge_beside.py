@@ -3162,6 +3162,20 @@ def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=N
     return prior
 
 
+def _bar_source_paths(bar):
+    """File sources for the look: repair the two known bare names; provenance labels are not paths."""
+    import maturation as M
+
+    paths = []
+    for source in M._sources(bar):
+        if source in ("record", "tree"):
+            print("NOTE (form, repaired): bar source %s -> %s.json" % (source, source))
+            source += ".json"
+        if not source.startswith("OWNER:") and source.endswith(".json"):
+            paths.append(source)
+    return paths
+
+
 def _item_touched_since(root, mod, tt, table_bars, item, p_sha, commit, extra_paths=()):
     """-> False (nothing the line item's checks read changed between `p_sha` and `commit`), True, or None (unreadable).
     The same reading as overmeasure's look relation (`rerun_relation`, which reads a shared entry file by the entry's own
@@ -3176,7 +3190,7 @@ def _item_touched_since(root, mod, tt, table_bars, item, p_sha, commit, extra_pa
     if not p_sha or not commit:
         return None
     prefix = "design/concepts/%s/" % mod
-    whole = [prefix + source for source in M._sources(table_bars[item])] + list(extra_paths)
+    whole = [prefix + source for source in _bar_source_paths(table_bars[item])] + list(extra_paths)
     if whole:
         t = RC.git_touched(root, whole)(p_sha, commit)
         if t is not False:
@@ -3218,7 +3232,7 @@ def prior_blind_passed_bars(root, mod, commit, table=None):
         p_sha = prev.get("commit")
         if not p_sha:
             continue
-        if not _scope_read_paths(table, [item]) and not M._sources(table_bars[item]):
+        if not _scope_read_paths(table, [item]) and not _bar_source_paths(table_bars[item]):
             continue
         if _item_touched_since(root, mod, table, table_bars, item, p_sha, commit) is False:
             passed.add(item)
@@ -3278,7 +3292,7 @@ def _prior_later_stage_bars(root, mod, commit, table=None):
     for item, p_sha in later.items():
         if item not in table_bars or not p_sha:
             continue
-        if not _scope_read_paths(table, [item]) and not M._sources(table_bars[item]):
+        if not _scope_read_paths(table, [item]) and not _bar_source_paths(table_bars[item]):
             if RC.git_touched(root, [prefix + "version/test_table.json"])(p_sha, commit) is False:
                 settled.add(item)
             continue
@@ -3296,7 +3310,7 @@ def _bar_words(root, mod, commit, tt, items):
     for item in items:
         bar = table_bars.get(item) or {}
         words = bar.get("text")
-        for source in M._sources(bar):
+        for source in _bar_source_paths(bar):
             doc = _commit_json(root, commit, prefix + _check_safe_rel(source))
             words = M._node_words(doc, item) or words
         bars[item] = words or item
@@ -3323,7 +3337,7 @@ def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=No
     def reads(item, prev):
         if not prev.get("commit"):
             return None
-        if not _scope_read_paths(tt, [item]) and not M._sources(table_bars[item]):
+        if not _scope_read_paths(tt, [item]) and not _bar_source_paths(table_bars[item]):
             return None
         return _item_touched_since(root, mod, tt, table_bars, item, prev["commit"], commit)
     owed = compute_scope(items, round_scope=scope["in"], last_passes=last_passes, walk_passes=earlier,
