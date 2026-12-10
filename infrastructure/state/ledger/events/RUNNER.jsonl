@@ -14913,3 +14913,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-10T08:34:37Z","tsn":1796891677993603190}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","result":"broken","detail":"Ops alarm MATURATION_PAUSED: maturation.paused = 4 mods (MEASURED), line > 0","ts":"2026-12-10T08:34:56Z","tsn":1796891696795217052}
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_MOD_PAUSED_FYEB_TQUY","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-10T08:35:09Z","tsn":1796891709778926304}
+{"seat":"RUNNER","event":"note","id":"OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM_MSKC","text":"ops_watch: cleared at 2026-12-10T08:46:30Z (maturation.list_idle_room_held now 0)","ts":"2026-12-10T08:47:35Z","tsn":1796892455244080601}
