@@ -2496,7 +2496,10 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
     # Strip 1: fresh water (WaterShallow), Strip 2: salt water (WaterOceanShallow), Strip 3: soil + Filth_Fuel control
     fresh_z, sea_z, fuel_z = AZ0 + 2, AZ0 + 10, AZ0 + 16
-    B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,14,1;WaterOceanShallow:%d,%d,16,1" % (AX0 + 4, fresh_z, AX0 + 4, sea_z))
+    # each strip three rows deep (z - 1 .. z + 1): a cut wire's seeded wander lays its live tips a row off the mast's line,
+    # and a one-row strip left every live tip on dry ground in 2 of 8 runs (ArchSmall, visit 1 of 0.4.0, 2026-12-10:
+    # tips on rows 181 and 183 beside water on row 182; the mod then rightly electrified nothing)
+    B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,14,3;WaterOceanShallow:%d,%d,16,3" % (AX0 + 4, fresh_z - 1, AX0 + 4, sea_z - 1))
     B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
         AX0 + 1, fresh_z, AX0 + 2, fresh_z, AX0 + 3, fresh_z, AX0 + 9, fresh_z), faction="player")
     B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
@@ -2521,13 +2524,26 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     B.ticks(4)
     B.ap("poll")
     B.ticks(10)
+    # the valid opportunity: a live tip of the fresh line's cut mast lies in water (else the row has nothing to read)
+    abt = anchors_by_pos(B.ap("census"))
+    tips = [we.get("now") or we.get("laid") for f in (abt.get(pairs[0][0]) or {}).get("fallen") or [] for we in f.get("wireEnds") or []]
+    wet = [tp for tp in tips if tp and B.ap("liquidat:%d,%d" % (int(math.floor(tp[0])), int(math.floor(tp[1])))).get("conductivity") not in (None, "None")]
+    fresh_live_mast = (abt.get(pairs[0][0]) or {}).get("fallenLive") is True
+    if os.environ.get("GSS_PLANT_EL") == "liquidoff":    # the known-bad state for the row's own red: the water is not electrified
+        B.ap("set:electrifiedLiquidEnabled=false")
+        B.ticks(4)
     liq = B.ap("liquid")
     fresh_probe = B.ap("liquidat:%d,%d" % (AX0 + 7, fresh_z))
     sea_probe = B.ap("liquidat:%d,%d" % (AX0 + 10, sea_z))
     fuel_probe = B.ap("liquidat:%d,%d" % (AX0 + 7, fuel_z))
-    V.row(rows, "EL1_fresh_electrified_and_inspect",
-          "PASS" if (fresh_probe.get("live") and "Electrified:" in (fresh_probe.get("inspect") or "")) else "FAIL", "MOD",
-          {"liquid": liq, "fresh": fresh_probe})
+    if not (wet and fresh_live_mast):
+        V.row(rows, "EL1_fresh_electrified_and_inspect", "UNMEASURED", "SITE",
+              {"why": "no live tip of the fresh line lies in water: no valid opportunity", "tips": tips, "wetTips": wet,
+               "fallenLive": fresh_live_mast, "fresh": fresh_probe})
+    else:
+        V.row(rows, "EL1_fresh_electrified_and_inspect",
+              "PASS" if (fresh_probe.get("live") and "Electrified:" in (fresh_probe.get("inspect") or "")) else "FAIL", "MOD",
+              {"liquid": liq, "fresh": fresh_probe, "wetTips": wet})
     V.row(rows, "EL1_sea_reaches_farther_than_fresh",
           "PASS" if (sea_probe.get("conductivity") == "Strong" and sea_probe.get("reach", 0) > fresh_probe.get("reach", 0)) else "FAIL", "MOD",
           {"sea": sea_probe, "fresh": fresh_probe})

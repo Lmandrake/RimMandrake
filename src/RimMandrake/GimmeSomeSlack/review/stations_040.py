@@ -1,0 +1,188 @@
+"""stations_040.py -- the stations of Gimme Some Slack 0.4.0's walk (its new bars that a person can see and act on), staged on the
+walk map that is up, read once and captured (in-game visit 1 of 0.4.0, item RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR).
+python.exe, the game's bridge held, the walk small list (Gimme Some Slack; no FlowWorks needed).
+
+    python.exe src\\RimMandrake\\GimmeSomeSlack\\review\\stations_040.py <out dir> [--no-stage | --stage-only]
+
+Everything sits on the free middle ground of the walk map (x 100-172, z 104-139), clear of stations 12-14 (x 99-131, z <= 102),
+15-17 (z >= 143) and 28 (x >= 175). Each plot is read first: a plot that holds a building or a pawn is not staged (COULD NOT LOOK).
+  49  shock floor laid like a floor: two strips of RM_ShockFloor across a path, each on a battery and a power switch. North strip:
+      switch closed, the floor sparks and zaps a crosser (the message names the body). South strip: switch open, dead and harmless.
+  50  a live wire electrifies water: two cut overhead wires, each from a battery-fed mast; one falls into a fresh-water pond, one
+      into a strip of shallow sea. The water around the live tips is electrified (inspect: 'Electrified: live wire at ...'), and
+      the sea's reach is longer than the pond's. A switch in the pond line cuts it.
+  51  wire work is a colonist job: three masts with no wire between them and a battery at the west one. Linking or unlinking a
+      wire orders a job that a colonist walks to and does; the wire carries power only once it is strung.
+Prints one row per read: PASS / FAIL / COULD NOT LOOK. Exit 0 all PASS, 1 any FAIL, 2 could not stage or read."""
+import json
+import os
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GSS = os.path.dirname(HERE)
+sys.path[:0] = [GSS, os.path.join(GSS, "northstar"), os.path.join(os.path.dirname(GSS), "Utils")]
+import validation as V  # noqa: E402
+import validation_aerial as VA  # noqa: E402
+from modcheck import reviewmap as RM  # noqa: E402
+
+FX, FZ = 102, 106                                # station 49: shock floor strips on rows FZ + 2 (live) and FZ + 6 (dead)
+F_RECT = (FX - 1, FZ, 20, 9)
+LIVE_ROW, DEAD_ROW = FZ + 2, FZ + 6
+FLOOR = 10                                       # cells of floor per strip
+WX, WZ = 102, 118                                # station 50: pond on rows WZ+3..WZ+5, sea on rows WZ+13..WZ+15
+W_RECT = (WX - 1, WZ, 32, 21)
+POND_Z, SEA_Z = WZ + 4, WZ + 14
+JX, JZ = 148, 106                                # station 51: masts on row JZ + 5
+J_RECT = (JX - 1, JZ, 26, 12)
+J_MASTS = [(JX + 2, JZ + 5), (JX + 12, JZ + 5), (JX + 22, JZ + 5)]
+RECTS = {"49_shock_floor_zaps_crossers": F_RECT, "50_live_wire_electrifies_water": W_RECT, "51_wire_work_is_a_colonist_job": J_RECT}
+rows = []
+
+
+def row(name, verdict, detail):
+    rows.append((name, verdict, detail))
+    print("%-14s %s  %s" % (verdict, name, json.dumps(detail, default=str)[:700]), flush=True)
+
+
+def rect_s(r):
+    return "%d,%d,%d,%d" % r
+
+
+def plot_free(B, name, r):
+    """A plot holds no building and no pawn before it is staged (the walk map's own stations must not be wiped)."""
+    got = B.call("jawa/list_things", rect=rect_s(r), includePawns=True, limit=400)
+    taken = [t for t in got.get("things") or [] if t.get("category") in ("Building", "Pawn") or t.get("isPawn")]
+    if got.get("isCompleteList") is not True or taken:
+        row("plot_free " + name, "COULD NOT LOOK", {"rect": r, "taken": [(t.get("def") or t.get("defName"), t.get("x"), t.get("z")) for t in taken][:8],
+                                                    "complete": got.get("isCompleteList")})
+        return False
+    return True
+
+
+def clear(B, r):
+    s = rect_s(r)
+    B.call("jawa/destroy_batch", rects=s, categories="Plant,Item,Filth")
+    B.call("jawa/set_terrain_batch", ops="Soil:" + s, clearOverlays=True)
+    B.call("jawa/set_fog", action="unfog", rect=s)
+    B.call("jawa/set_roof_batch", ops="None:" + s)
+
+
+def charge(B, r):
+    for t in B.call("jawa/list_things", defName="Battery", rect=rect_s(r), limit=40).get("things") or []:
+        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+
+
+def stage(B):
+    B.ap("defaults")                             # every switch at its shipped value: shock on, floors on, liquid on, wire jobs on
+    B.ap("set:autoLink=false")
+    if plot_free(B, "49", F_RECT):
+        clear(B, F_RECT)
+        for z in (LIVE_ROW, DEAD_ROW):
+            B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerConduit:%d,%d,0;PowerSwitch:%d,%d,0" % (FX, z, FX + 1, z, FX + 2, z),
+                   faction="player", wipeExisting=False)
+            B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", [(FX + 3 + i, z) for i in range(FLOOR)]), faction="player",
+                   wipeExisting=False)
+        B.call("jawa/map_commit")
+        charge(B, F_RECT)
+        B.ticks(4)
+        row("49 dead switch opened", "PASS" if (B.probe("flick:%d,%d=off" % (FX + 2, DEAD_ROW)) or {}).get("success") else "COULD NOT LOOK", {})
+    if plot_free(B, "50", W_RECT):
+        clear(B, W_RECT)
+        B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,16,3;WaterOceanShallow:%d,%d,18,3" % (WX + 5, POND_Z - 1, WX + 5, SEA_Z - 1))
+        # battery, switch and mast touch: battery (1 x 2) at WX + 1, switch at WX + 2, the mast at WX + 3 (as EL1 lays them)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+            WX + 1, POND_Z, WX + 2, POND_Z, WX + 3, POND_Z, WX + 10, POND_Z), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+            WX + 2, SEA_Z, WX + 3, SEA_Z, WX + 10, SEA_Z), faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        charge(B, W_RECT)
+        B.ticks(4)
+        ab = VA.anchors_by_pos(B.ap("census"))
+        pairs = [((WX + 3, POND_Z), (WX + 10, POND_Z)), ((WX + 3, SEA_Z), (WX + 10, SEA_Z))]
+        if all(p in ab for pair in pairs for p in pair):
+            B.ap("set:wireWorkIsJob=false")      # the staging strings and cuts the two wires at once; he sees the cut wires, not a job
+            for a, b in pairs:
+                B.ap("link:%d,%d" % (ab[a]["id"], ab[b]["id"]))
+            B.ticks(3)
+            for a, b in pairs:
+                B.ap("cut:%d,%d" % (ab[a]["id"], ab[b]["id"]))
+            B.ap("set:wireWorkIsJob=true")
+            B.ticks(4)
+            B.ap("poll")
+            B.ticks(260)                          # the liquid sources rebuild on the aerial sweep at the latest
+        else:
+            row("50 masts", "COULD NOT LOOK", {"anchors": sorted(ab)})
+    if plot_free(B, "51", J_RECT):
+        clear(B, J_RECT)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (JX + 1, JZ + 5), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", J_MASTS), faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        charge(B, J_RECT)
+        B.ticks(4)
+
+
+def read(B):
+    sf = B.ap("shockfloor")
+    live_n = sf.get("liveCells")
+    row("49 live strip sparks, dead strip does not", "PASS" if live_n == FLOOR else "FAIL" if isinstance(live_n, int) else "COULD NOT LOOK",
+        {"shockfloor": sf, "want_live": FLOOR})
+    pond = B.ap("liquidat:%d,%d" % (WX + 7, POND_Z))
+    sea = B.ap("liquidat:%d,%d" % (WX + 11, SEA_Z))
+    ok = pond.get("live") is True and "Electrified:" in (pond.get("inspect") or "") and sea.get("live") is True and \
+        (sea.get("reach") or 0) > (pond.get("reach") or 0)
+    row("50 pond and sea electrified, sea reaches farther", "PASS" if ok else "FAIL" if pond.get("success") else "COULD NOT LOOK",
+        {"pond": pond, "sea": sea})
+    ab = VA.anchors_by_pos(B.ap("census"))
+    present = [m for m in J_MASTS if m in ab]
+    links = sum(len(ab[m].get("links") or []) for m in present)
+    row("51 three masts, no wire yet", "PASS" if len(present) == 3 and links == 0 else "COULD NOT LOOK", {"masts": present, "links": links})
+    v = B.call("jawa/mod_settings_field", typeName="RimMandrake.GimmeSomeSlack.Aerial.AerialSettings", action="get", field="wireWorkIsJob").get("value")
+    row("51 wire work is a job (setting)", "PASS" if str(v) in ("True", "true") else "FAIL", {"value": v})
+
+
+def signs(B):
+    ops = [RM.sign_book(FX - 1, FZ + 8, "49", "Shock floor zaps crossers",
+                        look="Two strips of shock floor across the path, laid cell by cell like a floor. North strip: its power switch is closed, the floor sparks. South strip: switch open, dark.",
+                        do="Draft a colonist across the north strip: zapped, and the message names who and how it hit them. Cross the south strip: nothing. Close its switch: it sparks too."),
+           RM.sign_book(WX - 1, WZ + 9, "50", "Live wire electrifies water",
+                        look="Two cut overhead wires. The live half of the north one lies in a fresh-water pond, the south one in shallow sea. The water near each live tip crackles; inspect a water cell: 'Electrified: live wire at ...'. The sea carries it farther than the pond.",
+                        do="Open the power switch beside the north battery: the pond stops crackling at once. Walk a colonist into the sea strip: shocked."),
+           RM.sign_book(JX - 1, JZ + 10, "51", "Wire work is a colonist job",
+                        look="Three masts, no wire between them; a charged battery at the west one.",
+                        do="Select the west mast, Link wire to the middle one: a colonist walks over and strings it; the middle mast is powered only then. Unlink it: a job again, and power flows until the wire is down.")]
+    labels = [RM.label_line(FX - 1, FZ + 9, "49 SHOCK FLOOR"), RM.label_line(WX - 1, WZ + 19, "50 LIVE WIRE IN WATER"),
+              RM.label_line(JX - 1, JZ + 11, "51 WIRE WORK IS A JOB")]
+    print("signs", str(B.call("jawa/review_sign", action="place", ops="\n".join(ops)))[:200])
+    print("labels", str(B.call("jawa/review_label", action="add", ops="\n".join(labels)))[:200])
+
+
+def main(a):
+    if not a:
+        print(__doc__)
+        return 2
+    out = a[0]
+    os.makedirs(out, exist_ok=True)
+    B = VA.A()
+    if "--no-stage" not in a:
+        stage(B)
+        signs(B)
+    if "--stage-only" in a:              # walk_stage.json's rebuild step: stage and sign; the reads and captures run after
+        return 2 if any(r[1] != "PASS" for r in rows) else 0
+    read(B)
+    for name, rc in RECTS.items():
+        log = []
+        d = V.shot(B, "gss040_" + name, rc, log, pad=1, root=max(4.0, max(rc[3], rc[2] * 9.0 / 16.0) / 2.0 + 3.0))
+        if d and os.path.exists(str(d)):
+            shutil.copy(str(d), os.path.join(out, name + ".png"))
+            print("shot", name)
+        else:
+            row("capture " + name, "COULD NOT LOOK", log[-1:])
+    with open(os.path.join(out, "stations_040_rows.json"), "w", encoding="utf-8") as f:
+        json.dump(rows, f, indent=1, default=str)
+    bad = [r for r in rows if r[1] != "PASS"]
+    return 0 if not bad else 2 if any(r[1] == "COULD NOT LOOK" for r in bad) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
