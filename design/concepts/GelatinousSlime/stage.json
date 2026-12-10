@@ -1,6 +1,5 @@
 {
  "aliases": [],
- "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: 2 not_covered verdicts (limit 2); judging stopped on GelatinousSlime (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -155,13 +154,25 @@
   "reserve": 60000,
   "spent": 4206054
  },
- "coverage_release_granted": {
-  "after": [
-   "RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND"
-  ],
-  "at": "2026-12-10T10:59:19Z",
-  "why": "Conductor, 3:05 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: gaps fell 18, 13, 10 and all 10 are judged sound; the last look came with no rework between. Fix all ten first (RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND), then exactly one more look. lost: one judge run if it refuses again; undo: ./pipe off GelatinousSlime."
- },
+ "coverage_releases": [
+  {
+   "after": [
+    "RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND"
+   ],
+   "at": "2026-12-10T11:47:09Z",
+   "final": true,
+   "granted_at": "2026-12-10T10:59:19Z",
+   "granted_why": "Conductor, 3:05 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: gaps fell 18, 13, 10 and all 10 are judged sound; the last look came with no rework between. Fix all ten first (RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND), then exactly one more look. lost: one judge run if it refuses again; undo: ./pipe off GelatinousSlime.",
+   "judges_at": [
+    "rm-coverage-judge-1794839164",
+    "rm-coverage-judge-1796894763",
+    "rm-coverage-judge-1796897315",
+    "rm-coverage-judge-1796898987"
+   ],
+   "rounds_at": 4,
+   "why": "Operations 2026-12-10: applying the Conductor's grant of 10:59Z (one more look after RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND, closed 11:28Z); no program applies a grant on an unlocked concept"
+  }
+ ],
  "coverage_rounds": [
   {
    "at": "2026-11-16T14:26:04Z",
@@ -386,10 +397,6 @@
    "void_system": null
   }
  ],
- "coverage_stop": {
-  "at": "2026-12-10T10:39:02Z",
-  "why": "2 not_covered verdicts (limit 2)"
- },
  "history": [
   {
    "at": "2026-11-16T01:31:20Z",
@@ -744,6 +751,12 @@
    "stage": 5,
    "what": "coverage_release_granted",
    "why": "Conductor, 3:05 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: gaps fell 18, 13, 10 and all 10 are judged sound; the last look came with no rework between. Fix all ten first (RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND), then exactly one more look. lost: one judge run if it refuses again; undo: ./pipe off GelatinousSlime. (takes effect after RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND close and the re-pin lands)"
+  },
+  {
+   "at": "2026-12-10T11:47:12Z",
+   "stage": 5,
+   "what": "coverage_release",
+   "why": "Operations 2026-12-10: applying the Conductor's grant of 10:59Z (one more look after RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND, closed 11:28Z); no program applies a grant on an unlocked concept"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -1253,5 +1266,5 @@
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "blocked"
+ "status": "ready"
 }
