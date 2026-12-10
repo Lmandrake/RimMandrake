@@ -218,14 +218,34 @@ def t_run_budget_has_no_cliff(base):
 
 def t_judge_stopped_run_leaves_no_rejection(base):
     import designer_stage as DS
-    d = concept(os.path.join(base, "stop"), "Stopped")
-    DS.open_run(d, "rm-role-designercodex-1", repo=os.path.join(base, "stop"))
-    ok = DS.abort_run(d, "rm-role-designercodex-1",
-                      why="the stage-5 coverage judge stopped it before any model started")
-    st = DS.load_state(d)
-    check("judge-stopped-run-leaves-no-rejection: the run is dropped with the judge's stop named, no rejected result, "
-          "nothing charged", ok and st.get("running") is None and not st["results"] and st["budget"]["spent"] == 0
-          and "coverage judge stopped it" in st["history"][-1]["why"], st["history"][-1:])
+    import role_launch as RL
+
+    for runner in ("claude", "codex"):
+        root = os.path.join(base, "stop-" + runner)
+        d = concept(root, "Stopped")
+        unit = "rm-role-designer-1"
+        DS.open_run(d, unit, repo=root)
+        before = DS.load_state(d)
+        now = time.time()
+        stopped = dict(before, status="blocked", coverage_stop={"at": RL.iso(now - 1), "why": "judge spend limit"})
+        DS.write_json(DS.state_path(d), stopped)
+        run = {"state": "running", "unit": unit, "at": now - 5, "day": RL.day_of(now), "mode": "run",
+               "item": before["item"], "concept": d, "scope": "S.scope", "marker": "M", "runner": runner,
+               "budget": 3940000}
+        rs, acts = {"runs": [run]}, []
+        obs = {"unit_state": lambda u: "inactive", "result": lambda r: None, "procs": lambda *a, **k: [],
+               "transcript": lambda r: None, "stage_land": lambda c, u: None}
+        RL._supervise_one("Designer", rs, dict(RL.ROLE_DEFAULTS, chain_stages=True), obs, now,
+                          lambda **kw: acts.append(kw), set())
+        st = DS.load_state(d)
+        rows = st["history"][len(before["history"]):]
+        alarms = [a["kind"] for a in acts if a["do"] == "alarm"]
+        check("judge-stopped-run-leaves-no-rejection (%s): the harvest drops the run uncharged with the stop named"
+              % runner, st.get("running") is None and st["results"] == before["results"]
+              and st["budget"] == before["budget"] and [h["what"] for h in rows] == ["abort"]
+              and "coverage judge stopped it" in rows[0]["why"] and "judge spend limit" in rows[0]["why"]
+              and alarms == ["role:Designer:coverage_stop"] and not rs.get("run_now") and not rs.get("run_now_queue"),
+              (st.get("running"), st["results"], rows, alarms))
 
 
 def main():

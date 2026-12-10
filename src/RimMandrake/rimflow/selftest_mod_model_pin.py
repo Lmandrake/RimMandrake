@@ -591,7 +591,10 @@ def builder_briefs(pins):
         M.launch_mod(TMP, PIN, 30.0, "ITEM", model=MM_alias(cfg), runner=runner, twins=lambda m, s, i: ([], None))
 
     def do_launch(item, brief, model, cap, seat, env=None, **kw):
-        out[kw.get("_kind") or do_launch.kind] = brief
+        kind = kw.get("_kind") or do_launch.kind
+        if kind == "steward" and pins.get(PIN) == "fable":
+            check(model == "fable", "the pinned mod's steward is launched on fable: %r" % model)
+        out[kind] = brief
         return 0, "DETACHED u", "u"
     st = {"mods": {PIN: {}}}
     with Patch((MD, "pilot_ledger", lambda root, mod: False)):

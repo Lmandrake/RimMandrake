@@ -1265,8 +1265,9 @@ def t_expect_carries_a_verdict_word(d, repo, exam):
     got = ex([dict(exam["scenarios"][0], expect=" Reject : wall")] + rest)
     check("expect-carries-a-verdict-word: case and spacing around the word are fine (no error beyond the exam's own)",
           sorted(got) == sorted(base), (got, base))
-    got = ex([dict(exam["scenarios"][0], expect="accept")] + rest)
-    check("expect-carries-a-verdict-word: a bare 'accept' passes", got == [], got)
+    for verdict in ("accept", "reject"):
+        got = ex([dict(exam["scenarios"][0], expect=verdict)] + rest)
+        check("expect-carries-a-verdict-word: a bare %r passes" % verdict, got == [], got)
 
 
 def refusals_exam(tmp, d, repo, exam):
