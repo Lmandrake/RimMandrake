@@ -127,6 +127,36 @@ namespace RimMandrake.UtilityCreatures
 		/// On refusal: shows a RejectInput message with the reason and stores nothing.
 		/// On accept: stores the single command record and starts the animal immediately.
 		/// </summary>
+		/// <summary>
+		/// R_COMMAND_LEAVES_PEN: a rope already under way when the command is given (a handler walking to the animal, or
+		/// leading it to a pen) would pull it off its command, which then reads as interrupted (in-game visit 1). The
+		/// handlers' patch (RM_Patch_HandlersWaitForCommand) stops new roping only; this ends the one under way.
+		/// </summary>
+		private static void ReleaseFromHandlers(Pawn animal)
+		{
+			if (animal?.Map == null)
+			{
+				return;
+			}
+			if (animal.roping != null && animal.roping.IsRoped)
+			{
+				animal.roping.BreakAllRopes();
+			}
+			IReadOnlyList<Pawn> pawns = animal.Map.mapPawns.AllPawnsSpawned;
+			for (int i = pawns.Count - 1; i >= 0; i--)
+			{
+				Pawn roper = pawns[i];
+				if (roper == animal || roper.jobs?.curDriver == null || roper.CurJob == null)
+				{
+					continue;
+				}
+				if (roper.jobs.curDriver is JobDriver_RopeToDestination && roper.CurJob.targetA.Thing == animal)
+				{
+					roper.jobs.EndCurrentJob(JobCondition.InterruptForced);
+				}
+			}
+		}
+
 		public RM_OrderValidationResult TryIssueCommand(IReadOnlyList<IntVec3> draggedCells)
 		{
 			Pawn p = Animal;
@@ -229,6 +259,7 @@ namespace RimMandrake.UtilityCreatures
 			int nowTick = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
 			hasPendingNatureAct = false;
 			commandRecord.Accept(result.Kind, result.AcceptedCells, result.TargetDepth, nowTick);
+			ReleaseFromHandlers(p);
 			p.jobs?.CheckForJobOverride();
 			return result;
 		}

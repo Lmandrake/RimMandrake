@@ -141,6 +141,8 @@ def _capable_colonist(bridge, x, z, skill, tries=8):
 
 
 _SINCE_PROTECT = [0]
+_SINCE_READY = [0]
+READY = []  # commanded animals whose needs the advance keeps full during a command section (emptied for a needs test)
 CAST_NIDS = set()
 STOPS_PASSED = []
 
@@ -150,6 +152,12 @@ def _advance(bridge, ticks):
     day; every 2,500 advanced ticks their food and rest are topped up (debug_process.md, A long clock advance: the
     colony is protected, and no row of these scenes is about health, needs, damage or death)."""
     _SINCE_PROTECT[0] += int(ticks)
+    _SINCE_READY[0] += int(ticks)
+    if READY and _SINCE_READY[0] >= 1000:
+        # A long command section outlasts an animal's rest: it falls asleep and gives the command up (visit 1, the
+        # second-drag pit). The section is about the command; the needs test stages its own hunger with READY empty.
+        _SINCE_READY[0] = 0
+        _ready(bridge, *READY)
     if _SINCE_PROTECT[0] >= 2500:
         _SINCE_PROTECT[0] = 0
         _protect_colony(bridge)
@@ -611,6 +619,7 @@ def sc_command_yard(S, plant=None):
 
     # The two valid commands, and the matched colonist jobs started on the same tick.
     _ready(b, fel, dig)
+    READY[:] = [fel, dig]
     fell_ok = _drag(b, fel["nid"], cx - 10, cz + 6, cx - 7, cz + 7)
     dig_ok = _drag(b, dig["nid"], cx + 4, cz, cx + 5, cz)
     S.claim("clear_trees.drag_takes_trees_only", fell_ok.get("accepted") == "True" and fell_ok.get("cells") == "4",
@@ -746,6 +755,7 @@ def sc_command_yard(S, plant=None):
     # given_up (hunger): the hungry digger gives the command up, says why, does not return; a second drag finishes.
     pit2 = [(cx + 6, cz + 2), (cx + 7, cz + 2)]
     _ready(b, dig)
+    READY[:] = []  # the hunger window: no top-up until the give-up is read
     dig2 = _drag(b, dig["nid"], cx + 6, cz + 2, cx + 7, cz + 2)
     _advance(b, 250)
     _call(b, "jawa/pawn_need", pawn=dig["sid"], action="need", need="Food", level=0.0)
@@ -758,6 +768,7 @@ def sc_command_yard(S, plant=None):
                                                                 sd_h.get("inspect")))
     _ready(b, dig)
     rest = [c for c in pit2 if _depth(b, *c) < depth_cap]
+    READY[:] = [fel, dig]
     _advance(b, 1500)
     sd_nr = _state(b, dig["nid"])
     S.claim("given_up.no_return", sd_nr.get("activeCmd") == "False" and all(_depth(b, *c) < depth_cap for c in rest),
@@ -1069,6 +1080,8 @@ def sc_whole_season(S, plant=None):
         return all(now[k] > start[k] for k in start)
 
     # Order 1: clearing, then pit.
+    _ready(b, d, f)
+    READY[:] = [d, f]
     r1 = _drag(b, f["nid"], cx - 8, cz + 4, cx - 6, cz + 4)
     r2 = _drag(b, d["nid"], cx + 4, cz + 2, cx + 5, cz + 2)
     o1, left1 = run_until_free("order1")
@@ -1096,6 +1109,7 @@ def sc_whole_season(S, plant=None):
     S.claim("whole_utility.natures_after_load", nature_once("nature_after"), "%s" % S.notes.get("nature_after"))
 
     # The give-up and its second drag, after the load.
+    READY[:] = []  # the give-up window
     g = _drag(b, d["nid"], cx + 8, cz - 6, cx + 9, cz - 6)
     _advance(b, 250)
     _call(b, "jawa/pawn_need", pawn=d["sid"], action="need", need="Food", level=0.0)
@@ -1105,6 +1119,8 @@ def sc_whole_season(S, plant=None):
     cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get",
                           field="maxDigDepth").get("value")))
     rest = [(x, cz - 6) for x in (cx + 8, cx + 9) if _depth(b, x, cz - 6) < cap]
+    _ready(b, d)
+    READY[:] = [d, f]
     ok2 = False
     if rest:
         again = _drag(b, d["nid"], rest[0][0], cz - 6, rest[-1][0], cz - 6)

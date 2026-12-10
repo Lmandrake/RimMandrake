@@ -9,7 +9,8 @@ the penned feller stood at its gate in its fell job for 20,000 ticks; the digger
 undug, end reason OtherJob).
 
 The mod's source holds a postfix on Pawn.FenceBlocked and one on AnimalPenUtility.NeedsToBeManagedByRope, each turning
-the answer false only while the animal's command is active, and each switched by commandsEnabled.
+the answer false only while the animal's command is active, and each switched by commandsEnabled; and accepting a
+command releases the animal from a rope already under way (ReleaseFromHandlers).
 
     python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py
 """
@@ -55,6 +56,18 @@ def main():
             bad.append("the %s patch is not switched by commandsEnabled" % name)
         if "HasActiveCommand" not in body or not re.search(r"__result\s*=\s*false", body):
             bad.append("the %s patch does not turn the answer false while a command is active" % name)
+    # A rope already under way when the command is given: the patch above stops new roping only, so accepting a
+    # command must break the animal's ropes and end a handler's rope job aimed at it (visit 1: a digger being roped
+    # back to its pen gave up its next command at once, end reason OtherJob).
+    cases += 1
+    m = re.search(r"public RM_OrderValidationResult TryIssueCommand\(.*?\n\t\t}\n", text, flags=re.S)
+    body = m.group(0) if m else ""
+    helper = re.search(r"static void ReleaseFromHandlers\(Pawn \w+\)(.*?)\n\t\t}\n", text, flags=re.S)
+    hbody = helper.group(1) if helper else ""
+    if "ReleaseFromHandlers(" not in body:
+        bad.append("TryIssueCommand does not release the animal from a handler on accepting a command")
+    if "BreakAllRopes" not in hbody or "JobDriver_RopeToDestination" not in hbody or "EndCurrentJob" not in hbody:
+        bad.append("ReleaseFromHandlers does not break the ropes and end a handler's rope job aimed at the animal")
     print("METRICS[command_leaves_pen]: cases_read=%d worst_faults=%d limit=0" % (cases, len(bad)))
     for b in bad:
         print("FAIL:", b, file=sys.stderr)
