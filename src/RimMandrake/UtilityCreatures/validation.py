@@ -1150,10 +1150,19 @@ def sc_whole_season(S, plant=None):
     ok2 = False
     if rest:
         again = _drag(b, d["nid"], rest[0][0], cz - 6, rest[-1][0], cz - 6)
-        for _ in range(480):  # 120,000 ticks: a hang guard (2 cells to depth 4 measured at 19,000)
-            _advance(b, 250)
-            if _state(b, d["nid"]).get("activeCmd") == "False":
+        # The digger's job sequence through the section (each change, every 50 ticks), so a give-up names the job that
+        # took the animal (visit 1: a second drag given up 'interrupted' with the cause unread).
+        seq, el = [], 0
+        for _ in range(2400):  # 120,000 ticks: a hang guard (2 cells to depth 4 measured at 19,000)
+            _advance(b, 50)
+            el += 50
+            sd2 = _state(b, d["nid"])
+            row = (sd2.get("job"), sd2.get("activeCmd"), sd2.get("giveUp"))
+            if not seq or seq[-1][1:] != row:
+                seq.append((el,) + row)
+            if sd2.get("activeCmd") == "False":
                 break
+        S.notes["second_drag_jobs"] = seq[-12:]
         ok2 = again.get("accepted") == "True" and all(_depth(b, x, cz - 6) >= cap for x in (cx + 8, cx + 9))
     S.claim("whole_utility.given_up_second_drag", g.get("accepted") == "True" and sg.get("activeCmd") == "False"
             and sg.get("giveUp") not in ("None", "Completed") and bool(rest) and ok2,

@@ -209,6 +209,32 @@ namespace RimMandrake.UtilityCreatures
 	}
 
 	/// <summary>
+	/// R_COMMAND_LEAVES_PEN, the handlers' route: AnimalPenUtility.NeedsToBeManagedByRope is small enough to be inlined into
+	/// its callers, where its postfix never runs (in-game visit 1, sc_whole_season: a handler roped the digger between two
+	/// dig steps of an active command, and the command was given up). Every handler route (the rope work giver,
+	/// opportunistic roping) asks GetPenAnimalShouldBeTakenTo for the pen; while the animal's command is active the answer
+	/// is no pen.
+	/// </summary>
+	[HarmonyPatch(typeof(AnimalPenUtility), nameof(AnimalPenUtility.GetPenAnimalShouldBeTakenTo))]
+	[PatchFeature("Handlers wait for the command (pen choice)", typeof(UtilityCreaturesSettings), nameof(UtilityCreaturesSettings.commandsEnabled))]
+	public static class RM_Patch_NoPenDuringCommand
+	{
+		[HarmonyPostfix]
+		public static void Postfix(Pawn animal, ref CompAnimalPenMarker __result)
+		{
+			if (__result == null || !UtilityCreaturesSettings.commandsEnabled || animal == null)
+			{
+				return;
+			}
+			CompUtilityCreature comp = animal.TryGetComp<CompUtilityCreature>();
+			if (comp != null && comp.HasActiveCommand)
+			{
+				__result = null;
+			}
+		}
+	}
+
+	/// <summary>
 	/// R_COMMAND_LEAVES_PEN, the handlers: vanilla's handlers rope every roamer that AnimalPenUtility.NeedsToBeManagedByRope
 	/// names, and the rope job dropped a command in progress (in-game visit 1: the digger roped into the pen, its pit
 	/// undug). While its command is active the animal is not rope-managed; when the command ends, the handlers take it

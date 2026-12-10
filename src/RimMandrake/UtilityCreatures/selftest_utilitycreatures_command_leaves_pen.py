@@ -74,6 +74,18 @@ def main():
         bad.append("TryIssueCommand does not release the animal from a handler on accepting a command")
     if "BreakAllRopes" not in hbody or "JobDriver_RopeToDestination" not in hbody or "EndCurrentJob" not in hbody:
         bad.append("ReleaseFromHandlers does not break the ropes and end a handler's rope job aimed at the animal")
+    # The handlers' own route: AnimalPenUtility.NeedsToBeManagedByRope is small enough to be inlined into its callers,
+    # where a postfix never runs (visit 1, sc_whole_season: a handler roped the digger between two dig steps of an
+    # active command, its next job FollowRoper, the command given up). GetPenAnimalShouldBeTakenTo, the call every
+    # handler route makes (the rope work giver, opportunistic roping), answers no pen while the command is active.
+    cases += 1
+    body = patch_class(text, r"typeof\(AnimalPenUtility\),\s*nameof\(AnimalPenUtility\.GetPenAnimalShouldBeTakenTo\)")
+    if body is None:
+        bad.append("no Harmony patch of AnimalPenUtility.GetPenAnimalShouldBeTakenTo")
+    elif ("HasActiveCommand" not in body or not re.search(r"__result\s*=\s*null", body)
+          or "PatchFeature" not in body or "commandsEnabled" not in body):
+        bad.append("the GetPenAnimalShouldBeTakenTo patch does not answer no pen while a command is active, switched "
+                   "by commandsEnabled")
     print("METRICS[command_leaves_pen]: cases_read=%d worst_faults=%d limit=0" % (cases, len(bad)))
     for b in bad:
         print("FAIL:", b, file=sys.stderr)
