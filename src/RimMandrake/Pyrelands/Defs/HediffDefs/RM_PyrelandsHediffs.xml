@@ -43,11 +43,17 @@
         <statOffsets>
           <ArmorRating_Heat>4.0</ArmorRating_Heat>
           <Flammability>-1.0</Flammability>
-          <!-- under the dome it breathes no smoke: a fire mod's lung harm reads this vanilla stat (bar ashwallow_dives_unharmed) -->
-          <ToxicEnvironmentResistance MayRequire="Ludeon.RimWorld.Biotech">0.95</ToxicEnvironmentResistance>
         </statOffsets>
       </li>
     </stages>
+    <!-- under the dome the fire's smoke reaches neither lungs nor eyes (bar ashwallow_dives_unharmed): declared to Ignition,
+         which owns the one lung and eye harm and reads this health condition's protection -->
+    <modExtensions>
+      <li Class="RimMandrake.Ignition.RM_SmokeProtectionExtension" MayRequire="mandrake.rm.ignition">
+        <breathProtection>0.95</breathProtection>
+        <eyeProtection>0.95</eyeProtection>
+      </li>
+    </modExtensions>
   </HediffDef>
 
   <!-- RM_FE_SmokeChoke retired in Pyrelands 0.3.0 (bar one_ash_one_smoke_harm): Choking smoke declares

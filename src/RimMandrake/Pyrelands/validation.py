@@ -3062,6 +3062,7 @@ def burrowers(t):
         _soil(t, rect)
         _plants(t, "RM_FE_Plant_EmberGrass", rect)
         g = _spawn_wild(t, "RM_Ashwallow", x + 5, z)
+        before = _pawn_row(t, g, health=True)
         _fire(t, (x - 3, z - 3, 6, 6))
         seen = False
         jobs = []
@@ -3082,7 +3083,19 @@ def burrowers(t):
             _note(t, "grazer after the fire", after)
             if not after or after.get("dead") or after.get("downed"):
                 _fail("grazer did not come through the fire intact: %r" % after)
+            # the bar: health unchanged after. Every health entry the fire added (a burn, smoke in the lungs, stinging
+            # eyes) is harm; only the dome's own RM_Burrowed is allowed
+            added = sorted(_burrow_harm_added(before, after))
+            if added:
+                _fail("grazer's health changed under the dome: %s added (%r)" % (", ".join(added), after.get("health")))
         t.screenshot(rect=rect)
+
+
+def _burrow_harm_added(before, after):
+    """The hediff defs on `after` that `before` lacked, RM_Burrowed (the dome itself) excepted."""
+    def defs(row):
+        return set(h.get("def") for h in (((row or {}).get("health") or {}).get("hediffs") or []))
+    return defs(after) - defs(before) - {"RM_Burrowed"}
 
 
 # ---- burrow diagnostic chain (TESTENV_BURROW_HEAT_HARDEN_COLONISTS_COOKED, TESTENV_BURROW_COLD_PROVE_RELOAD_PER_TRIAL) ----

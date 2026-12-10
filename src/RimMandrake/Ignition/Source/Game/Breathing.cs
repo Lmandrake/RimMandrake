@@ -149,6 +149,13 @@ namespace RimMandrake.Ignition
                     if (a.def.apparel != null && a.def.apparel.immuneToToxGasExposure) bp = Math.Max(bp, 0.95f);
                 }
             }
+            // a health condition that keeps the air out (another mod's declaration: a burrowed animal under its dome)
+            if (p.health?.hediffSet != null)
+                foreach (Hediff h in p.health.hediffSet.hediffs)
+                {
+                    var ext = h.def.GetModExtension<RM_SmokeProtectionExtension>();
+                    if (ext != null) { bp = Math.Max(bp, ext.breathProtection); ep = Math.Max(ep, ext.eyeProtection); }
+                }
             // the native read, for every pawn (an animal wears nothing): the pawn's toxic environment resistance stops the
             // lung dose, whether a gas mask, a gene, a race or a health condition gives it (a burrowed animal's dome)
             if (StatDefOf.ToxicEnvironmentResistance != null)
