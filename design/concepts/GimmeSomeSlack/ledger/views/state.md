@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":33904,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":7988,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=ca51a3368240d79760fd8707af95e6664f29e215a0fd4e8b64054e9cb86ee3ee -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":33904,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":9780,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=10a6dfcb8db58daefb1ab5f18f93b18f3ca1bc00f05e7ccf364c37d2a7d7eeb0 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage in_game · 787 events in 12 shards · reducer 1
-holder lease run-1796893471, token 14, last active 2026-12-10T15:15:59Z
+version 0.4.0 · stage in_game · 791 events in 12 shards · reducer 1
+holder lease run-1796893471, token 14, last active 2026-12-10T16:08:17Z
 holder session 8ed49e13-c381-4e21-a6b8-98ba8010cd3b, context 424709 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796893471, 2026-12-10T15:15:59Z)
-- done: visit 1 cont. 2, ArchSmall: 231/234 stage-6 checks PASS; scene repairs 1b379d5703, 0be66767af, 07f640de44, reader 93dcf7c16e; removal PASS; 18 runs classed; walk save GSS_040_WALK_REBUILT_20261210_070921; early-look save; Exit block exit_met false (SUMMARY.md)
-- next: Judge the two map looks and the 25 owed repaired_check looks once Archmagi has a free Claude slot; give sc_look_menu_icons a judge route
-- ruled out: FW 51.2 deg kink is the Python port (C# reads 47.0); el6 pond miss is the one-row strip; ArchSmall cord-texture zero had no walk save loaded
+## Last checkpoint (HOLDER.run-1796893471, 2026-12-10T15:51:07Z)
+- done: cont. 3: sc_look_menu_icons PASS on walk build; D2/sc_true_to_grid rows carry mod_fix faba43d998 (red rc1, green rc0); exit reader reads multi-path evidence; GSS small list = joint GSS+FlowWorks walk list. Exit reasons 25 -> 13 (SUMMARY Continuation 3).
+- next: Under Archmagi load line: judge sc_wall_lamp_looks, sc_fallen_wire_curve_look live and the 5 repaired_check commits; rewrite the Exit block.
+- ruled out: Walk save list is right: GSS walk needs FlowWorks since 0.3.0; the small list was stale. A driver close-up cannot decide the wall-lamp look.
 
 ## Open findings (86)
 (claimed fixes, awaiting a judge, on one line each with the oldest 42 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -322,6 +322,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 42 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 787 events (views/history.md; never read whole)
+- the full history: 791 events (views/history.md; never read whole)
 
-cursor: t=2026-12-10T15:15:59Z.1796915759906595459 (modledger.py since --mod GimmeSomeSlack t=2026-12-10T15:15:59Z.1796915759906595459 prints what changed after this packet)
+cursor: t=2026-12-10T16:08:17Z.1796918897541723988 (modledger.py since --mod GimmeSomeSlack t=2026-12-10T16:08:17Z.1796918897541723988 prints what changed after this packet)

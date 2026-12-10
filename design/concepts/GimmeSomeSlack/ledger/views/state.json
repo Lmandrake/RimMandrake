@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "9f03f19c8fc8d7935ddfb4d5e0ec012cf78eeb39acf5044e538460289f7756ac",
+  "body_sha256": "8a9d7d7d31fc68de92b2ce6376984a4904086a845572a1aa8150c371364c8b4f",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -11,7 +11,7 @@
    "HOLDER.run-1796128315": 3454,
    "HOLDER.run-1796569030": 830,
    "HOLDER.run-1796605750": 849,
-   "HOLDER.run-1796893471": 7988,
+   "HOLDER.run-1796893471": 9780,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1007,10 +1007,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1796893471",
-   "done": "visit 1 cont. 2, ArchSmall: 231/234 stage-6 checks PASS; scene repairs 1b379d5703, 0be66767af, 07f640de44, reader 93dcf7c16e; removal PASS; 18 runs classed; walk save GSS_040_WALK_REBUILT_20261210_070921; early-look save; Exit block exit_met false (SUMMARY.md)",
-   "next": "Judge the two map looks and the 25 owed repaired_check looks once Archmagi has a free Claude slot; give sc_look_menu_icons a judge route",
-   "ruled_out": "FW 51.2 deg kink is the Python port (C# reads 47.0); el6 pond miss is the one-row strip; ArchSmall cord-texture zero had no walk save loaded",
-   "ts": "2026-12-10T15:15:59Z"
+   "done": "cont. 3: sc_look_menu_icons PASS on walk build; D2/sc_true_to_grid rows carry mod_fix faba43d998 (red rc1, green rc0); exit reader reads multi-path evidence; GSS small list = joint GSS+FlowWorks walk list. Exit reasons 25 -> 13 (SUMMARY Continuation 3).",
+   "next": "Under Archmagi load line: judge sc_wall_lamp_looks, sc_fallen_wire_curve_look live and the 5 repaired_check commits; rewrite the Exit block.",
+   "ruled_out": "Walk save list is right: GSS walk needs FlowWorks since 0.3.0; the small list was stale. A driver close-up cannot decide the wall-lamp look.",
+   "ts": "2026-12-10T15:51:07Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1214,7 +1214,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 787,
+  "events": 791,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3722,7 +3722,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-10T15:15:59Z",
+   "last": "2026-12-10T16:08:17Z",
    "lease": "run-1796893471",
    "released": false,
    "token": 14
