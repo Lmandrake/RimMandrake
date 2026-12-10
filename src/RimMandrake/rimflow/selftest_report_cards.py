@@ -4511,7 +4511,8 @@ def t_launchers_wait_for_the_report_card_switch():
         _CONTROL.switch(scope, True, "FlowWorks waits", now=NOW)
         role = {"name": "Operations", "enabled": True, "instructions": "src/RimMandrake/rimflow/roles/operations.md",
                 "seat": "BENCH", "clone": tmp, "model": "sonnet", "ledger_item": "OPS_TEST", "off_file": "unused",
-                "runs_local": [], "alarm_runs": True, "run_token_cap": 60000}
+                "runs_local": [], "alarm_runs": True, "alarm_run_gap_s": 600, "run_max_s": 1800,
+                "run_token_cap": 60000}
         schedule = {"roles": [role], "ledger_notes": True}
         alarm = {"state": "OPEN", "item": item, "title": "nightly red", "noted": [test]}
         role_state = {"alarms": {}}

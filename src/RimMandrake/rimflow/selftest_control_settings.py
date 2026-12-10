@@ -1509,20 +1509,31 @@ def t_the_role_schedule_reads_the_store(tmp):
 
 
 def _role_caps_have_one_home(tmp, db, old_sch):
-    """Step role-caps (item RIMMANDRAKE_MOVE_ROLE_CAPS_INTO_STORE_ONE_HOME): the shipped dispatcher_schedule.json holds
-    no role cap and no pre-store copy; read through the store, it gives every role the same row as the old file, so
-    the launcher decides the same; a store write binds at the next read; the undo writes the store's caps back into
-    the file's role rows; role_launch has no code default for a cap."""
+    """Step role-caps (item RIMMANDRAKE_MOVE_ROLE_CAPS_INTO_STORE_ONE_HOME): a stripped fixture dispatcher_schedule.json
+    holds no role cap and the repo holds no pre-store copy; read through the store, it gives every role the same row as
+    the old file, so the launcher decides the same; a store write binds at the next read; the undo writes the store's
+    caps back into the file's role rows; role_launch has no code default for a cap."""
     import dispatcher as D
     import role_launch as RL
-    shipped = ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json"
     assert not (ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").exists()
-    raw = json.loads(shipped.read_text(encoding="utf-8"))
+    raw = json.loads(json.dumps(old_sch))
     caps = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == "role-caps"]
     assert caps
     for d in caps:
+        if len(d.key) == 3 and d.key[:2] == ("roles", "*"):
+            for r in raw.get("roles") or []:
+                r.pop(d.key[2], None)
+        elif len(d.key) == 1:
+            raw.pop(d.key[0], None)
+        else:
+            raise AssertionError(f"unexpected role-caps key shape: {d.key}")
+    stripped_dir = tmp / "role_caps_stripped"
+    stripped_dir.mkdir(parents=True, exist_ok=True)
+    stripped = stripped_dir / "dispatcher_schedule.json"
+    stripped.write_text(json.dumps(raw, indent=1) + "\n", encoding="utf-8")
+    for d in caps:
         refused(KeyError, lambda d=d: S._source_value(raw, d.key), d.key[-1])
-    with patch.object(D, "settings_path", lambda path: str(shipped)):
+    with patch.object(D, "settings_path", lambda path: str(stripped)):
         live = D.load_schedule()
 
     def rows(sch):      # enabled is step role-schedule's, and this test switched the Conductor off above
@@ -1543,13 +1554,13 @@ def _role_caps_have_one_home(tmp, db, old_sch):
             assert RL.slots(cfg, t0 + day * 86400) == RL.slots(old_cfg, t0 + day * 86400), name
     S.set_values({"role_schedule.roles.run_max_s": dict(S.setting("role_schedule.roles.run_max_s", p=db),
                                                         Operations=12345)}, "test live role-caps bind", p=db)
-    with patch.object(D, "settings_path", lambda path: str(shipped)):
+    with patch.object(D, "settings_path", lambda path: str(stripped)):
         ops = {r["name"]: r for r in D.load_schedule()["roles"]}["Operations"]
     assert ops["run_max_s"] == 12345 and RL.max_s_of({}, dict(RL.ROLE_DEFAULTS, **ops)) == 12345
     # the undo (unmigrate role-caps): the store's current caps go back into the role rows of the old file form
     undo = tmp / "role_caps_undo"
     (undo / "src/RimMandrake/rimflow").mkdir(parents=True)
-    (undo / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(shipped.read_text(encoding="utf-8"),
+    (undo / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(stripped.read_text(encoding="utf-8"),
                                                                          encoding="utf-8")
     with patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         S.unmigrate("role-caps", root=str(undo), p=db)
