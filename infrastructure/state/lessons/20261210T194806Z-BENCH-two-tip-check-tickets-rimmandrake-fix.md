@@ -1,0 +1,2 @@
+Two tip-check tickets (RIMMANDRAKE_FIX_TIP_CHECK_RED_40863188 and RIMMANDRAKE_FIX_TIP_CHECK_RED_3B93CC53) for one NameError in codex_lane.reconcile_routed went to two runs at once; both wrote the same fix, and the second run's ./publish stopped on a conflict. Before a tip-check fix, run git fetch and git log HEAD..origin/main on the red test's input files, because a sibling tip-check ticket for the same cause may already have landed the fix.
+item: RIMMANDRAKE_FIX_TIP_CHECK_RED_3B93CC53
