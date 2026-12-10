@@ -1,7 +1,9 @@
 # WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-20261210-091417
 
-State: restart 1 (2026-12-10 05:06 AM PST), working. 1 member, closed once (8a2b28e9fc, ring class tool-fault), then
-reopened by the live sweep on FlowWorks visit 2 (9 bridge checks owed, none run for 7.9 h).
+State: restart 1 (2026-12-10 05:06 AM PST) ended LEFT OPEN on a dated wait (until 2026-12-12). 1 member: closed once
+(8a2b28e9fc, ring class tool-fault), reopened by the live sweep on FlowWorks visit 2 (9 bridge checks owed, none run for
+7.9 h), its tool faults fixed and seen live; the close (--sha c1649b09a7, tool-fault) waits only for the Operations
+role's next launch (live_line: not yet).
 
 - `OPS_INGAME_VISIT_NO_PROGRESS_FYQL`: class REAL. The ring (Pyrelands visit 1: 1 bridge check owed, none run 4.8 h)
   read true state, and two tool faults fed it:
@@ -57,4 +59,11 @@ Restart 1 (FlowWorks visit 2, 05:08 PST on):
 - Seen on the way, not this bundle's: could_not_look_lint reads NEW or-empty places in coverage_judge.py (880, 888,
   895) and designer_stage.py (740, 2708), red on origin/main before this run's commits.
 
-Next: nothing in this bundle once the item closes; the 5 Arch checks wait for a free Arch game in queue order.
+- Lane runs on the new routes: J20261210T143308Z-f42e02 LCB_LIT_CHEMFUEL_BLAST_THROWS PASS (EK proof build);
+  J20261210T144717Z-ceadea LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE and sc_pit_crowd PASS 2. sc_tar_sheet_fire not yet run.
+- Class guard: selftest_steve_idle_takeable.py --code-at c0203d391d, red before the fix (rimflow guard), committed
+  c1649b09a7.
+
+Next: rimflow close OPS_INGAME_VISIT_NO_PROGRESS_FYQL --sha c1649b09a7 --ring-class tool-fault --live
+'role=Operations max_age=2d' once the Operations role has launched after c1649b09a7. The 5 Arch checks wait for a free
+Arch game in queue order (FlowWorks is first).
