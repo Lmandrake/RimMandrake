@@ -372,6 +372,7 @@ namespace RimMandrake.UtilityCreatures
 				case RM_GiveUpReason.Downed: return "Gave up " + task + ": downed";
 				case RM_GiveUpReason.MentalState: return "Gave up " + task + ": mental state";
 				case RM_GiveUpReason.ReplacedByNewCommand: return "Gave up " + task + ": new command";
+				case RM_GiveUpReason.TreesReserved: return "Gave up " + task + ": remaining trees are reserved";
 				default: return "Gave up " + task + ": interrupted";
 			}
 		}

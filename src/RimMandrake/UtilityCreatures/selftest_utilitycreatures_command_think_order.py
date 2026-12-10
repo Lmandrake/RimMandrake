@@ -49,7 +49,12 @@ def main():
                   r"RM_CommandRecord rec", text, flags=re.S)
     head = m.group(1) if m else ""
     cases += 1
-    if "NeedsUrgentBreak(pawn)" not in head or "HasTemperatureInjury" not in head:
+    yields_for_either = re.search(
+        r"if\s*\(\s*RM_UtilityJobHelper\.NeedsUrgentBreak\(pawn\)\s*\|\|\s*"
+        r"\(\s*pawn\.health\?\.hediffSet\s*!=\s*null\s*&&\s*"
+        r"pawn\.health\.hediffSet\.HasTemperatureInjury\(TemperatureInjuryStage\.Minor\)\s*\)\s*\)"
+        r"\s*\{\s*return null;\s*\}", head)
+    if not yields_for_either:
         bad.append("JobGiver_RM_UtilityCommand does not yield to urgent hunger or rest and to temperature injury "
                    "before it gives the command's job")
     print("METRICS[command_think_order]: cases_read=%d worst_faults=%d limit=0" % (cases, len(bad)))

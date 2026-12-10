@@ -32,7 +32,12 @@ def main():
         m = re.search(r"static\s+bool\s+IsFellableTree\s*\(\s*ThingDef\s+(\w+)\s*\)(.*?)\n\t\t}", text, flags=re.S)
         if m:
             body = m.group(2)
-            rule_ok = "IsTree" in body and re.search(r"!\s*\w+\.plant\.isStump", body) is not None
+            # A conjunction requires both a tree and absence of the stump flag.
+            plant = re.escape(m.group(1)) + r"\.plant"
+            rule_ok = re.fullmatch(
+                rf"\s*{{\s*return\s+{re.escape(m.group(1))}\?\.plant\s*!=\s*null\s*&&\s*"
+                rf"{plant}\.IsTree\s*&&\s*!\s*{plant}\.isStump\s*;\s*", body
+            ) is not None
         for i, line in enumerate(text.splitlines(), 1):
             if ".IsTree" in line:
                 cases += 1

@@ -54,7 +54,13 @@ def main():
             continue
         if "PatchFeature" not in body or "commandsEnabled" not in body:
             bad.append("the %s patch is not switched by commandsEnabled" % name)
-        if "HasActiveCommand" not in body or not re.search(r"__result\s*=\s*false", body):
+        preserves_vanilla = re.search(
+            r"if\s*\(\s*!__result\s*\|\|\s*!UtilityCreaturesSettings\.commandsEnabled\s*"
+            r"\|\|\s*\w+\s*==\s*null\s*\)\s*\{\s*return;\s*\}", body)
+        active_only = re.search(
+            r"if\s*\(\s*comp\s*!=\s*null\s*&&\s*comp\.HasActiveCommand\s*\)\s*"
+            r"\{\s*__result\s*=\s*false;\s*\}", body)
+        if not preserves_vanilla or not active_only:
             bad.append("the %s patch does not turn the answer false while a command is active" % name)
     # A rope already under way when the command is given: the patch above stops new roping only, so accepting a
     # command must break the animal's ropes and end a handler's rope job aimed at it (visit 1: a digger being roped

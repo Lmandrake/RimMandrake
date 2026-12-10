@@ -1064,8 +1064,9 @@ def sc_whole_season(S, plant=None):
     for a, tr in ((d, "RM_Train_DigPit"), (f, "RM_Train_ClearTrees")):
         _call(b, "jawa/animal_train", pawn=a["sid"], trainable="Obedience", complete=True)
         _call(b, "jawa/animal_train", pawn=a["sid"], trainable=tr, complete=True)
-    for p in _colonists(b):
-        _call(b, "jawa/set_work_priority", pawnId=p["id"], workType="Handling", priority=1)
+    handler = _capable_colonist(b, cx - 5, cz + 5, "Animals")
+    S.notes["handler"] = handler["sid"]
+    _call(b, "jawa/set_work_priority", pawnId=handler["sid"], workType="Handling", priority=1)
     _advance(b, 1)
     if _state(b, f["nid"]).get("pen") == "none":
         raise CouldNotAsk("site: the feller is not in its pen at the start")

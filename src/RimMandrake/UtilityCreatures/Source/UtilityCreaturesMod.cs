@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimMandrake.Shared;
 using RimWorld;
@@ -314,53 +316,35 @@ namespace RimMandrake.UtilityCreatures
 	/// <summary>
 	/// R_SIGN_BOTH_WAYS: shows the cell's nature trace in the bottom-left cell mouseover readout
 	/// (for pits, filled cells, and mined floor cells that hold no ThingWithComps).
-	/// Runs after FlowWorks' MouseoverReadout prefix so pit depth and animal trace both appear.
+	/// Appends the sign at the draw site, after vanilla and FlowWorks have prepared the terrain line.
 	/// </summary>
 	[HarmonyPatch(typeof(MouseoverReadout), nameof(MouseoverReadout.MouseoverReadoutOnGUI))]
-	[HarmonyPriority(Priority.Last)]
 	[PatchFeature("Nature sign in cell readout")]
 	public static class RM_Patch_MouseoverCellSign
 	{
-		private static readonly AccessTools.FieldRef<MouseoverReadout, TerrainDef> CachedTerrain =
-			AccessTools.FieldRefAccess<MouseoverReadout, TerrainDef>("cachedTerrain");
-		private static readonly AccessTools.FieldRef<MouseoverReadout, string> CachedTerrainString =
-			AccessTools.FieldRefAccess<MouseoverReadout, string>("cachedTerrainString");
+		private static readonly FieldInfo CachedTerrainString =
+			AccessTools.Field(typeof(MouseoverReadout), "cachedTerrainString");
+		private static readonly MethodInfo AppendCellSignMethod =
+			AccessTools.Method(typeof(RM_Patch_MouseoverCellSign), nameof(AppendCellSign));
 
-		private static bool wroteOurSuffix;
-
-		[HarmonyPrefix]
-		public static void Prefix(MouseoverReadout __instance)
+		[HarmonyTranspiler]
+		public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
 		{
-			if (Event.current.type != EventType.Repaint)
+			foreach (CodeInstruction instruction in instructions)
 			{
-				return;
-			}
-			Map map = Find.CurrentMap;
-			if (map == null)
-			{
-				return;
-			}
-			IntVec3 c = UI.MouseCell();
-			if (!c.InBounds(map) || c.Fogged(map))
-			{
-				return;
-			}
-			string sign = map.GetComponent<RM_MapComponent_UtilitySigns>()?.InspectLineAt(c);
-			if (string.IsNullOrEmpty(sign))
-			{
-				if (wroteOurSuffix)
+				yield return instruction;
+				if (instruction.LoadsField(CachedTerrainString))
 				{
-					CachedTerrain(__instance) = null;
-					wroteOurSuffix = false;
+					yield return new CodeInstruction(OpCodes.Call, AppendCellSignMethod);
 				}
-				return;
 			}
-			string current = CachedTerrainString(__instance);
-			if (!string.IsNullOrEmpty(current) && !current.Contains(sign))
-			{
-				CachedTerrainString(__instance) = current + " · " + sign;
-				wroteOurSuffix = true;
-			}
+		}
+
+		private static string AppendCellSign(string line)
+		{
+			Map map = Find.CurrentMap;
+			string sign = map?.GetComponent<RM_MapComponent_UtilitySigns>()?.InspectLineAt(UI.MouseCell());
+			return string.IsNullOrEmpty(sign) ? line : line + " · " + sign;
 		}
 	}
 }

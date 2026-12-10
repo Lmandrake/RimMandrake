@@ -57,6 +57,7 @@ namespace RimMandrake.UtilityCreatures
 		ReplacedByNewCommand = 6,
 		OtherJob = 7,
 		Completed = 8,
+		TreesReserved = 9,
 	}
 
 	/// <summary>

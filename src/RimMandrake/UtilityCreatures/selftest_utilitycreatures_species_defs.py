@@ -8,6 +8,7 @@ per species) once any species sitting adds a home-biome roster patch.
     python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py
 """
 import glob
+import math
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -196,6 +197,12 @@ def main():
                 for child in val:
                     if child.tag in biome_hits:
                         biome_hits[child.tag].append((os.path.relpath(path, HERE), xp))
+                        try:
+                            weight = float(child.text or "")
+                        except ValueError:
+                            weight = 0
+                        if not math.isfinite(weight) or weight <= 0:
+                            bad.append(f"{child.tag} has invalid spawn weight {child.text!r} in {xp}")
         for dn, hits in biome_hits.items():
             cases += 1
             if len(hits) > 1:

@@ -36,8 +36,12 @@ namespace RimMandrake.UtilityCreatures
 
 			if (rec.Kind == RM_CommandKind.ClearTrees)
 			{
-				while (rec.TryPickNextCell(pawnPos, out RM_CellPos next))
+				Plant nearest = null;
+				int nearestDistance = int.MaxValue;
+				bool treesReserved = false;
+				for (int i = rec.RemainingCells.Count - 1; i >= 0; i--)
 				{
+					RM_CellPos next = rec.RemainingCells[i];
 					IntVec3 c = new IntVec3(next.X, 0, next.Z);
 					Plant tree = c.InBounds(map) ? c.GetPlant(map) : null;
 					if (tree == null || !tree.Spawned || !RM_TreeRule.IsFellableTree(tree.def))
@@ -47,13 +51,29 @@ namespace RimMandrake.UtilityCreatures
 					}
 					if (!pawn.CanReserve(tree))
 					{
-						return null;
+						treesReserved = true;
+						continue;
 					}
-					Job job = JobMaker.MakeJob(RM_UtilityCreaturesDefOf.RM_FellTreeAnimal, tree);
-					job.count = 1; // 1 = player command
-					return job;
+					int distance = next.DistanceSquaredTo(pawnPos);
+					if (nearest == null || distance < nearestDistance
+						|| (distance == nearestDistance && (c.z < nearest.Position.z
+							|| (c.z == nearest.Position.z && c.x < nearest.Position.x))))
+					{
+						nearest = tree;
+						nearestDistance = distance;
+					}
 				}
-				return null;
+				if (nearest == null)
+				{
+					if (treesReserved)
+					{
+						comp.NotifyInterrupted(RM_GiveUpReason.TreesReserved);
+					}
+					return null;
+				}
+				Job job = JobMaker.MakeJob(RM_UtilityCreaturesDefOf.RM_FellTreeAnimal, nearest);
+				job.count = 1; // 1 = player command
+				return job;
 			}
 
 			if (rec.Kind == RM_CommandKind.DigPit)

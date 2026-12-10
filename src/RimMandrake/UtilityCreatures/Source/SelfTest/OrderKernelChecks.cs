@@ -94,7 +94,7 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 				{
 					for (int badIdx = -1; badIdx < size; badIdx++)
 					{
-						for (int badKind = 0; badKind < (badIdx < 0 ? 1 : 4); badKind++)
+						for (int badKind = 0; badKind < (badIdx < 0 ? 1 : 5); badKind++)
 						{
 							var cells = new List<RM_OrderCellInfo>(size);
 							for (int i = 0; i < size; i++)
@@ -104,7 +104,7 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 								{
 									Pos = new RM_CellPos(10 + i, 10),
 									InBounds = !(isBad && badKind == 3),
-									Fogged = false,
+									Fogged = isBad && badKind == 4,
 									CanDigGround = !(isBad && badKind == 0),
 									DigGroundRefusal = (isBad && badKind == 0) ? "Must designate diggable soil, rubble, ice or bare rock ground." : null,
 									CurrentDepth = (isBad && badKind == 1) ? cap : 0,
