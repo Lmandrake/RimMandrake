@@ -1188,7 +1188,9 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     pins = dict(offer.get("pins") or {})
     pin_game = canonical_game(pins.get("game") or offer.get("pin_game"))
     import machine_route as MR      # a pin typed `archmagi` is the router's `Archmagi` (it read "absent from router snapshot")
-    pin_machine = MR.canonical_machine(pins.get("machine") or offer.get("pin_machine")) or None
+    pin_machine = pins.get("machine") or offer.get("pin_machine")
+    if pin_machine:
+        pin_machine = MR.canonical_machine(pin_machine)
     pin_session = pins.get("session") or offer.get("pin_session")
     pin_session = str(pin_session).strip() if pin_session is not None and str(pin_session).strip() else None
     if pin_game:

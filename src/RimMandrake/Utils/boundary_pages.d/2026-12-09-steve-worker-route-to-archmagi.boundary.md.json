@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-09-steve-worker-route-to-archmagi/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_machine_route.py"
+}
