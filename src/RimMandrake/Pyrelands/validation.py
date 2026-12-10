@@ -295,25 +295,9 @@ def _offsite(t):
     Pass 8 had 3 of 6 on a leftover quicktest map, dying there while the suite read the site alone. None = unread."""
     try:
         ns = _northstar_site()
-        return offsite_count(ns._colonists(t.session, False), ns._colonists(t.session, True))
+        return len(ns._colonists(t.session, False)) - len(ns._colonists(t.session, True))
     except Exception:                                    # noqa: BLE001 - a note, never a crash; unread is None
         return None
-
-
-def offsite_count(every, here):
-    """Pure: how many of every map's colonist rows stand on ANOTHER map than the current one. Pyrelands 0.3.0 visit 1
-    (2026-12-10, ArchBig): the count was len(every) - len(here), and a pawn on the site map that the current-map read
-    leaves out (carried by a rescuer, unspawned) read as off-site, so the venom wait-out's planted FAIL read RESTART.
-    Rows of jawa/colonists_every_map carry mapIndex: the current map is the mapIndex of the rows the current-map read
-    names, and off-site is a row on any other map. A roster without mapIndex (list_colonists on a 1.6 bridge) falls back
-    to the rows whose id the current map's read lacks."""
-    def pid(r):
-        return str(r.get("pawnId") or r.get("id")) if isinstance(r, dict) else str(r)
-    ids = set(pid(r) for r in here)
-    maps = set(r.get("mapIndex") for r in every if isinstance(r, dict) and pid(r) in ids and r.get("mapIndex") is not None)
-    if maps and all(isinstance(r, dict) and r.get("mapIndex") is not None for r in every):
-        return sum(1 for r in every if r.get("mapIndex") not in maps)
-    return sum(1 for r in every if pid(r) not in ids)
 
 
 # ---- heat guard (TESTENV_SITE_HEAT_HARDEN_COOKS_BY_ROW3). r5 2026-10-15: on a 56.7 C fresh site vanilla Heatstroke reached

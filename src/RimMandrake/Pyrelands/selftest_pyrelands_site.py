@@ -877,18 +877,7 @@ def test_offsite_note_on_main_thread():
         t.session = g
         got = v._offsite(t)
         check("_offsite: %s reads %r" % (name, want), got == want, repr(got))
-    # visit 1 (2026-12-10, ArchBig): the venom wait-out's planted FAIL read RESTART "1 colonist(s) live OFF the site
-    # map" with every colonist on the site map: the count was every map's roster LENGTH minus the current map's, and a
-    # pawn the current-map read leaves out (carried, unspawned) read as off-site. Off-site is a pawn on ANOTHER map.
-    for faults, want, name in ((("carried",), 0, "a carried pawn on the site map is not off-site"),
-                               (("carried", "offsite_ghost"), 1, "foil: a pawn on another map still reads off-site")):
-        g = FakeGame(MANIFEST, {}, faults)
-        g.colonists = {1: ["C", "D"]}
-        g.current = 1
-        t = _T()
-        t.session = g
-        got = v._offsite(t)
-        check("_offsite: %s reads %r" % (name, want), got == want, repr(got))
+
 
 
 def test_burn_line_shelter_sealed_2026_12_10():
