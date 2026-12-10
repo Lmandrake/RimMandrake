@@ -8,6 +8,7 @@ so the deploy tool repairs it itself (scratch_clone.shape full) and says so.
 
     python3 src/RimMandrake/Utils/selftest_deploy_slim_clone.py
 """
+import json
 import os
 import subprocess
 import sys
@@ -104,7 +105,7 @@ def main_in(clone, src, argv, first_existing=None):
         if first_existing:
             D.first_existing = first_existing
         try:
-            D.main()
+            return D.main()
         except (SystemExit, Exception):     # noqa: BLE001 - the clone's shape is the reading, not the plan
             pass
         finally:
@@ -137,11 +138,41 @@ def t_a_gate_plan_never_widens():
         clone = os.path.join(tmp, "clone")
         make_repo(clone)
         S.shape(clone, slim=True)
-        main_in(clone, os.path.join(clone, "src"), ["--gate"])
+        with (patch.object(D, "widen_slim_clone", wraps=D.widen_slim_clone) as widen,
+              patch.object(D, "_run", wraps=D._run) as run):
+            rc = main_in(clone, os.path.join(clone, "src"), ["--gate"])
+        check("the gate completes planning", run.call_count == 1 and rc == 0)
+        check("the gate never calls the media repair", widen.call_count == 0)
         check("a --gate plan leaves the slim clone slim", S.is_slim(clone))
         with patch.object(D, "widen_slim_clone", wraps=D.widen_slim_clone) as widen:
             main_in(clone, os.path.join(clone, "src"), [])
         check("planted reach: the same clone with a full plan runs the media repair", widen.call_count == 1)
+
+
+def t_composed_gate_skips_media():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        src = root / "src"
+        tier = src / D.SRC_TIERS[0]
+        mod = tier / "Biome"
+        files = ("About/About.xml", "Assemblies/Member.dll", "Textures/a.png", "Sounds/a.wav")
+        for rel in files:
+            path = mod / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("<ModMetaData><packageId>t.biome</packageId></ModMetaData>")
+        Path(D.biomes_compose.manifest_path(src)).write_text(json.dumps({
+            "target": "Composed", "compose_wave": 1,
+            "entries": [{"key": "Biome", "source": "Biome", "wave": 1, "label": "Biome"}],
+            "shell": {"source": "Shell", "assemblies": []},
+            "about": {"name": "Composed", "packageId": "t.composed", "author": "test",
+                      "supportedVersions": ["1.6"], "description": "test"},
+        }))
+        with (patch.object(D.biomes_compose, "scratch_dir", return_value=tmp),
+              patch.object(D.shutil, "copy2", wraps=D.shutil.copy2) as copy):
+            rc = main_in(str(root), str(src), ["--compose", "biomes", "--gate"])
+        copied = [Path(call.args[0]).relative_to(mod).as_posix() for call in copy.call_args_list]
+        check("composed gate finds the undeployed member DLL", rc == 1 and "Assemblies/Member.dll" in copied)
+        check("composed gate copies no media", copied == ["Assemblies/Member.dll"], str(copied))
 
 
 def t_a_source_outside_the_clone_never_widens_it():
@@ -219,7 +250,7 @@ def t_a_deploy_command_returns_its_clone_slim():
 
 def main():
     for t in (t_a_slim_clone_is_made_full_before_the_plan, t_a_run_that_stops_before_the_plan_never_widens,
-              t_a_gate_plan_never_widens, t_a_source_outside_the_clone_never_widens_it,
+              t_a_gate_plan_never_widens, t_composed_gate_skips_media, t_a_source_outside_the_clone_never_widens_it,
               t_a_deploy_command_returns_its_clone_slim):
         try:
             t()

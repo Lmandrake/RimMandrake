@@ -210,9 +210,9 @@ _INV = {}
 _MT = {}      # root -> {rel: mtime_ns}, from the same one stat as the size (the deploy index compares it)
 
 
-def inventory(root):
-    """{rel: size} of every shippable file under root; cached until forget(root)."""
-    hit = _INV.get(root)
+def inventory(root, only=None):
+    """{rel: size} of shippable files under root. Cache only complete inventories."""
+    hit = _INV.get(root) if only is None else None
     if hit is not None:
         return hit
     out, mts = {}, {}
@@ -233,15 +233,16 @@ def inventory(root):
                     # staging -- another helper's move, mid-run -- left a link whose
                     # filecmp raised FileNotFoundError and killed the whole plan
                     # (DEPLOY_PLANNER_FIX_CRASH_ON_DELETED, SWBestiary Karrask.png).
-                    if shippable(rel) and e.is_file():
+                    if shippable(rel) and (only is None or only(rel)) and e.is_file():
                         st = entry_stat(e, fd)
                         out[rel] = st.st_size
                         mts[rel] = st.st_mtime_ns
                 except OSError as exc:
                     if exc.errno not in (errno.ENOENT, errno.ENOTDIR, errno.ELOOP):
                         raise
-    _INV[root] = out
-    _MT[root] = mts
+    if only is None:
+        _INV[root] = out
+        _MT[root] = mts
     return out
 
 
@@ -519,11 +520,12 @@ def is_dll(rel):
 def same_indexed(src, dst, rel, size_s, size_d, index):
     """Byte-equal by sha256, the game side taken from the deploy index while its size and time still match
     (deploy_index.py); a game file with no valid entry is READ, and what was read is recorded."""
-    if size_s != size_d:
+    equal_size = size_s == size_d
+    if not equal_size and not index.full_read:
         return False
     mt = _MT.get(dst, {}).get(rel)
     theirs = index.sha(os.path.join(dst, rel), size_d, mt)
-    return theirs == DI.hash_plain(os.path.join(src, rel))
+    return equal_size and theirs == DI.hash_plain(os.path.join(src, rel))
 
 
 def compare(src, dst, only=None, index=None):
@@ -536,6 +538,14 @@ def compare(src, dst, only=None, index=None):
     new = sorted(s - d)
     gone = sorted(d - s)                       # deployed but no longer in repo
     changed = []
+    if index is not None and index.full_read:
+        # These files have no source to compare, but still belong in the refreshed index.
+        for r in gone:
+            try:
+                index.sha(os.path.join(dst, r), di[r], _MT[dst][r])
+            except FileNotFoundError:
+                # The game-only file was deleted after listing.
+                continue
     for r in sorted(s & d):
         try:
             if index is not None:
@@ -781,7 +791,9 @@ def _main():
         print("compose: %s  (manifest %s)" % (args.compose, pretty(
             biomes_compose.manifest_path(SRC_ROOT))))
         try:
-            cname, csrc, extra = biomes_compose.build(SRC_ROOT, tree, holds)
+            # The composer reads member headers itself. Stage only DLLs for a gate.
+            compose_tree = (lambda root: inventory(root, only=is_dll)) if args.gate else tree
+            cname, csrc, extra = biomes_compose.build(SRC_ROOT, compose_tree, holds)
         except biomes_compose.ComposeError as e:
             sys.exit("deploy_custom_mods.py: REFUSING TO COMPOSE: %s" % e)
         compose_tmp = os.path.dirname(csrc)

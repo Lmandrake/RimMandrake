@@ -214,6 +214,29 @@ def t_a_full_read_rewrites_the_index():
         fx.close()
 
 
+def t_a_full_read_refreshes_unequal_size_and_game_only_files():
+    fx = Fixture()
+    try:
+        warm(fx)
+        changed_rel = os.path.join("Textures", "t.bin")
+        gone_rel = os.path.join("Textures", "local.bin")
+        for rel, body in ((changed_rel, "new size"), (gone_rel, "game only")):
+            write(os.path.join(fx.dst, rel), body, fx.t0)
+        idx = fx.index(full_read=True)
+        with Opens(fx.dst) as opened:
+            new, changed, gone, _ = fx.compare(idx)
+        assert (new, changed, gone) == ([], [changed_rel], [gone_rel])
+        idx.save()
+        saved = fx.index()
+        for rel in (changed_rel, gone_rel):
+            path = os.path.join(fx.dst, rel)
+            assert path in opened.seen, opened.seen
+            assert saved.rows[path][2] == DI.hash_plain(path)
+        return True
+    finally:
+        fx.close()
+
+
 def t_the_index_holds_only_bytes_that_were_read():
     """A deploy drops the entry of each file it writes; the verify compare reads it and records it."""
     fx = Fixture()
@@ -338,6 +361,7 @@ def main():
         t_a_same_size_different_bytes_is_changed,
         t_a_same_size_same_time_edit_is_found_only_by_the_full_read,
         t_a_full_read_rewrites_the_index,
+        t_a_full_read_refreshes_unequal_size_and_game_only_files,
         t_the_index_holds_only_bytes_that_were_read,
         t_a_bad_index_never_fails_the_plan,
         t_the_parse_is_kept_with_its_stat,
