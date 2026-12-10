@@ -192,6 +192,26 @@ def t_sweep_keeps_its_stores_in_memory():
     chk(made[:1] == [mem], "sweep keeps its stores in memory: the regime's folder is made in %s (%s)" % (mem, made[:1]))
     chk(not left, "sweep keeps its stores in memory: the folder is removed after the regime (%s)" % left)
     made.clear()
+    real_access = os.access
+    with tempfile.TemporaryDirectory() as mem:
+        def read_only_access(path, mode):
+            if path == mem and mode & os.W_OK:
+                return False
+            return real_access(path, mode)
+
+        def read_only_mkdtemp(*a, **k):
+            if k.get("dir") == mem:
+                raise PermissionError("selftest: memory directory is unwritable")
+            return spy(*a, **k)
+
+        with (mock.patch.object(S, "MEMORY_DIR", mem),
+              mock.patch.object(S.os, "access", side_effect=read_only_access),
+              mock.patch.object(S.tempfile, "mkdtemp", side_effect=read_only_mkdtemp)):
+            S.run_regime("idle", ticks=2)
+    chk(made[:1] == [None], "sweep keeps its stores in memory: with an unwritable memory folder, the temp dir (%s)"
+        % made[:1])
+
+    made.clear()
     with mock.patch.object(S, "MEMORY_DIR", os.path.join(tempfile.gettempdir(), "no-such-memory-dir")), \
             mock.patch.object(S.tempfile, "mkdtemp", side_effect=spy):
         S.run_regime("idle", ticks=2)
