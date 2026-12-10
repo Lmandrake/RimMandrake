@@ -46,6 +46,15 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
 
 ## PROMISES
 
+- **a_beside_look_uses_the_builders_slot.** A mod judge beside a live Claude builder on the same mod and machine
+  rides that builder's slot, as `report_cards.admit_look_slot` promises, even when `free_slots` is zero. The run
+  projection keeps the launch's `RM_CONTROL_MOD` and `RM_CONTROL_STAGE`: an offline-build run or in-game driver
+  supplies the slot. Ended, unreadable, read-only, ticket-lane, other-mod and other-machine runs supply no slot.
+  Machine load, account line and gate, Claude pause, route marks, holds, stops and stale readings still bind.
+  A judge with no live builder and a non-judge hand launch still need a free slot.
+  `selftest_step_three.py::t_a_beside_look_uses_the_builders_slot` exercises the judge's actual router door with
+  projected run records, including the zero-slot admission and each remaining stop. This prevents a builder holding
+  a staged game forever while waiting for a judge that incorrectly needs another run slot.
 - **mod_version_run_asks_the_router_once.** With `router.binds` on, starting a mod version run asks the router once and
   stores the route for `(mod, version)`. Subsequent report cards and stages of that same version run reuse the stored
   route and never call the router again.

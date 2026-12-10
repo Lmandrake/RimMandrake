@@ -1042,7 +1042,16 @@ def group_offers(offers, reservations=None):
     return out
 
 
-def _claude_wait_reason(name, host, quota, offer, cmark):
+def _look_builder_units(offer, snapshot, machine):
+    """Only observed live builders on this mod and destination lend their slot to a mod judge."""
+    if offer.get("kind") != "judge" or not offer.get("mod") or offer.get("work") == "pipeline":
+        return []
+    return [r["unit"] for r in snapshot.get("runs") or ()
+            if r.get("builder") and r.get("mod") == offer["mod"] and r.get("machine") == machine
+            and r.get("provider") == "Claude" and r.get("status") in ACTIVE and not r.get("ended")]
+
+
+def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
     """-> why Claude host `name` cannot take `offer` now, naming the account or load line, else None when open."""
     if host.get("claude_pause"):
         return f"{name}: {host['claude_pause']}"
@@ -1054,6 +1063,8 @@ def _claude_wait_reason(name, host, quota, offer, cmark):
         return f"{name}: {offer['host_no'][name]}"
     if host.get("load_open") is False:
         return f"{name}: {host.get('load_why') or 'machine over its load line'}"
+    if builder_units and host.get("load_open") is not True:
+        return f"{name}: machine load reading is unreadable"
     closed = (quota.get("session") or {}).get("closed_until")
     if closed is not None:
         return f"{name}: {AP.short_window_reason(account or 'Claude', closed)}"
@@ -1069,7 +1080,11 @@ def _claude_wait_reason(name, host, quota, offer, cmark):
         return f"{name}: {gwhy}" if (account and account in str(gwhy)) else f"{name}: {acct_label} gate closed ({gwhy})"
     if host.get("slots_stale"):
         return f"{name}: Claude slot reading is stale"
-    if (host.get("free_slots") or 0) <= 0:
+    if builder_units and not number(host.get("free_slots")):
+        return f"{name}: Claude slot reading is unreadable"
+    if builder_units and (host.get("account_stale") or quota.get("stale")):
+        return f"{name}: {acct_label} reading is stale"
+    if not builder_units and (host.get("free_slots") or 0) <= 0:
         return f"{name}: no free Claude slots"
     if not (number(quota.get("left")) and number(quota.get("line"))):
         return f"{name}: {acct_label} allowance or line is unreadable"
@@ -1255,11 +1270,14 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                 account = host.get("live_account")
                 cmark = _route_mark_for(marks, name, "Claude", account)
                 quota = accounts.get(account) or {}
-                w = _claude_wait_reason(name, host, quota, offer, cmark)
+                builders = _look_builder_units(offer, snapshot, name)
+                w = _claude_wait_reason(name, host, quota, offer, cmark, builders)
                 if w is None:
                     route.update(machine=name, provider="Claude", account=account,
                                  model=p["model"], effort=p["effort"], climb_route=p["key"])
                     why = f"climb named {p['key']}; {name} has a free Claude slot and account {account} has room"
+                    if builders:
+                        why = f"climb named {p['key']}; look rides on live builder {', '.join(builders)} slot; account {account} has room"
                     break
                 waits.append(w)
             if route["provider"] is None:
@@ -1529,7 +1547,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                         claude_mark_waits.append(f"{name}: {cmark['cause']}")
                         continue
                     quota = accounts.get(account) or {}
-                    cwait = _claude_wait_reason(name, host, quota, offer, cmark)
+                    builders = _look_builder_units(offer, snapshot, name)
+                    cwait = _claude_wait_reason(name, host, quota, offer, cmark, builders)
                     if cwait is None:
                         route.update(machine=name, provider="Claude", account=account, model=cl_model, effort=cl_effort)
                         if keep_model:
@@ -1538,6 +1557,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                             why = f"reserved to Claude ({res_text}); {name} has Claude room"
                         else:
                             why = "the host has a free Claude slot and its live plan account has room"
+                        if builders:
+                            why = f"look rides on live builder {', '.join(builders)} slot under the machine load line; account {account} has room"
                         break
                     claude_detail_waits.append(cwait)
                 pause_waits = [f"{n}: {(machines.get(n) or {})['claude_pause']}" for n in destinations
@@ -1830,6 +1851,9 @@ def finished_today(ended, now):
 
 
 def run_rows(records, reasons, now, errors):
+    import machine_route as MR
+    from whole_jobs import local_host
+
     rows = []
     for record in records:
         unit, status = record["unit"], record.get("status")
@@ -1848,9 +1872,18 @@ def run_rows(records, reasons, now, errors):
             tokens, basis = RL.tokens_v2(record)
         except (ValueError, TypeError, KeyError, RL.UnknownModel):
             tokens, basis = None, UNMEASURED
+        env = record.get("env") or {}
+        stage = env.get("RM_CONTROL_STAGE")
+        builder = (status in ACTIVE and record.get("observed") == "live" and not ended
+                   and stage in ("offline_build", "in_game") and record.get("next_act_owner") != "list_dispatch"
+                   and (not env.get("RM_WORK_BUNDLE") or str(env["RM_WORK_BUNDLE"]).startswith("WB-mod-"))
+                   and str(env.get("RM_READ_ONLY") or "").strip() in ("", "0")
+                   and env.get("RM_CONTROL_WORK") in (None, "", "game"))
         rows.append(dict(item=record.get("item") or unit, unit=unit, at=LP.epoch(record.get("at")), ended=ended,
+                         mod=env.get("RM_CONTROL_MOD"), stage=stage, builder=builder,
                          status=status, provider=record.get("provider") or "Claude",
-                         machine=record.get("machine") or record.get("host") or ARCH, account=record.get("account"),
+                         machine=MR.canonical_machine(record.get("machine") or record.get("host") or local_host()),
+                         account=record.get("account"),
                          why=reasons.get(unit) or record.get("route_reason") or record.get("why"),
                          weighted_tokens=tokens, spend_basis=basis))
     return rows

@@ -6,6 +6,7 @@ Runs the real work_router, maturation_dispatch, judge_beside, fresh_reader, fast
 fake snapshots, fake clocks, fake launchers and throwaway state folders. Writes no live state.
 """
 import atexit
+import copy
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ import shutil
 import sys
 import tempfile
 from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -191,6 +193,105 @@ def t_resume_keeps_the_route():
     dh_res = DH.route_hand_launch(args, env, model_stated=True, router_fx=fx)
     assert dh_res is None, f"already-routed mod version resume should not re-ask router: {dh_res}"
     assert len(calls) == 1
+
+
+def t_a_beside_look_uses_the_builders_slot():
+    """The staged-game judge starts with every run slot held; safety and ordinary slot gates still decide."""
+    record = dict(unit="rm-builder", item="RIMMANDRAKE_BUILD_GIMMESOMESLACK_VERSION", status="running",
+                  observed="live", machine=ARCH, provider="Claude", at=NOW - 60,
+                  env={"RM_CONTROL_MOD": "GimmeSomeSlack", "RM_CONTROL_STAGE": "offline_build"})
+
+    def snap_for(rec=record):
+        snap = _snapshot()
+        snap["machines"][ARCH]["free_slots"] = 0
+        snap["runs"] = R.run_rows([rec] if rec else [], {}, NOW, {})
+        return snap
+
+    def route(snap, **kw):
+        return JB.route_judge_look("GimmeSomeSlack", "live_game", model="opus", game="ArchSmall",
+                                   binds=True, snapshot=snap, holds={}, stops="", game_lock={}, **kw)
+
+    started = route(snap_for())
+    assert (started["provider"], started["machine"], started["game"]) == ("Claude", ARCH, "ArchSmall"), started
+    assert "builder" in started["why"].lower(), started
+    driver = copy.deepcopy(record)
+    driver["env"]["RM_CONTROL_STAGE"] = "in_game"
+    assert route(snap_for(driver))["provider"] == "Claude"
+    bundle = copy.deepcopy(record)
+    bundle["env"]["RM_WORK_BUNDLE"] = "WB-mod-GimmeSomeSlack"
+    assert route(snap_for(bundle))["provider"] == "Claude"
+    assert route(snap_for(dict(record, machine="archmagi")))["provider"] == "Claude"
+    # Exercise preparation's actual launch boundary: a granted route reaches the fake launcher once.
+    fx = dict(binds=True, router_snapshot=snap_for(), holds={}, stops="", game_lock={})
+    with patch.object(JB, "prepare_session", return_value={"session_id": "fresh-judge"}) as launch:
+        JB.prepare(REPO, "GimmeSomeSlack", "live_game", "fixture", "opus", lambda *a, **k: None,
+                   game="ArchSmall", router_fx=fx)
+        assert launch.call_count == 1
+        try:
+            JB.prepare(REPO, "GimmeSomeSlack", "live_game", "fixture", "opus", lambda *a, **k: None,
+                       game="ArchSmall", router_fx=dict(fx, router_snapshot=snap_for(None)))
+        except JB.RouteWait as exc:
+            assert "no free Claude slots" in str(exc), str(exc)
+        else:
+            raise AssertionError("preparation launched without a builder or a free slot")
+        assert launch.call_count == 1
+
+    def waits(snap, reason):
+        try:
+            route(snap)
+        except JB.Refused as exc:
+            assert reason in str(exc), (reason, str(exc))
+        else:
+            raise AssertionError("look started despite " + reason)
+
+    for field, value, reason in (("load_open", False, "load line"), ("load_open", None, "load"),
+                                 ("claude_pause", "Claude start pause", "pause"),
+                                 ("gate", False, "gate closed"), ("gate", None, "gate not read"),
+                                 ("slots_stale", True, "stale"), ("account_stale", True, "stale"),
+                                 ("free_slots", None, "unreadable")):
+        snap = snap_for()
+        snap["machines"][ARCH][field] = value
+        waits(snap, reason)
+    snap = snap_for()
+    snap["accounts"]["steven"]["left"] = 20.0
+    waits(snap, "at its line")
+    snap = snap_for()
+    snap["accounts"]["steven"]["left"] = None
+    waits(snap, "unreadable")
+    snap = snap_for()
+    snap["accounts"]["steven"]["stale"] = True
+    waits(snap, "stale")
+    snap = snap_for()
+    snap["accounts"]["steven"]["session"] = {"closed_until": NOW + 60}
+    waits(snap, "window")
+    with patch.object(R, "_route_mark_for", return_value={"cause": "route held down"}):
+        waits(snap_for(), "route held down")
+    for field, value in (("status", "finished"), ("observed", "dead"), ("observed", DH.UNIT_COULD_NOT_LOOK),
+                         ("machine", STEVE), ("next_act_owner", "list_dispatch"), ("ended", NOW - 1)):
+        waits(snap_for(dict(record, **{field: value})), "no free Claude slots")
+    for field, value in (("RM_CONTROL_MOD", "OtherMod"), ("RM_CONTROL_STAGE", "blind_challenge"),
+                         ("RM_READ_ONLY", "1"), ("RM_CONTROL_WORK", "pipeline")):
+        rec = copy.deepcopy(record)
+        rec["env"][field] = value
+        waits(snap_for(rec), "no free Claude slots")
+    waits(snap_for(None), "no free Claude slots")
+    for holds, stops, reason in (({"GimmeSomeSlack": "owner hold"}, "", "owner hold"),
+                                 ({}, "pipe stopped", "pipe stopped")):
+        try:
+            JB.route_judge_look("GimmeSomeSlack", "live_game", model="opus", game="ArchSmall", binds=True,
+                               snapshot=snap_for(), holds=holds, stops=stops, game_lock={})
+        except JB.Refused as exc:
+            assert reason in str(exc), str(exc)
+        else:
+            raise AssertionError("look started despite " + reason)
+    hand = R.route_start({"item": "HAND", "kind": "hand_launch", "mod": "GimmeSomeSlack",
+                          "model": "opus", "keep_model": True, "pins": {"game": "ArchSmall"}},
+                         snapshot=snap_for(), binds=True, holds={}, stops="", game_lock={})
+    assert hand["provider"] is None and "no free Claude slots" in hand["why"], hand
+    hand = DH.route_hand_launch(SimpleNamespace(item="HAND", model="opus", host=ARCH),
+                                {"RM_CONTROL_MOD": "GimmeSomeSlack", "RM_GAME_INSTANCE": "ArchSmall"},
+                                model_stated=True, router_fx=dict(fx, router_binds=True))
+    assert not hand["ok"] and "no free Claude slots" in hand["why"], hand
 
 
 def t_judge_route_is_blind_to_the_maker():
@@ -478,6 +579,7 @@ def main():
         t_mod_version_run_asks_the_router_once,
         t_resume_keeps_the_route,
         t_judge_route_is_blind_to_the_maker,
+        t_a_beside_look_uses_the_builders_slot,
         t_stated_model_of_a_hand_launch_is_kept,
         t_pin_is_never_moved,
         t_mod_run_climb_is_effort_only,
