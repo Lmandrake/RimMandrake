@@ -1,0 +1,20 @@
+diff --git a/src/RimMandrake/UtilityCreatures/validation.py b/src/RimMandrake/UtilityCreatures/validation.py
+index e4c8b1daf6a..8aed7be8151 100644
+--- a/src/RimMandrake/UtilityCreatures/validation.py
++++ b/src/RimMandrake/UtilityCreatures/validation.py
+@@ -58,6 +58,7 @@ PLANTS = {
+     "default_changed": "diggerNatureFrequency=2",
+ }
+ RELOAD_SAVE = "RM_UtilityCreatures_reload"
++PLANTED_DEFAULT = "natures_off"
+ 
+ 
+ class CouldNotAsk(Exception):
+@@ -353,6 +354,7 @@ def _calm(S):
+ 
+ 
+ def _settings_reset(bridge, plant):
++    plant = plant or PLANTED_DEFAULT
+     _static(bridge, "ProofSettings", "reset")
+     if plant:
+         _static(bridge, "ProofSettings", PLANTS[plant])

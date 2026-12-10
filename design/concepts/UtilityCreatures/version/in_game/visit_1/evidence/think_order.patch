@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml b/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml
+index 7e4c35e2c9f..08ff0a064b5 100644
+--- a/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml
++++ b/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml
+@@ -9,7 +9,7 @@
+   -->
+   <ThinkTreeDef>
+     <defName>RM_UtilityCreatures_Command</defName>
+-    <insertTag>Animal_PreMain</insertTag>
++    <insertTag>Animal_PreWander</insertTag>
+     <insertPriority>90</insertPriority>
+     <thinkRoot Class="ThinkNode_Priority">
+       <subNodes>

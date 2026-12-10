@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs b/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs
+index b23bbb81b73..59efdf71488 100644
+--- a/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs
++++ b/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs
+@@ -227,7 +227,7 @@ namespace RimMandrake.UtilityCreatures
+ 				return;
+ 			}
+ 			CompUtilityCreature comp = animal.TryGetComp<CompUtilityCreature>();
+-			if (comp != null && comp.HasActiveCommand)
++			if (comp != null && !comp.HasActiveCommand)
+ 			{
+ 				__result = null;
+ 			}

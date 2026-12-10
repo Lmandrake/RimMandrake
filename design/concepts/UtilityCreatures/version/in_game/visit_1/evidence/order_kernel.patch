@@ -1,0 +1,15 @@
+diff --git a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs
+index 5e6d90b1b0c..5ca64ebabdd 100644
+--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs
++++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs
+@@ -399,10 +399,6 @@ namespace RimMandrake.UtilityCreatures
+ 			{
+ 				// Vanilla Pawn_JobTracker.EndCurrentJob starts a 1-tick Wait_MaintainPosture after every Succeeded job of
+ 				// a pawn that is not moving: the pause between two steps of the command, not a job that takes the animal.
+-				if (newJobDefName == "Wait_MaintainPosture")
+-				{
+-					return RM_GiveUpReason.None;
+-				}
+ 				if (newJobDefName == "Ingest" || newJobDefName == "PredatorHunt")
+ 				{
+ 					return RM_GiveUpReason.Hunger;

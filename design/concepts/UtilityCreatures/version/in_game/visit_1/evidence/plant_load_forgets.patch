@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs b/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs
+index 96f3069b26e..e7718955b84 100644
+--- a/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs
++++ b/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs
+@@ -636,7 +636,7 @@ namespace RimMandrake.UtilityCreatures
+ 			Scribe_Values.Look(ref natureWorkTicks, "rmUtilityNatureWorkTicks", 0);
+ 			if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
+ 			{
+-				commandRecord = RM_CommandRecord.DeserializeState(serializedCommand);
++				commandRecord = new RM_CommandRecord();
+ 				felledMemory.LoadFromList(savedFelledDefs);
+ 			}
+ 		}

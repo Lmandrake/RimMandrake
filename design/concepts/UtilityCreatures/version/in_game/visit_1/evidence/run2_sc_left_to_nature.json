@@ -1,0 +1,265 @@
+{
+  "scene": "sc_left_to_nature",
+  "verdict": "FAIL",
+  "aborted": null,
+  "claims": {
+    "digger_nature.acts": {
+      "verdict": "PASS",
+      "evidence": "loose digger acts 4"
+    },
+    "feller_nature.acts": {
+      "verdict": "PASS",
+      "evidence": "loose feller acts 8"
+    },
+    "inv_digger_own_digging.pits_outside_home": {
+      "verdict": "PASS",
+      "evidence": "loose digger's pits inside the home area: []; its signs [(167, 127, 'Pit refilled by Burrow digger 1'), (169, 123, 'Rock mined by Burrow digger 1')]"
+    },
+    "inv_digger_backfills.raise_with_spoil": {
+      "verdict": "PASS",
+      "evidence": "pit with spoil: depth 3->0, gravel 5->2, refill sign [(167, 127, 'Pit refilled by Burrow digger 1')]"
+    },
+    "inv_digger_backfills.bare_never_raised": {
+      "verdict": "PASS",
+      "evidence": "pit with no spoil near it: depth 3->3"
+    },
+    "digger_nature.mines_rock": {
+      "verdict": "PASS",
+      "evidence": "rock mined by the loose digger: [(169, 123, 'Rock mined by Burrow digger 1')]"
+    },
+    "inv_feller_replants.kinds_and_soil": {
+      "verdict": "FAIL",
+      "evidence": "felled kinds ['ChoppedStump', 'Plant_TreeBirch', 'Plant_TreeOak']; saplings [{'cell': [179, 127], 'plants': ['Plant_TreeOak'], 'on_sand': False}, {'cell': [160, 137], 'plants': [], 'on_sand': False}]; wrong [{'cell': [160, 137], 'plants': [], 'on_sand': False}]"
+    },
+    "inv_feller_replants.wild_pen_third_kind_only": {
+      "verdict": "PASS",
+      "evidence": "wild-pen feller's saplings: [(175, 112, ['Plant_TreePine']), (178, 115, ['Plant_TreePine'])]"
+    },
+    "pen_holds.tiled_change_nothing": {
+      "verdict": "PASS",
+      "evidence": "tiled pen acts {'tiled_digger': 0, 'tiled_feller': 0} signs []"
+    },
+    "pen_holds.wild_only_inside": {
+      "verdict": "PASS",
+      "evidence": "wild-pen signs outside the fence: []; all wild-pen signs [(175, 114, 'Tree felled by Timber feller 3'), (175, 112, 'Sapling planted by Timber feller 3'), (178, 115, 'Sapling planted by Timber feller 3')]"
+    },
+    "digger_nature.names_last_act": {
+      "verdict": "PASS",
+      "evidence": "inspect line names the last own act: {'loose_digger': 'Last', 'loose_feller': 'Last'}"
+    },
+    "T_RATE_READING.share_under_tenth": {
+      "verdict": "PASS",
+      "evidence": "shares {'loose_digger': 0.02575, 'loose_feller': 0.007533333333333334}"
+    },
+    "settings.nature_off_changes_nothing": {
+      "verdict": "PASS",
+      "evidence": "acts with natures off: {'loose_digger': 4, 'loose_feller': 8} -> {'loose_digger': 4, 'loose_feller': 8}"
+    },
+    "T_LOG_CLEAN.left_to_nature": {
+      "verdict": "PASS",
+      "evidence": "new errors: []"
+    }
+  },
+  "notes": {
+    "plant": null,
+    "fresh_map": {
+      "biome": "AridShrubland",
+      "tile": 95861,
+      "drawn": [
+        [
+          "AridShrubland",
+          []
+        ]
+      ]
+    },
+    "calm": "{\"action\": \"arm\", \"armed\": true, \"awaitingGame\": false, \"profile\": \"standard/1\", \"driver\": \"BENCH\", \"mapId\": 0, \"controls\": [{\"name\": \"storyteller\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_mental_states\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_dis",
+    "home_colonists_drafted": [
+      "Human418",
+      "Human421",
+      "Human424"
+    ],
+    "map": {
+      "centre": [
+        165,
+        125
+      ],
+      "biome": "AridShrubland"
+    },
+    "site": {
+      "rect": "145,105,41,41",
+      "clear": true
+    },
+    "cast": {
+      "loose_digger": [
+        "RM_UtilityDigger19159",
+        "Burrow digger 1"
+      ],
+      "loose_feller": [
+        "RM_UtilityFeller19160",
+        "Timber feller 1"
+      ],
+      "tiled_digger": [
+        "RM_UtilityDigger19161",
+        "Burrow digger 2"
+      ],
+      "tiled_feller": [
+        "RM_UtilityFeller19162",
+        "Timber feller 2"
+      ],
+      "wild_digger": [
+        "RM_UtilityDigger19163",
+        "Burrow digger 3"
+      ],
+      "wild_feller": [
+        "RM_UtilityFeller19164",
+        "Timber feller 3"
+      ]
+    },
+    "pens": {
+      "tiled_digger": "19003",
+      "tiled_feller": "19003",
+      "wild_digger": "18978",
+      "wild_feller": "18978"
+    },
+    "advanced_ticks": 120000,
+    "acts_seen": {
+      "mine": true,
+      "refill": true,
+      "sapling": true
+    },
+    "states": {
+      "loose_digger": {
+        "pos": "158,121",
+        "pen": "none",
+        "natureActs": "4",
+        "natureTicks": "3090",
+        "felledMem": "",
+        "inspect": "Last"
+      },
+      "loose_feller": {
+        "pos": "159,140",
+        "pen": "none",
+        "natureActs": "8",
+        "natureTicks": "904",
+        "felledMem": "Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;ChoppedStump;Plant_TreeBirch",
+        "inspect": "Last"
+      },
+      "tiled_digger": {
+        "pos": "177,137",
+        "pen": "19003",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "tiled_feller": {
+        "pos": "178,136",
+        "pen": "19003",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "wild_digger": {
+        "pos": "174,113",
+        "pen": "18978",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "wild_feller": {
+        "pos": "176,115",
+        "pen": "18978",
+        "natureActs": "3",
+        "natureTicks": "267",
+        "felledMem": "Plant_TreePine",
+        "inspect": "Last"
+      }
+    },
+    "signs": [
+      [
+        167,
+        127,
+        "Pit refilled by Burrow digger 1"
+      ],
+      [
+        174,
+        141,
+        "Tree felled by Timber feller 1"
+      ],
+      [
+        157,
+        112,
+        "Tree felled by Timber feller 1"
+      ],
+      [
+        175,
+        114,
+        "Tree felled by Timber feller 3"
+      ],
+      [
+        175,
+        112,
+        "Sapling planted by Timber feller 3"
+      ],
+      [
+        179,
+        127,
+        "Sapling planted by Timber feller 1"
+      ],
+      [
+        176,
+        141,
+        "Tree felled by Timber feller 1"
+      ],
+      [
+        153,
+        133,
+        "Tree felled by Timber feller 1"
+      ],
+      [
+        178,
+        115,
+        "Sapling planted by Timber feller 3"
+      ],
+      [
+        160,
+        137,
+        "Sapling planted by Timber feller 1"
+      ],
+      [
+        169,
+        123,
+        "Rock mined by Burrow digger 1"
+      ]
+    ],
+    "pits": {
+      "depth_before": {
+        "spoil": 3,
+        "bare": 3
+      },
+      "depth_after": {
+        "spoil": 0,
+        "bare": 3
+      },
+      "gravel_before": 5,
+      "gravel_after": 2
+    },
+    "rate_window_ticks": 120000,
+    "time_shares": {
+      "loose_digger": 0.02575,
+      "loose_feller": 0.007533333333333334
+    },
+    "advance_stops_passed": []
+  },
+  "held": [
+    "calm profile standard/1 with clear (storyteller, incidents, predators); weather not forced",
+    "the quick-test colony's own colonists drafted at the map centre",
+    "colonists' food and rest and the penned animals' food topped up each 5,000 ticks (long clock advance; this scene is not about needs)"
+  ],
+  "shots": [
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v1\\sc_left_to_nature_staged__cell_rect.png",
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v1\\sc_left_to_nature_after_two_days__cell_rect.png"
+  ]
+}

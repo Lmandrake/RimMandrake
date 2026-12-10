@@ -1,0 +1,213 @@
+{
+  "scene": "sc_left_to_nature",
+  "verdict": "FAIL",
+  "aborted": null,
+  "claims": {
+    "digger_nature.acts": {
+      "verdict": "FAIL",
+      "evidence": "loose digger acts 0"
+    },
+    "feller_nature.acts": {
+      "verdict": "FAIL",
+      "evidence": "loose feller acts 0"
+    },
+    "inv_digger_own_digging.pits_outside_home": {
+      "verdict": "FAIL",
+      "evidence": "loose digger's pits inside the home area: []; its signs []"
+    },
+    "inv_digger_backfills.raise_with_spoil": {
+      "verdict": "FAIL",
+      "evidence": "pit with spoil: depth 3->3, gravel 5->5, refill sign []"
+    },
+    "inv_digger_backfills.bare_never_raised": {
+      "verdict": "PASS",
+      "evidence": "pit with no spoil near it: depth 3->3"
+    },
+    "digger_nature.mines_rock": {
+      "verdict": "FAIL",
+      "evidence": "rock mined by the loose digger: []"
+    },
+    "inv_feller_replants.kinds_and_soil": {
+      "verdict": "FAIL",
+      "evidence": "felled kinds []; saplings []; wrong []"
+    },
+    "inv_feller_replants.wild_pen_third_kind_only": {
+      "verdict": "PASS",
+      "evidence": "wild-pen feller's saplings: []"
+    },
+    "pen_holds.tiled_change_nothing": {
+      "verdict": "PASS",
+      "evidence": "tiled pen acts {'tiled_digger': 0, 'tiled_feller': 0} signs []"
+    },
+    "pen_holds.wild_only_inside": {
+      "verdict": "PASS",
+      "evidence": "wild-pen signs outside the fence: []; all wild-pen signs []"
+    },
+    "digger_nature.names_last_act": {
+      "verdict": "FAIL",
+      "evidence": "inspect line names the last own act: {'loose_digger': 'none', 'loose_feller': 'none'}"
+    },
+    "T_RATE_READING.share_under_tenth": {
+      "verdict": "PASS",
+      "evidence": "shares {'loose_digger': 0.0, 'loose_feller': 0.0}"
+    },
+    "settings.nature_off_changes_nothing": {
+      "verdict": "PASS",
+      "evidence": "acts with natures off: {'loose_digger': 0, 'loose_feller': 0} -> {'loose_digger': 0, 'loose_feller': 0}"
+    },
+    "T_LOG_CLEAN.left_to_nature": {
+      "verdict": "PASS",
+      "evidence": "new errors: []"
+    }
+  },
+  "notes": {
+    "plant": "natures_off",
+    "sites_redrawn": [],
+    "fresh_map": {
+      "biome": "AridShrubland",
+      "tile": 26631,
+      "drawn": [
+        [
+          "AridShrubland",
+          []
+        ]
+      ]
+    },
+    "calm": "{\"action\": \"arm\", \"armed\": true, \"awaitingGame\": false, \"profile\": \"standard/1\", \"driver\": \"BENCH\", \"mapId\": 0, \"controls\": [{\"name\": \"storyteller\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_mental_states\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_dis",
+    "home_colonists_drafted": [
+      "Human124",
+      "Human127",
+      "Human131"
+    ],
+    "map": {
+      "centre": [
+        165,
+        125
+      ],
+      "biome": "AridShrubland"
+    },
+    "site": {
+      "rect": "145,105,41,41",
+      "clear": true
+    },
+    "cast": {
+      "loose_digger": [
+        "RM_UtilityDigger19267",
+        "Burrow digger 1"
+      ],
+      "loose_feller": [
+        "RM_UtilityFeller19268",
+        "Timber feller 1"
+      ],
+      "tiled_digger": [
+        "RM_UtilityDigger19269",
+        "Burrow digger 2"
+      ],
+      "tiled_feller": [
+        "RM_UtilityFeller19270",
+        "Timber feller 2"
+      ],
+      "wild_digger": [
+        "RM_UtilityDigger19271",
+        "Burrow digger 3"
+      ],
+      "wild_feller": [
+        "RM_UtilityFeller19272",
+        "Timber feller 3"
+      ]
+    },
+    "pens": {
+      "tiled_digger": "19111",
+      "tiled_feller": "19111",
+      "wild_digger": "19086",
+      "wild_feller": "19086"
+    },
+    "advanced_ticks": 360000,
+    "acts_seen": {
+      "pit": false,
+      "mine": false,
+      "refill": false,
+      "sapling": false
+    },
+    "states": {
+      "loose_digger": {
+        "pos": "166,141",
+        "pen": "none",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "loose_feller": {
+        "pos": "156,121",
+        "pen": "none",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "tiled_digger": {
+        "pos": "175,138",
+        "pen": "19111",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "tiled_feller": {
+        "pos": "177,137",
+        "pen": "19111",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "wild_digger": {
+        "pos": "174,113",
+        "pen": "19086",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      },
+      "wild_feller": {
+        "pos": "175,116",
+        "pen": "19086",
+        "natureActs": "0",
+        "natureTicks": "0",
+        "felledMem": "",
+        "inspect": "none"
+      }
+    },
+    "signs": [],
+    "pits": {
+      "depth_before": {
+        "spoil": 3,
+        "bare": 3
+      },
+      "depth_after": {
+        "spoil": 3,
+        "bare": 3
+      },
+      "gravel_before": 5,
+      "gravel_after": 5
+    },
+    "wild_pen_acts": {
+      "wild_digger": 0,
+      "wild_feller": 0
+    },
+    "rate_window_ticks": 360000,
+    "time_shares": {
+      "loose_digger": 0.0,
+      "loose_feller": 0.0
+    },
+    "advance_stops_passed": [],
+    "log_noise_seen": []
+  },
+  "held": [
+    "calm profile standard/1 with clear (storyteller, incidents, predators); weather not forced",
+    "the quick-test colony's own colonists drafted at the map centre",
+    "colonists' food and rest and every cast animal's food and thirst topped up each 5,000 ticks (long clock advance; this scene is not about needs)"
+  ],
+  "shots": []
+}

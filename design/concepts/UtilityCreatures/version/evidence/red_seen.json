@@ -1,4 +1,30 @@
 {
+ "T_COMMAND_LEAVES_PEN": {
+  "at": "2026-12-10T12:16:11Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py",
+  "last": "METRICS[command_leaves_pen]: cases_read=4 worst_faults=1 limit=0",
+  "patch": "diff --git a/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs b/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs\nindex b23bbb81b73..59efdf71488 100644\n--- a/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs\n@@ -227,7 +227,7 @@ namespace RimMandrake.UtilityCreatures\n \t\t\t\treturn;\n \t\t\t}\n \t\t\tCompUtilityCreature comp = animal.TryGetComp<CompUtilityCreature>();\n-\t\t\tif (comp != null && comp.HasActiveCommand)\n+\t\t\tif (comp != null && !comp.HasActiveCommand)\n \t\t\t{\n \t\t\t\t__result = null;\n \t\t\t}\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs"
+  ],
+  "patch_sha": "52e4a39b976e762e",
+  "rc": 1,
+  "test_blob": "12e0c904d9cb882a8ba65799d311e5bf9a6a27ea"
+ },
+ "T_COMMAND_THINK_ORDER": {
+  "at": "2026-12-10T12:16:11Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
+  "last": "METRICS[command_think_order]: cases_read=3 worst_faults=1 limit=0",
+  "patch": "diff --git a/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml b/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml\nindex 7e4c35e2c9f..08ff0a064b5 100644\n--- a/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml\n+++ b/src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml\n@@ -9,7 +9,7 @@\n   -->\n   <ThinkTreeDef>\n     <defName>RM_UtilityCreatures_Command</defName>\n-    <insertTag>Animal_PreMain</insertTag>\n+    <insertTag>Animal_PreWander</insertTag>\n     <insertPriority>90</insertPriority>\n     <thinkRoot Class=\"ThinkNode_Priority\">\n       <subNodes>\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml"
+  ],
+  "patch_sha": "425e38ddf37151bc",
+  "rc": 1,
+  "test_blob": "a44e206992e619d7e2004e76d7447cd4d5240e51"
+ },
  "T_GIZMO_RULE": {
   "at": "2026-12-06T22:14:00Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
@@ -26,15 +52,15 @@
   "test_blob": "f36747c6fe50c4a4800ce1f64d48cddeb892b726"
  },
  "T_ORDER_KERNEL": {
-  "at": "2026-12-06T22:13:51Z",
+  "at": "2026-12-10T12:16:09Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
-  "last": "SUMMARY suite=order checks=476 failures=225",
-  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs\n@@ -187,7 +187,7 @@\n \t\t\t\t\treturn Refuse(RM_RefusalReason.CellCannotBeDug, \"Cannot dig pit: footprint includes out-of-bounds or fogged ground.\", c.Pos);\n \t\t\t\t}\n \t\t\t\tint cap = c.ColonistCap > 0 ? c.ColonistCap : 4;\n-\t\t\t\tif (!c.CanDigGround)\n+\t\t\t\tif (false && !c.CanDigGround)\n \t\t\t\t{\n \t\t\t\t\tstring why = string.IsNullOrWhiteSpace(c.DigGroundRefusal)\n \t\t\t\t\t\t? \"ground cannot be dug\"\n",
+  "last": "SUMMARY suite=order checks=257 failures=6",
+  "patch": "diff --git a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs\nindex 5e6d90b1b0c..5ca64ebabdd 100644\n--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs\n@@ -399,10 +399,6 @@ namespace RimMandrake.UtilityCreatures\n \t\t\t{\n \t\t\t\t// Vanilla Pawn_JobTracker.EndCurrentJob starts a 1-tick Wait_MaintainPosture after every Succeeded job of\n \t\t\t\t// a pawn that is not moving: the pause between two steps of the command, not a job that takes the animal.\n-\t\t\t\tif (newJobDefName == \"Wait_MaintainPosture\")\n-\t\t\t\t{\n-\t\t\t\t\treturn RM_GiveUpReason.None;\n-\t\t\t\t}\n \t\t\t\tif (newJobDefName == \"Ingest\" || newJobDefName == \"PredatorHunt\")\n \t\t\t\t{\n \t\t\t\t\treturn RM_GiveUpReason.Hunger;\n",
   "patch_files": [
    "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs"
   ],
-  "patch_sha": "dfc660d28063d037",
+  "patch_sha": "0d71295f5b257e4d",
   "rc": 1,
   "test_blob": "6e5e66d753d7f426167668b51f6a7f169c158345"
  },
@@ -65,16 +91,29 @@
   "test_blob": "fdde4595f38d5b1d314d52a3c83d8172d0ad60de"
  },
  "T_SPECIES_DEFS": {
-  "at": "2026-12-06T22:14:18Z",
+  "at": "2026-12-10T12:16:12Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
-  "last": "METRICS[species_defs]: cases_read=13 worst_faults=1 limit=0",
-  "patch": "--- a/src/RimMandrake/UtilityCreatures/Defs/ThingDefs_Races/Races_UtilityCreatures.xml\n+++ b/src/RimMandrake/UtilityCreatures/Defs/ThingDefs_Races/Races_UtilityCreatures.xml\n@@ -75,6 +75,7 @@\n       <lifeExpectancy>18</lifeExpectancy>\n       <specialTrainables>\n         <li>RM_Train_DigPit</li>\n+        <li>Dig</li>\n       </specialTrainables>\n       <lifeStageAges>\n         <li>\n",
+  "last": "METRICS[species_defs]: cases_read=17 worst_faults=1 limit=0",
+  "patch": "diff --git a/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml b/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml\nindex 33f079b77df..0030ef611f8 100644\n--- a/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml\n+++ b/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml\n@@ -20,7 +20,6 @@\n     <success>Always</success>\n     <xpath>Defs/BiomeDef[defName=\"RM_FeverWood\"]/wildAnimals</xpath>\n     <value>\n-      <RM_UtilityFeller>0.25</RM_UtilityFeller>\n     </value>\n   </Operation>\n </Patch>\n",
   "patch_files": [
-   "src/RimMandrake/UtilityCreatures/Defs/ThingDefs_Races/Races_UtilityCreatures.xml"
+   "src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml"
   ],
-  "patch_sha": "262732ac794ca92c",
+  "patch_sha": "295393d567d402f3",
   "rc": 1,
-  "test_blob": "7da360397531b67c9a53823c6b9eee3ced818fe4"
+  "test_blob": "19eadfee434ab86c3be43f52a257283c6f3548ad"
+ },
+ "T_STUMPS_NOT_TREES": {
+  "at": "2026-12-10T12:16:10Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py",
+  "last": "METRICS[stumps_not_trees]: cases_read=2 worst_faults=1 limit=0",
+  "patch": "diff --git a/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs b/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs\nindex 1cac0db4f3b..1cb2d79bae0 100644\n--- a/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs\n@@ -34,7 +34,7 @@ namespace RimMandrake.UtilityCreatures\n \t{\n \t\tpublic static bool IsFellableTree(ThingDef def)\n \t\t{\n-\t\t\treturn def?.plant != null && def.plant.IsTree && !def.plant.isStump;\n+\t\t\treturn def?.plant != null && def.plant.IsTree;\n \t\t}\n \t}\n }\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs"
+  ],
+  "patch_sha": "b615a313fcd7ecb2",
+  "rc": 1,
+  "test_blob": "b5bba311c1f2505cfe9028821155266a974ddb59"
  }
 }

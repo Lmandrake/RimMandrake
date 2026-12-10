@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE.det/src/RimMandrake/UtilityCreatures/validation.py", line 615, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE.det/src/RimMandrake/UtilityCreatures/validation.py", line 606, in main
+    from rimbridge_client import RimBridgeClient  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'RimBridgeClient' from 'rimbridge_client' (/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE.det/src/RimMandrake/Utils/rimbridge_client.py)
+rc=1

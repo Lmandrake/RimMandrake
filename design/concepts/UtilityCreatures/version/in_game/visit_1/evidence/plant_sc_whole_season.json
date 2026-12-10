@@ -1,0 +1,146 @@
+{
+  "scene": "sc_whole_season",
+  "verdict": "FAIL",
+  "aborted": null,
+  "claims": {
+    "whole_utility.order1_finishes": {
+      "verdict": "FAIL",
+      "evidence": "drags False/False; finished True"
+    },
+    "whole_utility.order1_pen_out_and_back": {
+      "verdict": "FAIL",
+      "evidence": "feller left the pen False and came back read"
+    },
+    "whole_utility.natures_before_load": {
+      "verdict": "FAIL",
+      "evidence": "{'before': {'d': 0, 'f': 0}, 'after': {'d': 3, 'f': 0}}"
+    },
+    "whole_utility.load_keeps_pit": {
+      "verdict": "FAIL",
+      "evidence": "before load False/0 after False/0"
+    },
+    "whole_utility.order2_finishes": {
+      "verdict": "FAIL",
+      "evidence": "clearing drag False; finished True"
+    },
+    "whole_utility.order2_pen_out_and_back": {
+      "verdict": "FAIL",
+      "evidence": "left False"
+    },
+    "whole_utility.natures_after_load": {
+      "verdict": "FAIL",
+      "evidence": "{'before': {'d': 3, 'f': 0}, 'after': {'d': 6, 'f': 0}}"
+    },
+    "whole_utility.given_up_second_drag": {
+      "verdict": "FAIL",
+      "evidence": "give-up False/None; rest [(173, 119), (174, 119)]; second drag finished False"
+    },
+    "whole_utility.every_change_named": {
+      "verdict": "PASS",
+      "evidence": "signs in the site naming another animal: []"
+    },
+    "T_LOG_CLEAN.whole_season": {
+      "verdict": "PASS",
+      "evidence": "new errors: []"
+    }
+  },
+  "notes": {
+    "plant": "commands_off",
+    "sites_redrawn": [],
+    "fresh_map": {
+      "biome": "AridShrubland",
+      "tile": 101457,
+      "drawn": [
+        [
+          "AridShrubland",
+          []
+        ]
+      ]
+    },
+    "calm": "{\"action\": \"arm\", \"armed\": true, \"awaitingGame\": false, \"profile\": \"standard/1\", \"driver\": \"BENCH\", \"mapId\": 0, \"controls\": [{\"name\": \"storyteller\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_mental_states\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_dis",
+    "home_colonists_drafted": [
+      "Human269",
+      "Human272",
+      "Human275"
+    ],
+    "map": {
+      "centre": [
+        165,
+        125
+      ],
+      "biome": "AridShrubland"
+    },
+    "site": {
+      "rect": "147,107,37,37",
+      "clear": true
+    },
+    "order1": {
+      "done": true,
+      "feller_left_pen": false
+    },
+    "nature_before": {
+      "before": {
+        "d": 0,
+        "f": 0
+      },
+      "after": {
+        "d": 3,
+        "f": 0
+      }
+    },
+    "order2": {
+      "done": true,
+      "feller_left_pen": false
+    },
+    "nature_after": {
+      "before": {
+        "d": 3,
+        "f": 0
+      },
+      "after": {
+        "d": 6,
+        "f": 0
+      }
+    },
+    "signs": [
+      [
+        159,
+        128,
+        "Pit dug by Burrow digger 1"
+      ],
+      [
+        157,
+        123,
+        "Pit dug by Burrow digger 1"
+      ],
+      [
+        158,
+        126,
+        "Pit dug by Burrow digger 1"
+      ],
+      [
+        158,
+        125,
+        "Pit dug by Burrow digger 1"
+      ],
+      [
+        161,
+        123,
+        "Pit dug by Burrow digger 1"
+      ],
+      [
+        158,
+        124,
+        "Pit dug by Burrow digger 1"
+      ]
+    ],
+    "advance_stops_passed": [],
+    "log_noise_seen": []
+  },
+  "held": [
+    "calm profile standard/1 with clear (storyteller, incidents, predators); weather not forced",
+    "the quick-test colony's own colonists drafted at the map centre",
+    "colonists' food and rest topped up each 5,000 ticks (long clock advance; not about needs)"
+  ],
+  "shots": []
+}

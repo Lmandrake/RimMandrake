@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml b/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml
+index 33f079b77df..0030ef611f8 100644
+--- a/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml
++++ b/src/RimMandrake/UtilityCreatures/Patches/WildAnimals_UtilityCreatures.xml
+@@ -20,7 +20,6 @@
+     <success>Always</success>
+     <xpath>Defs/BiomeDef[defName="RM_FeverWood"]/wildAnimals</xpath>
+     <value>
+-      <RM_UtilityFeller>0.25</RM_UtilityFeller>
+     </value>
+   </Operation>
+ </Patch>

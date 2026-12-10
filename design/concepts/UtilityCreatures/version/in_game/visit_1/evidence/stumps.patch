@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs b/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs
+index 1cac0db4f3b..1cb2d79bae0 100644
+--- a/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs
++++ b/src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs
+@@ -34,7 +34,7 @@ namespace RimMandrake.UtilityCreatures
+ 	{
+ 		public static bool IsFellableTree(ThingDef def)
+ 		{
+-			return def?.plant != null && def.plant.IsTree && !def.plant.isStump;
++			return def?.plant != null && def.plant.IsTree;
+ 		}
+ 	}
+ }

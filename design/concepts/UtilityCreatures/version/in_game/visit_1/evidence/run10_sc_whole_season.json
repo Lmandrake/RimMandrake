@@ -1,0 +1,159 @@
+{
+  "scene": "sc_whole_season",
+  "verdict": "FAIL",
+  "aborted": "safe_advance stopped 8 times in one advance of 5000 ticks: [{'kind': 'downed', 'subject': 'quail', 'tick': 231128, 'detail': 'downed (health 1)'}, {'kind': 'downed', 'subject': 'rat', 'tick': 231308, 'detail': 'downed (health 1)'}, {'kind': 'downed', 'subject': 'rhinoceros', 'tick': 231368, 'detail': 'downed (health 1)'}]",
+  "claims": {
+    "whole_utility.order1_finishes": {
+      "verdict": "PASS",
+      "evidence": "drags True/True; finished True"
+    },
+    "whole_utility.order1_pen_out_and_back": {
+      "verdict": "PASS",
+      "evidence": "feller left the pen True and came back read"
+    },
+    "whole_utility.natures_before_load": {
+      "verdict": "FAIL",
+      "evidence": "{'before': {'d': 0, 'f': 0}, 'after': {'d': 0, 'f': 4}}"
+    },
+    "whole_utility.load_keeps_pit": {
+      "verdict": "PASS",
+      "evidence": "before load True/2 after True/2"
+    },
+    "whole_utility.order2_finishes": {
+      "verdict": "PASS",
+      "evidence": "clearing drag True; finished True"
+    },
+    "whole_utility.order2_pen_out_and_back": {
+      "verdict": "PASS",
+      "evidence": "left True"
+    }
+  },
+  "notes": {
+    "plant": null,
+    "sites_redrawn": [],
+    "fresh_map": {
+      "biome": "AridShrubland",
+      "tile": 93415,
+      "drawn": [
+        [
+          "Desert",
+          []
+        ],
+        [
+          "Desert",
+          []
+        ],
+        [
+          "Desert",
+          []
+        ],
+        [
+          "Desert",
+          []
+        ],
+        [
+          "AridShrubland",
+          []
+        ]
+      ]
+    },
+    "calm": "{\"action\": \"arm\", \"armed\": true, \"awaitingGame\": false, \"profile\": \"standard/1\", \"driver\": \"BENCH\", \"mapId\": 0, \"controls\": [{\"name\": \"storyteller\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_mental_states\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_dis",
+    "home_colonists_drafted": [
+      "Human903",
+      "Human906",
+      "Human909"
+    ],
+    "map": {
+      "centre": [
+        165,
+        125
+      ],
+      "biome": "AridShrubland"
+    },
+    "site": {
+      "rect": "147,107,37,37",
+      "clear": true
+    },
+    "order1": {
+      "done": true,
+      "feller_left_pen": true
+    },
+    "nature_before": {
+      "before": {
+        "d": 0,
+        "f": 0
+      },
+      "after": {
+        "d": 0,
+        "f": 4
+      }
+    },
+    "order2": {
+      "done": true,
+      "feller_left_pen": true
+    },
+    "advance_stops_passed": [
+      {
+        "kind": "downed",
+        "subject": "quail",
+        "tick": 191168,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "rat",
+        "tick": 230468,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "rhinoceros",
+        "tick": 230528,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "quail",
+        "tick": 230588,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "donkey",
+        "tick": 230648,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "rat",
+        "tick": 231068,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "quail",
+        "tick": 231128,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "rat",
+        "tick": 231308,
+        "detail": "downed (health 1)"
+      },
+      {
+        "kind": "downed",
+        "subject": "rhinoceros",
+        "tick": 231368,
+        "detail": "downed (health 1)"
+      }
+    ],
+    "log_noise_seen": []
+  },
+  "held": [
+    "calm profile standard/1 with clear (storyteller, incidents, predators); weather not forced",
+    "the quick-test colony's own colonists drafted at the map centre",
+    "colonists' food and rest topped up each 5,000 ticks (long clock advance; not about needs)"
+  ],
+  "shots": []
+}

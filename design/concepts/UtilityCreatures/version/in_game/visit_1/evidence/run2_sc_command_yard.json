@@ -1,0 +1,284 @@
+{
+  "scene": "sc_command_yard",
+  "verdict": "FAIL",
+  "aborted": null,
+  "claims": {
+    "two_beasts.defs_load": {
+      "verdict": "PASS",
+      "evidence": "7 of 7 defs resolved"
+    },
+    "two_beasts.one_home_biome": {
+      "verdict": "FAIL",
+      "evidence": "wildAnimals homes read as XML: {'RM_UtilityDigger': [], 'RM_UtilityFeller': []}"
+    },
+    "trained_command.column_after_obedience": {
+      "verdict": "PASS",
+      "evidence": "listPriority (higher shows first on the Animals tab): {'RM_UtilityDigger': '(no such field)', 'RM_UtilityFeller': '(no such field)', 'Obedience': 1000.0, 'RM_Train_DigPit': 750.0, 'RM_Train_ClearTrees': 749.0}"
+    },
+    "trained_command.gizmo_rule": {
+      "verdict": "PASS",
+      "evidence": "gizmo (got, want): {'dig': ('True', 'True'), 'dig_untrained': ('False', 'False'), 'fel': ('True', 'True'), 'fel_untrained': ('False', 'False'), 'megavole': ('False', 'False'), 'muffalo': ('False', 'False')}"
+    },
+    "refused_at_drag.bare_ground": {
+      "verdict": "PASS",
+      "evidence": "feller over bare ground: {'accepted': 'False', 'kind': 'None', 'reason': 'NoTreesInArea', 'cells': '0', 'targetDepth': '0', 'msg': 'Cannot'}"
+    },
+    "refused_at_drag.mixed_soil_tile": {
+      "verdict": "PASS",
+      "evidence": "digger over soil+tile: {'accepted': 'False', 'kind': 'None', 'reason': 'CellCannotBeDug', 'cells': '0', 'targetDepth': '0', 'msg': 'Cannot'}"
+    },
+    "refused_at_drag.untrained": {
+      "verdict": "PASS",
+      "evidence": "untrained digger: {'accepted': 'False', 'kind': 'None', 'reason': 'NotTrained', 'cells': '0', 'targetDepth': '0', 'msg': 'Cannot'}"
+    },
+    "refused_at_drag.nothing_stored": {
+      "verdict": "PASS",
+      "evidence": "after the refusals: {'fel': ('False', '0'), 'dig': ('False', '0')}"
+    },
+    "clear_trees.drag_takes_trees_only": {
+      "verdict": "PASS",
+      "evidence": "feller over 4 oaks + bush, grass, chunk, wall: {'accepted': 'True', 'kind': 'ClearTrees', 'reason': 'None', 'cells': '4', 'targetDepth': '0', 'msg': 'none'}"
+    },
+    "dig_pit.drag_accepted": {
+      "verdict": "PASS",
+      "evidence": "digger over 2 soil cells, one in the home area: {'accepted': 'True', 'kind': 'DigPit', 'reason': 'None', 'cells': '2', 'targetDepth': '4', 'msg': 'none'}"
+    },
+    "clear_trees.fells_every_tree": {
+      "verdict": "FAIL",
+      "evidence": "feller finished at 250 ticks; oaks left in stand 1: 4"
+    },
+    "clear_trees.leaves_non_trees": {
+      "verdict": "PASS",
+      "evidence": "bush, grass, chunk, wall after the clearing: {'115,132': ['Plant_Berry'], '116,132': ['Plant_TallGrass'], '117,132': ['ChunkGranite'], '118,132': ['Wall']}"
+    },
+    "clear_trees.left_pen": {
+      "verdict": "FAIL",
+      "evidence": "the feller's pen read 'none' during the command: False"
+    },
+    "clear_trees.wood_matches_colonist": {
+      "verdict": "FAIL",
+      "evidence": "wood on the ground at the end of each cut: feller 0, skill-20 colonist 208"
+    },
+    "dig_pit.footprint_at_colonist_depth": {
+      "verdict": "FAIL",
+      "evidence": "pit depths {'129,125': 0, '130,125': 0}, colonist depth 4 (home-area cell 129,125 included)"
+    },
+    "dig_pit.spoil": {
+      "verdict": "FAIL",
+      "evidence": "RM_Gravel beside the ordered pit: 0"
+    },
+    "refused_at_drag.mixed_not_dug": {
+      "verdict": "PASS",
+      "evidence": "depths of the refused soil+tile footprint: {'136,125': 0, '137,125': 0}"
+    },
+    "dig_pit.stands_free": {
+      "verdict": "PASS",
+      "evidence": "digger after the pit: job Wait_Wander activeCmd False"
+    },
+    "inv_exceptional_at_task.fell_half": {
+      "verdict": "PASS",
+      "evidence": "fell ticks animal/colonist: {'animal': 250, 'colonist': 5500, 'ratio': 0.045454545454545456}"
+    },
+    "inv_exceptional_at_task.dig_half": {
+      "verdict": "UNMEASURED",
+      "evidence": "the skill-20 colonist with a shovel did not finish its 2-cell pit inside the 20,000-tick guard: {'animal': 250, 'colonist': None, 'ratio': None}"
+    },
+    "clear_trees.back_in_pen": {
+      "verdict": "PASS",
+      "evidence": "the feller back in its pen: {'id': '22868', 'def': 'RM_UtilityFeller', 'pos': '113,124', 'fac': 'player', 'pen': '22865', 'job': 'Wait_Wander', 'gizmo': 'True', 'activeCmd': 'False', 'remCells': '0', 'giveUp': 'OtherJob', 'natureActs': '0', 'natureTicks': '0', 'felledMem': '', 'inspect': 'Last'}"
+    },
+    "dig_pit.changed_setting_depth": {
+      "verdict": "FAIL",
+      "evidence": "maxDigDepth 6: drag {'accepted': 'True', 'kind': 'DigPit', 'reason': 'None', 'cells': '1', 'targetDepth': '6', 'msg': 'none'}; depth 0"
+    },
+    "given_up.load_keeps_command": {
+      "verdict": "PASS",
+      "evidence": "drag True; before load True/3, after load True/3"
+    },
+    "given_up.loaded_clearing_finishes": {
+      "verdict": "FAIL",
+      "evidence": "after the load, no new drag: {'activeCmd': 'True', 'giveUp': 'OtherJob'}; oaks left 3"
+    },
+    "given_up.hunger_drops": {
+      "verdict": "PASS",
+      "evidence": "after hunger: activeCmd False giveUp OtherJob inspect Last"
+    },
+    "given_up.no_return": {
+      "verdict": "PASS",
+      "evidence": "fed, no new drag, 1,500 ticks: activeCmd False, depths [0, 0]"
+    },
+    "given_up.second_drag_finishes": {
+      "verdict": "FAIL",
+      "evidence": "second drag False; depths [0, 0]"
+    },
+    "T_LOG_CLEAN.command_yard": {
+      "verdict": "PASS",
+      "evidence": "new errors: []"
+    }
+  },
+  "notes": {
+    "plant": null,
+    "fresh_map": {
+      "biome": "AridShrubland",
+      "tile": 19482,
+      "drawn": [
+        "Desert",
+        "AridShrubland"
+      ]
+    },
+    "calm": "{\"action\": \"arm\", \"armed\": true, \"awaitingGame\": false, \"profile\": \"standard/1\", \"driver\": \"BENCH\", \"mapId\": 0, \"controls\": [{\"name\": \"storyteller\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_mental_states\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_dis",
+    "map": {
+      "centre": [
+        125,
+        125
+      ],
+      "biome": "AridShrubland"
+    },
+    "defs": [
+      [
+        "ThingDef/RM_UtilityDigger",
+        true,
+        "burrow digger",
+        {
+          "defName": "RM_UtilityDigger",
+          "label": "burrow digger",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "PawnKindDef/RM_UtilityDigger",
+        true,
+        "burrow digger",
+        {
+          "defName": "RM_UtilityDigger",
+          "label": "burrow digger",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "ThingDef/RM_UtilityFeller",
+        true,
+        "timber feller",
+        {
+          "defName": "RM_UtilityFeller",
+          "label": "timber feller",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "PawnKindDef/RM_UtilityFeller",
+        true,
+        "timber feller",
+        {
+          "defName": "RM_UtilityFeller",
+          "label": "timber feller",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "TrainableDef/Obedience",
+        true,
+        "guard",
+        {
+          "listPriority": 1000.0,
+          "specialTrainable": false,
+          "defName": "Obedience",
+          "label": "guard"
+        }
+      ],
+      [
+        "TrainableDef/RM_Train_DigPit",
+        true,
+        "dig pit",
+        {
+          "listPriority": 750.0,
+          "specialTrainable": true,
+          "defName": "RM_Train_DigPit",
+          "label": "dig pit"
+        }
+      ],
+      [
+        "TrainableDef/RM_Train_ClearTrees",
+        true,
+        "clear trees",
+        {
+          "listPriority": 749.0,
+          "specialTrainable": true,
+          "defName": "RM_Train_ClearTrees",
+          "label": "clear trees"
+        }
+      ]
+    ],
+    "home_biomes": {
+      "RM_UtilityDigger": [],
+      "RM_UtilityFeller": []
+    },
+    "site": {
+      "rect": "107,107,37,37",
+      "clear": true
+    },
+    "cast": {
+      "dig": "RM_UtilityDigger22866",
+      "dig_u": "RM_UtilityDigger22867",
+      "fel": "RM_UtilityFeller22868",
+      "fel_u": "RM_UtilityFeller22869",
+      "megavole": "Megavole22870",
+      "muffalo": "Muffalo22871",
+      "colonist_cut": "Human22872",
+      "colonist_dig": "Human22875"
+    },
+    "feller_pen_marker": "22865",
+    "flowworks_maxDigDepth": 4,
+    "done_ticks": {
+      "fel": 250,
+      "dig": 250,
+      "col_cut": 5500,
+      "col_dig": null
+    },
+    "wood": {
+      "feller_stand1": 0,
+      "colonist_stand2": 208
+    },
+    "speed": {
+      "fell": {
+        "animal": 250,
+        "colonist": 5500,
+        "ratio": 0.045454545454545456
+      },
+      "dig": {
+        "animal": 250,
+        "colonist": null,
+        "ratio": null
+      }
+    },
+    "hungry_digger": {
+      "id": "22866",
+      "def": "RM_UtilityDigger",
+      "pos": "114,125",
+      "fac": "player",
+      "pen": "22865",
+      "job": "LayDown",
+      "gizmo": "True",
+      "activeCmd": "False",
+      "remCells": "0",
+      "giveUp": "OtherJob",
+      "natureActs": "0",
+      "natureTicks": "0",
+      "felledMem": "",
+      "inspect": "Last"
+    },
+    "advance_stops_passed": []
+  },
+  "held": [
+    "calm profile standard/1 with clear (storyteller, incidents, predators); weather not forced"
+  ],
+  "shots": [
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v1\\sc_command_yard_staged__cell_rect.png",
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v1\\sc_command_yard_commands_done__cell_rect.png",
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v1\\sc_command_yard_end__cell_rect.png"
+  ]
+}

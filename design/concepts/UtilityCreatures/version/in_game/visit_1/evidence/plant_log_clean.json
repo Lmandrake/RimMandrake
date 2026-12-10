@@ -1,0 +1,8 @@
+{
+ "control_no_plant": [],
+ "planted": [
+  "Warning: RM_UtilityDigger21487 on unwalkable cell (30, 0, 30). Teleporting to (31, 0, 30)"
+ ],
+ "verdict_planted": "FAIL",
+ "verdict_control": "PASS"
+}
