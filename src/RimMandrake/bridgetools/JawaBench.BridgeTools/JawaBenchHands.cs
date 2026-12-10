@@ -534,19 +534,42 @@ namespace JawaBench.BridgeTools
 
             private static string Num(float f) { return ((double)f).ToString("R", CultureInfo.InvariantCulture); }
 
-            // The host's reviewed readers (IPathHost.Reader). `drawn` on a thing: what the game draws for it (Drawn.Of).
+            // The host's reviewed readers (IPathHost.Reader). Generic read-only readers on any Thing:
+            //   drawn          what the game draws for it (Drawn.Of)
+            //   ambientTemp    Thing.AmbientTemperature (AmbientTemp.Of, includes Harmony temperature patches)
+            //   inspectString  Thing.GetInspectString() (InspectText.Of)
+            //   room           the Room at the thing's cell (RoomRead.Of: id, cellCount, temperature, outdoors, properRoom, usesOutdoorTemperature)
             public bool Reader(object owner, string name, out object v, out PathValue bad)
             {
                 v = null; bad = default(PathValue);
                 var t = owner as Thing;
-                if (t == null || name != "drawn") return false;
+                if (t == null) return false;
                 string why;
-                v = Drawn.Of(t, out why);
+                if (name == "drawn")
+                {
+                    v = Drawn.Of(t, out why);
+                }
+                else if (name == "ambientTemp")
+                {
+                    v = AmbientTemp.Of(t, out why);
+                }
+                else if (name == "inspectString")
+                {
+                    v = InspectText.Of(t, out why);
+                }
+                else if (name == "room")
+                {
+                    v = RoomRead.Of(t, out why);
+                }
+                else
+                {
+                    return false;
+                }
                 if (v == null) bad = PathValue.Bad("error", why);
                 return true;
             }
 
-            public string ReaderNames(object owner) { return owner is Thing ? "drawn (path, texture, graphicClass, rot)" : ""; }
+            public string ReaderNames(object owner) { return owner is Thing ? "drawn (path, texture, graphicClass, rot), ambientTemp, inspectString, room (id, cellCount, temperature, outdoors, properRoom, usesOutdoorTemperature)" : ""; }
 
             public int CellIndex(int x, int z, int length, out string why)
             {
@@ -904,6 +927,58 @@ namespace JawaBench.BridgeTools
             Material m = g.MatAt(t.Rotation, t);
             Texture tex = m != null ? m.mainTexture : null;
             return new DrawnPicture { path = g.path, texture = tex != null ? tex.name : null, graphicClass = g.GetType().FullName, rot = t.Rotation.AsInt };
+        }
+    }
+
+    /// <summary>Generic read-only host reader for <c>ambientTemp</c>: Thing.AmbientTemperature, including any Harmony
+    /// postfix that adjusts a thing's effective temperature (such as a cooling storage unit). Main thread only.</summary>
+    internal static class AmbientTemp
+    {
+        internal static object Of(Thing t, out string why)
+        {
+            why = null;
+            if (!t.Spawned || t.Map == null) { why = t.ThingID + " is not spawned"; return null; }
+            return (double)t.AmbientTemperature;
+        }
+    }
+
+    /// <summary>Generic read-only host reader for <c>inspectString</c>: the inspect-pane text the game builds for a
+    /// thing (Thing.GetInspectString). Main thread only.</summary>
+    internal static class InspectText
+    {
+        internal static object Of(Thing t, out string why)
+        {
+            why = null;
+            return t.GetInspectString() ?? "";
+        }
+    }
+
+    /// <summary>Plain value snapshot of a Verse.Room for the host reader <c>room</c>.</summary>
+    internal sealed class RoomSnapshot
+    {
+        public double id, cellCount, temperature;
+        public bool outdoors, properRoom, usesOutdoorTemperature;
+    }
+
+    /// <summary>Generic read-only host reader for <c>room</c>: the Room at a spawned thing's cell, matching
+    /// jawa/room_get. Main thread only.</summary>
+    internal static class RoomRead
+    {
+        internal static RoomSnapshot Of(Thing t, out string why)
+        {
+            why = null;
+            if (!t.Spawned || t.Map == null) { why = t.ThingID + " is not spawned"; return null; }
+            Room r = t.Position.GetRoom(t.Map);
+            if (r == null) { why = t.ThingID + " has no room at " + t.Position; return null; }
+            return new RoomSnapshot
+            {
+                id = r.ID,
+                cellCount = r.CellCount,
+                temperature = r.Temperature,
+                outdoors = r.PsychologicallyOutdoors,
+                properRoom = r.ProperRoom,
+                usesOutdoorTemperature = r.UsesOutdoorTemperature,
+            };
         }
     }
 }

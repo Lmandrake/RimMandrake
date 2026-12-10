@@ -535,6 +535,87 @@ namespace JawaBench.BridgeTools
                 };
             });
         }
+
+        [Tool(
+            "jawa/gravship_relocate_same_map",
+            Description =
+                "Lift a player gravship via GravshipUtility.GenerateGravship and place it synchronously at an offset (dx, dz) " +
+                "on the SAME map via GravshipPlacementUtility.PlaceGravshipInMap + PostSwapMap, with no world flight or cutscene. " +
+                "Generic instrument for testing gravship carry of buildings and items without flight. Refuses if Odyssey is inactive, " +
+                "a gravship is already in flight or awaiting landing confirmation, or destination cells fall out of bounds.",
+            ResultDescription =
+                "success, engineId, fromX, fromZ, toX, toZ, despawnedInFlight, carriedCount, spawnedThings, placed, ticksGame.")]
+        public static async Task<object> GravshipRelocateSameMap(
+            IRimBridgeContext ctx,
+            CancellationToken cancellationToken,
+            [ToolParameter(Description = "Cell X offset on the current map.")] int dx = 12,
+            [ToolParameter(Description = "Cell Z offset on the current map.")] int dz = 0,
+            [ToolParameter(Description = "Engine ThingID to assert, e.g. 'GravEngine64276'. Optional when only one engine exists.")] string expectEngineId = null)
+        {
+            return await ctx.MainThread.InvokeAsync<object>(() =>
+            {
+                if (!ModsConfig.OdysseyActive || ThingDefOf.GravEngine == null || TerrainDefOf.Substructure == null)
+                    return Fail("Odyssey gravship defs are not active.");
+                if (dx == 0 && dz == 0)
+                    return Fail("Give a non-zero offset (dx or dz).");
+                var ctrl = Find.GravshipController;
+                if (Current.Game.Gravship != null || WorldComponent_GravshipController.CutsceneInProgress
+                    || (ctrl != null && (ctrl.IsGravshipTravelling || ctrl.LandingAreaConfirmationInProgress)))
+                    return Fail("A gravship is already in flight or awaiting landing confirmation.");
+                var engine = ResolveGravEngine(expectEngineId, out var err);
+                if (engine == null) return Fail(err);
+                Map map = engine.Map;
+                if (map == null) return Fail("Engine is not spawned on a map.");
+                engine.substructureDirty = true;
+                var validCells = engine.ValidSubstructure.ToList();
+                if (validCells.Count == 0)
+                    return Fail("Engine " + engine.ThingID + " has no valid substructure cells.");
+                var shift = new IntVec3(dx, 0, dz);
+                foreach (IntVec3 c in validCells)
+                {
+                    IntVec3 dest = c + shift;
+                    if (!dest.InBounds(map))
+                        return Fail("Destination cell " + dest + " is out of map bounds.");
+                }
+                IntVec3 from = engine.Position;
+                IntVec3 root = from + shift;
+                try
+                {
+                    Gravship ship = GravshipUtility.GenerateGravship(engine);
+                    if (ship == null) return Fail("GravshipUtility.GenerateGravship returned null.");
+                    bool despawned = !engine.Spawned;
+                    int carriedCount = ship.Things != null ? ship.Things.Count() : 0;
+                    List<Thing> spawnedThings;
+                    GravshipPlacementUtility.PlaceGravshipInMap(ship, root, map, out spawnedThings);
+                    map.powerNetManager.UpdatePowerNetsAndConnections_First();
+                    try
+                    {
+                        var m = typeof(GravshipPlacementUtility).GetMethod("PostSwapMap",
+                            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                        m?.Invoke(null, new object[] { ship, spawnedThings });
+                    }
+                    catch (Exception ex) { Log.Warning("[JawaBench] gravship_relocate_same_map: PostSwapMap: " + ex.Message); }
+                    return (object)new
+                    {
+                        success = true,
+                        engineId = engine.ThingID,
+                        fromX = from.x,
+                        fromZ = from.z,
+                        toX = engine.Position.x,
+                        toZ = engine.Position.z,
+                        despawnedInFlight = despawned,
+                        carriedCount,
+                        spawnedThings = spawnedThings?.Count ?? 0,
+                        placed = engine.Spawned && engine.Map == map && engine.Position == root,
+                        ticksGame = TicksGameSafe(),
+                    };
+                }
+                finally
+                {
+                    Current.Game.Gravship = null;
+                }
+            }, cancellationToken);
+        }
 #endif
     }
 }
