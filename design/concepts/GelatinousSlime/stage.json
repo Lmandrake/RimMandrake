@@ -155,6 +155,13 @@
   "reserve": 60000,
   "spent": 4206054
  },
+ "coverage_release_granted": {
+  "after": [
+   "RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND"
+  ],
+  "at": "2026-12-10T10:59:19Z",
+  "why": "Conductor, 3:05 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: gaps fell 18, 13, 10 and all 10 are judged sound; the last look came with no rework between. Fix all ten first (RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND), then exactly one more look. lost: one judge run if it refuses again; undo: ./pipe off GelatinousSlime."
+ },
  "coverage_rounds": [
   {
    "at": "2026-11-16T14:26:04Z",
@@ -731,6 +738,12 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designercodex-1796898908 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
+  },
+  {
+   "at": "2026-12-10T10:59:19Z",
+   "stage": 5,
+   "what": "coverage_release_granted",
+   "why": "Conductor, 3:05 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: gaps fell 18, 13, 10 and all 10 are judged sound; the last look came with no rework between. Fix all ten first (RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND), then exactly one more look. lost: one judge run if it refuses again; undo: ./pipe off GelatinousSlime. (takes effect after RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND close and the re-pin lands)"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
