@@ -364,12 +364,14 @@ class RangeTests(unittest.TestCase):
 
     def test_need_reader_releases_only_its_own_bay(self):
         import range_live, json
+        from datetime import datetime, timedelta, timezone
         class Session:
             id = 'driver'
             armed = None
             def _look(self, tool, **args):
                 if tool == 'jawa/range_environment':
-                    return {'success': True, 'timePinned': True, 'temperaturePinned': True}
+                    return {'success': True, 'timePinned': True, 'temperaturePinned': True,
+                            'expiresUtc': (datetime.now(timezone.utc)+timedelta(minutes=10)).isoformat()}
                 if tool == 'jawa/list_pawns':
                     return {'success': True, 'pawns': [{'id': 'Active', 'x': 12, 'z': 12}, {'id': 'Other', 'x': 99, 'z': 99}]}
                 self.armed = json.loads(args['spec'])
@@ -510,6 +512,45 @@ class RangeTests(unittest.TestCase):
                 self.assertIn('loaded mod list', ' '.join(refused['why']))
                 R.atomic_record(rec_path, dict(rec, loaded_mods=one))
                 self.assertEqual(range_live.read_gate(root, 'Example')['state'], 'OK')
+
+    def test_long_scene_renews_pins_and_expired_pins_never_pass(self):
+        import range_live
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from datetime import datetime, timezone
+        now=[0.0]
+        class Session:
+            _aliases={}
+            id='driver'
+            expiry=600.0
+            arms=0
+            def _call(self,tool,**args):
+                if tool=='jawa/range_environment':
+                    active=now[0]<self.expiry
+                    if args['action']=='arm':self.expiry=now[0]+600;self.arms+=1
+                    return dict(success=True,timePinned=active,temperaturePinned=active,absoluteTick=100,
+                        expiresUtc=datetime.fromtimestamp(self.expiry,timezone.utc).isoformat())
+                if tool=='jawa/calm_profile':return dict(success=True,armed=True)
+                return dict(success=True)
+            def _look(self,tool,**args):return self._call(tool,**args)
+            def run(self,**args):return 'hit'
+        for expired in (False,True):
+            now[0]=0.0;session=Session();driver=range_live.LibraryDriver(session,{})
+            driver.expected_pins=(True,True);driver._renew_before=300
+            original=session._call
+            def read(s,staged):
+                for t in ([700] if expired else [100,350,650,1000]):
+                    now[0]=t;s._call('read')
+                return {}
+            driver.module=lambda row:SimpleNamespace(read=read)
+            with patch.object(range_live.time,'monotonic',side_effect=lambda:now[0]), \
+                 patch.object(range_live.time,'time',side_effect=lambda:now[0]):
+                if expired:
+                    with self.assertRaisesRegex(R.RangeFault,'expired'):driver.read({},dict(aliases={},data={}))
+                else:
+                    driver.read({},dict(aliases={},data={}))
+                    self.assertGreaterEqual(session.arms,2)
+            self.assertEqual(session._call,original)
 
     def test_fast_rehearsal_clock_is_explicit_and_cannot_drive_a_visit(self):
         from unittest.mock import patch

@@ -176,6 +176,8 @@ class LibraryDriver:
         self.log_seen = {}
         self.expected_pins = None
         self.active_scene = None
+        self._renew_before = 0.0
+        self.control_renewals = 0
         self.bays = {b['name']: b for b in R.layout(spec['scenes'])} if spec.get('scenes') else {}
 
     def call(self, tool, **args):
@@ -271,6 +273,7 @@ class LibraryDriver:
         out = self.call('jawa/range_environment', action='arm', time='time' not in disturbances,
                         temperature='temperature' not in disturbances)
         self.expected_pins = ('time' not in disturbances, 'temperature' not in disturbances)
+        self._pin_renewal_deadline(out)
         if out.get('timePinned') != ('time' not in disturbances) or out.get('temperaturePinned') != ('temperature' not in disturbances):
             raise R.RangeFault('range environment pins did not read back')
         ps = self.call('jawa/list_pawns', limit=10000).get('pawns')
@@ -290,6 +293,39 @@ class LibraryDriver:
         calm = self.call('jawa/calm_profile', action='arm', driver=self.s.id, spec=json.dumps(spec))
         if calm.get('success') is not True:
             raise R.RangeFault('calm profile unread')
+
+    def _pin_renewal_deadline(self, status):
+        from datetime import datetime
+        try:
+            expiry = datetime.fromisoformat(status['expiresUtc'].replace('Z', '+00:00')).timestamp()
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            raise R.RangeFault('SITE: range environment lease unread') from exc
+        remaining = expiry - time.time()
+        if remaining <= 0:
+            raise R.RangeFault('SITE: range environment pins expired')
+        # Renew halfway through the lease the bridge actually granted, rather than
+        # guessing another presence timeout. A lost driver still loses its pins.
+        self._renew_before = time.monotonic() + remaining / 2
+
+    def refresh_environment(self):
+        if self.expected_pins is None or time.monotonic() < self._renew_before:
+            return
+        before = self.call('jawa/range_environment', action='read')
+        if (before.get('timePinned'), before.get('temperaturePinned')) != self.expected_pins:
+            raise R.RangeFault('SITE: range environment pins expired during the scene')
+        calm = self.call('jawa/calm_profile', action='read')
+        if calm.get('armed') is not True:
+            raise R.RangeFault('SITE: quiet profile expired during the scene')
+        after = self.call('jawa/range_environment', action='arm', time=self.expected_pins[0],
+                          temperature=self.expected_pins[1])
+        if ((after.get('timePinned'), after.get('temperaturePinned')) != self.expected_pins
+                or self.expected_pins[0] and after.get('absoluteTick') != before.get('absoluteTick')):
+            raise R.RangeFault('SITE: range environment renewal changed its pins')
+        renewed = self.call('jawa/calm_profile', action='renew', driver=self.s.id)
+        if renewed.get('armed') is not True:
+            raise R.RangeFault('SITE: quiet profile renewal unread')
+        self._pin_renewal_deadline(after)
+        self.control_renewals += 1
 
     def snapshot(self):
         if self.expected_pins is not None:
@@ -363,17 +399,27 @@ class LibraryDriver:
         self.s._aliases.update(staged['aliases'])
         if staged['aliases']:
             scene_names._bind(self.s, self.s._receipt('range.bind'), list(staged['aliases']))
-        if self.rehearsal_speed == 'Normal':
-            return self.module(scene).read(self.s, staged['data'])
         original = self.s.run
+        original_call = getattr(self.s, '_call', None)
         def rehearsal_run(*args, **kwargs):
             kwargs['speed'] = self.rehearsal_speed
             return original(*args, **kwargs)
-        self.s.run = rehearsal_run
+        def observed_call(tool, **args):
+            if tool not in ('jawa/range_environment', 'jawa/calm_profile'):
+                self.refresh_environment()
+            return original_call(tool, **args)
+        if self.rehearsal_speed != 'Normal':
+            self.s.run = rehearsal_run
+        if original_call is not None:
+            self.s._call = observed_call
         try:
-            return self.module(scene).read(self.s, staged['data'])
+            result = self.module(scene).read(self.s, staged['data'])
+            self.refresh_environment()
+            return result
         finally:
             self.s.run = original
+            if original_call is not None:
+                self.s._call = original_call
 
     def close(self):
         try: self.call('jawa/range_environment', action='release')
@@ -466,6 +512,8 @@ def main(argv=None):
                 out.update(game=args.game, command=command, loaded_mods=loaded)
                 if args.verb == 'rehearse':
                     out['rehearsal_speed'] = args.speed
+                    if isinstance(driver.control_renewals, int):
+                        out['control_renewals'] = driver.control_renewals
                 R.atomic_record(path.with_name('visit.json') if args.verb == 'visit' else path, out)
                 print(json.dumps(out, indent=2))
                 return 0 if out['state'] in ('COMPLETE', 'SITE') and (args.verb == 'plant-fire' or out['state'] == 'COMPLETE') else 1

@@ -178,3 +178,10 @@ The site proof keeps its initial rehearsal save and its later clock-probe save
 under separate names. **test_site_proof_save_is_isolated_and_checks_fire_result**
 also checks that the initial rehearsal save is written once, so both reported
 save hashes can still be checked against their files.
+
+**test_long_scene_renews_pins_and_expired_pins_never_pass** checks active scene
+calls past the original pin lease. The driver renews halfway through the actual
+lease the bridge grants, retaining the pinned absolute tick, and also renews the
+quiet profile without resetting needs. An already expired control refuses; a
+new arm cannot hide the expiry. The session call and clock wrappers are restored
+on exit. Rehearsal records the count of successful control renewals.
