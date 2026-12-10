@@ -1,0 +1,3 @@
+A Pyrelands scene that waits days on the visit fixture with the suite's fire switches on meets the site's own Burn about two game days in (tick ~802,000 on v030v1big: 2,420 fires, 2,500-tick advances 1.7 s -> 45 s, past the bridge's 60 s per call) and reads as a mysterious 60 s stall, burned colonists or 100+ stray fires. Hold the fire set off with _isolate (fireClockEnabled alone is not enough) in any long scene whose bar is not fire; find a stall's cause with a bare-fixture chunk-timing probe (visit_1/scripts/stall_probe.py) before touching chunk sizes.
+item: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO
+home: skills/live-debugging-proof-harness
