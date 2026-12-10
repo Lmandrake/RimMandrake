@@ -11,7 +11,7 @@ import os
 import waiting_starts as W
 import work_router as R
 
-P=dict(enabled=True,c_share=.8,d_share=.6,e_share=.4,freeze_wait_s=300)
+P=dict(enabled=True,c_share=.8,d_share=.6,e_share=.4,freeze_wait_s=300)  # budget: fixture
 
 
 def offer(item='review', cls='E', kind=None, **kw):
@@ -110,6 +110,10 @@ def t_lower_lines_are_stored():
         CS.set_values(vals,'offline measured proposal',p=db)
         check.assertEqual(CS.setting('router.start_share_d',p=db),.6)
         with check.assertRaises(C.Refused): CS.set_values({'router.start_share_e':.9},'invalid order',p=db)
+    for cls in 'AB':
+        o=offer(cls,cls)
+        check.assertIsNotNone(R.plan(snap(load=17.4,offers=[o]))[0]['provider'])
+        check.assertIsNone(R.plan(snap(load=17.5,offers=[o]))[0]['provider'])
     for cls in 'CDE':
         o=offer(cls,cls); share=P[cls.lower()+'_share']
         check.assertIsNotNone(R.plan(snap(load=17.5*share-.01,offers=[o]))[0]['provider'])
@@ -167,6 +171,8 @@ def t_thaw_when_room_returns():
     s['waiting'].clear();W.maintain(s,snap(load=7),P,effect);check.assertEqual(calls,[])
     W.maintain(s,snap(load=6),P,lambda *a:(False,'busy'));check.assertIn('review',s['frozen'])
     W.maintain(s,snap(load=6),P,effect);check.assertEqual(calls,[('thaw','review','Archmagi')]);check.assertFalse(s['frozen'])
+    check.assertEqual([(e['verb'],e['unit'],e['ok'],e['why']) for e in s['events']],
+                      [('thaw','review',False,'busy'),('thaw','review',True,'ok')])
 
 def t_freeze_end_is_system_failure():
     """freeze_end_is_system_failure: a timed-out Gemini/Codex frozen review gets a new attempt without a retry or trial."""
