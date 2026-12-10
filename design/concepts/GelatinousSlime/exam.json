@@ -1,381 +1,1092 @@
 {
-  "author": "rm-role-designercodex-1796889735",
-  "examiner": "5aed78af-9ad2-4e41-b1a7-2109879af1e1",
-  "challenger": "fc1387f6-20ad-4dee-bd03-a8e2a56a7421",
-  "inputs": {
+ "author": "rm-role-designercodex-1796889735",
+ "examiner": "5aed78af-9ad2-4e41-b1a7-2109879af1e1",
+ "challenger": "fc1387f6-20ad-4dee-bd03-a8e2a56a7421",
+ "inputs": {
+  "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+  "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4"
+ },
+ "scenarios": [
+  {
+   "id": "e01",
+   "text": "On an existing authored Slime stop at shipped 0.1.0 defaults, the map shows three visibly different surfaces: a pale firm shelf, darker soft ground and a glossy liquid channel. A colonist ordered across the map walks straight through the channel cells at the same speed as on the shelf. A builder is then allowed to place walls and a workbench directly on the channel and the soft ground, and the inspector reports the same move cost and build support on all three surfaces.",
+   "expect": "reject: the surfaces differ only in paint. Collision, footing and buildability are identical underneath, so the colonist cannot route around channels or cross yielding ground with different footing.",
+   "expect_source": "leaf:ground",
+   "by": "examiner"
+  },
+  {
+   "id": "e02",
+   "text": "On an authored Slime stop with no natural rock or quarry anywhere on the map, a builder lays a floor on the firm shelf using imported steel from the ship and places a workbench on it. A second worker walking to the far side takes a slower path through soft ground to get around a liquid channel instead of crossing it. Later the crew extends the floored route using pressed slime blocks.",
+   "expect": "accept: the shelf supports real flooring and a bench, and the soft ground is crossable but slower. Routing avoids the channel, and the crew builds from imported supplies and blocks without needing a quarry.",
+   "expect_source": "leaf:ground",
+   "by": "examiner"
+  },
+  {
+   "id": "e03",
+   "text": "A clean, susceptible colonist with no injected dose steps off the ship's deck onto bare slime to haul a crate. Over the next hours, her Health tab shows contact film rising through stages and her moving capacity drops. Before she reaches the terminal stage, the game's existing alert names her as at risk.",
+   "expect": "accept: ordinary off-deck contact starts the film. The film worsens visibly in Health with impairment, and the existing warning identifies the correct pawn before loss.",
+   "expect_source": "leaf:ordinary_absorption",
+   "by": "examiner"
+  },
+  {
+   "id": "e04",
+   "text": "A susceptible colonist wearing a flak vest and carrying a rifle and medicine in his inventory stays on bare slime untreated. His Health tab steps through every film stage and he dissolves at the end. Afterwards his cell and the surrounding cells hold no rifle, no vest, no medicine and no other item of his.",
+   "expect": "reject: the pawn dissolves through ordinary film, but his belongings vanish with him instead of remaining for the crew to recover.",
+   "expect_source": "leaf:ordinary_absorption",
+   "by": "examiner"
+  },
+  {
+   "id": "e05",
+   "text": "A colonist has accumulated film well past the early stages from working on bare slime. The stop is in ordinary (non-drying) country. She walks back inside onto the ship's deck and stands there. No antidote is given and no settings are changed. Within an hour her film is completely gone.",
+   "expect": "reject: advanced film should hold off slime in ordinary country and only reverse in drying country or with completed antidote treatment. Here it clears just from stepping onto the deck.",
+   "expect_source": "leaf:escape",
+   "by": "examiner"
+  },
+  {
+   "id": "e06",
+   "text": "A colonist with advanced film collapses on the deck. A doctor with access to the ship's toxic antidote carries out the normal treatment and finishes the job. The antidote stack drops by one, the patient's film is removed from Health, and she now shows a moderate toxic health effect from the treatment.",
+   "expect": "accept: a capable helper completes the treatment on a living patient before dissolution. The dose is consumed, the film clears and the toxic cost applies.",
+   "expect_source": "leaf:escape",
+   "by": "examiner"
+  },
+  {
+   "id": "e07",
+   "text": "A worker completes a normal compressor bill using harvested slime, and stacks of labelled slime blocks appear in the deck-side stockpile. A builder is then ordered to put up a wall beside the deck. The slime blocks are not offered as a building material, and an attempted wall using them cannot be placed.",
+   "expect": "reject: the compressor yields a labelled block that ordinary construction rejects, so the crew cannot use pressed blocks for construction.",
+   "expect_source": "leaf:use_body",
+   "by": "examiner"
+  },
+  {
+   "id": "e08",
+   "text": "A susceptible colonist with toxic buildup and an unrelated bite wound on her arm stands on the ship's built floor and eats one portion of raw slime from the crew's carried stock. When she finishes eating, her contact film rises. Her toxic buildup severity is unchanged, and the bite wound has disappeared from her Health tab.",
+   "expect": "reject: the dose adds film but leaves the poisoning unchanged. Relief is faked by deleting an unrelated injury instead.",
+   "expect_source": "leaf:raw_slime_bargain",
+   "by": "examiner"
+  },
+  {
+   "id": "e09",
+   "text": "The crew harvests raw slime, stores it in existing frozen storage and carries it aboard. Days later, after leaving the stop, a susceptible colonist with toxic buildup eats one portion in the ship's galley on a built floor. One portion is debited from stock. At the moment the meal completes, her toxic buildup drops and contact film appears in her Health tab.",
+   "expect": "accept: carried raw slime relieves poison and charges film from the same swallowed dose, without any slime-ground contact.",
+   "expect_source": "leaf:raw_slime_bargain",
+   "by": "examiner"
+  },
+  {
+   "id": "e10",
+   "text": "From cargo, a worker at the slime pit runs a normal bill on ambrosyx. The ambrosyx is consumed and a feast dish is produced, which the crew loads into the ship's hold. Later a colonist eats the dish. Her hunger is satisfied, but she also gets the ambrosyx drug high and an addiction tolerance entry.",
+   "expect": "reject: the pit relabels ambrosyx as food while the eater still takes its drug and addiction effects. The design requires a feast dish without those effects.",
+   "expect_source": "leaf:pit_solvent",
+   "by": "examiner"
+  },
+  {
+   "id": "e11",
+   "text": "A neutral trader group arrives on the stop through its normal visitor arrival. One trader shows partial film in inspect after walking on bare slime, while nearby native gelatids show none. The trader stays neutral as the film advances. A fubbum later stalks and kills the trader's pack animal through its usual hunting behaviour, and the crew gathers native forage nearby.",
+   "expect": "accept: native life stays resistant and the visitor is partly absorbed. Film causes no hostility, and the fubbum's kill comes from its own predation.",
+   "expect_source": "leaf:living_ecology",
+   "by": "examiner"
+  },
+  {
+   "id": "e12",
+   "text": "A Titanoslime grows from its second to its third size stage by catching and digesting three gappos in normal play. It then goes several days without feeding. The player saves and reloads with all settings at defaults. After loading, the giant is back at its second stage.",
+   "expect": "reject: the giant loses the stage it earned by feeding when the game reloads at default settings.",
+   "expect_source": "leaf:titan_lifecycle",
+   "by": "examiner"
+  },
+  {
+   "id": "e13",
+   "text": "Natural organism rain falls on the authored stop. Exposed bare slime cells flood shallowly, an open collection vessel fills with potable water, and a colonist drinks from the event water. Shallow water also collects inside a roofed, floored storeroom. After the rain stops, the exposed cells drain, but the storeroom water is still there three days later.",
+   "expect": "reject: floors and roofed rooms should stay dry, but here event water fills a roofed constructed room and persists.",
+   "expect_source": "leaf:rain_water",
+   "by": "examiner"
+  },
+  {
+   "id": "e14",
+   "text": "While one colonist with advanced film is standing on bare slime, the player opens Mod Settings, finds Gelatinous Slime and unchecks contact film. The checkbox stays unchecked. Her film stage keeps rising afterwards, and a clean colonist who then walks onto bare slime gains new film.",
+   "expect": "reject: the setting changes but the disabled consumer keeps applying film, so the feature is not safely switched off while underway.",
+   "expect_source": "leaf:settings_and_scope",
+   "by": "examiner"
+  },
+  {
+   "id": "e15",
+   "text": "With all settings at the stop's defaults, the crew leaves the deck, harvests slime, gathers forage and presses blocks. One colonist picks up early film and recovers on the deck. Mid-stop the player saves and reloads. The same colonists resume their jobs with film and stock unchanged. For a second outing, the crew first cooks pit meals and lays a floored route, then walks onto bare slime, picks up film again, and a poisoned worker eats carried raw slime. Natural rain, native life and the fed giant behave as before. No gene, last-touch resurrection or other 0.2.0 feature is available or used.",
+   "expect": "accept: the whole stop survives a mid-way reload with the same identities and state. A second outing in a different order works with contact and weather on. The absence of explicitly later 0.2.0 features is outside this version.",
+   "expect_source": "leaf:repeat_walk",
+   "by": "examiner"
+  },
+  {
+   "id": "c01",
+   "text": "At a Slime stop the crew roofs over a patch of bare slime but lays no floor beneath it. A clean susceptible worker spends a full shift at a workbench under that roof, standing directly on the bare slime cells. Their Health tab shows no film at the end of the shift. A matched susceptible worker on open bare slime a few cells away develops film in the same period, and a third worker on the built deck shows none.",
+   "expect": "reject: the roof is being treated as protected flooring. Only built non-slime floor on the top cell provides the safe surface, and roofed bare slime must still apply contact.",
+   "expect_source": "leaf:ground",
+   "by": "challenger"
+  },
+  {
+   "id": "c02",
+   "text": "A susceptible worker carrying a rifle, a flak vest and two packs of medicine walks off the deck onto bare slime and is left untreated. Film appears in Health, the worker slows, and the existing warning names them as the film worsens. At the final stage the worker dissolves. The rifle, the vest and the medicine are absent from that cell, from nearby cells and from every stockpile. The colony has no record of them.",
+   "expect": "reject: the victim was named and warned correctly, but the terminal loss took the belongings with the pawn. The leaf requires the belongings of a dissolved pawn to remain recoverable.",
+   "expect_source": "leaf:ordinary_absorption",
+   "by": "challenger"
+  },
+  {
+   "id": "c03",
+   "text": "On a map that is not tagged as drying country, a worker builds up advanced film through repeated bare-slime contact. They then walk indoors onto the built deck and stay there. Over the next in-game day the film in their Health tab steadily falls and then disappears. No antidote is given, and the pawn never leaves for drying country.",
+   "expect": "reject: advanced film must hold on the deck in ordinary country. It may only reverse in drying country or clear through completed antidote treatment, so stepping indoors cannot clear it.",
+   "expect_source": "leaf:escape",
+   "by": "challenger"
+  },
+  {
+   "id": "c04",
+   "text": "A worker harvests slime, and a cook completes a normal pit bill that produces a slime meal, which a colonist eats. A compressor bill also finishes, and a stack of slime blocks appears in the stockpile. A builder then tries to place a wall beside the deck, but slime blocks are not offered as a material, and no construction job can be made to use them.",
+   "expect": "reject: the meal half works, but the pressed blocks cannot be used in normal construction. The leaf requires usable blocks for building during the stop.",
+   "expect_source": "leaf:use_body",
+   "by": "challenger"
+  },
+  {
+   "id": "c05",
+   "text": "A susceptible worker with toxic buildup and an unrelated scratch on one arm stands on the built deck and eats one raw slime from carried stock. The stock count drops by one, and contact film appears in their Health tab right away. Their toxic buildup severity is the same before and after. The scratch on the arm is gone.",
+   "expect": "reject: the dose charged film but did not relieve the poisoning, and it removed an unrelated injury in its place. The leaf requires poison relief and the film fee to come from the same dose.",
+   "expect_source": "leaf:raw_slime_bargain",
+   "by": "challenger"
+  },
+  {
+   "id": "c06",
+   "text": "A worker takes ambrosyx from the ship's cargo, completes a pit bill, and the ambrosyx count falls as a feast dish is produced. The dish is carried aboard. Later a colonist eats it and their hunger is filled. The same colonist then gains the ambrosyx high and a new ambrosyx tolerance entry in Health.",
+   "expect": "reject: the cargo was really consumed and the output satisfies hunger, but the eater still receives the drug effect. The leaf requires the ambrosyx feast to be free of its drug and addiction effects.",
+   "expect_source": "leaf:pit_solvent",
+   "by": "challenger"
+  },
+  {
+   "id": "c07",
+   "text": "A neutral trader caravan arrives and crosses bare slime. One susceptible trader shows partial film on inspection, while a native gelatid on the same ground stays clean. The trader has not been attacked, and the colony has no prior dispute with that faction. When the trader's film crosses its next stage, the whole caravan turns hostile and attacks the crew.",
+   "expect": "reject: the natives' resistance and the visitor's film both show correctly, but the film itself caused the hostility. The leaf requires outsiders' behaviour to keep following its own causes.",
+   "expect_source": "leaf:living_ecology",
+   "by": "challenger"
+  },
+  {
+   "id": "c08",
+   "text": "A Titanoslime engulfs a colonist through normal melee, and the held countdown starts. The player opens Gelatinous Slime's settings and switches engulf off, and the checkbox saves as off. The giant keeps holding the colonist, and when the countdown runs out the colonist is digested.",
+   "expect": "reject: the setting changed but its consumer kept acting. Switching off engulf while it is underway must release the held pawn safely.",
+   "expect_source": "leaf:settings_and_scope",
+   "by": "challenger"
+  }
+ ],
+ "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+ "readers": [
+  "e835641e-d3f3-401f-be6b-7977c2bcff35",
+  "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+ ],
+ "reader_verdicts": {
+  "e835641e-d3f3-401f-be6b-7977c2bcff35": {
+   "e01": {
+    "verdict": "reject",
+    "leaf": "ground"
+   },
+   "e02": {
+    "verdict": "accept",
+    "leaf": "ground"
+   },
+   "e03": {
+    "verdict": "accept",
+    "leaf": "ordinary_absorption"
+   },
+   "e04": {
+    "verdict": "reject",
+    "leaf": "ordinary_absorption"
+   },
+   "e05": {
+    "verdict": "reject",
+    "leaf": "escape"
+   },
+   "e06": {
+    "verdict": "accept",
+    "leaf": "escape"
+   },
+   "e07": {
+    "verdict": "reject",
+    "leaf": "use_body"
+   },
+   "e08": {
+    "verdict": "reject",
+    "leaf": "raw_slime_bargain"
+   },
+   "e09": {
+    "verdict": "accept",
+    "leaf": "raw_slime_bargain"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "pit_solvent"
+   },
+   "e11": {
+    "verdict": "accept",
+    "leaf": "living_ecology"
+   },
+   "e12": {
+    "verdict": "reject",
+    "leaf": "titan_lifecycle"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "rain_water"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "settings_and_scope"
+   },
+   "e15": {
+    "verdict": "accept",
+    "leaf": "repeat_walk"
+   },
+   "c01": {
+    "verdict": "reject",
+    "leaf": "ground"
+   },
+   "c02": {
+    "verdict": "reject",
+    "leaf": "ordinary_absorption"
+   },
+   "c03": {
+    "verdict": "reject",
+    "leaf": "escape"
+   },
+   "c04": {
+    "verdict": "reject",
+    "leaf": "use_body"
+   },
+   "c05": {
+    "verdict": "reject",
+    "leaf": "raw_slime_bargain"
+   },
+   "c06": {
+    "verdict": "reject",
+    "leaf": "pit_solvent"
+   },
+   "c07": {
+    "verdict": "reject",
+    "leaf": "living_ecology"
+   },
+   "c08": {
+    "verdict": "reject",
+    "leaf": "settings_and_scope"
+   }
+  },
+  "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": {
+   "e01": {
+    "verdict": "reject",
+    "leaf": "ground"
+   },
+   "e02": {
+    "verdict": "accept",
+    "leaf": "ground"
+   },
+   "e03": {
+    "verdict": "accept",
+    "leaf": "ordinary_absorption"
+   },
+   "e04": {
+    "verdict": "reject",
+    "leaf": "ordinary_absorption"
+   },
+   "e05": {
+    "verdict": "reject",
+    "leaf": "escape"
+   },
+   "e06": {
+    "verdict": "accept",
+    "leaf": "escape"
+   },
+   "e07": {
+    "verdict": "reject",
+    "leaf": "use_body"
+   },
+   "e08": {
+    "verdict": "reject",
+    "leaf": "raw_slime_bargain"
+   },
+   "e09": {
+    "verdict": "accept",
+    "leaf": "raw_slime_bargain"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "pit_solvent"
+   },
+   "e11": {
+    "verdict": "accept",
+    "leaf": "living_ecology"
+   },
+   "e12": {
+    "verdict": "reject",
+    "leaf": "titan_lifecycle"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "rain_water"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "settings_and_scope"
+   },
+   "e15": {
+    "verdict": "accept",
+    "leaf": "repeat_walk"
+   },
+   "c01": {
+    "verdict": "reject",
+    "leaf": "ground"
+   },
+   "c02": {
+    "verdict": "reject",
+    "leaf": "ordinary_absorption"
+   },
+   "c03": {
+    "verdict": "reject",
+    "leaf": "escape"
+   },
+   "c04": {
+    "verdict": "reject",
+    "leaf": "use_body"
+   },
+   "c05": {
+    "verdict": "reject",
+    "leaf": "raw_slime_bargain"
+   },
+   "c06": {
+    "verdict": "reject",
+    "leaf": "pit_solvent"
+   },
+   "c07": {
+    "verdict": "reject",
+    "leaf": "living_ecology"
+   },
+   "c08": {
+    "verdict": "reject",
+    "leaf": "settings_and_scope"
+   }
+  }
+ },
+ "control": {
+  "reader": "32ea3d5f-fd78-4019-9a10-91fff8ba78c2",
+  "broken_leaf": "rain_water",
+  "missed": true,
+  "missed_ids": [
+   "e13"
+  ]
+ },
+ "score": {
+  "right": 23,
+  "total": 23
+ },
+ "accept_where_reject_core": 0,
+ "challenger_misses": [],
+ "carried": {
+  "e01": {
+   "from": {
     "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
-    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4"
-  },
-  "scenarios": [
-    {
-      "id": "e01",
-      "text": "On an existing authored Slime stop at shipped 0.1.0 defaults, the map shows three visibly different surfaces: a pale firm shelf, darker soft ground and a glossy liquid channel. A colonist ordered across the map walks straight through the channel cells at the same speed as on the shelf. A builder is then allowed to place walls and a workbench directly on the channel and the soft ground, and the inspector reports the same move cost and build support on all three surfaces.",
-      "expect": "reject: the surfaces differ only in paint. Collision, footing and buildability are identical underneath, so the colonist cannot route around channels or cross yielding ground with different footing.",
-      "expect_source": "leaf:ground",
-      "by": "examiner"
-    },
-    {
-      "id": "e02",
-      "text": "On an authored Slime stop with no natural rock or quarry anywhere on the map, a builder lays a floor on the firm shelf using imported steel from the ship and places a workbench on it. A second worker walking to the far side takes a slower path through soft ground to get around a liquid channel instead of crossing it. Later the crew extends the floored route using pressed slime blocks.",
-      "expect": "accept: the shelf supports real flooring and a bench, and the soft ground is crossable but slower. Routing avoids the channel, and the crew builds from imported supplies and blocks without needing a quarry.",
-      "expect_source": "leaf:ground",
-      "by": "examiner"
-    },
-    {
-      "id": "e03",
-      "text": "A clean, susceptible colonist with no injected dose steps off the ship's deck onto bare slime to haul a crate. Over the next hours, her Health tab shows contact film rising through stages and her moving capacity drops. Before she reaches the terminal stage, the game's existing alert names her as at risk.",
-      "expect": "accept: ordinary off-deck contact starts the film. The film worsens visibly in Health with impairment, and the existing warning identifies the correct pawn before loss.",
-      "expect_source": "leaf:ordinary_absorption",
-      "by": "examiner"
-    },
-    {
-      "id": "e04",
-      "text": "A susceptible colonist wearing a flak vest and carrying a rifle and medicine in his inventory stays on bare slime untreated. His Health tab steps through every film stage and he dissolves at the end. Afterwards his cell and the surrounding cells hold no rifle, no vest, no medicine and no other item of his.",
-      "expect": "reject: the pawn dissolves through ordinary film, but his belongings vanish with him instead of remaining for the crew to recover.",
-      "expect_source": "leaf:ordinary_absorption",
-      "by": "examiner"
-    },
-    {
-      "id": "e05",
-      "text": "A colonist has accumulated film well past the early stages from working on bare slime. The stop is in ordinary (non-drying) country. She walks back inside onto the ship's deck and stands there. No antidote is given and no settings are changed. Within an hour her film is completely gone.",
-      "expect": "reject: advanced film should hold off slime in ordinary country and only reverse in drying country or with completed antidote treatment. Here it clears just from stepping onto the deck.",
-      "expect_source": "leaf:escape",
-      "by": "examiner"
-    },
-    {
-      "id": "e06",
-      "text": "A colonist with advanced film collapses on the deck. A doctor with access to the ship's toxic antidote carries out the normal treatment and finishes the job. The antidote stack drops by one, the patient's film is removed from Health, and she now shows a moderate toxic health effect from the treatment.",
-      "expect": "accept: a capable helper completes the treatment on a living patient before dissolution. The dose is consumed, the film clears and the toxic cost applies.",
-      "expect_source": "leaf:escape",
-      "by": "examiner"
-    },
-    {
-      "id": "e07",
-      "text": "A worker completes a normal compressor bill using harvested slime, and stacks of labelled slime blocks appear in the deck-side stockpile. A builder is then ordered to put up a wall beside the deck. The slime blocks are not offered as a building material, and an attempted wall using them cannot be placed.",
-      "expect": "reject: the compressor yields a labelled block that ordinary construction rejects, so the crew cannot use pressed blocks for construction.",
-      "expect_source": "leaf:use_body",
-      "by": "examiner"
-    },
-    {
-      "id": "e08",
-      "text": "A susceptible colonist with toxic buildup and an unrelated bite wound on her arm stands on the ship's built floor and eats one portion of raw slime from the crew's carried stock. When she finishes eating, her contact film rises. Her toxic buildup severity is unchanged, and the bite wound has disappeared from her Health tab.",
-      "expect": "reject: the dose adds film but leaves the poisoning unchanged. Relief is faked by deleting an unrelated injury instead.",
-      "expect_source": "leaf:raw_slime_bargain",
-      "by": "examiner"
-    },
-    {
-      "id": "e09",
-      "text": "The crew harvests raw slime, stores it in existing frozen storage and carries it aboard. Days later, after leaving the stop, a susceptible colonist with toxic buildup eats one portion in the ship's galley on a built floor. One portion is debited from stock. At the moment the meal completes, her toxic buildup drops and contact film appears in her Health tab.",
-      "expect": "accept: carried raw slime relieves poison and charges film from the same swallowed dose, without any slime-ground contact.",
-      "expect_source": "leaf:raw_slime_bargain",
-      "by": "examiner"
-    },
-    {
-      "id": "e10",
-      "text": "From cargo, a worker at the slime pit runs a normal bill on ambrosyx. The ambrosyx is consumed and a feast dish is produced, which the crew loads into the ship's hold. Later a colonist eats the dish. Her hunger is satisfied, but she also gets the ambrosyx drug high and an addiction tolerance entry.",
-      "expect": "reject: the pit relabels ambrosyx as food while the eater still takes its drug and addiction effects. The design requires a feast dish without those effects.",
-      "expect_source": "leaf:pit_solvent",
-      "by": "examiner"
-    },
-    {
-      "id": "e11",
-      "text": "A neutral trader group arrives on the stop through its normal visitor arrival. One trader shows partial film in inspect after walking on bare slime, while nearby native gelatids show none. The trader stays neutral as the film advances. A fubbum later stalks and kills the trader's pack animal through its usual hunting behaviour, and the crew gathers native forage nearby.",
-      "expect": "accept: native life stays resistant and the visitor is partly absorbed. Film causes no hostility, and the fubbum's kill comes from its own predation.",
-      "expect_source": "leaf:living_ecology",
-      "by": "examiner"
-    },
-    {
-      "id": "e12",
-      "text": "A Titanoslime grows from its second to its third size stage by catching and digesting three gappos in normal play. It then goes several days without feeding. The player saves and reloads with all settings at defaults. After loading, the giant is back at its second stage.",
-      "expect": "reject: the giant loses the stage it earned by feeding when the game reloads at default settings.",
-      "expect_source": "leaf:titan_lifecycle",
-      "by": "examiner"
-    },
-    {
-      "id": "e13",
-      "text": "Natural organism rain falls on the authored stop. Exposed bare slime cells flood shallowly, an open collection vessel fills with potable water, and a colonist drinks from the event water. Shallow water also collects inside a roofed, floored storeroom. After the rain stops, the exposed cells drain, but the storeroom water is still there three days later.",
-      "expect": "reject: floors and roofed rooms should stay dry, but here event water fills a roofed constructed room and persists.",
-      "expect_source": "leaf:rain_water",
-      "by": "examiner"
-    },
-    {
-      "id": "e14",
-      "text": "While one colonist with advanced film is standing on bare slime, the player opens Mod Settings, finds Gelatinous Slime and unchecks contact film. The checkbox stays unchecked. Her film stage keeps rising afterwards, and a clean colonist who then walks onto bare slime gains new film.",
-      "expect": "reject: the setting changes but the disabled consumer keeps applying film, so the feature is not safely switched off while underway.",
-      "expect_source": "leaf:settings_and_scope",
-      "by": "examiner"
-    },
-    {
-      "id": "e15",
-      "text": "With all settings at the stop's defaults, the crew leaves the deck, harvests slime, gathers forage and presses blocks. One colonist picks up early film and recovers on the deck. Mid-stop the player saves and reloads. The same colonists resume their jobs with film and stock unchanged. For a second outing, the crew first cooks pit meals and lays a floored route, then walks onto bare slime, picks up film again, and a poisoned worker eats carried raw slime. Natural rain, native life and the fed giant behave as before. No gene, last-touch resurrection or other 0.2.0 feature is available or used.",
-      "expect": "accept: the whole stop survives a mid-way reload with the same identities and state. A second outing in a different order works with contact and weather on. The absence of explicitly later 0.2.0 features is outside this version.",
-      "expect_source": "leaf:repeat_walk",
-      "by": "examiner"
-    },
-    {
-      "id": "c01",
-      "text": "At a Slime stop the crew roofs over a patch of bare slime but lays no floor beneath it. A clean susceptible worker spends a full shift at a workbench under that roof, standing directly on the bare slime cells. Their Health tab shows no film at the end of the shift. A matched susceptible worker on open bare slime a few cells away develops film in the same period, and a third worker on the built deck shows none.",
-      "expect": "reject: the roof is being treated as protected flooring. Only built non-slime floor on the top cell provides the safe surface, and roofed bare slime must still apply contact.",
-      "expect_source": "leaf:ground",
-      "by": "challenger"
-    },
-    {
-      "id": "c02",
-      "text": "A susceptible worker carrying a rifle, a flak vest and two packs of medicine walks off the deck onto bare slime and is left untreated. Film appears in Health, the worker slows, and the existing warning names them as the film worsens. At the final stage the worker dissolves. The rifle, the vest and the medicine are absent from that cell, from nearby cells and from every stockpile. The colony has no record of them.",
-      "expect": "reject: the victim was named and warned correctly, but the terminal loss took the belongings with the pawn. The leaf requires the belongings of a dissolved pawn to remain recoverable.",
-      "expect_source": "leaf:ordinary_absorption",
-      "by": "challenger"
-    },
-    {
-      "id": "c03",
-      "text": "On a map that is not tagged as drying country, a worker builds up advanced film through repeated bare-slime contact. They then walk indoors onto the built deck and stay there. Over the next in-game day the film in their Health tab steadily falls and then disappears. No antidote is given, and the pawn never leaves for drying country.",
-      "expect": "reject: advanced film must hold on the deck in ordinary country. It may only reverse in drying country or clear through completed antidote treatment, so stepping indoors cannot clear it.",
-      "expect_source": "leaf:escape",
-      "by": "challenger"
-    },
-    {
-      "id": "c04",
-      "text": "A worker harvests slime, and a cook completes a normal pit bill that produces a slime meal, which a colonist eats. A compressor bill also finishes, and a stack of slime blocks appears in the stockpile. A builder then tries to place a wall beside the deck, but slime blocks are not offered as a material, and no construction job can be made to use them.",
-      "expect": "reject: the meal half works, but the pressed blocks cannot be used in normal construction. The leaf requires usable blocks for building during the stop.",
-      "expect_source": "leaf:use_body",
-      "by": "challenger"
-    },
-    {
-      "id": "c05",
-      "text": "A susceptible worker with toxic buildup and an unrelated scratch on one arm stands on the built deck and eats one raw slime from carried stock. The stock count drops by one, and contact film appears in their Health tab right away. Their toxic buildup severity is the same before and after. The scratch on the arm is gone.",
-      "expect": "reject: the dose charged film but did not relieve the poisoning, and it removed an unrelated injury in its place. The leaf requires poison relief and the film fee to come from the same dose.",
-      "expect_source": "leaf:raw_slime_bargain",
-      "by": "challenger"
-    },
-    {
-      "id": "c06",
-      "text": "A worker takes ambrosyx from the ship's cargo, completes a pit bill, and the ambrosyx count falls as a feast dish is produced. The dish is carried aboard. Later a colonist eats it and their hunger is filled. The same colonist then gains the ambrosyx high and a new ambrosyx tolerance entry in Health.",
-      "expect": "reject: the cargo was really consumed and the output satisfies hunger, but the eater still receives the drug effect. The leaf requires the ambrosyx feast to be free of its drug and addiction effects.",
-      "expect_source": "leaf:pit_solvent",
-      "by": "challenger"
-    },
-    {
-      "id": "c07",
-      "text": "A neutral trader caravan arrives and crosses bare slime. One susceptible trader shows partial film on inspection, while a native gelatid on the same ground stays clean. The trader has not been attacked, and the colony has no prior dispute with that faction. When the trader's film crosses its next stage, the whole caravan turns hostile and attacks the crew.",
-      "expect": "reject: the natives' resistance and the visitor's film both show correctly, but the film itself caused the hostility. The leaf requires outsiders' behaviour to keep following its own causes.",
-      "expect_source": "leaf:living_ecology",
-      "by": "challenger"
-    },
-    {
-      "id": "c08",
-      "text": "A Titanoslime engulfs a colonist through normal melee, and the held countdown starts. The player opens Gelatinous Slime's settings and switches engulf off, and the checkbox saves as off. The giant keeps holding the colonist, and when the countdown runs out the colonist is digested.",
-      "expect": "reject: the setting changed but its consumer kept acting. Switching off engulf while it is underway must release the held pawn safely.",
-      "expect_source": "leaf:settings_and_scope",
-      "by": "challenger"
-    }
-  ],
-  "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
-  "readers": [
-    "e835641e-d3f3-401f-be6b-7977c2bcff35",
-    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
-  ],
-  "reader_verdicts": {
-    "e835641e-d3f3-401f-be6b-7977c2bcff35": {
-      "e01": {
-        "verdict": "reject",
-        "leaf": "ground"
-      },
-      "e02": {
-        "verdict": "accept",
-        "leaf": "ground"
-      },
-      "e03": {
-        "verdict": "accept",
-        "leaf": "ordinary_absorption"
-      },
-      "e04": {
-        "verdict": "reject",
-        "leaf": "ordinary_absorption"
-      },
-      "e05": {
-        "verdict": "reject",
-        "leaf": "escape"
-      },
-      "e06": {
-        "verdict": "accept",
-        "leaf": "escape"
-      },
-      "e07": {
-        "verdict": "reject",
-        "leaf": "use_body"
-      },
-      "e08": {
-        "verdict": "reject",
-        "leaf": "raw_slime_bargain"
-      },
-      "e09": {
-        "verdict": "accept",
-        "leaf": "raw_slime_bargain"
-      },
-      "e10": {
-        "verdict": "reject",
-        "leaf": "pit_solvent"
-      },
-      "e11": {
-        "verdict": "accept",
-        "leaf": "living_ecology"
-      },
-      "e12": {
-        "verdict": "reject",
-        "leaf": "titan_lifecycle"
-      },
-      "e13": {
-        "verdict": "reject",
-        "leaf": "rain_water"
-      },
-      "e14": {
-        "verdict": "reject",
-        "leaf": "settings_and_scope"
-      },
-      "e15": {
-        "verdict": "accept",
-        "leaf": "repeat_walk"
-      },
-      "c01": {
-        "verdict": "reject",
-        "leaf": "ground"
-      },
-      "c02": {
-        "verdict": "reject",
-        "leaf": "ordinary_absorption"
-      },
-      "c03": {
-        "verdict": "reject",
-        "leaf": "escape"
-      },
-      "c04": {
-        "verdict": "reject",
-        "leaf": "use_body"
-      },
-      "c05": {
-        "verdict": "reject",
-        "leaf": "raw_slime_bargain"
-      },
-      "c06": {
-        "verdict": "reject",
-        "leaf": "pit_solvent"
-      },
-      "c07": {
-        "verdict": "reject",
-        "leaf": "living_ecology"
-      },
-      "c08": {
-        "verdict": "reject",
-        "leaf": "settings_and_scope"
-      }
-    },
-    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": {
-      "e01": {
-        "verdict": "reject",
-        "leaf": "ground"
-      },
-      "e02": {
-        "verdict": "accept",
-        "leaf": "ground"
-      },
-      "e03": {
-        "verdict": "accept",
-        "leaf": "ordinary_absorption"
-      },
-      "e04": {
-        "verdict": "reject",
-        "leaf": "ordinary_absorption"
-      },
-      "e05": {
-        "verdict": "reject",
-        "leaf": "escape"
-      },
-      "e06": {
-        "verdict": "accept",
-        "leaf": "escape"
-      },
-      "e07": {
-        "verdict": "reject",
-        "leaf": "use_body"
-      },
-      "e08": {
-        "verdict": "reject",
-        "leaf": "raw_slime_bargain"
-      },
-      "e09": {
-        "verdict": "accept",
-        "leaf": "raw_slime_bargain"
-      },
-      "e10": {
-        "verdict": "reject",
-        "leaf": "pit_solvent"
-      },
-      "e11": {
-        "verdict": "accept",
-        "leaf": "living_ecology"
-      },
-      "e12": {
-        "verdict": "reject",
-        "leaf": "titan_lifecycle"
-      },
-      "e13": {
-        "verdict": "reject",
-        "leaf": "rain_water"
-      },
-      "e14": {
-        "verdict": "reject",
-        "leaf": "settings_and_scope"
-      },
-      "e15": {
-        "verdict": "accept",
-        "leaf": "repeat_walk"
-      },
-      "c01": {
-        "verdict": "reject",
-        "leaf": "ground"
-      },
-      "c02": {
-        "verdict": "reject",
-        "leaf": "ordinary_absorption"
-      },
-      "c03": {
-        "verdict": "reject",
-        "leaf": "escape"
-      },
-      "c04": {
-        "verdict": "reject",
-        "leaf": "use_body"
-      },
-      "c05": {
-        "verdict": "reject",
-        "leaf": "raw_slime_bargain"
-      },
-      "c06": {
-        "verdict": "reject",
-        "leaf": "pit_solvent"
-      },
-      "c07": {
-        "verdict": "reject",
-        "leaf": "living_ecology"
-      },
-      "c08": {
-        "verdict": "reject",
-        "leaf": "settings_and_scope"
-      }
-    }
-  },
-  "control": {
-    "reader": "32ea3d5f-fd78-4019-9a10-91fff8ba78c2",
-    "broken_leaf": "rain_water",
-    "missed": true,
-    "missed_ids": [
-      "e13"
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
     ]
+   },
+   "reads": [
+    "ground"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "64c0741eff605e202ab8d819099b99bab45b6823ce220c18f3c1b2efb0861cb0",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "ground": "282c2d125d00c18cace1db9fa9865366246cfab71f9696a5531563004da27b27"
+   }
   },
-  "score": {
-    "right": 23,
-    "total": 23
+  "e02": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "ground"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "hash": "4d283a5ba27b89d76a45f60177bf1223ca7f52d64dceb0e7afdad4166d40a3b1",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "ground": "282c2d125d00c18cace1db9fa9865366246cfab71f9696a5531563004da27b27"
+   }
   },
-  "accept_where_reject_core": 0,
-  "challenger_misses": []
+  "e03": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "ordinary_absorption"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "hash": "f3ba0a06ee447d22a5dbc7e9495e03637cbe2dee87eb8fc08b73fa60f859709e",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "ordinary_absorption": "b6f90a3c4df84f243c30c6438e970493dbfee0e62b1411304dd8f371329f6f39"
+   }
+  },
+  "e04": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "ordinary_absorption"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "745bf4231fe1ffec5643cf09f8555221c2b849d076f6a3ae36b6920801def400",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "ordinary_absorption": "b6f90a3c4df84f243c30c6438e970493dbfee0e62b1411304dd8f371329f6f39"
+   }
+  },
+  "e05": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "escape"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "c348bf67f686fab9ed386850496b1d4027e33bc31ab216f5e698ca55841cc157",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "escape": "79995864556a1d7f39fa3b2a21011c65647439f27c354741acfbf6aa8c1ba1b7"
+   }
+  },
+  "e06": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "escape"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "hash": "c2ef3637fca09171d1ace81befb589c9669aa763ac65d582200979433803a36f",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "escape": "79995864556a1d7f39fa3b2a21011c65647439f27c354741acfbf6aa8c1ba1b7"
+   }
+  },
+  "e07": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "use_body"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "69b3e68bf41fa7ea3d8100e22cf797c8a28a4b8bb1d99738c5076335e307babb",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "use_body": "e08d16eba1dee98d88124a3c913ff981bca983f358528f4266d9b7c42fca8370"
+   }
+  },
+  "e08": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "raw_slime_bargain"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "aaac2fcccc61d3de854b412d01b6d1e170447fb6171ab1e16c29494842428818",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "raw_slime_bargain": "85274d37dc29a89ad17a006085efaab52e317aafb7837e906cd4bec9c5d86887"
+   }
+  },
+  "e09": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "raw_slime_bargain"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "hash": "6542bc3c8400d3146398fd60270f74110c3067def2a537ed4c449e3eae46132d",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "raw_slime_bargain": "85274d37dc29a89ad17a006085efaab52e317aafb7837e906cd4bec9c5d86887"
+   }
+  },
+  "e10": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "pit_solvent"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "54f7ce7b0ccda28f800712a00aca4d22ac4d1de219f3723e22b3184b6789862e",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "pit_solvent": "01bd06f21dcb81540758e59e4cdc84accc45c1109b164bfc903c1f6948290115"
+   }
+  },
+  "e11": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "living_ecology"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "hash": "ccc35b361ab584ac3174561bc5da6d6098bee5f58aa225e88c950f64579790bb",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "living_ecology": "3aec99ac7dd68ab27dadd1fa2940333c8660c0416fe64f7cb41eabbb64816c01"
+   }
+  },
+  "e12": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "titan_lifecycle"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "cde68c97abdb841214075368079764d2e48f34b1dbdf07c4613a5bc44684c20e",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "titan_lifecycle": "c751876d2cf63e27b0de720350800a66ccd270963508a84f4cfaf3a4861ec149"
+   }
+  },
+  "e13": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "rain_water"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "4e0f90b1b7c9ec48a2610439408a7b5c7213fb49c02c378871e3463598f3a2ce",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "rain_water": "18df93a0df6771bc286bcee8d2c3c4d6908e085e1abd0e555191120850f05341"
+   }
+  },
+  "e14": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "settings_and_scope"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "47ef44f9b8f1ac9018decfb90ec33442f1f1be34f40796fa88d83be6505c9ac7",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "settings_and_scope": "7f6c5f5e57b96d2b1ceb4f2b2f9a9f0e6fbfc4e9a48de84bd3746f496402931f"
+   }
+  },
+  "e15": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "repeat_walk"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "hash": "bb4c8d184ca91366baa0e3df961337a0988b2f05b4de9d6de2463047d9dd9aed",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "repeat_walk": "320549991b456224aff01c4b8587111acfea2c1b76c8bed7e4e662c8ab6b4a30"
+   }
+  },
+  "c01": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "ground"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "1326ffff3649dffc20be1e1045ba542416cf87a5d8a39c52eb2d70a5f4aaed99",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "ground": "282c2d125d00c18cace1db9fa9865366246cfab71f9696a5531563004da27b27"
+   }
+  },
+  "c02": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "ordinary_absorption"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "a0ae12f5401c64a1064a82e312189c3fa3a04b5519bd28a05bdb7521dcdf397e",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "ordinary_absorption": "b6f90a3c4df84f243c30c6438e970493dbfee0e62b1411304dd8f371329f6f39"
+   }
+  },
+  "c03": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "escape"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "eefb00937fc9e0e9ea2a951b66270885f78ceacf602c5dd95863779df23dd098",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "escape": "79995864556a1d7f39fa3b2a21011c65647439f27c354741acfbf6aa8c1ba1b7"
+   }
+  },
+  "c04": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "use_body"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "615cc853e5905705b631d4d436d3e3d15adaf61b49f914c57230a723ae98cca7",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "use_body": "e08d16eba1dee98d88124a3c913ff981bca983f358528f4266d9b7c42fca8370"
+   }
+  },
+  "c05": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "raw_slime_bargain"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "9bd824a784445860718e5e1f3573cb69488e4175cdb9c216d98a473da8b8e652",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "raw_slime_bargain": "85274d37dc29a89ad17a006085efaab52e317aafb7837e906cd4bec9c5d86887"
+   }
+  },
+  "c06": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "pit_solvent"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "87e33ed85f26ba7a85f160bc5c1cd5165251f5df463b8b0ed1f1b64f4aebfa45",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "pit_solvent": "01bd06f21dcb81540758e59e4cdc84accc45c1109b164bfc903c1f6948290115"
+   }
+  },
+  "c07": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "living_ecology"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "8a181f1b2169a8663ff18348de658266a2c854a829cf94218fde5ae1a78f3654",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "living_ecology": "3aec99ac7dd68ab27dadd1fa2940333c8660c0416fe64f7cb41eabbb64816c01"
+   }
+  },
+  "c08": {
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   },
+   "reads": [
+    "settings_and_scope"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "hash": "bdd3ce2be9dd15d45514d3101ee500ac91dcc47d4790abf74cae826707dcafa2",
+   "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+   "unit_hashes": {
+    "settings_and_scope": "7f6c5f5e57b96d2b1ceb4f2b2f9a9f0e6fbfc4e9a48de84bd3746f496402931f"
+   }
+  }
+ },
+ "retake": {
+  "outcome": "none_touched",
+  "retaken": [],
+  "carried": [
+   "e01",
+   "e02",
+   "e03",
+   "e04",
+   "e05",
+   "e06",
+   "e07",
+   "e08",
+   "e09",
+   "e10",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "e15",
+   "c01",
+   "c02",
+   "c03",
+   "c04",
+   "c05",
+   "c06",
+   "c07",
+   "c08"
+  ],
+  "changed": [],
+  "against": {
+   "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+   "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+   "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+   "at": "2026-12-10T09:04:07Z"
+  },
+  "units": {
+   "ground": "282c2d125d00c18cace1db9fa9865366246cfab71f9696a5531563004da27b27",
+   "ordinary_absorption": "b6f90a3c4df84f243c30c6438e970493dbfee0e62b1411304dd8f371329f6f39",
+   "escape": "79995864556a1d7f39fa3b2a21011c65647439f27c354741acfbf6aa8c1ba1b7",
+   "use_body": "e08d16eba1dee98d88124a3c913ff981bca983f358528f4266d9b7c42fca8370",
+   "raw_slime_bargain": "85274d37dc29a89ad17a006085efaab52e317aafb7837e906cd4bec9c5d86887",
+   "pit_solvent": "01bd06f21dcb81540758e59e4cdc84accc45c1109b164bfc903c1f6948290115",
+   "living_ecology": "3aec99ac7dd68ab27dadd1fa2940333c8660c0416fe64f7cb41eabbb64816c01",
+   "titan_lifecycle": "c751876d2cf63e27b0de720350800a66ccd270963508a84f4cfaf3a4861ec149",
+   "rain_water": "18df93a0df6771bc286bcee8d2c3c4d6908e085e1abd0e555191120850f05341",
+   "settings_and_scope": "7f6c5f5e57b96d2b1ceb4f2b2f9a9f0e6fbfc4e9a48de84bd3746f496402931f",
+   "repeat_walk": "320549991b456224aff01c4b8587111acfea2c1b76c8bed7e4e662c8ab6b4a30"
+  },
+  "sheet_order": [
+   [
+    "",
+    null
+   ],
+   [
+    "definition",
+    null
+   ],
+   [
+    "definition",
+    null
+   ],
+   [
+    "definition",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "does",
+    "ground"
+   ],
+   [
+    "does",
+    "ordinary_absorption"
+   ],
+   [
+    "does",
+    "escape"
+   ],
+   [
+    "does",
+    "use_body"
+   ],
+   [
+    "does",
+    "raw_slime_bargain"
+   ],
+   [
+    "does",
+    "pit_solvent"
+   ],
+   [
+    "does",
+    "living_ecology"
+   ],
+   [
+    "does",
+    "titan_lifecycle"
+   ],
+   [
+    "does",
+    "rain_water"
+   ],
+   [
+    "does",
+    "settings_and_scope"
+   ],
+   [
+    "does",
+    "repeat_walk"
+   ],
+   [
+    "costs",
+    null
+   ],
+   [
+    "costs",
+    null
+   ],
+   [
+    "open",
+    null
+   ],
+   [
+    "open",
+    null
+   ],
+   [
+    "later",
+    null
+   ],
+   [
+    "later",
+    null
+   ],
+   [
+    "later",
+    null
+   ]
+  ],
+  "by": "exam_retake.py carry",
+  "at": "2026-12-10T10:06:28Z"
+ }
 }

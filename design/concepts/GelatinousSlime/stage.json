@@ -527,6 +527,24 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1796896689: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T10:05:31Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796897063, stage 4, budget 986056"
+  },
+  {
+   "at": "2026-12-10T10:07:41Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796897063: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T10:07:41Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 23 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -823,6 +841,35 @@
    "run": "rm-role-designercodex-1796896689",
    "stage": 3,
    "summary": "Rechecked the revised GelatinousSlime 0.1.0 written contract. The visitor scene uses the existing authored stop, recorded formation provenance and a paused reload census. Missing formation provenance leaves the seed arm unmeasured. The judge's terminal-belongings repair is in place for independent review. Gate A, the scenes, the showcase set and the floor pass the Stage 3 checks. Coverage judgment and runtime proof remain pending."
+  },
+  {
+   "at": "2026-12-10T10:07:41Z",
+   "inputs": {
+    "exam": "35de11588f64c3bca09e2349fd3516b3ff5025befab24dea8bb0f7611d010c7d",
+    "floor": "f34e56bd8913fe43551b39d46fffe9c11c36f87ee2f14fbaa873da22dc615885",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "1a0fb078e0245e25af299b16db197d9c88565b0af951abb9424a570887a66ec7",
+    "scenes": "0d4ee11b6240afd44c922d49e0e012ce11e8e0a749a394a5c7711931975f1706",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
+    "floor": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
+    "root": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
+    "scenes": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
+    "sheet": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
+    "tree": "21beb2c57372d87136d3a2adb8402ebf07265cc1"
+   },
+   "run": "rm-role-designercodex-1796897063",
+   "stage": 4,
+   "summary": "GelatinousSlime 0.1.0 passed the cold-reader exam. The Stage 3 repair changed only scenes.json. The retake tool verified that all 23 scenarios still read the same tree and sheet and carried forward the independent Opus verdicts. Both Readers matched all 23 expectations with zero core false accepts and no Challenger misses. The rain-water control still missed e13. Coverage judgment and runtime proof remain pending."
   }
  ],
  "runner": "codex",
@@ -964,10 +1011,18 @@
     "input_tokens": 964239,
     "output_tokens": 4466
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796897063",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 670611,
+    "output_tokens": 2977
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready"
 }
