@@ -8,8 +8,10 @@ namespace RimMandrake.UtilityCreatures
 	/// <summary>
 	/// Gives the next job for an active player command record. Inserted at Animal_PreMain, above vanilla's random idle
 	/// nodes (mate, nuzzle, start roaming) that dropped a long command between two of its steps (in-game visit 1); it
-	/// yields when the animal must eat or sleep or is hurt by temperature, so the needs below take the animal and the
-	/// command is given up for that reason (bar given_up).
+	/// yields when the animal must eat or sleep or is seriously hurt by temperature, so the needs below take the animal
+	/// and the command is given up for that reason (bar given_up). Serious is the stage at which vanilla's
+	/// JobGiver_SeekSafeTemperature takes the animal; a yield at Minor let nothing take it for the heat, so it wandered
+	/// in the heat and the wander dropped the command.
 	/// </summary>
 	public class JobGiver_RM_UtilityCommand : ThinkNode_JobGiver
 	{
@@ -25,7 +27,7 @@ namespace RimMandrake.UtilityCreatures
 				return null;
 			}
 			if (RM_UtilityJobHelper.NeedsUrgentBreak(pawn)
-				|| (pawn.health?.hediffSet != null && pawn.health.hediffSet.HasTemperatureInjury(TemperatureInjuryStage.Minor)))
+				|| (pawn.health?.hediffSet != null && pawn.health.hediffSet.HasTemperatureInjury(TemperatureInjuryStage.Serious)))
 			{
 				return null;
 			}

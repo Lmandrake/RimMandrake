@@ -4,8 +4,9 @@
   <!--
     The player's command, at Animal_PreMain: above vanilla's random idle nodes (mate, nuzzle, start roaming), which come
     before Animal_PreWander and dropped a long command at random between two of its steps (in-game visit 1). The giver
-    yields itself when the animal must eat or sleep or is hurt by temperature, so SatisfyBasicNeeds below still takes
-    the animal and the command is given up for that reason (bar given_up).
+    yields itself when the animal must eat or sleep or is seriously hurt by temperature (the stage at which vanilla's
+    JobGiver_SeekSafeTemperature acts), so SatisfyBasicNeeds and that giver below still take the animal and the command
+    is given up for that reason (bar given_up).
   -->
   <ThinkTreeDef>
     <defName>RM_UtilityCreatures_Command</defName>

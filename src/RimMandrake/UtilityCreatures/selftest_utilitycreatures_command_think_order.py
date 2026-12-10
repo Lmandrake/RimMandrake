@@ -7,7 +7,10 @@ animal tree reaches its Animal_PreWander hook only after random nodes (mate, nuz
 there was dropped at random by a mating or a nuzzle (in-game visit 1, sc_command_yard: the changed-depth pit given up
 at depth 3, end reason OtherJob). The command giver therefore sits at Animal_PreMain, above those nodes, and yields
 itself (returns no job) when the animal must eat or sleep or is hurt by temperature, so the needs below it still take
-the animal and the command is given up for that reason. The unordered nature stays at Animal_PreWander, below the
+the animal and the command is given up for that reason. The temperature yield is at TemperatureInjuryStage.Serious,
+the stage at which vanilla's JobGiver_SeekSafeTemperature (requiresInjury, the default in the Animal tree) takes the
+animal: a yield at Minor (heatstroke severity 0.20 to 0.35) let nothing take it for the heat, so the animal wandered in
+the heat and the wander dropped the command as OtherJob. The unordered nature stays at Animal_PreWander, below the
 needs and the idle nodes.
 
     python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py
@@ -52,11 +55,12 @@ def main():
     yields_for_either = re.search(
         r"if\s*\(\s*RM_UtilityJobHelper\.NeedsUrgentBreak\(pawn\)\s*\|\|\s*"
         r"\(\s*pawn\.health\?\.hediffSet\s*!=\s*null\s*&&\s*"
-        r"pawn\.health\.hediffSet\.HasTemperatureInjury\(TemperatureInjuryStage\.Minor\)\s*\)\s*\)"
+        r"pawn\.health\.hediffSet\.HasTemperatureInjury\(TemperatureInjuryStage\.Serious\)\s*\)\s*\)"
         r"\s*\{\s*return null;\s*\}", head)
     if not yields_for_either:
-        bad.append("JobGiver_RM_UtilityCommand does not yield to urgent hunger or rest and to temperature injury "
-                   "before it gives the command's job")
+        bad.append("JobGiver_RM_UtilityCommand does not yield to urgent hunger or rest and to a Serious temperature "
+                   "injury (the stage at which vanilla's JobGiver_SeekSafeTemperature takes the animal) before it "
+                   "gives the command's job")
     print("METRICS[command_think_order]: cases_read=%d worst_faults=%d limit=0" % (cases, len(bad)))
     for b in bad:
         print("FAIL:", b, file=sys.stderr)
