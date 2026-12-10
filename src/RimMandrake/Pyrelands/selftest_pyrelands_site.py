@@ -890,9 +890,12 @@ def test_burn_line_shelter_sealed_2026_12_10():
     spec.loader.exec_module(v)
     x, z, w, h = v.R6_SHELTER
     walls = v.shelter_walls(v.R6_SHELTER)
-    check("shelter: every edge cell walled once", len(walls) == 2 * w + 2 * h - 4 and len(set(walls)) == len(walls), len(walls))
-    inner = set((x + i, z + j) for i in range(1, w - 1) for j in range(1, h - 1))
-    check("shelter: no wall on the floor", not inner & set(walls))
+    interior = {(cx, cz) for cx in range(x + 1, x + w - 1) for cz in range(z + 1, z + h - 1)}
+    perimeter = {(cx, cz) for cx in range(x, x + w) for cz in range(z, z + h)} - interior
+    actual = set(walls)
+    check("shelter: every edge cell walled once", actual == perimeter and len(walls) == len(actual),
+          {"missing": sorted(perimeter - actual), "extra": sorted(actual - perimeter),
+           "duplicates": len(walls) - len(actual)})
     check("shelter: the room and its 4-cell break stand inside the pad the share leaves out",
           all(abs(cx - v.PAD_SLEEP[0]) <= v.R6_SHARE_PAD_RADIUS and abs(cz - v.PAD_SLEEP[1]) <= v.R6_SHARE_PAD_RADIUS
               for cx in (x - 4, x + w + 3) for cz in (z - 4, z + h + 3)) and v.PAD_SLEEP in v.FIRE_PADS)
