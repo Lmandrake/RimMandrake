@@ -1,0 +1,143 @@
+{
+  "run": "rm-role-designercodex-1796892993",
+  "inputs": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenes": "a46c2a8ac16ed6d5453cdce3e9e6afa1d67d4bc6c2a4b7b43cf6acd9032b7f5a",
+    "floor": "f34e56bd8913fe43551b39d46fffe9c11c36f87ee2f14fbaa873da22dc615885",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "helpers": [
+    {
+      "role": "examiner",
+      "session_id": "5aed78af-9ad2-4e41-b1a7-2109879af1e1",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "user_prompt_exact": true,
+      "user_messages": 1,
+      "tool_uses": 0,
+      "attachment_types": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context"
+      ],
+      "brief_sha256": "985c6c288a08c65a33771bb1bd77a6b058b907ef115751ab38fe416a61aae549",
+      "result_sha256": "301890883098e81197a475549848db7dedbb564fc8dd2c555530c82650aaf78f",
+      "transcript": "/home/mandrake/.claude/projects/-home-mandrake-rm-roles-DesignerCodex/5aed78af-9ad2-4e41-b1a7-2109879af1e1.jsonl",
+      "charge_ref": "rm-role-designercodex-1796892993: examiner 5aed78af-9ad2-4e41-b1a7-2109879af1e1"
+    },
+    {
+      "role": "challenger",
+      "session_id": "fc1387f6-20ad-4dee-bd03-a8e2a56a7421",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "user_prompt_exact": true,
+      "user_messages": 1,
+      "tool_uses": 0,
+      "attachment_types": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context"
+      ],
+      "brief_sha256": "a05f08c667ef788e6d330ba5bc365cb8d15533fbbc4e19af9de1c470cd8ab251",
+      "result_sha256": "a1f029ddec20819c6f965b6e50afe41baf3de6d71eb5931daef4476eca928652",
+      "transcript": "/home/mandrake/.claude/projects/-home-mandrake-rm-roles-DesignerCodex/fc1387f6-20ad-4dee-bd03-a8e2a56a7421.jsonl",
+      "charge_ref": "rm-role-designercodex-1796892993: challenger fc1387f6-20ad-4dee-bd03-a8e2a56a7421"
+    },
+    {
+      "role": "reader_one",
+      "session_id": "e835641e-d3f3-401f-be6b-7977c2bcff35",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "user_prompt_exact": true,
+      "user_messages": 1,
+      "tool_uses": 0,
+      "attachment_types": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context"
+      ],
+      "brief_sha256": "cc2619f2f7389ba90538963c33b00151111ad713dd11549ee353068beed62453",
+      "result_sha256": "8483cafabece4f7acaab6d6df9c9b45759364e52d011ceee4b1428240839a2c1",
+      "transcript": "/home/mandrake/.claude/projects/-home-mandrake-rm-roles-DesignerCodex/e835641e-d3f3-401f-be6b-7977c2bcff35.jsonl",
+      "charge_ref": "rm-role-designercodex-1796892993: reader_one e835641e-d3f3-401f-be6b-7977c2bcff35"
+    },
+    {
+      "role": "reader_two",
+      "session_id": "6252fa61-391d-4d89-a0bd-a1641ae3a2b6",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "user_prompt_exact": true,
+      "user_messages": 1,
+      "tool_uses": 0,
+      "attachment_types": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context"
+      ],
+      "brief_sha256": "cc2619f2f7389ba90538963c33b00151111ad713dd11549ee353068beed62453",
+      "result_sha256": "68a809791a18ffd55d94c1b31e3c168d9f9e6de7df9170f0bd4f030532071020",
+      "transcript": "/home/mandrake/.claude/projects/-home-mandrake-rm-roles-DesignerCodex/6252fa61-391d-4d89-a0bd-a1641ae3a2b6.jsonl",
+      "charge_ref": "rm-role-designercodex-1796892993: reader_two 6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    },
+    {
+      "role": "control",
+      "session_id": "32ea3d5f-fd78-4019-9a10-91fff8ba78c2",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "user_prompt_exact": true,
+      "user_messages": 1,
+      "tool_uses": 0,
+      "attachment_types": [
+        "credential_org",
+        "date",
+        "environment",
+        "model",
+        "prompt_snapshot",
+        "session_context"
+      ],
+      "brief_sha256": "d26f450bfbdacac3b1daec4012491ce35b4c624faec9d9f215b3f41e2af076fa",
+      "result_sha256": "1a24d421ebc027de28382860643530f8e867466f7d1c33d8844a025892641abe",
+      "transcript": "/home/mandrake/.claude/projects/-home-mandrake-rm-roles-DesignerCodex/32ea3d5f-fd78-4019-9a10-91fff8ba78c2.jsonl",
+      "charge_ref": "rm-role-designercodex-1796892993: control 32ea3d5f-fd78-4019-9a10-91fff8ba78c2"
+    }
+  ],
+  "design_inputs": [
+    "tree.json",
+    "sheet.md"
+  ],
+  "reader_inputs": [
+    "tree.json",
+    "sheet.md",
+    "scenario_text.json"
+  ],
+  "control_inputs": [
+    "exam_control/tree.json",
+    "exam_control/sheet.md",
+    "scenario_text.json"
+  ],
+  "held_out_from_readers": [
+    "scenario expectations",
+    "record.json",
+    "log.md",
+    "other answers"
+  ],
+  "pre_start_launch_recovery": "The first Challenger scope request collided with the inherited scope name before Claude started. The fresh launch cleared inherited scope variables and obtained its own scope and session."
+}

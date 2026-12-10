@@ -1,6 +1,15 @@
 {
- "leaf": "last_touch_return",
- "base_tree": "73a427218f9b65b4ad03c58cba26b209beb2e5900ee0d48bddb25e6df9d3eac8",
+ "leaf": "rain_water",
+ "base_tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+ "base_sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
  "by": "designer_stage.py exam-control",
- "at": "2026-11-16T13:25:13Z"
+ "strip": [
+  "native life, rain and the fed giant retain their ordinary effects",
+  "Link the independent land, rain, life and giant traces",
+  "rain collection and recession",
+  "Rain is a shared liquid layer above terrain",
+  "potable ledger and recession",
+  "Use FlowWorks for potability, collection, liquid ownership, drainage and thirst"
+ ],
+ "at": "2026-12-10T09:00:55Z"
 }

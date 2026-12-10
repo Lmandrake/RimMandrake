@@ -1,0 +1,592 @@
+{
+ "schema": 3,
+ "by": "exam_retake.py record",
+ "at": "2026-12-10T09:04:07Z",
+ "exam": {
+  "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+  "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+  "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320"
+ },
+ "units": {
+  "ground": "282c2d125d00c18cace1db9fa9865366246cfab71f9696a5531563004da27b27",
+  "ordinary_absorption": "b6f90a3c4df84f243c30c6438e970493dbfee0e62b1411304dd8f371329f6f39",
+  "escape": "79995864556a1d7f39fa3b2a21011c65647439f27c354741acfbf6aa8c1ba1b7",
+  "use_body": "e08d16eba1dee98d88124a3c913ff981bca983f358528f4266d9b7c42fca8370",
+  "raw_slime_bargain": "85274d37dc29a89ad17a006085efaab52e317aafb7837e906cd4bec9c5d86887",
+  "pit_solvent": "01bd06f21dcb81540758e59e4cdc84accc45c1109b164bfc903c1f6948290115",
+  "living_ecology": "3aec99ac7dd68ab27dadd1fa2940333c8660c0416fe64f7cb41eabbb64816c01",
+  "titan_lifecycle": "c751876d2cf63e27b0de720350800a66ccd270963508a84f4cfaf3a4861ec149",
+  "rain_water": "18df93a0df6771bc286bcee8d2c3c4d6908e085e1abd0e555191120850f05341",
+  "settings_and_scope": "7f6c5f5e57b96d2b1ceb4f2b2f9a9f0e6fbfc4e9a48de84bd3746f496402931f",
+  "repeat_walk": "320549991b456224aff01c4b8587111acfea2c1b76c8bed7e4e662c8ab6b4a30"
+ },
+ "shared": "c9d7be72843805fca64f0690e4dc4bf45ab62ef83408cd21c45292deaa7da1ad",
+ "sheet_order": [
+  [
+   "",
+   null
+  ],
+  [
+   "definition",
+   null
+  ],
+  [
+   "definition",
+   null
+  ],
+  [
+   "definition",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "his words",
+   null
+  ],
+  [
+   "does",
+   "ground"
+  ],
+  [
+   "does",
+   "ordinary_absorption"
+  ],
+  [
+   "does",
+   "escape"
+  ],
+  [
+   "does",
+   "use_body"
+  ],
+  [
+   "does",
+   "raw_slime_bargain"
+  ],
+  [
+   "does",
+   "pit_solvent"
+  ],
+  [
+   "does",
+   "living_ecology"
+  ],
+  [
+   "does",
+   "titan_lifecycle"
+  ],
+  [
+   "does",
+   "rain_water"
+  ],
+  [
+   "does",
+   "settings_and_scope"
+  ],
+  [
+   "does",
+   "repeat_walk"
+  ],
+  [
+   "costs",
+   null
+  ],
+  [
+   "costs",
+   null
+  ],
+  [
+   "open",
+   null
+  ],
+  [
+   "open",
+   null
+  ],
+  [
+   "later",
+   null
+  ],
+  [
+   "later",
+   null
+  ],
+  [
+   "later",
+   null
+  ]
+ ],
+ "scenarios": {
+  "e01": {
+   "hash": "64c0741eff605e202ab8d819099b99bab45b6823ce220c18f3c1b2efb0861cb0",
+   "reads": [
+    "ground"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e02": {
+   "hash": "4d283a5ba27b89d76a45f60177bf1223ca7f52d64dceb0e7afdad4166d40a3b1",
+   "reads": [
+    "ground"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e03": {
+   "hash": "f3ba0a06ee447d22a5dbc7e9495e03637cbe2dee87eb8fc08b73fa60f859709e",
+   "reads": [
+    "ordinary_absorption"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e04": {
+   "hash": "745bf4231fe1ffec5643cf09f8555221c2b849d076f6a3ae36b6920801def400",
+   "reads": [
+    "ordinary_absorption"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e05": {
+   "hash": "c348bf67f686fab9ed386850496b1d4027e33bc31ab216f5e698ca55841cc157",
+   "reads": [
+    "escape"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e06": {
+   "hash": "c2ef3637fca09171d1ace81befb589c9669aa763ac65d582200979433803a36f",
+   "reads": [
+    "escape"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e07": {
+   "hash": "69b3e68bf41fa7ea3d8100e22cf797c8a28a4b8bb1d99738c5076335e307babb",
+   "reads": [
+    "use_body"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e08": {
+   "hash": "aaac2fcccc61d3de854b412d01b6d1e170447fb6171ab1e16c29494842428818",
+   "reads": [
+    "raw_slime_bargain"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e09": {
+   "hash": "6542bc3c8400d3146398fd60270f74110c3067def2a537ed4c449e3eae46132d",
+   "reads": [
+    "raw_slime_bargain"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e10": {
+   "hash": "54f7ce7b0ccda28f800712a00aca4d22ac4d1de219f3723e22b3184b6789862e",
+   "reads": [
+    "pit_solvent"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e11": {
+   "hash": "ccc35b361ab584ac3174561bc5da6d6098bee5f58aa225e88c950f64579790bb",
+   "reads": [
+    "living_ecology"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e12": {
+   "hash": "cde68c97abdb841214075368079764d2e48f34b1dbdf07c4613a5bc44684c20e",
+   "reads": [
+    "titan_lifecycle"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e13": {
+   "hash": "4e0f90b1b7c9ec48a2610439408a7b5c7213fb49c02c378871e3463598f3a2ce",
+   "reads": [
+    "rain_water"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e14": {
+   "hash": "47ef44f9b8f1ac9018decfb90ec33442f1f1be34f40796fa88d83be6505c9ac7",
+   "reads": [
+    "settings_and_scope"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "e15": {
+   "hash": "bb4c8d184ca91366baa0e3df961337a0988b2f05b4de9d6de2463047d9dd9aed",
+   "reads": [
+    "repeat_walk"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "accept",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "accept"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c01": {
+   "hash": "1326ffff3649dffc20be1e1045ba542416cf87a5d8a39c52eb2d70a5f4aaed99",
+   "reads": [
+    "ground"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c02": {
+   "hash": "a0ae12f5401c64a1064a82e312189c3fa3a04b5519bd28a05bdb7521dcdf397e",
+   "reads": [
+    "ordinary_absorption"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c03": {
+   "hash": "eefb00937fc9e0e9ea2a951b66270885f78ceacf602c5dd95863779df23dd098",
+   "reads": [
+    "escape"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c04": {
+   "hash": "615cc853e5905705b631d4d436d3e3d15adaf61b49f914c57230a723ae98cca7",
+   "reads": [
+    "use_body"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c05": {
+   "hash": "9bd824a784445860718e5e1f3573cb69488e4175cdb9c216d98a473da8b8e652",
+   "reads": [
+    "raw_slime_bargain"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c06": {
+   "hash": "87e33ed85f26ba7a85f160bc5c1cd5165251f5df463b8b0ed1f1b64f4aebfa45",
+   "reads": [
+    "pit_solvent"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c07": {
+   "hash": "8a181f1b2169a8663ff18348de658266a2c854a829cf94218fde5ae1a78f3654",
+   "reads": [
+    "living_ecology"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  },
+  "c08": {
+   "hash": "bdd3ce2be9dd15d45514d3101ee500ac91dcc47d4790abf74cae826707dcafa2",
+   "reads": [
+    "settings_and_scope"
+   ],
+   "verdicts": {
+    "e835641e-d3f3-401f-be6b-7977c2bcff35": "reject",
+    "6252fa61-391d-4d89-a0bd-a1641ae3a2b6": "reject"
+   },
+   "right": true,
+   "from": {
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "scenarios_hash": "f43cbadc6fc6f1796a78a8f6dbfc723d8abe22e60f05dd175065723b8093e320",
+    "readers": [
+     "e835641e-d3f3-401f-be6b-7977c2bcff35",
+     "6252fa61-391d-4d89-a0bd-a1641ae3a2b6"
+    ]
+   }
+  }
+ }
+}

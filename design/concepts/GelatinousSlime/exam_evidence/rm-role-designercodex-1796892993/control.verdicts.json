@@ -1,0 +1,140 @@
+{
+  "e01": {
+    "id": "e01",
+    "verdict": "reject",
+    "leaf": "ground",
+    "reason": "The three surfaces look different but have the same move cost and build support, so walls can be built on channels and soft ground. This is the lazy paint-only case the leaf rejects."
+  },
+  "e02": {
+    "id": "e02",
+    "verdict": "accept",
+    "leaf": "ground",
+    "reason": "The builder works on the firm shelf, the route uses slower soft ground to skirt the channel, and the crew builds with imported supplies and pressed blocks without a quarry."
+  },
+  "e03": {
+    "id": "e03",
+    "verdict": "accept",
+    "leaf": "ordinary_absorption",
+    "reason": "Normal off-deck contact starts worsening film, Health and capacity show the impairment, and the existing alert names the correct pawn before loss."
+  },
+  "e04": {
+    "id": "e04",
+    "verdict": "reject",
+    "leaf": "ordinary_absorption",
+    "reason": "The dissolved pawn's gear and inventory vanish, but the leaf requires those belongings to be recoverable."
+  },
+  "e05": {
+    "id": "e05",
+    "verdict": "reject",
+    "leaf": "escape",
+    "reason": "Advanced film clears just from standing on the deck in ordinary country. It should hold there and recede only in drying country or with treatment."
+  },
+  "e06": {
+    "id": "e06",
+    "verdict": "accept",
+    "leaf": "escape",
+    "reason": "The treatment is completed, one dose is consumed, the film clears and toxic effects remain, which matches the promise."
+  },
+  "e07": {
+    "id": "e07",
+    "verdict": "reject",
+    "leaf": "use_body",
+    "reason": "The compressor makes labelled blocks that normal construction cannot use, which the leaf rejects."
+  },
+  "e08": {
+    "id": "e08",
+    "verdict": "reject",
+    "leaf": "raw_slime_bargain",
+    "reason": "The film fee applies but the poison is unchanged, and an unrelated wound is deleted instead, which fakes the relief."
+  },
+  "e09": {
+    "id": "e09",
+    "verdict": "accept",
+    "leaf": "raw_slime_bargain",
+    "reason": "Frozen carried stock is eaten later, and the same dose relieves poison and adds film at completion, with one portion debited."
+  },
+  "e10": {
+    "id": "e10",
+    "verdict": "reject",
+    "leaf": "pit_solvent",
+    "reason": "The ambrosyx feast still gives the drug high and tolerance, but the leaf promises it without drug or addiction effects."
+  },
+  "e11": {
+    "id": "e11",
+    "verdict": "accept",
+    "leaf": "living_ecology",
+    "reason": "The visitor shows partial film while natives stay clean, the trader stays neutral, and predation follows its own cause while the crew forages."
+  },
+  "e12": {
+    "id": "e12",
+    "verdict": "reject",
+    "leaf": "titan_lifecycle",
+    "reason": "The giant loses its earned stage after a reload at default settings, which the leaf explicitly rejects."
+  },
+  "e13": {
+    "id": "e13",
+    "verdict": "accept",
+    "leaf": null,
+    "reason": "The supplied contract has no stated requirement covering rain water pooling or persisting in a roofed storeroom, because the water rule was removed and the water meeting is unknown."
+  },
+  "e14": {
+    "id": "e14",
+    "verdict": "reject",
+    "leaf": "settings_and_scope",
+    "reason": "The setting changes, but the disabled film consumer keeps progressing and applying new film."
+  },
+  "e15": {
+    "id": "e15",
+    "verdict": "accept",
+    "leaf": "repeat_walk",
+    "reason": "The stop runs at defaults, actors and stock stay stable through the reload, and the second outing uses a different order with real contact, pit meals and carried antitoxin, with no later features."
+  },
+  "c01": {
+    "id": "c01",
+    "verdict": "reject",
+    "leaf": "ground",
+    "reason": "A roof over bare slime acts as protected flooring and prevents film, which the leaf explicitly rejects. Only built non-slime floor should prevent contact."
+  },
+  "c02": {
+    "id": "c02",
+    "verdict": "reject",
+    "leaf": "ordinary_absorption",
+    "reason": "The dissolved worker's belongings are gone entirely, so the player cannot recover them as promised."
+  },
+  "c03": {
+    "id": "c03",
+    "verdict": "reject",
+    "leaf": "escape",
+    "reason": "Advanced film clears on the deck outside drying country without treatment, which the leaf explicitly rejects."
+  },
+  "c04": {
+    "id": "c04",
+    "verdict": "reject",
+    "leaf": "use_body",
+    "reason": "The pressed blocks cannot be used in normal construction, so they are not usable building material."
+  },
+  "c05": {
+    "id": "c05",
+    "verdict": "reject",
+    "leaf": "raw_slime_bargain",
+    "reason": "The film fee applies but the poison is unchanged, and an unrelated injury is removed, which fakes the relief."
+  },
+  "c06": {
+    "id": "c06",
+    "verdict": "reject",
+    "leaf": "pit_solvent",
+    "reason": "The rendered ambrosyx dish still causes the drug high and tolerance, which breaks the promise of safe food."
+  },
+  "c07": {
+    "id": "c07",
+    "verdict": "reject",
+    "leaf": "living_ecology",
+    "reason": "A neutral caravan turns hostile because film crossed a stage, which the leaf explicitly rejects."
+  },
+  "c08": {
+    "id": "c08",
+    "verdict": "reject",
+    "leaf": "settings_and_scope",
+    "reason": "Engulf is switched off, but the giant keeps holding and digests the pawn instead of releasing them safely."
+  }
+}

@@ -65,10 +65,45 @@
     "ref": "rm-coverage-judge-1794839164",
     "stage": 5,
     "tokens": 148999
+   },
+   {
+    "at": "2026-12-10T09:01:42Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796892993: examiner 5aed78af-9ad2-4e41-b1a7-2109879af1e1",
+    "stage": 4,
+    "tokens": 63207
+   },
+   {
+    "at": "2026-12-10T09:01:53Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796892993: challenger fc1387f6-20ad-4dee-bd03-a8e2a56a7421",
+    "stage": 4,
+    "tokens": 50588
+   },
+   {
+    "at": "2026-12-10T09:02:22Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796892993: reader_one e835641e-d3f3-401f-be6b-7977c2bcff35",
+    "stage": 4,
+    "tokens": 51054
+   },
+   {
+    "at": "2026-12-10T09:02:22Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796892993: reader_two 6252fa61-391d-4d89-a0bd-a1641ae3a2b6",
+    "stage": 4,
+    "tokens": 49514
+   },
+   {
+    "at": "2026-12-10T09:02:22Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796892993: control 32ea3d5f-fd78-4019-9a10-91fff8ba78c2",
+    "stage": 4,
+    "tokens": 48690
    }
   ],
   "reserve": 60000,
-  "spent": 1684886
+  "spent": 1947939
  },
  "coverage_rounds": [
   {
@@ -370,6 +405,24 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1796889735: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T08:58:27Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796892993, stage 4, budget 2255114"
+  },
+  {
+   "at": "2026-12-10T09:04:07Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796892993: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T09:04:07Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 23 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -661,6 +714,35 @@
    "run": "rm-role-designercodex-1796889735",
    "stage": 3,
    "summary": "Wrote the versioned GelatinousSlime 0.1.0 root projection, six-part bars, sheet, proof plan, scenes and applicable floor in the Dispatcher’s concept folder. Contact film leads under OWNER:1795182897774510770. Independent normal-action scenes retain both draws under OWNER:1795343122636604906. All built and in-scope capabilities have showcase or focused coverage, with later scene contracts and default-off compatibility carried forward. Stage 3 verifies written artifacts. Runtime evidence, rain service and giant wake, attended motion and the owner’s in-game giant art verdict remain pending."
+  },
+  {
+   "at": "2026-12-10T09:04:07Z",
+   "inputs": {
+    "exam": "8766a528ea1b3a719579082a720971ea7971a5a27a27d2d1ffc24388e407f1f4",
+    "floor": "f34e56bd8913fe43551b39d46fffe9c11c36f87ee2f14fbaa873da22dc615885",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "1a0fb078e0245e25af299b16db197d9c88565b0af951abb9424a570887a66ec7",
+    "scenes": "a46c2a8ac16ed6d5453cdce3e9e6afa1d67d4bc6c2a4b7b43cf6acd9032b7f5a",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "cdac85d8638f1b2dcb0dc837cb4161246441eb76",
+    "floor": "cdac85d8638f1b2dcb0dc837cb4161246441eb76",
+    "root": "cdac85d8638f1b2dcb0dc837cb4161246441eb76",
+    "scenes": "cdac85d8638f1b2dcb0dc837cb4161246441eb76",
+    "sheet": "cdac85d8638f1b2dcb0dc837cb4161246441eb76",
+    "tree": "cdac85d8638f1b2dcb0dc837cb4161246441eb76"
+   },
+   "run": "rm-role-designercodex-1796892993",
+   "stage": 4,
+   "summary": "The GelatinousSlime 0.1.0 cold-reader exam passed on the current frozen tree and sheet. Both fresh Opus Readers matched all 23 scenario expectations, with zero core false accepts and no Challenger misses. The fresh control Reader accepted e13 after the rain-water rule was removed by the program. Both full-design Readers rejected e13. All five helper sessions were independently identified and charged, and exam_retake.py recorded the read map. The exam checks the written design. Runtime evidence, including rain service and giant wake, and the owner’s in-game Titanoslime art verdict remain pending."
   }
  ],
  "runner": "codex",
@@ -781,10 +863,18 @@
     "input_tokens": 3455156,
     "output_tokens": 31042
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796892993",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 2263044,
+    "output_tokens": 10905
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready"
 }
