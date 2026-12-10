@@ -8,6 +8,7 @@ confirmation question ("Confirm" / "Go back") and both settings classes, seeded 
   planted  "Go back" runs the reset anyway                          -> cancel FAIL
   planted  Confirm resets the Cables class only (Overhead skipped)  -> confirm FAIL
   planted  a slider clamps one float back on draw                   -> still PASS, that field named unmovable
+  planted  the Overhead lines tab click does nothing               -> UNMEASURED, exit 2
   planted  the Reset-all click does nothing                         -> UNMEASURED, exit 2 (never a mod FAIL)
 
 Exit 0 when every case reads as stated, 1 otherwise.
@@ -77,6 +78,8 @@ class Fake:
                        for i, t in enumerate(G.TABS)]
                 els += [{"label": "", "kind": "button", "targetId": "tab%d@%d" % (i, self.frame),
                          "screenRect": {"x": 5 + 200 * i, "y": 0, "width": 120, "height": 30}} for i in range(2)]
+                header = "- Messy cords and default style" if self.tab == "Cables" else "+ Overhead power lines"
+                els.append({"label": header, "kind": "button"})
                 els.append({"label": G.RESET_LABEL, "kind": "button", "targetId": "reset@%d" % self.frame})
                 s.append({"type": "Verse.Dialog_ModSettings", "elements": els})
             if self.box:
@@ -88,7 +91,9 @@ class Fake:
             t = kw["targetId"].split("@")[0]
             cables, aerial = G.CLASSES["cables"][0], G.CLASSES["aerial"][0]
             if t.startswith("tab"):
-                self.tab = G.TABS[int(t[3:])]
+                tab = G.TABS[int(t[3:])]
+                if self.fault != "dead_overhead_tab" or tab != "Overhead lines":
+                    self.tab = tab
             elif t == "reset":
                 if self.fault == "dead_click":
                     return {"success": True}
@@ -140,6 +145,10 @@ def main():
     expect("cables_only", 1, lambda r: tabs(r)["Cables"]["confirm"] == "FAIL"
            and all(w.startswith("aerial.") for w in tabs(r)["Cables"]["confirm_wrong"]))
     expect("clamp", 0, lambda r: any("cables.slack" in u for t in G.TABS for u in tabs(r)[t]["unmovable"]))
+    expect("dead_overhead_tab", 2, lambda r: r.get("verdict") == "UNMEASURED"
+           and tabs(r)["Cables"]["confirm"] == "PASS"
+           and "asks" not in tabs(r)["Overhead lines"]
+           and any("Overhead lines" in reason for reason in r["unmeasured"]))
     expect("dead_click", 2, lambda r: r.get("verdict") == "UNMEASURED" and r["unmeasured"])
     print("PASS" if not bad else "FAIL: %s" % ", ".join(bad))
     return 0 if not bad else 1

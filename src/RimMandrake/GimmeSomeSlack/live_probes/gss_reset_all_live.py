@@ -32,6 +32,7 @@ SKIP = {"aerial": {"fallenWireShock"}}          # derived from shockReach, not a
 RESET_LABEL = "Reset all to defaults"
 ASK_TEXT = "Reset every Gimme Some Slack (both tabs) setting"
 TABS = ("Cables", "Overhead lines")
+TAB_SECTION = {"Cables": "Messy cords and default style", "Overhead lines": "Overhead power lines"}
 
 
 class Unmeasured(Exception):
@@ -204,9 +205,9 @@ def open_tab(call, tab):
     return bool(btn)
 
 
-def tab_marker(call):
-    """-> a label set that tells the two tabs apart: each tab draws its own Reset-all and its own sections."""
-    return {(e.get("label") or "").strip() for _s, e in elements(call, settings_surface)}
+def settings_button_labels(call):
+    return {(e.get("label") or "").strip() for _s, e in elements(call, settings_surface)
+            if e.get("kind") == "button"}
 
 
 def main():
@@ -245,7 +246,10 @@ def main():
         for tab in TABS:
             row = report["tabs"][tab] = {}
             row["tab_clicked"] = open_tab(call, tab)
-            labels = tab_marker(call)
+            labels = settings_button_labels(call)
+            section = TAB_SECTION[tab]
+            if not labels.intersection(("- " + section, "+ " + section)):
+                raise Unmeasured("%s: section %r missing from the settings layout" % (tab, section))
             row["reset_all_drawn"] = RESET_LABEL in labels
             if not row["reset_all_drawn"]:
                 raise Unmeasured("%s: no %r button in the layout" % (tab, RESET_LABEL))
