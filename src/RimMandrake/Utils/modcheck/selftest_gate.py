@@ -172,6 +172,27 @@ def t_slice_isolation(m):
        sorted(n for n in k2 if k3[n] != k2[n]))
 
 
+def t_closure_once(m):
+    """One Gate walks each imported module's closure once, however many chains use it. The danger: FlowWorks' 97
+    chains walked the same modules 406 times (397 of 478 s of gapprobe), so an idle testq tick took 18-20 min and
+    SteveDesktop stood idle (2026-12-10)."""
+    m = Mod()   # its own copy: the edit below must not reach the other tests
+    m.edit("validation.py", 'with t.component("r1"):\n        shared()',
+           'with t.component("r1"):\n        shared()\n        helper_x.f()')
+    s, g = m.gate(index=[])
+    st = gate._status()
+    real, calls = st.test_closure, []
+    st.test_closure = lambda script, mod_dir: calls.append(os.path.basename(script)) or real(script, mod_dir)
+    try:
+        got = {n: g.manifest(n, fn) for n, fn in s.chains}
+    finally:
+        st.test_closure = real
+    ok(calls.count("helper_x.py") == 1, "two chains use helper_x: its closure is walked once", calls)
+    ok(got["a"]["code_files"] == got["b"]["code_files"] == 1,
+       "both chains still carry the module in their code", (got["a"]["code_files"], got["b"]["code_files"]))
+    m.close()
+
+
 def t_inputs(m):
     s, g = m.gate(index=[])
     man = {n: g.manifest(n, fn) for n, fn in s.chains}
@@ -399,7 +420,7 @@ def main():
     gate.minimal_ids = lambda path=None: ["ludeon.rimworld"]
     m = Mod()
     try:
-        for t in (t_slice_isolation, t_inputs, t_decide, t_classify, t_index_reuse_audit, t_audit_drift, t_misses, t_run_suite):
+        for t in (t_slice_isolation, t_closure_once, t_inputs, t_decide, t_classify, t_index_reuse_audit, t_audit_drift, t_misses, t_run_suite):
             try:
                 t(m) if t is not t_classify else t()
             except Exception as ex:     # noqa: BLE001 - one broken test must not hide the others

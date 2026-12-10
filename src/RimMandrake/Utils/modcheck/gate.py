@@ -217,7 +217,8 @@ def code_slice(fn, suite_file, mod_dir, _cache=None, harness=()):
     """{"code": sha, "version_code": sha, "files": [...], "reads": [...], "unresolved": [...]} for chain function `fn`
     (the registered wrapper or the raw function). `version_code` is `code` without the `harness` files a chain reaches
     through `suite = Suite(...)`: a harness edit is not a code change (code_version).
-    Pure but for reads; `_cache` {path: _Module} shares parses across chains."""
+    Pure but for reads; `_cache` {path: _Module, ("closure", path, mod_dir): test_closure answer} shares parses and
+    module walks across chains."""
     st_mod = _status()
     cache = _cache if _cache is not None else {}
     raw = fn
@@ -278,7 +279,10 @@ def code_slice(fn, suite_file, mod_dir, _cache=None, harness=()):
     for p in sorted(mods):
         if p == path:
             continue
-        got, unres = st_mod.test_closure(p, mod_dir)
+        walked = ("closure", p, mod_dir)    # one AST walk per module for the whole suite: 406 walks cost FlowWorks 397 s
+        if walked not in cache:
+            cache[walked] = st_mod.test_closure(p, mod_dir)
+        got, unres = cache[walked]
         files.update(got)
         out["unresolved"] += unres
     files.discard(path)
