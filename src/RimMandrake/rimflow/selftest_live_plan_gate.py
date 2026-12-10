@@ -335,6 +335,34 @@ def t_an_owed_plan_starts_one_run_or_waits_on_the_builder():
             ), {"waits": waits, "none_live": none_live, "judge": judge, "blind": blind}
 
 
+def t_tick_launches_the_owed_plan_once():
+    state = {"mods": {}}
+    row = {"mod": MOD, "stage": "blind_challenge", "decision": "exit_met", "why": "round met",
+           "refused_ids": [], "live": []}
+    cfg = {"advancing": [MOD], "cap_tokens": 1_000_000, "max_live": 4, "enabled": True,
+           "stage_ceiling_tokens": 10_000_000, "steward_cap_tokens": 100_000, "model": "opus", "_pins": {}}
+    facts = {MOD: {"version": VER, "stage": "blind_challenge", "live_units": []}}
+    filed, started = [], []
+
+    def file(item, title, why, **kwargs):
+        filed.append(title)
+        return True, "filed"
+
+    def launch(item, brief, model, cap, seat, **kwargs):
+        started.append(brief)
+        return 0, "started", "rm-fake-plan"
+
+    fx = {"file": file, "launch_brief": launch, "known": set, "designer_state": lambda m: None,
+          "version_locked": lambda m: True, "coverage_signed": lambda m: True,
+          "cannot_start": lambda *a, **kw: None, "live_plan": lambda m: {
+              "state": LP.REFUSED, "why": ["missing"], "path": LP.path_to_pass(m)}}
+    rows, launches = AUT.resolve(_TMP, cfg, state, facts, [row], [], 1000, fx=fx)
+    AUT.execute(_TMP, cfg, state, rows, launches, 1000, fx=fx)
+    return (len(filed) == len(started) == 1 and "live_plan at blind_challenge" in filed[0]
+            and "live_plan.py check" in started[0] and "Do not run any live test" in started[0]
+            and row.get("unit") == "rm-fake-plan"), (row, filed, started)
+
+
 def t_live_gate_cli_exits_by_state():
     codes = {}
     for name, g in (("open", {"state": RC.GATE_OPEN, "why": ["x"], "path": ""}),
@@ -360,7 +388,7 @@ def main():
              t_the_live_card_waits_for_a_landed_plan, t_a_fast_add_row_waits_only_for_the_plan,
              t_live_row_refuses_a_run_the_gate_refuses, t_the_move_into_in_game_waits_for_the_plan,
              t_an_owed_plan_starts_one_run_or_waits_on_the_builder,
-             t_live_gate_cli_exits_by_state)
+             t_tick_launches_the_owed_plan_once, t_live_gate_cli_exits_by_state)
     failed = 0
     for t in tests:
         try:

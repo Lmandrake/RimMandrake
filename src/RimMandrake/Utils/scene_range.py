@@ -125,11 +125,11 @@ def prepare(driver, spec, previous, current):
     return reading
 
 
-def rehearse(driver, spec, current, previous=None):
+def rehearse(driver, spec, current, previous=None, *, save=None):
     """Driver protocol is also implemented by range_live.LibraryDriver. Never judge the mod here."""
     validate(spec)
     record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={},
-                  save='RM_Range_' + spec['mod'], saved={}, at=time.time())
+                  save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time())
     try:
         record['null'] = prepare(driver, spec, previous, current)
         bays = {b['name']: b for b in layout(spec['scenes'])}
@@ -150,22 +150,18 @@ def rehearse(driver, spec, current, previous=None):
             raise RangeFault('the range save was not confirmed')
         for scene in spec['scenes']:
             started = time.monotonic()
-            driver.quiet(scene)
-            readings = driver.read(scene, staged[scene['name']])
-            row = dict(readings=readings, wall_seconds=time.monotonic() - started + stage_times[scene['name']])
-            record['scenes'][scene['name']] = row
+            row = record['scenes'][scene['name']] = {}
+            try:
+                driver.quiet(scene)
+                readings = driver.read(scene, staged[scene['name']])
+                row.update(readings=readings, wall_seconds=time.monotonic() - started + stage_times[scene['name']])
+            finally:
+                restore_range(driver, record['save'], spec['null_ticks'], row=row)
             missing = set(scene['bars']) - set(readings)
             unread = [bar for bar, reading in readings.items() if not isinstance(reading, dict)
                       or reading.get('value') in (None, 'UNMEASURED', 'UNRUN', 'COULD NOT LOOK') or not reading.get('evidence')]
             if missing or unread:
                 raise RangeFault('%s: missing readings %s; unread %s' % (scene['name'], sorted(missing), unread))
-            # Restore all staged bays, rather than leaving this scene's acts in the range.
-            driver.load(record['save'])
-            driver.quiet()
-            check = null_run(driver, spec['null_ticks'])
-            row['null_after_load'] = check
-            if check['state'] != 'PASS':
-                raise RangeFault('SITE: ' + '; '.join(check['interferers']))
         record['state'] = 'COMPLETE'
     except RangeFault as exc:
         record['why'] = str(exc)
@@ -213,6 +209,17 @@ def atomic_record(path, record):
     os.replace(tmp, path)
 
 
+def restore_range(driver, save, ticks, *, row=None):
+    driver.load(save)
+    driver.quiet()
+    reading = null_run(driver, ticks)
+    if row is not None:
+        row['null_after_load'] = reading
+    if reading['state'] != 'PASS':
+        raise RangeFault('SITE: ' + '; '.join(reading['interferers']))
+    return reading
+
+
 def visit(driver, spec, current, record, scene_name=None):
     """Load the rehearsed range and read saved bays. No builder or staging call is reachable."""
     reading = record_reading(record, spec, current)
@@ -221,21 +228,18 @@ def visit(driver, spec, current, record, scene_name=None):
     if scene_name and scene_name not in {s['name'] for s in spec['scenes']}:
         raise RangeFault('unknown range scene: ' + scene_name)
     out = dict(state='COMPLETE', fingerprint=current, scenes={})
+    null = restore_range(driver, record['save'], spec['null_ticks'])
     for scene in spec['scenes']:
         if scene_name and scene['name'] != scene_name:
             continue
-        driver.load(record['save'])
-        driver.quiet()
-        null = null_run(driver, spec['null_ticks'])
-        if null['state'] != 'PASS':
-            raise RangeFault('SITE: ' + '; '.join(null['interferers']))
-        driver.quiet(scene)
-        started = time.monotonic()
-        values = driver.read(scene, record['staged'][scene['name']])
-        out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started)
-        if any(not isinstance(values.get(bar), dict) or values[bar].get('value') in (None, 'UNRUN', 'UNMEASURED', 'COULD NOT LOOK')
-               or not values[bar].get('evidence') for bar in scene['bars']):
-            out['state'] = 'INCOMPLETE'
-    driver.load(record['save'])
-    driver.quiet()
+        try:
+            driver.quiet(scene)
+            started = time.monotonic()
+            values = driver.read(scene, record['staged'][scene['name']])
+            out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started)
+            if any(not isinstance(values.get(bar), dict) or values[bar].get('value') in (None, 'UNRUN', 'UNMEASURED', 'COULD NOT LOOK')
+                   or not values[bar].get('evidence') for bar in scene['bars']):
+                out['state'] = 'INCOMPLETE'
+        finally:
+            null = restore_range(driver, record['save'], spec['null_ticks'])
     return out

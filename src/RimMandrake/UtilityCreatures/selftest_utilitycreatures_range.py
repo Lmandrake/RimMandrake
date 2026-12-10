@@ -166,6 +166,20 @@ class UtilityRangeTests(unittest.TestCase):
         self.assertIn("planted all-off error", json.dumps(readings["settings"]))
         self.assertEqual(session.settings["diggerNatureFrequency"], "2")
 
+    def test_settings_restore_failure_makes_the_scene_unread(self):
+        class RestoreFailure(SettingsSession):
+            def _look(self, tool, **args):
+                if tool == "jawa/static_call" and "diggerNatureFrequency=2" in args.get("args", ""):
+                    return {"success": True, "result": " ".join("%s=%s" % item for item in self.settings.items())}
+                return super()._look(tool, **args)
+
+        session = RestoreFailure()
+        saved = scenes.stage(session, {"name": "settings_page"})
+        result = scenes.read(session, saved)
+        self.assertTrue(session.ticked)
+        self.assertEqual({row["value"] for row in result.values()}, {"UNMEASURED"})
+        self.assertIn("original UtilityCreatures settings did not restore", json.dumps(result))
+
 
 if __name__ == "__main__":
     unittest.main()

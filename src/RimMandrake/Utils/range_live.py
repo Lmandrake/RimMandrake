@@ -65,6 +65,18 @@ def record_path(mod):
     return R.record_dir(mod) / 'rehearsal.json'
 
 
+def saved_file_matches(saved):
+    import hashlib
+    import game_paths
+
+    path = saved.get('path')
+    digest = saved.get('sha256')
+    if not path or not digest:
+        return False
+    native = path if os.name == 'nt' else game_paths.win_to_wsl(path)
+    return hashlib.sha256(Path(native).read_bytes()).hexdigest() == digest
+
+
 def read_gate(root, mod, plan=None):
     command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod
     try:
@@ -83,14 +95,7 @@ def read_gate(root, mod, plan=None):
         record = json.loads(record_path(mod).read_text(encoding='utf-8'))
         reading = R.record_reading(record, spec, current)
         if reading['state'] == 'OK':
-            import hashlib
-            import game_paths
-            saved = record['saved']
-            path = saved.get('path')
-            if not path:
-                raise R.RangeFault('the saved range has no file path')
-            native = path if os.name == 'nt' else game_paths.win_to_wsl(path)
-            if hashlib.sha256(Path(native).read_bytes()).hexdigest() != saved.get('sha256'):
+            if not saved_file_matches(record['saved']):
                 return dict(state='REFUSED', why=['the range save changed; rehearse again'], path=command)
         reading['path'] = command
         return reading
@@ -313,6 +318,13 @@ def main(argv=None):
         previous = json.loads(path.read_text()) if path.exists() else None
         fresh = not previous or previous.get('fingerprint') != current or not previous.get('saved', {}).get('confirmed')
         empty_save = 'RM_Range_' + args.mod + '_EMPTY'
+        if not fresh:
+            try:
+                fresh = not saved_file_matches(previous['saved'])
+            except FileNotFoundError:
+                fresh = True
+        if fresh:
+            previous = None
         if fresh and args.verb == 'visit':
             raise R.RangeFault('saved range is stale or absent; rehearse before visiting')
         if fresh:

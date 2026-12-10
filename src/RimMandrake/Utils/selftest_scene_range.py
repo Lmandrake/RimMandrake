@@ -131,6 +131,118 @@ class RangeTests(unittest.TestCase):
         with self.assertRaisesRegex(R.RangeFault, 'stale'):
             R.visit(Game(), spec(), 'changed', record)
 
+    def test_rehearsal_restores_after_unmeasured_act(self):
+        class BurningGame(Game):
+            def read(self, scene, staged):
+                self.state['fires'] = ['scene_fire']
+                return {}
+
+            def load(self, save):
+                super().load(save)
+                self.state = census()
+
+        game = BurningGame()
+        record = R.rehearse(game, spec(), 'same')
+        self.assertEqual(record['state'], 'INCOMPLETE')
+        self.assertEqual(game.state['fires'], [])
+        self.assertEqual(record['scenes']['quiet']['null_after_load']['state'], 'PASS')
+
+    def test_visit_checks_its_final_restore(self):
+        class OpeningFireGame(Game):
+            def load(self, save):
+                super().load(save)
+                if sum(call[0] == 'load' for call in self.calls) == 2:
+                    self.state['fires'] = ['opening_front']
+
+        record = R.rehearse(Game(), spec(), 'same')
+        with self.assertRaisesRegex(R.RangeFault, 'SITE:.*opening_front'):
+            R.visit(OpeningFireGame(), spec(), 'same', record, 'quiet')
+
+    def test_rehearse_rebuilds_if_confirmed_save_changed_or_disappeared(self):
+        import hashlib
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        import range_live
+        import scene
+        import stage_map
+
+        with tempfile.TemporaryDirectory() as tmp:
+            record = Path(tmp) / 'rehearsal.json'
+            save = Path(tmp) / 'range.rws'
+            previous = R.rehearse(Game(), spec(), 'same')
+            previous['saved'].update(path=str(save), sha256=hashlib.sha256(b'original').hexdigest())
+            for content in (b'missing wall', None):
+                if content is None:
+                    save.unlink()
+                else:
+                    save.write_bytes(content)
+                R.atomic_record(record, previous)
+                with patch.object(range_live, 'config', return_value=spec()), \
+                     patch.object(range_live, 'input_hash', return_value='same'), \
+                     patch.object(range_live, 'record_path', return_value=record), \
+                     patch.object(stage_map, 'outer', return_value=0) as make, \
+                     patch.object(scene, 'open') as opened, \
+                     patch.object(range_live, 'LibraryDriver'), \
+                     patch.object(R, 'rehearse', return_value={'state': 'COMPLETE'}) as rehearse, \
+                     redirect_stdout(StringIO()):
+                    self.assertEqual(range_live.main(['rehearse', 'Example', '--game', 'free']), 0)
+                make.assert_called_once()
+                self.assertEqual(opened.call_args.kwargs['needs']['map'], 'RM_Range_Example_EMPTY')
+                self.assertIsNone(rehearse.call_args.args[3])
+
+    def test_site_proof_save_is_isolated_and_checks_fire_result(self):
+        self.check_site_proof('PASS', False, 'PASS')
+        self.check_site_proof('FAIL', False, 'FAIL')
+
+    def test_site_proof_checks_the_unarmed_reload(self):
+        self.check_site_proof('PASS', False, 'PASS')
+        self.check_site_proof('PASS', True, 'FAIL')
+
+    def check_site_proof(self, result, retain_pins, expected):
+        from unittest.mock import patch
+        import prove_quiet_range as proof
+
+        class ProofGame(Game):
+            pinned = False
+
+            def quiet(self, scene=None):
+                self.pinned = scene is None or scene['disturbs'] == ['fire']
+
+            def call(self, tool, **args):
+                if tool == 'jawa/map_fire':
+                    self.state['fires'] = ['opening_front']
+                    return {'firesStarted': 1 if result == 'PASS' or args['rect'] == '20,20,1,1' else 0}
+                if tool == 'jawa/time_clock':
+                    ticks = sum(c[1] for c in self.calls if c[0] == 'advance')
+                    return {'ticksAbs': 1 if self.pinned else ticks, 'ticksGame': ticks}
+                if tool == 'jawa/cell_temperature':
+                    return {'outdoorTemp': 21}
+                if tool == 'jawa/range_environment':
+                    return {'timePinned': self.pinned, 'temperaturePinned': self.pinned}
+                return {}
+
+            stage = proof.ProofDriver.stage
+            read = proof.ProofDriver.read
+
+            def load(self, save):
+                super().load(save)
+                self.state = census()
+                if not retain_pins:
+                    self.pinned = False
+
+            def close(self):
+                pass
+
+        game = ProofGame()
+        with patch.object(proof.scene, 'open'), patch.object(proof, 'ProofDriver', return_value=game):
+            report = proof.prove('free', 'Example', make=False)
+        self.assertEqual(report['checks']['fire_scene_rehearsed_and_saved'], result == 'PASS')
+        self.assertIs(report['checks']['pins_do_not_cross_game_reload'], not retain_pins)
+        self.assertEqual(report['state'], expected)
+        self.assertEqual({c[1] for c in game.calls if c[0] in ('load', 'save')},
+                         {'RM_Range_Example_SITE_PROOF'})
+
     def test_snapshot_reads_recorded_weather_shape(self):
         import range_live
         class Session:

@@ -42,10 +42,11 @@ def prove(game, mod, make=True):
         report = dict(game=game, mod=mod, checks={})
         try:
             current = R.fingerprint([], spec)
-            report['rehearsal'] = R.rehearse(driver, spec, current)
-            report['checks']['fire_scene_rehearsed_and_saved'] = report['rehearsal']['state'] == 'COMPLETE'
-            if not report['checks']['fire_scene_rehearsed_and_saved']:
+            report['rehearsal'] = R.rehearse(driver, spec, current, save=save)
+            if report['rehearsal']['state'] != 'COMPLETE':
                 raise R.RangeFault('site rehearsal incomplete: ' + str(report['rehearsal']))
+            opening_front = report['rehearsal']['scenes']['opening_front']['readings']['opening_front']
+            report['checks']['fire_scene_rehearsed_and_saved'] = opening_front['value'] == 'PASS'
             report['null'] = report['rehearsal']['null']
             clock0 = driver.call('jawa/time_clock')
             temperature0 = driver.call('jawa/cell_temperature', cell='20,20')
@@ -70,7 +71,18 @@ def prove(game, mod, make=True):
             report['checks']['opening_front_is_named_site'] = (
                 report['planted_null']['state'] == 'SITE' and
                 any('fire' in x for x in report['planted_null']['interferers']))
+            original_pins = driver.call('jawa/range_environment', action='read')
             driver.load(save)
+            reloaded_pins = driver.call('jawa/range_environment', action='read')
+            reloaded_clock0 = driver.call('jawa/time_clock')
+            driver.advance(120)
+            reloaded_clock1 = driver.call('jawa/time_clock')
+            report['checks']['pins_do_not_cross_game_reload'] = (
+                original_pins.get('timePinned') is True and original_pins.get('temperaturePinned') is True
+                and reloaded_pins.get('timePinned') is False and reloaded_pins.get('temperaturePinned') is False
+                and reloaded_clock1['ticksAbs'] > reloaded_clock0['ticksAbs'])
+            report['reloaded_pins'] = reloaded_pins
+            report['reloaded_clock'] = [reloaded_clock0, reloaded_clock1]
             driver.quiet(dict(disturbs=['time', 'temperature', 'weather']))
             pins = driver.call('jawa/range_environment', action='read')
             report['checks']['declared_disturbance_unpins'] = not pins['timePinned'] and not pins['temperaturePinned']

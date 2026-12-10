@@ -630,6 +630,61 @@ def t_a_judge_loop_fix_keeps_the_page_fresh():
                 multi_read["state"], faults(multi_read), cc_prod, cc_test)
 
 
+def t_remediation_refuses_stale_census_before_validation():
+    from contextlib import ExitStack
+    from unittest.mock import patch
+    import judge_beside as JB
+
+    results = {}
+    for test_only in (False, True):
+        r = Repo("remediation-test" if test_only else "remediation-production")
+        test_path = SRC + "/Source/SelfTest/Regression.cs"
+        edits = {test_path: "class Regression {}\n"}
+        if not test_only:
+            # An earlier census edit appears in the diff, but predates the final code change.
+            r.put({CON + "/version/build_state.md": page() + "\nAn earlier census.\n"})
+            r.commit("census before the fix")
+            edits[SRC + "/Defs/Things.xml"] = "<Defs/>\n"
+        r.put(edits)
+        fixed = r.commit("published fixture repair")
+        git(r.root, "update-ref", "refs/remotes/origin/main", fixed)
+        refusal = {"look_id": "initial", "version": "0.1.0", "verdict": "REFUSE", "starts_fix": True,
+                   "scope": ["fire"], "commit": r.built}
+        validated = []
+
+        def inspect(pin, prep, room, scope):
+            if pin == r.built:
+                return refusal
+            validated.append(pin)
+            return {"look_id": "validator", "verdict": "PASS", "scope": scope, "commit": pin}
+
+        def loop(root, mod, kind, pin, scope, room, brief, bars, judge, *, mod_fixer_fn, **kwargs):
+            packet = {"scope": scope}
+            judge(packet=packet, commit=pin)
+            fix = mod_fixer_fn(refusal={"clause": "fire"}, commit=pin,
+                               launch={"clone": root, "cwd": root, "env": {}, "argv": [], "session_id": "fixture"})
+            judge(packet=packet, commit=fix["commit"])
+            return {"stopped": False, "needs_conductor": None, "alarms": [], "neutral_reads": []}
+
+        answer = {"commit": fixed, "published_from": r.root, "test_id": test_path,
+                  "test_command": "fixture", "red_rc": 1, "green_rc": 0}
+        with ExitStack() as stack:
+            for name, replacement in {
+                "prepare": dict(return_value=None), "valid_seal": dict(return_value=True),
+                "read_sealed_verdicts": dict(return_value=[]), "run_judge_loop": dict(side_effect=loop),
+                "_judge_process": dict(return_value=None), "_json_answer": dict(return_value=answer),
+                "verify_mod_fix": dict(return_value=None),
+            }.items():
+                stack.enter_context(patch.object(JB, name, **replacement))
+            out = JB.run_card_remediation(r.root, MOD, "blind_round", r.built, "opus", None, inspect,
+                                          fixer_clone=r.root)
+        results[test_only] = (out, validated)
+    refused, attempts = results[False]
+    passed, accepted = results[True]
+    return (refused["verdict"] == "STOPPED" and "older than the code change" in refused["loop"].get("why", "")
+            and not attempts and passed["verdict"] == "PASS" and accepted == [passed["commit"]]), results
+
+
 def t_a_path_check_starts_one_git_process():
     """The page's promise of that name. `Tree.exists` answered each path with a `git cat-file -e` process of its own:
     1,333 of the 1,451 git processes of one Dispatch tick (2026-12-07). It answers from one `git cat-file --batch-check`,
@@ -666,7 +721,7 @@ def main():
              t_the_offline_build_exit_reads_it, t_show_names_the_reading_on_the_offline_card,
              t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod,
              t_a_code_home_names_the_folders, t_a_judge_loop_fix_keeps_the_page_fresh,
-             t_a_path_check_starts_one_git_process)
+             t_remediation_refuses_stale_census_before_validation, t_a_path_check_starts_one_git_process)
     failed = 0
     for t in tests:
         try:

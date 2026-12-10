@@ -151,10 +151,14 @@ def read(session, staged):
             V._settings_reset(scene, None)
             READERS[name](scene, staged["state"], mark)
         finally:
-            restored = V._kv(V._static(scene, "ProofSettings",
-                                      ",".join("%s=%s" % (field, prior[field]) for field in V.SETTINGS_FIELDS)))
-            if restored != prior:
-                raise V.CouldNotAsk("original UtilityCreatures settings did not restore: %s" % restored)
+            try:
+                restored = V._kv(V._static(scene, "ProofSettings",
+                                          ",".join("%s=%s" % (field, prior[field]) for field in V.SETTINGS_FIELDS)))
+                if restored != prior:
+                    raise V.CouldNotAsk("original UtilityCreatures settings did not restore: %s" % restored)
+            except V.CouldNotAsk:
+                scene.claims.clear()
+                raise
     except V.CouldNotAsk as exc:
         reason = str(exc)
     finally:
