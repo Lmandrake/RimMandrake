@@ -198,10 +198,17 @@
     "ref": "rm-role-designercodex-1796893851:control:c359a12d-f6a7-4bc0-a5cc-44426d7bf58b",
     "stage": 4,
     "tokens": 68684
+   },
+   {
+    "at": "2026-12-10T10:28:38Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796898431",
+    "stage": 5,
+    "tokens": 285773
    }
   ],
   "reserve": 60000,
-  "spent": 3908333
+  "spent": 4194106
  },
  "coverage_releases": [
   {
@@ -320,6 +327,60 @@
    "tokens": 1055715,
    "tree": "df3cf3deca74edc45f8d2733aa8d14d46f8bcd856d45c4762a8e75384b35b7ff",
    "verdict": "not_covered"
+  },
+  {
+   "at": "2026-12-10T10:24:57Z",
+   "error": "the judge did not answer: [Errno 7] Argument list too long: '/usr/bin/python3'",
+   "error_kind": "system",
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1796898297",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": null,
+   "tree": "591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": null,
+   "void_system": "the judge did not answer: [Errno 7] Argument list too long: '/usr/bin/python3'"
+  },
+  {
+   "at": "2026-12-10T10:27:11Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1796898431",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": 285773,
+   "tree": "591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "covered",
+   "void_system": null
   }
  ],
  "history": [
@@ -712,6 +773,18 @@
    "stage": 5,
    "what": "coverage_release",
    "why": "Conductor, 2:00 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: the two not_covered verdicts that trip the limit are of 2026-11-16 (12 and 14 gaps; the last 8 all judged sound). The Designer redid stage 3 and stage 4 tonight (b6e7645908 and run rm-role-designercodex-1796893851), so no verdict has read the present tree, sheet and scenes. One look on the new inputs. lost: one judge run if it refuses again; undo: ./pipe off Cauldron."
+  },
+  {
+   "at": "2026-12-10T10:24:41Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796898189, stage 5, budget 31667"
+  },
+  {
+   "at": "2026-12-10T10:35:11Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796898189: stage 5 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CAULDRON_DESIGNER_ON_CODEX_RANKED_SECOND",
@@ -987,6 +1060,35 @@
     "no result.json (a closing message is not a result)",
     "Codex transport failed: no Codex transport result"
    ]
+  },
+  {
+   "at": "2026-12-10T10:35:11Z",
+   "inputs": {
+    "exam": "b8f8d5901d56907324f974530c0ebe620a9800c1ab93f512685aa50bc7fe1324",
+    "floor": "66359ed7392ca235e47204d7acf0624a637bf1e395cfa787ab7a9801777e82a9",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "0d9b9f345bd9417cf140faf8a80a8902aa5bd8b2c4f2f09dd31ba86fe3bde7f3",
+    "scenes": "126096f1894968539dada1ee97b7f906190f6cc2437884cfd413c6ebc56f79af",
+    "sheet": "a0c8fb3464aa6f8ce15683d7dc4e932c0b4d067d56c6bb4bd00b34752c14ad11",
+    "tree": "591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_lock.md": "362bd448c7976e7555a29a62f12aa3df111172ce38e6ab0c0a51398cd3e2e1ff"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "136b2abd33817cbd8d8eae0d177dea86f51c46c8",
+    "floor": "136b2abd33817cbd8d8eae0d177dea86f51c46c8",
+    "root": "136b2abd33817cbd8d8eae0d177dea86f51c46c8",
+    "scenes": "136b2abd33817cbd8d8eae0d177dea86f51c46c8",
+    "sheet": "136b2abd33817cbd8d8eae0d177dea86f51c46c8",
+    "tree": "136b2abd33817cbd8d8eae0d177dea86f51c46c8"
+   },
+   "run": "rm-role-designercodex-1796898189",
+   "stage": 5,
+   "summary": "CoverageJudge rm-coverage-judge-1796898431 verified all eight repairs and signed tree 591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8. The signature and verdict landed at 3810f19f60d6. Gate and showcases pass. The existing scene implementation items cover all missing entry points. Filed RIMMANDRAKE_BUILD_CAULDRON_AGAINST_LOCKED_CONCEPT for Maturation preflight. The coverage prompt transport repair landed at 85a6137df599 and passed the oversized-prompt regression. Runtime acceptance and first-touch certification are pending."
   }
  ],
  "runner": "codex",
@@ -1106,10 +1208,18 @@
    "run": "rm-role-designercodex-1796896105",
    "runner": "codex",
    "usage": "UNMEASURED"
+  },
+  {
+   "run": "rm-role-designercodex-1796898189",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 7685314,
+    "output_tokens": 14290
+   }
   }
  ],
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready"
+ "status": "locked"
 }
