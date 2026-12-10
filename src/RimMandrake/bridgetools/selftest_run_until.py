@@ -193,9 +193,9 @@ def unit(name):
     return _CLEAN[0].get(name, "FAIL did not run")
 
 
-def code(path):
+def code(path, keep_strings=()):
     """The C# of a file with its comments and its strings blanked: what is wired, not what is described."""
-    s = re.sub(r'@"(?:[^"]|"")*"|"(?:\\.|[^"\\\n])*"', '""', read(path))
+    s = re.sub(r'@"(?:[^"]|"")*"|"(?:\\.|[^"\\\n])*"', lambda m: m[0] if m[0] in keep_strings else '""', read(path))
     return re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", "", s, flags=re.S))
 
 
@@ -274,8 +274,22 @@ def t_a_thousand_reads_change_nothing():
     return unit("a_thousand_reads_change_nothing")
 
 
+def slice_status_is_available(s):
+    # Status must return before either session guard, including while Busy covers closing.
+    _, _, body = s.partition("> SceneTickSlice(")
+    return re.search(
+        r"InvokeAsync<object>\(\(\) =>\s*\{\s*"
+        r"cancellationToken\.ThrowIfCancellationRequested\(\);\s*"
+        r'string a = \(action \?\? ""\)\.Trim\(\)\.ToLowerInvariant\(\);\s*'
+        r'if \(a == "status"\) return SceneTickStatus\(\);',
+        body,
+    ) is not None
+
+
 def t_only_the_driver_drives_an_open_session():
-    s = code(os.path.join(CS, "JawaBenchSceneTick.cs"))
+    s = code(os.path.join(CS, "JawaBenchSceneTick.cs"), keep_strings=('"status"',))
+    if not slice_status_is_available(s):
+        return "FAIL jawa/scene_slice status must return before the session guards"
     cancel = re.search(r'if \(a == ""\)\s*\{([^{}]*r\.Force\([^{}]*)\}', s)
     if not cancel or not re.search(r'if \(JawaBenchHands\.Busy\) return Fail\(""\);.*r\.Force\(', cancel[1], re.S):
         return "FAIL jawa/scene_slice can reach Force while a session is open"
