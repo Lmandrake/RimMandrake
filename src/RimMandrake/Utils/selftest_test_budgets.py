@@ -134,6 +134,28 @@ def t_door_fits_its_budget():
     ok("slow.py" in out and "DEFERRED" in out, "the door prints the left-out check: %r" % out[-300:])
 
 
+def t_door_runs_a_class_guard_first():
+    """door_runs_a_class_guard_first: a tree-check row with `door_first` (the danger it guards) runs at the door ahead
+    of the score order, so a cheap class guard with a long green record is not deferred behind checks that score higher.
+    Instance: the door of 14b3ec8ae8 deferred selftest_tests_read_no_live_settings (3 s) with 370 others; a live
+    dispatcher_schedule.json read landed and rang the tip check (RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B)."""
+    ran = {}
+    rec = rec_of({"guard.py": (400, 0, 3.0), "hot.py": (5, 3, 2.0), "hot2.py": (5, 3, 2.0)})
+    budget = {"deadline": time.monotonic() + 4.5, "rec": rec, "red": set()}
+    rows = [{"test": "hot.py"}, {"test": "hot2.py"}, {"test": "guard.py", "door_first": "a guarded danger"}]
+    with mock.patch.object(P, "_committed", return_value={"checks": rows}), \
+            mock.patch.object(P, "_tree_selected", return_value=rows), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda *a, **k: None), \
+            mock.patch.object(TB, "fit", side_effect=_fit1):
+        quiet(P._budgeted_checks, TMP, ["x"], (None, None), [], {}, budget, committed=True)
+    names = [c["test"] for c in ran.get("tree", [])]
+    ok("guard.py" in names, "a door_first class guard runs inside a tight budget: %s" % names)
+    real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
+    lint = [c for c in real["checks"] if c["test"].endswith("/selftest_tests_read_no_live_settings.py")]
+    ok(lint and str(lint[0].get("door_first", "")).strip(), "the live-settings lint row names its door_first danger")
+
+
 _REAL_FIT = TB.fit
 
 
@@ -2095,7 +2117,7 @@ def t_maturation_page_shows_door_time():
 
 def main():
     tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
-             t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses,
+             t_door_runs_a_class_guard_first, t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses,
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,

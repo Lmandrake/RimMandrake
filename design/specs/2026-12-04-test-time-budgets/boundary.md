@@ -41,7 +41,8 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **The cost** of a check is its median seconds over its recorded runs.
 - **The score** is `(catches + 1) / (runs + 1) / median_seconds`. The `+ 1` gives a check with no record a trial place
   near the top, so a new check is not starved. A check with many green runs sinks.
-- **The order**: a check whose own file the change edits goes first. Then the rest by score, highest first.
+- **The order**: a check whose own file the change edits goes first, and so does a selected tree check whose row
+  names `door_first` (the danger its class guard keeps off main). Then the rest by score, highest first.
 - **The fit**: checks are taken in order while the estimated wall time still fits the budget. The estimate places each
   check on the least-loaded of the workers that the machine's check line lets run now (`test_budget.workers_now`: the
   door's pool of six, less when `treecheck_slots.checks_n` or the load cap `treecheck_slots.load_cap` allows fewer;
@@ -62,6 +63,11 @@ A check holds a place inside a budget by its record: real catches per second of 
   whose recorded median seconds no longer fit the time left is deferred before it starts, and again after it takes a
   check slot. It reads as deferred (unmeasured), never refused. A check with no record uses the median of all recorded
   checks.
+- **door_runs_a_class_guard_first.** While the budget is on, a selected tree check whose row in
+  `publish_tree_checks.json` names `door_first` goes into the fit with the checks the change edits, ahead of the score
+  order. A cheap class guard with a long green record scores low and was deferred: the door of 14b3ec8ae8 deferred the
+  3 s live-settings lint, and a live `dispatcher_schedule.json` read landed and rang the tip check
+  (RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B, its third ring). `door_first` holds the danger the guard keeps off main, never `true`.
 - **door_skips_red_on_main.** While the budget is on, a check that is red on main (a refresh red, or a red that the tip
   check recorded) does not run at the door. It runs on the tip check.
 - **door_never_waits_for_a_slot.** While the budget is on, a publish never takes the wide tree-check slot. A wait for an

@@ -1804,7 +1804,7 @@ def door_budget(top):
 
 
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):
-    """door_fits_its_budget, door_skips_red_on_main: the selected tree checks and pipeline tests, less the checks red on
+    """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first: the selected tree checks and pipeline tests, less the checks red on
     main, in record order, kept while they fit the rest of the budget; the others are deferred to the tip check."""
     TB = _test_budget()
     cfg = _committed(tree, TREE_CHECKS)
@@ -1814,7 +1814,9 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     rest = [t for t in names if t not in budget["red"]]
     left_s = max(0.0, budget["deadline"] - time.monotonic())
     workers, wwhy = TB.workers_now()
-    kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(changed or ())],
+    # door_runs_a_class_guard_first: a row's `door_first` names the danger its class guard keeps off main
+    guards = {c["test"] for c in tree_sel if str(c.get("door_first") or "").strip()}
+    kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(changed or ()) or t in guards],
                         workers=workers)
     keep = set(kept)
     typical = budget["rec"].typical_s()
