@@ -182,24 +182,23 @@ ok(runner.load_gap(["a", "member"], {"a", "composed"}, exact=True, alias={"membe
 ok(runner.load_gap(["a"], None, exact=True) != [], "load_gap: unread running load is a gap")
 
 # 8. STEVE_LANE_UNSTICK_BRAKED_UNOWNED_8EB8: the caller that owns the game asks run() to leave ModsConfig on the composed
-#    list when it refuses stale_load, so a restart loads it; otherwise FULL is restored as always
+#    list when it refuses stale_load, so a restart loads it. No caller gets FULL written back (no restore step, the owner
+#    2026-10-24), and every stale refusal says STALE_LOAD
 import contextlib, io  # noqa: E402,E401
-for keep_c, want_restore in ((False, 1), (True, 0)):
+for keep_c in (False, True):
     restores, buf = [], io.StringIO()
     with contextlib.redirect_stdout(buf):
         attempt(FULL, composed, keep_composed=keep_c, restores=restores)
-    ok(len(restores) == want_restore, "stale load, MODCHECK_STALE_KEEP_COMPOSED=%d: restore_full called %d time(s)"
-       % (keep_c, want_restore), restores)
-    ok(("STALE_LOAD: ToyMod:" in buf.getvalue()) == keep_c,
-       "stale load, keep composed=%d: the STALE_LOAD line %s" % (keep_c, "printed" if keep_c else "absent"),
+    ok(restores == [], "stale load, MODCHECK_STALE_KEEP_COMPOSED=%d: restore_full never called" % keep_c, restores)
+    ok("STALE_LOAD: ToyMod:" in buf.getvalue(), "stale load, keep composed=%d: the STALE_LOAD line printed" % keep_c,
        buf.getvalue())
 restores = []
 attempt(list(composed), composed, keep_composed=True, restores=restores)
-ok(restores == [1], "load fits, keep composed set: FULL still restored (only a stale refusal keeps the list)", restores)
+ok(restores == [], "load fits: no FULL restore", restores)
 
 # 9. MODCHECK_STALE_LOAD_FIX_UNINSTALLED_MOD (Steve canary J20261104T074700Z-42d8eb): a composed id that is not running
-#    because no folder on the host holds it is mod_not_installed, not stale_load: ModsConfig is restored (no STALE_LOAD
-#    line, so the worker spends no restart) and the reason names the id
+#    because no folder on the host holds it is mod_not_installed, not stale_load: no STALE_LOAD
+#    line (so the worker spends no restart) and the reason names the id
 CAM = "ray1203.simplecamerasetting"
 on_host = [p for p in MINIMAL if not p.startswith("ludeon.")] + [TOY]
 for keep_c in (False, True):
@@ -210,8 +209,8 @@ for keep_c in (False, True):
     r = (res or {}).get("ToyMod", {})
     ok(not hit and r.get("unmeasured") == "mod_not_installed" and CAM in r.get("refused", ""),
        "uninstalled composed mod (keep composed=%d): UNMEASURED mod_not_installed, names it" % keep_c, r)
-    ok(restores == [1] and "STALE_LOAD:" not in buf.getvalue(),
-       "uninstalled composed mod (keep composed=%d): FULL restored, no STALE_LOAD line" % keep_c, buf.getvalue())
+    ok(restores == [] and "STALE_LOAD:" not in buf.getvalue(),
+       "uninstalled composed mod (keep composed=%d): no FULL restore, no STALE_LOAD line" % keep_c, buf.getvalue())
     ok(rec == [] and len(sheets) == 1, "uninstalled composed mod: no status entry, the UNMEASURED sheet is written")
     import re  # noqa: E402
     src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE)))),
@@ -355,7 +354,7 @@ r, raised, hit, starts, restores, out, _ = at_menu(list(reversed(composed)), com
 ok(isinstance(raised, RuntimeError) and "launch gate REFUSES" in str(raised) and "CompGone" in str(raised),
    "running list == composed, bad log: the launch gate still refuses", raised)
 ok(not hit and starts == [] and "STALE_LOAD" not in out, "own list, bad log: no map, no suite, no restart asked", (hit, starts))
-ok(restores == [1], "own list, bad log: ModsConfig is restored as on any refusal", restores)
+ok(restores == [], "own list, bad log: no FULL restore, as on any refusal", restores)
 r, raised, _, starts, _, _, _ = at_menu(composed, composed, "old log\n")
 ok(isinstance(raised, RuntimeError) and "launch gate REFUSES" in str(raised) and starts == [],
    "running list == composed, log with no bridge token: the launch gate still refuses", raised)

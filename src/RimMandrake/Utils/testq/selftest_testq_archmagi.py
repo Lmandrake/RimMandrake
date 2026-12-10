@@ -490,8 +490,8 @@ def t_keep_modlist(r):
             "print(calls)" % os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck"))
     p = subprocess.run([sys.executable, "-c", code], env=r.envx({}), capture_output=True, text=True, timeout=60,
                        cwd=os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck"))
-    check(p.stdout.strip().endswith("['swap', 'compose', 'restore']"),
-          "runner.run swaps+restores without the flag and does neither with it: %s" % (p.stdout + p.stderr)[-300:])
+    check(p.stdout.strip().endswith("['swap', 'compose']"),
+          "runner.run swaps without the flag, not with it, and never restores: %s" % (p.stdout + p.stderr)[-300:])
 
 
 def t_phases(r):

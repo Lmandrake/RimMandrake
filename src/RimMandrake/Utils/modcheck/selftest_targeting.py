@@ -305,15 +305,20 @@ def stubbed_run():
 
 
 def t_run_records_without_seat():
-    with stubbed_run() as seen:
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            try:
-                runner.run([("ToyMod", "X_ITEM")])
-            except RuntimeError as ex:
-                ok(False, "run: no seat must not raise", str(ex)[:120])
+    seats = {k: os.environ.pop(k) for k in ("RIMFLOW_SEAT", "AGENT_SEAT") if k in os.environ}   # a seat shell sets them
+    try:
+        with stubbed_run() as seen:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                try:
+                    runner.run([("ToyMod", "X_ITEM")])
+                except RuntimeError as ex:
+                    ok(False, "run: no seat must not raise", str(ex)[:120])
+    finally:
+        os.environ.update(seats)
     ok(seen["record"] == ["ToyMod"], "run: the status record is written with no seat (no crash)", seen)
-    ok(not seen["verify"] and "seat UNKNOWN" in err.getvalue(), "run: seat UNKNOWN is said, rimflow never called",
+    ledger = [c for c in seen["verify"] if any(str(a).endswith("cli.py") for a in c)]   # not the storage-root helper
+    ok(not ledger and "seat UNKNOWN" in err.getvalue(), "run: seat UNKNOWN is said, rimflow never called",
        err.getvalue()[-300:])
 
 

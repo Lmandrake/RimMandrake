@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Selftest for MODCHECK_SWAP_FIX_OUTSIDE_TRY: runner.run() must restore FULL whenever the swap to MINIMAL may have
-been applied -- including a swap_to_test_list() that itself raises after MINIMAL is on -- and must neither swap nor
-restore on dry_run or MODCHECK_KEEP_MODLIST=1. Offline: every side effect is stubbed; no ModsConfig write."""
+"""Selftest for runner.run()'s list handling: it never writes FULL back (no restore step, the owner 2026-10-24) -- not
+after a good swap and not after a swap_to_test_list() that raises with MINIMAL on -- and it neither swaps nor restores
+on dry_run or MODCHECK_KEEP_MODLIST=1. Offline: every side effect is stubbed; no ModsConfig write."""
 import os
 import sys
 
@@ -60,14 +60,14 @@ def boom_find(m):
     raise RuntimeError("no mod dir for " + m)
 
 
-# 1. the swap itself raises after MINIMAL is applied: restore must still run, and the error must surface
+# 1. the swap itself raises after MINIMAL is applied: no restore, and the error must surface
 calls, err = attempt(boom_after_minimal, boom_find)
-ok(calls == ["swap", "restore"], "swap raising after MINIMAL still calls restore_full", calls)
+ok(calls == ["swap"], "swap raising after MINIMAL: no restore_full", calls)
 ok(isinstance(err, RuntimeError) and "read-back" in str(err), "the swap's own error propagates", err)
 
-# 2. swap succeeds, the next step fails: restore runs
+# 2. swap succeeds, the next step fails: no restore
 calls, err = attempt(lambda: None, boom_find)
-ok(calls == ["swap", "restore"], "failure after a good swap calls restore_full", calls)
+ok(calls == ["swap"], "failure after a good swap: no restore_full", calls)
 ok(isinstance(err, RuntimeError) and "no mod dir" in str(err), "the later error propagates", err)
 
 # 3. MODCHECK_KEEP_MODLIST=1: neither swap nor restore
