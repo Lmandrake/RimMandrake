@@ -182,10 +182,16 @@ def t_detached_helper_run_ends_and_clone_kept_match_census():
         steps = ["kept: busy"]
         DH.clone_return_handoff(rec, TS, steps, d, failure="busy")
         DH.conductor_line(DH.clone_return_text(rec, "KEPT", steps), TS, path=log_p)
+        # a killed run's OWED words say "once its clone is returned" (STOP_RESUME_CARRIES): the line is a run end, not
+        # a clone return, and keeps its record (the relayed SteveDesktop line of 2026-12-10T05:22:51Z had none)
+        DH.conductor_line("rm-detached-5 on RIMMANDRAKE_FAKE_FIVE (BENCH seat): killed: success (killed TERM), 268 s, "
+                          "UNMEASURED weighted tokens. no result JSON; stderr tail:. Output /tmp/o. READ: rimflow show "
+                          "RIMMANDRAKE_FAKE_FIVE. OWED: direct line RIMMANDRAKE_FAKE_FIVE is still proposed. %s. "
+                          "[on SteveDesktop]" % DH.STOP_RESUME_CARRIES, TS, path=log_p)
 
     _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
     got, recs = _check_census(log_p, j_p, "detached_helper")
-    assert got["old"] == 4 and len(recs) == 4, (got, len(recs))
+    assert got["old"] == 5 and len(recs) == 5, (got, len(recs))
 
 
 def t_dispatcher_and_seat_restart_shadow_and_match_census():

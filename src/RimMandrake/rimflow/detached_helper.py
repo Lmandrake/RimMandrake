@@ -3201,7 +3201,7 @@ _SHADOW_END_RULES = (
 def _kept_clone_record(text):
     """-> the unsettled kept-clone record that clone_return_handoff wrote for this KEPT line, or None."""
     import handoff_record as HR
-    m = re.search(r"clone (\S+) KEPT", text)
+    m = re.match(r"^\S+ on \S+: clone (\S+) KEPT\b", text)
     if not m:
         return None
     try:
@@ -3214,13 +3214,18 @@ def _kept_clone_record(text):
     return None
 
 
+_CLONE_LINE = r"^\S+ on \S+: clone \S+ "      # the head of clone_return_text: "<unit> on <item>: clone <path> <outcome>"
+
+
 def _shadow_run_end_line(text, now):
     """-> the hand-off record beside a run-end line, or None (no record: the line is always written)."""
     if re.match(r"^\S+ on \S+(?: \([A-Z]+ seat\))?(?: on \w+)?: success\b", text):
         return None
-    if re.search(r"clone \S+ KEPT", text):
+    # a clone-return line in its own shape (clone_return_text): a run end's free words may say "once its clone is
+    # returned" (STOP_RESUME_CARRIES), and a bare search took that killed run's end for a return and wrote no record
+    if re.match(_CLONE_LINE + r"KEPT\b", text):
         return _kept_clone_record(text)
-    if re.search(r"clone \S+ returned", text):
+    if re.match(_CLONE_LINE + r"returned\b", text):
         return None
     import handoff_record as HR
     kind, outcome, reason = "run ended: other", "info", "-"
