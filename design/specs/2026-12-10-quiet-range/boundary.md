@@ -173,3 +173,8 @@ clock on a visit before loading the range.
 **test_wsl_capture_metadata_is_written_beside_the_image** checks the write boundary
 for a Windows picture path in a WSL run. Metadata lands beside the captured image,
 rather than in a filename containing backslashes in the clone's working folder.
+
+The site proof keeps its initial rehearsal save and its later clock-probe save
+under separate names. **test_site_proof_save_is_isolated_and_checks_fire_result**
+also checks that the initial rehearsal save is written once, so both reported
+save hashes can still be checked against their files.

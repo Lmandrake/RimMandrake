@@ -57,8 +57,9 @@ def prove(game, mod, make=True):
             report['checks']['temperature_pinned'] = temperature0.get('outdoorTemp') == temperature1.get('outdoorTemp') == 21
             report['clock'] = [clock0, clock1]
             report['temperature'] = [temperature0, temperature1]
-            report['saved'] = driver.save(save)
-            driver.load(save)
+            pins_save = save + '_PINS'
+            report['saved'] = driver.save(pins_save)
+            driver.load(pins_save)
             driver.quiet()
             report['null_after_load'] = R.null_run(driver, 120)
             report['checks']['saved_range_reloads_quiet'] = report['null_after_load']['state'] == 'PASS'
@@ -72,7 +73,7 @@ def prove(game, mod, make=True):
                 report['planted_null']['state'] == 'SITE' and
                 any('fire' in x for x in report['planted_null']['interferers']))
             original_pins = driver.call('jawa/range_environment', action='read')
-            driver.load(save)
+            driver.load(pins_save)
             reloaded_pins = driver.call('jawa/range_environment', action='read')
             reloaded_clock0 = driver.call('jawa/time_clock')
             driver.advance(120)

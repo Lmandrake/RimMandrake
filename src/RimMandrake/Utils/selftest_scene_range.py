@@ -263,7 +263,9 @@ class RangeTests(unittest.TestCase):
         self.assertIs(report['checks']['pins_do_not_cross_game_reload'], not retain_pins)
         self.assertEqual(report['state'], expected)
         self.assertEqual({c[1] for c in game.calls if c[0] in ('load', 'save')},
-                         {'RM_Range_Example_SITE_PROOF'})
+                         {'RM_Range_Example_SITE_PROOF', 'RM_Range_Example_SITE_PROOF_PINS'})
+        self.assertEqual(sum(c == ('save', 'RM_Range_Example_SITE_PROOF') for c in game.calls), 1)
+        self.assertNotEqual(report['rehearsal']['saved']['save'], report['saved']['save'])
 
     def test_snapshot_reads_recorded_weather_shape(self):
         import range_live
