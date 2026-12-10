@@ -360,11 +360,15 @@ def t_a_router_route_places_the_run_with_its_account():
                                      takes_host).get("host"),
         "steve_session_here": MD.placed_kw(CFG, MOD, {"session": "s1"}, {"router_route": steve},
                                            {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
+        "steve_game_kw_here": MD.placed_kw(CFG, MOD, {"game": "a"}, {"router_route": steve},
+                                           {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
+        "steve_game_arg_here": MD.placed_kw(CFG, MOD, {}, {"router_route": steve},
+                                            {"stage_host": reading(AT_LINE)}, takes_host, game="a").get("host"),
         "no_route_at_line": MD.placed_kw(CFG, MOD, {}, {}, {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
     }
     SH._placed.clear()
     want_placed = {"steve_under_line": "SteveDesktop", "arch_at_line": None, "steve_session_here": None,
-                   "no_route_at_line": "SteveDesktop"}
+                   "steve_game_kw_here": None, "steve_game_arg_here": None, "no_route_at_line": "SteveDesktop"}
     picked = {}
     with Patch((M, "load", lambda root, mod: {"stage": "offline_build"}), (MD, "pilot_ledger", lambda root, mod: False)):
         for name, route, kw in (("steve_on_steve", steve, {"host": "SteveDesktop"}), ("steve_here", steve, {}),
