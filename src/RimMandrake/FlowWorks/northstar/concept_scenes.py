@@ -1987,7 +1987,8 @@ def _ice(S):
 # raider swims 2 squares in about 130, so two were held in 0-2 raids of 100. Now the water stands a metre below the rim, the most
 # a person climbs: raiders swim in and out, and the first fall of the level holds whoever is in the water. Four squares is the
 # longest timber leaf and the widest ring whose every square is within capture reach of the inner rim. The moat drains in game
-# time while the raid goes on. At 3 m exactly the raiders can enter; one decilitre less and they cannot (staging reads it).
+# time while the raid goes on. At 3 m exactly the raiders can enter, and stay able to while the canal film draws a few
+# millimetres (RM_SwimMath.SurfaceToleranceDl, 4 cm); 5 cm less and they cannot.
 MOAT_PLOT, MOAT_W, MOAT_DEEP, MOAT_WATER_M = 8, 4, 8, 3.0
 MOAT_N = MOAT_PLOT + 2 * MOAT_W
 MOAT_PIT_DEEP = 40                                   # 16 m below the moat floor x 49 squares holds the ring's 192 x 3 m

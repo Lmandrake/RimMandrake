@@ -45,9 +45,19 @@ namespace RimMandrake.Ignition
         {
             if (windKernel == null) windKernel = new RM_WindKernel(biasSeed: (ulong)(map.uniqueID * 7919 + 101), gustSeed: (ulong)(map.uniqueID * 104729 + 202));
             if (wanderRng == 0UL) wanderRng = (ulong)(map.uniqueID + 1) * 0x9E3779B97F4A7C15UL;
-            RM_IgnitionBiomeWind biomeWind = map?.Biome?.GetModExtension<RM_IgnitionBiomeWind>();
-            if (biomeWind != null && !prevailingRegs.ContainsKey("biome:" + map.Biome.defName))
-                RegisterPrevailingBearing("biome:" + map.Biome.defName, biomeWind.prevailingBearingDegrees, biomeWind.prevailingBias);
+            // ExposeData runs InitWind while a save loads, and a loading map has no world tile yet: reading its biome
+            // there throws, and the game then drops this whole component with every saved field. FinalizeInit
+            // registers the biome's wind for a loaded map (selftest_load_never_reads_biome.py).
+            if (Scribe.mode == LoadSaveMode.Inactive) RegisterBiomeWind();
+        }
+
+        /// <summary>Registers the prevailing wind of this map's biome, once. Never call it while a save loads.</summary>
+        private void RegisterBiomeWind()
+        {
+            RimWorld.BiomeDef biome = map?.Biome;
+            RM_IgnitionBiomeWind biomeWind = biome?.GetModExtension<RM_IgnitionBiomeWind>();
+            if (biomeWind != null && !prevailingRegs.ContainsKey("biome:" + biome.defName))
+                RegisterPrevailingBearing("biome:" + biome.defName, biomeWind.prevailingBearingDegrees, biomeWind.prevailingBias);
         }
 
         // ------------------------------------------------------------ the public Wind contract

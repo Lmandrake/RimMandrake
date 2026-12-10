@@ -123,6 +123,7 @@ namespace RimMandrake.Ignition
 
         private static void LookPuffs(ref List<SmokePuff> puffs, string label) { }
         private void InitWind() { }
+        private void RegisterBiomeWind() { }
         private void InitFire() { }
         private void InitBurnRecord() { }
         private void InitAir() { }

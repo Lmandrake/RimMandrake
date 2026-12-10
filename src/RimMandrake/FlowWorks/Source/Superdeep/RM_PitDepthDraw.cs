@@ -198,7 +198,7 @@ namespace RimMandrake.FlowWorks
 			{
 				return h;
 			}
-			return RM_SwimMath.SurfaceDrawDepth(h, (int)(ex.WaterDlAt(c) / RM_LevelSolve.U));
+			return RM_SwimMath.SurfaceDrawDepth(h, RM_SwimMath.SurfaceWaterNotches(ex.WaterDlAt(c)));
 		}
 
 		/// <summary>PIT_CLICK_FIX_SHIFTED_ONE_DOWN: the sink of <paramref name="pawn"/> standing still at the centre of

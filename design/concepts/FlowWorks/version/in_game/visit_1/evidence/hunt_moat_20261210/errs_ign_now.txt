@@ -1,0 +1,103 @@
+MEASURED 102 Player.log distinct errors (194 occurrence(s) across 102 distinct error(s)) via measure.count-errors @ sha256:536b33c09dd7984e size=547826 lines=6232
+        40  Null key while loading dictionary of Verse.ResearchProjectDef and System.Single. label=knowledge
+        26  Null key while loading dictionary of Verse.ResearchProjectDef and System.Single. label=progress
+        15  [RimUtinni Patches (Jawa campaign)] Patch operation Verse.PatchOperationConditional(Defs<path> failed
+        12  [RimUtinni Patches (Jawa campaign)] Patch operation Verse.PatchOperationConditional(<path> failed
+         2  Could not load reference to RimWorld.XenotypeDef named Neanderthal
+         2  Could not load reference to RimWorld.XenotypeDef named Yttakin
+         2  Could not load reference to RimWorld.XenotypeDef named Impid
+         1  Could not resolve cross-reference to Verse.ThingDef named guy762_MandoHelmet_supercom (wanter=apparelRequired)
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Wasteboar. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Toxscorpion. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Toxiguana. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Toxlion. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Toxbear. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Toxafox. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Pestigator. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Hydra. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Wasteffalo. There are <n> defs of this type loaded.
+         1  Failed to find Verse.PawnKindDef named VAEWaste_Wastedeer. There are <n> defs of this type loaded.
+         1  Failed to find Verse.JobDef named VAEWaste_AttackTree. There are <n> defs of this type loaded.
+         1  Failed to find Verse.JobDef named VAEWaste_AttackSelf. There are <n> defs of this type loaded.
+         1  Failed to find Verse.JobDef named VAEWaste_EatWastepack. There are <n> defs of this type loaded.
+         1  Failed to find Verse.HediffDef named VAEWaste_LongToxflu. There are <n> defs of this type loaded.
+         1  Failed to find Verse.HediffDef named VAEWaste_Toxflu. There are <n> defs of this type loaded.
+         1  Config error in CannibalPirate: has a required meme which is not allowed: Cannibal
+         1  Config error in PirateYttakin: has a required meme which is not allowed: AnimalPersonhood
+         1  Config error in RM_Bivalve: no parts vulnerable to frostbite
+         1  Config error in RM_SessileLattice: no parts vulnerable to frostbite
+         1  Config error in RUT_Jawa_Homestead_Grunt: Cheapest weapon with one of my weaponTags costs <n>.<n> but weaponMoney min is <n>, so could end up weaponless.
+         1  Config error in RUT_Jawa_Homestead_Heavy: Cheapest weapon with one of my weaponTags costs <n> but weaponMoney min is <n>, so could end up weaponless.
+         1  Config error in RUT_Jawa_Homestead_Specialist: Cheapest weapon with one of my weaponTags costs <n> but weaponMoney min is <n>, so could end up weaponless.
+         1  Config error in RUT_Jawa_Junkers_Specialist: Cheapest weapon with one of my weaponTags costs <n> but weaponMoney min is <n>, so could end up weaponless.
+         1  Config error in BasicMechtech: requires no techprints but has heldByFactionCategoryTags.
+         1  Could not load reference to Verse.ResearchProjectDef named NobleApparel
+         1  Could not load reference to Verse.ResearchProjectDef named RoyalApparel
+         1  Could not load reference to Verse.ResearchProjectDef named CataphractArmor
+         1  Could not load reference to Verse.ResearchProjectDef named JumpPack
+         1  Could not load reference to Verse.ResearchProjectDef named Gunlink
+         1  Could not load reference to Verse.ResearchProjectDef named BrainWiring
+         1  Could not load reference to Verse.ResearchProjectDef named SpecializedLimbs
+         1  Could not load reference to Verse.ResearchProjectDef named CompactWeaponry
+         1  Could not load reference to Verse.ResearchProjectDef named VenomSynthesis
+         1  Could not load reference to Verse.ResearchProjectDef named ArtificialMetabolism
+         1  Could not load reference to Verse.ResearchProjectDef named NeuralComputation
+         1  Could not load reference to Verse.ResearchProjectDef named SkinHardening
+         1  Could not load reference to Verse.ResearchProjectDef named HealingFactors
+         1  Could not load reference to Verse.ResearchProjectDef named FleshShaping
+         1  Could not load reference to Verse.ResearchProjectDef named MolecularAnalysis
+         1  Could not load reference to Verse.ResearchProjectDef named CircadianInfluence
+         1  Could not load reference to Verse.ResearchProjectDef named Harp
+         1  Could not load reference to Verse.ResearchProjectDef named Harpsichord
+         1  Could not load reference to Verse.ResearchProjectDef named Piano
+         1  Could not load reference to Verse.ResearchProjectDef named BasicMechtech
+         1  Could not load reference to Verse.ResearchProjectDef named StandardMechtech
+         1  Could not load reference to Verse.ResearchProjectDef named HighMechtech
+         1  Could not load reference to Verse.ResearchProjectDef named UltraMechtech
+         1  Could not load reference to Verse.ResearchProjectDef named Deathrest
+         1  Could not load reference to Verse.ResearchProjectDef named TurretPack
+         1  Could not load reference to Verse.ResearchProjectDef named SecurityDoor
+         1  Could not load reference to Verse.ResearchProjectDef named BioferriteExtraction
+         1  Could not load reference to Verse.ResearchProjectDef named BioferriteHarvesting
+         1  Could not load reference to Verse.ResearchProjectDef named BioferriteShaping
+         1  Could not load reference to Verse.ResearchProjectDef named BioferriteIgnition
+         1  Could not load reference to Verse.ResearchProjectDef named BioferriteGenerator
+         1  Could not load reference to Verse.ResearchProjectDef named VoidSculptures
+         1  Could not load reference to Verse.ResearchProjectDef named InsanityWeaponry
+         1  Could not load reference to Verse.ResearchProjectDef named MutationWeaponry
+         1  Could not load reference to Verse.ResearchProjectDef named AtmosphericHeater
+         1  Could not load reference to Verse.ResearchProjectDef named FrenzyInducer
+         1  Could not load reference to Verse.ResearchProjectDef named SleepSuppressor
+         1  Could not load reference to Verse.ResearchProjectDef named EntityContainment
+         1  Could not load reference to Verse.ResearchProjectDef named Electroharvester
+         1  Could not load reference to Verse.ResearchProjectDef named DisruptorFlares
+         1  Could not load reference to Verse.ResearchProjectDef named ProximityDetector
+         1  Could not load reference to Verse.ResearchProjectDef named BasicPsychicRituals
+         1  Could not load reference to Verse.ResearchProjectDef named SummonAnimals
+         1  Could not load reference to Verse.ResearchProjectDef named SummonShamblers
+         1  Could not load reference to Verse.ResearchProjectDef named Chronophagy
+         1  Could not load reference to Verse.ResearchProjectDef named Psychophagy
+         1  Could not load reference to Verse.ResearchProjectDef named SkipAbductionPlayer
+         1  Could not load reference to Verse.ResearchProjectDef named SummonFleshbeastsPlayer
+         1  Could not load reference to Verse.ResearchProjectDef named AdvancedPsychicRituals
+         1  Could not load reference to Verse.ResearchProjectDef named SummonPitGate
+         1  Could not load reference to Verse.ResearchProjectDef named DeathRefusal
+         1  Could not load reference to Verse.ResearchProjectDef named Philophagy
+         1  Could not load reference to Verse.ResearchProjectDef named PleasurePulse
+         1  Could not load reference to Verse.ResearchProjectDef named NeurosisPulse
+         1  Could not load reference to Verse.ResearchProjectDef named BloodRain
+         1  Could not load reference to Verse.ResearchProjectDef named Brainwipe
+         1  Could not load reference to Verse.ResearchProjectDef named SerumSynthesis
+         1  Could not load reference to Verse.ResearchProjectDef named MetalbloodSerum
+         1  Could not load reference to Verse.ResearchProjectDef named MindNumbSerum
+         1  Could not load reference to Verse.ResearchProjectDef named JuggernautSerum
+         1  Could not load reference to Verse.ResearchProjectDef named BlissLobotomy
+         1  Could not load reference to Verse.ResearchProjectDef named GhoulInfusion
+         1  Could not load reference to Verse.ResearchProjectDef named GhoulEnhancements
+         1  Could not load reference to Verse.ResearchProjectDef named GhoulResurrection
+         1  Could not load reference to Verse.ResearchProjectDef named DeadlifeDust
+         1  Could not load reference to Verse.ResearchProjectDef named RevenantInvisibility
+         1  Could not load reference to RimWorld.XenotypeDef named Pigskin
+         1  Could not load reference to RimWorld.XenotypeDef named Waster
+         1  Could not load reference to RimWorld.XenotypeDef named Genie
+         1  Could not load reference to RimWorld.XenotypeDef named Hussar

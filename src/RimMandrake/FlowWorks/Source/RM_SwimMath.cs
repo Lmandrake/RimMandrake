@@ -358,6 +358,35 @@ namespace RimMandrake.FlowWorks
 		}
 		// ── DUG_SWIM_REFRESH_SHRINK_HASH_SETS: the dug swim squares on flat per-cell arrays ─────────────────────────────
 
+		/// <summary>RIMMANDRAKE_TOLERATE_FILM_DEBIT_IN_SWIM_DEPTH_MOAT_PASSABLE (the user's card 2026-12-09: "Add a small tolerance
+		/// to the swim code"): how far under a half-metre mark a dug square's water may stand and still be judged AT that mark,
+		/// in decilitres (800 dL = 4 cm of water). Why: the canal film (RM_FilmMath) draws its damp ground from the bank
+		/// squares each pulse, so a body filled to an exact mark stands a little under it from the first pulse on, and the
+		/// whole-notch floor then read half a metre less water: a 4.0 m moat filled to 3.0 m (1.0 m of wall, the most a person
+		/// climbs) became a 1.5 m cliff nobody entered or left (live, Steve1 2026-12-10: bank squares 60,000 -> 59,602 dL at
+		/// the film's draw -> 59,870 levelled; climb depth 2 -> 3; canReach False). The size: one bank's draw is
+		/// RM_FilmMath.FullReachSquares (2) squares x 199 dL = 398 dL, so 800 holds a square with a bank on each side (796);
+		/// and it stays under U / 10 (5 cm), so 2.45 m still reads 4 notches ("a part notch never lifts the surface").
+		/// Not covered, on purpose (there the water truly stands lower and the notch rule decides): a 1x1 pit (2,189-2,388 dL
+		/// at the first draw), a 1-wide canal (1,062 levelled), and any still body after the film's upkeep has taken more
+		/// than this (the moat about 427 dL a day).</summary>
+		public const long SurfaceToleranceDl = 800;
+
+		/// <summary>The decilitres the swim rules judge a dug square by: its water plus <see cref="SurfaceToleranceDl"/>
+		/// (0 stays 0: a dry square is never judged wet).</summary>
+		public static long SurfaceJudgedDl(long dl)
+		{
+			return dl <= 0 ? 0 : dl + SurfaceToleranceDl;
+		}
+
+		/// <summary>The whole notches of water the swim surface of a dug square is judged at (<see cref="SurfaceJudgedDl"/>):
+		/// the one count the climb rule (<see cref="DugSwimCode"/>) and the swimmer's draw depth (RM_PitDepthDraw.DrawHollow)
+		/// share, so a swimmer is drawn at the surface he is judged to climb from.</summary>
+		public static int SurfaceWaterNotches(long dl)
+		{
+			return (int)(SurfaceJudgedDl(dl) / RM_LevelSolve.U);
+		}
+
 		/// <summary>One dug square's swim code, as RM_MapComponent_Excavation.RefreshDugSwim has always derived it: -1 = the pit
 		/// rules stand (no water, or under chest-deep); else climb depth * 2, low bit set when the square is SWUM (2 m+ of a
 		/// swimmable liquid). <paramref name="hole"/>: the dug depth in notches; <paramref name="dl"/>: decilitres of liquid.</summary>
@@ -367,8 +396,9 @@ namespace RimMandrake.FlowWorks
 			{
 				return -1;
 			}
-			double metres = RM_LevelSolve.Metres(dl);
-			int whole = (int)(dl / RM_LevelSolve.U);
+			// judged a little above the true level (SurfaceToleranceDl): the canal film's draw never moves an exact fill off its mark
+			double metres = RM_LevelSolve.Metres(SurfaceJudgedDl(dl));
+			int whole = SurfaceWaterNotches(dl);
 			int s = DugSwimClimbDepth(true, swimmable, hole, metres, whole);
 			// WATERED_PIT_FIX_NO_WAY_IN: chest-deep (1.5 m) water already lifts the climb to its surface; only 2 m+ is SWUM
 			int lift = s >= 0 ? s : DugWadeLiftDepth(true, swimmable, hole, metres, whole);

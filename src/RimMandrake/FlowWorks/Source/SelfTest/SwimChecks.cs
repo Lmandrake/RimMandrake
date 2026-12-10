@@ -435,6 +435,52 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(ramp.Contains("if (eng == null || eng.HollowDepthAt(loc) == 0)") && ramp.Contains("int d = eng.HollowDepthAt(loc);")
                     && ramp.Contains("int u = up.InBounds(map) ? eng.HollowDepthAt(up) : d;"), "the ramp is judged on the holes, wet or dry");
             });
+            // RIMMANDRAKE_TOLERATE_FILM_DEBIT_IN_SWIM_DEPTH_MOAT_PASSABLE (the user's card 2026-12-09: "Add a small tolerance to
+            // the swim code"; Test Pilot sitting RIMMANDRAKE_HUNT_MOAT_COLONIST_STOPS_ON_LEAF_ANCHOR_NEVER_SWIMS, Steve1
+            // 2026-12-10). sc_moat_walkers digs the moat 4.0 m and fills it to exactly 3.0 m: 1.0 m of wall, the most a person
+            // climbs (K = 2). The 0.2.0 canal film wets the banks on the first engine pulse: live, a bank square read 60,000 dL,
+            // then 59,602 (tick 244, one bank's draw of 2 squares x 199 dL), then 59,870 levelled (tick 254). The whole-notch
+            // floor read 5 notches of water, the climb depth went 2 -> 3, the mod answered canReach=False and the ordered
+            // colonist stood on the bank (66,59) or on the leaf's anchor square (68,59) for 3,600 ticks. With the film off the
+            // level never moved and he swam and arrived (one change); filled to 3.05 m he swam and arrived (one change).
+            Case("SWIM_DUG_film_debit_keeps_an_exact_fill_passable", () =>
+            {
+                const int K = 2;
+                long U = RM_LevelSolve.U;
+                // the reported reason: the moat's bank squares after the film's first draw, and after the kernel levelled it
+                foreach (long dl in new[] { 6 * U, 59602L, 59870L })
+                {
+                    int code = RM_SwimMath.DugSwimCode(true, 8, dl);
+                    Assert(code == 2 * 2 + 1 && RM_PitTrapMath.StepAllowed(0, code >> 1, K),
+                        "a 4.0 m moat holding " + dl + " dL (filled to 3.0 m, less the canal film's draw) is swum with 1.0 m of wall, a way in: code " + code);
+                }
+                // the same film draw under the two other exact fills (live: a 3x3 pond read 597 dL under 2.0 m, 310 under 1.5 m)
+                Assert(RM_SwimMath.DugSwimCode(true, 4, 4 * U - 597) == 1, "a brim-full 2.0 m pond less the film's draw is still swum at ground level: "
+                    + RM_SwimMath.DugSwimCode(true, 4, 4 * U - 597));
+                Assert(RM_SwimMath.DugSwimCode(true, 3, 3 * U - 310) == 0, "a brim-full 1.5 m pond less the film's draw still lifts the climb (a way in): "
+                    + RM_SwimMath.DugSwimCode(true, 3, 3 * U - 310));
+                // the size of the tolerance: a square with a bank on each side (2 x one bank's draw), and under 5 cm
+                long T = RM_SwimMath.SurfaceToleranceDl;
+                Assert(T >= 2L * RM_FilmMath.FullReachSquares * 199 && T < U / 10, "the tolerance holds two banks' film draw and stays under 5 cm: " + T);
+                Assert(RM_SwimMath.DugSwimCode(true, 8, 6 * U - T) == 2 * 2 + 1, "at the tolerance the mark still holds");
+                Assert(RM_SwimMath.DugSwimCode(true, 8, 6 * U - T - 1) == 3 * 2 + 1 && !RM_PitTrapMath.StepAllowed(0, 3, K),
+                    "can-fail: a decilitre past the tolerance the water is truly lower: 1.5 m of wall, a cliff again");
+                Assert(RM_SwimMath.DugSwimCode(true, 6, 49000) == 2 * 2 + 1, "2.45 m in a 3 m pit still reads 4 notches: a part notch never lifts the surface");
+                Assert(RM_SwimMath.DugSwimCode(true, 4, 4 * U - T - 1) == 1 * 2 && RM_SwimMath.DugSwimCode(true, 3, 3 * U - T - 1) == -1,
+                    "can-fail: past the tolerance 2.0 m is no longer swum and 1.5 m no longer lifts");
+                // not covered, on purpose (live 2026-12-10): a 1x1 pit lost 2,189 dL to the film at its first draw
+                Assert(RM_SwimMath.DugSwimCode(true, 8, 6 * U - 2189) == 3 * 2 + 1, "a 1x1 pit's draw is past the tolerance: the notch rule decides");
+                Assert(RM_SwimMath.SurfaceJudgedDl(0) == 0 && RM_SwimMath.DugSwimCode(true, 4, 0) == -1 && RM_SwimMath.SurfaceWaterNotches(0) == 0,
+                    "a dry square is never judged wet");
+                Assert(RM_SwimMath.SurfaceWaterNotches(59870) == 6 && RM_SwimMath.SurfaceWaterNotches(6 * U - T - 1) == 5, "the shared notch count");
+                // production wiring: the refresh's code and the swimmer's draw depth read the one judged surface
+                string sm = RiverSwitchFlipChecks.Src("RM_SwimMath.cs");
+                RiverSwitchFlipChecks.Has(sm, @"double metres = RM_LevelSolve\.Metres\(SurfaceJudgedDl\(dl\)\);\s*int whole = SurfaceWaterNotches\(dl\);",
+                    "DugSwimCode judges the tolerant surface");
+                string dd = RiverSwitchFlipChecks.Src(Path.Combine("Superdeep", "RM_PitDepthDraw.cs"));
+                Assert(dd.Contains("return RM_SwimMath.SurfaceDrawDepth(h, RM_SwimMath.SurfaceWaterNotches(ex.WaterDlAt(c)));"),
+                    "a swimmer is drawn at the surface the climb rule judges");
+            });
             // Review day 2 (2026-10-17): drowning in wadeable natural water (a downed person in 0.5 m shallows) is an open owner
             // question; it stays shipped ON, but one setting must turn it off ALONE (deep water and pits keep the rule).
             // DUG_SWIM_REFRESH_SHRINK_HASH_SETS: the flat DugSwimSet against the old Dictionary/HashSet refresh, step by step on
@@ -474,6 +520,9 @@ namespace RimMandrake.FlowWorks.SelfTest
                             {
                                 continue;
                             }
+                            // RIMMANDRAKE_TOLERATE_FILM_DEBIT_IN_SWIM_DEPTH_MOAT_PASSABLE: the old refresh on the judged surface
+                            // (this case is about the flat set against the dictionaries, not about where the surface stands)
+                            w = RM_SwimMath.SurfaceJudgedDl(w);
                             double metres = RM_LevelSolve.Metres(w);
                             int sc = RM_SwimMath.DugSwimClimbDepth(true, swimmable[i], hole[i], metres, (int)(w / RM_LevelSolve.U));
                             int lift = sc >= 0 ? sc : RM_SwimMath.DugWadeLiftDepth(true, swimmable[i], hole[i], metres, (int)(w / RM_LevelSolve.U));

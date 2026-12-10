@@ -491,7 +491,30 @@ moved into the north star; one remains.
   is judged at the in-game look in walkthrough save e (§4, C3 hose girth) — `LINE_WIDTH_JUDGE_ARMS_NOT_INCLUDED` — and
   offered for acceptance at the sitting that ends that walk.
 
+**Moat**
+- `moat_swimmer_leaves_on_the_far_bank` — a colonist ordered across a moat that stands a metre below its rim swims it and
+  climbs out on the far bank. *Source: an agent's proposal, Test Pilot sitting 2026-12-10; the row
+  `MW_raised_leaf_swims_and_tires` asks only that he swims and tires, so a swimmer who can never leave the water passes it.*
+
 ## anti-guessing notes
+- **The moat walker that stood on the bank beside the raised leaf (Test Pilot sitting, Steve1, 2026-12-10).** Cause: the
+  scene fills a 4.0 m moat to exactly 3.0 m, the 1.0 m climb limit. The canal film's first draw (tick 243) took the bank
+  squares from 60,000 dL to 59,602 dL; the whole-notch count then read climb depth 3 and the swim code closed the water.
+  The colonist's Goto ended on the bank square (66,59), or on the leaf's anchor (68,59) when he repathed in ticks 251-310.
+  Repair: `RM_SwimMath.DugSwimCode` judges the surface 800 dL (4 cm) above the true level
+  (`SWIM_DUG_film_debit_keeps_an_exact_fill_passable`). Evidence:
+  `design/concepts/FlowWorks/version/in_game/visit_1/evidence/hunt_moat_20261210/`.
+  - RULED OUT: the raised leaf or its anchor square blocks the path. With only the film off the same colonist, on the same
+    path, swam past the leaf and arrived (`e2_film_off_delay330.json`).
+  - RULED OUT: another effect of the 250-tick pulse closes the water. With the film off the level stayed 60,000 dL over
+    three pulses and the reach answer stayed True.
+  - RULED OUT: the swim grid's copy at refresh is stale. `ProofClimb` on the bank square read depth 3 from the live water
+    level itself (59,870 dL), one refresh after the draw.
+  - RULED OUT: "a swimmer stuck in the water at z=63 is the moat holding him by design". The same film draw closed the
+    exit; on the repaired build he leaves on the far bank (`scene_fixed_1.json`, arrived True).
+  - STILL OPEN, own item (`RIMMANDRAKE_HUNT_FILM_DRAW_CLOSES_BRIM_FULL_PONDS`): 4 cm covers a wide body
+    for about a day without refill. The film takes 3 cm from a 3x3 pond, 5 cm from a 1-wide canal and 11-12 cm from a 1x1
+    pit (`e4_rate_film_on.json`); a brim-full 1.5 m pond reads "no way in" after the first pulse.
 - ✅ **The DRAFT banner that used to open `## north star` was false and is deleted** (2026-09-17).
   It said the checklist "has never bound" while `state: VALIDATED` sat three lines above it, and
   a note here instructed the reader ⛔ *not* to tidy it, because correcting it would revert his

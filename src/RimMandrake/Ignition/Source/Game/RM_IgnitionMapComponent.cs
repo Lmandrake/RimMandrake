@@ -52,6 +52,7 @@ namespace RimMandrake.Ignition
             base.FinalizeInit();
             RM_DunesAdapter.RegisterAsh();
             EnsureInit();
+            RegisterBiomeWind();
             RefreshSettings(true);
             AfterLoadFire();
             if (airFieldsFromSave)
