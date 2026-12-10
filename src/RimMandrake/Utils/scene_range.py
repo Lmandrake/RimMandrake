@@ -37,15 +37,25 @@ def validate(spec):
 
 
 def layout(scenes):
-    """Stable one-row layout: quiet bays together, hazardous bays beyond their own firebreaks."""
-    out, x = [], FIREBREAK
-    for scene in sorted(scenes, key=lambda s: bool(set(s['disturbs']) & DANGEROUS)):
+    """Pack bays onto a compact square stage; quiet bays cluster before hazardous bays."""
+    import math
+    ordered = sorted(scenes, key=lambda s: bool(set(s['disturbs']) & DANGEROUS))
+    spans = []
+    for scene in ordered:
         ring = FIREBREAK if set(scene['disturbs']) & DANGEROUS else 2
-        x += max(ring, FIREBREAK * 2 - 2) if ring == FIREBREAK else ring
+        padding = ring * 2 if ring == FIREBREAK else ring
         w, h = scene['size']
-        out.append(dict(name=scene['name'], rect=[x, FIREBREAK + ring, w, h], firebreak=ring,
+        spans.append((scene, ring, padding, w + 2*padding, h + 2*padding))
+    width = max(max(row[3] for row in spans), math.ceil(math.sqrt(sum(row[3]*row[4] for row in spans))))
+    out, x, z, row_height = [], FIREBREAK, FIREBREAK, 0
+    for scene, ring, padding, span_w, span_h in spans:
+        if x != FIREBREAK and x + span_w > FIREBREAK + width:
+            x, z, row_height = FIREBREAK, z + row_height, 0
+        w, h = scene['size']
+        out.append(dict(name=scene['name'], rect=[x+padding, z+padding, w, h], firebreak=ring,
                         terrain='Granite_Rough', wall='BlocksGranite'))
-        x += w + ring
+        x += span_w
+        row_height = max(row_height, span_h)
     return out
 
 

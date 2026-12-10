@@ -49,7 +49,8 @@ class RangeTests(unittest.TestCase):
     def test_fire_bays_are_separated(self):
         bays = R.layout(spec()['scenes'])
         quiet, fire = bays
-        self.assertGreaterEqual(fire['rect'][0] - (quiet['rect'][0] + quiet['rect'][2]), 2 * R.FIREBREAK)
+        qx, qz, qw, qh = quiet['rect']; fx, fz, fw, fh = fire['rect']
+        self.assertTrue(fx - (qx+qw) >= 2*R.FIREBREAK or fz - (qz+qh) >= 2*R.FIREBREAK)
         self.assertEqual(fire['firebreak'], R.FIREBREAK)
         self.assertEqual(fire['terrain'], 'Granite_Rough')
         self.assertEqual(fire['wall'], 'BlocksGranite')
@@ -355,6 +356,18 @@ class RangeTests(unittest.TestCase):
         scene = dict(specification['scenes'][0], reads_needs=True)
         range_live.LibraryDriver(session, specification).quiet(scene)
         self.assertEqual(session.armed.get('holdNeeds'), 'Other')
+
+    def test_many_bays_do_not_require_a_square_of_their_total_width(self):
+        scenes = [dict(name='fire' + str(i), bars=['b'], disturbs=['fire'], size=[80, 60], interferers=['fire']) for i in range(9)]
+        bays = R.layout(scenes)
+        extent = max(max(b['rect'][0] + b['rect'][2] + b['firebreak'],
+                         b['rect'][1] + b['rect'][3] + b['firebreak']) for b in bays)
+        self.assertLess(extent, sum(s['size'][0] for s in scenes))
+        for i, left in enumerate(bays):
+            for right in bays[i+1:]:
+                ax, az, aw, ah = left['rect']; bx, bz, bw, bh = right['rect']
+                gap = left['firebreak'] + right['firebreak']
+                self.assertTrue(ax + aw + gap <= bx or bx + bw + gap <= ax or az + ah + gap <= bz or bz + bh + gap <= az)
 
     def test_report_cards_reads_rehearsal(self):
         import sys

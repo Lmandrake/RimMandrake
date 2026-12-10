@@ -69,6 +69,12 @@ class RangeScene(V.Scene):
         super().__init__(name, self)
 
     def call(self, tool, args):
+        if tool == "jawa/safe_advance":
+            ticks = int(args["ticks"])
+            result = self.session.run(until=ticks, limit=ticks + 60, speed="Normal")
+            if result.why != "hit" or result.tick - result.tick_from != ticks:
+                raise V.CouldNotAsk("range scene clock stopped: %s" % result)
+            return {"success": True, "state": "done", "executed": ticks, "tickTo": result.tick}
         if tool == "jawa/mod_settings_field" and args.get("action") in ("set", "revert"):
             args = dict(args, driver=self.session.id)
         result = self.session._look(tool, **args)

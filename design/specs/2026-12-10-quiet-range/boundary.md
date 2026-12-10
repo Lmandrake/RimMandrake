@@ -93,3 +93,11 @@ saving, with the game paused throughout.
 **test_need_reader_releases_only_its_own_bay** checks that a need-reading
 scene releases its actors' needs while other bays keep frozen needs.
 The selftest runner discovers every RangeTests method before the adapter cases.
+
+**test_many_bays_do_not_require_a_square_of_their_total_width** checks compact
+packing. A strip of nine fire bays would force the square map builder to reserve
+mostly empty cells. Packed bays retain their firebreak gaps across rows.
+
+**test_legacy_clock_uses_the_open_scene_session** in the Utility Creatures
+adapter tests checks the legacy harness clock through the shared session runner.
+The legacy safe-advance tool refuses an open scene session.

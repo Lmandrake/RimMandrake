@@ -26,6 +26,11 @@ class SettingsSession:
         self.errors = errors
         self.ticked = False
 
+    def run(self, **args):
+        from types import SimpleNamespace
+        reply = self._look("jawa/safe_advance", ticks=args["until"])
+        return SimpleNamespace(why="hit", tick_from=1, tick=reply["tickTo"])
+
     def _look(self, tool, **args):
         self.calls.append((tool, args))
         result = {"success": True}
@@ -165,6 +170,19 @@ class UtilityRangeTests(unittest.TestCase):
         self.assertEqual(readings["settings"]["value"], "FAIL")
         self.assertIn("planted all-off error", json.dumps(readings["settings"]))
         self.assertEqual(session.settings["diggerNatureFrequency"], "2")
+
+    def test_legacy_clock_uses_the_open_scene_session(self):
+        from types import SimpleNamespace
+        class Session:
+            def run(self, **args):
+                self.args = args
+                return SimpleNamespace(why='hit', tick_from=10, tick=130)
+            def _look(self, tool, **args):
+                raise AssertionError('the open scene cannot call ' + tool)
+        session = Session()
+        reply = scenes.RangeScene('command_yard', session).call('jawa/safe_advance', {'ticks': 120})
+        self.assertEqual(session.args['until'], 120)
+        self.assertEqual((reply['state'], reply['executed']), ('done', 120))
 
     def test_settings_restore_failure_makes_the_scene_unread(self):
         class RestoreFailure(SettingsSession):
