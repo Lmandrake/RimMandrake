@@ -7466,3 +7466,13 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 6f7a3771d -> 56b87e6bb`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=1, DIRTY — `selftest_report_cards.py` exit 1 while `selftest_fresh_reader.py`, `selftest_fresh_read_beside.py`, and `selftest_step_three.py` pass), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2393 matched`: read 2194, flagged 199), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5 at `56b87e6bb`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_control_settings (1 file)   Wed Dec  9 18:00:31 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_control_settings.py` (2292 lines) whole against `design/specs/2026-11-29-one-control-store/boundary.md` (34 promises) and the canonical/mirror write and restore logic in `src/RimMandrake/rimflow/control_settings.py`. Verified all 34 promises are covered (`boundary_check.py`: `promises covered 34 of 34`, RC=0), all 34 tests pass (`34 settings promises passed`, RC=0), `time_budget_lint.py` passes (`RESULT: GREEN`, RC=0), and every test isolates its DB, state, and output paths inside `TemporaryDirectory` with `RM_UNDER_SELFTEST=1`. Verified canonical/mirror tests cover deployed-reader physical mirror updates across old/empty/current/absent origin tips, alias writes updating canonical and mirrors, conflicting alias refusal, historical replay without rewriting historical state, latest compatibility restoration metadata precedence, both empty and null before-map restoration forms, and all 4 rejection cases. No significant findings. Marked clean at `09f7303c3af` (`RESULT: 0 left of 2393 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
