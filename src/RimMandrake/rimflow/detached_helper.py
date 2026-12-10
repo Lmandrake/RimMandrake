@@ -2239,24 +2239,24 @@ def direct_item(clone, item):
     return None
 
 
-def direct_message(brief, item, seat, clone, max_s=None):
+def direct_message(brief, item, seat, clone, max_s=None, machine_text=""):
     """-> the whole text a run on a direct line is given: the brief, DIRECT_FOOTER, its cards' owed work. No item history
     and no command lines: its one command is the close in the footer (owner 2026-12-05, 1:45 PM: a record kept at open
     and close only)."""
     from steering_numbers import BRIEF_POINTER
     bound = ("Wall-time bound: %d s" % max_s) if max_s else "no wall-time bound"
     return (brief.rstrip() + BRIEF_POINTER + DIRECT_FOOTER.format(clone=clone, item=item, seat=seat, bound_text=bound)
-            + slim_line(clone) + card_footer(item))
+            + slim_line(clone) + machine_text + card_footer(item))
 
 
-def brief_message(brief, item, seat, clone, max_s=None, env=None):
+def brief_message(brief, item, seat, clone, max_s=None, env=None, machine_text=""):
     """-> the whole text a detached run is given: the brief, the item's history (item_history: item_packet), the footer, its
     cards' owed work, its command lines."""
     from steering_numbers import BRIEF_POINTER
     return (brief.rstrip() + BRIEF_POINTER + item_history(brief, item, clone, env)
             + FOOTER.format(clone=clone, item=item, seat=seat,
                             bound_text=("Wall-time bound: %d s" % max_s) if max_s else "no wall-time bound")
-            + slim_line(clone) + card_footer(item) + command_lines(item, seat))
+            + slim_line(clone) + machine_text + card_footer(item) + command_lines(item, seat))
 
 
 SLIM_LINE = """- This clone is slim: it holds every file but media (%s). git still lists them; the disk holds none. When your
@@ -2597,8 +2597,17 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
             write_record(rec, root)
         except OSError:
             rec.pop("brief_src", None)
-        msg = (direct_message(brief, item, seat, clone, max_s) if rec.get("direct")
-               else brief_message(brief, item, seat, clone, max_s, rec.get("env")))
+        mtext = ""
+        if runner is subprocess.run:        # a test's fake runner makes no ssh call; the route check runs once per launch
+            import machine_route as MR      # RIMMANDRAKE_GIVE_STEVEDESKTOP_WORKERS_THE_ROUTE_TO_ARCHMAGI
+            routed = MR.launch_text(MR.this_machine(), now=now)
+            mtext = routed["text"]
+            if routed["printed"]:
+                print(routed["printed"])
+            if routed["answer"] and routed["answer"] != MR.OPEN:
+                rec["route_check"] = {"answer": routed["answer"], "log": routed["log"]}
+        msg = (direct_message(brief, item, seat, clone, max_s, machine_text=mtext) if rec.get("direct")
+               else brief_message(brief, item, seat, clone, max_s, rec.get("env"), machine_text=mtext))
         if runner is subprocess.run:        # a test's fake runner never reads the live switching notice
             warned = account_warning(now)
             if warned:                      # the live account is in its warning zone: this run starts warned
