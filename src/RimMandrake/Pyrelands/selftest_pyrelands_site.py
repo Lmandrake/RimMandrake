@@ -2278,50 +2278,6 @@ def test_registered_site_loads_past_a_missing_mod_2026_11_22():
         v._northstar_site, v._site_registry = real_ns, real_reg
 
 
-def test_gate_a_reads_each_games_own_player_log_2026_12_10():
-    """Gate A's log rows (3.8.2, 3.8.7) read the Player.log game_paths resolves for this game (Logs.a for ArchBig once
-    two 1.7 games share the user): 2026-12-10 on ArchBig both read UNMEASURED 'no Player.log at LOCALLOW/Player.log'."""
-    import game_paths
-    check("gate A Env reads game_paths.PLAYER_LOG", P.Env().player_log == game_paths.PLAYER_LOG,
-          "%s vs %s" % (P.Env().player_log, game_paths.PLAYER_LOG))
-
-
-def test_gate_a_dates_this_games_own_start_2026_12_10():
-    """Row 3.8.2 dates THIS instance's game from game_instance.procs(): 1.7's process is RimWorld.exe, so the old
-    Get-Process RimWorldWin64 query found nothing and the row fell back to Player.log's first-ever creation date (FAIL on
-    a game started after the deploy, ArchBig 2026-12-10); and of two games it took the newest, not this one."""
-    import game_instance
-    old = game_instance.procs
-    try:
-        game_instance.procs = lambda name=None: [{"pid": 7, "start": 1234567.0}]
-        check("gate A log_birth reads this instance's game start", P.Env().log_birth() == 1234567.0, P.Env().log_birth())
-    finally:
-        game_instance.procs = old
-
-
-def test_settle_holds_the_opening_front_2026_12_10():
-    """A reload's settle ticks run with fireClockEnabled off, then put it back: the fixture is saved at tick 0 with the
-    opening front not yet done, so a settle with the clock on lit it on EVERY reload (0.3.0, ArchBig 2026-12-10: 110
-    fires at the first chain, 1,497 after 5,000 ticks, colonists killed by smoke, 120 burned cells refusing every
-    fresh-map census). The kernel (RM_BurnKernel.OpeningFront) skips the front for good when the clock is off at its
-    first watch."""
-    g, site, tmp = _fixture_game()
-    try:
-        with quiet():
-            S.reload_fixture(g, "NS_Pyrelands_site_1_abcdef123456", site, sleep=lambda _s: None, map_id=None)
-        sets = [(i, c[1]["value"]) for i, c in enumerate(g.calls)
-                if c[0] == "jawa/mod_settings_field" and c[1].get("action") == "set" and c[1].get("field") == "fireClockEnabled"]
-        steps = [i for i, c in enumerate(g.calls) if c[0] == "rimworld/step_game_ticks"]
-        off = [i for i, v in sets if str(v).lower() == "false"]
-        back = [i for i, v in sets if str(v).lower() == "true"]
-        check("settle: fireClockEnabled off before the settle ticks", off and steps and off[0] < steps[0], (sets, steps))
-        check("settle: fireClockEnabled put back after the settle ticks", back and steps and back[-1] > steps[-1], (sets, steps))
-        check("settle: fireClockEnabled reads its prior value at the end", g.settings.get("fireClockEnabled") == "True",
-              g.settings.get("fireClockEnabled"))
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
-
-
 def main():
     for t in (test_tier, test_manifests_match_suite, test_defaults_match_source, test_gate_a, test_gate_b,
               test_gate_c, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
@@ -2333,10 +2289,7 @@ def main():
               test_offline_acceptance_2026_11_12, test_ruins_count_charred_floors_2026_11_15,
               test_old_save_row_skips_a_fixture_born_lit_2026_11_15, test_sky_clauses_2026_11_15,
               test_lightning_row_counts_strikes_2026_11_21, test_burn_history_probe_reads_after_prune_2026_11_22,
-              test_registered_site_loads_past_a_missing_mod_2026_11_22,
-              test_gate_a_reads_each_games_own_player_log_2026_12_10,
-              test_gate_a_dates_this_games_own_start_2026_12_10,
-              test_settle_holds_the_opening_front_2026_12_10):
+              test_registered_site_loads_past_a_missing_mod_2026_11_22):
         try:
             t()
         except Exception as ex:

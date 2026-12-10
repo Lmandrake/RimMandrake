@@ -206,11 +206,11 @@ class Env(object):
     """Everything a check reads off the machine. Tests replace any attribute."""
 
     def __init__(self):
-        from game_paths import LOCALLOW, LOCAL_MODS, SAVES, PLAYER_LOG
+        from game_paths import LOCALLOW, LOCAL_MODS, SAVES
         self.root = ROOT
         self.mods_dir = LOCAL_MODS
         self.config_dir = os.path.join(LOCALLOW, "Config")
-        self.player_log = PLAYER_LOG    # this game's own log (Logs.a for ArchBig beside ArchSmall), never LOCALLOW's
+        self.player_log = os.path.join(LOCALLOW, "Player.log")
         self.saves_dir = SAVES
         self.python = sys.executable
 
@@ -276,14 +276,16 @@ class Env(object):
 
     def log_birth(self):
         """When THIS game process started. Player.log keeps its Windows creation time across relaunches
-        (it is truncated in place), so its ctime is the first-ever launch, not this one. The start is read for THIS
-        instance's game (game_instance.procs: RimWorld.exe on 1.7, RimWorldWin64.exe on 1.6; two games run side by side),
-        the newest of its games when it has more than one."""
+        (it is truncated in place), so its ctime is the first-ever launch, not this one."""
         try:
-            import game_instance
-            starts = [g["start"] for g in game_instance.procs() if g.get("start")]
-            if starts:
-                return max(starts)
+            p = subprocess.run(["powershell.exe", "-NoProfile", "-Command",
+                                "(Get-Process RimWorldWin64 | Sort-Object StartTime -Descending | "
+                                "Select-Object -First 1).StartTime.ToUniversalTime().ToString('o')"],
+                               capture_output=True, text=True, timeout=30)
+            import datetime
+            t = p.stdout.strip()
+            if t:
+                return datetime.datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp()
         except Exception:
             pass
         st = os.stat(self.player_log)
