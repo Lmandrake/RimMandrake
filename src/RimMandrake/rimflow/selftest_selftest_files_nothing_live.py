@@ -19,6 +19,7 @@ Two promises:
 """
 import os
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -83,7 +84,7 @@ def t_hand_run_fixture_world_is_a_test():
     check(fixture, "a bare `-c` process that holds RM_CONTROL_MODS=Alpha,Beta,Gamma is a test process", fixture)
 
 
-def _with_fake_world(ledger):
+def _with_fake_world(ledger, *, fixture_only=False):
     """Run file_and_publish and publish_filed against a fake ingest; -> (file result, publish result, ingest calls)."""
     saved = (MD._ingest, D.git_lock, os.environ.get("RIMFLOW_LEDGER"))
     fake = _FakeIngest()
@@ -94,7 +95,11 @@ def _with_fake_world(ledger):
     else:
         os.environ.pop("RIMFLOW_LEDGER", None)
     try:
+        if fixture_only:
+            os.environ.pop(TP.MARK, None)
         f = MD.file_and_publish("RIMMANDRAKE_AUTOBUILD_BETA_ONE_BARS_LEFT", "Beta Stage 3: build", "why")
+        if fixture_only:
+            os.environ.pop(TP.MARK, None)
         p = MD.publish_filed("RIMMANDRAKE_AUTOBUILD_BETA_ONE_BARS_LEFT")
     finally:
         MD._ingest, D.git_lock = saved[0], saved[1]
@@ -112,6 +117,15 @@ def t_a_test_process_files_and_publishes_nothing_live():
           "both refuse and say a test process may not", (f, p))
 
 
+def t_a_bare_fixture_process_files_and_publishes_nothing_live():
+    with patch.object(sys, "argv", ["-c"]), patch.object(os, "getppid", return_value=1), \
+            patch.dict(os.environ, {"RM_CONTROL_MODS": "Alpha,Beta,Gamma"}):
+        f, p, calls = _with_fake_world(None, fixture_only=True)
+    check(not calls, "a bare fixture process writes and pushes nothing", calls)
+    check(all(ok is False and "test process" in why for ok, why in (f, p)),
+          "both entry points refuse a bare fixture process", (f, p))
+
+
 def t_a_test_with_its_own_ledger_is_served():
     f, p, calls = _with_fake_world(os.path.join(os.environ.get("TMPDIR", "/tmp"), "own-ledger", "x.jsonl"))
     check(f[0] is True and p[0] is True and [c[0] for c in calls] == ["rimflow", "publish", "publish"],
@@ -120,7 +134,7 @@ def t_a_test_with_its_own_ledger_is_served():
 
 def main():
     for t in (t_hand_run_fixture_world_is_a_test, t_a_test_process_files_and_publishes_nothing_live,
-              t_a_test_with_its_own_ledger_is_served):
+              t_a_bare_fixture_process_files_and_publishes_nothing_live, t_a_test_with_its_own_ledger_is_served):
         try:
             t()
         except Exception as e:      # noqa: BLE001
