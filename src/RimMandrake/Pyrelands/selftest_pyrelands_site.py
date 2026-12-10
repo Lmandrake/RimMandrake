@@ -2364,21 +2364,27 @@ def test_settle_holds_the_opening_front_2026_12_10():
     fires at the first chain, 1,497 after 5,000 ticks, colonists killed by smoke, 120 burned cells refusing every
     fresh-map census). The kernel (RM_BurnKernel.OpeningFront) skips the front for good when the clock is off at its
     first watch."""
-    g, site, tmp = _fixture_game()
-    try:
-        with quiet():
-            S.reload_fixture(g, "NS_Pyrelands_site_1_abcdef123456", site, sleep=lambda _s: None, map_id=None)
-        sets = [(i, c[1]["value"]) for i, c in enumerate(g.calls)
-                if c[0] == "jawa/mod_settings_field" and c[1].get("action") == "set" and c[1].get("field") == "fireClockEnabled"]
-        steps = [i for i, c in enumerate(g.calls) if c[0] == "rimworld/step_game_ticks"]
-        off = [i for i, v in sets if str(v).lower() == "false"]
-        back = [i for i, v in sets if str(v).lower() == "true"]
-        check("settle: fireClockEnabled off before the settle ticks", off and steps and off[0] < steps[0], (sets, steps))
-        check("settle: fireClockEnabled put back after the settle ticks", back and steps and back[-1] > steps[-1], (sets, steps))
-        check("settle: fireClockEnabled reads its prior value at the end", g.settings.get("fireClockEnabled") == "True",
-              g.settings.get("fireClockEnabled"))
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+    field = "fireClockEnabled"
+    for initial in ("True", "False"):
+        g, site, tmp = _fixture_game()
+        g.settings[field] = initial
+        label = "settle (clock initially %s): " % initial
+        try:
+            with quiet():
+                S.reload_fixture(g, "NS_Pyrelands_site_1_abcdef123456", site, sleep=lambda _s: None, map_id=None)
+            clock = P._norm_val(initial)
+            clock_during_steps = []
+            for tool, args in g.calls:
+                if tool == "jawa/mod_settings_field" and args.get("action") == "set" and args.get("field") == field:
+                    clock = P._norm_val(args["value"])
+                if tool == "rimworld/step_game_ticks":
+                    clock_during_steps.append(clock)
+            check(label + "fireClockEnabled off throughout the settle ticks",
+                  clock_during_steps and all(value is False for value in clock_during_steps), clock_during_steps)
+            check(label + "fireClockEnabled restored to its prior value after settling",
+                  P._norm_val(g.settings.get(field)) is P._norm_val(initial), g.settings.get(field))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 def test_mapgen_log_reads_this_games_log_2026_12_10():
