@@ -2,11 +2,16 @@
 """Building art sheets describe placed buildings; ordinary item and fauna metadata remain correct.
 Page: design/specs/2026-12-10-building-art-sheet/boundary.md.
 """
+import json
+import re
 import sys,unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import art_sheet as A
 import sheet_slots as S
+import scale_panel
 
 class BuildingSubjects(unittest.TestCase):
  def test_buildings_are_placed_buildings(self):
@@ -26,5 +31,31 @@ class BuildingSubjects(unittest.TestCase):
   brief=A.subject_brief('Coolers',5)
   self.assertIn('Coolers',brief);self.assertIn('5 rows',brief)
   self.assertNotIn('desert sitting 1',brief);self.assertNotIn('ADULT · MALE',brief)
+
+
+ def test_non_roster_building_omits_missing_canon_badge(self):
+  biome = "SUBJECTS_coolers"
+  row = {"key": "Cooler", "kind": "building", "label": "Cooler",
+         "defNames": ["Cooler"], "canon": {"entry": None}, "art": {"resources": []}}
+  with TemporaryDirectory() as temp:
+   directory = Path(temp)
+   census = directory / "census.json"
+   census.write_text(json.dumps({"biomes": {biome: {"subjects": True, "rows": [row]}}}))
+   with (
+       patch.object(A, "BIOME_OUT", directory),
+       patch.object(A.L, "ledger_dir", return_value=directory),
+       patch.object(A.L, "Index", return_value=A.L.Index(events=[])),
+       patch.object(A.L, "scan_def_slots", return_value={}),
+       patch.object(A, "game_extra_texpaths", return_value={}),
+       patch.object(A, "canon_base", return_value=({}, "")),
+       patch.object(scale_panel, "Resolver", return_value=None),
+       patch.object(A.SG, "enforce", return_value=[]) as gate,
+       patch.object(A.SG, "commit"),
+   ):
+    A.generate_biome(biome, census, directory / "coolers.html", sheet_only=True)
+   html = gate.call_args.args[0]
+   items = json.loads(re.search(r'<script id="ITEMS" type="application/json">(.*?)</script>', html, re.S).group(1))
+   cooler = next(item for item in items if item["id"] == "Cooler")
+   self.assertFalse(cooler.get("canonTag"), cooler.get("canonTag"))
 
 if __name__=='__main__':unittest.main()
