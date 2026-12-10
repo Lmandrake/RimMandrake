@@ -174,9 +174,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None):
         record['null_before_save'] = null_run(driver, spec['null_ticks'])
         if record['null_before_save']['state'] != 'PASS':
             raise RangeFault('SITE: ' + '; '.join(record['null_before_save']['interferers']))
-        record['saved'] = driver.save(record['save'])
-        if record['saved'].get('confirmed') is not True:
-            raise RangeFault('the range save was not confirmed')
+        record['saved'] = confirmed_save(driver, record['save'])
         for scene in spec['scenes']:
             started = time.monotonic()
             row = record['scenes'][scene['name']] = {}
@@ -188,15 +186,26 @@ def rehearse(driver, spec, current, previous=None, *, save=None):
                 restore_range(driver, record['save'], spec['null_ticks'], row=row)
             missing = set(scene['bars']) - set(readings)
             unread = [bar for bar, reading in readings.items() if not isinstance(reading, dict)
-                      or reading.get('value') in (None, 'UNMEASURED', 'UNRUN', 'COULD NOT LOOK') or not reading.get('evidence')]
+                      or reading.get('value') in (None, 'UNMEASURED', 'UNRUN', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence')]
             if missing or unread:
                 raise RangeFault('%s: missing readings %s; unread %s' % (scene['name'], sorted(missing), unread))
+        # The last restore ran a clean null on the staged bays, after all scene acts.
+        record['rehearsal_fixture'] = record['saved']
+        record['saved'] = confirmed_save(driver, record['save'])
+        record['null_after_final_load'] = restore_range(driver, record['save'], spec['null_ticks'])
         record['state'] = 'COMPLETE'
     except RangeFault as exc:
         record['why'] = str(exc)
         if str(exc).startswith('SITE:'):
             record['state'] = 'SITE'
     return record
+
+
+def confirmed_save(driver, save):
+    saved = driver.save(save)
+    if saved.get('confirmed') is not True:
+        raise RangeFault('the range save was not confirmed')
+    return saved
 
 
 def record_reading(record, spec, current):
@@ -211,6 +220,8 @@ def record_reading(record, spec, current):
         why.append('no confirmed range save')
     if record.get('null', {}).get('state') != 'PASS' or record.get('null_before_save', {}).get('state') != 'PASS':
         why.append('no clean null run before staging and saving')
+    if record.get('null_after_final_load', {}).get('state') != 'PASS':
+        why.append('no clean null after loading the final range save')
     for scene in spec['scenes']:
         row = record.get('scenes', {}).get(scene['name'], {})
         readings = row.get('readings', {})
@@ -220,7 +231,7 @@ def record_reading(record, spec, current):
             why.append(scene['name'] + ': no wall time')
         for bar in scene['bars']:
             reading = readings.get(bar, {})
-            if reading.get('value') in (None, 'UNRUN', 'UNMEASURED', 'COULD NOT LOOK') or not reading.get('evidence'):
+            if reading.get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence'):
                 why.append(scene['name'] + ': no reading for ' + bar)
     return dict(state='REFUSED' if why else 'OK', why=why)
 
@@ -266,7 +277,7 @@ def visit(driver, spec, current, record, scene_name=None):
             started = time.monotonic()
             values = driver.read(scene, record['staged'][scene['name']])
             out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started)
-            if any(not isinstance(values.get(bar), dict) or values[bar].get('value') in (None, 'UNRUN', 'UNMEASURED', 'COULD NOT LOOK')
+            if any(not isinstance(values.get(bar), dict) or values[bar].get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK')
                    or not values[bar].get('evidence') for bar in scene['bars']):
                 out['state'] = 'INCOMPLETE'
         finally:

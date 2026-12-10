@@ -93,6 +93,30 @@ def runtime_mod_list(game):
         client.close()
 
 
+def def_census(call, spec):
+    names = sorted(set(spec.get('defs', [])) | {'TerrainDef/Granite_Rough', 'ThingDef/Wall', 'ThingDef/BlocksGranite'})
+    values = []
+    for at in range(0, len(names), 100):
+        out = call('jawa/get_defs', defs=';'.join(names[at:at+100]), deep=True, limit=100)
+        if out.get('notFound') or len(out.get('defs', [])) != len(names[at:at+100]) or any(row.get('found') is not True for row in out.get('defs', [])):
+            raise R.RangeFault('held range defs could not be read: ' + str(out.get('notFound')))
+        values.extend(out['defs'])
+    return R.fingerprint([], values)
+
+
+
+def runtime_defs(game, spec):
+    import scene
+    import scene_world
+    _, _, letter = scene._game_key(game)
+    world = scene.WORLD or scene_world.RealWorld()
+    client = world.connect(letter)
+    try:
+        return def_census(lambda tool, **args: client.call(tool, args), spec)
+    finally:
+        client.close()
+
+
 def needs_rebuild(previous, current, loaded):
     return (not previous or previous.get('fingerprint') != current
             or not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded)
@@ -243,19 +267,13 @@ class LibraryDriver:
         self.loaded_defs = self.defs()
 
     def defs(self):
-        names = sorted(set(self.spec.get('defs', [])) | {'TerrainDef/Granite_Rough', 'ThingDef/Wall', 'ThingDef/BlocksGranite'})
-        values = []
-        for at in range(0, len(names), 100):
-            out = self.call('jawa/get_defs', defs=';'.join(names[at:at+100]), deep=True, limit=100)
-            if out.get('notFound') or len(out.get('defs', [])) != len(names[at:at+100]) or any(row.get('found') is not True for row in out.get('defs', [])):
-                raise R.RangeFault('held range defs could not be read: ' + str(out.get('notFound')))
-            values.extend(out['defs'])
-        return R.fingerprint([], values)
+        return def_census(self.call, self.spec)
 
     def load(self, save):
-        self._baseline_errors()
-        import scene
         expected = self.loaded_defs
+        if expected and self.defs() != expected:
+            raise R.RangeFault('range loaded def fingerprint is stale; rebuild the range')
+        self._baseline_errors()
         if self.s._insession:
             self.s._end_hand('close', self.s.id)
             self.s._insession = False
@@ -471,11 +489,13 @@ def main(argv=None):
         import scene
         previous = json.loads(path.read_text()) if path.exists() else None
         loaded = runtime_mod_list(args.game)
-        fresh = needs_rebuild(previous, current, loaded)
+        fresh = needs_rebuild(previous, current, loaded) or previous.get('game') != args.game
         empty_save = 'RM_Range_' + args.mod + '_EMPTY'
         if not fresh:
             try:
-                fresh = not saved_file_matches(previous['saved'])
+                saved = previous['saved']
+                fresh = (not saved_file_matches(saved) or not saved.get('defs')
+                         or runtime_defs(args.game, spec) != saved['defs'])
             except FileNotFoundError:
                 fresh = True
         if fresh:

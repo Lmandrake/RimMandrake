@@ -81,10 +81,15 @@ class RangeTests(unittest.TestCase):
         self.assertGreaterEqual(out['scenes']['quiet']['wall_seconds'], 0)
         self.assertTrue(out['saved']['confirmed'])
         self.assertNotIn('verdict', out)
+        last_read = max(i for i, call in enumerate(game.calls) if call[0] == 'read')
+        self.assertGreater(max(i for i, call in enumerate(game.calls) if call[0] == 'save'), last_read)
+        self.assertEqual(out['null_after_final_load']['state'], 'PASS')
         self.assertLess(next(i for i, c in enumerate(game.calls) if c[0] == 'save'),
                         next(i for i, c in enumerate(game.calls) if c[0] == 'read'))
-        game.read = lambda scene, staged: {}
-        self.assertEqual(R.rehearse(game, spec(), 'hash')['state'], 'INCOMPLETE')
+        for unread in ({}, {'a': {'value': 'INVALID', 'evidence': 'bad stage'},
+                            'b': {'value': 'PASS', 'evidence': 'observed'}}):
+            game.read = lambda scene, staged: unread
+            self.assertEqual(R.rehearse(game, spec(), 'hash')['state'], 'INCOMPLETE')
 
     def test_failed_null_never_runs_scene(self):
         game = Game(); game.state['fires'] = ['opening_front']
@@ -178,12 +183,28 @@ class RangeTests(unittest.TestCase):
         with self.assertRaisesRegex(R.RangeFault, 'SITE:.*opening_front'):
             R.visit(OpeningFireGame(), spec(), 'same', record, 'quiet')
 
-    def test_rehearse_rebuilds_if_confirmed_save_changed_or_disappeared(self):
+    def test_changed_loaded_defs_refuse_before_old_load(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        import range_live
+
+        session = SimpleNamespace(_insession=False, _load=Mock(), contract={},
+                                  _receipt=Mock(), _settle=Mock(), _arm=Mock())
+        driver = range_live.LibraryDriver(session, spec())
+        driver.loaded_defs = 'old defs'
+        driver.defs = Mock(return_value='current defs')
+        driver._baseline_errors = Mock()
+        with self.assertRaisesRegex(R.RangeFault, 'def fingerprint is stale'):
+            driver.load('old_saved_range')
+        session._load.assert_not_called()
+
+    def test_rehearse_rebuilds_before_opening_an_unusable_save(self):
         import hashlib
         from contextlib import redirect_stdout
         from io import StringIO
         from unittest.mock import patch
         import range_live
+        import report_cards
         import scene
         import stage_map
 
@@ -191,8 +212,14 @@ class RangeTests(unittest.TestCase):
             record = Path(tmp) / 'rehearsal.json'
             save = Path(tmp) / 'range.rws'
             previous = R.rehearse(Game(), spec(), 'same')
-            previous['saved'].update(path=str(save), sha256=hashlib.sha256(b'original').hexdigest())
-            for content in (b'missing wall', None):
+            previous['saved'].update(path=str(save), sha256=hashlib.sha256(b'original').hexdigest(), defs='old')
+            previous['loaded_mods'] = {'hash': 'list'}
+            for content, recorded_game, loaded_defs in (
+                    (b'missing wall', 'Steve1', 'old'),
+                    (None, 'Steve1', 'old'),
+                    (b'original', 'Steve2', 'old'),
+                    (b'original', 'Steve1', 'new')):
+                previous['game'] = recorded_game
                 if content is None:
                     save.unlink()
                 else:
@@ -202,13 +229,17 @@ class RangeTests(unittest.TestCase):
                      patch.object(range_live, 'input_hash', return_value='same'), \
                      patch.object(range_live, 'record_path', return_value=record), \
                      patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}), \
+                     patch.object(range_live, 'runtime_defs', return_value=loaded_defs), \
+                     patch.object(report_cards, 'live_gate', return_value={'state': report_cards.GATE_OPEN}), \
                      patch.object(stage_map, 'outer', return_value=0) as make, \
                      patch.object(range_live, 'empty_stage_reusable', return_value=False), \
                      patch.object(scene, 'open') as opened, \
                      patch.object(range_live, 'LibraryDriver'), \
                      patch.object(R, 'rehearse', return_value={'state': 'COMPLETE'}) as rehearse, \
                      redirect_stdout(StringIO()):
-                    self.assertEqual(range_live.main(['rehearse', 'Example', '--game', 'free']), 0)
+                    self.assertEqual(range_live.main(['visit', 'Example', '--game', 'Steve1']), 2)
+                    opened.assert_not_called()
+                    self.assertEqual(range_live.main(['rehearse', 'Example', '--game', 'Steve1']), 0)
                 make.assert_called_once()
                 self.assertEqual(opened.call_args.kwargs['needs']['map'], 'RM_Range_Example_EMPTY')
                 self.assertIsNone(rehearse.call_args.args[3])
@@ -264,7 +295,7 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(report['state'], expected)
         self.assertEqual({c[1] for c in game.calls if c[0] in ('load', 'save')},
                          {'RM_Range_Example_SITE_PROOF', 'RM_Range_Example_SITE_PROOF_PINS'})
-        self.assertEqual(sum(c == ('save', 'RM_Range_Example_SITE_PROOF') for c in game.calls), 1)
+        self.assertEqual(sum(c == ('save', 'RM_Range_Example_SITE_PROOF') for c in game.calls), 2)
         self.assertNotEqual(report['rehearsal']['saved']['save'], report['saved']['save'])
 
     def test_snapshot_reads_recorded_weather_shape(self):
