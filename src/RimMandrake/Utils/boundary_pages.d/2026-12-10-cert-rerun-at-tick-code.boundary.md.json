@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-10-cert-rerun-at-tick-code/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_cert_rerun_at_tick_code.py"
+}

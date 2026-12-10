@@ -3202,12 +3202,17 @@ def cert_rerun_launch(cfg, st, row, now, fx):
     """execute's act for cert_rerun_decide's launch: start the unit, book it against the build key. -> True when up."""
     mod, s, key = row["mod"], st["mods"][row["mod"]], row["cert_rerun_key"]
     prior = s.get("cert_rerun") if isinstance(s.get("cert_rerun"), dict) else {}
+    # the rerun stamps at the code this tick runs (a runner clone's verified pointer under a newer HEAD), so its stamps
+    # and its key_after are hashed by the same build function the tick reads them with (cert_rerun_worker)
+    run_code = code_commit(fx["running_code"]())[0] if "running_code" in fx else None
     try:
-        rc, text, unit = (fx.get("cert_rerun") or cert_rerun_unit)(mod, key)
+        start = fx.get("cert_rerun") or cert_rerun_unit
+        rc, text, unit = start(mod, key, code=run_code) if run_code else start(mod, key)
     except Exception as e:      # noqa: BLE001  a start that raised is a start that failed
         rc, text, unit = 1, "%s: %s" % (type(e).__name__, e), None
     unit = unit if rc == 0 else None
     s["cert_rerun"] = {"key": key, "unit": unit, "at": now, "failed": None if unit else str(text), "code": cfg.get("_code"),
+                       "run_code": run_code,
                        "tries": int(prior.get("tries") or 1) if row.get("cert_rerun_wait") and prior.get("key") == key
                        else int(prior.get("tries") or 1) + 1 if prior.get("key") == key and (
                            not prior.get("unit") or row.get("cert_rerun_void")) else 1}
@@ -3255,16 +3260,17 @@ def rerun_landed(root, res):
     return {0: True, 1: False}.get(a.returncode)
 
 
-def cert_rerun_unit(mod, key, runner=None, now=None):
+def cert_rerun_unit(mod, key, runner=None, now=None, code=None):
     """Start `maturation_dispatch.py cert-rerun MOD` as its own transient user unit (bounded by RERUN_MAX_S; the 60 s
     tick never waits on it). -> (rc, text, unit). runner None: control's own, whose test-process guard refuses a real
-    start from a test (an explicit subprocess.run passes that guard)."""
+    start from a test (an explicit subprocess.run passes that guard). code: the commit whose code the tick runs; the
+    unit stamps at it (cert_rerun_worker)."""
     unit = "rm-cert-rerun-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", mod.lower()).strip("-"), int(now or time.time()))
     log = os.path.join(rerun_dir(), "%s.log" % mod)
     argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % RERUN_MAX_S,
             "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
             "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
-            "--", sys.executable, os.path.abspath(__file__), "cert-rerun", mod, "--key", key, "--unit", unit]
+            "--", sys.executable, os.path.abspath(__file__), "cert-rerun", mod, "--key", key, "--unit", unit] + (["--code", code] if code else [])
     import control as C     # the one admission point (control.py)
     try:
         r = C.launch_unit(argv, {"family": "cert_rerun", "unit": unit, "mod": mod}, runner=runner, capture_output=True,
@@ -3367,13 +3373,19 @@ def _route_support(clone, mod, cv, fx, now):
     return routes, None
 
 
-def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time.time, fx=None):
+def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time.time, fx=None, code=None):
     """The unit's body: in its own full pool clone (synced to origin/main), refuse a slim clone when deciders read
     media, run `maturation.py certificate MOD --run --resume`, replay any applicable stored `red_seen` patches,
     publish changed evidence files by explicit path, route each red supporting test to one advisory item
-    (_route_support: support_routes, or support_error), and write the result the tick reads (rerun_result). -> result."""
+    (_route_support: support_routes, or support_error), and write the result the tick reads (rerun_result). -> result.
+    code: the commit whose code the tick runs. Its code files are laid over the pool clone for the certificate run and
+    the replay (_look_cal_lay; a mod's own files stay at HEAD, as in the tick's clone) and put back before the publish:
+    a stamp is a build id, and a stamp hashed by another build function than the tick's never matches its reading
+    (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_THREE, 2026-12-10: the tick at the pointer b8c434fe05
+    read ed6d9423 where origin/main's code had stamped 00947d43, and seven bars stayed stale after every rerun)."""
     res = {"mod": mod, "unit": unit, "key": key, "at": now(), "ok": None, "key_after": None, "published": None,
-           "error": None}
+           "error": None, "code": code}
+    clone, laid = None, []
     rel = "design/concepts/%s/version/test_table.json" % mod
     rel_red = "design/concepts/%s/version/evidence/red_seen.json" % mod
     kw = {"capture_output": True, "text": True, "stdin": subprocess.DEVNULL}
@@ -3381,6 +3393,9 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
         clone, said = (take("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper()) if take is not None
                        else DH.take_clone("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper(), full=True))
         res["clone"] = clone
+        if code:
+            laid = _look_cal_lay(clone, code, runner, kw)
+            res["laid"] = len(laid)
         media_err = JC.clone_media_refusal(clone, mod)
         if media_err:
             raise RuntimeError(media_err)
@@ -3423,6 +3438,11 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
                    cwd=clone, timeout=120, **kw)  # budget: class=call
         if q.returncode not in (0, 2):
             res["testq_error"] = "testq_blocks.py apply exit %d: %s" % (q.returncode, (q.stdout or "") + (q.stderr or ""))
+        if laid:        # the clone's own code back before anything is published: only the records go out
+            b = runner(["git", "checkout", "HEAD", "--", *laid], cwd=clone, timeout=300, **kw)  # budget: class=call
+            if b.returncode:
+                raise RuntimeError("git checkout HEAD exit %d: %s" % (b.returncode, b.stderr))
+            laid = []
         watch = [rel, rel_red] if has_rs else [rel]
         g = runner(["git", "status", "--porcelain", "--", *watch], cwd=clone, timeout=120, **kw)  # budget: class=call
         dirty_paths = {ln[3:].strip() for ln in (g.stdout or "").splitlines() if len(ln) > 3 and ln[3:].strip()}
@@ -3448,6 +3468,12 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
             res["note"] = "the table did not change"
     except Exception as e:      # noqa: BLE001  the result says what failed; the tick reads it
         res["error"] = "%s: %s" % (type(e).__name__, e)
+    finally:
+        if clone and laid:      # the pool clone goes back as it came: the laid code never outlives the unit
+            try:
+                runner(["git", "checkout", "HEAD", "--", *laid], cwd=clone, timeout=300, **kw)  # budget: class=call
+            except (OSError, subprocess.SubprocessError) as e:
+                res["error"] = (res.get("error") or "") + "; laid code not put back: %s: %s" % (type(e).__name__, e)
     res["end"] = now()
     _write(os.path.join(rerun_dir(), "%s.json" % mod), res)
     return res
@@ -9260,6 +9286,7 @@ def main(argv=None):
     cr.add_argument("mod")
     cr.add_argument("--key", required=True)
     cr.add_argument("--unit", required=True)
+    cr.add_argument("--code", help="the commit whose code the tick runs: the stamps are hashed there")
     gu = sub.add_parser("game-deploy", help="the game copy deploy unit's body: game-repair MOD in a pool clone, the result "
                                             "written for the tick (zero tokens)")
     gu.add_argument("mod")
@@ -9330,7 +9357,7 @@ def main(argv=None):
         print(json.dumps(res, indent=1))
         return 1 if res.get("error") else 0
     if o.cmd == "cert-rerun":
-        res = cert_rerun_worker(o.mod, o.key, o.unit)
+        res = cert_rerun_worker(o.mod, o.key, o.unit, code=o.code)
         print(json.dumps(res, indent=1))
         return 1 if res.get("error") else 0
     if o.cmd == "preflight-unit":

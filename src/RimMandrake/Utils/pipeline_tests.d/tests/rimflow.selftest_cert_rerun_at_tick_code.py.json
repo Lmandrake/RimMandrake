@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_cert_rerun_at_tick_code.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/selftest_cert_rerun_at_tick_code.py"
+  ],
+  "_why": "the certificate rerun unit stamps at the code the tick runs (verified pointer), so its stamps match the tick's reading"
+}
