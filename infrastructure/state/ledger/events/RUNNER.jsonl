@@ -14979,3 +14979,4 @@
 {"seat":"RUNNER","event":"live","id":"RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE","result":"kept","detail":"sweep: running again","ts":"2026-12-10T13:03:25Z","tsn":1796907805205866795}
 {"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"broken","detail":"Ops alarm INGAME_VISIT_STUCK: FlowWorks visit 2: 9 bridge check(s) owed and none run for 7.9 h -- maturation.ingame_visit_stuck_h = 7.88 h since a check of an o","ts":"2026-12-10T13:03:47Z","tsn":1796907827938790864}
 {"seat":"RUNNER","event":"raise","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-10T13:03:58Z","tsn":1796907838977800530}
+{"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"kept","detail":"sweep: running again","ts":"2026-12-10T13:18:28Z","tsn":1796908708024847735}
