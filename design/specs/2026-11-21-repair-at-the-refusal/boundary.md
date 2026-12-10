@@ -123,6 +123,16 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
   land in the same publish as the stamps. Exit 2 (the mod is not past the blind challenge) is no error. Any other exit
   is written in the result's `testq_error`, and the stamps still land. Pyrelands, 2026-11-29: it reached Stage 6 with 4
   takeable checks and no block, and `selftest_stage6_checks.py` went red on main; four hand resyncs came before.
+- **cert-refusal-waits-for-repair-landing.** `_tick` resolves pending form-repair landings (`resolve_landings`) once
+  before `decide()` runs. While the code the tick runs does not hold the finished repair's tip (or the landing cannot
+  be read), `cert_rerun_decide` owes no new form repair and books no `"did not hold"` system fault, and `landing_wait`
+  keeps the row on `repairing:` with no `need` line without launching a second repair run. Once the running code holds
+  the tip, `landed_at` is written before `decide()`, so a certificate refusal that genuinely persists on the fixed code
+  books one `"did not hold"` fault and starts one new repair run. Evidence:
+  `RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_FOUR` (2026-12-10 PST): WreckedMachines's repair runs
+  TWO and THREE ended `done` (`landing: true`) while the dispatch clone ran verified pointer `b8c434fe053d`; on the
+  same tick `repair_sync` marked each done, `cert_rerun_decide` ran before `landing_wait`, booked a false `"did not
+  hold"` fault, and immediately owed and launched the next repair run.
 
 ## LIMITS
 

@@ -862,6 +862,158 @@ def t_a_card_look_waits_for_the_push_of_its_commit():
           "(rc=%s, unit=%s, started=%s, %s)" % (rc2, unit2, len(started), text2))
 
 
+def t_cert_refusal_waits_for_repair_landing():
+    """RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_FOUR (2026-12-10 PST): WreckedMachines's form repair
+    runs TWO and THREE ended done (`landing: True`) while the dispatch clone ran the older verified pointer. On the
+    same tick `repair_sync` marked the repair done, `decide()` ran `cert_rerun_decide` before `form_repair_step` ->
+    `landing_wait`, saw the certificate still stale under the old pointer code, called `FF.owe_repair`, booked a false
+    'did not hold' system fault, and immediately owed and launched the next repair run without ever reaching
+    `landing_wait`. Promise: `_tick` resolves pending form-repair landings before `decide()`; while the running code
+    does not hold the tip (or cannot be read), `cert_rerun_decide` owes no repair and books no fault, and the row waits
+    on `repairing:` with no `need` line; once the running code holds the tip, `landed_at` is set before `decide()`, so
+    a refusal that genuinely persists on the fixed code books one 'did not hold' fault and starts the next repair."""
+    import shutil
+    from unittest.mock import patch
+    import control as C
+
+    mod = "FakeFlow"
+    cert_rows = {"ok": False, "rows": [{"bar": "bar_a", "test": "T_A", "status": "REFUSED",
+                                        "clause": "ran_on_this_build", "observed": "old build",
+                                        "would_pass": "build b", "smallest_fix": "certificate FakeFlow --run"}]}
+    key = MD.stale_key(cert_rows)
+    why_cert = MD.JC.summary(cert_rows) + "; bar_a/T_A ran_on_this_build: old build"
+    said = ("%s: blind cycle 1: waiting on its certificate, which refuses (%s); nothing goes in until "
+            "`maturation.py certificate %s --to blind_challenge` exits 0. Smallest fix: "
+            "certificate FakeFlow --run; the certificate rerun rm-cert-rerun-x left its own build stale "
+            "(a decider that changes what it reads?); the step never reruns the same build" % (mod, why_cert, mod))
+    base_state = {
+        "mods": {
+            mod: {
+                "cert_rerun": {"key": "prior-key", "unit": "rm-cert-rerun-x", "at": NOW - 600,
+                               "failed": None, "tries": 1},
+                "form_repairs": [{
+                    "fp": FF.fingerprint(said), "what": FF.what_of(said), "text": said,
+                    "where": "%s certificate" % mod, "book": "cert_rerun", "key": key,
+                    "at": NOW - 500, "state": "running", "unit": "rm-detached-repair-1",
+                    "item": "RIMMANDRAKE_REPAIR_FAKEFLOW_FORM_REFUSAL_AT_THE_RUN_TWO", "seen": 1,
+                }],
+            }
+        }
+    }
+    fact_refusing = {
+        mod: {
+            "mod": mod, "stage": "blind_challenge", "version": "0.1.0", "cycle": 1, "visit_first": 1,
+            "owed": "cycle", "live_units": [], "exit": {}, "certificate": cert_rows,
+            "cert_rerun_result": {"unit": "rm-cert-rerun-x", "ok": False, "published": "1111aaaa",
+                                  "key_after": key, "error": None},
+        }
+    }
+    fact_ok = {
+        mod: {
+            "mod": mod, "stage": "blind_challenge", "version": "0.1.0", "cycle": 1, "visit_first": 1,
+            "owed": "cycle", "live_units": [], "exit": {}, "certificate": {"ok": True, "rows": []},
+            "cert_rerun_result": {"unit": "rm-cert-rerun-x", "ok": False, "published": "1111aaaa",
+                                  "key_after": key, "error": None},
+        }
+    }
+    d = tempfile.mkdtemp(prefix="cert_landing_wait_")
+    try:
+        def run_case(st_case, facts_seq, landings_seq):
+            repair_calls = []
+            landing_calls = []
+            idx = [0]
+
+            def rl(root, cfg, m, recs, kind="form", item=None):
+                repair_calls.append((m, kind, len(recs)))
+                return True, "DETACHED rm-detached-repair-%d" % (len(repair_calls) + 1), \
+                    "rm-detached-repair-%d" % (len(repair_calls) + 1)
+
+            def landing_fn(rec):
+                landing_calls.append(dict(rec))
+                return landings_seq[idx[0]]
+
+            cfg = {"enabled": True, "advancing": [mod], "cap_tokens": 1000000}
+            rds = []
+            with (patch.object(MD, "sdir", return_value=d),
+                  patch.object(MD, "read_state", return_value=st_case),
+                  patch.object(MD.OH, "load", side_effect=dict),
+                  patch.object(C, "heartbeat", return_value=None),
+                  patch.object(C, "queue_apply", side_effect=list),
+                  patch.object(MD.PC, "state", return_value={}),
+                  patch.object(MD.PC, "off", return_value=None),
+                  patch.object(MD, "execute", return_value=[])):
+                for step_i, facts_i in enumerate(facts_seq):
+                    idx[0] = step_i
+                    fx = {
+                        "autonomy": False,
+                        "facts": lambda f=facts_i: f,
+                        "record": lambda u: {"status": "finished"},
+                        "live": lambda rec: "running",
+                        "repair_launch": rl,
+                        "repair_landed": landing_fn,
+                        "account": lambda: (True, "test"),
+                        "releases": lambda: ([], 0),
+                        "pause": lambda now: {},
+                        "pins": dict,
+                        "known": set,
+                        "code": lambda: "code1",
+                        "convergence": lambda root, rd: None,
+                        "clone": lambda: (0, 0),
+                        "clone_head": lambda: "a" * 40,
+                        "sync_clone": lambda: "sync: IN SYNC",
+                    }
+                    rds.append(MD.tick(d, cfg, True, fx=fx, now=NOW + step_i * 60))
+            return rds, repair_calls, landing_calls
+
+        # Case 1: repair ended, pointer behind (False), then unreadable (None), then fixed code holds tip (True) and
+        # certificate now passes -> 0 faults, 0 second repairs, 1 landing call per behind/unreadable/caught-up tick.
+        st1 = json.loads(json.dumps(base_state))
+        rds1, calls1, lcalls1 = run_case(
+            st1,
+            [fact_refusing, fact_refusing, fact_ok],
+            [(False, "the code this tick runs (b8c434fe053d) does not hold a93a2e5afb64"),
+             (None, "could not look: git merge-base: boom"),
+             (True, "the code this tick runs (a93a2e5afb64) holds a93a2e5afb64")],
+        )
+        s1 = st1["mods"][mod]
+        r_behind, r_unreadable, r_ok = (rd["mods"][mod] for rd in rds1)
+        check(len(s1["form_repairs"]) == 1 and s1["form_repairs"][0].get("state") == "done"
+              and s1["form_repairs"][0].get("landed_at") == NOW + 120
+              and RV.faults(s1) == 0 and not calls1 and len(lcalls1) == 3,
+              "cert-refusal-waits-for-repair-landing: behind and unreadable wait without booking 'did not hold' or "
+              "launching a second repair (repairs=%d, faults=%d, calls=%d, landing_calls=%d, landed_at=%s)" % (
+                  len(s1["form_repairs"]), RV.faults(s1), len(calls1), len(lcalls1),
+                  s1["form_repairs"][0].get("landed_at")))
+        check(r_behind.get("decision") == "repairing" and "b8c434fe053d" in str(r_behind.get("why"))
+              and not r_behind.get("need") and r_unreadable.get("decision") == "repairing"
+              and "could not look" in str(r_unreadable.get("why")) and not r_unreadable.get("need")
+              and r_ok.get("decision") != "repairing",
+              "cert-refusal-waits-for-repair-landing: rows read repairing with reason and no need while waiting, "
+              "then resume once fixed code holds tip (%s, %s, %s; needs=%r,%r)" % (
+                  r_behind.get("decision"), r_unreadable.get("decision"), r_ok.get("decision"),
+                  r_behind.get("need"), r_unreadable.get("need")))
+
+        # Case 2 (stays green): once the running code DOES hold the tip (True), a certificate refusal that genuinely
+        # persists on the fixed code still books 1 'did not hold' fault and starts the next repair run.
+        st2 = json.loads(json.dumps(base_state))
+        rds2, calls2, _ = run_case(
+            st2,
+            [fact_refusing, fact_refusing],
+            [(False, "the code this tick runs (b8c434fe053d) does not hold a93a2e5afb64"),
+             (True, "the code this tick runs (a93a2e5afb64) holds a93a2e5afb64")],
+        )
+        s2 = st2["mods"][mod]
+        causes2 = [f.get("cause") for f in s2.get("system_faults") or []]
+        check(RV.faults(s2) == 1 and causes2 and "did not hold" in causes2[-1]
+              and len(s2["form_repairs"]) == 2 and s2["form_repairs"][0].get("landed_at") == NOW + 60
+              and s2["form_repairs"][1].get("state") == "running" and len(calls2) == 1,
+              "cert-refusal-waits-for-repair-landing: a refusal that still fails once the fixed code lands books one "
+              "'did not hold' fault and starts one new repair (faults=%d, repairs=%s, calls=%d)" % (
+                  RV.faults(s2), [x.get("state") for x in s2["form_repairs"]], len(calls2)))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     for t in (t_form_note_repairs_and_continues, t_form_refusal_names_its_repair, t_every_brief_carries_the_repair_line,
               t_a_launch_that_never_started_is_form, t_a_repair_launch_refused_names_the_conductor,
@@ -874,7 +1026,8 @@ def main():
               t_a_pool_refusal_is_a_wait, t_a_pool_refused_repair_launch_spends_no_try,
               t_an_owed_pool_refusal_owes_no_repair, t_a_pool_refused_cert_rerun_starts_again,
               t_a_raced_cert_rerun_publish_starts_again, t_the_cert_rerun_writes_the_derived_testq_blocks,
-              t_a_router_wait_on_the_card_look_is_a_wait, t_a_card_look_waits_for_the_push_of_its_commit):
+              t_a_router_wait_on_the_card_look_is_a_wait, t_a_card_look_waits_for_the_push_of_its_commit,
+              t_cert_refusal_waits_for_repair_landing):
         try:
             t()
         except Exception as e:      # noqa: BLE001  one test's crash is that test's FAIL

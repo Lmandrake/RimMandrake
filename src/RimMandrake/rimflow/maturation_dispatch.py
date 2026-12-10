@@ -3156,6 +3156,13 @@ def cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge", what="the 
     def wait(said):
         if not allow_repair:
             return None     # a mod under OFF never queues a token-spending form repair or second rerun
+        if mod in ((cfg or {}).get("_landing_held") or ()):
+            # A finished form repair's fix is not yet in the code this tick runs (form_fault.landing): never book the
+            # same refusal as "did not hold" or owe a second repair run before landing_wait checks the running code
+            # (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_FOUR).
+            row.pop("need", None)
+            put("certificate", "waiting on its certificate: %s" % (why or f.get("certificate_why") or said))
+            return "decided"
         # never a wait for a hand (form_fault; RIMMANDRAKE_FILE_FLOWWORKS_TICK_NEVER_RERAN_ITS_OWN_CERTIFICATE: FlowWorks
         # sat on this line 80 min, 2026-11-20): the rerun is not repeated on this build, and one repair run is owed
         # with the evidence (form_repair_step starts it; the same evidence after a finished repair counts once)
@@ -5483,8 +5490,9 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             put("bridge_held", "unknown pinned game %r (games: %s)" % (pin_game, _GN.known()))
             return False
         games = [pin_letter]
-    only = dict(switched, **({g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
-        n, ", ".join(full), _GN.show(g), _GN.show("a")) for g in games if g != "a"} if full else {})) or None
+    only_map = dict(switched, **({g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
+        n, ", ".join(full), _GN.show(g), _GN.show("a")) for g in games if g != "a"} if full else {}))
+    only = only_map if only_map else None
     if binds_on:
         vreq = {
             "item": "mod:%s:%s" % (mod, f.get("version") or "current"),
@@ -8095,6 +8103,34 @@ def fault_repair_step(root, cfg, st, rows, now, apply, fx=None):
     return rows
 
 
+def resolve_landings(st, landing, now, mods=None):
+    """Evaluate pending form-repair landings once before decide() runs, so a certificate refusal read on older code
+    never books 'did not hold' or owes a second repair run before landing_wait runs
+    (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_FOUR). Records whose landing returns True get
+    landed_at = now; records still waiting return {mod: (rec, got, why)} for reuse by decide() and landing_wait()."""
+    held = {}
+    if not landing:
+        return held
+    scope = set(mods) if mods is not None else None
+    for mod, s in ((st or {}).get("mods") or {}).items():
+        if scope is not None and mod not in scope:
+            continue
+        if not isinstance(s, dict) or FF.open_repair(s):
+            continue
+        w = FF.landing(s)
+        if not w:
+            continue
+        try:
+            got, why = landing(w)
+        except Exception as e:      # noqa: BLE001  could not look: the mod waits, said
+            got, why = None, "could not look: %s: %s" % (type(e).__name__, e)
+        if got is True:
+            w["landed_at"] = now
+        else:
+            held[mod] = (w, got, why)
+    return held
+
+
 def landing_wait(row, s, launches, landing, now):
     """A repair run that ended done (form_fault.landing) whose fix the code this tick runs does not hold yet: the mod
     launches nothing and its row reads `repairing:` with the reason, a wait that ends by itself when the clone's code
@@ -8116,8 +8152,10 @@ def landing_wait(row, s, launches, landing, now):
     row["repairing"] = line
     if row["mod"] in launches:
         launches = [m for m in launches if m != row["mod"]]
+        row.pop("need", None)
         row.update(decision="repairing", why="%s; it would have launched: %s" % (line, row.get("why") or "-"))
     elif row.get("decision") not in REPAIR_KEEP:
+        row.pop("need", None)
         row.update(decision="repairing", why=line)
     return launches
 
@@ -8813,6 +8851,18 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             print("report_cards: kill splits not read: %s: %s" % (type(e).__name__, e), flush=True)
     lines_said = size_spend_lines(root, cfg, st, now, fx) if apply and aut and (not fx or "spend_lines" in fx) \
         else None
+    # Resolve pending form-repair landings once before decide() so cert_rerun_decide never books "did not hold" or
+    # owes another repair on older pointer code before landing_wait runs.
+    landing_held = resolve_landings(st, landing, now, mods=set(cfg.get("advancing") or ()) | set(off_advancing))
+    if landing_held:
+        cfg = dict(cfg, _landing_held=tuple(sorted(landing_held)))
+        _base_landing = landing
+
+        def landing(rec, _held=landing_held, _base=_base_landing):
+            for w, got, why in _held.values():
+                if w is rec:
+                    return got, why
+            return _base(rec)
     decide_fx = fx if "_root" in fx else dict(fx, _root=root)
     rows, launches = decide(cfg, st, facts, now, account, bridge=fx.get("bridge"), releases=releases, fx=decide_fx)
     if aut:
