@@ -26,7 +26,7 @@
   "test_blob": "028854fb41c42183fdc99a9ee676463df7299dfc"
  },
  "PY_FLOWWORKS_NORTHSTAR": {
-  "at": "2026-12-06T17:25:04Z",
+  "at": "2026-12-10T10:41:17Z",
   "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
   "file": "src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
   "last": "FAIL: 3 failure(s): ['settings RM_MachinerySettings: same field set as the C#', '217 toggles: every registry bool (S.toggles), not the harness floor', 'every Mod Settings field is read by live code (or named in KNOWN_UNREAD with its item)']",
@@ -36,7 +36,7 @@
   ],
   "patch_sha": "e950a1bb60f8dcf2",
   "rc": 1,
-  "test_blob": "789624de83fd234ba56adc5b67b699b69c0a3b8d"
+  "test_blob": "83fda15f7879df672de8fa7b298cd39b4c4d97b2"
  },
  "PY_FLOWWORKS_PIT_DRAW_CENSUS": {
   "at": "2026-12-06T17:22:25Z",
