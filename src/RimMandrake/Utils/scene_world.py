@@ -528,6 +528,9 @@ class RealWorld(object):
         return p
 
     def save(self, path, text, append=False):
+        if os.name != "nt" and re.match(r"^[A-Za-z]:\\", str(path)):
+            import game_paths
+            path = game_paths.win_to_wsl(str(path))
         with open(path, "a" if append else "w", encoding="utf-8") as f:
             f.write(text)
 

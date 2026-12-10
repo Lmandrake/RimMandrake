@@ -579,6 +579,18 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(result['path'],
                          'python3 src/RimMandrake/Utils/range_live.py rehearse Example --game <free-game>')
 
+    def test_wsl_capture_metadata_is_written_beside_the_image(self):
+        from unittest.mock import patch
+        from contextlib import chdir
+        import scene_world, game_paths
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+            destination=Path(tmp)/'capture.png.json'
+            with patch.object(game_paths,'win_to_wsl',return_value=str(destination)) as convert:
+                scene_world.RealWorld().save(r'D:\proof\capture.png.json','{}')
+            self.assertTrue(destination.exists())
+            self.assertEqual(destination.read_text(),'{}')
+            convert.assert_called_once_with(r'D:\proof\capture.png.json')
+
     def test_wsl_scene_connect_uses_relay(self):
         from unittest.mock import patch
         import scene_world

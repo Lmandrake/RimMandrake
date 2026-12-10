@@ -169,3 +169,7 @@ library's faster PLAY arms as rehearsal clocks. The record names the selected
 speed. Rehearsal measures the instrument and writes no mod acceptance verdict;
 a visit and each null interval retain Normal. The interface rejects an alternate
 clock on a visit before loading the range.
+
+**test_wsl_capture_metadata_is_written_beside_the_image** checks the write boundary
+for a Windows picture path in a WSL run. Metadata lands beside the captured image,
+rather than in a filename containing backslashes in the clone's working folder.
