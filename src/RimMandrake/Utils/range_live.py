@@ -83,7 +83,9 @@ def mod_list_stamp(status):
 def runtime_mod_list(game):
     import scene
     _, _, letter = scene._game_key(game)
-    client = scene.WORLD.connect(letter)
+    import scene_world
+    world = scene.WORLD or scene_world.RealWorld()
+    client = world.connect(letter)
     try:
         return mod_list_stamp(client.call('rimworld/get_mod_configuration_status', {}))
     finally:
@@ -97,8 +99,9 @@ def needs_rebuild(previous, current, loaded):
 
 def stage_has_room(meta, save, size):
     try:
+        import scene_stations
         stage = json.loads(Path(meta).read_text())
-        return (Path(save).is_file() and stage.get('schema') == 1 and stage.get('kind') == 'settlement'
+        return (Path(save).is_file() and stage.get('schema') == scene_stations.SCHEMA and stage.get('kind') == 'settlement'
                 and len(stage.get('size', [])) == 2 and all(type(n) is int and n >= size for n in stage['size']))
     except (OSError, ValueError, TypeError):
         return False

@@ -422,13 +422,27 @@ class RangeTests(unittest.TestCase):
         import range_live
         with tempfile.TemporaryDirectory() as tmp:
             meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
-            meta.write_text(json.dumps(dict(schema=1, kind='settlement', size=[464,464])))
+            import scene_stations
+            meta.write_text(json.dumps(dict(schema=scene_stations.SCHEMA, kind='settlement', size=[464,464])))
             self.assertFalse(range_live.stage_has_room(meta, save, 464))
             save.write_text('save exists')
             self.assertTrue(range_live.stage_has_room(meta, save, 464))
             self.assertFalse(range_live.stage_has_room(meta, save, 465))
             meta.write_text('broken')
             self.assertFalse(range_live.stage_has_room(meta, save, 100))
+
+    def test_runtime_list_bootstraps_the_real_world_and_closes_the_read(self):
+        from unittest.mock import Mock, patch
+        import range_live, scene, scene_world
+        client=Mock()
+        client.call.return_value=dict(success=True,loadedSessionMatchesActive=True,restartRequired=False,
+            loadedSessionHash='loaded',activeModCount=1,
+            activeMods=[dict(packageId='core',loadedInSession=True,activeLoadOrder=0)])
+        with patch.object(scene,'WORLD',None), patch.object(scene,'_game_key',return_value=('Steve1','steve.a','a')), \
+             patch.object(scene_world,'RealWorld') as world:
+            world.return_value.connect.return_value=client
+            self.assertEqual(range_live.runtime_mod_list('Steve1')['packages'],['core'])
+        client.close.assert_called_once()
 
     def test_loaded_mod_list_is_measured_and_invalidates_reuse(self):
         import range_live
