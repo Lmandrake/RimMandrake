@@ -8492,3 +8492,12 @@ Outcome: CLEAN
 - what: Read `ThinkTreeDefs_UtilityCreatures.xml` whole alongside `selftest_utilitycreatures_command_think_order.py` (`METRICS[command_think_order]: cases_read=3 worst_faults=0 limit=0`, RC=0) and `selftest_utilitycreatures_species_defs.py` (`cases_read=17 worst_faults=0 limit=0`, RC=0). Verified `RM_UtilityCreatures_Command` inserts `JobGiver_RM_UtilityCommand` at `Animal_PreMain` (priority 90) and `RM_UtilityCreatures_Behavior` inserts `JobGiver_RM_UtilityNature` at `Animal_PreWander` (priority 90) with valid XML and matching C# class names. Marked `ThinkTreeDefs_UtilityCreatures.xml` clean at `b97a7d4f05c`, confirmed `fresh_reader.py holds` exited 0 and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`, and ran `visit_fix_reads.py complete UtilityCreatures 1 c830b2e83c0f434c914fa00b6169097d09fa33bb --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
 - landed: main (1 clean record, fix_reviews.jsonl sound entry, and this log entry)
 - machine: nothing
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_1D63BDF7803A_BESIDE_VISIT   Thu Dec 10 12:29:28 PST 2026
+- files: src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs, src/RimMandrake/UtilityCreatures/Source/Kernel/RM_UtilityTypes.cs, src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs, src/RimMandrake/UtilityCreatures/Source/SelfTest/OrderKernelChecks.cs, src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_reader_repairs.py, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py, src/RimMandrake/UtilityCreatures/validation.py (all 11 already held fresh-read or FLAGGED records)
+- result: CLEAN
+- what: Verified `fresh_reader.py holds 1d63bdf7803ad2e75508e06922fc09f5f8efa11d` exits 0 (9 fresh reads already complete, 2 FLAGGED) and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`. Ran `visit_fix_reads.py complete UtilityCreatures 1 1d63bdf7803ad2e75508e06922fc09f5f8efa11d --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
+- landed: main (fix_reviews.jsonl sound entry and this log entry)
+- machine: nothing
