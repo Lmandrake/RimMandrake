@@ -140,15 +140,30 @@ def a1(b):
     return v, ["scanned %s" % r.get("scanned"), "game version %s" % gv] + lines
 
 
+# S1 looks at the wrecks: the roster kinds that are vehicles, walkers, ships and scrap, not ruin walls, cargo or fences
+# (a 1.7 quicktest map on 2026-12-09 held 406 Wall of 572 junk things, J20261210T054201Z-62508f).
+WRECK_KINDS = ("speeder_hulk", "military_hulk", "walker_and_war_droid", "fallen_assault_walker", "ship_wreck", "machine_scrap",
+               "fresh_ship_chunk", "fresh_fall", "biome_wrecks", "injection_wrecks")
+
+
+def wreck_defs():
+    with open(ROSTER, encoding="utf-8") as f:
+        return {x for k in json.load(f)["kinds"] if k["id"] in WRECK_KINDS for x in k["defs"]}
+
+
+def look_points(rows):
+    """list_things rows -> [(x, z, def)] of the wrecks among them, or of every row when no wreck stands. A row carries
+    its cell as top-level x and z (JawaBenchTerrainTools.ThingListRow). Pure."""
+    pts = [(int(t["x"]), int(t["z"]), str(t.get("def"))) for t in rows
+           if isinstance(t, dict) and t.get("x") is not None and t.get("z") is not None]
+    wd = wreck_defs()
+    return [p for p in pts if p[2] in wd] or pts
+
+
 def junk_points(b):
     _, _, family = roster()
     r = b.call("jawa/list_things", defName=",".join(sorted(family)), limit=20000) or {}
-    out = []
-    for t in (r.get("things") or []) if isinstance(r, dict) else []:
-        p = t.get("position") or {}
-        if isinstance(p, dict) and p.get("x") is not None and p.get("z") is not None:
-            out.append((int(p["x"]), int(p["z"]), str(t.get("def"))))
-    return out
+    return look_points((r.get("things") or []) if isinstance(r, dict) else [])
 
 
 def shot(b, x0, z0, root, name):
@@ -184,8 +199,8 @@ def s1(b):
     if not wait_map(b):
         return "UNMEASURED", ["no current map answered within 120 s"]
     pts = junk_points(b)
-    if len(pts) < MIN_JUNK:
-        return "UNMEASURED", ["only %d junk things with a position: nothing to look at" % len(pts)]
+    if not pts:
+        return "UNMEASURED", ["no junk thing with a cell: nothing to look at"]
     x0, z0 = densest_window([(x, z) for x, z, _ in pts], SHOT_W, SHOT_H)
     inside = sorted(d for x, z, d in pts if x0 <= x < x0 + SHOT_W and z0 <= z < z0 + SHOT_H)
     b.call("rimworld/set_time_speed", speed=0)
@@ -242,6 +257,12 @@ def selftest():
     got_n = sum(1 for x, z in pts if win[0] <= x < win[0] + 12 and win[1] <= z < win[1] + 8)
     print("%s  the play-zoom window holds the densest cluster (got %s, %d things)" % ("ok  " if got_n == 5 else "FAIL", win, got_n))
     bad += got_n != 5
+    wd = sorted(wreck_defs())
+    rows = [{"def": "Wall", "x": 10 + i, "z": 10} for i in range(12)] + [{"def": wd[0], "x": 100 + i, "z": 100} for i in range(3)]
+    pts = look_points(rows)
+    print("%s  rows give their top-level x, z and the look follows the wrecks, not the walls (got %s)"
+          % ("ok  " if pts and all(d == wd[0] for _, _, d in pts) and pts[0][:2] == (100, 100) else "FAIL", pts[:1]))
+    bad += not (pts and all(d == wd[0] for _, _, d in pts) and pts[0][:2] == (100, 100))
     for name, things, want in cases:
         got = judge(things, kept, cut)[0]
         print("%s  %s (got %s)" % ("ok  " if got == want else "FAIL", name, got))
