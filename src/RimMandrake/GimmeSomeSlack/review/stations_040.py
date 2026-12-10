@@ -8,8 +8,9 @@ Everything sits on the free middle ground of the walk map (x 100-172, z 104-139)
 15-17 (z >= 143), 28 (x >= 175) and the map's title label at (115, 108). Each plot is read first: a plot that holds a building or a
 pawn is not staged (COULD NOT LOOK). The plants of the 5 rows south of each plot are cleared too: a tall jungle tree there draws over
 the plot (the first walk save of 0.4.0 hid the pond line of station 50 behind the trees of rows 114-117).
-  49  shock floor laid like a floor: two strips of RM_ShockFloor across a path, each on a battery and a power switch. North strip:
-      switch closed, the floor sparks and zaps a crosser (the message names the body). South strip: switch open, dead and harmless.
+  49  shock floor laid like a floor: two strips of RM_ShockFloor across a path, each on a battery and a power switch. South strip
+      (row FZ + 2; z grows northward): switch closed, the floor sparks and zaps a crosser (the message names the body). North strip
+      (row FZ + 6): switch open, dead and harmless.
   50  a live wire electrifies water: two cut overhead wires, each from a battery-fed mast; one falls into a fresh-water pond, one
       into a strip of shallow sea. The water around the live tips is electrified (inspect: 'Electrified: live wire at ...'), and
       the sea's reach is longer than the pond's. A switch in the pond line cuts it.
@@ -176,11 +177,11 @@ def read(B):
 
 def signs(B):
     ops = [RM.sign_book(FX - 1, FZ + 8, "49", "Shock floor zaps crossers",
-                        look="Two strips of shock floor across the path, laid cell by cell like a floor. North strip: its power switch is closed, the floor sparks. South strip: switch open, dark.",
-                        do="Draft a colonist across the north strip: zapped, and the message names who and how it hit them. Cross the south strip: nothing. Close its switch: it sparks too."),
+                        look="Two strips of shock floor across the path, laid cell by cell like a floor. South strip: its power switch is closed, the floor sparks. North strip: switch open, dark.",
+                        do="Draft a colonist across the south strip: zapped, and the message names who and how it hit them. Cross the north strip: nothing. Close its switch: it sparks too."),
            RM.sign_book(WX - 1, WZ + 9, "50", "Live wire electrifies water",
-                        look="Two cut overhead wires. The live half of the north one lies in a fresh-water pond, the south one in shallow sea. The water near each live tip crackles; inspect a water cell: 'Electrified: live wire at ...'. The sea carries it farther than the pond.",
-                        do="Open the power switch beside the north battery: the pond stops crackling at once. Walk a colonist into the sea strip: shocked."),
+                        look="Two cut overhead wires. The live half of the south one lies in a fresh-water pond, the north one in shallow sea. The water near each live tip crackles; inspect a water cell: 'Electrified: live wire at ...'. The sea carries it farther than the pond.",
+                        do="Open the power switch beside the south battery: the pond stops crackling at once. Walk a colonist into the sea strip: shocked."),
            RM.sign_book(JX - 1, JZ + 10, "51", "Wire work is a colonist job",
                         look="Three masts, no wire between them; a charged battery at the west one.",
                         do="Select the west mast, Link wire to the middle one: a colonist walks over and strings it; the middle mast is powered only then. Unlink it: a job again, and power flows until the wire is down.")]
