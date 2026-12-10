@@ -212,6 +212,35 @@ def t_a_clone_stays_when_return_is_unsafe():
         assert returned["status"] == "kept" and "fetch" in returned["reason"] and clone.is_dir(), returned
 
 
+def t_a_job_that_starts_during_preservation_keeps_the_clone():
+    import job_clone_return as J
+
+    with job_fixture() as (job, clone, _):
+        (clone / "tracked").write_text("unpublished work\n")
+        other = job.parent / "late"
+        other.mkdir()
+        (other / "cwd.txt").write_text(str(clone))
+        unit = "rm-gemini-job-late.service"
+        save_patch = J.save_patch
+
+        def save_then_start_job(*args):
+            save_patch(*args)
+            os.environ["TEST_JOB_UNITS"] = f"{unit} loaded active running late job\n"
+
+        with patch.object(J, "save_patch", side_effect=save_then_start_job):
+            returned = run_job(codex, job, clone)["clone_return"]
+        assert returned["status"] == "kept" and unit in returned["reason"] and clone.is_dir(), returned
+        assert Path(returned["patch"]).is_file(), returned
+
+
+def t_codex_substitutes_paths_literally():
+    with job_fixture() as (job, clone, _):
+        literal = clone.with_name("work-{job}")
+        clone.rename(literal)
+        (job / "cwd.txt").write_text(str(literal))
+        run_job(codex, job, literal)
+
+
 def t_a_borrowed_directory_stays():
     for runner in (codex, gemini):
         with job_fixture() as (job, clone, _):
@@ -346,7 +375,8 @@ def t_gemini_model_txt_admits_listed_claude_and_refuses_unknown():
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
                  t_job_end_return_survives_hook_cleanup_failure, t_an_object_lender_stays_for_its_borrower,
-                 t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
+                 t_a_job_that_starts_during_preservation_keeps_the_clone,
+                 t_codex_substitutes_paths_literally, t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
                  t_whole_job_clones_fetch_current_source, t_codex_entry_point_passes_the_named_sandbox,
                  t_gemini_continues_after_progress, t_a_resumed_gemini_job_preserves_earlier_rounds,
                  t_an_active_job_in_another_root_keeps_its_assigned_clone,

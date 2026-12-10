@@ -4,6 +4,7 @@ CODEX, BURN BABY BURN!"). Usage: run_codex_job.py <job folder>. The job folder h
 item.txt (the ledger item). It may hold sandbox.txt (codex_lane.SANDBOXES). It receives clone.txt, result.json, events.jsonl, spend.json, done.json and a patch.diff when there are worktree changes.
 Uses the Codex lane's clone and transport. In whole mode the agent publishes its own work."""
 import os
+import re
 import sys
 
 import fulltext
@@ -60,7 +61,8 @@ def run(job, *, canary=None):
         else:
             rules = RULES_WHOLE if os.path.exists(os.path.join(job, "whole.txt")) else RULES
             with open(os.path.join(job, "prompt.md"), encoding="utf-8") as f:
-                prompt = (f.read() + rules).replace("{clone}", clone).replace("{job}", job)
+                paths = {"{clone}": clone, "{job}": job}
+                prompt = re.sub(r"\{(?:clone|job)\}", lambda match: paths[match[0]], f.read() + rules)
             sb = CL.job_sandbox(job)
             named = {}
             for name in ("model", "effort"):    # a climb's step names them (whole_jobs.run writes the files)
