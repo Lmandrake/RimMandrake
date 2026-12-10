@@ -1,0 +1,2 @@
+A ledger item with no home (list_home: no home) passes the one-mod advancing gate, because one_mod_rule.game_mods reads the run's mod from its spec and a homeless item's bundle names none. On 2026-12-09 the SCALD_MECHANICS_1 bundle ran live TerminalBiomes game work while TerminalBiomes was off mod_pipeline.advancing; only the fresh reader refused. Before live work on an item, read rimflow show <ID> for its home and ./pipe show for the advancing list; give a homeless item its mod: home with rimflow home <ID> --home mod:<Mod> --group <slug>.
+item: SCALD_MECHANICS_1
