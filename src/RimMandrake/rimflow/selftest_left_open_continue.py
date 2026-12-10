@@ -487,8 +487,10 @@ def test_launch_records_opt_in():
     import run_host
     bind = run_host.bind_account
     try:
-        # the login at launch is the test's own reading: ./publish refuses a check that reads the live account
-        with patch.object(run_host, "bind_account", side_effect=lambda picked: bind(picked, lambda: "system")):
+        # the login at launch is the test's own reading: ./publish refuses a check that reads the live account. It
+        # follows the picked account, which comes from the machine (SteveDesktop picks "steven": a fixed "system" was
+        # refused there, red on origin/main 2026-12-10)
+        with patch.object(run_host, "bind_account", side_effect=lambda picked: bind(picked, lambda: picked or "system")):
             rc, text = DH.launch("BENCH", ITEM, "Build it.", "opus", None, 5, now=T0 + 5000, runner=runner,
                                  known={ITEM}, clone=clone, events_dir=os.path.join(TMP, "events"),
                                  skip_launch_checks="selftest", extra={"continue_on_cap": 2})
