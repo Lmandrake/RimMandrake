@@ -481,8 +481,8 @@ def t_pilot_owner_only():
 def t_probe_once_per_process():
     """OPS_STEVE_FEED_IDLE_LANE_HURP: a fill whose pick names a chain modcheck no longer declares ranks twice, and each
     ranking ran gapprobe.py again on the same inputs (FlowWorks: 2 probes of 78 s in one 224 s fill_plan, 2026-12-10).
-    probe answers once per process for one (HEAD, mod, items, since); a new HEAD, other inputs or a blind answer run it
-    again."""
+    probe answers once per process for one (src tree at origin/main, mod, items, since); a new tree, other inputs or a
+    blind answer run it again."""
     import subprocess
     calls, head = [], ["h1"]
 
@@ -495,28 +495,28 @@ def t_probe_once_per_process():
         return subprocess.CompletedProcess(cmd, 0, out, "")
 
     def g(*args):
-        return head[0] and head[0] + "\n" if args[:2] == ("rev-parse", "HEAD") else None
+        return head[0] and head[0] + "\n" if args[:2] == ("rev-parse", "origin/main:src") else None
 
     G._PROBE_MEMO.clear()
     try:
         with patch.object(G.subprocess, "run", run), patch.object(G, "git", g):
             a = G.probe(MOD, {"X": "t"}, ["s1"])
             b = G.probe(MOD, {"X": "t"}, ["s1"])
-            check(len(calls) == 1 and a == b, "the same inputs at one HEAD run gapprobe once: %d runs" % len(calls))
+            check(len(calls) == 1 and a == b, "the same inputs at one src tree run gapprobe once: %d runs" % len(calls))
             b["chains"].append("mutated")
             check(G.probe(MOD, {"X": "t"}, ["s1"])["chains"] == ["alpha"], "a caller's edit never reaches the memo")
             G.probe(MOD, {"X": "t"}, ["s2"])
             check(len(calls) == 2, "another since runs it again: %d runs" % len(calls))
             head[0] = "h2"
             G.probe(MOD, {"X": "t"}, ["s1"])
-            check(len(calls) == 3, "a new HEAD runs it again: %d runs" % len(calls))
+            check(len(calls) == 3, "a new src tree at origin/main (a code commit) runs it again: %d runs" % len(calls))
             G.probe(MOD, {"BLIND": "t"}, [])
             out = G.probe(MOD, {"BLIND": "t"}, [])
             check(len(calls) == 5 and out.get("blind"), "a blind answer is never kept: %d runs" % len(calls))
             head[0] = None
             G.probe(MOD, {"X": "t"}, ["s1"])
             G.probe(MOD, {"X": "t"}, ["s1"])
-            check(len(calls) == 7, "no HEAD to key on: no memo, every call runs: %d runs" % len(calls))
+            check(len(calls) == 7, "no src tree to key on: no memo, every call runs: %d runs" % len(calls))
 
             head[0] = "h3"
             a = G.probe(MOD, {"X": "alpha"}, ["s1"])

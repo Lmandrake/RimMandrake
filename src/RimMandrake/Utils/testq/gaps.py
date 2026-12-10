@@ -237,20 +237,23 @@ _PROBE_MEMO = {}
 
 def probe(mod, items, since):
     """-> gapprobe.py's answer {"chains", "offline", "item_chains", "changed"}, or {"blind": why}.
-    Answered once per process for one (HEAD, mod, items, since): a fill whose pick names a chain modcheck no longer
-    declares ranks again (testq.fill_rank_declared), and each FlowWorks probe takes 78 s (2 of 224 s in one fill_plan,
-    2026-12-10, OPS_STEVE_FEED_IDLE_LANE_HURP). The danger of a memo is a stale answer: the key holds HEAD, so a commit
-    in this checkout runs the probe again; a blind answer is never kept; with no HEAD to read nothing is kept. An
-    uncommitted edit of this checkout during one process is not seen (the dispatch clone changes only before the tick,
-    at verified_pointer sync)."""
+    Answered once per process for one (src tree at origin/main, mod, items, since): a fill whose pick names a chain
+    modcheck no longer declares ranks again (testq.fill_rank_declared), and each FlowWorks probe takes 78 s (2 of 224 s
+    in one fill_plan, 2026-12-10, OPS_STEVE_FEED_IDLE_LANE_HURP). The danger of a memo is a stale answer. The answer
+    reads this checkout's code and `since..origin/main`, so the key holds the src tree at origin/main: a code commit runs
+    the probe again, while the ledger and data commits that move the dispatch clone's HEAD every few minutes do not (a
+    HEAD key missed on them, measured 2026-12-10). A blind answer is never kept; with no tree to read nothing is kept. An
+    uncommitted edit of this checkout during one process is not seen (the dispatch clone's code changes only before the
+    tick, at verified_pointer sync); a stale answer lives at most one process, one fill or one steward pass.
+    """
     script = os.path.join(HERE, "gapprobe.py")
     if not os.path.isfile(os.path.join(HERE, "..", "modcheck", "cli.py")):
         return {"blind": "no modcheck in this checkout (a sparse dispatch clone needs src/RimMandrake/Utils/modcheck)"}
     if not mod_dir_rel(mod):
         return {"blind": "no source for %s in this checkout" % mod}
     stdin = json.dumps({"mod": mod, "items": items, "since": since}, sort_keys=True)
-    head = (git("rev-parse", "HEAD") or "").strip()
-    key = (head, stdin) if head else None
+    tree = (git("rev-parse", "origin/main:src") or "").strip()
+    key = (tree, stdin) if tree else None
     if key in _PROBE_MEMO:
         return json.loads(_PROBE_MEMO[key])
     try:
