@@ -13,3 +13,15 @@ Divergent work: anything that extends the current vision of ColdStorage. Each en
   - a built chiller offers an Ideology style choice like the chamber (the `DRINKS_CHILLER_FIX_COMPS_DROP_STYLEABLE` check).
 - **Why not now:** the owner's game-work pause (2026-11-27, 2026-11-29: Pyrelands and FlowWorks advance; every other mod's game work waits). ColdStorage 0.1.0 is open with no locked design.
 - **Moved whole from the ledger 2026-12-01** by the Workshop Pipeline's Shape run (seat BENCH): the item's title ("was not built") was overtaken by `b7e5a76822c`; only its in-game checks stayed open, and a mod keeps its own open work (CLAUDE.md §Mods keep their own state).
+
+## Built extras moved to the next version at Designer stage 2 (2026-12-10, run rm-role-designer-1796924895, record.json d_extras_to_next_version)
+Each one ships in 0.1.0 switched off behind a Mod Setting that defaults off, labelled as next version; its switch-off ticket (with its acceptance test) is written at Designer stage 3.
+- **Salt-crust** (RM_SaltCrustMeat/Fish bills, RM_SaltCrusted* goods): meat and fish packed in salt keep until the crust is broken. Not the root: a second seal on the resin seal's engine, not named in his words; salt comes only from VCE or Terminal Biomes. First candidate to return if his walk finds seals missing on a treeless map.
+- **Sand-drying box** (RM_SandDryingBox, RM_SandDried*): dries food when it is hot outdoors. Not the root: slow-rot preservation, not a seal, not named by him.
+- **Brine crock** (RM_BrineCrock, RM_Pickled*): pickles food to rot at 0.05 of normal. Not the root: slow-rot preservation, not a seal, not named by him.
+- **Frost aging** (CompColdAging, frost-aged delicacies at or below -25 C for 15 cold days): Not the root: a second taste route beside seal aging. Its ticket adds the Mod Setting it lacks today.
+- **Evaporative crock** (RM_EvaporativeCrock): pre-power cold in dry air. Not the root: the powered units carry cold storage from the first powered research.
+
+## Idea: a pawn frozen in carbonite (Designer stage 2, 2026-12-10, record.json d_carbonite_food_only)
+- **What the player would see:** a prisoner or a downed pawn frozen into a carbonite slab that holds them unchanged and can be thawed, the most famous canon use of carbonite.
+- **Why not now:** 0.1.0 reads his "the famous canon carbonite storage" as the built food press; a pawn slab holds people, not food, and sits beside vanilla's cryptosleep casket. Not designed, not built. Acceptance test: none, an undesigned idea.

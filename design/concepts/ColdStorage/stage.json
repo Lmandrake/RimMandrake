@@ -37,10 +37,17 @@
     "ref": "run rm-role-designer-1796924607",
     "stage": 1,
     "tokens": 305607
+   },
+   {
+    "at": "2026-12-10T17:55:19Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796924895",
+    "stage": 2,
+    "tokens": 360931
    }
   ],
   "reserve": 60000,
-  "spent": 1891739
+  "spent": 2252670
  },
  "history": [
   {
@@ -84,6 +91,18 @@
    "stage": 2,
    "what": "close",
    "why": "run rm-role-designer-1796924607: stage 1 done"
+  },
+  {
+   "at": "2026-12-10T17:49:30Z",
+   "stage": 2,
+   "what": "open",
+   "why": "run rm-role-designer-1796924895, stage 2, budget 4000000"
+  },
+  {
+   "at": "2026-12-10T17:55:21Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run rm-role-designer-1796924895: stage 2 done"
   }
  ],
  "item": "COLDSTORAGE_DESIGN_FIRST_TOUCH",
@@ -184,12 +203,41 @@
    "run": "rm-role-designer-1796924607",
    "stage": 1,
    "summary": "The user answered a_root by card (OWNER:1796923983310841817, 2026-12-10 17:33Z). He rejected the fridge-only sentence and typed: \"Stasis and seals. This should also have the famous canon carbonite storage.\" He picked 'Move into Cold Storage' for the units. The root is now his words plus their reading: Cold Storage 0.1.0 keeps food by the means of a Star Wars world, which are its own powered cooling units (the RimFridge replacement), stasis, seals with aging, and canon carbonite freezing. It loads and works by itself. Record changes: a_root is answered. The superseded agent decision d_ladder_home is deleted and replaced by d_units_move_into_coldstorage. Carbonite (RSW_CarbonFreezing.xml, today in Cuisine) and the encasing engine come into scope (inv_carbonite_freezing is new). code_home.json now claims both Cuisine files until the build moves them. c_root_fridge_or_whole_line and c_rm_tier_alone_no_powered_fridge are resolved. Two items are open for stage 2. First, c_tier_after_move (core): SW units and carbonite in an RM-tier package break 'one mod may not straddle'. The agent's position is that the mod moves to the RimStarWars tier; the MayRequire, ModsConfig and def-rename costs are still to weigh. Second, c_built_extras_load_on: frost aging, sand-dry, brine and salt-crust are tested against the root. The Rakatan casket skin in Cuisine is an edge, because 'stasis' is now in the root."
+  },
+  {
+   "at": "2026-12-10T17:55:20Z",
+   "inputs": {
+    "exam": null,
+    "floor": null,
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a4e689883baa2a6a17e4c9a167d62ec9fb4964c4a71d771d6258bbe3b7e99189",
+    "scenes": null,
+    "sheet": null,
+    "tree": null
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_dialogue.md": "57cb590a87a5403719363a5ef4c5ccf1386c21cc0dea7f29b2115fee13f556a4"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "4ad6cbca8e32af12abe7084b05eb67e84f273ce1",
+    "floor": "4ad6cbca8e32af12abe7084b05eb67e84f273ce1",
+    "root": "4ad6cbca8e32af12abe7084b05eb67e84f273ce1",
+    "scenes": "4ad6cbca8e32af12abe7084b05eb67e84f273ce1",
+    "sheet": "4ad6cbca8e32af12abe7084b05eb67e84f273ce1",
+    "tree": "4ad6cbca8e32af12abe7084b05eb67e84f273ce1"
+   },
+   "run": "rm-role-designer-1796924895",
+   "stage": 2,
+   "summary": "Stage 2 settled both open items without an ask. (1) c_tier_after_move, core: the whole mod becomes RimStarWars tier (d_tier_rimstarwars): mandrake.rsw.coldstorage in src/RimStarWars/ColdStorage, RSW_ defs, with the cooling ladder and carbon-freezing press moved in from Cuisine. His card gave this call to the Designer; he bought 'one mod, one folder' (no engine/content split) and passed over generic names, and canon carbonite cannot be generic. Costs measured 2026-12-10: 67 RM_ defNames renamed, 82 MayRequire references in Cuisine, TheSump and StructureInjectionsRUT, his ModsConfig and the manifests; cheapest now, before the world savegame freezes defNames. (2) c_built_extras_load_on: by the first-version rule the resin seal stays (sap is his named seal; it carries seals and aging); salt-crust, sand-drying, brine, frost aging and the evaporative crock go to the next version behind default-off settings (switch-off tickets at stage 3), listed in version/next_version/README.md. Edges recorded: Cuisine's Rakatan casket and RUT's vault loot stay neighbours (stasis in 0.1.0 is the ancient locker); carbonite is food only, a pawn frozen in carbonite is a next-version idea (d_carbonite_food_only), for the Conductor to relay since his word 'famous' may mean the slab. No ask is sent; no contradiction is open. Next: stage 3 writes the tree, sheet, scenes and floor."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 2,
+ "stage": 3,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }

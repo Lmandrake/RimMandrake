@@ -86,6 +86,49 @@
     "OWNER:1796923983310841817",
     "design/concepts/ColdStorage/code_home.json"
    ]
+  },
+  {
+   "id": "d_tier_rimstarwars",
+   "speaker": "agent",
+   "author": "rm-role-designer-1796924895",
+   "text": "Cold Storage ships as one RimStarWars-tier mod: packageId mandrake.rsw.coldstorage, folder src/RimStarWars/ColdStorage, defName prefix RSW_, namespace RimMandrake.StarWars.ColdStorage, display name 'RimStarWars: Cold Storage'. The cooling ladder (RSW_CoolingUnits.xml) and the carbon-freezing press (RSW_CarbonFreezing.xml) move from Cuisine into that folder. Why: his card named the cost and gave the call to the Designer ('the names change or the mod changes tier'); he bought 'one mod, one folder' (so no RM engine plus RSW content split, the naming plan's engine tie-break), passed over 'Generic units, SW skins', and asked for 'our own Starwars-type freezer unit' and 'the famous canon carbonite storage', which no generic name can carry. Test of the tier (NAMING_SCHEME_PLAN.md section 1): a Hoth or Tatooine campaign wants the whole line unchanged; a medieval-tribe player would not understand carbonite. Costs accepted, measured 2026-12-10: 67 RM_ defNames in src/RimMandrake/ColdStorage/Defs are renamed RSW_ (the crock, resin, stasis locker and sealed goods take a Star Wars prefix although they are generic); 82 MayRequire=\"mandrake.rm.coldstorage\" references in Cuisine, TheSump, StructureInjectionsRUT and their About.xml change; his ModsConfig and the modlist manifests change; RM-tier TheSump's tar vat then declares against an RSW-tier contract (its behaviour does not change: the vat already needs Cold Storage loaded). Now is the cheap time: the world savegame that bakes defNames is not frozen yet. The rename and move are build work for the mod's first build card, not this stage.",
+   "source": [
+    "OWNER:1796923983310841817",
+    "design/NAMING_SCHEME_PLAN.md",
+    "OWNER:1793026673538706805"
+   ]
+  },
+  {
+   "id": "d_extras_to_next_version",
+   "speaker": "agent",
+   "author": "rm-role-designer-1796924895",
+   "text": "First-version rule on the built parts outside the root (root: powered units, stasis, seals with aging, carbonite). Stays: the resin seal (inv_resin_seal), because 'seals' needs one seal line that keeps food and ages it into a taste, and sap is the seal his 2026-10-26 words name for this mod (tar is TheSump's). Goes to the next version, switched off behind a Mod Setting that defaults off (a switch-off ticket at stage 3), each because deleting it leaves the root whole: salt-crust (a second seal on the same CompSealed engine, not named by him; its salt comes only from VCE or Terminal Biomes); sand-drying and brine pickling (slow-rot preservation by a rot factor, not seals, not named by him); frost aging (a second taste route; the seals already carry aging and taste; no switch of its own exists today, so its ticket adds one); the evaporative crock (pre-power cold; the powered units carry cold storage from the first powered research). The drinks chiller was already later. Counterexample weighed and not moving: on a treeless desert map no resin tap can be placed, so a colony there sees seals only through TheSump's tar vat; the promise stays readable wherever a tree stands, and salt-crust is the next version's answer if his walk finds seals missing in play.",
+   "source": [
+    "OWNER:1796923983310841817",
+    "OWNER:1793026673538706805",
+    "src/RimMandrake/rimflow/roles/designer.md",
+    "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Items.xml"
+   ]
+  },
+  {
+   "id": "d_rakatan_casket_stays_neighbour",
+   "speaker": "agent",
+   "author": "rm-role-designer-1796924895",
+   "text": "Edge of 'stasis': 0.1.0's stasis is the ancient stasis locker found in Odyssey and Ideology ancient rooms (inv_stasis_locker). Cuisine's Rakatan stasis casket and vault skin (src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml) and StructureInjectionsRUT's vault loot stay their mods' and are read as neighbours that declare against this mod's stasis comp. Deleting them leaves the stasis promise whole; his 'Rakatan would be full Stasis Chambers' is carried by those neighbours, not by a bar of this version. Does not: no Cold Storage bar reads the casket or the vaults.",
+   "source": [
+    "src/RimStarWars/Cuisine/Defs/RSW_RakatanStasis.xml",
+    "OWNER:1793026673538706805"
+   ]
+  },
+  {
+   "id": "d_carbonite_food_only",
+   "speaker": "agent",
+   "author": "rm-role-designer-1796924895",
+   "text": "Boundary (the case he may not have pictured): 'the famous canon carbonite storage' is read as the built food press: meat, fish, produce or a meal frozen into carbonite packs that never rot and thaw back unchanged. Does not: no pawn is frozen in carbonite in 0.1.0 (the most famous canon use, a person in a carbonite slab, is a prisoner-holding feature beside vanilla's cryptosleep casket, not food keeping). Written to the next-version list as an idea; his word can reopen it.",
+   "source": [
+    "OWNER:1796923983310841817",
+    "src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml"
+   ]
   }
  ],
  "asks": [
@@ -199,8 +242,8 @@
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10). No live clause covers the crock.",
    "art": "stand-in (a plant pot texture, admission_proposal.md)",
-   "scope": "open_question",
-   "scope_why": "his words name 'cruder devices that work based on cold temperature' but not a pre-power crock; whether 0.1.0's root carries a day-one cold box is the root ask (a_root).",
+   "scope": "later",
+   "scope_why": "d_extras_to_next_version: next version, behind a Mod Setting that defaults off (switch-off ticket at stage 3); deleting it leaves the root whole.",
    "source": "src/RimMandrake/ColdStorage/Defs/ColdStorage_Units.xml"
   },
   {
@@ -295,8 +338,8 @@
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
    "art": "stand-in: the RM_SandDried* icons pointed at Kibble and Chemfuel textures absent in 1.6 (RIMMANDRAKE_POINT_SEAL_FOODS_AT_REAL_TEXTURES_SEVEN_BLANKS, done)",
-   "scope": "not_opened",
-   "scope_why": "his words of 2026-10-26 name tar, sap and canning; sand-drying comes from the Cuisine design's earlier ruling, not from a word on this mod.",
+   "scope": "later",
+   "scope_why": "d_extras_to_next_version: next version, behind a Mod Setting that defaults off (switch-off ticket at stage 3); deleting it leaves the root whole.",
    "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml"
   },
   {
@@ -306,8 +349,8 @@
    "impl_evidence": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml, Seals_Items.xml, Seals_Recipes.xml (RM_Pickle*)",
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
-   "scope": "not_opened",
-   "scope_why": "not named in his words on this mod; it serves Cuisine's canon pickled dishes.",
+   "scope": "later",
+   "scope_why": "d_extras_to_next_version: next version, behind a Mod Setting that defaults off (switch-off ticket at stage 3); deleting it leaves the root whole.",
    "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml"
   },
   {
@@ -317,8 +360,8 @@
    "impl_evidence": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Items.xml, Seals_Recipes.xml; setting methodSaltCrust",
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
-   "scope": "not_opened",
-   "scope_why": "not named in his words on this mod.",
+   "scope": "later",
+   "scope_why": "d_extras_to_next_version: next version, behind a Mod Setting that defaults off (switch-off ticket at stage 3); deleting it leaves the root whole.",
    "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Recipes.xml"
   },
   {
@@ -328,9 +371,10 @@
    "impl_evidence": "src/RimMandrake/ColdStorage/Source/CompColdAging.cs; Defs/Seals/Seals_Frost.xml (COLD_STORAGE_CUISINE_BUILD_PRESERVE_DISHES 7417d810fa)",
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
-   "scope": "opened_by_owner",
+   "scope": "later",
    "scope_source": "OWNER:1793026673538706805",
-   "source": "src/RimMandrake/ColdStorage/Source/CompColdAging.cs"
+   "source": "src/RimMandrake/ColdStorage/Source/CompColdAging.cs",
+   "scope_why": "d_extras_to_next_version: next version, behind a Mod Setting that defaults off (switch-off ticket at stage 3); deleting it leaves the root whole."
   },
   {
    "id": "inv_encasing_engine",
@@ -421,28 +465,32 @@
   {
    "id": "c_built_extras_load_on",
    "text": "With the root now stasis, seals, carbonite and the cooling units, the built parts outside it are fewer. The first-version rule asks of each: frost aging (cold aging, not a seal), the sand-drying box, the brine crock and plain salt-crust (preservation methods; whether 'seals' covers them), the drinks chiller (already later). Each goes to the next version behind a Mod Setting that defaults off (a switch-off ticket at stage 3) unless deleting it would defeat the root. Settled at stage 2 by the rule, with his 2026-10-26 words on tastes read as the test; an ask only if his words cannot settle one.",
-   "status": "open",
+   "status": "resolved",
    "source": [
     "src/RimMandrake/rimflow/roles/designer.md",
     "design/concepts/ColdStorage/admission_proposal.md",
     "OWNER:1796923983310841817"
-   ]
+   ],
+   "resolved": true,
+   "resolution": "Settled by the first-version rule (d_extras_to_next_version): the resin seal carries 'seals' and stays; salt-crust, sand-drying, brine pickling, frost aging and the evaporative crock go to the next version behind Mod Settings that default off; the drinks chiller was already later. No ask: his words name sap and tar as the seals, and none of the five is named."
   },
   {
    "id": "c_tier_after_move",
    "core": true,
-   "status": "open",
+   "status": "resolved",
    "text": "Moving RSW_ units (and now the canon carbonite press) into mandrake.rm.coldstorage makes one mod straddle two naming tiers, which design/NAMING_SCHEME_PLAN.md §1 forbids ('One mod may not straddle; split it'). His card named the cost: the names change or the mod changes tier, and the Designer settles it. Agent's position for stage 2: the mod changes tier to RimStarWars (mandrake.rsw.coldstorage, folder src/RimStarWars/ColdStorage, RSW_ defs), because generic names defeat his 'Starwars-type freezer unit' and 'famous canon carbonite', and a Tatooine or Hoth campaign wants the whole line unchanged. Costs to weigh at stage 2: every MayRequire=\"mandrake.rm.coldstorage\" in Cuisine, TheSump and StructureInjectionsRUT, his ModsConfig and the manifests change, and plain RM_ defs (crock, resin, stasis locker, seals) are renamed.",
    "source": [
     "OWNER:1796923983310841817",
     "design/NAMING_SCHEME_PLAN.md"
-   ]
+   ],
+   "resolved": true,
+   "resolution": "The mod changes tier to RimStarWars (d_tier_rimstarwars). His card bought 'one mod, one folder', so the split the naming plan's engine tie-break would give is out; he passed over 'Generic units, SW skins', and carbonite is canon, so generic names are out. What is left is the tier change."
   }
  ],
  "neighbours": [
   {
    "name": "Star Wars Cuisine (mandrake.rsw.cuisine)",
-   "does": "ships the cooling ladder (claimed by this mod, d_ladder_home) and its own content on the engine: carbon-freezing press and packs (RSW_CarbonFreezing.xml), Rakatan stasis casket and vault skin (RSW_RakatanStasis.xml), preserved dishes that require a method (RSW_PreservedDishes.xml), the SaltCrust tag and VCE ration-sealer reskin (Patches/RSW_ColdStorageSeals.xml, RSW_VceRationSealer.xml)",
+   "does": "ships today the cooling ladder and the carbon-freezing press, both this mod's (d_units_move_into_coldstorage, d_tier_rimstarwars; claimed in code_home.json until the build moves them), and its own content on the engine: Rakatan stasis casket and vault skin (RSW_RakatanStasis.xml, d_rakatan_casket_stays_neighbour), preserved dishes that require a method (RSW_PreservedDishes.xml), the SaltCrust tag and VCE ration-sealer reskin (Patches/RSW_ColdStorageSeals.xml, RSW_VceRationSealer.xml)",
    "owns": "the tastes ('required to impart particularly wonderful tastes') and the Star Wars skin beyond the ladder",
    "source": "src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml"
   },
