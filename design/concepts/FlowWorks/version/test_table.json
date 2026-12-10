@@ -2019,7 +2019,8 @@
    "file": "src/RimMandrake/FlowWorks/selftest_flowworks_pit_travel_tags.py",
    "observes": "selftest_flowworks_pit_travel_tags.py \u2014 the pit-travel lore tags (PIT_TRAVEL_TAGS_VET_LORE_FIRST_GUESS).",
    "reads": [
-    "src/RimMandrake/FlowWorks/selftest_flowworks_pit_travel_tags.py"
+    "src/RimMandrake/FlowWorks/selftest_flowworks_pit_travel_tags.py",
+    "design/RimMandrake/pit_travel_jumpers_floaters_2026-10-20.md"
    ],
    "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_travel_tags.py",
    "runs_today": {
@@ -2924,7 +2925,8 @@
    "file": "src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py",
    "observes": "selftest_fw_offline_art.py -- the owner's art defects as permanent offline checks (fw_offline_checks.py on",
    "reads": [
-    "src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py"
+    "src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py",
+    "infrastructure/state/art/events"
    ],
    "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py",
    "runs_today": {
@@ -2937,7 +2939,8 @@
     "build": "83e6311b12d035623104",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py",
     "margins": []
-   }
+   },
+   "whole_why": "the pinned checks read every art-ledger shard (infrastructure/state/art/events/*.jsonl, latest_live_art_sha) for the newest live install of each FlowWorks picture"
   },
   "PY_LIQUID_LOOKS": {
    "id": "PY_LIQUID_LOOKS",
@@ -3104,7 +3107,8 @@
    "file": "src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
    "observes": "Offline selftest for the FlowWorks trial site tooling (FLOWWORKS_NORTHSTAR_SITE_PREP_1).",
    "reads": [
-    "src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py"
+    "src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
+    "infrastructure/state/facts/retired_mods.json"
    ],
    "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
    "runs_today": {
@@ -4846,7 +4850,8 @@
    "reads": [
     "src/RimMandrake/FlowWorks/Source/Hose/HoseLayQueue.cs",
     "src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs",
-    "src/RimMandrake/FlowWorks/Source/SelfTest/Program.cs"
+    "src/RimMandrake/FlowWorks/Source/SelfTest/Program.cs",
+    "infrastructure/state/evidence/LEVEL_STAGING_DIAGNOSE_FREEZE_ON_BIG_MAP/tprof_T3.txt"
    ],
    "id": "T_FREEZE_BIG_MAP_OFFLINE",
    "kind": "offline",
@@ -4910,7 +4915,9 @@
    "stage": "4-5",
    "file": "src/RimMandrake/FlowWorks/selftest_hose_port.py",
    "observes": "Hose port gates, offline (design/RimMandrake/hose_port_to_flowworks_design_FINAL_2026-10-10.md \u00a74 step 2; later steps add rows). No game, no bridge, no dotnet. Each row has a can-fail beside it.",
-   "reads": [],
+   "reads": [
+    "design/validation_walks/RimMandrake/GimmeSomeSlack.md"
+   ],
    "id": "T_HOSE_PORT_OFFLINE",
    "kind": "offline",
    "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_port.py",

@@ -10,7 +10,7 @@ on the Offline build card (`report_cards.py show <Mod>`). It refuses nothing.
     python3 src/RimMandrake/rimflow/mutation_census.py plan <Mod>                 the files, sites and commands; runs nothing
     python3 src/RimMandrake/rimflow/mutation_census.py run <Mod> [--write]        one plant a game-side file, read
             [--sites 3] [--faults <diff|dir>...] [--file <repo path>...]          by the mod's offline commands
-            [--with <root>...] [--folder <mod folder>] [--keep]
+            [--with <root>...] [--folder <mod folder>] [--keep] [--scratch <dir>]
     python3 src/RimMandrake/rimflow/mutation_census.py show <Mod>                 the card line of the record
 
 Exit: 0 the census read every plant; 1 a plant could not be read or a plant was INVALID; 2 the census could not look
@@ -21,6 +21,7 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -387,6 +388,29 @@ def make_copy(root, roots, dest):
     return len(files)
 
 
+def borrow_git(root, dest):
+    """Make the copy a git repository at the clone's HEAD that reads the clone's objects (an alternates file) and
+    writes nothing in the clone. FlowWorks 2026-12-10: selftest_tank_art_edges reads `git show <rev>:<png>` and
+    selftest_weir_looks `git rev-parse --show-toplevel`; in a copy with no git both read rc 1, blind."""
+    p = subprocess.run(["git", "-C", root, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                       capture_output=True, text=True, timeout=GIT_GUARD_S)
+    head = _head(root)
+    if p.returncode != 0 or not head:
+        raise RuntimeError("the clone's git dir or HEAD cannot be read: %s" % p.stderr.strip())
+    env = dict(os.environ, GIT_CEILING_DIRECTORIES=os.path.dirname(dest))
+
+    def git_in_copy(*args):
+        r = subprocess.run(["git", "-C", dest] + list(args), capture_output=True, text=True, timeout=GIT_GUARD_S,
+                           env=env)
+        if r.returncode != 0:
+            raise RuntimeError("git %s in the copy exited %s: %s" % (args[0], r.returncode, r.stderr.strip()))
+    git_in_copy("init", "-q")
+    with open(os.path.join(dest, ".git", "objects", "info", "alternates"), "w", encoding="utf-8") as fh:
+        fh.write(os.path.join(p.stdout.strip(), "objects") + "\n")
+    git_in_copy("update-ref", "HEAD", head)
+    git_in_copy("read-tree", "HEAD")
+
+
 def run_command(cmd, cwd, guard_s, env=None):
     """-> {"rc", "seconds", "labels", "timed_out", "tail", "output"} of one command in the copy."""
     argv = shlex.split(cmd)
@@ -446,7 +470,10 @@ def read_plant(cmds, base, cwd, env, files, log=None):
 def census(root, mod, sites_k=3, faults=(), only_files=(), extra_roots=(), folder=None, keep=False, log=None,
            scratch=None):
     """Run the census. -> the record (dict). Raises nothing for a fault of the mod; a census that cannot look returns
-    {"state": COULD NOT LOOK, "why"}."""
+    {"state": COULD NOT LOOK, "why"}. scratch: the folder the copy goes in (default the storage root's
+    scratch/mutation_census). The copy's winbuild stage is its own `_winbuild` folder: in a /mnt/ tree winbuild builds in
+    place (Archmagi 2026-12-10: a stock run took 8-12 s from a copy on D: and about 80 s from ext4, which rsyncs the
+    stage onto D: each run)."""
     log = log or (lambda s: None)
     rel = mod_folder(root, mod, folder)
     if not rel:
@@ -495,8 +522,10 @@ def census(root, mod, sites_k=3, faults=(), only_files=(), extra_roots=(), folde
            "game_side_files": gfiles, "commands": cmds, "roots": roots}
     try:
         n = make_copy(root, roots, dest)
-        log("copied %d files of %d roots to %s" % (n, len(roots), dest))
-        env = dict(os.environ, WINBUILD_ROOT=os.path.join(dest, "_winbuild"), PYTHONDONTWRITEBYTECODE="1")
+        borrow_git(root, dest)
+        log("copied %d files of %d roots to %s (a git repository at %s)" % (n, len(roots), dest, rec["rev"]))
+        env = dict(os.environ, WINBUILD_ROOT=os.path.join(dest, "_winbuild"), PYTHONDONTWRITEBYTECODE="1",
+                   GIT_CEILING_DIRECTORIES=os.path.dirname(dest))
         os.makedirs(env["WINBUILD_ROOT"], exist_ok=True)
         base = {}
         for c in cmds:
@@ -570,8 +599,9 @@ def _head(root):
 def _dirty(root, paths):
     """-> True when the working tree differs from HEAD under the paths, False when not, None when it cannot be read."""
     try:
-        p = subprocess.run(["git", "-C", root, "status", "--porcelain", "--"] + paths, capture_output=True, text=True,
-                           timeout=GIT_GUARD_S)
+        # --no-optional-locks: a plain status rewrites the clone's index (seen 2026-12-10), and the clone is shared
+        p = subprocess.run(["git", "--no-optional-locks", "-C", root, "status", "--porcelain", "--"] + paths,
+                           capture_output=True, text=True, timeout=GIT_GUARD_S)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return None if p.returncode != 0 else bool(p.stdout.strip())
@@ -645,6 +675,8 @@ def main(argv=None):
         if name == "run":
             s.add_argument("--write", action="store_true", help="write design/concepts/<Mod>/version/" + RECORD)
             s.add_argument("--keep", action="store_true", help="keep the scratch copy")
+            s.add_argument("--scratch", help="the folder the copy goes in (default: the storage root's "
+                                             "scratch/mutation_census)")
     sh = sub.add_parser("show")
     sh.add_argument("mod")
     a = ap.parse_args(argv)
@@ -671,8 +703,11 @@ def main(argv=None):
             print("%s: %s" % (f, ", ".join("%s->%s at %d" % (w["op"], w["to"], w["line"]) for w in where) or
                               "no site"))
         return 0
+    # a stop (`systemctl stop` sends SIGTERM) runs census's cleanup: five copies of killed runs, 700 MB each, sat on
+    # Archmagi's D: (2026-12-10)
+    signal.signal(signal.SIGTERM, lambda signum, _frame: sys.exit(128 + signum))
     rec = census(REPO, a.mod, a.sites, a.faults, a.file, a.extra, a.folder, a.keep,
-                 log=lambda s: print(s, flush=True))
+                 log=lambda s: print(s, flush=True), scratch=a.scratch)
     if rec.get("state") != "READ":
         print("COULD NOT LOOK: %s" % rec.get("why"))
         return 2

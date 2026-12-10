@@ -22,10 +22,16 @@ The question: which game-side C# files of a mod can hold a fault that no offline
   `kind` is `offline`, and `python3 <file>` for such a row with a `.py` file and no command. A command `C --only X`
   is dropped when `C` itself is in the list: it runs a part of `C`.
 - **The copy.** The census never writes the clone. It copies the tracked and untracked (not ignored) files, except
-  media, of these roots into one scratch folder under the agent storage root: the mod's folder,
+  media, of these roots into one scratch folder under the agent storage root (`scratch/mutation_census`; `--scratch`
+  names another): the mod's folder,
   `src/RimMandrake/Utils`, `design/concepts/<Mod>`, the folder of each path that an offline row's `reads`, `file` or
-  `command` names, each `--with` root, and the files at the top of the repo. Each command runs there, with
-  `WINBUILD_ROOT` set to a folder of the copy, so a run shares no build stage with another run.
+  `command` names, each `--with` root, and the files at the top of the repo. Media is linked to the clone's file.
+  The copy is a git repository at the clone's HEAD that reads the clone's objects through an alternates file, so a
+  test's `git show <rev>:<path>` and `git rev-parse --show-toplevel` answer as in the clone, and no git write reaches
+  the clone. Each command runs there, with `GIT_CEILING_DIRECTORIES` at the copy's parent and `WINBUILD_ROOT` set to
+  a folder of the copy, so a run shares no build stage with another run, and winbuild builds in place in the `/mnt/`
+  tree (Archmagi 2026-12-10: a FlowWorks stock run took 8-12 s from a copy on D: and about 80 s from an ext4 tree,
+  which rsyncs its stage onto D: each run). The census removes the copy when it ends, and when SIGTERM stops it.
 - **The baseline.** Each command runs once on the unplanted copy and keeps its exit code and its `FAIL` labels (a line
   that starts with `FAIL` or `ERROR`, up to its first colon that ends a word, with an `(rc=N)` dropped; unittest's
   `FAIL: test_x (mod.Case)` is kept whole).
@@ -58,6 +64,16 @@ The question: which game-side C# files of a mod can hold a fault that no offline
   `selftest_ignition.py` (`tar_mask/the_corner_byte_is_exact_and_cheap`, a wall-time limit that SteveDesktop misses:
   `RIMMANDRAKE_TIME_IGNITION_TAR_CORNER_BYTE_RED_ON_STEVEDESKTOP`) and `selftest_ignition_scenes.py` (5 surface names
   not on `runtime_surface.md`: `RIMMANDRAKE_LIST_IGNITION_PAINT_SURFACE_NAMES_SCENES_SELFTEST_RED`).
+
+## Measured on FlowWorks (2026-12-10)
+
+- The first `run FlowWorks --write` (Archmagi, at 49d0ff8619e) read 7 of its 145 baseline commands blind, so every
+  plant could only read COULD NOT LOOK: 4 rows' `reads` missed a file the test opens (since added to
+  `test_table.json`), 2 tests ask git (`git show <rev>:<png>`, `git rev-parse --show-toplevel`: the copy is now a git
+  repository), and `validation_v2.py --offline` passed the 3600 s guard in the copy on D:. That last was its mock
+  selftest hashing the whole mod 61 times (214,624 file opens); it now hashes once a process: 198 s to 45 s on ext4,
+  over 3600 s to 171 s in a copy on D: (SteveDesktop), with the same 3,478 row readings.
+- The first plant took over 1.5 hours, so a census of FlowWorks' 250 game-side files is a run of days.
 
 ## ACCEPTS (the only inputs these parts are built for)
 
@@ -120,5 +136,11 @@ The question: which game-side C# files of a mod can hold a fault that no offline
   touches it survived.
 - **the-record-round-trips.** `run --write` writes `mutation_census.json`; `card_line` reads the named files, the
   counts and whether the mod's `Source/` changed since the record.
+- **the-copy-answers-git-from-the-clones-objects.** In the copy, `git rev-parse --show-toplevel` and `git show
+  <older rev>:<path>` answer, a check that needs them reads green at the baseline, and nothing under the clone's
+  `.git` changes (the census's own `git status` passes `--no-optional-locks`).
+- **the-copy-and-its-build-stage-are-under-the-storage-root.** By default each command runs in a folder under the
+  storage root's `scratch/mutation_census` with `WINBUILD_ROOT` in that folder, and the folder is gone after.
+- **a-stopped-census-leaves-no-copy.** A `run` stopped by SIGTERM exits non-zero and leaves no copy.
 - **show-prints-the-census-line.** `report_cards.py show <Mod>` prints the `game-side census:` line under the Offline
   build card, and its exit code does not change for it.

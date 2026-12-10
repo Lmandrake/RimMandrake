@@ -4047,6 +4047,12 @@ def _direct_step(B, n, timeout_ms, why):
     return st.advance(n, timeout_ms=timeout_ms, why=why)
 
 
+# The mod hash and run manifest of the first mock run in this process. selftest_live_mock runs run_live 61 times (a clean
+# mock and 60 MockBridge faults, all in memory) and each hashed the whole mod, textures too: 214,624 file opens, 236 s in
+# an ext4 clone and over 3600 s in a copy on the 9p D: mount (the mutation census, 2026-12-10).
+_MOCK_STAMPS = []
+
+
 def run_live(args, B=None, identity=None):
     """`identity`: the run_identity module. Default: the real one live, none under --mock (a mock tests no deployed code)."""
     B = B or (MockBridge(args.fault or []) if args.mock else RealBridge())
@@ -4123,17 +4129,22 @@ def run_live(args, B=None, identity=None):
         ms = (rm.get("assembly") or {}).get("matches") or []
         env["assembly_matches"] = len(ms)
         env["assembly_sha256"] = ms[0].get("sha256") if len(ms) == 1 else None
-    try:
-        sys.path.insert(0, os.path.join(UTILS, "modcheck"))
-        import status as _mc_status    # noqa: E402
-        mod_hash = _mc_status.mod_hash(MOD)
-    except Exception as ex:            # noqa: BLE001 - recorded as absent; record then refuses
-        mod_hash = None
-        L._log("- mod_hash unavailable: %s" % ex)
-    try:                               # runtime + test manifest at run start: what modcheck.reuse compares (option B)
-        manifest = _mc_status.run_manifest(MOD, os.path.abspath(__file__))
-    except Exception as ex:            # noqa: BLE001 - absent manifest = never reused
-        manifest = {"unresolved": ["manifest unavailable: %r" % ex]}
+    if args.mock and _MOCK_STAMPS:     # a mock run changes no file: the stamps of this process's first mock run hold
+        mod_hash, manifest = _MOCK_STAMPS
+    else:
+        try:
+            sys.path.insert(0, os.path.join(UTILS, "modcheck"))
+            import status as _mc_status    # noqa: E402
+            mod_hash = _mc_status.mod_hash(MOD)
+        except Exception as ex:            # noqa: BLE001 - recorded as absent; record then refuses
+            mod_hash = None
+            L._log("- mod_hash unavailable: %s" % ex)
+        try:                               # runtime + test manifest at run start: what modcheck.reuse compares (option B)
+            manifest = _mc_status.run_manifest(MOD, os.path.abspath(__file__))
+        except Exception as ex:            # noqa: BLE001 - absent manifest = never reused
+            manifest = {"unresolved": ["manifest unavailable: %r" % ex]}
+        if args.mock:
+            _MOCK_STAMPS[:] = [mod_hash, manifest]
     ticks0 = None
     aborted = None
     fns = dict(L=phase_L, site=phase_site, S=phase_S, A=phase_A, B=phase_B, C=phase_C, R=phase_R, J=phase_J,

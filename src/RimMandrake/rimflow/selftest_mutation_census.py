@@ -334,6 +334,108 @@ def t_the_copy_holds_all_of_src_with_media_linked():
     return ok, "roots %s; read %s" % (roots, got)
 
 
+def _git_snapshot(root):
+    """-> {path under .git: (size, mtime_ns)}: what the census may not write in the clone's git dir."""
+    out = {}
+    for d, _dirs, files in os.walk(os.path.join(root, ".git")):
+        for f in files:
+            st = os.stat(os.path.join(d, f))
+            out[os.path.relpath(os.path.join(d, f), root)] = (st.st_size, st.st_mtime_ns)
+    return out
+
+
+def t_the_copy_answers_git_from_the_clones_objects():
+    # FlowWorks 2026-12-10: selftest_tank_art_edges reads `git show <rev>:<png>` and selftest_weir_looks `git rev-parse
+    # --show-toplevel`; in a copy with no git both read rc 1 with no FAIL label, blind, so every plant read COULD NOT LOOK
+    check = (
+        'import subprocess, sys\n'
+        'top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)\n'
+        'old = subprocess.run(["git", "show", sys.argv[1] + ":README.md"], capture_output=True, text=True)\n'
+        'if top.returncode or old.stdout != "fixture\\n":\n'
+        '    print("no git here: %s %s" % (top.stderr, old.stderr)); sys.exit(1)\n'
+        't = open("src/RimMandrake/FixMod/Source/Game/Read.cs").read()\n'
+        'ok = "return a == b && c;" in t\n'
+        'print("PASS [read]" if ok else "FAIL [read]: Lit no longer reads a == b && c")\n'
+        'sys.exit(0 if ok else 1)\n'
+    )
+    root = fixture("gitcopy", check=check)
+    first = git(root, "rev-parse", "HEAD")
+    write(root, "README.md", "fixture, later\n")
+    tt = dict(TABLE, tests={k: dict(v) for k, v in TABLE["tests"].items()})
+    tt["tests"]["T_READ"]["command"] = "python3 src/RimMandrake/FixMod/check.py " + first
+    tt["tests"].pop("T_READ_PART")
+    write(root, "design/concepts/FixMod/version/test_table.json", json.dumps(tt, indent=1))
+    git(root, "commit", "-qam", "later")
+    before_git, before = _git_snapshot(root), snapshot(root)
+    rec = census(root)
+    ok = (rec.get("state") == "READ" and rec["files"].get(SRC + "/Game/Read.cs") == MC.GUARDED
+          and rec["unguarded"] == [SRC + "/Game/Unread.cs"] and _git_snapshot(root) == before_git
+          and snapshot(root) == before)
+    return ok, "state %s files %s baseline %s clone git unchanged %s" % (
+        rec.get("state"), rec.get("files"), {c: (b.get("rc"), b.get("tail")) for c, b in
+                                             (rec.get("baseline") or {}).items()}, _git_snapshot(root) == before_git)
+
+
+def t_the_copy_and_its_build_stage_are_under_the_storage_root():
+    # in a /mnt/ tree winbuild builds in place: a FlowWorks stock run took 8-12 s from a copy on Archmagi's D: and about
+    # 80 s from an ext4 tree, which rsyncs the stage onto D: each run (2026-12-10)
+    probe = os.path.join(_TMP, "where.log")
+    check = (
+        'import os, sys\n'
+        'open(%r, "a").write("%%s|%%s\\n" %% (os.getcwd(), os.environ.get("WINBUILD_ROOT")))\n'
+        't = open("src/RimMandrake/FixMod/Source/Game/Read.cs").read()\n'
+        'sys.exit(0 if "return a == b && c;" in t else 1)\n' % probe
+    )
+    root = fixture("where", check=check)
+    data = os.path.join(_TMP, "data_root")
+    utils = os.path.join(os.path.dirname(HERE), "Utils")
+    with (
+        mock.patch.dict(os.environ, {"RM_DATA_ROOT": data}),
+        mock.patch.object(sys, "path", [utils] + sys.path),
+    ):
+        rec = MC.census(root, MOD)
+    seen = [x.split("|") for x in open(probe).read().split()] if os.path.isfile(probe) else []
+    home = os.path.join(data, "scratch", "mutation_census")
+    ok = (rec.get("state") == "READ" and seen
+          and all(os.path.dirname(cwd) == home and wb == os.path.join(cwd, "_winbuild") for cwd, wb in seen)
+          and os.listdir(home) == [])
+    return ok, "state %s seen %s left %s" % (rec.get("state"), seen[:2], os.listdir(home) if os.path.isdir(home)
+                                              else None)
+
+
+def t_a_stopped_census_leaves_no_copy():
+    # Archmagi 2026-12-10: five census copies of killed runs (`systemctl stop` sends SIGTERM) sat on D:, 700 MB each
+    import signal
+    import time
+    check = ('import sys, time\nif "--slow" in sys.argv: time.sleep(120)\nsys.exit(0)\n')
+    root = fixture("stopped", check=check)
+    tt = dict(TABLE, tests={"T_SLOW": {"id": "T_SLOW", "kind": "offline", "stage": "3",
+                                       "command": "python3 src/RimMandrake/FixMod/check.py --slow"}})
+    write(root, "design/concepts/FixMod/version/test_table.json", json.dumps(tt, indent=1))
+    git(root, "commit", "-qam", "slow")
+    scratch = os.path.join(_TMP, "stopped_scratch")
+    code = ("import sys; sys.path.insert(0, %r); sys.path.insert(0, %r); import mutation_census as MC; MC.REPO = %r; "
+            "sys.exit(MC.main(['run', %r, '--scratch', %r]))"
+            % (HERE, os.path.join(os.path.dirname(HERE), "Utils"), root, MOD, scratch))
+    p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                         env=dict(os.environ, RM_DATA_ROOT=os.path.join(_TMP, "stopped_data")))
+    deadline = time.time() + 60
+    while time.time() < deadline and not (os.path.isdir(scratch) and os.listdir(scratch)):
+        time.sleep(0.2)
+    made = os.path.isdir(scratch) and bool(os.listdir(scratch))
+    time.sleep(1)
+    p.send_signal(signal.SIGTERM)
+    try:
+        out, _ = p.communicate(timeout=60)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        out, _ = p.communicate()
+    build = os.path.join(_TMP, "stopped_data", "scratch", "mutation_census")
+    left = (os.listdir(scratch) if os.path.isdir(scratch) else []) + (os.listdir(build) if os.path.isdir(build) else [])
+    ok = made and p.returncode != 0 and left == []
+    return ok, "copy made %s rc %s left %s out %s" % (made, p.returncode, left, out[-300:])
+
+
 def main():
     tests = (t_game_side_files_name_the_game, t_sites_skip_comments_strings_and_operator_declarations,
              t_a_plant_flips_spread_sites, t_offline_commands_drop_the_parts_of_a_whole,
@@ -341,7 +443,8 @@ def main():
              t_the_census_names_the_unread_file_and_not_the_read_one, t_given_faults_are_the_plants,
              t_the_record_round_trips, t_show_prints_the_census_line,
              t_the_copy_holds_the_sibling_folders_the_mod_build_reads,
-             t_the_copy_holds_all_of_src_with_media_linked)
+             t_the_copy_holds_all_of_src_with_media_linked, t_the_copy_answers_git_from_the_clones_objects,
+             t_the_copy_and_its_build_stage_are_under_the_storage_root, t_a_stopped_census_leaves_no_copy)
     failed = 0
     try:
         for t in tests:
