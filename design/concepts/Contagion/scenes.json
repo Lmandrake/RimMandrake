@@ -10,7 +10,7 @@
     "saved Contagion site v3 (prep_site.py), minimal list plus all five DLC, Contagion active (asserted: map biome reads RM_Contagion, site.retile guard, else UNMEASURED)",
     "every Contagion setting at its shipped default (asserted by preflight_contagion)",
     "standing Bloom at midday, no condition active (asserted)",
-    "four colonists: two working 8 cells from roofed refuge A, two 60 cells away; one of the near pair already Contagion-touched below the first mutation (asserted severity)",
+    "four colonists: two working 8 cells from roofed refuge A, two 60 cells away, all four on open ground at the first tell (asserted by a shade-grid read); one of the near pair already Contagion-touched below the first mutation (asserted severity)",
     "refuge B, roofed, 20 open cells from A",
     "a colonist holding a Sunbeam inside A"
    ],
@@ -96,7 +96,7 @@
    "start": [
     "saved Contagion site v3 (prep_site.py), minimal list plus all five DLC, Contagion active (asserted: map biome reads RM_Contagion, site.retile guard, else UNMEASURED)",
     "every Contagion setting at its shipped default (asserted by preflight_contagion)",
-    "two colonists working 8 cells from a roofed refuge, two working 60 cells away (asserted positions and jobs)",
+    "two colonists working 8 cells from a roofed refuge, two working 60 cells away, all four on open ground at the first tell (asserted positions, jobs and a shade-grid read of each cell)",
     "no draft, no forced job (asserted)",
     "no colonist shelter job exists in the mod (asserted by def read): the lead is the player's to use"
    ],
