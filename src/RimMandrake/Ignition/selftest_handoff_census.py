@@ -19,9 +19,9 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
 Pyrelands 0.3.0, or this Ignition version's own pass (Mandrake Patches "Set fire to", Environmental Hazards' column).
 
-It is red until those versions land, by design (VERSION.json: the tenants build after part one has green offline tests;
-the bar itself needs their removals). Exit: 0 every effect has one producer and every declaration is made; 1 an effect is
-doubled, missing or undeclared; 2 could not look (a mod folder this census reads is missing).
+It read red until those versions landed (VERSION.json: the tenants build after part one has green offline tests; the bar
+itself needs their removals); it reads green now. Exit: 0 every effect has one producer and every declaration is made; 1 an
+effect is doubled, missing or undeclared; 2 could not look (a mod folder this census reads is missing).
 
     python3 src/RimMandrake/Ignition/selftest_handoff_census.py            # the census
     python3 src/RimMandrake/Ignition/selftest_handoff_census.py --selftest # the census's own cases on a fake tree
@@ -81,10 +81,19 @@ EFFECTS = [
 # looked for in one tenant only and Ignition's column was known by a field name. So every effect is now looked for in both
 # tenants the bar names (Explosive Knockback and Pyrelands) beside the mod that held it before, smoke counts as fleck, mote
 # or gas, and Ignition's column is its draw call, made once. selftest_handoff_census_blind_spots.py plants all of these.
+# Judge look LOOK-Ignition-blind_round-1-dcb47f (sealed refusal each_effect_once on 6bfc6c2a96): Pyrelands piling ash into
+# vanilla's sand grid (in code, or by a weather's sandRate), Pyrelands raising vanilla ToxGasExposure on colonists in its
+# smoke from code, and Explosive Knockback laying a 'blast soot' filth all read PASS, because ash was known only as vanilla
+# Filth_Ash, a lung condition only as a tenant HediffDef, and blast soot only as paint. So the sand grid is an ash store
+# (written in code, by sandRate in a def or a patch, or by vanilla's AddFallenSandAt; clearing it to 0 is no ash), a tenant
+# filth of its own named ash is ash, a vanilla lung hediff (ToxGasExposure, LungRotExposure, LungRot) or toxic gas given by
+# a tenant in code or XML is a lung condition, and an Explosive Knockback filth named soot is blast soot (its crater and
+# scorch scars stay its own: doubled_effects.md "the blast scars are unchanged"). selftest_handoff_census_second_stores.py
+# plants all of these.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
-# <ThingDef> block of a .xml file.
+# <ThingDef> block of a .xml file; "xml": a regex anywhere in a .xml file (defs and patches alike).
 # Smoke a player sees: the vanilla smoke fleck or mote, or vanilla smoke gas (GasUtility.AddGas with GasType.BlindSmoke).
 SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
              r"|GasType\.BlindSmoke\b|ThingDefOf\.Gas_Smoke\b")
@@ -101,6 +110,21 @@ LUNG_DEFS = [
     ("def", r"<HediffDef\b[\s\S]*<capacity>\s*Breathing\s*</capacity>"),
 ]
 TENANTS = ("ExplosiveKnockback", "Pyrelands")
+# Ash: vanilla ash filth, or vanilla's sand grid (the store Pyrelands laid its ash in before 0.3.0; Smoke.xml: "a second
+# ash store beside Ignition's one ash"). A write of 0 clears the grid and lays nothing.
+VANILLA_ASH = r"ThingDefOf\.Filth_Ash\b|\"Filth_Ash\""
+SAND_WRITE = (r"\bsandGrid\s*\??\.\s*(?:AddDepth\s*\(|SetDepth\s*\(\s*[^,()]+,(?!\s*0(?:\.0*)?[fFdD]?\s*\)))"
+              r"|\bAddFallenSandAt\s*\(")
+SAND_RATE = r"<sandRate>\s*(?!0*(?:\.0*)?\s*<)[0-9.]+\s*</sandRate>"
+# a filth of the tenant's own whose name reads ash
+ASH_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label)>[^<]*(?<![a-z])ash)"
+# Lung: a vanilla lung hediff, or toxic gas, given in code (by DefOf or by name) or in XML (a hediffGiver, a patch)
+VANILLA_LUNG = r"ToxGasExposure|LungRotExposure|LungRot"
+LUNG_CODE = (r"\bHediffDefOf\s*\.\s*(?:%s)\b|GetNamed\w*\s*\(\s*\"(?:%s)\"|\bGasType\s*\.\s*ToxGas\b"
+             % (VANILLA_LUNG, VANILLA_LUNG))
+LUNG_XML = r">\s*(?:%s)\s*</" % VANILLA_LUNG
+# Blast soot laid as filth: a filth whose name reads soot (the crater and scorch scars do not)
+SOOT_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label)>[^<]*(?:soot|grime|grimy|blacken|smudge|charr))"
 
 PRODUCER_APIS = {
     "blast smoke": [
@@ -110,6 +134,7 @@ PRODUCER_APIS = {
     ],
     "blast soot on walls, doors, furniture and floors": [
         ("ExplosiveKnockback", "cs", r"\.ChangePaint\(|\bSetTerrainColor\("),
+        ("ExplosiveKnockback", "def", SOOT_FILTH),
     ],
     "blast soot on pawns": [
         ("ExplosiveKnockback", "def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(soot|blacken|smudge|charred)"),
@@ -117,10 +142,12 @@ PRODUCER_APIS = {
         ("ExplosiveKnockback", "def", r"<HediffDef\b[\s\S]*<renderNodeProperties>"),
     ],
     "ash on burned ground": [
-        (m, "cs", r"ThingDefOf\.Filth_Ash\b|\"Filth_Ash\"") for m in TENANTS
+        (m, kind, pattern) for m in TENANTS
+        for kind, pattern in (("cs", VANILLA_ASH), ("cs", SAND_WRITE), ("xml", SAND_RATE), ("def", ASH_FILTH))
     ],
     "lung condition from smoke": [
-        (m, kind, pattern) for m in TENANTS for kind, pattern in LUNG_DEFS
+        (m, kind, pattern) for m in TENANTS
+        for kind, pattern in LUNG_DEFS + [("cs", LUNG_CODE), ("xml", LUNG_XML)]
     ],
     "order to light a fire": [
         ("MandrakePatches", "cs", r"\bFloatMenuOptionProvider\b|\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\("),
@@ -131,11 +158,12 @@ PRODUCER_APIS = {
     ],
 }
 
-# (tenant mod, file under that mod, effect) -> why its use of that effect's producer API is not a second producer. The
-# leave is for that one effect: the same file making any other effect still counts.
+# (tenant mod, file under that mod, effect) -> (why its use of that effect's producer API is not a second producer, the one
+# pattern it is let off). The leave is for that one effect and that one API: the same file making any other effect, or this
+# effect by any other API (a sand-grid write in the bridge), still counts.
 PRODUCER_API_ALLOWED = {
     ("Pyrelands", "Source/PyrelandsIgnitionBridge.cs", "ash on burned ground"):
-        "DepositAsh writes into Ignition's one ash store and adds vanilla ash only where the cell has none",
+        ("DepositAsh writes into Ignition's one ash store and adds vanilla ash only where the cell has none", VANILLA_ASH),
 }
 
 # Ignition's own producer is made in one place: its marker appears exactly once in Ignition's code (one blast's smoke shown
@@ -194,9 +222,10 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             continue
         for f in _files(mod_dir):
             rel = str(f.relative_to(mod_dir)).replace(os.sep, "/")
-            if (mod, rel, effect) in PRODUCER_API_ALLOWED:
+            leave = PRODUCER_API_ALLOWED.get((mod, rel, effect))
+            if leave is not None and leave[1] == pattern:
                 continue
-            want = ".xml" if kind == "def" else ".cs"
+            want = ".xml" if kind in ("def", "xml") else ".cs"
             if f.suffix != want:
                 continue
             try:
@@ -204,7 +233,7 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             except OSError:
                 continue
             hit = None
-            if kind == "cs":
+            if kind in ("cs", "xml"):
                 m = re.search(pattern, code)
                 hit = m.group(0) if m else None
             elif kind == "cs_all":
