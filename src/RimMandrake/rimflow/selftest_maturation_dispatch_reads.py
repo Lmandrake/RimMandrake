@@ -67,7 +67,7 @@ def t_unreadable_run_record_ends_nothing():
 
 
 def t_clone_age_counts_from_heads_last_move():
-    """clone_reading: the clock restarts on a fast-forwarded HEAD, never on a stuck, locally moved or unknown one."""
+    """clone_reading: the clock restarts when the clone's origin base moves, never on a stuck or unknown one."""
     st, t0, worst = {}, 1000.0, 0.0
     for i in range(10):
         worst = max(worst, MD.clone_reading(st, t0 + 90 * i, (2 + i % 3, 0), head="ff%d" % i)["behind_min"])
@@ -78,8 +78,8 @@ def t_clone_age_counts_from_heads_last_move():
     check(r["behind_min"] == 13.5, "a HEAD that does not move counts on (13.5 min after 9 ticks)", r["behind_min"])
     st = {}
     for i in range(10):
-        r = MD.clone_reading(st, t0 + 90 * i, (49, 7), head="local%d" % i)
-    check(r["behind_min"] == 13.5, "a HEAD moved by local commits (ahead 7) counts on", r["behind_min"])
+        r = MD.clone_reading(st, t0 + 90 * i, (49, 7), head="held")    # local commits leave the origin base alone
+    check(r["behind_min"] == 13.5, "a clone that only gains local commits (ahead 7) counts on", r["behind_min"])
     st = {}
     MD.clone_reading(st, t0, (3, 0), head="a")
     r = MD.clone_reading(st, t0 + 400, (3, 0), head=None)

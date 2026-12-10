@@ -85,6 +85,10 @@ shard, and the clone moved only when some other landing from it happened to run.
   missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
   `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of
   reading the fault as zero missing files.
+- **clock-restarts-when-the-clone-pulls-beside-a-local-commit.** The behind clock (`clone_reading`, fed by
+  `clone_head` and `clone_counts`) restarts when the newest origin/main commit that the clone holds moves, also while
+  the clone holds a commit of its own that is not pushed. Local commits alone do not restart it. Incident: on
+  2026-12-10 the clone pulled 25 times in 25 minutes, read 17.8 minutes behind, and held every launch.
 - **stale-clone-names-sync-cause.** When the tick holds launches because the clone is stale (`stale_clone`), both the
   Needs Conductor / journal `stale_clone` line (`stale_clone_line`) and each held mod's `stale_clone` `why` name the
   tick's `clone_sync` refusal (for example an overlay import mismatch) as the cause. When `clone_sync` is absent, no

@@ -7681,16 +7681,20 @@ def clone_counts(root):
 
 
 def clone_head(root):
-    """-> probe_result value(HEAD's sha), or could_not_look(why) when git cannot say. The tick passes a blind answer
-    to clone_reading as head=None, which never restarts the clock."""
+    """-> probe_result value(sha of the newest origin/main commit HEAD holds: their merge-base; HEAD itself when the
+    clone has no origin/main), or could_not_look(why) when git cannot say. The tick passes a blind answer to
+    clone_reading as head=None, which never restarts the clock."""
     import probe_result as PR
     try:
-        r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=30)
+        def git(*a):
+            return subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=30)
+        ref = git("rev-parse", "-q", "--verify", "refs/remotes/origin/main")
+        r = git("merge-base", "HEAD", "origin/main") if ref.returncode == 0 else git("rev-parse", "HEAD")
     except (OSError, subprocess.SubprocessError) as e:
-        return PR.could_not_look("git rev-parse HEAD: %s" % e)
+        return PR.could_not_look("git merge-base HEAD origin/main: %s" % e)
     sha = r.stdout.strip()
     if r.returncode or not sha:
-        return PR.could_not_look("git rev-parse HEAD: rc %s %s" % (r.returncode, r.stderr.strip()))
+        return PR.could_not_look("git merge-base HEAD origin/main: rc %s %s" % (r.returncode, r.stderr.strip()))
     return PR.value(sha)
 
 
@@ -7702,18 +7706,20 @@ def _head_sha(answer):
 def clone_reading(st, now, got, head=None):
     """The clone's distance from origin/main and how long it has been behind, carried in state.json between ticks:
     behind_since is the first tick that saw THIS HEAD behind, level_at the last tick that saw it level (its last good
-    sync). The danger is old code, and the code is as old as HEAD's last move: under steady origin churn the clone
+    sync). The danger is old code, and the code is as old as the clone's last pull: under steady origin churn the clone
     fast-forwards every ~90 s and still reads behind on every tick, which crossed CLONE_STALE_MIN on a healthy clone
-    (RIMMANDRAKE_MEASURE_CLONE_LAG_FROM_LAST_PULL_CHURN_TRIPS, 2026-11-19). So a known HEAD that moved since the last
-    tick, with nothing of its own (ahead 0: a fast-forward), restarts the clock; an unknown HEAD (None) never does, and
-    a clone whose HEAD moves by local commits (ahead > 0) keeps counting. Minutes count from behind_since, not from
+    (RIMMANDRAKE_MEASURE_CLONE_LAG_FROM_LAST_PULL_CHURN_TRIPS, 2026-11-19). `head` is the newest origin/main commit
+    the clone holds (clone_head), so a known one that moved since the last tick restarts the clock, whatever the clone
+    holds unpushed: a ledger commit waiting for its push read as a 17.8 min stick on a clone that pulled 25 times in
+    25 min, and held every launch (OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW, 2026-12-10). An unknown one (None) never
+    restarts it, and local commits do not move it, so a clone that pulls nothing keeps counting. Minutes count from behind_since, not from
     commit dates: a commit pushed hours after it was made is new here."""
     c = st.setdefault("clone", {})
     behind, ahead = got
     out = {"at": now, "level_at": c.get("level_at"), "level_pac": pac(c["level_at"]) if c.get("level_at") else None}
     if behind is None:
         return dict(out, measured=False, why=ahead)
-    moved = bool(head and c.get("head") and head != c["head"] and not ahead)
+    moved = bool(head and c.get("head") and head != c["head"])
     if head:
         c["head"] = head
     if behind:

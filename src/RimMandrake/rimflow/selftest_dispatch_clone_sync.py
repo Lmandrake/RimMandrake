@@ -840,6 +840,43 @@ def t_sync_clone_survives_reset_lock_and_fetch_race():
         fx.close()
 
 
+def t_clock_restarts_when_the_clone_pulls_beside_a_local_commit():
+    """OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW (Archmagi 2026-12-10 12:17-12:42 PM PST): the tick's clone pulled new
+    origin/main 25 times, never more than 124 s apart, while a ledger commit of its own waited for its push each time a
+    tick looked. The clock counted "ahead" as never moved, read 17.8 min behind, and stale_clone held every launch.
+    The clock restarts when the clone's origin base moves; local commits alone never restart it."""
+    fx = Fixture("CloneSyncPulledFixture")
+    try:
+        st, t0 = {}, 1_800_000_000
+
+        def peer_lands(n):
+            fx.git(fx.peer, "commit", "-q", "--allow-empty", "-m", "fixture: peer %d" % n)
+            ok(fx.git(fx.peer, "push", "-q", "origin", "HEAD:main") is not None, "fixture: peer %d is on origin" % n)
+
+        def read(now):
+            return MD.clone_reading(st, now, MD.clone_counts(fx.root), head=MD._head_sha(MD.clone_head(fx.root)))
+
+        fx.git(fx.root, "commit", "-q", "--allow-empty", "-m", "ledger: fixture note not yet pushed")
+        peer_lands(0)
+        got = read(t0)
+        ok((got["behind"], got["ahead"]) == (1, 1), "fixture: the instrument sees 1 behind, 1 ahead (%s)" % got)
+        worst = 0.0
+        for n in range(1, 5):
+            ok(fx.git(fx.root, "pull", "-q", "--rebase", "origin", "main") is not None, "fixture: pull %d" % n)
+            peer_lands(n)
+            got = read(t0 + 400 * n)
+            worst = max(worst, got["behind_min"])
+        ok(got["ahead"] == 1 and worst == 0.0,
+           "a clone that pulls between ticks is not stale, whatever it holds unpushed (worst %s min)" % worst)
+        for n in range(5, 8):
+            fx.git(fx.root, "commit", "-q", "--allow-empty", "-m", "ledger: fixture note %d" % n)
+            got = read(t0 + 1600 + 400 * (n - 4))
+        ok(got["behind_min"] == 20.0,
+           "a clone that pulls nothing keeps counting, though its own commits move HEAD (%s min)" % got["behind_min"])
+    finally:
+        fx.close()
+
+
 def main(argv):
     global MD
     if "--at" in argv:
@@ -861,6 +898,7 @@ def main(argv):
         t_restore_deleted_names_a_git_fault()
         t_stale_clone_names_sync_cause()
         t_sync_clone_survives_reset_lock_and_fetch_race()
+        t_clock_restarts_when_the_clone_pulls_beside_a_local_commit()
     finally:
         for k, v in saved.items():
             if v is not None:
