@@ -1421,6 +1421,7 @@ def _far_from_pads(t):
 
 
 @suite.chain("plant_census")
+@_teardown(fire=True)
 def plant_census(t):
     _pad(t, PAD_PROBE)
     with _comp(t, "plant_distribution_correct", shows=["pyre_plant_distribution_correct"]):
@@ -1448,7 +1449,7 @@ def plant_census(t):
             if probe is None:
                 _fail("sanity probe: no roster plant to probe with (live wildPlants %r)" % sorted(keys or []))
             host = probe_host(probe, census)
-            spot = _things(t, host, limit=1) if host else []
+            spot = _things(t, host, limit=1, allow_truncated=True) if host else []
             if not spot:
                 _unmeasured(t, "sanity probe: no standing roster plant other than %s to host the probe (census %r)"
                             % (probe, census))
@@ -5322,9 +5323,16 @@ def _ten_plant_census(t):
                 _fail("RM_Ashwallow %d on the site, the scene asks >= 8" % kinds.get("RM_Ashwallow", 0))
     _independent(t)
     with _comp(t, "wild_plant_allowlist_day"):
+        # HARNESS_REPAIR_CAUSE_CD195767 (SITE): isolate fire/creature mechanics and extinguish before the
+        # 1-day wild-plant wait (plan 2.3a isolation). Without this, standing burn/fire clock/fire-hawks
+        # lit a 2,255-fire wildfire across the grass carpet, suffocating wild animals and pushing 2000-tick
+        # safe_advance chunks past RimBridgeServer's 60000 ms operation timeout.
+        _isolate(t)
         _set(t, {"wildPlantAllowlistEnabled": True})
+        _extinguish(t)
         pre = _whole_map(t, "Plant")
-        _wait(t, TEN_DAY)
+        with _wildlife_shield(t):
+            _wait(t, TEN_DAY)
         post = _whole_map(t, "Plant")
         foreign = dict((k, post[k] - pre.get(k, 0)) for k in (post or {})
                        if k not in PLANT_MANIFEST and post[k] > pre.get(k, 0))
