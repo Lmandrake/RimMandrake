@@ -1,0 +1,6 @@
+blast PASS {"blasts": [{"x": 122, "z": 150, "r": 3.45, "t": 35, "fired": true}], "rWant": 3.448, "rTol": 0.01}
+A1 PASS {"pid": "Human21169", "start": [123, 150], "end": [125, 150], "gain": 2.0, "throw": 2.0, "walk": 2.0, "rows": ["request", "launch"], "skips": []}
+A2 PASS {"pid": "Human21172", "start": [122, 153], "end": [121, 157], "gain": 4.07, "throw": 0.0, "walk": 4.07, "rows": ["request", "skip"], "skips": ["too_weak"], "insideThrow": 2.0}
+A3 PASS {"pid": "Human21175", "start": [122, 145], "end": [122, 145], "gain": 0.0, "throw": 0.0, "walk": 0.0, "rows": [], "skips": []}
+result: D:/ClaudeWork/rimmandrake/scratch/chemfuel_blast/live\result_20261209T205537.json
+[bridge split] 4.7 s wall: load 0.0 / ticks 1.9 / reads 1.0 / other 0.7 / outside calls 1.1 s
