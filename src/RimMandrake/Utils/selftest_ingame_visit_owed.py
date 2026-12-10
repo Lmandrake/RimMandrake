@@ -403,20 +403,20 @@ def t_visit_stuck_clock():
 
 def t_visit_stuck_quiet_resets():
     t = NOW + 200000
-    stuck(t, visit_rd(t))
-    stuck(t + 7200, visit_rd(t + 7200))
-    for name, rd in (("held", visit_rd(t + 7300, held=True)), ("blocked", visit_rd(t + 7300, blocked=["x"])),
-                     ("exit met", visit_rd(t + 7300, exit_met=True)), ("no owed checks", visit_rd(t + 7300, owed=())),
-                     ("paused", visit_rd(t + 7300, row={"decision": "pipeline_paused", "klass": "planned",
-                                                        "pipeline_paused": "PIPELINE PAUSED (all): his order"})),
-                     ("pipe-off", visit_rd(t + 7300, row={"decision": "control_off", "klass": "held"}))):
+    for name, kw in (("held", {"held": True}), ("blocked", {"blocked": ["x"]}),
+                     ("exit met", {"exit_met": True}), ("no owed checks", {"owed": ()}),
+                     ("paused", {"row": {"decision": "pipeline_paused", "klass": "planned",
+                                         "pipeline_paused": "PIPELINE PAUSED (all): his order"}}),
+                     ("pipe-off", {"row": {"decision": "control_off", "klass": "held"}})):
         stuck(t, visit_rd(t))
-        stuck(t + 7200, visit_rd(t + 7200))
-        p = stuck(t + 7300, rd)
+        before = stuck(t + 7200, visit_rd(t + 7200))
+        p = stuck(t + 7300, visit_rd(t + 7300, **kw))
         q = stuck(t + 7400, visit_rd(t + 7400))
-        check(p.get("m") == "MEASURED" and p.get("v") == 0 and q.get("v") == 0,
-              "visit-stuck-quiet-resets: a %s visit reads 0 and the clock starts again after it (%s, %s)" % (
-                  name, p.get("v"), q.get("v")))
+        check(before.get("v", 0) >= 2.0 and p.get("m") == "MEASURED" and p.get("v") == 0
+              and state(p) == "quiet" and q.get("v") == 0,
+              "visit-stuck-quiet-resets: a %s visit reads 0 quiet and forgets its clock (before=%s, p=%s/%s, q=%s)" % (
+                  name, before.get("v"), state(p), p.get("v"), q.get("v")))
+        t += 10000
     stuck(t + 9000, visit_rd(t + 9000))
     p = stuck(t + 9000 + 7200, visit_rd(t + 9000 + 7200, visit=15))
     check(p.get("v") == 0, "visit-stuck-quiet-resets: a new visit starts its own clock (%s)" % p.get("v"))
@@ -450,13 +450,16 @@ def t_slot_queue_is_driven():
     rd["mods"]["FlowWorks"].update(decision="slots_full", klass="wait",
                                    why="2 live Claude runs on advancing mods, the most is 2")
     p = waited(rd, 60)
-    check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "queued",
-          "slot-queue-is-driven: a visit held at slots_full reads 0 queued, not waiting (%s/%s)" % (state(p), p.get("v")))
+    check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "queued"
+          and (p.get("x") or {}).get("queued") == "FlowWorks",
+          "slot-queue-is-driven: a visit held at slots_full reads 0 queued naming FlowWorks, not waiting (%s/%s/%r)"
+          % (state(p), p.get("v"), (p.get("x") or {}).get("queued")))
     rd["ingame_testq"]["Pyrelands"] = dict(rd["ingame_testq"]["FlowWorks"])
     rd["mods"]["Pyrelands"] = dict(rd["mods"]["FlowWorks"], decision="settling")
     p = waited(rd, 60)
-    check(state(p) == "waiting" and (p.get("x") or {}).get("waiting") == {"Pyrelands": 1},
-          "slot-queue-is-driven: a queued mod does not cover another mod's wait (%s)" % (p.get("x") or {}).get("waiting"))
+    check(state(p) == "waiting" and p.get("v") == 60 and (p.get("x") or {}).get("waiting") == {"Pyrelands": 1},
+          "slot-queue-is-driven: a queued mod does not cover another mod's wait (%s/%s)"
+          % (p.get("v"), (p.get("x") or {}).get("waiting")))
     rd = dispatch()
     rd["mods"]["FlowWorks"].update(decision="slots_full", visit=1)
     p = waited(rd, 60)
@@ -465,9 +468,13 @@ def t_slot_queue_is_driven():
           % (state(p), p.get("v")))
     rd = dispatch()
     rd["mods"]["FlowWorks"].update(decision="slots_full")
-    s = OW.ingame_visit_stuck(NOW, dict(rd, at=OW.iso(NOW)))
-    check(s.get("m") == "MEASURED" and (s.get("x") or {}).get("state") == "owed",
-          "slot-queue-is-driven: the no-progress clock still counts a queued visit (%s)" % (s.get("x") or {}).get("state"))
+    (OW.ops_dir() / OW.VISIT_PROGRESS).unlink(missing_ok=True)
+    s0 = OW.ingame_visit_stuck(NOW, dict(rd, at=OW.iso(NOW)))
+    s = OW.ingame_visit_stuck(NOW + 7200, dict(rd, at=OW.iso(NOW + 7200)))
+    check(s0.get("m") == "MEASURED" and s0.get("v") == 0 and s.get("m") == "MEASURED"
+          and (s.get("x") or {}).get("state") == "owed" and abs(s.get("v", -1) - 2.0) < 0.01,
+          "slot-queue-is-driven: the no-progress clock still counts a queued visit (%s/%s)"
+          % ((s.get("x") or {}).get("state"), s.get("v")))
 
 
 def main():
