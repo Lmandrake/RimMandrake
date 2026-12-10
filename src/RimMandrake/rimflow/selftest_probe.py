@@ -8,6 +8,8 @@ game-state variable. That is worth more tests than it has lines.
 
 import os
 import sys
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rimflow import probe                                          # noqa: E402
@@ -62,6 +64,9 @@ ok("UP with the process alive is NOT a contradiction",
 ok("LOADING with the process alive is NOT a contradiction",
    probe.contradicts("LOADING", reading(True, False)), None)
 
+ok("LOADING with the bridge answering -> UP",
+   probe.contradicts("LOADING", reading(True, True)), "UP")
+
 # --- ignorance is not evidence ---------------------------------------------
 # 🔴 The one that would do real damage: a host with no tasklist.exe answering "nothing
 # is running" and silently rewriting a correct UP to DOWN. None must never correct.
@@ -95,6 +100,21 @@ ok("1.6's RimWorldWin64.exe in the process list -> running",
    _alive_with("RimWorldWin64.exe            32840 Console    1  1,589,740 K\n"), True)
 ok("neither exe in the process list -> not running",
    _alive_with("explorer.exe                 1234 Console    1     90,000 K\n"), False)
+
+# A failed Windows listener query leaves the bridge state unknown.
+with TemporaryDirectory() as temp:
+    with patch.dict(os.environ, {"RIMFLOW_PROBE": ""}), \
+         patch.object(probe, "CACHE", os.path.join(temp, "probe.json")), \
+         patch.object(probe, "_bridge_port", return_value=5174), \
+         patch.object(probe, "_under_wsl", return_value=True), \
+         patch.object(probe.subprocess, "run", side_effect=[
+             _Out("RimWorld.exe 32840 Console 1 1,589,740 K\n"), _Out("", 1)
+         ]):
+        failed_listener = probe.measure(use_cache=False)
+ok("failed netstat leaves bridge unknown", failed_listener["bridge"], None)
+ok("failed netstat reports an unknown bridge reading",
+   "BRIDGE NOT PROBED" in failed_listener["evidence"], True)
+
 
 print()
 if FAILED:

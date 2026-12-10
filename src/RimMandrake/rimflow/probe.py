@@ -130,6 +130,8 @@ def _bridge_answers():
                                  capture_output=True, text=True, timeout=15)
         except (OSError, subprocess.SubprocessError):
             return None          # could not look — NOT a negative
+        if out.returncode != 0:
+            return None
         for line in (out.stdout or "").splitlines():
             if "LISTENING" in line and (":%d " % port) in line + " ":
                 return True
@@ -195,8 +197,8 @@ def measure(use_cache=True):
         # GABP_SERVER_PORT is simply not set in a plain shell.
         # 🔑 An instrument must never spell ignorance the same way as a finding.
         implies, evidence = ("LOADING",
-                             "%s running; BRIDGE NOT PROBED — no port found in the "
-                             "environment or in Player.log, so LOADING here is a "
+                             "%s running; BRIDGE NOT PROBED — no bridge port found "
+                             "or the listener check failed. LOADING here is a "
                              "DEFAULT, not a reading." % PROCESS)
 
     reading = {"running": running, "bridge": bridge, "implies": implies,
