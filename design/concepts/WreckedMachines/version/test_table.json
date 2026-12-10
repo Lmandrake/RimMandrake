@@ -215,11 +215,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.53,
+    "seconds": 2.94,
     "last": "T_ONBOARDING_COMPLETE: PASS (7 rows, 0 not PASS, 20 lines)",
-    "at": "2026-12-08T22:16:53Z",
+    "at": "2026-12-10T19:18:34Z",
     "result": "PASS",
-    "build": "b9b2abbf7e6f23b4f3fa",
+    "build": "00947d43aa11517a7049",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarding_complete.py",
     "margins": []
    }

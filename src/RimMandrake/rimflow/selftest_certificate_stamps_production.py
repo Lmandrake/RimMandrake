@@ -19,6 +19,12 @@ Cases (page: design/specs/2026-12-06-certificate-stamps-production/boundary.md),
   test-build-skips-media-in-declared-dirs a test that declares a mod or general folder in reads skips media files (a
                                           slim clone and full clone give one id), while an explicit Textures/Sounds read
                                           still hashes media.
+  test-build-skips-the-certificates-own-records  a test that declares a folder holding the certificate's own
+                                          records (version/evidence/red_seen.json, version/test_table.json) is not staled
+                                          by a write to them, so a `certificate --run` that replays a red proof leaves its
+                                          own stamps fresh (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_TWO:
+                                          WreckedMachines' T_ONBOARDING_COMPLETE read evidence/, 2026-12-10); another file
+                                          in that folder, and a record named in reads itself, still stale it.
   certify-memo-ends-with-the-call         a certify() call reads each file once, and a second call after a change sees
                                           the change (the memo lives for one call).
   run-offline-stamps-the-build-at-start  a change during a successful run leaves its stamp stale.
@@ -184,6 +190,32 @@ def t_test_build_skips_media_in_declared_dirs():
         shutil.rmtree(d)
 
 
+def t_test_build_skips_the_certificates_own_records():
+    d = fixture()
+    try:
+        ver = os.path.join(d, "design", "concepts", "Fix", "version")
+        os.makedirs(os.path.join(ver, "evidence", "art"))
+        for rel, text in (("evidence/red_seen.json", "{}"), ("evidence/art/a.md", "kept"), ("test_table.json", "{}")):
+            with open(os.path.join(ver, rel), "w", encoding="utf-8") as f:
+                f.write(text)
+        row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/Defs", "design/concepts/Fix/version/evidence"]}
+        ver_row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/Defs", "design/concepts/Fix/version"]}
+        named = {"file": MOD + "/selftest_fix_defs.py", "reads": ["design/concepts/Fix/version/evidence/red_seen.json"]}
+
+        def moved(r, rel):
+            a = JC.test_build(d, r)
+            with open(os.path.join(ver, rel), "a", encoding="utf-8") as f:
+                f.write("\n")
+            return a != JC.test_build(d, r)
+        ok(not moved(row, "evidence/red_seen.json"),
+           "a red_seen.json write does not stale a test that declares the evidence folder")
+        ok(not moved(ver_row, "test_table.json"), "a test_table.json write does not stale a test that declares version/")
+        ok(moved(row, "evidence/art/a.md"), "another file in the declared evidence folder still stales it")
+        ok(moved(named, "evidence/red_seen.json"), "a record named in reads itself still stales its test")
+    finally:
+        shutil.rmtree(d)
+
+
 def table(d, tests, bars):
     p = os.path.join(d, "design", "concepts", "Fix", "version", "test_table.json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -311,7 +343,7 @@ def t_run_offline_batch_red_runs_each_alone():
 def main():
     for t in (t_test_build_counts_the_test_program, t_test_build_counts_source_without_project,
               t_test_build_keeps_a_production_declaration, t_test_build_stamps_the_mod_for_test_files,
-              t_test_build_skips_media_in_declared_dirs,
+              t_test_build_skips_media_in_declared_dirs, t_test_build_skips_the_certificates_own_records,
               t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
               t_run_offline_batches_only_lists,
               t_run_offline_batch_red_runs_each_alone):

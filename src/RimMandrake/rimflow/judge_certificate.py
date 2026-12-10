@@ -155,12 +155,14 @@ def _file_hash(p, store=None):
     return digest
 
 
-def build_id(root, paths, skip_media=False):
+def build_id(root, paths, skip_media=False, skip_records=False):
     """-> a hash of the CONTENT of these repo-relative files, in a fixed order; a directory hashes every file under it
     (by its path inside the directory), a missing path hashes as missing. Content, never a time: the same bytes give
     the same id. A file is read only when its stat stamp moved since its last hash (_file_hash's store).
     skip_media: skip MEDIA_EXT files when walking a directory whose own path is not under MEDIA_DIRS (Textures/Sounds),
-    so a slim clone (no media on disk) and a full clone give the same id for declared mod/evidence directories."""
+    so a slim clone (no media on disk) and a full clone give the same id for declared mod/evidence directories.
+    skip_records: skip the certificate's own records (OWN_RECORDS_RX) when walking a directory; a record named as a path
+    itself is still hashed."""
     h = hashlib.sha256()
     store = _hash_store(root)
     seen = _scope.setdefault(("file", os.path.normpath(root)), {}) if _scope is not None else None
@@ -183,6 +185,8 @@ def build_id(root, paths, skip_media=False):
                     if drop_media and f.lower().endswith(MEDIA_EXT):
                         continue
                     fp = os.path.join(d, f)
+                    if skip_records and OWN_RECORDS_RX.search(_rel(root, fp)):
+                        continue
                     h.update(("  %s %s\n" % (os.path.relpath(fp, full), _file_hash(fp, store))).encode())
         else:
             h.update(("M %s\n" % p).encode())
@@ -190,6 +194,11 @@ def build_id(root, paths, skip_media=False):
 
 
 APPEND_ONLY = ("infrastructure/state/ledger/",)
+# the records a `certificate --run` writes itself (each stamp in the test table, a replayed red proof): a test that
+# declares a folder holding them would be staled by the run that stamped it, so the next tick reads "left its own build
+# stale" and never reruns (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_TWO: WreckedMachines'
+# T_ONBOARDING_COMPLETE declared version/evidence, 2026-12-10). A record named in reads itself still counts.
+OWN_RECORDS_RX = re.compile(r"^design/concepts/[^/]+/version/(?:test_table\.json|evidence/red_seen\.json)$")
 # media: a slim clone holds none, so a stamp that hashed them would differ between a slim and a full clone of one commit
 MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav", ".ogg", ".mp3", ".mp4")
 MEDIA_DIRS = ("Textures", "Sounds")
@@ -326,7 +335,7 @@ def test_build(root, t):
     """-> build_id of test_paths: the test's reads and file, and the production code its run builds or reads."""
     paths = test_paths(root, t)
     key = ("build", os.path.normpath(root), tuple(paths))
-    return _scoped(key, lambda: build_id(root, paths, skip_media=True))
+    return _scoped(key, lambda: build_id(root, paths, skip_media=True, skip_records=True))
 
 
 def read_table(root, mod):
