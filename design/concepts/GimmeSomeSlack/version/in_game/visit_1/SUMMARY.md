@@ -39,6 +39,27 @@ Status: IN PROGRESS (skeleton written 2026-12-10 before the first live call).
   running (gss_v1_i); then the ~29 one-off scripts.
 - The test lane's visit feed refuses GimmeSomeSlack now (host facts: mods absent on SteveDesktop for the Ignition check).
 
+### Continuation 1, state at 04:45 PST (fixed build faba43d998, ArchSmall, tier gimmesomeslack_flowworks)
+- 227 of 234 stage-6 checks PASS on the fixed build (rows of unit ...-1796897629 after 03:30 PST). D2_fresh_builder_same PASS:
+  the hunt's fix holds on the reading that failed 2 of 3 times before it.
+- Scene repairs this run (no mod file changed; each red on a plant or the old staging, green on release): M21 vertex rule
+  (23fc635d31), S12c/S12e instant wire work (3fffd90bb5; reader repair c89fb3bee8), ZB1 restaged (284645e82c, 3fffd90bb5,
+  55676d8252), wire-click scenes instant wire work (55676d8252), SF1/ZB1/EL1 park colonists (be46e21b96).
+- Blind cycle 1 plants, measured on one combined planted build (gss_v1_p): PF_G_PLAYER_LINK_INSTANT and
+  PF_G_RETRACT_LEAVES_FAR_HALF seen by WJ1 (Steve2, 2026-12-06); PF_G_DRY_GROUND_CONDUCTS seen by EL1_fuel_control;
+  PF_G_DEAD_FLOOR_ZAPS and PF_G_CUT_SPAN_UNLINK_ORDERED unseen by the old rows, now seen by the new rows
+  SF1_unpowered_floor_harmless and WJ1_cut_span_unlink_takes_it_down (be46e21b96); PF_G_DEAD_END_ELECTRIFIES_WATER: new rows
+  EL1_dead_floor_end_electrifies_nothing / EL1_floor_end_turned_live_electrifies PASS on release, their red is OWED (the red
+  taken was on an earlier staging where DRY_GROUND also acted); PF_K_LAUNCH_NAMES_CUT and PF_G_DIALOG_IGNORES_WARN_SWITCH change
+  nothing the game shows (masked by AerialMath.PlanRemoval's SpanIsPhysicallyUp and AerialMath.LaunchWarning's warn argument).
+- build_state.md re-read against faba43d998 (cb56350814): mod_built BUILT.
+- Not done (in order): (1) the three picture looks (sc_wall_lamp_looks, sc_look_menu_icons, sc_fallen_wire_curve_look): write
+  version/judge_look_scenes.json (capture rects per scene) and run judge_beside.py look live_game; (2) live_cord_texture_station1
+  and live_wall_faces_station1_3 UNRESOLVED on ArchSmall: run on ArchBig on this build; (3) sc_electrified_liquid_live: class
+  the el6 run (liquid count 0 ten ticks after the cut, 1 of 8 runs) and take the DEAD_END-only planted red; (4)
+  sc_removal_consequence (tier bridge) and sc_ignition_wind_sway_live (joint GimmeSomeSlack+Ignition list); (5) the walk
+  savegame, the early-look save, the Exit block.
+
 ## What ran here and what it read (ArchSmall, tier gimmesomeslack, scratch /mnt/d/ClaudeWork/scratch/gss_v1_*)
 - PASS (20): sc_statics_new_game; sc_conduit_invisible, sc_cords_slack, sc_save_reload_wire_down (proof with its offline
   gate, gss_v1_c); the gravship set after the staging repair: P_GS1 on/off, P_GS2, P_GS3, sc_ship_ground_wire_snaps (GS4),
