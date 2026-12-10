@@ -7357,3 +7357,12 @@ Outcome: CLEAN
 - what: Read all 3 files whole alongside `fresh_read_beside.py`, `fresh_reader.py`, `fresh_read_gemini.py`, `tweak.py`, `fast_add.py`, `selftest_fresh_read_beside.py`, and `selftest_tweak.py`. Verified all 23 promises of `design/specs/2026-12-01-fresh-read-beside-run/boundary.md` (including `every-sealed-caller-gets-the-gemini-route`) hold in code and are covered by passing tests (`boundary_check.py`: `promises covered 23 of 23`, whole-repo RC=0; `selftest_fresh_reader_gemini_route.py`: 41/41 OK; `selftest_fresh_read_beside.py`: 46/46 OK; `selftest_tweak.py`: RC=0; `code_review_status.py check` CLEAN on `fresh_read_beside.py` and `fresh_read_gemini.py`; `selftest_retired_era_gone.py`, `selftest_retired_word_gone.py`, and `selftest_no_bare_cuts.py`: RC=0). Verified `Utils.selftest_fresh_reader_gemini_route.py.json` lists valid test path, timeout (`2` s), and all 6 input paths. No significant findings. Marked all 3 files clean at `990a7f7caee` (`RESULT: 0 left of 2392 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 16:11:52 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED af72aa47d -> 1b2aff3e7`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2392 matched`: read 2192, flagged 198 — 1 `.py`: `src/RimMandrake/rimflow/selftest_stage_host.py`; 1 `.md`: `design/specs/2026-11-29-stage-host/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 scan of unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
