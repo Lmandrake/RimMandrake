@@ -176,6 +176,63 @@ def t_a_published_twin_whose_shard_context_moved_is_landed(work: Path, scr: Path
           f"a same-subject commit whose code differs is held: {sc.clone_unlanded(scr / 'flagcode')}")
 
 
+def t_clone_unlanded_batches_mirror_blob_checks(work: Path, scr: Path, plant) -> None:
+    """Page: design/specs/2026-12-03-unlanded-asks-github/boundary.md (OPS_SEATS_READING_RESTORE_IMJA_SQKP).
+    Verifies clone_unlanded checks many dirty files in O(1) git cat-file subprocesses while preserving verdicts."""
+    import scratch_reap as sr
+    c = plant("batch_noise")
+    for i in range(12):
+        (work / f"bsame_{i:02d}.txt").write_text(f"landed {i}\n")
+    sh("git", "-C", str(work), "add", ".")
+    sh("git", "-C", str(work), "commit", "-q", "-m", "batch noise seed")
+    sh("git", "-C", str(work), "push", "-q", str(BASE / "mirror.git"), "HEAD:refs/remotes/origin/main")
+    for i in range(12):
+        (c / f"bsame_{i:02d}.txt").write_text(f"landed {i}\n")
+    for i in range(5):
+        (c / f"bdiff_{i:02d}.txt").write_text(f"local {i}\n")
+    (c / "a.txt").unlink()
+    sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
+    sr._TRUE_TIP.clear()
+    real_git, calls = sr.git, []
+
+    def spy(repo, *a, **kw):
+        if "cat-file" in a:
+            calls.append(a)
+        return real_git(repo, *a, **kw)
+
+    sr.git = spy
+    try:
+        holds, _ = sc.clone_unlanded(c)
+    finally:
+        sr.git = real_git
+    check(holds == ["6 dirty file(s)"], f"12 mirror-identical excused, 5 local edits + 1 deletion held: {holds}")
+    check(len(calls) <= 2, f"clone_unlanded uses <=2 cat-file calls across 18 dirty paths (got {len(calls)})")
+
+
+def t_clone_unlanded_skips_unchecked_and_creating_clones(work: Path, scr: Path, plant) -> None:
+    """Page: design/specs/2026-12-03-unlanded-asks-github/boundary.md (OPS_SEATS_READING_RESTORE_IMJA_SQKP).
+    Verifies --no-checkout and actively creating clones do not report false dirty files, while real work stays held."""
+    import fcntl
+    import scratch_reap as sr
+    sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
+    sr._TRUE_TIP.clear()
+    nc = scr / "no_checkout_unchecked"
+    sh("git", "clone", "-q", "--shared", "--no-checkout", str(work), str(nc))
+    check(sc.clone_unlanded(nc)[0] == [], f"clean --no-checkout clone reads no dirty files: {sc.clone_unlanded(nc)}")
+    (nc / "stray.txt").write_text("stray\n")
+    check(any("dirty file(s)" in h for h in sc.clone_unlanded(nc)[0]),
+          f"--no-checkout clone with a file outside .git still reads dirty: {sc.clone_unlanded(nc)}")
+    lk = plant("creating_flock")
+    (lk / "a.txt").write_text("partial\n")
+    lf = lk / ".git" / sc.CREATING_LOCK
+    with open(lf, "a+") as fh:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        check(sc.clone_unlanded(lk)[0] == [],
+              f"active creating lock flock reads clean: {sc.clone_unlanded(lk)}")
+    check(sc.clone_unlanded(lk)[0] == ["1 dirty file(s)"],
+          f"stale creating lock after holder exits still reads dirty: {sc.clone_unlanded(lk)}")
+
+
 def main() -> int:
     BASE.mkdir(parents=True)
     try:
@@ -885,6 +942,8 @@ def main() -> int:
         check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "foreign")[0], "a foreign repo's unpushed commit is held")
         t_github_main_past_a_lagging_mirror_is_landed(work, scr, plant)
         t_a_published_twin_whose_shard_context_moved_is_landed(work, scr, plant)
+        t_clone_unlanded_batches_mirror_blob_checks(work, scr, plant)
+        t_clone_unlanded_skips_unchecked_and_creating_clones(work, scr, plant)
         sr_git, sr.git = sr.git, lambda *a, **k: subprocess.CompletedProcess(a, 128, "", "fatal: planted")
         try:
             check("unreadable" in " ".join(sc.clone_unlanded(scr / "pushed")[0]), "a clone that cannot be read is held, not clean")

@@ -10,7 +10,7 @@ a test of its name in `src/RimMandrake/Utils/selftest_scratch_clone.py`.
 
 `clone_unlanded` proved a push only by the mirror (`/home/mandrake/rm/mirror.git`), which `mirror.py` syncs from GitHub
 some minutes late. On 2026-12-03 the clone `slender-watch-1796177107` sat at a commit that GitHub's main held, past the
-mirror's tip. It read "14", then "3 commit(s) on no remote" as the mirror caught up, and each reading rang a seats
+mirror's tip. That clone read "14", then "3 commit(s) on no remote" as the mirror caught up, and each reading rang a seats
 incident to a paid Conductor run (incident `seats-20261203134730`). A clone's own `refs/remotes/origin/main` is not
 trusted, and stays untrusted: a clone's origin can be another local clone (`local_remote_clone` in
 `selftest_scratch_reap.py`), and a `--shared` clone's ref is days stale.
@@ -46,11 +46,22 @@ trusted, and stays untrusted: a clone's origin can be another local clone (`loca
   moves no ref of the mirror.
 - **a-published-twin-whose-shard-context-moved-is-landed.** A clone's commit whose same-subject twin on main has the same
   patch outside the noise `.jsonl` shards (`POOL_NOISE`), and whose shard lines at that commit main's tip all holds, reads
-  no commit on no remote. A twin whose shard line main lacks, or whose code differs, is still held. Item
-  `RIMMANDRAKE_EXCUSE_PUBLISHED_TWIN_WHOSE_REVIEW_FLAG_CONTEXT_MOVED`: on 2026-12-06 (UTC) `./publish` re-made two
+  no commit on no remote. A twin whose shard line main lacks, or whose code differs, is still held. Commit
+  `736f1cb7c00`: on 2026-12-06 (UTC) `./publish` re-made two
   direct-line commits on a newer main; each appended a line to `infrastructure/state/code_review/flags/BENCH.jsonl` that
   landed in another context, so the whole patch-id differed and the restart rang `restart:BENCH:clone_unlanded`
   (incident `seats-20261206003720`).
+- **clone-unlanded-batches-mirror-blob-checks.** `clone_unlanded` compares dirty files against the mirror's main in at
+  most two `git cat-file` subprocesses (`--batch-check` plus `--batch` for differing `POOL_NOISE` `.jsonl` shards), never
+  one subprocess per dirty file. Mirror-identical files and mirror-held `POOL_NOISE` shards are excused; local edits,
+  deletions, symlinks and unlanded shard lines stay held. Item `OPS_SEATS_READING_RESTORE_IMJA_SQKP`: on
+  2026-12-09T23:43:49Z, `noise_on_mirror` spawned one `git cat-file blob` per file across ~48k files, blocking
+  `rm-metronome` `dispatch` for 950.4 s and freezing `dispatcher/state.json` past the 10 min `SEATS_BLIND` limit.
+- **clone-unlanded-skips-unchecked-and-creating-clones.** `clone_unlanded` returns no dirty files while
+  `scratch_clone.clone()` holds an exclusive `flock` on `.git/scratch_clone.creating.lock`, and skips `git status` on a
+  `--no-checkout` clone that has no `.git/index` and no entry outside `.git`. A stale lock file after a process death,
+  any unpushed commit on a `--no-checkout` clone, any file outside `.git`, and real deletions in a checked-out clone
+  (`.git/index` present) still stay held. Item `OPS_SEATS_READING_RESTORE_IMJA_SQKP`.
 
 ## LIMITS
 

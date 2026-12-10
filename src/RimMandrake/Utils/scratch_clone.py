@@ -60,6 +60,7 @@ import json
 import os
 import random
 import shutil
+import stat
 import subprocess
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -363,6 +364,28 @@ def cone_for(checkout: bool, sparse: list[str], no_checkout: bool, slim: bool = 
     return "sparse", cone
 
 
+CREATING_LOCK = "scratch_clone.creating.lock"
+
+
+def clone_creating(c: Path) -> bool:
+    """True while scratch_clone.clone() holds an exclusive flock on c/.git/scratch_clone.creating.lock
+    (fetch or initial checkout still in flight). An flock dies with its holder, so a dead creator never
+    hides a half-made clone (OPS_SEATS_READING_RESTORE_IMJA_SQKP, 2026-12-09T23:43:49Z)."""
+    p = c / ".git" / CREATING_LOCK
+    if not p.exists():
+        return False
+    try:
+        with open(p, "rb") as f:
+            try:
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return True
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+            return False
+    except OSError:
+        return False
+
+
 def clone(purpose: str, name: str | None, checkout: bool, sparse: list[str], fetch: bool,
           dissociate: bool, no_checkout: bool = False, slim: bool = False) -> int:
     s = seat()
@@ -373,6 +396,8 @@ def clone(purpose: str, name: str | None, checkout: bool, sparse: list[str], fet
            "dissociate": dissociate, "fetch": fetch, "ok": False, "error": None}
     t0 = time.time()
     made = False
+    creating_fd = None
+    creating_lock = dest / ".git" / CREATING_LOCK
     try:
         if dest.exists():
             raise RuntimeError(f"{dest} already exists")
@@ -402,6 +427,8 @@ def clone(purpose: str, name: str | None, checkout: bool, sparse: list[str], fet
             git("clone", "-q", "--no-checkout", str(store_path()), str(dest))
         else:
             git("clone", "-q", "--shared", "--no-checkout", str(store_path()), str(dest))
+        creating_fd = open(creating_lock, "a+")
+        fcntl.flock(creating_fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         rec["clone_s"] = round(time.time() - t1, 2)
         git("remote", "set-url", "origin", ORIGIN_URL, cwd=dest)
         git("config", "core.hooksPath", "infrastructure/githooks", cwd=dest)
@@ -419,6 +446,12 @@ def clone(purpose: str, name: str | None, checkout: bool, sparse: list[str], fet
         if mode != "no-checkout":
             git("read-tree", "-mu", "HEAD", cwd=dest)
         rec["checkout_s"] = round(time.time() - t3, 2)
+        creating_fd.close()
+        creating_fd = None
+        try:
+            creating_lock.unlink()
+        except OSError:
+            pass
         alt = dest / ".git" / "objects" / "info" / "alternates"
         rec["alternates"] = alt.read_text().strip() if alt.exists() else None
         gown, glinked = own_bytes(dest / ".git")
@@ -438,12 +471,17 @@ def clone(purpose: str, name: str | None, checkout: bool, sparse: list[str], fet
         rec["error"] = str(e)
         # RELENTLESS_BUNDLES_FIX_FOURTEEN_GIG_PATCHES (2026-11-04): a fetch refused by GitHub left a pool clone with a .git,
         # no index and no tree; Relentless read its 44k tracked files as deletions and bundled the tree three times (14 GB).
+        if creating_fd is not None:
+            creating_fd.close()
+            creating_fd = None
         if made and dest.exists():
             shutil.rmtree(dest, ignore_errors=True)
             rec["removed_half_made"] = not dest.exists()
         print(f"scratch_clone: FAILED: {rec['error']}", file=sys.stderr)
         return 1
     finally:
+        if creating_fd is not None:
+            creating_fd.close()
         rec["wall_s"] = round(time.time() - t0, 2)
         append("uses.jsonl", rec)
 
@@ -1112,6 +1150,8 @@ def is_foreign_repo(c: Path, tip: str) -> bool:
 def clone_unlanded(c: Path) -> tuple[list[str], float]:
     """(what this clone alone holds, mtime of its newest dirty file). Branches, HEAD and stash; a tag is an archive, not work.
     Fails closed: what git cannot read reports itself unreadable."""
+    if clone_creating(c):
+        return [], 0.0
     import scratch_reap as sr
     tips = sr.mirror_tips()
     if not tips:
@@ -1146,20 +1186,33 @@ def clone_unlanded(c: Path) -> tuple[list[str], float]:
                 for at, ct, h, subject in split_log(d.stdout))
         if n:
             out.append(f"{n} commit(s) on no remote")
+    # A --no-checkout clone (no .git/index and nothing outside .git) was never checked out; git status would report every
+    # tracked file in HEAD as deleted (2026-12-09T23:43:49Z: 71k files -> 950 s cat-file storm -> SEATS_BLIND).
+    # Any file outside .git, or any checked-out clone (.git/index present), still runs git status as before.
+    if not (c / ".git" / "index").exists():
+        try:
+            if not any(p.name != ".git" for p in c.iterdir()):
+                return out, 0.0
+        except OSError:
+            pass
     st = sr.git(c, "status", "--porcelain=v1", "-z", "--untracked-files=normal")
     if st.returncode:
         return out + ["unreadable: " + st.stderr.strip()[:80]], 0.0
-    recs, paths, i = st.stdout.split("\0"), [], 0
+    recs, paths, deleted, i = st.stdout.split("\0"), [], set(), 0
     while i < len(recs):
         x = recs[i]
         i += 1
         if len(x) >= 4:
             i += x[0] in "RC"                # -z: the old name is the next field
-            if not sr.disposable(x[3:]) and not x.endswith((".dll", ".dll.srchash")):      # a build writes those again
-                paths.append(x[3:])
+            p = x[3:]
+            if not sr.disposable(p) and not p.endswith((".dll", ".dll.srchash")):      # a build writes those again
+                paths.append(p)
+                if x[0] == "D" or x[1] == "D":
+                    deleted.add(p)
     # SCRATCH_STRANDED_FIX_SHARDS_CRY_WOLF: a helper's ledger/review shard whose every line main already holds is not work.
     # Judged against the mirror's main, never the clone's own origin/main (a --shared clone's ref is days stale).
-    paths = [p for p in paths if not noise_on_mirror(c, p, tips[0])]
+    # Batched in O(1) cat-file subprocesses (OPS_SEATS_READING_RESTORE_IMJA_SQKP, 2026-12-09T23:43:49Z).
+    paths = _filter_noise_on_mirror(c, paths, tips[0], skip=deleted)
     newest = 0.0
     for p in paths:
         try:
@@ -1169,6 +1222,87 @@ def clone_unlanded(c: Path) -> tuple[list[str], float]:
     if paths:
         out.append(f"{len(paths)} dirty file(s)")
     return out, newest
+
+
+def _filter_noise_on_mirror(c: Path, paths: list[str], tip: str, skip: set[str] = frozenset()) -> list[str]:
+    """Filter out paths whose content mirror's main (tip) already holds, using at most one `git cat-file --batch-check`
+    and one `git cat-file --batch` (for POOL_NOISE .jsonl shards whose sizes differ) instead of spawning one git process
+    per dirty file. Deletions (skip), symlinks, unreadable blobs or any doubt are never excused (fails closed)."""
+    if not paths:
+        return paths
+    import scratch_reap as sr
+    excused: set[str] = set()
+    cands: list[tuple[str, Path, int]] = []
+    for p in paths:
+        if p in skip:
+            continue
+        if "\n" in p or "\r" in p:
+            if noise_on_mirror(c, p, tip):
+                excused.add(p)
+            continue
+        f = c / p
+        try:
+            st = os.lstat(f)
+        except OSError:
+            continue
+        if not stat.S_ISREG(st.st_mode):
+            continue
+        cands.append((p, f, st.st_size))
+    if not cands:
+        return [p for p in paths if p not in excused]
+    chk = sr.git(c, "cat-file", "--batch-check=%(objecttype) %(objectname) %(objectsize)",
+                 stdin="".join(f"{tip}:{p}\n" for p, _, _ in cands))
+    lines = chk.stdout[:-1].split("\n") if chk.returncode == 0 and chk.stdout.endswith("\n") else []
+    jsonl_cands: list[tuple[str, Path, str]] = []
+    if len(lines) == len(cands):
+        for (p, f, st_size), line in zip(cands, lines):
+            parts = line.split()
+            if len(parts) != 3 or parts[0] != "blob":
+                continue
+            oid = parts[1]
+            try:
+                obj_size = int(parts[2])
+            except ValueError:
+                continue
+            if st_size == obj_size and len(oid) in (40, 64):
+                try:
+                    data = f.read_bytes()
+                except OSError:
+                    continue
+                h = hashlib.sha1 if len(oid) == 40 else hashlib.sha256
+                if h(f"blob {len(data)}\0".encode() + data).hexdigest() == oid:
+                    excused.add(p)
+                    continue
+            if p.startswith(POOL_NOISE) and p.endswith(".jsonl"):
+                jsonl_cands.append((p, f, oid))
+    if jsonl_cands:
+        batch = sr.git(c, "cat-file", "--batch", stdin="".join(f"{oid}\n" for _, _, oid in jsonl_cands))
+        if batch.returncode == 0:
+            buf = batch.stdout.encode("utf-8", "surrogateescape")
+            pos = 0
+            for p, f, _ in jsonl_cands:
+                nl = buf.find(b"\n", pos)
+                if nl < 0:
+                    break
+                hdr = buf[pos:nl].split()
+                if len(hdr) != 3 or hdr[1] != b"blob":
+                    pos = nl + 1
+                    continue
+                try:
+                    size = int(hdr[2])
+                except ValueError:
+                    break
+                end = nl + 1 + size
+                if end > len(buf):
+                    break
+                theirs = buf[nl + 1:end]
+                pos = end + 1
+                try:
+                    if holds_content(p, f.read_bytes(), theirs):
+                        excused.add(p)
+                except OSError:
+                    continue
+    return [p for p in paths if p not in excused]
 
 
 def noise_on_mirror(c: Path, path: str, tip: str) -> bool:
