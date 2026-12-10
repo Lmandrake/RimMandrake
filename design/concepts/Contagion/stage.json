@@ -338,10 +338,17 @@
     "ref": "run rm-role-designer-1796900796",
     "stage": 3,
     "tokens": 238076
+   },
+   {
+    "at": "2026-12-10T11:53:27Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796903382",
+    "stage": 4,
+    "tokens": 184917
    }
   ],
   "reserve": 60000,
-  "spent": 16081236
+  "spent": 16266153
  },
  "coverage_releases": [
   {
@@ -1010,6 +1017,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1796900796: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T11:50:50Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "16081236 of 4000000 spent; run rm-role-designer-1796903382 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-10T11:50:50Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1796903382, stage 4, budget 4000000"
+  },
+  {
+   "at": "2026-12-10T11:53:28Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1796903382: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T11:53:28Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1326,12 +1357,45 @@
    "run": "rm-role-designer-1796900796",
    "stage": 3,
    "summary": "Stage 3 reopened only on the tree input: stage 4 (run rm-role-designer-1796900107, dcdc7c3cb3) repaired core leaf shelter_in_lead under designer_exam.md step 7 (reject and lazy line name near workers already indoors; sees.instrument needs all four pawns on open ground at the first tell). The repaired tree passes Gate A lint unchanged. The two scenes that stage that bar (sc_shelter_in_lead, sc_burn_dash) now assert the same start the instrument reads: all four colonists on open ground at the first tell, by a shade-grid read, so the scene cannot hand a judge the indoors picture the bar rejects. No bar, sheet line, floor line or showcase changed; showcase set accepted (burn_dash 10, living_map 36, genome_bench 7, unfinished_harvest 4 new). The scenes edit reopens nothing past stage 3; the stage 4 exam read the tree and sheet, which are unchanged by this run."
+  },
+  {
+   "at": "2026-12-10T11:53:28Z",
+   "inputs": {
+    "exam": "fc3d7042b6f9c09fd1d6e6383cdc6c4ad213cb5b0b5323c70dd1a6cf6b5a602d",
+    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
+    "scenes": "86c81e9ee279042e805398447c28d365b2f8ef805d3f096997a3da7b1debdd10",
+    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
+    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606"
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
+    "floor": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
+    "root": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
+    "scenes": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
+    "sheet": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1",
+    "tree": "82d4f1fa8a8fd8eca7e4b193adc33affa40342a1"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "A restamp of the exam's input hashes changes nothing a player sees; no ask is proposed."
+   },
+   "run": "rm-role-designer-1796903382",
+   "stage": 4,
+   "summary": "Stage 4 restamp only: exam_retake.py plan read NONE_TOUCHED (nothing any of the 20 scenarios read changed; 20 answers stand). exam_retake.py carry with an empty fresh file restamped exam.json inputs to the current tree and sheet hashes; exam_retake.py record rewrote exam_reads.json (20 scenarios over 25 leaves). No helper spawned, no scenario retaken, no design change. Next: the one granted coverage look (stage 5)."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }

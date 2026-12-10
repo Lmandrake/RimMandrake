@@ -1,10 +1,36 @@
 {
- "outcome": "whole",
- "why": "no read map recorded for the last exam (exam_reads.json): the map cannot tell, retake the whole exam",
+ "outcome": "none_touched",
+ "why": "looked: nothing any of the 20 scenarios read changed (tree and sheet as examined for every scenario's units): zero re-run, 20 answers stand; run `exam_retake.py carry <dir> --fresh <file>` on a file holding {} to restamp the exam's inputs (a sheet edit no scenario reads still moves the hash the gate checks)",
  "retake": [],
- "carry": [],
+ "carry": [
+  "e1",
+  "e2",
+  "e3",
+  "e4",
+  "e5",
+  "e6",
+  "e7",
+  "e8",
+  "e9",
+  "e10",
+  "e11",
+  "e12",
+  "e13",
+  "e14",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6"
+ ],
  "changed": [],
- "against": null,
+ "against": {
+  "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
+  "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
+  "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+  "at": "2026-12-10T11:06:43Z"
+ },
  "by": "exam_retake.py plan",
- "at": "2026-12-10T10:56:12Z"
+ "at": "2026-12-10T11:51:05Z"
 }

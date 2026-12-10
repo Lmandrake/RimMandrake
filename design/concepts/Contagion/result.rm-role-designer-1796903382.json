@@ -1,0 +1,10 @@
+{
+ "run": "rm-role-designer-1796903382",
+ "stage": 4,
+ "outcome": "done",
+ "summary": "Stage 4 restamp only: exam_retake.py plan read NONE_TOUCHED (nothing any of the 20 scenarios read changed; 20 answers stand). exam_retake.py carry with an empty fresh file restamped exam.json inputs to the current tree and sheet hashes; exam_retake.py record rewrote exam_reads.json (20 scenarios over 25 leaves). No helper spawned, no scenario retaken, no design change. Next: the one granted coverage look (stage 5).",
+ "quick_look": {
+  "offer": false,
+  "why": "A restamp of the exam's input hashes changes nothing a player sees; no ask is proposed."
+ }
+}
