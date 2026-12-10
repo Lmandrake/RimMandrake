@@ -1,5 +1,6 @@
 {
  "aliases": [],
+ "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: 2 not_covered verdicts (limit 2); judging stopped on Cauldron (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -311,6 +312,10 @@
    "verdict": "not_covered"
   }
  ],
+ "coverage_stop": {
+  "at": "2026-12-10T09:49:58Z",
+  "why": "2 not_covered verdicts (limit 2)"
+ },
  "history": [
   {
    "at": "2026-11-16T01:30:42Z",
@@ -677,6 +682,24 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 31 scenarios"
+  },
+  {
+   "at": "2026-12-10T09:49:47Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796896105, stage 5, budget 31667"
+  },
+  {
+   "at": "2026-12-10T09:49:58Z",
+   "stage": 5,
+   "what": "coverage_stop",
+   "why": "REFUSAL_NOTHING_COULD_EVER_PASS: 2 not_covered verdicts (limit 2); judging stopped on Cauldron (coverage_judge.py release <dir> --why ... grants one more look)"
+  },
+  {
+   "at": "2026-12-10T09:52:13Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1796896105 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CAULDRON_DESIGNER_ON_CODEX_RANKED_SECOND",
@@ -942,6 +965,16 @@
    "run": "rm-role-designercodex-1796893851",
    "stage": 4,
    "summary": "The Cauldron passed the full independent Claude Opus Cold Reader exam. Both Readers matched all 31 verdicts across 17 leaves. There were zero core false accepts and no Challenger misses. The program-generated control with the falter warning removed missed e05 and c01. All five helpers were charged and the scenario read map was recorded. Runtime acceptance and first-touch certification remain pending."
+  },
+  {
+   "at": "2026-12-10T09:52:13Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1796896105",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
   }
  ],
  "runner": "codex",
@@ -1056,10 +1089,15 @@
     "input_tokens": 1870392,
     "output_tokens": 9536
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796896105",
+   "runner": "codex",
+   "usage": "UNMEASURED"
   }
  ],
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready"
+ "status": "blocked"
 }
