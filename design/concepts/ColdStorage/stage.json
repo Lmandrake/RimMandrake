@@ -51,10 +51,52 @@
     "ref": "run rm-role-designer-1796925312",
     "stage": 3,
     "tokens": 1581831
+   },
+   {
+    "at": "2026-12-10T18:21:42Z",
+    "kind": "helper",
+    "ref": "a0ddd922156aa9285",
+    "stage": 4,
+    "tokens": 46933
+   },
+   {
+    "at": "2026-12-10T18:21:42Z",
+    "kind": "helper",
+    "ref": "a6d8fe3cd36be264d",
+    "stage": 4,
+    "tokens": 52187
+   },
+   {
+    "at": "2026-12-10T18:23:05Z",
+    "kind": "helper",
+    "ref": "a4a93aa671b4d95ba",
+    "stage": 4,
+    "tokens": 47608
+   },
+   {
+    "at": "2026-12-10T18:23:05Z",
+    "kind": "helper",
+    "ref": "aab67192135cbceaa",
+    "stage": 4,
+    "tokens": 47286
+   },
+   {
+    "at": "2026-12-10T18:23:05Z",
+    "kind": "helper",
+    "ref": "a9bdc72a018328f41",
+    "stage": 4,
+    "tokens": 46962
+   },
+   {
+    "at": "2026-12-10T18:41:41Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796926662",
+    "stage": 4,
+    "tokens": 861778
    }
   ],
   "reserve": 60000,
-  "spent": 3834501
+  "spent": 4937255
  },
  "history": [
   {
@@ -122,6 +164,24 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1796925312: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T18:18:47Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1796926662, stage 4, budget 4000000"
+  },
+  {
+   "at": "2026-12-10T18:41:42Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1796926662: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T18:41:42Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "COLDSTORAGE_DESIGN_FIRST_TOUCH",
@@ -285,12 +345,41 @@
    "run": "rm-role-designer-1796925312",
    "stage": 3,
    "summary": "Stage 3 wrote ColdStorage 0.1.0 against the root of his card of 2026-12-10 (OWNER:1796923983310841817). root.md holds the root as one north-star line (cold_storage_keeps_food), validated with his card's words. tree.json: ten six-part bars, all live-only: cold_keeps_food (the RimFridge replacement in our Star Wars units, the cryo unit frozen and carried by gravship), failure_shows (power loss and frost-up warm a unit readably and recover), wall_cell (a wall unit keeps a prison cell closed and feeds the prisoner), paste_from_fridge (units as paste hoppers, Deep Storage stacks), stasis_holds (found ancient lockers, strength by grade), seal_ages (resin seals keep and age food into amber-aged goods; seal break), carbonite_keeps (the canon press, food only, thaw gives the same food), stands_alone (one RSW-tier package loads alone and neighbours run on it), settings_switch (switches stop one thing quietly; next-version extras off by default) and the whole bar whole_kitchen (both orders of the main actions with a mid-way reload). Six rules, six checks, nine argued meetings, none unknown. scenes.json: twelve scripted acceptance scenes; showcase 1 side_by_side_pantry is a delegated Evidence-for-Ask pick (CONDUCTOR:1796925931614537040, d_flagship_side_by_side_pantry), showcase 2 cell_and_hatch; the rest by package_loads and extras_off_by_default. floor.json: every line applicable except flight. plan.md answers offline simulation yes (the shipped kernel against a fake clock) and marks an early look. Filed for BENCH, each with an acceptance test run red today: RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY (the scene entry points; C# probe out of the DLL), RIMMANDRAKE_MOVE_COLDSTORAGE_INTO_STAR_WARS_TIER (d_tier_rimstarwars) and RIMMANDRAKE_SWITCH_COLDSTORAGE_EXTRAS_OFF_UNTIL_NEXT (the first-version switch-off, with the decoupling of Cuisine's preserved dishes from frost aging found by search). Gate A lint PASS; showcase set accepted."
+  },
+  {
+   "at": "2026-12-10T18:41:42Z",
+   "inputs": {
+    "exam": "9bb5561339affb41f558b6f738f6f47d374949369875d69829265ab07383162d",
+    "floor": "4a50371ae909a26bd3c0c4595a02ac7e46f0df87941c17d11c4ec81b39ce52e5",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a4e689883baa2a6a17e4c9a167d62ec9fb4964c4a71d771d6258bbe3b7e99189",
+    "scenes": "0deb76d6fa00f5a995b2c058d3756a12ff635ed19910631e416a59a848550d0e",
+    "sheet": "884e86ea001bba1ed126e9f3897bf1575cb33f2ba04001113dc89f86efd35a4d",
+    "tree": "70b7b14fd6f27fcaf9fa6acbcb7bbedfe1972e45aff4756fd24b6b25f9c1048b"
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_exam.md": "9ab40347c469e9254d2319d339cc8b55ca33a7ed72b6ff0abdd3d0f35d911553"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "90bc9fb89a6145707fad2d754e060d60fa6ea7ef",
+    "floor": "90bc9fb89a6145707fad2d754e060d60fa6ea7ef",
+    "root": "90bc9fb89a6145707fad2d754e060d60fa6ea7ef",
+    "scenes": "90bc9fb89a6145707fad2d754e060d60fa6ea7ef",
+    "sheet": "90bc9fb89a6145707fad2d754e060d60fa6ea7ef",
+    "tree": "90bc9fb89a6145707fad2d754e060d60fa6ea7ef"
+   },
+   "run": "rm-role-designer-1796926662",
+   "stage": 4,
+   "summary": "Cold Reader exam passed on tree 70b7b14f / sheet 884e86ea: 20/20 scenarios right by both fresh Readers (14 Examiner, 6 Challenger, 9+ reject probes of core leaves), accept_where_reject_core 0, no Challenger miss; control Reader on the copy without wall_cell missed e4. exam.json, exam_reads.json and exam_control/ written. Six Challenger holes (situations no line rejects) recorded in exam.json challenger_holes and log.md as open edges for stage 5; no tree or sheet change."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
