@@ -225,6 +225,29 @@ def _depth(bridge, x, z):
     return int(r["depth"])
 
 
+def _colonist_dig_ticks(bridge, cells, rect, depth_cap, guard_ticks=120000, step=250):
+    """The ticks a colonist takes to dig `cells` to depth_cap, from this call's own start -> (ticks or None, depths).
+    A plain FlowWorks order is one cut, so the order is put back after each cut (checked every `step` ticks, as a
+    player gives the next order); the colonist drinks, eats and rests as in play. None when the cells were already at
+    depth (no digging timed) or the guard ran out. guard_ticks is a hang guard (one cut measured 7,000-15,000 ticks at
+    depth 2-3 on 2026-12-10), not a speed bar."""
+    if all(_depth(bridge, *c) >= depth_cap for c in cells):
+        return None, [_depth(bridge, *c) for c in cells]
+    r = _call(bridge, "jawa/designate_batch", action="add", designation="RM_DigCanal", rect=rect)
+    if int(r.get("added") or 0) != len(cells):
+        raise CouldNotAsk("the colonist control's RM_DigCanal order on %s placed %s of %d" % (rect, r.get("added"),
+                                                                                           len(cells)))
+    elapsed = 0
+    while elapsed < guard_ticks:
+        _advance(bridge, step)
+        elapsed += step
+        if all(_depth(bridge, *c) >= depth_cap for c in cells):
+            return elapsed, [_depth(bridge, *c) for c in cells]
+        if not _call(bridge, "jawa/designate_batch", action="query", designation="RM_DigCanal", rect=rect).get("total"):
+            _call(bridge, "jawa/designate_batch", action="add", designation="RM_DigCanal", rect=rect)
+    return None, [_depth(bridge, *c) for c in cells]
+
+
 def _colonists(bridge, rect=None):
     scope = {"rect": rect} if rect else {}
     res = _call(bridge, "jawa/list_pawns", faction="player", limit=200, **scope)
@@ -701,11 +724,13 @@ def _read_command_yard(S, staged, mark):
             "feller over 4 oaks + bush, grass, chunk, wall: %s" % fell_ok)
     S.claim("dig_pit.drag_accepted", dig_ok.get("accepted") == "True" and dig_ok.get("cells") == "2",
             "digger over 2 soil cells, one in the home area: %s" % dig_ok)
-    # Trees take vanilla's chop-wood order (HarvestPlant); CutPlant skips a tree as the wrong type.
-    for des, rect, want in (("HarvestPlant", _rect(*stand2), 4), ("RM_DigCanal", _rect(cx + 11, cz + 10, cx + 12, cz + 10), 2)):
-        r = _call(b, "jawa/designate_batch", action="add", designation=des, rect=rect)
-        if int(r.get("added") or 0) != want:
-            raise CouldNotAsk("the colonist control's %s order on %s placed %s of %d" % (des, rect, r.get("added"), want))
+    # Trees take vanilla's chop-wood order (HarvestPlant); CutPlant skips a tree as the wrong type. The colonist's pit
+    # is ordered in its own timed section below (_colonist_dig_ticks), never here: a one-cut order given now stands
+    # done through the later sections, and that idle time would count as the colonist's digging.
+    r = _call(b, "jawa/designate_batch", action="add", designation="HarvestPlant", rect=_rect(*stand2))
+    if int(r.get("added") or 0) != 4:
+        raise CouldNotAsk("the colonist control's HarvestPlant order on %s placed %s of 4" % (_rect(*stand2),
+                                                                                          r.get("added")))
     depth_cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get",
                                 field="maxDigDepth").get("value")))
     S.notes["flowworks_maxDigDepth"] = depth_cap
@@ -736,7 +761,6 @@ def _read_command_yard(S, staged, mark):
             break
     S.notes["done_ticks"] = dict(done)
     S.notes["command_end_reason"] = gave_up
-    t_start = t0
     S.notes["wood"] = {"feller_stand1": wood1_at_done, "colonist_stand2": wood2_at_done}
     S.shot("commands_done", cx - 16, cz - 8, cx + 14, cz + 12)
 
@@ -861,24 +885,13 @@ def _read_command_yard(S, staged, mark):
         S.claim("given_up.second_drag_finishes", again.get("accepted") == "True" and all(d >= depth_cap for d in d2),
                 "second drag %s; depths %s" % (again.get("accepted"), d2))
 
-    # T_SPEED_READING, dig half: the skill-20 colonist with a shovel digs its 2-cell pit to the colonist depth from the
-    # same tick as the animal's pit. A plain FlowWorks order is one cut, so the player's next order follows each cut;
-    # the colonist drinks, eats and rests as in play. 120,000 ticks is a hang guard (one cut measured 7,000-15,000
-    # ticks at depth 2-3 on 2026-12-10), not a speed bar.
+    # T_SPEED_READING, dig half: the skill-20 colonist with a shovel digs its 2-cell pit to the colonist depth, timed
+    # from this section's own start (_colonist_dig_ticks); the animal's pit time is its own command's duration.
     col_cells = [(cx + 11, cz + 10), (cx + 12, cz + 10)]
     a_dig = done["dig"] if gave_up.get("dig") in ok_end and all(v >= depth_cap for v in pit.values()) else None
-    t_now = None
-    for _ in range(120):
-        if all(_depth(b, *c) >= depth_cap for c in col_cells):
-            break
-        q = _call(b, "jawa/designate_batch", action="query", designation="RM_DigCanal", rect=_rect(cx + 11, cz + 10, cx + 12, cz + 10))
-        if not q.get("total"):
-            _call(b, "jawa/designate_batch", action="add", designation="RM_DigCanal", rect=_rect(cx + 11, cz + 10, cx + 12, cz + 10))
-        t_now = _advance(b, 1000)
-    col_depths = [_depth(b, *c) for c in col_cells]
+    done["col_dig"], col_depths = _colonist_dig_ticks(b, col_cells, _rect(cx + 11, cz + 10, cx + 12, cz + 10),
+                                                      depth_cap)
     S.notes["spoil_colonist_pit"] = _count(b, _rect(cx + 9, cz + 8, cx + 14, cz + 12), "RM_Gravel")
-    if done["col_dig"] is None and all(v >= depth_cap for v in col_depths):
-        done["col_dig"] = (t_now or 0) - t_start
     sp["dig"] = {"animal": a_dig, "animal_end": gave_up.get("dig"), "colonist": done["col_dig"],
                  "colonist_depths": col_depths,
                  "ratio": (a_dig / float(done["col_dig"])) if a_dig and done["col_dig"] else None}
