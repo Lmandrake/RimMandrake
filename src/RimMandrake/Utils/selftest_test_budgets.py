@@ -1063,7 +1063,8 @@ def t_tip_check_discards_a_fallback_without_held_reds():
         base = VP.sha(ROOT)
         target = land_files(clone, {"b.txt": "b2", "c.txt": "c2"}, "green before the break")
         broken = land(clone, "bad", "the old break")
-        tip = land(clone, "good", "repair the old break")
+        # The tip owes both other checks even if the obsolete target is verified: their inputs changed after it.
+        tip = land_files(clone, {"a.txt": "good", "b.txt": "b3", "c.txt": "c3"}, "repair and change both inputs")
         state = {"base": base, "tip": broken if fixed_first else tip, "finished": False,
                  "new_reds": {"check_a.py": "old red"} if fixed_first else {}, "reds_on_main": {},
                  "fallback": {"base": base, "tip": broken, "key": [base, ["check_a.py"]],
