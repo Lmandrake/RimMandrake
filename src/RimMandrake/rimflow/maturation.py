@@ -7925,7 +7925,7 @@ def record_visit_row(root, mod, n, row, by="BENCH"):
     if isinstance(r.get("mod_fix"), dict) or r.get("mod_fixes"):
         import visit_fix_reads as VFR
         try:
-            VFR.enqueue(root, mod, n)
+            VFR.start_enqueue(root, mod, n)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             print("visit fix read enqueue failed: %s; retry: python3 src/RimMandrake/rimflow/visit_fix_reads.py sync %s" %
                   (exc, mod), file=sys.stderr)

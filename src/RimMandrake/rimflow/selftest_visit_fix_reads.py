@@ -29,7 +29,7 @@ class VisitReads(unittest.TestCase):
                 self.assertTrue(V.complete(root, F.MOD, 1, extra['commit'], 'independent-reader')['ok'])
             self.assertFalse(any(extra['commit'] in w for w in V.paperwork(root, F.MOD)))
         queued = []
-        with patch.object(V, 'enqueue', side_effect=lambda *a: queued.append(a) or []):
+        with patch.object(V, 'start_enqueue', side_effect=lambda *a: queued.append(a) or []):
             M.record_visit_row(root, F.MOD, 1, F.row('c2', mod_fixes=[extra]))
         self.assertEqual(len(queued), 1)
 
@@ -37,7 +37,7 @@ class VisitReads(unittest.TestCase):
         import visit_fix_reads as V
         root = F.visit('visit_enqueue', F.mod_fixed())
         queued = []
-        with patch.object(V, 'enqueue', side_effect=lambda *a, **k: queued.append(a) or []):
+        with patch.object(V, 'start_enqueue', side_effect=lambda *a, **k: queued.append(a) or []):
             M.record_visit_row(root, F.MOD, 1, F.mod_fixed()[1])
         self.assertEqual(len(queued), 1)
         with patch.object(V, 'changed_paths', return_value=['src/RimMandrake/WMod/Source/Fix.cs']):
@@ -48,6 +48,88 @@ class VisitReads(unittest.TestCase):
         self.assertNotIn('provider_order', jobs[0])
         self.assertEqual(jobs[0]['fix'], F.MOD_FIX['commit'])
         self.assertFalse(jobs[0].get('impact', {}).get('live_holders'))
+
+    def test_recording_returns_while_filing_waits(self):
+        import threading
+        import visit_fix_reads as V
+        root = F.visit('visit_async_filing', F.mod_fixed())
+        released, returned = threading.Event(), threading.Event()
+        def blocked(*args, **kwargs):
+            released.wait(2)  # technical guard for the planted synchronous call
+            return []
+        def record():
+            M.record_visit_row(root, F.MOD, 1, F.mod_fixed()[1])
+            returned.set()
+        from types import SimpleNamespace
+        with patch.object(M, '_not_own_repo', return_value=None), \
+             patch.object(V, 'enqueue', side_effect=blocked), \
+             patch.object(V, 'launch_helper', return_value='rm-visit-read-queue-fixture') as launched:
+            worker = threading.Thread(target=record)
+            worker.start()
+            try:
+                self.assertTrue(returned.wait(.2), 'record_visit_row waited for blocked filing')
+                self.assertEqual(launched.call_count, 1)
+            finally:
+                released.set()
+                worker.join(3)
+
+    def test_inflight_helper_coalesces_requests(self):
+        import fcntl
+        import visit_fix_reads as V
+        root = F.visit('visit_coalesced_filing', F.mod_fixed())
+        lock_path, pending, _log = V.queue_paths(root, F.MOD, 1)
+        with lock_path.open('a+') as other:
+            fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with patch.object(V, 'enqueue') as filing:
+                V.drain(root, F.MOD, 1)
+                filing.assert_not_called()
+        calls = []
+        def enqueue(*args):
+            calls.append(args)
+            if len(calls) == 1:
+                V.request_enqueue(root, F.MOD, 1)  # another producer recorded a fix while this helper filed
+            return []
+        V.request_enqueue(root, F.MOD, 1)
+        with patch.object(V, 'enqueue', side_effect=enqueue):
+            V.drain(root, F.MOD, 1)
+        self.assertEqual(len(calls), 2, 'the active helper lost a newly recorded fix')
+        self.assertFalse(pending.exists())
+
+    def test_helper_survives_the_visit_service(self):
+        import visit_fix_reads as V
+        import control as C
+        from types import SimpleNamespace
+        root = F.visit('visit_service_lifetime', F.mod_fixed())
+        captured = []
+        def launch(args, spec, **kwargs):
+            captured.append((args, spec))
+            return SimpleNamespace(returncode=0, stdout='', stderr='')
+        with patch.object(M, '_not_own_repo', return_value=None), patch.object(C, 'launch_unit', side_effect=launch):
+            result = V.start_enqueue(root, F.MOD, 1)
+        args, spec = captured[0]
+        self.assertEqual(spec['family'], 'visit_read_queue')
+        self.assertIn(spec['family'], C.FAMILIES)
+        self.assertEqual(result['started'], spec['unit'])
+        self.assertIn('drain', args)
+        self.assertNotIn('BindsTo=', ' '.join(args))
+        self.assertNotIn('PartOf=', ' '.join(args))
+        self.assertNotIn('--provider', args)
+        self.assertNotIn('--wait', args)
+
+    def test_failed_filing_keeps_durable_intent(self):
+        import visit_fix_reads as V
+        root = F.visit('visit_filing_retry', F.mod_fixed())
+        V.request_enqueue(root, F.MOD, 1)
+        with patch.object(V, 'enqueue', side_effect=OSError('publication blocked')):
+            with self.assertRaises(OSError):
+                V.drain(root, F.MOD, 1)
+        self.assertTrue(V.queue_paths(root, F.MOD, 1)[1].exists())
+        with patch.object(V, 'enqueue', return_value=['read-job']):
+            self.assertEqual(V.drain(root, F.MOD, 1, wait=True), ['read-job'])
+        self.assertFalse(V.queue_paths(root, F.MOD, 1)[1].exists())
+        with patch.object(V, 'launch_helper') as launch:
+            self.assertIn('skipped', V.start_enqueue(root, F.MOD, 1))
+            launch.assert_not_called()
 
     def test_paperwork_holds_tag_not_visit(self):
         import visit_fix_reads as V
@@ -191,6 +273,10 @@ class VisitReads(unittest.TestCase):
 
 def t_visit_row_queues_independent_read():
     VisitReads('test_visit_row_queues_independent_read').debug()
+    VisitReads('test_recording_returns_while_filing_waits').debug()
+    VisitReads('test_inflight_helper_coalesces_requests').debug()
+    VisitReads('test_helper_survives_the_visit_service').debug()
+    VisitReads('test_failed_filing_keeps_durable_intent').debug()
     VisitReads('test_filing_reuses_ticket_lane_without_provider').debug()
     VisitReads('test_recorded_utility_visit_offers_reads').debug()
 

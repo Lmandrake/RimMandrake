@@ -112,6 +112,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "look_cal": "maturation_dispatch.look_cal_unit (rm-look-cal-*): the look judges' brief calibrated before a card look",
     "game_deploy": "maturation_dispatch.game_deploy_unit (rm-game-deploy-*): a mod's game copy deployed, zero tokens",
     "preflight": "maturation_dispatch.preflight_unit (rm-preflight-*): a mod version's Stage 2 preflight, zero tokens",
+    "visit_read_queue": "visit_fix_reads.launch_helper: records visit read jobs beside the live visit, zero tokens",
     "stop_resume": "stop_resume.py sweep unit",
     "left_open_continue": "left_open_continue.py run unit (<run>-continue): a run that ended with work left",
     "testq": "testq/steward.py wake unit",

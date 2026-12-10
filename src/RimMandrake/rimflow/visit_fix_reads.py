@@ -92,6 +92,82 @@ def enqueue(root, mod, visit, run=subprocess.run):
     return queued
 
 
+def queue_paths(root, mod, visit):
+    import maturation as M
+    base = Path(M.mod_dir(root, mod)) / M.INGAME_DIR / ('visit_%d' % visit)
+    base.mkdir(parents=True, exist_ok=True)
+    return (base / '.fix_read_enqueue.lock', base / '.fix_read_enqueue.pending', base / 'fix_read_enqueue.log')
+
+
+def launch_helper(root, mod, visit, log_path):
+    """Use the existing controlled transient-service door; no parent cgroup or model process is inherited."""
+    from uuid import uuid4
+    import control as C
+    unit = 'rm-visit-read-queue-' + uuid4().hex
+    args = ['--user', '--quiet', '--collect', '--working-directory', str(root),
+            '-p', 'StandardOutput=append:' + str(log_path), '-p', 'StandardError=append:' + str(log_path),
+            '--setenv', 'PATH=' + os.environ.get('PATH', '/usr/bin:/bin'),
+            '--setenv', 'RM_ROLE_UNIT=' + unit,
+            '--', sys.executable, str(ROOT / TOOL), 'drain', mod, str(visit), '--root', str(root)]
+    result = C.launch_unit(args, {'family': 'visit_read_queue', 'unit': unit, 'mod': mod},
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)  # budget: class=call
+    if result.returncode:
+        raise OSError('visit read queue service did not start: ' + (result.stdout + result.stderr).strip())
+    return unit
+
+
+@contextlib.contextmanager
+def request_lock(pending):
+    with pending.with_suffix('.request.lock').open('a+') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def request_enqueue(root, mod, visit):
+    from uuid import uuid4
+    _lock_path, pending, _log_path = queue_paths(root, mod, visit)
+    with request_lock(pending):
+        pending.write_text(uuid4().hex, encoding='utf-8')
+
+
+def start_enqueue(root, mod, visit):
+    """Record the request and start plain bookkeeping beside the live visit, independent of its service lifetime."""
+    import maturation as M
+    if M._not_own_repo(root):
+        return dict(skipped='The row belongs to an offline fixture, not a worker clone.')
+    _lock_path, pending, log_path = queue_paths(root, mod, visit)
+    request_enqueue(root, mod, visit)
+    return dict(started=launch_helper(root, mod, visit, log_path), log=str(log_path))
+
+
+def drain(root, mod, visit, wait=False):
+    """Only one filing body runs per visit; durable intent stays until the filing succeeds."""
+    lock_path, pending, _log_path = queue_paths(root, mod, visit)
+    queued = []
+    with lock_path.open('a+') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        except BlockingIOError:
+            return queued
+        while True:
+            with request_lock(pending):
+                if not pending.exists():
+                    return queued
+                generation = pending.read_text(encoding='utf-8')
+            queued.extend(enqueue(root, mod, visit))
+            with request_lock(pending):
+                if pending.exists() and pending.read_text(encoding='utf-8') == generation:
+                    pending.unlink()
+            # Unlock before checking for a late request: its new service can claim ownership even as this one exits.
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            if not pending.exists():
+                return queued
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return queued
+
+
 def read_holds(root, sha, paths):
     import fresh_reader as FR
     with contextlib.redirect_stdout(io.StringIO()):
@@ -191,25 +267,33 @@ def brief(effect):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('command', choices=['sync', 'holds', 'complete'])
+    p.add_argument('command', choices=['sync', 'holds', 'complete', 'drain'])
     p.add_argument('mod')
     p.add_argument('visit', type=int, nargs='?')
     p.add_argument('sha', nargs='?')
     p.add_argument('--reader')
+    p.add_argument('--root', default=str(ROOT))
     a = p.parse_args(argv)
     import maturation as M
+    root = a.root
+    if a.command == 'drain':
+        if not a.visit:
+            p.error('drain needs a visit')
+        drain(root, a.mod, a.visit)
+        return 0
     if a.command == 'sync':
-        for n in ([a.visit] if a.visit else M.visit_numbers(str(ROOT), a.mod)):
-            for item in enqueue(str(ROOT), a.mod, n): print('QUEUED ' + item)
+        for n in ([a.visit] if a.visit else M.visit_numbers(root, a.mod)):
+            request_enqueue(root, a.mod, n)
+            for item in drain(root, a.mod, n, wait=True): print('QUEUED ' + item)
         return 0
     if not a.visit or not a.sha:
         p.error('holds and complete need visit and sha')
     if a.command == 'complete':
-        result = complete(str(ROOT), a.mod, a.visit, a.sha, a.reader)
+        result = complete(root, a.mod, a.visit, a.sha, a.reader)
         print(json.dumps(result)); return 0 if result['ok'] else 1
-    reviews = M.fix_reviews(os.path.join(M.mod_dir(str(ROOT), a.mod), M.INGAME_DIR,
+    reviews = M.fix_reviews(os.path.join(M.mod_dir(root, a.mod), M.INGAME_DIR,
                                         'visit_%d' % a.visit, M.FIX_REVIEWS))
-    rows = M._jsonl(os.path.join(M.mod_dir(str(ROOT), a.mod), M.INGAME_DIR,
+    rows = M._jsonl(os.path.join(M.mod_dir(root, a.mod), M.INGAME_DIR,
                                'visit_%d' % a.visit, 'rows.jsonl')) or []
     makers = [maker for row in rows for fix, maker in row_fixes(row)
               if M._names({'fix': fix['commit']}, a.sha)]
