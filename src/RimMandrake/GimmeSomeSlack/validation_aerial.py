@@ -2836,23 +2836,35 @@ def ZB1_zap_bodies_and_messages(B, rows):
     B.ap("defaults")
 
 
+def _cross_span(d, vx, vz):
+    """AerialMath.CrossSpanWind: the wind (vx, vz) on the span's ground normal n = (-dz, dx); its sign is the way the span leans."""
+    n = math.hypot(d[0], d[1])
+    return 0.0 if n < 1e-9 else (-d[1] / n) * vx + (d[0] / n) * vz
+
+
 def IW1_wires_lean_with_ignition_wind(B, rows):
     """0.4.0 sc_ignition_wind_sway_live (bar wires_lean_with_ignition_wind). Kind A. Joint GimmeSomeSlack+Ignition
-    small list: with an overhead span built and Ignition loaded, reads Ignition wind at bearing A, A+180 and calm,
-    verifying span lean follows Ignition's bearing, reverses at 180 degrees, hangs still in calm, and exposes
-    IgnitionLawAvailable for live-wire ignition.
+    small list, a map with no other span (the lean read, lastSpanLean, is the last span drawn in view). One span at a
+    bearing of about 80 degrees; Ignition's own test fixture RM_IgnitionFixture_WindScript_Turn forces the weather wind
+    through its Wind contract: bearing 30 (+0..+1200), true calm (+2400..+3200), bearing 130 (+3600..). The cross-span
+    components of bearings 30 and 130 have opposite signs on this span. Reads at +600, +2800 and +4000: the span leans
+    the way AerialMath.CrossSpanWind of Ignition's wind says (dir from the owning, lower-id anchor), the lean reverses
+    between the two bearings, and the span hangs still in calm; IgnitionLawAvailable is read too.
+    The first form of this scene read only that the Ignition binding answered (visit 1 of 0.4.0, 2026-12-10: no row read
+    a lean; HARNESS). Known-bad state for its red: GSS_PLANT_IW=swayoff (wire sway off: no span leans).
     Run: python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py --ignition-wind"""
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
     B.ap("set:autoLink=false")
-    B.ap("set:sway=Always")
-    site = (AX0 - 2, AZ0 - 8, 28, 20)
+    B.ap("set:wireWorkIsJob=false")
+    B.ap("set:sway=Off" if os.environ.get("GSS_PLANT_IW") == "swayoff" else "set:sway=CPU")   # CPU: always sway (WireSwayMode)
+    site = (AX0 - 2, AZ0 - 8, 28, 24)
     B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
     B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
     B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
     B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
-    p1, p2 = (AX0 + 2, AZ0 + 4), (AX0 + 16, AZ0 + 4)
+    p1, p2 = (AX0 + 2, AZ0), (AX0 + 4, AZ0 + 11)               # bearing atan2(11, 2) = 79.7 deg
     B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2]), faction="player")
     B.call("jawa/map_commit")
     B.ticks(4)
@@ -2862,12 +2874,44 @@ def IW1_wires_lean_with_ignition_wind(B, rows):
         return
     B.ap("link:%d,%d" % (ab[p1]["id"], ab[p2]["id"]))
     B.ticks(6)
+    others = [a for a in (B.ap("census").get("anchors") or []) if a.get("links") and (a.get("x"), a.get("z")) not in (p1, p2)]
+    own, oth = (p1, p2) if ab[p1]["id"] < ab[p2]["id"] else (p2, p1)
+    d = (oth[0] - own[0], oth[1] - own[1])
+    V.frame_fit(B, (min(p1[0], p2[0]) - 2, min(p1[1], p2[1]) - 1, 8, 14))
+    fx = (AX0 + 20, AZ0 + 12)
+    fb = B.call("jawa/build_batch", ops="RM_IgnitionFixture_WindScript_Turn:%d,%d,0" % fx, faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    placed = [t for t in B.call("jawa/list_things", defName="RM_IgnitionFixture_WindScript_Turn", rect="%d,%d,1,1" % fx, limit=2).get("things") or []]
     iw = B.ap("ignitionwind")
     V.row(rows, "IW1_ignition_bridge_bound", "PASS" if (iw.get("available") and iw.get("ignitionLawAvailable")) else "FAIL", "MOD",
           {"ignitionwind": iw})
+    if others or not placed:
+        V.row(rows, "IW1_staged", "UNMEASURED", "SITE", {"why": "another span stands on the map (the lean read is the last span drawn)" if others
+                                                          else "the wind fixture was not placed", "others": [(a.get("x"), a.get("z")) for a in others][:6], "fixture": fb})
+        B.ap("defaults")
+        return
+    reads = {}
+    for name, at in (("bearing30", 600), ("calm", 2800), ("bearing130", 4000)):
+        B.ticks(at - sum(r["_dt"] for r in reads.values()))
+        r = B.ap("spanlean")
+        r["_dt"] = at - sum(x["_dt"] for x in reads.values())
+        r["cross"] = _cross_span(d, r.get("vx") or 0.0, r.get("vz") or 0.0)
+        reads[name] = r
+    a, c, z = reads["bearing30"], reads["bearing130"], reads["calm"]
+    sgn = lambda v: (v > 1e-6) - (v < -1e-6)
+    lean_ok = all(sgn(r.get("lastSpanLean") or 0.0) != 0 and sgn(r.get("lastSpanLean") or 0.0) == sgn(r["cross"]) for r in (a, c)) and \
+        sgn(a.get("lastSpanLean") or 0.0) == -sgn(c.get("lastSpanLean") or 0.0)
+    forced = sgn(a["cross"]) == -sgn(c["cross"]) != 0
+    ev = {"dir": d, "owner": own, "reads": reads}
+    V.row(rows, "IW1_lean_follows_ignition_bearing", ("PASS" if lean_ok else "FAIL") if forced else "UNMEASURED", "MOD" if forced else "SITE",
+          dict(ev, why=None if forced else "Ignition's wind did not take the two forced bearings: no valid opportunity"))
+    calm_ok = z.get("calm") is True and abs(z.get("lastSpanLean") or 0.0) <= 1e-6
+    V.row(rows, "IW1_calm_hangs_still", ("PASS" if calm_ok else "FAIL") if z.get("calm") is True else "UNMEASURED",
+          "MOD" if z.get("calm") is True else "SITE", ev)
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "IW1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
+    B.call("jawa/destroy_batch", rects="%d,%d,1,1" % fx, categories="All")     # the fixture unregisters its forcing
     B.ap("defaults")
 
 
