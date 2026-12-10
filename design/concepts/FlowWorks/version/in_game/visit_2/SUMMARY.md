@@ -23,6 +23,10 @@ Status: pass recorded; every one of the 38 checks has a PASS row on the current 
   mandrake.rut.pyrelandsmechanics / mandrake.rm.coldstorage, which the save records and the tier no longer holds; as visit
   1); OL_OWNER_LOOK_READS PASS (1629 reads, 0 FAIL) on the big-pit series (verify 253 PASS, the known label row UNMEASURED).
 - 13:08-13:15 PST, sc_tar_sheet_fire repaired (class HARNESS, commit ca2e1486ea): see below.
+- 13:35 PST: the repaired_check look on ca2e1486ea (LOOK-FlowWorks-repaired_check-1-d72d9a, judge_looks/verdicts.jsonl):
+  sealed PASS for sc_tar_sheet_fire, both readings shown. Its two polish lines (a stalled clock reads TS_b as MOD; the
+  docstring's 1 cm example read as disagreeing with verdicts()) are on version/polish.md and left there: each edit to the
+  deciding file voids its red-seen record and this sealed look, and polish blocks nothing.
 
 ## What failed and what was done
 
