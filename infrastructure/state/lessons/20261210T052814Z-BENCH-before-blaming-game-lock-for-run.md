@@ -1,0 +1,1 @@
+Before blaming the game lock for a run that lost its game, read the ledger's bridge events (infrastructure/state/ledger/events/*.jsonl, event bridge, state taken/released, role_unit): on 2026-12-09 the FlowWorks run released ArchBig itself at 20:24:28 PST after its last ArchBig row, and the 20:26 take by another BENCH run was a take of a free game.
