@@ -15,6 +15,7 @@ import sqlite3
 import sys
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -524,7 +525,6 @@ def t_site_saves_refresh_host_facts_after_copy():
     import host_facts as HF
     saved_def = T.def_settings_digest
     saved_live = T.LIVE_QHOME
-    saved_refresh = getattr(T, "_refresh_host_facts", None)
     T.def_settings_digest = lambda: "cuts-v1"
     try:
         F.reset()
@@ -617,20 +617,28 @@ def t_site_saves_refresh_host_facts_after_copy():
               "site-saves-refresh-host-facts-after-copy: an external timer refresh since the copy clears the retry "
               "(%s %s %s)" % (h, ref_calls, T.read_json(str(stage))))
 
-        # Live queue default wiring: refresh=None on LIVE_QHOME calls T._refresh_host_facts
-        stage.unlink()
-        live_ref = []
-        T.LIVE_QHOME = T.QHOME
-        T._refresh_host_facts = lambda: live_ref.append("live")
-        T.site_stage_step(now=NOW + 6000, run=run_ok)
-        check(live_ref == ["live"],
-              "site-saves-refresh-host-facts-after-copy: on the live queue refresh defaults to _refresh_host_facts "
-              "(%s)" % live_ref)
+        # The default refresh must persist the probe's saves for the next feed step.
+        F.reset()
+        F.dispatch(F.one())
+        F.facts(saves=[])
+        probe = {"games": {"Steve1": {"mods": F.FACTS["mods"], "saves": F.FACTS["saves"]}},
+                 "python": F.FACTS["python"], "unread": []}
+        with patch.object(HF, "_ssh", return_value=json.dumps(probe)), \
+                patch.object(HF, "_companions", return_value=[]), \
+                patch.object(HF, "_logins", return_value={}), \
+                patch.object(HF, "time") as clock:
+            clock.time.return_value = NOW
+            T.LIVE_QHOME = T.QHOME
+            live = T.site_stage_step(now=NOW, run=run_ok)
+        T.LIVE_QHOME = saved_live
+        kept = HF.read(T.q("host_facts.json"), NOW)
+        check(live.get("facts_refreshed") is True and HF.unmet("Pyrelands", kept=kept) is None,
+              "site-saves-refresh-host-facts-after-copy: the default refresh writes the copied save (%s)" % kept)
+        check((step() or {}).get("state") == "queued",
+              "site-saves-refresh-host-facts-after-copy: the feed queues Pyrelands after the default refresh")
     finally:
         T.def_settings_digest = saved_def
         T.LIVE_QHOME = saved_live
-        if saved_refresh is not None:
-            T._refresh_host_facts = saved_refresh
 
 
 def main():
