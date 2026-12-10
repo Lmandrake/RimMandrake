@@ -1997,6 +1997,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         # a stage is a report card (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT): the tick's own reading of the
         # exit is met, so the program completes the card and moves the record on; no steward run confirms it
         if RC.NEXT.get(stage) == "in_game" and _live_plan_owed(root, row, fx_plan):
+            _plan_run(row, ver, stage, f, s)
             return
         _autocard(row, ver, stage, stage, RC.NEXT[stage], row.get("why"))
         return
@@ -2153,6 +2154,26 @@ def _live_plan_owed(root, row, fx_plan=None):
                why="the Blind challenge exit reads met, but the live plan is %s: %s" % (
                    "unreadable (COULD NOT LOOK)" if (plan or {}).get("state") == LP.CNL else "not landed and sound", why))
     return True
+
+
+def _plan_run(row, ver, stage, f, s):
+    """A live_plan_owed row (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY, FlowWorks 2026-12-10 03:30Z: the mod read PAUSED while
+    its own builder run, which writes the plan by roles/builder.md, was live and landed it two minutes later; with no
+    run live, nothing ever wrote it). A live builder run of the mod -> the row waits on it; nothing live -> one steward
+    run drafts, checks and lands the plan; another run live, or a plan that cannot be read -> the row stays
+    live_plan_owed (the next tick reads it again)."""
+    if "unreadable" in str(row.get("why")):
+        return
+    live = [u for u in (f or {}).get("live_units") or [] if u]
+    if live and set(live) <= RC.builder_units(s or {}):
+        names = ", ".join(live)
+        row.update(decision="live", waits_on=names, need=None,
+                   why="%s; the builder run %s holds the version and writes the plan" % (row.get("why"), names))
+    elif not live:
+        need = row.get("need")
+        _steward(row, "live_plan", "%s|%s|live_plan|%s" % (ver, stage, _h([need])), row.get("why"),
+                 "%s. Done when `python3 src/RimMandrake/rimflow/live_plan.py check %s` exits 0 on origin/main." % (
+                     need, row["mod"]))
 
 
 def _autocard(row, ver, stage, card, to, why, opened=None):
@@ -2763,6 +2784,15 @@ def steward_brief(root, mod, row):
                             "not all there (the judge stopped before it finished judging), do not judge in its place: "
                             "write in your note exactly which lanes and rows are missing and stop; the Conductor "
                             "decides between resuming this cycle and opening the next.",
+        "live_plan": "The Blind challenge exit reads met, but the version has no landed and sound live plan, so the "
+                     "in-game card cannot open, and no builder run is live to write it. Write the live plan by "
+                     "src/RimMandrake/rimflow/roles/builder.md, section 'The live plan' (read it whole first): `python3 "
+                     "src/RimMandrake/rimflow/live_plan.py draft %s` writes the frame; fill the matrix of every locked "
+                     "bar (version/locked_bars.json) against dense, overlapping, minimal scenarios that name the test "
+                     "table's stage-6 checks, each with its PASS and FAIL readings written before any run; land it "
+                     "with ./publish; `live_plan.py check %s` must exit 0. Do not run any live test, change the mod, or "
+                     "move the stage record: the next tick completes the card. The reading: %s" % (
+                         mod, mod, row.get("steward_need") or row.get("why")),
         "builder_stalled": "An offline builder ended and resolved NONE of the refused bars, so nothing more is built "
                            "on this mod until someone knows why. Find out; do not build the checks yourself. Read the "
                            "builder's item to its end (`rimflow show <item>`), its result file, what it published "
@@ -2961,6 +2991,7 @@ def item_name(row, known):
              "preflight_table": ["WRITE", mod, "TEST", "TABLE", "?AT", "?PREFLIGHT"],
              "stage": ["STEWARD", mod] + stage + ["?STAGE"],
              "builder_stalled": ["TRIAGE", mod, "BUILDER", "?RESOLVED", "?NOTHING"],
+             "live_plan": ["WRITE", mod, "LIVE", "PLAN", "?BEFORE", "?STAGE", "?SIX"],
              "cycle_unfinished": ["COMPLETE", mod, "CYCLE", n, "?RECORD", "?NO", "?EXIT"],
              }.get(kind, ["STEWARD", mod, "HAND", "?STEP"])
     return MD.fit_name(["RIMMANDRAKE"] + words, known)

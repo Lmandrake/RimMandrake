@@ -88,8 +88,14 @@ Prose anywhere else on the page is for people; the program does not read it.
 - **live-row-refuses-a-run-the-gate-refuses.** `maturation.py live-row` exits 2 and writes nothing when the gate is
   not OPEN or the row's check is in no scenario of the plan, and prints the gate's path to pass.
 - **the-move-into-in-game-waits-for-the-plan.** When the tick's reading of the Blind challenge exit is met and the
-  plan is not landed, the tick does not move the record into in-game acceptance; its row says `live_plan_owed` and
-  names the path to pass. With a landed plan, the move goes on as before.
+  plan is not landed, the tick does not move the record into in-game acceptance; the row names the path to pass
+  (`live_plan_owed`, or the steward run below). With a landed plan, the move goes on as before.
+- **an-owed-plan-starts-one-run-or-waits-on-the-builder.** When the plan is owed there, the row waits (decision `live`)
+  on the mod's builder run while one is live, because that run writes the plan; with no run live, the tick starts one
+  steward run of kind `live_plan` that drafts, checks and lands the plan and runs no live test; with another run live,
+  or a plan that cannot be read, the row stays `live_plan_owed`. Danger: a mod reads PAUSED and rings
+  MATURATION_PAUSED while its own builder is writing the plan, or stops for good with nobody to write it
+  (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY, FlowWorks 2026-12-10).
 - **live-gate-cli-exits-by-state.** `report_cards.py live-gate <Mod>` prints the reading and exits 0 OPEN, 1 REFUSED,
   2 COULD NOT LOOK.
 

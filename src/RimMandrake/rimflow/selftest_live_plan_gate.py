@@ -272,14 +272,14 @@ def t_live_row_refuses_a_run_the_gate_refuses():
             and rc3 == 0 and wrote3), {"1": (rc1, out1[-300:]), "2": (rc2, out2[-300:]), "3": (rc3, out3[-300:])}
 
 
-def _route(plan_state):
+def _route(plan_state, live=(), s=None):
     row = {"mod": MOD, "stage": "blind_challenge", "decision": "exit_met", "why": "the round is met",
-           "refused_ids": [], "live": []}
+           "refused_ids": [], "live": list(live)}
     cfg = {"advancing": [MOD], "cap_tokens": 1_000_000, "max_live": 4, "stage_ceiling_tokens": 10_000_000,
            "settle_s": 180, "model": "opus", "_pins": {}, "blind_enabled": True, "blind_cap_tokens": 1_000_000,
            "blind_auto_cycles_per_visit": 1, "enabled": True}
     plan = {"state": plan_state, "why": ["planted %s" % plan_state], "path": LP.path_to_pass(MOD)}
-    AUT._route(_TMP, cfg, {}, {"stage": "blind_challenge"}, row, VER, lambda m: {}, lambda m: True,
+    AUT._route(_TMP, cfg, s or {}, {"stage": "blind_challenge", "live_units": list(live)}, row, VER, lambda m: {}, lambda m: True,
                lambda ids, **k: [], fx_signed=lambda m: True, fx_ticket_runs=lambda i: [],
                fx_cannot_start=lambda *a, **k: None, fx_plan=lambda m: plan)
     return row
@@ -289,10 +289,36 @@ def t_the_move_into_in_game_waits_for_the_plan():
     owed = _route(LP.REFUSED)
     blind = _route(LP.CNL)
     goes = _route(LP.OK)
-    return (owed.get("decision") == "live_plan_owed" and "live_plan.py draft" in (owed.get("need") or "")
-            and owed.get("aut") != "autocard" and blind.get("decision") == "live_plan_owed"
+    return (owed.get("aut") != "autocard" and "live_plan.py draft" in (owed.get("steward_need") or owed.get("need") or "")
+            and blind.get("decision") == "live_plan_owed" and blind.get("aut") is None
             and goes.get("aut") == "autocard" and goes.get("card_to") == "in_game"), {
         "owed": owed, "blind": blind, "goes": goes}
+
+
+BUILDER = "rm-detached-bench-rimmandrake-autobuild-planmod-one-bars-1"
+JUDGE = "rm-card-look-planmod-1-abc"
+
+
+def t_an_owed_plan_starts_one_run_or_waits_on_the_builder():
+    """OPS_MATURATION_MOD_PAUSED_FYEB_TQUY (2026-12-10 03:30Z): FlowWorks' Blind challenge exit read met with no landed
+    plan, so the row read live_plan_owed (a PAUSED mod, the alarm rang) while the mod's own builder run, whose brief
+    writes the plan (roles/builder.md, The live plan), was live and landed it two minutes later; with no run live, no
+    program ever wrote it (live_plan_owed was in no launch set). Now: a live builder run -> the row waits on it (WAIT,
+    never paused); nothing live -> one steward run of kind live_plan, which drafts, checks and lands the plan; another
+    run live (a judge) -> the row keeps live_plan_owed until it ends; an unreadable plan launches nothing."""
+    s = {"launches": [{"unit": BUILDER, "stage": "offline_build"}]}
+    waits = _route(LP.REFUSED, live=[BUILDER], s=s)
+    none_live = _route(LP.REFUSED)
+    judge = _route(LP.REFUSED, live=[JUDGE], s=s)
+    blind = _route(LP.CNL)
+    return (waits.get("decision") == "live" and waits.get("decision") in AUT.WAIT
+            and BUILDER in (waits.get("waits_on") or "") and waits.get("aut") is None
+            and none_live.get("aut") == "steward" and none_live.get("steward_kind") == "live_plan"
+            and "live_plan.py check" in (none_live.get("steward_need") or "")
+            and judge.get("decision") == "live_plan_owed" and judge.get("aut") is None
+            and blind.get("decision") == "live_plan_owed" and blind.get("aut") is None
+            and "live_plan.py draft" in AUT.steward_brief(_TMP, MOD, dict(none_live, version=VER))
+            ), {"waits": waits, "none_live": none_live, "judge": judge, "blind": blind}
 
 
 def t_live_gate_cli_exits_by_state():
@@ -319,6 +345,7 @@ def main():
              t_a_plan_is_landed_only_on_origin, t_the_live_card_waits_for_the_build_and_offline_cards,
              t_the_live_card_waits_for_a_landed_plan, t_a_fast_add_row_waits_only_for_the_plan,
              t_live_row_refuses_a_run_the_gate_refuses, t_the_move_into_in_game_waits_for_the_plan,
+             t_an_owed_plan_starts_one_run_or_waits_on_the_builder,
              t_live_gate_cli_exits_by_state)
     failed = 0
     for t in tests:
