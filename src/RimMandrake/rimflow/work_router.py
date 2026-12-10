@@ -609,17 +609,20 @@ def machine_load_check(snapshot, *, reachable=None):
 
 
 def _probe_remote_reachable(host, runner=subprocess.run):
-    """-> True when `host` answers a quick ssh echo probe, False otherwise."""
+    """-> probe_result: value(True) when `host` answers ssh echo up, could_not_look(cause) otherwise."""
     import run_host
     target = run_host.door(host)
     if not target:
-        return False
+        return PR.could_not_look(f"no ssh door for {host}")
     try:
         r = runner(run_host._ssh(target, "echo up"), stdin=subprocess.DEVNULL,
                    capture_output=True, text=True, timeout=15)
-        return r.returncode == 0 and (r.stdout or "").strip() == "up"
-    except (OSError, subprocess.SubprocessError):
-        return False
+    except (OSError, subprocess.SubprocessError) as exc:
+        return PR.could_not_look(f"ssh {host}: {type(exc).__name__}: {exc}")
+    if r.returncode == 0 and (r.stdout or "").strip() == "up":
+        return PR.value(True)
+    detail = ((r.stderr or "") + (r.stdout or "")).strip()
+    return PR.could_not_look(f"ssh {host} exited {r.returncode}{': ' + detail if detail else ''}")
 
 
 def workshop_host(provider, cfg, facts, offer, placed=None, exclude=None):
@@ -2680,7 +2683,7 @@ def main(argv=None):
     snapshot = collect()
     if args.command == "check-loads":
         from test_process import under_test
-        reach = None if under_test() else {ARCH: True, STEVE: _probe_remote_reachable(STEVE)}
+        reach = None if under_test() else {ARCH: True, STEVE: _probe_remote_reachable(STEVE).ok}
         failures = machine_load_check(snapshot, reachable=reach)
         if failures:
             for line in failures:
