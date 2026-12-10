@@ -72,8 +72,32 @@ ok("could-not-look never corrects DOWN",
 ok("could-not-look never corrects LOADING",
    probe.contradicts("LOADING", reading(None)), None)
 
+# --- the process list names the game by either exe ----------------------------
+# 🔴 RimWorld 1.7 runs as RimWorld.exe (ArchBig 1.7.5028 since 2026-12-03); a probe that looked only for RimWorldWin64
+# read a running game DOWN (measured 2026-12-10 10:08 PST: `./game` said NOT RUNNING beside a loading ArchBig, pid 32840).
+class _Out:
+    def __init__(self, stdout, returncode=0):
+        self.stdout, self.returncode = stdout, returncode
+
+
+def _alive_with(listing):
+    real = probe.subprocess.run
+    probe.subprocess.run = lambda *a, **k: _Out(listing)
+    try:
+        return probe._process_alive()
+    finally:
+        probe.subprocess.run = real
+
+
+ok("1.7's RimWorld.exe in the process list -> running",
+   _alive_with("RimWorld.exe                 32840 Console    1  1,589,740 K\n"), True)
+ok("1.6's RimWorldWin64.exe in the process list -> running",
+   _alive_with("RimWorldWin64.exe            32840 Console    1  1,589,740 K\n"), True)
+ok("neither exe in the process list -> not running",
+   _alive_with("explorer.exe                 1234 Console    1     90,000 K\n"), False)
+
 print()
 if FAILED:
     print("%d FAILED: %s" % (len(FAILED), ", ".join(FAILED)))
     sys.exit(1)
-print("14/14 passed")
+print("all passed")

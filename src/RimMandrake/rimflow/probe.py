@@ -52,7 +52,10 @@ CACHE = os.path.join(REPO, "infrastructure", "state", "derived", "gamestate_prob
 # long enough that `rimflow next` in a loop does not shell out every time.
 TTL_SECONDS = 20
 
-PROCESS = "RimWorldWin64"
+PROCESS = "RimWorld"   # the name readings print: the process is RimWorld.exe (1.7) or RimWorldWin64.exe (1.6)
+# RimWorld 1.7 runs as RimWorld.exe (its folder holds no RimWorldWin64.exe; game_instance.GAME_EXES names both). The
+# process list is read for either exe name, so a 1.7 game is never read DOWN while it runs.
+PROCESS_EXES = ("rimworldwin64.exe", "rimworld.exe")
 
 # Recorded states that the two measurable facts can contradict.
 _NOT_RUNNING_CONTRADICTS = ("UP", "LOADING", "GOING_DOWN")
@@ -74,7 +77,8 @@ def _process_alive():
         return None
     if out.returncode != 0:
         return None
-    return PROCESS.lower() in (out.stdout or "").lower()
+    listing = (out.stdout or "").lower()
+    return any(exe in listing for exe in PROCESS_EXES)
 
 
 def _under_wsl():
