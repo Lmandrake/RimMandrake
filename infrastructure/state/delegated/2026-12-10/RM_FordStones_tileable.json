@@ -1,0 +1,29 @@
+{
+  "item": "RIMMANDRAKE_REDRAW_FORD_STONES_TILEABLE_CROSSFADE_GHOSTS_STONES",
+  "subject": "RM_FordStones",
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "artpipe_job": "RM_FordStones_tileable_20261210",
+  "prompt": "infrastructure/artpipe/art_lists/ford_stones_tileable_redraw_2026-12-10.json",
+  "repaint_prompt": "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/repaint_prompt.txt",
+  "review": "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/fresh_judge.json",
+  "measurements": "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/measurements.json",
+  "verdicts": [
+    {
+      "picture": "candidate.png",
+      "sha256": "8327fb61af23ed784fea88faea0f51a00ad8201c5e9efd8bb73e540dff5cdd41",
+      "facing": "terrain_tile",
+      "verdict": "KEEP",
+      "notes": "Pass on E4 (verbatim user requirement), B1, B1a, B2, B4, B5, D1, D2, E1, E2, and Guiding Principles 2 and 4. Separate solid whole flat river stones tile seamlessly with no dark frame, grid, cut-off shapes, fused stones, cross-fade ghosts, or blurry interior bands."
+    }
+  ],
+  "rows": [
+    {
+      "path": "src/RimMandrake/FlowWorks/Textures/Terrain/Surfaces/RM_FordStones.png",
+      "sha256": "8327fb61af23ed784fea88faea0f51a00ad8201c5e9efd8bb73e540dff5cdd41",
+      "verdict": "KEEP",
+      "terrain": true
+    }
+  ],
+  "notes": "Fresh Gemini review opened the exact candidate, full 2x2 repeat, three native join crops, two native interior crops, play zoom and the prior palette reference. All pass. The original generated candidate was refused; this record covers only the repaired candidate hash."
+}

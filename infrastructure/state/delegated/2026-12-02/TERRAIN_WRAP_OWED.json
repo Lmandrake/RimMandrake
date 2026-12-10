@@ -1,12 +1,5 @@
 {
  "item": "RIMMANDRAKE_HEAL_FRAMED_TERRAINS_GRID_AT_EVERY_REPEAT",
  "doc": "Framed repeating grounds that a stop outside the census keeps in place, each with the ledger item that holds the work. Read by src/RimMandrake/Utils/art/terrain_wrap.py census --owed <this file>; a row covers its file only while the live bytes are the recorded bytes. Delete a row when its item installs the repair.",
- "rows": [
-  {
-   "path": "src/RimMandrake/FlowWorks/Textures/Terrain/Surfaces/RM_FordStones.png",
-   "sha256": "52856ed1b01dfe51f7714ec6177c63fc782496ddb60a1ad2b28a69b6e9349eb0",
-   "why": "FlowWorks is pipe off (act ct_000395), which stops its art; the cross-fade heal was refused by a judge, so the fix is a redraw",
-   "item": "RIMMANDRAKE_REDRAW_FORD_STONES_TILEABLE_CROSSFADE_GHOSTS_STONES"
-  }
- ]
+ "rows": []
 }

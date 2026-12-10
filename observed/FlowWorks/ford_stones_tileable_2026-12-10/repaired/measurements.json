@@ -1,0 +1,25 @@
+{
+  "source": "/home/mandrake/.codex/generated_images/01a25f17-0fc7-71e1-89ca-cd0413f6d126/exec-514d80de-e89b-4415-8ad5-fc63753f18fc.png",
+  "source_sha256": "1c01528f5c646d4e6150fc0d7e1a49f0694b0e4ff9f1a4c4ab3c65ebdb84d7d4",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "mode": "RGB",
+  "candidate_sha256": "8327fb61af23ed784fea88faea0f51a00ad8201c5e9efd8bb73e540dff5cdd41",
+  "finishing": "Downsample the generated repaint to 1024 square, subtract the smooth boundary-jump field by a periodic Poisson solve, and undo the (512,512) toroidal offset. The correction adds a smooth RGB value field; it never cross-fades stone images or changes opacity.",
+  "max_value_correction": 32.41156875621603,
+  "mean_value_correction": 0.9470011602108052,
+  "frame_levels": 0.2919921875000142,
+  "wrap_ratio": 1.0273105965077944,
+  "panels": {
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/candidate.png": "8327fb61af23ed784fea88faea0f51a00ad8201c5e9efd8bb73e540dff5cdd41",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/join_vertical_1to1.png": "e325e3590eb5f1ccbecf770a063a77fd52a77b01ad8636c709a858a4c7c583db",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/interior_vertical_1to1.png": "5d9b1bd9bc37f7141ac17d4fd676aa0ecd561e9f82e0ec7f33f4dfb11266a4d1",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/join_corner_1to1.png": "51925fc70533a82d33c597670a434bc3b0fe36029cdc63c717338b2e9a23613f",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/interior_horizontal_1to1.png": "f1af1a9af423387959e6601ea632b8f2cecbadcda59cf4031a6a6708ce2b6287",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/play_zoom_2x2.png": "964b3f53cb4140fbcd78babf6855ab0a56382219be8bf7548615c68348113c19",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/tile_2x2.png": "93985c2ce354686d3c06441636a41a533cfecfba25af8e7e09d71f17b399d912",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/repaired/join_horizontal_1to1.png": "86bf47d172876450522b85c8e02f313d4215f27b2d03bd450913752e4c7f9958"
+  }
+}

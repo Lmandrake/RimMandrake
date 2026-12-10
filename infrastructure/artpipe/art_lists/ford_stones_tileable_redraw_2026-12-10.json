@@ -1,0 +1,18 @@
+[
+  {
+    "id": "RM_FordStones_tileable_20261210",
+    "rimflow_item_id": "RIMMANDRAKE_REDRAW_FORD_STONES_TILEABLE_CROSSFADE_GHOSTS_STONES",
+    "prompt": "A perfectly seamless periodic square ground texture, 1024 by 1024 pixels, seen straight down. Separate broad flat river stepping stones in shallow water, pale grey-tan warm stone tops, dark wet gravel and water in the narrow gaps. Each stone is one solid whole rounded irregular shape with a clear distinct perimeter and softly painted mineral texture. Stones crossing the square boundary continue at the opposite edge with exactly matching shape, colour and lighting so they are whole in a repeated field. The left and right edges match continuously; the top and bottom edges match continuously. The entire square has uniform brightness and scale, including its outermost pixels. Soft diffuse even overhead light. Natural staggered placement and varied stone sizes fill the field evenly. Fully opaque painted ground texture.",
+    "canvas_w": 1024,
+    "canvas_h": 1024,
+    "background": "opaque",
+    "channel": "codex",
+    "priority": 10,
+    "target_def": "RM_FordStones",
+    "target_texpath": "Terrain/Surfaces/RM_FordStones",
+    "biome_neutral": true,
+    "oversize_reason": "Preserve the shipped 1024 square terrain resolution and inspect the join at native pixel scale.",
+    "style_notes": "Realistic painted natural-history illustration, muted matte stone surfaces, soft painted edges carried by value and colour contrast. A continuous riverbed surface lit evenly edge to edge. Whole distinct stones remain solid and opaque across each periodic join. Preserve the pale grey-tan stone and dark wet gravel palette of the existing FlowWorks ford surface.",
+    "owner_note": "Fix: a tileable redraw of separate whole stones (art pipeline), judged by a fresh judge on a 2x2 tile and a 1:1 crop at the join, installed through art.py install (the install now refuses a framed ground)."
+  }
+]

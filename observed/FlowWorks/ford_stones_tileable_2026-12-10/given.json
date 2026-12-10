@@ -1,0 +1,27 @@
+{
+  "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/before.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_vertical_1to1.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_horizontal_1to1.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_corner_1to1.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/play_zoom_2x2.png"
+  ],
+  "criteria": {
+    "B1": "The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it.\n  Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "**No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly\n  apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault\n  one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear\n  shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure\n  only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card\n  2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B4": "A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "B5": "Palettes are options, never bans: never REDO because a colour appears that another build passed over. \u2014\n  The user correction 2026-08-27 (`Palettes/`, memory `material-palettes`)",
+    "D1": "Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D2": "The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14,\n  2026-10-04",
+    "E1": "Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and\n  the slot still owes our own art. \u2014 the user 2026-10-05, card 2026-10-05, 2026-10-18 (memory `no-donor-art-kept`)",
+    "E2": "Script-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). \u2014 The user\n  2026-10-05 (req 3)",
+    "E3": "A delegated call (a call that an agent makes in the user's place) never displaces a picture that the user KEPT.\n  The one exception is the art-eval pipeline's regen verdict: the picture is redrawn, and the user sees it after on the\n  shadow sheet as *replaced your kept art*, with a one-click revert. If a kept picture looks wrong, say so in the\n  report. So on a picture that the user kept, your verdict is KEEP, whatever other line it breaks. Write the concern in\n  `notes`, with no refusal record. Only the art-eval pipeline's own judge, which does not use this brief, may write a\n  regen verdict on it. \u2014 the user 2026-10-19; the user's card 2026-10-23 06:42 (*\"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"*);\n  `delegation_policy.md` \u00a72.2",
+    "E4": "E4. The user's note on a subject is a requirement, quoted verbatim. A candidate that ignores the user's note is REDO. User request: \"Fix: a tileable redraw of separate whole stones (art pipeline), judged by a fresh judge on a 2x2 tile and a 1:1 crop at the join, installed through art.py install (the install now refuses a framed ground).\" Brief terrain requirement: \"separate solid whole stones, continuous at wrapped edges, with natural wet gaps; no dark frame, grid, cut-off stone, fused stones, cross-fade ghosts or new interior bands.\"",
+    "GP2": "A visible effect with no meaning is removed, not confined.",
+    "GP4": "An effect that implies harm is true."
+  },
+  "root": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-ford-stones-8356fa63-1796891631"
+}

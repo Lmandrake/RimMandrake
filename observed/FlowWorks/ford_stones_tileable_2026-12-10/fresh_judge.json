@@ -1,0 +1,160 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "brief": "design/RimMandrake/art_judge_brief.md@a7389dcd69d42d4d656cd4675db744a5762b9ff9",
+  "subject": "RM_FordStones",
+  "verdicts": [
+    {
+      "picture": "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+      "sha256": "c6895eb25403ad9847a745933fec7b7c5c994e860205fdc68aeb72ca8298327b",
+      "facing": "terrain",
+      "verdict": "REDO",
+      "violated": "E4",
+      "quote": "E4. The user's note on a subject is a requirement, quoted verbatim. A candidate that ignores the user's note is REDO. User request: \"Fix: a tileable redraw of separate whole stones (art pipeline), judged by a fresh judge on a 2x2 tile and a 1:1 crop at the join, installed through art.py install (the install now refuses a framed ground).\" Brief terrain requirement: \"separate solid whole stones, continuous at wrapped edges, with natural wet gaps; no dark frame, grid, cut-off stone, fused stones, cross-fade ghosts or new interior bands.\"",
+      "seen": "At native 1:1 resolution, both wrapped joins show unbroken straight seam lines slicing through wrapped stones and wet gravel/water channels. In join_vertical_1to1.png (512x512), a razor-straight vertical seam runs top to bottom down x=256: above the upper stone, flowing dark water streaks on the left end abruptly against unrelated lighter brown pebbles on the right; the upper center stone has a slight rim step at its top edge and a straight vertical texture/tone discontinuity down its entire rock face; the water/pebble gap between the two center stones is cut vertically; the lower center stone shows the same straight vertical seam down its face; and the bottom gravel channel is sliced cleanly at x=256. In join_corner_1to1.png (512x512), the same sharp vertical seam runs down x=256 through the top oval stone, slices prominently through the right third of the central stone (abrupt tonal jump from warmer light tan on the left to cooler mottled grey-brown on the right along a straight vertical edge), splits pebbles below it, and continues down the bottom oval stone; along y=256, a visible straight horizontal seam cuts across the large right-hand stone and breaks pebbles/water on the left, while the four-way corner stone pinches into an awkward narrow lower-left beak at the wrap. In join_horizontal_1to1.png (512x512), a straight horizontal seam along y=256 shifts rock surface mottling across the middle of the central oval stone and breaks pebble and water-ripple continuity in the left and right wet channels.",
+      "redo_brief": "Preserve the separate solid whole stones, uniform brightness, painterly wet stone material, and 32 px/cell legibility, and heal the straight vertical, horizontal, and four-way corner wrap seams (e.g., roll/offset the 1024x1024 tile by 512x512, inpaint/repaint cleanly across both seam strips and the pinched corner stone without cross-fade ghosting or blurry interior bands, then roll back) so stones, rims, pebbles, and water streaks are seamlessly continuous at 1:1 across all wrapped joins."
+    }
+  ],
+  "panels_opened": [
+    "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/before.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_vertical_1to1.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_horizontal_1to1.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_corner_1to1.png",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/play_zoom_2x2.png"
+  ],
+  "notes": {
+    "summary": "The redraw succeeds strongly on macro stone composition, brightness uniformity, RimWorld painterly stone/water material, lack of outlines, absence of dark framing or grid bands, absence of cross-fade ghosts or interior bands, and crisp 32 px/cell play-zoom legibility. However, it fails the wrapped-edge continuity requirement visible directly at native 1:1 pixels on join_vertical_1to1.png, join_corner_1to1.png, and join_horizontal_1to1.png, where sharp straight tile seams bisect wrapped stones and gravel/water channels.",
+    "per_image": {
+      "RM_FordStones_tileable_20261210.png": "1024x1024 RGB candidate. Painterly warm grey-tan flat river stones with crisp rock facets and dark wet gravel/flowing water gaps. No drawn black outlines (B1a pass), uniform lighting across the tile with no edge darkening or vignette, no interior blur/cross-fade bands, and macro stone shapes positioned to match opposite edges.",
+      "before.png": "1024x1024 RGB material/palette reference (not user-kept per brief). Cooler grey-taupe river stones with dark wet gravel and bright white specular water glints; edges do not match across opposite borders. Candidate shifts slightly warmer/buff-tan, which remains natural wet river stone (B4/B5 pass).",
+      "tile_2x2.png": "2048x2048 RGB 2x2 repeat. Uniform brightness with no dark frame, no grid, no cut-off stones, no fused stones, and no cross-fade ghosts. Macro silhouettes of edge-crossing stones close into whole stones, though close inspection down the vertical midline x=1024 shows the faint vertical seam line through the edge-straddling stones and the pinched lower-left tail on the central four-way corner stone.",
+      "join_vertical_1to1.png": "512x512 native 1:1 vertical edge crop. Fails continuity: a crisp straight vertical seam line runs down x=256 from top to bottom. Flowing water streaks at the top-left terminate sharply against unrelated light brown pebbles on the right; the upper central stone has a stepped top rim and a straight vertical texture/value break down its face; the lower central stone shows the same vertical seam down its face; pebbles above, between, and below the stones are sliced vertically along x=256.",
+      "join_horizontal_1to1.png": "512x512 native 1:1 horizontal edge crop. Fails continuity (milder than vertical, still visible at 1:1): a straight horizontal seam along y=256 runs across the middle of the central oval stone, shifting rock surface mottling across a straight horizontal line, with horizontal discontinuities through pebbles and water ripples in the wet gravel channels on both left and right and faintly across the far-left stone.",
+      "join_corner_1to1.png": "512x512 native 1:1 four-way corner crop. Fails continuity on both axes: a prominent razor-straight vertical seam runs down x=256 through the top oval stone, the right third of the central stone (clear color/texture jump from warmer tan to cooler mottled grey-brown), the pebbles below, and the bottom oval stone; a straight horizontal seam runs along y=256 across the large right-hand stone and left gravel gap; and the central corner stone pinches unnaturally into a tapered lower-left beak where the horizontal edges meet.",
+      "play_zoom_2x2.png": "64x64 RGB (32 px/cell) 2x2 play zoom. Passes B2 cleanly: warm light stones read clearly as separate rounded stepping stones against dark wet river gaps, with no grey mud, no dark frame, and no visible grid."
+    },
+    "not_applicable_clauses": [
+      "A1-A5 (no Star Wars canon entry for flat ford stones)",
+      "B3 (no sibling keeps for RM_FordStones; before.png is palette/material reference only)",
+      "B6 (not a Modern-tier building)",
+      "C1-C6 (fully opaque repeating terrain ground with no facings, perspective camera, pipes, or flyers)",
+      "D3-D4 (fully opaque repeating terrain tile with FadeRough borders; no footprint bounding or alpha cutout)",
+      "F1 (not a pawn cosmetic/face change)"
+    ]
+  },
+  "proposals": [
+    "Add an explicit repeating-terrain clause (e.g. G1) to design/RimMandrake/art_judge_brief.md specifying uniform brightness (no dark frame/vignette), seamless 1:1 continuity across vertical, horizontal, and four-way corner joins without cut-off shapes, cross-fade ghosts, or interior bands, and play-zoom legibility on a 2x2 tile, so repeating ground reviews do not have to rest solely on E4 and per-review briefs."
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_FORD_STONES_TILEABLE_CROSSFADE_GHOSTS_STONES",
+    "family": "art_judge_brief",
+    "sha": "c6895eb25403ad9847a745933fec7b7c5c994e860205fdc68aeb72ca8298327b",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/play_zoom_2x2.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/before.png"
+        ]
+      },
+      {
+        "clause": "B5",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/before.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/play_zoom_2x2.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/before.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png"
+        ]
+      },
+      {
+        "clause": "E3",
+        "evidence": [
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/before.png"
+        ]
+      },
+      {
+        "clause": "GP2",
+        "evidence": [
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/play_zoom_2x2.png"
+        ]
+      },
+      {
+        "clause": "GP4",
+        "evidence": [
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/play_zoom_2x2.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "E4",
+        "criterion_hash": "8b126a1637eed5d2",
+        "evidence": [
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_vertical_1to1.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_corner_1to1.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_horizontal_1to1.png",
+          "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png",
+          "/mnt/d/ClaudeWork/rimmandrake/artpipe/_artsrc/RM_FordStones_tileable_20261210/RM_FordStones_tileable_20261210.png"
+        ],
+        "observed": "In join_vertical_1to1.png, a crisp straight vertical seam runs unbroken down x=256 across the entire crop: flowing dark water streaks at the top-left terminate sharply against unrelated lighter brown pebbles on the right, the upper center stone has a stepped top rim and a straight vertical tonal/texture line down its rock face, the lower center stone has the same straight vertical seam down its face, and pebbles above, between, and below the stones are cut cleanly along x=256. In join_corner_1to1.png, the same razor-straight vertical seam runs down x=256 through the top oval stone, slices prominently through the right third of the central stone (abrupt tonal shift from warmer tan to cooler mottled grey-brown along a straight vertical line), splits pebbles below, and continues down the bottom oval stone; along y=256, a visible straight horizontal seam cuts across the large right-hand stone and breaks pebbles/water on the left, while the four-way corner stone pinches into an awkward narrow lower-left beak. In join_horizontal_1to1.png, a straight horizontal seam along y=256 shifts surface mottling across the middle of the central oval stone and breaks pebble and water-ripple continuity in the wet gravel channels on both sides.",
+        "would_pass": "On native 1:1 crops join_vertical_1to1.png, join_horizontal_1to1.png, and join_corner_1to1.png, no straight vertical or horizontal seam line, stepped stone rim, abruptly sliced pebble, broken water streak, or abrupt tonal jump appears along x=256 or y=256; wrapped stones (including the four-way corner stone) read as continuous, unpinched whole stones with unbroken rock mottling and natural wet gravel/water gaps across the wrap, while tile_2x2.png and play_zoom_2x2.png retain separate whole stones, uniform brightness, no dark frame or grid, no fused stones, and no cross-fade ghosts or blurry interior bands.",
+        "smallest_fix": {
+          "what": "Roll/offset RM_FordStones_tileable_20261210.png by (512, 512) pixels so the vertical edge, horizontal edge, and four-way corner sit at the interior centerlines, repaint/inpaint cleanly across both seam strips and reshape the pinched four-way corner stone so rock mottling, stone rims, pebbles, and water streaks flow seamlessly without cross-fade ghosts or blurry bands, roll back by (512, 512), and regenerate tile_2x2.png, join_vertical_1to1.png, join_horizontal_1to1.png, join_corner_1to1.png, and play_zoom_2x2.png.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Requiring seamless 1:1 visual continuity across wrapped vertical, horizontal, and four-way corner joins directly implements the user's explicit request for a tileable redraw judged on a 2x2 tile and 1:1 join crops, and is readily attainable via standard toroidal offset-and-inpaint seam healing without degrading stone separation or brightness uniformity.",
+        "new_since": "first"
+      }
+    ]
+  }
+}

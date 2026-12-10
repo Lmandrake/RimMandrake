@@ -1,0 +1,9 @@
+# Native terrain repair review
+
+Subject: FlowWorks RM_FordStones. Read GUIDING_PRINCIPLES.md, design/RimMandrake/art_judge_brief.md and src/RimMandrake/FlowWorks/Defs/Rivers/RM_FordStones.xml. This is fully opaque repeating ground, no species canon or facings. The previous shipped texture is ../before.png, a palette and material reference; it is not an owner keep. Creature alpha-cutout, silhouette and anatomy clauses do not apply.
+
+User requirement, verbatim: "Fix: a tileable redraw of separate whole stones (art pipeline), judged by a fresh judge on a 2x2 tile and a 1:1 crop at the join, installed through art.py install (the install now refuses a framed ground)."
+
+Inspect candidate.png, exact tile_2x2.png and every native crop: join_vertical_1to1.png, join_horizontal_1to1.png, join_corner_1to1.png, interior_vertical_1to1.png, interior_horizontal_1to1.png. The interior crops examine the half-tile lines. Also inspect play_zoom_2x2.png. Judge the repeating field: separate solid whole stones, continuous at the wrapped edges and through the interior, natural wet gaps, uniform lighting, no dark frame or grid, cut-off shapes, fused stones, cross-fade ghosts or blurry interior bands. Judge by pixels, not numeric seam scores. The candidate was made using image_gen art, including a local repaint in toroidal coordinates, and a smooth additive RGB correction of boundary jumps; all pixels remain fully opaque.
+
+Return standalone JSON with judge_model, subject, verdicts, panels_opened, notes, proposals, and sha256 of candidate.png. For REDO, quote the violated constraint and provide the complete refusal contract in the art judge brief, including an attainable repair and the criterion assessment. Write fresh_judge.json in this folder and emit the same JSON. Inspect only these art inputs; do not edit art, publish or close the ticket.

@@ -1,0 +1,35 @@
+{
+  "item": "RIMMANDRAKE_REDRAW_FORD_STONES_TILEABLE_CROSSFADE_GHOSTS_STONES",
+  "generator": "artpipe codex image_gen",
+  "artpipe_job": "RM_FordStones_tileable_20261210",
+  "art_list": "infrastructure/artpipe/art_lists/ford_stones_tileable_redraw_2026-12-10.json",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "mode": "RGB",
+  "before_sha256": "52856ed1b01dfe51f7714ec6177c63fc782496ddb60a1ad2b28a69b6e9349eb0",
+  "candidate_sha256": "c6895eb25403ad9847a745933fec7b7c5c994e860205fdc68aeb72ca8298327b",
+  "before": {
+    "frame_levels": 8.60546875,
+    "wrap_ratio": 1.7570721642013123,
+    "problems": [
+      "frame: edge rows 8.6 levels darker than their neighbours (max 2.0)",
+      "wrap: step at the join 1.76x the interior step (max 1.50)"
+    ]
+  },
+  "candidate": {
+    "frame_levels": 0.2630208333333286,
+    "wrap_ratio": 1.4567916108294892,
+    "problems": []
+  },
+  "panel_identity": "Exact pixel repetition; exact native crops centred on the vertical edge midpoint, horizontal edge midpoint, and four-way corner; asserted with numpy.array_equal. Play zoom uses BOX downsampling only for review.",
+  "panel_sha256": {
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/before.png": "cfcbcbf943f631ab41cc7612b440778c3e6544537e9dc432b298a9840d8dc64e",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_corner_1to1.png": "e5448d770dbc9b45be8e91b4b540c142670cd46091f5901ef54129589e5ebbae",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_horizontal_1to1.png": "775424f24d4b16764d25cabd5e48fb436b0086f16372c01f4696e1cc5b7d9f2a",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/join_vertical_1to1.png": "4397de226ee1d9909adc7574aac9f6c0ae89bc6320294668e898859a3e4e3847",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/play_zoom_2x2.png": "ad198571e5001031cadc12572227404323f2f43bd91b1399e7998288d61423f9",
+    "observed/FlowWorks/ford_stones_tileable_2026-12-10/tile_2x2.png": "9b010089354baafa114871650287b06d4b7d334ffda4dc8045d89917ccf56c15"
+  }
+}

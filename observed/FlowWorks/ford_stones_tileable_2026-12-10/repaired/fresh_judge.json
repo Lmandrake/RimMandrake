@@ -1,0 +1,29 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_FordStones",
+  "sha256": "8327fb61af23ed784fea88faea0f51a00ad8201c5e9efd8bb73e540dff5cdd41",
+  "verdict": "KEEP",
+  "verdicts": [
+    {
+      "picture": "candidate.png",
+      "sha256": "8327fb61af23ed784fea88faea0f51a00ad8201c5e9efd8bb73e540dff5cdd41",
+      "facing": "terrain_tile",
+      "verdict": "KEEP",
+      "notes": "Pass on E4 (verbatim user requirement), B1, B1a, B2, B4, B5, D1, D2, E1, E2, and Guiding Principles 2 and 4. Separate solid whole flat river stones tile seamlessly with no dark frame, grid, cut-off shapes, fused stones, cross-fade ghosts, or blurry interior bands."
+    }
+  ],
+  "panels_opened": [
+    "../before.png",
+    "candidate.png",
+    "tile_2x2.png",
+    "play_zoom_2x2.png",
+    "join_vertical_1to1.png",
+    "join_horizontal_1to1.png",
+    "join_corner_1to1.png",
+    "interior_vertical_1to1.png",
+    "interior_horizontal_1to1.png"
+  ],
+  "notes": "Inspected all 9 named images at native and preview scales. candidate.png (1024x1024 8-bit RGB, fully opaque) shows separate solid whole flat river stones with natural painterly surface variation, no drawn black outlines (B1, B1a, B4), uniform lighting, and dark wet gravel/pebble gaps with subtle water flow lines. tile_2x2.png repeats cleanly as a continuous field with no dark frame, border vignette, grid lines, or tonal patching. Native 1:1 edge crops (join_vertical_1to1.png, join_horizontal_1to1.png, join_corner_1to1.png) show large and medium stones bridging the vertical, horizontal, and four-way corner joins with intact contours, matching rock facet sharpness, continuous wet pebble gaps, and no seam lines, tonal jumps, fused shapes, or cross-fade ghosts. Native 1:1 interior crops (interior_vertical_1to1.png, interior_horizontal_1to1.png) confirm the half-tile lines are equally crisp and continuous across both stones and gravel channels, with no blurry interior bands or double-exposure artifacts. play_zoom_2x2.png reads clearly as separate flat stepping stones over dark wet gaps with strong value contrast and bold shapes (no grey mud under B2) and no visible tile grid. Compared to ../before.png (material/palette reference only, not an owner keep), the stone hue is slightly warmer tan-grey and the water sheen is less speckled, which is allowed under B5 and suits untinted (255,255,255) rendering in RM_FordStones.xml. Creature/canon/facing/alpha-cutout clauses (A, B3, B6, C, D3, D4, E3, F) do not apply.",
+  "proposals": []
+}
