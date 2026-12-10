@@ -610,7 +610,11 @@ def register(suite, V):
                 rect = shot_rect(r["burned"] | set((f[0], f[1]) for f in r["fires"]), p["size"])
                 if rect:
                     shots.append({"hour": hour, "rect": rect,
-                                  "path": t.screenshot(name="fcr_h%02d" % hour, rect=tuple(rect), ppc=shot_ppc(rect))})
+                                  # padding=0: shot_rect already pads and keeps inside the map; the suite's own
+                                  # padding cell (play_zoom.shoot pads unclamped) asked for x = -1 at the map's west
+                                  # edge and stopped both continuation-2 runs at hour 6 (fcr_c2, fcr_c3)
+                                  "path": t.screenshot(name="fcr_h%02d" % hour, rect=tuple(rect), ppc=shot_ppc(rect),
+                                                       padding=0)})
             if done:
                 p["ended"] = hour
                 break

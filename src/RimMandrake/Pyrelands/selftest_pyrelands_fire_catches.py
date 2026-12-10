@@ -528,7 +528,12 @@ def run(game, env=None, reading=None, baseline_log_unreadable=False):
                     game.sim.start(z, x, p["fireSize"])
             return {"success": True}
 
-        def screenshot(self, name=None, rect=None, ppc=None):
+        def screenshot(self, name=None, rect=None, ppc=None, padding=1):
+            # the suite pads `rect` by `padding` cells unclamped (play_zoom.shoot): off the map is refused there
+            x, z, w, h = rect
+            if x - padding < 0 or z - padding < 0 or x + w + padding > 250 or z + h + padding > 250:
+                raise Stop("UNMEASURED", "UNMEASURED: play-zoom shot %s returned no image: requested rect (%d, %d, %d, %d) "
+                                         "is out of bounds" % (name, x - padding, z - padding, w + 2 * padding, h + 2 * padding))
             game.shots.append((name, rect, ppc))
             return "D:\\fake\\%s.png" % name
 
