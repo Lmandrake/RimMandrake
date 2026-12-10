@@ -280,8 +280,6 @@ finally:
 
 # ---- 2 & 3. Weekly unit runs on the clean origin/main clone via nightly_scope.py run --remainder and exits 0
 unit_text = (HERE / "systemd" / "rm-selftests-weekly.service").read_text(encoding="utf-8")
-check("2a: rm-selftests-weekly.service delegates to nightly_scope.py run --remainder (clean origin/main clone)",
-      "nightly_scope.py run --remainder" in unit_text, unit_text)
 
 origin = TMP / "origin"
 origin.mkdir()
@@ -312,10 +310,15 @@ command = shlex.split(exec_start.replace("%%", "%"))
 work = TMP / "unit_work"
 work.mkdir()
 stub_py = work / "python3"
-stub_py.write_text("#!/bin/sh\necho 'RESULT: RED'\nexit 1\n", encoding="utf-8")
+stub_py.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\" > runner_args\necho 'RESULT: RED'\nexit 1\n",
+                   encoding="utf-8")
 stub_py.chmod(0o755)
 res = subprocess.run(command, cwd=str(work), env=dict(os.environ, PATH=str(work) + os.pathsep + os.environ["PATH"]),
                      capture_output=True, text=True)
+runner_args_path = work / "runner_args"
+runner_args = runner_args_path.read_text(encoding="utf-8").splitlines() if runner_args_path.exists() else []
+check("2a: rm-selftests-weekly.service invokes nightly_scope.py run --remainder",
+      runner_args[-3:] == ["src/RimMandrake/Utils/nightly_scope.py", "run", "--remainder"], runner_args)
 wlog = (work / "Transient" / "selftests_weekly.log").read_text(encoding="utf-8")
 check("3: rm-selftests-weekly.service logs the runner's exit 1 and exits 0 like the nightly",
       "exit 1" in wlog and res.returncode == 0, (res.returncode, wlog))
