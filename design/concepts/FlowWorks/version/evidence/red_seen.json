@@ -856,5 +856,18 @@
   "patch_sha": "5e0c74a66c0ecd27",
   "rc": 1,
   "test_blob": "191544795a2e2603e0d17b21cd5465d0188b9fcd"
+ },
+ "sc_tar_sheet_fire": {
+  "at": "2026-12-10T21:12:49Z",
+  "command": "python.exe src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_tar_sheet_fire_$(date +%Y%m%dT%H%M%S).json",
+  "file": "src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py",
+  "last": "TS_c_tar_no_sooner_than_grass PASS                square 10: tar at None, grass at None (ticks after the light; None = not reached in 6000)",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/validation_v2.py b/src/RimMandrake/FlowWorks/northstar/validation_v2.py\nindex 36b6c874fd8..e3f9355e559 100644\n--- a/src/RimMandrake/FlowWorks/northstar/validation_v2.py\n+++ b/src/RimMandrake/FlowWorks/northstar/validation_v2.py\n@@ -4050,6 +4050,7 @@ def _labour_multiplier(L):\n \n \n def _direct_step(B, n, timeout_ms, why):\n+    return None     # PLANTED FAULT (sc_tar_sheet_fire red-seen): the clock never advances\n     st = _STEPPERS.get(id(B))\n     if st is None:\n         st = _STEPPERS[id(B)] = TS.Stepper.from_opts(lambda tool, **kw: B.call(tool, **kw), STEP_OPTS, label=\"validation_v2\")\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/validation_v2.py"
+  ],
+  "patch_sha": "ea9d132c8d8fcc89",
+  "rc": 1,
+  "test_blob": "c7ab9f7b9813e51d140368f373c22b1646050ea3"
  }
 }

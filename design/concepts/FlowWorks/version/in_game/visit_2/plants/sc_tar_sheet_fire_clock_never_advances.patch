@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/FlowWorks/northstar/validation_v2.py b/src/RimMandrake/FlowWorks/northstar/validation_v2.py
+index 36b6c874fd8..e3f9355e559 100644
+--- a/src/RimMandrake/FlowWorks/northstar/validation_v2.py
++++ b/src/RimMandrake/FlowWorks/northstar/validation_v2.py
+@@ -4050,6 +4050,7 @@ def _labour_multiplier(L):
+ 
+ 
+ def _direct_step(B, n, timeout_ms, why):
++    return None     # PLANTED FAULT (sc_tar_sheet_fire red-seen): the clock never advances
+     st = _STEPPERS.get(id(B))
+     if st is None:
+         st = _STEPPERS[id(B)] = TS.Stepper.from_opts(lambda tool, **kw: B.call(tool, **kw), STEP_OPTS, label="validation_v2")

@@ -1,0 +1,7 @@
+{"builder_repaired": true, "repair_commit": "ca2e1486ea0520440e9b4ad9c304ec4cb1dc785e",
+ "repair": {"class": "HARNESS", "commit": "ca2e1486ea0520440e9b4ad9c304ec4cb1dc785e",
+  "why": "run 1 of this visit (12:28 PST) missed row (b) and the scene could not tell a lit square that burned out before any catch roll (about 13% of healthy runs) from a creep that never fires; the scene now reads the lit square's burn-out",
+  "planted": {"plant": "validation_v2._direct_step advances no tick (plants/sc_tar_sheet_fire_clock_never_advances.patch): the lit square burns the whole race and never lights its neighbour",
+   "command": "python3 src/RimMandrake/rimflow/maturation.py red-seen FlowWorks sc_tar_sheet_fire --patch design/concepts/FlowWorks/version/in_game/visit_2/plants/sc_tar_sheet_fire_clock_never_advances.patch",
+   "verdict": "FAIL", "rc": 1, "evidence": "design/concepts/FlowWorks/version/in_game/visit_2/evidence/sc_tar_sheet_fire_PLANTED_clock_never_advances.json"},
+  "offline": {"command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_tar_sheet_fire_live.py", "rc": 0, "cases": 9}}}

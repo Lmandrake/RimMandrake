@@ -5326,7 +5326,7 @@
     "src/RimMandrake/FlowWorks/Source/RM_SheetMath.cs",
     "src/RimMandrake/FlowWorks/Source/Sheet/RM_SheetProofs.cs"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\tar_sheet_fire_live.py --out <json>  (bridge held, flowworks_list; it loads the calm site)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_tar_sheet_fire_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "the catch is vanilla's Fire.TrySpread and Fire.SpawnSetup on a real map, through the mod's Harmony postfix on FireUtility.ChanceToStartFireIn; no offline model runs vanilla's fire",
    "cheaper_why": "the offline cases pin the chance arithmetic (SheetWaterChecks: CreepingCatchChance) but not that a vanilla fire beside tar leaves it unlit, nor the front against real grass: blind challenge cycle 5 planted both faults (PF_SHEETFIRE_TAR_FIRE_BESIDE_LIGHTS_AT_ONCE, PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK) and every offline test missed them; one map, two 1 x 10 strips and one probe square, 6,000 ticks",
    "owed_under": "RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH",
