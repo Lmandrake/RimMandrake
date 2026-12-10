@@ -14872,3 +14872,4 @@
 {"seat":"RUNNER","event":"verify","id":"SCRUB_BLOOM_FIX_MANHUNTER_GETS_SHY","result":"pass","config":"steve-targeted","evidence":"stevedesktop.b:/home/mandrake/rm/runner_b/Transient/modcheck/LeaningScrub_20261210T064932Z.html (testq J20261210T063830Z-5baa50.a1)","sha":"509c3a9dfee4261bc95d13add836e35a4fd0622f","ts":"2026-12-10T07:01:21Z","tsn":1796886081544458300}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH","result":"kept","detail":"sweep: running again","ts":"2026-12-10T07:03:39Z","tsn":1796886219445378417}
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","ts":"2026-12-10T07:03:56Z","tsn":1796886236844152404}
+{"seat":"RUNNER","event":"note","id":"OPS_MATURATION_MOD_STALLED_KHOT_RRON","text":"ops_watch: cleared at 2026-12-10T07:13:30Z (maturation.stalled now 0)","ts":"2026-12-10T07:13:52Z","tsn":1796886832725618312}
