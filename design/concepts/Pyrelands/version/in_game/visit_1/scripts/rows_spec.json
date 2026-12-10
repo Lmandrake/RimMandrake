@@ -740,5 +740,52 @@
   "site": "fixture",
   "identity": "identity_nonfuel.json",
   "note": "the plant_census chain of the scorch_green2 run on the walk build baa256ee4ae2 (sc_populations' own command chain)"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_rep4",
+  "site": "registered",
+  "identity": "identity_nonfuel.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them this bar's mechanic (8494cfe127)"
+  ],
+  "judges": [
+   {
+    "file": "judges/rgd_rep4.txt",
+    "want": "FRESH:\\s*C\\s*/\\s*WILTING:\\s*A\\s*/\\s*DEAD:\\s*B",
+    "replaces": "__judge__"
+   }
+  ],
+  "repair": {
+   "class": "SITE",
+   "commit": "8494cfe12720",
+   "planted": {
+    "plant": "PYRE_PLANT_RGD=mass_kill (room A's grass destroyed at once at the first deaths, no remains)",
+    "command": "PYRE_PLANT_RGD=mass_kill python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains roofed_grass_declines",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_rgd_rep3_plant.json"
+   }
+  },
+  "note": "scene repaired (SITE): 138 and 110-123 fires in the scene came from the scene's own four TorchLamps among room A's dry grass (Ignition 0.3.0 hearth sparks lit it ~24,000 ticks in) and, on long runs, the suite's fire switches; torches now stand only for a capture and the fire set is held off. Real build: every component PASS, 0 fires at every read; the look clause: one blind judge (judge_blind.py rgd_rep4, key A=wilting B=dead C=fresh) named all three, high. Planted (mass_kill, rgd_rep3_plant): roofed_grass_withers_unevenly FAIL."
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_rep2",
+  "site": "fixture",
+  "identity": "identity_nonfuel.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them the venom's (8494cfe127)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "unrepaired": "the repair (8494cfe127: _isolate holds the suite's fire set off for the chain; the fire switches' Burn reached the fixture about tick 802,000 and slowed a 2,500-tick advance past the bridge's 60 s, stall_probe.json) reads every row PASS on the real build here (wait-out: severity 0.21, 0.56, 0.37, gone by day 3), but its planted reading is not yet shown: the planted short-day wait-out (PYRE_PLANT_VENOM_WAITOUT_SHORT, venom 0.30 still present at the tenth read, which must FAIL) was overridden by the harness's off-site count (1 colonist 'off the site map', venom_rep4_plant; also venom_rep3_plant, venom_rep, venom_w) -- _offsite counts all-maps colonists minus the current map's, and a carried or despawned patient likely reads off-site. Not counted until a planted FAIL and a real PASS are seen in one sitting",
+  "owner": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO",
+  "note": "real-build reading of the repaired scene: all five components PASS"
  }
 ]

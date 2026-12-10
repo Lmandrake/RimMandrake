@@ -1,0 +1,2 @@
+FRESH: C / WILTING: A / DEAD: B / CONFIDENCE: high
+WHY: C has tall, vivid orange growth, while A mixes orange and dull gray-brown foliage. B is uniformly dull gray-brown and appears flattened and sparse.

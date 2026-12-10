@@ -159,3 +159,29 @@ DONE one_ash_one_smoke_harm@oneash_w reload_rc=0 rc=1 80s 11:35:03
 DONE smoke_weather_chokes@swc_w reload_rc=0 rc=1 103s 11:36:46
 DONE grass_seen_under_ash@gsua_w reload_rc=0 rc=1 171s 11:39:37
 END walkbuild 2026-12-10 11:39:37
+START venomw 2026-12-10 11:44:23
+DONE flamefang_venom@venom_w reload_rc=0 rc=1 336s 11:49:59
+END venomw 2026-12-10 11:49:59
+START repairs1 2026-12-10 12:03:01
+DONE flamefang_venom@venom_rep reload_rc=0 rc=1 342s 12:08:43
+DONE PYRE_PLANT_VENOM_WAITOUT_REDOSE=1:flamefang_venom@venom_rep_plant reload_rc=0 rc=1 347s 12:14:30
+DONE roofed_grass_declines@rgd_rep reload_rc=0 rc=1 66s 12:15:36
+DONE PYRE_PLANT_RGD=mass_kill:roofed_grass_declines@rgd_rep_plant reload_rc=0 rc=1 77s 12:16:53
+END repairs1 2026-12-10 12:16:53
+START rep2 2026-12-10 12:18:10
+DONE flamefang_venom@venom_rep2 reload_rc=0 rc=1 210s 12:21:40
+END rep2 2026-12-10 12:21:40
+START repairs2 2026-12-10 12:21:56
+DONE PYRE_PLANT_VENOM_WAITOUT_REDOSE=1:flamefang_venom@venom_rep2_plant reload_rc=0 rc=1 220s 12:25:36
+DONE roofed_grass_declines@rgd_rep2 reload_rc=0 rc=1 63s 12:26:39
+DONE PYRE_PLANT_RGD=mass_kill:roofed_grass_declines@rgd_rep2_plant reload_rc=0 rc=1 74s 12:27:53
+END repairs2 2026-12-10 12:27:53
+START repairs3 2026-12-10 12:31:25
+DONE roofed_grass_declines@rgd_rep3 reload_rc=0 rc=1 268s 12:35:53
+DONE PYRE_PLANT_RGD=mass_kill:roofed_grass_declines@rgd_rep3_plant reload_rc=0 rc=1 241s 12:39:54
+DONE PYRE_PLANT_VENOM_WAITOUT_REDOSE=1:flamefang_venom@venom_rep3_plant reload_rc=0 rc=1 146s 12:42:20
+END repairs3 2026-12-10 12:42:20
+START repairs4 2026-12-10 12:44:53
+DONE PYRE_PLANT_VENOM_WAITOUT_SHORT=1:flamefang_venom@venom_rep4_plant reload_rc=0 rc=1 89s 12:46:22
+DONE roofed_grass_declines@rgd_rep4 reload_rc=0 rc=1 289s 12:51:11
+END repairs4 2026-12-10 12:51:11

@@ -28,6 +28,9 @@ Q = {
              "Two captures of RimWorld ground after a heavy ash fall. In one, grass still stands visible under the ash; in the other the ground holds no grass, only bare ash. Which image holds grass? Reply: GRASS: A or B / CONFIDENCE: high|medium|low."),
  "swc_w_sky": ({"only": "swc_smoke_full_1796931362653_3__cell_rect.png"},
              "One capture of part of a RimWorld map under some weather. Which weather does it show? Reply: WEATHER: CHOKING SMOKE, ASH FALL, RAIN or CLEAR / CONFIDENCE: high|medium|low."),
+ "rgd_rep4": ({"fresh": "rgd_roofed_1796935613485_2__cell_rect.png", "wilting": "rgd_wilting_1796935647348_3__cell_rect.png",
+               "dead": "rgd_wither_end_1796935711615_6__cell_rect.png"},
+             "Three captures of the same patch of grass in a RimWorld map under a roof, taken at different times (the order is random). One shows fresh living grass, one grass that is wilting, one dead grass. Name each. Reply: FRESH: A, B or C / WILTING: A, B or C / DEAD: A, B or C / CONFIDENCE: high|medium|low."),
 }
 
 
@@ -48,7 +51,7 @@ def main(names):
                            + args + [prompt], cwd=ROOT, capture_output=True, text=True, timeout=900)
         json.dump({"key": key, "files": imgs, "rc": r.returncode}, open(os.path.join(J, name + ".key.json"), "w"), indent=1)
         txt = open(out).read() if os.path.exists(out) else "(no answer) " + r.stderr[-300:]
-        print("==", name, key, "|", " ".join(l.strip() for l in txt.splitlines() if l.strip().startswith(("DOMED", "GRASS", "VERDICT", "DISTINCT", "ALIKE", "CONFIDENCE")))[:300])
+        print("==", name, key, "|", " ".join(l.strip() for l in txt.splitlines() if l.strip().startswith(("DOMED", "GRASS", "VERDICT", "DISTINCT", "ALIKE", "CONFIDENCE", "FRESH", "WILTING", "DEAD", "WEATHER")))[:300])
 
 
 main(sys.argv[1:])

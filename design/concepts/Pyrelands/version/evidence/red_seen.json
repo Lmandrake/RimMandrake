@@ -288,7 +288,7 @@
   "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
  },
  "T_SITE": {
-  "at": "2026-12-10T16:27:43Z",
+  "at": "2026-12-10T21:12:16Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 2 failure(s)",
@@ -298,7 +298,7 @@
   ],
   "patch_sha": "508a35c9f2ea7833",
   "rc": 1,
-  "test_blob": "f73a60bf26f3add97d320d0b29e3eeb64dc1e49f"
+  "test_blob": "07c523487d1d88b7df244f67596cf996420c4981"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
@@ -327,17 +327,17 @@
   "test_blob": "ce75040e006ace31f1c186878d40a09a52fac745"
  },
  "T_VENOM_STAGING": {
-  "at": "2026-12-07T02:03:07Z",
+  "at": "2026-12-10T21:12:42Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
-  "last": "selftest_pyrelands_venom_staging: 3 of 70 checks failed",
+  "last": "selftest_pyrelands_venom_staging: 3 of 71 checks failed",
   "patch": "diff --git a/src/RimMandrake/Pyrelands/validation.py b/src/RimMandrake/Pyrelands/validation.py\nindex f6b2ba1d0d..4109d61801 100644\n--- a/src/RimMandrake/Pyrelands/validation.py\n+++ b/src/RimMandrake/Pyrelands/validation.py\n@@ -4032,7 +4032,7 @@ def wait_out_death_cause(row, lethal):\n         return \"UNMEASURED\", \"%s lethalSeverity unread (%r); the corpse holds: %s\" % (VENOM, lethal, named or \"no hediff\")\n     if v is not None and v >= lethal:\n         return \"FAIL\", \"%s %.3f at or above its lethalSeverity %.3g; the corpse holds: %s\" % (VENOM, v, lethal, named)\n-    return \"UNMEASURED\", \"not the venom: %s %s below its lethalSeverity %.3g; the corpse holds: %s\" % (\n+    return \"FAIL\", \"not the venom: %s %s below its lethalSeverity %.3g; the corpse holds: %s\" % (\n         VENOM, \"absent\" if v is None else \"%.3f\" % v, lethal, named or \"no hediff\")\n \n \n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/validation.py"
   ],
   "patch_sha": "46276abc68723ae0",
   "rc": 1,
-  "test_blob": "267c1a91dc552ca06187302071f5c7c0f96a3db3"
+  "test_blob": "edc2a8e7e57624b9f93f5405647e9201e7821680"
  },
  "T_WIND_BURN_ROWS_OFFLINE": {
   "at": "2026-12-10T10:32:41Z",
