@@ -14,6 +14,10 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
     Ignition's own producer is made in one place (OWN_ONCE; selftest_handoff_census_any_name.py plants one of each);
     each effect is looked for in both tenants the bar names, Explosive Knockback and Pyrelands, and in the mod that held it
     before (selftest_handoff_census_blind_spots.py plants a second producer in each tenant and a doubled or missing column);
+  - blast smoke and soot are looked for in Pyrelands too (where its code reads a blast), and in a DamageDef whose
+    explosion fleck or mote is smoke, in either tenant; and Ignition's own smoke throws, paint calls and lung or
+    pawn-overlay hediffs each sit in one named site (IGN_SITES, IGN_DEFS), so a second one under another call is doubled
+    (selftest_handoff_census_self_and_patches.py plants these);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -179,21 +183,47 @@ KEPT_ASH_GROUND = {
     ("Pyrelands", "Source/CompFurnaceBedIgnition.cs"): None,
 }
 
+# Blast effects in both tenants (judge look LOOK-Ignition-blind_round-1-e126a4, sealed refusal each_effect_once on
+# 700844a756): an Explosive Knockback patch giving vanilla Bomb a smoke explosionInteriorFleck, a Pyrelands Harmony postfix
+# throwing smoke at ExplosionStart and a Pyrelands overlay hediff given at ExplosionAffectCell all read PASS, because blast
+# smoke was looked for only in Explosive Knockback's code and defs, and blast soot only in Explosive Knockback.
+# Explosive Knockback is a blast mod: any smoke, paint or pawn overlay it makes is a blast's. Pyrelands is a fire biome:
+# its smoke, paint and overlays count for a blast when the same code reads a blast (EXPLOSION_READ), one class away
+# ("reach"), or (a def) when code that reads a blast gives it ("def_used_with"). In both tenants, a DamageDef (in a def or
+# a patch) whose explosion cell, interior or centre fleck or mote is smoke throws smoke on every blast of that damage
+# ("explosion_smoke_xml"; vanilla Smoke/SmokeGlow/Mote_Smoke/Gas_Smoke, or a smoke def of the mod's own).
+EXPLOSION_READ = (r"\bExplosion\b|\bGenExplosion\b|\bExplosion(?:Start|AffectCell|CellsToHit|DamageThing|DamageTerrain)\b"
+                  r"|\bDoExplosion\b|\bCompExplosive\b|\bCompProperties_Explosive\b|\bDamageDefOf\s*\.\s*Bomb\b"
+                  r"|\bexplosion(?:Cell|Interior|Center)(?:Fleck|Mote)\b")
+PAINT = r"\.ChangePaint\(|\bSetTerrainColor\("
+EXPLOSION_SMOKE_XML = r"<explosion(?:Cell|Interior|Center)(?:Fleck|Mote)>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</"
+OVERLAY_HEDIFF = r"<HediffDef\b[\s\S]*<renderNodeProperties>"
+SOOT_HEDIFF = r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(soot|blacken|smudge|charred)"
+
 PRODUCER_APIS = {
     "blast smoke": [
         ("ExplosiveKnockback", "cs", SMOKE_API),
         ("ExplosiveKnockback", "cs", SMOKE_BY_NAME),
         ("ExplosiveKnockback", "def", r"(?i)<defName>[^<]*smoke[^<]*</defName>"),
         ("ExplosiveKnockback", "own_smoke", ()),
-    ],
+        ("Pyrelands", "cs_all", (SMOKE_API + "|" + SMOKE_BY_NAME, EXPLOSION_READ)),
+        ("Pyrelands", "own_smoke", (EXPLOSION_READ,)),
+        ("Pyrelands", "reach", (EXPLOSION_READ, (SMOKE_API + "|" + SMOKE_BY_NAME,), False)),
+        ("Pyrelands", "reach", (EXPLOSION_READ, ("OWN_SMOKE",), False)),
+    ] + [(m, "explosion_smoke_xml", ()) for m in TENANTS],
     "blast soot on walls, doors, furniture and floors": [
-        ("ExplosiveKnockback", "cs", r"\.ChangePaint\(|\bSetTerrainColor\("),
+        ("ExplosiveKnockback", "cs", PAINT),
         ("ExplosiveKnockback", "def", SOOT_FILTH),
+        ("Pyrelands", "cs_all", (PAINT, EXPLOSION_READ)),
+        ("Pyrelands", "reach", (EXPLOSION_READ, (PAINT,), False)),
+        ("Pyrelands", "def_used_with", (SOOT_FILTH, (EXPLOSION_READ,))),
     ],
     "blast soot on pawns": [
-        ("ExplosiveKnockback", "def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(soot|blacken|smudge|charred)"),
+        ("ExplosiveKnockback", "def", SOOT_HEDIFF),
         # whatever its name: a hediff that draws on the pawn's body is a visible blackening
-        ("ExplosiveKnockback", "def", r"<HediffDef\b[\s\S]*<renderNodeProperties>"),
+        ("ExplosiveKnockback", "def", OVERLAY_HEDIFF),
+        ("Pyrelands", "def_used_with", (SOOT_HEDIFF, (EXPLOSION_READ,))),
+        ("Pyrelands", "def_used_with", (OVERLAY_HEDIFF, (EXPLOSION_READ,))),
     ],
     "ash on burned ground": [
         (m, kind, pattern) for m in TENANTS
@@ -233,6 +263,112 @@ OWN_ONCE = {"blast smoke", "blast soot on walls, doors, furniture and floors", "
             "lung condition from smoke", "order to light a fire", "smoke column over a large fire"}
 
 DEF_BLOCK = re.compile(r"<(HediffDef|FleckDef|ThingDef)\b[\s\S]*?</\1>")
+
+# Ignition's own second producer under another call (judge look LOOK-Ignition-blind_round-1-e126a4): a FleckMaker.ThrowSmoke
+# after ShowBlastSmoke(n), a second hediff that lowers Breathing set beside RM_SmokeInhalation, and a ThrowSmoke beside
+# RM_IgnitionDraw.Column all read PASS, because Ignition was counted only by its marker (OWN_ONCE). So every vanilla smoke
+# throw and every paint call in Ignition's code sits in a named site (file, class, method) below; a call anywhere else is a
+# second producer: of blast smoke when its method or file reads a blast, of the column when it reads fires, else a smoke
+# at an unnamed site (named here, it is one producer or it is not). And each Ignition HediffDef that is a lung condition or
+# draws on the pawn is the one named one.
+IGN_SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
+                 r"|ThingDefOf\.Gas_Smoke\b|\bAddGas\s*\([^;]*GasType\.BlindSmoke\b|" + SMOKE_BY_NAME)
+IGN_SITES = {
+    # (API, file under Ignition, class, method) -> the effect it makes (None: none of the bar's effects), why
+    ("smoke", "Source/Game/Blast.cs", "RM_IgnitionMapComponent", "ShowBlastSmoke"):
+        ("blast smoke", "the blast smoke's one look (RM_BlastSmokeShow.Plan's puffs)"),
+    ("smoke", "Source/Game/Comps.cs", "RM_IgnitionDraw", "Column"):
+        ("smoke column over a large fire", "the fire-weather column's one look"),
+    ("smoke", "Source/Game/Jobs.cs", "RM_Projectile_BurningRag", "Tick"):
+        (None, "the trail of a thrown burning rag in flight (an order's fire start, not a blast and not a column)"),
+    ("paint", "Source/Game/Soot.cs", "RM_IgnitionMapComponent", "LaySoot"):
+        ("blast soot on walls, doors, furniture and floors", "the blast soot's one coat"),
+    ("paint", "Source/Game/Soot.cs", "RM_IgnitionMapComponent", "TickSoot"):
+        (None, "weathered soot gives the original paint back (RM_SootBook restore), no second coat"),
+}
+IGN_APIS = {"smoke": IGN_SMOKE_API, "paint": PAINT}
+IGN_BLAST_READ = r"\bBlastNotice\b|\bSubmitBlast\b|\bBlastCell\b|" + EXPLOSION_READ
+IGN_FIRE_READ = FIRE_READ + r"|\bfireEdge\b|\bFireWeather\w*|\bBurnRecord\b"
+# (effect, def pattern, the one Ignition def allowed)
+IGN_DEFS = [("lung condition from smoke", p, "RM_SmokeInhalation") for _, p in LUNG_DEFS] + [
+    ("blast soot on pawns", SOOT_HEDIFF, "RM_IgnitionSoot"),
+    ("blast soot on pawns", OVERLAY_HEDIFF, "RM_IgnitionSoot"),
+]
+IGN_LUNG_GIVEN = r"\bHediffDefOf\s*\.\s*(?:%s)\b|\b(?:GetNamed|Named)\w*\s*\(\s*\"(?:%s)\"" % (VANILLA_LUNG, VANILLA_LUNG)
+CS_STRING = re.compile(r'''@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*\'''')
+NOT_METHODS = {"if", "for", "foreach", "while", "switch", "using", "lock", "catch", "fixed", "return", "new", "when",
+               "nameof", "typeof", "sizeof", "default", "checked", "unchecked", "delegate"}
+
+
+def _blocks(code: str) -> list[tuple[int, int, str, str]]:
+    """-> [(open, close, kind 'class' or 'method', name)] of the brace blocks of one .cs file's code (comments removed)
+    that are a class body or a method body. A brace inside a string does not count."""
+    blank = CS_STRING.sub(lambda m: '"' + " " * (len(m.group(0)) - 2) + '"', code)
+    out, stack = [], []
+    for i, ch in enumerate(blank):
+        if ch == "{":
+            stack.append(i)
+        elif ch == "}" and stack:
+            o = stack.pop()
+            start = max(blank.rfind(";", 0, o), blank.rfind("{", 0, o), blank.rfind("}", 0, o)) + 1
+            head = blank[start:o].strip()
+            c = re.search(r"\b(?:class|struct|interface|record)\s+(\w+)", head)
+            m = re.search(r"\b(\w+)\s*(?:<[^<>]*>)?\s*\((?:[^()]|\([^()]*\))*\)\s*(?:where\b[^{]*|:\s*(?:base|this)\b.*)?$",
+                          head, re.S)
+            if c:
+                out.append((o, i, "class", c.group(1)))
+            elif m and m.group(1) not in NOT_METHODS and not re.search(r"\bnew\s+[\w.]+(?:<[^<>]*>)?\s*\(", head):
+                out.append((o, i, "method", m.group(1)))
+    return out
+
+
+def _site(blocks, pos: int) -> tuple[str, str, int, int]:
+    """-> (class, method, method open, method close) of the innermost class and method around `pos` ('' when none)."""
+    cls, meth, mo, mc = "", "", 0, 0
+    for o, c, kind, name in blocks:
+        if o < pos < c:
+            if kind == "class" and (not cls or o > cls_o):
+                cls, cls_o = name, o
+            if kind == "method" and (not meth or o > mo):
+                meth, mo, mc = name, o, c
+    return cls, meth, mo, mc
+
+
+def _ignition_extra(ign: Path) -> dict[str, list[str]]:
+    """-> {effect: [what]} for Ignition's own second producers: a smoke throw or paint call outside IGN_SITES, a lung or
+    pawn-overlay HediffDef other than the named one, and a vanilla lung hediff given in Ignition's code."""
+    found: dict[str, list[str]] = {}
+    for rel, code in sorted(_mod_code(ign, ".cs").items()):
+        if re.search(IGN_LUNG_GIVEN, code):
+            found.setdefault("lung condition from smoke", []).append(
+                "%s gives %s" % (rel, re.search(IGN_LUNG_GIVEN, code).group(0)))
+        blocks = None
+        for api, pattern in IGN_APIS.items():
+            for m in re.finditer(pattern, code):
+                blocks = blocks if blocks is not None else _blocks(code)
+                cls, meth, mo, mc = _site(blocks, m.start())
+                if (api, rel, cls, meth) in IGN_SITES:
+                    continue
+                where = "%s %s.%s: %s" % (rel, cls or "?", meth or "?", m.group(0))
+                if api == "paint":
+                    effect = "blast soot on walls, doors, furniture and floors"
+                else:
+                    body = code[max(0, code.rfind("\n", 0, mo)):mc] if meth else code
+                    effect = ("blast smoke" if re.search(IGN_BLAST_READ, body)
+                              else "smoke column over a large fire" if re.search(IGN_FIRE_READ, body)
+                              else "blast smoke" if re.search(IGN_BLAST_READ, code)
+                              else "smoke column over a large fire" if re.search(IGN_FIRE_READ, code)
+                              else "smoke at an unnamed site")
+                found.setdefault(effect, []).append(where)
+    for rel, code in sorted(_mod_code(ign, ".xml").items()):
+        for block in DEF_BLOCK.finditer(code):
+            name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", block.group(0))
+            for effect, pattern, allowed in IGN_DEFS:
+                if name and name.group(1) != allowed and re.search(pattern, block.group(0)):
+                    what = "%s (%s)" % (rel, name.group(1))
+                    if what not in found.get(effect, []):
+                        found.setdefault(effect, []).append(what)
+    return found
 
 # (tenant mod, file under that mod, marker, what it declares, closes in)
 DECLARATIONS = [
@@ -399,6 +535,24 @@ def _burned_ash(mod: str, mod_dir: Path) -> list[tuple[str, str]]:
     return hits
 
 
+def _def_used_with(mod_dir: Path, def_pattern: str, code_all: tuple) -> list[tuple[str, str]]:
+    """-> [(def file, what)]: the mod's defs (one <HediffDef>/<FleckDef>/<ThingDef> block) that match `def_pattern` and
+    whose defName a .cs file of the mod names beside every regex of `code_all` (a hediff given by code that reads a blast)."""
+    cs = _mod_code(mod_dir, ".cs")
+    hits = []
+    for rel, code in sorted(_mod_code(mod_dir, ".xml").items()):
+        for block in DEF_BLOCK.finditer(code):
+            name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", block.group(0))
+            if not name or not re.search(def_pattern, block.group(0)):
+                continue
+            for crel, ccode in sorted(cs.items()):
+                ms = [re.search(p, ccode) for p in code_all]
+                if re.search(r"\b%s\b" % re.escape(name.group(1)), ccode) and all(ms):
+                    hits.append((rel, "%s, given in %s beside %s" % (name.group(1), crel, " + ".join(m.group(0) for m in ms))))
+                    break
+    return hits
+
+
 def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
     """-> {tenant mod: [file (the API it uses), ...]} for the producer APIs of `effect` (PRODUCER_APIS)."""
     found: dict[str, list[str]] = {}
@@ -414,6 +568,13 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             for rel, hit in _reach(mod_dir, *pattern):
                 found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
             continue
+        if kind == "def_used_with":
+            for rel, hit in _def_used_with(mod_dir, *pattern):
+                found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
+            continue
+        if kind == "explosion_smoke_xml":
+            own = "".join("|" + re.escape(n) for n in sorted(_own_smoke_defs(mod_dir)))
+            kind, pattern = "xml", EXPLOSION_SMOKE_XML % own
         smoke_defs = _own_smoke_defs(mod_dir) if kind == "own_smoke" else set()
         if kind == "own_smoke" and not smoke_defs:
             continue
@@ -480,6 +641,7 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
     missing = sorted(m for m in needed if not (mods / m).is_dir())
     if missing:
         return 2, ["COULD NOT LOOK: mod folder(s) missing under %s: %s" % (mods, ", ".join(missing))]
+    extra = _ignition_extra(ign)
     for effect, (rel, marker), others in EFFECTS:
         f = ign / rel
         own = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
@@ -491,6 +653,8 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
         n_own = _own_count(ign, marker) if (own and effect in OWN_ONCE) else 1
         if n_own > 1:
             doubled.append(("Ignition", "this Ignition version", ["%s holds %r %d times" % (rel, marker, n_own)]))
+        if extra.get(effect):
+            doubled.append(("Ignition", "this Ignition version", extra[effect]))
         if own and not doubled:
             lines.append("ONE      %s: Ignition (%s)" % (effect, rel))
             continue
@@ -499,6 +663,10 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
             lines.append("MISSING  %s: Ignition's producer is not in %s (marker %r)" % (effect, rel, marker))
         for m, closes, h in doubled:
             lines.append("DOUBLED  %s: a second producer in %s (%s); closes in %s" % (effect, m, ", ".join(h[:3]), closes))
+    if extra.get("smoke at an unnamed site"):
+        bad += 1
+        lines.append("DOUBLED  smoke at an unnamed Ignition site (name it in IGN_SITES, or remove it): %s"
+                     % ", ".join(extra["smoke at an unnamed site"][:3]))
     for m, rel, marker, what, closes in DECLARATIONS:
         f = mods / m / rel
         ok = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
@@ -523,7 +691,11 @@ def _selftest() -> int:
         for effect, (rel, marker), others in EFFECTS:
             p = root / "Ignition" / rel
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(marker if rel != drop_own else "")
+            # a marker that is a paint or smoke call stands in its named site (IGN_SITES), as in the shipped code
+            site = next(((cls, meth) for (api, srel, cls, meth), (eff, _) in IGN_SITES.items()
+                         if srel == rel and eff == effect and re.search(IGN_APIS[api], marker)), None)
+            text = ("public partial class %s { void %s() { %s } }" % (site[0], site[1], marker)) if site else marker
+            p.write_text(text if rel != drop_own else "")
             for m, mk, _ in others:
                 (root / m / "Source").mkdir(parents=True, exist_ok=True)
                 (root / m / "Source" / "Other.cs").write_text("// %s gone\nclass Kept {}\n" % mk)
