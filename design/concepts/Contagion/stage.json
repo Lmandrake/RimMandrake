@@ -261,10 +261,17 @@
     "ref": "run rm-role-designer-1796893684",
     "stage": 2,
     "tokens": 329087
+   },
+   {
+    "at": "2026-12-10T09:16:48Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796894036",
+    "stage": 3,
+    "tokens": 225928
    }
   ],
   "reserve": 60000,
-  "spent": 13714576
+  "spent": 13940504
  },
  "coverage_releases": [
   {
@@ -867,6 +874,24 @@
    "stage": 3,
    "what": "close",
    "why": "run rm-role-designer-1796893684: stage 2 done"
+  },
+  {
+   "at": "2026-12-10T09:14:30Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "13714576 of 4000000 spent; run rm-role-designer-1796894036 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-10T09:14:31Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1796894036, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-10T09:16:49Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1796894036: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1143,12 +1168,46 @@
    "run": "rm-role-designer-1796893684",
    "stage": 2,
    "summary": "Stage 2 reopened only because the Conductor's ceiling-release act (OWNER-shard event 1796893606763344883, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS, no words of his) landed on the concept item. Taken in as decision d_ceiling_release_2026_12_10 (CONDUCTOR:1796893606763344883): spend and pacing only, no design change. No ask is sent (all answered or struck); every core contradiction (c_dive, c_canopy, c_local, c_sundash) stays resolved. The tree, sheet, scenes and floor are unchanged since stage 3 was accepted tonight (rm-role-designer-1796876059), so stage 3 should close on a lint-and-validate pass with no rework. Pipeline defect observed: a Conductor release note filed on the item reopens stage 2 and erases the accepted stage 3 result, against the release's own words 'stage 4 once'; filed as a lesson."
+  },
+  {
+   "at": "2026-12-10T09:16:48Z",
+   "inputs": {
+    "exam": "5980bdb1c7dbfbbd4ab8a4da9ebaeb77f8e2f65d017a6e2763dc921ce3ec4221",
+    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
+    "scenes": "0c8a42acbfb3d96b4af9d7b6195cd172f6a5bb0ddeadff74be572c10134a5f42",
+    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
+    "tree": "f7de2ecb28de24b17e1730490da2a21f26da1441d960173a64d30697eb2b9579"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "d71b4347f81b5081407c005941dbaed33f30ff00",
+    "floor": "d71b4347f81b5081407c005941dbaed33f30ff00",
+    "root": "d71b4347f81b5081407c005941dbaed33f30ff00",
+    "scenes": "d71b4347f81b5081407c005941dbaed33f30ff00",
+    "sheet": "d71b4347f81b5081407c005941dbaed33f30ff00",
+    "tree": "d71b4347f81b5081407c005941dbaed33f30ff00"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him in this run and no design changed; the live walk is already offered through the scenes."
+   },
+   "run": "rm-role-designer-1796894036",
+   "stage": 3,
+   "summary": "Stage 3 re-closed with no rework. Stage 2 reopened only for the Conductor's ceiling-release act (CONDUCTOR:1796893606763344883, recorded as d_ceiling_release_2026_12_10: spend and pacing only, no design input), so the tree, sheet, scenes, floor and plan accepted at stage 3 tonight (run rm-role-designer-1796876059, commit 85a6792c76) are unchanged and still valid: concept_tree.py lint (Gate A) PASS; designer_stage.py showcases accepted (4 showcases: burn_dash 10 new, living_map 36, genome_bench 7, unfinished_harvest 4 at overlap 0.20 with its staging reason). The earlier rejected stage 3 run (rm-role-designer-1794861312, 2026-11-16, no result.json) is superseded by the accepted 2026-12-10 rework. Scope unchanged: the Coalescence, Grown Limbs and Helix trade stay Design Version 0.2.0 and switched off; the Repulsor, Dive and Bodyprints stay in 0.1.0."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 3,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }
