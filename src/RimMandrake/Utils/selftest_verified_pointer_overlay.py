@@ -195,7 +195,8 @@ def t_verified_pointer_show_names_overlaid_paths():
             saved_ov = read(ov_path)
             write(ov_path, "{corrupt json\n")
             rc_bad, out_bad = quiet(VP.main, ["show"])
-            ok(rc_bad == 0 and "COULD NOT LOOK" in out_bad,
+            ok(rc_bad == 0 and "COULD NOT LOOK" in out_bad
+               and f"overlaid ({os.path.realpath(runner)}): none" not in out_bad,
                "verified_pointer show prints COULD NOT LOOK on unreadable overlay record: %s" % out_bad)
             write(ov_path, saved_ov)
 
