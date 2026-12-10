@@ -90,20 +90,40 @@ EFFECTS = [
 # a tenant in code or XML is a lung condition, and an Explosive Knockback filth named soot is blast soot (its crater and
 # scorch scars stay its own: doubled_effects.md "the blast scars are unchanged"). selftest_handoff_census_second_stores.py
 # plants all of these.
+# Judge look LOOK-Ignition-blind_round-1-f48f47 (sealed refusal each_effect_once on eb405bb9b2): Pyrelands giving vanilla
+# ToxGasExposure by HediffDef.Named, a Pyrelands smoke throw over cells read by ContainsStaticFire, a Pyrelands column and an
+# Explosive Knockback blast haze drawn with a FleckDef of their own that wears the smoke texture, a Pyrelands order whose
+# fire start lies in another file (its JobDef's driver), a Pyrelands Designator spawning ThingDefOf.Fire, and Pyrelands
+# turning the ground under fires to its ash terrain all read PASS, because a producer was known only by a list of API
+# spellings and an order only by its hook and fire start in one file. So a def fetched by Def.Named counts as by GetNamed;
+# ContainsStaticFire, ThingRequestGroup.Fire and a value of type Fire read fires; spawning ThingDefOf.Fire starts a fire;
+# a tenant's own FleckDef or ThingDef that wears a smoke texture (or is named smoke, or inherits from one that does) is
+# smoke wherever its code uses it; an order hook reaches a fire start one step away (a class of the mod whose body starts a
+# fire, or a JobDef whose driverClass is one), and a fire read reaches a smoke throw or ash terrain one class away; and a
+# class that reads fires and sets ash terrain lays ash on burned ground (map generation reads no fire, so the ruin scorch
+# stays its own). selftest_handoff_census_what_it_does.py plants all of
+# these, and a gizmo that starts no fire and a generation step that lays ash terrain, which stay green.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
-# <ThingDef> block of a .xml file; "xml": a regex anywhere in a .xml file (defs and patches alike).
+# <ThingDef> block of a .xml file; "xml": a regex anywhere in a .xml file (defs and patches alike); "class_all": every regex
+# of the tuple in one class of a .cs file; "own_smoke": a .cs file that uses a smoke def of the mod's own (OWN_SMOKE_DEF)
+# and holds every regex of the tuple; "reach": (hook, body regexes, follow JobDefs): code that holds the hook and names a
+# class of the mod, in another file or another class, whose body holds every body regex (an order whose fire start is in
+# its job driver or a helper, a fire read whose smoke throw or ash terrain is in a helper).
 # Smoke a player sees: the vanilla smoke fleck or mote, or vanilla smoke gas (GasUtility.AddGas with GasType.BlindSmoke).
 SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
              r"|GasType\.BlindSmoke\b|ThingDefOf\.Gas_Smoke\b")
 # the same vanilla smoke fetched by its defName
-SMOKE_BY_NAME = r"DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke)\""
+SMOKE_BY_NAME = (r"(?:DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*|\b(?:FleckDef|ThingDef)\s*\.\s*Named\w*)"
+                 r"\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke)\"")
 # a smoke throw that reads fires is a column over a fire; a smoke throw alone is not
-FIRE_READ = r"ThingDefOf\.Fire\b|\bfireWatcher\b|\bFireWatcher\b|typeof\(Fire\)|\bis Fire\b|<Fire>"
+FIRE_READ = (r"ThingDefOf\.Fire\b|\bfireWatcher\b|\bFireWatcher\b|typeof\(Fire\)|\bis Fire\b|<Fire>"
+             r"|\bContainsStaticFire\b|ThingRequestGroup\.Fire\b|[(,]\s*Fire\s+\w+\s*(?:[,)=]|in\b)")
 # a player's order: a float-menu option, a designator or a gizmo command, in the same file as a fire start
 ORDER_HOOK = r"\bFloatMenuOptionProvider\b|\bFloatMenuOption\b|\bDesignator\b|\bCommand_\w+|\bGetGizmos\w*\b"
-FIRE_START = r"\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\(|\bSubmitFireAttempt\("
+FIRE_START = (r"\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\(|\bSubmitFireAttempt\("
+              r"|\b(?:GenSpawn\.Spawn|ThingMaker\.MakeThing)\s*\(\s*(?:ThingMaker\.MakeThing\s*\(\s*)?ThingDefOf\.Fire\b")
 LUNG_DEFS = [
     ("def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(smoke|lung|inhal|chok|breath)"),
     # whatever its name: a hediff that lowers Breathing is a lung condition
@@ -120,17 +140,23 @@ SAND_RATE = r"<sandRate>\s*(?!0*(?:\.0*)?\s*<)[0-9.]+\s*</sandRate>"
 ASH_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label)>[^<]*(?<![a-z])ash)"
 # Lung: a vanilla lung hediff, or toxic gas, given in code (by DefOf or by name) or in XML (a hediffGiver, a patch)
 VANILLA_LUNG = r"ToxGasExposure|LungRotExposure|LungRot"
-LUNG_CODE = (r"\bHediffDefOf\s*\.\s*(?:%s)\b|GetNamed\w*\s*\(\s*\"(?:%s)\"|\bGasType\s*\.\s*ToxGas\b"
+LUNG_CODE = (r"\bHediffDefOf\s*\.\s*(?:%s)\b|\b(?:GetNamed|Named)\w*\s*\(\s*\"(?:%s)\"|\bGasType\s*\.\s*ToxGas\b"
              % (VANILLA_LUNG, VANILLA_LUNG))
 LUNG_XML = r">\s*(?:%s)\s*</" % VANILLA_LUNG
 # Blast soot laid as filth: a filth whose name reads soot (the crater and scorch scars do not)
 SOOT_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label)>[^<]*(?:soot|grime|grimy|blacken|smudge|charr))"
+# A smoke def of the tenant's own: a FleckDef or ThingDef that wears a smoke texture or is named smoke (or inherits from one)
+OWN_SMOKE_DEF = r"(?i)<texPath>[^<]*smoke[^<]*</texPath>|<(?:defName|label)>[^<]*smoke[^<]*</(?:defName|label)>"
+# Ash laid on burned ground as terrain: a class that reads fires, sets terrain and names ash
+SET_TERRAIN = r"\bSetTerrain\s*\("
+ASH_WORD = r"\bash|Ash"
 
 PRODUCER_APIS = {
     "blast smoke": [
         ("ExplosiveKnockback", "cs", SMOKE_API),
         ("ExplosiveKnockback", "cs", SMOKE_BY_NAME),
         ("ExplosiveKnockback", "def", r"(?i)<defName>[^<]*smoke[^<]*</defName>"),
+        ("ExplosiveKnockback", "own_smoke", ()),
     ],
     "blast soot on walls, doors, furniture and floors": [
         ("ExplosiveKnockback", "cs", r"\.ChangePaint\(|\bSetTerrainColor\("),
@@ -143,7 +169,9 @@ PRODUCER_APIS = {
     ],
     "ash on burned ground": [
         (m, kind, pattern) for m in TENANTS
-        for kind, pattern in (("cs", VANILLA_ASH), ("cs", SAND_WRITE), ("xml", SAND_RATE), ("def", ASH_FILTH))
+        for kind, pattern in (("cs", VANILLA_ASH), ("cs", SAND_WRITE), ("xml", SAND_RATE), ("def", ASH_FILTH),
+                              ("class_all", (SET_TERRAIN, FIRE_READ, ASH_WORD)),
+                              ("reach", (FIRE_READ, (SET_TERRAIN, ASH_WORD), False)))
     ],
     "lung condition from smoke": [
         (m, kind, pattern) for m in TENANTS
@@ -152,9 +180,13 @@ PRODUCER_APIS = {
     "order to light a fire": [
         ("MandrakePatches", "cs", r"\bFloatMenuOptionProvider\b|\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\("),
     ] + [(m, "cs_all", (ORDER_HOOK, FIRE_START)) for m in TENANTS]
-      + [(m, "cs", r"JobDefOf\.Ignite\b|\bTryIgnite\(") for m in TENANTS],
+      + [(m, "cs", r"JobDefOf\.Ignite\b|\bTryIgnite\(") for m in TENANTS]
+      + [(m, "reach", (ORDER_HOOK, (FIRE_START,), True)) for m in TENANTS],
     "smoke column over a large fire": [
-        (m, "cs_all", (SMOKE_API + "|" + SMOKE_BY_NAME, FIRE_READ)) for m in ("EnvironmentalHazards",) + TENANTS
+        (m, kind, pattern) for m in ("EnvironmentalHazards",) + TENANTS
+        for kind, pattern in (("cs_all", (SMOKE_API + "|" + SMOKE_BY_NAME, FIRE_READ)), ("own_smoke", (FIRE_READ,)),
+                              ("reach", (FIRE_READ, (SMOKE_API + "|" + SMOKE_BY_NAME,), False)),
+                              ("reach", (FIRE_READ, ("OWN_SMOKE",), False)))
     ],
 }
 
@@ -213,12 +245,106 @@ def _holders(mod_dir: Path, marker: str) -> list[str]:
     return hits
 
 
+CLASS_DECL = re.compile(r"\b(?:class|struct)\s+(\w+)")
+SMOKE_DEF_BLOCK = re.compile(r"<(FleckDef|ThingDef)\b([^>]*)>([\s\S]*?)</\1>")
+
+
+def _class_slices(code: str) -> list[tuple[str, str]]:
+    """-> [(class name, its text up to the next class declaration)] of one .cs file's code."""
+    ms = list(CLASS_DECL.finditer(code))
+    return [(m.group(1), code[m.start():ms[i + 1].start() if i + 1 < len(ms) else len(code)]) for i, m in enumerate(ms)]
+
+
+def _mod_code(mod_dir: Path, suffix: str) -> dict[str, str]:
+    out = {}
+    for f in _files(mod_dir):
+        if f.suffix != suffix:
+            continue
+        try:
+            out[str(f.relative_to(mod_dir)).replace(os.sep, "/")] = _code(f.read_text(encoding="utf-8", errors="replace"), suffix)
+        except OSError:
+            continue
+    return out
+
+
+def _own_smoke_defs(mod_dir: Path) -> set[str]:
+    """The defNames of the mod's own FleckDefs and ThingDefs that wear a smoke texture or are named smoke, and of the defs
+    that inherit from one (ParentName)."""
+    blocks = []
+    for code in _mod_code(mod_dir, ".xml").values():
+        for b in SMOKE_DEF_BLOCK.finditer(code):
+            attrs, body = b.group(2), b.group(3)
+            name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", body)
+            abstract = re.search(r'\bName\s*=\s*"([^"]+)"', attrs)
+            parent = re.search(r'\bParentName\s*=\s*"([^"]+)"', attrs)
+            blocks.append((name.group(1) if name else None, abstract.group(1) if abstract else None,
+                           parent.group(1) if parent else None, bool(re.search(OWN_SMOKE_DEF, body))))
+    smoky_parents = {a for _, a, _, smoky in blocks if a and smoky}
+    grew = True
+    while grew:
+        grew = False
+        for _, a, parent, _ in blocks:
+            if a and parent in smoky_parents and a not in smoky_parents:
+                smoky_parents.add(a)
+                grew = True
+    return {n for n, _, parent, smoky in blocks if n and (smoky or parent in smoky_parents)}
+
+
+def _reach(mod_dir: Path, hook: str, body_all: tuple, jobs: bool) -> list[tuple[str, str]]:
+    """-> [(file, hook -> name)]: code of the mod that holds `hook` and names a class of the mod (declared anywhere else,
+    the same file included) whose body holds every regex of `body_all`, or (jobs) a JobDef of the mod whose driverClass is
+    such a class. The word OWN_SMOKE in `body_all` stands for a use of a smoke def of the mod's own."""
+    cs = _mod_code(mod_dir, ".cs")
+    smoke = _own_smoke_defs(mod_dir) if "OWN_SMOKE" in body_all else set()
+    pats = []
+    for p in body_all:
+        if p != "OWN_SMOKE":
+            pats.append(p)
+        elif smoke:
+            pats.append(r"\b(?:%s)\b" % "|".join(re.escape(n) for n in sorted(smoke)))
+        else:
+            return []
+    homes = {}
+    for rel, code in cs.items():
+        for name, body in _class_slices(code):
+            if all(re.search(p, body) for p in pats):
+                homes.setdefault(name, (rel, body))
+    named = {name: [name] for name in homes}
+    if jobs:
+        for code in _mod_code(mod_dir, ".xml").values():
+            for block in re.finditer(r"<JobDef\b[\s\S]*?</JobDef>", code):
+                name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", block.group(0))
+                driver = re.search(r"<driverClass>\s*([^<\s]+)\s*</driverClass>", block.group(0))
+                if name and driver and driver.group(1).split(".")[-1] in homes:
+                    named[driver.group(1).split(".")[-1]].append(name.group(1))
+    hits = []
+    for rel, code in sorted(cs.items()):
+        for cls, (home, body) in sorted(homes.items()):
+            outside = code.replace(body, " ") if home == rel else code
+            h = re.search(hook, outside)
+            if not h:
+                continue
+            for word in named[cls]:
+                if re.search(r"\b%s\b" % re.escape(word), outside):
+                    via = word if word == cls else "JobDef %s (driver %s)" % (word, cls)
+                    hits.append((rel, "%s -> %s in %s" % (h.group(0), via, home)))
+                    break
+    return hits
+
+
 def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
     """-> {tenant mod: [file (the API it uses), ...]} for the producer APIs of `effect` (PRODUCER_APIS)."""
     found: dict[str, list[str]] = {}
     for mod, kind, pattern in PRODUCER_APIS.get(effect, []):
         mod_dir = mods / mod
         if not mod_dir.is_dir():
+            continue
+        if kind == "reach":
+            for rel, hit in _reach(mod_dir, *pattern):
+                found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
+            continue
+        smoke_defs = _own_smoke_defs(mod_dir) if kind == "own_smoke" else set()
+        if kind == "own_smoke" and not smoke_defs:
             continue
         for f in _files(mod_dir):
             rel = str(f.relative_to(mod_dir)).replace(os.sep, "/")
@@ -239,6 +365,17 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             elif kind == "cs_all":
                 ms = [re.search(p, code) for p in pattern]
                 hit = " + ".join(m.group(0) for m in ms) if all(ms) else None
+            elif kind == "class_all":
+                for name, body in _class_slices(code):
+                    ms = [re.search(p, body) for p in pattern]
+                    if all(ms):
+                        hit = "class %s: %s" % (name, " + ".join(m.group(0) for m in ms))
+                        break
+            elif kind == "own_smoke":
+                used = sorted(n for n in smoke_defs if re.search(r"\b%s\b" % re.escape(n), code))
+                ms = [re.search(p, code) for p in pattern]
+                if used and all(ms):
+                    hit = " + ".join(["own smoke def " + used[0]] + [m.group(0) for m in ms])
             elif kind == "def":
                 for block in DEF_BLOCK.finditer(code):
                     m = re.search(pattern, block.group(0))
