@@ -67,8 +67,11 @@ def reset():
     facts()
 
 
+# the saves are the registry's own: a literal name here went red when a visit registered a new site save
+SITES = json.loads((HERE / "modcheck" / "test_site_saves.json").read_text(encoding="utf-8"))
 FACTS = {"mods": ["brrainz.harmony", "brrainz.rimbridgeserver", "owlchemist.cherrypicker", "lwm.deepstorage"],
-         "saves": ["NS_Pyrelands_site_1_417df172fdb5_visit5"], "python": {"numpy": True, "lxml": True, "PIL": True}}
+         "saves": sorted(v["save"] for v in SITES.values() if v.get("save")),
+         "python": {"numpy": True, "lxml": True, "PIL": True}}
 
 
 def facts(at=None, **kw):
