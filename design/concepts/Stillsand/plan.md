@@ -18,7 +18,7 @@ CreatureBehaviors owns Direct Sun, shade, tracks, swimmer motion and mirage cons
 
 ## Build order
 
-1. Implement the scene_observer instrument and the complete scene runner in ITEM:STILLSAND_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER. Every planned function named in scenes.json belongs to that filed item. Its scope includes asserted starts, control fixtures, actual observer reads, exact restoration, immediate/owner-review lifecycle and interrupted recovery. The item names every function. Nothing here claims those functions exist today.
+1. Implement the scene_observer instrument and the complete scene runner in ITEM:STILLSAND_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER. That item names the common planned scene functions and covers asserted starts, controls, observer reads, restoration, the immediate and owner-review lifecycle and interruption recovery. The later bounded walk and interrupted workshop scenes carry their own filed items in scenes.json. Nothing here claims those functions exist today.
 2. Run offline shape, source/def and can-fail checks first. Exercise observer mutations, stale identity, missing tool, capped/lost log and restoration failure against isolated fake fixtures. Validate real observer reads and interrupted recovery on the composed minimal fixture before using those observers to judge player scenes. A missing observation is UNMEASURED.
 3. Carry the existing Direct Sun ruling into its owning shared item DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES. Remove the legacy elevation regime and Stillsand minimum floor and update the arrival instructions under that ruling. Check the single 55 C zenith value, ordinary air temperature and low/high-angle roof/parasol protection. Stillsand sun work, glare and moving shade consume the same service.
 4. Resolve the rejected water-ranked prey selector under ITEM:STILLSAND_PREY_SELECTION_EXCLUDES_WATER_RANKING. Preserve full incident/hunt/beam/take/sign behaviour, independent physical eligibility, droid immunity and wet-thumper/vibration attraction. The replacement algorithm is worker-owned technical work. Paired hydration swaps, no-provider and retained-mechanism cases constrain it.
@@ -29,7 +29,7 @@ CreatureBehaviors owns Direct Sun, shade, tracks, swimmer motion and mirage cons
 
 ## Finite scene obligations
 
-Every scene below is fully described in scenes.json with an asserted start, action, expected observable, discriminating control, exact recovery and hold disposition. PROVE is its entry_point and action, EXPECT is its expect field, and LIES is its control.rules_out together with the cited leaf's false_pass. All new entry points have entry_point_item set to STILLSAND_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER.
+The scripted scenes below record an asserted start, action, expected observable, discriminating control, recovery and hold in scenes.json. observer_controls qualifies the instrument as a scripted preflight, with its findings feeding the scene_observer regression check. PROVE is its entry_point and action, EXPECT is its expect field, and LIES is its control.rules_out together with the cited bar's reject pictures. New entry points have their filed implementation item in entry_point_item. The bounded walk entry points are filed in RIMMANDRAKE_SCRIPT_STILLSAND_SMALL_WALK_SCENES_NOT_THE_LOOP.
 
 | Group | Independent scenes | Main variants and discriminators |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Every scene below is fully described in scenes.json with an asserted start, acti
 | Current water | water_cycle, pour_expiry_thumper, debt_return | Actual feedstock/progress/use, split/merge/multi-ingestion/reload, sand/gravel/roof, fade/expiry/gale, charged/dry thumper, RM inert/campaign faith and real good/great/bad offerings |
 | Remains and places | cave_rows_preservation, giant_history, shade_landmarks | Each enabled row, cave release boundaries, outdoor ordinary versus T3 classification, crowd/retry/reload, moving giant/ollim/tenants and skull/ribs/harp |
 | Ordinary supporting work | workshop_jobs, settings_effects, resident_ecology, soorrak_jobs, salvage_fossils_scan | First construction and 40-colonist contention, every setting's effect timing, actual resident products/lifecycles, attended job regression, salvage/port/scanner seams |
-| Repeat walk | walk_accept | Mid-work save/load, repeat expedition with emptied cave and second order preparing industry before discovery |
+| Repeat walk | walk_accept, emptied_cave_stays_empty, workshop_before_or_after_cave | Mid-work save/load, emptied cave on repeat, and preparation before discovery in the second order |
 
 The interaction scenes expedition_loop, sun_work_water, gale_signs_wet and giant_death_history join independently checked features. Each feature also has its own acceptance scene. Showcase selection removes no interaction or walk obligation.
 
@@ -62,7 +62,7 @@ The subsequent candidate groups are distinct player activities. They are selecte
 | 6 | giant_visit_and_beam | 3 | None |
 | 7 | gale_passage | 3 | None |
 
-All later overlap is at most the provisional 0.25 limit. The remaining content has an explicit cheaper scene assignment in coverage_rest. Eruption/brood adds two capabilities. Ordinary resident-product lanes, package metadata, settings, horizon edge cases, optional scanner and layer-specific horn/den/seep checks have no further coherent distinct showcase candidate that improves this set. Combining unrelated checks into a crowded atlas would undermine E1. Whether these groups read as sufficiently different in play remains an exam/review judgment.
+All later showcase overlap falls within the configured showcase rules. The remaining content has an explicit cheaper scene assignment in coverage_rest. Eruption/brood adds two capabilities. Ordinary resident-product lanes, package metadata, settings, horizon edge cases, optional scanner and layer-specific horn/den/seep checks have no further coherent distinct showcase candidate that improves this set. Combining unrelated checks into a crowded atlas would undermine E1. Whether these groups read as sufficiently different in play remains an exam/review judgment.
 
 Coverage counts include every present inventory capability and approved Direct Sun. The unknown ordinary giant_preservation entry also has giant_history and giant_death_history observations despite falling outside the automatic built/in-scope unit counter. Absent/out cuts retain explicit bounded source checks in the corresponding scenes. Dust devils, abrasion/static, skeleton burial/tint/silencing, cave drip/tribal mark and fulgurite/lightning breaker stay excluded by their recorded cuts.
 
@@ -83,6 +83,14 @@ The 40-colonist variant uses ordinary reservations, shared inputs and limited to
 The reconciled water, sun and targeting choices are already decided. The replacement selector and recovery implementation remain technical choices constrained by the required observations. The worker can compare deterministic physical suitability, nearest eligible reachable prey, and a seeded choice among independently eligible bodies if the existing selector offers a real choice. Any chosen method must demonstrate the complete retained hunt and pass hydration independence. The Designer selects no algorithm or tuning number here.
 
 The largest risks are measurements that bypass normal jobs, default-restoring cleanup, stale proof identity, crowding disguised by fixture clearing, unknown outdoor preservation, and shared conversion ownership. Each has a named negative control or recovery check. A failure of a starting condition remains UNMEASURED and cannot accept its leaf.
+
+## offline simulation
+
+Yes. Exercise the production kernels with controlled inputs and a fake clock where their boundary permits. Cross sun elevation and open/roof/parasol geometry, sand depth and quiet/gale phase, eligible/roofed/ineligible carry and due-return state, real item units and production-booked flags across split, use and reload, and eligible creature candidates with swapped hydration and optional thirst absent. Use existing cave-geometry fixture sweeps for narrow, hollow or blocked entrances and reachable refuges. The fake game in selftest_stillsand.py exercises observer call sequences and can-fail controls. Short independent Python calculations for geometry, material balance or timing are references and must agree with sun_geometry, gale_phases, gale_carry_return and water_cycle readings at their corresponding states. The cases are finite and held to their declared inputs. Actual jobs, drawn and audible signs, interpreted landscape, live flight and natural event frequency remain outside the offline verdict.
+
+## Save compatibility
+
+Adding the composed package to an older save exercises missing-field defaults and scoped campaign dependencies in package_floor. Removing Stillsand from a dependent save can leave missing biome, terrain, pawn, item and building defs. It also removes the code that interprets its saved cave, wet, ledger and incident state and owns some pending behaviours, including the connection to held-pawn return. Keep the dependent save with its package and dependency list. A separately requested removal test would use a disposable copy.
 
 ## Later shared film
 

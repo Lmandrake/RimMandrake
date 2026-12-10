@@ -29,7 +29,7 @@
     },
     {
       "id": "observer_controls",
-      "kind": "acceptance",
+      "kind": "exploration",
       "staged_by": "script",
       "entry_point": "src/RimMandrake/Stillsand/validation.py::scene_observer_controls",
       "entry_point_item": "STILLSAND_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
@@ -56,9 +56,7 @@
       ],
       "observation_status": "unrun",
       "entry_point_status": "planned",
-      "requirement": [
-        "scene_observer"
-      ]
+      "question": "Do the scene instruments distinguish real state and cache behaviour from stale, missing or hard-coded reads, and can the harness recover an interrupted fixture?"
     },
     {
       "id": "landscape_route",
@@ -1007,8 +1005,7 @@
       "observation_status": "unrun",
       "entry_point_status": "planned",
       "requirement": [
-        "ordinary_work",
-        "scene_observer"
+        "ordinary_work"
       ],
       "tier_reason": "Offline package checks precede minimal composed execution. Canonical full-list load order and existing-save checkout need their actual scheduled runtime configuration.",
       "absence_checks": [

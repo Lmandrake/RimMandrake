@@ -1423,7 +1423,7 @@
       "speaker": "agent",
       "text": "Historical ordinary eligible giant corpses desiccate without rot before becoming species skeleton landmarks. Later HugeThings T3 corpse-site/resource rules govern that distinct lifecycle.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/stillsand_turn3_development_2026-09-30.md:645",
+        "design/concepts/Stillsand/stage2_edges.md:159",
         "infrastructure/state/items/closed/STILLSAND_EVENT_CREATURES_REMAINDER_1.md:38",
         "OWNER:1793738532289727072",
         "OWNER:1793738707492209767"
@@ -2483,6 +2483,39 @@
         "design/concepts/Stillsand/exam_control/scrub.json"
       ],
       "text": "Passed the frozen Stillsand Cold Reader exam: both fresh Claude Opus Readers matched all 24 sourced scenarios, with zero accept-where-reject-core errors and no Challenger misses. A separate fresh Opus Control accepted e10 and c01 after program removal and paraphrase scrubbing of hydration_exclusion, proving discrimination. Examiner, Challenger, both Readers and Control have distinct returned session ids; saved tool-free prompts mechanically exclude expected verdicts and design notes from Readers. All five raw usages are charged as helper work (238828 weighted tokens). Root, tree, sheet, scenes, floor, adopted water boundary, flagship and all 71 inventory entries remain intact. This establishes written-contract comprehension only; runtime observations, current live proof, oracle binding and owner first-touch certification remain unrun or owed. No bridge, restart or deployment action; launcher owns stage advancement."
+    },
+    {
+      "id": "d_arc_coverage_history",
+      "speaker": "agent",
+      "text": "Carry R19 as historical coverage procedure. R19a performed the requested world-data read and found that the shared donor def received its roster across the prose gap. Current Stillsand has one RM_Stillsand def and Dune Sea as a region. The old band counts date to the recorded export. This provides no current tile assignment, world-generation work or Stage 3 bar.",
+      "source": [
+        "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:405",
+        "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:444",
+        "design/RimMandrake/biome_rulings.md",
+        "infrastructure/state/ledger/events/OWNER.jsonl:91"
+      ]
+    },
+    {
+      "id": "d_universal_conversion_timing",
+      "speaker": "agent",
+      "text": "Read the Stillsand conversion inventory. The listed confinement conversions belong to its next authorised Design Version. The current design retains its existing scope, including the separately adopted Direct Sun obligation. The current floor supplies its standing policy and test context.",
+      "source": [
+        "GUIDING_PRINCIPLES.md",
+        "design/specs/2026-11-21-guiding-principles/conversion_list.md:287",
+        "OWNER:1792410399049610407"
+      ]
+    },
+    {
+      "id": "d_stage3_reopened_write",
+      "speaker": "agent",
+      "text": "The saved return reason is answered by the existing delegated water disposition and the separately authenticated expedition_harbour_fortune flagship. Reopen Write on the edited tree and scenes. Preserve the approved root, inventory statuses, current built water, the later shared-film obligation and the bounded interaction and walk scenes. Carry the player bars to six-part form and pin the current inherited floor. Keep the old scene_observer requirement as a regression check and qualify it with the existing scripted preflight. Use surviving Stage 2 reconciliations for three citations to the retired Turn 3 file, whose original commit remains indexed. All current observations remain unrun.",
+      "source": [
+        "CONDUCTOR:1794824429827934950",
+        "CONDUCTOR:1794824436177586321",
+        "design/concepts/Stillsand/stage2_edges.md",
+        "design/concepts/Stillsand/plan.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:86"
+      ]
     }
   ],
   "asks": [
@@ -2582,7 +2615,7 @@
     {
       "id": "c_decay",
       "source": [
-        "design/Jawa/worldbuilding/biomes/stillsand_turn3_development_2026-09-30.md:645",
+        "design/concepts/Stillsand/stage2_edges.md:159",
         "infrastructure/state/items/closed/STILLSAND_EVENT_CREATURES_REMAINDER_1.md:38",
         "src/RimMandrake/Stillsand/Source/RM_CavePlace.cs:26",
         "src/RimMandrake/Stillsand/Source/RM_GiantSkeletons.cs:446",
@@ -2622,7 +2655,7 @@
     {
       "id": "c_appraisal",
       "source": [
-        "design/Jawa/worldbuilding/biomes/stillsand_turn3_development_2026-09-30.md:722",
+        "design/concepts/Stillsand/stage2_edges.md:147",
         "infrastructure/state/ledger/events/BENCH.jsonl:665",
         "design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md:22",
         "infrastructure/state/items/closed/STILLSAND_EVENT_CREATURES_1.md:25",
@@ -3754,5 +3787,109 @@
       "item_state": "closed after L0 verification",
       "dispatcher_checkout_check": "result.json would be accepted"
     }
-  }
+  },
+  "owner_elsewhere_reviewed": [
+    {
+      "source": "OWNER:1793682108697879507",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for DUNE_TRACK_ERASE_ACCUMULATE_1."
+    },
+    {
+      "source": "OWNER:1793682222064406880",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for HORIZON_WARNING_DROP_RAIDS_1."
+    },
+    {
+      "source": "OWNER:1793682308356382448",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for MIRROR_BEAM_SUN_POLICY_1."
+    },
+    {
+      "source": "OWNER:1793682367628435671",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for PRECIOUS_CAVE_DEN_OCCUPANT_1."
+    },
+    {
+      "source": "OWNER:1793682595970123495",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_CONTENT_LIVE_PROOF_1."
+    },
+    {
+      "source": "OWNER:1793682596000846019",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_CAVE_AS_PLACE_1."
+    },
+    {
+      "source": "OWNER:1793682596248629173",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_DUNE_GALE_LIVE_1."
+    },
+    {
+      "source": "OWNER:1793682596761211816",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_EVENT_CREATURES_LIVE_1."
+    },
+    {
+      "source": "OWNER:1793682597057633291",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_FIRST_SCRIPT_1."
+    },
+    {
+      "source": "OWNER:1793682597334696733",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_GEOPHONE_1."
+    },
+    {
+      "source": "OWNER:1793682598897412862",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_GLASS_CHAIN_REMAINDER_1."
+    },
+    {
+      "source": "OWNER:1793682600528493621",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_LOOMMA_SUNSTRUCK_SHADE_1."
+    },
+    {
+      "source": "OWNER:1793682600615931508",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_PRECIOUS_CAVES_LIVE_1."
+    },
+    {
+      "source": "OWNER:1793682600657579298",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_RETURN_REMAINDER_1."
+    },
+    {
+      "source": "OWNER:1793682600848794586",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_SANDSWIM_GRAVEL_SUBMERGE_1."
+    },
+    {
+      "source": "OWNER:1793682601180389799",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_SAND_SIEVE_CHORE_1."
+    },
+    {
+      "source": "OWNER:1793682601942247826",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_SAND_SWIM_REMAINDER_1."
+    },
+    {
+      "source": "OWNER:1793682602106470272",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_SKELETONS_REMAINDER_1."
+    },
+    {
+      "source": "OWNER:1793682603589375930",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_SOLAR_STILL_1."
+    },
+    {
+      "source": "OWNER:1793682604796861243",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_SUN_LANCE_1."
+    },
+    {
+      "source": "OWNER:1793682605088875753",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for STILLSAND_SUN_LIVE_VERIFY_1."
+    },
+    {
+      "source": "OWNER:1793682714430917166",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for WATER_LEDGER_DOUBLE_CHARGE_1."
+    },
+    {
+      "source": "OWNER:1793682741238023839",
+      "not_design_input": "The recorded card retires the FOUNDRY work lane; it gives no Stillsand design instruction for ZUURRIK_GROWTH_BY_FEEDING_1."
+    },
+    {
+      "source": "OWNER:1794084372125232957",
+      "not_design_input": "This directs frozen Relentless work to checkpoint and release. The instruction concerns work state."
+    }
+  ],
+  "old_rulings_reviewed": [
+    {
+      "source": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:405",
+      "home": "d_arc_coverage_history"
+    }
+  ]
 }

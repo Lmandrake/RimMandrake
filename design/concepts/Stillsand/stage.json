@@ -268,11 +268,28 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designercodex-1794841872 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
+  },
+  {
+   "at": "2026-12-10T08:20:18Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: tree, scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T08:20:19Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796890768, stage 3, budget 2932628"
+  },
+  {
+   "at": "2026-12-10T08:34:19Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796890768: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_STILLSAND_DESIGNER_ON_CODEX_DRAFT_LEFT_UNREAD",
  "mod": "Stillsand",
- "pending_decision": "Reconcile Stillsand E7/c_wetting current-versus-later scope with OWNER:1794686643633612968 (all wetness becomes thin film; probably next version) and OWNER:1794721673433243094 / OWNER:1794790758150606113 (FlowWorks wetting moves to 0.2.0), preserving all built water features and avoiding an unauthorised Stillsand version inference. Record the missing flagship pick; expedition_harbour_fortune is proposed from existing root/answers for an Evidence-for-Ask delegated call. No human question is proposed.",
  "recovery": [],
  "results": [
   {
@@ -439,49 +456,6 @@
    "summary": "Assessed OWNER:1794831087978003730 as the completed cross-clone repair filing and reaffirmed the separately authenticated current built-water/later film boundary and expedition_harbour_fortune flagship. Preserved every prior inventory, root, scope, ask, contradiction and failure mode. Filed, fixed, published and closed causal-only owner intake with a regression that fails before repair and passes afterward. All 35 affected pipeline tests and 14 whole-tree checks pass; explicit related-item owner words remain inputs. Existing-code walk and runtime observations remain unrun."
   },
   {
-   "at": "2026-11-16T13:50:09Z",
-   "inputs": {
-    "exam": null,
-    "floor": "874ebcc724b5e49e375d37339c77afb3d4e786d164e44b0a43331c51c79f5279",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
-    "scenes": "21cd0e91096397275e7f1bc5ad71218b0e4f18b0e4ca51c6c5bcdc357b8ed040",
-    "sheet": "8f8d32e2166150eae17750752cf9c0ee98bb30f8a273ec969d6a3b11b6cbad40",
-    "tree": "95adfcabc92975ad0ea36224e43ec4771a5cf8d163377de15cbc604361c89e68"
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_scene_contract.md": "76f5d3ebf79e4cee4cfb9962f33e61d478decfd2236504e78bd08e95d95752d7",
-    "designer_write.md": "84139dc63d0722043e1523968bdd6c8222d64684c0613e0e1f0acf1911d20941"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "run": "rm-role-designercodex-1794836727",
-   "stage": 3,
-   "summary": "Revalidated the existing Stillsand Write package after stage-2 causal-only intake repair. Gate A, all 33 scene contracts, seven ordered showcases and 23 floor lines pass; every planned entry point has its filed implementation item. The pipeline selftest reports ALL PASS, including the prior cross-clone rejection regression. Preserved the adopted current built-water/later shared-film boundary, separately authenticated expedition_harbour_fortune flagship, root and all 71 inventory entries. No Stillsand release number is inferred. Checks and hashes are recorded in write_checks.json. Existing-code walk and all runtime observations remain unrun; no bridge, game, restart or deployment action. Launcher owns stage advancement."
-  },
-  {
-   "at": "2026-11-16T14:44:43Z",
-   "inputs": {
-    "exam": "d103f013e7263a969a34565fcab9c62f7a8990e69d3e29d8588842a34c4c42da",
-    "floor": "874ebcc724b5e49e375d37339c77afb3d4e786d164e44b0a43331c51c79f5279",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
-    "scenes": "21cd0e91096397275e7f1bc5ad71218b0e4f18b0e4ca51c6c5bcdc357b8ed040",
-    "sheet": "8f8d32e2166150eae17750752cf9c0ee98bb30f8a273ec969d6a3b11b6cbad40",
-    "tree": "95adfcabc92975ad0ea36224e43ec4771a5cf8d163377de15cbc604361c89e68"
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_exam.md": "de16443a97b34d590c9997247a53b9fec8da93ad2756b211d0ead83dc04621a6"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "run": "rm-role-designercodex-1794839860",
-   "stage": 4,
-   "summary": "Passed the frozen Stillsand Cold Reader exam: both fresh Claude Opus Readers matched all 24 sourced scenarios, with zero accept-where-reject-core errors and no Challenger misses. A separate fresh Opus Control accepted e10 and c01 after program removal and paraphrase scrubbing of hydration_exclusion, proving discrimination. Examiner, Challenger, both Readers and Control have distinct returned session ids; saved tool-free prompts mechanically exclude expected verdicts and design notes from Readers. All five raw usages are charged as helper work (238828 weighted tokens). Root, tree, sheet, scenes, floor, adopted water boundary, flagship and all 71 inventory entries remain intact. This establishes written-contract comprehension only; runtime observations, current live proof, oracle binding and owner first-touch certification remain unrun or owed. No bridge, restart or deployment action; launcher owns stage advancement."
-  },
-  {
    "at": "2026-11-16T15:19:25Z",
    "outcome": "rejected",
    "run": "rm-role-designercodex-1794841872",
@@ -490,6 +464,52 @@
     "no result.json (a closing message is not a result)",
     "Codex transport failed: no Codex transport result"
    ]
+  },
+  {
+   "at": "2026-12-10T08:20:18Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: tree, scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T08:34:19Z",
+   "inputs": {
+    "exam": "d103f013e7263a969a34565fcab9c62f7a8990e69d3e29d8588842a34c4c42da",
+    "floor": "874ebcc724b5e49e375d37339c77afb3d4e786d164e44b0a43331c51c79f5279",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
+    "scenes": "6f1764bcdee684aab35be122260755519979951319d40be30def6e2cd1faefcb",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "c92806b473b77f56a9f031bc822c0a400aca8523",
+    "floor": "c92806b473b77f56a9f031bc822c0a400aca8523",
+    "root": "c92806b473b77f56a9f031bc822c0a400aca8523",
+    "scenes": "c92806b473b77f56a9f031bc822c0a400aca8523",
+    "sheet": "c92806b473b77f56a9f031bc822c0a400aca8523",
+    "tree": "c92806b473b77f56a9f031bc822c0a400aca8523"
+   },
+   "quick_look": {
+    "offer": true,
+    "scene": "The existing-code walk proposes a disposable composed-tier Stillsand fixture once the filed recovery work is ready. Cross open sand beside a giant, explore an unfamiliar rock-island cave, compare it with secured shelter, and use a practical find through ordinary workshop work. Show the current wet line and charged-thumper response on the same recoverable fixture.",
+    "settles": [
+     "expedition_ocean",
+     "prepared_harbour",
+     "practical_fortune",
+     "current_water"
+    ]
+   },
+   "run": "rm-role-designercodex-1796890768",
+   "stage": 3,
+   "summary": "Revalidated the reopened Stillsand Write package. Carried the player bars into six-part form, kept the observer requirement as a regression check, pinned the current inherited floor, and repaired the retired-source citations. The approved root and all 71 inventory statuses are preserved. CONDUCTOR:1794824429827934950 keeps built water current and places shared agricultural film integration later, with FlowWorks 0.2.0 applying to FlowWorks. CONDUCTOR:1794824436177586321 already picks expedition_harbour_fortune as showcase 1. The existing bounded walk, interaction scenes and filed entry points remain in the proof plan. All runtime readings remain unrun."
   }
  ],
  "runner": "codex",
@@ -583,10 +603,18 @@
    "run": "rm-role-designercodex-1794841872",
    "runner": "codex",
    "usage": "UNMEASURED"
+  },
+  {
+   "run": "rm-role-designercodex-1796890768",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 3602286,
+    "output_tokens": 22334
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready"
 }
