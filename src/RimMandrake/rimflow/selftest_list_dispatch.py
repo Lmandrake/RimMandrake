@@ -3188,6 +3188,30 @@ def t_the_claude_pause_holds_starts_on_both_hosts():
                 dict(settings, claude_pause=dict(pause, on=False)), "pause claude off changes only the Claude setting")
 
 
+def t_the_lane_flags_and_the_claude_pause_live_in_the_store():
+    # item RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS: claude_pause and codex_lane's whole_first,
+    # gemini and climb sat in list_dispatch.json beside their store-held siblings; they now have one home, step
+    # lane-flags, and the lane reads them from it (no file key, no fallback)
+    import io
+    import contextlib
+    import control_settings as CS
+    ld = LD()
+    before = ld.load_cfg()["codex_lane"]
+    flip = {"ticket_lane.codex_lane.%s" % k: not before[k] for k in ("whole_first", "gemini", "climb")}
+    CS.set_values(flip, "selftest: the lane reads its flags from the store")
+    after = ld.load_cfg()["codex_lane"]
+    chk(lambda: all(after[k] is (not before[k]) for k in ("whole_first", "gemini", "climb")),
+        "a lane flag set in the store binds at the next read (%s -> %s)" % (before, after))
+    CS.set_values({k: not v for k, v in flip.items()}, "selftest: put the flags back")
+    for mode in ("on", "off"):
+        with patch.object(ld, "_override_cfg_path", lambda _p: None), contextlib.redirect_stdout(io.StringIO()) as buf:
+            rc = ld.main(["pause", "claude", mode, "--why", "selftest %s" % mode])
+        reason = ld.claude_pause_reason(ld.load_cfg())
+        chk(lambda: rc == 0 and "control store" in buf.getvalue() and CS.setting("ticket_lane.claude_pause.on") is
+            (mode == "on") and ((reason or "").startswith("Claude start pause: on") if mode == "on" else reason is None),
+            "`pause claude %s` writes the store and the lane reads it (%s; %s)" % (mode, buf.getvalue().strip(), reason))
+
+
 def t_an_advancing_mod_path_ticket_starts_at_the_load_line():
     # item RIMMANDRAKE_PASS_ADVANCING_MOD_BLOCKERS_OVER_LOAD_LINE_LIST_WORK_FILLED_IT: on 2026-12-03 a ticket that
     # blocked Ignition's breathing scene read machine_load from 1:59 to 8:51 AM PST (load 18.9, line 17.5) while list
@@ -3338,6 +3362,7 @@ def main():
               t_a_ticket_at_the_chain_stop_gets_one_take_run, t_the_chain_take_brief_judges_the_loop,
               t_chain_take_check_reads_red_on_an_untaken_chain_stop,
               t_a_clear_is_never_lost_to_a_tick,
+              t_the_lane_flags_and_the_claude_pause_live_in_the_store,
               t_the_reading_says_each_machines_room,
               t_the_tick_counts_recent_lane_launches_before_taking_spare_room,
               t_an_unreadable_record_blinds_only_what_it_can_change,

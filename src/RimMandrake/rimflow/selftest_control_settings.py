@@ -839,7 +839,8 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
     C.init(db)
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
-        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits"):
+        for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits",
+                          "lane-flags"):
             S.migrate(step_name, root=stage)
         S.seed_fixture_store(db, steps=[name for name in S.STEPS if name.startswith("steering-")])
         # Step 1 & Step 5 direct readers: store-backed configs equal pre-move files on every migrated key.

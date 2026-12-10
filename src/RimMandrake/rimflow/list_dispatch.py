@@ -166,6 +166,7 @@ def load_cfg(path=None):
     s = _store_settings()
     out = s.overlay_step("ticket-lane-steering", raw)
     out = s.overlay_step("caps-and-limits", out, source="src/RimMandrake/rimflow/list_dispatch.json")
+    out = s.overlay_step("lane-flags", out, source="src/RimMandrake/rimflow/list_dispatch.json")
     out["alarm_load_per_core"] = s.setting("ticket_lane.alarm_load_per_core")
     names = [name for name in s.DECLARATIONS if name.startswith("ticket_lane.kind_bundles.")]
     for name, value in s.read_snapshot(names).items():
@@ -5967,7 +5968,7 @@ def main(argv=None):
             print(_pause_line(pause_reading({})))
             return 0
         key, label = target[:2] if target else (PAUSE_KEY, "code review")
-        if key in (PAUSE_KEY, GAME_PAUSE_KEY) and _override_cfg_path(None) is None:
+        if key in (PAUSE_KEY, GAME_PAUSE_KEY, CLAUDE_PAUSE_KEY) and _override_cfg_path(None) is None:
             S = _store_settings()
             import control as C
             prefix = "ticket_lane.%s" % key
