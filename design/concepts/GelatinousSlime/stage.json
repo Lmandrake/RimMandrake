@@ -757,6 +757,30 @@
    "stage": 5,
    "what": "coverage_release",
    "why": "Operations 2026-12-10: applying the Conductor's grant of 10:59Z (one more look after RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND, closed 11:28Z); no program applies a grant on an unlocked concept"
+  },
+  {
+   "at": "2026-12-10T12:00:24Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T12:00:24Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "4206054 of 4000000 spent; run rm-role-designercodex-1796903982 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-10T12:00:24Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796903982, stage 3, budget 4000000"
+  },
+  {
+   "at": "2026-12-10T12:05:14Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796903982: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -1025,65 +1049,6 @@
    "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
   },
   {
-   "at": "2026-12-10T10:04:24Z",
-   "inputs": {
-    "exam": "8766a528ea1b3a719579082a720971ea7971a5a27a27d2d1ffc24388e407f1f4",
-    "floor": "f34e56bd8913fe43551b39d46fffe9c11c36f87ee2f14fbaa873da22dc615885",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "1a0fb078e0245e25af299b16db197d9c88565b0af951abb9424a570887a66ec7",
-    "scenes": "0d4ee11b6240afd44c922d49e0e012ce11e8e0a749a394a5c7711931975f1706",
-    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
-    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd"
-   },
-   "manifest": {
-    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
-    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
-    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "c10cfac1c973687e42481b08c5b882c6a007ca69",
-    "floor": "c10cfac1c973687e42481b08c5b882c6a007ca69",
-    "root": "c10cfac1c973687e42481b08c5b882c6a007ca69",
-    "scenes": "c10cfac1c973687e42481b08c5b882c6a007ca69",
-    "sheet": "c10cfac1c973687e42481b08c5b882c6a007ca69",
-    "tree": "c10cfac1c973687e42481b08c5b882c6a007ca69"
-   },
-   "run": "rm-role-designercodex-1796896689",
-   "stage": 3,
-   "summary": "Rechecked the revised GelatinousSlime 0.1.0 written contract. The visitor scene uses the existing authored stop, recorded formation provenance and a paused reload census. Missing formation provenance leaves the seed arm unmeasured. The judge's terminal-belongings repair is in place for independent review. Gate A, the scenes, the showcase set and the floor pass the Stage 3 checks. Coverage judgment and runtime proof remain pending."
-  },
-  {
-   "at": "2026-12-10T10:07:41Z",
-   "inputs": {
-    "exam": "35de11588f64c3bca09e2349fd3516b3ff5025befab24dea8bb0f7611d010c7d",
-    "floor": "f34e56bd8913fe43551b39d46fffe9c11c36f87ee2f14fbaa873da22dc615885",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "1a0fb078e0245e25af299b16db197d9c88565b0af951abb9424a570887a66ec7",
-    "scenes": "0d4ee11b6240afd44c922d49e0e012ce11e8e0a749a394a5c7711931975f1706",
-    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
-    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd"
-   },
-   "manifest": {
-    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
-    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
-    "floor": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
-    "root": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
-    "scenes": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
-    "sheet": "21beb2c57372d87136d3a2adb8402ebf07265cc1",
-    "tree": "21beb2c57372d87136d3a2adb8402ebf07265cc1"
-   },
-   "run": "rm-role-designercodex-1796897063",
-   "stage": 4,
-   "summary": "GelatinousSlime 0.1.0 passed the cold-reader exam. The Stage 3 repair changed only scenes.json. The retake tool verified that all 23 scenarios still read the same tree and sheet and carried forward the independent Opus verdicts. Both Readers matched all 23 expectations with zero core false accepts and no Challenger misses. The rain-water control still missed e13. Coverage judgment and runtime proof remain pending."
-  },
-  {
    "at": "2026-12-10T10:13:13Z",
    "outcome": "rejected",
    "run": "rm-role-designercodex-1796897259",
@@ -1102,6 +1067,42 @@
     "no result.json (a closing message is not a result)",
     "Codex transport failed: no Codex transport result"
    ]
+  },
+  {
+   "at": "2026-12-10T12:00:24Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T12:05:14Z",
+   "inputs": {
+    "exam": "35de11588f64c3bca09e2349fd3516b3ff5025befab24dea8bb0f7611d010c7d",
+    "floor": "f34e56bd8913fe43551b39d46fffe9c11c36f87ee2f14fbaa873da22dc615885",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "1a0fb078e0245e25af299b16db197d9c88565b0af951abb9424a570887a66ec7",
+    "scenes": "3e2235773afe411b97e12400869cf559d0a92783c6ba1565b4d2d6dad9c5bcd0",
+    "sheet": "eb3d6f22f73e45b63d53f409a8a3c711603bd3343ea3e9df3613bdc55b1bc2b4",
+    "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd"
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "7db6635dfa1828808ae8b04414996ab43116f327",
+    "floor": "7db6635dfa1828808ae8b04414996ab43116f327",
+    "root": "7db6635dfa1828808ae8b04414996ab43116f327",
+    "scenes": "7db6635dfa1828808ae8b04414996ab43116f327",
+    "sheet": "7db6635dfa1828808ae8b04414996ab43116f327",
+    "tree": "7db6635dfa1828808ae8b04414996ab43116f327"
+   },
+   "run": "rm-role-designercodex-1796903982",
+   "stage": 3,
+   "summary": "Revalidated the reopened GelatinousSlime 0.1.0 scene contract and all ten coverage repair claims. The terminal caravan arm uses the authored slime tile where film progresses, with ordinary country as the control. The legacy ground scene compares both untagged donor terrains with tagged primary terrain and ordinary ground. Gate A, the scene and floor checks, and the Contact film showcase set pass. Coverage judgment and runtime proof remain pending."
   }
  ],
  "runner": "codex",
@@ -1261,10 +1262,18 @@
    "run": "rm-role-designercodex-1796898908",
    "runner": "codex",
    "usage": "UNMEASURED"
+  },
+  {
+   "run": "rm-role-designercodex-1796903982",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 573162,
+    "output_tokens": 2802
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready"
 }
