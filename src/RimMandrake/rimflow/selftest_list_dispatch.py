@@ -3196,6 +3196,9 @@ def t_the_lane_flags_and_the_claude_pause_live_in_the_store():
     import contextlib
     import control_settings as CS
     ld = LD()
+    shipped = json.loads(Path(ld.CFG_PATH).read_text(encoding="utf-8"))
+    chk(lambda: "claude_pause" not in shipped and "codex_lane" not in shipped,
+        "shipped list_dispatch.json omits claude_pause and codex_lane (keys=%s)" % sorted(shipped))
     before = ld.load_cfg()["codex_lane"]
     flip = {"ticket_lane.codex_lane.%s" % k: not before[k] for k in ("whole_first", "gemini", "climb")}
     CS.set_values(flip, "selftest: the lane reads its flags from the store")
@@ -3203,13 +3206,40 @@ def t_the_lane_flags_and_the_claude_pause_live_in_the_store():
     chk(lambda: all(after[k] is (not before[k]) for k in ("whole_first", "gemini", "climb")),
         "a lane flag set in the store binds at the next read (%s -> %s)" % (before, after))
     CS.set_values({k: not v for k, v in flip.items()}, "selftest: put the flags back")
-    for mode in ("on", "off"):
-        with patch.object(ld, "_override_cfg_path", lambda _p: None), contextlib.redirect_stdout(io.StringIO()) as buf:
-            rc = ld.main(["pause", "claude", mode, "--why", "selftest %s" % mode])
-        reason = ld.claude_pause_reason(ld.load_cfg())
-        chk(lambda: rc == 0 and "control store" in buf.getvalue() and CS.setting("ticket_lane.claude_pause.on") is
-            (mode == "on") and ((reason or "").startswith("Claude start pause: on") if mode == "on" else reason is None),
-            "`pause claude %s` writes the store and the lane reads it (%s; %s)" % (mode, buf.getvalue().strip(), reason))
+    prev_until = CS.setting("ticket_lane.claude_pause.until")
+    until = "Thu 2026-12-10 12:00 PM PST"
+    try:
+        for mode in ("on", "off"):
+            with patch.object(ld, "_override_cfg_path", lambda _p: None), contextlib.redirect_stdout(io.StringIO()) as buf:
+                rc = ld.main(["pause", "claude", mode, "--why", "selftest %s" % mode])
+            if mode == "on":
+                CS.set_values({"ticket_lane.claude_pause.until": until}, "selftest: set claude_pause.until")
+            reason = ld.claude_pause_reason(ld.load_cfg())
+            chk(lambda: rc == 0 and "control store" in buf.getvalue() and CS.setting("ticket_lane.claude_pause.on") is
+                (mode == "on") and (
+                    CS.setting("ticket_lane.claude_pause.reason") == "selftest on"
+                    and (reason or "").startswith("Claude start pause: on")
+                    and "selftest on" in (reason or "")
+                    and until in (reason or "")
+                    if mode == "on" else reason is None),
+                "`pause claude %s` writes the store and the lane reads it (%s; %s)" % (mode, buf.getvalue().strip(), reason))
+            if mode == "on":
+                with tempfile.TemporaryDirectory(prefix="ld_claude_store_") as d, \
+                        patch.dict(os.environ, {"RM_LIST_DISPATCH_DIR": d}), \
+                        patch.object(ld, "_override_cfg_path", lambda _p: None):
+                    Path(d, "reading.json").write_text(
+                        json.dumps({"at": NOW, "at_pac": "then", "apply": True, "counts": {}, "items": {}}),
+                        encoding="utf-8",
+                    )
+                    for args in (("pause", "claude", "status"), ("status",)):
+                        with contextlib.redirect_stdout(io.StringIO()) as sbuf:
+                            src = ld.main(list(args))
+                        line = (sbuf.getvalue().splitlines() or [""])[0]
+                        chk(lambda: src == 0 and line.startswith("Claude start pause: on")
+                            and "selftest on" in line and until in line,
+                            "`%s` reads the Claude pause reason and end from the store (%r)" % (" ".join(args), line))
+    finally:
+        CS.set_values({"ticket_lane.claude_pause.until": prev_until}, "selftest: restore claude_pause.until")
 
 
 def t_an_advancing_mod_path_ticket_starts_at_the_load_line():
