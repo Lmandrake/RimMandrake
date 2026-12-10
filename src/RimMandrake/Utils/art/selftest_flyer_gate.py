@@ -118,13 +118,17 @@ def book_cases(d: Path):
     bad.mkdir()
     for p in src.glob(cfg["prefix"] + "*.png"):
         shutil.copy(p, bad / p.name)
+    cmd = [sys.executable, st, "--set", "Uvak", "--src", str(bad), "--facing", "south"]
+    control = subprocess.run(cmd, capture_output=True, text=True, cwd=G.REPO)
+    ok("unshifted scratch frames pass the gate", control.returncode == 0, control.stdout + control.stderr)
     master = cfg["facings"]["south"].get("master", 1)
     victim = bad / f"{cfg['prefix']}{master % 4 + 1}_south.png"
     a = np.array(Image.open(victim).convert("RGBA"))
     Image.fromarray(np.roll(a, (3, -2), (0, 1))).save(victim)
-    rc = subprocess.run([sys.executable, st, "--set", "Uvak", "--src", str(bad), "--facing", "south"],
-                        capture_output=True, cwd=G.REPO).returncode
-    ok("planted body shift fails the gate", rc != 0, rc)
+    shifted = subprocess.run(cmd, capture_output=True, text=True, cwd=G.REPO)
+    ok("planted body shift fails the measured body check",
+       shifted.returncode == 1 and "exported-PNG body CHANGED" in shifted.stdout,
+       shifted.stdout + shifted.stderr)
 
 
 def withhold_cases():

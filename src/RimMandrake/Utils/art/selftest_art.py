@@ -155,7 +155,10 @@ def main():
 
     # ingest: untouched prefill refused; touched rows -> owner rulings + purges
     import ingest
-    snap = {"sheetId": "t", "rows": {"Beast": {"columns": {"A": {"south": sblue}, "B": {"south": sgreen}}}}}
+    snap = {"sheetId": "t", "rows": {
+        "Beast": {"columns": {"A": {"south": sblue}, "B": {"south": sgreen}}},
+        "Untouched": {"columns": {"A": {"south": sblue}}},
+    }}
     sp = tmp / "t.snapshot.json"
     sp.write_text(json.dumps(snap))
     dec = tmp / "t.decisions.json"
@@ -164,7 +167,8 @@ def main():
     check(not ingest.ingest(dec)["ok"], "ingest refuses a file the sidecar never wrote")
     dec.write_text(json.dumps({"snapshot": str(sp), "savedBy": "serve_sheet.py", "writeCount": 2,
                                "decisions": {"Beast": {"decision": "B", "prefill": "A", "note": "green",
-                                                       "at": "2026-10-04T00:00:00Z", "purge": [sblue]}}}))
+                                                       "at": "2026-10-04T00:00:00Z", "purge": [sblue]},
+                                             "Untouched": {"decision": "A", "prefill": "A"}}}))
     r = ingest.ingest(dec)
     rs = [x for x in L.Index().rulings if x.get("via", "").endswith("t.decisions.json")]
     check(r["ok"] and r["rulings"] == 1 and rs and rs[0]["target"]["shas"] == [sgreen] and rs[0]["trust"] == "ruled",

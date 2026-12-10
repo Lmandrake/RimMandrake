@@ -39,6 +39,18 @@ def check(cond, msg):
         FAILS.append(msg)
 
 
+def check_scale_image(path, label):
+    from PIL import Image
+
+    try:
+        with Image.open(path) as im:
+            im.load()
+    except (OSError, ValueError) as e:
+        check(False, f"{label} cannot decode {path.name}: {e}")
+    else:
+        check(True, f"{label} decodes")
+
+
 def sluice():
     html_p = SHEET_DIR / f"{SLUICE}.html"
     check(html_p.is_file(), f"{html_p.relative_to(REPO)} is in the tree")
@@ -69,13 +81,17 @@ def sluice():
         check(not ground_lines, f"ground colour record: {ground_lines}")
     panels = 0
     for it in items:
+        for key in ("img", "full"):
+            path = (it.get("scale") or {}).get(key)
+            if path:
+                check_scale_image(SHEET_DIR / path, f"{it['id']} row scale {key}")
         prim = next((g for g in it.get("graphics", []) if g.get("primary")), None) or {}
         for col in prim.get("cols") or []:
             s = col.get("scale") or {}
             for key in ("img", "full"):
                 if s.get(key):
                     panels += 1
-                    check((SHEET_DIR / s[key]).is_file(), f"{it['id']} set {col.get('letter')} scale {key} on disk")
+                    check_scale_image(SHEET_DIR / s[key], f"{it['id']} set {col.get('letter')} scale {key}")
     check(panels > 0, f"{panels} per-set scale images found (zero would mean the instrument is blind)")
 
 

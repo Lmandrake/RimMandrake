@@ -134,6 +134,21 @@ def main():
         check(f and "has no true-scale panel of its own" in " ".join(f[0].problems),
               "req 2 FAILS: a shown candidate set with no true-scale panel of its own is named")
         check(not failing(mut(lambda it, c2: _per_set(it, c2, True)), "2"), "req 2 passes: every shown set has its own panel")
+        def shared_panel(it, c2, same_picture):
+            _per_set(it, c2, True)
+            row = it[1]
+            first, second = row["graphics"][0]["cols"]
+            first["scale"]["face"] = second["scale"]["face"] = "south"
+            other_sha = "b" * 64
+            second["faces"] = {"south": "a" * 64 if same_picture else other_sha}
+            row["thumbs"][other_sha] = "img/b.webp"
+
+        f = failing(mut(lambda it, c2: shared_panel(it, c2, False)), "2")
+        check(f and "shares" in " ".join(f[0].problems),
+              "req 2 FAILS: visibly different pictures share one scale panel")
+        check(not failing(mut(lambda it, c2: shared_panel(it, c2, True)), "2"),
+              "req 2 passes: identical pictures reuse one scale panel")
+
         def no_src(it, c2): it[0]["scale"]["source"] = ""
         check(failing(mut(no_src), "2"), "req 2 FAILS: scale panel with no size source")
         def fb_unflagged(it, c2): it[0]["scale"].update(status="fallback", source="FALLBACK 1 cell — no ThingDef")

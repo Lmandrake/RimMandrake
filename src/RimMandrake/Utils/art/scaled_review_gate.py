@@ -300,12 +300,24 @@ def check_scale(ctx, items) -> Check:
         # pictures are on the sheet (in thumbs) and no panel is a failure, never one panel standing in for the row
         prim = next((g for g in it.get("graphics", []) if g.get("primary")), None) or {}
         thumbs = it.get("thumbs") or {}
+        panels = {}
         for c in prim.get("cols") or []:
-            if not any(sh in thumbs for sh in (c.get("faces") or {}).values()):
+            faces = c.get("faces") or {}
+            if not any(sh in thumbs for sh in faces.values()):
                 continue
             cs = c.get("scale") or {}
-            if not cs.get("img") or not (ctx["sheet_dir"] / str(cs["img"])).is_file():
+            panel = ctx["sheet_dir"] / str(cs.get("img") or "")
+            if not cs.get("img") or not panel.is_file():
                 p.append(f"{it['id']}: set {c.get('letter')} has no true-scale panel of its own")
+                continue
+            # The renderer may reuse a panel when two sets have the same picture in the depicted facing.
+            face_sha = faces.get(cs.get("face"))
+            pictures = {face_sha} if face_sha else set(faces.values())
+            first, shared = panels.setdefault(panel.resolve(), (c.get("letter"), pictures))
+            if not pictures & shared:
+                p.append(f"{it['id']}: set {c.get('letter')} shares set {first}'s true-scale panel for a different picture")
+            else:
+                shared.intersection_update(pictures)
     if art_rows == 0:
         p.append("no row has art — nothing to scale (zero panels is a failed build)")
     elif n_img == 0 and n_none < art_rows:
