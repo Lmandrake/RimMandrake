@@ -295,11 +295,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.88,
+    "seconds": 6.66,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-09T21:06:22Z",
+    "at": "2026-12-10T08:13:01Z",
     "result": "PASS",
-    "build": "f1d737255b44eca5597f",
+    "build": "f5fb90651de99e247e2d",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
     "margins": []
    }
@@ -1662,11 +1662,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.26,
+    "seconds": 1.58,
     "last": "PASS",
-    "at": "2026-12-09T21:06:39Z",
+    "at": "2026-12-10T08:13:03Z",
     "result": "PASS",
-    "build": "48d258b85afba8c4247d",
+    "build": "e81acf70bccf8b398397",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
