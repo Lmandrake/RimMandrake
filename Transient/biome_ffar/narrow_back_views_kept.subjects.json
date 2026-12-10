@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-04T07:13:57-0800",
+ "generated": "2026-12-10T00:48:57-0800",
  "git_head": null,
  "biome_order": [
   "SUBJECTS_narrow_back_views_kept"
@@ -4466,6 +4466,44 @@
       "Transient/nsw_kept_candidates/src/RimStarWars/Armoury/ysalamiri/ysalamiri_north.png"
      ],
      "reopen": true
+    },
+    {
+     "key": "RSW_Convor",
+     "kind": "fauna",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "convor",
+     "defNames": [
+      "RSW_Convor"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": "design/RimStarWars/canon_references/convor",
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "swanimals/Convor/Convor",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_Convor"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_Convor found"
+     },
+     "reopen": true
     }
    ],
    "question": {
@@ -4579,7 +4617,7 @@
      "RSW_FeralNerf": {
       "prefill": "widen",
       "why": "a uniform enlargement fixes it and a blind judge passed the result",
-      "context": "FeralNerf: N:S width 0.75; offered north x1.13"
+      "context": "FeralNerf: N:S width 0.75; offered north x1.13 Your answer also covers FeralNerfVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RSW_Hawkbat": {
       "prefill": "widen_redraw",
@@ -4644,7 +4682,7 @@
      "RSW_Klorslug": {
       "prefill": "widen",
       "why": "a uniform enlargement fixes it and a blind judge passed the result",
-      "context": "Klorslug: N:S width 0.78; offered north x1.09"
+      "context": "Klorslug: N:S width 0.78; offered north x1.09 Your answer also covers KlorslugVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RM_Immu": {
       "prefill": "widen",
@@ -4714,7 +4752,7 @@
      "RSW_Iriaz": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "Iriaz: N:S width 0.49; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+      "context": "Iriaz: N:S width 0.49; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail Your answer also covers IriazVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RM_Kasselith": {
       "prefill": "redraw",
@@ -4819,7 +4857,7 @@
      "RM_Thozzik": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "Thozzik: N:S width 0.63; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+      "context": "Thozzik: N:S width 0.63; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail Your answer also covers ThozzikVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RM_CoolantEel": {
       "prefill": "redraw",
@@ -4849,7 +4887,7 @@
      "RM_Noolim": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "RM_Noolim: N:S width 0.65; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+      "context": "RM_Noolim: N:S width 0.65; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail Your answer also covers RM_NoolimVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RM_Essarn": {
       "prefill": "redraw",
@@ -4894,7 +4932,7 @@
      "RSW_BloodletterPetrel": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "BloodletterPetrel: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+      "context": "BloodletterPetrel: N:S width 0.69; needs a redraw of the north: the narrow view is a different drawing, not a scale error Your answer also covers BloodletterPetrelVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RM_Dwommo": {
       "prefill": "redraw",
@@ -4924,7 +4962,7 @@
      "RSW_Corinathoth": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "Corinathoth: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error"
+      "context": "Corinathoth: N:S width 0.71; needs a redraw of the north: the narrow view is a different drawing, not a scale error Your answer also covers CorinathothVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RSW_Dactillion": {
       "prefill": "redraw",
@@ -4944,7 +4982,7 @@
      "RM_SumpMouse": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "RM_SumpMouse: N:S width 1.44; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
+      "context": "RM_SumpMouse: N:S width 1.44; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail Your answer also covers RM_SumpMouseVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RSW_GraniteSlug": {
       "prefill": "redraw",
@@ -4979,7 +5017,7 @@
      "RM_Chorn": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "RM_Sollak: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+      "context": "RM_Sollak: N:S width 0.74; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas Your answer also covers RM_SollakVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RM_TruffleMole": {
       "prefill": "redraw",
@@ -5034,7 +5072,7 @@
      "RM_Excretor": {
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
-      "context": "RM_Excretor: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas"
+      "context": "RM_Excretor: N:S width 0.78; needs a redraw of the north: the narrow view is a different drawing, not a scale error; the enlarged view would not fit its canvas Your answer also covers RM_ExcretorVariant: a colour variant made by program from these kept pictures, remade from them after your answer."
      },
      "RM_Chikka": {
       "prefill": "redraw",
@@ -5060,6 +5098,11 @@
       "prefill": "redraw",
       "why": "a scale cannot fix it (the narrow view is a different drawing or would grow too tall)",
       "context": "RM_Zhiil: N:S width 0.70; needs a redraw of the north: a blind judge refused the widened copy"
+     },
+     "RSW_Convor": {
+      "prefill": "keep",
+      "why": "you kept these convor pictures on 2026-12-06 (redraw from canon, item RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN)",
+      "context": "Convor_f (female): N:S width 0.77; a scale cannot fix it (the lint's class is redraw of the north). Added 2026-12-10: this row was not on the sheet's first build."
      }
     }
    },
