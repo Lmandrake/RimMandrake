@@ -420,7 +420,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "the climb depth and the swim bit travel together; only 2 m+ is SWUM");
                 Assert(RM_SwimMath.DugSwimCode(false, 4, 4 * RM_LevelSolve.U) == -1 && RM_SwimMath.DugSwimCode(true, 4, 0) == -1, "unswimmable or dry: the pit rule");
                 string sm = RiverSwitchFlipChecks.Src("RM_SwimMath.cs");
-                RiverSwitchFlipChecks.Has(sm, @"int lift = s >= 0 \? s : DugWadeLiftDepth\(true, swimmable, hole, metres, whole\); return lift >= 0 \? lift \* 2 \+ \(s >= 0 \? 1 : 0\) : -1;",
+                RiverSwitchFlipChecks.Has(sm, @"int lift = s >= 0 \? s : DugWadeLiftDepth\(true, swimmable, hole, RM_LevelSolve\.Metres\(dl\), whole\); return lift >= 0 \? lift \* 2 \+ \(s >= 0 \? 1 : 0\) : -1;",
                     "the code is the wade lift, else the swim climb, with the swim bit");
                 RiverSwitchFlipChecks.Has(ex, @"swimSet\.Put\(i, code\);", "only squares with a code join the set");
                 RiverSwitchFlipChecks.Has(ex, @"return swimSet\.SwimCount > 0 && c\.InBounds\(map\) && swimSet\.IsSwim\(", "only 2 m+ squares are the SWIM set (cost, non-swimmer closure)");
@@ -505,7 +505,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                         "can-fail: a brim-full 1.5 m pond that lost " + lost + " dL to the canal film still shows chest-deep: a way in, one notch down, not swum: code " + code);
                 }
                 Assert(RM_SwimMath.DugSwimCode(true, 3, edge) == 1 * 2, "at the look's edge (1.25 m) the water lifts");
-                Assert(RM_SwimMath.DugSwimCode(true, 3, edge - RM_SwimMath.SurfaceToleranceDl - 1) == -1,
+                Assert(RM_SwimMath.DugSwimCode(true, 3, edge - 1) == -1,
                     "can-fail: water that shows the Shallow look lifts nobody: the pit rule stands");
                 Assert(RM_SwimMath.DugSwimCode(true, 4, 26000) == 2 * 2 && RM_PitTrapMath.StepAllowed(0, 2, K), "1.3 m of water in a 2 m pit: 1 m judged to the surface, a way in");
                 Assert(RM_SwimMath.DugSwimCode(true, 6, 26000) == 4 * 2 && !RM_PitTrapMath.StepAllowed(0, 4, K), "1.3 m of water in a 3 m pit still holds");
@@ -563,7 +563,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                             w = RM_SwimMath.SurfaceJudgedDl(w);
                             double metres = RM_LevelSolve.Metres(w);
                             int sc = RM_SwimMath.DugSwimClimbDepth(true, swimmable[i], hole[i], metres, (int)(w / RM_LevelSolve.U));
-                            int lift = sc >= 0 ? sc : RM_SwimMath.DugWadeLiftDepth(true, swimmable[i], hole[i], metres, (int)(w / RM_LevelSolve.U));
+                            int lift = sc >= 0 ? sc : RM_SwimMath.DugWadeLiftDepth(true, swimmable[i], hole[i], RM_LevelSolve.Metres(dl[i]), (int)(w / RM_LevelSolve.U));
                             if (lift >= 0)
                             {
                                 fresh[i] = lift * 2 + (sc >= 0 ? 1 : 0);

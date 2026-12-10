@@ -400,12 +400,12 @@ namespace RimMandrake.FlowWorks
 			{
 				return -1;
 			}
-			// judged a little above the true level (SurfaceToleranceDl): the canal film's draw never moves an exact fill off its mark
+			// The film tolerance preserves whole-notch marks and the swim threshold.
 			double metres = RM_LevelSolve.Metres(SurfaceJudgedDl(dl));
 			int whole = SurfaceWaterNotches(dl);
 			int s = DugSwimClimbDepth(true, swimmable, hole, metres, whole);
-			// WATERED_PIT_FIX_NO_WAY_IN: water that shows chest-deep (1.25 m and deeper) already lifts the climb to its surface; only 2 m+ is SWUM
-			int lift = s >= 0 ? s : DugWadeLiftDepth(true, swimmable, hole, metres, whole);
+			// Wade eligibility follows the ChestDeep look at the actual water depth.
+			int lift = s >= 0 ? s : DugWadeLiftDepth(true, swimmable, hole, RM_LevelSolve.Metres(dl), whole);
 			return lift >= 0 ? lift * 2 + (s >= 0 ? 1 : 0) : -1;
 		}
 
