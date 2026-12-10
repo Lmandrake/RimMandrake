@@ -8,7 +8,8 @@ land?": Land first, pointer guards.
 
 Code: `src/RimMandrake/Utils/test_budget.py` (the record, the fit, the setting), `src/RimMandrake/Utils/verified_pointer.py`
 (the last-verified pointer and the runner clone), `src/RimMandrake/Utils/pointer_pull.py` (another machine's copy of the
-pointer), `src/RimMandrake/Utils/tip_check.py` (the tip check), the budget parts
+pointer), `src/RimMandrake/Utils/tip_check.py` (the tip check), `src/RimMandrake/Utils/tip_eject.py` (the tip check's
+ejection of a break: the revert, its landing, the ejection setting and record), the budget parts
 of `src/RimMandrake/Utils/publish.py` (`door_checks`, `_run_tree_checks`, `_take_lane`), `src/RimMandrake/Utils/treecheck_slots.py`
 (`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/nightly_scope.py`
 (`run --remainder`), `src/RimMandrake/Utils/known_reds.py` (the weekly remainder route), the weekly parts of
@@ -127,11 +128,12 @@ A check holds a place inside a budget by its record: real catches per second of 
   the pointer moves to that tip. A pass that the budget cuts goes on at the next run, on the same tip, while that tip is
   on origin/main.
 - **tip_check_red_holds_the_pointer.** A check red on the tip, red again alone, not red on main before, and green at
-  the pointer's own commit (tip_check_holds_no_pointer_for_a_red_with_no_break), holds the pointer where it is. The tip check then raises the alarm (`tip:red:<test>` through `incident.signal`), files or notes
+  the pointer's own commit (tip_check_holds_no_pointer_for_a_red_with_no_break), that the tip check does not eject
+  (tip_check_ejects_a_break and its fall backs), holds the pointer where it is. The tip check then raises the alarm (`tip:red:<test>` through `incident.signal`), files or notes
   the one fix ticket of that check (a fixed name per check, `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash>`; a closed ticket
   is reopened first, `rimflow live --result broken`, because a note on a done item reaches no worker), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
-  the alarm, the ticket and the reading. The tip check never reverts by itself.
+  the alarm, the ticket and the reading; the alarm's text says why the red was not ejected.
 - **tip_check_confirms_every_red_of_a_pass.** A run confirms each red of its pass alone in the same run, with no
   deadline (each confirmation is bounded by `CHECK_CAP_S`, as a check alone is), and settles each: red on main, no
   break, or a new red. Cause: a confirmation bound by the deadline declared one new red per run; three reds on one tip
@@ -150,6 +152,54 @@ A check holds a place inside a budget by its record: real catches per second of 
   counted green and the greens of the old tip carried as tip_check_carries_green_checks_while_red_holds_pointer says, and
   the pointer moves by the ordinary rule. Red there, or a later range that does not select it: the pinned pass goes on.
   Cause: a pass pinned on an old tip ended before the tip check read a fix that landed after that tip (2026-12-09).
+- **tip_check_ejects_a_break.** Design 0.2.0, part 1 (`design/specs/2026-12-09-pointer-ejects-a-break/design.md`). A
+  new red (red on the tip, red again alone, not red on main before, green at the pointer's own commit) has its break
+  searched: the first commit of the check's suspects in `pointer..tip` at which the check reads red, its parent green
+  (the search of tip_check_moves_the_pointer_to_the_commit_before_a_break). When the check's earlier ejection's revert
+  is in the range, the search starts after that revert. The tip check then reverts that one commit on origin/main by
+  itself: one revert commit made by plumbing on the tip, with no working tree (a temporary index, `git apply --cached
+  --3way` of the reversed change). Its subject names the reverted commit, the red check and the first line of the red
+  output; its body names the item and the way back; its last line is the trailer `Tip-check-ejects: <sha>`. The
+  records under `infrastructure/state/` (the ledger, item prose, queue) are never reverted: a revert leaves them as
+  the tip holds them. The revert is tested (tip_check_ejects_only_a_clean_green_revert), then landed by the door's way
+  of landing: under the machine's push lock (`publish.push_lock`), fetch; when origin moved past the tested tip, the
+  revert's change is replayed onto the new tip (a replay that does not apply is not landed); push to `main` with the
+  clone's push hooks, never forced; a lost race retries, up to `publish.MAX_TRIES`. Reds whose break is the same commit
+  are ejected by one revert. The tip check then reopens the item of the reverted commit: the item whose close (or
+  build) names that sha; else the item that the commit subject names; else the one fix ticket of the check, as today.
+  A closed item takes `rimflow live --result broken` first, then the note (a note on a done item reaches no worker).
+  The note gives the red output, the revert's sha and the way back: revert the revert, repair, publish. Each ejection
+  writes one Conductor log line (`TIP CHECK EJECT:` the commit, its item, the check, the revert's sha) and one line in
+  `<RM_ROOT>/tip-check/ejections.jsonl`; the reading's `ejected` names them, and the journal's summary line counts
+  them. An ejected red raises no alarm and starts no rescue. It keeps the pointer off its tip; the next run takes the
+  newest tip, which holds the revert, the ejected check runs on every pass until it reads green, and the pointer moves
+  by the ordinary rule. Nothing is lost: the commit stays in history. A selftest pushes a revert only to a fixture's
+  local origin. Cause: one break held every later commit, and each repair that landed after it, for a median of 88
+  minutes (25 holds, 2026-12-05 to 12-09; 313 to 710 minutes a day).
+- **tip_check_ejects_only_a_clean_green_revert.** Before the revert lands, the tip check runs, on the reverted tree
+  (the revert on the tip), the red checks and each check that the reverted paths select (the door's own selection),
+  with no deadline; a red there is run again alone. All must read green, or red only where red on main before or red
+  on the tip for another new red. The fall back is the hold of before, whole (tip_check_red_holds_the_pointer: the
+  alarm, the fix ticket, tip_check_rescues_a_held_pointer_at_once, the move to the commit before the break), in each
+  case: the search finds no single break; the revert does not apply cleanly (on the tip, or replayed onto a moved
+  origin/main); the reverted tree is not green; the break is a revert that the tip check made
+  (tip_check_never_reverts_its_own_revert); the same change was ejected for the same check inside 24 hours
+  (tip_check_ejects_a_commit_once_a_day); the push is refused; the ejection setting is off (one_setting_restores_the_hold).
+  The reading's `not_ejected` names the cause per check.
+- **tip_check_never_reverts_its_own_revert.** A break whose message carries the trailer `Tip-check-ejects:` is a
+  revert that the tip check made. It is never reverted: the red falls back to the hold. Danger guarded: two runs that
+  undo each other without end.
+- **tip_check_ejects_a_commit_once_a_day.** A change that the tip check ejected for a check is not ejected again for
+  the same check inside `tip_eject.ONCE_S` (24 hours): the same change is the same sha, or the same stable patch id
+  (`git patch-id --stable`; a revert of the revert, or a cherry-pick, lands the same change under a new sha). The second
+  red falls back to the hold, and one Conductor log line (`TIP CHECK EJECT REFUSED:`) names both commits. A record line
+  whose time cannot be read counts as inside the 24 hours. Danger guarded: a worker that lands the same break again in a
+  loop.
+- **one_setting_restores_the_hold.** The ejection has its own setting, a second setting beside the one of
+  one_setting_restores_today: `python3 src/RimMandrake/Utils/tip_eject.py off` writes
+  `<RM_ROOT>/tip-check/eject.json` (`{"on": false}`), and a new red then holds the pointer as before the design (the
+  hold, the alarm, the fix ticket, the rescue). `on` and `show` (the setting and the ejections of the last 24 hours) do
+  the rest. No setting written reads on; a setting that cannot be read reads off. `test_budget.py off` does not touch it.
 - **tip_check_does_not_reopen_for_stale_tip.** When a pinned multi-run pass sees a red at `tip` and that check's fix
   ticket is already closed (`REOPEN_STATES`) at a commit (`model.current_sha`) strictly after `tip` (resolved via
   `git rev-parse` and `git merge-base --is-ancestor`, so short 12-character closing SHAs compare cleanly), the tip
@@ -404,6 +454,13 @@ A check holds a place inside a budget by its record: real catches per second of 
   here: one new red declared per run, so three reds on one tip took three runs (2026-12-09, 7:49 PM to 8:53 PM PST)
   while the pointer was held. Each is one check alone under `CHECK_CAP_S`; the reds of 2026-12-09 have medians of 1 to
   123 s.
+- **`tip_eject.ONCE_S` = 24 hours** (tip_check_ejects_a_commit_once_a_day). Danger: a worker that lands the same break
+  again in a loop, ejected and landed again without end. Ends no work: past it the red is held, not ejected. Evidence:
+  the design's rule (2026-12-09); a fix forward takes about 30 minutes, so a loop would eject about 48 times a day.
+- **The reverted tree's checks and the ejection's landing run past the budget** (tip_check_ejects_a_break). Danger of a
+  bound here: a revert cut by the deadline is not landed, and the pointer is held for the median of 88 minutes that
+  the design measured. The checks are the red checks and the ones the reverted paths select, under `CHECK_CAP_S` each,
+  on at most `VERIFIER_MAX_WORKERS`; the landing retries up to `publish.MAX_TRIES`, as the door does.
 - **The break search's probes run past the budget** (tip_check_moves_the_pointer_to_the_commit_before_a_break), as
   the alarm of a new red does. Danger of a bound here: a search cut by the deadline starts again at the next run and
   never ends, so the pointer stays held behind one break. The search is bounded by its own shape: at most
@@ -429,6 +486,12 @@ A check holds a place inside a budget by its record: real catches per second of 
   tip check.
 - The fit reads the check line once, at its start. Other publishes that take check slots after it make the real
   concurrency lower than the fit's; the deadline then defers or cuts the rest.
+
+- Design 0.2.0's own limits: a break that two commits cause only together is ejected by its later commit, and the
+  earlier commit stays. A brittle test can eject a correct commit; the commit lands again with the repair of the test
+  (the door would have refused the same commit had it run that test). A revert that conflicts with later work is not
+  forced: the hold takes over. A revert lands on the tip that was tested plus what landed since (as a publish lands on
+  what landed after its checks); the checks after the replay are the next pass's.
 
 ## Offline simulation: yes
 

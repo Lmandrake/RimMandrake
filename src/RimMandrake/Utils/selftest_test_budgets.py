@@ -30,6 +30,7 @@ sys.path.insert(0, HERE)
 import publish as P              # noqa: E402
 import test_budget as TB         # noqa: E402
 import tip_check as TC           # noqa: E402
+import tip_eject as TE           # noqa: E402
 import treecheck_slots as TS     # noqa: E402
 import verified_pointer as VP    # noqa: E402
 import run_selftests as RS       # noqa: E402
@@ -533,9 +534,14 @@ def land(clone, text, msg):
     return git(clone, "rev-parse", "HEAD")
 
 
+HOLD = {"setting": lambda root: (False, "selftest: the hold, as before the ejection")}
+
+
 def run_tip(clone, alarms, tickets=None, refresh=None, **kwargs):
-    """tickets: a list that takes (test, text) for each fix ticket the tip check files for a red already red on main."""
+    """tickets: a list that takes (test, text) for each fix ticket the tip check files for a red already red on main.
+    The ejection is off (the hold) unless the case passes its own eject_hooks."""
     tickets = [] if tickets is None else tickets
+    kwargs.setdefault("eject_hooks", HOLD)
     with mock.patch.object(P, "full_head_tree", side_effect=lambda top, rev, **k: _checkout(top, rev)), \
             mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value=refresh or {}):
         reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev, **k: alarms.append((t, why, rev)),
@@ -1025,7 +1031,8 @@ def _checks_fixture(names, outside=None):
             write(os.path.join(clone, "check_%s.py" % n), "import sys\n" + body + "\n")
         rows.append({"test": "check_%s.py" % n, "inputs": [n + ".txt"]})
     write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": rows}))
-    git(clone, "add", "-A"), git(clone, "commit", "-qm", "checks"), git(clone, "push", "-q", "origin", "main")
+    git(clone, "add", "-A"), git(clone, "commit", "-q", "--allow-empty", "-m", "checks")
+    git(clone, "push", "-q", "origin", "main")
     VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
     return clone
 
@@ -1132,6 +1139,209 @@ def t_tip_check_reads_a_landed_fix_first():
        "the landed fix is read first on the newest tip: %s %s" % (r3, out3[-500:]))
     ok(VP.sha(ROOT) == fix, "the pointer moves to the newest tip: %s, want %s (was %s)"
        % ((VP.sha(ROOT) or "")[:12], fix[:12], first[:12]))
+
+
+# ---- tip_check_ejects_a_break (design 0.2.0, part 1): the seven cases of the design's offline simulation ----------
+
+def eject_hooks(seen, item="RIMMANDRAKE_FIX_THE_BREAKING_THING_HERE"):
+    """The ejection on, with its reopen, log and item lookup taken by `seen` (no ledger, no Conductor log)."""
+    seen.setdefault("reopen", []), seen.setdefault("log", [])
+    return {"setting": lambda root: (True, "selftest: on"),
+            "item_of": lambda top, brk: (item, "the fixture names it") if item else (None, "no item"),
+            "item_state": lambda iid: "done",
+            "reopen": lambda top, iid, st, text, say=print: seen["reopen"].append((iid, st, text)),
+            "log": lambda line, **k: seen["log"].append(line)}
+
+
+def level(clone):
+    """The fixture clone takes origin/main (a revert the tip check landed), as a seat's sync does."""
+    git(clone, "fetch", "-q", "origin"), git(clone, "reset", "-q", "--hard", "origin/main")
+    return git(clone, "rev-parse", "HEAD")
+
+
+def origin_tip(clone):
+    git(clone, "fetch", "-q", "origin")
+    return git(clone, "rev-parse", "origin/main")
+
+
+def t_tip_check_ejects_a_break():
+    """tip_check_ejects_a_break: a new red's breaking commit is reverted on origin/main by the tip check, its item is
+    reopened, one Conductor log line is written, and the pointer moves on the next tip, which holds the revert. Three
+    reds of three breaks on one tip are three ejections in one run."""
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    land_b(clone, "b2", "green b")
+    brk = land(clone, "bad", "RIMMANDRAKE_FIX_THE_BREAKING_THING_HERE: the break of check_a")
+    land_b(clone, "b3", "green b after the break")
+    seen, alarms, tickets = {}, [], []
+    reading, out = run_tip(clone, alarms, tickets, eject_hooks=eject_hooks(seen))
+    rec = (reading.get("ejected") or {}).get("check_a.py") or {}
+    up = origin_tip(clone)
+    ok(rec.get("commit") == brk and rec.get("revert") == up, "the break is ejected by a revert on origin/main: %s %s"
+       % (reading.get("ejected"), out[-800:]))
+    body = git(clone, "log", "-1", "--format=%B", up)
+    ok(brk[:12] in body.splitlines()[0] and "check_a.py" in body.splitlines()[0] and "FAIL a is bad" in body
+       and "%s: %s" % (TE.TRAILER, brk) in body, "the revert's subject names the commit, the check and the red: %s" % body)
+    ok(git(clone, "show", "%s:a.txt" % up) == "good again" or git(clone, "show", "%s:a.txt" % up) == "good",
+       "the revert takes back the break's change: %s" % git(clone, "show", "%s:a.txt" % up))
+    ok(git(clone, "show", "%s:b.txt" % up) == "b3", "the later commits stay")
+    ok(not alarms, "an ejected red raises no alarm: %s" % alarms)
+    ok(seen["reopen"] and seen["reopen"][0][0] == "RIMMANDRAKE_FIX_THE_BREAKING_THING_HERE" and up[:12] in seen["reopen"][0][2]
+       and "revert the revert" in seen["reopen"][0][2], "the item of the commit is reopened with the way back: %s"
+       % seen["reopen"])
+    ok(len(seen["log"]) == 1 and "TIP CHECK EJECT" in seen["log"][0] and brk[:12] in seen["log"][0]
+       and up[:12] in seen["log"][0] and "check_a.py" in seen["log"][0], "one Conductor log line: %s" % seen["log"])
+    lines = TE.ejections(ROOT)
+    ok(len(lines) == 1 and lines[0]["commit"] == brk and lines[0]["check"] == "check_a.py", "the ejection is recorded")
+    ok(VP.sha(ROOT) != up, "the pointer does not move onto the broken tip")
+    r2, out2 = run_tip(clone, alarms, tickets, eject_hooks=eject_hooks(seen))
+    ok(VP.sha(ROOT) == up and r2["moved"], "the next tip holds the revert and the pointer moves to it: %s" % out2[-600:])
+    ok(not (json.load(open(os.path.join(ROOT, "tip-check", "state.json"))).get("ejected")),
+       "the ejected check read green and leaves the state")
+
+    # THREE REDS, THREE BREAKS, ONE RUN
+    fresh_root()
+    clone = _checks_fixture(["a", "b", "c"])
+    breaks = [land_files(clone, {n + ".txt": "bad"}, "the break of check_" + n) for n in ("a", "b", "c")]
+    seen = {}
+    reading, out = run_tip(clone, [], [], eject_hooks=eject_hooks(seen))
+    got = {t: r["commit"] for t, r in (reading.get("ejected") or {}).items()}
+    ok(got == {"check_a.py": breaks[0], "check_b.py": breaks[1], "check_c.py": breaks[2]},
+       "three breaks are ejected in one run: %s %s" % (got, out[-800:]))
+    up = origin_tip(clone)
+    ok(all(git(clone, "show", "%s:%s.txt" % (up, n)) != "bad" for n in ("a", "b", "c")),
+       "origin/main holds the three reverts")
+    run_tip(clone, [], [], eject_hooks=eject_hooks(seen))
+    ok(VP.sha(ROOT) == up, "the pointer moves to the tip with the three reverts")
+
+
+def t_tip_check_ejects_only_a_clean_green_revert():
+    """tip_check_ejects_only_a_clean_green_revert: the fall back is the hold, whole (the alarm, the pointer held, the
+    move to the commit before the break), when the revert does not apply cleanly, when the reverted tree is not green,
+    when the search finds no single break, and a red at the pointer's own commit is no break to eject."""
+    # NOT CLEAN: a later commit changes the same lines
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    write(os.path.join(clone, "check_a.py"), "import sys\n" + CHECK_BODY.replace("v == 'bad'", "v.startswith('bad')") + "\n")
+    git(clone, "commit", "-qam", "check_a reads a prefix"), git(clone, "push", "-q", "origin", "main")
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    first = VP.sha(ROOT)
+    land(clone, "bad", "the break of check_a")
+    land(clone, "bad, and worse", "a later change of the same lines")
+    seen, alarms = {}, []
+    before = origin_tip(clone)
+    reading, out = run_tip(clone, alarms, [], eject_hooks=eject_hooks(seen))
+    ok(not reading.get("ejected") and "does not apply cleanly" in (reading.get("not_ejected") or {}).get("check_a.py", ""),
+       "a revert that does not apply is not made: %s %s" % (reading.get("not_ejected"), out[-500:]))
+    ok(origin_tip(clone) == before and [a[0] for a in alarms] == ["check_a.py"] and VP.sha(ROOT) == first,
+       "origin/main is untouched, the alarm rings and the pointer is held: %s" % alarms)
+    ok("not ejected" in alarms[0][1] if alarms else False, "the alarm says why it was not ejected: %s" % alarms)
+    # REVERTED TREE RED: check_b is red when a.txt is good and b.txt is b2; the tip is green for it
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    write(os.path.join(clone, "check_b.py"), "import sys\nv = open('a.txt').read().strip() + '/' + "
+          "open('b.txt').read().strip()\nprint('FAIL pair' if v == 'good/b2' else 'ok')\nsys.exit(1 if v == 'good/b2' "
+          "else 0)\n")
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": [
+        {"test": "check_a.py", "inputs": ["a.txt"]}, {"test": "check_b.py", "inputs": ["a.txt", "b.txt"]}]}))
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "check_b reads the pair"), git(clone, "push", "-q", "origin", "main")
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    land(clone, "bad", "the break of check_a")
+    land_b(clone, "b2", "b2, green only while a.txt is not good")
+    before, alarms = origin_tip(clone), []
+    reading, out = run_tip(clone, alarms, [], eject_hooks=eject_hooks({}))
+    ok(not reading.get("ejected") and "not green" in (reading.get("not_ejected") or {}).get("check_a.py", "")
+       and "check_b.py" in (reading.get("not_ejected") or {}).get("check_a.py", ""),
+       "a revert whose tree is red does not land: %s %s" % (reading.get("not_ejected"), out[-600:]))
+    ok(origin_tip(clone) == before and [a[0] for a in alarms] == ["check_a.py"], "the hold: %s" % alarms)
+    # NO SINGLE BREAK: the break is the pointer's next commit but the check cannot be read there -> the search says so
+    fresh_root()
+    clone = _checks_fixture(["a"])
+    land(clone, "bad", "the break")
+    alarms = []
+    with mock.patch.object(TC, "_find_break", side_effect=lambda top, base, sus, t, row, say, fb:
+                           fb.update(why="%s could not be read at x" % t) or None):
+        reading, _ = run_tip(clone, alarms, [], eject_hooks=eject_hooks({}))
+    ok(not reading.get("ejected") and "no single break" in (reading.get("not_ejected") or {}).get("check_a.py", "")
+       and alarms, "no single break falls back to the hold: %s" % reading.get("not_ejected"))
+    # RED AT THE POINTER'S COMMIT: no break, nothing ejected
+    fresh_root()
+    outside = os.path.join(TMP, "outside_eject.txt")
+    write(outside, "bad\n")
+    clone = _checks_fixture(["a", "o"], outside=outside)
+    land_files(clone, {"o.txt": "o2"}, "a change that selects check_o")
+    before = origin_tip(clone)
+    reading, _ = run_tip(clone, [], [], eject_hooks=eject_hooks({}))
+    ok(not reading.get("ejected") and reading.get("no_break") == ["check_o.py"] and origin_tip(clone) == before,
+       "a red at the pointer's own commit ejects nothing: %s" % reading)
+
+
+def t_tip_check_never_reverts_its_own_revert():
+    """tip_check_never_reverts_its_own_revert: a break that is a revert the tip check made falls back to the hold, so two
+    runs never undo each other without end."""
+    fresh_root()
+    clone = _checks_fixture(["a"])
+    write(os.path.join(clone, "a.txt"), "bad\n")
+    git(clone, "commit", "-qam", "Tip check ejects 0123456789ab: check_b.py red: FAIL\n\n%s: %s" % (TE.TRAILER, "1" * 40))
+    git(clone, "push", "-q", "origin", "main")
+    before, alarms = origin_tip(clone), []
+    reading, out = run_tip(clone, alarms, [], eject_hooks=eject_hooks({}))
+    ok(not reading.get("ejected") and "revert of a revert" in (reading.get("not_ejected") or {}).get("check_a.py", ""),
+       "a revert of the tip check is not reverted: %s %s" % (reading.get("not_ejected"), out[-400:]))
+    ok(origin_tip(clone) == before and [a[0] for a in alarms] == ["check_a.py"], "the hold, with its alarm")
+
+
+def t_tip_check_ejects_a_commit_once_a_day():
+    """tip_check_ejects_a_commit_once_a_day: the same change (its sha or its patch id) ejected for the same check inside
+    24 hours is not ejected again; the hold takes over and the Conductor log names both commits."""
+    fresh_root()
+    clone = _checks_fixture(["a"])
+    brk = land(clone, "bad", "the break, landed again after its ejection")
+    pid = TE.patch_id(clone, brk)
+    ok(bool(pid), "the patch id of a commit reads")
+    TE.record(ROOT, {"at": TC._now(), "commit": "e" * 40, "patch_id": pid, "check": "check_a.py", "revert": "f" * 40,
+                     "item": "RIMMANDRAKE_FIX_THE_BREAKING_THING_HERE"})
+    seen, alarms = {}, []
+    before = origin_tip(clone)
+    reading, _ = run_tip(clone, alarms, [], eject_hooks=eject_hooks(seen))
+    ok(not reading.get("ejected") and "24 hours" in (reading.get("not_ejected") or {}).get("check_a.py", ""),
+       "a second ejection of the same change inside 24 hours falls back: %s" % reading.get("not_ejected"))
+    ok(origin_tip(clone) == before and [a[0] for a in alarms] == ["check_a.py"], "the hold, with its alarm")
+    ok(len(seen["log"]) == 1 and "REFUSED" in seen["log"][0] and brk[:12] in seen["log"][0] and "eeeeeeeeeeee" in seen["log"][0],
+       "the Conductor log names both commits: %s" % seen["log"])
+    # past 24 hours the same change is ejected again
+    fresh_root()
+    clone = _checks_fixture(["a"])
+    brk = land(clone, "bad", "the break")
+    old = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - TE.ONCE_S - 60))
+    TE.record(ROOT, {"at": old, "commit": brk, "patch_id": TE.patch_id(clone, brk), "check": "check_a.py"})
+    reading, _ = run_tip(clone, [], [], eject_hooks=eject_hooks({}))
+    ok((reading.get("ejected") or {}).get("check_a.py"), "an ejection older than 24 hours does not stop the next: %s"
+       % reading.get("not_ejected"))
+
+
+def t_one_setting_restores_the_hold():
+    """one_setting_restores_the_hold: `tip_eject.py off` writes <RM_ROOT>/tip-check/eject.json {"on": false}; then a
+    new red holds the pointer as before the design. Absent reads on; unreadable reads off."""
+    fresh_root()
+    ok(TE.setting(ROOT)[0], "no setting written: the ejection is on")
+    with mock.patch.dict(os.environ, {"PUBLISH_RM_ROOT": ROOT}):
+        quiet(TE.main, ["off", "--why", "selftest"])
+    ok(not TE.setting(ROOT)[0], "tip_eject.py off turns it off")
+    clone = _checks_fixture(["a"])
+    first = VP.sha(ROOT)
+    land(clone, "bad", "the break")
+    before, alarms = origin_tip(clone), []
+    hooks = dict(eject_hooks({}))
+    hooks.pop("setting")                                # the real setting, read from the fixture's root
+    reading, _ = run_tip(clone, alarms, [], eject_hooks=hooks)
+    ok(not reading.get("ejected") and origin_tip(clone) == before and VP.sha(ROOT) == first and alarms,
+       "the setting off: the hold, with its alarm: %s" % reading.get("not_ejected"))
+    write(os.path.join(ROOT, TE.SETTING_REL), "{not json")
+    ok(not TE.setting(ROOT)[0], "an unreadable setting reads as off")
+    with mock.patch.dict(os.environ, {"PUBLISH_RM_ROOT": ROOT}):
+        quiet(TE.main, ["on"])
+    ok(TE.setting(ROOT)[0], "tip_eject.py on turns it on again")
 
 
 def t_tip_check_rescues_a_held_pointer_at_once():
@@ -1338,7 +1548,7 @@ def t_tip_check_does_not_reopen_for_stale_tip():
             stack.enter_context(mock.patch.object(TC.subprocess, "run", side_effect=fake_subproc))
             if fit_override is not None:
                 stack.enter_context(mock.patch.object(TC.TB, "fit", side_effect=fit_override))
-            reading, out = quiet(TC.check, clone, root=ROOT,
+            reading, out = quiet(TC.check, clone, root=ROOT, eject_hooks=HOLD,
                                  rescue_fn=lambda *a, **k: rescues.append(a))
         return reading, out, signals, cli_calls, rescues
 
@@ -2601,7 +2811,9 @@ def main():
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,
              t_tip_check_holds_no_pointer_for_a_red_with_no_break, t_tip_check_confirms_every_red_of_a_pass,
-             t_tip_check_reads_a_landed_fix_first,
+             t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
+             t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
+             t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
