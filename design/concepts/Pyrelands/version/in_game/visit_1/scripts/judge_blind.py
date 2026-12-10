@@ -5,7 +5,9 @@ python3 judge_blind.py <name>..."""
 import json, os, random, shutil, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); VD = os.path.dirname(H); J = os.path.join(VD, "evidence", "judges")
 ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6))
-S = "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Screenshots/"
+sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
+from game_paths import LOCALLOW  # noqa: E402
+S = os.path.join(LOCALLOW, "Screenshots") + os.sep
 TMP = os.path.join(ROOT, "Transient", "pyre_v1", "judge_imgs")
 FORM = " Judge only what you see. Reply exactly in the form asked, then WHY: one or two sentences."
 Q = {
