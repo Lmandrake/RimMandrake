@@ -468,8 +468,8 @@ def t_an_owner_pause_is_quiet():
 def t_an_early_row_the_visit_owes_again_still_goes_to_the_lane():
     """OPS_INGAME_VISIT_NO_PROGRESS_FYQL, 2026-12-10: FlowWorks visit 2's builder ran its checks as early rows (19:42-20:55),
     then three Test Pilot fixes changed its C# (03:51-04:47), so to_run (which already reads early rows of the visit) owed
-    37 checks again. The lane's `ran` read the same early rows as runs of the visit and sent none of the ~30 it could take:
-    checks {} and scripts {} for hours. Only the visit's own rows (its folder's rows.jsonl) are runs of the visit here."""
+    37 checks again. The lane's `ran` read the same early rows as runs of the visit and hid 5 it could take (checks {} and
+    scripts {} for hours). Only the visit's own rows (its folder's rows.jsonl) are runs of the visit here."""
     import maturation_dispatch as MD
     reset()
     root = TMP / "root_early"
