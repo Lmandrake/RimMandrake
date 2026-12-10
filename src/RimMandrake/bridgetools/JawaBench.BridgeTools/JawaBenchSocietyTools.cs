@@ -631,7 +631,9 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Test fixtures only: set the tile's PrimaryBiome to this BiomeDef before generating.")]
             string biome = "",
             [ToolParameter(Description = "Faction of a Settlement-class parent this call has to CREATE: FactionDef defName, or 'Player'/'PlayerColony'. Default 'Player'. Ignored when a MapParent already stands on the tile.")]
-            string faction = "Player")
+            string faction = "Player",
+            [ToolParameter(Description = "RimBridge SDK operation window in milliseconds. Declare the SDK key so the companion argument guard accepts it; the stage builder supplies 600000 for its measured 150-second large-map generation.")]
+            int _rimBridgeTimeoutMs = 60000)
         {
             if (tile < 0) return Fail("Give 'tile', a valid world tile id.");
             // Half a size is not a size: the pair is used only when BOTH are positive, so

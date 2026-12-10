@@ -52,6 +52,7 @@ def input_hash(root, mod, spec):
             raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
     paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py', 'stage_map.py', 'scene_stations.py'))
     paths.add(root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools' / 'JawaBenchRangeTools.cs')
+    paths.add(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs')
     if mod == 'Ignition':
         paths.add(root / 'src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py')
     # Stable logical names, so two clones read the same fingerprint.

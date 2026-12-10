@@ -4348,6 +4348,7 @@
   },
   "jawa/world_tile_map_generate": {
    "parameters": [
+    "_rimBridgeTimeoutMs",
     "biome",
     "dryRun",
     "faction",
