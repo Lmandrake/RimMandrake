@@ -3,7 +3,7 @@
 Item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL.
 Design: ../2026-12-10-lean-live-visits/design.md, Parts A and B.
 Code: `src/RimMandrake/Utils/scene_range.py`, `src/RimMandrake/Utils/range_live.py`,
-`src/RimMandrake/Utils/prove_quiet_range.py` and
+`src/RimMandrake/Utils/prove_quiet_range.py`, `src/RimMandrake/Utils/stage_map.py` and
 `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs`.
 Gate: `src/RimMandrake/rimflow/report_cards.py`.
 Tests: `src/RimMandrake/Utils/selftest_scene_range.py`.
@@ -125,3 +125,8 @@ opportunities and replay without staging. The retired Explosive Knockback smoke
 counter needs a measured release DLL identity and the existing no-emitter guard;
 missing or mismatched identity and a planted emitter remain UNMEASURED. A real
 Ignition smoke absence remains FAIL.
+
+`selftest_stage_map_terrain.py::check_generation_timeout_recovers_only_a_confirmed_map`
+checks a late map generation: the caller reads the exact tile before invoking the
+idempotent finalizer. An absent tile stops setup. Map size is checked before any
+emptying, and failed finalization never becomes a saved stage.

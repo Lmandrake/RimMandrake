@@ -178,6 +178,29 @@ def pick_tile(c, home):
     raise Stop(1, "no flat settleable tile was found within 2000 tiles of tile %d" % home)
 
 
+def generate_settlement(c, tile, size, say):
+    args = dict(tile=tile, suggestedMapParent='Settlement', sizeX=size, sizeZ=size, faction='Player')
+    result = call(c, 'jawa/world_tile_map_generate', **args)
+    detail = str(result.get('error') or result.get('message') or '')
+    if result.get('success') is False and 'The operation did not finish within' in detail:
+        # The main-thread action can finish after its await timed out. A read queued
+        # behind that action confirms the tile before the idempotent finalize path.
+        present = [m for m in maps(c) if m.get('tile') == tile]
+        if len(present) != 1:
+            raise Stop(1, 'map generation timed out; no single completed map at tile %s: %s' % (tile, present))
+        say('generation caller timed out, but tile %s is now loaded; finalizing that existing map: %s' % (tile, detail))
+        result = must(call(c, 'jawa/world_tile_map_generate', **args), 'finalize late world_tile_map_generate')
+        if result.get('wasAlreadyGenerated') is not True:
+            raise Stop(1, 'late map finalization did not confirm reuse of tile %s' % tile)
+    result = must(result, 'world_tile_map_generate')
+    if (result.get('mapFinalize') or {}).get('failedSteps'):
+        raise Stop(1, 'generated map finalization failed: %s' % result['mapFinalize'])
+    actual = result.get('mapSize') or {}
+    if (actual.get('x'), actual.get('z')) != (size, size):
+        raise Stop(1, 'generated tile map size differs from requested %sx%s: %s' % (size, size, actual))
+    return result
+
+
 def make(c, kind, size, save, say):
     sys.path.insert(0, HERE)
     import scene_stations as ST
@@ -218,8 +241,7 @@ def make(c, kind, size, save, say):
     t0 = time.time()
     if kind == "settlement":
         tile = pick_tile(c, int(green["tile"]))
-        g = must(call(c, "jawa/world_tile_map_generate", tile=tile, suggestedMapParent="Settlement", sizeX=size, sizeZ=size,
-                      faction="Player"), "world_tile_map_generate")
+        g = generate_settlement(c, tile, size, say)
         new = [m for m in maps(c) if m.get("tile") == tile]
         what = "settlement map on tile %d (%s)" % (tile, g.get("biome"))
     else:
@@ -239,6 +261,8 @@ def make(c, kind, size, save, say):
     if mi.get("mapId") != new[0]["mapId"]:       # a switch can reply success and not take (measured 2026-11-24): never empty the green room
         raise Stop(1, "the stage map %s did not become current (current: %s)" % (new[0]["mapId"], mi.get("mapId")))
     sx, sz = int(mi["sizeX"]), int(mi["sizeZ"])
+    if kind == 'settlement' and (sx, sz) != (size, size):
+        raise Stop(1, 'generated map size %sx%s differs from requested %sx%s' % (sx, sz, size, size))
     made_s = time.time() - t0
     say("made the %s: map %s, %dx%d, %.1f s" % (what, mi.get("mapId"), sx, sz, made_s))
     left = empty_map(c, sx, sz, say)

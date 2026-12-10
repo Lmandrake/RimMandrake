@@ -113,9 +113,46 @@ def check_unreadable_game_info_exits_two():
     return None
 
 
+def check_generation_timeout_recovers_only_a_confirmed_map():
+    for present in (True, False):
+        class Late(Fake):
+            def call(self, tool, args, check=False):
+                self.calls.append((tool, dict(args)))
+                if tool == 'jawa/world_tile_map_generate':
+                    count = sum(t == tool for t, _ in self.calls)
+                    if count == 1:
+                        if present: self.maps.append(dict(mapId=1, tile=90, sizeX=464, sizeZ=464))
+                        return dict(success=False, error='The operation did not finish within 60000 ms.')
+                    return dict(success=True, wasAlreadyGenerated=True, mapSize=dict(x=464, z=464))
+                if tool == 'jawa/set_current_map': return dict(success=False, loadedMaps=self.maps)
+                return dict(success=True)
+        c = Late()
+        try:
+            got = stage_map.generate_settlement(c, 90, 464, lambda s: None)
+            if not present or not got.get('wasAlreadyGenerated'): return 'unconfirmed generation was retried'
+        except stage_map.Stop:
+            if present: return 'confirmed late map could not be finalized'
+        count = sum(t == 'jawa/world_tile_map_generate' for t, _ in c.calls)
+        if count != (2 if present else 1): return 'generation reissued without a confirmed tile'
+    return None
+
+
+def check_generation_rejects_wrong_size_and_failed_finalize():
+    for result in (dict(success=True, mapSize=dict(x=100,z=100)),
+                   dict(success=True, mapSize=dict(x=464,z=464), mapFinalize=dict(failedSteps=1))):
+        class Wrong:
+            def call(self, *args, **kwargs): return result
+        try: stage_map.generate_settlement(Wrong(), 90, 464, lambda s: None)
+        except stage_map.Stop: continue
+        return 'a wrong size or failed finalization passed'
+    return None
+
+
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
+        ("late generation finalizes only a confirmed map", check_generation_timeout_recovers_only_a_confirmed_map),
+        ("wrong size and failed finalize refuse", check_generation_rejects_wrong_size_and_failed_finalize),
         ("outer unquotes shlex-quoted game_instance env lines", check_outer_unquotes_env),
         ("pick_tile clamps at 0 and searches above home when needed", check_pick_tile_near_zero),
         ("make treats unreadable game_info as exit 2 and stuck menu as exit 1", check_unreadable_game_info_exits_two),

@@ -50,7 +50,7 @@ def input_hash(root, mod, spec):
         paths.update(Path(p) for p in imports[0])
         if imports[2]:
             raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
-    paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py'))
+    paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py', 'stage_map.py', 'scene_stations.py'))
     paths.add(root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools' / 'JawaBenchRangeTools.cs')
     if mod == 'Ignition':
         paths.add(root / 'src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py')
