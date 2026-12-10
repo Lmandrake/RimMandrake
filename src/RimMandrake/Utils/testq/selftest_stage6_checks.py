@@ -6,6 +6,7 @@ design/specs/2026-11-24-stage-six-checks-to-steve/boundary.md.
   python3 selftest_stage6_checks.py --mutants    each planted fault must turn the run red; exit 0 only if each does
 
 Temp folders and fakes; no game, ssh, live queue or ledger is touched. The four-mods test reads the committed tables."""
+import argparse
 import io
 import json
 import os
@@ -476,7 +477,8 @@ def t_the_feed_sends_one_tier_at_a_time():
         e = dict(F.entry(9, NOW - 3600, {}), scripts={"a": fw}, **{k: v})
         check(VF.waiting_scripts(NOW, {"FlowWorks": e}, [])[0] == {}, n + "%s sends nothing" % k)
     tests = TABLES["FlowWorks"]["tt"]["tests"]
-    ids = [k for k, b in B.blocks_of(TABLES["FlowWorks"]["tt"]).items() if "check" in b]
+    ids = [k for k, b in B.blocks_of(TABLES["FlowWorks"]["tt"]).items()      # the group's own tier and build only
+           if b.get("check") == {"tier": "flowworks", "build": "release"}]
     got = VF.pick_checks("FlowWorks", {("flowworks", "release"): sorted(ids)}, ROOT, 2)
     check(len(got) == 2 and set(got) <= set(tests), n + "a job holds at most its runs (%s)" % got)
     g = sorted(k for k, b in B.blocks_of(TABLES["GimmeSomeSlack"]["tt"]).items() if (b.get("check") or {}).get("tier") == "gimmesomeslack"
@@ -747,11 +749,36 @@ def t_a_concept_scene_in_its_own_file_goes_to_the_lane():
     check(isinstance(r, dict) and r.get("steps") == [
         "python.exe -u %s --scene scene_fill_front --out {wout}" % FWC],
         "a-concept-scene-in-its-own-file-goes-to-the-lane: a scene of concept_scenes.py still runs there (%s, %s)" % (r, why))
-    r, why = SC.route("FlowWorks", "x", concept("scene_x", file="src/RimMandrake/FlowWorks/northstar/live_chemfuel_blast.py",
-                                                command="python.exe src\\RimMandrake\\FlowWorks\\northstar\\live_chemfuel_blast.py"))
+    r, why = SC.route("FlowWorks", "x", concept("scene_x", file="src/RimMandrake/FlowWorks/northstar/owner_look_regressions.py",
+                                                command="python.exe src\\RimMandrake\\FlowWorks\\northstar\\owner_look_regressions.py"))
     check(r is None and "no program reads a verdict" in str(why),
           "a-concept-scene-in-its-own-file-goes-to-the-lane: a file that registers no scene gets no concept route (%s, %s)"
           % (r, why))
+
+
+def t_flowworks_scenes_that_make_their_own_site_go_to_the_lane():
+    """OPS_INGAME_VISIT_NO_PROGRESS_FYQL: three of FlowWorks visit 2's Arch-only checks stage their own site and say their
+    verdict by exit code (0 PASS, 1 FAIL, 2 could not look): the sluice digs its trench on the map it is given, the tar sheet
+    loads the calm site itself (RM_TestSite_calm_v3), the chemfuel blast prepares its square. The blast reads EK's journal,
+    so ExplosiveKnockback's proof build (not FlowWorks') replaces its release DLL for the job."""
+    tt = TABLES["FlowWorks"]["tt"]["tests"]
+    fw = "src/RimMandrake/FlowWorks/northstar/"
+    want = {"LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE": ("flowworks", "release", "game", None,
+                                                      ["python.exe -u %slive_sluice_panel_seal.py {wout}" % fw]),
+            "sc_tar_sheet_fire": ("flowworks_list", "release", None, None,
+                                  ["python.exe -u %star_sheet_fire_live.py --out {wout}" % fw]),
+            "LCB_LIT_CHEMFUEL_BLAST_THROWS": ("explosiveknockback_visit", "proof", "game", ["ExplosiveKnockback"],
+                                              ["python.exe -u %slive_chemfuel_blast.py" % fw])}
+    for tid, (tier, build, site, proof, steps) in want.items():
+        r, why = SC.route("FlowWorks", tid, tt[tid])
+        check(isinstance(r, dict) and r.get("read") == "exit012" and r.get("tier") == tier and r.get("build") == build
+              and r.get("site") == site and r.get("proof") == proof and r.get("steps") == steps,
+              "flowworks-scenes-that-make-their-own-site-go-to-the-lane: %s (read %s, why %s)" % (tid, r, why))
+    ns = argparse.Namespace(mod="FlowWorks", profile=None, deploy=["x"], proof_build=None)
+    why = T.fill_checks(ns, ["LCB_LIT_CHEMFUEL_BLAST_THROWS"])
+    check(why is None and ns.proof_build == ["ExplosiveKnockback"] and ns.profile == "tier:explosiveknockback_visit",
+          "flowworks-scenes-that-make-their-own-site-go-to-the-lane: the blast's job builds EK's proof DLL, not FlowWorks' "
+          "(%s, proof_build %s)" % (why, ns.proof_build))
 
 
 def main():
@@ -765,7 +792,8 @@ def main():
               t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,
               t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane,
-              t_a_concept_scene_in_its_own_file_goes_to_the_lane):
+              t_a_concept_scene_in_its_own_file_goes_to_the_lane,
+              t_flowworks_scenes_that_make_their_own_site_go_to_the_lane):
         t()
     shutil.rmtree(TMP, ignore_errors=True)
     print("selftest_stage6_checks: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))

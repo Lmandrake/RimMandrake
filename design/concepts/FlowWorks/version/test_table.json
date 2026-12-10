@@ -5137,6 +5137,13 @@
     "ran": true,
     "entry_exists": true,
     "why": "PASS 4/4 on ArchBig 2026-11-27 02:31 PST (FlowWorks 9f8c5d6de9, EK proof build). Red readings by hand (red-seen cannot plant in the scene or in game-loaded C#): the parent scene on planted leftover colonists FAIL (A1 blocked, A3 moved), the repaired scene on the same PASS; chemfuelIgnitionBlastEnabled off FAIL on every row (evidence: design/concepts/FlowWorks/version/in_game/chemfuel_blast_20261127/)"
+   },
+   "testq": {
+    "check": {
+     "tier": "explosiveknockback_visit",
+     "build": "proof"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "T_LADDER_WEIGHT": {
@@ -5287,6 +5294,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "written 2026-11-28; the live readings sit beside the row in early_rows.jsonl"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_tar_sheet_fire": {
@@ -5312,7 +5326,14 @@
    "test_kind": "B",
    "tag_evidence": "every catch of tar and grass is a vanilla-chance roll (RM_SheetFluidMath.CreepingCatchChance, about 4% a 60-tick check; vanilla Fire.TrySpread); tried: a fixed fire on each square (steps past the catch the scene tests), a thicker spill (2.5 cm, so a square outlives its rolls: kept); still random: row (b) misses when the first square burns out before its roll lands (about 2%), row (c) when tar's rolls land fast and grass's slow (tar to square 10 in 6,000 ticks needs 9 rolls in about 100 checks)",
    "budget": 3,
-   "selftest": "src/RimMandrake/FlowWorks/northstar/selftest_tar_sheet_fire_live.py"
+   "selftest": "src/RimMandrake/FlowWorks/northstar/selftest_tar_sheet_fire_live.py",
+   "testq": {
+    "check": {
+     "tier": "flowworks_list",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
+   }
   },
   "T_PIPE_PIT_ROUTE_OFFLINE": {
    "id": "T_PIPE_PIT_ROUTE_OFFLINE",

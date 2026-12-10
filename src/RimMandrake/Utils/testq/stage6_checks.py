@@ -185,22 +185,38 @@ def _ek_walk(tid, spec):
                           EK, m.group(1), pairs.group(0) if pairs else "")]}
 
 
-def _exit012(tid, spec):
-    lines = {PYRE + "gate_live_proof.py": ["A1", "A2"], PYRE + "firefoam_aim_live_proof.py": [""],
-             PYRE + "wind_burn_live.py": [""]}.get(
-        str(spec.get("file") or "").replace("\\", "/"))
-    if not lines:
-        return None
-    f = spec["file"].replace("\\", "/")
+# the scripts read by their exit code (0 PASS, 1 FAIL, 2 or a crash UNMEASURED): file -> its argument lines, tier, site
+# (None: it loads its own), sweep, and the mods whose proof build the job deploys (None: none, or the job's mod)
+EXIT012 = {
+    PYRE + "gate_live_proof.py": {"lines": ["A1", "A2"], "tier": "pyrelands", "site": "game"},
+    PYRE + "firefoam_aim_live_proof.py": {"lines": [""], "tier": "pyrelands", "site": "game"},
     # wind_burn_live lights its strips on the current map and reads it as Pyrelands ground
     # (OPS_INGAME_VISIT_NO_PROGRESS_FYQL): its site is that biome (a quicktest RM_TheRot map read FAIL 6 of 11,
     # J20261210T101143Z-90cb02), swept of the insects its map makes (J20261210T113915Z-6ed184: site not usable); the
     # scene counts Fire only and turns firehawk spread off
-    wind = f.endswith("/wind_burn_live.py")
-    r = {"key": "exit012:" + f, "read": "exit012", "tier": "pyrelands", "build": "release",
-         "site": "biome:" + PYRE_BIOME if wind else "game",
-         "steps": [("python.exe -u %s %s" % (f, x)).strip() for x in lines]}
-    return dict(r, sweep=True) if wind else r
+    PYRE + "wind_burn_live.py": {"lines": [""], "tier": "pyrelands", "site": "biome:" + PYRE_BIOME, "sweep": True},
+    # FlowWorks visit 2's scenes that stage their own site (OPS_INGAME_VISIT_NO_PROGRESS_FYQL, restart 1): the sluice digs
+    # and checks its trench on the map it is given; the tar sheet loads the calm site itself (TSS.load_site "calm") on its
+    # flowworks_list; the chemfuel blast prepares its square and reads EK's journal, which only EK's proof build carries
+    FWN + "live_sluice_panel_seal.py": {"lines": ["{wout}"], "tier": "flowworks", "site": "game"},
+    FWN + "tar_sheet_fire_live.py": {"lines": ["--out {wout}"], "tier": "flowworks_list", "site": None},
+    FWN + "live_chemfuel_blast.py": {"lines": [""], "tier": "explosiveknockback_visit", "site": "game",
+                                     "build": "proof", "proof": ["ExplosiveKnockback"]},
+}
+
+
+def _exit012(tid, spec):
+    f = str(spec.get("file") or "").replace("\\", "/")
+    e = EXIT012.get(f)
+    if not e:
+        return None
+    r = {"key": "exit012:" + f, "read": "exit012", "tier": e["tier"], "build": e.get("build") or "release",
+         "site": e["site"], "steps": [("python.exe -u %s %s" % (f, x)).strip() for x in e["lines"]]}
+    if e.get("sweep"):
+        r["sweep"] = True
+    if e.get("proof"):
+        r["proof"] = list(e["proof"])
+    return r
 
 
 ROUTES = (
@@ -212,6 +228,7 @@ ROUTES = (
     (r"ExplosiveKnockback/knockback_runner\.py", _ek_scenes),
     (r"ExplosiveKnockback/proof/stage_walk_colony\.py", _ek_walk),
     (r"Pyrelands/(gate_live_proof|firefoam_aim_live_proof|wind_burn_live)\.py", _exit012),
+    (r"FlowWorks/northstar/(live_sluice_panel_seal|tar_sheet_fire_live|live_chemfuel_blast)\.py", _exit012),
 )
 
 

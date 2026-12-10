@@ -1825,7 +1825,7 @@ def fill_checks(a, ids):
             tests = json.load(f).get("tests") or {}
     except (OSError, ValueError) as e:
         return "the test table of %s cannot be read (%s)" % (a.mod, e)
-    tiers, builds = set(), set()
+    tiers, builds, proofs = set(), set(), set()
     for t in ids:
         spec = tests.get(t)
         if not isinstance(spec, dict) or str(spec.get("stage")) != "6":
@@ -1838,6 +1838,7 @@ def fill_checks(a, ids):
             return "%s: could not look: %s" % (t, why)
         tiers.add(r["tier"])
         builds.add(r["build"])
+        proofs.update(r.get("proof") or [a.mod])     # a route may name whose proof build it reads (EK's for a FlowWorks blast)
     if len(tiers) > 1 or len(builds) > 1:
         return "one job runs one tier and one build; these need %s and %s" % (sorted(tiers), sorted(builds))
     tier = tiers.pop()
@@ -1848,7 +1849,7 @@ def fill_checks(a, ids):
         except Exception as e:      # noqa: BLE001 - a deploy list that cannot be read would test a stale mod
             return "the mods of ours on tier %s cannot be read (%s: %s)" % (tier, type(e).__name__, e)
     if builds == {"proof"} and not getattr(a, "proof_build", None):
-        a.proof_build = [a.mod]
+        a.proof_build = sorted(proofs)
     return None
 
 
