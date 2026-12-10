@@ -64,6 +64,11 @@ def offers(root, mod, visit):
     return out
 
 
+def published_job(item):
+    from work_router import ticket_is_published
+    return ticket_is_published(item)
+
+
 def enqueue(root, mod, visit, run=subprocess.run):
     """File only absent jobs; a filing failure stays visible and sync retries it."""
     import maturation as M
@@ -86,6 +91,8 @@ def enqueue(root, mod, visit, run=subprocess.run):
             raise OSError('visit read not queued; control hook: ' + (stop.stdout + stop.stderr).strip())
         result = run(cmd, cwd=root, env=dict(os.environ, RM_FILING_PROGRAM='visit_fix_reads'),
                      text=True, capture_output=True, timeout=21600)  # budget: class=publish
+        if result.returncode and published_job(job['item']):
+            continue  # another producer filed this deterministic job after the initial ledger reading
         if result.returncode:
             raise OSError('visit fix read filing: ' + (result.stdout + result.stderr).strip())
         queued.append(job['item'])

@@ -267,6 +267,29 @@ class VisitReads(unittest.TestCase):
             self.assertEqual(V.enqueue('/fixture', 'WMod', 1, run=run), [])
         self.assertEqual(len(calls),2)
 
+    def test_a_published_filing_race_is_already_met(self):
+        import visit_fix_reads as V
+        import model
+        from types import SimpleNamespace
+        job = dict(item='RIMMANDRAKE_READ_VISIT_FIX_ABC1234_BESIDE_VISIT', title='reader',
+                   effect=V.EFFECT + 'WMod 1 abc1234')
+        def run(argv, **kw):
+            return SimpleNamespace(returncode=0 if argv[-1] == 'hook' else 2,
+                                   stdout='already exists', stderr='')
+        with patch.object(M, '_not_own_repo', return_value=None), \
+             patch.object(model, 'read', return_value=[]), \
+             patch.object(model, 'replay', return_value=SimpleNamespace(items={})), \
+             patch.object(V, 'offers', return_value=[job]), \
+             patch.object(V, 'published_job', return_value=True, create=True):
+            self.assertEqual(V.enqueue('/fixture', 'WMod', 1, run=run), [])
+        with patch.object(M, '_not_own_repo', return_value=None), \
+             patch.object(model, 'read', return_value=[]), \
+             patch.object(model, 'replay', return_value=SimpleNamespace(items={})), \
+             patch.object(V, 'offers', return_value=[job]), \
+             patch.object(V, 'published_job', return_value=False, create=True):
+            with self.assertRaises(OSError):
+                V.enqueue('/fixture', 'WMod', 1, run=run)
+
     def test_passing_visit_stays_green(self):
         self.assertEqual(F.ingame(F.ALL_PASS, name='unchanged_visit')['state'], 'met')
 
@@ -278,6 +301,7 @@ def t_visit_row_queues_independent_read():
     VisitReads('test_helper_survives_the_visit_service').debug()
     VisitReads('test_failed_filing_keeps_durable_intent').debug()
     VisitReads('test_filing_reuses_ticket_lane_without_provider').debug()
+    VisitReads('test_a_published_filing_race_is_already_met').debug()
     VisitReads('test_recorded_utility_visit_offers_reads').debug()
 
 
