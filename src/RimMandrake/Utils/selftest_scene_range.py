@@ -171,5 +171,78 @@ class RangeTests(unittest.TestCase):
             R.require_clear(['typo'], census())
 
 
+# The boundary reader follows these named entry points; unittest discovery remains available.
+def _utility_case(name):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'UtilityCreatures'))
+    from selftest_utilitycreatures_range import UtilityRangeTests
+    UtilityRangeTests(name).debug()
+
+
+def t_test_null_names_interferers():
+    RangeTests('test_null_names_interferers').debug()
+
+
+def t_test_fire_bays_are_separated():
+    RangeTests('test_fire_bays_are_separated').debug()
+
+
+def t_test_fingerprint_changes():
+    RangeTests('test_fingerprint_changes').debug()
+
+
+def t_test_rehearsal_records_each_bar():
+    RangeTests('test_rehearsal_records_each_bar').debug()
+
+
+def t_test_failed_null_never_runs_scene():
+    RangeTests('test_failed_null_never_runs_scene').debug()
+
+
+def t_test_gate_requires_current_saved_rehearsals():
+    RangeTests('test_gate_requires_current_saved_rehearsals').debug()
+
+
+def t_test_interferer_refuses_before_stage():
+    RangeTests('test_interferer_refuses_before_stage').debug()
+
+
+def t_test_manifest_and_independent_observations_match_live_plan():
+    _utility_case('test_manifest_and_independent_observations_match_live_plan')
+
+
+def t_test_real_stages_place_their_cast_without_running_the_simulation():
+    _utility_case('test_real_stages_place_their_cast_without_running_the_simulation')
+
+
+def t_test_stage_state_survives_json_and_read_never_calls_stage():
+    _utility_case('test_stage_state_survives_json_and_read_never_calls_stage')
+
+
+def t_test_settings_read_uses_saved_state_and_localizes_all_off_error():
+    _utility_case('test_settings_read_uses_saved_state_and_localizes_all_off_error')
+
+
+def main():
+    t_test_null_names_interferers()
+    t_test_fire_bays_are_separated()
+    t_test_fingerprint_changes()
+    t_test_rehearsal_records_each_bar()
+    t_test_failed_null_never_runs_scene()
+    t_test_gate_requires_current_saved_rehearsals()
+    t_test_interferer_refuses_before_stage()
+    t_test_manifest_and_independent_observations_match_live_plan()
+    t_test_real_stages_place_their_cast_without_running_the_simulation()
+    t_test_stage_state_survives_json_and_read_never_calls_stage()
+    t_test_settings_read_uses_saved_state_and_localizes_all_off_error()
+    RangeTests('test_saved_range_is_not_staged_again').debug()
+    RangeTests('test_open_checks_interferers_before_calm').debug()
+    RangeTests('test_visit_uses_saved_stages_only').debug()
+    RangeTests('test_snapshot_reads_recorded_weather_shape').debug()
+    RangeTests('test_report_cards_reads_rehearsal').debug()
+    RangeTests('test_wsl_scene_connect_uses_relay').debug()
+    print('PASS quiet range boundary and adapter checks')
+
+
 if __name__ == '__main__':
-    unittest.main()
+    main()
