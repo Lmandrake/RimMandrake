@@ -60,6 +60,10 @@ def main():
         git(c, "add", "-A")
         git(c, "commit", "-q", "-m", "base")
         base = git(c, "rev-parse", "HEAD").strip()
+        # Stage the mode change explicitly, even on filesystems without executable bits.
+        git(c, "update-index", "--chmod=+x", "a.txt")
+        mode_patch = git(c, "diff", "--cached", "--binary")
+        git(c, "update-index", "--chmod=-x", "a.txt")
         # a worker's edits: a.txt -> two (lands), a.txt -> never (does not)
         write(c, "a.txt", "two\n")
         landed_patch = git(c, "diff", "--binary")
@@ -104,6 +108,7 @@ def main():
         bundle("9_missing_carry_bundle", carry="")
         bundle("10_nonempty_carry", commits=os.path.join(td, "w.bundle"), carry="work")
         bundle("11_unknown_member", extra="work")
+        bundle("12_unlanded_mode", real_patch=mode_patch)
 
         OB.REPO = c
         orig = OB.Origin()
@@ -114,12 +119,13 @@ def main():
         want = {"1_landed_then_edited": "LANDED", "2_never_landed": "UNLANDED", "3_untracked_on_origin": "LANDED",
                 "4_untracked_missing": "UNLANDED", "5_only_ignored": "LANDED", "6_shard_commit": "LANDED",
                 "7_landed_carry": "LANDED", "8_unlanded_carry": "UNLANDED",
-                "9_missing_carry_bundle": "UNJUDGED", "10_nonempty_carry": "UNJUDGED", "11_unknown_member": "UNJUDGED"}
+                "9_missing_carry_bundle": "UNJUDGED", "10_nonempty_carry": "UNJUDGED", "11_unknown_member": "UNJUDGED",
+                "12_unlanded_mode": "UNLANDED"}
         for n, v in want.items():
             check(got.get(n) == v, "%s -> %s (want %s)" % (n, got.get(n), v))
         OB.main(["prune", "--store", store, "--apply"])
         left = sorted(os.listdir(store))
-        check(left == ["10_nonempty_carry", "11_unknown_member", "2_never_landed", "4_untracked_missing",
+        check(left == ["10_nonempty_carry", "11_unknown_member", "12_unlanded_mode", "2_never_landed", "4_untracked_missing",
                        "8_unlanded_carry", "9_missing_carry_bundle"], "prune deletes only the landed bundles: %s" % left)
     if FAILS:
         print("FAIL %d" % len(FAILS))

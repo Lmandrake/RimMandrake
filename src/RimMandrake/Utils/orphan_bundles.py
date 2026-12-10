@@ -40,10 +40,13 @@ class Origin:
         self.ref = ref
         out = git("ls-tree", "-r", "-z", ref).stdout
         self.blobs = {}
+        self.modes = {}
         for rec in out.split("\0"):
             if "\t" in rec:
                 meta, path = rec.split("\t", 1)
-                self.blobs[path] = meta.split()[2]
+                mode, _, blob = meta.split()
+                self.blobs[path] = blob
+                self.modes[path] = mode
         self._hist = {}
         self.tmp = tempfile.mkdtemp(prefix="orphan_judge.")
         self.idx = os.path.join(self.tmp, "index")
@@ -72,32 +75,37 @@ class Origin:
         have = set(x.strip() for x in git("cat-file", "-p", self.blobs[path], inp=None).stdout.splitlines())
         return all(x in have for x in want)
 
-    def patch_files_landed(self, patch_path):
-        """-> [paths] of a git patch whose post-image (its `index old..new` line) origin never held."""
+    def patch_files_landed(self, patch_path, reverse_ok):
+        """-> paths whose patch post-image or changed mode is unverified."""
         files, cur = [], None
         with open(patch_path, "rb") as f:
             for raw in f:
                 ln = raw.decode("utf-8", "replace").rstrip("\n")
                 if ln.startswith("diff --git "):
-                    cur = {"path": ln.split(" b/", 1)[-1], "new": None, "added": []}
+                    cur = {"path": ln.split(" b/", 1)[-1], "new": None, "mode": None, "added": []}
                     files.append(cur)
+                elif cur and ln.startswith("new mode "):
+                    cur["mode"] = ln.split()[2]
                 elif cur and ln.startswith("index ") and cur["new"] is None:
                     cur["new"] = ln.split()[1].split("..")[1]
                 elif cur and ln.startswith("+") and not ln.startswith("+++"):
                     cur["added"].append(ln[1:])
+        # Git can warn about a mode mismatch and still accept a reverse check.
+        wrong_modes = [x["path"] for x in files
+                       if x["mode"] and self.modes.get(x["path"]) != x["mode"]]
+        if reverse_ok:
+            return wrong_modes
         left = [x["path"] for x in files if x["new"] and not self.blob_landed(x["path"], x["new"])
                 and not self.lines_landed(x["path"], x["added"])]
         derived = self.ignored(left)     # an edit to a file origin has since stopped tracking and ignores
-        return [p for p in left if p not in derived]
+        return list(dict.fromkeys(wrong_modes + [p for p in left if p not in derived]))
 
     def patch_landed(self, patch_path):
         """-> None when the patch is empty or already in origin's tree, else a reason."""
         if os.path.getsize(patch_path) == 0:
             return None
         r = git("apply", "--cached", "--reverse", "--check", patch_path, env=self.env)
-        if r.returncode == 0:
-            return None
-        left = self.patch_files_landed(patch_path)
+        left = self.patch_files_landed(patch_path, reverse_ok=r.returncode == 0)
         return "%d file(s) whose edit origin never held: %s" % (len(left), ", ".join(left[:4])) if left else None
 
     def ignored(self, paths):
