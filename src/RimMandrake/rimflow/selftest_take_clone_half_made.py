@@ -206,10 +206,33 @@ def t_a_half_made_clone_is_replaced_not_failed(w):
     case_half_files_deleted_no_work(w)
 
 
+def case_half_with_unreadable_git(w):
+    d = w.dest("F2_UNREADABLE_GIT")
+    git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
+
+    def broken_git(argv, **kw):
+        if argv[:2] == ["git", "status"]:
+            return subprocess.CompletedProcess(argv, 128, "", "fatal: corrupt index")
+        return w.runner(argv, **kw)
+
+    os.environ["RM_DETACHED_POOL"] = w.pool
+    os.environ["RM_RETIRED_TREES"] = w.retired
+    try:
+        got, line = DH.take_clone("F2_UNREADABLE_GIT", runner=broken_git)
+    finally:
+        os.environ.pop("RM_DETACHED_POOL", None)
+        os.environ.pop("RM_RETIRED_TREES", None)
+    kept = w.aside(w.retired, "F2_UNREADABLE_GIT")
+    side = w.aside(os.path.join(w.pool, "clones"), "F2_UNREADABLE_GIT.det.")
+    check(got == d and w.usable(got) and len(kept) == 1 and not side,
+          "half-made clone with unreadable git answer: counts as work, kept in retired-trees (%s)" % line[:120])
+
+
 def t_a_half_made_clone_holding_work_is_never_destroyed(w):
     case_half_with_commit(w)
     case_half_with_changed_file(w)
     case_half_with_untracked_file(w)
+    case_half_with_unreadable_git(w)
 
 
 def t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w):
@@ -280,6 +303,12 @@ def t_a_launch_says_what_it_does_before_a_slow_step(w):
     with contextlib.redirect_stderr(err):
         w.take("N_QUIET2")
     check("half-made" in err.getvalue(), "a half-made clone: a line on stderr before it is set aside (%r)" % err.getvalue()[:120])
+    w.whole_clone("O_QUIET_REUSE")
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        got, _ = w.take("O_QUIET_REUSE")
+    check(got and "syncing" in err.getvalue() and "O_QUIET_REUSE" in err.getvalue(),
+          "a reused clone: a line on stderr before its ./sync (%r)" % err.getvalue()[:120])
 
 
 def main():
