@@ -18,13 +18,14 @@ CONNECT_S = 10        # danger: an ssh that hangs holds the launch; ssh's own Co
 CALL_S = 30           # danger: an ssh that connects and then stalls; 3 times the connect limit
 # A machine pin as a launcher is given it (lower case, or `local`) -> the router's name for the machine.
 PINS = {"archmagi": ARCH, "local": ARCH, "stevedesktop": STEVE}
-# From SteveDesktop's WSL: `Host archmagi` is the Windows side of Archmagi (user Mandrake, over Tailscale); its Linux side
-# is wsl.exe. From Archmagi: the WSL door of SteveDesktop (run_host.HOSTS).
+# Each machine's WSL is its own Tailscale machine with Tailscale SSH on (no key, no password). From SteveDesktop: the WSL of
+# Archmagi, `archmagi-wsl`. From Archmagi: the WSL of SteveDesktop (run_host.HOSTS). The Windows side of Archmagi (`archmagi`)
+# refuses SteveDesktop's key; never route through it.
 ROUTE_TO = {
-    ARCH: 'ssh archmagi "wsl.exe -e bash -lc \'<command>\'"',
+    ARCH: "ssh mandrake@archmagi-wsl '<command>'",
     STEVE: 'ssh mandrake@stevedesktop-wsl "<command>"',
 }
-PROBE_TARGET = {ARCH: "archmagi", STEVE: "mandrake@stevedesktop-wsl"}
+PROBE_TARGET = {ARCH: "mandrake@archmagi-wsl", STEVE: "mandrake@stevedesktop-wsl"}
 _REFUSED_RX = re.compile(r"permission denied", re.I)
 _UNREACHABLE_RX = re.compile(r"timed out|no route to host|connection refused|could not resolve|network is unreachable|"
                              r"connection closed|connection reset|name or service not known", re.I)

@@ -35,7 +35,8 @@ class Fake:
 
 def t_a_steve_run_is_told_the_route_to_archmagi():
     t = MR.machine_text("SteveDesktop")
-    assert "SteveDesktop" in t and 'ssh archmagi "wsl.exe -e bash -lc' in t, t
+    assert "SteveDesktop" in t and "ssh mandrake@archmagi-wsl '<command>'" in t, t
+    assert "wsl.exe" not in t, "the Windows side of Archmagi refuses SteveDesktop's key"
     assert "not a reason to stop" in t and "use the route" in t, t
     assert not SPEND_RX.search(t), t
     assert t.count("\n") <= 3, "short"
@@ -71,7 +72,7 @@ def t_a_closed_route_never_refuses_the_launch():
     for fk in (Fake(255, "", "Permission denied (publickey)"), Fake(boom=OSError("x"))):
         r = MR.launch_text("SteveDesktop", runner=fk, now=1.0, log_path=path, tell=lambda t, n, p: open(p, "a").write(t))
         assert "the route to Archmagi is closed now: " in r["text"], r
-        assert "ssh archmagi" in r["text"], "the route lines stay when the check fails"
+        assert "ssh mandrake@archmagi-wsl" in r["text"], "the route lines stay when the check fails"
         assert r["answer"] in (MR.REFUSED, MR.COULD_NOT_LOOK) and r["printed"], r
     assert open(path).read().count("route to Archmagi is closed now") == 2, "one log line for each closed check"
     ok = MR.launch_text("SteveDesktop", runner=Fake(0, "Archmagi\n"), now=1.0, log_path=path, tell=lambda *a: 1 / 0)
@@ -97,7 +98,7 @@ def t_a_closed_route_never_refuses_the_launch():
 def t_the_check_runs_once_and_only_on_steve():
     fk = Fake(0, "Archmagi\n")
     MR.launch_text("SteveDesktop", runner=fk, now=1.0)
-    assert len(fk.calls) == 1 and fk.calls[0][-2:] == ["archmagi", "hostname"] and "BatchMode=yes" in fk.calls[0], fk.calls
+    assert len(fk.calls) == 1 and fk.calls[0][-2:] == ["mandrake@archmagi-wsl", "hostname"] and "BatchMode=yes" in fk.calls[0], fk.calls
     assert "ConnectTimeout=10" in fk.calls[0] and (fk.kwargs[0].get("timeout") or 0) > 0, (fk.calls, fk.kwargs)
     fa = Fake(0, "x\n")
     r = MR.launch_text("Archmagi", runner=fa, now=1.0)

@@ -18,11 +18,11 @@ Tailscale route and gets the job done.
 ## PROMISES
 
 - **a-steve-run-is-told-the-route-to-archmagi.** The text of a run on SteveDesktop names SteveDesktop as its machine, gives
-  the command `ssh archmagi "wsl.exe -e bash -lc '<command>'"` for an act that needs Archmagi, and says that a job that
+  the command `ssh mandrake@archmagi-wsl '<command>'` for an act that needs Archmagi, and says that a job that
   needs the other machine is not a reason to stop. The text states no spend.
 - **an-archmagi-run-is-told-the-route-to-steve.** The text of a run on Archmagi names Archmagi, gives the command
   `ssh mandrake@stevedesktop-wsl "<command>"`, and says the same.
-- **the-route-check-gives-one-of-four-answers.** The check runs one `ssh -o BatchMode=yes archmagi hostname` and reads
+- **the-route-check-gives-one-of-four-answers.** The check runs one `ssh -o BatchMode=yes mandrake@archmagi-wsl hostname` and reads
   `route open` (exit 0 and a host name), `route refused` (the key is not accepted), `machine not reachable` (no
   connection, time-out, no name), or `could not look` (the call itself failed or said something else). Nothing else.
 - **a-closed-route-never-refuses-the-launch.** For each answer but `route open`, the text gains one line, "the route to
