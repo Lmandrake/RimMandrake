@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -179,19 +180,36 @@ def t_unblock_closed_sweep_reads_or_refuses(tmp):
     blocked(b, "STILL_OPEN_ITEM: y")
     with patched(DS, "closed_items", lambda r: None):
         got = crash_or(DS.unblock_closed, root, repo, True)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rc_unread = DS.main(["unblock-closed", "--root", root])
     check("unblock-closed-sweep-reads-or-refuses: an unread ledger refuses UNMEASURED and lifts nothing",
           isinstance(got, str) and "UNMEASURED" in got and DS.load_state(a)["status"] == "blocked", got)
+    check("unblock-closed-sweep-reads-or-refuses: CLI exits 126 on unread ledger and lifts nothing",
+          rc_unread == 126 and "UNMEASURED" in err.getvalue() and DS.load_state(a)["status"] == "blocked",
+          (rc_unread, err.getvalue()))
     with patched(DS, "closed_items", lambda r: {"SOME_FIX_ITEM": "superseded"}):
         dry = DS.unblock_closed(root, repo, False)
         check("unblock-closed-sweep-reads-or-refuses: dry names the one closed block and writes nothing",
               [os.path.basename(x) for x, _ in dry] == ["A"] and DS.load_state(a)["status"] == "blocked", dry)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc_nonempty = DS.main(["unblock-closed", "--root", root])
+        check("unblock-closed-sweep-reads-or-refuses: CLI exits 0 on non-empty list and writes nothing",
+              rc_nonempty == 0 and "would lift A" in out.getvalue() and DS.load_state(a)["status"] == "blocked",
+              (rc_nonempty, out.getvalue()))
         DS.unblock_closed(root, repo, True)
     check("unblock-closed-sweep-reads-or-refuses: apply lifts A only",
           DS.load_state(a)["status"] == "ready" and DS.load_state(b)["status"] == "blocked")
     with patched(DS, "closed_items", lambda r: {}):
         none = DS.unblock_closed(os.path.join(tmp, "sweep", "design", "concepts"), repo, False)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc_empty = DS.main(["unblock-closed", "--root", root])
     check("unblock-closed-sweep-reads-or-refuses: a read ledger with nothing closed is [] (looked, none)",
           none == [], none)
+    check("unblock-closed-sweep-reads-or-refuses: CLI exits 0 on empty list",
+          rc_empty == 0 and "no concept is blocked" in out.getvalue(), (rc_empty, out.getvalue()))
 
 
 def t_open_preview_writes_nothing(tmp):
@@ -233,7 +251,7 @@ def judge_concept(root):
 
 
 def t_stale_refusal_counts_no_strike(tmp):
-    gap = {"what": "w", "where": "x", "return_to": 3}
+    gap = {"what": "w", "where": "x", "return_to": 2}
     saved = {k: getattr(CJ, k) for k in ("CONTRACT", "delta_plan")}
     saved_limit = CJ.CS.setting("coverage.not_covered")
     saved_ct = (CT.coverage_problem, DS.exam_errors, DS.owner_away, RC.status)
@@ -275,6 +293,23 @@ def t_stale_refusal_counts_no_strike(tmp):
         check("stale-refusal-counts-no-strike: a refusal on unchanged inputs is a strike and stops at the limit",
               not rec.get("stale_inputs") and CJ.is_refusal(st["coverage_rounds"][-1])
               and DS.refusals_since_loop(st) == 1 and "stopped" in msg and st.get("status") == "blocked", (msg, rec))
+
+        # After a release while the owner is away, a stale refusal on a non-fixable gap spends neither look_balance
+        # nor triggers the second-refusal park (even though refusals_since_loop is already at the limit).
+        CJ.release(d, "selftest: one more look")
+        DS.owner_away = lambda: (True, "selftest: away")
+
+        def moving_after_release(argv, cwd, env, timeout):
+            put(d, "scenes.json", {"scenes": [{"id": "new2"}]})
+            return 0, answer("not_covered", [gap])
+        rec, msg = CJ.run(d, root, moving_after_release, now=1793900200)
+        st = DS.load_state(d)
+        bal = CJ.look_balance(st, d)
+        check("stale-refusal-counts-no-strike: look_balance and second-refusal park do not count a stale refusal",
+              rec.get("stale_inputs") == ["scenes.json"] and st.get("park") is None and "parked" not in msg
+              and isinstance(bal, dict) and bal.get("refused") == [] and bal.get("used") == 0
+              and CJ.stop_reason(st, d) is None and CJ.plan(d, root)[0] == "judge",
+              (msg, st.get("park"), bal, CJ.stop_reason(st, d)))
     finally:
         CJ.CS.set_values({"coverage.not_covered": saved_limit}, "restore selftest coverage stop")
         for k, v in saved.items():
@@ -424,6 +459,7 @@ def main():
         t_exam_retake_steward_carries_the_open_gate()
     finally:
         DS.done_items, DS.closed_items = saved
+        shutil.rmtree(tmp, ignore_errors=True)
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 
