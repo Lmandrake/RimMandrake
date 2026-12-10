@@ -56,6 +56,11 @@ left installed. The five defs still use their vanilla stand-ins. Corrected redra
 `infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json`; each finished redraw needs evaluation
 before install. This work belongs to ColdStorage, as `record.json` decision `d_fridge_not_now` states.
 
+The first corrected batch completed thirteen renders. Its independent offline review passed seven textures and
+refused six facing errors (`infrastructure/state/delegated/2026-12-10/ColdStorageLadderRound1.json`).
+The seven passes are texture evidence only; all five machines still need assembled captures. The six targeted
+repairs are `infrastructure/artpipe/art_lists/coldstorage_ladder_facing_repairs_2026-12-10.json`.
+
 | def (mod) | facing | size | art-store sha | borrows today | verdict |
 |---|---|---|---|---|---|
 | RM_EvaporativeCrock (ColdStorage, RM) | single | 512x512 | df418b34029fa83a19c034b0d4e66812ecdfbc655a7ab19e868423db1ab62076 | PlantPot | REDO |

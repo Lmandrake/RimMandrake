@@ -1,0 +1,134 @@
+[
+  {
+    "id": "coldstorage_ladder_20261210_r2_RSW_CoolingSupplyUnit_eastfix",
+    "rimflow_item_id": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "prompt": "One RimWorld building sprite, one east facing. Draw this same cabinet turned clockwise so its front points EAST, to screen right. The broad wall facing south toward the viewer is the cabinet's plain rounded SIDE FLANK, with its frost seam and feet. The front latch, cyan lamp and grille lie on the perpendicular EAST face: that face is edge-on to this fixed camera, and the clasp appears only as a thin profile at the right silhouette. The broad visible south face is continuous off-white enamel. Preserve the reference lid shape, cabinet dimensions and brushwork.",
+    "canvas_w": 512,
+    "canvas_h": 512,
+    "reference": "",
+    "facings": [
+      "east"
+    ],
+    "style_notes": "Painterly vanilla RimWorld building art, softly brushed matte surfaces, visible material color and broad legible shapes at 32 pixels per tile, lineless silhouette. Orthographic camera stays fixed south of the object, at 35 degrees above ground: circular horizontal surfaces appear as ellipses 0.56 as tall as wide; show the lit top together with the visible vertical wall. The canvas outside the object is perfectly transparent alpha. The object supplies every visible pixel; alpha is completely clear beneath and around its base. Every facing depicts the same individual machine with the same components and proportions, turned physically under this fixed camera. Single object centered, generous transparent margins. no outlines. Preserve the reference individual, finish, dimensions, number of parts and exact relative hardware positions. Draw one view of this same rigid object turned under the same fixed camera.",
+    "priority": 40,
+    "background": "transparent",
+    "channel": "codex",
+    "drawsize": 1,
+    "target_def": "RSW_CoolingSupplyUnit",
+    "target_texpath": "RimStarWars/Cuisine/Buildings/RSW_CoolingSupplyUnit",
+    "install_to": "",
+    "oversize_reason": "Preserve the original ladder canvas resolution for inspection at enhanced zoom; drawSize follows the building footprint, independent of pixel count.",
+    "biome_neutral": true,
+    "derive_from": "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south"
+  },
+  {
+    "id": "coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_eastfix",
+    "rimflow_item_id": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "prompt": "One RimWorld building sprite, one east facing. Draw this same wall-section appliance turned so its hatch opens EAST, toward screen right. The broad south-facing wall surface is the plain SIDE of the wall block, with the same weathered enamel and grey lower base band. The hatch plane is edge-on to the camera at the right edge: only the thin metal bezel, frost rim and latch profile are visible there. Match the reference wall's physical height, top-surface depth, lower-edge registration and width. The visible broad wall face reads as solid side wall, with all hatch details confined to the east edge.",
+    "canvas_w": 512,
+    "canvas_h": 512,
+    "reference": "",
+    "facings": [
+      "east"
+    ],
+    "style_notes": "Painterly vanilla RimWorld building art, softly brushed matte surfaces, visible material color and broad legible shapes at 32 pixels per tile, lineless silhouette. Orthographic camera stays fixed south of the object, at 35 degrees above ground: circular horizontal surfaces appear as ellipses 0.56 as tall as wide; show the lit top together with the visible vertical wall. The canvas outside the object is perfectly transparent alpha. The object supplies every visible pixel; alpha is completely clear beneath and around its base. Every facing depicts the same individual machine with the same components and proportions, turned physically under this fixed camera. Single object centered, generous transparent margins. no outlines. Preserve the reference individual, finish, dimensions, number of parts and exact relative hardware positions. Draw one view of this same rigid object turned under the same fixed camera.",
+    "priority": 40,
+    "background": "transparent",
+    "channel": "codex",
+    "drawsize": 1,
+    "target_def": "RSW_CoolingUnit_Wall",
+    "target_texpath": "RimStarWars/Cuisine/Buildings/RSW_CoolingUnit_Wall",
+    "install_to": "",
+    "oversize_reason": "Preserve the original ladder canvas resolution for inspection at enhanced zoom; drawSize follows the building footprint, independent of pixel count.",
+    "biome_neutral": true,
+    "derive_from": "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south"
+  },
+  {
+    "id": "coldstorage_ladder_20261210_r2_RSW_CoolingUnit_Wall_northfix",
+    "rimflow_item_id": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "prompt": "One RimWorld building sprite, one north facing. Draw the rear of this same wall-section appliance, whose hatch faces NORTH away from the camera. The broad visible south wall is its rear service surface, with one subtle flush rectangular heat-exhaust louver/service backplate so the cooling unit remains recognizable; the hatch's thin frosted top lip lies along the far north rim. Preserve the reference block's physical height, width, shallow top-surface depth, grey base band and lower-edge registration. The front hatch itself is hidden on the far north face.",
+    "canvas_w": 512,
+    "canvas_h": 512,
+    "reference": "",
+    "facings": [
+      "north"
+    ],
+    "style_notes": "Painterly vanilla RimWorld building art, softly brushed matte surfaces, visible material color and broad legible shapes at 32 pixels per tile, lineless silhouette. Orthographic camera stays fixed south of the object, at 35 degrees above ground: circular horizontal surfaces appear as ellipses 0.56 as tall as wide; show the lit top together with the visible vertical wall. The canvas outside the object is perfectly transparent alpha. The object supplies every visible pixel; alpha is completely clear beneath and around its base. Every facing depicts the same individual machine with the same components and proportions, turned physically under this fixed camera. Single object centered, generous transparent margins. no outlines. Preserve the reference individual, finish, dimensions, number of parts and exact relative hardware positions. Draw one view of this same rigid object turned under the same fixed camera.",
+    "priority": 40,
+    "background": "transparent",
+    "channel": "codex",
+    "drawsize": 1,
+    "target_def": "RSW_CoolingUnit_Wall",
+    "target_texpath": "RimStarWars/Cuisine/Buildings/RSW_CoolingUnit_Wall",
+    "install_to": "",
+    "oversize_reason": "Preserve the original ladder canvas resolution for inspection at enhanced zoom; drawSize follows the building footprint, independent of pixel count.",
+    "biome_neutral": true,
+    "derive_from": "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south"
+  },
+  {
+    "id": "coldstorage_ladder_20261210_r2_RSW_CoolingChamber_eastfix",
+    "rimflow_item_id": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "prompt": "One RimWorld building sprite, one east facing. Draw the same chamber turned clockwise, with the walk-in door facing EAST to screen right. The broad visible south wall is the solid two-panel SIDE wall with three vertical ribs. The door plane is edge-on at the far right, appearing as a thin frame/latch profile. Keep the roof condenser at the exact roof center cross-seam, rotated with the chamber: its front louvers face east and the camera sees its solid side. Its paired coolant pipes run straight EAST along the center roof seam to the right edge. Preserve all reference hardware, relative positions, dimensions, brushwork and panel layout.",
+    "canvas_w": 1024,
+    "canvas_h": 1024,
+    "reference": "",
+    "facings": [
+      "east"
+    ],
+    "style_notes": "Painterly vanilla RimWorld building art, softly brushed matte surfaces, visible material color and broad legible shapes at 32 pixels per tile, lineless silhouette. Orthographic camera stays fixed south of the object, at 35 degrees above ground: circular horizontal surfaces appear as ellipses 0.56 as tall as wide; show the lit top together with the visible vertical wall. The canvas outside the object is perfectly transparent alpha. The object supplies every visible pixel; alpha is completely clear beneath and around its base. Every facing depicts the same individual machine with the same components and proportions, turned physically under this fixed camera. Single object centered, generous transparent margins. no outlines. Preserve the reference individual, finish, dimensions, number of parts and exact relative hardware positions. Draw one view of this same rigid object turned under the same fixed camera.",
+    "priority": 40,
+    "background": "transparent",
+    "channel": "codex",
+    "drawsize": 2,
+    "target_def": "RSW_CoolingChamber",
+    "target_texpath": "RimStarWars/Cuisine/Buildings/RSW_CoolingChamber",
+    "install_to": "",
+    "oversize_reason": "Preserve the original ladder canvas resolution for inspection at enhanced zoom; drawSize follows the building footprint, independent of pixel count.",
+    "biome_neutral": true,
+    "derive_from": "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south"
+  },
+  {
+    "id": "coldstorage_ladder_20261210_r2_RSW_CoolingChamber_northfix",
+    "rimflow_item_id": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "prompt": "One RimWorld building sprite, one north facing. Draw the same chamber turned 180 degrees, with its door facing NORTH away from the camera. The broad south wall is the solid two-panel REAR wall with three vertical ribs. The same one roof condenser remains centered on the roof cross-seam. Its louvers face north away from the camera; the camera sees its solid back face. The same paired pipes run straight NORTH along the center roof seam to the far edge, ending at the subtle far-side door lip. The remaining roof quadrants are uninterrupted frosted panels. Preserve exactly the same inventory of components, dimensions and finish as the reference.",
+    "canvas_w": 1024,
+    "canvas_h": 1024,
+    "reference": "",
+    "facings": [
+      "north"
+    ],
+    "style_notes": "Painterly vanilla RimWorld building art, softly brushed matte surfaces, visible material color and broad legible shapes at 32 pixels per tile, lineless silhouette. Orthographic camera stays fixed south of the object, at 35 degrees above ground: circular horizontal surfaces appear as ellipses 0.56 as tall as wide; show the lit top together with the visible vertical wall. The canvas outside the object is perfectly transparent alpha. The object supplies every visible pixel; alpha is completely clear beneath and around its base. Every facing depicts the same individual machine with the same components and proportions, turned physically under this fixed camera. Single object centered, generous transparent margins. no outlines. Preserve the reference individual, finish, dimensions, number of parts and exact relative hardware positions. Draw one view of this same rigid object turned under the same fixed camera.",
+    "priority": 40,
+    "background": "transparent",
+    "channel": "codex",
+    "drawsize": 2,
+    "target_def": "RSW_CoolingChamber",
+    "target_texpath": "RimStarWars/Cuisine/Buildings/RSW_CoolingChamber",
+    "install_to": "",
+    "oversize_reason": "Preserve the original ladder canvas resolution for inspection at enhanced zoom; drawSize follows the building footprint, independent of pixel count.",
+    "biome_neutral": true,
+    "derive_from": "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south"
+  },
+  {
+    "id": "coldstorage_ladder_20261210_r2_RSW_CryoUnit_northfix",
+    "rimflow_item_id": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "prompt": "One RimWorld building sprite, one north facing. Draw the exact same cargo pod turned 180 degrees so the control end points NORTH away from the camera. The long ground axis is vertical on this portrait canvas. The near south end is the plain beveled rear cap. The console sits at the FAR NORTH end with its solid back bulkhead toward the camera; its slanted display and buttons face away onto the far north nose and are hidden behind that bulkhead. Only the console's top bevel and three top vent slots remain visible from above-south. Tuck the twin coolant canisters into the north-east console recess WITHIN the same hull width. Preserve the reference hull's physical width, length, straps, frosted viewport, center registration and proportions. The main hull stays centered in the canvas with the same generous clear margin.",
+    "canvas_w": 512,
+    "canvas_h": 1024,
+    "reference": "",
+    "facings": [
+      "north"
+    ],
+    "style_notes": "Painterly vanilla RimWorld building art, softly brushed matte surfaces, visible material color and broad legible shapes at 32 pixels per tile, lineless silhouette. Orthographic camera stays fixed south of the object, at 35 degrees above ground: circular horizontal surfaces appear as ellipses 0.56 as tall as wide; show the lit top together with the visible vertical wall. The canvas outside the object is perfectly transparent alpha. The object supplies every visible pixel; alpha is completely clear beneath and around its base. Every facing depicts the same individual machine with the same components and proportions, turned physically under this fixed camera. Single object centered, generous transparent margins. no outlines. Preserve the reference individual, finish, dimensions, number of parts and exact relative hardware positions. Draw one view of this same rigid object turned under the same fixed camera.",
+    "priority": 40,
+    "background": "transparent",
+    "channel": "codex",
+    "drawsize": 2,
+    "target_def": "RSW_CryoUnit",
+    "target_texpath": "RimStarWars/Cuisine/Buildings/RSW_CryoUnit",
+    "install_to": "",
+    "oversize_reason": "Preserve the original ladder canvas resolution for inspection at enhanced zoom; drawSize follows the building footprint, independent of pixel count.",
+    "biome_neutral": true,
+    "derive_from": "coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south"
+  }
+]

@@ -1,0 +1,1570 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "subject": "ColdStorageLadderRound1",
+  "inspection_scope": "All thirteen new textures and declared footprint-size panels; no assembled capture. Seven texture passes are component evidence only; all five machines remain HOLD_INPUT.",
+  "entries": [
+    {
+      "source_sha256": "1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182",
+      "card_image_sha256": "1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182",
+      "defName": "RM_EvaporativeCrock",
+      "facing": "south",
+      "graphic_class": "Graphic_Single",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        1.0
+      ],
+      "texture_verdict": "PASS",
+      "observed": "Round unglazed terracotta outer clay pot enclosing a concentric inner terracotta clay pot with coarse damp brownish sand packed between the walls, plus a folded off-white woven cloth with a darkened wet lower edge draped over the upper-right rim and darker moisture patches on the exterior clay. Viewed from ~35 degrees above with the outer rim forming an ellipse near 0.56 height-to-width and clean alpha margins (visible bbox 460x453 inside 512x512). At 32 px/cell in _full.png it reads crisply as a double clay pot with pale cloth and distinct value contrast against the brown ground.",
+      "violations": [],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RM_EvaporativeCrock_full.png",
+            "RM_EvaporativeCrock/scale.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png"
+          ]
+        },
+        {
+          "clause": "D1",
+          "evidence": [
+            "RM_EvaporativeCrock/scale.png",
+            "coldstorage_ladder_20261210_r1_RM_EvaporativeCrock_full.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "RM_EvaporativeCrock/scale.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png",
+            "RM_EvaporativeCrock/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RM_EvaporativeCrock/south.png"
+          ]
+        }
+      ],
+      "smallest_fix": null,
+      "non_blocking_notes": [
+        "Final machine acceptance remains HOLD_INPUT until an in-game assembled capture verifies live drawSize and layering."
+      ]
+    },
+    {
+      "source_sha256": "58c2874230005cf8642a52aa123b3c34bfa14a4c366f32e644d89ab409e7a5f4",
+      "card_image_sha256": "c94740d090aac5d9497de3383e4303485cb480179bbf1ed8efe4520c6f5d2b4e",
+      "defName": "RSW_CoolingSupplyUnit",
+      "facing": "south",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        1.0
+      ],
+      "texture_verdict": "PASS",
+      "observed": "Compact rounded-corner off-white powered chest cooler on two short dark-grey feet, seen from ~35 degrees above with a lit slightly domed top lid, pale-blue frost/rime along the lid seam, centered metallic clasp/latch, glowing cyan status light to the right of the latch, and a recessed 4-slat dark ventilation grille across the lower front wall (visible bbox 412x352 inside 512x512). Clean alpha with no outline or cast shadow. Reads cleanly at 32 px/cell in _full.png with clear value separation from the brown ground.",
+      "violations": [],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south_full.png",
+            "RSW_CoolingSupplyUnit/scale.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png"
+          ]
+        },
+        {
+          "clause": "D1",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/scale.png",
+            "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south_full.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/scale.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png",
+            "RSW_CoolingSupplyUnit/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/south.png"
+          ]
+        }
+      ],
+      "smallest_fix": null,
+      "non_blocking_notes": [
+        "Final machine acceptance remains HOLD_INPUT until an in-game assembled capture verifies live drawSize (including hopper adjacency) and layering."
+      ]
+    },
+    {
+      "source_sha256": "941fa65398d5c92eaa63ad906629c63f451dc0f6ec1c5aee6d60a0bc354d31a9",
+      "card_image_sha256": "c24c790435bbe8752e78863aad476b6dbc8b568bea054ebccf7a244ec4d11905",
+      "defName": "RSW_CoolingSupplyUnit",
+      "facing": "east",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        1.0
+      ],
+      "texture_verdict": "REDO",
+      "observed": "Nearly identical front-facing view to RSW_CoolingSupplyUnit/south.png (visible bbox 398x346 inside 512x512; mean absolute pixel difference vs south.png is only 9.99/255 across the entire 512x512 RGBA canvas). The centered metal lid latch, glowing cyan status indicator light on the right, and 4-slat horizontal ventilation grille all still face straight south toward the camera rather than turning 90 degrees clockwise to face east.",
+      "violations": [
+        {
+          "code": "F_INCONSISTENT",
+          "severity": "blocking",
+          "clause": "C2 / machine@v4:ROTATIONS",
+          "quote": "facings disagree on anatomy/palette, or a structure does not turn with the body | Same machine, parts and palette on every rotation? | Rotations agree: same machine, same parts, same palette on every rotation.",
+          "seen": "In RSW_CoolingSupplyUnit/east.png and RSW_CoolingSupplyUnit/facings.png, none of the front features rotated 90 degrees clockwise to face east: the metal lid clasp remains centered on the south camera-facing wall, the glowing cyan status light remains to its right on the south wall, and the 4-slat vent grille remains facing straight south toward the camera.",
+          "would_pass": "east.png depicts the same off-white chest cooler rotated 90 degrees clockwise under the fixed 35-degree orthographic building camera, showing its right-hand side flank facing south toward the camera while the front latch, cyan light, and grille turn to the east (right) face.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Graphic_Multi buildings must physically rotate across facings under RimWorld's fixed building camera.",
+          "new_since": "first"
+        },
+        {
+          "code": "DUPLICATE",
+          "severity": "blocking",
+          "clause": "C2",
+          "quote": "two facings or variants are the same picture",
+          "seen": "RSW_CoolingSupplyUnit/east.png repeats the exact front-facing composition of south.png (only minor pixel-level repaint variance, mean absolute RGBA difference 9.99/255), producing the same picture for both south and east facings.",
+          "would_pass": "east.png is a distinct side view of the cooler facing east, clearly differentiated from south.png.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Distinct Graphic_Multi facings cannot reuse the same front-facing picture.",
+          "new_since": "first"
+        }
+      ],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/east.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/east.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/east.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/east.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/east.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east_full.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/east.png",
+            "RSW_CoolingSupplyUnit/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/east.png"
+          ]
+        }
+      ],
+      "smallest_fix": {
+        "what": "Redraw RSW_CoolingSupplyUnit/east.png as the same off-white chest cooler rotated 90 degrees clockwise under the fixed 35-degree orthographic building camera: show the unit's side flank facing south (narrower/matching side depth with rounded lid, frost seam, and feet, and no centered south-facing latch or front grille), with the front clasp profile/edge on the east (right) side so mirroring for west cleanly faces west.",
+        "attainable": "yes",
+        "cost": "rerun"
+      },
+      "non_blocking_notes": []
+    },
+    {
+      "source_sha256": "992477532e92594b6c86ca103ea2c6d7e2414d4825c70e234c5f4b7e1d4b797f",
+      "card_image_sha256": "84ca78e3ce604604047383ea126abd0ed8a8931c26f641b37dc1469bf6963e9c",
+      "defName": "RSW_CoolingSupplyUnit",
+      "facing": "north",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        1.0
+      ],
+      "texture_verdict": "PASS",
+      "observed": "Rear view of the same rounded off-white chest cooler on two dark-grey feet (visible bbox 405x349 inside 512x512, within 1% of south.png's 352 px height), showing the lit rounded top lid, pale-blue frost seam around the lid split, and a smooth off-white rear panel facing south while the front latch, cyan status light, and front grille are rotated 180 degrees onto the unseen north side. Clean alpha, no outline, and clearly reads as a frosted cooler chest at 32 px/cell in _full.png.",
+      "violations": [],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        },
+        {
+          "clause": "C2 / machine@v4:ROTATIONS",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/facings.png",
+            "RSW_CoolingSupplyUnit/south.png",
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north_full.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png",
+            "RSW_CoolingSupplyUnit/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingSupplyUnit/north.png"
+          ]
+        }
+      ],
+      "smallest_fix": null,
+      "non_blocking_notes": [
+        "Physically consistent 180-degree rotation of south.png; subtle rear lid hinges could be a nice optional polish detail later, not a blocking requirement."
+      ]
+    },
+    {
+      "source_sha256": "9c3c970d79c998438d661e3ef5d138a78267d1923eb878c7757301068a2f96ca",
+      "card_image_sha256": "42f605dcd3fef0cf8213f6fd33349095405dc7364571a0d3c146408fe81bba5c",
+      "defName": "RSW_CoolingUnit_Wall",
+      "facing": "south",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        1.0
+      ],
+      "texture_verdict": "PASS",
+      "observed": "1x1 weathered off-white plaster/composite wall block with a dark-grey lower baseboard band and a lit top band (~60 px deep, visible bbox 472x454 inside 512x512). Centered on the south camera-facing wall is a recessed frost-rimmed insulated cooler door with a vertical metal hinge bar on the left, a 3-slat dark vent grille upper-center, a glowing cyan status light upper-right, a horizontal metal latch handle middle-right, and a riveted metal lower plate. Clean alpha, no black outline, fits 1x1 footprint, and reads clearly at 32 px/cell in _full.png.",
+      "violations": [],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south_full.png",
+            "RSW_CoolingUnit_Wall/scale.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png"
+          ]
+        },
+        {
+          "clause": "D1",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/scale.png",
+            "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south_full.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/scale.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png",
+            "RSW_CoolingUnit_Wall/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/south.png"
+          ]
+        }
+      ],
+      "smallest_fix": null,
+      "non_blocking_notes": [
+        "Final acceptance stays HOLD_INPUT pending in-game wall_context and assembled captures to check wall-seam alignment and whether the mild inward top-corner taper aligns cleanly with adjacent vanilla walls."
+      ]
+    },
+    {
+      "source_sha256": "3bbe08b756046761084402d652bbaea591bcb268e0122e9799925104a29c509f",
+      "card_image_sha256": "95aab7ef35904c5d0d57dfef39e314ead1363c53e763756640dcf37f01895cb6",
+      "defName": "RSW_CoolingUnit_Wall",
+      "facing": "east",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        1.0
+      ],
+      "texture_verdict": "REDO",
+      "observed": "1x1 weathered off-white wall block with dark-grey baseboard (visible bbox 476x483 inside 512x512, 29 px taller than south.png with a ~95 px top face vs south.png's ~60 px top face). The entire recessed frost-rimmed cooler door (hinge bar, 3-slat vent, glowing cyan status light, latch handle, riveted lower plate) is drawn flat on the south camera-facing wall face, merely shifted right to the right-hand border instead of turning 90 degrees to open onto the east room.",
+      "violations": [
+        {
+          "code": "F_INCONSISTENT",
+          "severity": "blocking",
+          "clause": "C2 / machine@v4:ROTATIONS",
+          "quote": "facings disagree on anatomy/palette, or a structure does not turn with the body | Same machine, parts and palette on every rotation?",
+          "seen": "In RSW_CoolingUnit_Wall/east.png and RSW_CoolingUnit_Wall/facings.png, the recessed door, hinge, vent slats, cyan indicator, handle, and riveted plate did not turn 90 degrees clockwise to face east; they remain flat on the south face shifted rightward. Additionally, the wall block's height (483 px vs 454 px) and top-surface depth (~95 px vs ~60 px) visibly disagree with south.png.",
+          "would_pass": "east.png matches south.png's exact block height and top-surface depth under the fixed 35-degree orthographic camera, shows a solid wall-section face toward the south (no south-facing door), and shows the cooler unit's opening/bezel oriented to the east (right) edge.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Rotating a wall-inset appliance 90 degrees under a fixed camera must rotate its doorway onto the east face and maintain identical wall-block height/depth across rotations.",
+          "new_since": "first"
+        },
+        {
+          "code": "DESC_MISS",
+          "severity": "blocking",
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "quote": "the description's defining feature is missing or wrong | Does it show what the description says it is (its working parts recognisable)? | XML: It replaces a wall section, holds food in the wall itself at down to -8 C, and opens onto the room it faces.",
+          "seen": "Because the doorway in east.png faces straight south toward the camera rather than east onto the room to the right, placing this facing in a north-south wall makes the door open south along the wall (into the adjacent wall tile) rather than east onto the room it faces.",
+          "would_pass": "The east facing reads clearly as a wall-inset cooling unit whose door opens east (toward screen right), with its south face showing the solid side of the wall section and the east edge showing the door frame/bezel/frost rim profile.",
+          "criterion_verdict": "sound",
+          "criterion_why": "The def description explicitly defines the wall unit as opening onto the room it faces.",
+          "new_since": "first"
+        }
+      ],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/east.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/east.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_east_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/east.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/east.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_east_full.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/east.png",
+            "RSW_CoolingUnit_Wall/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/east.png"
+          ]
+        }
+      ],
+      "smallest_fix": {
+        "what": "Redraw RSW_CoolingUnit_Wall/east.png to match south.png's exact wall-block height and top-face depth (~472x454 visible, ~60 px top face) under the fixed 35-degree orthographic camera: make the south face a solid weathered plaster-and-baseboard wall side (no door facing south), and show the cooler unit opening to the east via a protruding frost-rimmed metal door frame/bezel and handle edge along the right (east) profile plus an east-edge top casing cue so mirroring for west cleanly opens west.",
+        "attainable": "yes",
+        "cost": "rerun"
+      },
+      "non_blocking_notes": [
+        "WALL_AXIS's ladder-specific test does not apply; in-game wall_context capture is still needed after redraw to verify WALL_LEAN and wall-seam alignment."
+      ]
+    },
+    {
+      "source_sha256": "85f979e76a7b3da1a8c4b1a3df03adadc595013ad4ccbed98a995d7123005cb9",
+      "card_image_sha256": "f1d8f44371797983472af188eb55b228979cf3ec91b5a0c76eff4f29f524d4c3",
+      "defName": "RSW_CoolingUnit_Wall",
+      "facing": "north",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        1.0
+      ],
+      "texture_verdict": "REDO",
+      "observed": "1x1 completely blank weathered off-white wall cube with a dark-grey lower baseboard band and a deep flat top face (visible bbox 478x484 inside 512x512, top at y=14, bottom at y=497, top face ~95 px deep vs south.png's 454 px height and ~60 px top face). Contains zero cooling-unit details \u2014 no rear heat-exhaust louver, no metallic service backplate, no frost/condensation, no top casing seam or north-rim door lip \u2014 reading solely as an ordinary blank plaster wall tile at both max zoom and 32 px/cell.",
+      "violations": [
+        {
+          "code": "DESC_MISS",
+          "severity": "blocking",
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "quote": "the description's defining feature is missing or wrong | Does it show what the description says it is (its working parts recognisable)? | XML: A cooling unit built into a wall, as in a moisture farm kitchen. It replaces a wall section, holds food in the wall itself at down to -8 C, and opens onto the room it faces.",
+          "seen": "RSW_CoolingUnit_Wall/north.png and coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north_full.png show a completely featureless off-white/grey wall block with no recognizable cooling-unit parts, exhaust/condenser panel, frost, or north-edge doorway cue; it is indistinguishable from a plain empty wall tile.",
+          "would_pass": "north.png shows recognizable rear/top working hardware of the powered wall cooling unit (such as a recessed rear heat-exhaust louver/service backplate on the south back wall and/or a subtle frost-rimmed door bezel along the north top edge) so it reads unmistakably as a north-facing wall cooling unit at both max zoom and 32 px/cell.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Every facing of a powered building must remain recognizable as that appliance rather than disappearing into an unmarked generic wall block.",
+          "new_since": "first"
+        },
+        {
+          "code": "F_INCONSISTENT",
+          "severity": "blocking",
+          "clause": "C2 / machine@v4:ROTATIONS",
+          "quote": "facings disagree on anatomy/palette, or a structure does not turn with the body | Same machine, parts and palette on every rotation?",
+          "seen": "In RSW_CoolingUnit_Wall/facings.png, north.png is 30 px taller than south.png (visible height 484 px, y=14..497 vs south.png 454 px, y=29..482) and has a ~95 px top-face depth compared to south.png's ~60 px top-face depth, changing the wall block's apparent geometry and camera angle across rotations.",
+          "would_pass": "north.png shares the exact same wall-block height, vertical placement, and ~60 px top-face depth as south.png.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Wall-replacing rotations must match the exact block dimensions and top-face geometry of south.png so they align in the same wall line.",
+          "new_since": "first"
+        }
+      ],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/north.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/north.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/north.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/north.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north_full.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/north.png",
+            "RSW_CoolingUnit_Wall/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingUnit_Wall/north.png"
+          ]
+        }
+      ],
+      "smallest_fix": {
+        "what": "Redraw RSW_CoolingUnit_Wall/north.png matching south.png's exact wall-block height and top-face depth (~472x454 visible, y=29..482, ~60 px top face), adding recognizable rear working parts of the powered cooling unit \u2014 a flush brushed-metal rear exhaust louver/condenser service panel on the south back wall (unseen when facing south, so consistent with south.png) and a subtle top-edge bezel/frost cue along the north rim indicating it opens north.",
+        "attainable": "yes",
+        "cost": "rerun"
+      },
+      "non_blocking_notes": []
+    },
+    {
+      "source_sha256": "c15b81ea37dc0fe11668a20ecb32abd7d2bd392d0fdbbb43686a145b45ca33da",
+      "card_image_sha256": "c15b81ea37dc0fe11668a20ecb32abd7d2bd392d0fdbbb43686a145b45ca33da",
+      "defName": "RSW_CoolingChamber",
+      "facing": "south",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        1024,
+        1024
+      ],
+      "declared_drawSize": [
+        2.0,
+        2.0
+      ],
+      "texture_verdict": "PASS",
+      "observed": "2x2 walk-in insulated cooling chamber in lived-in off-white with frosted 2x2 roof panel seams, corner caps, a centered rooftop condenser/fan unit (elliptical ~0.56 circular fan shroud on top, 3 horizontal louver slats on its south-right face, frost along the hood), twin insulated pipes curving cleanly from the condenser's south-left face into a centered heavy walk-in cold-room door on the south wall (left hinges, dual right latches, dark-grey frame, flanked by structural wall ribs). Visible bbox 870x894 inside 1024x1024, clean alpha, no black outline, fits the 2x2 footprint, and reads unmistakably at 32 px/cell in _full.png.",
+      "violations": [],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingChamber/south.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingChamber/south.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south_full.png",
+            "RSW_CoolingChamber/scale.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingChamber/south.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CoolingChamber/south.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RSW_CoolingChamber/south.png"
+          ]
+        },
+        {
+          "clause": "D1",
+          "evidence": [
+            "RSW_CoolingChamber/scale.png",
+            "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south_full.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingChamber/south.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "RSW_CoolingChamber/scale.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingChamber/south.png",
+            "RSW_CoolingChamber/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingChamber/south.png"
+          ]
+        }
+      ],
+      "smallest_fix": null,
+      "non_blocking_notes": [
+        "Final machine acceptance remains HOLD_INPUT until an in-game assembled capture verifies live 2x2 drawSize and layering."
+      ]
+    },
+    {
+      "source_sha256": "612133e10709fa67ece08d4b1a78b74124c7e7bf27d4c6bb770a9feee74c332d",
+      "card_image_sha256": "b6a826f9aa4681965678f75e9dcd51f25c7c44f98efc95d633dabe1c6fcf3075",
+      "defName": "RSW_CoolingChamber",
+      "facing": "east",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        1024,
+        1024
+      ],
+      "declared_drawSize": [
+        2.0,
+        2.0
+      ],
+      "texture_verdict": "REDO",
+      "observed": "2x2 insulated off-white chamber (visible bbox 871x889 inside 1024x1024) where the heavy walk-in door is still drawn flat on the south camera-facing wall, merely translated to the bottom-right corner, while the rooftop condenser/fan unit is also slid rightward off the roof center seam without rotating 90 degrees (its 3-slat louvers still face south and its twin pipes still run south to the south-facing door).",
+      "violations": [
+        {
+          "code": "F_INCONSISTENT",
+          "severity": "blocking",
+          "clause": "C2 / machine@v4:ROTATIONS",
+          "quote": "facings disagree on anatomy/palette, or a structure does not turn with the body | Same machine, parts and palette on every rotation?",
+          "seen": "In RSW_CoolingChamber/east.png and RSW_CoolingChamber/facings.png, neither the door nor the rooftop condenser rotated 90 degrees clockwise to face east: the walk-in door remains flat on the south wall facing the camera (shifted to the south-east corner), the rooftop condenser slid rightward off the central cross-seam while keeping its 3-slat louvers aimed south, and the twin pipes still run south to the south wall instead of turning east toward the east wall.",
+          "would_pass": "east.png depicts the same 2x2 chamber rotated 90 degrees clockwise under the fixed 35-degree building camera: the south camera-facing wall is a solid 2-panel side wall with no door, the doorway sits on the east (right) wall, and the rooftop condenser stays centered on the 2x2 roof cross-seam rotated 90 degrees clockwise with its twin pipes routing east toward the east wall edge.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Rotating a 2x2 building 90 degrees must rotate its doorway, rooftop condenser orientation, and piping rather than translating front-facing parts sideways across the south wall.",
+          "new_since": "first"
+        }
+      ],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingChamber/east.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingChamber/east.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_east_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingChamber/east.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CoolingChamber/east.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingChamber/east.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_east_full.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingChamber/east.png",
+            "RSW_CoolingChamber/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingChamber/east.png"
+          ]
+        }
+      ],
+      "smallest_fix": {
+        "what": "Redraw RSW_CoolingChamber/east.png as the exact 90-degree clockwise rotation of south.png under the fixed 35-degree building camera: show a solid 2-panel insulated side wall facing south (3 vertical ribs, no south-facing door), keep the rooftop condenser centered over the 2x2 roof cross-seam rotated 90 degrees clockwise so its twin pipes run straight east along the horizontal roof seam toward the east edge (with a subtle protruding door-frame lip/step on the east flank), mirroring cleanly for west.",
+        "attainable": "yes",
+        "cost": "rerun"
+      },
+      "non_blocking_notes": []
+    },
+    {
+      "source_sha256": "ba81c14dd77648ff596c6c9390169663b8cbfdede8e7c15bae66fad5d3cd8b80",
+      "card_image_sha256": "1bce76e0f8d450312001e4eb5021b406ffdbb7f82eb900bca79c632f2622ce1d",
+      "defName": "RSW_CoolingChamber",
+      "facing": "north",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        1024,
+        1024
+      ],
+      "declared_drawSize": [
+        2.0,
+        2.0
+      ],
+      "texture_verdict": "REDO",
+      "observed": "2x2 insulated off-white chamber (visible bbox 872x928 inside 1024x1024) showing a solid 2-panel rear wall facing south, but with heavily altered rooftop equipment compared to south.png: the rooftop condenser/fan moved off the central cross-seam into the north-west (upper-left) roof quadrant, its 3-slat louvers still face south toward the camera instead of turning 180 degrees away, twin pipes bend sideways/eastward across the north roof, and a new bulky dark-grey rectangular housing (absent on south.png) sits on the north-center-right roof edge.",
+      "violations": [
+        {
+          "code": "F_INCONSISTENT",
+          "severity": "blocking",
+          "clause": "C2 / machine@v4:ROTATIONS",
+          "quote": "facings disagree on anatomy/palette, or a structure does not turn with the body | Same machine, parts and palette on every rotation?",
+          "seen": "Comparing RSW_CoolingChamber/north.png against south.png in RSW_CoolingChamber/facings.png: (1) the rooftop condenser relocated from the 2x2 roof center cross-seam to the upper-left (NW) quadrant; (2) its 3-slat front vent louvers did not rotate 180 degrees and still face south toward the camera; (3) the twin pipes run sideways toward the east instead of straight north along the centerline; and (4) a large dark-grey rectangular mechanical box was invented on the north-center-right rim where south.png has only flat frosted roof panels.",
+          "would_pass": "north.png shows the exact 180-degree rotation of south.png: solid 2-panel rear wall facing south, rooftop condenser centered over the 2x2 roof cross-seam with its 3-slat louvers facing north (away from camera), twin pipes running straight north along the center roof seam to the centered north edge, and no extra invented roof box.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Rotating the chamber 180 degrees must preserve part positions, part count, and orientation as the same physical appliance.",
+          "new_since": "first"
+        }
+      ],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CoolingChamber/north.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CoolingChamber/north.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_north_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CoolingChamber/north.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CoolingChamber/north.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CoolingChamber/north.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CoolingChamber_north_full.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CoolingChamber/north.png",
+            "RSW_CoolingChamber/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CoolingChamber/north.png"
+          ]
+        }
+      ],
+      "smallest_fix": {
+        "what": "Redraw RSW_CoolingChamber/north.png as the exact 180-degree rotation of south.png under the fixed 35-degree building camera: keep the solid 2-panel rear wall facing south, place the rooftop condenser housing back on the exact center cross-seam of the 2x2 roof with its solid rear face toward the camera (louvers rotated away to the north), route the twin pipes straight north from the condenser to the centered north edge, and remove the invented grey box on the north-right rim.",
+        "attainable": "yes",
+        "cost": "rerun"
+      },
+      "non_blocking_notes": []
+    },
+    {
+      "source_sha256": "edc058d524b2dd339be1f91189d3f3815aae0f864d1c89c401d10cae9739bc40",
+      "card_image_sha256": "de02d2bd016f7dbad4882e486dcf55f98688633afb5eb802781dc20a1efe7aa5",
+      "defName": "RSW_CryoUnit",
+      "facing": "south",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        1024
+      ],
+      "declared_drawSize": [
+        1.0,
+        2.0
+      ],
+      "texture_verdict": "PASS",
+      "observed": "1x2 cryogenic cargo pod centered cleanly on its 512x1024 canvas (visible bbox 451x967, body width ~415 px centered at x=256.0), with a long frosted glowing pale-cyan top glass lid, two dark securing straps with chunky metal side clasps, weathered off-white/cool-grey chamfered hull with frost crystals, and a south-facing angled control console at the bottom end (3 top vent slots, slanted display with 3 horizontal cyan bars + left cyan button + right grey button, 2 glowing horizontal cyan bars below) with twin frosted vertical coolant canisters tucked neatly into the west (+R) side cutout of the console. Clean alpha, no outline, fits 1x2 footprint, and reads crisply at 32 px/cell in _full.png.",
+      "violations": [],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CryoUnit/south.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CryoUnit/south.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south_full.png",
+            "RSW_CryoUnit/scale.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CryoUnit/south.png"
+          ]
+        },
+        {
+          "clause": "C2 / machine@v4:ROTATIONS (agrees with east.png)",
+          "evidence": [
+            "RSW_CryoUnit/facings.png",
+            "RSW_CryoUnit/south.png",
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CryoUnit/south.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RSW_CryoUnit/south.png"
+          ]
+        },
+        {
+          "clause": "D1",
+          "evidence": [
+            "RSW_CryoUnit/scale.png",
+            "coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south_full.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CryoUnit/south.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "RSW_CryoUnit/scale.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CryoUnit/south.png",
+            "RSW_CryoUnit/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CryoUnit/south.png"
+          ]
+        }
+      ],
+      "smallest_fix": null,
+      "non_blocking_notes": [
+        "Final machine acceptance remains HOLD_INPUT until an in-game assembled capture verifies live 1x2 drawSize and layering."
+      ]
+    },
+    {
+      "source_sha256": "b702f5dd33a2080edc1567b21453c35166692249c4280969fd46237643206b71",
+      "card_image_sha256": "07079bfbb47d3719425bbd534229912c5bd17d33bc2f713af56c43c1f7dd4ac3",
+      "defName": "RSW_CryoUnit",
+      "facing": "east",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        1024,
+        512
+      ],
+      "declared_drawSize": [
+        1.0,
+        2.0
+      ],
+      "texture_verdict": "PASS",
+      "observed": "2x1 horizontal cryogenic cargo pod on a 1024x512 canvas (visible bbox 961x368; long-axis length 961 px matches south.png's 967 px within 0.6%) drawn from the ~35-degree orthographic building camera: lit frosted pale-cyan glass lid on top, vertical dark-grey/cool-white south side wall with 2 dark securing straps and metal clasps, angled control console on the east (right) end with 3 top vent slots, slanted cyan display + left cyan button + right grey button + 2 lower cyan bars facing east, and twin frosted vertical coolant canisters mounted on the south (+R) side of the console \u2014 exact handedness match with south.png. Clean alpha, no outline, sits neatly inside its 2x1 yellow footprint in _full.png, and reads crisply at 32 px/cell.",
+      "violations": [],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CryoUnit_east_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "C2 / machine@v4:ROTATIONS (agrees with south.png)",
+          "evidence": [
+            "RSW_CryoUnit/facings.png",
+            "RSW_CryoUnit/south.png",
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CryoUnit/east.png"
+          ]
+        },
+        {
+          "clause": "D3 / machine@v4:FOOTPRINT",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CryoUnit_east_full.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CryoUnit/east.png",
+            "RSW_CryoUnit/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CryoUnit/east.png"
+          ]
+        }
+      ],
+      "smallest_fix": null,
+      "non_blocking_notes": [
+        "Card's 163% height_spread flag (south 969 px vs east 369 px) is a rectangular-footprint measurement artifact comparing vertical length on a 1x2 canvas against vertical height on a 2x1 canvas; true physical long-axis length matches closely (967 px vs 961 px), so this is not an F_SIZE_JUMP defect."
+      ]
+    },
+    {
+      "source_sha256": "11599c8d559c74b6173736364f067dd0f61c0128cc385ac67d77d77e2d999435",
+      "card_image_sha256": "dbece833fd3336e56af2e81b2d77aec8dd6a3a7a08bf3d5857572ab1f2a5dcc9",
+      "defName": "RSW_CryoUnit",
+      "facing": "north",
+      "graphic_class": "Graphic_Multi",
+      "canvas_px": [
+        512,
+        1024
+      ],
+      "declared_drawSize": [
+        1.0,
+        2.0
+      ],
+      "texture_verdict": "REDO",
+      "observed": "1x2 cryogenic cargo pod on a 512x1024 canvas (visible bbox 437x897) showing the solid beveled rear end at the south (bottom) and the control console at the north (top). However, (1) the glowing slanted control screen (now with vertical instead of horizontal bars), cyan/grey buttons, and 3 vent slots are drawn on the south-facing inner wall of the console looking directly back toward the camera over the glass lid instead of turning 180 degrees to face north; and (2) the twin frosted coolant canisters jut ~61 px outside the right (+R) side wall of the hull instead of sitting tucked within the 1-cell pod width as in south.png, narrowing the main pod body to 359 px (vs 415 px in south.png), shifting the body 31 px off-center to the left (center x=225 vs 256 in south.png), and shortening the pod to 897 px (vs 967 px in south.png).",
+      "violations": [
+        {
+          "code": "F_INCONSISTENT",
+          "severity": "blocking",
+          "clause": "C2 / machine@v4:ROTATIONS",
+          "quote": "facings disagree on anatomy/palette, or a structure does not turn with the body | Same machine, parts and palette on every rotation? | Facings agree on size, proportions and palette.",
+          "seen": "In RSW_CryoUnit/north.png and RSW_CryoUnit/facings.png: (1) on south.png and east.png the slanted control screen and two buttons are on the outer front (+F) face of the console facing away from the glass lid, whereas on north.png the display, buttons, and 3 vent slots face south toward the camera on the inner (-F) console face; (2) the twin coolant canisters protrude far beyond the east side of the hull instead of sitting recessed inside the 1-cell silhouette as on south.png, causing the main pod body to shrink from 415 px wide to 359 px wide (-13.5%), shift 31 px left off-center (x_center=225 vs 256), and shorten from 967 px to 897 px.",
+          "would_pass": "north.png shows the exact 180-degree rotation of south.png centered at x=256 with matching ~415 px body width and ~967 px length: the solid beveled rear end faces south, the console at the north end shows its solid rear bulkhead toward the camera (with the slanted display/buttons rotated 180 degrees onto the unseen north nose and the 3 vent slots on top), and the twin frosted coolant canisters sit tucked neatly into the north-east (+R) cutout within the 1-cell hull width.",
+          "criterion_verdict": "sound",
+          "criterion_why": "Rotating the cryo unit 180 degrees must turn the front control panel away from the camera (north) and keep hull width, length, centering, and canister integration consistent with south.png.",
+          "new_since": "first"
+        }
+      ],
+      "passed_constraints": [
+        {
+          "clause": "B1",
+          "evidence": [
+            "RSW_CryoUnit/north.png"
+          ]
+        },
+        {
+          "clause": "B1a",
+          "evidence": [
+            "RSW_CryoUnit/north.png"
+          ]
+        },
+        {
+          "clause": "B2 / machine@v4:LEGIBLE",
+          "evidence": [
+            "coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_north_full.png"
+          ]
+        },
+        {
+          "clause": "B4 / machine@v4:MATERIAL",
+          "evidence": [
+            "RSW_CryoUnit/north.png"
+          ]
+        },
+        {
+          "clause": "C3 / machine@v4:CAMERA",
+          "evidence": [
+            "RSW_CryoUnit/north.png"
+          ]
+        },
+        {
+          "clause": "A2 / machine@v4:SIGNATURE",
+          "evidence": [
+            "RSW_CryoUnit/north.png"
+          ]
+        },
+        {
+          "clause": "D2",
+          "evidence": [
+            "RSW_CryoUnit/north.png"
+          ]
+        },
+        {
+          "clause": "D4 / machine@v4:ALPHA",
+          "evidence": [
+            "RSW_CryoUnit/north.png",
+            "RSW_CryoUnit/facings.png"
+          ]
+        },
+        {
+          "clause": "E1 / E2 / machine@v4:OURS",
+          "evidence": [
+            "RSW_CryoUnit/north.png"
+          ]
+        }
+      ],
+      "smallest_fix": {
+        "what": "Redraw RSW_CryoUnit/north.png as the exact 180-degree rotation of south.png on 512x1024 centered at x=256 (~415 px body width, ~967 px length): keep the solid beveled rear end at the bottom, turn the north-end control console so its solid rear bulkhead faces south toward the camera and its slanted display/buttons face away toward the north (only the 3 top vent slots and top bevel visible from above-south), and tuck the twin frosted coolant canisters neatly into the north-east (+R) console cutout inside the 1-cell hull width.",
+        "attainable": "yes",
+        "cost": "rerun"
+      },
+      "non_blocking_notes": []
+    }
+  ],
+  "summary": {
+    "total_images": 13,
+    "pass_offline_texture": 7,
+    "redo_offline_texture": 6,
+    "unsure_offline_texture": 0,
+    "by_def": {
+      "RM_EvaporativeCrock": {
+        "final_pipeline_decision": "HOLD_INPUT",
+        "offline_facings": {
+          "south": "PASS"
+        },
+        "machine_v4_checklist": {
+          "CAMERA": "ok",
+          "BORE": "n/a (module: structure)",
+          "PORTS": "n/a (module: structure)",
+          "WALL_LEAN": "n/a (not wall_mounted)",
+          "WALL_AXIS": "n/a (not wall_mounted)",
+          "PORTS_DRAWN": "n/a (no code ports)",
+          "LAYERS": "unreadable (missing in-game assembled capture)",
+          "ROTATIONS": "n/a (Graphic_Single)",
+          "SIGNATURE": "ok",
+          "MATERIAL": "ok",
+          "FOOTPRINT": "ok (against declared 1x1 drawSize plan)",
+          "ALPHA": "ok",
+          "OURS": "ok",
+          "SIBLINGS": "n/a (no kept siblings supplied)",
+          "OWNER_NOTES": "n/a (none on card)",
+          "LEGIBLE": "ok"
+        }
+      },
+      "RSW_CoolingSupplyUnit": {
+        "final_pipeline_decision": "HOLD_INPUT",
+        "offline_facings": {
+          "south": "PASS",
+          "east": "REDO",
+          "north": "PASS"
+        },
+        "machine_v4_checklist": {
+          "CAMERA": "ok",
+          "BORE": "n/a (module: structure)",
+          "PORTS": "n/a (module: structure)",
+          "WALL_LEAN": "n/a (not wall_mounted)",
+          "WALL_AXIS": "n/a (not wall_mounted)",
+          "PORTS_DRAWN": "n/a (no code ports)",
+          "LAYERS": "unreadable (missing in-game assembled capture)",
+          "ROTATIONS": "fail (east repeats south front-facing view instead of turning 90 degrees)",
+          "SIGNATURE": "ok",
+          "MATERIAL": "ok",
+          "FOOTPRINT": "ok (against declared 1x1 drawSize plan)",
+          "ALPHA": "ok",
+          "OURS": "ok",
+          "SIBLINGS": "n/a (no kept siblings supplied)",
+          "OWNER_NOTES": "n/a (none on card)",
+          "LEGIBLE": "ok"
+        }
+      },
+      "RSW_CoolingUnit_Wall": {
+        "final_pipeline_decision": "HOLD_INPUT",
+        "offline_facings": {
+          "south": "PASS",
+          "east": "REDO",
+          "north": "REDO"
+        },
+        "machine_v4_checklist": {
+          "CAMERA": "ok (south/east/north show lit top + vertical front face, though east/north top-face depth disagrees with south)",
+          "BORE": "n/a (module: structure)",
+          "PORTS": "n/a (module: structure)",
+          "WALL_LEAN": "unreadable (missing in-game wall_context capture; offline east already fails rotation because its door faces south instead of east)",
+          "WALL_AXIS": "n/a (replaces a wall tile; not a wall-climbing ladder)",
+          "PORTS_DRAWN": "n/a (no code ports)",
+          "LAYERS": "unreadable (missing in-game assembled/wall_context capture)",
+          "ROTATIONS": "fail (east keeps the door flat on the south face shifted right; east and north block height/top-face depth disagree with south)",
+          "SIGNATURE": "fail (east opens south instead of onto the east room; north is a blank wall cube with zero recognizable cooling-unit parts)",
+          "MATERIAL": "ok",
+          "FOOTPRINT": "ok (against declared 1x1 drawSize plan)",
+          "ALPHA": "ok",
+          "OURS": "ok",
+          "SIBLINGS": "n/a (no kept siblings supplied)",
+          "OWNER_NOTES": "n/a (none on card)",
+          "LEGIBLE": "ok"
+        }
+      },
+      "RSW_CoolingChamber": {
+        "final_pipeline_decision": "HOLD_INPUT",
+        "offline_facings": {
+          "south": "PASS",
+          "east": "REDO",
+          "north": "REDO"
+        },
+        "machine_v4_checklist": {
+          "CAMERA": "ok",
+          "BORE": "n/a (module: structure)",
+          "PORTS": "n/a (module: structure)",
+          "WALL_LEAN": "n/a (not wall_mounted)",
+          "WALL_AXIS": "n/a (not wall_mounted)",
+          "PORTS_DRAWN": "n/a (no code ports)",
+          "LAYERS": "unreadable (missing in-game assembled capture)",
+          "ROTATIONS": "fail (east slides south-facing door and south-facing condenser right without turning 90 degrees; north moves condenser off-center to NW, keeps louvers facing south, and invents a new north-rim grey box)",
+          "SIGNATURE": "ok",
+          "MATERIAL": "ok",
+          "FOOTPRINT": "ok (against declared 2x2 drawSize plan)",
+          "ALPHA": "ok",
+          "OURS": "ok",
+          "SIBLINGS": "n/a (no kept siblings supplied)",
+          "OWNER_NOTES": "n/a (none on card)",
+          "LEGIBLE": "ok"
+        }
+      },
+      "RSW_CryoUnit": {
+        "final_pipeline_decision": "HOLD_INPUT",
+        "offline_facings": {
+          "south": "PASS",
+          "east": "PASS",
+          "north": "REDO"
+        },
+        "machine_v4_checklist": {
+          "CAMERA": "ok",
+          "BORE": "n/a (module: structure)",
+          "PORTS": "n/a (module: structure)",
+          "WALL_LEAN": "n/a (not wall_mounted)",
+          "WALL_AXIS": "n/a (not wall_mounted)",
+          "PORTS_DRAWN": "n/a (no code ports)",
+          "LAYERS": "unreadable (missing in-game assembled capture)",
+          "ROTATIONS": "fail (north console display/buttons/vents face south toward camera instead of north, and twin canisters jut out past the right wall shifting and narrowing the body)",
+          "SIGNATURE": "ok",
+          "MATERIAL": "ok",
+          "FOOTPRINT": "ok (south/east well centered; north body shifted 31 px left by protruding canisters)",
+          "ALPHA": "ok",
+          "OURS": "ok",
+          "SIBLINGS": "n/a (no kept siblings supplied)",
+          "OWNER_NOTES": "n/a (none on card)",
+          "LEGIBLE": "ok"
+        }
+      }
+    }
+  },
+  "missing_inputs": [
+    {
+      "input": "assembled in-game captures (all 4 rotations where Graphic_Multi)",
+      "applies_to": [
+        "RM_EvaporativeCrock",
+        "RSW_CoolingSupplyUnit",
+        "RSW_CoolingUnit_Wall",
+        "RSW_CoolingChamber",
+        "RSW_CryoUnit"
+      ],
+      "required_by": "machine@v4 required_panels ('assembled') and checklist item LAYERS (LAYER_ORDER), plus live drawSize verification",
+      "impact": "Final machine pipeline acceptance stays HOLD_INPUT for all five defs until in-game captures exist; offline PASS verdicts clear source textures only."
+    },
+    {
+      "input": "wall_context in-game capture (north/south/east/west wall segments beside adjacent vanilla walls)",
+      "applies_to": [
+        "RSW_CoolingUnit_Wall"
+      ],
+      "required_by": "machine@v4 WALL_LEAN (WALL_LEAN_WRONG) and wall-seam alignment check",
+      "impact": "Even after east.png and north.png are redrawn, RSW_CoolingUnit_Wall stays HOLD_INPUT until in-game wall_context confirms flush alignment, top-edge continuity with vanilla walls, and opening direction in all four wall orientations."
+    },
+    {
+      "input": "live in-game drawSize measurement",
+      "applies_to": [
+        "RM_EvaporativeCrock",
+        "RSW_CoolingSupplyUnit",
+        "RSW_CoolingUnit_Wall",
+        "RSW_CoolingChamber",
+        "RSW_CryoUnit"
+      ],
+      "required_by": "art_judge_brief.md D1 / D3 (scale panels currently reflect the declared candidate drawSize plan: 1x1 crock/supply/wall, 2x2 chamber, 1x2 cryo \u2014 not live game measurements)",
+      "impact": "Offline FOOTPRINT and D1 passes are conditional on the declared drawSize plan matching live rendering."
+    }
+  ],
+  "criteria_assessment": {
+    "overall": "The applied offline texture constraints (brief B1/B1a/B2/B4, C2/C3, D1-D4, E1-E2; severity@v9 F_INCONSISTENT, DUPLICATE, DESC_MISS; machine@v4 CAMERA, ROTATIONS, SIGNATURE, MATERIAL, FOOTPRINT, ALPHA, OURS, LEGIBLE) are sound, objective, and directly caught six genuine rotation/orientation and signature defects before booting the game. Three structural criteria gaps in the machine template/gate tooling were observed and should be refined rather than worked around ad hoc.",
+    "per_criterion": [
+      {
+        "criterion": "C2 / F_INCONSISTENT / machine@v4:ROTATIONS",
+        "verdict": "sound",
+        "why": "Directly and cleanly caught all five rotation failures across the batch (unrotated south-facing doors/consoles slid sideways on RSW_CoolingSupplyUnit/east, RSW_CoolingUnit_Wall/east, and RSW_CoolingChamber/east; relocated/unrotated rooftop parts + invented roof box on RSW_CoolingChamber/north; backwards console and protruding canisters shifting the hull on RSW_CryoUnit/north). Every refusal has a clear, attainable redraw path."
+      },
+      {
+        "criterion": "C2 / DUPLICATE",
+        "verdict": "sound",
+        "why": "Cleanly flags near-duplicate facings like RSW_CoolingSupplyUnit/east vs south. Note that card.json's automated byte-hash duplicate gate missed this near-duplicate (mean pixel diff 9.99/255), so visual inspection remains essential."
+      },
+      {
+        "criterion": "A2 / DESC_MISS / machine@v4:SIGNATURE",
+        "verdict": "sound",
+        "why": "Directly caught RSW_CoolingUnit_Wall/north rendering as an unrecognizable blank plaster wall cube and east opening south into an adjacent wall tile instead of onto the east room."
+      },
+      {
+        "criterion": "C3 / CAM_WRONG / machine@v4:CAMERA",
+        "verdict": "sound",
+        "why": "Clear ~35-degree orthographic standard (lit top + front band, ~0.56 ellipse for round tops) worked cleanly on RM_EvaporativeCrock, RSW_CoolingSupplyUnit, RSW_CoolingChamber, and RSW_CryoUnit without inventing extra restrictions."
+      },
+      {
+        "criterion": "machine@v4:WALL_AXIS (WALL_AXIS_WRONG)",
+        "verdict": "overly_narrow_for_wall_replacing_buildings",
+        "why": "WALL_AXIS's text is specific to wall-climbing fixtures (ladders running from rim down into a pit) and does not apply to wall-replacing appliances like RSW_CoolingUnit_Wall. Recommend scoping WALL_AXIS explicitly to wall-climbing fixtures or splitting wall_mounted into wall_climber vs wall_inset."
+      },
+      {
+        "criterion": "machine@v4 single module field (structure vs wall_mounted)",
+        "verdict": "needs_refinement",
+        "why": "RSW_CoolingUnit_Wall is simultaneously port-less (needs module: structure to skip BORE/PORTS) and wall-replacing (needs wall_context for seam/orientation verification). Allowing a list of modules or a wall_structure module would avoid n/a-vs-missing-panel friction."
+      },
+      {
+        "criterion": "cards.py cross-facing height_spread_flag (>15%)",
+        "verdict": "flawed_for_non_square_footprints",
+        "why": "On 1x2/2x1 rectangular buildings (RSW_CryoUnit), comparing raw image vertical pixel height across south (512x1024, vis_h=969) and east (1024x512, vis_h=369) triggered a false 163% height_spread_flag even though the true physical long-axis length matches within 0.6% (967 px vs 961 px). Recommend comparing axis-matched lengths (max dimension or footprint-normalized extent) for rectangular drawSizes."
+      },
+      {
+        "criterion": "machine@v4 HOLD_INPUT on missing assembled/wall_context captures",
+        "verdict": "sound",
+        "why": "Separating offline texture defect triage (which catches concrete art bugs cheaply before running RimWorld) from final HOLD_INPUT acceptance (which blocks shipping untested in-game layering, live drawSize, and wall seams) worked cleanly here."
+      }
+    ]
+  },
+  "contract": {
+    "item": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "family": "art_judge_brief",
+    "sha": "2668ffd60b54db0e468bc20f516aab958c1e4cb3",
+    "given": {
+      "inputs": [
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RM_EvaporativeCrock.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_east.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_east.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_east.png"
+      ],
+      "criteria": {
+        "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+        "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+        "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+        "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter\n  that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop\n  on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the\n  prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds\n  (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`)\n  - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")"
+      }
+    },
+    "passed": [
+      {
+        "clause": "B1a",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RM_EvaporativeCrock.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_east.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RM_EvaporativeCrock.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_east.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RM_EvaporativeCrock.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_east.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "C2",
+        "criterion_hash": "0c1311ff289aa024",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CryoUnit_axial_north.png"
+        ],
+        "observed": "RSW_CoolingSupplyUnit east: Nearly identical front-facing view to RSW_CoolingSupplyUnit/south.png (visible bbox 398x346 inside 512x512; mean absolute pixel difference vs south.png is only 9.99/255 across the entire 512x512 RGBA canvas). The centered metal lid latch, glowing cyan status indicator light on the right, and 4-slat horizontal ventilation grille all still face straight south toward the camera rather than turning 90 degrees clockwise to face east.\nRSW_CoolingUnit_Wall east: 1x1 weathered off-white wall block with dark-grey baseboard (visible bbox 476x483 inside 512x512, 29 px taller than south.png with a ~95 px top face vs south.png's ~60 px top face). The entire recessed frost-rimmed cooler door (hinge bar, 3-slat vent, glowing cyan status light, latch handle, riveted lower plate) is drawn flat on the south camera-facing wall face, merely shifted right to the right-hand border instead of turning 90 degrees to open onto the east room.\nRSW_CoolingUnit_Wall north: 1x1 completely blank weathered off-white wall cube with a dark-grey lower baseboard band and a deep flat top face (visible bbox 478x484 inside 512x512, top at y=14, bottom at y=497, top face ~95 px deep vs south.png's 454 px height and ~60 px top face). Contains zero cooling-unit details \u2014 no rear heat-exhaust louver, no metallic service backplate, no frost/condensation, no top casing seam or north-rim door lip \u2014 reading solely as an ordinary blank plaster wall tile at both max zoom and 32 px/cell.\nRSW_CoolingChamber east: 2x2 insulated off-white chamber (visible bbox 871x889 inside 1024x1024) where the heavy walk-in door is still drawn flat on the south camera-facing wall, merely translated to the bottom-right corner, while the rooftop condenser/fan unit is also slid rightward off the roof center seam without rotating 90 degrees (its 3-slat louvers still face south and its twin pipes still run south to the south-facing door).\nRSW_CoolingChamber north: 2x2 insulated off-white chamber (visible bbox 872x928 inside 1024x1024) showing a solid 2-panel rear wall facing south, but with heavily altered rooftop equipment compared to south.png: the rooftop condenser/fan moved off the central cross-seam into the north-west (upper-left) roof quadrant, its 3-slat louvers still face south toward the camera instead of turning 180 degrees away, twin pipes bend sideways/eastward across the north roof, and a new bulky dark-grey rectangular housing (absent on south.png) sits on the north-center-right roof edge.\nRSW_CryoUnit north: 1x2 cryogenic cargo pod on a 512x1024 canvas (visible bbox 437x897) showing the solid beveled rear end at the south (bottom) and the control console at the north (top). However, (1) the glowing slanted control screen (now with vertical instead of horizontal bars), cyan/grey buttons, and 3 vent slots are drawn on the south-facing inner wall of the console looking directly back toward the camera over the glass lid instead of turning 180 degrees to face north; and (2) the twin frosted coolant canisters jut ~61 px outside the right (+R) side wall of the hull instead of sitting tucked within the 1-cell pod width as in south.png, narrowing the main pod body to 359 px (vs 415 px in south.png), shifting the body 31 px off-center to the left (center x=225 vs 256 in south.png), and shortening the pod to 897 px (vs 967 px in south.png).",
+        "would_pass": "Redraw RSW_CoolingSupplyUnit/east.png as the same off-white chest cooler rotated 90 degrees clockwise under the fixed 35-degree orthographic building camera: show the unit's side flank facing south (narrower/matching side depth with rounded lid, frost seam, and feet, and no centered south-facing latch or front grille), with the front clasp profile/edge on the east (right) side so mirroring for west cleanly faces west.\nRedraw RSW_CoolingUnit_Wall/east.png to match south.png's exact wall-block height and top-face depth (~472x454 visible, ~60 px top face) under the fixed 35-degree orthographic camera: make the south face a solid weathered plaster-and-baseboard wall side (no door facing south), and show the cooler unit opening to the east via a protruding frost-rimmed metal door frame/bezel and handle edge along the right (east) profile plus an east-edge top casing cue so mirroring for west cleanly opens west.\nRedraw RSW_CoolingUnit_Wall/north.png matching south.png's exact wall-block height and top-face depth (~472x454 visible, y=29..482, ~60 px top face), adding recognizable rear working parts of the powered cooling unit \u2014 a flush brushed-metal rear exhaust louver/condenser service panel on the south back wall (unseen when facing south, so consistent with south.png) and a subtle top-edge bezel/frost cue along the north rim indicating it opens north.\nRedraw RSW_CoolingChamber/east.png as the exact 90-degree clockwise rotation of south.png under the fixed 35-degree building camera: show a solid 2-panel insulated side wall facing south (3 vertical ribs, no south-facing door), keep the rooftop condenser centered over the 2x2 roof cross-seam rotated 90 degrees clockwise so its twin pipes run straight east along the horizontal roof seam toward the east edge (with a subtle protruding door-frame lip/step on the east flank), mirroring cleanly for west.\nRedraw RSW_CoolingChamber/north.png as the exact 180-degree rotation of south.png under the fixed 35-degree building camera: keep the solid 2-panel rear wall facing south, place the rooftop condenser housing back on the exact center cross-seam of the 2x2 roof with its solid rear face toward the camera (louvers rotated away to the north), route the twin pipes straight north from the condenser to the centered north edge, and remove the invented grey box on the north-right rim.\nRedraw RSW_CryoUnit/north.png as the exact 180-degree rotation of south.png on 512x1024 centered at x=256 (~415 px body width, ~967 px length): keep the solid beveled rear end at the bottom, turn the north-end control console so its solid rear bulkhead faces south toward the camera and its slanted display/buttons face away toward the north (only the 3 top vent slots and top bevel visible from above-south), and tuck the twin frosted coolant canisters neatly into the north-east (+R) console cutout inside the 1-cell hull width.",
+        "smallest_fix": {
+          "what": "Redraw RSW_CoolingSupplyUnit/east.png as the same off-white chest cooler rotated 90 degrees clockwise under the fixed 35-degree orthographic building camera: show the unit's side flank facing south (narrower/matching side depth with rounded lid, frost seam, and feet, and no centered south-facing latch or front grille), with the front clasp profile/edge on the east (right) side so mirroring for west cleanly faces west.\nRedraw RSW_CoolingUnit_Wall/east.png to match south.png's exact wall-block height and top-face depth (~472x454 visible, ~60 px top face) under the fixed 35-degree orthographic camera: make the south face a solid weathered plaster-and-baseboard wall side (no door facing south), and show the cooler unit opening to the east via a protruding frost-rimmed metal door frame/bezel and handle edge along the right (east) profile plus an east-edge top casing cue so mirroring for west cleanly opens west.\nRedraw RSW_CoolingUnit_Wall/north.png matching south.png's exact wall-block height and top-face depth (~472x454 visible, y=29..482, ~60 px top face), adding recognizable rear working parts of the powered cooling unit \u2014 a flush brushed-metal rear exhaust louver/condenser service panel on the south back wall (unseen when facing south, so consistent with south.png) and a subtle top-edge bezel/frost cue along the north rim indicating it opens north.\nRedraw RSW_CoolingChamber/east.png as the exact 90-degree clockwise rotation of south.png under the fixed 35-degree building camera: show a solid 2-panel insulated side wall facing south (3 vertical ribs, no south-facing door), keep the rooftop condenser centered over the 2x2 roof cross-seam rotated 90 degrees clockwise so its twin pipes run straight east along the horizontal roof seam toward the east edge (with a subtle protruding door-frame lip/step on the east flank), mirroring cleanly for west.\nRedraw RSW_CoolingChamber/north.png as the exact 180-degree rotation of south.png under the fixed 35-degree building camera: keep the solid 2-panel rear wall facing south, place the rooftop condenser housing back on the exact center cross-seam of the 2x2 roof with its solid rear face toward the camera (louvers rotated away to the north), route the twin pipes straight north from the condenser to the centered north edge, and remove the invented grey box on the north-right rim.\nRedraw RSW_CryoUnit/north.png as the exact 180-degree rotation of south.png on 512x1024 centered at x=256 (~415 px body width, ~967 px length): keep the solid beveled rear end at the bottom, turn the north-end control console so its solid rear bulkhead faces south toward the camera and its slanted display/buttons face away toward the north (only the 3 top vent slots and top bevel visible from above-south), and tuck the twin frosted coolant canisters neatly into the north-east (+R) console cutout inside the 1-cell hull width.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The same rigid building must turn its front hardware and preserve its component positions under the fixed game camera.",
+        "new_since": "changed:/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/r1/coldstorage_ladder_20261210_r1_RSW_CoolingSupplyUnit_east.png"
+      }
+    ]
+  }
+}
