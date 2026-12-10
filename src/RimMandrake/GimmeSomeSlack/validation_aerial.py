@@ -2444,6 +2444,33 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     else:
         V.row(rows, "WJ1_retract_clears_far_pole_half", "PASS" if (done_retract and far_clear(far_after)) else "FAIL", "MOD",
               {"farBefore": far_before, "farAfter": far_after, "controlBad": far_bad, "controlRed": control_red})
+    # A CUT span unlinked by hand with wire jobs on is taken down at once, never ordered as an unlink job (a job on a
+    # cut wire would put it back in the nets while it waits: RIMMANDRAKE_STOP_CUT_WIRE_UNLINK_REPOWERING_ITS_NETS). The
+    # rows above unlink Up spans only, so blind cycle 1's plant PF_G_CUT_SPAN_UNLINK_ORDERED was never seen live
+    # (visit 1, 2026-12-10).
+    c1, c2 = (AX0 + 2, AZ0 + 12), (AX0 + 12, AZ0 + 12)
+    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [c1, c2]), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    B.ticks(3)
+    abc = anchors_by_pos(B.ap("census"))
+    cut_row = {"masts": [c1, c2]}
+    if c1 in abc and c2 in abc:
+        i1, i2 = abc[c1]["id"], abc[c2]["id"]
+        B.ap("link:%d,%d" % (i1, i2))
+        B.ticks(2)
+        B.ap("cut:%d,%d" % (i1, i2))
+        B.ticks(2)
+        before = [l.get("state") for l in (anchors_by_pos(B.ap("census")).get(c1) or {}).get("links") or [] if l.get("other") == i2]
+        un = B.ap("handunlink:%d,%d" % (i1, i2))
+        B.ticks(2)
+        after = [l.get("state") for l in (anchors_by_pos(B.ap("census")).get(c1) or {}).get("links") or [] if l.get("other") == i2]
+        cut_row.update(before=before, unlink=un, after=after)
+        if before != ["Cut"] or not (isinstance(un, dict) and un.get("success")):
+            V.row(rows, "WJ1_cut_span_unlink_takes_it_down", "UNMEASURED", "SITE", cut_row)
+        else:
+            V.row(rows, "WJ1_cut_span_unlink_takes_it_down", "PASS" if (un.get("state") == "Removed" and not after) else "FAIL", "MOD", cut_row)
+    else:
+        V.row(rows, "WJ1_cut_span_unlink_takes_it_down", "UNMEASURED", "SITE", dict(cut_row, anchors=sorted(abc)))
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "WJ1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
@@ -2458,6 +2485,7 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
+    _park_colonists(B)
     B.ap("set:autoLink=false")
     B.ap("set:shockOn=true")
     B.ap("set:electrifiedLiquidEnabled=true")
@@ -2506,6 +2534,46 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     V.row(rows, "EL1_fuel_control_not_conductive",
           "PASS" if (not fuel_probe.get("live") and fuel_probe.get("conductivity") == "None") else "FAIL", "MOD",
           {"fuel": fuel_probe})
+    # A floor cord's DEAD end beside water electrifies nothing; the same end made live does (the control that the scene
+    # can see a floor end in water at all). EL1's wires above are aerial; blind cycle 1's plant
+    # PF_G_DEAD_END_ELECTRIFIES_WATER (a floor end's liveness skipped) was never seen live (visit 1, 2026-12-10).
+    ez = AZ0 - 6
+    # A WaterproofConduit run laid IN a water row (the bar: "a live wire end lying in water"; an end on dry ground beside
+    # water rightly electrifies nothing), cut at AX0+8: the west half ends at AX0+7 on a full battery (live), the east half
+    # at AX0+9 on an empty one (dead). Then the east battery is charged: its end turning live must electrify the water too.
+    # two pools, the cut cell AX0+8 dry between them: the live west end's water never reaches the east end's
+    B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,4,1;WaterShallow:%d,%d,4,1" % (AX0 + 4, ez, AX0 + 9, ez))
+    B.call("jawa/build_batch", ops=V.ops("WaterproofConduit", [(AX0 + 4 + i, ez) for i in range(9)]), faction="player", wipeExisting=False)
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0" % (AX0 + 3, ez, AX0 + 13, ez), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    bats = {}
+    for bx in (AX0 + 3, AX0 + 13):
+        for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (bx, ez), limit=3).get("things") or []:
+            bats[bx] = t.get("id") or t.get("thingId")
+    if bats.get(AX0 + 3):
+        B.call("jawa/battery_set", thing=bats[AX0 + 3], mode="setPct", value=1.0)
+    if bats.get(AX0 + 13):
+        B.call("jawa/battery_set", thing=bats[AX0 + 13], mode="setPct", value=0.0)
+    B.ticks(3)
+    B.call("jawa/destroy_batch", rects="%d,%d,1,1" % (AX0 + 8, ez), categories="Building")
+    B.ticks(4)
+    B.ap("poll")
+    B.ticks(260)     # the liquid sources rebuild on the aerial sweep (every 250 ticks): a floor cord change does not dirty them
+    end_dead = B.ap("liquidat:%d,%d" % (AX0 + 9, ez))
+    end_live = B.ap("liquidat:%d,%d" % (AX0 + 7, ez))
+    ends = B.probe("rect:%d,%d,12,2" % (AX0 + 3, ez))
+    if bats.get(AX0 + 13):
+        B.call("jawa/battery_set", thing=bats[AX0 + 13], mode="setPct", value=1.0)
+    B.ticks(4)
+    B.ap("poll")
+    B.ticks(520)
+    end_flipped = B.ap("liquidat:%d,%d" % (AX0 + 9, ez))
+    ev = {"deadEnd": end_dead, "liveEnd": end_live, "flippedEnd": end_flipped, "ends": ends, "water": [[AX0 + 4, ez, 4, 1], [AX0 + 9, ez, 4, 1]], "batteries": bats, "cutAt": [AX0 + 8, ez]}
+    if not (isinstance(end_live, dict) and end_live.get("live") is True):
+        V.row(rows, "EL1_dead_floor_end_electrifies_nothing", "UNMEASURED", "SITE", dict(ev, why="the live control end did not electrify the water: no valid opportunity"))
+    else:
+        V.row(rows, "EL1_dead_floor_end_electrifies_nothing", "PASS" if end_dead.get("live") is False else "FAIL", "MOD", ev)
+    V.row(rows, "EL1_floor_end_turned_live_electrifies", "PASS" if (isinstance(end_flipped, dict) and end_flipped.get("live") is True) else "FAIL", "MOD", ev)
     # Cut power via switch off / unlink and verify crackle & electrified cells clear at once
     B.ap("set:electrifiedLiquidEnabled=false")
     B.ticks(4)
@@ -2531,6 +2599,17 @@ def _spawned_or(sp, verdict):
     return verdict, "MOD"
 
 
+def _park_colonists(B, park=(AX0 + 60, AZ0 + 40)):
+    """Every standing colonist walks drafted to PARK and stays: a quicktest colonist (or WJ1's undrafted worker) that wanders
+    onto a scene's live wire is downed and stops the clock governor (EL1, visit 1 ArchSmall 2026-12-10: Purchy). -> the
+    order's waitEnded, or None when no colonist stands."""
+    cols = [p["id"] for p in B.call("jawa/pawn_census").get("pawns") or [] if p.get("isColonist") and not p.get("downed")]
+    if not cols:
+        return None
+    return B.call("jawa/order_pawn", pawnId=",".join(cols), x=park[0], z=park[1], draft=True, waitTicks=1500,
+                  timeoutSeconds=120, unpause=True, stopOnArrival=True).get("waitEnded")
+
+
 def SF1_shock_floor_live_and_dead(B, rows):
     """0.4.0 sc_shock_floor_live (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers). Kind A. Small list,
     NO raid: a shock floor patch laid cell by cell on a switched battery grid across the four looks, sparked when
@@ -2540,6 +2619,7 @@ def SF1_shock_floor_live_and_dead(B, rows):
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
+    _park_colonists(B)
     B.ap("set:shockOn=true")
     B.ap("set:shockFloorsEnabled=true")
     site = (AX0 - 2, AZ0 - 8, 30, 20)
@@ -2583,6 +2663,23 @@ def SF1_shock_floor_live_and_dead(B, rows):
     dead_ok = sf_dead.get("liveCells", -1) == 0 and z3.get("shocks", 0) == z2.get("shocks", 0)
     V.row(rows, "SF1_dead_floor_harmless", *_spawned_or(sp2, "PASS" if dead_ok else "FAIL"),
           {"shockfloor_dead": sf_dead, "before": z2, "after": z3, "spawn": sp2})
+    # Unpowered floor (shock floors enabled, the in-line switch opened: the floor's net has no battery) -> zero zaps.
+    # SF1_dead_floor_harmless reaches a dead floor through the setting only, so a rule that ignored grid power was never
+    # seen live (blind cycle 1 plant PF_G_DEAD_FLOOR_ZAPS; visit 1, 2026-12-10)
+    B.ap("set:shockFloorsEnabled=true")
+    fl = B.probe("flick:%d,%d=off" % sw_pos)
+    B.ticks(8)
+    V.VC.remove_intruders(B)
+    z4 = B.ap("zapstats")
+    sp3 = _spawn_one(B, "Muffalo", sf_cells[1], "none")
+    B.ticks(16)
+    z5 = B.ap("zapstats")
+    B.probe("flick:%d,%d=on" % sw_pos)
+    if not (isinstance(fl, dict) and fl.get("success") and fl.get("on") is False):
+        V.row(rows, "SF1_unpowered_floor_harmless", "UNMEASURED", "HARNESS", {"flick": fl})
+    else:
+        V.row(rows, "SF1_unpowered_floor_harmless", *_spawned_or(sp3, "PASS" if z5.get("shocks", 0) == z4.get("shocks", 0) else "FAIL"),
+              {"flick": fl, "before": z4, "after": z5, "spawn": sp3})
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "SF1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
@@ -2620,6 +2717,7 @@ def ZB1_zap_bodies_and_messages(B, rows):
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
+    _park_colonists(B)
     # the known-bad state for the scene's own red reading: GSS_PLANT_ZAP=shockoff stages the same wire with the shock
     # switch off, so no body is zapped and every crossing row must read FAIL
     plant = os.environ.get("GSS_PLANT_ZAP", "")
