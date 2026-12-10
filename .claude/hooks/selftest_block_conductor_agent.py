@@ -25,7 +25,9 @@ def run(env_add, stdin=None):
 
 def denied(res):
     rc, out = res
-    return rc == 0 and bool(out) and out["hookSpecificOutput"]["permissionDecision"] == "deny"
+    h = out.get("hookSpecificOutput") if isinstance(out, dict) else None
+    return (rc == 0 and isinstance(h, dict) and h.get("hookEventName") == "PreToolUse"
+            and h.get("permissionDecision") == "deny")
 
 
 fails = []
@@ -34,6 +36,9 @@ if not denied(res):
     fails.append("Conductor window (BENCH, no RM_ROLE_UNIT) was not refused: %r" % (res,))
 elif "detached_helper.py launch --direct" not in res[1]["hookSpecificOutput"]["permissionDecisionReason"]:
     fails.append("the refusal does not print the detached launch command")
+r = run({"AGENT_SEAT": "BENCH", "RM_ALLOW_CONDUCTOR_SUBAGENT": "0"})
+if not denied(r):
+    fails.append("RM_ALLOW_CONDUCTOR_SUBAGENT=0 was not refused: %r" % (r,))
 for name, add in (("another seat", {"AGENT_SEAT": "FOUNDRY"}),
                   ("a detached worker", {"AGENT_SEAT": "BENCH", "RM_ROLE_UNIT": "rm-detached-bench-x-1"}),
                   ("the user's order (env)", {"AGENT_SEAT": "BENCH", "RM_ALLOW_CONDUCTOR_SUBAGENT": "1"}),
