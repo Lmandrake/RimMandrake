@@ -49,13 +49,19 @@ def mods():
 
 
 def prose_of(iid, items_dir=None):
-    """-> (the item's prose text or "", None) or (None, the cause). A missing file is no prose, not a fault."""
+    """-> (the item's prose text or "", None) or (None, the cause). The prose is read where it is, items/<ID>.md first,
+    then items/closed/<ID>.md (as model.item_path): a reopened item keeps its prose in closed/ until someone moves it,
+    and reading none there let the Workshop dispatcher launch RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY under
+    `pipe off ColdStorage` (2026-12-10). A file in neither place is no prose, not a fault."""
     if not iid:
         return "", None
     if items_dir is None:
         import model as M
         items_dir = M.ITEMS
     p = os.path.join(items_dir, str(iid) + ".md")
+    closed = os.path.join(items_dir, "closed", str(iid) + ".md")
+    if not os.path.exists(p) and os.path.exists(closed):
+        p = closed
     try:
         with open(p, encoding="utf-8", errors="replace") as f:
             return f.read(), None

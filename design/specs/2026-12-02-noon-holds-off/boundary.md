@@ -85,6 +85,11 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   `heading_mod`, where a title that names two mods stays eligible under the game work pause. The real case:
   `RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE` (heading `UtilityCreatures:`, the title also names
   FlowWorks) was launched by the ticket lane on 2026-12-08 while `pipe off UtilityCreatures` stood.
+- **a-reopened-items-prose-in-closed-holds-it.** `mod_work.prose_of` reads an item's prose where it is: `items/<ID>.md`
+  first, then `items/closed/<ID>.md` (as `model.item_path`). A reopened item keeps its prose in `closed/`, so the hold
+  reading still sees the mod paths in it, and an owner hold or a `pipe off` on that mod holds the ticket. The live prose
+  wins over a closed copy. The real case: `RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY`, reopened by the tip
+  check, was launched by the Workshop dispatcher on 2026-12-10 while `pipe off ColdStorage` stood.
 - **a-homeless-non-game-ticket-is-not-held-by-intake.** Under the standing one-mod rule, the game work pause never
   lifts. `list_dispatch.intake_pause` and `_game_paused` hold a homeless ticket with no check only when `game_work`
   reads it as game work (or unreadable). Homeless pipeline tickets (such as

@@ -723,8 +723,41 @@ def t_a_heading_mods_stop_holds_a_title_that_mentions_another():
     ok(r["names"] == ["WreckedMachines"], "a spaced CamelCase heading reads the same (read %r)" % (r,))
 
 
+def t_a_reopened_items_prose_in_closed_holds_it():
+    """The real ticket RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY closed (its prose moved to items/closed/), the
+    tip check reopened it (`rimflow live --result broken`), and its prose stayed in items/closed/. prose_of read only
+    items/<ID>.md, so the hold reading saw no path, named no mod, and the Workshop dispatcher launched it on 2026-12-10
+    while `pipe off ColdStorage` stood. The prose of a reopened item is read where it is, live path first."""
+    from unittest.mock import patch
+    import list_dispatch as LD
+    import mod_work
+    mods = {"ColdStorage", "FlowWorks"}
+    iid = "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY"
+    item = {"id": iid, "home": None, "kind": "task", "effect": "cmd:python3 src/RimMandrake/rimflow/list_shape.py holds " + iid,
+            "live": None, "parent_home": None,
+            "title": "Build Cold Storage's twelve acceptance scenes on the scene library and take the C# probe out of the DLL"}
+    d = tempfile.mkdtemp(prefix="one_mod_rule_items_")
+    try:
+        os.makedirs(os.path.join(d, "closed"))
+        with open(os.path.join(d, "closed", iid + ".md"), "w", encoding="utf-8") as f:
+            f.write("The scenes of `design/concepts/ColdStorage/scenes.json` name entry points\n"
+                    "`src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_<id>` on `src/RimMandrake/Utils/scene.py`.\n")
+        r = mod_work.hold_reading(item, mods, d)
+        ok(r["names"] == ["ColdStorage"], "the hold reading of a reopened item reads its prose in items/closed/ (read %r)" % (r,))
+        with patch.object(LD, "_held", side_effect=lambda m: ("OFF: %s" % m) if m == "ColdStorage" else None):
+            held = LD.held_work(_Obj(item), mods, d)
+        ok(held and "ColdStorage" in held, "a stop on the mod its closed-folder prose names holds it (read %r)" % (held,))
+        with open(os.path.join(d, iid + ".md"), "w", encoding="utf-8") as f:
+            f.write("Repair `src/RimMandrake/rimflow/list_dispatch.py` alone.\n")
+        r = mod_work.hold_reading(item, mods, d)
+        ok(r["names"] == [], "the live prose wins over the closed copy (read %r)" % (r,))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     for t in (t_a_mod_off_the_advancing_list_gets_no_tick_launch,
+              t_a_reopened_items_prose_in_closed_holds_it,
               t_a_heading_mods_stop_holds_a_title_that_mentions_another,
               t_a_single_mod_heading_is_game_work,
               t_a_homeless_non_game_ticket_is_not_held_by_intake,
