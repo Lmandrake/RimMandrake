@@ -999,7 +999,12 @@ def _publish(n, shard_rel=SHARD_REL, message=None):
             # removed (RIMMANDRAKE_UNSTICK_DISPATCH_CLONE_PUBLISH_LINT_REFUSES_HEAD: refused forever over d9d006f762)
             # ("; pushed": every caller reads that suffix as success, and all of this clone's work is on origin)
             return note + "nothing left to push, all of it is on origin/main; pushed"
-        bad = lint_refusal(head)
+        # the lint's base is the commit the head was replayed onto, never the moving origin/main ref: another writer
+        # of this clone fetches between the replay and the lint, and a peer's newer line then reads as removed
+        # (NOT_APPEND; Archmagi 2026-12-10 12:18-12:49 PM PST, every Maturation sync refused). A moved origin only
+        # makes the push below fail non-fast-forward, and the loop replays again.
+        mb = git("merge-base", head, "origin/main")
+        bad = lint_refusal(head, base=mb.stdout.strip() if mb.returncode == 0 and mb.stdout.strip() else "origin/main")
         if bad:
             return "publish stopped: ledger_lint refuses HEAD, the commit stays local (the next ingest retries): " + bad
         p = git("push", "-q", "origin", "%s:refs/heads/main" % head)
@@ -1158,8 +1163,9 @@ def clear_leftovers(git, now=None, procs=git_procs_in_repo):
     return "; ".join(notes) or None
 
 
-def lint_refusal(rev="HEAD"):
-    """ledger_lint on `rev` (HEAD, or the replayed tip when the branch could not move) vs origin/main, as the pre-push hook runs it (the dispatch clone has no hooks:
+def lint_refusal(rev="HEAD", base="origin/main"):
+    """ledger_lint on `rev` (HEAD, or the replayed tip when the branch could not move) vs `base` (origin/main, or the
+    commit _publish replayed onto), as the pre-push hook runs it (the dispatch clone has no hooks:
     TESTQ_DISPATCH_PUSH_ENFORCE_LINT) -> None when clean, else why not to push. A lint that cannot run or crashes
     refuses too: this pusher is unattended, so it never pushes unlinted."""
     script = os.path.join(REPO, "src", "RimMandrake", "Utils", "ledger_lint.py")
@@ -1168,7 +1174,7 @@ def lint_refusal(rev="HEAD"):
     try:
         # own_cgroup.run: the lint reads the ledger at a rev (333-382 MB on Archmagi, 2026-12-05), outside a timed
         # caller's memory limit (the Maturation tick's 1G)
-        r = own_cgroup.run([sys.executable, script, "--rev", rev, "--root", REPO, "--base", "origin/main"],
+        r = own_cgroup.run([sys.executable, script, "--rev", rev, "--root", REPO, "--base", base],
                            # budget: danger=a hung ledger_lint holds the ingest lock; never reached in the 14 days to
                            # budget: 2026-11-24; no record of its run
                            capture_output=True, text=True, timeout=120)

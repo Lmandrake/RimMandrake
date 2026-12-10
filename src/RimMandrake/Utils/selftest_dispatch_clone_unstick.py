@@ -10,6 +10,9 @@ its tick's ingest publish refusing "ledger_lint refuses HEAD ... over d9d006f762
      branch could never move again (publish.Stranded on every run).
   3. A mod ledger VIEW (a pure function of the ledger) left dirty and different from origin's: never blocks the move.
   4. The repo's real .gitattributes marks mod ledgers union and their views derived (the test above runs on it).
+  5. A peer writer of the clone fetches between the replay and the lint: the lint reads the replay's base, not the
+     moved origin/main, so a peer's newer line is not read as removed (OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW,
+     2026-12-10).
 
     python3 src/RimMandrake/Utils/selftest_dispatch_clone_unstick.py
 """
@@ -95,6 +98,36 @@ def t_dirty_view_never_blocks_the_move(a, b):
     out = ing._publish(1, shard_rel=SHARD, message="ledger: RUNNER 1")
     assert out.endswith("pushed") and "did not move" not in out, out
     assert head(a) == origin(a), "the branch did not move: %s" % out
+
+
+def t_peer_fetch_between_replay_and_lint_does_not_refuse(a, b):
+    """2026-12-10 12:18-12:49 PM PST: the Dispatcher's note publish replayed onto origin/main, then another writer of
+    the shared dispatch clone fetched while a peer's BENCH line had just landed. The lint read the moved origin/main as
+    its base, found that line missing from the replayed head (NOT_APPEND) and stopped the publish; the unpushed commit
+    refused every Maturation tick's sync (clone_behind_min 17.8 > 15). The lint's base is the commit the head was
+    replayed onto; a moved origin only makes the push retry."""
+    seed(a, b)
+    bench = "infrastructure/state/ledger/events/BENCH.jsonl"
+    SP.peer_push(b, bench, ev(1, "BENCH"), "peer seeds BENCH")
+    SP.append(a, SHARD, ev(2))
+    ing = ingest_at(a)
+    real, raced = ing.replay_onto_origin, []
+
+    def replay_then_peer_lands_and_clone_fetches():
+        got = real()
+        if not raced:
+            raced.append(SP.peer_push(b, bench, ev(1, "BENCH") + ev(3, "CONDUCTOR"), "peer BENCH line"))
+            SP.sh(a, "fetch", "-q", "origin", "main")       # a peer writer of this clone fetches
+        return got
+    ing.replay_onto_origin = replay_then_peer_lands_and_clone_fetches
+    try:
+        out = ing._publish(1, shard_rel=SHARD, message="ledger: RUNNER 1")
+    finally:
+        ing.replay_onto_origin = real
+    assert raced, "the race seam never ran"
+    assert "refuses" not in out and out.endswith("pushed"), out
+    assert head(a) == origin(a), "the branch did not land: %s" % out
+    assert ev(2) in SP.show(a, SHARD) and ev(3, "CONDUCTOR") in SP.show(a, bench), out
 
 
 def t_repo_marks_mod_ledgers_union_and_views_derived(a, b):
