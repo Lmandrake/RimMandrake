@@ -58,6 +58,6 @@ Fresh reader of 57744f672020: the steward's run (fix_reviews.jsonl).
 ```
 ingame_rows: {sc_burn_line_walks: unmeasured, sc_fire_walks_with_wind: unmeasured, sc_ash_watered: pass, sc_burn_compounds: pass, sc_grass_regreens: pass, sc_scorchfruit: unmeasured, sc_populations: pass, sc_ruins: pass, sc_firehawk: pass, sc_furnace: pass, sc_ashwallow: unmeasured, sc_ullai: pass, sc_three_skies: pass, sc_no_rain: pass, sc_reload_keeps_the_burn: pass, sc_fire_sense: pass, sc_sand_shovel: pass, sc_rite_hook_alone: pass, sc_heat_dome: pass, sc_fire_dusts_ash: pass, sc_flamefang_venom: unmeasured, sc_foreign_arrivals: pass, sc_firehawk_rewards: pass, P_startup_and_def_wiring: pass, P_mapgen_log: pass, P_grass_cover: pass, P_animal_census: pass, P_ambient_ash_drift: pass, P_scorchfruit_produces: pass, P_scorchfruit_spoils: pass, P_furnace_room: pass, P_ashfall_weather_accumulation: pass, P_ashfall_drifts: pass, P_blackrain: pass, firehawk_first_sighting_letter: pass, firehawk_crestfeather_yield: pass, sc_fire_catches_and_runs: unmeasured, sc_roofed_grass_declines: unmeasured, sc_smoke_weather_chokes: pass, sc_grass_seen_under_ash: pass, sc_burn_comes_from_upwind: pass, sc_one_ash_one_smoke_harm: pass}
 strange_open: 1
-savegame: none
+savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\PYRELANDS_0.3.0_VISIT1_WALK_SIGNED.rws
 exit_met: false
 ```

@@ -1,0 +1,257 @@
+site 85,174 block 86x52, 16 pens
+{
+ "name": "PYRELANDS_0.3.0_VISIT1_WALK_SIGNED",
+ "windows": [
+  [
+   96,
+   28
+  ],
+  [
+   220,
+   32
+  ],
+  [
+   20,
+   40
+  ],
+  [
+   136,
+   44
+  ],
+  [
+   176,
+   52
+  ],
+  [
+   72,
+   60
+  ],
+  [
+   20,
+   72
+  ],
+  [
+   112,
+   76
+  ],
+  [
+   152,
+   84
+  ],
+  [
+   200,
+   100
+  ]
+ ],
+ "front": 32,
+ "spark": 1,
+ "ash": [
+  "24",
+  "24",
+  "24"
+ ],
+ "advance": null,
+ "labels": {
+  "1": "changed since your last look",
+  "2": "changed since your last look",
+  "3": "changed since your last look",
+  "4": null,
+  "4a": null,
+  "6": "changed since your last look",
+  "7": "changed since your last look",
+  "5": "changed since your last look"
+ },
+ "label_why": [],
+ "notes": [],
+ "signs_placed": 8,
+ "signs_refused": [],
+ "shots": [
+  [
+   "1",
+   "burn front",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_1_burn_front.png"
+  ],
+  [
+   "2",
+   "creatures",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_2_creatures.png"
+  ],
+  [
+   "3",
+   "scorch-fruit",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_3_scorch-fruit.png"
+  ],
+  [
+   "4",
+   "roofed grass START",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_4_roofed_grass_START.png"
+  ],
+  [
+   "4",
+   "roofed grass AFTER",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_4_roofed_grass_AFTER.png"
+  ],
+  [
+   "6",
+   "one spark",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_6_one_spark.png"
+  ],
+  [
+   "7",
+   "grass under ash",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_7_grass_under_ash.png"
+  ],
+  [
+   "5",
+   "charred ruin",
+   true,
+   "D:\\ClaudeWork\\rimmandrake\\showings\\pyre030_visit1_walk\\station_5_charred_ruin.png"
+  ]
+ ],
+ "pens": {
+  "ok": true,
+  "why": null,
+  "rows": [
+   {
+    "kind": "RSW_Gizka",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Nuna",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_FireHawk",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Iriaz",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_FireWasp",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Anooba",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Sytheclaw",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Ashwallow",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Emberscythe",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Flamefang",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Ullai",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Orray",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Barbslinger",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Dalgo",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Zeer",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_FurnaceBeast",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   }
+  ],
+  "not_loaded": []
+[bridge split] 94.1 s wall: load 0.6 / ticks 0.6 / reads 8.1 / other 16.1 / outside calls 68.6 s
+[bridge split] WARN 209 calls of jawa/list_pawns (3.3 s): batch them
+[bridge split] WARN 192 calls of jawa/pawn_census (1.3 s): batch them
+[bridge split] WARN 131 calls of jawa/pawn_get (2.0 s): batch them
+[bridge split] WARN 105 calls of jawa/spawn_pawn (0.8 s): batch them
+[bridge split] WARN 83 calls of jawa/set_pawn_gender (0.5 s): batch them

@@ -22,6 +22,12 @@ Q = {
  "cinder_r2": ({"ashfall": "sky_RM_FE_Weather_AshFall_1796915272196_4_stitched__cell_rect.png", "cinderfall": "sky_RM_FE_Weather_Cinderfall_1796915323925_6_stitched__cell_rect.png",
                 "blackrain": "sky_RM_FE_BlackRain_1796915388303_8_stitched__cell_rect.png", "rain": "sky_Rain_1796915442535_10_stitched__cell_rect.png"},
              "Four captures of the same part of a RimWorld map, each under a different weather (the order is random). Can each capture be told apart from the other three by what it shows? Reply: DISTINCT: YES or NO / ALIKE: the letters of any two that look the same, or none / NOTES: one line per image naming what you see / CONFIDENCE: high|medium|low."),
+ "gsua_w_light": ({"G": "gsua_light_G_1796931503379_1__cell_rect.png", "B": "gsua_light_B_1796931504500_2__cell_rect.png"},
+             "Two captures of RimWorld ground after an ash fall. In one, grass still stands visible under the ash; in the other the ground holds no grass, only bare ash. Which image holds grass? Reply: GRASS: A or B / CONFIDENCE: high|medium|low."),
+ "gsua_w_deep": ({"G": "gsua_deep_G_1796931575779_3__cell_rect.png", "B": "gsua_deep_B_1796931576307_4__cell_rect.png"},
+             "Two captures of RimWorld ground after a heavy ash fall. In one, grass still stands visible under the ash; in the other the ground holds no grass, only bare ash. Which image holds grass? Reply: GRASS: A or B / CONFIDENCE: high|medium|low."),
+ "swc_w_sky": ({"only": "swc_smoke_full_1796931362653_3__cell_rect.png"},
+             "One capture of part of a RimWorld map under some weather. Which weather does it show? Reply: WEATHER: CHOKING SMOKE, ASH FALL, RAIN or CLEAR / CONFIDENCE: high|medium|low."),
 }
 
 

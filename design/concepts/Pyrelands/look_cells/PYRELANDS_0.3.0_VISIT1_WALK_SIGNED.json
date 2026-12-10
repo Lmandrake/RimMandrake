@@ -1,0 +1,38 @@
+{
+ "cells": {
+  "1": {
+   "hash": "e0100f49ae58ab44142d9105732f14a338072c3debc58b9c5f0d3ef678b13883",
+   "name": "burn front"
+  },
+  "2": {
+   "hash": "f23b31f244c1027d82d20f3106729dd32d37bd2410dc83e829ab09cfc2e74022",
+   "name": "creatures"
+  },
+  "3": {
+   "hash": "d566525cc043ca93410cb75122bdfbff52ac33095a2ca8adc4b33d37adafa493",
+   "name": "scorch-fruit"
+  },
+  "4": {
+   "hash": "29e7658e122d1a3f12eb78bdaf7427c4d0fe2901b37d4564323834f01a40f2d4",
+   "name": "roofed grass START"
+  },
+  "4a": {
+   "hash": "29e7658e122d1a3f12eb78bdaf7427c4d0fe2901b37d4564323834f01a40f2d4",
+   "name": "roofed grass AFTER"
+  },
+  "5": {
+   "hash": "a085dbeda8750f3367dbb36dc5d148fe24f4f32a62d1c163793ccc5bb6482047",
+   "name": "charred ruin"
+  },
+  "6": {
+   "hash": "a54917aac1c29737510a59456d99ccd391816d5d0d605137d16c678215c715a8",
+   "name": "one spark"
+  },
+  "7": {
+   "hash": "0f27414be5373a3f9b37e235c0f495aad534c3502b69d184422503de121c5526",
+   "name": "grass under ash"
+  }
+ },
+ "save": "PYRELANDS_0.3.0_VISIT1_WALK_SIGNED",
+ "staged_at": "2026-12-10T11:29:45-08:00"
+}

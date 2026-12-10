@@ -1,0 +1,21 @@
+{
+ "colonists": [
+  "Human73993",
+  "Human73996"
+ ],
+ "weather": true,
+ "signs": 1,
+ "save": {
+  "ok": true,
+  "new": [
+   "PYRELANDS_0.3.0_VISIT1_WALK_SIGNED_SMOKE.rws"
+  ],
+  "changed": [],
+  "gone": [],
+  "name": "PYRELANDS_0.3.0_VISIT1_WALK_SIGNED_SMOKE",
+  "tool": true,
+  "signs": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\JawaBenchReviewSigns\\PYRELANDS_0.3.0_VISIT1_WALK_SIGNED_SMOKE.txt"
+ },
+ "look_record": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO.det\\design\\concepts\\Pyrelands\\look_cells\\PYRELANDS_0.3.0_VISIT1_WALK_SIGNED_SMOKE.json",
+ "shot": true
+}

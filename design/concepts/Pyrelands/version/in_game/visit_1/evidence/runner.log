@@ -152,3 +152,10 @@ END nonfuel 2026-12-10 11:11:26
 START nonfuel2 2026-12-10 11:11:51
 DONE plant_census,scorchfruit_fire_born@scorch_green2 reload_rc=0 rc=1 114s 11:13:45
 END nonfuel2 2026-12-10 11:13:45
+START walkbuild 2026-12-10 11:32:47
+DONE mapgen_log@mapgen_w reload_rc=0 rc=1 24s 11:33:11
+DONE burn_comes_from_upwind@upwind_w reload_rc=0 rc=1 32s 11:33:43
+DONE one_ash_one_smoke_harm@oneash_w reload_rc=0 rc=1 80s 11:35:03
+DONE smoke_weather_chokes@swc_w reload_rc=0 rc=1 103s 11:36:46
+DONE grass_seen_under_ash@gsua_w reload_rc=0 rc=1 171s 11:39:37
+END walkbuild 2026-12-10 11:39:37

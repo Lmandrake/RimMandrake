@@ -1,0 +1,2 @@
+GRASS: A / CONFIDENCE: high
+WHY: Image A shows dense orange grass standing above the dark ground. Image B shows only bare, textured ash with no visible grass.

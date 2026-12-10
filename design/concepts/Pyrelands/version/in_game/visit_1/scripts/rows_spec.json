@@ -679,5 +679,66 @@
   "site": "fixture",
   "identity": "identity_nonfuel.json",
   "note": "rerun on baa256ee4ae2 (Ignition MarkBurned changed): ash_dusting PASS and scorch_fruit_seed PASS (40 pods, the map cap, standing on the burned deep ash through +11,600; before the fix 0, fte_fix/fte_t/fte_diag/fte_diag2)"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_w",
+  "site": "fixture",
+  "identity": "identity_nonfuel.json",
+  "note": "rerun on the walk build baa256ee4ae2 (build_match named it)"
+ },
+ {
+  "test": "sc_burn_comes_from_upwind",
+  "label": "upwind_w",
+  "site": "fixture",
+  "identity": "identity_nonfuel.json",
+  "note": "rerun on the walk build baa256ee4ae2 (build_match named it)"
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "oneash_w",
+  "site": "fixture",
+  "identity": "identity_nonfuel.json",
+  "note": "rerun on the walk build baa256ee4ae2 (build_match named it); Ignition Breathing.cs changed"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_w",
+  "site": "registered",
+  "identity": "identity_nonfuel.json",
+  "judges": [
+   {
+    "file": "judges/swc_w_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ],
+  "note": "rerun on the walk build baa256ee4ae2 (build_match named it); Ignition Breathing.cs changed. The sky clause: one blind GPT judge (judge_blind.py swc_w_sky) named the smoke_full capture CHOKING SMOKE, high"
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_w",
+  "site": "registered",
+  "identity": "identity_nonfuel.json",
+  "judges": [
+   {
+    "file": "judges/gsua_w_light.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "x"
+   },
+   {
+    "file": "judges/gsua_w_deep.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "y"
+   }
+  ],
+  "note": "rerun on the walk build baa256ee4ae2 (build_match named it); blind judges (shuffled, key in judges/*.key.json: A = G both) named the grass frame under light and deep ash, high"
+ },
+ {
+  "test": "sc_populations",
+  "label": "scorch_green2",
+  "site": "fixture",
+  "identity": "identity_nonfuel.json",
+  "note": "the plant_census chain of the scorch_green2 run on the walk build baa256ee4ae2 (sc_populations' own command chain)"
  }
 ]
