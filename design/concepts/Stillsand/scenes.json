@@ -704,8 +704,8 @@
         "Assert construction/research/cost permissions, ordinary work priorities, home-area sand, limited sieves/tools and shared stockpiles for two workers. Include all glass/lens/oven recipes, plain/pearl lens arms and optional canon krayt-lens trade route.",
         "needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise)"
       ],
-      "action": "Two workers: one ordinary sieve job, one clearing job with the shipped tool, one furnace bill, one brine job and one still job, each ordered once; then a second order for the same tool while it is held.",
-      "expect": "Each order is acknowledged, the tool is fetched before the work, the batch pays its inputs and finishes or refuses clearly; the second order waits or is refused until the tool is free.",
+      "action": "Two workers: one ordinary sieve job, one clearing job with the shipped tool, one furnace bill, one sun-glass bill on a crest-plate oven, one brine job and one still job, each ordered once; then a second order for the same tool while it is held.",
+      "expect": "Each order is acknowledged, the tool is fetched before the work, the batch pays its inputs and finishes or refuses clearly; the crest-plate oven bakes sun glass from its bill in sun; the second order waits or is refused until the tool is free.",
       "control": {
         "case": "No tool, outside home area, no input, recipe disabled and ineligible sun, then restore the missing prerequisite.",
         "expect": "The appropriate job is refused or waits with truthful feedback. Restoring the prerequisite allows ordinary completion. A no-yield sibling rules out unrelated dropped glass sand.",

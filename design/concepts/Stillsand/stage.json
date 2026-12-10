@@ -100,10 +100,17 @@
     "ref": "721084fd-ca58-4fe3-9893-8800946f5ddb",
     "stage": 4,
     "tokens": 51677
+   },
+   {
+    "at": "2026-12-10T09:47:40Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796895574",
+    "stage": 5,
+    "tokens": 943862
    }
   ],
   "reserve": 60000,
-  "spent": 1294882
+  "spent": 2238744
  },
  "coverage_rounds": [
   {
@@ -145,6 +152,61 @@
    "tokens": 645544,
    "tree": "95adfcabc92975ad0ea36224e43ec4771a5cf8d163377de15cbc604361c89e68",
    "verdict": "not_covered"
+  },
+  {
+   "at": "2026-12-10T09:39:34Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 12,
+   "ids": [
+    "corpse_history",
+    "direct_sun",
+    "drazzik",
+    "duumma",
+    "eruption",
+    "flora_optics",
+    "gaanok",
+    "gale",
+    "giant_residents",
+    "glass_materials",
+    "horn",
+    "hourbloom",
+    "legacy_sun",
+    "murrowbulb",
+    "sun_lance",
+    "sun_tables",
+    "swim_consumers",
+    "terrain",
+    "thumper",
+    "tracks",
+    "unified_direct_sun"
+   ],
+   "judge": "rm-coverage-judge-1796895574",
+   "judge_fixed": true,
+   "late": [
+    "solar_ovens"
+   ],
+   "new_on_unchanged": 0,
+   "new_unsettled": 1,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "unfixed": 12
+   },
+   "tokens": 943862,
+   "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
   }
  ],
  "history": [
@@ -339,6 +401,18 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-10T09:39:22Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796895444, stage 5, budget 2645118"
+  },
+  {
+   "at": "2026-12-10T09:48:25Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1796895444 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_STILLSAND_DESIGNER_ON_CODEX_DRAFT_LEFT_UNREAD",
@@ -592,6 +666,16 @@
    "run": "rm-role-designercodex-1796893446",
    "stage": 4,
    "summary": "Passed the full Stillsand Cold Reader exam on the current frozen design. Both independent Claude Opus Readers matched all 20 expected verdicts, with zero core false accepts and zero Challenger misses. The separate Control accepted both hydration-selection violations after programmatic removal of the governing leaf and its paraphrase. Recorded the scenario read map and charged all five helper sessions. Runtime acceptance observations remain unrun."
+  },
+  {
+   "at": "2026-12-10T09:48:25Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1796895444",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
   }
  ],
  "runner": "codex",
@@ -701,6 +785,11 @@
     "input_tokens": 2288429,
     "output_tokens": 10934
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796895444",
+   "runner": "codex",
+   "usage": "UNMEASURED"
   }
  ],
  "running": null,
