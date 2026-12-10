@@ -385,7 +385,9 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
                                                         "had_items": True},
                                           "fixers": {item: {"item": item, "unit": "u-fixer", "at": t0 - 3600, "cap": 10,
                                                             "failed": None, "tries": 1, "filed": False}}}}}, f)
-        world = {"games": {"a": (True, "free (stand-in)"), "b": (True, "free (stand-in)")}, "live": []}
+        world = {"games": {"a": (True, "free (stand-in)"), "b": (True, "free (stand-in)"),
+                           "stevedesktop": (False, "remote game held (stand-in)"),
+                           "stevedesktop.b": (False, "remote game held (stand-in)")}, "live": []}
         launched = []
         cfg = dict(SD.load_cfg(), advancing=[mod], ingame_enabled=True, game_instances=["a", "b"],
                    ingame_cap_tokens=30 * SD.T, max_live=4)
@@ -422,7 +424,8 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
         ok_spent = r2.get("decision") == "fixer_spent" and len(launched) == 1
         seed()
         shutil.rmtree(os.path.join(root, "briefs"), ignore_errors=True)
-        world["games"] = {"a": (False, "held by rm-other-run (stand-in)"), "b": (False, "his OWNER hold (stand-in)")}
+        world["games"].update({"a": (False, "held by rm-other-run (stand-in)"),
+                               "b": (False, "his OWNER hold (stand-in)")})
         launched[:] = []
         r3 = tick(1200)
         text = "%s | %s" % (r3.get("why"), r3.get("waits_on"))
