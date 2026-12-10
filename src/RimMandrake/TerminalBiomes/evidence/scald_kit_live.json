@@ -1,0 +1,2579 @@
+{
+ "what": "SCALD_MECHANICS_1 A1-A5 live readings, judged by scald_kit_live.judge",
+ "source_run": "run3.json",
+ "game": "ArchBig",
+ "build": null,
+ "criteria": {
+  "A1": {
+   "verdict": "PASS",
+   "why": "all readings hold",
+   "sha": "e160e86af23961ef0fdc3de7cef64d56b52ea1c5",
+   "at": "2026-12-09T23:30:32",
+   "readings": {
+    "surface_weather": {
+     "1": [
+      [
+       1,
+       "Clear"
+      ],
+      [
+       5001,
+       "RM_ScaldSteam"
+      ]
+     ],
+     "3": [
+      [
+       1,
+       "Clear"
+      ],
+      [
+       2501,
+       "RM_ScaldSteam"
+      ],
+      [
+       32301,
+       "Clear"
+      ],
+      [
+       92301,
+       "RM_ScaldSteam"
+      ]
+     ],
+     "4": [
+      [
+       1,
+       "Clear"
+      ],
+      [
+       2501,
+       "RM_ScaldSteam"
+      ],
+      [
+       61201,
+       "Clear"
+      ]
+     ],
+     "5": [
+      [
+       1,
+       "Clear"
+      ],
+      [
+       2501,
+       "RM_ScaldSteam"
+      ]
+     ],
+     "6": [
+      [
+       1,
+       "Clear"
+      ],
+      [
+       2501,
+       "RM_ScaldSteam"
+      ]
+     ]
+    },
+    "floor_weather": [
+     [
+      1,
+      "Clear"
+     ],
+     [
+      2501,
+      "Clear"
+     ]
+    ],
+    "burst_forced": false,
+    "floor_lock_seen": false,
+    "surface_biome": "RM_TheScald",
+    "floor_biome": "RM_SeabedFloor_TheScald",
+    "lock_on_surface": true,
+    "map_days_watched": 8.37
+   },
+   "run": "run3.json"
+  },
+  "A2": {
+   "verdict": "PASS",
+   "why": "all readings hold",
+   "sha": "e160e86af23961ef0fdc3de7cef64d56b52ea1c5",
+   "at": "2026-12-09T23:30:32",
+   "readings": {
+    "on_vent_accept": true,
+    "on_vent_reason": {
+     "accepted": true
+    },
+    "off_vent_cell": [
+     15,
+     15
+    ],
+    "off_vent_accept": false,
+    "off_vent_reason": "Must be placed on a vent.",
+    "blueprint_vent": [
+     21,
+     71
+    ],
+    "on_vent_cell": [
+     65,
+     59
+    ],
+    "t_start": 1,
+    "condensers": [
+     [
+      65,
+      59
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "water_near_on_vent": 25,
+    "water_near_off_vent": 0,
+    "ticks_run": 61200
+   },
+   "run": "run3.json"
+  },
+  "A3": {
+   "verdict": "FAIL",
+   "why": "1 boil (Saltwater) bodies carry fish",
+   "sha": "e160e86af23961ef0fdc3de7cef64d56b52ea1c5",
+   "at": "2026-12-09T23:23:37",
+   "readings": {
+    "bodies": [
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       11,
+       55
+      ],
+      "type": "Freshwater",
+      "size": 106,
+      "hasFish": true,
+      "commonFish": [
+       "RM_ThuumCatch"
+      ],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       88,
+       15
+      ],
+      "type": "Freshwater",
+      "size": 72,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       9,
+       8
+      ],
+      "type": "Freshwater",
+      "size": 64,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       27,
+       74
+      ],
+      "type": "Freshwater",
+      "size": 63,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       72,
+       60
+      ],
+      "type": "Freshwater",
+      "size": 52,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       25,
+       90
+      ],
+      "type": "Freshwater",
+      "size": 49,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       26,
+       7
+      ],
+      "type": "Freshwater",
+      "size": 47,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       39,
+       0
+      ],
+      "type": "Freshwater",
+      "size": 46,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       33,
+       45
+      ],
+      "type": "Freshwater",
+      "size": 36,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       66,
+       7
+      ],
+      "type": "Freshwater",
+      "size": 35,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       56,
+       23
+      ],
+      "type": "Freshwater",
+      "size": 34,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       92,
+       0
+      ],
+      "type": "Freshwater",
+      "size": 32,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       71,
+       29
+      ],
+      "type": "Freshwater",
+      "size": 32,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       93,
+       76
+      ],
+      "type": "Freshwater",
+      "size": 31,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       45,
+       65
+      ],
+      "type": "Freshwater",
+      "size": 29,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       71,
+       48
+      ],
+      "type": "Freshwater",
+      "size": 26,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       64,
+       84
+      ],
+      "type": "Freshwater",
+      "size": 26,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       16,
+       0
+      ],
+      "type": "Freshwater",
+      "size": 25,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       82,
+       53
+      ],
+      "type": "Freshwater",
+      "size": 25,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       67,
+       80
+      ],
+      "type": "Freshwater",
+      "size": 22,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       25,
+       40
+      ],
+      "type": "Freshwater",
+      "size": 21,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       9,
+       46
+      ],
+      "type": "Freshwater",
+      "size": 19,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       2,
+       29
+      ],
+      "type": "Freshwater",
+      "size": 18,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       68,
+       42
+      ],
+      "type": "Freshwater",
+      "size": 18,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       64,
+       33
+      ],
+      "type": "Freshwater",
+      "size": 17,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       40,
+       38
+      ],
+      "type": "Freshwater",
+      "size": 17,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       82,
+       97
+      ],
+      "type": "Freshwater",
+      "size": 15,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       6,
+       51
+      ],
+      "type": "Freshwater",
+      "size": 12,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       35,
+       68
+      ],
+      "type": "Freshwater",
+      "size": 12,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       51,
+       93
+      ],
+      "type": "Freshwater",
+      "size": 12,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       64,
+       69
+      ],
+      "type": "Freshwater",
+      "size": 10,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       88,
+       94
+      ],
+      "type": "Freshwater",
+      "size": 10,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       29,
+       25
+      ],
+      "type": "Freshwater",
+      "size": 9,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       48,
+       90
+      ],
+      "type": "Freshwater",
+      "size": 9,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       83,
+       18
+      ],
+      "type": "Freshwater",
+      "size": 8,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       23,
+       27
+      ],
+      "type": "Freshwater",
+      "size": 7,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       18,
+       40
+      ],
+      "type": "Freshwater",
+      "size": 7,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       29,
+       61
+      ],
+      "type": "Freshwater",
+      "size": 7,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       31,
+       65
+      ],
+      "type": "Freshwater",
+      "size": 7,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       1,
+       83
+      ],
+      "type": "Freshwater",
+      "size": 7,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       85,
+       14
+      ],
+      "type": "Freshwater",
+      "size": 6,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       0,
+       58
+      ],
+      "type": "Freshwater",
+      "size": 6,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       82,
+       74
+      ],
+      "type": "Freshwater",
+      "size": 6,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       40,
+       3
+      ],
+      "type": "Freshwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       41,
+       7
+      ],
+      "type": "Freshwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       19,
+       23
+      ],
+      "type": "Freshwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       96,
+       29
+      ],
+      "type": "Freshwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       52,
+       3
+      ],
+      "type": "Freshwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       60,
+       11
+      ],
+      "type": "Freshwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       32,
+       27
+      ],
+      "type": "Freshwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       10,
+       38
+      ],
+      "type": "Freshwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       57,
+       72
+      ],
+      "type": "Freshwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       76,
+       77
+      ],
+      "type": "Freshwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       73,
+       88
+      ],
+      "type": "Freshwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       11,
+       27
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       66,
+       47
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       85,
+       58
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       96,
+       62
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       27,
+       65
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       99,
+       70
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       51,
+       71
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       58,
+       71
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       25,
+       73
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       21,
+       92
+      ],
+      "type": "Freshwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       55,
+       5
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       39,
+       7
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       56,
+       7
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       98,
+       7
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       57,
+       8
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       25,
+       10
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       56,
+       10
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       98,
+       10
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       55,
+       11
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       1,
+       34
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       71,
+       38
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       44,
+       41
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       32,
+       44
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       67,
+       46
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       99,
+       46
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       12,
+       47
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       25,
+       47
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       26,
+       48
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       27,
+       49
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       3,
+       52
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       79,
+       53
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       10,
+       54
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       64,
+       54
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       65,
+       55
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       66,
+       56
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       93,
+       59
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       3,
+       62
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       42,
+       63
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       26,
+       66
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       95,
+       71
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldMargin",
+      "cell": [
+       90,
+       82
+      ],
+      "type": "Freshwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       7,
+       51
+      ],
+      "type": "Saltwater",
+      "size": 88,
+      "hasFish": true,
+      "commonFish": [
+       "RM_EeshCatch"
+      ],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       27,
+       66
+      ],
+      "type": "Saltwater",
+      "size": 85,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       67,
+       83
+      ],
+      "type": "Saltwater",
+      "size": 46,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       49,
+       4
+      ],
+      "type": "Saltwater",
+      "size": 40,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       28,
+       42
+      ],
+      "type": "Saltwater",
+      "size": 40,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       66,
+       33
+      ],
+      "type": "Saltwater",
+      "size": 27,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       41,
+       3
+      ],
+      "type": "Saltwater",
+      "size": 17,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       86,
+       15
+      ],
+      "type": "Saltwater",
+      "size": 17,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       92,
+       19
+      ],
+      "type": "Saltwater",
+      "size": 15,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       68,
+       46
+      ],
+      "type": "Saltwater",
+      "size": 15,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       26,
+       91
+      ],
+      "type": "Saltwater",
+      "size": 13,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       33,
+       79
+      ],
+      "type": "Saltwater",
+      "size": 12,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       6,
+       13
+      ],
+      "type": "Saltwater",
+      "size": 7,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       95,
+       27
+      ],
+      "type": "Saltwater",
+      "size": 6,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       65,
+       54
+      ],
+      "type": "Saltwater",
+      "size": 6,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       6,
+       67
+      ],
+      "type": "Saltwater",
+      "size": 6,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       27,
+       8
+      ],
+      "type": "Saltwater",
+      "size": 5,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       9,
+       11
+      ],
+      "type": "Saltwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       69,
+       12
+      ],
+      "type": "Saltwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       57,
+       24
+      ],
+      "type": "Saltwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       85,
+       57
+      ],
+      "type": "Saltwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       66,
+       69
+      ],
+      "type": "Saltwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       90,
+       79
+      ],
+      "type": "Saltwater",
+      "size": 4,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       40,
+       0
+      ],
+      "type": "Saltwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       2,
+       30
+      ],
+      "type": "Saltwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       69,
+       51
+      ],
+      "type": "Saltwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       12,
+       70
+      ],
+      "type": "Saltwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       34,
+       88
+      ],
+      "type": "Saltwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       30,
+       94
+      ],
+      "type": "Saltwater",
+      "size": 3,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       68,
+       15
+      ],
+      "type": "Saltwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       84,
+       55
+      ],
+      "type": "Saltwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       46,
+       66
+      ],
+      "type": "Saltwater",
+      "size": 2,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       39,
+       40
+      ],
+      "type": "Saltwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       34,
+       55
+      ],
+      "type": "Saltwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       72,
+       63
+      ],
+      "type": "Saltwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       69,
+       64
+      ],
+      "type": "Saltwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       22,
+       71
+      ],
+      "type": "Saltwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       88,
+       80
+      ],
+      "type": "Saltwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     },
+     {
+      "terrain": "RM_ScaldWaterOceanShallow",
+      "cell": [
+       83,
+       99
+      ],
+      "type": "Saltwater",
+      "size": 1,
+      "hasFish": false,
+      "commonFish": [],
+      "uncommonFish": [],
+      "population": 20.0
+     }
+    ],
+    "boil_bodies_read": 39,
+    "boil_bodies_with_fish": 1,
+    "margin_bodies": 95,
+    "margin_bodies_with_fish": 1,
+    "tile_max_fish": 40.0,
+    "zone": {
+     "label": null,
+     "cells": null,
+     "fishableCells": null,
+     "shouldFishNow": null,
+     "whyNot": null
+    },
+    "zone_cells": 0,
+    "zone_terrain": "RM_ScaldMargin",
+    "fisher": "Human9111",
+    "job": "{'success': True, 'accepted': True, 'interruptibleBefore': True, 'requestedJobDef': 'Fish', 'afterJobDef': 'Fish', 'nowRunningRequested': True, 'ticksElapsed': 0, 'pausedDuringWait': True, 'waitEnded': 'paused', 'queueLength': 0, 'operation': {'OperationId': 'op_14c3f1ffe88c4af18da632e9c566ca42', 'S",
+    "caught": [],
+    "fish_before": {},
+    "fish_after": {}
+   },
+   "run": "run2.json"
+  },
+  "A4": {
+   "verdict": "PASS",
+   "why": "all readings hold",
+   "sha": "e160e86af23961ef0fdc3de7cef64d56b52ea1c5",
+   "at": "2026-12-09T23:30:32",
+   "readings": {
+    "wrecks_generated": 4,
+    "wreck_generated": true,
+    "wreck": {
+     "id": "RM_ScaldFloorWreckHull18137",
+     "cell": [
+      88,
+      32
+     ],
+     "terrain": "RM_SeaFloorGround",
+     "staging": "boil ring r3..7 painted"
+    },
+    "salvager": "Human20611",
+    "burns_before": 0,
+    "job": "{'success': True, 'accepted': True, 'interruptibleBefore': True, 'requestedJobDef': 'Deconstruct', 'afterJobDef': 'Deconstruct', 'nowRunningRequested': True, 'ticksElapsed': 0, 'pausedDuringWait': Tru",
+    "path": [
+     [
+      [
+       81,
+       32
+      ],
+      "RM_ScaldWaterOceanShallow",
+      0
+     ],
+     [
+      [
+       83,
+       32
+      ],
+      "RM_ScaldWaterOceanShallow",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      [
+       87,
+       32
+      ],
+      "RM_SeaFloorGround",
+      0
+     ],
+     [
+      "crossing",
+      2,
+      true,
+      0
+     ],
+     [
+      "crossing",
+      3,
+      true,
+      0
+     ],
+     [
+      "crossing",
+      4,
+      true,
+      1
+     ]
+    ],
+    "wreck_gone": true,
+    "yield": {
+     "Steel": 23,
+     "Plasteel": 5,
+     "ComponentIndustrial": 1
+    },
+    "crossings": 4,
+    "burns": 1
+   },
+   "run": "run3.json"
+  },
+  "A5": {
+   "verdict": "PASS",
+   "why": "all readings hold",
+   "sha": "e160e86af23961ef0fdc3de7cef64d56b52ea1c5",
+   "at": "2026-12-09T23:30:32",
+   "readings": {
+    "gather": [
+     {
+      "id": "RM_Noohm18011",
+      "before": 4.1,
+      "after": 2.8
+     },
+     {
+      "id": "RM_Noohm18012",
+      "before": 4.2,
+      "after": 4.1
+     },
+     {
+      "id": "RM_Noohm18024",
+      "before": 5.1,
+      "after": 4.0
+     },
+     {
+      "id": "RM_Noohm18025",
+      "before": 7.2,
+      "after": 4.1
+     },
+     {
+      "id": "RM_Noohm18042",
+      "before": 12.4,
+      "after": 3.2
+     },
+     {
+      "id": "RM_Noohm18043",
+      "before": 16.3,
+      "after": 5.0
+     },
+     {
+      "id": "RM_Noohm18044",
+      "before": 28.3,
+      "after": 17.3
+     },
+     {
+      "id": "RM_Noohm18116",
+      "before": 4.1,
+      "after": 3.2
+     }
+    ],
+    "phases": [
+     [
+      1,
+      0,
+      "-1"
+     ],
+     [
+      12501,
+      1,
+      "17989"
+     ],
+     [
+      13401,
+      2,
+      "17989"
+     ],
+     [
+      13701,
+      0,
+      "-1"
+     ],
+     [
+      21201,
+      1,
+      "17990"
+     ],
+     [
+      23601,
+      2,
+      "17990"
+     ],
+     [
+      26101,
+      0,
+      "-1"
+     ],
+     [
+      31101,
+      1,
+      "17991"
+     ],
+     [
+      33801,
+      2,
+      "17991"
+     ],
+     [
+      36301,
+      0,
+      "-1"
+     ],
+     [
+      46301,
+      1,
+      "17991"
+     ],
+     [
+      48401,
+      2,
+      "17991"
+     ],
+     [
+      50901,
+      0,
+      "-1"
+     ],
+     [
+      58401,
+      1,
+      "17990"
+     ],
+     [
+      58701,
+      2,
+      "17990"
+     ],
+     [
+      61201,
+      0,
+      "-1"
+     ],
+     [
+      66201,
+      1,
+      "17989"
+     ],
+     [
+      67401,
+      2,
+      "17989"
+     ],
+     [
+      69901,
+      0,
+      "-1"
+     ],
+     [
+      77401,
+      1,
+      "17991"
+     ],
+     [
+      77701,
+      2,
+      "17991"
+     ],
+     [
+      80201,
+      0,
+      "-1"
+     ],
+     [
+      87701,
+      1,
+      "17990"
+     ],
+     [
+      89801,
+      2,
+      "17990"
+     ],
+     [
+      92301,
+      0,
+      "-1"
+     ]
+    ],
+    "warned_vent": [
+     21,
+     71
+    ],
+    "warning_read_span": [
+     12501,
+     13101
+    ],
+    "tether": {
+     "id": "RM_Noohm19925",
+     "cell": [
+      65,
+      45
+     ],
+     "start": 14.0,
+     "t": 13401,
+     "track": [
+      [
+       0,
+       14.0
+      ],
+      [
+       300,
+       10.0
+      ]
+     ],
+     "end": 10.0
+    }
+   },
+   "run": "run3.json"
+  }
+ }
+}

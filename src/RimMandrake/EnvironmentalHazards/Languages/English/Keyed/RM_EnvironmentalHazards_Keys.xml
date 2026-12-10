@@ -55,4 +55,16 @@
   <RM_ThornbugCalm>Calm</RM_ThornbugCalm>
   <RM_ThornbugDry>too frightened to yield</RM_ThornbugDry>
 
+  <!-- SCALD_MECHANICS_1 A2 (live 2026-12-09): these keys were in no Keyed file, so the player saw the raw key
+       (pseudo-text in dev mode). Guard: src/RimMandrake/Utils/selftest_envhazards_keyed.py. -->
+  <!-- RM_PlaceWorker_OnRequiredVentComp: the refusal when a vent-locked condenser is placed off its vent. -->
+  <RM_MustPlaceOnRequiredVent>Must be placed on a vent.</RM_MustPlaceOnRequiredVent>
+  <!-- RM_CompResourceCondenser inspect lines. -->
+  <RM_CondenserOffVent>Not on a vent: condensing nothing.</RM_CondenserOffVent>
+  <RM_CondenserProgress>Condensing</RM_CondenserProgress>
+  <!-- RM_MapComponent_LivingRegrowth: the Message before a mined-out living-wood cell regrows over whoever stands in it. -->
+  <RM_LivingRegrowthCreak>The living wood creaks: a mined-out passage is closing. Anyone still inside will be crushed.</RM_LivingRegrowthCreak>
+  <!-- RM_CompWorkedLottery inspect line; the fuse ticks left follow the colon. -->
+  <RM_LotteryTrapArmed>Trap armed, fuse ticks left</RM_LotteryTrapArmed>
+
 </LanguageData>
