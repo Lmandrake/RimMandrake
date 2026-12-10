@@ -83,6 +83,8 @@ def brief_block(it, runner=None):
         page, tests, state = pg.get(p, (None, None, "UNREADABLE"))
         rows.append("   - %s; its page: %s; its tests: %s (%s)" % (p, page or "no page reads it (NO PAGE or could not "
                                                                      "look)", tests or "none named", state))
+    import visit_fix_reads as VFR
+    extra = VFR.brief(it.get("effect") if isinstance(it, dict) else getattr(it, "effect", None))
     return """
 You are the FRESH READER of a fix (CLAUDE.md §Code is clean when its promises are tested). You are not {maker}, the run
 that made the fix. Read only these, as they stand on origin/main:
@@ -103,7 +105,7 @@ or tickets that led to it: judge each file against its page and its tests. Read 
   documented command makes is polish. Flag only when you can name the call site, the command or the failure that
   happened that makes the input; else keep the hardening and `mark-clean`.
 Publish the changed review record shard under `infrastructure/state/code_review/` before closing the reader ticket.
-""".format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)")
+""".format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)") + extra
 
 
 @contextlib.contextmanager

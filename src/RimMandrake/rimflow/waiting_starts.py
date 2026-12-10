@@ -74,12 +74,15 @@ def rank(offer, snap):
     left=left if number(left) and left >= 0 else 1e9
     first=offer.get('first_at', offer.get('at', snap.get('at',0)))
     first=first if number(first) else snap.get('at',0)
-    return dict(rank=cls,rank_kind=kind,stages_left=left,first_at=first,unread_facts=unread,
+    live_loop = bool(offer.get('live_loop') or (cls == 'A' and kind in ('judge', 'repair') and not offer.get('paperwork')
+                     and offer.get('kind') != 'fresh_reader'))
+    start_priority = 0 if offer.get('emergency') else 1 if live_loop else 2
+    return dict(start_priority=start_priority,rank=cls,rank_kind=kind,stages_left=left,first_at=first,unread_facts=unread,
                 rank_why='; '.join(unread) if unread else str(impact))
 
 
 def key(row):
-    return (row['rank'], KINDS.index(row['rank_kind']),row['stages_left'],row['first_at'],row.get('item',''))
+    return (row.get('start_priority', 2), row['rank'], KINDS.index(row['rank_kind']),row['stages_left'],row['first_at'],row.get('item',''))
 
 
 def project(offer, snap):
@@ -101,9 +104,12 @@ def project(offer, snap):
         if blocked: facts['blocked_mods']=blocked
     # A design coverage judge holds only a design, even though the kind tie-break remains judge.
     design=offer.get('work') == 'design' or offer.get('stage') in ('design','designer','coverage','design_lock')
-    if not design and kind in ('judge','repair','fresh_reader') and mod:
+    in_live_loop = offer.get('stage') == 'in_game' and offer.get('needs') in ('bridge', 'game-up')
+    if not design and (kind in ('judge','repair','fresh_reader') or in_live_loop) and mod:
         live=[r['unit'] for r in snap.get('runs') or [] if r.get('mod')==mod and r.get('builder') and not r.get('ended')]
-        if live: facts['live_holders']=live
+        if live:
+            facts['live_holders']=live
+            if in_live_loop and kind != 'fresh_reader': out['live_loop']=True
         elif snap.get('runs') is None: facts.setdefault('unread',[]).append('live holders of '+mod)
     if design: facts['design_only']=True
     elif mod: facts['mod_stage']=mod

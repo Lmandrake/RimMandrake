@@ -307,7 +307,9 @@ def mod_built(root, mod):
     """-> mod_built.read(root, mod) on the clone's HEAD; COULD NOT LOOK (never BUILT) when the reader itself fails."""
     try:
         import mod_built as MB
-        return MB.read(root, mod)
+        import visit_fix_reads as VFR
+        import maturation as M
+        return VFR.defer_census(root, mod, MB.read(root, mod), M.load(root, mod) or {})
     except Exception as e:      # noqa: BLE001  could not look is never built
         return {"state": "COULD NOT LOOK", "faults": [], "notes": [], "why": "%s: %s" % (type(e).__name__, e)}
 

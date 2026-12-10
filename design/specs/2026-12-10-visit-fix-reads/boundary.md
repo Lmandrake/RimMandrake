@@ -1,0 +1,23 @@
+# Visit fix reads beside the visit
+
+Design: `design/specs/2026-12-10-lean-live-visits/design.md`, Part F.
+Code: `src/RimMandrake/rimflow/visit_fix_reads.py`, `src/RimMandrake/rimflow/maturation.py`,
+`src/RimMandrake/rimflow/fresh_reader.py`, `src/RimMandrake/rimflow/report_cards.py`,
+`src/RimMandrake/rimflow/waiting_starts.py`, `src/RimMandrake/rimflow/work_router.py`.
+Tests: `src/RimMandrake/rimflow/selftest_visit_fix_reads.py`.
+
+## PROMISES
+
+- **visit_row_queues_independent_read.** Recording a landed mod fix offers its own read through the existing ticket lane. The deterministic ticket has no provider order. The read does not wait for a finished visit or a steward slot. Repeated records retain one job.
+- **paperwork_holds_tag_not_visit.** An owed fresh read of a tested fix leaves the Stage 6 exit met and stays visible as pass paperwork. The pass tag refuses while any visit fix lacks its independent read. A stale census alone also holds the tag, while walk preparation continues. Actual failures, broken mod files and unread evidence remain failures.
+- **completed_read_clears_debt.** A read job records sound only after the existing fresh-reader evidence check passes; a missing reading clears nothing. The job also brings the build census up to date.
+- **live_loop_first_after_emergency.** An emergency repair starts first. A live judge, repair or retest starts before a build and a paperwork read, including reads of fixes made during a live visit. Existing capacity and stop gates bind.
+- **passing_visit_stays_green.** A visit with passing checks and no mod fix still meets its exit.
+
+## Offline simulation: yes
+
+Temporary mod records and the recorded UtilityCreatures visit decide queue discovery and pass paperwork. A fake filing command observes the exact production enqueue arguments. Router replay uses the existing route function and recorded dependency facts; no game or account state changes.
+
+## Use and recovery
+
+`visit_fix_reads.py sync <Mod>` queues outstanding visit reads. `visit-row` calls the same discovery when a fix is recorded. A failed filing is reported and the next sync retries the deterministic job. A worker reads the fixed files and runs `visit_fix_reads.py complete <Mod> <visit> <sha>` after the independent read and census update. The normal lane chooses the provider. The pass tag reads all visit paperwork again; no switch disables this rule.

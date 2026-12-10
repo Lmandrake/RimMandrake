@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-10-visit-fix-reads/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_visit_fix_reads.py"
+}

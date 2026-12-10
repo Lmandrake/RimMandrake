@@ -663,6 +663,9 @@ def offer_rows(items, status, state, cfg, now, errors):
                      codex_kind=kind, needs=it.needs, is_review=bool(NMR.is_review(it)),
                      read_only=read_only or FR.is_reader(it) or NMR.is_review(it) or iid.startswith(OR.TICKET_PREFIX),
                      host_no=view.get("host_no") or {})
+        if str(it.effect or "").startswith("cmd:python3 src/RimMandrake/rimflow/visit_fix_reads.py holds "):
+            offer.update(kind="fresh_reader", fresh_reader=True, blind=True, paperwork=True,
+                         impact={"mod_stage": mwd.get("mod") or "visit fix"})
         if sys_name:
             offer["system"] = sys_name
         if view.get("reserved"):

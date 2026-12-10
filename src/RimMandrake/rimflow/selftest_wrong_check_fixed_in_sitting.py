@@ -234,7 +234,8 @@ def t_mod_fixed_in_sitting_counts():
     own = ingame(mod_fixed(), reviews=review(reader=FIXER), name="mf_own")
     nored = ingame(mod_fixed(dict(MOD_FIX, red={"cmd": "python3 tests/flow.py", "rc": 0})), reviews=review(),
                    name="mf_nored")
-    owed = all(x["state"] == "not_met" and x.get("fix_readers_owed") for x in (none_, unsound, own))
+    owed = (all(x["state"] == "met" and x.get("fix_readers_owed") for x in (none_, own))
+            and unsound["state"] == "not_met" and unsound.get("fix_readers_owed"))
     return (good["state"] == "met" and good["lines"]["c1"]["count"] == "pass" and good["lines"]["c1"].get("mod_fix")
             and owed and nored["lines"]["c1"]["count"] == "mod"), (good["why"], none_["why"], own["why"], nored["why"])
 

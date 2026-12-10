@@ -6119,6 +6119,13 @@ def tag_pass(root, mod, version, paths=None, *, slender=False):
 
     def fail(step, why):
         return {"untagged": {"name": name, "step": step, "why": why, "retry": retry}}
+    import visit_fix_reads as VFR
+    try:
+        paperwork = VFR.paperwork(root, mod)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return fail("paperwork", "visit paperwork could not be read: %s" % exc)
+    if paperwork:
+        return fail("paperwork", "; ".join(paperwork))
     why = _not_own_repo(root)
     if why:
         return fail("land", "%s: nothing is committed, tagged or pushed" % why)
@@ -6493,7 +6500,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         tt, _ = read_json(root, mod, "version/test_table.json")
     base = "%s/visit_%d" % (INGAME_DIR, n)
     d = os.path.join(mod_dir(root, mod), base)
-    out = {"visit": n, "record": rel(mod, base), "why": [], "rows": {}}
+    out = {"visit": n, "record": rel(mod, base), "why": [], "paperwork_why": [], "rows": {}}
     summary = read_text(root, mod, base + "/SUMMARY.md")
     early, early_after, early_problem = [], [], None
     try:
@@ -6650,10 +6657,10 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                 sound.append(c)
             elif rs["state"] == "ended":
                 out.setdefault("fix_chain_ended", []).append(c)
-                why.append(rwhy)
+                out["paperwork_why"].append(rwhy)
             else:
                 owed.append({"check": None, "fix": c, "why": rwhy})
-                why.append("the mod change %s landed while the mod stood at his walk and owes one fresh reader (%s): a run "
+                (why if rs["state"] == "unsound" else out["paperwork_why"]).append("the mod change %s landed while the mod stood at his walk and owes one fresh reader (%s): a run "
                            "that did not make it reads only that commit, once, and writes %s/%s" % (
                                c, rwhy, rel(mod, base), FIX_REVIEWS))
     except OSError as e:
@@ -6704,10 +6711,10 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                 sound.append(mf.get("commit"))
             elif rs["state"] == "ended":
                 out.setdefault("fix_chain_ended", []).append(mf.get("commit"))
-                why.append("in-game check %s: %s" % (t, rwhy))
+                out["paperwork_why"].append("in-game check %s: %s" % (t, rwhy))
             else:
                 owed.append({"check": t, "fix": mf.get("commit"), "why": rwhy})
-                why.append("in-game check %s: the mod fix %s made in the sitting owes one fresh reader (%s): a run that "
+                (why if rs["state"] == "unsound" else out["paperwork_why"]).append("in-game check %s: the mod fix %s made in the sitting owes one fresh reader (%s): a run that "
                            "did not make the fix reads only that fix, once, and writes %s/%s" % (
                                t, mf.get("commit"), rwhy, rel(mod, base), FIX_REVIEWS))
         if k is not None:
@@ -6796,10 +6803,10 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                     sound.append(key)
                 elif rs["state"] == "ended":
                     out.setdefault("fix_chain_ended", []).append(key)
-                    why.append(rs["why"])
+                    out["paperwork_why"].append(rs["why"])
                 else:
                     owed.append({"check": None, "fix": key, "why": rs["why"]})
-                    why.append("the mod fix %s was fixed by its reader in visit %d and owes one fresh validator (%s): a "
+                    (why if rs["state"] == "unsound" else out["paperwork_why"]).append("the mod fix %s was fixed by its reader in visit %d and owes one fresh validator (%s): a "
                                "run that made neither fix reads only that commit, once, and writes %s/%s" % (
                                    key, k, rs["why"], rel(mod, base), FIX_REVIEWS))
     except (OSError, ValueError) as e:
@@ -6906,17 +6913,16 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         twins = WT.save_why(native_to_here(sv))
         if twins:
             why.append(twins)
-    if DRIVER_SAYS_FALSE in why and sound and not owed:
-        # a driver whose visit holds a mod fix writes false for its owed fresh reader; with every such reader sound, the
-        # false is that reader, now done, and only the file checks decide (the blind cycle's rule, owner 2026-11-20;
-        # FlowWorks visit 13, 2026-11-25: RIMMANDRAKE_READ_VISIT_DRIVER_FALSE_AS_OWED_FIX_READER)
+    if DRIVER_SAYS_FALSE in why and (sound or owed):
+        # A driver's false caused by fix paperwork does not hold walk preparation. Real failed checks and unsound
+        # reviews retain their own reasons above. Pending reads hold the pass tag (lean visits, Part F).
         why.remove(DRIVER_SAYS_FALSE)
         out["driver_false_read_as_fix_reader"] = True
     out["state"] = "not_met" if why else "met"
     if not why:
         if out.get("driver_false_read_as_fix_reader"):
-            why.append("the driver's block says exit_met false, read as the owed fix reader, now done: %d mod fix(es) "
-                       "each read sound by one fresh reader (%s)" % (len(sound), ", ".join(str(c)[:10] for c in sound[:6])))
+            why.append("the driver's exit_met false records fix paperwork: %d mod fix(es) read sound; %d read(s) "
+                       "hold the pass tag" % (len(sound), len(owed)))
         nc = sorted(t for t, ln in lines_.items() if ln["count"] == "not_counted")
         hw = sorted(t for t, ln in lines_.items() if ln["count"] == "his_walk")
         rep = sorted(t for t, ln in lines_.items() if ln["count"] == "pass" and ln.get("repair"))
@@ -7852,6 +7858,13 @@ def record_visit_row(root, mod, n, row, by="BENCH"):
         text = fh.read()
         fh.write(("\n" if text and not text.endswith("\n") else "") + json.dumps(r, ensure_ascii=False, sort_keys=True)
                  + "\n")
+    if isinstance(r.get("mod_fix"), dict):
+        import visit_fix_reads as VFR
+        try:
+            VFR.enqueue(root, mod, n)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print("visit fix read enqueue failed: %s; retry: python3 src/RimMandrake/rimflow/visit_fix_reads.py sync %s" %
+                  (exc, mod), file=sys.stderr)
     return r
 
 
@@ -8089,7 +8102,7 @@ def open_fix_set(root, mod, n, ex, version, tt=None):
         if owed is None and n > 1:
             owed = read_ingame_exit(root, mod, n - 1, tt).get("fix_readers_owed")
         for o in owed or []:
-            items.append({"source": "fresh_read", "ref": "%s (%s)" % (o.get("fix"), o.get("check")), "blocks": True,
+            items.append({"source": "fresh_read", "ref": "%s (%s)" % (o.get("fix"), o.get("check")), "blocks": False,
                           "what": "the mod fix %s of %s owes a fresh reader: %s" % (o.get("fix"), o.get("check"),
                                                                                      o.get("why"))})
     except Exception as e:      # noqa: BLE001  could not look is never free
