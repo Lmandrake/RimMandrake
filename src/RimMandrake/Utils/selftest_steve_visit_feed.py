@@ -10,6 +10,8 @@ The fixtures are selftest_steve_idle_takeable.py's (temp dirs; nothing live is r
 runs as it is: the owner's hold, the job schema, the duplicate check, the pending record."""
 import json
 import os
+import shutil
+import sqlite3
 import sys
 import time
 from pathlib import Path
@@ -34,12 +36,23 @@ def check(cond, msg):
 _reset = F.reset
 
 
+SEEDED = F.TMP / "control_seeded.db"
+
+
 def reset():
-    """selftest_steve_idle_takeable's clean lane, with the control store made (the owner-hold list reads from it)."""
+    """selftest_steve_idle_takeable's clean lane, with the control store made (the owner-hold list reads from it). The
+    store is made and seeded once, then copied: a seeding per reset cost about 5 s, over 4 minutes a run."""
     _reset()
     sys.path.insert(0, str(HERE.parent / "rimflow"))
     import control
-    control.init(os.environ["RM_CONTROL_DB"])
+    if not SEEDED.is_file():
+        control.init(str(SEEDED))
+        con = sqlite3.connect(str(SEEDED))
+        con.execute("PRAGMA wal_checkpoint(TRUNCATE)")      # the whole store in the one file that is copied
+        con.close()
+    db = Path(os.environ["RM_CONTROL_DB"])
+    db.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(str(SEEDED), str(db))
 
 
 F.reset = reset
