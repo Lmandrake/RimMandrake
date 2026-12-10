@@ -207,6 +207,42 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(set(cells), {(cx, cz) for cx in range(x, x+w) for cz in range(z, z+h)
                                      if cx in (x, x+w-1) or cz in (z, z+h-1)})
 
+    def test_save_excludes_the_forced_weather_control(self):
+        import range_live
+        from types import SimpleNamespace
+        events = []
+        class Session:
+            _saves = '/test/saves'
+            id = 'driver'
+            W = SimpleNamespace(stage_made=lambda *args: None)
+            def _look(self, tool, **args):
+                events.append(tool + ':' + args.get('action', ''))
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100}
+            def _fixture_sha(self, save): return 'hash', None
+        driver = range_live.LibraryDriver(Session(), {})
+        driver.quiet = lambda *args: events.append('quiet')
+        driver.save('range')
+        self.assertLess(events.index('jawa/calm_profile:leave'), events.index('rimworld/save_game:'))
+        self.assertGreater(events.index('quiet'), events.index('rimworld/save_game:'))
+
+    def test_need_reader_releases_only_its_own_bay(self):
+        import range_live, json
+        class Session:
+            id = 'driver'
+            armed = None
+            def _look(self, tool, **args):
+                if tool == 'jawa/range_environment':
+                    return {'success': True, 'timePinned': True, 'temperaturePinned': True}
+                if tool == 'jawa/list_pawns':
+                    return {'success': True, 'pawns': [{'id': 'Active', 'x': 12, 'z': 12}, {'id': 'Other', 'x': 99, 'z': 99}]}
+                self.armed = json.loads(args['spec'])
+                return {'success': True, 'armed': True}
+        session = Session()
+        specification = spec()
+        scene = dict(specification['scenes'][0], reads_needs=True)
+        range_live.LibraryDriver(session, specification).quiet(scene)
+        self.assertEqual(session.armed.get('holdNeeds'), 'Other')
+
     def test_report_cards_reads_rehearsal(self):
         import sys
         from unittest.mock import patch
@@ -290,25 +326,18 @@ def t_test_settings_read_uses_saved_state_and_localizes_all_off_error():
 
 
 def main():
-    t_test_null_names_interferers()
-    t_test_fire_bays_are_separated()
-    t_test_fingerprint_changes()
-    t_test_rehearsal_records_each_bar()
-    t_test_failed_null_never_runs_scene()
-    t_test_gate_requires_current_saved_rehearsals()
-    t_test_interferer_refuses_before_stage()
-    t_test_manifest_and_independent_observations_match_live_plan()
-    t_test_real_stages_place_their_cast_without_running_the_simulation()
-    t_test_stage_state_survives_json_and_read_never_calls_stage()
-    t_test_settings_read_uses_saved_state_and_localizes_all_off_error()
-    RangeTests('test_saved_range_is_not_staged_again').debug()
-    RangeTests('test_open_checks_interferers_before_calm').debug()
-    RangeTests('test_visit_uses_saved_stages_only').debug()
-    RangeTests('test_snapshot_reads_recorded_weather_shape').debug()
-    RangeTests('test_report_cards_reads_rehearsal').debug()
-    RangeTests('test_wsl_scene_connect_uses_relay').debug()
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(RangeTests)
+    result = unittest.TextTestRunner().run(suite)
+    if not result.wasSuccessful():
+        return 1
+    for name in ('test_manifest_and_independent_observations_match_live_plan',
+                 'test_real_stages_place_their_cast_without_running_the_simulation',
+                 'test_stage_state_survives_json_and_read_never_calls_stage',
+                 'test_settings_read_uses_saved_state_and_localizes_all_off_error'):
+        _utility_case(name)
     print('PASS quiet range boundary and adapter checks')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

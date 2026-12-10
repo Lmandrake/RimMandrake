@@ -85,3 +85,11 @@ Live integration regressions in the range selftest:
 **test_null_log_excludes_startup_but_names_new_errors**, and
 **test_wall_plan_closes_every_bay_cell**.
 The null comparison also reports a thing removed during the interval.
+
+**test_save_excludes_the_forced_weather_control** checks that a save excludes
+the temporary forced-weather condition. The driver re-arms quiet settings after
+saving, with the game paused throughout.
+
+**test_need_reader_releases_only_its_own_bay** checks that a need-reading
+scene releases its actors' needs while other bays keep frozen needs.
+The selftest runner discovers every RangeTests method before the adapter cases.

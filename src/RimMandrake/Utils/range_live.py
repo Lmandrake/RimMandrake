@@ -107,6 +107,7 @@ class LibraryDriver:
         self.loaded_defs = None
         self.log_seen = {}
         self.expected_pins = None
+        self.active_scene = None
 
     def call(self, tool, **args):
         out = self.s._look(tool, **args)
@@ -174,6 +175,7 @@ class LibraryDriver:
         self.loaded_defs = actual
 
     def quiet(self, scene=None):
+        self.active_scene = scene
         disturbances = set((scene or {}).get('disturbs', []))
         out = self.call('jawa/range_environment', action='arm', time='time' not in disturbances,
                         temperature='temperature' not in disturbances)
@@ -186,10 +188,14 @@ class LibraryDriver:
         spec = dict(profile='standard', version=1, clear=False, weather='Clear')
         if 'weather' in disturbances:
             spec['except'] = 'weather'
-        if not (scene or {}).get('reads_needs'):
-            spec['holdNeeds'] = ','.join(str(p['id']) for p in ps)
-        else:
-            spec['except'] = ','.join(filter(None, [spec.get('except'), 'needs_hold']))
+        held = ps
+        if (scene or {}).get('reads_needs'):
+            bay = next(b for b in R.layout(self.spec['scenes']) if b['name'] == scene['name'])
+            x, z, w, h = bay['rect']
+            if any(not isinstance(p.get('x'), (int, float)) or not isinstance(p.get('z'), (int, float)) for p in ps):
+                raise R.RangeFault('cast position unread while releasing the active bay needs')
+            held = [p for p in ps if not (x < p['x'] < x+w-1 and z < p['z'] < z+h-1)]
+        spec['holdNeeds'] = ','.join(str(p['id']) for p in held)
         calm = self.call('jawa/calm_profile', action='arm', driver=self.s.id, spec=json.dumps(spec))
         if calm.get('success') is not True:
             raise R.RangeFault('calm profile unread')
@@ -232,7 +238,12 @@ class LibraryDriver:
 
     def save(self, save):
         self.call('rimworld/pause_game', pause=True)
-        self.call('rimworld/save_game', saveName=save)
+        # A forced-weather condition is scribed into the map. Leave it out of the fixture.
+        self.call('jawa/calm_profile', action='leave', driver=self.s.id)
+        try:
+            self.call('rimworld/save_game', saveName=save)
+        finally:
+            self.quiet(self.active_scene)
         import scene_stations
         info = self.call('jawa/map_info')
         stage = scene_stations.Stage(save, 'settlement', (int(info['sizeX']), int(info['sizeZ'])))

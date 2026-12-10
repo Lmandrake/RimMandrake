@@ -71,9 +71,12 @@ def prove(game, mod, make=True):
                 report['planted_null']['state'] == 'SITE' and
                 any('fire' in x for x in report['planted_null']['interferers']))
             driver.load(save)
-            driver.quiet(dict(disturbs=['time', 'temperature']))
+            driver.quiet(dict(disturbs=['time', 'temperature', 'weather']))
             pins = driver.call('jawa/range_environment', action='read')
             report['checks']['declared_disturbance_unpins'] = not pins['timePinned'] and not pins['temperaturePinned']
+            weather = driver.call('jawa/weather_get')
+            report['checks']['saved_range_has_no_forced_weather'] = not any(
+                row.get('def') == 'WeatherController' for row in weather.get('conditions', []))
             report['state'] = 'PASS' if all(report['checks'].values()) else 'FAIL'
         finally:
             driver.close()
