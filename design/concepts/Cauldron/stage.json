@@ -1,6 +1,5 @@
 {
  "aliases": [],
- "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: 2 not_covered verdicts (limit 2); judging stopped on Cauldron (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -204,6 +203,17 @@
   "reserve": 60000,
   "spent": 3908333
  },
+ "coverage_releases": [
+  {
+   "at": "2026-12-10T09:54:51Z",
+   "judges_at": [
+    "rm-coverage-judge-1794838039",
+    "rm-coverage-judge-1794844087"
+   ],
+   "rounds_at": 2,
+   "why": "Conductor, 2:00 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: the two not_covered verdicts that trip the limit are of 2026-11-16 (12 and 14 gaps; the last 8 all judged sound). The Designer redid stage 3 and stage 4 tonight (b6e7645908 and run rm-role-designercodex-1796893851), so no verdict has read the present tree, sheet and scenes. One look on the new inputs. lost: one judge run if it refuses again; undo: ./pipe off Cauldron."
+  }
+ ],
  "coverage_rounds": [
   {
    "at": "2026-11-16T14:07:19Z",
@@ -312,10 +322,6 @@
    "verdict": "not_covered"
   }
  ],
- "coverage_stop": {
-  "at": "2026-12-10T09:49:58Z",
-  "why": "2 not_covered verdicts (limit 2)"
- },
  "history": [
   {
    "at": "2026-11-16T01:30:42Z",
@@ -700,6 +706,12 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designercodex-1796896105 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
+  },
+  {
+   "at": "2026-12-10T09:54:51Z",
+   "stage": 5,
+   "what": "coverage_release",
+   "why": "Conductor, 2:00 AM PST 2026-12-10, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: the two not_covered verdicts that trip the limit are of 2026-11-16 (12 and 14 gaps; the last 8 all judged sound). The Designer redid stage 3 and stage 4 tonight (b6e7645908 and run rm-role-designercodex-1796893851), so no verdict has read the present tree, sheet and scenes. One look on the new inputs. lost: one judge run if it refuses again; undo: ./pipe off Cauldron."
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CAULDRON_DESIGNER_ON_CODEX_RANKED_SECOND",
@@ -1099,5 +1111,5 @@
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "blocked"
+ "status": "ready"
 }
