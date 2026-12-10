@@ -72,7 +72,8 @@ for k, v in WRONG.items():
 ABSENT = {
     "infrastructure/agents/CHARTER.md": ["File a ticket only for a fix that is not small."],
     "src/RimMandrake/rimflow/roles/designer.md": ["The Conductor cannot supply these",
-                                                  "first-touch certification stay his"],
+                                                  "first-touch certification stay his",
+                                                  "first-touch certification stay the user's"],
 }
 for a in AGENTS:
     ABSENT.setdefault(a, []).append("Do not pick up more work.")

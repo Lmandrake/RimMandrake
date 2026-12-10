@@ -53,7 +53,7 @@ def main():
     # since the six-acts ruling (e2ea372ebf, 2026-11-19) first-touch certification is the Conductor window's act
     check(re.search(r"first-touch certification is (?:(?:his|the user's) or )?the Conductor window's act", para) is not None,
           "first-touch certification is his or the Conductor window's act, never another agent's")
-    check("If he has picked none, ask at stage 2" not in para,
+    check(re.search(r"If (?:he|the user) has picked none, ask at stage 2", para) is None,
           "no bare 'ask at stage 2' that would re-ask a settled delegated flagship")
     print("%d check(s) failed" % len(FAILS) if FAILS else "all checks passed")
     return 1 if FAILS else 0
