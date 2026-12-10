@@ -19,5 +19,5 @@ Nice=10
 MemoryMax=256M
 # Danger: a hung PowerShell or Drive call blocks every later copy (systemd starts no second run of a oneshot). The program
 # cuts each PowerShell call at 300 s (status_mirror.PS_TIMEOUT_S); two calls per run.
-# budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=UNMEASURED before the first run (PowerShell start ~1-2 s)
+# budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=1.7s (one measured run on Archmagi 2026-12-09: three pages copied through PowerShell)
 TimeoutStartSec=900
