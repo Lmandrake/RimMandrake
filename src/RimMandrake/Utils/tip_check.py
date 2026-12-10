@@ -331,7 +331,7 @@ def _parent(top, sha_):
     r = P.run(top, "rev-parse", "--verify", sha_ + "~1", check=False)
     got = (r.stdout or "").strip()
     if r.returncode or not got:
-        return None, "the parent of %s could not be read: %s" % (sha_[:12], (r.stderr or "no output").strip()[:200])
+        return None, "the parent of %s could not be read: %s" % (sha_[:12], " ".join((r.stderr or "no output").split()))
     return got, None
 
 
