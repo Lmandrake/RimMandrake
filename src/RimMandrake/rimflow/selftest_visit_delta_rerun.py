@@ -51,6 +51,12 @@ def t_missing_walk_defers_untouched_rows():
     with tempfile.TemporaryDirectory() as root, patch.object(B, "check_visit", return_value=only_wait):
         with redirect_stdout(io.StringIO()):
             ASSERT.assertEqual(B.main(["check", "--root", root, "--mod", "Mod"]), 1)
+    # A missing relation waits for a reading rather than silently starting a full pass.
+    no_rel = B.compare([("kept", {}), ("new", {})], {"kept": row()},
+                       {"why": ["no walk savegame"]}, lambda _: (None, "unused"), None)
+    ASSERT.assertEqual(no_rel["rerun"], ["new"])
+    ASSERT.assertEqual(no_rel["waiting"], ["kept"])
+    ASSERT.assertEqual(no_rel["count"], 0)
 
 def t_readable_walk_still_checks_build_and_list():
     r = row()
@@ -74,6 +80,8 @@ def t_sitting_brief_uses_source_relation():
     ASSERT.assertIn("rerun_relation.py --mod Mod", first)
     ASSERT.assertIn("rerun_relation.py --mod Mod", fix)
     ASSERT.assertNotIn("build_match.py check", first + fix)
+    ASSERT.assertIn("existing selectors", first)
+    ASSERT.assertIn("does not owe unrelated one-off checks", first)
     ASSERT.assertIn("build_match.py check --mod Mod", brief)
     # Shared duties are rendered later in the same brief. They must not send a
     # repair or a concurrently supplied row back through the walk exit reader.
