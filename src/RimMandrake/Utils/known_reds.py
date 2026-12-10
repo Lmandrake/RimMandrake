@@ -363,6 +363,18 @@ def read_details(night, path=None):
     return details(text) if re.search(r"^RESULT:", text, re.M) else None
 
 
+def being_rewritten(night, path=None):
+    """True when a sweep begun after `night` is writing its full output: the file is newer than the night and holds no
+    RESULT line yet, so what `night` passed cannot be read until the sweep ends."""
+    p = Path(path) if path is not None else last_path()
+    try:
+        if p.stat().st_mtime < night["t"]:
+            return False
+        return not re.search(r"^RESULT:", p.read_text(encoding="utf-8", errors="replace"), re.M)
+    except OSError:
+        return False
+
+
 def read_weekly(now):
     """Complete weekly remainder passes when the newest is at most MAX_WEEKLY_AGE_H old; else ([], why)."""
     wp = weekly_log_path()
@@ -408,6 +420,11 @@ def measure(open_ids, now, with_cop=False):
     weekly_reds = set()
     if ws:
         w = ws[-1]
+        # RIMMANDRAKE_FIX_NIGHTLY_SWEEP_RESURRECTS_PASSED_WEEKLY_REDS: blind on which of them the newest night passed,
+        # never all of them red again (each night's sweep raised 6 false overdue reds on 2026-12-10)
+        if w["reds"] and ns[-1]["t"] > w["t"] and ndet is None and being_rewritten(ns[-1]):
+            return {"why": "a sweep is rewriting %s, so which weekly reds the night of %s passed cannot be read" % (
+                last_path().name, ns[-1]["at"])}
         superseded = ({t for t in w["reds"] if (ndet.get(t) or (None,))[0] == "PASS"}
                       if (ns[-1]["t"] > w["t"] and ndet is not None) else set())
         weekly_reds = set(w["reds"]) - superseded

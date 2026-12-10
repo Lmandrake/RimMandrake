@@ -211,6 +211,21 @@ try:
           and d9["testing.nightly_reds_overdue"]["v"] == 0
           and not any(k.startswith("testing.red_") and p["v"] > 0 for k, p in d9.items()), d9)
 
+    # RIMMANDRAKE_FIX_NIGHTLY_SWEEP_RESURRECTS_PASSED_WEEKLY_REDS: tonight's sweep rewrites .last while the newest
+    # COMPLETE night is still last night, so which weekly reds that night passed cannot be read: blind, never red again
+    write_weekly(weekly_sec(W_SUN, [B, C]), W_SUN, [(B, "FAIL", W_ERR), (C, "FAIL", W_ERR2)])
+    sweeping = night_sec(W_NIGHT_SUN, []) + night_sec(W_NIGHT_MON, []) + night_sec("2026-11-03T11:00:00Z", [], result=False)
+    write_nightly(sweeping, "2026-11-03T11:00:00Z", [], result=False)
+    mid = OW.nightly_news(K.epoch("2026-11-03T11:05:00Z"), {"open_ids": OPEN})
+    check("1l: while a sweep is rewriting the nightly .last, weekly reds read UNMEASURED, never back as overdue",
+          all(mid[k]["m"] == "UNMEASURED" for k in ("testing.nightly_unparked_reds", "testing.nightly_reds_overdue"))
+          and not any(k.startswith("testing.red_") for k in mid), mid)
+    # with no weekly red left to judge, a running sweep blinds nothing
+    write_weekly(weekly_sec(W_SUN, []), W_SUN, [])
+    calm = OW.nightly_news(K.epoch("2026-11-03T11:05:00Z"), {"open_ids": OPEN})
+    check("1m: a running sweep with no weekly red blinds nothing",
+          calm["testing.nightly_reds_overdue"]["m"] == "MEASURED" and calm["testing.nightly_reds_overdue"]["v"] == 0, calm)
+
     # Deleted test in weekly pass is cured (no group, no overdue)
     (TMP / "src/RimMandrake/Utils").mkdir(parents=True, exist_ok=True)
     (TMP / "src/RimMandrake/Utils/known_reds.py").write_text("", encoding="utf-8")
