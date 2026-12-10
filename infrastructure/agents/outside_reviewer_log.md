@@ -8537,3 +8537,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 2ffd71c50 -> 61f6231a1`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 7 open `RIMMANDRAKE_READ_VISIT_FIX_*` tickets, all 7 already named and completed in this log awaiting timer close; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 9 left of 2444 matched`: 3 `.py`, 4 `.md`, 2 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE repair-at-the-refusal (2 files)   Thu Dec 10 13:00:55 PST 2026
+- files: src/RimMandrake/rimflow/selftest_repair_at_refusal.py, design/specs/2026-11-21-repair-at-the-refusal/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`, `polish.md`, and `src/RimMandrake/rimflow/selftest_repair_at_refusal.py` whole alongside `resolve_landings`, `landing_wait`, `cert_rerun_decide`, and `_tick` in `src/RimMandrake/rimflow/maturation_dispatch.py`. Verified `boundary_check.py` covers `23 of 23` promises (RC=0), `code_review_status.py check src/RimMandrake/rimflow/form_fault.py` reads CLEAN (`23/23`), and `selftest_repair_at_refusal.py` passes `0 failed` (RC=0) both standalone and under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`. Verified `cert-refusal-waits-for-repair-landing` caches non-True landings once before `decide()` via `resolve_landings`, holds `cert_rerun_decide` from booking `"did not hold"` or owing a second repair while waiting, and books the fault/repair once the fixed code lands; the leaked temp dirs and `RM_CARDS_LOOK_STORE` isolation note are already recorded in `polish.md` (no live files written). Marked both files clean at `578b4cdfe1b` (7 left of 2444 matched before next sync).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
