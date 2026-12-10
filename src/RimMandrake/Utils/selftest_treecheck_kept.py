@@ -697,6 +697,11 @@ def t_a_tree_left_in_the_default_root_is_removed():
                 break
             time.sleep(0.05)
         t, why, o = tree_at(inside, keep=lambda t: exact(inside, t, b))
+        held_while_locked = os.path.isdir(held)
+        h.kill()
+        h.wait()
+        h = None
+        _t, _why, after_release = tree_at(inside)
     finally:
         if h is not None:
             h.kill()
@@ -708,12 +713,17 @@ def t_a_tree_left_in_the_default_root_is_removed():
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    check(not os.path.exists(stray) and os.path.isdir(held) and why is None
+    check(not os.path.exists(stray) and held_while_locked and why is None
           and os.path.realpath(t).startswith(os.path.realpath(mroot) + os.sep),
           "a-tree-left-in-the-default-root-is-removed: the unheld stray %s (want gone), the held one %s (want kept), "
           "the checks ran in %s (want under %s), exact: %s; said %r"
-          % ("gone" if not os.path.exists(stray) else "STAYS", "kept" if os.path.isdir(held) else "GONE", t, mroot, why,
+          % ("gone" if not os.path.exists(stray) else "STAYS", "kept" if held_while_locked else "GONE", t, mroot, why,
              [ln for ln in o.splitlines() if "removed" in ln][:2]))
+    check(not os.path.lexists(held) and any("removed" in ln and os.path.basename(held) in ln
+                                          for ln in after_release.splitlines()),
+          "a-tree-left-in-the-default-root-is-removed: the next call removes the unlocked text tree and says so (%r)"
+          % after_release.strip()[-300:])
+
 
 
 def t_a_clone_keeps_no_kept_tree_of_its_own():

@@ -455,12 +455,14 @@ def t_the_continuation_carries_the_machine_settings():
     SHORT (LIVE_RESTORE_RM_POOL_ROOM)."""
     clone = os.path.join(TMP, "clones", "kickenv")
     os.makedirs(clone, exist_ok=True)
-    with patch.dict(os.environ, {"RM_TREECHECK_KEPT_ROOT": "/fake/kept", "RM_POOL_FLOOR_GB": "12"}):
+    settings = {name: "fixture-%d" % i for i, name in enumerate(DH.MACHINE_ENV)}
+    with patch.dict(os.environ, settings):
         argv = LOC.kick_argv({"unit": "rm-detached-bench-x-1", "state": STATE, "seat": "BENCH", "clone": clone})
     head = argv[:argv.index("--")]
+    pairs = set(zip(head, head[1:]))
+    missing = [name for name, value in settings.items() if ("--setenv", "%s=%s" % (name, value)) not in pairs]
     check("the-continuation-carries-the-machine-settings: the kick's unit carries them into the continuation's launch",
-          all(("--setenv", v) in zip(head, head[1:]) for v in ("RM_TREECHECK_KEPT_ROOT=/fake/kept", "RM_POOL_FLOOR_GB=12")),
-          str(head))
+          not missing, str(missing))
 
 
 def test_launch_records_opt_in():
