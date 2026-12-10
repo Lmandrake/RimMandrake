@@ -1427,7 +1427,8 @@ def drip_verdict(spans, drip_on, depth=0.12, reach=0.45):
     of each other decide nothing; none decisive -> (UNMEASURED, SITE). Also the mesh's vertices fit its strands
     (ribbon_verts_ok: a ribbon pair per sample plus the UV cut stations) or FAIL."""
     pw = [s for s in spans or [] if s.get("kind") == "Power"]
-    if not pw or any("strandPts" not in s or "strandEnds" not in s for s in pw):
+    if not pw or any(not isinstance(s.get("strandPts"), list) or not isinstance(s.get("strandEnds"), list)
+                     or len(s["strandPts"]) != len(s["strandEnds"]) for s in pw):
         return "UNMEASURED", "HARNESS", []
     checks = []
     for s in pw:

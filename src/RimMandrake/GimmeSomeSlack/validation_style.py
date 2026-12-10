@@ -561,6 +561,7 @@ def s12e_batched_links(B, rows):
             _cst_e(B)
             B.ap("crestyleone:%d,%d:Futuristic" % E_B)
         st = _cst_e(B)
+        census = B.ap("census")
     finally:
         B.ap("set:autoLink=True")
         B.ap("set:wireWorkIsJob=True")
@@ -568,9 +569,16 @@ def s12e_batched_links(B, rows):
     every = [E_A, E_C, E_B] + [(x, Z12E) for x in range(E_A[0] + 1, E_C[0])]
     before, after = _looks_of_run(_members(st0), every, st0.get("defaultLook")), _looks_of_run(_members(st), every, dl)
     runs = {(_members(st).get(c) or {}).get("run") for c in every}
-    ev = {"built": built, "planPairs": plan.get("pairs"), "linked": ml.get("linked"), "looksBefore": before, "looksAfter": after, "runs": sorted(runs, key=str),
+    planned = {tuple(sorted(pair)) for pair in plan.get("pairs") or []}
+    linked = {tuple(sorted(pair)) for pair in ml.get("linked") or []}
+    up = {(a["id"], link["other"]) for a in census.get("anchors") or []
+          for link in a.get("links") or [] if link.get("state") == "Up"}
+    standing = {pair for pair in planned if pair in up and pair[::-1] in up}
+    staged = all(r.get("success") for r in (plan, ml, census)) and len(planned) == 2 and planned == linked == standing
+    ev = {"built": built, "planPairs": plan.get("pairs"), "linked": ml.get("linked"), "standingPairs": sorted(standing),
+          "looksBefore": before, "looksAfter": after, "runs": sorted(runs, key=str),
           "meaning": "PASS = two spans strung in one call onto an already-joined pair leave ONE look on the run"}
-    if not (built and ml.get("success")) or len(set(before)) < 2 or not ml.get("linked") or len(plan.get("pairs") or []) != 2:
+    if not (built and staged) or len(set(before)) < 2:
         V.row(rows, "S12e_batched_links_merge", "UNMEASURED", "HARNESS", ev)
     else:
         V.row(rows, "S12e_batched_links_merge", "PASS" if len(after) == 1 and len(runs) == 1 and None not in runs else "FAIL", "MOD", ev)

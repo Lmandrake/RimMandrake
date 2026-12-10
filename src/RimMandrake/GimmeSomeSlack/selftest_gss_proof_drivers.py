@@ -214,6 +214,9 @@ def t_m21():
         live_on = [{"kind": "Power", "strandPts": [48] * 3, "strandEnds": e3, "verts": 540, "width": 0.14}]
         check("M21c live cut span OFF (438 verts) passes", A.drip_verdict(live_off, False)[:2] == ("PASS", "MOD"))
         check("M21d live cut span ON (540 verts) passes", A.drip_verdict(live_on, True)[:2] == ("PASS", "MOD"))
+        truncated = dict(live_on[0], strandPts=[48, 48, 31], strandEnds=e3[:2], verts=506)
+        check("M21 a third strand without endpoints is UNMEASURED HARNESS",
+              A.drip_verdict([truncated], True)[:2] == ("UNMEASURED", "HARNESS"))
         check("M21 a span with no UV cut (verts == 2 x points, the 1.7 clamp fault) fails",
               A.drip_verdict([dict(live_on[0], verts=288)], True)[:2] == ("FAIL", "MOD"))
         check("M21 one UV cut station cannot cover three 12-cell strands",
@@ -274,7 +277,53 @@ def t_fw():
     check("FW a downing records the live wires", 'ev["liveFallen"] = live_fallen_wires(B.ap("census"))' in src)
 
 
-for t in (t_91, t_92_93_98, t_94_95, t_97, t_m12, t_m21, t_fw):
+def t_s12e():
+    from unittest.mock import patch
+    import validation_style as S
+
+    pairs = [[1, 2], [2, 3]]
+    cells = [S.E_A, S.E_B, S.E_C] + [(x, S.Z12E) for x in range(S.E_A[0] + 1, S.E_C[0])]
+
+    class Bridge:
+        def __init__(self, linked, standing):
+            self.linked, self.standing = linked, standing
+            self.applied = False
+
+        def ap(self, cmd):
+            if cmd.endswith(":plan"):
+                return {"success": True, "pairs": pairs}
+            if cmd.startswith("cmultilink:"):
+                self.applied = True
+                return {"success": True, "linked": self.linked}
+            if cmd == "census":
+                return {"success": True, "anchors": [
+                    {"id": i, "links": [{"other": b if a == i else a, "state": "Up"}
+                                       for a, b in self.standing if i in (a, b)]}
+                    for i in (1, 2, 3)]}
+            if cmd.startswith("cstyles:"):
+                return {"members": [{"x": x, "z": z, "look": "Modern" if i == 1 and not self.applied else "Industrial",
+                                     "run": 2 if i == 1 and not self.applied else 1}
+                                    for i, (x, z) in enumerate(cells)]}
+            return {"success": True}
+
+        def ticks(self, count):
+            pass
+
+        def call(self, name, **kwargs):
+            return {"success": True}
+
+    for label, linked, standing, expected in (
+        ("only one span made", pairs[:1], pairs[:1], "UNMEASURED"),
+        ("both reported but only one standing", pairs, pairs[:1], "UNMEASURED"),
+        ("both spans made and standing", pairs, pairs, "PASS"),
+    ):
+        rows = []
+        with patch.object(S, "prepare_site", return_value=True), patch.dict(os.environ, {"GSS_PLANT_S12": ""}):
+            S.s12e_batched_links(Bridge(linked, standing), rows)
+        check("S12e " + label, rows[0]["status"] == expected, rows[0])
+
+
+for t in (t_91, t_92_93_98, t_94_95, t_97, t_m12, t_m21, t_fw, t_s12e):
     try:
         t()
     except Exception as e:      # noqa: BLE001 - an import failure is a red test
