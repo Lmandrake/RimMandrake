@@ -12,6 +12,8 @@ import os
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -124,8 +126,9 @@ def t_a_run_that_stops_before_the_plan_never_widens():
         check("a parse-only probe leaves the slim clone slim", S.is_slim(clone))
         main_in(clone, src, ["--gate", "--apply"])
         check("a refused flag combination leaves the slim clone slim", S.is_slim(clone))
-        main_in(clone, src, [])
-        check("planted reach: the same clone and source with a real plan is widened", not S.is_slim(clone))
+        with patch.object(D, "widen_slim_clone", wraps=D.widen_slim_clone) as widen:
+            main_in(clone, src, [])
+        check("planted reach: the same clone and source runs the media repair", widen.call_count == 1)
 
 
 def t_a_gate_plan_never_widens():
@@ -136,8 +139,9 @@ def t_a_gate_plan_never_widens():
         S.shape(clone, slim=True)
         main_in(clone, os.path.join(clone, "src"), ["--gate"])
         check("a --gate plan leaves the slim clone slim", S.is_slim(clone))
-        main_in(clone, os.path.join(clone, "src"), [])
-        check("planted reach: the same clone with a full plan is widened", not S.is_slim(clone))
+        with patch.object(D, "widen_slim_clone", wraps=D.widen_slim_clone) as widen:
+            main_in(clone, os.path.join(clone, "src"), [])
+        check("planted reach: the same clone with a full plan runs the media repair", widen.call_count == 1)
 
 
 def t_a_source_outside_the_clone_never_widens_it():
@@ -151,13 +155,72 @@ def t_a_source_outside_the_clone_never_widens_it():
         os.makedirs(src)
         main_in(clone, src, [])
         check("a source outside the clone leaves the slim clone slim", S.is_slim(clone))
-        main_in(clone, os.path.join(clone, "src"), [])
-        check("the clone's own source still widens it (the repair stands)", not S.is_slim(clone))
+        with patch.object(D, "widen_slim_clone", wraps=D.widen_slim_clone) as widen:
+            main_in(clone, os.path.join(clone, "src"), [])
+        check("the clone's own source still runs the media repair", widen.call_count == 1)
+
+
+
+def t_a_deploy_command_returns_its_clone_slim():
+    """Real plans/deploys need media while running, but must not leave 4 GB in every job clone."""
+    cases = ([], ["--apply"], ["--pull", "ModA"], ["--mod", "Unknown"], ["--apply", "--prune"])
+    for argv in cases:
+        for initially_slim in (True, False):
+            with tempfile.TemporaryDirectory() as tmp:
+                clone, game = Path(tmp, "clone"), Path(tmp, "game")
+                mod = clone / D.SRC_TIERS[0] / "ModA"
+                media = mod / "Textures/a.png"
+                media.parent.mkdir(parents=True)
+                media.write_bytes(b"original media")
+                (mod / "About").mkdir()
+                (mod / "About/About.xml").write_text("<ModMetaData><packageId>test.mod</packageId></ModMetaData>")
+                git(str(clone), "init", "-q")
+                git(str(clone), "add", ".")
+                git(str(clone), "commit", "-qm", "seed")
+                import shutil
+                shutil.copytree(mod, game / "ModA")
+                cfg = game_config(str(game))
+                if initially_slim:
+                    S.shape(str(clone), slim=True)
+                imported = argv == ["--pull", "ModA"]
+                if imported:
+                    (game / "ModA/Textures/a.png").write_bytes(b"imported media")
+                with patch.multiple(D, ROOT=str(clone), SRC_ROOT=str(clone), HOLD_FILE=str(clone / "DEPLOY_HOLD.txt"),
+                                    _MODS=[str(game)], _CONFIG=[cfg]), patch.object(sys, "argv", ["deploy"] + argv):
+                    try:
+                        rc = D.main()
+                    except SystemExit as exc:
+                        check("unknown target refuses", argv == ["--mod", "Unknown"] and bool(exc.code))
+                    else:
+                        check("media present during plan/apply/pull gives no false drift", rc == 0, str((argv, rc)))
+                check("command restores its original shape", S.is_slim(str(clone)) == initially_slim, str(argv))
+                check("game media survive pruning", (game / "ModA/Textures/a.png").read_bytes() ==
+                      (b"imported media" if imported else b"original media"))
+                if imported:
+                    check("pull keeps imported media", media.read_bytes() == b"imported media")
+                elif initially_slim:
+                    check("unchanged media leave the slim worktree", not media.exists())
+    # An exception after widening must also restore the original shape, without losing edits.
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = str(Path(tmp, "clone"))
+        make_repo(clone)
+        S.shape(clone, slim=True)
+        def broken_read():
+            assert not S.is_slim(clone), "planner reached an incomplete media tree"
+            Path(clone, "Mod/Textures/a.png").write_text("edited media")
+            Path(clone, "Mod/Textures/new.png").write_text("new media")
+            raise OSError("planted read failure")
+        with patch.object(D, "mod_dirs", broken_read):
+            main_in(clone, clone, [])
+        check("exception restores slim shape", S.is_slim(clone))
+        check("exception preserves edited media", Path(clone, "Mod/Textures/a.png").read_text() == "edited media")
+        check("exception preserves untracked media", Path(clone, "Mod/Textures/new.png").read_text() == "new media")
 
 
 def main():
     for t in (t_a_slim_clone_is_made_full_before_the_plan, t_a_run_that_stops_before_the_plan_never_widens,
-              t_a_gate_plan_never_widens, t_a_source_outside_the_clone_never_widens_it):
+              t_a_gate_plan_never_widens, t_a_source_outside_the_clone_never_widens_it,
+              t_a_deploy_command_returns_its_clone_slim):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a test that cannot run is a FAIL

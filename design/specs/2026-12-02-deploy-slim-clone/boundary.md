@@ -6,7 +6,7 @@ Items: RIMMANDRAKE_LOAD_FLOWWORKS_WALK_SAVE_ON_ARCHBIG_HE_WAITS (the repair),
 RIMMANDRAKE_TRIM_STEVEDESKTOP_WORK_DISK_NINE_RUNS_FILL_IT (its scope).
 
 Why: a slim clone (`scratch_clone.py --slim`: no media on disk) made every deployed texture look like a file the repo
-does not ship, and the plan offered `--prune` (2026-11-29). So `main()` makes a slim clone full before it plans. But
+does not ship, and the plan offered `--prune` (2026-11-29). So `main()` makes a slim clone full before it plans and restores its slim shape when the command ends. But
 `main()` widened the clone of the script itself even when a selftest had pointed `SRC_ROOT` at a temporary repo. So
 `selftest_deploy_hold.py` and the other selftests that call `main()` turned the clone that ran them from slim
 (about 1.8 GB) to full (about 5.8 GB). Measured 2026-12-02: a Codex job clone on SteveDesktop became full at
@@ -37,3 +37,7 @@ Archmagi).
   clone slim. Measured 2026-12-02: the `--gate` plans of `selftest_game_hold_split_install.py` flipped a slim clone.
 - **a-source-outside-the-clone-never-widens-it.** When `SRC_ROOT` does not lie inside `ROOT` (a selftest's temporary
   repo), `main()` leaves `ROOT` as it is: a slim clone stays slim.
+
+- **a-deploy-command-returns-its-clone-slim.** A plan, apply, pull, refused target or exception restores a clone that started slim after all media reads end. A clone that started full stays full. Modified and untracked media survive restoration, including media imported by `--pull`. The December 10 quiet-map Codex job stayed about 5.8 GB after an Ignition plan; full media are needed during deployment, not throughout the remaining job.
+
+Offline simulation: yes. Small Git repositories with real sparse checkouts and throwaway game folders decide media visibility, copying, preservation and restoration; no game or provider is needed.

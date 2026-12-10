@@ -652,6 +652,18 @@ def widen_slim_clone(root):
 
 
 def main():
+    """Use complete media during deployment, then return the job's disk space."""
+    import scratch_clone
+    was_slim = scratch_clone.is_slim(ROOT)
+    try:
+        return _main()
+    finally:
+        if was_slim and not scratch_clone.is_slim(ROOT):
+            print("deploy_custom_mods.py: %s restored to %s after the command" % (
+                ROOT, scratch_clone.shape(ROOT, slim=True)))
+
+
+def _main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true",
