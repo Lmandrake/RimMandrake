@@ -21,9 +21,10 @@ class VisitReads(unittest.TestCase):
             jobs = V.offers(root, F.MOD, 1)
         self.assertEqual({j['fix'] for j in jobs}, {extra['commit'], F.MOD_FIX['commit']})
         self.assertEqual(len(jobs), 2)
-        with patch.object(V, 'census_holds', return_value=True), patch('mod_built.read', return_value={'state':'BUILT'}):
+        with patch.object(V, 'changed_paths', return_value=['code.py']), \
+             patch.object(V, 'census_holds', return_value=True), patch('mod_built.read', return_value={'state':'BUILT'}):
             self.assertTrue(any(extra['commit'] in w for w in V.paperwork(root, F.MOD)))
-            with patch.object(V, 'changed_paths', return_value=['code.py']), patch.object(V, 'read_holds', return_value=True):
+            with patch.object(V, 'read_holds', return_value=True):
                 self.assertFalse(V.complete(root, F.MOD, 1, extra['commit'], 'earlier-fixer')['ok'])
                 self.assertTrue(V.complete(root, F.MOD, 1, extra['commit'], 'independent-reader')['ok'])
             self.assertFalse(any(extra['commit'] in w for w in V.paperwork(root, F.MOD)))
@@ -49,14 +50,39 @@ class VisitReads(unittest.TestCase):
         self.assertFalse(jobs[0].get('impact', {}).get('live_holders'))
 
     def test_paperwork_holds_tag_not_visit(self):
+        import visit_fix_reads as V
         root = F.visit('visit_pending', F.mod_fixed())
         ex = M.read_ingame_exit(root, F.MOD, 1)
         self.assertEqual(ex['state'], 'met', ex['why'])
         self.assertEqual(len(ex['fix_readers_owed']), 1)
-        with patch.object(M, '_not_own_repo', return_value=None):
+        with patch.object(V, 'changed_paths', return_value=['code.py']):
             tagged = M.tag_pass(root, F.MOD, '0.1.0')
         self.assertEqual(tagged['untagged']['step'], 'paperwork', tagged)
         self.assertIn(F.MOD_FIX['commit'], tagged['untagged']['why'])
+
+    def test_non_source_fix_owes_no_read(self):
+        import visit_fix_reads as V
+        import mod_built as MB
+        root = F.visit('visit_readme_fix', F.mod_fixed())
+        with patch.object(V, 'changed_paths', return_value=[]), \
+             patch.object(MB, 'read', return_value=dict(state=MB.BUILT)):
+            self.assertEqual(V.offers(root, F.MOD, 1), [])
+            self.assertEqual(V.paperwork(root, F.MOD), [])
+
+    def test_stale_census_holds_tag_after_sound_read(self):
+        import visit_fix_reads as V
+        import mod_built as MB
+        root = F.visit('visit_stale_after_sound', F.mod_fixed(), reviews=F.review())
+        stale = dict(state=MB.NOT_BUILT, why='the census predates the visit fix',
+                     faults=[(MB.PAGE + ' (last changed in aaaaaaa) is older than the change bbbbbbb under Source',
+                              'reread')])
+        with patch.object(MB, 'read', return_value=stale), \
+             patch.object(V, 'changed_paths', return_value=['code.py']):
+            self.assertEqual(V.defer_census(root, F.MOD, stale, {'stage': 'pre_human'})['state'], MB.BUILT)
+            self.assertEqual(M.read_ingame_exit(root, F.MOD, 1)['state'], 'met')
+            tagged = M.tag_pass(root, F.MOD, '0.1.0')
+        self.assertEqual(tagged['untagged']['step'], 'paperwork', tagged)
+        self.assertEqual(tagged['untagged']['why'], MB.summary(stale, F.MOD))
 
     def test_completed_read_clears_debt(self):
         import visit_fix_reads as V
@@ -173,6 +199,8 @@ def t_paperwork_holds_tag_not_visit():
     VisitReads('test_paperwork_holds_tag_not_visit').debug()
     VisitReads('test_stale_census_deferred_only_after_visit_fix').debug()
     VisitReads('test_recorded_utility_exit_and_tag').debug()
+    VisitReads('test_non_source_fix_owes_no_read').debug()
+    VisitReads('test_stale_census_holds_tag_after_sound_read').debug()
 
 
 def t_completed_read_clears_debt():

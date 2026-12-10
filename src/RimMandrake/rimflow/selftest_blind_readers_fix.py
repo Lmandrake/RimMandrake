@@ -130,6 +130,8 @@ def t_a_visit_readers_fix_follows_the_mod_into_the_next_visit():
     ended = M.read_ingame_exit(root, W.MOD, 2)
     return (owed["state"] == "met" and [o["fix"] for o in owed.get("fix_readers_owed") or []] == [fx]
             and any(S1 in w for w in owed["paperwork_why"]) and own["state"] == "met"
+            and [o["fix"] for o in own.get("fix_readers_owed") or []] == [fx]
+            and not good.get("fix_readers_owed")
             and prior_sound["state"] == "met" and fx in (prior_sound.get("fix_readers_sound") or [])
             and good["state"] == "met" and fx in (good.get("fix_readers_sound") or [])
             and ended["state"] == "met" and ended.get("fix_chain_ended") == [fx]

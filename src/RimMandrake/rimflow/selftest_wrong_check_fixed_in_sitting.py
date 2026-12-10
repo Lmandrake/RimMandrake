@@ -234,10 +234,14 @@ def t_mod_fixed_in_sitting_counts():
     own = ingame(mod_fixed(), reviews=review(reader=FIXER), name="mf_own")
     nored = ingame(mod_fixed(dict(MOD_FIX, red={"cmd": "python3 tests/flow.py", "rc": 0})), reviews=review(),
                    name="mf_nored")
+    failed_green = ingame(mod_fixed(dict(MOD_FIX, green=dict(MOD_FIX["green"], rc=1))), reviews=review(),
+                          name="mf_failed_green")
     owed = (all(x["state"] == "met" and x.get("fix_readers_owed") for x in (none_, own))
             and unsound["state"] == "not_met" and unsound.get("fix_readers_owed"))
     return (good["state"] == "met" and good["lines"]["c1"]["count"] == "pass" and good["lines"]["c1"].get("mod_fix")
-            and owed and nored["lines"]["c1"]["count"] == "mod"), (good["why"], none_["why"], own["why"], nored["why"])
+            and owed and nored["lines"]["c1"]["count"] == "mod"
+            and failed_green["state"] == "not_met" and failed_green["lines"]["c1"]["count"] == "mod"), (
+        good["why"], none_["why"], own["why"], nored["why"], failed_green["why"])
 
 
 def t_one_build_is_the_last_rows():

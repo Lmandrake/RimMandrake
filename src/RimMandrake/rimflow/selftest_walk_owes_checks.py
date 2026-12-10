@@ -126,7 +126,7 @@ def t_an_unrun_row_is_owed_until_a_row_on_its_commit_or_later():
     tr = Tree()
     tr.rows({"sc_a": tr.c0, "sc_b": tr.c1, "sc_c": tr.c2})
     for t in CHECKS:
-        tr.unrun(t, tr.c1[:12])
+        tr.unrun(t, tr.c1[:12], at="2026-11-22T10:00:00-08:00")
     tr.unrun("P_norow", tr.c1)
     got = owed(tr)
     tr2 = Tree()                                    # a spoiled run meets nothing

@@ -142,13 +142,16 @@ def paperwork(root, mod):
             for fix, maker in row_fixes(row):
                 fixes[fix['commit']] = maker
     visits = M.visit_numbers(root, mod)
-    if visits:
-        for sha in M.landed_at_walk(root, mod, M.load(root, mod) or {}, max(visits)):
-            fixes.setdefault(sha, 'the run that landed %s' % sha)
+    walk_fixes = M.landed_at_walk(root, mod, M.load(root, mod) or {}, max(visits)) if visits else []
+    for sha in walk_fixes:
+        fixes.setdefault(sha, 'the run that landed %s' % sha)
     for sha, maker in fixes.items():
         state = M.review_state(reviews, sha, maker)
-        if state['state'] != 'sound':
-            why.append('visit fix %s: %s' % (sha, state['why']))
+        if state['state'] == 'sound':
+            continue
+        if sha not in walk_fixes and not changed_paths(root, sha):
+            continue
+        why.append('visit fix %s: %s' % (sha, state['why']))
     # Fixture mods with no visit have no deferred visit paperwork. The initial build gate remains unchanged.
     if M.visit_numbers(root, mod):
         built = MB.read(root, mod)

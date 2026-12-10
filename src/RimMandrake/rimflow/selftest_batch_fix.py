@@ -226,11 +226,13 @@ def t_batch_fix_steward_kind_and_name():
     r = {"mod": MOD, "stage": "in_game", "visit": 2, "steward_kind": "batch_fix", "why": "x",
          "steward_need": "early_look; RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"}
     name = MA.item_name(r, set())
+    later = MA.item_name(r, {name})
     brief = MA.steward_brief(S.TMP, MOD, r)
     pins = ("ALL", "one run", "fresh_reader.py read --fix", "early_look.py resolve", "close", "build_match")
     ok = ("batch_fix" in MA.STEWARD_ON and name == "RIMMANDRAKE_FIX_WMOD_OPEN_SET_BEFORE_VISIT_TWO"
+          and later == "RIMMANDRAKE_FIX_WMOD_OPEN_BEFORE_VISIT_TWO_RUN_TWO"
           and all(p in brief for p in pins))
-    return ok, (name, [p for p in pins if p not in brief])
+    return ok, (name, later, [p for p in pins if p not in brief])
 
 
 def t_road_back_from_in_game_one_fixer_takes_all():
