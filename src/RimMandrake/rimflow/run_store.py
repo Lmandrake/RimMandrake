@@ -589,9 +589,13 @@ class Effects(object):
         if real_deleted:        # a deletion's content is HEAD's: the path is all restore_bundle needs
             with open(os.path.join(out, "deleted"), "w", encoding="utf-8") as f:
                 f.write("\0".join(real_deleted))
-        for name, want in (("untracked.tar", untracked), ("ignored.tar", ignored),
-                           ("real_untracked.tar", [p for p in untracked if not p.startswith(POOL_NOISE)])):
-            if want:    # sized before tar writes a byte: the cap is a limit, never a post-mortem (Codex r6 #10)
+        real_untracked = [p for p in untracked if not p.startswith(POOL_NOISE)]
+        for name, want in (("untracked.tar", untracked), ("ignored.tar", ignored), ("real_untracked.tar", real_untracked)):
+            if want and name == "real_untracked.tar" and want == untracked:
+                # no noise: the same files as untracked.tar, so the same bytes by a hard link, as real.patch is
+                # (a second tar counted the work twice and kept a 2.4 GB clone as 4.8 GB, timers-20261210222334)
+                os.link(os.path.join(out, "untracked.tar"), os.path.join(out, name))
+            elif want:  # sized before tar writes a byte: the cap is a limit, never a post-mortem (Codex r6 #10)
                 est = bundle_bytes(out) + sum(tree_bytes(os.path.join(c, p)) for p in want)
                 if est > BUNDLE_MAX:
                     raise RuntimeError("%s would be %d bytes, over the bundle cap %d: read this clone before it goes"
