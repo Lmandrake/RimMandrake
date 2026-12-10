@@ -752,27 +752,63 @@ def t_sync_clone_survives_reset_lock_and_fetch_race():
             SS.Git.run = real_run
 
         staged = [p for p in (fx.git(fx.root, "diff", "--cached", "--name-only", "HEAD") or "").splitlines() if p]
+        ctrl_after_rb = open(os.path.join(fx.root, ctrl_rel), encoding="utf-8").read()
         ok(rc_fail == 1 and fx.git(fx.root, "rev-parse", "HEAD") == head_before,
            "sync_clone_survives_reset_lock_and_fetch_race: simulated reset --mixed refusal leaves HEAD unmoved")
-        ok(not staged and not os.path.exists(os.path.join(fx.root, add_rel)),
-           "sync_clone_survives_reset_lock_and_fetch_race: rollback leaves no staged files or stray added file "
-           "(staged=%r, added_exists=%s)" % (staged, os.path.exists(os.path.join(fx.root, add_rel))))
+        ok(not staged and not os.path.exists(os.path.join(fx.root, add_rel)) and ctrl_after_rb == '{"rev":1}\n',
+           "sync_clone_survives_reset_lock_and_fetch_race: rollback leaves no staged files, stray added file, or "
+           "unreverted modified file (staged=%r, added_exists=%s, ctrl=%r)"
+           % (staged, os.path.exists(os.path.join(fx.root, add_rel)), ctrl_after_rb))
 
-        # Origin advances again on shard + control file, then transient index.lock + fetch race happen during sync.
+        # Origin advances again on shard + control file, then transient fetch races (with publish-fetch.lock held)
+        # and index.lock contention on update-index, read-tree -m -u, and reset --mixed happen during sync.
         _peer_writes(fx, shard_rel, '{"e":1}\n{"e":2}\n{"e":3}\n', "fixture: shard append 3")
         _peer_writes(fx, ctrl_rel, '{"rev":3}\n', "fixture: snapshot rev 3")
 
-        fetch_races, lock_races = [0], [0]
+        import fcntl as _fcntl
+        gitdir = fx.git(fx.root, "rev-parse", "--absolute-git-dir")
+        fetch_lock_path = os.path.join(gitdir, "publish-fetch.lock")
+        fetch_lock_held = [False]
+        fetch_races, update_races, readtree_races, mixed_races = [0], [0], [0], [0]
 
         def flaky(self, *a, **kw):
-            if a and a[0] == "fetch" and fetch_races[0] < 1:
-                fetch_races[0] += 1
+            if a and a[0] == "fetch":
+                if os.path.exists(fetch_lock_path):
+                    fd = os.open(fetch_lock_path, os.O_RDWR)
+                    try:
+                        try:
+                            _fcntl.flock(fd, _fcntl.LOCK_EX | _fcntl.LOCK_NB)
+                        except BlockingIOError:
+                            fetch_lock_held[0] = True
+                        else:
+                            _fcntl.flock(fd, _fcntl.LOCK_UN)
+                    finally:
+                        os.close(fd)
+                if fetch_races[0] == 0:
+                    fetch_races[0] += 1
+                    raise SS.Refused(
+                        "git fetch -q origin failed: error: fetching ref refs/remotes/origin/main failed: "
+                        "incorrect old value provided"
+                    )
+                if fetch_races[0] == 1:
+                    fetch_races[0] += 1
+                    raise SS.Refused(
+                        "git fetch -q origin failed: error: cannot lock ref 'refs/remotes/origin/main': "
+                        "is at %s but expected %s" % (ptr_sha, head_before)
+                    )
+            if a and a[0] == "update-index" and update_races[0] < 1:
+                update_races[0] += 1
                 raise SS.Refused(
-                    "git fetch -q origin failed: error: fetching ref refs/remotes/origin/main failed: "
-                    "incorrect old value provided"
+                    "git update-index -z --index-info failed: fatal: Unable to create '%s/.git/index.lock': "
+                    "File exists." % fx.root
                 )
-            if len(a) >= 3 and a[0] == "reset" and "--mixed" in a and lock_races[0] < 1:
-                lock_races[0] += 1
+            if len(a) >= 3 and a[0] == "read-tree" and "-m" in a and "-u" in a and readtree_races[0] < 1:
+                readtree_races[0] += 1
+                raise SS.Refused(
+                    "git read-tree -m -u failed: fatal: Unable to create '%s/.git/index.lock': File exists." % fx.root
+                )
+            if len(a) >= 3 and a[0] == "reset" and "--mixed" in a and mixed_races[0] < 1:
+                mixed_races[0] += 1
                 raise SS.Refused(
                     "git reset -q --mixed failed: fatal: Unable to create '%s/.git/index.lock': File exists." % fx.root
                 )
@@ -789,9 +825,11 @@ def t_sync_clone_survives_reset_lock_and_fetch_race():
                 SS.LOCK_RETRY_STEP_S = saved_step
 
         counts = fx.git(fx.root, "rev-list", "--left-right", "--count", "HEAD...origin/main")
-        ok(rc_ok == 0 and counts == "0\t0" and fetch_races[0] == 1 and lock_races[0] == 1,
-           "sync_clone_survives_reset_lock_and_fetch_race: clone moves level through transient fetch/index.lock "
-           "(rc=%d, counts=%r, fetch_races=%d, lock_races=%d)" % (rc_ok, counts, fetch_races[0], lock_races[0]))
+        ok(rc_ok == 0 and counts == "0\t0" and fetch_lock_held[0]
+           and fetch_races[0] == 2 and update_races[0] == 1 and readtree_races[0] == 1 and mixed_races[0] == 1,
+           "sync_clone_survives_reset_lock_and_fetch_race: clone moves level through publish-fetch.lock + transient "
+           "fetch/index.lock races (rc=%d, counts=%r, fetch_lock_held=%s, fetch=%d, update=%d, readtree=%d, mixed=%d)"
+           % (rc_ok, counts, fetch_lock_held[0], fetch_races[0], update_races[0], readtree_races[0], mixed_races[0]))
         ok(open(os.path.join(fx.root, code_rel), encoding="utf-8").read() == "verified v1\n",
            "sync_clone_survives_reset_lock_and_fetch_race: protected code keeps verified pointer bytes")
     finally:
