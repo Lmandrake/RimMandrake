@@ -2,8 +2,24 @@
 <Defs>
 
   <!--
-    Inserted at Animal_PreWander (after SatisfyBasicNeeds so hunger/sleep cleanly preempt and trigger
-    give-up on bar given_up, and before idle wander). Active player command runs before unordered nature.
+    The player's command, at Animal_PreMain: above vanilla's random idle nodes (mate, nuzzle, start roaming), which come
+    before Animal_PreWander and dropped a long command at random between two of its steps (in-game visit 1). The giver
+    yields itself when the animal must eat or sleep or is hurt by temperature, so SatisfyBasicNeeds below still takes
+    the animal and the command is given up for that reason (bar given_up).
+  -->
+  <ThinkTreeDef>
+    <defName>RM_UtilityCreatures_Command</defName>
+    <insertTag>Animal_PreMain</insertTag>
+    <insertPriority>90</insertPriority>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="RimMandrake.UtilityCreatures.JobGiver_RM_UtilityCommand" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!--
+    The unordered nature, at Animal_PreWander: below the needs and the idle nodes, before idle wander.
   -->
   <ThinkTreeDef>
     <defName>RM_UtilityCreatures_Behavior</defName>
@@ -11,7 +27,6 @@
     <insertPriority>90</insertPriority>
     <thinkRoot Class="ThinkNode_Priority">
       <subNodes>
-        <li Class="RimMandrake.UtilityCreatures.JobGiver_RM_UtilityCommand" />
         <li Class="RimMandrake.UtilityCreatures.JobGiver_RM_UtilityNature" />
       </subNodes>
     </thinkRoot>

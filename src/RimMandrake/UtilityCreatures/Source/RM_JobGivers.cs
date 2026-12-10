@@ -6,8 +6,10 @@ using Verse.AI;
 namespace RimMandrake.UtilityCreatures
 {
 	/// <summary>
-	/// Gives the next job for an active player command record (inserted at Animal_PreWander,
-	/// below SatisfyBasicNeeds so hunger/sleep preempt and trigger give-up).
+	/// Gives the next job for an active player command record. Inserted at Animal_PreMain, above vanilla's random idle
+	/// nodes (mate, nuzzle, start roaming) that dropped a long command between two of its steps (in-game visit 1); it
+	/// yields when the animal must eat or sleep or is hurt by temperature, so the needs below take the animal and the
+	/// command is given up for that reason (bar given_up).
 	/// </summary>
 	public class JobGiver_RM_UtilityCommand : ThinkNode_JobGiver
 	{
@@ -19,6 +21,11 @@ namespace RimMandrake.UtilityCreatures
 			}
 			CompUtilityCreature comp = pawn.TryGetComp<CompUtilityCreature>();
 			if (comp == null || !comp.HasActiveCommand)
+			{
+				return null;
+			}
+			if (RM_UtilityJobHelper.NeedsUrgentBreak(pawn)
+				|| (pawn.health?.hediffSet != null && pawn.health.hediffSet.HasTemperatureInjury(TemperatureInjuryStage.Minor)))
 			{
 				return null;
 			}

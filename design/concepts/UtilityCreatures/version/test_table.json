@@ -24,7 +24,8 @@
   "C_RATE": "T_RATE_READING",
   "C_LOG": "T_LOG_CLEAN",
   "C_STUMPS_NOT_TREES": "T_STUMPS_NOT_TREES",
-  "C_COMMAND_LEAVES_PEN": "T_COMMAND_LEAVES_PEN"
+  "C_COMMAND_LEAVES_PEN": "T_COMMAND_LEAVES_PEN",
+  "C_COMMAND_THINK_ORDER": "T_COMMAND_THINK_ORDER"
  },
  "checks_with_no_bar": {},
  "stage3_build_list": [
@@ -409,6 +410,22 @@
    "new": true,
    "item": "RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE",
    "check": "C_COMMAND_LEAVES_PEN"
+  },
+  "T_COMMAND_THINK_ORDER": {
+   "id": "T_COMMAND_THINK_ORDER",
+   "kind": "offline",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
+   "observes": "Offline, the command's job giver is inserted at Animal_PreMain (above vanilla's random idle nodes: mate, nuzzle, start roaming) and yields to urgent hunger or rest and to temperature injury, while the unordered nature stays at Animal_PreWander: a long command runs until its cells are done or a real need takes the animal (found live in Stage 6 visit 1: a pit given up at random between two steps).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
+    "src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml",
+    "src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs::JobGiver_RM_UtilityCommand,TryGiveJob"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
+   "new": true,
+   "item": "RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE",
+   "check": "C_COMMAND_THINK_ORDER"
   }
  },
  "bars": [
@@ -459,14 +476,16 @@
    "proves_at": "6",
    "decides": [
     "sc_command_yard",
-    "T_ORDER_KERNEL"
+    "T_ORDER_KERNEL",
+    "T_COMMAND_THINK_ORDER"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "scope": "approved",
    "offline_decides": [
-    "T_ORDER_KERNEL"
+    "T_ORDER_KERNEL",
+    "T_COMMAND_THINK_ORDER"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -500,14 +519,16 @@
    "proves_at": "6",
    "decides": [
     "sc_command_yard",
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "scope": "approved",
    "offline_decides": [
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -546,7 +567,8 @@
    "decides": [
     "sc_command_yard",
     "T_STUMPS_NOT_TREES",
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "supports": [
     "sc_whole_season"
@@ -554,7 +576,8 @@
    "scope": "approved",
    "offline_decides": [
     "T_STUMPS_NOT_TREES",
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -834,7 +857,8 @@
    "decides": [
     "sc_command_yard",
     "T_STUMPS_NOT_TREES",
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "supports": [
     "T_SPEED_READING",
@@ -843,7 +867,8 @@
    ],
    "offline_decides": [
     "T_STUMPS_NOT_TREES",
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -858,7 +883,8 @@
    "proves_at": "6",
    "decides": [
     "sc_command_yard",
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "supports": [
     "T_SPEED_READING",
@@ -866,7 +892,8 @@
     "sc_whole_season"
    ],
    "offline_decides": [
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -900,13 +927,15 @@
    "proves_at": "6",
    "decides": [
     "sc_command_yard",
-    "T_ORDER_KERNEL"
+    "T_ORDER_KERNEL",
+    "T_COMMAND_THINK_ORDER"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "offline_decides": [
-    "T_ORDER_KERNEL"
+    "T_ORDER_KERNEL",
+    "T_COMMAND_THINK_ORDER"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -1012,14 +1041,16 @@
    "proves_at": "6",
    "decides": [
     "sc_whole_season",
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "supports": [
     "T_LOG_CLEAN",
     "LOOK_STAGE8"
    ],
    "offline_decides": [
-    "T_COMMAND_LEAVES_PEN"
+    "T_COMMAND_LEAVES_PEN",
+    "T_COMMAND_THINK_ORDER"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
