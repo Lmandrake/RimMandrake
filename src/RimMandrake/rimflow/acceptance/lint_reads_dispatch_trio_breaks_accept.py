@@ -35,7 +35,7 @@ MUT = [
  ("maturation_dispatch", "t_unreadable_run_record_ends_nothing",
   'rec = rec_of(r["unit"]) or {}\n            done', 'rec = rec_of(r["unit"]) or {"status": "finished"}\n            done'),
  ("maturation_dispatch", "t_clone_age_counts_from_heads_last_move",
-  '    moved = bool(head and c.get("head") and head != c["head"] and not ahead)',
+  '    moved = bool(head and c.get("head") and head != c["head"])',
   "    moved = False"),
  ("card_capture", "t_answer_time_parses_or_is_none", '"%Y-%m-%dT%H:%M:%S"))\n    except ValueError:\n        return None',
   '"%Y-%m-%dT%H:%M:%S"))\n    except ValueError:\n        return 0'),

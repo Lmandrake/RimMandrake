@@ -4708,6 +4708,8 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         put("blind", "the detached-run records could not be read; nothing launches on a blind reading",
             "the run records are unreadable, so the Dispatch step launches nothing on it")
         return False
+    # An item-id association does not work this stage. A pipeline repair must be able to observe its retry.
+    live = [u for u in live if u not in (f.get("id_units") or [])]
     builders = [u for u in live if u in builder_units(s) or u in (f.get("build_units") or [])]
     cv = f.get("certificate")
     if [u for u in live if u not in builders] or (builders and isinstance(cv, dict) and not cv.get("ok", True)):

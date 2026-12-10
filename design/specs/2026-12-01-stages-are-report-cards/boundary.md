@@ -307,6 +307,9 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The judge beside the run
 
+- **an-id-only-repair-does-not-hold-the-blind-look.**
+  A run associated with a mod only by its item id (`id_units`) does not hold the blind look. An explicit mod worker
+  still holds it. This guards DirectSun's pipeline repair waiting for a retry that waits for the repair job to end.
 - **bar-source-aliases-build-the-room.**
   The look reader resolves bar sources `record` and `tree` to `record.json` and `tree.json` at the judged commit,
   prints the form repair, reads the bar's words and builds the room. A change to either resolved file owes a new

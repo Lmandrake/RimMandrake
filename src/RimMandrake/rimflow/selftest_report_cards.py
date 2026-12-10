@@ -278,6 +278,19 @@ def t_a_judge_owed_and_not_asked_is_started():
               "live starts nothing (%s; %s; %s; %s)" % (beside, judge, fence, red_cert))
 
 
+def t_an_id_only_repair_does_not_hold_the_blind_look():
+    # DirectSun's source-name repair must observe its retry before the repair job itself ends.
+    unit = "rm-codex-job-pipeline-repair"
+    f = blind_facts(live_units=[unit], id_units=[unit])
+    rows, launches = MD.decide(cfg(), {"mods": {MOD: {}}}, {MOD: f}, NOW)
+    ok(rows[0]["decision"] in ("launch", "cert_rerun") and MOD in launches,
+       "an-id-only-repair-does-not-hold-the-blind-look: an item-id association is no stage worker")
+    explicit = blind_facts(live_units=[unit], id_units=[])
+    rows, launches = MD.decide(cfg(), {"mods": {MOD: {}}}, {MOD: explicit}, NOW)
+    ok(rows[0]["decision"] == "live" and not launches,
+       "an-id-only-repair-does-not-hold-the-blind-look: an explicit mod worker still holds the look")
+
+
 def t_a_hand_launched_builder_gets_its_judge_beside():
     # Ignition 0.1.0, 2026-12-03 4:21 PM PST: the Conductor launched the version's builder by hand (detached_helper, item
     # RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR); the tick knew only its own launches as builders, so it read
@@ -5085,6 +5098,7 @@ def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
     tests = [t_only_rejects_unknown_test_names,
+             t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
              t_a_blind_round_owes_only_the_round_scope,
