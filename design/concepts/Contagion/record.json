@@ -254,6 +254,15 @@
    "source": "OWNER:1794842455892769878",
    "date": "2026-11-16",
    "what": "The Coalescence, the Grown Limbs and Helix trade (draftprints, contracts, curators) are Design Version 0.2.0, not 0.1.0; their code stays built and 0.1.0 is to ship coalescenceEnabled, grownLimbsEnabled and draftprintsEnabled off (owed build RIMMANDRAKE_BUILD_CONTAGION_DEFERRED_SWITCHES_OFF_SUITE_OPTS_IN). No bar reads a flora or fauna yield rate, a fauna tuning value or an asset-variant count. Listed in later_version.md."
+  },
+  {
+   "id": "d_ceiling_release_2026_12_10",
+   "kind": "conductor_act",
+   "speaker": "conductor",
+   "delegated": "conductor-act",
+   "source": "CONDUCTOR:1796893606763344883",
+   "date": "2026-12-10",
+   "what": "The Conductor released the Designer loop ceiling on Contagion (stage 4 once, then the one final coverage look granted 2026-11-16). The act is spend and pacing only: it changes no root, scope, bar, ask or contradiction, so the design of 0.1.0 stands as accepted at stage 3 on 2026-12-10 (run rm-role-designer-1796876059)."
   }
  ],
  "asks": [

@@ -1,0 +1,2 @@
+A Conductor act filed on a concept's own item (e.g. the ceiling release 1796893606763344883 on RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME, 2026-12-10) enters designer_stage.owner_uncited as owner input, so reopen_if_stale sends the concept back to stage 2 and deletes the accepted stage 3 result, though the act said 'stage 4 once'. Costs one Designer run plus a stage 3 rerun each time. File a pacing-only Conductor act on a non-concept item, or teach owner_uncited to skip release acts that lift a park.
+home: src/RimMandrake/rimflow/designer_stage.py
