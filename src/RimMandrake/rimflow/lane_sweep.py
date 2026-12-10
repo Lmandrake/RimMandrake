@@ -572,7 +572,8 @@ def run_regime(regime, plant=None, ticks=TICKS):
                   "close": lambda iid, text, why: (sim.add({"event": "close", "id": iid, "sha": "0000000",
                                                             "noCode": "sim: the lane's close"}) and 0),
                   "effect": lambda *a: (1, "sim: no effect writes"), "remote": lambda *a, **k: (1, "", "sim: no ssh"),
-                  "home": lambda homes: (1, "sim: no home writes"), "name": lambda i, why: (1, "sim: no name writes")}
+                  "home": lambda homes: (1, "sim: no home writes"), "name": lambda i, why: (1, "sim: no name writes"),
+                  "unblock": lambda *a, **k: (1, "sim: no unblock writes")}
             sim.seed()
             for n in range(ticks):
                 t = T0 + n * TICK_S

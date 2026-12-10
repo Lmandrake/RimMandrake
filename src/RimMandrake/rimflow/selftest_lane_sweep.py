@@ -149,6 +149,8 @@ def t_sweep_uses_fixture_readings():
           mock.patch.object(LD, "readiness_texts", return_value={}) as readiness,
           mock.patch.object(RL, "unit_state", return_value="active") as unit,
           mock.patch.object(LD, "load_cfg", side_effect=cfg_with_gemini) as settings,
+          # the real act runs cli.py on this checkout's ledger, one process per tick: the sweep must stand in for it
+          mock.patch.object(LD, "unblock_item", return_value=(1, "selftest")) as unblock,
           tempfile.TemporaryDirectory() as tmp):
         caller_cache = os.path.join(tmp, "list_effect")
         with mock.patch.dict(os.environ, RM_LIST_EFFECT_DIR=caller_cache):
@@ -157,6 +159,7 @@ def t_sweep_uses_fixture_readings():
     for name, reader in (("Codex advice", advice), ("account notice", notice), ("Gemini sign-in", gemini),
                          ("mod inventory", mods), ("mod readiness", readiness), ("systemd unit state", unit)):
         chk(reader.call_count == 0, "sweep uses fixture readings: %s host calls = %d" % (name, reader.call_count))
+    chk(unblock.call_count == 0, "sweep uses fixture readings: real unblock calls = %d" % unblock.call_count)
     chk(settings.call_count == 1, "sweep uses fixture readings: settings loads = %d (one regime)" % settings.call_count)
     chk(isolated_cache, "sweep uses fixture readings: the caller's outcome-check cache was untouched")
     chk(bool(sim.ran) and not sim.findings, "sweep uses fixture readings: simulated runs ended without findings")
