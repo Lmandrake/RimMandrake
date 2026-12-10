@@ -22,20 +22,21 @@
     "latency": {
       "status": "applicable",
       "by": [
-        "ordered_friend_rescue"
+        "ordinary_antidote",
+        "workday_products"
       ],
-      "evidence": "Measure order click to visible uptake on the test machine and record waiting state. Other machines stay inferred.",
+      "evidence": "Measure order click to visible uptake and current waiting/job state on the test machine.",
       "evidence_mode": "measured",
-      "establishes": "Measure order click to visible uptake on the test machine and record waiting state. Other machines stay inferred."
+      "establishes": "Measures actual normal treatment and production order uptake on the test machine. Other machines stay inferred."
     },
     "memory": {
       "status": "applicable",
       "by": [
         "walk_reload_repeat"
       ],
-      "evidence": "Measure retained objects/textures across bounded repeated contacts, extractions, cleanup and reload cycles. A 30-day trend remains inferred.",
+      "evidence": "Read retained objects/textures across the bounded contact, doses, work and reload cycle.",
       "evidence_mode": "compressed",
-      "establishes": "Measure retained objects/textures across bounded repeated contacts, extractions, cleanup and reload cycles. A 30-day trend remains inferred."
+      "establishes": "Establishes retention through the bounded test repetition. Longer-term trend remains inferred."
     },
     "load_time": {
       "status": "applicable",
@@ -51,16 +52,18 @@
       "by": [
         "walk_reload_repeat"
       ],
-      "evidence": "Measure serialised payload size before and after bounded growing/expiry/archive/repeat cycles. Extended-time growth remains inferred.",
+      "evidence": "Measure serialized payload during saved health, work and giant growth cycles.",
       "evidence_mode": "compressed",
-      "establishes": "Measure serialised payload size before and after bounded growing/expiry/archive/repeat cycles. Extended-time growth remains inferred."
+      "establishes": "Measures serialized size across bounded 0.1.0 repeat and growth states. Longer accumulation remains inferred."
     },
     "save_compat": {
       "status": "applicable",
       "by": [
-        "package_and_floor"
+        "package_and_floor",
+        "legacy_and_optional_services",
+        "walk_reload_repeat"
       ],
-      "evidence": "Use a real prior save and saved intermediate states. Document removal losses. Executed removal remains an extended check when requested."
+      "evidence": "Load a prior save and saved intermediate play states. Plan.md documents removal consequences. Removal execution is an extended check when requested."
     },
     "load_order": {
       "status": "applicable",
@@ -79,9 +82,10 @@
     "mod_settings": {
       "status": "applicable",
       "by": [
-        "settings_consumers"
+        "settings_consumers",
+        "deferred_features_off"
       ],
-      "evidence": "Every major setting maps to a real consumer, before/mid-state variants, reset, labels and independently verified recovery."
+      "evidence": "Read actual default and active consumers, reset and recovery, plus separately labelled later gates and pre-existing state."
     },
     "multiplayer": {
       "status": "applicable",
@@ -114,23 +118,29 @@
     "order_taken": {
       "status": "applicable",
       "by": [
-        "ordered_friend_rescue"
+        "ordinary_antidote",
+        "workday_products",
+        "solvent_food"
       ],
-      "evidence": "Capture immediate order uptake and actual waiting/job state for extraction, treatment, bills and vat start across their own scenes."
+      "evidence": "Read visible uptake and job/receipt for actual treatment, bills and cargo work."
     },
     "motion": {
       "status": "applicable",
       "by": [
-        "kit_and_titan_review"
+        "kit_and_titan_review",
+        "dwommo_attended"
       ],
-      "evidence": "Sequence captures across actual state/motion changes. Owner attends Dwommo live movement."
+      "evidence": "Use actual motion and state at normal zoom. The owner attends Dwommo movement and the runner reads Pawn_FlightTracker."
     },
     "text": {
       "status": "applicable",
       "by": [
-        "package_and_floor"
+        "contact_ladder",
+        "settings_consumers",
+        "solvent_food",
+        "native_body"
       ],
-      "evidence": "Read normal archive, seeker, warnings, settings, ledger and return UI in English for plain spoiler-free labels/tooltips."
+      "evidence": "Read current Health, warnings, settings, bill descriptions and scene inspect in their normal UI. Include English, plain labels and consistent text."
     },
     "dlc": {
       "status": "applicable",
@@ -144,7 +154,7 @@
       "by": [
         "package_and_floor"
       ],
-      "evidence": "Apply the inherited no-generation ruling. Inspect existing rarity, road and authored-biome defs read-only and use an already-existing supported world. No generation run or generation guarantee is added."
+      "evidence": "Inspect existing authored terrain, labels, roads and archived scoring read-only. Verify no active scoring control could roll a new planet. Run on an existing authored world."
     },
     "biome_scope": {
       "status": "applicable",

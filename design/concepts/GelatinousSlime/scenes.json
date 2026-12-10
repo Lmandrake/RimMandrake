@@ -1,36 +1,33 @@
 {
   "schema_version": 1,
   "subject": "GelatinousSlime",
-  "run": "rm-role-designercodex-1794829244",
-  "status": "planned, runtime unobserved",
+  "run": "rm-role-designercodex-1796889735",
+  "status": "0.1.0 planned, runtime unobserved",
   "existing_content_walk": {
-    "id": "existing_gene_expedition_walk",
+    "id": "existing_contact_film_stop",
     "source": [
-      "design/validation_walks/RimMandrake/GelatinousSlime.md",
-      "src/RimMandrake/GelatinousSlime/northstar_plan.py",
-      "src/RimMandrake/GelatinousSlime/Source/GeneSeeker.cs",
-      "OWNER:1792336679095161980"
+      "OWNER:1795182897774510770",
+      "OWNER:1795343122636604906",
+      "design/concepts/GelatinousSlime/design.md"
     ],
-    "status": "proposed_before_additional_design",
+    "status": "offered, save identity pending",
     "offer": true,
-    "scene": "An already-built RM_GelatinousSlime review map on the composed biomes package, with a liquid current, blank seeker, two colonists and antidote. Use the archive dialog, follow the mark, complete extraction, inject and order the friend treatment through ordinary UI. A separate view can show stages-one-and-five Titanoslimes. The exact review save has not been verified in this read-only stage.",
+    "scene": "On an existing authored Gelatinous Slime stop save, compare a clean susceptible worker on actual living ground with one staying on deck or built floor. Inspect Health and warnings, return early and observe retreat. Try a normal raw dose away from contact and a completed solvent bill with real cargo. Offer stages-one/five Titanoslime art separately.",
     "settles": [
-      "seeker_scanner",
-      "seeker_extraction",
-      "gene_injection",
+      "exposure",
       "warnings",
-      "antidote",
-      "kit_art"
+      "cure_geography",
+      "raw_slime_bargain",
+      "pit_solvent"
     ],
-    "observations": "Measures current legibility of the chosen-gene journey, coma clock, real friend treatment and current art before design is extended. Technical archive reunion and chunk/vault scenes can follow with the already recorded owner answers.",
-    "recovery_requirement": "The authorised live runner records scene-begin recovery before state changes and either restores with scene-end or holds the review with scene-hold. This proposal performs no game action."
+    "recovery_requirement": "The authorised live runner identifies the save and records exact recovery before changing persistent state."
   },
   "protocol": {
-    "acceptance_readiness": "All new scene_<id> entry points require the filed script item before scheduling acceptance. Existing audited helpers remain component probes.",
+    "acceptance_readiness": "Each planned entry point names its filed script item. Use existing audited helpers as component probes. Runtime acceptance requires the stated starts, actions, results and controls.",
     "recovery": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-    "classification": "PASS, FAIL and UNMEASURED name their evidence. Missing service/identity/observer is UNMEASURED. A completed wrong outcome is FAIL.",
+    "classification": "Actual completed observations produce PASS or FAIL against the requirement. Missing site, identity, service or observer evidence is UNMEASURED.",
     "floor": "All DLC assumed. Existing data/biome metadata is inspected read-only. The inherited no-generation rule remains applicable. Dwommo live movement is owner-attended.",
-    "settings_field_count": 24
+    "version_scope": "The top-level scenes accept the active 0.1.0 contract. Deferred scene variants retain full start/action/expect/control for the named later version, including existing interaction obligations. Enable them for future acceptance only after the version opens. Where a deferred variant shares a current id, its version and scope_note identify the added work."
   },
   "scenes": [
     {
@@ -41,15 +38,15 @@
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert baseline pawn/item/terrain/archive/holder values and custom settings in a disposable scene save."
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert tagged fixture pawns, held/ground items, health, terrain and settings on a disposable branch. Capture a lossless independent interval and a reversible state change."
       ],
-      "action": "Read baseline, change one observed property through a known action, remove one observation source, inject a classified failed gate row, and interrupt once after persistent mutation. Recover from the journal.",
-      "expect": "Observers distinguish changed and missing state with identity/tick provenance. Missing/stale/capped observations remain UNMEASURED, failed gate rows prevent acceptance, and interrupted recovery reproduces the baseline manifest.",
+      "action": "Check readback of normal order and effect completion. Use distinct planted wrong-identity, missing observer and incomplete-log branches. Verify a normal reload/recovery and a deliberately open recovery entry.",
+      "expect": "The instrument identifies actual completed changes and cannot certify a wrong identity, cancelled action, missing read, stale build or incomplete interval. Recovery is closed only after independent equality.",
       "control": {
-        "case": "A frozen expected-value observer, stale assembly fingerprint, zero-exit failed gate and a deliberately omitted restoration field.",
-        "expect": "Each faulty arm is rejected or remains UNMEASURED with named evidence and open recovery where appropriate.",
-        "rules_out": "Success derived from a script exit, expected literals, setter success or partial fixture cleanup."
+        "case": "Run a cancelled normal action, one wrong-id snapshot and one degraded log observation.",
+        "expect": "None can supply positive completed-action evidence. Incorrect observed identity or missing evidence is recorded explicitly.",
+        "rules_out": "Job start, a clean but blind log or a stale snapshot counting as a completed action."
       },
       "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
       "hold": "immediate",
@@ -60,8 +57,9 @@
         "design/concepts/GelatinousSlime/stage2_argument.md"
       ],
       "requirement": [
-        "scene_observer"
-      ]
+        "settings_and_scope"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "workday_products",
@@ -71,7 +69,7 @@
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
         "Assert reachable compressor, slime pit, researched recipes, skilled workers and counted raw inputs. Finished outputs are absent."
       ],
       "action": "Order the normal bills, haul the inputs, finish repeated work, build with the resulting blocks and eat the cooked meal.",
@@ -93,8 +91,9 @@
         "design/concepts/GelatinousSlime/stage2_argument.md"
       ],
       "requirement": [
-        "useful_body"
-      ]
+        "use_body"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "raw_slime_fee",
@@ -104,14 +103,14 @@
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert paired susceptible poisoned pawns with equal baseline film, hunger and unrelated injury/addiction. Count the real raw-slime dose."
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert paired susceptible poisoned pawns with equal baseline film, hunger and unrelated injury/addiction. Count the real raw-slime dose. Keep both pawns on verified non-slime flooring so contact cannot supply the fee."
       ],
-      "action": "Order one pawn to ingest raw slime and observe actual completion, dose consumption, poison-like hediffs and film in the same ingestion.",
-      "expect": "The eater receives coupled poison relief and film fee. Unrelated injury/addiction persists according to existing scope. A prepared colony can manage later contact.",
+      "action": "Order one pawn to ingest raw slime and observe actual completion, dose consumption, poison-like hediffs and film in the same ingestion. Repeat after ordinary freezing and transfer of a counted stack to an existing ship hold.",
+      "expect": "The eater receives coupled poison relief and film fee. Unrelated injury/addiction persists according to existing scope. A prepared colony can manage later contact. The counted carried dose retains its authored effect when used from stock after transport.",
       "control": {
-        "case": "Matched poisoned pawn receives no slime, plus a resistant/feature-off variant whose authored exception is recorded.",
-        "expect": "Untreated poison is retained. Resistance/off outcomes match the scoped consumer contract and never accept a skipped ordinary-dose charge in defaults.",
+        "case": "Matched poisoned pawn receives no slime, plus a resistant/feature-off variant whose authored exception is recorded. Compare an ordinary cooked slime meal on the same floor.",
+        "expect": "Untreated poison is retained. Resistance/off outcomes match the scoped consumer contract and never accept a skipped ordinary-dose charge in defaults. The cooked meal supplies nutrition without raw-dose film.",
         "rules_out": "A helper clears poison, natural recovery explains cure, or a free default cure passes."
       },
       "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
@@ -122,11 +121,14 @@
       "variants": [],
       "owner_attended": false,
       "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
+        "design/concepts/GelatinousSlime/stage2_argument.md",
+        "OWNER:1795343122636604906",
+        "design/concepts/GelatinousSlime/design.md"
       ],
       "requirement": [
-        "useful_body"
-      ]
+        "raw_slime_bargain"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "solvent_food",
@@ -136,11 +138,11 @@
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
         "Assert normal pit solvent bills, toxipotato/twisted-meat/Rot ambrosyx supply and counted absent outputs in the declared input-mod context."
       ],
-      "action": "Complete each normal solvent bill, then feed its actual product to a susceptible test pawn and observe health/drug outcomes.",
-      "expect": "All three input families produce their authored safe outputs. The ambrosyx lavish dish loses the drug/addiction effects as authored, with actual consumption and food benefit.",
+      "action": "Complete each normal solvent bill, then feed its actual product to a susceptible test pawn and observe health/drug outcomes. Transfer counted products into the hold using ordinary cargo handling and eat from the resulting stock at the stop or after an authored departure.",
+      "expect": "All three input families produce their authored safe outputs. The ambrosyx lavish dish loses the drug/addiction effects as authored, with actual consumption and food benefit. Production and transport preserve product identity and accounted stock.",
       "control": {
         "case": "Matched raw-input ingestion and a solvent-disabled or missing-ingredient bill.",
         "expect": "Raw hazards remain observable while unavailable/disabled work yields no solvent result.",
@@ -158,44 +160,14 @@
       ],
       "owner_attended": false,
       "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
+        "design/concepts/GelatinousSlime/stage2_argument.md",
+        "OWNER:1795343122636604906",
+        "design/concepts/GelatinousSlime/design.md"
       ],
       "requirement": [
-        "useful_body"
-      ]
-    },
-    {
-      "id": "farms_and_ruins",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_farms_and_ruins",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert opted-in slime-grass cultivated and untouched plots, an ordinary non-opted-in plot, and an existing generated drowned farm with ledger and counted loot."
+        "pit_solvent"
       ],
-      "action": "Work the cultivated plot through repeated conversion intervals, inspect ruins/channels/walls/fences and read the ledger through normal selection, then haul and use its ordinary loot.",
-      "expect": "Scoped cultivated slime grass reverts to rich slime while control plots retain their expected terrain. The farm is readable and its loot can enter normal work.",
-      "control": {
-        "case": "Untouched slime grass, cultivated non-opted-in terrain and farm-conversion/ruins setting metadata controls.",
-        "expect": "The non-target plots avoid conversion and configuration retains correct new-map labels. Existing generated ruins remain intact under an unrelated toggle.",
-        "rules_out": "A global terrain painter or decorative unreadable ledger stands in for the authored farm work."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "farm_conversion",
-        "farm_ruins"
-      ],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "useful_body"
-      ]
+      "version": "0.1.0"
     },
     {
       "id": "contact_ladder",
@@ -205,31 +177,42 @@
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert safe contained tagged hard/rich/grass/mud/liquid pads, an off-body pad, susceptible colonist and outsider, resistant gene/native controls and baseline zero film."
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert a susceptible crew member with clean Health, actual non-slime deck/floor, roofed bare tagged slime, and matched floor-only and resistant native comparators. Read weather and initial positions. Identify the landed ship’s built flooring, frame cells and corresponding structural state."
       ],
-      "action": "Order actual contact, follow stage progression and off-body movement, inspect patient-specific letters, standing alert and health info at relevant thresholds.",
-      "expect": "Susceptible flesh pawns including colonists gain film, slow/impair and expose the correct named urgency. Early ordinary film recedes off-body, advanced ordinary film holds, and the half-absorption panic suppression follows its threshold.",
+      "action": "Order ordinary work from the deck onto actual tagged slime. Record top terrain, time on cells and health, capacities, stage changes and patient-linked letter/alert. Retreat to the deck early. Repeat on a branch to advanced film and return to the same deck.",
+      "expect": "On bare slime the susceptible worker receives ordinary film and shows readable impairment and due warnings, with no injected clock. The deck stops fresh ground exposure. Early film recedes off the body. The advanced case still holds in ordinary country. Compare the landed deck and frame before and after the exposure interval. The body leaves the landed ship intact and its deck prevents fresh ground film.",
       "control": {
-        "case": "Matched off-body and resistant pawns plus a low-stage panic comparison.",
-        "expect": "Controls lack contact-applied film or threshold suppression as appropriate. Warning data describes the actual patient and actual ordinary/injected mode.",
-        "rules_out": "Pre-seeded hediffs, colonist immunity, alert-type existence or unrelated panic relief passing as contact behaviour."
+        "case": "Use the same early route duration on deck/floor only, another on roofed bare slime, and a resistant native on bare slime. Check half-absorption panic suppression against a low-stage comparison in the ordinary ladder.",
+        "expect": "Floor and resistant controls acquire no film. A roof by itself leaves contact active. Suppression matches the authored stage condition and warning points to the actual pawn.",
+        "rules_out": "Pre-seeded film, scripted paint, a pause on a wrong cell or shelter alone cannot demonstrate contact."
       },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
       "hold": "immediate",
       "exercises": [
         "exposure",
         "slimification_ladder",
         "warnings"
       ],
-      "variants": [],
+      "variants": [
+        "primary hard/rich/grass/mud/liquid by actual reachable contact",
+        "off-deck working route",
+        "floor-only",
+        "roofed bare slime",
+        "native resistant",
+        "susceptible visitor"
+      ],
       "owner_attended": false,
       "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
+        "OWNER:1795182897774510770",
+        "design/concepts/GelatinousSlime/design.md",
+        "src/RimMandrake/GelatinousSlime/Source/SlimeExposure.cs"
       ],
       "requirement": [
-        "ordinary_absorption"
-      ]
+        "ordinary_absorption",
+        "ground"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "geographic_exit",
@@ -239,29 +222,38 @@
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert early ordinary, advanced ordinary and injected patients with read clock flags, existing tagged drying and ordinary map/tile contexts and recorded caravan locations."
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Establish identified early and advanced ordinary film by prior contact. Read combat/health state, exact source mode, tagged drying and ordinary existing country, and caravan tile where relevant."
       ],
-      "action": "Move matched patients through the finite off-body/drying contexts, include caravan transit, and save/reload a progressing arm.",
-      "expect": "Early ordinary film recedes off-body, advanced ordinary film holds in ordinary country, injected film advances there, and tagged drying reverses film in map and caravan contexts. Reload preserves identity/mode/rate.",
+      "action": "Withdraw the early case to floor. Move matched advanced cases to ordinary and drying country using existing authored map or caravan transitions. Record severity and identity across the actual location changes and reload a progressing arm.",
+      "expect": "Early film recedes off the body. Advanced film holds in ordinary country and reverses in tagged drying country under the authored map and caravan conditions. Reload preserves the patient, location and current clock.",
       "control": {
-        "case": "Same severity/mode in ordinary non-drying country and an intentionally untagged location read.",
-        "expect": "Ordinary-country controls retain their expected hold/progression. An absent location observation stays UNMEASURED.",
-        "rules_out": "A seeded negative rate or wrong map biome claims geographic cure."
+        "case": "Compare matched ordinary and drying country with equal starting severity. Include invalid location as an unreadable location control.",
+        "expect": "Ordinary country holds advanced film. A missing location or substituted negative rate cannot count as drying.",
+        "rules_out": "Floor, indoor dryness, a guessed location or arbitrary severity edit standing in for geographical reversal."
       },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
       "hold": "immediate",
       "exercises": [
         "cure_geography"
       ],
-      "variants": [],
+      "variants": [
+        "early deck retreat",
+        "advanced ordinary map",
+        "advanced drying map",
+        "advanced drying caravan",
+        "ordinary map/caravan and invalid location controls"
+      ],
       "owner_attended": false,
       "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
+        "OWNER:1795182897774510770",
+        "design/concepts/GelatinousSlime/design.md",
+        "src/RimMandrake/GelatinousSlime/Source/Kernel/RM_SlimeLadder.cs"
       ],
       "requirement": [
-        "ordinary_absorption"
-      ]
+        "escape"
+      ],
+      "version": "0.1.0"
     },
     {
       "id": "terminal_belongings",
@@ -271,35 +263,1232 @@
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert matched untreated and subterminal-treatable patients, a bed/coma arm, unique equipped apparel/weapon/carried inventory ids and baseline product/corpse census."
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Set up an identified susceptible pawn with uniquely labelled clothing, equipped item and carried stack. Establish film through ordinary ground contact and record initial corpse, terrain, smear and item census."
       ],
-      "action": "Let actual untreated film progression complete dissolution, observe the exact victim and products, and finish real antidote use on the matched survivor.",
-      "expect": "Untreated terminal film kills without leaving that corpse, yields the authored slime/smear, and drops the exact gear/inventory. The treated arm survives film removal and retains its belongings. Include the supported off-map transition outcome.",
+      "action": "Take the untreated ordinary contact arm to actual dissolution. Record the pawn-linked sign and cause of loss, body disposition, the resultant slime/smear and exact recoverable belongings. Inspect the supported off-map outcome separately.",
+      "expect": "The untreated pawn dies of film with a readable loss sign, leaves the authored products where applicable and drops all tagged belongings on the map. A supported off-map arm accounts for the same victim and items through its own applicable transfer path.",
       "control": {
-        "case": "Matched subterminal survivor and a deliberately premature observation before terminal severity.",
-        "expect": "The survivor is present, and the premature read cannot claim a terminal result. Product evidence must be attributable to the exact victim.",
-        "rules_out": "Disappearance, an unrelated corpse or unlabelled pre-existing items accepting dissolution."
+        "case": "Use a matched advanced patient who exits or completes treatment before dissolution, plus a prematurely ended read.",
+        "expect": "Retreated/treated and premature cases retain the victim and gear and cannot produce a terminal verdict.",
+        "rules_out": "Wrong-victim loot, an unrelated corpse, premature exit, or silent loss of the victim and their belongings."
       },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
       "hold": "immediate",
       "exercises": [
         "dissolution"
       ],
       "variants": [
-        "on_map",
-        "bed_coma",
-        "off_map_transition"
+        "ordinary map loss",
+        "ordinary downed pawn",
+        "supported off-map transition"
+      ],
+      "owner_attended": false,
+      "source": [
+        "OWNER:1795182897774510770",
+        "design/concepts/GelatinousSlime/design.md",
+        "ITEM:CORPSEGEAR_FIX_HATCH_AND_DISSOLVE_DESTROY"
+      ],
+      "requirement": [
+        "ordinary_absorption"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "native_body",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_native_body",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert an existing authored slime map and independent terrain/plant/native census before staging. Identify tagged terrain and every authored flora family."
+      ],
+      "action": "Follow normal fauna/flora life on the map, observe growth and grazing of slime grass, harvest bellows through ordinary work and count its raw slime, and inspect growth/cut behaviour of thumbstalk and readerbloom according to their non-product defs. Let gelatids and all gappo sizes graze. Verify actual movement, footing and floor construction together with loaded terrain affordances on crust, yielding land and the channel edge. Inspect established drowned farm scenery on the same authored stop.",
+      "expect": "Tagged terrain provides actual movement/fertility/contact surfaces and native families remain resistant. Slime grass supports grazing, bellows yields its authored raw slime, and thumbstalk/readerbloom show their authored growth with no invented harvest product. The map reads as a shared living body at play zoom. The existing farm outlines, fence/wall fragments and channels read as a drowned farm at play zoom. Actual top terrain predicts support and routing, and the farm scenery requires no loot or ledger.",
+      "control": {
+        "case": "Matched susceptible outsider and ordinary ground/plant baseline with actual food demand.",
+        "expect": "Only the authored surfaces/harvests exhibit their effects, and outsider contact differs from native resistance.",
+        "rules_out": "A spawn lineup or plant texture listing accepted as ecology. A terrain swatch replacing actual build/movement differences or a fixture-built ruin replacing authored scenery also fails."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "slime_terrain",
+        "slime_flora",
+        "gelatid",
+        "gappo_family",
+        "farm_ruins"
+      ],
+      "variants": [
+        "RM_Plant_SlimeGrass grazing/growth",
+        "RM_Plant_Bellows harvest/growth",
+        "RM_Plant_Thumbstalk growth/cut",
+        "RM_Plant_Readerbloom growth/cut",
+        "gelatid grazing/resistance",
+        "lesser/ordinary/greater gappo grazing/resistance"
+      ],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md",
+        "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Plants/SlimeFlora.xml",
+        "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Races/Gelatid.xml"
+      ],
+      "requirement": [
+        "ground",
+        "living_ecology"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "oomb_wuum_behaviour",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_oomb_wuum_behaviour",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert lesser/ordinary/greater oombs and wuum with actual food opportunities, baseline film and nearby sentinels. Enumerate VEF present and absent supported contexts."
+      ],
+      "action": "Observe native resistance, reachable refuse feeding, actual death bursts and conditional wuum reproduction in the supported branch. Run ordinary feeding with later oomb advancement and fission off.",
+      "expect": "The present family members feed or act as authored, remain resistant and show their actual scaled bursts when killed. Wuum's retained optional reproduction depends on its framework while oomb feeding remains available with and without the later branch.",
+      "control": {
+        "case": "Use a no-food route, outside-burst and resistant sentinels, and the VEF-absent case.",
+        "expect": "No food means no credited feeding. The observed burst has the correct victims and the conditional reproduction resolves only where applicable.",
+        "rules_out": "One generic explosion or fixture-spawned animal supplying evidence for all species behaviours."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [
+        "oomb_family",
+        "wuum"
+      ],
+      "variants": [
+        "lesser oomb",
+        "oomb",
+        "greater oomb",
+        "wuum",
+        "VEF present",
+        "VEF absent"
       ],
       "owner_attended": false,
       "source": [
         "design/concepts/GelatinousSlime/stage2_argument.md"
       ],
       "requirement": [
-        "ordinary_absorption"
+        "living_ecology"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "dwommo_attended",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_dwommo_attended",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert owner attendance before live advancement, correct Dwommo frames/flight fields, safe movement pads, and paired enabled/grounded setting state."
+      ],
+      "action": "In the owner-attended session follow actual Dwommo movement and animation across directions, then observe grounded mode. Read actual movement state alongside the capture sequence. Read the actual Pawn_FlightTracker state while the owner is present.",
+      "expect": "The enabled animal visibly uses its authored movement/animation and grounded mode changes its consumer. The owner can judge the moving creature at play zoom with a human scale reference.",
+      "control": {
+        "case": "Grounded mode plus a planted missing numbered frame in an offline private checker fixture.",
+        "expect": "Grounding produces its expected state difference and the checker rejects the missing frame. Unattended live advancement remains unscheduled.",
+        "rules_out": "FlyingAnimationFramePathPrefix presence or a still proving actual motion."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "owner_review",
+      "exercises": [
+        "dwommo_flight"
+      ],
+      "variants": [],
+      "owner_attended": true,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "living_ecology"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "fubbum_hunt",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_fubbum_hunt",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert hungry fubbum, reachable eligible prey, safe containment and the hunting setting. Record baseline prey/predator jobs."
+      ],
+      "action": "Observe natural prey selection and completed hunting behaviour, then repeat in hunting-disabled mode.",
+      "expect": "Enabled predation uses its real job route. The disabled consumer blocks that behaviour while unrelated needs remain observable.",
+      "control": {
+        "case": "Hunting off with the same reachable prey and hunger.",
+        "expect": "No hunting job is credited in the disabled arm.",
+        "rules_out": "A predator stat field or forced damage accepting actual hunting."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "fubbum_hunting"
+      ],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "living_ecology"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "visitor_arrival",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_visitor_arrival",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert an existing generated map with recorded visitor-seed evidence, eligible neighbouring fauna and actual counts below/at the authored cap. Record faction/manhunter/job state before film."
+      ],
+      "action": "Inspect the initial seeded outsiders, observe capped ongoing arrivals and their film course, and compare neutral susceptible outsiders to resistant natives through a stage transition.",
+      "expect": "Eligible neighbour fauna arrive partly absorbed through the authored seed/trickle. The cap and hostile filter hold, and increasing slimification itself adds no hostility or faction change.",
+      "control": {
+        "case": "Cap-full map, ineligible/hostile candidate and matched neutral off-body outsider.",
+        "expect": "The cap/filter reject extra arrivals and neutral control isolates film from predation/acid/unrelated aggression.",
+        "rules_out": "Hand-spawned animals passing arrival, or unrelated manhunting being attributed to film."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "visitor_ecology"
+      ],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "living_ecology"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "titan_engulf_rescue",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_engulf_rescue",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert disjoint safe pads, real Titanoslime stage/prey capacity, identified eligible and oversized prey, rescue capability and unique victim gear/inventory."
+      ],
+      "action": "Let ordinary melee/AI engulf eligible prey, read the visible held timer, perform supported struggle/rescue/release, and let a matched arm complete digestion.",
+      "expect": "Actual attack entry respects prey limits, the countdown identifies the held victim, a supported rescue can complete, and digestion/drop outcomes account for that exact victim and belongings. Film resistance alone supplies no engulf immunity.",
+      "control": {
+        "case": "Oversized prey, matched unrescued victim and a death/engulf-off release while prey is held.",
+        "expect": "Oversized prey is excluded by capacity and held prey is released through the authored death/off route. The matched victim completes actual digestion.",
+        "rules_out": "Forced holding, an unread timer or an unrelated corpse accepting the predator loop."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "titan_engulf"
+      ],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "titan_lifecycle"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "titan_growth_shedding",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_growth_shedding",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert a real pre-feed stage and reachable eligible food, default permanent growth and the later shedding setting off."
+      ],
+      "action": "Feed through the normal hunt/ingestion route across a real growth boundary. Record classified size, prey-limit, corpse and footprint rows, endure a lean interval and reload. Measure reversible and growth-off controls separately.",
+      "expect": "Normal feeding changes the locked stage and public size, including actual registered footprint and prey limits. The giant keeps earned default growth after the lean interval and reload.",
+      "control": {
+        "case": "Match a nonfeeding twin and compare the authored reversible and growth-off branches.",
+        "expect": "No-feed and growth-off cannot credit the transition. The reversible branch follows its distinct settings and held-state safeguards.",
+        "rules_out": "Forced mass, model-only size, stale occupancy, or process success without real normal-feeding evidence."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [
+        "titan_growth"
+      ],
+      "variants": [
+        "permanent default",
+        "reversible",
+        "growth-off",
+        "configured stage cap",
+        "no-feed control"
+      ],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "titan_lifecycle"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "settings_consumers",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_settings_consumers",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert the current searchable settings and their actual consumers, exact custom prior values, living advanced ordinary films, a held prey, fed giant, solvent ingredients and bill, visitor and native cases."
+      ],
+      "action": "Use ordinary settings and reset, with variants before and during active states. Compare advertised scope with consumer results. Read old carrier compatibility separately and independently restore exact settings.",
+      "expect": "Film-off prevents new contact and raw dose film and clears existing film safely. Engulf-off releases held prey. Earned size survives disabling or reset. Ordinary meals remain available with solvent off. Retained defaults and setting descriptions match their actual consumers. The all-off branch stays a usable mild wet plain with ordinary animals and no ongoing disabled hazard or special work.",
+      "control": {
+        "case": "Set a field in an isolated probe without consumer change, compare disabled and active effects, and reset with custom entry values recorded.",
+        "expect": "A changed field alone fails the consumer check. Custom entry recovery differs from reset to authored defaults.",
+        "rules_out": "UI-only success, advanced film held forever with hazard off, lingering swallowed prey, lost growth, or reset treated as recovery."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [
+        "feature_settings"
+      ],
+      "variants": [
+        "before/active/off",
+        "reset",
+        "custom prior",
+        "owner-attended Dwommo movement only when separately scheduled",
+        "all retained major features off in a separate branch; useful land and ordinary fauna remain"
+      ],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/design.md",
+        "ITEM:GELATINOUSSLIME_SETTINGS_ACTIVE_CONSUMERS_AND_LEGACY_CONTACT"
+      ],
+      "requirement": [
+        "settings_and_scope"
+      ],
+      "setting_matrix": [
+        {
+          "group": "hazard",
+          "fields": {
+            "slimificationEnabled": {
+              "type": "bool",
+              "source_default": "true"
+            },
+            "slimificationClockDays": {
+              "type": "float",
+              "source_default": "7f"
+            }
+          },
+          "by": [
+            "contact_ladder",
+            "geographic_exit",
+            "raw_slime_fee"
+          ]
+        },
+        {
+          "group": "visitors",
+          "fields": {
+            "visitorsEnabled": {
+              "type": "bool",
+              "source_default": "true"
+            },
+            "visitorArrivalRate": {
+              "type": "float",
+              "source_default": "1f"
+            }
+          },
+          "by": [
+            "visitor_arrival"
+          ]
+        },
+        {
+          "group": "native_ecology",
+          "fields": {
+            "fubbumHunts": {
+              "type": "bool",
+              "source_default": "true"
+            },
+            "dwommoFlies": {
+              "type": "bool",
+              "source_default": "true"
+            }
+          },
+          "by": [
+            "fubbum_hunt",
+            "dwommo_attended"
+          ]
+        },
+        {
+          "group": "solvent",
+          "fields": {
+            "pitSolvent": {
+              "type": "bool",
+              "source_default": "true"
+            }
+          },
+          "by": [
+            "solvent_food"
+          ]
+        },
+        {
+          "group": "giant",
+          "fields": {
+            "titanoslimeSpawnFactor": {
+              "type": "float",
+              "source_default": "1f"
+            },
+            "titanoslimeEngulfs": {
+              "type": "bool",
+              "source_default": "true"
+            },
+            "titanoslimeGrows": {
+              "type": "bool",
+              "source_default": "true"
+            },
+            "titanoslimeReversible": {
+              "type": "bool",
+              "source_default": "false"
+            },
+            "titanoslimeMaxStage": {
+              "type": "int",
+              "source_default": "5"
+            },
+            "titanoslimePreySizeFactor": {
+              "type": "float",
+              "source_default": "1f"
+            }
+          },
+          "by": [
+            "titan_engulf_rescue",
+            "titan_growth_shedding"
+          ]
+        }
+      ],
+      "setting_matrix_notes": [
+        "Historical source defaults describe the current implementation. Read the authored 0.1.0 defaults and real loaded setting state independently.",
+        "Use package_and_floor for the existing road/biome data and historical scoring quarantine. Use deferred_features_off for the former later-feature consumers."
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "rain_and_water_services",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_rain_and_water_services",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert authored SlimeRain pool and eligibility with unlocked weather, actual FlowWorks registry and provider identity, baseline liquid stocks, open and roofed collectors, and a mapped bare/roofed/constructed catchment."
+      ],
+      "action": "Read natural eligible weather selection, then a real bounded episode. Observe wetting and recession, collect and drink the resulting water through normal actions and account for wet cells, substrate, liquid identity and volume. Use forced weather only to diagnose the service path. Exercise ordinary native and player living-slime drinking in their own branches.",
+      "expect": "The biome gets its authored green rain. Exposed natural slime receives potable drinkable/collectible surface water while roofs and constructed flooring stay dry. Event water recedes without replacing terrain or erasing filled containers. The normal raw living-slime drink uses its own effects and FlowWorks service. Unknown or unseen service is UNMEASURED.",
+      "control": {
+        "case": "Compare no-rain and covered/floored cases, matched ordinary rain, and raw living-slime drink. Compare contact on eligible bare cells before and during inundation.",
+        "expect": "Roofed/floored and no-event cases acquire no attributed water. The potable product and ordinary raw-slime drink are distinguishable. Underlying bare contact remains active.",
+        "rules_out": "A green tint, forced WeatherDef identity, rainRate, or living-slime consumption passing the distinct natural rain, collection and drainage promises."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [
+        "slime_rain",
+        "rain_water_services"
+      ],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/design.md",
+        "ITEM:GELATINOUSSLIME_RAIN_COLLECTION_AND_DRAINAGE_RECONCILE",
+        "src/RimMandrake/FlowWorks/Patches/Thirst/RM_LivingSlimeDrinkable.xml"
+      ],
+      "requirement": [
+        "rain_water"
+      ],
+      "version": "0.1.0",
+      "delivery_item": "GELATINOUSSLIME_RAIN_COLLECTION_AND_DRAINAGE_RECONCILE"
+    },
+    {
+      "id": "legacy_and_optional_services",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_legacy_and_optional_services",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert the old save or authored compatibility fixture with packaged legacy RM_Slime/RM_RichSlime terrain and local flora textures, declared optional services and actual top-terrain tags. Identify legitimate saved gene carriers and active film where the earlier save supplies them."
+      ],
+      "action": "Exercise compatible ground, movement and actual legacy flora harvesting. Read contact application, existing carriers and preserved active state in the older save. Verify absent-service startup offline.",
+      "expect": "Authored legacy yields, art and saved identities load coherently. Explicitly reconcile the legacy contact tags with the consumer. Legacy resistance and current health are usable while new acquisition remains deferred.",
+      "control": {
+        "case": "Compare primary tagged terrain, packaged legacy terrain, matched untagged ordinary ground and contents of the saved carrier before load.",
+        "expect": "The primary tag actually gates exposure. A legacy mismatch is visible rather than inferred from def names. Existing carriers retain their data.",
+        "rules_out": "A read of a slime-themed label, an optional sounder asset or a newly spawned carrier accepting old-save behaviour."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [
+        "legacy_ground_flora"
+      ],
+      "variants": [
+        "existing legacy save",
+        "primary tagged surface",
+        "missing optional dependency"
+      ],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/design.md",
+        "ITEM:GELATINOUSSLIME_SETTINGS_ACTIVE_CONSUMERS_AND_LEGACY_CONTACT"
+      ],
+      "requirement": [
+        "ground",
+        "settings_and_scope"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "kit_and_titan_review",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_kit_and_titan_review",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert owner review attendance, exact shipped art manifest and listed terrain/filth/meal/UI exceptions, human scale references, safe review save and stages one/five."
+      ],
+      "action": "Resolve the current kit including numbered Dwommo frames offline. Capture current ground, native flora/fauna, bench and item states at ordinary zoom, and the actual motion and selection extents of stage-one/five Titanoslimes. Hold the named save for the owner’s giant judgement. Dwommo motion remains in the owner-attended flight scene.",
+      "expect": "Declared shipped art resolves with complete numbered frames and expected dimensions. A blind reader distinguishes visible item/building/native states at play zoom, oversized art selects on its drawn extent, and the owner can actually review moving stage-one/five giants. His verdict remains pending until recorded.",
+      "control": {
+        "case": "Private missing-numbered-frame control, obvious wrong-scale/wrong-state image and clicks outside the underlying giant cell but on its drawn art.",
+        "expect": "The checker rejects missing frames, the reader rejects wrong-state/scale and drawn-art clicks select the intended giant.",
+        "rules_out": "Crop sheet, texture existence, code draw size or a still accepting actual art/state/motion."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "owner_review",
+      "exercises": [
+        "kit_art"
+      ],
+      "variants": [],
+      "owner_attended": true,
+      "source": [
+        "OWNER:1792336679095161980",
+        "src/RimMandrake/GelatinousSlime/check_kit_art.py"
+      ],
+      "requirement": [
+        "living_ecology",
+        "titan_lifecycle",
+        "use_body"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "package_and_floor",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_package_and_floor",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert canonical supported list, source member versus mandrake.rm.biomes shipping composition, actual old save and current inherited floor hash."
+      ],
+      "action": "Run offline package/dependency/naming/setting-scope and existing biome rarity/roads metadata checks. Inspect an existing supported authored world/map for biome labels/roads. Perform later authorised existing-save checkout, actual effects/log checks and bounded numeric floor measurements. Document removal consequences.",
+      "expect": "Shipping ids/list and authored biome labels/roads resolve. Old fields and prior legitimate carriers load coherently with the canonical list. Verify that historical planet scoring is quarantined from active generation and that the authored package has no player setting capable of rerolling the planet. Each applicable floor line has its check. Numeric floor readings are advisory.",
+      "control": {
+        "case": "Private missing dependency/invalid def/path fixture and old-save missing-field defaults, plus changed list/fingerprint control.",
+        "expect": "Static faults and stale identity fail their checks, while absent old fields default as specified. Read-only biome metadata gives no generation performance/runtime certificate.",
+        "rules_out": "Source-member package id, a clean log, a fabricated world or a setter success accepted as full checkout."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "biome_worldgen"
+      ],
+      "variants": [
+        "minimal composed dependency closure",
+        "canonical supported mod list",
+        "actual campaign supported list",
+        "earlier save with legacy terrains, acquired resistance, injected film and saved deferred objects"
+      ],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "settings_and_scope"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "walk_reload_repeat",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_walk_reload_repeat",
+      "entry_point_item": "RIMMANDRAKE_SCRIPT_SLIME_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Use a compact working authored stop, all retained default mechanics active, sealed entry snapshot and one named worker with ordinary film from actual ground work, counted materials and an identified active bill or held recipe stock."
+      ],
+      "action": "Save mid-stop. Continue to a real health/work observation, reload the checkpoint and make the same ordinary move/continue order. Compare health, warnings, stock and the phase of the job.",
+      "expect": "The same worker, film and stock come back at the saved point. The normal next transition occurs once from that point, with the player able to resume the trip or bill.",
+      "control": {
+        "case": "Read the same fixture's save made before contact and the save before work started.",
+        "expect": "The earlier snapshots show no film or completed output respectively and cannot satisfy a mid-stop observation.",
+        "rules_out": "A reader that reports any filled clock or any stockpile product as saved continuity."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "design/concepts/GelatinousSlime/design.md"
+      ],
+      "requirement": [
+        "repeat_walk"
+      ],
+      "cheaper_why": "One patient and a single active order expose continuity. Additional workers add contention without discriminating the checkpoint.",
+      "shrunk": "RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24",
+      "version": "0.1.0"
+    },
+    {
+      "id": "repeat_with_fresh_dose",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_repeat_with_fresh_dose",
+      "entry_point_item": "RIMMANDRAKE_SCRIPT_SLIME_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Identify one susceptible worker cured after an ordinary dose, the exact spent dose, a fresh raw dose in known stock and renewed source-classified poisoning. Early ordinary film is absent at the start of the repeat arm."
+      ],
+      "action": "Attempt to ingest the spent item, then issue a real order for the new dose on flooring and resume an actual walk onto the living ground after recovery.",
+      "expect": "Only the fresh dose is available and debited. It relieves the new poison and charges film once. Ordinary contact remains active on repeating the actual ground route.",
+      "control": {
+        "case": "Use the same route with a matched worker remaining on the deck and a branch with no real raw dose.",
+        "expect": "The deck keeps the clean comparator unfilmed, and a missing dose produces no new ingestion effects or outputs.",
+        "rules_out": "Crediting a previous cure, a free consumed item or film produced on a protected deck."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "design/concepts/GelatinousSlime/design.md"
+      ],
+      "requirement": [
+        "repeat_walk"
+      ],
+      "cheaper_why": "two orders",
+      "shrunk": "RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24",
+      "split_from": "walk_reload_repeat",
+      "version": "0.1.0"
+    },
+    {
+      "id": "production_and_expedition_order",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_production_and_expedition_order",
+      "entry_point_item": "RIMMANDRAKE_SCRIPT_SLIME_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert a ready ordinary or solvent bill, stocked inputs and a reachable bare-slime work excursion from a safe floor. Anchor both paths in the same existing authored checkpoint with all retained mechanics active."
+      ],
+      "action": "Run floor preparation/production before the ground outing and then reload the checkpoint and take the outing before production. Account for actual contact, protection, worker and stock traces, eat or load the output, and retain any concurrent rain/life observations as classified evidence.",
+      "expect": "Both legitimate orders keep contact actionable and the production result usable with counted stock, even if the order changes the worker’s film history. Collect connected native/rain/giant traces in the same default context without requiring automated creature flight.",
+      "control": {
+        "case": "Cancel the bill in a matched arm and compare a worker's actual floor-only route.",
+        "expect": "A cancelled bill has no output. Floor-only work can complete without new ground film.",
+        "rules_out": "A stocked product that predated the bill, a hidden hazard-off state, or reload that silently swaps out worker, ingredients or output."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "hold": "immediate",
+      "exercises": [],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "design/concepts/GelatinousSlime/design.md"
+      ],
+      "requirement": [
+        "repeat_walk"
+      ],
+      "cheaper_why": "two ordered jobs per arm",
+      "shrunk": "RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24",
+      "split_from": "walk_reload_repeat",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ordinary_antidote",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_ordinary_antidote",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "hold": "immediate",
+      "implementation_status": "planned entry point, runtime unobserved",
+      "requirement": [
+        "escape"
+      ],
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "On an actual floor away from new application, assert a living awake or downed patient with known subterminal ordinary film and toxic baseline, capable reachable helper and one counted real antidote."
+      ],
+      "action": "Order ordinary player-facing UseItem treatment. Read target, option, uptake, waiting and completion. Match the consumed item to the same patient's Health and survival.",
+      "expect": "Completion clears that patient's ordinary film, consumes the antidote once and raises toxic buildup. Unrelated harms persist.",
+      "control": {
+        "case": "Cancel the matched order before completion. For the clean-patient branch administer the same dose to an initially unfilmed worker.",
+        "expect": "Cancellation retains the dose and film. Completed clean-patient treatment still spends the dose and incurs toxicity while reporting the wasted cure.",
+        "rules_out": "Click or job start without application, free treatment, natural early decay, or change on a different patient."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "version": "0.1.0",
+      "exercises": [
+        "antidote"
+      ],
+      "variants": [
+        "awake",
+        "downed",
+        "cancelled",
+        "clean patient"
+      ],
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1794346263694156545",
+        "src/RimMandrake/GelatinousSlime/Source/SlimeIngestion.cs"
       ]
     },
     {
+      "id": "titan_wake",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_wake",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "hold": "immediate",
+      "implementation_status": "planned entry point, runtime unobserved",
+      "requirement": [
+        "titan_lifecycle"
+      ],
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Use a Titanoslime fed to an eligible loaded HugeThings tier. Assert actual wake settings, prior occupied cells, one placed eligible obstruction and a nearby protected comparison."
+      ],
+      "action": "Observe normal movement across the obstruction. Record occupied-cell changes, actual movement, the obstruction's identity/tier and the existing HugeThings wake result.",
+      "expect": "The actual fed giant's movement applies the shared wake to eligible obstruction, and the protected comparison remains intact.",
+      "control": {
+        "case": "Use matched geometry with wake inactive or tier ineligible. Keep a stationary giant as a separate observation.",
+        "expect": "Controls show no movement wake on their compared cells.",
+        "rules_out": "Destruction due to fixture placement, another pawn or direct wake helper instead of the fed giant's normal movement."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "version": "0.1.0",
+      "exercises": [],
+      "source": [
+        "design/concepts/GelatinousSlime/design.md",
+        "src/RimMandrake/HugeThings/Source/Titanic/Wake/CompTitanicWake.cs"
+      ]
+    },
+    {
+      "id": "deferred_features_off",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_deferred_features_off",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "hold": "immediate",
+      "implementation_status": "planned entry point, runtime unobserved",
+      "requirement": [
+        "settings_and_scope"
+      ],
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert each supported default feature gate, actual source acquisition paths and consumer context. Include an earlier save with legitimate carriers and existing deferred objects where supported. Use an existing stop, with isolated branches for each consumer."
+      ],
+      "action": "Attempt the corresponding finding, work, order or consumer trigger in each bounded default branch. Compare explicit scoped opt-in or loaded gate state on the same prerequisites, then independently restore settings. Record the status of every earlier saved object.",
+      "expect": "Each deferred acquisition or effect is absent under defaults while its retained dependency stays usable. A supported opt-in reveals the route without accepting the future experience by visibility alone. Saved objects and active states follow their authored compatibility rules. In the default branch verify the expected absence of work, product, letter and incident for each gated route, with the lossless log readable.",
+      "control": {
+        "case": "Compare each disabled observation against the same valid prerequisites and an enabled gate or previously saved object. Include a scope control where the required optional package is absent.",
+        "expect": "The gate, rather than a missing ingredient or context, explains absence. Legacy readback and exact custom prior restoration succeed. Unavailable evidence stays UNMEASURED.",
+        "rules_out": "A hidden menu while the actual consumer keeps running, clean startup with a silently deleted legacy state, or an untriggered capability counted as gated."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "version": "0.1.0",
+      "exercises": [
+        "gappo_channels",
+        "farm_conversion",
+        "archive_selection",
+        "seeker_scanner",
+        "seeker_extraction",
+        "gene_injection",
+        "slime_marked",
+        "archive_snapshot",
+        "archive_growing",
+        "titan_shedding",
+        "chunk_weapon",
+        "chunk_ground",
+        "chunk_shelf",
+        "slime_breach_api",
+        "campaign_vault_seal",
+        "acoustic_payload",
+        "feature_settings"
+      ],
+      "variants": [
+        {
+          "case": "greater gappo",
+          "expected": "A grazing greater gappo leaves no engineered channel or cleared smear at defaults. Keep ordinary grazing."
+        },
+        {
+          "case": "fields and ruins",
+          "expected": "A growing-zone designation creates no deferred terrain reversion, and the existing farm outline remains scenery without the later ledger/loot route."
+        },
+        {
+          "case": "archive choice and seeker",
+          "expected": "No new craft/acquisition, archive dialog, extraction marker, job or loaded dose is available. An opt-in transition restores entry availability in its declared context."
+        },
+        {
+          "case": "injection and social mark",
+          "expected": "The player cannot inject a new deferred dose for coma, fast film, a rider or a mark. Old carriers retain legitimate saved genes, opinions and active health. Ordinary film aid stays active."
+        },
+        {
+          "case": "last-touch return",
+          "expected": "New contact cannot file resurrection entries at defaults, and there is no normal new vat start. Legacy stored entries and active paid vats keep their identity and paid progress safely paused."
+        },
+        {
+          "case": "titanoslime shedding",
+          "expected": "A landed eligible wound produces no default shedding. Ignoring a missed attack preserves the quality of this observation. Native gelatids remain."
+        },
+        {
+          "case": "chunk and breach",
+          "expected": "No default new chunk acquisition, thrown burst, temporary ground, shelf sweep or targeted breach. Read the real campaign plug if that supported context is loaded. Saved chunks/patch state retain their safety contract."
+        },
+        {
+          "case": "scanner",
+          "expected": "The optional scanner does not interpret the deferred acoustic payload in the default stop and startup remains coherent with the scanner absent."
+        },
+        {
+          "case": "other retained gates",
+          "expected": "New visual pawn film and deferred oomb advancement/fission stay off. Normal oomb feeding, warnings and ordinary film remain."
+        }
+      ],
+      "source": [
+        "OWNER:1795182897774510770",
+        "design/concepts/GelatinousSlime/design.md",
+        "design/concepts/GelatinousSlime/cleanse/next_version.md",
+        "ITEM:GELATINOUSSLIME_SETTINGS_ACTIVE_CONSUMERS_AND_LEGACY_CONTACT"
+      ]
+    },
+    {
+      "id": "contact_workday",
+      "kind": "interaction",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_contact_workday",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "hold": "immediate",
+      "implementation_status": "planned entry point, runtime unobserved",
+      "start": [
+        "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
+        "Assert one small authored stop with a safe flooring route, susceptible worker, a known poison condition, stocked raw slime and ready solvent bill."
+      ],
+      "action": "Have the crew work off the deck, withdraw with readable film, then take the raw antitoxin and finish a real solvent bill for use aboard. Compare the location, cause and item identities through the sequence.",
+      "expect": "Deck protection and early retreat work, and the on-deck dose still shows its own benefit and film cost. Cargo is rendered and carried aboard as usable food through its own completed bill.",
+      "control": {
+        "case": "Repeat with floor-only labour and a cancelled bill, keeping a matched actual dose arm.",
+        "expect": "The floor-only worker gains no ground film. Raw-dose film is distinct from ground contact, and cancelled production leaves cargo and output counts correctly accounted.",
+        "rules_out": "A prepared deck silently erasing the price of raw ingestion, or fixture-provided output supplying the other draw."
+      },
+      "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
+      "version": "0.1.0",
+      "exercises": [],
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "design/concepts/GelatinousSlime/design.md"
+      ],
+      "features": [
+        "ordinary_absorption",
+        "escape",
+        "raw_slime_bargain",
+        "pit_solvent"
+      ]
+    }
+  ],
+  "showcases": [
+    {
+      "id": "contact_film",
+      "version": "0.1.0",
+      "scenes": [
+        "contact_ladder",
+        "geographic_exit",
+        "ordinary_antidote",
+        "terminal_belongings"
+      ],
+      "exercises": [
+        "exposure",
+        "slimification_ladder",
+        "warnings",
+        "cure_geography",
+        "antidote",
+        "dissolution"
+      ],
+      "source": [
+        "OWNER:1795182897774510770"
+      ],
+      "decision": "owner_010_contact_film_signature"
+    },
+    {
+      "id": "residents_and_outsiders",
+      "version": "0.1.0",
+      "scenes": [
+        "native_body",
+        "oomb_wuum_behaviour",
+        "dwommo_attended",
+        "fubbum_hunt",
+        "visitor_arrival"
+      ],
+      "exercises": [
+        "slime_terrain",
+        "slime_flora",
+        "gelatid",
+        "oomb_family",
+        "wuum",
+        "gappo_family",
+        "dwommo_flight",
+        "fubbum_hunting",
+        "visitor_ecology"
+      ],
+      "choice": "The scenes use actual native ground and forage, resident species and visitor arrival routes. The Dwommo movement scene retains its attended hold."
+    },
+    {
+      "id": "useful_body_workday",
+      "version": "0.1.0",
+      "scenes": [
+        "workday_products",
+        "raw_slime_fee",
+        "solvent_food"
+      ],
+      "exercises": [
+        "raw_slime_bargain",
+        "compressor_economy",
+        "pit_meals",
+        "pit_solvent"
+      ],
+      "source": [
+        "OWNER:1795343122636604906"
+      ],
+      "choice": "Ordinary production and the two cargo draws use distinct bench and ingestion actions, with materials accounted for."
+    }
+  ],
+  "coverage_rest": [
+    {
+      "capability": "biome_worldgen",
+      "by": [
+        "package_and_floor"
+      ],
+      "why": "A read of the loaded authored biome, roads and existing world records plus the scoring quarantine decides this obligation without a world generation run."
+    },
+    {
+      "capability": "slime_rain",
+      "by": [
+        "rain_and_water_services"
+      ],
+      "why": "A targeted service and weather comparison distinguishes real availability and volume from a weather identity."
+    },
+    {
+      "capability": "titan_engulf",
+      "by": [
+        "titan_engulf_rescue"
+      ],
+      "why": "One real melee/held/rescue sequence with a matched prey control observes the complete exposure and release."
+    },
+    {
+      "capability": "titan_growth",
+      "by": [
+        "titan_growth_shedding"
+      ],
+      "why": "A focused normal-feeding branch observes the earned stage, persistence and movement wake."
+    },
+    {
+      "capability": "feature_settings",
+      "by": [
+        "settings_consumers",
+        "deferred_features_off"
+      ],
+      "why": "Default and active-state comparisons read actual consumers directly."
+    },
+    {
+      "capability": "kit_art",
+      "by": [
+        "kit_and_titan_review"
+      ],
+      "why": "A focused manifest and interpreted state check carries the specific stages-one/five review."
+    },
+    {
+      "capability": "legacy_ground_flora",
+      "by": [
+        "legacy_and_optional_services"
+      ],
+      "why": "One existing compatibility branch isolates old ground, lived contact and actual harvesting."
+    },
+    {
+      "capability": "gappo_channels",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "gappo_channels"
+      ]
+    },
+    {
+      "capability": "farm_conversion",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "farms_and_ruins"
+      ]
+    },
+    {
+      "capability": "archive_selection",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "archive_field_choice"
+      ]
+    },
+    {
+      "capability": "seeker_scanner",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "archive_field_choice"
+      ]
+    },
+    {
+      "capability": "seeker_extraction",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "archive_field_choice",
+        "seeker_lifecycle"
+      ]
+    },
+    {
+      "capability": "gene_injection",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "ordered_friend_rescue"
+      ]
+    },
+    {
+      "capability": "slime_marked",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "gene_effect_and_social"
+      ]
+    },
+    {
+      "capability": "archive_snapshot",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "archive_filing_and_return",
+        "archive_lifecycle_and_family"
+      ]
+    },
+    {
+      "capability": "archive_growing",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "archive_filing_and_return",
+        "archive_lifecycle_and_family",
+        "paid_archive_disable"
+      ]
+    },
+    {
+      "capability": "titan_shedding",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "titan_growth_shedding"
+      ]
+    },
+    {
+      "capability": "chunk_weapon",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "chunk_throw"
+      ]
+    },
+    {
+      "capability": "chunk_ground",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "chunk_ground_and_age"
+      ]
+    },
+    {
+      "capability": "chunk_shelf",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "chunk_ground_and_age"
+      ]
+    },
+    {
+      "capability": "slime_breach_api",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "v5_seal_and_generic_breach"
+      ]
+    },
+    {
+      "capability": "campaign_vault_seal",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "v5_seal_and_generic_breach",
+        "titan_to_vault"
+      ]
+    },
+    {
+      "capability": "acoustic_payload",
+      "by": [
+        "deferred_features_off"
+      ],
+      "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+      "deferred_by": [
+        "legacy_and_optional_services"
+      ]
+    },
+    {
+      "capability": "farm_ruins",
+      "by": [
+        "native_body"
+      ],
+      "deferred_by": [
+        "farms_and_ruins"
+      ],
+      "why": "Read actual authored farm scenery and its existing provenance alongside the ground and native walk. The ledger, loot and terrain-reversion route remain later."
+    }
+  ],
+  "additional_authored_obligations": [
+    {
+      "capability": "rain_water_services",
+      "by": [
+        "rain_and_water_services"
+      ],
+      "implementation": "unknown",
+      "why": "Potable collection and temporary inundation/drainage are retained land promises and still need instrumented service evidence."
+    },
+    {
+      "capability": "titan_wake",
+      "by": [
+        "titan_wake"
+      ],
+      "implementation": "unverified integration",
+      "why": "The authored fed-giant move invokes a shared engine whose actual link on this animal must be observed."
+    }
+  ],
+  "candidate_disposition": [
+    {
+      "candidate": "contact_film",
+      "status": "selected owner flagship",
+      "new_capabilities": 6
+    },
+    {
+      "candidate": "residents_and_outsiders",
+      "status": "selected",
+      "new_capabilities": 9
+    },
+    {
+      "candidate": "useful_body_workday",
+      "status": "selected",
+      "new_capabilities": 4
+    },
+    {
+      "candidate": "fed_giant",
+      "status": "ordinary independent scenes",
+      "new_capabilities": 2
+    },
+    {
+      "candidate": "rain",
+      "status": "ordinary focused comparison",
+      "new_capabilities": 1
+    },
+    {
+      "candidate": "chosen_gene_friend_rescue",
+      "status": "preserved for 0.2.0"
+    }
+  ],
+  "deferred_scenes": [
+    {
+      "version": "0.2.0",
       "id": "archive_field_choice",
       "kind": "acceptance",
       "staged_by": "script",
@@ -310,7 +1499,7 @@
         "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
         "Assert reachable normal seeker fabrication/research, no loaded dose, real archive contents and a liquid current. Universal Biomes and campaign priority contexts each have recorded list identity."
       ],
-      "action": "Craft a blank seeker, open its ordinary archive dialog, choose a target, use handheld world-tile and in-map localisation, carry it to the marked current and complete extraction work.",
+      "action": "Craft a blank seeker, open its ordinary archive dialog, choose a target, use handheld in-map localisation, carry it to the marked current and complete extraction work.",
       "expect": "Blank/primed/loaded UI states expose their authored information. The chosen target survives the journey, extraction consumes the source seeker and produces exactly one perishable injectable with that target and a curated hidden-until-injection rider.",
       "control": {
         "case": "No eligible current, unprimed seeker, expired mark and a campaign archive priority comparison.",
@@ -334,9 +1523,11 @@
       ],
       "requirement": [
         "chosen_gene_journey"
-      ]
+      ],
+      "scope_note": "Use the normal in-map route for the 0.2.0 expedition. A separate later branch of this entry point uses the handheld from another existing location and compares its returned tile identity with the actual eligible tile on the authored world. A missing eligible target returns an unavailable result."
     },
     {
+      "version": "0.2.0",
       "id": "seeker_lifecycle",
       "kind": "acceptance",
       "staged_by": "script",
@@ -369,6 +1560,7 @@
       ]
     },
     {
+      "version": "0.2.0",
       "id": "ordered_friend_rescue",
       "kind": "acceptance",
       "staged_by": "script",
@@ -405,6 +1597,7 @@
       ]
     },
     {
+      "version": "0.2.0",
       "id": "gene_effect_and_social",
       "kind": "acceptance",
       "staged_by": "script",
@@ -443,90 +1636,7 @@
       ]
     },
     {
-      "id": "native_body",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_native_body",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert an existing authored slime map and independent terrain/plant/native census before staging. Identify tagged terrain and every authored flora family."
-      ],
-      "action": "Follow normal fauna/flora life on the map, observe growth and grazing of slime grass, harvest bellows through ordinary work and count its raw slime, and inspect growth/cut behaviour of thumbstalk and readerbloom according to their non-product defs. Let gelatids and all gappo sizes graze.",
-      "expect": "Tagged terrain provides actual movement/fertility/contact surfaces and native families remain resistant. Slime grass supports grazing, bellows yields its authored raw slime, and thumbstalk/readerbloom show their authored growth with no invented harvest product. The map reads as a shared living body at play zoom.",
-      "control": {
-        "case": "Matched susceptible outsider and ordinary ground/plant baseline with actual food demand.",
-        "expect": "Only the authored surfaces/harvests exhibit their effects, and outsider contact differs from native resistance.",
-        "rules_out": "A spawn lineup or plant texture listing accepted as ecology."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "slime_terrain",
-        "slime_flora",
-        "gelatid",
-        "gappo_family"
-      ],
-      "variants": [
-        "RM_Plant_SlimeGrass grazing/growth",
-        "RM_Plant_Bellows harvest/growth",
-        "RM_Plant_Thumbstalk growth/cut",
-        "RM_Plant_Readerbloom growth/cut",
-        "gelatid grazing/resistance",
-        "lesser/ordinary/greater gappo grazing/resistance"
-      ],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md",
-        "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Plants/SlimeFlora.xml",
-        "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Races/Gelatid.xml"
-      ],
-      "requirement": [
-        "living_ecology"
-      ]
-    },
-    {
-      "id": "oomb_wuum_behaviour",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_oomb_wuum_behaviour",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert lesser/ordinary/greater oombs and wuum with the required hazard dependency, contained pads and a declared optional VEF context. Include a VEF-absent supported context."
-      ],
-      "action": "Observe authored scavenging/feeding and conditional oomb growth/fission and wuum reproduction, then controlled actual deaths with nearby susceptible/resistant sentinels.",
-      "expect": "Every family is observable and resistant. Actual death produces its authored scaled acid burst. Conditional growth/fission/reproduction works with VEF, and the ordinary supported family remains functional without that optional package.",
-      "control": {
-        "case": "No feeding opportunity, outside-burst sentinel, resistant sentinel and absent-VEF context.",
-        "expect": "No unearned feeding/growth or outside-burst damage is credited, and absent optional behaviour carries its explicit applicability result.",
-        "rules_out": "Def fields or a generic explosion passing every family-specific action."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "oomb_family",
-        "wuum"
-      ],
-      "variants": [
-        "lesser_oomb",
-        "oomb",
-        "greater_oomb",
-        "wuum",
-        "VEF_present",
-        "VEF_absent"
-      ],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "living_ecology"
-      ]
-    },
-    {
+      "version": "0.2.0",
       "id": "gappo_channels",
       "kind": "acceptance",
       "staged_by": "script",
@@ -559,167 +1669,7 @@
       ]
     },
     {
-      "id": "dwommo_attended",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_dwommo_attended",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert owner attendance before live advancement, correct Dwommo frames/flight fields, safe movement pads, and paired enabled/grounded setting state."
-      ],
-      "action": "In the owner-attended session follow actual Dwommo movement and animation across directions, then observe grounded mode. Read actual movement state alongside the capture sequence.",
-      "expect": "The enabled animal visibly uses its authored movement/animation and grounded mode changes its consumer. The owner can judge the moving creature at play zoom with a human scale reference.",
-      "control": {
-        "case": "Grounded mode plus a planted missing numbered frame in an offline private checker fixture.",
-        "expect": "Grounding produces its expected state difference and the checker rejects the missing frame. Unattended live advancement remains unscheduled.",
-        "rules_out": "FlyingAnimationFramePathPrefix presence or a still proving actual motion."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "owner_review",
-      "exercises": [
-        "dwommo_flight"
-      ],
-      "variants": [],
-      "owner_attended": true,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "living_ecology"
-      ]
-    },
-    {
-      "id": "fubbum_hunt",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_fubbum_hunt",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert hungry fubbum, reachable eligible prey, safe containment and the hunting setting. Record baseline prey/predator jobs."
-      ],
-      "action": "Observe natural prey selection and completed hunting behaviour, then repeat in hunting-disabled mode.",
-      "expect": "Enabled predation uses its real job route. The disabled consumer blocks that behaviour while unrelated needs remain observable.",
-      "control": {
-        "case": "Hunting off with the same reachable prey and hunger.",
-        "expect": "No hunting job is credited in the disabled arm.",
-        "rules_out": "A predator stat field or forced damage accepting actual hunting."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "fubbum_hunting"
-      ],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "living_ecology"
-      ]
-    },
-    {
-      "id": "visitor_arrival",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_visitor_arrival",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert an existing generated map with recorded visitor-seed evidence, eligible neighbouring fauna and actual counts below/at the authored cap. Record faction/manhunter/job state before film."
-      ],
-      "action": "Inspect the initial seeded outsiders, observe capped ongoing arrivals and their film course, and compare neutral susceptible outsiders to resistant natives through a stage transition.",
-      "expect": "Eligible neighbour fauna arrive partly absorbed through the authored seed/trickle. The cap and hostile filter hold, and increasing slimification itself adds no hostility or faction change.",
-      "control": {
-        "case": "Cap-full map, ineligible/hostile candidate and matched neutral off-body outsider.",
-        "expect": "The cap/filter reject extra arrivals and neutral control isolates film from predation/acid/unrelated aggression.",
-        "rules_out": "Hand-spawned animals passing arrival, or unrelated manhunting being attributed to film."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "visitor_ecology"
-      ],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "living_ecology"
-      ]
-    },
-    {
-      "id": "titan_engulf_rescue",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_engulf_rescue",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert disjoint safe pads, real Titanoslime stage/prey capacity, identified eligible and oversized prey, rescue capability and unique victim gear/inventory."
-      ],
-      "action": "Let ordinary melee/AI engulf eligible prey, read the visible held timer, perform supported struggle/rescue/release, and let a matched arm complete digestion.",
-      "expect": "Actual attack entry respects prey limits, the countdown identifies the held victim, a supported rescue can complete, and digestion/drop outcomes account for that exact victim and belongings. Film resistance alone supplies no engulf immunity.",
-      "control": {
-        "case": "Oversized prey, matched unrescued victim and a death/engulf-off release while prey is held.",
-        "expect": "Oversized prey is excluded by capacity and held prey is released through the authored death/off route. The matched victim completes actual digestion.",
-        "rules_out": "Forced holding, an unread timer or an unrelated corpse accepting the predator loop."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "titan_engulf"
-      ],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "titan_lifecycle"
-      ]
-    },
-    {
-      "id": "titan_growth_shedding",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_growth_shedding",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert actual pre-feed mass/stage, stage boundaries, shipped permanent defaults and enough reachable eligible food. Assert damage actually lands in shedding controls."
-      ],
-      "action": "Feed through normal hunting/ingestion across a stage boundary, wound for shedding, endure dry ground/starvation/wounds and reload. Run reversible, growth-off, max-stage and shedding-off variants. Read classified g1-g8 rows including corpse/footprint consumers.",
-      "expect": "Feeding changes locked stage, public size and prey limit. Default growth persists through endurance/reload. Wounding sheds gelatids only under eligible enabled cooldown conditions. HugeThings/Large Pawns size/corpse/footprint state is coherent and cleans up.",
-      "control": {
-        "case": "No-feed twin, actual landed damage with shedding off, reversible decay and growth-off/cap arms.",
-        "expect": "No unearned growth or disabled shedding is credited, and authored alternatives visibly differ without overwriting entry settings.",
-        "rules_out": "Forced mass, a missed damage event, zero process exit or factory-default cleanup passing the gates."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "titan_growth",
-        "titan_shedding"
-      ],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "titan_lifecycle"
-      ]
-    },
-    {
+      "version": "0.2.0",
       "id": "chunk_throw",
       "kind": "acceptance",
       "staged_by": "script",
@@ -752,6 +1702,7 @@
       ]
     },
     {
+      "version": "0.2.0",
       "id": "chunk_ground_and_age",
       "kind": "acceptance",
       "staged_by": "script",
@@ -791,39 +1742,7 @@
       ]
     },
     {
-      "id": "v5_seal_and_generic_breach",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_v5_seal_and_generic_breach",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert actual placed V5 RUT_VaultFleshSeal/layout/component, blocked path, enabled campaign seal and universal breach settings, counted harvested piece and a second actual plug."
-      ],
-      "action": "Try ordinary damage/explosives and pathing, then use the supported chunk order on the real plug and traverse the opened doorway. Repeat a separate generic extended target and each relevant disable variant.",
-      "expect": "V5 resists ordinary damage/pathing then opens from the advertised chunk route with one-piece expenditure and drench hazard. The piece cannot open another plug after expenditure. Generic extension and campaign off/open option follow their independent settings.",
-      "control": {
-        "case": "Ordinary explosive, generic unextended object, universal breach off and campaign seal off.",
-        "expect": "The enabled real plug rejects ordinary damage, unextended target rejects generic breach, and each disabled consumer has its authored result with no unconsumed proximity bypass.",
-        "rules_out": "A dummy, direct DissolveAround or a nearby unspent chunk passing actual vault integration."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "slime_breach_api",
-        "campaign_vault_seal"
-      ],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "actual_vault_breach"
-      ]
-    },
-    {
+      "version": "0.2.0",
       "id": "archive_filing_and_return",
       "kind": "acceptance",
       "staged_by": "script",
@@ -862,6 +1781,79 @@
       ]
     },
     {
+      "version": "0.2.0",
+      "id": "paid_archive_disable",
+      "kind": "interaction",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_paid_archive_disable",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
+        "Assert an actually paid growing vat with persisted entry/progress, second competing vat and custom settings."
+      ],
+      "action": "Disable archive mid-growth, advance and reload, inspect progress/resource/entry state, then re-enable and complete normally with second-vat contention.",
+      "expect": "Off safely pauses paid work and stored entries. Reload preserves the pause, on resumes once with no extra fee or duplicate person, and exact entry settings recover afterwards.",
+      "control": {
+        "case": "Powered enabled twin and a living/unpaid ineligible entry.",
+        "expect": "The enabled twin advances, paused work stays still and ineligible/duplicate starts remain refused.",
+        "rules_out": "An unused off toggle passes while already-paid work continues or disappears."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "archive_growing"
+      ],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "features": [
+        "last_touch_return",
+        "settings_and_scope"
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "id": "flagship_sequence",
+      "kind": "interaction",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_flagship_sequence",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
+        "Assert one continuous ordinary route from blank seeker/archive choice to a field-extracted dose, two friends, matched untreated recipient and baseline social pair."
+      ],
+      "action": "Follow choice, scan/travel/extraction, ordered injection, visible coma/clock, completed friend treatment and retained gene/rider/social price as a continuous player sequence. Finish the matched untreated dissolution arm.",
+      "expect": "All individual feature observations agree on item/pawn identities and timing. A player can see what was chosen, what is at risk, how the friend saves the recipient and which consequences persist.",
+      "control": {
+        "case": "Identical sequence with the friend unavailable and one helper-loaded-dose diagnostic arm labelled separately.",
+        "expect": "Unavailable rescue exposes warning/terminal consequences. The helper arm supplies component evidence only and never accepts the journey.",
+        "rules_out": "Individually green helper probes stitched together while the real end-to-end order path fails."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [],
+      "variants": [
+        "Keep the old mid-way reload arm with the loaded seeker and actual injected patient. Preserve gene, clock mode and item identities, then complete real assisted treatment.",
+        "Keep the old repeat arm. A spent injectable is refused and a fresh completed injection is debited once.",
+        "Keep the old order comparison. Use a ready ordinary production bill and a ready extraction, then replay bill-first and extraction-first from the same checkpoint. A cancelled bill produces no output."
+      ],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "features": [
+        "chosen_gene_journey",
+        "friend_rescue",
+        "lasting_gene_price",
+        "ordinary_absorption"
+      ]
+    },
+    {
+      "version": "0.2.0",
       "id": "archive_lifecycle_and_family",
       "kind": "acceptance",
       "staged_by": "script",
@@ -892,260 +1884,104 @@
       ],
       "requirement": [
         "last_touch_return"
-      ]
+      ],
+      "scope_note": "Run the exclusive return lifecycle with the vat in 0.2.0. Preserve the recorded changed-family rule whenever a return occurs. The longer family scenario remains later play."
     },
     {
-      "id": "settings_consumers",
+      "version": "later",
+      "id": "v5_seal_and_generic_breach",
       "kind": "acceptance",
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_settings_consumers",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_v5_seal_and_generic_breach",
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
         "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert the complete SlimeMod setting manifest and each consumer, custom prior values, active ordinary/injected film, held prey, growing giant, active solvent work, chunk/breach and a paid growing vat."
+        "Assert actual placed V5 RUT_VaultFleshSeal/layout/component, blocked path, enabled campaign seal and universal breach settings, counted harvested piece and a second actual plug."
       ],
-      "action": "Use searchable UI, change a meaningful value and each major toggle before and during its active state, save/reload, test reset, then recover exact entry settings with independent reads.",
-      "expect": "All shipped controls affect their advertised consumer, scope labels are accurate and all-off degrades safely. Hazard-off prevents its advertised application/growth and permits promised wipe-off. Archive-off pauses a paid vat preserving progress/entries and resumes once. Held prey releases safely where promised. Gene/coma effects retain their independent rules.",
+      "action": "Try ordinary damage/explosives and pathing, then use the supported chunk order on the real plug and traverse the opened doorway. Repeat a separate generic extended target and each relevant disable variant.",
+      "expect": "V5 resists ordinary damage/pathing then opens from the advertised chunk route with one-piece expenditure and drench hazard. The piece cannot open another plug after expenditure. Generic extension and campaign off/open option follow their independent settings.",
       "control": {
-        "case": "UI/setter-only changed field with consumer deliberately held unchanged, plus defaults versus custom-entry recovery.",
-        "expect": "A field-only success fails consumer acceptance, reset uses authored defaults and teardown reproduces custom entry state.",
-        "rules_out": "Successful SetField, injected/raw application bypass, continuing disabled vat or defaults-as-restoration."
+        "case": "Ordinary explosive, generic unextended object, universal breach off and campaign seal off.",
+        "expect": "The enabled real plug rejects ordinary damage, unextended target rejects generic breach, and each disabled consumer has its authored result with no unconsumed proximity bypass.",
+        "rules_out": "A dummy, direct DissolveAround or a nearby unspent chunk passing actual vault integration."
       },
       "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
       "hold": "immediate",
       "exercises": [
-        "feature_settings"
+        "slime_breach_api",
+        "campaign_vault_seal"
       ],
       "variants": [],
       "owner_attended": false,
       "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md",
-        "src/RimMandrake/GelatinousSlime/Source/SlimeMod.cs"
+        "design/concepts/GelatinousSlime/stage2_argument.md"
       ],
       "requirement": [
-        "settings_and_scope"
+        "actual_vault_breach"
       ],
-      "setting_matrix": [
-        {
-          "group": "hazard",
-          "fields": {
-            "slimificationEnabled": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "slimificationClockDays": {
-              "type": "float",
-              "source_default": "7f"
-            }
-          },
-          "by": [
-            "contact_ladder",
-            "geographic_exit",
-            "raw_slime_fee",
-            "ordered_friend_rescue"
-          ]
-        },
-        {
-          "group": "farm",
-          "fields": {
-            "fieldConversionEnabled": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "fieldConversionRate": {
-              "type": "float",
-              "source_default": "1f"
-            }
-          },
-          "by": [
-            "farms_and_ruins"
-          ]
-        },
-        {
-          "group": "new_map_metadata",
-          "fields": {
-            "rarityFactor": {
-              "type": "float",
-              "source_default": "1f"
-            },
-            "farmRuinsEnabled": {
-              "type": "bool",
-              "source_default": "true"
-            }
-          },
-          "by": [
-            "package_and_floor",
-            "farms_and_ruins"
-          ]
-        },
-        {
-          "group": "visitors",
-          "fields": {
-            "visitorsEnabled": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "visitorArrivalRate": {
-              "type": "float",
-              "source_default": "1f"
-            }
-          },
-          "by": [
-            "visitor_arrival"
-          ]
-        },
-        {
-          "group": "native_ecology",
-          "fields": {
-            "gappoChannels": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "fubbumHunts": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "dwommoFlies": {
-              "type": "bool",
-              "source_default": "true"
-            }
-          },
-          "by": [
-            "gappo_channels",
-            "fubbum_hunt",
-            "dwommo_attended"
-          ]
-        },
-        {
-          "group": "solvent",
-          "fields": {
-            "pitSolvent": {
-              "type": "bool",
-              "source_default": "true"
-            }
-          },
-          "by": [
-            "solvent_food"
-          ]
-        },
-        {
-          "group": "archive_selection",
-          "fields": {
-            "preferHigherPriorityArchive": {
-              "type": "bool",
-              "source_default": "true"
-            }
-          },
-          "by": [
-            "archive_field_choice"
-          ]
-        },
-        {
-          "group": "giant",
-          "fields": {
-            "titanoslimeSpawnFactor": {
-              "type": "float",
-              "source_default": "1f"
-            },
-            "titanoslimeEngulfs": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "titanoslimeGrows": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "titanoslimeReversible": {
-              "type": "bool",
-              "source_default": "false"
-            },
-            "titanoslimeMaxStage": {
-              "type": "int",
-              "source_default": "5"
-            },
-            "titanoslimeSheds": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "titanoslimePreySizeFactor": {
-              "type": "float",
-              "source_default": "1f"
-            }
-          },
-          "by": [
-            "titan_engulf_rescue",
-            "titan_growth_shedding"
-          ]
-        },
-        {
-          "group": "chunks_and_breach",
-          "fields": {
-            "sealBreach": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "chunkBomb": {
-              "type": "bool",
-              "source_default": "true"
-            },
-            "chunkShelfDays": {
-              "type": "float",
-              "source_default": "1.5f"
-            }
-          },
-          "by": [
-            "chunk_throw",
-            "chunk_ground_and_age",
-            "v5_seal_and_generic_breach"
-          ]
-        },
-        {
-          "group": "return",
-          "fields": {
-            "archiveResurrection": {
-              "type": "bool",
-              "source_default": "true"
-            }
-          },
-          "by": [
-            "archive_filing_and_return",
-            "archive_lifecycle_and_family",
-            "paid_archive_disable"
-          ]
-        }
-      ],
-      "setting_matrix_notes": [
-        "Source defaults are recorded data. Read actual defaults/values and consumer behaviour from the running context.",
-        "rarityFactor and farmRuinsEnabled retain read-only metadata/scope/source-consumer checks and existing-save evidence under the inherited no-generation floor.",
-        "titanoslimeSpawnFactor checks actual loaded BiomeDef commonality rewriting. It needs no fresh world generation.",
-        "visitorArrivalRate checks the actual admission/rate consumer with a bounded deterministic diagnostic comparison. A single random arrival cannot prove the rate multiplier.",
-        "dwommoFlies live movement remains owner-attended. Field/frame data can be read offline."
-      ]
+      "scope_note": "The generic chunk-only target API accompanies the chunk. The actual V5 plug and campaign route belong to later campaign integration."
     },
     {
-      "id": "rain_and_water_services",
-      "kind": "acceptance",
+      "version": "later",
+      "id": "titan_to_vault",
+      "kind": "interaction",
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_rain_and_water_services",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_to_vault",
       "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
         "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert existing biome weather pools in universal/campaign contexts, open/roofed collection containers and excavation/drainage geometry, actual FlowWorks service registry and known liquid amounts/composition. SlimeRain service implementation remains unknown."
+        "Assert tracked giant/corpse/material provenance, actual V5 plug and separate counted pieces for normal throw and vault use."
       ],
-      "action": "Trace the real loaded rain collection/flood/drain route, force a bounded authored SlimeRain episode only as the stimulus, collect and drink the resulting water through ordinary containers, observe flooding/draining, and separately exercise living-slime drinking under its own established rules.",
-      "expect": "SlimeRain has actual brief intense green rain behaviour and correct context pool membership. The historical potable collection and brief flood/drain promises require measured service/volume/potability results. Missing service stays UNMEASURED with a filed delivery gap. Living-slime drinking records its own coupled consequences and FlowWorks ownership.",
+      "action": "Follow feeding/giant encounter into actual butchering, one normal throw with ally danger and a separately accounted piece used at the actual vault. Verify no material is credited twice.",
+      "expect": "The giant supplies the real finite weapon material, ordinary launch and vault use each spend their own piece and the contamination/path outcomes stay coherent across the two package owners.",
       "control": {
-        "case": "Roofed/no-rain collection, matched ordinary rain, blocked/open drainage and a no-liquid baseline.",
-        "expect": "Roofed/no-rain arms gain no attributed collection, ordinary rain distinguishes generic service, and geometry explains actual flood/drain deltas.",
-        "rules_out": "Forced WeatherDef identity, rainRate or a living-slime drink row passing potable barrels and flooding."
+        "case": "Re-use the already released piece at the second destination and repeat with breach disabled.",
+        "expect": "Spent material supplies no new effect and the disabled consumer retains its authored behaviour.",
+        "rules_out": "A spawned infinite chunk hides the missing giant-to-weapon-to-campaign connection."
       },
       "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
       "hold": "immediate",
       "exercises": [
-        "slime_rain",
-        "rain_water_services"
+        "campaign_vault_seal"
+      ],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "features": [
+        "titan_lifecycle",
+        "harvested_chunk",
+        "actual_vault_breach"
+      ],
+      "scope_note": "Keep the real fed/harvested source leading to the actual campaign plug. The campaign target is required here."
+    },
+    {
+      "version": "later",
+      "id": "farms_and_ruins",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_farms_and_ruins",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
+        "Assert opted-in slime-grass cultivated and untouched plots, an ordinary non-opted-in plot, and an existing generated drowned farm with ledger and counted loot."
+      ],
+      "action": "Work the cultivated plot through repeated conversion intervals, inspect ruins/channels/walls/fences and read the ledger through normal selection, then haul and use its ordinary loot.",
+      "expect": "Scoped cultivated slime grass reverts to rich slime while control plots retain their expected terrain. The farm is readable and its loot can enter normal work.",
+      "control": {
+        "case": "Untouched slime grass, cultivated non-opted-in terrain and farm-conversion/ruins setting metadata controls.",
+        "expect": "The non-target plots avoid conversion and configuration retains correct new-map labels. Existing generated ruins remain intact under an unrelated toggle.",
+        "rules_out": "A global terrain painter or decorative unreadable ledger stands in for the authored farm work."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "farm_conversion",
+        "farm_ruins"
       ],
       "variants": [],
       "owner_attended": false,
@@ -1154,9 +1990,46 @@
       ],
       "requirement": [
         "useful_body"
-      ]
+      ],
+      "scope_note": "Farm reversion and the interactable ledger/loot are later. The 0.1.0 farm ruin remains as scenery."
     },
     {
+      "version": "0.2.0",
+      "id": "titan_growth_shedding",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_growth_shedding",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
+        "Assert actual pre-feed mass/stage, stage boundaries, shipped permanent defaults and enough reachable eligible food. Assert damage actually lands in shedding controls."
+      ],
+      "action": "Feed through normal hunting/ingestion across a stage boundary, wound for shedding, endure dry ground/starvation/wounds and reload. Run reversible, growth-off, max-stage and shedding-off variants. Read classified g1-g8 rows including corpse/footprint consumers.",
+      "expect": "Feeding changes locked stage, public size and prey limit. Default growth persists through endurance/reload. Wounding sheds gelatids only under eligible enabled cooldown conditions. HugeThings/Large Pawns size/corpse/footprint state is coherent and cleans up.",
+      "control": {
+        "case": "No-feed twin, actual landed damage with shedding off, reversible decay and growth-off/cap arms.",
+        "expect": "No unearned growth or disabled shedding is credited, and authored alternatives visibly differ without overwriting entry settings.",
+        "rules_out": "Forced mass, a missed damage event, zero process exit or factory-default cleanup passing the gates."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "titan_growth",
+        "titan_shedding"
+      ],
+      "variants": [],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "titan_lifecycle"
+      ],
+      "scope_note": "This later re-run adds the wound-triggered shedding arm. Feeding, growth and occupancy already have a current scene."
+    },
+    {
+      "version": "0.2.0",
       "id": "legacy_and_optional_services",
       "kind": "acceptance",
       "staged_by": "script",
@@ -1187,9 +2060,53 @@
       ],
       "requirement": [
         "settings_and_scope"
-      ]
+      ],
+      "scope_note": "Use the normal acoustic scanner in the optional context. Compatibility of old ground and flora is still covered in 0.1.0."
     },
     {
+      "version": "0.2.0",
+      "id": "oomb_wuum_behaviour",
+      "kind": "acceptance",
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_oomb_wuum_behaviour",
+      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
+      "implementation_status": "planned entry point and complete scene contract",
+      "start": [
+        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
+        "Assert lesser/ordinary/greater oombs and wuum with the required hazard dependency, contained pads and a declared optional VEF context. Include a VEF-absent supported context."
+      ],
+      "action": "Observe authored scavenging/feeding and conditional oomb growth/fission and wuum reproduction, then controlled actual deaths with nearby susceptible/resistant sentinels.",
+      "expect": "Every family is observable and resistant. Actual death produces its authored scaled acid burst. Conditional growth/fission/reproduction works with VEF, and the ordinary supported family remains functional without that optional package.",
+      "control": {
+        "case": "No feeding opportunity, outside-burst sentinel, resistant sentinel and absent-VEF context.",
+        "expect": "No unearned feeding/growth or outside-burst damage is credited, and absent optional behaviour carries its explicit applicability result.",
+        "rules_out": "Def fields or a generic explosion passing every family-specific action."
+      },
+      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
+      "hold": "immediate",
+      "exercises": [
+        "oomb_family",
+        "wuum"
+      ],
+      "variants": [
+        "lesser_oomb",
+        "oomb",
+        "greater_oomb",
+        "wuum",
+        "VEF_present",
+        "VEF_absent"
+      ],
+      "owner_attended": false,
+      "source": [
+        "design/concepts/GelatinousSlime/stage2_argument.md"
+      ],
+      "requirement": [
+        "living_ecology"
+      ],
+      "scope_note": "Promotion and fission use the separately gated oomb branch. Keep ordinary feeding in 0.1.0, with the authored conditional wuum reproduction retained."
+    },
+    {
+      "version": "0.2.0",
       "id": "kit_and_titan_review",
       "kind": "acceptance",
       "staged_by": "script",
@@ -1223,240 +2140,13 @@
         "titan_lifecycle",
         "chosen_gene_journey",
         "useful_body"
-      ]
-    },
-    {
-      "id": "package_and_floor",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_package_and_floor",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert canonical supported list, source member versus mandrake.rm.biomes shipping composition, actual old save and current inherited floor hash."
       ],
-      "action": "Run offline package/dependency/naming/setting-scope and existing biome rarity/roads metadata checks. Inspect an existing supported authored world/map for biome labels/roads. Perform later authorised existing-save checkout, actual effects/log checks and bounded numeric floor measurements. Document removal consequences.",
-      "expect": "Shipping ids/list and authored labels/roads resolve as recorded, old fields load coherently and canonical-list effects work. Every applicable floor line has an explicit check. Numeric results retain advisory status. No new generated world or DLC-degraded mode is introduced by this plan.",
-      "control": {
-        "case": "Private missing dependency/invalid def/path fixture and old-save missing-field defaults, plus changed list/fingerprint control.",
-        "expect": "Static faults and stale identity fail their checks, while absent old fields default as specified. Read-only biome metadata gives no generation performance/runtime certificate.",
-        "rules_out": "Source-member package id, a clean log, a fabricated world or a setter success accepted as full checkout."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [
-        "biome_worldgen"
-      ],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "settings_and_scope"
-      ]
-    },
-    {
-      "id": "walk_reload_repeat",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_walk_reload_repeat",
-      "entry_point_item": "RIMMANDRAKE_SCRIPT_SLIME_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise)",
-        "one loaded seeker and one injected patient mid-absorption (asserted ids and clocks)"
-      ],
-      "action": "Read the state; save; run 60 ticks; reload; read again; then order one antidote to its end.",
-      "expect": "Chosen gene, seeker state, patient clock and item counts are the saved ones after the reload; the antidote is spent once and the patient keeps the gene.",
-      "control": {
-        "case": "Reload the save made before the injection.",
-        "expect": "The patient clock is absent.",
-        "rules_out": "A read that finds a clock in any save."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "repeat_walk"
-      ],
-      "cheaper_why": "one patient and one reload; forty colonists at work add only contention",
-      "shrunk": "RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24"
-    },
-    {
-      "id": "repeat_with_fresh_dose",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_repeat_with_fresh_dose",
-      "entry_point_item": "RIMMANDRAKE_SCRIPT_SLIME_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise)",
-        "one cured patient, one spent dose and one fresh dose (asserted)"
-      ],
-      "action": "Order an injection with the spent dose; then with the fresh one.",
-      "expect": "The spent dose is refused; the fresh one works and is spent once.",
-      "control": {
-        "case": "No dose on the map.",
-        "expect": "The order is refused.",
-        "rules_out": "An injection that needs no dose."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "repeat_walk"
-      ],
-      "cheaper_why": "two orders",
-      "shrunk": "RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24",
-      "split_from": "walk_reload_repeat"
-    },
-    {
-      "id": "production_and_expedition_order",
-      "kind": "acceptance",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_production_and_expedition_order",
-      "entry_point_item": "RIMMANDRAKE_SCRIPT_SLIME_SMALL_WALK_SCENES_NOT_FORTY_HANDS",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise)",
-        "one checkpoint save: one production bill ready and one extraction ready (asserted)"
-      ],
-      "action": "Arm one: the bill, then the extraction; reload the checkpoint; arm two: the extraction first.",
-      "expect": "Both arms give the same products and stock deltas.",
-      "control": {
-        "case": "A third arm with the bill cancelled at mid-bar.",
-        "expect": "The product is missing.",
-        "rules_out": "Credit for products already there."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "requirement": [
-        "repeat_walk"
-      ],
-      "cheaper_why": "two ordered jobs per arm",
-      "shrunk": "RIMMANDRAKE_SHRINK_OVERSIZED_SCENES_IN_EVERY_MOD_AFTER_PYRE, owner 2026-11-24",
-      "split_from": "walk_reload_repeat"
-    },
-    {
-      "id": "flagship_sequence",
-      "kind": "interaction",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_flagship_sequence",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert one continuous ordinary route from blank seeker/archive choice to a field-extracted dose, two friends, matched untreated recipient and baseline social pair."
-      ],
-      "action": "Follow choice, scan/travel/extraction, ordered injection, visible coma/clock, completed friend treatment and retained gene/rider/social price as a continuous player sequence. Finish the matched untreated dissolution arm.",
-      "expect": "All individual feature observations agree on item/pawn identities and timing. A player can see what was chosen, what is at risk, how the friend saves the recipient and which consequences persist.",
-      "control": {
-        "case": "Identical sequence with the friend unavailable and one helper-loaded-dose diagnostic arm labelled separately.",
-        "expect": "Unavailable rescue exposes warning/terminal consequences. The helper arm supplies component evidence only and never accepts the journey.",
-        "rules_out": "Individually green helper probes stitched together while the real end-to-end order path fails."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "features": [
-        "chosen_gene_journey",
-        "friend_rescue",
-        "lasting_gene_price",
-        "ordinary_absorption"
-      ]
-    },
-    {
-      "id": "titan_to_vault",
-      "kind": "interaction",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_titan_to_vault",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert tracked giant/corpse/material provenance, actual V5 plug and separate counted pieces for normal throw and vault use."
-      ],
-      "action": "Follow feeding/giant encounter into actual butchering, one normal throw with ally danger and a separately accounted piece used at the actual vault. Verify no material is credited twice.",
-      "expect": "The giant supplies the real finite weapon material, ordinary launch and vault use each spend their own piece and the contamination/path outcomes stay coherent across the two package owners.",
-      "control": {
-        "case": "Re-use the already released piece at the second destination and repeat with breach disabled.",
-        "expect": "Spent material supplies no new effect and the disabled consumer retains its authored behaviour.",
-        "rules_out": "A spawned infinite chunk hides the missing giant-to-weapon-to-campaign connection."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "features": [
-        "titan_lifecycle",
-        "harvested_chunk",
-        "actual_vault_breach"
-      ]
-    },
-    {
-      "id": "paid_archive_disable",
-      "kind": "interaction",
-      "staged_by": "script",
-      "entry_point": "src/RimMandrake/GelatinousSlime/validation.py::scene_paid_archive_disable",
-      "entry_point_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER",
-      "implementation_status": "planned entry point and complete scene contract",
-      "start": [
-        "Assert actual source/deployed assembly/list fingerprints, all DLC, declared optional dependencies, shipped settings or the explicitly named variant, lossless log tap and the exact scene actors/items.",
-        "Assert an actually paid growing vat with persisted entry/progress, second competing vat and custom settings."
-      ],
-      "action": "Disable archive mid-growth, advance and reload, inspect progress/resource/entry state, then re-enable and complete normally with second-vat contention.",
-      "expect": "Off safely pauses paid work and stored entries. Reload preserves the pause, on resumes once with no extra fee or duplicate person, and exact entry settings recover afterwards.",
-      "control": {
-        "case": "Powered enabled twin and a living/unpaid ineligible entry.",
-        "expect": "The enabled twin advances, paused work stays still and ineligible/duplicate starts remain refused.",
-        "rules_out": "An unused off toggle passes while already-paid work continues or disappears."
-      },
-      "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
-      "hold": "immediate",
-      "exercises": [],
-      "variants": [],
-      "owner_attended": false,
-      "source": [
-        "design/concepts/GelatinousSlime/stage2_argument.md"
-      ],
-      "features": [
-        "last_touch_return",
-        "settings_and_scope"
-      ]
+      "scope_note": "Carry forward seeker art and visible pawn film at their version. The current native kit and giant art look stay in 0.1.0. For the film overlay variant compare the same susceptible pawn, matched clean pawn and cured pawn at normal zoom. The visible film tracks the actual health state and clears when the state clears."
     }
   ],
-  "showcases": [
+  "deferred_showcases": [
     {
+      "version": "0.2.0",
       "id": "chosen_gene_friend_rescue",
       "scenes": [
         "archive_field_choice",
@@ -1479,195 +2169,8 @@
       "source": [
         "CONDUCTOR:1794825281765620778"
       ],
-      "decision": "stage2_flagship_chosen_gene_friend_rescue"
-    },
-    {
-      "id": "residents_and_outsiders",
-      "scenes": [
-        "native_body",
-        "oomb_wuum_behaviour",
-        "gappo_channels",
-        "dwommo_attended",
-        "fubbum_hunt",
-        "visitor_arrival"
-      ],
-      "exercises": [
-        "slime_terrain",
-        "slime_flora",
-        "gelatid",
-        "oomb_family",
-        "wuum",
-        "gappo_family",
-        "gappo_channels",
-        "dwommo_flight",
-        "fubbum_hunting",
-        "visitor_ecology"
-      ],
-      "choice": "Ten new ecology capabilities. Native life and outsider arrivals supply a distinct face from the deliberate gene bargain. The attended movement scene retains its review hold."
-    },
-    {
-      "id": "giant_harvest_and_vault",
-      "scenes": [
-        "titan_engulf_rescue",
-        "titan_growth_shedding",
-        "chunk_throw",
-        "chunk_ground_and_age",
-        "v5_seal_and_generic_breach",
-        "titan_to_vault"
-      ],
-      "exercises": [
-        "titan_engulf",
-        "titan_growth",
-        "titan_shedding",
-        "chunk_weapon",
-        "chunk_ground",
-        "chunk_shelf",
-        "slime_breach_api",
-        "campaign_vault_seal"
-      ],
-      "choice": "Eight new capabilities. Predator growth, harvested weapon and the campaign doorway provide a different player sequence. The separate normal-launch and actual-vault scenes both remain."
-    },
-    {
-      "id": "useful_body_workday",
-      "scenes": [
-        "workday_products",
-        "raw_slime_fee",
-        "solvent_food",
-        "farms_and_ruins"
-      ],
-      "exercises": [
-        "raw_slime_bargain",
-        "compressor_economy",
-        "pit_meals",
-        "pit_solvent",
-        "farm_conversion",
-        "farm_ruins"
-      ],
-      "choice": "Six new capabilities through ordinary work, food, medicine and land. It demonstrates using outputs and the coupled raw-slime fee in a prepared colony."
-    }
-  ],
-  "coverage_rest": [
-    {
-      "capability": "biome_worldgen",
-      "by": [
-        "package_and_floor"
-      ],
-      "why": "Read-only authored rarity/roads/package checks and an existing world are cheaper than another face scene. The inherited generation ruling remains applicable."
-    },
-    {
-      "capability": "exposure",
-      "by": [
-        "contact_ladder"
-      ],
-      "why": "A controlled actual-contact comparison isolates application more cheaply than repeating the flagship."
-    },
-    {
-      "capability": "cure_geography",
-      "by": [
-        "geographic_exit"
-      ],
-      "why": "The finite map/caravan mode/location matrix is a focused geographic check."
-    },
-    {
-      "capability": "slime_rain",
-      "by": [
-        "rain_and_water_services"
-      ],
-      "why": "A bounded weather/service comparison isolates rain from generic liquid and collection mechanisms."
-    },
-    {
-      "capability": "archive_snapshot",
-      "by": [
-        "archive_filing_and_return"
-      ],
-      "why": "Last-touch fidelity is an independent promise with two capabilities. Its normal paid procedure and field matrix remain mandatory acceptance."
-    },
-    {
-      "capability": "archive_growing",
-      "by": [
-        "archive_lifecycle_and_family"
-      ],
-      "why": "The distinct two-capability return sequence needs its own normal paid completion, concurrency and family scenes. It is below the later-showcase minimum."
-    },
-    {
-      "capability": "feature_settings",
-      "by": [
-        "settings_consumers"
-      ],
-      "why": "A complete consumer and active-state matrix covers the cross-cutting controls at lower staging cost."
-    },
-    {
-      "capability": "kit_art",
-      "by": [
-        "kit_and_titan_review"
-      ],
-      "why": "A focused whole-kit/state check and the specifically owed owner stage-one/five review cover art without claiming the other showcases accepted it."
-    },
-    {
-      "capability": "acoustic_payload",
-      "by": [
-        "legacy_and_optional_services"
-      ],
-      "why": "A conditional scanner-consumer check covers one opt-in payload."
-    },
-    {
-      "capability": "legacy_ground_flora",
-      "by": [
-        "legacy_and_optional_services"
-      ],
-      "why": "A focused compatibility-map harvest/contact check covers shipped legacy defs without creating another ecology showcase."
-    }
-  ],
-  "additional_authored_obligations": [
-    {
-      "capability": "rain_water_services",
-      "by": [
-        "rain_and_water_services"
-      ],
-      "implementation": "unknown",
-      "why": "The historical service promise remains explicit despite being outside the built-or-approved coverage units."
-    }
-  ],
-  "candidate_disposition": [
-    {
-      "candidate": "chosen_gene_friend_rescue",
-      "status": "selected",
-      "new_capabilities": 9
-    },
-    {
-      "candidate": "residents_and_outsiders",
-      "status": "selected",
-      "new_capabilities": 10
-    },
-    {
-      "candidate": "giant_harvest_and_vault",
-      "status": "selected",
-      "new_capabilities": 8
-    },
-    {
-      "candidate": "useful_body_workday",
-      "status": "selected",
-      "new_capabilities": 6
-    },
-    {
-      "candidate": "archive_return",
-      "status": "ordinary independent scenes",
-      "new_capabilities": 2
-    },
-    {
-      "candidate": "ordinary_contact_and_exit",
-      "status": "ordinary independent scenes",
-      "new_capabilities": 2
-    },
-    {
-      "candidate": "rain_services",
-      "status": "ordinary focused comparison",
-      "new_capabilities": 1
-    },
-    {
-      "candidate": "settings_kit_legacy_scanner_package",
-      "status": "focused floor and integration checks",
-      "why": "Their remaining capabilities have unrelated observer/setup needs. Grouping them creates no coherent additional player showcase."
+      "decision": "stage2_flagship_chosen_gene_friend_rescue",
+      "scope_note": "Historical delegated selection for the deferred gene journey. Final version gates and actual review remain owed."
     }
   ]
 }

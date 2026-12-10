@@ -803,6 +803,21 @@
         },
         "scope": "Keep the ordinary film ladder readable through the existing UI. The retained checks cover the actual surface, dose and cure. Progression tuning remains configurable. Use existing contact and health processing, with floor routing, drying and the toxic cure as in-world brakes. No additional per-map polling is required by this decision."
       }
+    },
+    {
+      "id": "stage3_010_stop_contract",
+      "speaker": "agent",
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "CONDUCTOR:1794805789204977373",
+        "CONDUCTOR:1794825281765620778",
+        "design/concepts/GelatinousSlime/root_0.1.0.md",
+        "design/concepts/GelatinousSlime/plan.md",
+        "design/concepts/GelatinousSlime/scenes.json"
+      ],
+      "version": "0.1.0",
+      "text": "Use the exact recorded scope projection as the versioned root reference. Bind Contact film to the owner’s flagship decision. Separate ordinary ingestion and solvent bills, preserve the compact reload/repeat/order check, and make an actual film-free deck control, ordinary antidote completion, rain service and fed-giant wake observable. Later normal-action scenes keep their version placement and current default-off and legacy obligations."
     }
   ],
   "asks": [
@@ -878,7 +893,7 @@
         "by": [
           "package_and_floor"
         ],
-        "why": "Read-only authored rarity/roads/package checks and an existing world are cheaper than another face scene. The inherited generation ruling remains applicable."
+        "why": "A read of the loaded authored biome, roads and existing world records plus the scoring quarantine decides this obligation without a world generation run."
       }
     },
     {
@@ -1035,8 +1050,11 @@
       "scope": "later",
       "notes": "Setting-off and liquid-ground controls are owed.",
       "planned_coverage": {
-        "showcase": "residents_and_outsiders",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "gappo_channels"
         ]
       },
@@ -1140,10 +1158,10 @@
         "src/RimMandrake/GelatinousSlime/validation.py:730"
       ],
       "planned_coverage": {
-        "by": [
+        "showcase": "contact_film",
+        "scenes": [
           "contact_ladder"
-        ],
-        "why": "A controlled actual-contact comparison isolates application more cheaply than repeating the flagship."
+        ]
       },
       "scope_note": "0.1.0 proves bare terrain contact and native resistance. Acquisition of gene resistance belongs to 0.2.0. Existing carriers retain saved compatibility."
     },
@@ -1169,9 +1187,9 @@
       ],
       "notes": "The original brief conflates the late warning stage and terminal dissolution. Source thresholds are 0, .2, .5, .9 with dissolution at 1. No conversion-created hostility is allowed.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
+        "showcase": "contact_film",
         "scenes": [
-          "ordered_friend_rescue"
+          "contact_ladder"
         ]
       },
       "scope_note": "The ordinary ladder is the 0.1.0 signature. Injection and its accelerated course belong to the 0.2.0 journey."
@@ -1198,10 +1216,10 @@
       ],
       "notes": "Map rate audit is present. Actual caravan transit/ticking and drying-to-ordinary transitions are unproven by this suite.",
       "planned_coverage": {
-        "by": [
+        "showcase": "contact_film",
+        "scenes": [
           "geographic_exit"
-        ],
-        "why": "The finite map/caravan mode/location matrix is a focused geographic check."
+        ]
       }
     },
     {
@@ -1224,9 +1242,8 @@
       ],
       "notes": "Ground dissolution scene omits bedside coma failure, off-map terminal transition and equipped/inventory survival assertions.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
+        "showcase": "contact_film",
         "scenes": [
-          "ordered_friend_rescue",
           "terminal_belongings"
         ]
       }
@@ -1251,9 +1268,9 @@
       ],
       "notes": "Suite checks the alert type. It must also prove the intended patient and truthful time context. OWNER:1794346263694156545 already resolves the UI direction.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
+        "showcase": "contact_film",
         "scenes": [
-          "ordered_friend_rescue"
+          "contact_ladder"
         ]
       }
     },
@@ -1306,9 +1323,9 @@
       ],
       "notes": "Real use jobs and untreated controls exist. A complete deadline success/failure interaction with the injected clock remains owed.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
+        "showcase": "contact_film",
         "scenes": [
-          "ordered_friend_rescue"
+          "ordinary_antidote"
         ]
       },
       "scope_note": "Ordinary subterminal treatment is a 0.1.0 exit. Its ordered use during gene-induced coma belongs to 0.2.0."
@@ -1401,8 +1418,11 @@
       "scope": "later",
       "notes": "Random sample attempts are time-based. The mechanism is gated by BiomeLaysSlimeGrass at FinalizeInit, broader than the stale walk claim that only the named biome qualifies. Unsown field and toggle-off controls are owed.",
       "planned_coverage": {
-        "showcase": "useful_body_workday",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "farms_and_ruins"
         ]
       },
@@ -1429,10 +1449,13 @@
       "scope": "not_opened",
       "notes": "Setting is generation-affecting. Historical close explicitly left a live quicktest shot owed.",
       "planned_coverage": {
-        "showcase": "useful_body_workday",
-        "scenes": [
+        "by": [
+          "native_body"
+        ],
+        "deferred_by": [
           "farms_and_ruins"
-        ]
+        ],
+        "why": "Read actual authored farm scenery and its existing provenance alongside the ground and native walk. The ledger, loot and terrain-reversion route remain later."
       },
       "scope_note": "Physical ruins in 0.1.0. The ledger and its own play remain later."
     },
@@ -1459,7 +1482,7 @@
         "by": [
           "rain_and_water_services"
         ],
-        "why": "A bounded weather/service comparison isolates rain from generic liquid and collection mechanisms."
+        "why": "A targeted service and weather comparison distinguishes real availability and volume from a weather identity."
       }
     },
     {
@@ -1486,8 +1509,11 @@
       ],
       "notes": "Campaign gene texts and conditions live in UtinniPatches. The generic mod owns the selection mechanism. Biotech governs gene use. Prior dialog observation is historical.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "archive_field_choice"
         ]
       },
@@ -1514,8 +1540,11 @@
       ],
       "notes": "Current implementation names a world tile in inspect text. It refreshes the map mark. The static proof bypasses dialog, navigation and mark-expiry gameplay.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "archive_field_choice"
         ]
       },
@@ -1545,9 +1574,13 @@
       ],
       "notes": "Static helper stages the work job on liquid ground but bypasses scanner/mark validation. Expiry during travel/work and no-output cancellation need controls.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
-        "scenes": [
-          "archive_field_choice"
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
+          "archive_field_choice",
+          "seeker_lifecycle"
         ]
       },
       "scope_version": "0.2.0",
@@ -1574,8 +1607,11 @@
       ],
       "notes": "Helper directly calls target effects and reads the rate. It supplies no completed friend-rescue race. Fast rate starts at elevated severity, so nominal clock days alone do not state remaining time.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "ordered_friend_rescue"
         ]
       },
@@ -1605,8 +1641,11 @@
       ],
       "notes": "Opinion stages are checked. Romance, rider visibility and inherited mark promises need separately grounded checks. Cosmetic read marks were removed.",
       "planned_coverage": {
-        "showcase": "chosen_gene_friend_rescue",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "gene_effect_and_social"
         ]
       },
@@ -1635,9 +1674,13 @@
       "notes": "Filing is limited by Files and the exposure resistance gate. Snapshot fields omit health and memories. Rain/caravan-only touch routes lack equivalent calls in inspected source. This narrows the historical item promise and requires technical reconciliation.",
       "planned_coverage": {
         "by": [
-          "archive_filing_and_return"
+          "deferred_features_off"
         ],
-        "why": "Last-touch fidelity is an independent promise with two capabilities. Its normal paid procedure and field matrix remain mandatory acceptance."
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
+          "archive_filing_and_return",
+          "archive_lifecycle_and_family"
+        ]
       },
       "scope_version": "0.2.0",
       "scope_source": "design/concepts/GelatinousSlime/design.md"
@@ -1666,9 +1709,14 @@
       "notes": "TickRare drives progress but the concrete def declares no tickerType. Begin reserves only its own vat and completion ignores returned state. Current relation restoration needs reconciliation with the November family answer. Expensive Helix placement is a campaign research integration obligation.",
       "planned_coverage": {
         "by": [
-          "archive_lifecycle_and_family"
+          "deferred_features_off"
         ],
-        "why": "The distinct two-capability return sequence needs its own normal paid completion, concurrency and family scenes. It is below the later-showcase minimum."
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
+          "archive_filing_and_return",
+          "archive_lifecycle_and_family",
+          "paid_archive_disable"
+        ]
       },
       "scope_version": "0.2.0",
       "scope_source": "design/concepts/GelatinousSlime/design.md"
@@ -1696,10 +1744,10 @@
       ],
       "notes": "Natural melee observation and forced mechanism arms both exist. A readable player rescue story still needs acceptance.",
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
+        "by": [
           "titan_engulf_rescue"
-        ]
+        ],
+        "why": "One real melee/held/rescue sequence with a matched prey control observes the complete exposure and release."
       }
     },
     {
@@ -1725,10 +1773,10 @@
       ],
       "notes": "Historical raw-save test and specialised gates supply feeding, permanence and save/load evidence. HugeThings and Large Pawns consume size. Safe re-registration has a ghost/respawn regression gate.",
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
+        "by": [
           "titan_growth_shedding"
-        ]
+        ],
+        "why": "A focused normal-feeding branch observes the earned stage, persistence and movement wake."
       }
     },
     {
@@ -1751,8 +1799,11 @@
         "src/RimMandrake/GelatinousSlime/northstar/titanoslime_gates.py:453"
       ],
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "titan_growth_shedding"
         ]
       },
@@ -1785,8 +1836,11 @@
       "notes": "Current film impairs movement/manipulation/sight and suppresses panic. It uses ordinary advanced film outside slime. November immediate-struggle direction is already recorded. Ally/out-of-radius/resistant controls and actual throwing are needed.",
       "acquisition_clarification": "The inspected normal acquisition is the authored butcher-product alternative. This stage establishes no live tear-off action and no normal-throw consumption proof.",
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "chunk_throw"
         ]
       },
@@ -1808,8 +1862,11 @@
       "scope": "later",
       "notes": "Needs terrain round-trip and overlapping-burst/control scenes. Its own restoration logic does not restore a test runner map.",
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "chunk_ground_and_age"
         ]
       },
@@ -1831,8 +1888,11 @@
       "scope": "later",
       "notes": "Carry trackers and off-map holders/caravans are outside the inspected sweep, so the short-shelf-life promise lacks full holder coverage.",
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "chunk_ground_and_age"
         ]
       },
@@ -1856,8 +1916,11 @@
       "scope": "later",
       "notes": "This API is separate from the actual campaign plug component. End-to-end vault use remains a technical integration gap.",
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
           "v5_seal_and_generic_breach"
         ]
       },
@@ -1882,9 +1945,13 @@
       "scope": "later",
       "notes": "The seal lacks RM_SlimeBreachable. Its proximity loop consumes no chunk and the thrown burst calls no DissolveAround API. Campaign owns seal and vault placement. Test real blocked path, ordinary damage rejection, chunk use and consumption.",
       "planned_coverage": {
-        "showcase": "giant_harvest_and_vault",
-        "scenes": [
-          "v5_seal_and_generic_breach"
+        "by": [
+          "deferred_features_off"
+        ],
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
+          "v5_seal_and_generic_breach",
+          "titan_to_vault"
         ]
       },
       "scope_source": "design/concepts/GelatinousSlime/design.md"
@@ -1912,9 +1979,10 @@
       "notes": "Field round trips cover wiring. Active-job, held-prey, growing-vat and existing-film transitions need behaviour scenes. Local chain cleanup resets shipped defaults, while the current shared Suite.chain wrapper also captures readable prior settings and attempts restoration in finally. Full map recovery and independent restoration readback remain missing.",
       "planned_coverage": {
         "by": [
-          "settings_consumers"
+          "settings_consumers",
+          "deferred_features_off"
         ],
-        "why": "A complete consumer and active-state matrix covers the cross-cutting controls at lower staging cost."
+        "why": "Default and active-state comparisons read actual consumers directly."
       }
     },
     {
@@ -1944,7 +2012,7 @@
         "by": [
           "kit_and_titan_review"
         ],
-        "why": "A focused whole-kit/state check and the specifically owed owner stage-one/five review cover art without claiming the other showcases accepted it."
+        "why": "A focused manifest and interpreted state check carries the specific stages-one/five review."
       }
     },
     {
@@ -1963,9 +2031,12 @@
       "notes": "AcousticScanner owns pulse, bands and display. A payload patch alone supplies no scanner interaction acceptance.",
       "planned_coverage": {
         "by": [
-          "legacy_and_optional_services"
+          "deferred_features_off"
         ],
-        "why": "A conditional scanner-consumer check covers one opt-in payload."
+        "why": "A scoped default-gate and legacy-state read exercises the current shipped boundary. The linked future scenes preserve the active behaviour obligation.",
+        "deferred_by": [
+          "legacy_and_optional_services"
+        ]
       },
       "scope_version": "0.2.0",
       "scope_source": "design/concepts/GelatinousSlime/design.md"
@@ -2012,7 +2083,7 @@
         "by": [
           "legacy_and_optional_services"
         ],
-        "why": "A focused compatibility-map harvest/contact check covers shipped legacy defs without creating another ecology showcase."
+        "why": "One existing compatibility branch isolates old ground, lived contact and actual harvesting."
       }
     }
   ],
@@ -3476,5 +3547,25 @@
       "source": "OWNER:1793682176496998700",
       "not_design_input": "FOUNDRY retirement card reassigns the item to BENCH and supplies no gameplay decision."
     }
-  ]
+  ],
+  "current_write": {
+    "id": "stage3_010_written_proposals",
+    "speaker": "agent",
+    "version": "0.1.0",
+    "author_run": "rm-role-designercodex-1796889735",
+    "source": [
+      "design/concepts/GelatinousSlime/root_0.1.0.md",
+      "design/concepts/GelatinousSlime/tree.json",
+      "design/concepts/GelatinousSlime/sheet.md",
+      "design/concepts/GelatinousSlime/plan.md",
+      "design/concepts/GelatinousSlime/scenes.json",
+      "design/concepts/GelatinousSlime/floor.json"
+    ],
+    "leaf_count": 11,
+    "scene_count": 26,
+    "showcase_count": 3,
+    "coverage_units": 43,
+    "floor_lines": 23,
+    "status": "authored, runtime unobserved"
+  }
 }

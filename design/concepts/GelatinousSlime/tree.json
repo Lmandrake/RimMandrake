@@ -3,361 +3,684 @@
  "subject": "GelatinousSlime",
  "kind": "mod",
  "authored_by": "concept",
- "root_ref": "design/concepts/GelatinousSlime/root.md#north-star",
+ "root_ref": "design/concepts/GelatinousSlime/root_0.1.0.md#north-star",
  "root_state": "VALIDATED",
- "root_hash": "412bc5f4c6f4c02148e3a0fe197803a10140a85e58398cd18ff39f053d2b9dfa",
+ "root_hash": "570d5c0b49cedfcd00be1e120ec57da6c9a07e21d2e6020e0a70617789d1e00a",
  "coverage": null,
  "floor": {
   "ref": "concept_floor.json",
-  "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",
+  "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",
   "off": []
  },
  "exam_waived": null,
  "waived": [],
- "advisory": [
-  "Numeric inherited floor thresholds remain advisory until calibrated.",
-  "All acceptance scenes are planned. No current runtime proof or art verdict is supplied.",
-  "Showcase 1 uses the separately recorded delegated flagship pick. Later showcase grouping and test staging are agent choices.",
-  "Historical rain collection/flood/drain and archive health/memory/contact obligations remain delivery reconciliation work."
- ],
+ "advisory": [],
  "leaves": [
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "Tick-stamped read-only observations, source/deployed/list fingerprints, independent census, lossless log tap and can-fail controls. Missing or stale reads are UNMEASURED. Restoration equality is independently read back before closing recovery.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "scene_observer",
-   "by": "concept",
+   "id": "ground",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "instrument",
-   "clause_kind": "change",
-   "experience": "The tester can associate every result and capture with the actual scene, tick, pawn/item identity, loaded package and settings. A missing observation and an interrupted recovery remain visible in the results.",
-   "scenario": "Validate job/item/health/held-pawn/archive/terrain observers against changed and missing states, consume classified Titanoslime gate rows, interrupt a persistent mutation and recover the exact entry snapshot from a durable journal.",
-   "false_pass": [
-    "Expected values are printed without reading the running state",
-    "The runner exits zero while a classified gate row fails",
-    "Cleanup replaces custom settings with defaults or leaves a held pawn behind"
+   "says": "At a Slime stop a builder can work on firm living crust, cross yielding ground and route around liquid channels while built flooring provides a safe working surface.",
+   "meant": {
+    "intent": "Make the authored land usable and legible through actual construction, footing and routing. Natural rock is absent. Terrain classes may read through their placement and pathing.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope",
+    "figurative": [
+     {
+      "word": "living crust",
+      "stands_for": "the firm tagged surface of the biome",
+      "accept": "A shelf built into the level ground supports a real floor and workbench."
+     }
+    ]
+   },
+   "accept": [
+    "A worker builds on an accessible firm shelf and takes a slower route through yielding ground to skirt a liquid channel.",
+    "The crew puts down a safe floor route indoors or aboard and uses imported supplies or pressed blocks without looking for a quarry."
    ],
-   "red": "The proof runner reports success after observing the wrong assembly, losing its log or failing to restore state.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "The shelf, soft ground and channels look distinct, but collision, footing and buildability are identical beneath the paint.",
+    "A roof over bare slime plays as protected flooring, or a natural quarry supplies the local stone."
+   ],
+   "lazy": "The shelf, soft ground and channels look distinct, but collision, footing and buildability are identical beneath the paint.",
+   "range": {
+    "varies": "Existing authored terrain including crust, soft ground and channels, deck versus bare surface, shelter, road and legacy terrain identity.",
+    "left_out": "Planet painting, new world creation and extracted import quantities."
+   },
+   "sees": {
+    "instrument": "native_body and package_and_floor, loaded affordance and path reads, a completed ordinary build, and contact_ladder for floor evidence.",
+    "start": "Identify the authored surface and corresponding actual top terrain, available construction materials, a reachable build site and a channel route.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Compare equivalent roofed bare ground and non-slime floor. Compare the actual movement/build results on firm, yielding and liquid cells.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "work",
+    "health",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "Loaded top-layer support, movement and deck protection require an actual route and order.",
+   "experience": "At a Slime stop a builder can work on firm living crust, cross yielding ground and route around liquid channels while built flooring provides a safe working surface."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Observe bills, completed work, input/output identities and quantities, normal construction/ingestion and paired health/terrain reads. Capture the useful workday and its managed exposure.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "useful_body",
-   "by": "concept",
-   "root": [
-    "living_body_bargain"
-   ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "At ordinary play zoom, the player watches workers make and use slime meals, blocks and solvent products. A poisoned raw-slime eater gains film as poison clears. Cultivated slime grass changes under the scoped farm rule, while prepared floors and resistant workers support a viable routine.",
-   "scenario": "Run normal compressor/pit/solvent bills, build and eat their outputs, compare raw-slime ingestion to untreated poison, and compare cultivated/uncultivated and opted-in/ordinary plots. Inspect an existing drowned farm and follow its loot into use. Retain the authored rain collection/flood/drain obligation in a separate service scene.",
-   "false_pass": [
-    "Finished products are spawned and poison is cleared by helper",
-    "Raw slime cures poison without its film fee",
-    "Every safe prepared workday is rejected by an invented perpetual-danger rule"
-   ],
-   "red": "The biome supplies recipes and scenery while normal work cannot produce useful outputs or raw slime gives a free cure.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
-  },
-  {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Contact/time/location health reads, named letter/alert/health captures, completed treatment consumption, matched survivor/terminal arms and independent pawn/corpse/item census. Current default rates supply measured predictions, with no new deadline.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "ordinary_absorption",
-   "by": "concept",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "Following a susceptible colonist at play zoom and in existing health UI, the player sees contact film become impairment and a named escalating threat. Early film recedes off-body, advanced ordinary film holds in ordinary country, and drying country or completed toxic treatment offers the established exit. Untreated terminal absorption removes the body and leaves the recorded belongings and slime products.",
-   "scenario": "Observe actual tagged-ground contact against resistant controls, the finite early/advanced ordinary/injected location matrix on map and in caravan, existing alerts, and a completed terminal bed/coma arm with labelled gear and carried inventory. Save and reload a progressing patient.",
-   "false_pass": [
-    "Severity is seeded and only a rate calculation is checked",
-    "An alert type exists but names no endangered pawn",
-    "The victim vanishes together with their equipment"
+   "says": "A player sees susceptible flesh acquire worsening film on bare slime, reads the affected pawn and growing danger before loss, and can recover the belongings of a pawn who dissolves.",
+   "meant": {
+    "intent": "Contact film is the first-version signature. Exact victim identity, player-facing warning and impairment, cause of loss and recoverable items survive the full untreated course.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope and OWNER:1794346263694156545.",
+    "figurative": []
+   },
+   "accept": [
+    "A clean worker steps from the deck onto bare slime, develops identifiable film, slows, and is named in the existing warning before they can dissolve.",
+    "A susceptible animal's inspect and loss evidence identify absorption without a colonist letter, and its carried items remain if it dissolves."
    ],
-   "red": "A colonist advances under an unreadable clock, the geographic exit fails, or dissolution destroys their belongings.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "A seeded film label and a generic warning appear, but no normal off-deck contact starts the course.",
+    "A warning names the wrong worker, or the terminal victim vanishes with the gear even though the stage counter completed."
+   ],
+   "lazy": "A seeded film label and a generic warning appear, but no normal off-deck contact starts the course.",
+   "range": {
+    "varies": "Primary tagged surfaces, roof and floor pairs, susceptible colonist and animal, native and legacy carrier controls, ordinary stage boundaries and exact gear/inventory identities.",
+    "left_out": "Injected fast film belongs to 0.2.0. Warning thresholds and duration are tuning. Predation and independent aggression retain their existing causes."
+   },
+   "sees": {
+    "instrument": "contact_ladder and terminal_belongings, existing Health/inspect, patient-specific warnings, observed capacities and source-linked item/corpse census.",
+    "start": "Matched clean susceptible workers, ordinary exposure enabled, mapped floors and bare slime, tagged victim belongings and no injected dose.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Use a floor-only worker and roof-only exposure, resistant native and matched untreated terminal arm. A seeded hediff is a diagnostic only.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "health",
+    "population",
+    "information",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual ordinary ground contact, the existing player warning path and terminal loot are game-level outcomes.",
+   "experience": "A player sees susceptible flesh acquire worsening film on bare slime, reads the affected pawn and growing danger before loss, and can recover the belongings of a pawn who dissolves."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Record ordinary UI actions, chosen GeneDef and seeker identities, work/reservation completion, consumed inputs, dose output and expiry transitions. Direct effect calls remain diagnostic.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": "A remote home console or directly loaded helper dose cannot accept the selected-gene field journey.",
-   "wall_expect_h": null,
-   "id": "chosen_gene_journey",
-   "by": "concept",
+   "id": "escape",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "At play zoom and in the ordinary archive dialog, the player chooses a gene, follows a handheld seeker to its marked current and finishes extraction into one perishable dose. Blank, primed and loaded states expose the chosen identity and relevant expiry. Universal and campaign archives each support the same field journey.",
-   "scenario": "Craft a blank seeker and use selection, world-tile localisation and in-map scan/work orders in the universal archive context, then repeat with the campaign priority archive. Exercise expired/cancelled marks, interrupted extraction, loaded spoilage/refrigeration and an intermediate reload.",
-   "false_pass": [
-    "A helper preloads the chosen gene at home",
-    "The extraction job starts but creates a different target or duplicates its device",
-    "A still image of the mark accepts expired or unreachable work"
+   "says": "Crew can withdraw from bare slime to clear early film, reverse established film in drying country, or clear a living patient’s film with completed toxic antidote treatment.",
+   "meant": {
+    "intent": "Early departure is actionable. Advanced ordinary film holds away from slime in ordinary country. Drying and actual administered aid reach the same patient before terminal loss.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope, OWNER:1794346263694156545 and record.json stage2_edge_ordinary_film.",
+    "figurative": []
+   },
+   "accept": [
+    "A crew member returns to the deck early and the film fades. A later case stays marked on the same deck and recedes in tagged drying country.",
+    "A capable helper finishes the ordinary treatment on a downed patient and the film clears as the consumed dose leaves toxic effects."
    ],
-   "red": "The desired gene can be injected only through a helper because archive choice, localisation or field extraction fails.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "Advanced film clears simply because the pawn steps indoors onto the deck.",
+    "The treatment option appears and the job starts, but cancellation leaves the dose unspent, the film growing and the patient still in danger."
+   ],
+   "lazy": "Advanced film clears simply because the pawn steps indoors onto the deck.",
+   "range": {
+    "varies": "Early and advanced ordinary film, off-body floor, ordinary and drying country on existing map or caravan, helper timing, cancellation and untreated course.",
+    "left_out": "No revival after dissolution, no self rescue in coma and no promise of treatment completion with missing supplies or inaccessible patients."
+   },
+   "sees": {
+    "instrument": "geographic_exit, ordinary_antidote and terminal_belongings. Read current location, patient clock, actual UseItem result, consumption and toxic health cost.",
+    "start": "Establish early and advanced cases by ordinary contact, verify location/clock, and stage a reachable advanced patient, a capable helper and the actual antidote.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Pair ordinary and drying locations at like severity. Pair verified completion with untreated and interrupted jobs.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "health",
+    "work",
+    "information",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "A negative severity delta alone cannot prove geography or completion of a playable treatment.",
+   "experience": "Crew can withdraw from bare slime to clear early film, reverse established film in drying country, or clear a living patient’s film with completed toxic antidote treatment."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Observe order uptake, target/rider endogenes, coma, injected flag, predicted clock, completed UseItem and item consumption, toxicity, and exact untreated terminal result. Compare available time with actual travel/work.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "friend_rescue",
-   "by": "concept",
+   "id": "use_body",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "At ordinary play zoom and in existing health UI, the player sees an ordered injection grant the target and rider, coma and accelerated absorption. A capable friend reaches the patient and completes toxic antidote administration in time. A matched untreated recipient completes dissolution, making the benefit, urgency and rescue action visible together.",
-   "scenario": "Use ordinary injection and UseItem treatment from a field-extracted dose. Compare timely, late and untreated arms, the post-injection warning when no capable friend exists, and a shared-friend contention case. Read the actual job and antidote consumption before accepting film removal.",
-   "false_pass": [
-    "Inject and cure functions are invoked back to back",
-    "A treatment order is counted as cure before it finishes",
-    "The comparison stops before terminal absorption"
+   "says": "A crew can turn harvested slime into an ordinary meal and press usable blocks for construction during its stop.",
+   "meant": {
+    "intent": "Body forage and local production make the stop useful with ordinary work and supplied benches.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope and record.json stage2_edge_body_work.",
+    "figurative": []
+   },
+   "accept": [
+    "A worker harvests slime, cooks it by a normal pit bill and eats the finished meal.",
+    "A builder uses the compressor output in a deck-side construction job after supplying the first workshop from ship stock."
    ],
-   "red": "The advertised friend treatment cannot be ordered or completed before a comatose gene recipient dissolves.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "Bills advertise meals and blocks, but outputs never finish or merely appear in a test stockpile.",
+    "The compressor produces a labelled block that normal construction rejects, or the cooked meal triggers the raw dose fee."
+   ],
+   "lazy": "Bills advertise meals and blocks, but outputs never finish or merely appear in a test stockpile.",
+   "range": {
+    "varies": "Harvested and carried raw inputs, ordinary bills, compressor costs and actual build use, prepared floor work and imported bootstrap supplies.",
+    "left_out": "No indefinite food or material self-sufficiency and no farm reversion requirement in this stop."
+   },
+   "sees": {
+    "instrument": "native_body and workday_products, ledger of actual harvest, bill job, inputs, outputs, eating and construction.",
+    "start": "Count reachable harvest, actual benches/costs and no pre-existing product in the target stock.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "An unfulfilled bill yields no product. Follow the actual resulting meal and block to completed use and compare a raw dose.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "work",
+    "health",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "Defs prove the recipe exists. The stop needs actual job completion and a usable output.",
+   "experience": "A crew can turn harvested slime into an ordinary meal and press usable blocks for construction during its stop."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Read endogenes, meaningful rider effects, mark severity, independent opinion/romance factors and saved state. Match a real inheritance result to eligible parental endogenes.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "lasting_gene_price",
-   "by": "concept",
+   "id": "raw_slime_bargain",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "In the gene, health and social views after rescue, the player can identify the target, unwanted rider and its felt effect. The established mark/opinion consequence survives treatment and reload, with Reek and charm following their authored exceptions. A child inheritance observation demonstrates the endogene bargain.",
-   "scenario": "Observe an ordinary universal acquisition, repeated marks and a baseline relationship pair, campaign Reek/charm variants, antidote/reload persistence and an actual inherited-gene outcome with parentage recorded.",
-   "false_pass": [
-    "Only gene names exist while the rider has no effect",
-    "Antidote erases the lasting mark",
-    "A universal penalty overwrites the campaign charm exception"
+   "says": "A susceptible poisoned crew member can eat carried raw slime for poison relief and takes added contact film from the same dose.",
+   "meant": {
+    "intent": "Keep the portable antitoxin draw and its coupled film charge. Resistance and hazard-off cases are distinct controls.",
+    "source": "OWNER:1795343122636604906 and design/concepts/GelatinousSlime/design.md § The promises of 0.1.0 and record.json stage2_edge_body_work.",
+    "figurative": []
+   },
+   "accept": [
+    "A poisoned worker eats raw slime on a built floor, improves immediately and pays in film from that same swallowed dose.",
+    "The crew freezes and carries raw slime aboard, then the later dose still relieves poison and charges a susceptible eater as it is consumed."
    ],
-   "red": "The chosen gene becomes pure upside after cure or the curated social exceptions disappear.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "The poison clears from a generic heal while a later trip off the deck supplies the apparent fee.",
+    "The raw food charges film but leaves the source-classified poisoning unchanged, or deletes an unrelated injury to fake relief."
+   ],
+   "lazy": "The poison clears from a generic heal while a later trip off the deck supplies the apparent fee.",
+   "range": {
+    "varies": "Poison class, resistance, poison severity, ordinary off-body and carried stock, existing frozen storage and treatment timing.",
+    "left_out": "Injuries, missing parts and addiction are outside the poison effect. Prior valid resistance remains a compatibility case."
+   },
+   "sees": {
+    "instrument": "raw_slime_fee, ordinary ingestion completion with patient/id/health snapshots and exact stock debit.",
+    "start": "Poisoned susceptible eater on non-slime floor, known unrelated injury and exact dose in reachable carried stock.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Matched no-dose and cooked-meal arms under comparable conditions, plus a resistance arm observing its existing exception.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "health",
+    "work",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "Only completed ingestion can link relief and film to the same material and patient.",
+   "experience": "A susceptible poisoned crew member can eat carried raw slime for poison relief and takes added contact film from the same dose."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Capture natural jobs, contact/resistance progression, channel terrain/smear deltas, species-specific actions and controlled death bursts. Compare matched neutral outsiders and explicit hunting/grounding/VEF alternatives.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": "Slimification itself supplies no faction change, manhunter state or hostile job. Existing predation and acid bursts retain their causes.",
-   "wall_expect_h": null,
+   "id": "pit_solvent",
+   "root": [
+    "contact_film_stop"
+   ],
+   "says": "At the slime pit a worker can render toxic or indigestible cargo into safe food, including a feast dish made from ambrosyx without its drug and addiction effects.",
+   "meant": {
+    "intent": "The second owner-retained draw works through ordinary bills, yields edible products and travels as usable food.",
+    "source": "OWNER:1795343122636604906 and design/concepts/GelatinousSlime/design.md § The promises of 0.1.0",
+    "figurative": []
+   },
+   "accept": [
+    "A worker renders toxic produce or twisted meat from cargo and the crew eats the resulting food safely.",
+    "Ambrosyx arrives as a hazardous input and leaves as meal stock carried aboard, where it satisfies hunger without the authored drug or addiction consequences."
+   ],
+   "reject": [
+    "A bill relabels the input as food and the eater still takes its poison or drug effect.",
+    "A safe meal is supplied by fixture while rendering consumes no cargo and produces nothing."
+   ],
+   "lazy": "A bill relabels the input as food and the eater still takes its poison or drug effect.",
+   "range": {
+    "varies": "Toxipotatoes, twisted meat and Rot ambrosyx in their real input contexts, ingredient shortage, ordinary raw-slime meal bills and actual cargo transfer.",
+    "left_out": "Actual input dependencies govern availability. Cargo treatment does not extend to arbitrary ingredients."
+   },
+   "sees": {
+    "instrument": "solvent_food, normal bill, consumed-input/output identity, load into hold and ordinary ingestion with health/drug/thirst and hunger reads as relevant.",
+    "start": "Real pit and bill access, available cargo inputs, susceptible eater and counted starting stock.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Unavailable input and solvent-off branches yield no solvent meal. Compare the raw hazard with the actual product and verify ordinary meal bills remain.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "work",
+    "health",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "The normal bill, cargo movement and eater's result require a running game.",
+   "experience": "At the slime pit a worker can render toxic or indigestible cargo into safe food, including a feast dish made from ambrosyx without its drug and addiction effects."
+  },
+  {
    "id": "living_ecology",
-   "by": "concept",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "At ordinary play zoom, the observer sees native flora and resistant families living beside partly absorbed outsiders. Grazing, channel hardening, predation and the attended Dwommo movement sequence make their differences visible. Absorption changes the outsider body without itself creating hostility.",
-   "scenario": "Use an existing authored-biome map for native/flora and visitor behaviour, then separate species pads for gelatid, each oomb size, wuum, each gappo size, greater-gappo terrain work, fubbum hunting and owner-attended Dwommo flight/grounded states. Observe optional VEF feeding/fission/reproduction in its declared context.",
-   "false_pass": [
-    "A labelled animal lineup stands in for ecological behaviour",
-    "A converted outsider receives a new manhunter job",
-    "Optional framework behaviour is claimed while its framework is absent"
+   "says": "A crew on the living ground meets resistant native forage and fauna alongside partly absorbed outsiders whose behaviour still follows their own causes.",
+   "meant": {
+    "intent": "Keep each authored plant and resident family, actual feeding and movement, scoped shared dependencies, and readable vulnerable visitors without film-driven aggression.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope and record.json stage2_edge_living_ecology.",
+    "figurative": []
+   },
+   "accept": [
+    "Gelatids and gappos use the ground, oombs scavenge, wuum survives there, and the crew can gather native growth.",
+    "A real neighbour arrival shows partial film while a native stays clean, and the fubbum hunts through its own predation. At an attended review a Dwommo actually flies."
    ],
-   "red": "The living body is inert scenery or absorption itself turns outsiders into enemies.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: attend Dwommo live movement and judge native/outsider life at play zoom"
+   "reject": [
+    "A collection of loaded roster defs stands in for a lifeless map, or a decorative wing loop plays while the pawn never enters flight state.",
+    "A neutral newly filmed arrival turns hostile because its film crossed a threshold."
+   ],
+   "lazy": "A collection of loaded roster defs stands in for a lifeless map, or a decorative wing loop plays while the pawn never enters flight state.",
+   "range": {
+    "varies": "Native gelatid, lesser/ordinary/greater oomb and gappo, wuum, fubbum, dwommo, four primary plants and legacy analogues. Existing authored visitor origins and eligible FlowWorks/VEF contexts.",
+    "left_out": "Greater-gappo channel engineering, deferred oomb promotion/fission and giant shedding are separately versioned. Predation, retaliation and acid bursts keep their own causes."
+   },
+   "sees": {
+    "instrument": "native_body, oomb_wuum_behaviour, dwommo_attended, fubbum_hunt and visitor_arrival, with actual actor/job/cell/health traces. Owner attends live Dwommo movement, with Pawn_FlightTracker readback.",
+    "start": "Confirm actual authored roster, reachable food/prey, movement gates and map ecology. Identify resistant and susceptible individuals and label authored ruin scenery separately.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Compare a susceptible outsider on the same contact terrain, native resistant individuals, normal and grounded movement under attendance, and a prior faction/order trace.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "health",
+    "population",
+    "water",
+    "information",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "Natural actions and resistance need actual actors and readback. Motion requires the owner-attended game.",
+   "experience": "A crew on the living ground meets resistant native forage and fauna alongside partly absorbed outsiders whose behaviour still follows their own causes."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Read actual attack/held identity/timer, release and digestion results, feeding-derived mass/stage/body size and footprint before/after reload. Consume classified g1-g8 rows. Use in-game motion/click captures and the owner review for art.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "titan_lifecycle",
-   "by": "concept",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "Following the giant at play zoom, the player sees a natural melee engulf, a visible held-prey countdown and a supported struggle, rescue or release. Completed feeding grows its locked body stage and prey capacity permanently under defaults. Wounding can shed gelatids, and stages one and five remain legible and selectable in game.",
-   "scenario": "Observe natural eligible and oversized encounters, rescue/release and completed digestion with victim belongings. Feed across a stage boundary, then dry-ground/starvation/wounding and reload. Compare reversible, growth-off, stage-cap, shedding-off and held-prey death/off release. Retain the owner stage-one/five review.",
-   "false_pass": [
-    "Helpers force held prey and stage five",
-    "The process exits successfully with failed gate rows",
-    "Reload shrinks a grown default giant or leaves an occupied footprint after cleanup"
+   "says": "A crew can see a Titanoslime engulf prey, read its rescue window, free the held pawn in time, and see the giant keep the size it earns by feeding.",
+   "meant": {
+    "intent": "Engulf uses the real attack route. Release and digestion remain coherent, with exact victim belongings. Keep the existing giant movement and its wake in actual play.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope, OWNER:1792336679095161980 and record.json stage2_edge_titan.",
+    "figurative": []
+   },
+   "accept": [
+    "An eligible pawn is taken in normal melee and the crew uses the held countdown to cut the same pawn free.",
+    "The giant digests eligible prey, leaves the victim’s belongings, grows through feeding and keeps its earned stage after a lean spell and reload. A fed giant's real wake clears eligible clutter on its route."
    ],
-   "red": "The giant cannot naturally engulf or release prey, hides its rescue clock, or loses permanent feeding growth.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: judge stages one and five in the in-game review save"
+   "reject": [
+    "A prefab enters a large stage or holds an inserted victim, but normal attack and feeding cannot produce those states.",
+    "The timer cannot guide a rescue, or the giant loses the earned stage at default settings when it reloads."
+   ],
+   "lazy": "A prefab enters a large stage or holds an inserted victim, but normal attack and feeding cannot produce those states.",
+   "range": {
+    "varies": "Supported stage/size/eligibility boundaries, held and released actors, digestion, default and reversible growth, occupied shape and eligible versus protected wake obstruction.",
+    "left_out": "Giant shedding and harvested chunks belong to 0.2.0. The owner’s in-game stages-one/five verdict is due separately."
+   },
+   "sees": {
+    "instrument": "titan_engulf_rescue, titan_growth_shedding (growth arm), titan_wake, and kit_and_titan_review. Classify applicable titan gate rows and observe normal actions.",
+    "start": "Verify actual reachable eligible/oversize prey, real starting stage, rescue capability, counted victim stock and a supported wake obstruction.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Match an unrescued arm and a no-feeding arm. Compare a pre-growth or wake-ineligible path with matched obstruction and actual movement.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "population",
+    "health",
+    "information",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "Normal melee, the available rescue action, occupied path and visible size need live readback.",
+   "experience": "A crew can see a Titanoslime engulf prey, read its rescue window, free the held pawn in time, and see the giant keep the size it earns by feeding."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Observe acquisition/input counts, projectile/source identity at release, completed impairment actions, faction/armour/resistance controls, exact expiry age and terrain ownership before/after restoration.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "harvested_chunk",
-   "by": "concept",
+   "id": "rain_water",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "At play zoom, the player obtains a real giant chunk by the supported butcher route and throws it. One burst immediately impairs susceptible enemy and nearby ally movement/fighting, while native/gene resistance holds. The released piece is expended once, its ordinary-clock film persists, and both shelf age and temporary ground have finite saved lives.",
-   "scenario": "Butcher an eligible corpse, equip and launch through normal targeting, inspect release accounting and a second attempt. Compare armoured enemy/ally/resistant recipients, post-exit film, ground restoration and holder-specific expiry with a mid-life reload.",
-   "false_pass": [
-    "A burst helper coats only an unarmoured enemy",
-    "A retained source launches the same piece repeatedly",
-    "A generic seal use proves throw consumption or a map-only sweep proves every holder"
+   "says": "During organism rain, crew can drink and collect potable water from briefly inundated exposed slime land and see it recede while floors and roofed rooms stay dry.",
+   "meant": {
+    "intent": "Rain forms usable drinkable water and drains. Preserve contact on underlying bare slime and distinguish potable event water from raw living slime.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope and design/concepts/GelatinousSlime/design.md § The promises of 0.1.0.",
+    "figurative": []
+   },
+   "accept": [
+    "A natural slime-rain episode wets eligible ground, fills an open collection vessel with potable water and drains from the ground afterward.",
+    "A crew member drinks the event water in place. The shallow standing water drains without swallowing the underlying shelf, removing the contact risk or emptying a filled container."
    ],
-   "red": "The weapon is harmless to allies, reusable after its released burst, or remains useful indefinitely through a holder/restore loophole.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "The weather turns green and reports rainRate, but the crew can neither drink nor collect a potable result.",
+    "Water fills roofed or constructed surfaces, persists indefinitely on eligible exposed ground, or changes the underlying terrain on recession."
+   ],
+   "lazy": "The weather turns green and reports rainRate, but the crew can neither drink nor collect a potable result.",
+   "range": {
+    "varies": "Natural eligible weather pool versus forced diagnostic, zero-rainfall authored tile, exposed bare ground, roof/floor boundaries, collectors and existing ambient liquids.",
+    "left_out": "No new world or forced weather as evidence of availability. Rain amount and recession duration are tuning. Collection and drainage delivery are pending."
+   },
+   "sees": {
+    "instrument": "rain_and_water_services, actual weather selection and wet/dry, collection, composition, consumption and volume ledger from shared FlowWorks.",
+    "start": "Existing authored map with natural weather enabled, verified baseline composition, open and covered collectors, mapped floor/roof and bare cells.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Match a no-rain interval and covered/constructed controls. Read actual potable liquid use and preserved substrate after recession.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "health",
+    "work",
+    "water",
+    "population",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "The real water provider, ordinary consumption and visible inundation cannot be established by weather-def inspection.",
+   "experience": "During organism rain, crew can drink and collect potable water from briefly inundated exposed slime land and see it recede while floors and roofed rooms stay dry."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Read placed def/component/layout identity, hit/path results, ordered target/projectile route, chunk consumption and doorway terrain/filth plus opened path. Reconcile both component APIs in the implementation item.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "actual_vault_breach",
-   "by": "concept",
-   "root": [
-    "living_body_bargain"
-   ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "At the actual campaign V5 doorway, the player sees the authored plug block movement and absorb ordinary attacks, then spends a giant chunk through the supported player route to open the passage with the established contamination hazard. The universal generic breach and campaign settings each honour their own scope.",
-   "scenario": "Inspect the placed RUT_VaultFleshSeal in the actual V5 layout, test ordinary damage/path rejection, use a harvested chunk, and traverse the opened doorway. Separately test an authored generic RM_SlimeBreachable target and both layers of disabling, plus a second plug to expose double use.",
-   "false_pass": [
-    "A substituted extended dummy passes while V5 remains blocked",
-    "Direct DissolveAround is called without a player action",
-    "Proximity dissolves two plugs without spending a piece"
-   ],
-   "red": "The advertised piece fails at the actual vault or opens it without its finite material and hazard cost.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
-  },
-  {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Match per-person entry/touch versions and a field-by-field returned-pawn matrix to observed pre-contact state. Read normal menu, payment/power/progress and exclusive lifecycle transitions. Observe reunion thoughts/relations and retain the historical field-list review obligation.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": "Archive return preserves the colony history and the ended state of a superseded marriage. The recorded grief answer supplies lasting adjustment.",
-   "wall_expect_h": null,
-   "id": "last_touch_return",
-   "by": "concept",
-   "root": [
-    "living_body_bargain"
-   ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "In the archive menu and at the vat, the player pays for powered growth of a dead recorded person and receives the life filed at their last eligible slime contact. Saved identity fields and authored health/memory obligations remain accountable. On return to a changed family, the superseded marriage stays ended and the returnee carries the recorded lasting adjustment mood while the colony continues its later life.",
-   "scenario": "File two real contacts around known skill/health/memory/relationship changes, change state again off-body, kill, then normally pay/start/finish growth. Test save/load, power pause, insufficient resources, living/unfiled refusal and simultaneous vats. Compare unchanged kin with a former partner who remarried. Inspect universal research and campaign Helix gates separately.",
-   "false_pass": [
-    "Grow is called on a hand-built snapshot without payment",
-    "A name-only copy uses death-time fields",
-    "Two vats duplicate the person or an old spouse relation overrides a new marriage"
-   ],
-   "red": "The ordinary vat stalls, duplicates or returns the wrong recorded life, or rewinds the family that lived on.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
-  },
-  {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "Read every shipped setting and its observable consumer, UI search/reset/scope labels and active-state/reload transitions. Use offline source/def checks for prohibited generation and absent optional integrations, and the canonical list for basic checkout.",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": "Support follows shipped authored biome/tag/framework contracts. Arbitrary third-party biome retrofit is outside the adopted scope.",
-   "wall_expect_h": null,
    "id": "settings_and_scope",
-   "by": "concept",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "In searchable Mod Settings and normal play, the player sees shipped defaults, reset and each advertised switch affect its actual consumer. Existing film, held prey and a paid vat transition safely. The paid vat pauses and resumes with its saved progress and entry preserved. Authored biome and optional service contexts remain explicit.",
-   "scenario": "Enumerate settings against consumers, compare disabled-before-use and disabled-mid-state, reload and reset to authored defaults, then restore the exact entry settings with independent readback. Inspect composition, supported legacy terrain, world-map data, optional scanner/liquid hooks and the canonical supported list.",
-   "false_pass": [
-    "A successful setter is counted as a changed consumer and successful recovery",
-    "A paid vat continues while archive-off says idle",
-    "Every slime-labelled foreign terrain is silently added to support"
+   "says": "A player can find Gelatinous Slime’s settings, safely switch off workings already underway, and reset to the playable stop defaults.",
+   "meant": {
+    "intent": "Use the standing settings floor. Switching off an effect stops its consumer and handles active state safely. Old saved carriers and separately gated extras retain their data.",
+    "source": "Standing ruling Every mod ships superb Mod Settings and OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope.",
+    "figurative": []
+   },
+   "accept": [
+    "Disabling film clears an advanced living patient safely and prevents new exposure, and reset restores the authored stop settings.",
+    "Turning off engulf releases the held pawn safely and keeps the giant’s earned size. The shipped stop has contact aid and solvent bills with the gene expedition switched off."
    ],
-   "red": "Settings advertise safety or disabling while their consumers continue or erase paid state, or the package claims unsupported scope.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "The settings checkbox changes and a disabled consumer continues to apply film or digest a held pawn.",
+    "Reset opens the deferred gene expedition by default, loses legacy carrier genes or undoes earned giant size."
+   ],
+   "lazy": "The settings checkbox changes and a disabled consumer continues to apply film or digest a held pawn.",
+   "range": {
+    "varies": "Search, actual consumers and defaults, feature off before and during active state, save/reload with existing carriers, and separate explicit later-feature opt-in checks.",
+    "left_out": "External retrofit, executed removal, world creation and conversion to universal mechanics in this version."
+   },
+   "sees": {
+    "instrument": "settings_consumers, deferred_features_off, legacy_and_optional_services and package_and_floor. Read the effect as well as the setting and restore exact prior values.",
+    "start": "Assert composed loaded defaults, existing compatible save, active ordinary film and same-id held pawn plus legacy character and item data.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "A setter success without consumer change fails. Compare default off, controlled future opt-in, reset and custom-value restore.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "health",
+    "work",
+    "population",
+    "information",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "The relevant switch effects, in-progress pawns and saved state must be observed in the running integration.",
+   "experience": "A player can find Gelatinous Slime’s settings, safely switch off workings already underway, and reset to the playable stop defaults."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "scene_observer",
-   "oracle_proposed": "saved identities, clocks and item counts are read again after the reload; a spent dose is refused; both orders give the same products; that its costs read legibly is judged at his walk",
-   "tier_reason": "Actual jobs, saved identities and player-visible transitions require the running composed Biomes package and its declared dependencies with all DLC. Offline probes establish wiring and observer sensitivity.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "repeat_walk",
-   "by": "concept",
    "root": [
-    "living_body_bargain"
+    "contact_film_stop"
    ],
-   "leaf_kind": "walk",
-   "clause_kind": "preserve",
-   "experience": "At ordinary play zoom, the player can resume a mid-journey save and repeat the chosen-gene rescue with a fresh dose. After the reload the body keeps its gains, and its gains and costs stay legible through a different order of the main actions.",
-   "scenario": "walk_reload_repeat: one patient saved mid-absorption and reloaded. repeat_with_fresh_dose repeats the core action. production_and_expedition_order: one order, then the second order from the same checkpoint.",
-   "false_pass": [
-    "Only a fresh two-pawn save works",
-    "A repeated job reuses a consumed sample or loses the injected flag on reload",
-    "The walk skips the alternate order and every ongoing colony task"
+   "says": "On a complete Slime stop, crew can return to their work after a mid-way reload and make a second outing in a different order while the ground, wildlife and provisions continue to behave as they did before.",
+   "meant": {
+    "intent": "Exercise the whole current stop under retained defaults and normal orders. Reject a fresh-only show or a scene that disables the signature or depends on later extras.",
+    "source": "OWNER:1795182897774510770 and design/concepts/GelatinousSlime/design.md § Scope, OWNER:1795343122636604906 and design/concepts/GelatinousSlime/design.md § The promises of 0.1.0 and Designer Stage 3 whole-bar rule.",
+    "figurative": []
+   },
+   "accept": [
+    "A crew leaves its deck, gathers food and material and manages film, reloads during the stop, then repeats real contact and uses the pit and carried antitoxin in the second outing.",
+    "In the second order of the main actions the crew prepares food and a protected route first, then ventures onto exposed slime, while native life, rain and the fed giant retain their ordinary effects."
    ],
-   "red": "The core journey fails after reload, on repeat or when ordinary colony work changes the order of actions.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "reject": [
+    "A fresh-only demonstration looks correct, but reloading replaces the affected pawn, restarts the dose clock or repeats a paid job.",
+    "The workday plays cleanly because contact or weather was off, or the second route works only with a prefabricated meal or a later gene."
+   ],
+   "lazy": "A fresh-only demonstration looks correct, but reloading replaces the affected pawn, restarts the dose clock or repeats a paid job.",
+   "range": {
+    "varies": "A compact authored stop, main jobs and treatments in both orders, a mid-way save with ordinary film and counted stock, default active ecology, weather and giant.",
+    "left_out": "No season soak, raid, automated creature flight, or need for later gene/weapon/archive systems."
+   },
+   "sees": {
+    "instrument": "walk_reload_repeat, repeat_with_fresh_dose and production_and_expedition_order use a common entry snapshot and same identified patient/work stock. Link the independent land, rain, life and giant traces to this defaults context.",
+    "start": "Start on an existing authored stop with every retained mechanic on, normal orders available, core stock counted and a safe small work site.",
+    "on": "Use an existing authored Gelatinous Slime stop with all retained features at shipped 0.1.0 defaults, all DLC and the declared dependencies. Run settings and other controls in separate branches.",
+    "control": "Compare the same save just before the action and a run with the alternate order. Confirm that non-target settings and the save's actor, job and material identities are stable.",
+    "reset": "Save the exact authored fixture and settings before action. Reload the entry copy and independently compare the affected identities, state and settings."
+   },
+   "touches": [
+    "surface",
+    "health",
+    "work",
+    "population",
+    "water",
+    "information",
+    "save"
+   ],
+   "live_only": true,
+   "live_only_why": "Individually green probes cannot show saved continuation and ordinary repeat work under the same active game context.",
+   "experience": "On a complete Slime stop, crew can return to their work after a mid-way reload and make a second outing in a different order while the ground, wildlife and provisions continue to behave as they did before."
   }
- ]
+ ],
+ "checks": [
+  {
+   "id": "loaded_land",
+   "what": "Read loaded terrain tags, affordances, fertility, road allowance, bedrock absence and real weather eligibility on the authored stop. Inspect existing world provenance read-only."
+  },
+  {
+   "id": "clinical_model",
+   "what": "Replay production RM_SlimeLadder stage, dose and rate transitions at the relevant boundaries. Compare real Health, UseItem and exact terminal identity witnesses."
+  },
+  {
+   "id": "titan_gates",
+   "what": "Read classified Titanoslime gate results for prey, digestion, growth, release and registration. Verify the shared wake against an actual supported obstruction."
+  },
+  {
+   "id": "optional_context",
+   "what": "Assert composed package, all DLC and declared optional contexts. Check native thirst, compatible legacy terrain, old carrier genes and save load. Keep acoustic, gene, archive, chunk and campaign hooks off in the default stop."
+  },
+  {
+   "id": "visible_evidence",
+   "what": "Check kit texture resolution including numbered directional Dwommo frames. Record actual interpreted states, selection and the owner stages-one/five giant verdict separately."
+  },
+  {
+   "id": "observer",
+   "what": "Reject missing or stale source/list/log/actor or cancelled job evidence. Preserve exact prior settings separately from the save. Read canonical supported list checkout."
+  },
+  {
+   "id": "stock_and_liquid",
+   "what": "Reconcile material and liquid ledgers at normal ingestion, finished bills, cargo transfer, construction, rain collection and recession. Keep source tuning and recorded thresholds as checks."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "surface",
+   "members": [
+    "ground",
+    "ordinary_absorption",
+    "escape",
+    "use_body",
+    "living_ecology",
+    "titan_lifecycle",
+    "rain_water",
+    "repeat_walk",
+    "R_contact",
+    "R_water",
+    "R_life"
+   ],
+   "holds_together": "argued",
+   "why": "Deck and building floors prevent contact by the actual top cell. Rain is a shared liquid layer above terrain, and the played route reads actual passability and support."
+  },
+  {
+   "thing": "work",
+   "members": [
+    "ground",
+    "escape",
+    "use_body",
+    "raw_slime_bargain",
+    "pit_solvent",
+    "rain_water",
+    "settings_and_scope",
+    "repeat_walk",
+    "R_production",
+    "R_water",
+    "R_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Imported bootstrap and protected floors allow deliberate preparation. Still require actual recipe inputs, path, completion and use, so a prepared crew remains a valid success."
+  },
+  {
+   "thing": "health",
+   "members": [
+    "ground",
+    "ordinary_absorption",
+    "escape",
+    "use_body",
+    "raw_slime_bargain",
+    "pit_solvent",
+    "living_ecology",
+    "titan_lifecycle",
+    "rain_water",
+    "settings_and_scope",
+    "repeat_walk",
+    "R_contact",
+    "R_production",
+    "R_life",
+    "R_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Ground and raw ingestion apply the same ordinary film. A dose's benefit and cost are read together. Completed cure clears that condition only, and resistant and untreated arms preserve cause attribution."
+  },
+  {
+   "thing": "save",
+   "members": [
+    "ground",
+    "ordinary_absorption",
+    "escape",
+    "use_body",
+    "raw_slime_bargain",
+    "pit_solvent",
+    "living_ecology",
+    "titan_lifecycle",
+    "rain_water",
+    "settings_and_scope",
+    "repeat_walk",
+    "R_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Pair snapshots of the same actors, holders, stock, phase and settings. A saved active effect resumes once, and the harness independently restores entry state."
+  },
+  {
+   "thing": "population",
+   "members": [
+    "ordinary_absorption",
+    "living_ecology",
+    "titan_lifecycle",
+    "rain_water",
+    "settings_and_scope",
+    "repeat_walk",
+    "R_life",
+    "R_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Native resistance and outsider admission use their authored roles. Film adds no aggression. Real predator meals may still remove prey, and the held and ground rosters account for it."
+  },
+  {
+   "thing": "information",
+   "members": [
+    "ordinary_absorption",
+    "escape",
+    "living_ecology",
+    "titan_lifecycle",
+    "settings_and_scope",
+    "repeat_walk",
+    "R_contact",
+    "R_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Read current pawn/holder identity and cause in Health, inspect and existing warnings. A named hazard, rescue countdown and an ordinary injury have separate evidence."
+  },
+  {
+   "thing": "water",
+   "members": [
+    "living_ecology",
+    "rain_water",
+    "repeat_walk",
+    "R_water"
+   ],
+   "holds_together": "unknown",
+   "why": "The loaded rain provider, eligible cells, potable ledger and recession have no current service trace.",
+   "model": "M3"
+  }
+ ],
+ "rules": [
+  {
+   "id": "R_contact",
+   "rule": "Read actual top-terrain RM_SlimeTerrain, flesh and resistance. Built non-slime floor prevents new application. Existing health processing handles progression and cure geography.",
+   "touches": [
+    "surface",
+    "health",
+    "information"
+   ]
+  },
+  {
+   "id": "R_production",
+   "rule": "Use normal harvest, bills, stock and construction. Keep raw relief and fee coupled at ingestion. Keep ordinary meals and solvent transformation in their existing pit ownership.",
+   "touches": [
+    "work",
+    "health"
+   ]
+  },
+  {
+   "id": "R_water",
+   "rule": "Use FlowWorks for potability, collection, liquid ownership, drainage and thirst. Preserve substrate and avoid replacing terrain to simulate event water.",
+   "touches": [
+    "water",
+    "surface",
+    "work"
+   ]
+  },
+  {
+   "id": "R_life",
+   "rule": "Keep roster and native resistance separate from acquired genes and visitor film. Use real feeding, size stages and engine occupancy for the giant, including the supported shared wake path.",
+   "touches": [
+    "population",
+    "health",
+    "surface"
+   ]
+  },
+  {
+   "id": "R_settings",
+   "rule": "Default retained features on as authored, with signed-off version placements reflected by separately labelled disabled extra routes. Preserve existing saved identities and state through reset and reload.",
+   "touches": [
+    "health",
+    "work",
+    "population",
+    "information",
+    "save"
+   ]
+  }
+ ],
+ "whole": "repeat_walk"
 }
