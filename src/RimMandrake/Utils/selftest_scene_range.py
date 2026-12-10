@@ -445,6 +445,8 @@ class RangeTests(unittest.TestCase):
         client.close.assert_called_once()
 
     def test_loaded_mod_list_is_measured_and_invalidates_reuse(self):
+        import hashlib
+        from unittest.mock import patch
         import range_live
         status = dict(success=True, loadedSessionMatchesActive=True, restartRequired=False,
                       loadedSessionHash='loaded', activeModCount=1,
@@ -455,13 +457,38 @@ class RangeTests(unittest.TestCase):
         changed['activeModCount'] = 2
         changed['loadedSessionHash'] = 'different'
         two = range_live.mod_list_stamp(changed)
+        reordered = copy.deepcopy(changed)
+        reordered['activeMods'][0]['activeLoadOrder'] = 1
+        reordered['activeMods'][1]['activeLoadOrder'] = 0
+        three = range_live.mod_list_stamp(reordered)
         self.assertNotEqual(one, two)
+        self.assertNotEqual(two['hash'], three['hash'])
         old = dict(fingerprint='source', saved={'confirmed': True}, loaded_mods=one)
         self.assertFalse(range_live.needs_rebuild(old, 'source', one))
         self.assertTrue(range_live.needs_rebuild(old, 'source', two))
         for bad in [dict(status, restartRequired=True), dict(status, loadedSessionMatchesActive=False),
                     dict(status, activeMods=[]), dict(status, loadedSessionHash=None)]:
             with self.assertRaises(R.RangeFault): range_live.mod_list_stamp(bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            version = root / 'design' / 'concepts' / 'Example' / 'version'
+            version.mkdir(parents=True)
+            (version / 'live_plan.md').write_text('', encoding='utf-8')
+            save = root / 'range.rws'
+            save.write_bytes(b'<save/>')
+            rec = R.rehearse(Game(), spec(), 'same')
+            rec['saved'].update(path=str(save), sha256=hashlib.sha256(b'<save/>').hexdigest())
+            rec_path = root / 'rehearsal.json'
+            with patch.object(range_live, 'config', return_value=spec()), \
+                 patch('live_plan.parse', return_value={'scenarios': spec()['scenes']}), \
+                 patch.object(range_live, 'input_hash', return_value='same'), \
+                 patch.object(range_live, 'record_path', return_value=rec_path):
+                R.atomic_record(rec_path, rec)
+                refused = range_live.read_gate(root, 'Example')
+                self.assertEqual(refused['state'], 'REFUSED')
+                self.assertIn('loaded mod list', ' '.join(refused['why']))
+                R.atomic_record(rec_path, dict(rec, loaded_mods=one))
+                self.assertEqual(range_live.read_gate(root, 'Example')['state'], 'OK')
 
     def test_rehearsal_step_clock_does_not_leak_into_visits(self):
         import range_live
