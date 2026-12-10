@@ -492,10 +492,10 @@ def t_run_dry_run_never_calls_subprocess():
         subprocess.run = real_run
 
 
-def t_restore_full_runs_even_when_a_mod_load_fails():
-    """The `finally: restore_full()` in `run()` is the load-bearing safety
-    property here: a mod that fails to even LOAD (bad validation.py, no
-    suite) must not leave the owner's list on MINIMAL."""
+def t_run_never_writes_full_back():
+    """The owner's ruling of 2026-10-24: there is no restore step. run() leaves the composed list for every caller.
+    FULL.LATEST is the old 1.6 wide list: written back after a run, its Workshop mods with no 1.7 rang
+    disk.rimworld_version_off (6 on Steve2, 2026-12-07; 80 on ArchSmall, 2026-12-09)."""
     import subprocess
     from unittest.mock import patch
     calls = []
@@ -511,45 +511,15 @@ def t_restore_full_runs_even_when_a_mod_load_fails():
 
     subprocess.run = fake_run
     try:
-        with patch.dict(os.environ, {"MODCHECK_STALE_KEEP_COMPOSED": ""}):
-            try:
-                runner.run([("Definitely_Not_A_Real_Mod_Folder", "X_1")], dry_run=False)
-            except RuntimeError:
-                pass
-        restore_calls = [c for c in calls if "--restore" in c]
-        check("runner: restore_full is called even after a load failure",
-             len(restore_calls) == 1, calls)
-    finally:
-        subprocess.run = real_run
-
-
-def t_a_caller_that_owns_its_game_is_left_on_the_composed_list():
-    """MODCHECK_STALE_KEEP_COMPOSED=1 (the SteveDesktop worker, which owns its game): run() never writes FULL back.
-    The owner's ruling of 2026-10-24 says there is no restore step. FULL.LATEST is the old 1.6 wide list, and its
-    Workshop mods with no 1.7 rang disk.rimworld_version_off after every Steve job (6 on Steve2, 2026-12-07)."""
-    import subprocess
-    from unittest.mock import patch
-    calls = []
-    real_run = subprocess.run
-
-    def fake_run(cmd, **kw):
-        calls.append(cmd)
-        class R:
-            returncode = 0
-            stdout = ""
-            stderr = ""
-        return R()
-
-    subprocess.run = fake_run
-    try:
-        with patch.dict(os.environ, {"MODCHECK_STALE_KEEP_COMPOSED": "1"}):
-            try:
-                runner.run([("Definitely_Not_A_Real_Mod_Folder", "X_1")], dry_run=False)
-            except RuntimeError:
-                pass
-        restore_calls = [c for c in calls if "--restore" in c]
-        check("runner: a caller that owns its game (MODCHECK_STALE_KEEP_COMPOSED=1) gets no FULL restore",
-              not restore_calls, calls)
+        for keep_composed in ("", "1"):
+            del calls[:]
+            with patch.dict(os.environ, {"MODCHECK_STALE_KEEP_COMPOSED": keep_composed}):
+                try:
+                    runner.run([("Definitely_Not_A_Real_Mod_Folder", "X_1")], dry_run=False)
+                except RuntimeError:
+                    pass
+            check("runner: no FULL restore after a run that failed to load (STALE_KEEP_COMPOSED=%r)" % keep_composed,
+                  any("--minimal" in c for c in calls) and not [c for c in calls if "--restore" in c], calls)
     finally:
         subprocess.run = real_run
 
@@ -1277,8 +1247,7 @@ TESTS = [
     t_preflight_accepts_restarted_map,
     t_driver_that_kills_the_colony_is_named_and_the_map_restored,
     t_ensure_test_profile,
-    t_restore_full_runs_even_when_a_mod_load_fails,
-    t_a_caller_that_owns_its_game_is_left_on_the_composed_list,
+    t_run_never_writes_full_back,
     t_deploy_tool_already_skips_python_files,
 ]
 

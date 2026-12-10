@@ -2,10 +2,10 @@
 
     python3 src/RimMandrake/Utils/modcheck/live_queue/prep_wsl.py            plan only
     python3 src/RimMandrake/Utils/modcheck/live_queue/prep_wsl.py --apply    MINIMAL + every suite mod, deployed
-    python3 src/RimMandrake/Utils/modcheck/live_queue/prep_wsl.py --restore  the owner's full list back
+    python3 src/RimMandrake/Utils/modcheck/live_queue/prep_wsl.py --restore  write FULL.LATEST back (only by name)
 
 --apply = runner.run()'s own setup half, once for ALL suites, so every job runs in ONE game session:
-modlist_swap --minimal --apply (captures FULL first), deploy_custom_mods with each suite's suite_set.deploy_plans,
+modlist_swap --minimal --apply (keeps a copy of the list it replaces), deploy_custom_mods with each suite's suite_set.deploy_plans,
 then compose every suite's suite_set.closure (dependencies first, through our own mods) onto the end of activeMods. The suites
 are suite_set.py's disk-derived set. Refuses while RimWorld is running (ModsConfig names the
 NEXT load, and a deploy cannot overwrite a loaded DLL). The game is launched afterwards, through Steam.
@@ -76,10 +76,8 @@ def main(argv):
                                        (m, " ".join(argv), (r.stdout + r.stderr).strip()[-400:]))
             print("deployed %s" % m)
         added = runner.compose_test_list(pids)
-    except Exception as e:  # restore the owner's list after any setup failure following the swap
+    except Exception as e:  # no restore step (the owner, 2026-10-24): FULL.LATEST is the old 1.6 wide list
         print("setup FAILED (%s): %s" % (type(e).__name__, e))
-        runner.restore_full()
-        print("full list restored after the failed setup")
         return 1
     print("composed into ModsConfig: %d added (%d already present)" % (len(added), len(pids) - len(added)))
     if os.environ.get("RM_GAME_INSTANCE", "").strip().lower() not in ("", "a"):     # Steam's launch can only start game a

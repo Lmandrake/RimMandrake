@@ -2,17 +2,16 @@
 
 Per design/RimMandrake/mod_validation_runner_spec.md §2: capture the current
 ModsConfig, swap to MINIMAL + the mods under test, restart to a quicktest
-map, take the bridge lock, run each mod's suite in order, release, restore
-FULL. **FULL restore is unconditional** -- it runs from a `finally`, so a
-crash mid-run never leaves the owner's mod list on the test configuration.
+map, take the bridge lock, run each mod's suite in order, release. The run
+leaves the composed list in ModsConfig: there is no restore step (the owner,
+2026-10-24).
 
 This module is real orchestration code, not a simulation: `run()` shells out
 to `modlist_swap.py` and `rimflow`, and drives a live `rimdrive.Session`.
 
 `run_suite()` (the part that actually drives the game) RAN LIVE 2026-09-12
 against the Pits mod -- see MOD_VALIDATION_PIT_PILOT_1's item file for that
-run's own findings. `run()`'s modlist-swap path (`swap_to_test_list()` /
-`restore_full()`) and the `rimflow` calls (`emit_verify()`/
+run's own findings. `run()`'s modlist-swap path (`swap_to_test_list()`) and the `rimflow` calls (`emit_verify()`/
 `file_findings()`) were fixed after a live crash (subprocess targets that
 need plain `python3` were being launched via `sys.executable`, which is
 `python.exe` in the process that can actually drive the bridge) but have
@@ -519,10 +518,8 @@ def keep_modlist(environ=None):
 
 
 def restore_full():
-    """Unconditional: called from `run()`'s `finally`. Best-effort -- a
-    failure here is loud (non-zero exit propagates to the caller) but never
-    swallowed, because leaving the owner's mod list on MINIMAL silently is
-    exactly the failure mode this function exists to prevent."""
+    """Write FULL.LATEST to ModsConfig, only when a caller asks for it by name (`prep_wsl.py --restore`).
+    `run()` never calls it. A failure is loud and never swallowed."""
     r = subprocess.run(py_cmd(MODLIST_SWAP, "--restore", "--apply"),
                        cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0:
@@ -816,7 +813,7 @@ def compose_test_list(package_ids, config_path=None, zoom_installed=None):
 
 def swap_to_test_list(package_ids=()):
     """MINIMAL + the mod(s) under test: `modlist_swap.py --minimal --apply`
-    (which captures FULL first), then `compose_test_list` appends the mods
+    (which keeps a copy of the list it replaces), then `compose_test_list` appends the mods
     under test. With no `package_ids` this is the plain minimal swap."""
     r = subprocess.run(py_cmd(MODLIST_SWAP, "--minimal", "--apply"),
                        cwd=ROOT, capture_output=True, text=True)
@@ -1637,7 +1634,7 @@ def compose_only(mods):
     compose into ModsConfig and leave it there, so the caller can start its game on it. The SteveDesktop worker started
     the game on the list ModsConfig held, then `run` composed its own, found the game on the wrong list (stale_load)
     and the worker restarted it: 226 attempts in 7 days, 12.6 game-hours of cold starts on the wrong list. Only for a
-    caller that owns its game (MODCHECK_STALE_KEEP_COMPOSED=1): anyone else would be left off FULL. -> the packageIds."""
+    caller that owns its game (MODCHECK_STALE_KEEP_COMPOSED=1): it writes a game's list with no run. -> the packageIds."""
     if not stale_keep_composed():
         raise RuntimeError("compose leaves ModsConfig on the composed list; only a caller that owns its game may ask "
                            "(set MODCHECK_STALE_KEEP_COMPOSED=1)")
@@ -1837,13 +1834,11 @@ def run(mods, debug=False, dry_run=False, situational=False, policy="abort", tar
     keep = keep_modlist()
     stale_load = []             # mods refused because the running load is not the composed list
     try:
-        # Inside the try: swap_to_test_list can fail AFTER modlist_swap has applied MINIMAL (e.g. its compose
-        # read-back), and that must still restore FULL (MODCHECK_SWAP_FIX_OUTSIDE_TRY).
         restart = None
         if not dry_run:
             # Swap, compose, prune and deploy (prepare_live_list). ModsConfig names the next load only, and RimWorld
             # silently drops an activeMods id whose folder is absent from the game's Mods directory (the repo is never
-            # what the game loads). Inside the try so any failure still restores FULL. A caller that holds the game's
+            # what the game loads). A caller that holds the game's
             # lock gets the game restarted onto the list here; any other caller owns the restart, and a running load
             # that is not the list reads UNMEASURED stale_load below.
             package_ids, restart = prepare_live_list(mods, keep)
@@ -1900,7 +1895,7 @@ def run(mods, debug=False, dry_run=False, situational=False, policy="abort", tar
                       % (mod_folder, gate_refused), file=sys.stderr, flush=True)
             if stale:
                 if stale[0].startswith(NOT_INSTALLED):
-                    # not stale_load: no restart loads a mod this host lacks, so ModsConfig is restored as always
+                    # not stale_load: no restart loads a mod this host lacks
                     why = "UNMEASURED: %s (install it; a restart cannot load it): %s" % (stale[0], "; ".join(stale[1:]))
                     cause = "mod_not_installed"
                 else:
@@ -2006,27 +2001,17 @@ def run(mods, debug=False, dry_run=False, situational=False, policy="abort", tar
             if verify_err is not None:
                 raise verify_err
     finally:
-        if not dry_run and not keep:
-            if stale_load and stale_keep_composed():
-                # STEVE_LANE_UNSTICK_BRAKED_UNOWNED_8EB8: the caller owns the game process and restarts it on the list
-                # composed here, so leave ModsConfig on it.
-                print("STALE_LOAD: %s: ModsConfig left on the composed list; restart the game on it and run again"
-                      % ",".join(stale_load), flush=True)
-            elif stale_keep_composed():
-                # A caller that owns its game (the SteveDesktop worker) is never put back on FULL: the owner's ruling
-                # of 2026-10-24 has no restore step, and FULL.LATEST is the old 1.6 wide list, whose Workshop mods
-                # with no 1.7 rang disk.rimworld_version_off after every Steve job (incident disk-20261204153840).
-                pass
-            else:
-                restore_full()
+        # No restore step (the owner, 2026-10-24): ModsConfig keeps the composed list. FULL.LATEST is the old 1.6
+        # wide list, whose Workshop mods with no 1.7 rang disk.rimworld_version_off wherever a run wrote it back.
+        if not dry_run and not keep and stale_load:
+            print("STALE_LOAD: %s: ModsConfig left on the composed list; restart the game on it and run again"
+                  % ",".join(stale_load), flush=True)
     return results
 
 
 def stale_keep_composed():
-    """MODCHECK_STALE_KEEP_COMPOSED=1 (set by the SteveDesktop testq worker, which owns its game): run() never restores
-    FULL for this caller. A run refused because the running load is not the composed list (stale_load) leaves it, so
-    the caller can restart the game on the composed list and run again. Without it the worker restarted onto FULL, the list every Steve job had been
-    loading before modcheck composed its own (J20261104T065335Z-9652fe, -0b08bb)."""
+    """MODCHECK_STALE_KEEP_COMPOSED=1 (set by the SteveDesktop testq worker, which owns its game and restarts it
+    itself): run() does not restart the game onto its list, and `compose` is allowed."""
     return os.environ.get("MODCHECK_STALE_KEEP_COMPOSED") == "1"
 
 

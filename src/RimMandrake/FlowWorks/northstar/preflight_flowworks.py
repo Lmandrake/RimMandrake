@@ -43,7 +43,6 @@ ROWS = {
     "P-O1": "north star VALIDATED and hash matches",
     "P-O2": "floor: every must-show claimed, no orphan shows=, every toggle covered",
     "P-O3": "deploy in sync; DLL + .srchash equal; srchash matches Source at HEAD",
-    "P-O4": "FULL.LATEST differs from the pre-swap list only by the intended removal",
     "P-O5": "FlowWorks tree committed; golden-save version contract matches",
     "P-O6": "no duplicate FlowWorks/Pits copies; ModsConfig + ModSettings backups hashed",
     "P-L1": "live list == tier (ordered); five DLCs; mandrake.rm.pits absent",
@@ -64,7 +63,7 @@ ROWS = {
     "P-E7": "nextPulseTick readable; step(PULSE) advances exactly PULSE, stays paused",
     "P-E8": "render profile == sidecar",
 }
-OFFLINE = ("P-O1", "P-O2", "P-O3", "P-O4", "P-O5", "P-O6")
+OFFLINE = ("P-O1", "P-O2", "P-O3", "P-O5", "P-O6")
 PITS = "mandrake.rm.pits"
 
 
@@ -101,10 +100,8 @@ class Paths(object):
         self.saves = saves
         self.mod_roots = [r for r in (mods, ws) if r]
         self.deployed_mod = os.path.join(mods, "FlowWorks") if mods else None
-        self.full_latest = os.path.join(S.ROOT, "infrastructure", "state", "modlists", "ModsConfig.FULL.LATEST.xml")
         self.backup_dir = os.path.join(S.ROOT, "deployed", "config")
         self.backup_manifest = None
-        self.pre_swap = None
         self.sidecar = None
         self.driver_lock = None            # None = the lock of this process's game (game_lock.lock_path)
         self.expected_tier = None          # ordered ids; None = compute via modset_builder
@@ -230,54 +227,6 @@ def p_o3(P):
     return row("P-O3", FAIL if bad else PASS, "; ".join(bad) or "in sync; DLL+srchash identical; stamp MATCH")
 
 
-def p_o4(P):
-    pre = P.pre_swap
-    if pre is None and P.backup_manifest:
-        man = json.load(open(P.backup_manifest, encoding="utf-8"))
-        e = [x for x in man["entries"] if x["src"] == "ModsConfig.xml"]
-        pre = os.path.join(os.path.dirname(P.backup_manifest), e[0]["backup"]) if e else None
-    pre = pre or P.mods_config
-    full, live = active_ids(P.full_latest), active_ids(pre)
-    if live == full:
-        return row("P-O4", PASS, "pre-swap list == FULL.LATEST (%d mods)" % len(full))
-    # Pits merged into FlowWorks (cade628c1) and FULL.LATEST dropped mandrake.rm.pits at f6a81fb5d,
-    # while the owner's live list may still carry the dangling id. A PITS-only difference, in
-    # EITHER direction, is harmless ONLY while no installed mod carries that packageId (RimWorld
-    # drops an activeMods id with no folder). The old row accepted only "live minus pits", so it
-    # refused the real 2026-10-02 state (live = FULL.LATEST + pits) -- a stale expectation.
-    if [i for i in live if i != PITS] == [i for i in full if i != PITS]:
-        inst = installed_with_pid(P, PITS)
-        if inst is None:
-            return row("P-O4", UNMEASURED, "lists differ only by %s, but the mod roots were unreadable" % PITS)
-        if inst:
-            return row("P-O4", FAIL, "lists differ by %s and it IS installed at %s (stale Pits deploy)" % (PITS, inst[:2]))
-        return row("P-O4", PASS, "pre-swap list == FULL.LATEST except dangling %s (%s the live list; not installed in "
-                   "any mod root, so RimWorld ignores it) (%d mods)" % (PITS, "in" if PITS in live else "absent from",
-                                                                    len(full)))
-    extra = [i for i in live if i not in full]
-    gone = [i for i in full if i not in live and i != PITS]
-    return row("P-O4", FAIL, "unexpected diff vs FULL.LATEST: +%s -%s%s; restore_full() would change his list"
-               % (extra[:5], gone[:5], " (order differs)" if not (extra or gone) else ""))
-
-
-def installed_with_pid(P, pid):
-    """Mod folders (both roots) whose About.xml packageId == pid; None if a root is unreadable."""
-    hits = []
-    for root in P.mod_roots:
-        if not os.path.isdir(root):
-            return None
-        for d in os.listdir(root):
-            about = os.path.join(root, d, "About", "About.xml")
-            if os.path.isfile(about):
-                try:
-                    got = (ET.parse(about).getroot().findtext("packageId") or "").strip().lower()
-                except ET.ParseError:
-                    continue
-                if got == pid:
-                    hits.append(os.path.join(root, d))
-    return hits
-
-
 def p_o5(P):
     bad = []
     rc, out = P.run(["git", "status", "--porcelain", "--", "src/RimMandrake/FlowWorks"])
@@ -363,7 +312,7 @@ def p_o6(P):
 
 
 def run_offline(P, only=None):
-    fns = {"P-O1": p_o1, "P-O2": p_o2, "P-O3": p_o3, "P-O4": p_o4, "P-O5": p_o5, "P-O6": p_o6}
+    fns = {"P-O1": p_o1, "P-O2": p_o2, "P-O3": p_o3, "P-O5": p_o5, "P-O6": p_o6}
     return [_guard(r, fns[r], P) for r in OFFLINE if not only or r in only]
 
 

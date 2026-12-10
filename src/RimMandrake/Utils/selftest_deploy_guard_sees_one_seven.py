@@ -86,8 +86,8 @@ def check_prep_rollback(prep):
                 rc = prep.main(["--apply"])
             except OSError as e:
                 rc = str(e)
-        expected = ["minimal", "deploy"] + (["compose"] if failure == "compose" else []) + ["restore"]
-        check(rc == 1 and calls == expected, "prep restores FULL after %s failure: %r, %r" % (failure, rc, calls))
+        expected = ["minimal", "deploy"] + (["compose"] if failure == "compose" else [])
+        check(rc == 1 and calls == expected, "prep writes no FULL list back after %s failure: %r, %r" % (failure, rc, calls))
 
 
 def main():
