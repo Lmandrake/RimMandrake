@@ -18,7 +18,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
     {
         private static Cell C(JsonElement a) => new Cell(a[0].GetInt32(), a[1].GetInt32());
 
-        private static CordWorld StageWorld(int w, int h, JsonElement st, out HashSet<Cell> live)
+        internal static CordWorld StageWorld(int w, int h, JsonElement st, out HashSet<Cell> live)
         {
             var world = new CordWorld(w, h);
             foreach (JsonElement c in st.GetProperty("conduit").EnumerateArray()) world.SetConduit(C(c));
@@ -59,7 +59,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return world;
         }
 
-        private static BuildOptions Options(JsonElement settings)
+        internal static BuildOptions Options(JsonElement settings)
         {
             string S(string k, string d) => settings.TryGetProperty(k, out JsonElement v) ? v.GetString() : d;
             double F(string k, double d) => double.Parse(S(k, d.ToString(System.Globalization.CultureInfo.InvariantCulture)), System.Globalization.CultureInfo.InvariantCulture);

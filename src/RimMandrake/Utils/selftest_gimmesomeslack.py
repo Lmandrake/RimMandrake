@@ -2,7 +2,7 @@
 """Offline selftest of the Gimme Some Slack core (graph reduction, planner, slack laying) against the
 Python oracle (src/RimMandrake/Utils/mockups/messy_conduit/).
 
-    python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py [--probe] [--no-export] [--dump <dir on /mnt/...>] [--geometry | --geometry-only] [--no-slacken] [--slice-only] [--slice-repeat] [--lay-profile] [--switchlight-only | --switchlight-plant | --kinks-only | --switchexit-only | --holes-only | --uvrun-only | --faceheight-only] [--no-unkink] [--reach-only]
+    python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py [--probe] [--no-export] [--dump <dir on /mnt/...>] [--geometry | --geometry-only] [--no-slacken] [--slice-only] [--slice-repeat] [--lay-profile] [--switchlight-only | --switchlight-plant | --kinks-only | --switchexit-only | --holes-only | --uvrun-only | --faceheight-only] [--no-unkink] [--reach-only] [--pollkey-only [SEEDS]]
 
 1. Re-exports the oracle's scenes and answers (export_oracle.py) unless --no-export.
 2. Builds src/RimMandrake/GimmeSomeSlack/Source/SelfTest/ (net8.0, compiles ../Core/*.cs, the
@@ -109,6 +109,9 @@ def main(argv):
             return rc
         dll = winbuild.staged_win(rec, SELFTEST) + "\\bin\\Release\\net8.0\\RimMandrakeGimmeSomeSlack.SelfTest.dll"
         args = [winbuild.dotnet_exe(), dll] + (["--probe"] if "--probe" in argv else []) + (["--perdig-only"] if "--perdig-only" in argv else []) + (["--slice-repeat"] if "--slice-repeat" in argv else []) + (["--slice-only"] if "--slice-only" in argv else []) + (["--old-form"] if "--old-form" in argv else []) + (["--lay-profile"] if "--lay-profile" in argv else []) + (["--shape-diag"] if "--shape-diag" in argv else []) + (["--endkind-only"] if "--endkind-only" in argv else []) + (["--joins-only"] if "--joins-only" in argv else []) + (["--holes-only"] if "--holes-only" in argv else []) + (["--wallplugs-only"] if "--wallplugs-only" in argv else []) + (["--reach-only"] if "--reach-only" in argv else []) + (["--looks-only"] if "--looks-only" in argv else []) + (["--aerial-only"] if "--aerial-only" in argv else []) + (["--switchoff-only"] if "--switchoff-only" in argv else []) + [f for f in ("--faceheight-only", "--uvrun-only", "--switchexit-only", "--slideunder-only", "--switchlight-only", "--switchlight-plant", "--kinks-only", "--unbend-ties-only", "--slack-ties-only") if f in argv] + (["--live-sweep-only"] if "--live-sweep-only" in argv else []) + (["--geometry"] if "--geometry" in argv else []) + (["--geometry-only"] if "--geometry-only" in argv else []) + (["--no-slacken"] if "--no-slacken" in argv else []) + (["--no-unkink"] if "--no-unkink" in argv else []) + [f for f in ("--probe-read-only", "--probe-read-old") if f in argv]
+        if "--pollkey-only" in argv:   # PollKeyChecks.cs: --pollkey-only [SEEDS] (the poll watches every cell a cord key reads)
+            i = argv.index("--pollkey-only")
+            args += ["--pollkey-only"] + [a for a in argv[i + 1:i + 2] if not a.startswith("--")]
         # the stage holds no PNGs (winbuild.RSYNC_EXCLUDES): LookIconChecks / WallLampLookChecks read the clone's Textures/
         args += ["--textures", winbuild.win(os.path.join(REPO, "src", "RimMandrake", "GimmeSomeSlack", "Textures"))]
         for i, a in enumerate(argv):   # approach B fuzz knobs (GssFuzz.cs): --fuzz-scale F, --fuzz-only NAME, --fuzz-seed N

@@ -105,6 +105,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (args.Contains("--shape-diag")) { CordShapeChecks.Diag(); return 0; }
             if (args.Contains("--scale-bench")) { CordScaleBench.Run(args); return 0; }
             if (args.Contains("--fuzz-only")) { GssFuzz.Run(args); Console.WriteLine($"{checks - fails}/{checks} checks passed (fuzz only)"); return fails == 0 ? 0 : 1; }
+            int pk = Array.IndexOf(args, "--pollkey-only");   // the poll watches every cell a cord key reads (PollKeyChecks.cs): --pollkey-only [SEEDS]
+            if (pk >= 0) { PollKeyChecks.Run(Check, Path.Combine(AppContext.BaseDirectory, "matrix_det_scenes.json"), pk + 1 < args.Length && int.TryParse(args[pk + 1], out int pks) ? pks : 300); Console.WriteLine($"{checks - fails}/{checks} checks passed (poll key only)"); return fails == 0 ? 0 : 1; }
             int fd = Array.IndexOf(args, "--fallen-dump");
             if (fd >= 0) { AerialSelfTest.DumpFallen(args[fd + 1]); return 0; }
             bool probe = args.Contains("--probe");
@@ -164,6 +166,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIRST_START: TexPathChecks.cs + ../Core/TexPath.cs
                         LegacyNameChecks.Run();        // rename from Messy Conduit (2026-10-05): saved type names + settings files: LegacyNameChecks.cs + ../Core/LegacyName.cs
             DeterminismChecks.Run(Check, Path.Combine(AppContext.BaseDirectory, "matrix_det_scenes.json"));   // lane F: fresh == incremental
+            PollKeyChecks.Run(Check, Path.Combine(AppContext.BaseDirectory, "matrix_det_scenes.json"), 40);   // a live flip the key reads reaches the poll (D2 on B12)
             StyledFreshChecks.Run();       // RIMMANDRAKE_MEND_SLACK_STYLED_RUNS_FRESH_BUILD_DIVERGES: live == fresh over every run look
             GptReadFixChecks.Run();        // GPT source read 2026-10-06 fixes: GptReadFixChecks.cs
             TheftChecks.Run();             // POWER_THEFT_BUILD_SLOW_GOODWILL_LEAK (owner 2026-10-10): TheftChecks.cs

@@ -213,6 +213,19 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return s;
         }
 
+        /// <summary>One random world of this family for another check (PollKeyChecks): seed's scene after its first
+        /// <paramref name="actions"/> random actions, with the source charged, and the cells its net makes live.</summary>
+        internal static CordWorld FuzzWorld(long seed, int actions, out BuildOptions opt, out HashSet<Cell> live)
+        {
+            Scene s = MakeScene(seed);
+            foreach (Act a in GenActs(s, seed, actions)) Apply(s, a);
+            s.Charged = true;
+            CordWorld w = s.ToWorld();
+            opt = s.Opt;
+            live = s.Live(w);
+            return w;
+        }
+
         private static void Run(Scene s, Cell a, Cell b)
         {
             int x = a.X, z = a.Z;

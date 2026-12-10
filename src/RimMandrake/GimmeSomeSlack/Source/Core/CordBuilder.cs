@@ -111,8 +111,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
         public List<CordStrand> Strands = new List<CordStrand>();
         public List<CordDecal> Decals = new List<CordDecal>();
         public List<CordEnd> Ends = new List<CordEnd>();
-        /// <summary>Net cells whose live flag this piece's LOOK depends on beyond its Ends (tangle and
-        /// device-strip LEDs): the component's live poll re-prints the piece when one flips.</summary>
+        /// <summary>Net cells whose live flag this piece's LOOK or KEY depends on beyond its Ends (tangle and device-strip
+        /// LEDs; a cord's wall terminal, ring seam and device stub ends): the component's live poll re-prints the piece when one flips.</summary>
         internal List<Cell> LiveKeys = new List<Cell>();
         public bool Unroutable;
         /// <summary>Barrier crossings the cord dives through (dive-through, owner 2026-10-06); 0 = an all-surface cord.</summary>
@@ -487,6 +487,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                             return false;
                         };
                         LaidPiece lp = LayEdge(w, g, j.Ep.Edge, j.Ep.EKey, j.Ep.Parallel, opt, live);
+                        WatchKeyCells(lp, j.Ep);
                         lp.Key = j.Fk;
                         lp.LaySig = j.Ep.Sig;
                         lp.CorridorHash = CorridorHash(w, lp);
@@ -707,6 +708,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     continue;
                 }
                 LaidPiece lp = LayEdge(w, g, e, ekey, parallel, opt, isLive);
+                WatchKeyCells(lp, ep);
                 LastLaidOnCaller++;
                 lp.Key = fk;
                 lp.LaySig = sig;
@@ -964,6 +966,17 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 memoFingerprint = fingerprint; memoPileA = pileA; memoPileB = pileB; memoTail = tail;
                 return memoKey = text.ToString();
             }
+        }
+
+        /// <summary>The poll watches every cell whose live letter is in this piece's key (RIMMANDRAKE_HUNT_CORD_BUILDER_FRESH_DIFFERS_ONE_EDGE_OFFLINE).
+        /// The key reads live/dead at each wall terminal, ring seam and device stub end (<see cref="PlanEdges"/>), but the lay drew
+        /// no end there and listed no LiveKey, so the component's PollLive never saw that cell flip: after a battery charged, the
+        /// running cord kept its dead key until an unrelated rebuild, and a fresh build read it live (D2_fresh_builder_same on
+        /// F51_T12_S3, 2 of 3 runs on ArchSmall 2026-12-10).</summary>
+        private static void WatchKeyCells(LaidPiece lp, EdgePlan ep)
+        {
+            foreach (Cell c in ep.LiveCells)
+                if (!lp.LiveKeys.Contains(c) && !lp.Ends.Any(x => x.NetCell == c)) lp.LiveKeys.Add(c);
         }
 
         private List<EdgePlan> plan = new List<EdgePlan>();
