@@ -33,13 +33,13 @@ and closing the five owed builds, not rebuilding it. The tree is `tree.json`, th
 - The seven review fixes of 2026-10-17 are built on origin/main and owe their live proof (rimflow shows six `built`
   and CONTAGION_BURN_OFF_FIX_PAWN_WONT_WALK `proposed`). The inject, Wombpod, Dive-cell and Burn-off scenes are those
   proofs; c_open_fixes is resolved as "landed, not yet proven", not as a wrong read.
-- COALESCENCE_STAGE_DIAGNOSE_STUCK_AT_ONE is closed done; `sc_coalescence_grows_and_breaks` counts absorption from
-  arrivals so a cleanup cannot fake it.
 
 ## Out of 0.1.0
 
-- Grown-limb costs, tuning and testing: RIMMANDRAKE_DESIGN_CONTAGION_LIMB_COSTS_FIVE_LIMBS_WAIT (0.2.0, his words
-  2026-11-15). The limbs stay built; 0.1.0 checks only that one grows, shows and comes off.
+- Everything about the Grown Limbs and the Coalescence, and Helix trade (draftprints, contracts, curators), is Design
+  Version 0.2.0 (his words 2026-11-15 and 2026-11-16, OWNER:1794842455892769878). Their code stays built and ships
+  switched off (RIMMANDRAKE_BUILD_CONTAGION_DEFERRED_SWITCHES_OFF_SUITE_OPTS_IN, check C_deferred_off); no 0.1.0 bar
+  reads them.
 - Rawshade is designed and unbuilt, scope not opened: not in this version.
 
 ## Rework against coverage verdict rm-coverage-judge-1794788108 (run rm-role-designer-1794819648)
@@ -49,3 +49,23 @@ and closing the five owed builds, not rebuilding it. The tree is `tree.json`, th
 - Owed art: RIMMANDRAKE_DRAW_CONTAGION_FLIPBOOKS_TWO_FLYERS_HALF_DRAWN (Blisterfloat, Gorekite flip-books).
 - shelter_in_lead tests the lead the tells give a player who orders his people in; no colonist shelter job is built or assumed.
 - Risk: arms that depend on open fix items (inject, Wombpod, Coalescence stage) record UNMEASURED until those items close.
+
+## Six-part rewrite (run rm-role-designer-1796876059, 2026-12-09)
+- The tree's 25 old leaves are rewritten as six-part bars under the same ids, so every scene's `requirement` still
+  binds; `walk_red_lid` is the whole bar. The rewrite also re-pins the current floor (the old stamp was stale).
+- Def-read leaves now say the player-facing experience (airborne_stats, fauna_specials_declared, biome_def_declared,
+  no_magenta); their def reads live in `sees` and in the checks C_defs, C_flight, C_textures, C_payload and
+  C_scorer_retired.
+- The Designer Cleanse proposal (`cleanse/`) is not applied: `cleanse_plan.py check Contagion` reads
+  CHANGED_SINCE_APPROVAL. Where it differs from this tree (it defers the Repulsor and the Bodyprint phases), his rulings
+  in record.json decide: both stay in 0.1.0.
+
+## offline simulation
+- Yes, for the mutation deck and the Burn clock only. The deck: the shipped deck data and eligibility code run against
+  fake bodies (seeded draws, every eligible body, a body at the cap), check C_deck and bar mutations_both_ways. The Burn
+  clock: the shipped schedule logic against a fake clock (gaps, tells window, save and load mid-window), no live
+  weather, render, path or health; the live reading that checks it is `sc_tells_then_burn`.
+- No for refuge, dash, Dive, arrest and tissue: they live in paths, jobs and health on a running map, and one cheap
+  staged scene per bar decides each.
+
+Early look: 0.1.0 (the red Bloom sky, the tells before a Burn, the Sunbeam beam, the cast and flesh flora at play zoom)

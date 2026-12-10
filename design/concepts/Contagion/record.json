@@ -422,7 +422,7 @@
     "touched_exposure",
     "fauna_scaldhide"
    ],
-   "source": "design/Jawa/worldbuilding/biomes/the_contagion.md",
+   "source": "design/concepts/Contagion/rewrite_choices.md",
    "owner_cites": [],
    "offers_removal": false,
    "author": "Codex Contagion dry run",
@@ -1792,7 +1792,8 @@
    "what": "Owed build: coalescenceEnabled, grownLimbsEnabled and draftprintsEnabled ship false, so 0.1.0 is whole without the Coalescence, the Grown Limbs and Helix trade (Design Version 0.2.0); the old live suite opts in where it tests them.",
    "scope_source": [
     "OWNER:1794842455892769878"
-   ]
+   ],
+   "search_scope": "src/RimMandrake/Contagion/Source/RM_ContagionMod.cs (coalescenceEnabled, grownLimbsEnabled, draftprintsEnabled read true by default on 2026-12-09); the owed build item RIMMANDRAKE_BUILD_CONTAGION_DEFERRED_SWITCHES_OFF_SUITE_OPTS_IN"
   }
  ],
  "built_reviewed": [
@@ -2259,5 +2260,45 @@
   "The sky clock does not make a decision: the Bloom, the tells and the Burn are not readable ahead of time, the Burn hurts first and natives dive after (the promised pre-Burn Dive is absent), and the Bloom-time sun escape blurs who is fleeing what, so \"When the sky clears, run\" is a colour change instead of a rush for shelter with one costly dash. Sources: c_dive, c_sundash, c_readability; OWNER:1794364405453876478.",
   "The body bargain collapses: mutation, grown limbs and matched organs read as a free upgrade or an opaque lottery, a gestation that misses the wanted part brings home nothing worth the trip (against his \"other useful tissue\"), or the loop breaks in play (inject cancelled still spends the sample, the host wanders off, the Coalescence never reaches Stage 2). Sources: d_other_tissue, c_open_fixes, c_coalescence_reach; ITEM:CONTAGION_GENOME_ORGAN_GROWING_1.",
   "Green by counters, empty in play: 98 PASS rows are state reads on a retiled quicktest or a saved site, while the looks (Burn sky, tells, Coalescence stages, limbs in four facings, cast at density) are UNCOVERED and native Burn harm read FAIL on 2026-11-06; the mod can reach his walk proven and still feel as if nothing happens. Sources: c_proof, c_readability; src/RimMandrake/Contagion/validation.py; ITEM:CONTAGION_REVIEW_STAGE_JUDGE_LOOKS_FIRST."
+ ],
+ "owner_elsewhere_reviewed": [
+  {
+   "source": "OWNER:1794775178054255737",
+   "home": "bar genome_brings_tissue meant.source (his other-useful-tissue card, carried as d_other_tissue)"
+  },
+  {
+   "source": "OWNER:1794790897891226312",
+   "home": "bar genome_brings_tissue meant.source (the same card, re-sent on the odds item)"
+  },
+  {
+   "source": "OWNER:1794775183428997853",
+   "home": "bar preburn_dive meant.source (keep both in; d_dive_bodyprints_stay)"
+  },
+  {
+   "source": "OWNER:1794775188884938035",
+   "home": "bar bodyprints_phased meant.source (keep both in; d_dive_bodyprints_stay)"
+  },
+  {
+   "source": "OWNER:1794842055508243067",
+   "home": "the same ruling as OWNER:1794842455892769878 (s_next_version_2026_11_16, d_next_version_2026_11_16, rule R_scope, check C_deferred_off)"
+  },
+  {
+   "source": "OWNER:1794842178999053245",
+   "not_design_input": "a grant of one more coverage-judge look (recorded in stage.json coverage_releases), not a design choice"
+  },
+  {
+   "source": "OWNER:1794751310354805960",
+   "not_design_input": "the standing request that admitted Contagion to the pipeline (VERSION.json owner_words); it decides no design"
+  }
+ ],
+ "old_rulings_reviewed": [
+  {
+   "source": "design/Jawa/worldbuilding/biomes/noncanon_beast_names_crags_nightside_contagion_slime.md:68",
+   "home": "rule R_naming (syllable variety in the cast names; already applied in that file's rule 7)"
+  },
+  {
+   "source": "design/Jawa/worldbuilding/biomes/noncanon_beast_names_crags_nightside_contagion_slime.md:73",
+   "home": "rule R_naming (the slime law: slimes carry long single names, planet-wide)"
+  }
  ]
 }
