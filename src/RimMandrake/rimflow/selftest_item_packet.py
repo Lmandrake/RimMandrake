@@ -82,17 +82,21 @@ def t_holds_the_item():
         "holds-the-item: a partial run keeps its time, result and bfeed.txt after redaction")
     child = "LINT_EXCLUDE_LAKE_SUBMERGED_1"
     finding = "LINT_COUNTS_LAKE_AS_LAND_1"
-    events = EVENTS[:3] + [ev("verify", 3, result="partial", config="full-583", evidence="run.txt"),
-                          ev("finding", 4, name=finding, type="defect", severity="medium",
-                             **{"from": IT + "/run-1@full-583"}),
-                          {"seat": "BENCH", "event": "spawn", "name": child, "kind": "task", "needs": "offline",
-                           "spec": "Add the lake exclusion.", "for": "BENCH", "from": finding, "ts": ev("note", 5)["ts"]},
-                          ev("supersede", 6, by=child)]
+    base = EVENTS[:3] + [ev("verify", 3, result="partial", config="full-583", evidence="run.txt"),
+                         ev("finding", 4, name=finding, type="defect", severity="medium",
+                            **{"from": IT + "/run-1@full-583"}),
+                         {"seat": "BENCH", "event": "spawn", "name": child, "kind": "task", "needs": "offline",
+                          "spec": "Add the lake exclusion.", "for": "BENCH", "from": finding, "ts": ev("note", 5)["ts"]}]
     with tempfile.TemporaryDirectory() as d:
-        c = make_clone(os.path.join(d, "c"), events)
+        c0 = make_clone(os.path.join(d, "c0"), base)
+        g0 = IP.gather(child, c0)
+        t0 = IP.packet(child, g0)["text"]
+        chk(lambda: IT not in g0["prose"] and t0.count(IT + " [doing]") == 1 and "/run-1@full-583" not in t0,
+            "holds-the-item: a spawn from a run finding links its open source once")
+        c = make_clone(os.path.join(d, "c"), base + [ev("supersede", 6, by=child)])
         g = IP.gather(child, c)
         t = IP.packet(child, g)["text"]
-        chk(lambda: IT not in g["prose"] and t.count(IT + " [superseded]") == 1,
+        chk(lambda: IT not in g["prose"] and t.count(IT + " [superseded]") == 1 and "/run-1@full-583" not in t,
             "holds-the-item: a spawn from a run finding links its superseded source once")
 
 
@@ -132,6 +136,27 @@ def t_oldest_routine_notes_go_first():
     commits = [{"sha": "c%03d" % i, "subject": "s" * 300} for i in range(60)]
     t2 = pk(8000, notes=[n("only")], commits=commits)["text"]
     chk(lambda: "c000 " in t2 and "c059 s" not in t2, "oldest-routine-notes-go-first: the newest commits stay")
+    cm = [{"sha": "cm%02d" % i, "subject": "c" * 300} for i in range(10)]
+    closed_l = [{"id": "CLOSED_%02d" % i, "state": "done", "title": "d" * 300} for i in range(10)]
+    pass_r = [{"ts": "rp%02d" % i, "result": "pass", "evidence": "e" * 300} for i in range(10)]
+    open_l = [{"id": "OPEN_%02d" % i, "state": "doing", "title": "o" * 300} for i in range(10)]
+    t3 = pk(4500, prose="", notes=[n("only")], commits=cm, linked=closed_l, runs=[])["text"]
+    chk(lambda: "cm09 c" not in t3 and "CLOSED_00 [done]" in t3,
+        "oldest-routine-notes-go-first: commits go before closed linked items")
+    t4 = pk(4500, prose="", notes=[n("only")], commits=[], linked=closed_l, runs=pass_r)["text"]
+    chk(lambda: "CLOSED_00 [done]" not in t4 and "rp00 pass:" in t4,
+        "oldest-routine-notes-go-first: closed linked items go before passing runs")
+    t5 = pk(4500, prose="", notes=[n("only")], commits=[], linked=open_l, runs=pass_r)["text"]
+    chk(lambda: "rp00 pass:" not in t5 and "OPEN_00 [doing]" in t5,
+        "oldest-routine-notes-go-first: passing runs go before open linked items")
+    t6 = pk(4500, prose="", notes=[n("only")], commits=[], linked=open_l + closed_l, runs=[])["text"]
+    chk(lambda: "CLOSED_00 [done]" not in t6 and "OPEN_00 [doing]" in t6,
+        "oldest-routine-notes-go-first: closed linked items go before open linked items")
+    mid_prose = "m" * 5000
+    t7 = pk(5200, prose=mid_prose, notes=[n("only")], commits=cm, linked=open_l + closed_l, runs=pass_r)["text"]
+    chk(lambda: mid_prose in t7 and "cm09 c" not in t7 and "CLOSED_00 [done]" not in t7
+        and "rp00 pass:" not in t7 and "OPEN_00 [doing]" not in t7,
+        "oldest-routine-notes-go-first: prose under the limit stays even when every lower tier drops")
 
 
 def t_a_note_is_whole_or_left_out():
