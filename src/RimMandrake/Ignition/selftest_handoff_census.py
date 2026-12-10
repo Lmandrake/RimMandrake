@@ -12,6 +12,8 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
     file of the same mod still counts; a producer counts as gone only when its marker is absent from the whole mod);
   - no second producer under a new name: the tenant's code uses none of the effect's producer APIs (PRODUCER_APIS), and
     Ignition's own producer is made in one place (OWN_ONCE; selftest_handoff_census_any_name.py plants one of each);
+    each effect is looked for in both tenants the bar names, Explosive Knockback and Pyrelands, and in the mod that held it
+    before (selftest_handoff_census_blind_spots.py plants a second producer in each tenant and a doubled or missing column);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -59,7 +61,7 @@ EFFECTS = [
      ("Source/Game/FireOrders.cs", "class FloatMenuOptionProvider_RM_FireOrders"),
      [("MandrakePatches", "static class LightOrder", "Ignition 0.2.0 (this pass: Mandrake Patches removes \"Set fire to\")")]),
     ("smoke column over a large fire",
-     ("Source/Game/FireWeather.cs", "columnStrength"),
+     ("Source/Game/FireWeather.cs", "RM_IgnitionDraw.Column("),
      [("EnvironmentalHazards", "class RM_MapComponent_ThresholdSmokeColumn",
        "Ignition 0.2.0 (this pass: Environmental Hazards removes its decorative smoke column)")]),
 ]
@@ -73,15 +75,37 @@ EFFECTS = [
 # were known only by words in their names. So a hediff now counts by what it does: one that lowers Breathing is a lung
 # condition, one that draws on the pawn (renderNodeProperties) is pawn soot; and the vanilla smoke fleck counts however it
 # is fetched. selftest_handoff_census_any_name.py plants all three.
+# Judge look LOOK-Ignition-blind_round-1-e3d722 (sealed refusal each_effect_once on 40cb12e7c4): a Pyrelands light-fire order,
+# a Pyrelands smoke column over fires, Explosive Knockback blast smoke made as vanilla smoke gas, an Explosive Knockback
+# Breathing hediff with no smoke word, and Ignition drawing its column twice or never all read PASS, because each effect was
+# looked for in one tenant only and Ignition's column was known by a field name. So every effect is now looked for in both
+# tenants the bar names (Explosive Knockback and Pyrelands) beside the mod that held it before, smoke counts as fleck, mote
+# or gas, and Ignition's column is its draw call, made once. selftest_handoff_census_blind_spots.py plants all of these.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
 # <ThingDef> block of a .xml file.
+# Smoke a player sees: the vanilla smoke fleck or mote, or vanilla smoke gas (GasUtility.AddGas with GasType.BlindSmoke).
+SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
+             r"|GasType\.BlindSmoke\b|ThingDefOf\.Gas_Smoke\b")
+# the same vanilla smoke fetched by its defName
+SMOKE_BY_NAME = r"DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke)\""
+# a smoke throw that reads fires is a column over a fire; a smoke throw alone is not
+FIRE_READ = r"ThingDefOf\.Fire\b|\bfireWatcher\b|\bFireWatcher\b|typeof\(Fire\)|\bis Fire\b|<Fire>"
+# a player's order: a float-menu option, a designator or a gizmo command, in the same file as a fire start
+ORDER_HOOK = r"\bFloatMenuOptionProvider\b|\bFloatMenuOption\b|\bDesignator\b|\bCommand_\w+|\bGetGizmos\w*\b"
+FIRE_START = r"\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\(|\bSubmitFireAttempt\("
+LUNG_DEFS = [
+    ("def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(smoke|lung|inhal|chok|breath)"),
+    # whatever its name: a hediff that lowers Breathing is a lung condition
+    ("def", r"<HediffDef\b[\s\S]*<capacity>\s*Breathing\s*</capacity>"),
+]
+TENANTS = ("ExplosiveKnockback", "Pyrelands")
+
 PRODUCER_APIS = {
     "blast smoke": [
-        ("ExplosiveKnockback", "cs", r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"),
-        # the same vanilla smoke fleck or mote fetched by its defName
-        ("ExplosiveKnockback", "cs", r"DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke)\""),
+        ("ExplosiveKnockback", "cs", SMOKE_API),
+        ("ExplosiveKnockback", "cs", SMOKE_BY_NAME),
         ("ExplosiveKnockback", "def", r"(?i)<defName>[^<]*smoke[^<]*</defName>"),
     ],
     "blast soot on walls, doors, furniture and floors": [
@@ -93,32 +117,31 @@ PRODUCER_APIS = {
         ("ExplosiveKnockback", "def", r"<HediffDef\b[\s\S]*<renderNodeProperties>"),
     ],
     "ash on burned ground": [
-        ("Pyrelands", "cs", r"ThingDefOf\.Filth_Ash\b|\"Filth_Ash\""),
+        (m, "cs", r"ThingDefOf\.Filth_Ash\b|\"Filth_Ash\"") for m in TENANTS
     ],
     "lung condition from smoke": [
-        ("Pyrelands", "def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(smoke|lung|inhal|chok|breath)"),
-        # whatever its name: a hediff that lowers Breathing is a lung condition
-        ("Pyrelands", "def", r"<HediffDef\b[\s\S]*<capacity>\s*Breathing\s*</capacity>"),
+        (m, kind, pattern) for m in TENANTS for kind, pattern in LUNG_DEFS
     ],
     "order to light a fire": [
         ("MandrakePatches", "cs", r"\bFloatMenuOptionProvider\b|\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\("),
-    ],
+    ] + [(m, "cs_all", (ORDER_HOOK, FIRE_START)) for m in TENANTS]
+      + [(m, "cs", r"JobDefOf\.Ignite\b|\bTryIgnite\(") for m in TENANTS],
     "smoke column over a large fire": [
-        ("EnvironmentalHazards", "cs_all", (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|ThingDefOf\.Mote_Smoke\b",
-                                            r"ThingDefOf\.Fire\b|\bfireWatcher\b|\bFireWatcher\b|typeof\(Fire\)|\bis Fire\b|<Fire>")),
+        (m, "cs_all", (SMOKE_API + "|" + SMOKE_BY_NAME, FIRE_READ)) for m in ("EnvironmentalHazards",) + TENANTS
     ],
 }
 
-# (tenant mod, file under that mod) -> why its use of a producer API is not a second producer
+# (tenant mod, file under that mod, effect) -> why its use of that effect's producer API is not a second producer. The
+# leave is for that one effect: the same file making any other effect still counts.
 PRODUCER_API_ALLOWED = {
-    ("Pyrelands", "Source/PyrelandsIgnitionBridge.cs"):
+    ("Pyrelands", "Source/PyrelandsIgnitionBridge.cs", "ash on burned ground"):
         "DepositAsh writes into Ignition's one ash store and adds vanilla ash only where the cell has none",
 }
 
 # Ignition's own producer is made in one place: its marker appears exactly once in Ignition's code (one blast's smoke shown
-# twice is a doubled effect too). The column's marker is a field name, read in many places, so it has no count.
+# twice, or one fire's column drawn twice, is a doubled effect too).
 OWN_ONCE = {"blast smoke", "blast soot on walls, doors, furniture and floors", "blast soot on pawns", "ash on burned ground",
-            "lung condition from smoke", "order to light a fire"}
+            "lung condition from smoke", "order to light a fire", "smoke column over a large fire"}
 
 DEF_BLOCK = re.compile(r"<(HediffDef|FleckDef|ThingDef)\b[\s\S]*?</\1>")
 
@@ -171,7 +194,7 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             continue
         for f in _files(mod_dir):
             rel = str(f.relative_to(mod_dir)).replace(os.sep, "/")
-            if (mod, rel) in PRODUCER_API_ALLOWED:
+            if (mod, rel, effect) in PRODUCER_API_ALLOWED:
                 continue
             want = ".xml" if kind == "def" else ".cs"
             if f.suffix != want:
