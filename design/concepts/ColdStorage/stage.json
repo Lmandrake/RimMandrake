@@ -44,10 +44,17 @@
     "ref": "run rm-role-designer-1796924895",
     "stage": 2,
     "tokens": 360931
+   },
+   {
+    "at": "2026-12-10T18:17:45Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796925312",
+    "stage": 3,
+    "tokens": 1581831
    }
   ],
   "reserve": 60000,
-  "spent": 2252670
+  "spent": 3834501
  },
  "history": [
   {
@@ -103,6 +110,18 @@
    "stage": 3,
    "what": "close",
    "why": "run rm-role-designer-1796924895: stage 2 done"
+  },
+  {
+   "at": "2026-12-10T17:56:41Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1796925312, stage 3, budget 4000000"
+  },
+  {
+   "at": "2026-12-10T18:17:46Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1796925312: stage 3 done"
   }
  ],
  "item": "COLDSTORAGE_DESIGN_FIRST_TOUCH",
@@ -232,12 +251,46 @@
    "run": "rm-role-designer-1796924895",
    "stage": 2,
    "summary": "Stage 2 settled both open items without an ask. (1) c_tier_after_move, core: the whole mod becomes RimStarWars tier (d_tier_rimstarwars): mandrake.rsw.coldstorage in src/RimStarWars/ColdStorage, RSW_ defs, with the cooling ladder and carbon-freezing press moved in from Cuisine. His card gave this call to the Designer; he bought 'one mod, one folder' (no engine/content split) and passed over generic names, and canon carbonite cannot be generic. Costs measured 2026-12-10: 67 RM_ defNames renamed, 82 MayRequire references in Cuisine, TheSump and StructureInjectionsRUT, his ModsConfig and the manifests; cheapest now, before the world savegame freezes defNames. (2) c_built_extras_load_on: by the first-version rule the resin seal stays (sap is his named seal; it carries seals and aging); salt-crust, sand-drying, brine, frost aging and the evaporative crock go to the next version behind default-off settings (switch-off tickets at stage 3), listed in version/next_version/README.md. Edges recorded: Cuisine's Rakatan casket and RUT's vault loot stay neighbours (stasis in 0.1.0 is the ancient locker); carbonite is food only, a pawn frozen in carbonite is a next-version idea (d_carbonite_food_only), for the Conductor to relay since his word 'famous' may mean the slab. No ask is sent; no contradiction is open. Next: stage 3 writes the tree, sheet, scenes and floor."
+  },
+  {
+   "at": "2026-12-10T18:17:45Z",
+   "inputs": {
+    "exam": null,
+    "floor": "4a50371ae909a26bd3c0c4595a02ac7e46f0df87941c17d11c4ec81b39ce52e5",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a4e689883baa2a6a17e4c9a167d62ec9fb4964c4a71d771d6258bbe3b7e99189",
+    "scenes": "0deb76d6fa00f5a995b2c058d3756a12ff635ed19910631e416a59a848550d0e",
+    "sheet": "884e86ea001bba1ed126e9f3897bf1575cb33f2ba04001113dc89f86efd35a4d",
+    "tree": "70b7b14fd6f27fcaf9fa6acbcb7bbedfe1972e45aff4756fd24b6b25f9c1048b"
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "be843bbb8cf280d718ff9128d623631cc684ac99",
+    "floor": "be843bbb8cf280d718ff9128d623631cc684ac99",
+    "root": "be843bbb8cf280d718ff9128d623631cc684ac99",
+    "scenes": "be843bbb8cf280d718ff9128d623631cc684ac99",
+    "sheet": "be843bbb8cf280d718ff9128d623631cc684ac99",
+    "tree": "be843bbb8cf280d718ff9128d623631cc684ac99"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "A done stage 3 sends him no question; the walk he can take is the version's early look once the build lands."
+   },
+   "run": "rm-role-designer-1796925312",
+   "stage": 3,
+   "summary": "Stage 3 wrote ColdStorage 0.1.0 against the root of his card of 2026-12-10 (OWNER:1796923983310841817). root.md holds the root as one north-star line (cold_storage_keeps_food), validated with his card's words. tree.json: ten six-part bars, all live-only: cold_keeps_food (the RimFridge replacement in our Star Wars units, the cryo unit frozen and carried by gravship), failure_shows (power loss and frost-up warm a unit readably and recover), wall_cell (a wall unit keeps a prison cell closed and feeds the prisoner), paste_from_fridge (units as paste hoppers, Deep Storage stacks), stasis_holds (found ancient lockers, strength by grade), seal_ages (resin seals keep and age food into amber-aged goods; seal break), carbonite_keeps (the canon press, food only, thaw gives the same food), stands_alone (one RSW-tier package loads alone and neighbours run on it), settings_switch (switches stop one thing quietly; next-version extras off by default) and the whole bar whole_kitchen (both orders of the main actions with a mid-way reload). Six rules, six checks, nine argued meetings, none unknown. scenes.json: twelve scripted acceptance scenes; showcase 1 side_by_side_pantry is a delegated Evidence-for-Ask pick (CONDUCTOR:1796925931614537040, d_flagship_side_by_side_pantry), showcase 2 cell_and_hatch; the rest by package_loads and extras_off_by_default. floor.json: every line applicable except flight. plan.md answers offline simulation yes (the shipped kernel against a fake clock) and marks an early look. Filed for BENCH, each with an acceptance test run red today: RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY (the scene entry points; C# probe out of the DLL), RIMMANDRAKE_MOVE_COLDSTORAGE_INTO_STAR_WARS_TIER (d_tier_rimstarwars) and RIMMANDRAKE_SWITCH_COLDSTORAGE_EXTRAS_OFF_UNTIL_NEXT (the first-version switch-off, with the decoupling of Cuisine's preserved dishes from frost aging found by search). Gate A lint PASS; showcase set accepted."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 3,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
