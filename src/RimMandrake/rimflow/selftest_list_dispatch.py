@@ -3196,9 +3196,9 @@ def t_the_lane_flags_and_the_claude_pause_live_in_the_store():
     import contextlib
     import control_settings as CS
     ld = LD()
-    shipped = json.loads(Path(ld.CFG_PATH).read_text(encoding="utf-8"))
-    chk(lambda: "claude_pause" not in shipped and "codex_lane" not in shipped,
-        "shipped list_dispatch.json omits claude_pause and codex_lane (keys=%s)" % sorted(shipped))
+    # No read of the shipped list_dispatch.json here: the door refuses a test that opens a live settings file
+    # (door_reads_hook/live_settings_guard.py), and the frozen input (fixtures/settings/rimflow/list_dispatch.json) keeps
+    # both keys because it seeds the test store. That the shipped file holds no copy is the item's own grep acceptance.
     before = ld.load_cfg()["codex_lane"]
     flip = {"ticket_lane.codex_lane.%s" % k: not before[k] for k in ("whole_first", "gemini", "climb")}
     CS.set_values(flip, "selftest: the lane reads its flags from the store")
