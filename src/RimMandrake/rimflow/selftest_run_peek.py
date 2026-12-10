@@ -212,6 +212,23 @@ def t_a_wait_is_not_a_long_check():
     r2 = RP.peek_run(rec2, NOW, proj2, repo=TMP)
     check("a-wait-is-not-a-long-check: a check still running is no wait", "waits" not in r2
           and r2.get("long") == ["sc_barrage"], json.dumps(r2)[:300])
+    lapse_at = T0 + 10 * RP.LAPSE_CALLS
+    rec_l, proj_l = world(TMP, "u-wait-lapse", [call(T0, "python3 scene.py run sc_gas")]
+                          + [call(T0 + 10 * i, "ls") for i in range(1, RP.LAPSE_CALLS + 1)])
+    rl = RP.peek_run(rec_l, lapse_at + 3700, proj_l, repo=TMP)
+    sl = RP.show_text([rl], lapse_at + 3700)
+    wl = rl.get("waits") or {}
+    check("a-wait-is-not-a-long-check: stopped by lapse", wl.get("after") == "sc_gas" and wl.get("by") == "lapse"
+          and wl.get("min") == 61 and "WAITS 61 min after sc_gas" in sl and RP.HEAD not in sl,
+          json.dumps(rl)[:400] + " | " + sl)
+    rec_b, proj_b = world(TMP, "u-wait-book", [call(T0, "python3 scene.py run sc_spared"),
+                                               call(T0 + 60, "python3 src/RimMandrake/rimflow/cli.py claim NEXT_ITEM --seat BENCH")])
+    rb = RP.peek_run(rec_b, T0 + 60 + 3700, proj_b, repo=TMP)
+    sb = RP.show_text([rb], T0 + 60 + 3700)
+    wb = rb.get("waits") or {}
+    check("a-wait-is-not-a-long-check: stopped by bookkeeping", wb.get("after") == "sc_spared"
+          and wb.get("by") == "bookkeeping" and wb.get("min") == 61 and "WAITS 61 min after sc_spared" in sb
+          and RP.HEAD not in sb, json.dumps(rb)[:400] + " | " + sb)
 
 
 def t_a_blind_run_says_so():
