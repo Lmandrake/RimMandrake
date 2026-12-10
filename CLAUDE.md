@@ -365,7 +365,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### A live test declares its kind
 
-- Every live scene states its contract, declares Kind A/B/C, records one of the seven outcomes, uses Minimum Force and the cheapest deciding test (raid tests paused; season-long play is play testing, not acceptance).
+- Every live scene states its contract, declares Kind A/B/C, records one of the eight outcomes, uses Minimum Force and the cheapest deciding test (raid tests paused; season-long play is play testing, not acceptance).
 - For a random-by-design result, write X in Y valid opportunities and mark `x_of_y_mark` as `needed` or `guard` before the first run. A marked shortfall decides itself, and only an unmarked shortfall escalates to the Conductor (`src/RimMandrake/rimflow/roles/designer_scene_contract.md`; `design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`).
 - For live-test order and Stage 6 exit counting (first pass runs every scenario once; Stage 6 exit counts each check's newest standing verdict from any visit), see `design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6.
 - Full text: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds, §The cheapest test that decides the bar, and §Season-long play is play testing.

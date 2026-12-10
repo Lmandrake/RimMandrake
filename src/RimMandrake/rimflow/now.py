@@ -88,6 +88,8 @@ def queue_head(load=None, rank=None, n=QUEUE_HEAD_N, seat=SEAT):
 def readers():
     """-> the readers of the screen, in print order."""
     r = dict(W.default_readers())
+    from to_his_eye import counts
+    r["to his eye"] = counts
     r["runs"] = live_runs
     r["queue"] = queue_head
     return r

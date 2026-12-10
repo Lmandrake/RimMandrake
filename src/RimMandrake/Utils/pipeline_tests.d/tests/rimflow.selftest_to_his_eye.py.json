@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_to_his_eye.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/to_his_eye.py",
+    "src/RimMandrake/rimflow/live_kinds.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/now.py",
+    "src/RimMandrake/Utils/walk_stage.py",
+    "design/specs/2026-12-10-to-his-eye/boundary.md",
+    "src/RimMandrake/rimflow/fixtures/to_his_eye_wall_lamp.json"
+  ]
+}

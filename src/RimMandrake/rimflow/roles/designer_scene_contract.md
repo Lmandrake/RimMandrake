@@ -95,3 +95,24 @@
 - `designer_stage.py showcases <dir>` prints each showcase's new-coverage count and overlap. Stage 3 and stage 5 refuse a showcase set that breaks these rules. The checks are these: showcase 1 must be bound to the user's recorded pick; a later showcase must newly exercise at least `min_new_after_first`; no later showcase offered more new capabilities at an earlier position; an overlap over the limit needs a staging reason for each shared capability; each `coverage_rest` entry must name a real scene or leaf and a why; every unit must be covered.
 - The program does not judge whether two showcases are "very different" in play. The stage 4 exam and the user's review judge that.
 - A Conductor instruction carries the user's authority. Record it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, never as the user's quoted words (`--owner-said`). The authority rules are in `designer.md`.
+
+## TO HIS EYE: the eighth live outcome
+
+A judge or the Conductor may grant `TO HIS EYE` after all program readings pass, with
+no open error or unresolved cause. The run that built the check or scene cannot grant it.
+The outcome completes automation; his walk decides the bar and the version.
+Record `built_by` (all check and scene maker run identities), `program_readings`
+(nonempty objects with id, verdict and evidence), `open_errors: []` and `cause_known: true`
+on the source live row. Keep program readings separate from the picture judgement.
+Use `to_his_eye.py grant <Mod> <check> --details <json> --judge <sealed-look-id>` for a
+judge grant; omit `--judge` only in the Conductor window. The details contain category
+(taste, tuning, art or behaviour), one yes-or-no question, measured, leaning, reason,
+runs, hours, look_seconds (under 60) and pictures. The command supplies authority and
+measurements from the recorded source, and refuses FAIL or UNRESOLVED readings.
+The grant has verdict and outcome `TO HIS EYE`. The Exit block may say `to_his_eye`.
+The walk station and brief retain the question, measurements and judge's leaning.
+After his answer, use `to_his_eye.py answer <Mod> <check> --answer yes|no --owner-event
+<tsn> --pictures <paths...>`. For no, record the walk's live fixer first and supply its
+`--fix-item`; the normal walk-fault driver starts that fixer. The answer and pictures
+stay in `design/concepts/<Mod>/eye_reference_pairs.jsonl` for the next version's judge.
+Boundary and exact details: `design/specs/2026-12-10-to-his-eye/boundary.md`.

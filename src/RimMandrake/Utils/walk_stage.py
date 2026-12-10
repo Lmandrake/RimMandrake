@@ -459,6 +459,12 @@ def open_lines(station, tt, carried):
                 continue
             seen.add(tid)
             st = row_status(tid, row, carried)
+            import to_his_eye as E
+            import live_kinds as LK
+            standing = (carried or {}).get(tid) or {}
+            if LK.outcome(standing)[0] == LK.TO_HIS_EYE:
+                out.extend(E.walk_lines(tid, standing["to_his_eye"]))
+                continue
             if st != "PASS":
                 obs = _one_line(row.get("observes"))
                 if len(obs) > OPEN_ROW_CHARS:

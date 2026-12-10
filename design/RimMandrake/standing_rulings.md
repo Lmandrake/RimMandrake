@@ -483,7 +483,7 @@
 ### When the live pass is due, a free game takes it at once
 
 - Once the live plan is landed and any game is free (`game_lock.py query all` and SteveDesktop's Steve1/Steve2), the run holding the version takes the game, deploys `design/concepts/<Mod>/version/small_list.json`, and runs the pass (`design/specs/2026-11-24-live-checks-in-builder-run/boundary.md`).
-- Record each run with `maturation.py live-row` using one of the seven outcomes of §Live tests have three kinds (section 2). A run counts toward Stage 6 while its game build and deployed mod hash match (`build_match.py`) and no later change touches its declared inputs (`rerun_relation.py`).
+- Record each run with `maturation.py live-row` using one of the eight outcomes of §Live tests have three kinds (section 2). A run counts toward Stage 6 while its game build and deployed mod hash match (`build_match.py`) and no later change touches its declared inputs (`rerun_relation.py`).
 - Record `UNRUN` (`maturation.py unrun`) with its command and who held each game only when no game could take the pass. OWNER holds, `./pipe off game:<name>`, no fullscreen/focus, and the raid pause (`raid_pause.py show`) all bind. Stage 3 accepts `UNRUN`; Stage 6 requires each in-game check run on a build holding its change.
 - Scope: all mod versions in the Maturation Pipeline.
 - Checked by: `src/RimMandrake/rimflow/report_cards.py`, `src/RimMandrake/rimflow/live_plan.py`, and `src/RimMandrake/rimflow/maturation.py`.
@@ -507,10 +507,12 @@
 - Before its first run, every scene states: **the claim** (one sentence about what the mod does), **the entry point** (where the scene steps in and which decisions stay with the mod), **a valid opportunity**, **success** (program-readable game state, never only a mod log message), **forbidden effects** (lost/doubled pawn, exception), and **the end** (when to stop looking).
 - A program decides each run from the contract; an agent reads only a run the program cannot decide.
 
-### 2. A run ends in one of seven outcomes, kept apart
-- Outcomes: `SUCCESS`, `MOD FAILURE`, `RANDOM MISS` (valid opportunity, allowed miss), `ENVIRONMENT FAULT`, `APPARATUS FAULT` (our script, tool, or staging spoiled the run), `UNRESOLVED` (something failed and cause is unknown), `COULD NOT LOOK` (no reading).
+### 2. A run ends in one of eight outcomes, kept apart
+- Outcomes: `SUCCESS`, `MOD FAILURE`, `RANDOM MISS` (valid opportunity, allowed miss), `ENVIRONMENT FAULT`, `APPARATUS FAULT` (our script, tool, or staging spoiled the run), `UNRESOLVED` (something failed and cause is unknown), `COULD NOT LOOK` (no reading), `TO HIS EYE` (program measurements pass; his brief look decides the remaining taste, tuning, art or behaviour).
 - Classify `ENVIRONMENT FAULT` only when the record proves something outside the tested behavior spoiled the opportunity; if the mod could have spoiled it, classify `UNRESOLVED`.
 - Any forbidden effect is `MOD FAILURE` in any run, even a spoiled one. Only `SUCCESS` speaks for the mod; no other outcome requires a later pass to cancel it.
+
+- `TO HIS EYE` is granted only by an independent judge or the Conductor, never a maker of the check or scene. Every program reading passes; no error or unresolved cause remains. The grant records runs and hours, one yes-or-no walk question, measurements, leaning and pictures. It does not hold Stage 6, and does not pass the bar or version. His answer and pictures remain references for the next version. Command and evidence contract: `design/specs/2026-12-10-to-his-eye/boundary.md`.
 
 ### 3. The kind says how a scene is judged
 - An untagged scene is **Kind A (deterministic)**: it creates a valid opportunity on demand and the result is not random; one valid run decides `PASS` or `FAIL` (never use counts like "4 of 5").
@@ -557,7 +559,7 @@
   - Lift the pause only via the user or Conductor (`raid_pause.py lift --why "..."`).
   - A raid-staging test declares `stages_raid` and `cheaper_why` in its test table, reads `PAUSED: raid tests wait for the tools` (neither PASS, FAIL, nor UNMEASURED), spends no trials/turns/looks/cycles, and does not pause its mod. The mod may go on to its walk brief, which names the open bar. The version does not pass until the bar is decided, or the Conductor decides by name what becomes of the bar. Work building the raid tools itself is allowlisted and sets `RM_RAID_FOR`.
 - **No season-long scripts; oversized scenes require `cheaper_why`:** give each scene one claim (`claims` in `version/test_table.json`). A live scene playing more than one game day or holding several claims is oversized and requires `cheaper_why` (`src/RimMandrake/rimflow/scene_size.py`, `design/specs/2026-11-24-scene-size/boundary.md`).
-- **Unchanged:** mod bars, the three live-test kinds and seven outcomes, the user's walk, human-run flyer flight tests, and offline tests of raid code.
+- **Unchanged:** mod bars, the three live-test kinds and eight outcomes, the user's walk, human-run flyer flight tests, and offline tests of raid code.
 - Scope: all live scene designs, test tables, and Stage 6 runs.
 - Checked by: `src/RimMandrake/rimflow/scene_size.py`, `src/RimMandrake/rimflow/scene_size_tree_check.py`, and `src/RimMandrake/rimflow/raid_pause.py`.
 - Root line: `CLAUDE.md` §The cheapest test that decides the bar.

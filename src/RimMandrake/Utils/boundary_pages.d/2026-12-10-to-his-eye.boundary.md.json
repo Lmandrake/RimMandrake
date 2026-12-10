@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-10-to-his-eye/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_to_his_eye.py"
+}

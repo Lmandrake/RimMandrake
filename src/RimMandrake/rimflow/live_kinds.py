@@ -9,7 +9,8 @@ import re
 
 SUCCESS, MOD_FAILURE, RANDOM_MISS = "SUCCESS", "MOD FAILURE", "RANDOM MISS"
 ENVIRONMENT, APPARATUS, UNRESOLVED, NO_LOOK = "ENVIRONMENT FAULT", "APPARATUS FAULT", "UNRESOLVED", "COULD NOT LOOK"
-OUTCOMES = (SUCCESS, MOD_FAILURE, RANDOM_MISS, ENVIRONMENT, APPARATUS, UNRESOLVED, NO_LOOK)
+TO_HIS_EYE = "TO HIS EYE"
+OUTCOMES = (SUCCESS, TO_HIS_EYE, MOD_FAILURE, RANDOM_MISS, ENVIRONMENT, APPARATUS, UNRESOLVED, NO_LOOK)
 REFUSED = "REFUSED"         # not an outcome: the row's words cannot be read, and the exit names them
 SPOILING = (ENVIRONMENT, APPARATUS, NO_LOOK)
 NO_BUDGET = (APPARATUS, NO_LOOK)    # our own fault or no reading spends no trial (standing_rulings, No trial is spent)
@@ -32,7 +33,7 @@ STEWARD_RULE = (
     "call: the tick has asked, so open no visit only for that scene, and never edit its `x_of_y` (the Conductor's command "
     "is `shortfall.py call`). When the call is that the mod needs X of Y, the "
     "line reads MOD FAILURE: route it as any mod wrong line. An UNRESOLVED run is classed by whoever reads "
-    "its evidence: add to that row `classed`: `{\"outcome\": <one of the other six>, \"why\": <six words at least>, "
+    "its evidence: add to that row `classed`: `{\"outcome\": <one of the other outcomes>, \"why\": <six words at least>, "
     "\"by\": <your unit>}` (and `spoiled_by` for an ENVIRONMENT FAULT); class it only on evidence. A `refused` or `tag` "
     "line is a fault of form in the row or the table: repair the words, never the reading.\n"
     "- A raid scene that reads PAUSED (`paused_raids` of the exit) is no line: file nothing for it and send nothing back for it. "
@@ -164,13 +165,18 @@ def outcome(r, spec=None):
         if norm(cl.get("outcome")) != UNRESOLVED and len(str(cl.get("why") or "").split()) >= WHY_WORDS and _text(
                 cl.get("by")):
             return _word(norm(cl.get("outcome")), r, spec, dict(r, **{k: v for k, v in cl.items() if k == "spoiled_by"}))
-        why = "its `classed` needs an outcome of the other six, a why of %d words at least, and a by" % WHY_WORDS
+        why = "its `classed` needs an outcome of the other outcomes, a why of %d words at least, and a by" % WHY_WORDS
     return word, why
 
 
 def _word(raw, r, spec, rec):
     if raw not in OUTCOMES:
-        return REFUSED, "its outcome %r is none of the seven (%s)" % (raw, ", ".join(OUTCOMES))
+        return REFUSED, "its outcome %r is none of the outcomes (%s)" % (raw, ", ".join(OUTCOMES))
+    if raw == TO_HIS_EYE:
+        import to_his_eye as E
+        errors = E.row_errors(r)
+        if errors:
+            return REFUSED, "; ".join(errors)
     if raw in SPOILING and norm(r.get("class")) == "MOD":
         return UNRESOLVED, "outcome %s beside class MOD: if the mod could have spoiled the run, it is UNRESOLVED" % raw
     if raw == ENVIRONMENT and not _text(rec.get("spoiled_by")):
@@ -225,7 +231,7 @@ def _as_outcome(r, spec):
     """A row's outcome, an old row's read from its verdict and class (kind B only)."""
     w = outcome(r, spec)[0]
     if w is not None:
-        return w
+        return SUCCESS if w == TO_HIS_EYE else w
     v, c = norm(r.get("verdict")), norm(r.get("class"))
     return SUCCESS if v == "PASS" else MOD_FAILURE if c == "MOD" and v == "FAIL" else NO_LOOK
 
@@ -249,7 +255,7 @@ def reading(spec, runs):
     word = _as_outcome if k == "B" else (lambda r, s: outcome(r, s)[0])
     out = {"count": None, "why": [], "rows": None, "use": d, "short": None, "claim_free": runs[-1][1] is not d or k == "B",
            "mod": any(i != at and word(r, spec) == MOD_FAILURE and same_build(r, d) for i, r in enumerate(deciding_rows)),
-           "passes": norm(d.get("verdict")) == "PASS" and outcome(d, spec)[0] in (None, SUCCESS)}
+           "passes": (norm(d.get("verdict")) == "PASS" and outcome(d, spec)[0] in (None, SUCCESS)) or outcome(d, spec)[0] == TO_HIS_EYE}
     if pool is not None:
         _kind_b(spec, pool, out)
     elif spoiled(d):

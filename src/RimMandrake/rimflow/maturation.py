@@ -2956,7 +2956,7 @@ FIX_IN_SITTING_RULE = "\n".join([
     "row (`unfixed`) and its item name each thing that was tried and what each showed, and it goes back with its red "
     "deciding test, or with its open hunt item when it shows only sometimes (a Kind C hunt). An undecided bar goes back "
     "the same way. A fault with a known fix that is left unfixed is a defect of the visit, not a road back."])
-# The three kinds of live test and the seven outcomes of a run (owner, 2026-11-23; standing_rulings.md §Live tests have
+# The three kinds of live test and the eight outcomes of a run (owner, 2026-11-23; standing_rulings.md §Live tests have
 # three kinds). Carried by the in-game driver's brief. live_kinds.py reads the kinds and the outcomes at the exit.
 LIVE_KINDS_RULE = "\n".join([
     "Full text: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds. How to write each row: "
@@ -2974,10 +2974,10 @@ LIVE_KINDS_RULE = "\n".join([
     "`tag_evidence`, `budget` (runs, kind B), `x_of_y` ([X, Y], a result that is random by design) and `x_of_y_mark` "
     "(\"needed\" or \"guard\").",
     "- Write `outcome` on every row: SUCCESS, MOD FAILURE, RANDOM MISS, ENVIRONMENT FAULT, APPARATUS FAULT, UNRESOLVED or "
-    "COULD NOT LOOK. Only SUCCESS speaks for the mod. No other outcome needs a later pass to cancel it. One row per run. "
+    "COULD NOT LOOK or TO HIS EYE. Only SUCCESS speaks for the mod. No other outcome needs a later pass to cancel it. One row per run. "
     "Beside it: `spoiled_by` on an ENVIRONMENT FAULT (what spoiled the run, and the record that shows it) and "
     "`forbidden` (the list of forbidden effects seen; `[]` for none). SUCCESS goes with verdict PASS. MOD FAILURE goes "
-    "with FAIL and class MOD. Every other outcome goes with UNMEASURED; add class HARNESS or SITE to an APPARATUS FAULT "
+    "with FAIL and class MOD. TO HIS EYE goes with verdict TO HIS EYE and needs an independent grant (to_his_eye.py). Every other outcome goes with UNMEASURED; add class HARNESS or SITE to an APPARATUS FAULT "
     "only when the check or the scene itself is wrong.",
     "- ENVIRONMENT FAULT only when the record shows that something outside the tested behaviour spoiled the opportunity. "
     "If the mod could have spoiled it: UNRESOLVED. A forbidden effect is a MOD FAILURE in any run. An UNRESOLVED run "
@@ -5734,7 +5734,7 @@ def ingame_exit_block(summary):
     m = re.search(r"ingame_rows\s*[:=]\s*\{([^}]*)\}", sec)
     if m:
         got["ingame_rows"] = {k: v.lower() for k, v in re.findall(
-            r"[`\"']?([A-Za-z0-9_]+)[`\"']?\s*:\s*[`\"']?(pass|fail|unmeasured|his_walk)\b", m.group(1), re.I)}
+            r"[`\"']?([A-Za-z0-9_]+)[`\"']?\s*:\s*[`\"']?(pass|fail|unmeasured|his_walk|to_his_eye)\b", m.group(1), re.I)}
     m = re.search(r"his_walk_owed\s*[:=]\s*`?(\d+)", sec)
     if m:
         got["his_walk_owed"] = int(m.group(1))
@@ -6588,6 +6588,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         cnt = line_class(r, earlier.get(t)) if r is not None else "no_row"
         if k is not None and r is not None and k["count"] in LK.HOLDS and cnt != "mod":
             cnt = k["count"]
+        if r is not None and LK.outcome(r)[0] == LK.TO_HIS_EYE and cnt not in ("mod", "unresolved", "refused", "tag") and not earlier.get(t):
+            cnt = "to_his_eye"
         hw_item = None
         if r is not None and _is_his_walk_marked(r) and not earlier.get(t):
             ok_hw, res_hw = his_walk_check_deferred(root, t, r, tt, open_items=hw_open, ledger_err=hw_err)
@@ -6600,6 +6602,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         rp = r.get("repair") if r is not None and isinstance(r.get("repair"), dict) else {}
         cls = str(r.get("class") or rp.get("class") or "").upper() if r is not None else ""
         lines_[t] = {"count": cnt, "class": cls or None, "bars": _bars_of(tt, t)}
+        if cnt == "to_his_eye":
+            lines_[t]["to_his_eye"] = r["to_his_eye"]
         if hw_item:
             lines_[t]["item"] = hw_item
     if his_walk_deferred:
@@ -6624,7 +6628,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     # the scene verdict ledger (scene_verdicts.py; Bridge v2 decision 12): a check whose scene has runs in
     # version/scene_runs.jsonl keeps its pass only when the ledger reads PASS (a tuned, tainted, uncompared, PROOF or
     # wrong-map run counts for nothing; an UNRESOLVED run holds). The ledger never turns any other line into a pass.
-    veto, out["hunts"] = SV.exit_veto(root, mod, checks, {t: ln["count"] for t, ln in lines_.items()},
+    veto, out["hunts"] = SV.exit_veto(root, mod, checks, {t: "pass" if ln["count"] == "to_his_eye" else ln["count"] for t, ln in lines_.items()},
                                       builds={t: ledger_build(last.get(t)) for t, _ in checks},
                                       relation=_ledger_relation(root, mod, dict(checks)))
     for t, (c, w) in veto.items():
@@ -6684,6 +6688,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             if not counts:
                 why.append("in-game check %s: %s" % (t, detail))
                 lines_[t].update(count="unmeasured", why=detail)
+    out["to_his_eye"] = [{"test": t, **ln["to_his_eye"]} for t, ln in lines_.items()
+                         if ln["count"] == "to_his_eye"]
     out["carried"] = sorted(carried)
     for t, _ in checks:
         claim = "pass" if builder_rows else blk["ingame_rows"].get(t)
@@ -6751,13 +6757,16 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             if claim == "pass":
                 why.append("in-game check %s reads pass in the block, but it is not counted (%s)" % (t, ln["why"]))
             continue        # it decides nothing; its bars are read below
+        if cnt == "to_his_eye":
+            out["rows"][t] = LK.TO_HIS_EYE
+            claim = "pass"  # automation completed; this does not decide the bar at his walk
         if claim != "pass":
             why.append("in-game check %s reads %s in the block" % (t, claim or "nothing (left out)"))
         if r is None:
             why.append("in-game check %s has no recorded row" % t if builder_rows else
                        "in-game check %s has no row in rows.jsonl" % t)
             continue
-        if v != "PASS" or cnt == "unhandled":
+        if (v != "PASS" and cnt != "to_his_eye") or cnt == "unhandled":
             why.append("in-game check %s: its last row reads %s%s" % (t, v or "no verdict", {
                 "mod": " (classed MOD: the mod is wrong; fix it in the sitting with a before/after test, or it goes "
                        "down its road back with the evidence why not)",
@@ -6829,6 +6838,9 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     if "his_walk_owed" in blk and blk["his_walk_owed"] != len(his_walk_deferred):
         why.append("the block says his_walk_owed %d; rows.jsonl defers %d" % (
             blk["his_walk_owed"], len(his_walk_deferred)))
+    if DRIVER_SAYS_FALSE in why and out["to_his_eye"] and why == [DRIVER_SAYS_FALSE]:
+        why.remove(DRIVER_SAYS_FALSE)
+        out["driver_false_read_as_eye"] = True
     # RIMMANDRAKE_BIND_STAGE_EVIDENCE_TO_ONE_BUILD: a short hash agrees with a long one it starts
     # rows made on several builds (a check rerun after a change, beside rows carried from before it) are judged each from
     # its own commit by the build match below (owner, 2026-11-21); the build is then the mod's source now
@@ -6925,9 +6937,12 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                        "hold the pass tag" % (len(sound), len(owed)))
         nc = sorted(t for t, ln in lines_.items() if ln["count"] == "not_counted")
         hw = sorted(t for t, ln in lines_.items() if ln["count"] == "his_walk")
+        eye = sorted(t for t, ln in lines_.items() if ln["count"] == "to_his_eye")
+        if eye:
+            why.append("TO HIS EYE %d: %s; bars remain owed at his walk" % (len(eye), ", ".join(eye)))
         rep = sorted(t for t, ln in lines_.items() if ln["count"] == "pass" and ln.get("repair"))
         why.append("%d of %d in-game checks PASS on checked sites%s%s%s; strange things all explained or filed; savegame %s%s"
-                   % (len(checks) - len(nc) - len(hw), len(checks), "; repaired in the sitting and shown both ways: %s" % ", ".join(
+                   % (len(checks) - len(nc) - len(hw) - len(eye), len(checks), "; repaired in the sitting and shown both ways: %s" % ", ".join(
                        rep) if rep else "", "; not counted, every bar still decided: %s" % ", ".join(
                        "%s (%s)" % (t, lines_[t]["why"]) for t in nc) if nc else "",
                       "; deferred to his walk, owed there: %s" % ", ".join(
@@ -7221,6 +7236,16 @@ def render_walk_brief(root, mod, *, spec=None, save=None):
     gaps += unread + ["- %s" % w for w in wr["why"]]
     if pins["why"]:
         gaps.append("- Pins could not be read (%s)." % pins["why"])
+    import to_his_eye as E
+    try:
+        _, eye = E.current(root, mod)
+        gaps.append("- %s %s TO HIS EYE: %d." % (mod, version, len(eye)))
+        for check, grant in eye.items():
+            gaps.extend("- " + line for line in E.walk_lines(check, grant))
+            gaps.append("- Cost for `%s`: %s runs, %s hours. Pictures: %s." % (
+                check, grant["runs"], grant["hours"], ", ".join(grant["pictures"])))
+    except (OSError, ValueError) as e:
+        gaps.append("- TO HIS EYE records could not be read (%s)." % e)
     if table_read:
         try:
             left, _ = ingame_to_run(root, mod, n + (1 if n in visit_numbers(root, mod) else 0), tt)

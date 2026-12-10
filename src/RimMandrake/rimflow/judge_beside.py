@@ -66,9 +66,10 @@ import control_settings as CS  # noqa: E402
 
 LOOK_KINDS = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
 PICTURE_KINDS = ("live_game", "art")
-VERDICT_CLASSES = ("PASS", "REFUSE", "COULD NOT LOOK", "LATER STAGE", "BAR FLAWED", "POLISH")
+VERDICT_CLASSES = ("TO HIS EYE", "PASS", "REFUSE", "COULD NOT LOOK", "LATER STAGE", "BAR FLAWED", "POLISH")
 NON_REFUSAL_BUCKETS = ("could_not_look", "later_stage", "bar_flawed")
 _VERDICT_ALIASES = {
+    "TO_HIS_EYE": "TO HIS EYE",
     "COULD_NOT_LOOK": "COULD NOT LOOK",
     "LATER_STAGE": "LATER STAGE",
     "BAR_FLAWED": "BAR FLAWED",
@@ -415,6 +416,27 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
         if rel not in files:
             _copy_from_commit(root, commit, rel, room)
             files.append(rel)
+
+    # His earlier answer and pictures are references for the next version's visual judge.
+    if kind in ("live_game", "art", "walk_brief"):
+        import to_his_eye as E
+        reference = "design/concepts/%s/%s" % (mod, E.REFERENCE_FILE)
+        entries = git_ls_tree(root, commit, reference)
+        if not _is_blind(entries) and entries:
+            _copy_from_commit(root, commit, reference, room, entries)
+            files.append(reference)
+            pairs = []
+            data = git_show_bytes(root, commit, reference)
+            if not _is_blind(data):
+                pairs = [json.loads(line) for line in data.decode().splitlines() if line.strip()]
+            for pair in pairs:
+                for picture in pair.get("pictures") or []:
+                    if os.path.isabs(picture) or ".." in picture.split("/") or picture in files:
+                        continue
+                    pic_entries = git_ls_tree(root, commit, picture)
+                    if not _is_blind(pic_entries) and any(p == picture for _, p in pic_entries):
+                        _copy_from_commit(root, commit, picture, room, pic_entries)
+                        files.append(picture)
 
     # 6. Evidence files copied (links and realpaths outside allowed_roots refused)
     if evidence_files:
@@ -1409,6 +1431,73 @@ def merge_repeated_clauses(verdict_obj):
     return RC_MOD.merge_repeated_clauses(verdict_obj)
 
 
+def validate_eye_verdict(verdict, given):
+    """The program supplies measurements and identity; the independent judge supplies the human question."""
+    import to_his_eye as E
+    errors, grants, covered = [], [], set()
+    if verdict.get("refusals") or any(verdict.get(k) for k in NON_REFUSAL_BUCKETS):
+        errors.append("TO HIS EYE cannot carry refusals or unresolved verdict buckets")
+    entries = verdict.get("to_his_eye")
+    if not isinstance(entries, list) or not entries:
+        return errors + ["TO HIS EYE needs a nonempty to_his_eye list"]
+    context = (given or {}).get("eye_checks") or {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            errors.append("TO HIS EYE entry is not an object")
+            continue
+        check, clause = entry.get("check"), entry.get("clause")
+        if check not in context:
+            errors.append("TO HIS EYE check %s has no program readings or maker identity" % check)
+            continue
+        if clause not in (given or {}).get("criteria", {}):
+            errors.append("TO HIS EYE clause %s is outside the judged scope" % clause)
+            continue
+        source = context[check]
+        if source.get("bars") and clause not in source["bars"]:
+            errors.append("TO HIS EYE check %s does not decide clause %s" % (check, clause))
+            continue
+        try:
+            g = E.make_grant(check, source, entry, "judge", (given or {}).get("judge_run"),
+                             (given or {}).get("maker_runs") or ())
+            grants.append(dict(g, clause=clause))
+            covered.add(clause)
+        except ValueError as e:
+            errors.append("TO HIS EYE %s: %s" % (check, e))
+    passed = verdict.get("passed") or []
+    for entry in passed:
+        clause = entry if isinstance(entry, str) else entry.get("clause") if isinstance(entry, dict) else None
+        if clause not in (given or {}).get("criteria", {}):
+            errors.append("passed clause %s is outside the judged scope" % clause)
+        if clause in covered:
+            errors.append("clause %s is both passed and TO HIS EYE" % clause)
+        covered.add(clause)
+    missing = set((given or {}).get("criteria", {})) - covered
+    if missing:
+        errors.append("TO HIS EYE leaves clauses unjudged: " + ", ".join(sorted(missing)))
+    if not errors:
+        verdict["to_his_eye"] = grants
+    return errors
+
+
+def eye_context(root, mod, table, scope):
+    """Only recorded program facts enter this part of a judge's packet; no builder's conclusions."""
+    import build_match as BM
+    try:
+        rows = BM.carried_rows(root, mod)
+    except (OSError, ValueError):
+        return {}
+    tests = (table or {}).get("tests") or {}
+    bars = (table or {}).get("bars") or []
+    out = {}
+    for check, row in rows.items():
+        decides = [b["id"] for b in bars if check in b.get("decides", []) and b.get("id") in scope]
+        if decides and row.get("program_readings"):
+            out[check] = {k: row.get(k) for k in ("built_by", "program_readings", "open_errors", "cause_known",
+                                               "forbidden", "outcome", "verdict")}
+            out[check]["bars"] = decides
+    return out
+
+
 def validate_verdict(verdict, given):
     """Validate a judge's verdict across all verdict classes (PASS, REFUSE, COULD NOT LOOK, LATER STAGE,
     BAR FLAWED, POLISH) against refusal_contract.check + fault keys on every real refusal.
@@ -1419,6 +1508,10 @@ def validate_verdict(verdict, given):
     decision = normalize_verdict_word(verdict.get("verdict"))
     if decision not in VERDICT_CLASSES:
         return ["verdict must be one of %s, got %r" % (", ".join(VERDICT_CLASSES), verdict.get("verdict"))]
+    if decision == "TO HIS EYE":
+        return validate_eye_verdict(verdict, given)
+    if verdict.get("to_his_eye"):
+        return ["to_his_eye entries require verdict TO HIS EYE"]
     if decision != "REFUSE":
         return _validate_non_refusal_verdict(verdict, given, decision)
     passed = verdict.get("passed", [])
@@ -1889,6 +1982,9 @@ def run_look(
                         manifest["files"].append(copied)
             evidence_payload = live_ev if is_live else {"commit": commit}
             packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
+            if kind in ("live_game", "art", "walk_brief"):
+                packet["eye_checks"] = eye_context(root, mod, test_table, computed_scope)
+                packet = bound_packet(packet, mod=mod)
 
             # Decide fork vs cold start
             can_fork, fork_why = verify_fork_target(prep_rec, work_markers=work_markers, repo_root=root) if prep_rec else (False, "no prepared session")
@@ -1943,6 +2039,10 @@ def run_look(
             total_reask_spend = 0
 
             def _prepare_and_check(raw_v, cur_given):
+                cur_given = dict(cur_given, eye_checks=eye_context(root, mod, test_table, computed_scope)
+                                 if kind in ("live_game", "art", "walk_brief") else {},
+                                 judge_run=res.get("session_id") or ("sess-" + look_id),
+                                 maker_runs=_collect_maker_sessions())
                 norm_v, reclassed = normalize_and_classify_verdict(
                     raw_v, scope=computed_scope, bars=bars, kind=kind, round_checks_map=rc_map,
                 )
@@ -2061,6 +2161,7 @@ def run_look(
                 "verdict": verdict_word,
                 "refusals": verdict_obj.get("refusals") or [],
                 "passed": verdict_obj.get("passed") or [],
+                "to_his_eye": verdict_obj.get("to_his_eye") or [],
                 "could_not_look": verdict_obj.get("could_not_look") or [],
                 "later_stage": verdict_obj.get("later_stage") or [],
                 "bar_flawed": verdict_obj.get("bar_flawed") or [],
@@ -2600,6 +2701,23 @@ def run_judge_loop(
             active = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
             continue
 
+        if verdict == "TO HIS EYE":
+            # The look completed, but only his walk can pass these bars.
+            for entry in res.get("to_his_eye") or []:
+                li = entry.get("clause")
+                if li in scope_now:
+                    later_stage_ids.add(li)
+                    later_stage_items.append({"clause": li, "stage": "his_walk", "why": entry.get("question"),
+                                              "to_his_eye": entry})
+            for entry in res.get("passed") or []:
+                li = entry.get("clause") if isinstance(entry, dict) else entry
+                if li in scope_now and li not in later_stage_ids:
+                    passed.add(li)
+            if any(li not in passed and li not in later_stage_ids for li in scope_now):
+                raise Refused("TO HIS EYE leaves judged scope unaccounted for")
+            active = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
+            continue
+
         if verdict == "LATER STAGE":
             _consume_non_refusal_buckets(res, scope_now)
             for li in scope_now:
@@ -2893,9 +3011,9 @@ def run_judge_loop(
 
 JUDGE_INSTRUCTIONS = """You are the independent judge. Read only the listed room and use only the scope in the program's packet.
 Judge the work against the bar and its evidence. A Problem requires a concrete input and wrong observable result.
-Return only a JSON object with verdict PASS, REFUSE, COULD NOT LOOK, LATER STAGE, BAR FLAWED or POLISH, and the arrays
-refusals, passed, could_not_look, later_stage, bar_flawed and polish (omit or leave empty any unused array).
-Every bar of the scope is in exactly one of passed, refusals, could_not_look, later_stage or bar_flawed:
+Return only a JSON object with verdict PASS, REFUSE, COULD NOT LOOK, LATER STAGE, BAR FLAWED, POLISH or TO HIS EYE, and the arrays
+refusals, passed, could_not_look, later_stage, bar_flawed, polish and to_his_eye (omit or leave empty any unused array).
+Every bar of the scope is in exactly one of passed, refusals, could_not_look, later_stage, bar_flawed or to_his_eye:
 - passed: a bar that passes. A passed entry has clause (a bar id) and evidence paths.
 - refusals: ONLY a real fault of the mod or its check. Use verdict REFUSE only when refusals is non-empty. Each listed
   file is an evidence path of a refusal or a passed entry; a file is never a clause. For each refusal give clause (the
@@ -2916,6 +3034,12 @@ Every bar of the scope is in exactly one of passed, refusals, could_not_look, la
 - polish (POLISH): non-blocking tweaks, naming nits or minor suggestions that must never hold up a bar. Class polish
   separately and keep it out of the refusals. Give clause (optional bar id), file (optional repo-relative path) and
   what (one plain sentence; written as one line on version/polish.md). A bar with only polish still goes in passed.
+- to_his_eye (TO HIS EYE): only when the packet's eye_checks names the check, every program reading passes,
+  no error or unresolved cause remains, and only taste, tuning, art or behaviour needs a brief human look.
+  Never use this outcome to stop debugging. Give check, clause, category, one yes-or-no question, measured,
+  leaning (your own), reason (why a brief look decides), runs, hours, look_seconds (less than 60), and pictures.
+  The program checks the recorded readings and refuses a grant by a maker of the check or scene. Use the
+  TO HIS EYE verdict with the other decided bars in passed. His walk still decides the bar and version.
 Give no verdict when the evidence cannot be read.
 A blind_round look comes before the live pass. It judges the checks of each bar, not the finished game. The packet's
 round_checks names, for each bar, the checks judged in this look (they run offline) and the checks of a later card
@@ -4352,7 +4476,7 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
             details["spend_tokens"] = snap["tokens"]
             details["token_unit"] = snap.get("token_unit") or RL.TOKEN_UNIT
     event = record_event(cause, **details)
-    if cause == "validated" and verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE"):
+    if cause == "validated" and verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE"):
         return {**verdict, "loop": event}
     return {"verdict": "STOPPED", "commit": last_commit, "loop": event}
 
@@ -4957,11 +5081,11 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 entered_cycle = True
                 verdict = run_cycle(root, a.mod, commit, a.model, a.cycle, a.cap_tokens, runner, take=take, publish=publish)
                 print(json.dumps(verdict, sort_keys=True))
-                return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
+                return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
             if a.cmd == "look" and a.kind == "live_game":
                 verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take)
                 print(json.dumps(verdict, sort_keys=True))
-                return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
+                return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
             prep = prepare(root, a.mod, a.kind, commit, a.model, runner, game=getattr(a, "game", None))
             if a.cmd == "prepare":
                 print("PREPARED %s %s" % (a.mod, a.kind) if prep else "NOT PREPARED %s %s: its judge starts on the other machine, cold"
@@ -4969,7 +5093,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 return 0
             verdict = look(root, a.mod, a.kind, commit, a.model, runner, prep=prep)
             print(json.dumps(verdict, sort_keys=True))
-            return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
+            return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
         except (Refused, CouldNotLook, OSError, ValueError, RL.UnknownModel, subprocess.SubprocessError) as exc:
             if a.cmd == "look" and a.cycle and not entered_cycle:
                 role_unit = os.environ.get("RM_ROLE_UNIT")

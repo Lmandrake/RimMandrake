@@ -1,0 +1,27 @@
+{
+  "mod": "GimmeSomeSlack",
+  "version": "0.4.0",
+  "source_commit": "5ea0065887eff6d47083ac3b0a461f34b060330e",
+  "source": {
+    "test": "sc_wall_lamp_looks",
+    "verdict": "UNMEASURED",
+    "outcome": "APPARATUS FAULT",
+    "at": "2026-12-10T10:59:19-08:00",
+    "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796923109",
+    "mod_sha": "e9f19c834b1",
+    "game": "archmagi",
+    "site_checked": true,
+    "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation.py --scene scene_wall_lamp_looks --out <out>; live_probes/master_switch_live.py off; judge_beside.py capture GimmeSomeSlack --sha 8a408c55c028 --scene sc_wall_lamp_looks --state master_off; master_switch_live.py on; judge_beside.py look GimmeSomeSlack live_game --sha 8a408c55c028 --game ArchSmall --scene sc_wall_lamp_looks",
+    "evidence": [
+      "design/concepts/GimmeSomeSlack/version/in_game/visit_1/evidence/wall_lamp_cont4_run2.log",
+      "design/concepts/GimmeSomeSlack/version/in_game/visit_1/evidence/wall_lamp_cont4_master_off_capture.json",
+      "design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl"
+    ],
+    "class": "SITE",
+    "owner": "RIMMANDRAKE_JUDGE_GSS_WALL_LAMP_LOOKS_ON_REPAIRED_SCENE",
+    "unrepaired": "not run on the Conductor's ruling: the scene and its judge contract were repaired at 2d4f0b5a75 by the judge loop's fixer (4x4 look-by-facing matrix, a Restyle-button lamp, a PowerConduit StyleDef read, earlier states line_industrial and master_off) and never staged; the Conductor's note of 10:55 AM PST 2026-12-10 ordered no more judge work inside this visit and no check run again, so the bar's picture part stays unjudged here (its 5 program rows PASS); the owed item RIMMANDRAKE_JUDGE_GSS_WALL_LAMP_LOOKS_ON_REPAIRED_SCENE holds the staging, the fresh look and the fresh reads of 8a408c55c02 and 2d4f0b5a75; the walk save's station 33 carries a floating label: the picture judge could not judge the lamp looks; his eye decides",
+    "forbidden": []
+  },
+  "log_path": "design/concepts/GimmeSomeSlack/version/in_game/visit_1/evidence/wall_lamp_cont4_run2.log",
+  "log": "SC_wall_lamp_draws_each_look PASS      {'wrong': [], 'refusedByMod': [], 'siteErrors': [], 'lamps': 9}\nSC_wall_lamp_every_facing    PASS      {'wrong': [], 'rots': {'(39, 169)': 1, '(41, 169)': 3, '(20, 174)': 2}, 'refusedByMod': []}\nSC_wall_lamp_points_out      PASS      {'wrong': [], 'facings': 4, 'refusedByMod': []}\nSC_wall_lamp_follows_line_restyle PASS      {'restyle': {'success': True, 'cmd': 'crestyle:21,171:Modern', 'changed': 23, 'message': 'Restyled this run (23 pieces, 23 changed) to Modern; lamps and batteries on it: 4 changed, 5 kept their own look.', '_probeSerial': 36}, 'wrong': [], 'standingLampLook': 'Modern'}\nSC_wall_lamp_master_off_vanilla PASS      {'set': {'success': True, 'cmd': 'set:enabled=False', 'value': 'False'}, 'wallLamps': 8, 'wrong': [], 'refusedByMod': []}\nSC_wall_lamp_shot            UNMEASURED {'shot': '\\\\\\\\wsl.localhost\\\\Ubuntu\\\\home\\\\mandrake\\\\rm\\\\runs\\\\clones\\\\RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det\\\\Transient\\\\messy_conduit_live_20261002\\\\sc_wall_lamp_looks.png', 'judge': \"each wall lamp reads as its look's wall lamp, hung on its wall, from north, east, west and south\"}\nSCENE_sc_wall_lamp_looks     UNMEASURED {'rows': {'SC_wall_lamp_draws_each_look': ['PASS'], 'SC_wall_lamp_every_facing': ['PASS'], 'SC_wall_lamp_points_out': ['PASS'], 'SC_wall_lamp_follows_line_restyle': ['PASS'], 'SC_wall_lamp_master_off_vanilla': ['PASS'], 'SC_wall_lamp_shot': ['UNMEASURED']}}\nscene_wall_lamp_looks: UNMEASURED, 7 rows -> Transient/gss_v1_r/wl2.json\n[bridge split] 3.0 s wall: load 0.0 / ticks 0.6 / reads 0.0 / other 1.3 / outside calls 1.1 s\n"
+}
