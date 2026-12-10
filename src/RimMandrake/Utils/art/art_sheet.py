@@ -1067,6 +1067,7 @@ SLOT_DESC = {"adult": "what every grown animal looks like", "adult_female": "wha
              "alternate": "one of the pictures the game picks at random for the adult",
              "grown": "the mature plant", "plant_young": "the immature plant before it matures (immatureGraphicPath)",
              "leafless": "the plant out of season (leaflessGraphicPath)", "item": "the item as it lies on the ground",
+             "building": "the building placed on its footprint",
              "body": "the picture the game draws for it"}
 ROLE_TEXT = {"body": "body", "swimming": "swimming graphic", "flying": "flying graphic",
              "plant_immature": "young plant", "plant_leafless": "leafless plant",
@@ -1106,6 +1107,16 @@ def _layer(row: dict) -> str:
         else:
             parts.append(f"added by the {p.get('patch_mod') or 'patch'} layer")
     return " + ".join(dict.fromkeys(parts))
+
+
+def row_effect(row: dict, sets: int, graphics: int) -> str:
+    """Show known placement and spawn facts, without empty fields on non-roster subjects."""
+    parts = [row["kind"], _layer(row)]
+    if row.get("commonality_max") is not None:
+        parts.append(f"commonality {row['commonality_max']}")
+    parts.append((f"{sets} picture set(s)" + (f" across {graphics} graphics" if graphics > 1 else ""))
+                 if graphics else "no pictures")
+    return " · ".join(p for p in parts if p)
 
 
 def _short(c: dict) -> str:
@@ -2559,7 +2570,7 @@ prefill. Nothing installs from this sheet: your picks become ledger rulings, the
 
 
 SUBJECTS_LEAD = """<p><b>{label}</b> — {n} rows of game art (not a biome roster), one row per subject. Each row shows
-<b>every picture we hold</b> for it, with its <b>in-game size</b> beside it: the art at true scale next to a vanilla human, on its
+<b>the offered picture sets</b> for it, with its <b>in-game size</b> beside it: the art at true scale next to a vanilla human, on its
 footprint where it is a building. <b>IN GAME</b> (blue frame) is what the game draws now; <b>render</b> columns are artpipe outputs;
 <b>history</b> columns are earlier states of our files from git. Hover a set's header for where it came from.</p>"""
 
@@ -3394,8 +3405,8 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
                 else:
                     lab, kd = FALLBACK_SLOT.get(g["role"], (None, None))
                     if not lab:
-                        kd = {"fauna": "adult", "flora": "grown", "fish": "item"}.get(r["kind"], "body")
-                        lab = {"adult": "ADULT", "grown": "PLANT · GROWN", "item": "ITEM"}.get(kd, "BODY") if gi == 0 \
+                        kd = {"fauna": "adult", "flora": "grown", "fish": "item", "building": "building"}.get(r["kind"], "body")
+                        lab = {"adult": "ADULT", "grown": "PLANT · GROWN", "item": "ITEM", "building": "BUILDING"}.get(kd, "BODY") if gi == 0 \
                             else f"ANOTHER GRAPHIC · {g['res'].rsplit('/', 1)[-1]}"
                     if key.endswith("Catch") and gi == 0:
                         lab, kd = "CATCH ITEM", "item"
@@ -3447,7 +3458,8 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         tier, tier_text = _tier(r)
         if base:
             tier, tier_text = "canon", f"canon Star Wars creature (entry for the base species: {base})"
-        canon_tag = (canon_state(key) or "no canon-library entry for this subject — judge on its own") if not canon else ""
+        canon_tag = ((canon_state(key) or "no canon-library entry for this subject — judge on its own")
+                     if not canon and r["kind"] in ("fauna", "flora", "fish") else "")
         flags = []
         nco = noncanon_option(r) if canon else None
         if canon and not nco:
@@ -3498,9 +3510,7 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
             "donorAbsent": donor_absent,
             "id": key, "kind": r["kind"], "label": labels[key].capitalize(),
             "_root": root, "_clustered": clustered,
-            "effect": (f"{r['kind']} · {_layer(r)} · commonality {r.get('commonality_max')} · "
-                       + (f"{n_sets} picture set(s)" + (f" across {len(gitems)} graphics" if len(gitems) > 1 else "")
-                          if gitems else "no pictures")),
+            "effect": row_effect(r, n_sets, len(gitems)),
             "tier": tier, "tierText": tier_text, "canonTag": canon_tag,
             "flags": flags + [f"tidied before review: {t}" for t in tidy_notes.get(key) or []],
             "fresh": _fresh_mark(fresh, key),
@@ -3667,8 +3677,7 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         "sheetId": sheet_id, "title": b.get("title") or f"{b.get('label', biome)} — flora & fauna art",
         "subtitle": (f"{len(ordered)} rows · {n_canon} canon · {n_link} linked · {n_sit1} prefilled from {SIT1} · "
                      f"{len(n_noart)} NO ART YET" + (f" · {n_collapsed} already ruled on another sheet (collapsed at the bottom)" if n_collapsed else "") + (f" · IN GAME judged on {fp.split(':')[0]}" if "FULL.LATEST" in fp else "")),
-        "briefHtml": b.get("lead_html", "") + (SUBJECTS_LEAD.format(label=b.get("label", biome), n=len(ordered))
-                      + BIOME_BRIEF.split("</p>", 1)[1]) if b.get("subjects")
+        "briefHtml": b.get("lead_html", "") + subject_brief(b.get("label", biome), len(ordered)) if b.get("subjects")
                      else BIOME_BRIEF.format(label=b.get("label", biome), n=len(ordered)),
         "criterion": ("Rows: fauna, flora, fish, alphabetical; related rows banded together. Columns: what the game shows "
                       "now first, then shadowed copies, renders newest first, history oldest first, donor last. "
@@ -3690,6 +3699,10 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         "decisionsFile": decisions_path.name,      # no paths baked: a POSIX path is a dead link to him; the served page supplies native ones
         "schema": 2, "biomes": [{"key": k, "label": v.get("label", k)} for k, v in census["biomes"].items()],
     }
+    if b.get("subjects"):
+        cfg["subtitle"] = f"{len(ordered)} subjects · {sum(len(g['cols']) for it in ordered for g in it['graphics'])} picture sets"
+        cfg["criterion"] = "Rows grouped by subject. Columns show current art first, then renders and history; column order describes recency, not quality."
+        cfg["posture"]["explain"] = "Choose a complete picture set for each graphic, or request a redraw. Use notes for other changes."
     if Q:
         cfg["question"] = {"key": Q["key"], "label": Q["label"], "explain": Q.get("explain", ""),
                            "options": [[str(v), t] for v, t in Q["options"]]}
@@ -3760,6 +3773,13 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
             "linked_rows": n_link, "prefilled_sit1": n_sit1, "no_art": n_noart,
             "sets": sum(len(g["cols"]) for it in ordered for g in it["graphics"]),
             "images": len(list(imgdir.glob("*.webp")))}
+
+
+def subject_brief(label: str, count: int) -> str:
+    return SUBJECTS_LEAD.format(label=label, n=count) + (
+        "<p>Each labelled graphic compares complete picture sets. Click a set to use it, or request a redraw. "
+        "A graphic left alone keeps its current art when you return the sheet. "
+        "Put changes, descriptions and other requests in the note box.</p>")
 
 
 # ─────────────────────────────────────────────── any game art (not a biome) ──

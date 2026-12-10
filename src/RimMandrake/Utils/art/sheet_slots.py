@@ -114,7 +114,9 @@ def derive(def_name: str, fields: dict, is_: dict, kinds: list[tuple[str, dict]]
                 if isinstance(pl.get(fld), str) and pl[fld]:
                     out.append(slot(def_name, "plant." + fld, kind, lab, pl[fld]))
         elif t:
-            out.append(slot(def_name, "graphicData", "item", "CATCH ITEM" if catch else "ITEM", t,
+            building = not catch and (fields.get("category") == "Building" or is_.get("category") == "Building")
+            kind, label = ("building", "BUILDING") if building else ("item", "CATCH ITEM" if catch else "ITEM")
+            out.append(slot(def_name, "graphicData", kind, label, t,
                             pool=_is_random(gd), required=True))
     # one lane per texPath: the most senior slot names it, the rest are "also used by"
     seen: dict = {}
