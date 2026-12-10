@@ -102,7 +102,7 @@
       "was": "one great assault walker, brought down long ago by a heavy turbolaser strike: its head, legs, back cannon and fused midsection lie where it fell (Biotech's AncientExostriderRemains step, the starting map only)",
       "yields": "steel slag (2 to 6 a piece); the midsection still holds a working mech transponder that a mechanitor can pull out (vanilla)",
       "risks": "nothing; the walker's guns are fused and its crew long gone",
-      "skin": "vanilla",
+      "skin": "RSW_Junk reskin (AncientJunk_StarWarsReskin.xml): a fallen Imperial AT-M6, 2026-12-09",
       "defs": [
         "AncientExostriderRemains",
         "AncientExostriderHead",

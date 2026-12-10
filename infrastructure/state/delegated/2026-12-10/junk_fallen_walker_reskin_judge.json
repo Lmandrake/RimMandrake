@@ -1,0 +1,94 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "judge": "rm-judge fresh, did not make the art",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "date": "2026-12-10",
+ "inputs_note": "Views derived by the judge: /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/walker/views/ (per picture _32_brown/_32_sand at 32 px/cell, _full_ on brown and sand, set_32_brown_x3.png and set_32_sand_x3.png with the five parts laid out together, sibling_compare.png). No AT-M6 canon folder exists; no true-scale human panel was made, because a junk building's scale is fixed by its drawSize and footprint.",
+ "verdicts": [
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/walker/RSW_Junk_AncientExostriderRemains_01.png",
+   "sha256": "357390dc8e52eec281717cb89efdadd78aaba1bb9f409b809ad988fbc060451c",
+   "target_def": "AncientExostriderRemains",
+   "verdict": "KEEP",
+   "reasons": [
+    "E4/owner note 2026-09-12 kept: an Imperial-grey armoured walker hull block with the cannon mount ring on top, four torn-open leg sockets and run-together scorched armour; reads as a fallen Star Wars walker body, no camo, no mechanoid eye (the refused vanilla cues are gone).",
+    "B2 pass: at 32 px/cell on mid-brown and sand it is a bold pale-grey block with dark socket holes and the ring, clearly apart from both grounds (views/RSW_Junk_AncientExostriderRemains_01_32_brown.png, _32_sand.png).",
+    "B3 pass: same grey-and-rust painterly register as the kept AncientWarwalkerTorso/Leg/MegaCannonBarrel set (views/sibling_compare.png).",
+    "D3 pass: solid silhouette 10..758 x 10..499 of 768x512, fills the 3x2 footprint without overflow. D3 pass: the edge-touching bbox is only an alpha 1-3 antialias fringe; the solid silhouette (alpha>128) sits 4-10 px inside every edge and nothing reads cut off by eye. D4 pass: real alpha, semi-alpha fringe 1-3% of opaque pixels, no halo, ground, shadow or scenery. B1/B1a pass: painterly, matte, no drawn keyline. E1/E2 pass: our own painted art, not donor or script stand-in. A: the canon library (design/RimStarWars/canon_references/, 275 folders) has no AT-M6 or walker entry, so A2 has no Must show lines; judged against the commission and the owner's 2026-09-12 note."
+   ],
+   "notes": [
+    "polish: carries a small Imperial crest on the front face although the commission prompt said 'no text or logos'; no brief clause forbids it and it strengthens the Star Wars read.",
+    "polish: drawn from a corner-on three-quarter view, while the kept siblings are near top-down; acceptable for a wreck lying askew, not a C3 flaw."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/walker/RSW_Junk_AncientExostriderHead_01.png",
+   "sha256": "3e6d6b89d6ca5cebd379c0ec5fbcd4027db69cecdded734d0454a576d77c68b3",
+   "target_def": "AncientExostriderHead",
+   "verdict": "KEEP",
+   "reasons": [
+    "E4/owner note kept: the long wedge command head with a ridged brow, a band of dark smashed viewports, twin chin guns and a torn-off neck ring; reads as an AT-M6-type walker head, as the label 'fallen walker head' and its description ('viewports long dark') promise.",
+    "B2 pass: at 32 px/cell the wedge and the dark viewport band read as clear shapes on both grounds.",
+    "B3 pass: same palette, weathering and hand as the Remains and the kept siblings; at 2x2 beside the 3x2 hull it is a plausible head-to-body scale.",
+    "D3 pass: solid silhouette 4..499 x 4..507 of 512x512, fills the 2x2 footprint, nothing cut. D3 pass: the edge-touching bbox is only an alpha 1-3 antialias fringe; the solid silhouette (alpha>128) sits 4-10 px inside every edge and nothing reads cut off by eye. D4 pass: real alpha, semi-alpha fringe 1-3% of opaque pixels, no halo, ground, shadow or scenery. B1/B1a pass: painterly, matte, no drawn keyline. E1/E2 pass: our own painted art, not donor or script stand-in. A: the canon library (design/RimStarWars/canon_references/, 275 folders) has no AT-M6 or walker entry, so A2 has no Must show lines; judged against the commission and the owner's 2026-09-12 note."
+   ],
+   "notes": [
+    "polish: lies diagonally, so the 2x2 corners top-right and bottom-left are partly empty; normal for a wreck."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/walker/RSW_Junk_AncientExostriderCannon_01.png",
+   "sha256": "43e660b58e12a3e405d7df58f9423fc34a189a9aed5474c7f04cfd67f62a4d08",
+   "target_def": "AncientExostriderCannon",
+   "verdict": "KEEP",
+   "reasons": [
+    "E4/owner note kept: a long twin-housing heavy cannon with a rust-crusted, capped (fused) muzzle, Imperial grey with rust; reads as a walker's back-mounted heavy gun, as the description promises.",
+    "B2 pass: at 32 px/cell a clear long grey barrel shape with a dark gap between the twin housings, apart from both grounds.",
+    "B3 pass: matches the kept AncientMegaCannonBarrel pieces in palette and detailing.",
+    "D3 pass: the barrel spans 8..758 of 768 px lengthwise and is centred vertically (128..387 of 512); a barrel is narrower than its 3x2 footprint by nature, it touches both cells of every column, so it neither overflows nor floats. D3 pass: the edge-touching bbox is only an alpha 1-3 antialias fringe; the solid silhouette (alpha>128) sits 4-10 px inside every edge and nothing reads cut off by eye. D4 pass: real alpha, semi-alpha fringe 1-3% of opaque pixels, no halo, ground, shadow or scenery. B1/B1a pass: painterly, matte, no drawn keyline. E1/E2 pass: our own painted art, not donor or script stand-in. A: the canon library (design/RimStarWars/canon_references/, 275 folders) has no AT-M6 or walker entry, so A2 has no Must show lines; judged against the commission and the owner's 2026-09-12 note."
+   ],
+   "notes": [
+    "polish: the least battle-damaged of the five (no scorch, no torn plate); more scorch would tie it to the 'turbolaser strike' story of the Remains and Head.",
+    "polish: seen nearly top-down while Remains and Head are three-quarter views."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/walker/RSW_Junk_AncientExostriderLeg_01.png",
+   "sha256": "a74c2fcb561b8396c2597da4c0e9cf5c525a36addc7e87970d73f34900669e13",
+   "target_def": "AncientExostriderLeg",
+   "verdict": "KEEP",
+   "reasons": [
+    "E4/owner note kept: a snapped armoured walker leg with a torn-open hip socket, a knee joint and a broad flat block foot; reads as a Star Wars walker leg, not a crab claw.",
+    "B2 pass: legible at 32 px/cell on both grounds, also rotated 90 degrees as the engine draws its east/west rotation (views/set_32_*_x3.png, lower right).",
+    "B3 pass: the torn socket matches the torn sockets on the Remains; same hand.",
+    "D3 pass: solid silhouette 7..504 x 46..214 of 512x256, fills the 2x1 footprint lengthwise. D3 pass: the edge-touching bbox is only an alpha 1-3 antialias fringe; the solid silhouette (alpha>128) sits 4-10 px inside every edge and nothing reads cut off by eye. D4 pass: real alpha, semi-alpha fringe 1-3% of opaque pixels, no halo, ground, shadow or scenery. B1/B1a pass: painterly, matte, no drawn keyline. E1/E2 pass: our own painted art, not donor or script stand-in. A: the canon library (design/RimStarWars/canon_references/, 275 folders) has no AT-M6 or walker entry, so A2 has no Must show lines; judged against the commission and the owner's 2026-09-12 note."
+   ],
+   "notes": [
+    "polish: at 2 cells the leg is short beside the 3-cell hull, where an AT-M6 leg is longer than its body; the size is the def's 2x1 footprint, not the art.",
+    "polish: when the engine rotates this picture, its baked light rotates with it; engine behaviour shared by vanilla, not a refusal."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/walker/RSW_Junk_AncientExostriderLeg_02.png",
+   "sha256": "969bdba96a7c92845452bee66478cba67ccb475348d0a6c935000237ba72d496",
+   "target_def": "AncientExostriderLeg",
+   "verdict": "KEEP",
+   "reasons": [
+    "E4/owner note kept: a thinner hind leg with a round hip joint, twin piston struts, a break at mid-shin and a splayed plated foot; reads as a walker leg in the same grey and rust.",
+    "B2 pass: legible at 32 px/cell on both grounds (round hip, struts, splayed foot).",
+    "B3 pass: the splayed plated foot matches the feet of the kept AncientWarwalkerLeg pieces (views/sibling_compare.png); a fitting second variant of Leg_01 in one Graphic_Random folder.",
+    "D3 pass: solid silhouette 5..507 x 8..247 of 512x256, nothing cut. D3 pass: the edge-touching bbox is only an alpha 1-3 antialias fringe; the solid silhouette (alpha>128) sits 4-10 px inside every edge and nothing reads cut off by eye. D4 pass: real alpha, semi-alpha fringe 1-3% of opaque pixels, no halo, ground, shadow or scenery. B1/B1a pass: painterly, matte, no drawn keyline. E1/E2 pass: our own painted art, not donor or script stand-in. A: the canon library (design/RimStarWars/canon_references/, 275 folders) has no AT-M6 or walker entry, so A2 has no Must show lines; judged against the commission and the owner's 2026-09-12 note."
+   ],
+   "notes": [
+    "polish: the three-plate splayed foot is the one shape in the set that hints at the refused vanilla 'crab claw'; at play zoom its blocky grey plates still read as a mech foot, and the kept siblings use the same foot."
+   ]
+  }
+ ],
+ "set": {
+  "verdict": "KEEP",
+  "why": "Yes. Laid out together at 32 px/cell on mid-brown and sand, the hull with its cannon ring and torn leg sockets, the wedge command head, the twin heavy cannon and the two snapped legs share one Imperial grey, one rust-and-dust weathering and one painterly no-outline hand. They read as one fallen Star Wars assault walker (AT-M6-like) and match the kept RSW_Junk warwalker pieces (B3). Every cue the earlier judge refused is gone: khaki camo, the red mechanoid eye, the crab claws and the black keyline. Polish only: perspective is mixed (three-quarter hull and head, near top-down cannon and legs), and the cannon is less scorched than the rest."
+ },
+ "proposals": [],
+ "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+ "source": "Archmagi artpipe _artsrc/<job>/<job>.png, jobs of infrastructure/artpipe/art_lists/fallen_walker_reskin_2026-12-09.json"
+}

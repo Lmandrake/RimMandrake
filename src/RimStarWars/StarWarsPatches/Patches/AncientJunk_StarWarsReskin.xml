@@ -449,4 +449,77 @@
     </match>
   </Operation>
 
+  <!-- The fallen assault walker (Biotech's AncientExostrider* remains, roster kind fallen_assault_walker), reskinned as an
+       Imperial AT-M6 on 2026-12-09: a fresh judge refused the vanilla exostrider art at play zoom on a fresh 1.7 map
+       (infrastructure/state/delegated/2026-12-09/junk_fresh_map_play_zoom_refused_walker.json). Labels and descriptions
+       come from AncientJunk_RosterText.xml. Biotech is assumed, but each op is conditional on its def, so a load without
+       Biotech skips it instead of failing the sequence. Same Mod Settings gate as the set above. -->
+  <Operation Class="RimMandrake.StarWars.Patches.RSW_PatchOperationStarWarsPatchesSetting">
+    <setting>junkReskin</setting>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData/texPath</xpath>
+          <match Class="PatchOperationSequence">
+            <operations>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData/texPath</xpath>
+                <value><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderRemains</texPath></value>
+              </li>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderRemains"]/graphicData/graphicClass</xpath>
+                <value><graphicClass>Graphic_Random</graphicClass></value>
+              </li>
+            </operations>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/graphicData/texPath</xpath>
+          <match Class="PatchOperationSequence">
+            <operations>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/graphicData/texPath</xpath>
+                <value><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderHead</texPath></value>
+              </li>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderHead"]/graphicData/graphicClass</xpath>
+                <value><graphicClass>Graphic_Random</graphicClass></value>
+              </li>
+            </operations>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/graphicData/texPath</xpath>
+          <match Class="PatchOperationSequence">
+            <operations>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/graphicData/texPath</xpath>
+                <value><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderCannon</texPath></value>
+              </li>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderCannon"]/graphicData/graphicClass</xpath>
+                <value><graphicClass>Graphic_Random</graphicClass></value>
+              </li>
+            </operations>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/graphicData/texPath</xpath>
+          <match Class="PatchOperationSequence">
+            <operations>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/graphicData/texPath</xpath>
+                <value><texPath>Things/Building/Ruins/RSW_Junk/AncientExostriderLeg</texPath></value>
+              </li>
+              <li Class="PatchOperationReplace">
+                <xpath>/Defs/ThingDef[defName="AncientExostriderLeg"]/graphicData/graphicClass</xpath>
+                <value><graphicClass>Graphic_Random</graphicClass></value>
+              </li>
+            </operations>
+          </match>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
 </Patch>
