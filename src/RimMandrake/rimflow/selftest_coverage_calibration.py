@@ -110,8 +110,59 @@ def t_conflict_routing():
         check(name, (got == "refuse") == expected, got)
 
 
+def t_system_wait_is_no_verdict():
+    """refusals-20261210095213: the second reader waited on the router's start line (a system cause); the calibration
+    scored all 8 refusing cases 'refuse, unread' and FAILED the judge. A case whose reader died or waited could not look:
+    got None; a run with any such case writes no case rows and exits 1, so run_check reads UNTESTED, never FAILED."""
+    with tempfile.TemporaryDirectory() as root:
+        d = os.path.join(root, "Foo")
+        os.makedirs(d)
+        with open(os.path.join(d, "tree.json"), "w") as f:
+            json.dump({"kind": "mod", "leaves": []}, f)
+
+        def reader(items):
+            reader.dead = "work router: pinned machine Archmagi is closed: class D start line"
+            return None
+
+        class P:
+            returncode, stderr = 0, ""
+            stdout = json.dumps({"type": "result", "total_cost_usd": 0.1, "structured_output": {
+                "verdict": "not_covered", "checklist": [], "gaps": [{"what": "w", "ids": ["x"]}]}})
+        saved = (subprocess.run, CJ.prior_verdict, CJ.required_ids, CJ.prompt, CJ.BR.split, CJ.second_read)
+        subprocess.run = lambda argv, **kw: P()
+        CJ.prior_verdict = lambda d: None
+        CJ.required_ids = lambda d, tree: []
+        CJ.prompt = lambda *a, **k: "p"
+        CJ.BR.split = lambda gaps: (list(gaps or []), [])
+        CJ.second_read = lambda rec, crit, rd: (rd(["i"]), "no second reader graded the refusals' criteria")[1]
+        try:
+            got, det = CC.judge(root, d, reader=reader)
+        finally:
+            subprocess.run, CJ.prior_verdict, CJ.required_ids, CJ.prompt, CJ.BR.split, CJ.second_read = saved
+        check("a reader that waited on the router: the case could not look (got None), not 'refuse, unread'",
+              got is None and "could not look" in (det.get("error") or ""), (got, det))
+        res = os.path.join(root, "results.json")
+        saved = (CC.stage, CC.judge, os.environ.get("RM_CALIBRATION_RESULTS"))
+        CC.stage = lambda r: [("a", "pass", "da"), ("b", "refuse", "db")]
+        CC.judge = lambda r, dd, route=None: ((None, {"error": "could not look: work router"}) if dd == "db"
+                                              else ("pass", {}))
+        os.environ["RM_CALIBRATION_RESULTS"] = res
+        try:
+            code = CC.run()
+        finally:
+            CC.stage, CC.judge = saved[0], saved[1]
+            if saved[2] is None:
+                os.environ.pop("RM_CALIBRATION_RESULTS", None)
+            else:
+                os.environ["RM_CALIBRATION_RESULTS"] = saved[2]
+        rows = json.load(open(res)).get("cases")
+        check("a run with a case that could not look writes no case rows and exits 1 (UNTESTED, not FAILED)",
+              code == 1 and rows == [], (code, rows))
+
+
 def main():
     t_conflict_routing()
+    t_system_wait_is_no_verdict()
     with tempfile.TemporaryDirectory() as root:
         d = os.path.join(root, "Foo")
         os.makedirs(d)

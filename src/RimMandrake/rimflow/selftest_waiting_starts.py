@@ -346,6 +346,8 @@ def t_designer_and_coverage_ask():
     with patch.object(CJ,'waiting_route',return_value={'provider':None,'why':'class A waits'}),patch.object(CJ,'default_runner',side_effect=AssertionError('started despite wait')):
         reader=CJ.llm_reader('design/concepts/Cauldron','.', 'coverage-unit',charge=False)
         check.assertIsNone(reader([]))
+        # a router wait is a system cause, never the reader's silence: refusals-20261210095213 (calibration FAILED on it)
+        check.assertIn('class A waits',getattr(reader,'dead','') or '')
     bundle=R.merge_bundle_offer('pipeline',[offer('e','E'),offer('a','A')])
     check.assertEqual(W.rank(W.project(bundle,snap()),snap())['rank'],'A')
 

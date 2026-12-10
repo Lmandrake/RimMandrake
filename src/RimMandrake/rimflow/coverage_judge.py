@@ -1327,6 +1327,7 @@ def llm_reader(d, repo, unit, charge=True, runner=None):
     def reader(items):
         route = waiting_route(d)
         if route is not None and not route.get('provider'):
+            reader.dead = "work router: %s" % route.get('why')   # a system wait, never the reader's own silence
             return None
         argv = [CLAUDE, "-p", reader_prompt(items)] + judge_tail("COVERAGE SECOND READER %s" % unit, READER_SCHEMA)
         def bill(res):

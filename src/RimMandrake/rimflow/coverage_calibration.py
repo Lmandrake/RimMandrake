@@ -517,6 +517,9 @@ def judge(root, d, route=None, reader="auto", _resume=None, _before=None):
         if reader == "auto":
             reader = CJ.llm_reader(d, root, "calibration-%s" % os.path.basename(d), charge=False)
         unread = CJ.second_read(rec, crit, reader)
+        if getattr(reader, "dead", None):   # a system cause (router wait, dead call): this case could not look
+            detail["error"] = "could not look: %s" % reader.dead
+            return None, detail
         gaps, adv2 = CJ.BR.split(rec["gaps"])
         adv += adv2
     detail.update(verdict=so["verdict"], gaps=[str(g.get("what")) for g in gaps][:8],
@@ -555,9 +558,10 @@ def run():
             got = list(ex.map(lambda s: judge(root, s[2], ROUTE.get(s[0])), staged))
     rows = [dict({"id": cid, "expect": exp, "got": g}, **det) for (cid, exp, _d), (g, det) in zip(staged, got)]
     path = os.environ.get("RM_CALIBRATION_RESULTS")
-    if path:
+    void = [r for r in rows if r["got"] is None]
+    if path:   # a case that could not look gives the run no verdict: no case rows, so run_check reads UNTESTED
         with open(path, "w", encoding="utf-8") as f:
-            json.dump({"cases": rows}, f, indent=1)
+            json.dump({"cases": [] if void else rows, "could_not_look": void}, f, indent=1)
     for r in rows:
         print("%-22s expect %-6s got %-6s %s" % (r["id"], r["expect"], r["got"], r.get("error") or
                                                  "; ".join(r.get("gaps") or []) or r.get("verdict")))
