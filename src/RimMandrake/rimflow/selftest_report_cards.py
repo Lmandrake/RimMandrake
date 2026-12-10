@@ -3938,6 +3938,34 @@ def t_the_judge_repairs_the_check_it_finds_wrong():
               % (repaired, biased_refused, one_sided_refused))
 
 
+def t_a_fix_reported_by_exit_codes_counts():
+    """A fixer that reports its red and green runs by exit code (red_rc non-zero on the judged commit, green_rc 0 on the
+    fix) and not as booleans has shown the test both ways: the fix counts. Danger: LOOK-UtilityCreatures-live_game-1-
+    70c4e4 (2026-12-10) published a test-first fix (43ca46b6, red rc 1, green rc 0) whose result named shas in
+    red_on_judged/green_on_fix, and the loop refused it; a fix with no red run (red_rc 0) or a red fix (green_rc 1)
+    still never counts, and neither does a sha in place of a boolean."""
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    base = {"commit": "b" * 40, "published_from": clone}
+
+    def counts(extra):
+        try:
+            return JB.verify_mod_fix(dict(base, **extra), room) is True
+        except JB.Refused:
+            return False
+
+    by_rc = counts({"red_on_judged": "a" * 40, "green_on_fix": "b" * 40, "red_rc": 1, "green_rc": 0})
+    no_red = counts({"red_rc": 0, "green_rc": 0})
+    still_red = counts({"red_rc": 1, "green_rc": 1})
+    shas_only = counts({"red_on_judged": "a" * 40, "green_on_fix": "b" * 40})
+    bool_says_no = counts({"red_on_judged": False, "green_on_fix": True, "red_rc": 1, "green_rc": 0})
+    rc_as_bool = counts({"red_rc": True, "green_rc": False})
+    return ok(by_rc and not no_red and not still_red and not shas_only and not bool_says_no and not rc_as_bool,
+              "a-fix-reported-by-exit-codes-counts: rc pair counts (%s); red_rc 0 (%s), green_rc 1 (%s), shas only (%s), "
+              "a boolean that says no (%s), booleans as rcs (%s) never count"
+              % (by_rc, no_red, still_red, shas_only, bool_says_no, rc_as_bool))
+
+
 def t_the_fixer_publishes_from_a_clone_not_from_the_room():
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
     clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
@@ -5203,6 +5231,7 @@ def main(argv=None):
              t_a_refusal_needs_its_concrete_case,
              t_the_judge_fixes_a_fault_of_the_mod_test_first,
              t_a_refusing_judge_gets_one_fix_step_per_round,
+             t_a_fix_reported_by_exit_codes_counts,
              t_a_session_at_500k_context_gets_a_fresh_fixer,
              t_the_judge_repairs_the_check_it_finds_wrong,
              t_the_fixer_publishes_from_a_clone_not_from_the_room,

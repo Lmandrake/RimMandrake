@@ -2453,6 +2453,18 @@ class FileHold(object):
         return True
 
 
+def _shown_both_ways_by_rc(fix_result):
+    """True when the fixer reported its test by exit codes, red_rc non-zero on the judged commit and green_rc 0 on the
+    fix, and neither boolean says no. A fixer once named shas in red_on_judged/green_on_fix (LOOK-UtilityCreatures-
+    live_game-1-70c4e4, 2026-12-10); its exit codes still show the test both ways."""
+    red, green = fix_result.get("red_rc"), fix_result.get("green_rc")
+    if fix_result.get("red_on_judged") is False or fix_result.get("green_on_fix") is False:
+        return False
+    if type(red) is not int or type(green) is not int:
+        return False
+    return red != 0 and green == 0
+
+
 def verify_mod_fix(fix_result, room):
     """Verify a fixer's mod fix: must publish from a clone (not room), name a published commit, and have a test that
     was red on the judged commit and is green on the fix."""
@@ -2465,7 +2477,8 @@ def verify_mod_fix(fix_result, room):
     commit = fix_result.get("commit")
     if not (isinstance(commit, str) and re.match(r"^[0-9a-f]{7,40}$", commit)):
         raise Refused("fixer fix must name the published commit sha")
-    if not (fix_result.get("red_on_judged") is True and fix_result.get("green_on_fix") is True):
+    if not (fix_result.get("red_on_judged") is True and fix_result.get("green_on_fix") is True
+            or _shown_both_ways_by_rc(fix_result)):
         raise Refused("mod fix counts only with a test seen red on the judged commit and green on the fix "
                       "(red_on_judged=%r, green_on_fix=%r)" % (fix_result.get("red_on_judged"),
                                                                fix_result.get("green_on_fix")))
@@ -4295,8 +4308,9 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
              "and design/concepts/%s/version/build_state.md exists, update the build_state.md rows of the bars you "
              "touched in the same commit (the new blind judge's sealed validation is the independent read of the "
              "change). "
-             "Return red_on_judged, green_on_fix, test_id (the repo-relative test file; or test_ids for several), "
-             "and test_command, red_rc, and green_rc. If the fault is already gone at the test baseline because "
+             "Return red_on_judged and green_on_fix as JSON booleans (true: the test failed on the judged commit; "
+             "true: it passes on the fix), test_id (the repo-relative test file; or test_ids for several), "
+             "and test_command, red_rc, and green_rc (the two exit codes, as integers). If the fault is already gone at the test baseline because "
              "another commit repaired it, do not stop: publish only the regression test, seen red on the judged commit "
              "and green on the baseline, and also return already_repaired_by (the sha on origin/main that repaired it).%s"
              % (latest.get("commit") or pin, multi_note, mod, open_exit_note))
