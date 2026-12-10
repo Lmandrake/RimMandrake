@@ -153,7 +153,7 @@ FILED_LOCK = ("publish: add failed (the lines stay in the working tree; the next
               "create '/home/mandrake/rm/dispatch/.git/index.lock': File exists.")
 
 
-def designer_hold_checks():
+def designer_hold_checks(root):
     """A Designer run-now held because Codex is at its limit is a named wait, not a stall (measured 2026-12-09 9:38 PM
     PST: Cauldron read 'waiting on nothing running (designer_wait)' for 70 min and MATURATION_STALLED rang)."""
     import maturation_autonomy as A
@@ -182,6 +182,17 @@ def designer_hold_checks():
         r = row()
         ok("usage limit" in str(r.get("waits_on")) and not r.get("stalled"),
            "codex hold: a queued run-now behind the hold waits on Codex by name (read %s)" % r.get("status"))
+        fresh_state()
+        w = World({"Cauldron": {"mod": "Cauldron", "stage": "designer", "version": "0.1.0", "live_units": []}},
+                  dstate={"Cauldron": ready})
+        fx = {k: v for k, v in w.fx().items() if k != "designer_hold"}
+        c = dict(CFG, advancing=["Cauldron"])
+        MD.tick(root, c, True, fx=fx, now=CLOCK)
+        rd = MD.tick(root, c, True, fx=fx, now=CLOCK + 660)
+        mc = rd["mods"].get("Cauldron") or {}
+        ok("usage limit" in str(mc.get("waits_on")) and not rd.get("stalled"),
+           "codex hold: MD.tick wires the real designer_hold hook so a queued run-now behind the hold never stalls "
+           "(read %s, stalled %s)" % (mc.get("status"), rd.get("stalled")))
         state(**asked)
         ok(row().get("stalled"), "codex hold: a queued run-now with no hold standing still reads stalled")
         state(codex_stop=["k", "Codex at its usage limit"], run_now_queue=[])
@@ -1272,7 +1283,7 @@ def main():
         rearrival_checks(root)
         preflight_unit_checks(root)
         designer_lock_checks(root)
-        designer_hold_checks()
+        designer_hold_checks(root)
         launch_retry_checks(root)
         live_steward_checks(root)
         polish_checks()
