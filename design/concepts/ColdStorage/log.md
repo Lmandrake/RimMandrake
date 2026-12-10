@@ -7,3 +7,7 @@ The mod in one sentence, for 0.1.0: 'From the first powered research a colonist 
 ## 2026-12-10 17:32Z, his answer to a_root (by card, OWNER:1796923983310841817)
 
 Version one → Stasis and seals. This should also have the famous canon carbonite storage.; Unit home → Move into Cold Storage
+
+## 2026-12-10 stage 4 exam (run rm-role-designer-1796926662)
+- Exam passed: 20/20 (14 Examiner, 6 Challenger), accept_where_reject_core 0, no Challenger miss; control on wall_cell missed e4.
+- The Challenger listed six situations no design line rejects (exam.json `challenger_holes`). Not scenarios, so no exam repair. Open edges for stage 5 and the builder: a seal may refresh half-rotten food on breaking; a pre-move save with Cuisine's old unit defNames (no saves are kept, d_rimfridge_dropped); a chill-off unit still drawing power; a wall unit leaking heat with airtight on; no limit on comp tick cost; an Original locker in a below-freezing room giving frozen meat (vanilla ambient freezing, not the field).

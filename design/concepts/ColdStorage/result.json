@@ -1,0 +1,2 @@
+{"run": "rm-role-designer-1796926662", "stage": 4, "outcome": "done",
+ "summary": "Cold Reader exam passed on tree 70b7b14f / sheet 884e86ea: 20/20 scenarios right by both fresh Readers (14 Examiner, 6 Challenger, 9+ reject probes of core leaves), accept_where_reject_core 0, no Challenger miss; control Reader on the copy without wall_cell missed e4. exam.json, exam_reads.json and exam_control/ written. Six Challenger holes (situations no line rejects) recorded in exam.json challenger_holes and log.md as open edges for stage 5; no tree or sheet change."}

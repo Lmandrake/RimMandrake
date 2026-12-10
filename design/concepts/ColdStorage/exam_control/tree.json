@@ -1,0 +1,645 @@
+{
+ "schema_version": 1,
+ "subject": "ColdStorage",
+ "kind": "mod",
+ "authored_by": "concept",
+ "root_ref": "design/concepts/ColdStorage/root.md#north-star",
+ "root_state": "VALIDATED",
+ "root_hash": "1d28b933461e2922b05c34de380e6e290d0241f8e0fbff8067aef41aff81ab6b",
+ "floor": {
+  "ref": "concept_floor.json",
+  "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",
+  "off": []
+ },
+ "exam_waived": null,
+ "waived": [],
+ "advisory": [],
+ "leaves": [
+  {
+   "id": "cold_keeps_food",
+   "says": "A player who stocks raw food on a powered cooling unit of ours in a hot room sees it stay fresh long after the same food on the floor beside it has spoiled, and sees on the unit how cold it is.",
+   "meant": {
+    "intent": "Give back what RimFridge gave him: a fridge that is a storage building, not a cooled room, in Star Wars units of a few sizes and tech levels of our own, the cryo unit cold enough to freeze.",
+    "source": "OWNER:1795204148025349737 (reproduce RimFridge), OWNER:1793026673538706805 (our own Star Wars freezer units, a few sizes and tech levels), OWNER:1796923983310841817 (the units move into Cold Storage)",
+    "figurative": [
+     {
+      "word": "fresh",
+      "stands_for": "rot progress far behind the floor stack's, or frozen with rot stopped",
+      "accept": "Meat in the cryo unit reads frozen and has not moved toward rot at all, which is fresher than the chilled units manage."
+     },
+     {
+      "word": "hot room",
+      "stands_for": "any place the player has not cooled: the desert's ordinary warm kitchen, a storeroom, open ground",
+      "accept": "The unit stands outdoors on a hot desert afternoon, wired to the grid, and still keeps its meat."
+     }
+    ]
+   },
+   "accept": [
+    "In a warm kitchen with no cooler, the supply unit and the walk-in chamber hold meat that is still fresh on the day the floor meat beside them rots away, and selecting either unit shows its cold temperature and its setpoint.",
+    "A cryo unit set to its deepest detent shows its meat frozen; a gravship lifts it and sets down elsewhere, and the meat is still frozen and the setpoint is the one the player chose."
+   ],
+   "reject": [
+    "The units are ordinary shelves with a frost-blue texture: food on them spoils at the floor's pace.",
+    "The food keeps only when a vanilla cooler has chilled the whole room; in an uncooled room the unit makes no difference.",
+    "Food keeps until the save is reloaded, then rots at room pace although the unit is still powered."
+   ],
+   "lazy": "The units are ordinary shelves with a frost-blue texture: food on them spoils at the floor's pace.",
+   "range": {
+    "varies": "The supply unit, the walk-in chamber and the cryo unit (the wall unit has its own bar); each of the three detents; room temperature from a mild room to a desert afternoon (about 20 C to 45 C); raw meat, raw vegetables and a cooked meal; grid power, and chemfuel on the chamber; before and after a save and reload; a cryo unit carried by a gravship.",
+    "left_out": "The drinks chiller (next version); several stacks on one cell (paste_from_fridge); non-food items; the exact rot fraction under each detent (a check on the kernel)."
+   },
+   "sees": {
+    "instrument": "Bridge state reads of each stack's rot progress and of the temperature the unit reports for its cells, side by side with a floor stack, after a clock advance of about two days; the unit's inspect string; one capture of the row of units.",
+    "start": "A walled, roofed room held above about 25 C with no cooler; the units built at shipped settings and powered; equal fresh stacks on the floor and on each unit; every stack's rot progress asserted zero and the room temperature asserted.",
+    "on": "Cold Storage at shipped defaults (chill on), all five DLC, the mod's small list, the cooling and cryo research done, power on.",
+    "control": "Twin units in the same room with their power cut from the start: their meat rots at about the floor's pace. This rules out a food def that does not rot and a room colder than asserted.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "cell temperature",
+    "stored food",
+    "power",
+    "save and reload"
+   ],
+   "live_only": true,
+   "live_only_why": "Vanilla rot reads the temperature the game hands each item on real ticks; only a running game shows the unit's cell temperature reaching its items, after a reload and after a gravship move. The offline kernel covers the arithmetic only.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "A player who stocks raw food on a powered cooling unit of ours in a hot room sees it stay fresh long after the same food on the floor beside it has spoiled, and sees on the unit how cold it is."
+  },
+  {
+   "id": "failure_shows",
+   "says": "When a cooling unit loses power or frosts up, the player sees on the unit that it is warming and that its food has begun to spoil, and power or a repair brings it cold again.",
+   "meant": {
+    "intent": "A fridge that fails silently costs the colony its food unseen. The unit warms toward the room at a readable pace, says so, and recovers without a rebuild.",
+    "source": "delegated: from the RimFridge order (OWNER:1795204148025349737) and the built frost-up breakdown and drift (inv_rsw_cooling_ladder, inv_chill_engine, inv_inspect_readout)",
+    "figurative": [
+     {
+      "word": "frosts up",
+      "stands_for": "vanilla's breakdown state on the unit, shown and named as frost",
+      "accept": "The unit shows vanilla's broken-down overlay, its inspect line names the frost-up, and a colonist with a component clears it."
+     }
+    ]
+   },
+   "accept": [
+    "The supply unit's power is cut at noon; by evening its inspect line shows a temperature rising toward the room's and its meat shows rot advancing; when power returns the temperature falls back to the setpoint.",
+    "A chamber frosts up; a colonist repairs it, and afterwards it cools back down without the player rebuilding it."
+   ],
+   "reject": [
+    "An unpowered unit keeps its food cold for ever.",
+    "An unpowered unit jumps to room temperature on the first tick, so a short blackout spoils the cryo stock before anyone could see it coming.",
+    "The unit warms but its inspect line still shows the setpoint as its temperature."
+   ],
+   "lazy": "An unpowered unit keeps its food cold for ever.",
+   "range": {
+    "varies": "Power lost by the unit's switch, by a cut conduit and by a breakdown; the supply unit, the chamber and the cryo unit; a chemfuel chamber running dry; the insulation setting at its default.",
+    "left_out": "The exact drift curve (a check on the kernel); solar flares (vanilla power loss, the same path)."
+   },
+   "sees": {
+    "instrument": "Bridge state reads of the unit's cell temperature, its inspect string and its stack's rot progress, sampled several times across a clock advance after the cut, and again after power or the repair returns.",
+    "start": "A powered unit at its setpoint holding fresh meat in a warm room; temperatures asserted.",
+    "on": "Shipped defaults, grid connected, breakdowns enabled (vanilla).",
+    "control": "A twin unit left powered beside it holds its setpoint across the same advance. This rules out the room cooling or the clock not advancing.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "cell temperature",
+    "power",
+    "stored food"
+   ],
+   "live_only": true,
+   "live_only_why": "The drift runs on game ticks and on vanilla's power and breakdown comps; offline tests reach only the kernel's arithmetic.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "When a cooling unit loses power or frosts up, the player sees on the unit that it is warming and that its food has begun to spoil, and power or a repair brings it cold again."
+  },
+  {
+   "id": "paste_from_fridge",
+   "says": "A nutrient paste dispenser draws its ingredients from a cooling unit standing as its hopper, and with LWM's Deep Storage loaded a unit keeps several stacks cold on one cell.",
+   "meant": {
+    "intent": "A kitchen built round a paste dispenser needs no separate hopper beside the cold store, and the deep-storage players keep their dense cold stores.",
+    "source": "delegated: from the RimFridge order (OWNER:1795204148025349737) and the built hopper and Deep Storage support (inv_hopper_and_deep_storage)",
+    "figurative": []
+   },
+   "accept": [
+    "A paste dispenser beside a chamber of raw meat and rice dispenses meals, and the chamber's stock falls by what was used while the rest stays cold.",
+    "With Deep Storage loaded, a supply unit holds more than one stack of meat on its cell and every stack reads cold."
+   ],
+   "reject": [
+    "The dispenser ignores the cooling unit and reports no ingredients until a vanilla hopper is built.",
+    "With Deep Storage loaded, the second stack on a unit sits outside the cold and rots."
+   ],
+   "lazy": "The dispenser ignores the cooling unit and reports no ingredients until a vanilla hopper is built.",
+   "range": {
+    "varies": "The supply unit and the chamber as hopper; the hopper setting on and off; with and without LWM's Deep Storage.",
+    "left_out": "Other storage mods' multi-stack storage."
+   },
+   "sees": {
+    "instrument": "Bridge reads of the dispenser's can-dispense state, the meal produced and the unit's stock; with Deep Storage, a read of the stacks on the cell and each one's temperature.",
+    "start": "A powered dispenser with the cooling unit as its only adjacent store, stocked; no vanilla hopper anywhere; stock counts asserted.",
+    "on": "Shipped defaults (hoppers on); the Deep Storage variant adds LWM's Deep Storage to the small list.",
+    "control": "The hopper setting off: the dispenser reports no ingredients. This rules out an unseen hopper or stock elsewhere.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "stored food",
+    "mod settings",
+    "cell temperature"
+   ],
+   "live_only": true,
+   "live_only_why": "The dispenser's hopper search and Deep Storage's storage run only in the game.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "A nutrient paste dispenser draws its ingredients from a cooling unit standing as its hopper, and with LWM's Deep Storage loaded a unit keeps several stacks cold on one cell."
+  },
+  {
+   "id": "stasis_holds",
+   "says": "A colonist exploring an ancient room finds a stasis locker; food put in a working locker comes out unchanged and unfrozen, and a better-restored locker holds better than a kludged one.",
+   "meant": {
+    "intent": "Stasis is the Star Wars world's way to stop time on food, distinct from cold: found in the ruins, restored up a ladder, stronger as it is restored.",
+    "source": "OWNER:1796923983310841817 (stasis is in 0.1.0), OWNER:1793027548999599115 (strength follows the grade), OWNER:1793026673538706805 (stasis chambers)",
+    "figurative": [
+     {
+      "word": "unchanged",
+      "stands_for": "no rot added while the field holds at full strength; a weaker grade slows rot instead of stopping it",
+      "accept": "Meat from a Kludged locker comes out a little older than it went in, far fresher than the floor meat, and not frozen."
+     },
+     {
+      "word": "finds",
+      "stands_for": "the locker is part of what an ancient room holds when its map is made, not a gift",
+      "accept": "A Wrecked locker stands against a frozen-storage room wall on an Odyssey site and holds nothing until a colonist restores it."
+     }
+    ]
+   },
+   "accept": [
+    "An Original locker holding meat for days in a hot room gives the meat back as fresh as it went in and not frozen, while the floor meat beside it has rotted.",
+    "A Kludged locker's inspect line flickers between holding and down and its meat ages slowly; after a colonist restores it up the Wrecked Machines ladder it holds steadier."
+   ],
+   "reject": [
+    "The locker is a cryptosleep casket with a new name that holds pawns and no food.",
+    "The locker keeps food by freezing it, so meals come out frozen like the cryo unit's.",
+    "Every grade holds perfectly, so restoring a locker changes nothing the player can see."
+   ],
+   "lazy": "The locker keeps food by freezing it, so meals come out frozen like the cryo unit's.",
+   "range": {
+    "varies": "The four grades (a Wrecked locker holds nothing); meat, a meal and vegetables; a hot room and a cold room; the flicker setting on and off; a locker found in an Odyssey frozen-storage room or canteen and in an Ideology ancient-complex room; a locker without the Wrecked Machines ladder (plain loot).",
+    "left_out": "Cuisine's Rakatan casket and StructureInjectionsRUT's vault loot (neighbours, d_rakatan_casket_stays_neighbour); how often lockers appear (a check on the loot patch)."
+   },
+   "sees": {
+    "instrument": "Bridge reads of each stack's rot progress and frozen state before and after a clock advance, per grade, beside a floor stack; the locker's inspect string sampled across the advance; an offline check of the loot patch's rooms; one live read of a generated ancient room's contents.",
+    "start": "A hot room with one locker of each working grade placed as found and powered as their defs need, equal fresh stacks in each and on the floor; rot asserted zero.",
+    "on": "Shipped defaults (stasis and flicker on), all five DLC, Wrecked Machines' ladder present.",
+    "control": "The stasis setting off: the same Original locker's meat rots at the room's pace. This rules out a locker that is merely cold and a food def that does not rot.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "stasis field",
+    "stored food",
+    "mod settings"
+   ],
+   "live_only": true,
+   "live_only_why": "Stasis scales vanilla's rot on game ticks and its flicker runs on game time; room contents exist only when a site map is made.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "A colonist exploring an ancient room finds a stasis locker; food put in a working locker comes out unchanged and unfrozen, and a better-restored locker holds better than a kludged one."
+  },
+  {
+   "id": "seal_ages",
+   "says": "A colonist taps resin from a tree and seals fruit, meat or sweets in jars; the sealed jars do not spoil, after weeks they turn into amber-aged goods with a taste of their own, and breaking a seal early gives the plain food back.",
+   "meant": {
+    "intent": "Seals are the low-tech way to keep food that also changes it: sap, the seal his words name for this mod, keeps food and ages it into something a colonist notices eating.",
+    "source": "OWNER:1796923983310841817 (stasis and seals), OWNER:1793026673538706805 (stranger versions seal in tar or sap; some must impart wonderful tastes)",
+    "figurative": [
+     {
+      "word": "a taste of their own",
+      "stands_for": "an aged good a colonist notices eating: the amber-aged goods carry an antiseptic effect and some colonists find them strange",
+      "accept": "A colonist eats amber-aged meat and his health tab shows the antiseptic effect; another gets a strange-food thought."
+     },
+     {
+      "word": "weeks",
+      "stands_for": "the aging time the player waits, set by the aging setting",
+      "accept": "With the aging setting at its fastest the jar turns in days, and that still passes."
+     }
+    ]
+   },
+   "accept": [
+    "Resin from a tap fills a sealing bill at the jar shelf; the sealed fruit sits in a warm storeroom without rotting while its inspect line counts the days to aging, and then it becomes amber-aged fruit with the same count.",
+    "A colonist breaks one seal on a hungry day and gets plain fruit back, which then rots like ordinary fruit."
+   ],
+   "reject": [
+    "Sealed jars are a packaged survival meal with a new name: they never rot and never change.",
+    "The jar turns into its aged form but the stack shrinks or loses its ingredients.",
+    "Aged goods are only renamed and eat exactly like the plain food."
+   ],
+   "lazy": "Sealed jars are a packaged survival meal with a new name: they never rot and never change.",
+   "range": {
+    "varies": "Fruit, meat and sweets; an ordinary tree and a terroir tree; aging on, paused and at the ends of its multiplier; the seal-failure setting at its default and at zero; jars carried and stored in different rooms; a save and reload mid-aging.",
+    "left_out": "Salt-crust, brine and sand-drying (next version); tar (TheSump's vat, a neighbour); the market value of aged goods."
+   },
+   "sees": {
+    "instrument": "Bridge reads of the tap's resin, the sealing bill's product, the sealed stack's rot and days to aging, a clock advance past the aging time with the aged stack's def, count and ingredients read, a break-seal order's product, and the hediff or thought after a colonist eats an aged good.",
+    "start": "A tree with a resin tap beside it, a jar shelf, fresh fruit, meat and sweets in stock; aging setting at default; counts asserted.",
+    "on": "Shipped defaults (seal aging on, resin method on), all five DLC.",
+    "control": "An unsealed stack of the same fruit beside the jars rots, and a jar one tick short of its aging time is still sealed. This rules out a food that never rots anyway and an aging that fires at the wrong time.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "seal state",
+    "stored food",
+    "mod settings",
+    "save and reload"
+   ],
+   "live_only": true,
+   "live_only_why": "The tap's job, the sealing bill and the aging comp run on game ticks and jobs; the offline kernel covers only the aging arithmetic.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "A colonist taps resin from a tree and seals fruit, meat or sweets in jars; the sealed jars do not spoil, after weeks they turn into amber-aged goods with a taste of their own, and breaking a seal early gives the plain food back."
+  },
+  {
+   "id": "carbonite_keeps",
+   "says": "A colonist freezes meat, fish, produce or a meal into carbonite packs at the press; the packs never spoil wherever they lie, and a thaw gives the same food back, though a thawed meal sometimes comes out carbon-burnt.",
+   "meant": {
+    "intent": "The canon carbonite freeze, applied to food: a smuggler's pack that holds what went in exactly, anywhere, until thawed.",
+    "source": "OWNER:1796923983310841817 ('the famous canon carbonite storage'), read as food by d_carbonite_food_only",
+    "figurative": [
+     {
+      "word": "the same food",
+      "stands_for": "the encased items themselves, with their freshness and ingredients as they went in, apart from the carbon-burnt meal",
+      "accept": "Meat frozen half-rotted thaws half-rotted: carbonite keeps, it does not refresh."
+     },
+     {
+      "word": "wherever they lie",
+      "stands_for": "on the floor, outdoors, in a hot room, in a caravan or a gravship's hold, with no power",
+      "accept": "A pack lies outdoors through a desert afternoon and is unchanged at dusk."
+     }
+    ]
+   },
+   "accept": [
+    "Meat and a meal go into the press with a charge; the packs lie in a hot storeroom for a season; the thaw bill gives back the same meat at the freshness it went in, and the meal back or now and then a carbon-burnt meal.",
+    "A pack carried in a caravan and back is unchanged."
+   ],
+   "reject": [
+    "A pack is a new non-rotting item, and thawing makes fresh meat from nothing, so rotten meat comes back fresh.",
+    "Packs keep only while stored in a cooling unit.",
+    "Thawing gives back meat of another kind or count than went in."
+   ],
+   "lazy": "A pack is a new non-rotting item, and thawing makes fresh meat from nothing, so rotten meat comes back fresh.",
+   "range": {
+    "varies": "Each pack kind (meat, fish, produce, meal); packs on the floor outdoors, in a hot room and in a cooling unit; a pack carried by a caravan or a gravship; a save and reload with packs held; a thaw straight after freezing and after a season; no charge in stock.",
+    "left_out": "A pawn frozen in carbonite (a next-version idea); blast-chilled cream's shelf life and the carbon-burnt chance (checks)."
+   },
+   "sees": {
+    "instrument": "Bridge reads of the encased contents (def, count, rot progress, ingredients) before the freeze, on the pack across a clock advance, and after the thaw bill; a read of the press bill's availability with no charge in stock.",
+    "start": "A powered press with charges in stock, part-rotted raw meat and a fresh meal with known ingredients; values asserted.",
+    "on": "Shipped defaults, carbon-freezing research done, all five DLC.",
+    "control": "The same meat left unfrozen beside the pack rots, and the press with no charge in stock offers no doable bill. This rules out a pack def that only does not rot while the thaw makes new meat.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "encased contents",
+    "stored food",
+    "save and reload",
+    "power"
+   ],
+   "live_only": true,
+   "live_only_why": "The bill, the encasing comp and the thaw run on the game's recipe machinery and ticks.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "A colonist freezes meat, fish, produce or a meal into carbonite packs at the press; the packs never spoil wherever they lie, and a thaw gives the same food back, though a thawed meal sometimes comes out carbon-burnt."
+  },
+  {
+   "id": "stands_alone",
+   "says": "A player who loads Cold Storage without Cuisine or TheSump can research and build every cooling unit and the carbonite press and meet stasis lockers with a clean log, and with those mods loaded their preserved goods run on it too.",
+   "meant": {
+    "intent": "One mod, one folder: Cold Storage loads and works by itself, and its neighbours declare against its contract rather than carrying parts of it.",
+    "source": "OWNER:1796923983310841817 (move the units into Cold Storage; it loads and works by itself), d_tier_rimstarwars, design/RimMandrake/standing_rulings.md (a need that crosses two mods has one contract)",
+    "figurative": [
+     {
+      "word": "clean log",
+      "stands_for": "no red error and no warning from our mods at load and through the scene",
+      "accept": "A warning from an unrelated vanilla system appears, and the log still counts as clean for this bar."
+     }
+    ]
+   },
+   "accept": [
+    "Cold Storage alone on the small list: the research tab shows the cooling and cryo projects on free cells, the architect menu lists every unit and the press, and the log holds no red line.",
+    "With Cuisine and TheSump added, Cuisine's preserved dishes and TheSump's tar vat appear and seal food, and Cold Storage's units appear once each, not twice."
+   ],
+   "reject": [
+    "The units appear only when Cuisine is loaded, as before the move.",
+    "Cold Storage alone loads, but its log fills with red errors from neighbour defs that name it.",
+    "With Cuisine loaded, the units appear twice in the architect menu, once from each package."
+   ],
+   "lazy": "The units appear only when Cuisine is loaded, as before the move.",
+   "range": {
+    "varies": "Cold Storage alone; with Cuisine; with TheSump; with both; with StructureInjectionsRUT; each on the small list with all five DLC.",
+    "left_out": "The full list (the integration phase); mods outside the project other than LWM's Deep Storage."
+   },
+   "sees": {
+    "instrument": "A cold load per list with a log tap and a def-database read: the units, the press, the lockers, the research projects and their tab positions, and each def's owning package; an offline census of every MayRequire that names Cold Storage's package.",
+    "start": "The list as named, cold-loaded; ModsConfig asserted.",
+    "on": "Shipped defaults, all five DLC.",
+    "control": "With Cuisine loaded, each unit's owning package reads as Cold Storage, not Cuisine. This rules out a read that finds the units through Cuisine.",
+    "reset": "The harness restores the mod list and ModsConfig it changed (modlist_swap.py)."
+   },
+   "touches": [
+    "package"
+   ],
+   "live_only": true,
+   "live_only_why": "Def loading, MayRequire resolution, the research tab and the log exist only in a game load; the offline census reads the files, not what loads.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "A player who loads Cold Storage without Cuisine or TheSump can research and build every cooling unit and the carbonite press and meet stasis lockers with a clean log, and with those mods loaded their preserved goods run on it too."
+  },
+  {
+   "id": "settings_switch",
+   "says": "A player switches chill, stasis or seal aging off in Cold Storage's Mod Settings and the mod quietly stops doing that one thing, and the next-version extras stay out of the game unless the player switches them on.",
+   "meant": {
+    "intent": "Superb Mod Settings with an on/off per major feature, defaults matching shipped behaviour, and the built extras that are not this version's shipped off.",
+    "source": "design/RimMandrake/standing_rulings.md (every mod ships superb Mod Settings); d_extras_to_next_version; src/RimMandrake/rimflow/roles/designer.md (the fate of an extra)",
+    "figurative": [
+     {
+      "word": "quietly",
+      "stands_for": "no error, no lost item, no broken building: the things stay and act as plain storage",
+      "accept": "With chill off, a chamber is an ordinary shelf whose food rots at room pace, and switching chill back on cools it again."
+     }
+    ]
+   },
+   "accept": [
+    "With stasis off, an Original locker's meat rots at room pace and its inspect line says the field is off; switching it back on holds again, with no error.",
+    "On a fresh map at default settings no sand-drying box, brine crock, salt-crust bill, evaporative crock, frost-aging good or drinks chiller can be built or found; switching salt-crust on makes its bills appear."
+   ],
+   "reject": [
+    "Switching chill off only hides the units from the architect menu while built units go on cooling.",
+    "Turning aging off mid-save turns every sealed jar into its aged form at once.",
+    "The next-version extras are buildable on a fresh map at default settings."
+   ],
+   "lazy": "Switching chill off only hides the units from the architect menu while built units go on cooling.",
+   "range": {
+    "varies": "Each on/off switch (chill, stasis, flicker, seal aging, hoppers, readout, wall light, wall airtight, each unit's buildable and chemfuel switch, each next-version method switch); switched before play and during play; reset to defaults.",
+    "left_out": "The multipliers' extremes (checks on their consumers). A unit's buildable switch takes it out of the build menu and leaves built ones working, by design; that is not the chill switch."
+   },
+   "sees": {
+    "instrument": "Bridge reads of each switch's consumer after the toggle: a unit's cell temperature, a locker's rot, a jar's aging count, the architect designators, the recipe list; a log tap across the toggles.",
+    "start": "A colony with one of each kept store stocked and working at defaults; consumers read and asserted at default first.",
+    "on": "Shipped defaults, then one switch at a time.",
+    "control": "The same reads at default settings before each toggle show the default behaviour, so a change is the switch's.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "mod settings",
+    "stored food",
+    "stasis field",
+    "seal state",
+    "cell temperature"
+   ],
+   "live_only": true,
+   "live_only_why": "Each switch's consumer reads the live settings object inside the game.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "A player switches chill, stasis or seal aging off in Cold Storage's Mod Settings and the mod quietly stops doing that one thing, and the next-version extras stay out of the game unless the player switches them on."
+  },
+  {
+   "id": "whole_kitchen",
+   "whole": true,
+   "says": "In a short staged run of a colony from its first powered research, a player stocks the cooling units, restores and fills a found stasis locker, seals jars and freezes carbonite packs, and after a mid-way reload and the same work done in a different order every store still keeps its food, with no flood, stall or error.",
+   "meant": {
+    "intent": "The root as one system: the four means of keeping food work together in one colony's kitchen and survive a reload and a change of order.",
+    "source": "OWNER:1796923983310841817 (the root)",
+    "figurative": [
+     {
+      "word": "every store still keeps its food",
+      "stands_for": "no stored food in any of the mod's stores rots faster than its means allows; food left out still spoils",
+      "accept": "A meal a colonist left on a counter rots, and the bar still passes because it was never stored."
+     }
+    ]
+   },
+   "accept": [
+    "First order: build and stock the units, seal jars, freeze packs, then restore and fill the locker; save mid-way and reload; second order: restore the locker first, then freeze, then seal, then stock; at the end every store reads as it should and the log is clean.",
+    "A cryo unit's food stays frozen across the reload and across a power cut and restore in the second order."
+   ],
+   "reject": [
+    "After the reload the units read room temperature until each one is rebuilt.",
+    "Sealing before the units are built leaves the jar shelf's bill stuck, so the second order stalls.",
+    "The log grows a red line for each unit on every tick after the reload."
+   ],
+   "lazy": "After the reload the units read room temperature until each one is rebuilt.",
+   "range": {
+    "varies": "The two orders of the main actions (units, locker, seals, carbonite); a mid-way save and reload; a hot room and a cold room; shipped defaults with the next-version extras off.",
+    "left_out": "A season of play: the aging state is set ahead by a clock advance, and the timing model in plan.md reads the long cycle."
+   },
+   "sees": {
+    "instrument": "Bridge state reads of every store's contents, temperature, rot, seal and encasement at the end of each order and either side of the reload; a log tap across the run; the mod's comp tick cost.",
+    "start": "A small-list colony with power, the cooling, cryo and carbon research done, a tree, a press with charges, a Kludged locker placed as found, fresh food in stock.",
+    "on": "Every kept mechanic on at shipped defaults, all five DLC, next-version extras off; the run saves and reloads mid-way, then does the main actions in a different order.",
+    "control": "A floor stack of each food beside the stores rots across both orders. This rules out a clock that did not advance.",
+    "reset": "The harness saves before and reloads after (scene_snapshot.py); the scene puts back every Mod Setting it changed."
+   },
+   "touches": [
+    "cell temperature",
+    "stored food",
+    "stasis field",
+    "seal state",
+    "encased contents",
+    "save and reload",
+    "power",
+    "mod settings"
+   ],
+   "live_only": true,
+   "live_only_why": "The whole runs real jobs, ticks and a reload in the game.",
+   "root": [
+    "cold_storage_keeps_food"
+   ],
+   "experience": "In a short staged run of a colony from its first powered research, a player stocks the cooling units, restores and fills a found stasis locker, seals jars and freezes carbonite packs, and after a mid-way reload and the same work done in a different order every store still keeps its food, with no flood, stall or error."
+  }
+ ],
+ "checks": [
+  {
+   "id": "kernel_selftest",
+   "what": "python3 src/RimMandrake/ColdStorage/selftest_coldstorage.py reads 0 failed (214 passed on 2026-12-10): the kernel's chill, drift, stasis, seal timing and encasing arithmetic."
+  },
+  {
+   "id": "loot_rooms",
+   "what": "The ancient-complex loot patch places Wrecked and Kludged lockers in Odyssey frozen-storage rooms and canteens and Ideology equipment rooms and labs, 0 to 2 per room (selftest row)."
+  },
+  {
+   "id": "research_cells",
+   "what": "RSW_CoolingUnits at (5.00, 5.60) and RSW_CryoStorage at (16.00, 5.60) share no cell with any loaded research project (def read on the small list)."
+  },
+  {
+   "id": "mayrequire_census",
+   "what": "Every MayRequire that names Cold Storage's package names mandrake.rsw.coldstorage; none names mandrake.rm.coldstorage (offline grep over src/)."
+  },
+  {
+   "id": "extras_default_off",
+   "what": "The settings class defaults methodSandDry, methodBrine, methodSaltCrust, methodEvaporativeCrock, a frost-aging switch and the drinks chiller's buildable switch to false."
+  },
+  {
+   "id": "carbon_burnt_chance",
+   "what": "The thaw's carbon-burnt chance and blast-chilled cream's rot days match the def (def read)."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "cell temperature",
+   "members": [
+    "cold_keeps_food",
+    "failure_shows",
+    "paste_from_fridge",
+    "settings_switch",
+    "whole_kitchen",
+    "R_vanilla_rot"
+   ],
+   "holds_together": "argued",
+   "why": "One path sets a cell's temperature: the unit's CompStorageClimate drives toward its setpoint while powered and drifts to the room when not, and the settings only switch that path on or off. Every bar reads that one value, so the fridge, its failure, the hopper's stock and the whole run cannot disagree."
+  },
+  {
+   "thing": "stored food",
+   "members": [
+    "cold_keeps_food",
+    "failure_shows",
+    "paste_from_fridge",
+    "stasis_holds",
+    "seal_ages",
+    "carbonite_keeps",
+    "settings_switch",
+    "whole_kitchen",
+    "R_vanilla_rot"
+   ],
+   "holds_together": "argued",
+   "why": "Each store acts on its own items by one path: cooling sets the temperature vanilla rot reads, stasis scales rot ticks, and a sealed jar or a carbonite pack is a def that does not rot. A stack is in one place at a time; where two paths meet (a jar or a pack placed on a cooling unit), the non-rotting def makes the temperature moot, so no stack is kept twice or spoiled by a neighbour's path."
+  },
+  {
+   "thing": "power",
+   "members": [
+    "cold_keeps_food",
+    "failure_shows",
+    "carbonite_keeps",
+    "whole_kitchen"
+   ],
+   "holds_together": "argued",
+   "why": "Power gates the cooling units and the press only. A press without power takes no bill, and a pack already made keeps without power, so a power cut spoils only what a cooling unit holds, which is the failure bar's whole point."
+  },
+  {
+   "thing": "save and reload",
+   "members": [
+    "cold_keeps_food",
+    "seal_ages",
+    "carbonite_keeps",
+    "whole_kitchen"
+   ],
+   "holds_together": "argued",
+   "why": "Each store saves its own state: the climate comp its temperature and setpoint (COLDSTORAGE_REGISTRY_FIX_STALE_AFTER_LOAD), the sealed comp its days, the encased comp its held items. The registry is rebuilt on load, so no store waits for another to load first."
+  },
+  {
+   "thing": "mod settings",
+   "members": [
+    "paste_from_fridge",
+    "stasis_holds",
+    "seal_ages",
+    "settings_switch",
+    "whole_kitchen",
+    "R_extras_off"
+   ],
+   "holds_together": "argued",
+   "why": "Each switch has one consumer and the extras' switches touch no kept store. The wall-light and hopper switches re-sync live; the seal-aging switch pauses the count and never ages a jar early."
+  },
+  {
+   "thing": "stasis field",
+   "members": [
+    "stasis_holds",
+    "settings_switch",
+    "whole_kitchen",
+    "R_vanilla_rot",
+    "R_grade_factor"
+   ],
+   "holds_together": "argued",
+   "why": "One field per locker: its strength comes from the grade rule, the stasis switch turns it off, the flicker switch removes its down-time; the whole run and the stasis bar read the same field."
+  },
+  {
+   "thing": "seal state",
+   "members": [
+    "seal_ages",
+    "settings_switch",
+    "whole_kitchen",
+    "R_seal_defs"
+   ],
+   "holds_together": "argued",
+   "why": "One sealed comp per jar holds its days; the aging switch pauses it and the seal-failure setting only chooses the aged or ruined outcome at the end, so the bars that read it see the same count."
+  },
+  {
+   "thing": "encased contents",
+   "members": [
+    "carbonite_keeps",
+    "whole_kitchen",
+    "R_encasing"
+   ],
+   "holds_together": "argued",
+   "why": "The pack's comp holds the real items; the whole run and the carbonite bar both read them through the same comp, and nothing else edits them."
+  },
+  {
+   "thing": "package",
+   "members": [
+    "stands_alone",
+    "R_one_package"
+   ],
+   "holds_together": "argued",
+   "why": "One package by rule; the stand-alone bar is the reading of that rule at load."
+  }
+ ],
+ "rules": [
+  {
+   "id": "R_vanilla_rot",
+   "rule": "Rot is vanilla's: a cooling unit only sets the temperature its cells report to their items, and stasis only scales the rot ticks of items on its cells. No rot arithmetic of ours.",
+   "touches": [
+    "cell temperature",
+    "stored food",
+    "stasis field"
+   ]
+  },
+  {
+   "id": "R_grade_factor",
+   "rule": "Stasis strength follows the Wrecked Machines grade (Wrecked none, Kludged weak, Refurbished most, Original full), per instance (COLDSTORAGE_STASIS_WIRE_GRADE_FACTOR).",
+   "touches": [
+    "stasis field"
+   ]
+  },
+  {
+   "id": "R_seal_defs",
+   "rule": "A sealed good is its own def that does not rot; aging replaces it with its aged def, keeping stack and ingredients; aging counts days whatever the temperature.",
+   "touches": [
+    "seal state"
+   ]
+  },
+  {
+   "id": "R_encasing",
+   "rule": "An encased pack holds the real items unticked inside it; the thaw recipe gives those items back; nothing is regenerated.",
+   "touches": [
+    "encased contents"
+   ]
+  },
+  {
+   "id": "R_one_package",
+   "rule": "One RimStarWars-tier package (mandrake.rsw.coldstorage, src/RimStarWars/ColdStorage, RSW_ defNames) holds the engine, the cooling ladder and the carbon-freezing press; neighbours declare by MayRequire against its method vocabulary and comps and never carry its parts (d_tier_rimstarwars).",
+   "touches": [
+    "package"
+   ]
+  },
+  {
+   "id": "R_extras_off",
+   "rule": "The next-version extras (salt-crust, sand-drying, brine, frost aging, the evaporative crock, the drinks chiller) ship in the tree behind Mod Settings that default off and are labelled next version.",
+   "touches": [
+    "mod settings"
+   ]
+  }
+ ],
+ "whole": "whole_kitchen"
+}

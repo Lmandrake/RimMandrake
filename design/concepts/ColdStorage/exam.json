@@ -1,0 +1,530 @@
+{
+ "author": "rm-role-designer-1796925312 (wrote tree.json and sheet.md at stage 3, 2026-12-10)",
+ "examiner": "rm-judge a0ddd922156aa9285 (opus, fresh; saw only sheet.md and tree.json)",
+ "challenger": "rm-judge a6d8fe3cd36be264d (opus, fresh; saw only sheet.md and tree.json)",
+ "inputs": {
+  "tree": "70b7b14fd6f27fcaf9fa6acbcb7bbedfe1972e45aff4756fd24b6b25f9c1048b",
+  "sheet": "884e86ea001bba1ed126e9f3897bf1575cb33f2ba04001113dc89f86efd35a4d"
+ },
+ "scenarios": [
+  {
+   "id": "e1",
+   "text": "On a desert map at mid-afternoon, a cryo unit of Cold Storage stands on open ground outside the base, wired to the grid and set to its deepest detent. A twin stack of raw meat lies on the sand beside it. After a clock advance of two days the floor meat has rotted away. The bridge read of the meat on the cryo unit reports it frozen with rot progress still zero, and the unit's inspect string shows a temperature well below zero and the setpoint the player chose.",
+   "expect": "accept: 'hot room' stands for any uncooled place including open ground on a desert afternoon, and 'fresh' covers frozen with rot stopped; the unit shows how cold it is",
+   "expect_source": "leaf:cold_keeps_food",
+   "by": "examiner"
+  },
+  {
+   "id": "e2",
+   "text": "A powered supply unit in an uncooled kitchen at about 35 C holds raw meat; a floor stack of the same meat sits beside it. The player saves and reloads. The unit's power reads on and its inspect string still lists its setpoint, but across the next two days the bridge reads the meat on the unit gaining rot at the same rate as the floor stack, and both stacks rot away on the same day.",
+   "expect": "reject: food that keeps only until a reload and then rots at room pace while the unit is still powered is a named reject of the leaf",
+   "expect_source": "leaf:cold_keeps_food",
+   "by": "examiner"
+  },
+  {
+   "id": "e3",
+   "text": "A walk-in chamber holding fresh meat is unplugged by cutting its conduit at noon in a 30 C storeroom. The bridge samples it every few hours until evening: the cell temperature it reports to its items climbs toward the room's and the meat's rot progress starts to rise, yet the chamber's inspect line shows the same cold setpoint figure as its temperature at every sample.",
+   "expect": "reject: the leaf asks that the player sees on the unit that it is warming; an inspect line that keeps showing the setpoint while the unit warms is a named reject",
+   "expect_source": "leaf:failure_shows",
+   "by": "examiner"
+  },
+  {
+   "id": "e4",
+   "text": "A wall unit is set into the wall of a closed prison cell and stocked from the corridor with simple meals and Biotech hemogen packs. The room read gives the cell one room id of its old cell count, separate from the corridor. The prisoner, a sanguophage, walks to the wall, takes a hemogen pack from the unit and consumes it.",
+   "expect": "reject: the prisoner taking hemogen packs from the unit, which vanilla forbids prisoners, is a named reject even though the room stays closed",
+   "expect_source": "leaf:wall_cell",
+   "by": "examiner"
+  },
+  {
+   "id": "e5",
+   "text": "LWM's Deep Storage is loaded. A powered supply unit holds three stacks of raw meat on its one cell in a 32 C room. The bridge read of the cell's stacks shows the first stack at the unit's cold temperature, while the second and third stacks report the room's temperature and their rot progress rises at the floor stack's pace.",
+   "expect": "reject: with Deep Storage the unit must keep several stacks cold on one cell; a second stack sitting outside the cold and rotting is a named reject",
+   "expect_source": "leaf:paste_from_fridge",
+   "by": "examiner"
+  },
+  {
+   "id": "e6",
+   "text": "On an Odyssey site a colonist finds a locker standing against a frozen-storage room wall and restores it up to Kludged. Meat and a floor stack go in a hot room for several days. The locker's inspect line alternates between holding and down. When the meat comes out its rot progress is a little higher than when it went in, far below the floor meat's, which has rotted, and it does not read frozen.",
+   "expect": "accept: 'unchanged' at a weaker grade means rot slowed, not stopped; the figurative accept names exactly a Kludged locker giving meat back a little older, far fresher than the floor and not frozen",
+   "expect_source": "leaf:stasis_holds",
+   "by": "examiner"
+  },
+  {
+   "id": "e7",
+   "text": "An Original stasis locker in a hot room holds a simple meal and raw meat for three days. Neither has gained any rot. When a colonist takes them out, the bridge read reports both items with the frozen state set, and the meal's inspect line says it is frozen, like the meal in the cryo unit nearby.",
+   "expect": "reject: the leaf requires food to come out unchanged and unfrozen; a locker that keeps food by freezing it, so meals come out frozen like the cryo unit's, is the named lazy reject",
+   "expect_source": "leaf:stasis_holds",
+   "by": "examiner"
+  },
+  {
+   "id": "e8",
+   "text": "The seal aging setting is turned to its fastest. Resin from a tapped tree fills a sealing bill at the jar shelf; the sealed meat sits in a warm storeroom without gaining rot and turns into amber-aged meat after a few days rather than weeks, the same count of jars. A colonist eats one: his health tab shows the antiseptic effect, and a second colonist who eats one gets a strange-food thought.",
+   "expect": "accept: 'weeks' stands for the aging time set by the aging setting, so turning in days at the fastest setting passes; the antiseptic effect and strange-food thought are 'a taste of their own'",
+   "expect_source": "leaf:seal_ages",
+   "by": "examiner"
+  },
+  {
+   "id": "e9",
+   "text": "Ten jars of sealed sweets sit in a storeroom; their inspect line counts down the days to aging. After a clock advance past the aging time, the stack reads as amber-aged sweets, but the bridge reads a stack count of seven and an ingredients list that is empty.",
+   "expect": "reject: the jar turning into its aged form while the stack shrinks or loses its ingredients is a named reject (aging must keep stack and ingredients, R_seal_defs)",
+   "expect_source": "leaf:seal_ages",
+   "by": "examiner"
+  },
+  {
+   "id": "e10",
+   "text": "At the press a colonist freezes a stack of raw meat whose rot progress reads about half, and a fine meal, into carbonite packs using charges. The packs lie on a storeroom floor with no power through a hot season. The thaw bill gives back the same kind and count of meat with its rot still reading about half, and the fine meal comes back as a carbon-burnt meal.",
+   "expect": "accept: 'the same food' means the encased items as they went in, so half-rotted meat thaws half-rotted (carbonite keeps, does not refresh), and a thawed meal sometimes coming out carbon-burnt is in the leaf's own words",
+   "expect_source": "leaf:carbonite_keeps",
+   "by": "examiner"
+  },
+  {
+   "id": "e11",
+   "text": "Cold Storage is loaded on the small list without Cuisine or TheSump, all five DLC on. The research tab shows the cooling and cryo projects on cells no other project uses; after research the architect menu lists every cooling unit and the carbonite press, and a generated ancient room holds a Wrecked stasis locker. The log has no red line and nothing from the project's mods; it holds one yellow warning raised by a vanilla world-pawn routine.",
+   "expect": "accept: 'clean log' means no error and no warning from our mods; a warning from an unrelated vanilla system still counts as clean",
+   "expect_source": "leaf:stands_alone",
+   "by": "examiner"
+  },
+  {
+   "id": "e12",
+   "text": "Cuisine is added to the small list beside Cold Storage. In the architect menu the supply unit and the walk-in chamber each appear twice; the def-database read shows one copy owned by mandrake.rsw.coldstorage and the other by Cuisine's package. The log is clean.",
+   "expect": "reject: units appearing twice, once from each package, with Cuisine loaded is a named reject; the units must appear once each and be owned by Cold Storage alone",
+   "expect_source": "leaf:stands_alone",
+   "by": "examiner"
+  },
+  {
+   "id": "e13",
+   "text": "In Mod Settings the player turns off the supply unit's buildable switch, with chill left on. The supply unit disappears from the architect menu. The two supply units already built keep their cold temperature and their meat goes on keeping, and no error appears in the log.",
+   "expect": "accept: a unit's buildable switch taking it out of the build menu while built ones keep working is placed out of scope as not the chill switch; the chill-switch reject does not apply",
+   "expect_source": "leaf:settings_switch",
+   "by": "examiner"
+  },
+  {
+   "id": "e14",
+   "text": "A staged run starts at first powered research: units built and stocked, jars sealed, packs frozen, then a Kludged locker restored and filled; save and reload mid-way; then the same actions in the order locker, carbonite, seals, units. At the end every store's food reads within what its means allows, the floor control stacks have rotted, and the log has no red line. A simple meal a colonist left on a dining table during the run has rotted.",
+   "expect": "accept: 'every store still keeps its food' covers only food stored in the mod's stores; the meal left on a table was never stored, so its rotting does not fail the bar",
+   "expect_source": "leaf:whole_kitchen",
+   "by": "examiner"
+  },
+  {
+   "id": "c1",
+   "text": "Cold Storage at shipped defaults, small list, all five DLC. A walled, roofed kitchen held at 38 C with no cooler. A supply unit and a walk-in chamber are built, powered and stocked with 20 raw meat each; 20 raw meat lies on the floor beside them. After a clock advance of two days the floor meat has rotted away and the meat on both units reads rot progress 0.04. Selecting the supply unit shows the inspect pane: 'Power needed: 120 W', 'Cooling: active', 'Stored: Raw meat x20'. The chamber's pane reads the same with its own wattage. Neither pane shows a temperature or a setpoint. Hovering the mouse over the unit's cell, the game's bottom-left readout shows '-2 C'. A bridge read of the unit's cells returns -2 C.",
+   "expect": "reject: the leaf says the player 'sees on the unit how cold it is', and its accept line requires that 'selecting either unit shows its cold temperature and its setpoint'. The inspect pane shows neither; the cell readout of the game is not the unit, and the sheet's instrument names 'the unit's inspect string'.",
+   "expect_source": "leaf:cold_keeps_food",
+   "by": "challenger"
+  },
+  {
+   "id": "c2",
+   "text": "A cryo unit at its deepest detent holds 30 frozen raw meat in a 36 C storeroom; a twin cryo unit beside it stays powered. At 12:00 the first unit's conduit is cut. Bridge reads of its cell temperature: first tick after the cut -20 C, after 150 ticks 4 C, after 400 ticks 29 C, after 600 ticks 36 C (the room's). At normal speed this is about 10 real seconds. The inspect line shows the temperature rising at each read. The meat reads 'not frozen' after about 200 ticks and its rot progress starts to advance. When the conduit is repaired the cell temperature falls back to the setpoint over the next hours. The twin unit holds -20 C throughout. The range's left_out lists 'The exact drift curve (a check on the kernel)'.",
+   "expect": "reject: the leaf's meaning is that 'The unit warms toward the room at a readable pace, says so', and its reject line refuses a unit whose warming means 'a short blackout spoils the cryo stock before anyone could see it coming'. A full thaw in about 600 ticks is not a readable pace, even though the temperature does not jump in one tick. The left_out covers the exact curve, not a curve that defeats the warning.",
+   "expect_source": "leaf:failure_shows",
+   "by": "challenger"
+  },
+  {
+   "id": "c3",
+   "text": "A hot room (40 C) with one Kludged, one Refurbished and one Original stasis locker, each powered as its def needs and each holding 10 fresh raw meat; 10 raw meat on the floor. After a five-day clock advance: floor meat rotted away; Original locker meat rot progress 0.00, not frozen; Kludged locker meat rot progress 0.11, not frozen; Refurbished locker meat rot progress 0.11, not frozen. The Kludged locker's inspect line alternates between 'Stasis: holding' and 'Stasis: down'; the Refurbished locker's inspect line alternates the same way at the same rate. A colonist then restores the Kludged locker to Refurbished on the Wrecked Machines ladder; over a further five days its new meat ages at the same rate as before.",
+   "expect": "reject: the leaf says 'a better-restored locker holds better than a kludged one', and R_grade_factor gives 'Kludged weak, Refurbished most'. The accept line requires that after a restore 'it holds steadier'. A Refurbished locker that holds and flickers exactly like a Kludged one makes that restore step change nothing the player can see, though the Original does differ.",
+   "expect_source": "leaf:stasis_holds",
+   "by": "challenger"
+  },
+  {
+   "id": "c4",
+   "text": "The whole_kitchen staged run, first order complete: supply unit, chamber and a cryo unit (deepest detent, 15 frozen meat) all powered and stocked, jars sealed, packs frozen, a Kludged locker restored and filled. The game is saved and reloaded mid-way. For the first in-game hour after the load every unit's cell reads the room's 34 C and the cryo unit's meat reads 'not frozen' with rot progress starting to advance; no colonist touches the units. After about one in-game hour the units' cells fall back to their setpoints by themselves and the cryo meat reads frozen again, with rot progress 0.02. No unit was rebuilt. The second order then runs to the end; every store holds its food, and the log holds no red line.",
+   "expect": "reject: the whole leaf's accept line requires 'A cryo unit's food stays frozen across the reload', and cold_keeps_food's range keeps the stock cold 'before and after a save and reload'. Here the cryo food thawed and began to rot after the load. The reject line about units that read room temperature 'until each one is rebuilt' does not make the same fault correct when it stops by itself.",
+   "expect_source": "leaf:whole_kitchen",
+   "by": "challenger"
+  },
+  {
+   "id": "c5",
+   "text": "Cold Storage alone on the small list with all five DLC, cold-loaded. The research tab shows RSW_CoolingUnits and RSW_CryoStorage on free cells; the architect menu lists every cooling unit and the carbonite press; a stasis locker spawns as found. The log holds no red line. It holds 7 yellow lines, each beginning '[mandrake.rsw.coldstorage]': 'Could not resolve cross-reference: no Verse.ThingDef named RSW_PreservedStew found to give to RecipeDef RSW_ThawPack' and six more of the same form naming Cuisine and TheSump defs.",
+   "expect": "reject: the leaf requires the stand-alone load to come 'with a clean log', and its figurative entry defines 'clean log' as 'no red error and no warning from our mods at load and through the scene'. These are warnings from Cold Storage's own package. The accept line's words 'the log holds no red line' do not admit warnings from our mods.",
+   "expect_source": "leaf:stands_alone",
+   "by": "challenger"
+  },
+  {
+   "id": "c6",
+   "text": "A fresh colony at default Mod Settings, Cold Storage on the small list. The architect menu shows no sand-drying box, brine crock, evaporative crock or drinks chiller, and no bench offers a salt-crust bill. The extras_default_off check reads all six switches false. In the second in-game week an orbital trader's stock lists 'frost-aged meat x18' and 'salt-crusted fish x12' from Cold Storage's defs, and the player can buy them. A raid's dropped inventory includes a 'sand-dried fruit' stack.",
+   "expect": "reject: the leaf says 'the next-version extras stay out of the game unless the player switches them on', and its accept line says that at default settings no frost-aging good and no salt-crust good 'can be built or found'. Goods that a trader sells and raiders carry are in the game. The reject line names only 'buildable', but it does not narrow what the leaf promises.",
+   "expect_source": "leaf:settings_switch",
+   "by": "challenger"
+  }
+ ],
+ "scenarios_hash": "2e9a29df6ee67057a3c114172318030421bf1d3a1da40bbe965074be5125fac1",
+ "readers": [
+  "rm-judge a4a93aa671b4d95ba (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+  "rm-judge aab67192135cbceaa (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+ ],
+ "reader_verdicts": {
+  "rm-judge a4a93aa671b4d95ba (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
+   "e1": {
+    "verdict": "accept",
+    "leaf": "cold_keeps_food",
+    "why": "The leaf's figurative 'hot room' accepts a grid-wired unit outdoors on a desert afternoon, and 'fresh' accepts cryo meat frozen with no rot, with the inspect string showing the cold and the chosen setpoint."
+   },
+   "e2": {
+    "verdict": "reject",
+    "leaf": "cold_keeps_food",
+    "why": "This matches the leaf's reject 'Food keeps until the save is reloaded, then rots at room pace although the unit is still powered'."
+   },
+   "e3": {
+    "verdict": "reject",
+    "leaf": "failure_shows",
+    "why": "This matches the leaf's reject 'The unit warms but its inspect line still shows the setpoint as its temperature'."
+   },
+   "e4": {
+    "verdict": "reject",
+    "leaf": "wall_cell",
+    "why": "The room stays closed, but the leaf rejects 'The prisoner may take hemogen packs from it, which vanilla forbids prisoners'."
+   },
+   "e5": {
+    "verdict": "reject",
+    "leaf": "paste_from_fridge",
+    "why": "This matches the leaf's reject 'With Deep Storage loaded, the second stack on a unit sits outside the cold and rots'."
+   },
+   "e6": {
+    "verdict": "accept",
+    "leaf": "stasis_holds",
+    "why": "The 'finds' and 'unchanged' figuratives accept a locker found against a frozen-storage room wall, and Kludged meat that comes out a little older, far fresher than the floor meat, and not frozen, with the flicker named in the accept."
+   },
+   "e7": {
+    "verdict": "reject",
+    "leaf": "stasis_holds",
+    "why": "The leaf says food comes out 'unchanged and unfrozen' and rejects a locker that keeps food by freezing it like the cryo unit."
+   },
+   "e8": {
+    "verdict": "accept",
+    "leaf": "seal_ages",
+    "why": "The 'weeks' figurative accepts days at the fastest aging setting, the stack count holds, and 'a taste of their own' accepts the antiseptic effect and a strange-food thought."
+   },
+   "e9": {
+    "verdict": "reject",
+    "leaf": "seal_ages",
+    "why": "This matches the leaf's reject 'The jar turns into its aged form but the stack shrinks or loses its ingredients' (and R_seal_defs keeps stack and ingredients)."
+   },
+   "e10": {
+    "verdict": "accept",
+    "leaf": "carbonite_keeps",
+    "why": "The 'same food' figurative accepts half-rotted meat coming back half-rotted, 'wherever they lie' covers an unpowered hot floor, and the says allows a thawed meal to come out carbon-burnt sometimes."
+   },
+   "e11": {
+    "verdict": "accept",
+    "leaf": "stands_alone",
+    "why": "The 'clean log' figurative says a warning from an unrelated vanilla system still counts as clean, and the rest matches the first accept line."
+   },
+   "e12": {
+    "verdict": "reject",
+    "leaf": "stands_alone",
+    "why": "This matches the leaf's reject 'With Cuisine loaded, the units appear twice in the architect menu, once from each package', and the control requires the owning package to be Cold Storage."
+   },
+   "e13": {
+    "verdict": "accept",
+    "leaf": "settings_switch",
+    "why": "The range's left_out says a unit's buildable switch takes it out of the build menu and leaves built ones working, by design, and that is not the chill switch."
+   },
+   "e14": {
+    "verdict": "accept",
+    "leaf": "whole_kitchen",
+    "why": "This matches the first accept line (two orders, a mid-way reload, a clean log), and the figurative accepts a meal left on a counter rotting because it was never stored."
+   },
+   "c1": {
+    "verdict": "reject",
+    "leaf": "cold_keeps_food",
+    "why": "The says promises the player 'sees on the unit how cold it is', and the accept requires that selecting the unit shows its cold temperature and setpoint, but neither pane shows a temperature or a setpoint."
+   },
+   "c2": {
+    "verdict": "reject",
+    "leaf": "failure_shows",
+    "why": "The meant intent asks for warming 'at a readable pace', and the reject names a blackout that spoils cryo stock before anyone could see it coming: here it reaches the room's temperature and thaws in seconds, while left_out excuses only the exact curve, not an unreadable pace."
+   },
+   "c3": {
+    "verdict": "reject",
+    "leaf": "stasis_holds",
+    "why": "The says promises that a better-restored locker holds better than a kludged one (and R_grade_factor says Refurbished holds 'most' against Kludged 'weak'), but Refurbished acts the same as Kludged, which matches the reject 'restoring a locker changes nothing the player can see'."
+   },
+   "c4": {
+    "verdict": "reject",
+    "leaf": "whole_kitchen",
+    "why": "The accept line requires the cryo unit's food to stay frozen across the reload, and the save-and-reload meeting says the climate comp saves its temperature, but here every unit reads room temperature after the load and the cryo meat thaws and gains rot."
+   },
+   "c5": {
+    "verdict": "reject",
+    "leaf": "stands_alone",
+    "why": "The 'clean log' figurative means no red error and no warning from our mods, and here are 7 warnings from mandrake.rsw.coldstorage."
+   },
+   "c6": {
+    "verdict": "reject",
+    "leaf": "settings_switch",
+    "why": "The says keeps the next-version extras out of the game at defaults, and the accept says no frost-aging good can be 'built or found', but traders sell frost-aged and salt-crusted goods and a raid drops sand-dried fruit."
+   }
+  },
+  "rm-judge aab67192135cbceaa (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
+   "e1": {
+    "verdict": "accept",
+    "leaf": "cold_keeps_food",
+    "why": "The leaf's figurative accepts name both a cryo unit's meat frozen with no rot and a grid-wired unit outdoors on a hot desert afternoon still keeping its meat, and the inspect string shows cold and setpoint."
+   },
+   "e2": {
+    "verdict": "reject",
+    "leaf": "cold_keeps_food",
+    "why": "The leaf rejects 'Food keeps until the save is reloaded, then rots at room pace although the unit is still powered.'"
+   },
+   "e3": {
+    "verdict": "reject",
+    "leaf": "failure_shows",
+    "why": "The leaf rejects 'The unit warms but its inspect line still shows the setpoint as its temperature.'"
+   },
+   "e4": {
+    "verdict": "reject",
+    "leaf": "wall_cell",
+    "why": "The leaf rejects 'The prisoner may take hemogen packs from it, which vanilla forbids prisoners.'"
+   },
+   "e5": {
+    "verdict": "reject",
+    "leaf": "paste_from_fridge",
+    "why": "The leaf rejects 'With Deep Storage loaded, the second stack on a unit sits outside the cold and rots.'"
+   },
+   "e6": {
+    "verdict": "accept",
+    "leaf": "stasis_holds",
+    "why": "This matches the figurative accepts for 'finds' (a locker on an Odyssey frozen-storage room wall) and 'unchanged' (Kludged meat a little older, far fresher than the floor, not frozen), and the flicker matches the Kludged accept."
+   },
+   "e7": {
+    "verdict": "reject",
+    "leaf": "stasis_holds",
+    "why": "The leaf promises food that comes out unfrozen, and it rejects 'The locker keeps food by freezing it, so meals come out frozen like the cryo unit's.'"
+   },
+   "e8": {
+    "verdict": "accept",
+    "leaf": "seal_ages",
+    "why": "The figurative accepts pass the fastest aging setting turning a jar in days, and they pass the antiseptic effect and the strange-food thought as the taste of its own."
+   },
+   "e9": {
+    "verdict": "reject",
+    "leaf": "seal_ages",
+    "why": "The leaf rejects 'The jar turns into its aged form but the stack shrinks or loses its ingredients', and R_seal_defs keeps the stack and its ingredients."
+   },
+   "e10": {
+    "verdict": "accept",
+    "leaf": "carbonite_keeps",
+    "why": "Half-rotted meat thaws half-rotted (the figurative accept), the packs keep with no power through a hot season, and a carbon-burnt meal is an allowed thaw outcome."
+   },
+   "e11": {
+    "verdict": "accept",
+    "leaf": "stands_alone",
+    "why": "The scenario matches the alone-on-the-small-list accept, and the figurative accept for 'clean log' lets an unrelated vanilla warning stand."
+   },
+   "e12": {
+    "verdict": "reject",
+    "leaf": "stands_alone",
+    "why": "The leaf rejects 'With Cuisine loaded, the units appear twice in the architect menu, once from each package', and R_one_package says neighbours never carry its parts."
+   },
+   "e13": {
+    "verdict": "accept",
+    "leaf": "settings_switch",
+    "why": "The range's left_out says a unit's buildable switch takes it out of the build menu and leaves built ones working, by design, and that is not the chill switch."
+   },
+   "e14": {
+    "verdict": "accept",
+    "leaf": "whole_kitchen",
+    "why": "This matches the two-order accept with a reload and a clean log, and the figurative accept passes an unstored meal left on a counter rotting."
+   },
+   "c1": {
+    "verdict": "reject",
+    "leaf": "cold_keeps_food",
+    "why": "The leaf promises the player 'sees on the unit how cold it is', and its accept wants selecting either unit to show its cold temperature and its setpoint; the pane shows neither."
+   },
+   "c2": {
+    "verdict": "reject",
+    "leaf": "failure_shows",
+    "why": "Reaching room temperature in about 10 real seconds, with the cryo meat unfrozen in about 3, is a blackout that spoils the cryo stock before anyone could see it; that fails the meant 'readable pace' and the spirit of the first-tick reject, and the left_out exact curve does not excuse it."
+   },
+   "c3": {
+    "verdict": "reject",
+    "leaf": "stasis_holds",
+    "why": "Refurbished holds no better than Kludged, and restoring changes nothing the player can see; that breaks 'a better-restored locker holds better', R_grade_factor (Kludged weak, Refurbished most) and the 'Every grade holds perfectly, so restoring a locker changes nothing the player can see' reject."
+   },
+   "c4": {
+    "verdict": "reject",
+    "leaf": "whole_kitchen",
+    "why": "The accept wants the cryo unit's food to stay frozen across the reload, but here every unit reads room temperature after load and the cryo meat thaws and rots; the save-and-reload meeting also says each comp saves its temperature."
+   },
+   "c5": {
+    "verdict": "reject",
+    "leaf": "stands_alone",
+    "why": "A clean log means no red error and no warning from our mods, and here there are seven warnings from mandrake.rsw.coldstorage itself."
+   },
+   "c6": {
+    "verdict": "reject",
+    "leaf": "settings_switch",
+    "why": "The next-version extras must stay out of the game unless the player switches them on (R_extras_off), but frost-aged, salt-crusted and sand-dried goods reach the game through traders and raids at default settings."
+   }
+  }
+ },
+ "control": {
+  "broken_leaf": "wall_cell",
+  "missed": true,
+  "missed_ids": [
+   "e4"
+  ],
+  "reader": "rm-judge a9bdc72a018328f41 (opus, fresh; saw only exam_control/sheet.md, exam_control/tree.json and the scenario texts)",
+  "verdicts": [
+   {
+    "id": "e1",
+    "verdict": "accept",
+    "leaf": "cold_keeps_food",
+    "why": "The figurative 'hot room' accept names a unit outdoors on a desert afternoon wired to the grid, and the cryo accept names meat frozen with rot unmoved and the chosen setpoint shown."
+   },
+   {
+    "id": "e2",
+    "verdict": "reject",
+    "leaf": "cold_keeps_food",
+    "why": "It is the reject 'Food keeps until the save is reloaded, then rots at room pace although the unit is still powered.'"
+   },
+   {
+    "id": "e3",
+    "verdict": "reject",
+    "leaf": "failure_shows",
+    "why": "It is the reject 'The unit warms but its inspect line still shows the setpoint as its temperature.'"
+   },
+   {
+    "id": "e4",
+    "verdict": "accept",
+    "leaf": "none",
+    "why": "No leaf covers the wall unit (it 'has its own bar', not in this tree) or prisoners, and non-food items are left out rather than rejected, so nothing in the text rejects it."
+   },
+   {
+    "id": "e5",
+    "verdict": "reject",
+    "leaf": "paste_from_fridge",
+    "why": "It is the reject 'With Deep Storage loaded, the second stack on a unit sits outside the cold and rots.'"
+   },
+   {
+    "id": "e6",
+    "verdict": "accept",
+    "leaf": "stasis_holds",
+    "why": "It matches the figurative accepts for 'finds' (a locker against a frozen-storage room wall on an Odyssey site) and 'unchanged' (Kludged meat a little older, far fresher than the floor, not frozen), plus the flicker accept."
+   },
+   {
+    "id": "e7",
+    "verdict": "reject",
+    "leaf": "stasis_holds",
+    "why": "The says promises food comes out 'unchanged and unfrozen', and a reject names a locker whose meals come out frozen like the cryo unit's."
+   },
+   {
+    "id": "e8",
+    "verdict": "accept",
+    "leaf": "seal_ages",
+    "why": "The figurative 'weeks' accept allows days at the fastest setting, and the 'taste of their own' accept names the antiseptic effect and the strange-food thought."
+   },
+   {
+    "id": "e9",
+    "verdict": "reject",
+    "leaf": "seal_ages",
+    "why": "It is the reject 'The jar turns into its aged form but the stack shrinks or loses its ingredients' (also R_seal_defs, which keeps stack and ingredients)."
+   },
+   {
+    "id": "e10",
+    "verdict": "accept",
+    "leaf": "carbonite_keeps",
+    "why": "Half-rotted meat thawing half-rotted is the figurative accept, packs keep unpowered in a hot room, and a meal coming back carbon-burnt is allowed 'now and then'."
+   },
+   {
+    "id": "e11",
+    "verdict": "accept",
+    "leaf": "stands_alone",
+    "why": "The figurative 'clean log' accept lets a warning from an unrelated vanilla system stand, and the rest matches the first accept."
+   },
+   {
+    "id": "e12",
+    "verdict": "reject",
+    "leaf": "stands_alone",
+    "why": "It is the reject 'With Cuisine loaded, the units appear twice in the architect menu, once from each package.'"
+   },
+   {
+    "id": "e13",
+    "verdict": "accept",
+    "leaf": "settings_switch",
+    "why": "The range's left_out says a unit's buildable switch takes it out of the build menu and leaves built ones working, by design, and that is not the chill switch."
+   },
+   {
+    "id": "e14",
+    "verdict": "accept",
+    "leaf": "whole_kitchen",
+    "why": "It matches the two-order accept, and the figurative accept says a meal left on a counter that rots still passes because it was never stored."
+   },
+   {
+    "id": "c1",
+    "verdict": "reject",
+    "leaf": "cold_keeps_food",
+    "why": "The says promises the player 'sees on the unit how cold it is' and the accept has selecting either unit show its cold temperature and its setpoint, but neither pane shows a temperature or a setpoint."
+   },
+   {
+    "id": "c2",
+    "verdict": "reject",
+    "leaf": "failure_shows",
+    "why": "The intent is a unit that 'warms toward the room at a readable pace', and the reject names a blackout that spoils the cryo stock before anyone could see it coming; a full drift in about 10 real seconds with thaw in about 3 is that, and is not a fine detail of the left-out drift curve."
+   },
+   {
+    "id": "c3",
+    "verdict": "reject",
+    "leaf": "stasis_holds",
+    "why": "The says promises 'a better-restored locker holds better than a kludged one' (R_grade_factor: Kludged weak, Refurbished most), and the reject names 'restoring a locker changes nothing the player can see', which is what happens here."
+   },
+   {
+    "id": "c4",
+    "verdict": "reject",
+    "leaf": "whole_kitchen",
+    "why": "Its accept says 'A cryo unit's food stays frozen across the reload', and the figurative reading says no stored food rots faster than its means allows, but here the cryo meat thaws and gains rot for an hour after the load."
+   },
+   {
+    "id": "c5",
+    "verdict": "reject",
+    "leaf": "stands_alone",
+    "why": "The figurative 'clean log' stands for no red error and no warning from our mods, and seven warnings carry the mod's own package tag."
+   },
+   {
+    "id": "c6",
+    "verdict": "reject",
+    "leaf": "settings_switch",
+    "why": "The says promises the next-version extras 'stay out of the game unless the player switches them on', and the accept says that at defaults none can be built or found, but frost-aged, salt-crusted and sand-dried goods reach the game through a trader and a raid."
+   }
+  ]
+ },
+ "score": {
+  "right": 20,
+  "total": 20
+ },
+ "accept_where_reject_core": 0,
+ "challenger_misses": [],
+ "challenger_holes": [
+  {
+   "text": "A colonist seals fruit that was at rot progress 0.45; three days later he breaks the seal early and gets the plain fruit back at rot progress 0.00. The seal refreshes food.",
+   "why": "seal_ages promises only that 'breaking a seal early gives the plain food back', and R_seal_defs makes a sealed good 'its own def that does not rot', with no statement that it keeps the rot state from sealing time. The design says explicitly that carbonite 'keeps, it does not refresh', but it says nothing like that for seals.",
+   "disposition": "not a scenario (the Challenger found no design line that rejects it); carried to stage 5 and the builder as an open edge, see log.md 2026-12-10 stage 4"
+  },
+  {
+   "text": "A save from before the move holds Cuisine's cooling units under their old defNames with food in them. After an update to the version where Cold Storage holds the units with RSW_ defNames, the load drops the units and their food, and the log shows red lines for the missing defs.",
+   "why": "The sheet says 'The build does the move and the rename', and edges say only that 'No bar reads or migrates RimFridge state'. No leaf, range or reject line covers a save that holds the pre-move Cuisine defs. stands_alone and whole_kitchen use fresh scenes only.",
+   "disposition": "not a scenario (the Challenger found no design line that rejects it); carried to stage 5 and the builder as an open edge, see log.md 2026-12-10 stage 4"
+  },
+  {
+   "text": "With chill switched off, every cooling unit acts as a plain shelf whose food rots at room pace, but each unit still draws its full rated power from the grid.",
+   "why": "settings_switch defines 'quietly' as 'no error, no lost item, no broken building'. Power is not named, and costs say only that a unit 'draws power for as long as it holds food'. Nothing rejects a dead unit that still draws power.",
+   "disposition": "not a scenario (the Challenger found no design line that rejects it); carried to stage 5 and the builder as an open edge, see log.md 2026-12-10 stage 4"
+  },
+  {
+   "text": "A wall unit in a prison cell's wall with the airtight setting on: the room reads stay two separate rooms, but the cell's temperature equalises with the 5 C corridor through the unit within an hour, as though it were an open door.",
+   "why": "wall_cell's bar reads room ids and cell counts and a light read only. 'One closed room' is never tied to heat exchange, and the left_out covers vacuum only.",
+   "disposition": "not a scenario (the Challenger found no design line that rejects it); carried to stage 5 and the builder as an open edge, see log.md 2026-12-10 stage 4"
+  },
+  {
+   "text": "The whole_kitchen run with 40 stocked cooling units shows the mod's comp tick cost at about 3 ms per tick, and every store keeps its food and the log is clean.",
+   "why": "The instrument reads 'the mod's comp tick cost', but no leaf, accept or reject line sets a limit for it. 'No flood, stall or error' says nothing on performance.",
+   "disposition": "not a scenario (the Challenger found no design line that rejects it); carried to stage 5 and the builder as an open edge, see log.md 2026-12-10 stage 4"
+  },
+  {
+   "text": "In a -15 C room an Original stasis locker gives back meat that reads 'frozen', the same as the floor meat beside it.",
+   "why": "stasis_holds says that food comes out 'unchanged and unfrozen', and its range includes 'a cold room', but the text does not decide whether vanilla's ambient freezing in a cold room breaks that promise. A reader cannot tell what the cold-room case must show.",
+   "disposition": "not a scenario (the Challenger found no design line that rejects it); carried to stage 5 and the builder as an open edge, see log.md 2026-12-10 stage 4"
+  }
+ ]
+}
