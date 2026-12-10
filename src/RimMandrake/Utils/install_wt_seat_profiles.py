@@ -356,9 +356,7 @@ def seat_model(seat):
         sys.path.insert(0, _RL_DIR)
     import seat_model as SEAT_M
     if SEAT_M.seat_for_schedule_key(seat) is not None:
-        stored = SEAT_M.probe_seat(seat)
-        if stored.kind == "value":
-            model = stored.value["model"]
+        model = SEAT_M.read_seat(seat)["model"]
     import role_launch
     return role_launch.launch_model(model)
 

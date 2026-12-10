@@ -1480,6 +1480,8 @@ def t_the_role_schedule_reads_the_store(tmp):
         # Step role-caps: the role caps are store rows too; with them missing the schedule stops cleanly.
         refused(S.SettingMissing, lambda: D.load_schedule(), "role_schedule.roles.")
         S.migrate("role-caps", root=stage, p=db)
+        refused(S.SettingMissing, lambda: D.load_schedule(), "seat_windows.")
+        S.migrate("seat-window-models", root=stage, p=db)
         store_sch = D.load_schedule()
         for d in PRODUCTION_DECLARATIONS.values():
             if d.step in ("role-schedule", "role-caps"):
@@ -1910,6 +1912,7 @@ def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
         S.migrate("slot-allocator", root=stage, p=db)
         S.migrate("role-schedule", root=stage, p=db)
         S.migrate("role-caps", root=stage, p=db)
+        S.migrate("seat-window-models", root=stage, p=db)
         S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         file_replay = _run_slot_replay(old_rules, t0)
         store_replay = _run_slot_replay(SA.load_rules(), t0)
@@ -2006,6 +2009,7 @@ def t_each_group_3_step_has_a_tested_undo(tmp):
         # Step 7: role-schedule undo (verify mutated settings change decisions before undo!)
         S.migrate("role-schedule", root=stage, p=db)
         S.migrate("role-caps", root=stage, p=db)
+        S.migrate("seat-window-models", root=stage, p=db)
         S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         baseline_disp = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
         S.set_values({

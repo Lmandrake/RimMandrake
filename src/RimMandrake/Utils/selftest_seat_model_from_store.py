@@ -297,6 +297,9 @@ def t_unknown_seat_model_or_effort_is_refused_by_name():
 def t_unreadable_store_fails_closed_at_launch():
     import control as C
     import control_settings as CS
+    import dispatcher as DP
+    import effort as EF
+    import install_wt_seat_profiles as W
     import seat_model as SM
     import seat_restart as SR
 
@@ -337,6 +340,36 @@ def t_unreadable_store_fails_closed_at_launch():
         check(rs.returncode != 0 and not os.path.exists(sl_out) and bool((rs.stderr or "").strip()),
               "seat_loop.sh fails closed on %s store without launching stale model" % label,
               (rs.returncode, os.path.exists(sl_out), rs.stderr))
+
+    # Unmigrated seat-window-models rows: every reader stops with SettingMissing (no fallback to a default).
+    unmigrated = os.path.join(TMP, "unmigrated_seat_models.db")
+    if os.path.exists(unmigrated):
+        os.unlink(unmigrated)
+    C.init(unmigrated, seed_settings=False)
+    CS.seed_fixture_store(unmigrated, steps=["role-schedule", "role-caps", "slot-allocator", "steering-restart"])
+    with patch.dict(os.environ, {"RM_CONTROL_DB": unmigrated}), \
+            patch.object(SR, "hard_stop_reason", lambda: None):
+        readers = (
+            ("seat_model.read_seat", lambda: SM.read_seat("conductor", p=unmigrated)),
+            ("seat_model.read_seat_effort", lambda: SM.read_seat_effort("conductor", p=unmigrated)),
+            ("dispatcher.load_schedule", lambda: DP.load_schedule()),
+            ("seat_restart.relaunch_argv",
+             lambda: SR.relaunch_argv("BENCH", {"session_name": "CONDUCTOR", "clone": TMP, "kind": "conductor"})),
+            ("dispatcher.recover",
+             lambda: DP.recover({"clone": TMP, "seat": "BENCH", "session_name": "CONDUCTOR", "model": "sonnet"},
+                                "sid-1", "wake",
+                                runner=lambda a, **k: subprocess.CompletedProcess(a, 0, "", ""))),
+            ("effort.floor", lambda: EF.floor(window="conductor")),
+            ("install_wt_seat_profiles.seat_model", lambda: W.seat_model("BENCH")),
+        )
+        for rname, fn in readers:
+            got_miss = None
+            try:
+                fn()
+            except CS.SettingMissing as exc:
+                got_miss = str(exc)
+            check(got_miss is not None and "seat_windows." in got_miss,
+                  "%s raises SettingMissing when seat-window-models is missing" % rname, got_miss)
 
 
 def t_mod_model_pins_and_non_seat_windows_stay_unchanged():

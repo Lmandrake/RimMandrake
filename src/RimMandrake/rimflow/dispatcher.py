@@ -262,10 +262,7 @@ def load_schedule(path=None):
         names = [name for name in CS.DECLARATIONS if name.startswith("role_schedule.seat_restart.bench.backstop_quiet_")]
         for name, value in CS.read_snapshot(names).items():
             sch["seat_restart"]["seats"]["BENCH"][name.rsplit(".", 1)[1]] = value
-        try:
-            sch = CS.overlay_step("seat-window-models", sch, source=_SCHED_SOURCE)
-        except CS.SettingMissing:
-            pass
+        sch = CS.overlay_step("seat-window-models", sch, source=_SCHED_SOURCE)
     missing = [k for k in REQUIRED_KEYS if k not in sch]
     caps = sch.get("caps")
     if isinstance(caps, dict):
@@ -1480,10 +1477,9 @@ def recover(cfg, session_id, msg, runner=subprocess.run):
     window = seat.lower() if seat.lower() in EF.WINDOWS else None
     import seat_model as SEAT_M
     if SEAT_M.seat_for_schedule_key(seat) is not None:
-        stored = SEAT_M.probe_seat(seat)
-        if stored.kind == "value":
-            model = stored.value["model"]
-            effort_lvl = stored.value["effort"]
+        stored = SEAT_M.read_seat(seat)
+        model = stored["model"]
+        effort_lvl = stored["effort"]
     eff = EF.level(model, lvl=effort_lvl, window=window)
     argv = [a.format(claude=claude_exe(), clone=cfg["clone"], session_id=session_id, name=cfg.get("session_name") or "",
                      model=model, effort=eff, message=msg)

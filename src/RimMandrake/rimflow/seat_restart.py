@@ -1282,10 +1282,9 @@ def relaunch_argv(seat, cfg, why="ticket ended", gen=None):
     window = seat.lower() if seat.lower() in EF.WINDOWS else None    # the tile's own level (seat_effort's rule)
     import seat_model as SEAT_M
     if SEAT_M.seat_for_schedule_key(seat) is not None:
-        stored = SEAT_M.probe_seat(seat)
-        if stored.kind == "value":
-            model = stored.value["model"]
-            effort_lvl = stored.value["effort"]
+        stored = SEAT_M.read_seat(seat)
+        model = stored["model"]
+        effort_lvl = stored["effort"]
     return ([BOUNDED.format(clone=cfg["clone"]), "--dangerously-skip-permissions", "--name", label,
              "--model", model] + EF.effort_args(model, lvl=effort_lvl, window=window)
             + ["--remote-control", label,

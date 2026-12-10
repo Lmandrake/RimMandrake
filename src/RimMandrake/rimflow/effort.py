@@ -21,6 +21,7 @@ Every launch passes `effort_args(model)` (or `--effort` with `level(model)`); la
 reads every launch in the tree and is red on one that does not.
 """
 import argparse
+import os
 import re
 import sys
 
@@ -64,17 +65,16 @@ def tier(model):
 
 def floor(model=None, window=None, floors=None):
     """-> the lowest level a launch of `model` (or the named `window`) may state; raises UnderFloor for an unknown
-    window. Store-managed seat windows read their current effort from the control store when migrated."""
+    window. Store-managed seat windows read their current effort from the control store."""
     if window is not None:
         if window not in WINDOWS:
             raise UnderFloor("window %r is not in the effort table's WINDOWS (%s)" % (window, ", ".join(sorted(WINDOWS))))
-        try:
-            import seat_model as SEAT_M
-            stored = SEAT_M.probe_seat_effort(window)
-            if stored.kind == "value":
-                return stored.value
-        except ImportError:
-            pass
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import seat_model as SEAT_M
+        if SEAT_M.seat_for_schedule_key(window) is not None:
+            return SEAT_M.read_seat_effort(window)
         return WINDOWS[window]
     floors = FLOORS if floors is None else floors
     return floors.get(tier(model) or "default", floors.get("default", FLOOR))

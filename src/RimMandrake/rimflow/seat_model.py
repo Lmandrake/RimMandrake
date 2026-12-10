@@ -23,7 +23,6 @@ if HERE not in sys.path:
 import control as C  # noqa: E402
 import control_settings as CS  # noqa: E402
 import effort as EF  # noqa: E402
-import probe_result as PR  # noqa: E402
 import role_launch as RL  # noqa: E402
 
 STEP = "seat-window-models"
@@ -148,26 +147,14 @@ def read_seat(seat, p=None):
     }
 
 
-def probe_seat(seat, p=None):
-    """-> probe_result.Answer: value(dict) when stored, empty() when unmigrated (SettingMissing); raises
-    SettingUnreadable / control.Unreadable on an unreadable store."""
-    try:
-        return PR.value(read_seat(seat, p=p))
-    except CS.SettingMissing:
-        return PR.empty()
-
-
-def probe_seat_effort(seat, p=None):
-    """-> probe_result.Answer: value(effort) when stored, empty() when unmigrated or not a store seat; raises
-    SettingUnreadable / control.Unreadable on an unreadable store."""
+def read_seat_effort(seat, p=None):
+    """-> the seat window's effort from the control store.
+    Always fails closed: raises SettingUnreadable / control.Unreadable on an unreadable store, and SettingMissing
+    before `control_settings.py migrate seat-window-models`."""
     canon = normalize_seat(seat)
     if canon is None:
-        return PR.empty()
-    key = SEATS[canon]["effort_setting"]
-    try:
-        return PR.value(CS.setting(key, p=p))
-    except CS.SettingMissing:
-        return PR.empty()
+        raise C.Refused("unknown seat %r; known seats: conductor (bench), messenger" % seat)
+    return CS.setting(SEATS[canon]["effort_setting"], p=p)
 
 
 def set_seat(seat, *, model=None, effort=None, why, owner_said=None, per_ruling=None, by_card=None, idem=None, p=None):
