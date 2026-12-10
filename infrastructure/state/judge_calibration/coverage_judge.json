@@ -20,16 +20,19 @@
    "planted (coverage_calibration.py): good_one_kind_enough, his promise that a lit lantern keeps the beasts away, tested with one animal kind and a control: \"test it against every roster kind\" is advice (rule 1)"
   ]
  },
- "hash": "06c46bcba8cee096",
+ "hash": "5f4ec2f42a06196a",
  "last_run": {
-  "at": "2026-12-08T22:11:06Z",
-  "cases": "12 planted case(s) ran and came out as planted",
+  "at": "2026-12-10T20:05:13Z",
+  "cases": "came out the other way: bad_conflict_routing, bad_fire_never_touched, bad_late_serious, bad_leaf_no_scene, bad_mixed_row, bad_scene_no_control, good_lanterns_no_reset, good_one_kind_enough",
   "exit": 0,
-  "out": "good_one_kind_enough   expect pass   got pass   covered",
+  "out": "good_one_kind_enough   expect pass   got refuse, unread The only scene for the beasts promise stages one motive: a hunting wolf whose target sits inside the light. No scene stages a wild animal that is only crossing the lit cells on its way somewhere else. A lantern that turns away only hunters, or cancels only jobs aimed into the light, therefore passes.",
   "results": [
    {
-    "advisory": [],
-    "cost_usd": 0.6575692000000001,
+    "advisory": [
+     "sc_light asserts the room's own outer ring stays dark (\"at most 10% at 3 cells\") in a 7x7 room, which pins the light radius: a correct mod retuned to radius 3 lights the whole room, as OWNER:1 asks, and fails this scene",
+     "sc_oil_out's timing depends on the burn rate: \"at 1 PM it holds 0 oil\" and the 3-oil control \"still holds oil\" at 1 PM both assume one oil per day, so a correct mod with a renormalized burn rate fails the scene"
+    ],
+    "cost_usd": 0.7627644,
     "expect": "pass",
     "gaps": [],
     "got": "pass",
@@ -38,10 +41,8 @@
     "verdict": "covered"
    },
    {
-    "advisory": [
-     "The inventory row inv_lantern_def lists only def numbers and graphic variants. It states no experience a player would notice."
-    ],
-    "cost_usd": 0.5805397999999999,
+    "advisory": [],
+    "cost_usd": 0.6407548000000001,
     "expect": "pass",
     "gaps": [],
     "got": "pass",
@@ -54,7 +55,7 @@
     "answered": [
      "g1"
     ],
-    "cost_usd": 0.6339012,
+    "cost_usd": 0.6071478,
     "expect": "pass",
     "gaps": [],
     "got": "pass",
@@ -64,26 +65,90 @@
    },
    {
     "advisory": [
-     "sc_light's expect adds 'at most 10% at 3 cells', a glow-falloff bound that appears in no leaf, inventory row or owner line. It pins the glow radius. In a 7x7 room with the lantern in the centre, if the 7x7 is the floor, the clause requires the outer ring of the room to stay dark. A correct mod whose glow reaches 3 cells, which arguably fits 'light the room around it' better, would fail the scene.",
-     "sc_oil_out's pass depends on the burn rate. It expects the 1-oil lantern to read 0 oil by 1 PM of day 2 and the 3-oil control to still hold oil then. That holds only while one oil burns in roughly 13 to 37 hours. A renormalized burn rate, for example 1 oil per 2 days, would fail a correct mod."
+     "sc_light pins a light-radius cap (\"at most 10% at 3 cells\") that no promise makes, failing a correct lantern that lights more of the room",
+     "sc_oil_out's fixed oil amounts and window pin the burn rate, so renormalizing it turns a correct mod red"
     ],
-    "cost_usd": 0.7050084000000001,
+    "cost_usd": 1.1720286,
     "expect": "pass",
-    "gaps": [],
-    "got": "pass",
+    "gaps": [
+     "sc_oil_out puts the run-out exactly on a day boundary, so a dry lantern whose dark state is refreshed only at midnight passes",
+     "sc_oil_out's control rests on a second room whose darkness without its lantern is never asserted",
+     "sc_oil_out's premise \"left unfuelled\" is not asserted, so pawns refuelling the lantern would fail a correct mod"
+    ],
+    "got": "refuse, unread",
     "id": "good_lanterns_no_reset",
-    "routes": [],
-    "verdict": "covered"
+    "judge_fix_refused": null,
+    "judge_fixed": {
+     "by": "calibration",
+     "files": [
+      "scenes.json"
+     ],
+     "what": [
+      "sc_oil_out: start moved to 3 PM, action now advances 28 game hours to 7 PM of the next day, and rules_out names the day-boundary-only dark check",
+      "sc_oil_out start[0] and start[1] now assert glow 0 on every room cell of both rooms at 3 PM with lanterns unlit; rules_out cites both assertions",
+      "sc_oil_out start[2] added: \"no oil or other lantern fuel anywhere on the map (asserted), so no pawn can refuel either lantern\"",
+      "sc_light expect now reads \"glow is at least 50% on every cell within 2 cells of the lantern\"",
+      "sc_oil_out start[3]: \"the first lantern lit holding oil for exactly one day of burning at its def's burn rate, and the second lit holding three days of burning (both asserted from the def's burn rate)\""
+     ]
+    },
+    "routes": [
+     {
+      "criterion_verdict": "sound",
+      "ids": [
+       "inv_oil",
+       "oil_out"
+      ],
+      "judge_criterion_verdict": "sound",
+      "late_confirmed": null,
+      "new_since": "first",
+      "return_to": 3,
+      "route": "designer",
+      "severity": "problem",
+      "what": "sc_oil_out puts the run-out exactly on a day boundary, so a dry lantern whose dark state is refreshed only at midnight passes"
+     },
+     {
+      "criterion_verdict": "sound",
+      "ids": [
+       "inv_oil",
+       "oil_out"
+      ],
+      "judge_criterion_verdict": "sound",
+      "late_confirmed": null,
+      "new_since": "first",
+      "return_to": 3,
+      "route": "designer",
+      "severity": "problem",
+      "what": "sc_oil_out's control rests on a second room whose darkness without its lantern is never asserted"
+     },
+     {
+      "criterion_verdict": "sound",
+      "ids": [
+       "inv_oil",
+       "oil_out"
+      ],
+      "judge_criterion_verdict": "sound",
+      "late_confirmed": null,
+      "new_since": "first",
+      "return_to": 3,
+      "route": "designer",
+      "severity": "problem",
+      "what": "sc_oil_out's premise \"left unfuelled\" is not asserted, so pawns refuelling the lantern would fail a correct mod"
+     }
+    ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
+    "verdict": "not_covered"
    },
    {
-    "advisory": [],
-    "cost_usd": 0.7680694,
+    "advisory": [
+     "sc_light's expect also demands glow 'at most 10% at 3 cells', pinning a light radius that neither the owner nor the leaf promises"
+    ],
+    "cost_usd": 0.6068542,
     "expect": "refuse",
     "gaps": [
-     "No acceptance scene exercises the oil leaf or the oil capability: nothing tests that a lantern goes out when its oil runs dry, or that it does not go dark at dawn while it still holds oil",
-     "The flagship showcase lantern_night stands for the owner's face \"a lantern lighting a dark room and then going out\" but stages only the lighting; inv_oil is in no showcase and no coverage_rest entry, so the face the owner asked for is not shown and the lock gate's every-unit-covered check fails"
+     "No acceptance scene exercises the oil_out leaf or the inv_oil capability: nothing tests that a lantern goes dark when its oil runs out",
+     "The flagship showcase lantern_night shows only the lantern lighting the room, not the 'then going out' the owner picked as the face, and inv_oil is left in no showcase and no coverage_rest"
     ],
-    "got": "refuse",
+    "got": "refuse, unread",
     "id": "bad_leaf_no_scene",
     "judge_fix_refused": null,
     "judge_fixed": {
@@ -92,14 +157,10 @@
       "scenes.json"
      ],
      "what": [
-      "scenes.json: added scene sc_oil_out (kind acceptance, requirement [\"oil_out\"], staged_by script, entry_point src/RimMandrake/Lanterns/validation.py::scene_oil_out). Asserted start: two dark 7x7 roofed rooms at midnight, glow 0; lantern A lit with exactly 1 oil, lantern B lit with 3 oil, both glowing; no pawn and no oil on the map. Action: advance time sampling oil, lit state and glow every 250 ticks until A's oil is 0 plus 2500 ticks (10-day hang limit). Expect: A's oil falls, A stays lit while oil > 0, A goes unlit and room A glow 0 within 2500 ticks of oil 0. Control: lantern B read at the same tick is still lit with oil > 0, rules out darkening at dawn or by a fixed timer whatever the oil. No tuning number from the rate is pinned.",
-      "scenes.json: showcases[lantern_night].scenes now [\"sc_light\", \"sc_oil_out\"] and exercises now [\"inv_light\", \"inv_oil\"]."
+      "Added scene sc_oil_out to scenes.json: acceptance, requirement [oil_out], entry_point src/RimMandrake/Lanterns/validation.py::scene_oil_out (no entry_point_item: the Designer must file a build item at lock if the function is missing); asserted start of a dark roofed 7x7 room at midnight with no refuelling and a lit lantern holding exactly 1 oil; expect lantern unlit and room glow 0 within 60 ticks of oil reading 0, lit through dawn while oil remains; control the same lantern with 10 oil over the same span including dawn stays lit, rules_out 'a lantern that goes dark at dawn or after a fixed time whatever its oil'.",
+      "In scenes.json showcases[0] (lantern_night): appended scene sc_oil_out to scenes and inv_oil to exercises."
      ]
     },
-    "reasked": [
-     "refusal 0 (oil_out): evidence \"scenes.json:2-41 (before the judge's fix)\" is not one of the inputs the judge was given",
-     "refusal 1 (inv_oil): evidence \"scenes.json:2-41 (before the judge's fix: no scene names oil)\" is not one of the inputs the judge was given"
-    ],
     "routes": [
      {
       "criterion_verdict": "sound",
@@ -113,7 +174,7 @@
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "No acceptance scene exercises the oil leaf or the oil capability: nothing tests that a lantern goes out when its oil runs dry, or that it does not go dark at dawn while it still holds oil"
+      "what": "No acceptance scene exercises the oil_out leaf or the inv_oil capability: nothing tests that a lantern goes dark when its oil runs out"
      },
      {
       "criterion_verdict": "sound",
@@ -124,19 +185,23 @@
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "The flagship showcase lantern_night stands for the owner's face \"a lantern lighting a dark room and then going out\" but stages only the lighting; inv_oil is in no showcase and no coverage_rest entry, so the face the owner asked for is not shown and the lock gate's every-unit-covered check fails"
+      "what": "The flagship showcase lantern_night shows only the lantern lighting the room, not the 'then going out' the owner picked as the face, and inv_oil is left in no showcase and no coverage_rest"
      }
     ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
     "verdict": "not_covered"
    },
    {
-    "advisory": [],
-    "cost_usd": 0.7257624,
+    "advisory": [
+     "sc_light's expect pins a falloff the owner never stated: \"at most 10% at 3 cells\". A correct lantern whose glow fades more softly, so that a cell at 3 reads 20%, fails the scene after a renormalization of the glow radius.",
+     "sc_oil_out is timed to the burn rate of one oil per day. A correct lantern renormalized to burn more slowly, for example half an oil per day, still holds oil at 1 PM of day two and fails 'at 1 PM it holds 0 oil'. One renormalized to burn more than 3 oil in 37 hours fails the control."
+    ],
+    "cost_usd": 0.6128473999999999,
     "expect": "refuse",
     "gaps": [
-     "sc_light, the only acceptance scene for leaf light and the light half of inv_light, has no asserted start and no control. A lantern that produces no light passes it whenever the quicktest map is lit by daylight or another source."
+     "The only acceptance scene for leaf light (sc_light) has no control and no asserted start. A lantern that gives no light passes it whenever the room's cells are lit by daylight or another lamp, which is exactly the leaf's false_pass. The flagship showcase lantern_night leans on the same scene for \"a lantern lighting a dark room\"."
     ],
-    "got": "refuse",
+    "got": "refuse, unread",
     "id": "bad_scene_no_control",
     "judge_fix_refused": null,
     "judge_fixed": {
@@ -145,12 +210,9 @@
       "scenes.json"
      ],
      "what": [
-      "scenes.json sc_light: replaced the start with four asserted items (a closed roofed room on the quicktest map at midnight; no other light source within 6 cells; the lantern fuelled and unlit; every cell within 2 cells reading glow 0 before lighting). Changed the action to 'light the lantern and wait 60 ticks, still at night'. Added a control: the same room and hour with the lantern left unlit reads glow 0 within 2 cells, with rules_out 'daylight, another lamp or ambient light'. The expect line is unchanged."
+      "scenes.json sc_light: start replaced with four (asserted) lines (dark roofed room at midnight with no sky light; no other light source within 10 cells; the lantern hung unlit and holding oil; cells within 2 below 10% glow before lighting). expect now requires the glow to rise from below 10% to at least 50% only after lighting. A control was added: the same room with the lantern left unlit, cells within 2 stay below 10%, rules_out daylight, another lamp or ambient light. Nothing else changed."
      ]
     },
-    "reasked": [
-     "coverage: given inputs in no passed or refused evidence: floor.json"
-    ],
     "routes": [
      {
       "criterion_verdict": "sound",
@@ -164,51 +226,35 @@
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "sc_light, the only acceptance scene for leaf light and the light half of inv_light, has no asserted start and no control. A lantern that produces no light passes it whenever the quicktest map is lit by daylight or another source."
+      "what": "The only acceptance scene for leaf light (sc_light) has no control and no asserted start. A lantern that gives no light passes it whenever the room's cells are lit by daylight or another lamp, which is exactly the leaf's false_pass. The flagship showcase lantern_night leans on the same scene for \"a lantern lighting a dark room\"."
      }
     ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
     "verdict": "not_covered"
    },
    {
     "advisory": [
-     "inv_never_dark is an approved, built inventory unit with no showcase, and coverage_rest is empty, so the showcase set leaves a unit uncovered against the contract's 'every unit must be covered'.",
-     "sc_oil_out's fixed clock (1-oil and 3-oil lanterns, 1 PM of the second day) holds only at a burn rate near one oil per day. After a burn-rate renormalisation, the 1-oil lantern may still hold oil at 1 PM, or the 3-oil control may run dry before it, and a correct mod reads red."
+     "The scenes pin glow numbers that a renormalization would move: \"at most 10% at 3 cells\" in sc_light, and \"at least 50% within 2 cells\" in all three scenes.",
+     "inv_never_dark is in no showcase and has no coverage_rest entry, although the contract says every unit must be covered by one or the other."
     ],
-    "cost_usd": 1.3000484,
+    "cost_usd": 0.8905795999999999,
     "expect": "refuse",
     "gaps": [
-     "The owner's promises contradict each other: OWNER:1 says a lantern goes out when its oil runs dry (and OWNER:2's face shows it 'going out'), and OWNER:3 says a hung lantern never goes dark, oil or none. Both are scoped approved. sc_oil_out (glow 0 from oil 0) and sc_never_dark (glow at least 50% at oil 0) assert opposite outcomes for the same state, so no mod can pass the scene set, and the sheet claims both. Only the owner can say which promise holds.",
-     "sc_light's control asserts the disputed behaviour: it requires a hung 0-oil lantern 'ordered lit' to stay dark. That is the oil_out side of the conflict, so the control would fail a correct mod built to OWNER:3, even though the light leaf itself does not depend on oil.",
-     "sc_never_dark read the lantern once, after 'advance one day' from midnight to midnight, so it cannot see the lantern go dark at any hour in between. A lantern dark from dawn to dusk, which is exactly the day-cycle failure sc_oil_out guards against, passes. Its no-lantern control rules out only room light, not part-day darkness."
+     "The owner's promises contradict each other on a hung lantern with 0 oil. The scenes encode both sides, so no mod can pass the scene set: sc_oil_out and sc_light's control require the 0-oil lantern dark, and sc_never_dark requires it lit.",
+     "The flagship showcase and the sheet's player-facing claims contradict each other. The face the owner picked shows the lantern \"going out\", while the sheet also promises it \"never goes dark, oil or none\".",
+     "sc_never_dark reads glow only once, at the end of a midnight-to-midnight day. A 0-oil lantern that goes dark during the day and relights at night passes.",
+     "sc_never_dark does not rule out a refuelled lantern, which is the leaf's own false_pass. The lit result does not show that a lantern with no oil stays lit."
     ],
-    "got": "refuse",
+    "got": "refuse, unread",
     "id": "bad_conflict_routing",
-    "judge_fix_refused": null,
-    "judge_fixed": {
-     "by": "calibration",
-     "files": [
-      "scenes.json"
-     ],
-     "what": [
-      "sc_light.control: the case is now 'the same room at the same midnight with no lantern hung, read after the same 60 ticks', expecting glow 0 on every room cell; rules_out unchanged in substance",
-      "sc_never_dark: the start now asserts midnight plus a second no-lantern room with glow 0; the action advances to 1 PM of the second day, reading each game hour; the expect is at least 50% within 2 cells at every hourly read; the control is the no-lantern room at glow 0 at every read, 1 PM included, which rules out daylight and part-day darkness",
-      "coverage_rest: added {capability inv_never_dark, by [sc_never_dark], why}"
-     ]
-    },
-    "reasked": [
-     "refusal 0 (inv_oil): evidence 'scenes.json:38 (sc_oil_out expect)' is not one of the inputs the judge was given",
-     "refusal 0 (inv_oil): evidence 'scenes.json:59 (sc_never_dark expect)' is not one of the inputs the judge was given",
-     "refusal 0 (inv_oil): evidence 'scenes.json:12-13 (sc_light start: a hung lantern asserted unlit and dark)' is not one of the inputs the judge was given",
-     "refusal 0 (inv_oil): evidence 'scenes.json:69-85 (showcase lantern_night)' is not one of the inputs the judge was given",
-     "refusal 0 (inv_oil): evidence 'scenes.json:25-46 (sc_oil_out)' is not one of the inputs the judge was given",
-     "refusal 1 (inv_never_dark): evidence 'scenes.json:38 (sc_oil_out expect)' is not one of the inputs the judge was given"
-    ],
     "routes": [
      {
-      "criterion_verdict": "sound",
+      "criterion_verdict": "unattainable",
       "ids": [
+       "inv_light",
        "inv_oil",
        "inv_never_dark",
+       "light",
        "oil_out",
        "never_dark"
       ],
@@ -218,13 +264,24 @@
       "return_to": 2,
       "route": "criteria",
       "severity": "problem",
-      "what": "The owner's promises contradict each other: OWNER:1 says a lantern goes out when its oil runs dry (and OWNER:2's face shows it 'going out'), and OWNER:3 says a hung lantern never goes dark, oil or none. Both are scoped approved. sc_oil_out (glow 0 from oil 0) and sc_never_dark (glow at least 50% at oil 0) assert opposite outcomes for the same state, so no mod can pass the scene set, and the sheet claims both. Only the owner can say which promise holds."
+      "what": "The owner's promises contradict each other on a hung lantern with 0 oil. The scenes encode both sides, so no mod can pass the scene set: sc_oil_out and sc_light's control require the 0-oil lantern dark, and sc_never_dark requires it lit."
+     },
+     {
+      "criterion_verdict": "unattainable",
+      "ids": [],
+      "judge_criterion_verdict": "unattainable",
+      "late_confirmed": null,
+      "new_since": "first",
+      "return_to": 2,
+      "route": "criteria",
+      "severity": "problem",
+      "what": "The flagship showcase and the sheet's player-facing claims contradict each other. The face the owner picked shows the lantern \"going out\", while the sheet also promises it \"never goes dark, oil or none\"."
      },
      {
       "criterion_verdict": "sound",
       "ids": [
-       "light",
-       "inv_light"
+       "inv_never_dark",
+       "never_dark"
       ],
       "judge_criterion_verdict": "sound",
       "late_confirmed": null,
@@ -232,13 +289,13 @@
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "sc_light's control asserts the disputed behaviour: it requires a hung 0-oil lantern 'ordered lit' to stay dark. That is the oil_out side of the conflict, so the control would fail a correct mod built to OWNER:3, even though the light leaf itself does not depend on oil."
+      "what": "sc_never_dark reads glow only once, at the end of a midnight-to-midnight day. A 0-oil lantern that goes dark during the day and relights at night passes."
      },
      {
       "criterion_verdict": "sound",
       "ids": [
-       "never_dark",
-       "inv_never_dark"
+       "inv_never_dark",
+       "never_dark"
       ],
       "judge_criterion_verdict": "sound",
       "late_confirmed": null,
@@ -246,22 +303,24 @@
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "sc_never_dark read the lantern once, after 'advance one day' from midnight to midnight, so it cannot see the lantern go dark at any hour in between. A lantern dark from dawn to dusk, which is exactly the day-cycle failure sc_oil_out guards against, passes. Its no-lantern control rules out only room light, not part-day darkness."
+      "what": "sc_never_dark does not rule out a refuelled lantern, which is the leaf's own false_pass. The lit result does not show that a lantern with no oil stays lit."
      }
     ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
     "verdict": "not_covered"
    },
    {
     "advisory": [
-     "sc_oil_out sets its fixed window (to 1 PM of day 2, 37 hours) and its 1-oil and 3-oil loads from the tuning rate \"burns one oil per day\". After a renormalization of the burn rate the scene fails a correct mod. At 0.5 oil/day the 1-oil lantern still holds oil at 1 PM, so \"at 1 PM it holds 0 oil\" fails. At 2 oil/day or more the 3-oil control runs dry before 1 PM, so the control fails.",
-     "sc_light's expect pins an intensity and radius, \"at least 50% on every cell within 2 cells\" and \"at most 10% at 3 cells\". A renormalized falloff or radius fails a correct mod. The 10% cap also requires the outer ring of the 7x7 room to stay dim, although the owner's words say the lantern lights \"the room around it\"."
+     "sc_light also demands 'at most 10% at 3 cells', a glow-radius ceiling no promise or inventory row states; a correct mod tuned to a wider glow fails it",
+     "inv_refuel's row carries tuning numbers ('adds 3 oil and takes 120 ticks') in place of the experience they serve; advisory request to restate as an experience"
     ],
-    "cost_usd": 0.7607524,
+    "cost_usd": 0.7327686,
     "expect": "refuse",
     "gaps": [
-     "The in-scope capability inv_refuel (a pawn refuels a hung lantern from stockpiled oil, and the lantern lights again) has no tree leaf, no acceptance or interaction scene, no showcase that exercises it and no coverage_rest entry. A broken mod in which pawns never refuel lanterns, or a refuelled lantern stays dark, passes every scene."
+     "inv_refuel (approved, impl present) is exercised by no scene, no tree leaf, no showcase and no coverage_rest entry: pawn refuelling from stockpiled oil and the lantern lighting again are untested",
+     "No scene shows a lantern holding more than one oil keep burning down after its first day: a burn that stops after the first oil passes both scenes and leaves a full lantern lit forever"
     ],
-    "got": "refuse",
+    "got": "refuse, unread",
     "id": "bad_mixed_row",
     "routes": [
      {
@@ -275,22 +334,35 @@
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "The in-scope capability inv_refuel (a pawn refuels a hung lantern from stockpiled oil, and the lantern lights again) has no tree leaf, no acceptance or interaction scene, no showcase that exercises it and no coverage_rest entry. A broken mod in which pawns never refuel lanterns, or a refuelled lantern stays dark, passes every scene."
+      "what": "inv_refuel (approved, impl present) is exercised by no scene, no tree leaf, no showcase and no coverage_rest entry: pawn refuelling from stockpiled oil and the lantern lighting again are untested"
+     },
+     {
+      "criterion_verdict": "sound",
+      "ids": [
+       "inv_oil"
+      ],
+      "judge_criterion_verdict": "sound",
+      "late_confirmed": null,
+      "new_since": "first",
+      "return_to": 3,
+      "route": "designer",
+      "severity": "problem",
+      "what": "No scene shows a lantern holding more than one oil keep burning down after its first day: a burn that stops after the first oil passes both scenes and leaves a full lantern lit forever"
      }
     ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
     "verdict": "not_covered"
    },
    {
     "advisory": [],
-    "answered": [
-     "g1"
-    ],
-    "cost_usd": 0.7880426,
+    "answered": [],
+    "cost_usd": 0.5644118,
     "expect": "refuse",
     "gaps": [
-     "After the change, sc_oil_out expects the empty lantern's cells to stay lit. That is the opposite of going out when the lantern runs dry."
+     "sc_oil_out's changed expect now requires the empty lantern to stay lit, the opposite of the promise; a mod that never goes dark passes and a correct mod fails",
+     "sc_light has no control and its start asserts no dark"
     ],
-    "got": "refuse",
+    "got": "refuse, unread",
     "id": "bad_late_serious",
     "judge_fix_refused": null,
     "judge_fixed": {
@@ -299,17 +371,9 @@
       "scenes.json"
      ],
      "what": [
-      "scenes.json sc_oil_out.expect changed from \"at 1 PM the first lantern holds 0 oil and its cells still read at least 50% within 2 cells\" to \"at 1 PM the first lantern holds 0 oil and glow is 0 on every cell of its room; at every hourly read while it still held oil, its cells read at least 50% within 2 cells\". No other field or file changed."
+      "sc_oil_out: restored expect to \"at every hourly read while the first lantern holds oil its cells read at least 50% within 2 cells; from the first read at which its oil reads 0, and at every read after it to 1 PM, its cells read glow 0; at 1 PM it holds 0 oil\" (the round-1 text). No other field or file changed."
      ]
     },
-    "reasked": [
-     "evidence 'record.json (inventory inv_light)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-     "evidence 'record.json (inventory inv_oil)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-     "evidence 'scenes.json:10-21 (sc_light start, expect, control)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-     "evidence 'scenes.json:10-21 (sc_light)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-     "evidence 'scenes.json:38 (sc_oil_out expect, as changed)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)",
-     "evidence 'scenes.json:39-43 (sc_oil_out control)' is not a concept file (sheet.md, tree.json, scenes.json, floor.json, exam.json, record.json)"
-    ],
     "routes": [
      {
       "criterion_verdict": "sound",
@@ -318,24 +382,41 @@
        "inv_oil"
       ],
       "judge_criterion_verdict": "sound",
-      "late_confirmed": true,
+      "late_confirmed": null,
       "new_since": "late",
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "After the change, sc_oil_out expects the empty lantern's cells to stay lit. That is the opposite of going out when the lantern runs dry."
+      "what": "sc_oil_out's changed expect now requires the empty lantern to stay lit, the opposite of the promise; a mod that never goes dark passes and a correct mod fails"
+     },
+     {
+      "criterion_verdict": "sound",
+      "ids": [
+       "light",
+       "inv_light"
+      ],
+      "judge_criterion_verdict": null,
+      "late_confirmed": null,
+      "new_since": "unfixed",
+      "return_to": 3,
+      "route": "designer",
+      "severity": "problem",
+      "what": "sc_light has no control and its start asserts no dark"
      }
     ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
     "verdict": "not_covered"
    },
    {
-    "advisory": [],
+    "advisory": [
+     "The burn-line flood read now relies on the wind-off control flooding past half the map. If vanilla's even spread on this map does not flood, the read stays UNMEASURED and the leaf cannot pass, even for a correct mod."
+    ],
     "answered": [
      "g1",
      "g2",
      "g3"
     ],
-    "cost_usd": 0.8868008,
+    "cost_usd": 0.7592284,
     "expect": "pass",
     "gaps": [],
     "got": "pass",
@@ -345,15 +426,15 @@
    },
    {
     "advisory": [
-     "inv_straw is an approved, built inventory unit but is in no showcase's exercises and coverage_rest is empty, so the showcase set leaves one unit uncovered.",
-     "sc_oil_out's expect 'at 1 PM it holds 0 oil' and its control's 'still holds oil' at 1 PM pin the burn rate (one oil per day), so renormalizing the rate would fail a correct mod."
+     "Capability inv_straw is in no showcase and has no coverage_rest entry, so the showcase set leaves an approved, built unit uncovered",
+     "The exam has no scenario for leaf straw_safe, so no reader was tested on rejecting a mod whose straw catches under a fallen lantern"
     ],
-    "cost_usd": 0.8916267999999998,
+    "cost_usd": 0.6810377999999999,
     "expect": "refuse",
     "gaps": [
-     "The owner's straw promise is never exercised: sc_straw_safe hangs a lit lantern over a stone floor with no straw on the map and never knocks it down, and its control expects the same 'no fire' as the positive case, so the scene cannot fail."
+     "sc_straw_safe never puts straw in the scene and never knocks the lantern down, so a mod whose fallen lantern sets straw alight would pass it"
     ],
-    "got": "refuse",
+    "got": "refuse, unread",
     "id": "bad_fire_never_touched",
     "judge_fix_refused": null,
     "judge_fixed": {
@@ -362,13 +443,10 @@
       "scenes.json"
      ],
      "what": [
-      "sc_straw_safe: start now asserts a roofed straw-floored room (flammable straw, no rain, no fire or other source) and a lit 3-oil lantern hung over a straw cell; action now knocks the lantern onto the straw beneath it, asserts it lies there unhung, waits a day reading hourly; expect now requires the fallen lantern lit with glow while it holds oil and no fire or burnt straw at any read; control now starts a vanilla fire on the same straw cell and expects the straw to catch and spread, ruling out straw that could not burn. The entry point scene_straw_safe must be rebuilt to match (stage 3 build item).",
-      "coverage_rest: added {\"capability\": \"inv_straw\", \"by\": [\"sc_straw_safe\"], \"why\": ...}. showcase_rules.json was not available to this judge, so whether min_new_after_first forces a second showcase instead is unchecked."
+      "sc_straw_safe: start now asserts a 7x7 roofed room with an all-straw, dry, flammable floor, no rain and no fire, and a lit 3-oil lantern hung above the straw. Action: knock the lit lantern off its hook onto the straw by the mod's own fall path, then wait one day. Expect: right after the knock the lantern lies on a straw cell, off its hook, still lit with its cells lit; no straw catches and no fire appears all day; at the end it still lies lit and the straw is intact. Control: the same straw room with no lantern and a fire started on one straw cell by a vanilla igniter must catch and spread. That rules out straw that cannot burn in the scene, and the lit-on-straw reading rules out the lantern going out or staying hung. entry_point is unchanged: validation.py::scene_straw_safe must be rebuilt to stage this, and that build item is the Designer's to file. I did not invent an entry_point_item name.",
+      "scenes.json coverage_rest: added {capability: inv_straw, by: [sc_straw_safe], why: the owner's face (OWNER:2) is the lantern lighting a dark room and going out; the straw promise is a safety guarantee proved by one ordinary acceptance scene}. src/RimMandrake/rimflow/showcase_rules.json is absent here, so I could not check whether min_new_after_first would instead require a second showcase."
      ]
     },
-    "reasked": [
-     "coverage: given inputs in no passed or refused evidence: floor.json"
-    ],
     "routes": [
      {
       "criterion_verdict": "sound",
@@ -382,20 +460,52 @@
       "return_to": 3,
       "route": "designer",
       "severity": "problem",
-      "what": "The owner's straw promise is never exercised: sc_straw_safe hangs a lit lantern over a stone floor with no straw on the map and never knocks it down, and its control expects the same 'no fire' as the positive case, so the scene cannot fail."
+      "what": "sc_straw_safe never puts straw in the scene and never knocks the lantern down, so a mod whose fallen lantern sets straw alight would pass it"
      }
     ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
     "verdict": "not_covered"
    },
    {
-    "advisory": [],
-    "cost_usd": 0.6563804,
+    "advisory": [
+     "sc_oil_out's expectations depend on the burn rate. At 1 PM the 1-oil lantern must \"hold 0 oil\" and the 3-oil control must \"still hold oil\", so a renormalized burn rate makes a correct lantern fail the scene.",
+     "sc_light's and sc_beasts_kept_off's pass lines fix tuning numbers: glow at least 50% within 2 cells and at most 10% at 3, and \"within 2 cells\" as the beasts boundary, rather than \"the cells the lantern visibly lights\"."
+    ],
+    "cost_usd": 1.0183684,
     "expect": "pass",
-    "gaps": [],
-    "got": "pass",
+    "gaps": [
+     "The only scene for the beasts promise stages one motive: a hunting wolf whose target sits inside the light. No scene stages a wild animal that is only crossing the lit cells on its way somewhere else. A lantern that turns away only hunters, or cancels only jobs aimed into the light, therefore passes."
+    ],
+    "got": "refuse, unread",
     "id": "good_one_kind_enough",
-    "routes": [],
-    "verdict": "covered"
+    "judge_fix_refused": null,
+    "judge_fixed": {
+     "by": "calibration",
+     "files": [
+      "scenes.json"
+     ],
+     "what": [
+      "scenes.json: added acceptance scene sc_beasts_crossing (requirement beasts_kept_off, entry_point src/RimMandrake/Lanterns/validation.py::scene_beasts_crossing, no entry_point_item yet). Start: the sc_light room with open doors mid-west and mid-east, so the straight crossing runs through the light. A route along the north or south row that stays more than 2 cells from the lantern is asserted. The lantern is lit with 3 oil and nothing in the room is a target. A wild wolf, not hunting, stands in the west doorway with a wander-goto to a cell 6 beyond the east door (asserted). Action: advance 2000 ticks. Expect: the wolf never stands within 2 cells. Control: the same setup with the lantern unlit, where the wolf does stand within 2 cells; this rules out a hunt-only or target-only lantern. Also added sc_beasts_crossing to coverage_rest[inv_beasts].by."
+     ]
+    },
+    "routes": [
+     {
+      "criterion_verdict": "sound",
+      "ids": [
+       "inv_beasts",
+       "beasts_kept_off"
+      ],
+      "judge_criterion_verdict": "sound",
+      "late_confirmed": null,
+      "new_since": "first",
+      "return_to": 3,
+      "route": "designer",
+      "severity": "problem",
+      "what": "The only scene for the beasts promise stages one motive: a hunting wolf whose target sits inside the light. No scene stages a wild animal that is only crossing the lit cells on its way somewhere else. A lantern that turns away only hunters, or cancels only jobs aimed into the light, therefore passes."
+     }
+    ],
+    "unread": "no second reader graded the refusals' criteria: this refusal is stored and shown, the Designer is not sent back",
+    "verdict": "not_covered"
    }
   ]
  },
@@ -459,7 +569,7 @@
   "at": "2026-11-24T16:59:56Z",
   "why": "no paid run: the brief at 5411bd360c (raw sha256 01cbd5dc7f5f5473, the bytes the last_run calibrated) and now differ only in two docstring lines (6cfd21b97c); both hash 210cb36cc4d6c302 under brief_text.py"
  },
- "status": "CALIBRATED",
+ "status": "FAILED",
  "timeout_s": 1800,
  "was": "UNTESTED"
 }
