@@ -553,9 +553,11 @@ class RangeTests(unittest.TestCase):
             self.assertEqual(session._call,original)
 
     def test_fast_rehearsal_clock_is_explicit_and_cannot_drive_a_visit(self):
+        import json
         from unittest.mock import patch
         from contextlib import redirect_stdout, redirect_stderr
         from io import StringIO
+        from types import SimpleNamespace
         import range_live, scene
         with tempfile.TemporaryDirectory() as tmp, \
              patch.object(range_live,'config',return_value=spec()), \
@@ -563,15 +565,25 @@ class RangeTests(unittest.TestCase):
              patch.object(range_live,'record_path',return_value=Path(tmp)/'record.json'), \
              patch.object(range_live,'runtime_mod_list',return_value={'hash':'list'}), \
              patch.object(range_live,'empty_stage_reusable',return_value=True), \
-             patch.object(scene,'open'), \
+             patch.object(scene,'open') as opened, \
              patch.object(range_live,'LibraryDriver') as driver, \
              patch.object(R,'rehearse',return_value={'state':'COMPLETE'}), \
              redirect_stdout(StringIO()), redirect_stderr(StringIO()):
             self.assertEqual(range_live.main(['rehearse','Example','--game','free','--speed','Ultrafast']),0)
             self.assertEqual(driver.call_args.kwargs['rehearsal_speed'],'Ultrafast')
+            record = json.loads((Path(tmp)/'record.json').read_text(encoding='utf-8'))
+            self.assertEqual(record.get('rehearsal_speed'), 'Ultrafast')
             with self.assertRaises(SystemExit) as exc:
                 range_live.main(['visit','Example','--game','free','--speed','Ultrafast'])
             self.assertEqual(exc.exception.code,2)
+            self.assertEqual(opened.call_count, 1)
+        speeds = []
+        class NullSession:
+            def run(self, **args):
+                speeds.append(args.get('speed'))
+                return SimpleNamespace(why='hit', tick_from=0, tick=args['until'])
+        range_live.LibraryDriver(NullSession(), {}, rehearsal_speed='Ultrafast').advance(120)
+        self.assertEqual(speeds, ['Normal'])
 
     def test_rehearsal_step_clock_does_not_leak_into_visits(self):
         import range_live
