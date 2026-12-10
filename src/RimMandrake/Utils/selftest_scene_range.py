@@ -524,32 +524,39 @@ class RangeTests(unittest.TestCase):
             id='driver'
             expiry=600.0
             arms=0
+            calm_renewals=0
+            calm_active=True
             def _call(self,tool,**args):
                 if tool=='jawa/range_environment':
                     active=now[0]<self.expiry
                     if args['action']=='arm':self.expiry=now[0]+600;self.arms+=1
                     return dict(success=True,timePinned=active,temperaturePinned=active,absoluteTick=100,
                         expiresUtc=datetime.fromtimestamp(self.expiry,timezone.utc).isoformat())
-                if tool=='jawa/calm_profile':return dict(success=True,armed=True)
+                if tool=='jawa/calm_profile':
+                    if args['action']=='renew':self.calm_renewals+=1
+                    if args['action']=='arm':raise AssertionError('renewal reset the quiet profile')
+                    return dict(success=True,armed=self.calm_active)
                 return dict(success=True)
             def _look(self,tool,**args):return self._call(tool,**args)
             def run(self,**args):return 'hit'
-        for expired in (False,True):
-            now[0]=0.0;session=Session();driver=range_live.LibraryDriver(session,{})
+        for expired in ('none','pins','calm'):
+            now[0]=0.0;session=Session();session.calm_active=expired!='calm'
+            driver=range_live.LibraryDriver(session,{})
             driver.expected_pins=(True,True);driver._renew_before=300
             original=session._call
             def read(s,staged):
-                for t in ([700] if expired else [100,350,650,1000]):
+                for t in ([700] if expired=='pins' else [100,350,650,1000]):
                     now[0]=t;s._call('read')
                 return {}
             driver.module=lambda row:SimpleNamespace(read=read)
             with patch.object(range_live.time,'monotonic',side_effect=lambda:now[0]), \
                  patch.object(range_live.time,'time',side_effect=lambda:now[0]):
-                if expired:
+                if expired!='none':
                     with self.assertRaisesRegex(R.RangeFault,'expired'):driver.read({},dict(aliases={},data={}))
                 else:
                     driver.read({},dict(aliases={},data={}))
                     self.assertGreaterEqual(session.arms,2)
+                    self.assertEqual(session.calm_renewals,session.arms)
             self.assertEqual(session._call,original)
 
     def test_fast_rehearsal_clock_is_explicit_and_cannot_drive_a_visit(self):
