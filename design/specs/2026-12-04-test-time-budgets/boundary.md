@@ -43,7 +43,8 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **The score** is `(catches + 1) / (runs + 1) / median_seconds`. The `+ 1` gives a check with no record a trial place
   near the top, so a new check is not starved. A check with many green runs sinks.
 - **The order**: a check whose own file the change edits goes first, and so does a selected tree check whose row
-  names `door_first` (the danger its class guard keeps off main). Then the rest by score, highest first.
+  names `door_first` (the danger its class guard keeps off main). Then, at the door, the rest by median seconds,
+  shortest first (door_fits_the_shortest_first); at the tip check and the nightly, the rest by score, highest first.
 - **The fit**: checks are taken in order while the estimated wall time still fits the budget. The estimate places each
   check on the least-loaded of the workers that the machine's check line lets run now (`test_budget.workers_now`: the
   door's pool of six, less when `treecheck_slots.checks_n` or the load cap `treecheck_slots.load_cap` allows fewer;
@@ -55,6 +56,12 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **door_fits_its_budget.** While the budget is on, the door runs only the selected checks that the fit keeps inside
   the time left before its deadline, on the workers free now (the fit). Every left-out check is printed and written to
   the door's timing record (`deferred`). The tip check reads the same range after landing.
+- **door_fits_the_shortest_first.** Design 0.2.0, part 4. While the budget is on, the door's fit takes the edited
+  checks and the `door_first` guards first, as before, then the rest by median seconds, shortest first
+  (`test_budget.SHORTEST`), so the door runs the most selected checks inside its time. The tip check and the nightly
+  keep the score order (`test_budget.SCORE`). Evidence: 48% of the check-runs that the door selected were deferred
+  (26,164 of 54,363, 72 hours to 2026-12-09); a simulation over 544 publishes with deferrals ran 26% of the deferred
+  check-runs in the same check-seconds with this order.
 - **door_counts_from_the_publish_start.** The door's deadline is the publish's start (the door's timing record, `_t0`)
   plus `DOOR_BUDGET_S`, less the landing's reserve: the 90th percentile (nearest rank) of the landing tail of the last
   `TAIL_SAMPLE` landed publishes (`total_s - checks_end_s`; the publish writes `checks_end_s` when its door checks end),

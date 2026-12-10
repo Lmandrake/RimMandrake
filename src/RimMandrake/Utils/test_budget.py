@@ -340,22 +340,29 @@ def door_time_line(top=None, root=None, door_log=None):
 
 # ---- the fit ------------------------------------------------------------------------------------------------------
 
-def order(tests, rec, first=()):
-    """-> `tests` in record order: the ones in `first` (the change edits them) first, then by score, highest first; ties
-    by name, so the order is the same on every run."""
+SCORE = "score"            # the tip check's and the nightly's order: catches per second, highest first
+SHORTEST = "shortest"      # the door's order (door_fits_the_shortest_first): shortest median first
+
+
+def order(tests, rec, first=(), by=SCORE):
+    """-> `tests` in record order: the ones in `first` (the change edits them, or a door_first guard) first, then by
+    score, highest first (SCORE), or by median seconds, shortest first (SHORTEST); ties by name, so the order is the
+    same on every run."""
     typical = rec.typical_s()
     first = set(first)
+    if by == SHORTEST:
+        return sorted(tests, key=lambda t: (t not in first, rec.median_s(t, typical), t))
     return sorted(tests, key=lambda t: (t not in first, -rec.score(t, typical), t))
 
 
-def fit(tests, rec, budget_s, first=(), workers=WORKERS):
+def fit(tests, rec, budget_s, first=(), workers=WORKERS, by=SCORE):
     """-> (kept, left_out): `tests` (names) in record order, kept while the estimated wall time of the kept set fits
     `budget_s` on `workers` workers (each check on the least-loaded worker, by its median seconds). A check that does not
     fit is left out and the fit goes on with the next."""
     typical = rec.typical_s()
     load = [0.0] * max(1, workers)
     kept, left = [], []
-    for t in order(tests, rec, first):
+    for t in order(tests, rec, first, by=by):
         s = rec.median_s(t, typical)
         i = min(range(len(load)), key=load.__getitem__)
         if load[i] + s <= budget_s:

@@ -160,8 +160,44 @@ def t_door_runs_a_class_guard_first():
 _REAL_FIT = TB.fit
 
 
-def _fit1(tests, rec, budget_s, first=(), workers=1):
-    return _REAL_FIT(tests, rec, budget_s, first, workers=1)
+def _fit1(tests, rec, budget_s, first=(), workers=1, **k):
+    return _REAL_FIT(tests, rec, budget_s, first, workers=1, **k)
+
+
+def t_door_fits_the_shortest_first():
+    """door_fits_the_shortest_first: after the edited checks and the door_first guards, the door fits the shortest median
+    first, so more selected checks run inside its time (a simulation over 544 publishes with deferrals ran 26% of the
+    deferred check-runs in the same check-seconds); the tip check keeps the score order."""
+    rec = rec_of({"catcher.py": (10, 5, 15.0), "b.py": (50, 0, 5.0), "c.py": (50, 0, 5.0), "d.py": (50, 0, 5.0),
+                  "edited.py": (10, 0, 8.0)})
+    names = ["catcher.py", "b.py", "c.py", "d.py"]
+    by_score, _ = TB.fit(names, rec, 20, workers=1)
+    by_short, _ = TB.fit(names, rec, 20, workers=1, by=TB.SHORTEST)
+    ok(by_score == ["catcher.py", "b.py"] and by_short == ["b.py", "c.py", "d.py"],
+       "the shortest-first fit runs more checks in the same time: score %s, shortest %s" % (by_score, by_short))
+    kept, _ = TB.fit(names + ["edited.py"], rec, 20, first=["edited.py"], workers=1, by=TB.SHORTEST)
+    ok(kept[0] == "edited.py", "an edited check still goes first: %s" % kept)
+    # the door asks for the shortest-first order; the tip check does not
+    seen = []
+    budget = {"deadline": time.monotonic() + 20, "rec": rec, "red": set()}
+    rows = [{"test": t} for t in names]
+    with mock.patch.object(P, "_committed", return_value={"checks": rows}), \
+            mock.patch.object(P, "_tree_selected", return_value=rows), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: seen.append(
+                [c["test"] for c in k["selected"]])), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda *a, **k: None), \
+            mock.patch.object(TB, "fit", side_effect=_fit1):
+        quiet(P._budgeted_checks, TMP, ["x"], (None, None), [], {}, budget, committed=True)
+    ok(seen and sorted(seen[0]) == ["b.py", "c.py", "d.py"], "the door runs the shortest first: %s" % seen)
+    fresh_root()
+    _, clone = tip_fixture()
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    land(clone, "good again", "a green change")
+    asked = []
+    with mock.patch.object(TC.TB, "fit", side_effect=lambda todo, rec_, s, first=(), workers=1, **k:
+                           asked.append(k.get("by", TB.SCORE)) or _REAL_FIT(todo, rec_, s, first, workers=workers)):
+        run_tip(clone, [])
+    ok(asked and all(b == TB.SCORE for b in asked), "the tip check keeps the score order: %s" % asked)
 
 
 def t_door_skips_red_on_main():
@@ -2950,7 +2986,7 @@ def t_maturation_page_shows_door_time():
 
 
 def main():
-    tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
+    tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_runs_a_class_guard_first, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,

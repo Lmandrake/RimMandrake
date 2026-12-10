@@ -134,7 +134,16 @@ def t_sweep_uses_fixture_readings():
     import work_router as WR
     from probe_result import empty
 
+    import handoff_record as HR
     load_cfg = LD.load_cfg
+    live_reads = []
+    real_read_events = HR.read_events
+
+    def read_events(path=None):
+        if HR.journal_path(path) == HR.LIVE_JOURNAL:
+            live_reads.append(path)
+            return []
+        return real_read_events(path)
 
     def cfg_with_gemini():
         cfg = load_cfg()
@@ -151,6 +160,8 @@ def t_sweep_uses_fixture_readings():
           mock.patch.object(LD, "load_cfg", side_effect=cfg_with_gemini) as settings,
           # the real act runs cli.py on this checkout's ledger, one process per tick: the sweep must stand in for it
           mock.patch.object(LD, "unblock_item", return_value=(1, "selftest")) as unblock,
+          # the hand-off journal: each tick reads it; the live one (on the Windows drive, growing) made the check slow
+          mock.patch.object(HR, "read_events", side_effect=read_events),
           tempfile.TemporaryDirectory() as tmp):
         caller_cache = os.path.join(tmp, "list_effect")
         with mock.patch.dict(os.environ, RM_LIST_EFFECT_DIR=caller_cache):
@@ -160,9 +171,31 @@ def t_sweep_uses_fixture_readings():
                          ("mod inventory", mods), ("mod readiness", readiness), ("systemd unit state", unit)):
         chk(reader.call_count == 0, "sweep uses fixture readings: %s host calls = %d" % (name, reader.call_count))
     chk(unblock.call_count == 0, "sweep uses fixture readings: real unblock calls = %d" % unblock.call_count)
+    chk(not live_reads, "sweep uses fixture readings: live hand-off journal reads = %d" % len(live_reads))
     chk(settings.call_count == 1, "sweep uses fixture readings: settings loads = %d (one regime)" % settings.call_count)
     chk(isolated_cache, "sweep uses fixture readings: the caller's outcome-check cache was untouched")
     chk(bool(sim.ran) and not sim.findings, "sweep uses fixture readings: simulated runs ended without findings")
+
+
+def t_sweep_keeps_its_stores_in_memory():
+    S = LS()
+    made = []
+    real = tempfile.mkdtemp
+
+    def spy(*a, **k):
+        made.append(k.get("dir"))
+        return real(*a, **k)
+    with tempfile.TemporaryDirectory() as mem:
+        with mock.patch.object(S, "MEMORY_DIR", mem), mock.patch.object(S.tempfile, "mkdtemp", side_effect=spy):
+            S.run_regime("idle", ticks=2)
+            left = os.listdir(mem)
+    chk(made[:1] == [mem], "sweep keeps its stores in memory: the regime's folder is made in %s (%s)" % (mem, made[:1]))
+    chk(not left, "sweep keeps its stores in memory: the folder is removed after the regime (%s)" % left)
+    made.clear()
+    with mock.patch.object(S, "MEMORY_DIR", os.path.join(tempfile.gettempdir(), "no-such-memory-dir")), \
+            mock.patch.object(S.tempfile, "mkdtemp", side_effect=spy):
+        S.run_regime("idle", ticks=2)
+    chk(made[:1] == [None], "sweep keeps its stores in memory: with no memory folder, the temp dir (%s)" % made[:1])
 
 
 def main():
@@ -170,7 +203,7 @@ def main():
     for fn in (t_sweep_uses_fixture_readings, t_block_on_a_finished_ticket_found, t_chain_limit_with_no_next_step_found,
                t_load_line_hold_without_end_found, t_bundle_member_rightly_left_open_restarts_found,
                t_one_ticket_bundles_found, t_live_bundle_with_no_run_found,
-               t_shipped_code_sweeps_clean):
+               t_shipped_code_sweeps_clean, t_sweep_keeps_its_stores_in_memory):
         print("== " + fn.__name__)
         try:
             fn()

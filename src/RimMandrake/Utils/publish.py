@@ -1820,7 +1820,8 @@ def lane_deadline(budget, selected, changed):
 
 
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):
-    """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first, door_never_defers_an_edited_check:
+    """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first, door_never_defers_an_edited_check,
+    door_fits_the_shortest_first:
     the selected tree checks and pipeline tests, less the checks red on main, in record order, kept while they fit the
     rest of the budget; the others are deferred to the tip check. A check whose own file the change edits runs with no
     deadline, in the fit or beside it (a check-slot wait or its estimate at run time would defer it too)."""
@@ -1835,8 +1836,10 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     # door_runs_a_class_guard_first: a row's `door_first` names the danger its class guard keeps off main
     guards = {c["test"] for c in tree_sel if str(c.get("door_first") or "").strip()}
     edited = [t for t in rest if t in set(changed or ())]
+    # door_fits_the_shortest_first: after the edited checks and the guards, the shortest median first, so the door
+    # runs the most selected checks inside its time (the score order stays for the tip check and the nightly)
     kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(edited) or t in guards],
-                        workers=workers)
+                        workers=workers, by=TB.SHORTEST)
     over = [t for t in left if t in set(edited)]
     if over:
         print("door budget: %d check(s) that the change edits do not fit and run anyway, with no deadline (never "

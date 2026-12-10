@@ -521,7 +521,10 @@ def world(sim):
     env = {"RM_UNDER_SELFTEST": "1", "RM_CONTROL_MODS": "", "RM_LIST_DISPATCH_DIR": os.path.join(sim.d, "ld"),
            "RM_LIST_EFFECT_DIR": os.path.join(sim.d, "checks"),
            "RM_WORK_BUNDLE_DIR": os.path.join(sim.d, "wb"), "RM_DISPATCHER_STATE": os.path.join(sim.d, "state"),
-           "RM_CONDUCTOR_LOG": os.path.join(sim.d, "conductor.log"), "RM_CONTROL_DB": os.path.join(sim.d, "control.db")}
+           "RM_CONDUCTOR_LOG": os.path.join(sim.d, "conductor.log"), "RM_CONTROL_DB": os.path.join(sim.d, "control.db"),
+           # the hand-off journal of the sim: each tick reads it; the live one (growing, on the Windows drive) was read
+           # 2,314 times a sweep, 28 of its 33 s of CPU (2026-12-09)
+           "RM_HANDOFF_JOURNAL": os.path.join(sim.d, "handoffs.jsonl")}
 
     def refuse(*a, **k):
         raise RuntimeError("lane_sweep: a stand-in is missing; the real code reached the world")
@@ -558,10 +561,20 @@ def world(sim):
         yield cfg
 
 
+MEMORY_DIR = "/dev/shm"
+
+
+def scratch_dir():
+    """-> where a regime's scratch stores live: MEMORY_DIR when it is a writable directory, else None (the temp dir).
+    Each tick commits to a SQLite control store and rewrites JSON records; on disk every commit waits for fsync
+    (sweep_keeps_its_stores_in_memory: 122 s on disk against 53 s in memory on SteveDesktop, 2026-12-09)."""
+    return MEMORY_DIR if os.path.isdir(MEMORY_DIR) and os.access(MEMORY_DIR, os.W_OK | os.X_OK) else None
+
+
 def run_regime(regime, plant=None, ticks=TICKS):
     import list_dispatch as LD
     import work_bundle as WB
-    root = tempfile.mkdtemp(prefix="lane_sweep_%s_" % regime)
+    root = tempfile.mkdtemp(prefix="lane_sweep_%s_" % regime, dir=scratch_dir())
     try:
         sim = Sim(regime, root)
         with world(sim) as shipped, planted(plant):

@@ -86,10 +86,16 @@ The stand-ins replace only what touches the world:
 - **shipped-code-sweeps-clean.** Over every regime, the shipped code shows no finding, every tick of every regime is
   read (at least 144 cases per regime), and the written range is swept.
 - **sweep-uses-fixture-readings.** An applied sweep with a simulated running unit makes zero calls to the host
-  account readers, mod inventory and readiness readers, or systemd unit reader. Its outcome-check cache stays in
+  account readers, mod inventory and readiness readers, or systemd unit reader, and zero reads of the live hand-off
+  journal (`handoff_record.LIVE_JOURNAL`): the sim has its own (`RM_HANDOFF_JOURNAL`). Its outcome-check cache stays in
   the fixture directory. The lane settings are loaded once per regime. The fixture still launches and ends its
   tickets through the Workshop tick. The selftest prints the call counts and the elapsed and CPU time of the full check.
   Run `python3 src/RimMandrake/rimflow/selftest_lane_sweep.py`.
+- **sweep-keeps-its-stores-in-memory.** Each regime's temp folder (its control store, ledger and records) is made in
+  `lane_sweep.MEMORY_DIR` (`/dev/shm`) when that is a writable directory, else in the temp directory, and it is
+  removed after the regime. Each tick commits to a SQLite store and rewrites JSON records; on disk each commit waits
+  for fsync (SteveDesktop, 2026-12-09: 122 s on disk, 53 s in memory). A run killed past its clean-up leaves its folder
+  in memory until the machine restarts (a few MB).
 
 ## LIMITS
 
@@ -116,6 +122,14 @@ A 12 s profile on base `f7d75facb2` sampled eight ticks. Codex advice used 7.0 s
 the usage cache. Readiness used 2.5 s, mostly on Git history. After
 isolating the host reads, ten ticks still loaded the same lane settings 49 times. The check now requires one settings
 load per regime and zero host calls at the readers it measures.
+
+2026-12-09/10 (RIMMANDRAKE_BUILD_POINTER_EJECTS_BREAK_FOUR_PARTS_HIS_YES): in the tip check's tree the check took 700
+to 870 s a run (`<RM_ROOT>/tip-check/record.jsonl`; the run of 20:36 PST used 13 min 36 s of CPU in 15 min 25 s). Two
+causes, both live reads: each tick ran the real `cli.py unblock` on the checkout's ledger (removed by 5f1534c0d8,
+2026-12-09 21:10 PST), and each tick read the live hand-off journal (2,314 reads a sweep, 1,125 lines on Archmagi,
+28 of 33 s of CPU in a profile on SteveDesktop). With both gone and the stores in memory, the check took 29 s elapsed
+(26 s CPU) on Archmagi at load 19, and 23 s in `rm-verifier.slice` with `Nice=10` at load 28, against 178 s for the
+code before (same shell, same hour).
 
 The full check took 19.79 s elapsed and 19.28 s CPU on Archmagi. The scoped selftest runner measured 21.2 s,
 and the publish door measured 17.5 s on fixed candidate `92ebe35ce2de`.
