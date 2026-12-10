@@ -138,11 +138,38 @@ def t_hold_lift_restarts_refusal_strikes(base):
     st["coverage_rounds"] = st["coverage_rounds"][:2]
     st["coverage_releases"] = [{"at": "2026-11-16T16:03:15Z", "why": "old", "final": True,
                                 "judges_at": ["rm-coverage-judge-1794838039", "rm-coverage-judge-1794844087"]}]
+    st["history"] = [{"at": "2026-11-16T16:30:00Z", "what": "coverage_stop", "why": "old final look refused"}]
     st["coverage_rounds"].append(
         {"judge": "rm-coverage-judge-5", "at": "2026-12-10T10:00:00Z", "verdict": "not_covered", "tokens": 1})
+    import maturation_autonomy as AUT
     check("hold-lift-restarts-refusal-strikes: a release older than the lift does not stand (one refusal since the "
-          "lift is no stop)", CJ.stop_reason(st, d) is None and CJ.look_balance(st, d) is None,
-          (CJ.stop_reason(st, d), CJ.look_balance(st, d)))
+          "lift is no stop)", CJ.stop_reason(st, d) is None and CJ.look_balance(st, d) is None
+          and AUT.final_stop(st) is None,
+          (CJ.stop_reason(st, d), CJ.look_balance(st, d), AUT.final_stop(st)))
+    # a release given after the lift stands (grants one look after two post-lift refusals, stops on its refusal)
+    st["coverage_rounds"].append(
+        {"judge": "rm-coverage-judge-6", "at": "2026-12-10T11:00:00Z", "verdict": "not_covered", "tokens": 1})
+    st["coverage_releases"].append(
+        {"at": "2026-12-10T12:00:00Z", "why": "post-lift", "final": True,
+         "judges_at": ["rm-coverage-judge-1794838039", "rm-coverage-judge-1794844087",
+                       "rm-coverage-judge-5", "rm-coverage-judge-6"]})
+    bal = CJ.look_balance(st, d)
+    check("hold-lift-restarts-refusal-strikes: a release after the lift stands and grants its look",
+          CJ.stop_reason(st, d) is None and isinstance(bal, dict) and bal.get("used") == 0,
+          (CJ.stop_reason(st, d), bal))
+    st["coverage_rounds"].append(
+        {"judge": "rm-coverage-judge-7", "at": "2026-12-10T13:00:00Z", "verdict": "not_covered", "tokens": 1})
+    st["history"].append({"at": "2026-12-10T13:05:00Z", "what": "coverage_stop", "why": "post-lift final look refused"})
+    why = CJ.stop_reason(st, d) or ""
+    check("hold-lift-restarts-refusal-strikes: a refusal on the post-lift release stops judging and stands as final_stop",
+          "final look" in why and AUT.final_stop(st) is not None, (why, AUT.final_stop(st)))
+    # pre-lift system faults (void_system) also restart at the hold lift
+    st_fault = DS.load_state(d)
+    st_fault["coverage_rounds"] = [
+        {"judge": "rm-coverage-judge-f%d" % k, "at": "2026-11-16T14:0%d:00Z" % k, "void_system": "timed out"}
+        for k in range(CJ.CS.setting("coverage.faults"))]
+    check("hold-lift-restarts-refusal-strikes: pre-lift system faults do not stop judging after the lift",
+          CJ.stop_reason(st_fault, d) is None, CJ.stop_reason(st_fault, d))
 
 
 def owner_event(root, **kw):
