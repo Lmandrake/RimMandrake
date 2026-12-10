@@ -334,6 +334,58 @@ def t_exam_retake_steward_carries_the_open_gate():
           (ready, route))
 
 
+# ---------------------------------------------------------------- a stage-3 rework claims the refusing verdict's gaps
+
+def t_stage_three_close_claims_the_open_verdict(tmp):
+    repo = repo_at(tmp)
+    d = concept(tmp, "Claims")
+    judge = "rm-coverage-judge-111"
+    check("stage-three-close-claims-the-open-verdict: no verdict on file owes no claims file",
+          DS.fix_claim_errors(d) == [], DS.fix_claim_errors(d))
+    put(d, CJ.VERDICT_FILE, {"verdict": "not_covered", "judge": judge, "hashes": {},
+                             "gaps": [{"gid": "g1", "ids": ["L1"], "what": "w"}, {"gid": "g2", "ids": ["L2"], "what": "v"}]})
+    errs = DS.fix_claim_errors(d)
+    check("stage-three-close-claims-the-open-verdict: a refusing verdict and no coverage_fixes.json is refused, "
+          "naming the file and the verdict's judge",
+          len(errs) == 1 and CJ.FIXES_FILE in errs[0] and judge in errs[0], errs)
+    put(d, CJ.FIXES_FILE, {"against": "rm-coverage-judge-000", "claims": [{"gap": "g1", "evidence": "e"}]})
+    errs = DS.fix_claim_errors(d)
+    check("stage-three-close-claims-the-open-verdict: a claims file against an older judge is refused",
+          len(errs) == 1 and "rm-coverage-judge-000" in errs[0] and judge in errs[0], errs)
+    put(d, CJ.FIXES_FILE, {"against": judge, "claims": [{"gap": "g9", "evidence": "e"}, {"gap": "g2"}]})
+    errs = DS.fix_claim_errors(d)
+    check("stage-three-close-claims-the-open-verdict: a claim naming no gap, or with no evidence, is refused",
+          len(errs) == 2 and any("g9" in e for e in errs) and any("g2" in e and "evidence" in e for e in errs), errs)
+    put(d, CJ.FIXES_FILE, ["not", "a", "dict"])
+    errs = DS.fix_claim_errors(d)
+    check("stage-three-close-claims-the-open-verdict: a claims file that is not an object with a claims list is refused",
+          len(errs) == 1 and CJ.FIXES_FILE in errs[0], errs)
+    put(d, CJ.FIXES_FILE, {"against": judge, "claims": []})
+    check("stage-three-close-claims-the-open-verdict: an empty claims list against the judge (fixed none) passes",
+          DS.fix_claim_errors(d) == [], DS.fix_claim_errors(d))
+    put(d, CJ.FIXES_FILE, {"against": judge, "claims": [{"gap": "g1", "evidence": "scenes.json:12 now reads it"}]})
+    check("stage-three-close-claims-the-open-verdict: a valid claim against the judge passes",
+          DS.fix_claim_errors(d) == [], DS.fix_claim_errors(d))
+    os.remove(os.path.join(d, CJ.FIXES_FILE))
+    put(d, CJ.VERDICT_FILE, {"verdict": "covered", "judge": judge, "hashes": {}, "gaps": []})
+    check("stage-three-close-claims-the-open-verdict: a covered verdict owes no claims file",
+          DS.fix_claim_errors(d) == [], DS.fix_claim_errors(d))
+    # the whole stage-3 close reads it
+    put(d, CJ.VERDICT_FILE, {"verdict": "not_covered", "judge": judge, "hashes": {},
+                             "gaps": [{"gid": "g1", "ids": ["L1"], "what": "w"}]})
+    st = DS.load_state(d)
+    st["stage"] = 3
+    st["running"] = {"run": "r3"}
+    put(d, "record.json", {"inventory": []})
+    errs = DS.result_errors({"run": "r3", "stage": 3, "outcome": "done"}, d, st, repo)
+    check("stage-three-close-claims-the-open-verdict: result_errors at stage 3 carries the missing-claims refusal",
+          any(CJ.FIXES_FILE in e and judge in e for e in errs), errs)
+    st["stage"] = 4
+    errs = DS.result_errors({"run": "r3", "stage": 4, "outcome": "done"}, d, st, repo)
+    check("stage-three-close-claims-the-open-verdict: a stage-4 close is not asked for the claims file",
+          not any(CJ.FIXES_FILE in e for e in errs), errs)
+
+
 def guarded(fn, tmp):
     """Run one temp-dir test; a crash is that test's failure, never the end of the run."""
     sub = tempfile.mkdtemp(dir=tmp)
@@ -362,6 +414,7 @@ def main():
         guarded(t_unblock_closed_sweep_reads_or_refuses, tmp)
         guarded(t_open_preview_writes_nothing, tmp)
         guarded(t_stale_refusal_counts_no_strike, tmp)
+        guarded(t_stage_three_close_claims_the_open_verdict, tmp)
         t_experience_gap_naming_a_def_word_blocks()
         t_gate_preview_blocks_are_one_must_pass()
         t_exam_retake_steward_carries_the_open_gate()

@@ -1,6 +1,6 @@
 # BOUNDARY: the Designer's close, its blocks and open preview, the coverage judge's stale refusals and preview, the bar detector, and the gate blocks a filer writes, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/designer_stage.py` (`_ids`, `scene_errors`, `ask_errors`, `close_run`,
+Code: `src/RimMandrake/rimflow/designer_stage.py` (`_ids`, `scene_errors`, `ask_errors`, `close_run`, `fix_claim_errors`,
 `closed_items`, `closed_blocker`, `lift_closed_block`, `unblock_closed`, `open_preview`, `refusals_since_loop`),
 `src/RimMandrake/rimflow/coverage_judge.py` (`is_refusal`, `moved_inputs`, `_judge`, `stop_reason`, `look_balance`,
 `plan`, `WOULD_JUDGE_EXIT`), `src/RimMandrake/rimflow/bar_rule.py` (`_TUNING`) and
@@ -8,7 +8,8 @@ Code: `src/RimMandrake/rimflow/designer_stage.py` (`_ids`, `scene_errors`, `ask_
 these gates (`src/RimMandrake/rimflow/maturation_autonomy.py` `advance_checks`, the `exam_retake` row). Written 2026-11-19 by the lane
 `RIMMANDRAKE_FIX_JUDGE_GATES_AND_DESIGNER_CLOSE_CRASHES` for its items `RIMMANDRAKE_REFUSE_MALFORMED_IDS_CLOSE_RUN_CRASHES_INSTEAD`,
 `RIMMANDRAKE_UNBLOCK_CONCEPTS_WHOSE_BLOCKER_CLOSED_DAYS_AGO`, `RIMMANDRAKE_PREVIEW_THREE_GATES_READ_ONLY_FOR_LAUNCH_CHECKS`,
-`RIMMANDRAKE_REVALIDATE_INPUTS_BEFORE_REFUSAL_STALE_THIRD_STRIKE` and `RIMMANDRAKE_SPARE_EXPERIENCE_GAPS_FROM_BAR_WORD_DETECTOR`.
+`RIMMANDRAKE_REVALIDATE_INPUTS_BEFORE_REFUSAL_STALE_THIRD_STRIKE` and `RIMMANDRAKE_SPARE_EXPERIENCE_GAPS_FROM_BAR_WORD_DETECTOR`. The stage-3 claims check was added 2026-12-10 by
+`RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND`.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_judge_gates_designer_close.py`. The gate
 previews' own acceptance test is `src/RimMandrake/rimflow/acceptance/gate_previews_accept.py`. This page covers only
 these rules; the rest of these files has other pages or none.
@@ -24,6 +25,8 @@ these rules; the rest of these files has other pages or none.
 
 ## DOES NOT SURVIVE (not handled)
 
+- **a-claim-that-is-not-true.** `fix_claim_errors` checks a claim's form (its gap and its evidence text), never whether
+  the fix is real: the next coverage look reads each claimed gap's rows and decides.
 - **a-block-that-names-its-item-later.** A reason that does not start with the item (`waiting on the ladder:
   SOME_ITEM`) is never lifted by a close: `designer_stage.py unblock` lifts it.
 - **a-held-mod-never-opened.** A block whose item closed lifts when the concept is next opened, or by `designer_stage.py
@@ -70,5 +73,12 @@ these rules; the rest of these files has other pages or none.
   row exactly `block_for("designer_open", mod=<its mod>)`, so a retake on a concept the Designer gate refuses (blocked,
   parked, stopped) never launches. A `ready` row keeps its `advance` block; a routing steward (`exit_not_met`) gets
   none.
+- **stage-three-close-claims-the-open-verdict.** When the concept's last usable coverage verdict (`prior_verdict`) is
+  `not_covered` with numbered gaps, a stage-3 `done` result is refused until `coverage_fixes.json` is an object whose
+  `against` is that verdict's judge and whose every claim names one of its gaps with evidence; the refusal names the
+  file, the judge and the path to pass. An empty `claims` list (the run fixed none) passes. No verdict, a `covered` one,
+  or one with no gaps owes no file, and stages other than 3 are not asked. Without it a rework's fixes are never
+  claimed, every gap is carried open at the next look, and the look is spent (GelatinousSlime, 2026-12-10: 8 of 10 gaps
+  the judge itself answered repaired stayed open).
 
 Later lists beside this page: `polish.md`.

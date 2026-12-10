@@ -1960,6 +1960,32 @@ def _run_file(d, name, errs):
         return None
 
 
+def fix_claim_errors(d):
+    """A stage-3 rework that follows a refusing coverage verdict leaves coverage_fixes.json against that verdict's judge
+    (designer_write.md): a gap with no claim is carried open at the next look whatever the rework fixed. GelatinousSlime,
+    2026-12-10: no claims file, so 8 of 10 gaps its judge itself answered repaired stayed open and the look was spent
+    (RIMMANDRAKE_FIX_GELATINOUS_SLIME_TEN_COVERAGE_GAPS_ALL_SOUND). An empty claims list is an explicit "fixed none" and
+    passes. -> the errors, or [] (no verdict, a covered one, or one with no gaps owes nothing)."""
+    import coverage_judge as CJ     # it imports this module: read at call time
+    prior = CJ.prior_verdict(d)
+    if not (isinstance(prior, dict) and prior.get("verdict") == "not_covered" and CJ.prior_slots(prior)):
+        return []
+    judge = prior.get("judge")
+    pass_to = ("write %s against %s: one claim {\"gap\": \"gN\", \"evidence\": ...} per gap this run fixed, or "
+               "\"claims\": [] when it fixed none" % (CJ.FIXES_FILE, judge))
+    try:
+        f = read_json(os.path.join(d, CJ.FIXES_FILE))
+    except Refused as e:
+        return ["%s; %s" % (e, pass_to)]
+    if f is None:
+        return ["%s is missing after the refusing coverage verdict of %s (%d gap(s)): %s" % (
+            CJ.FIXES_FILE, judge, len(CJ.prior_slots(prior)), pass_to)]
+    if not (isinstance(f, dict) and isinstance(f.get("claims"), list)):
+        return ["%s is not an object with a claims list: %s" % (CJ.FIXES_FILE, pass_to)]
+    _ok, refused = CJ.fix_claims(d, prior)
+    return ["%s: %s" % (CJ.FIXES_FILE, r) for r in refused]
+
+
 def result_errors(res, d, st, repo=REPO):
     """Why this run's result.json cannot be accepted, or []."""
     if not isinstance(res, dict):
@@ -2048,6 +2074,7 @@ def result_errors(res, d, st, repo=REPO):
         errs += ["showcases: %s" % e for e in showcase_check(sc3, rec, tree, owner_ev, artifact_repo,
                                                               concept=concept_of(st, d))]
         errs += floor_errors(_run_file(d, "floor.json", errs), tree, owner_ev=owner_ev)
+        errs += fix_claim_errors(d)
     elif stage == 4:
         errs += exam_errors(_run_file(d, "exam.json", errs), d, st, repo)
     elif stage == 5:
