@@ -6,7 +6,13 @@
  "root_ref": "design/concepts/Stillsand/root.md#north-star",
  "root_state": "VALIDATED",
  "root_hash": "a167e9293e83f822785a8970ace6c451f263a268b7bc6daeef8e7acbe7d33885",
- "coverage": null,
+ "coverage": {
+  "signed_by": "CoverageJudge",
+  "at": "2026-12-10T10:46:13Z",
+  "tree_hash": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+  "sheet_hash": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+  "ledger_item": "RIMMANDRAKE_ADMIT_STILLSAND_DESIGNER_ON_CODEX_DRAFT_LEFT_UNREAD"
+ },
  "floor": {
   "ref": "concept_floor.json",
   "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",

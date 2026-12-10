@@ -107,10 +107,24 @@
     "ref": "rm-coverage-judge-1796895574",
     "stage": 5,
     "tokens": 943862
+   },
+   {
+    "at": "2026-12-10T10:46:13Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796899447",
+    "stage": 5,
+    "tokens": 352607
+   },
+   {
+    "at": "2026-12-10T10:46:35Z",
+    "kind": "stage",
+    "ref": "run rm-role-designercodex-1796899366",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 2238744
+  "spent": 2591351
  },
  "coverage_rounds": [
   {
@@ -206,6 +220,33 @@
    "unmeasured_calls": 0,
    "unplaced": 0,
    "verdict": "not_covered",
+   "void_system": null
+  },
+  {
+   "at": "2026-12-10T10:44:07Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1796899447",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": 352607,
+   "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "covered",
    "void_system": null
   }
  ],
@@ -449,6 +490,18 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-10T10:44:01Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796899366, stage 5, budget 1701256"
+  },
+  {
+   "at": "2026-12-10T10:46:37Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796899366: stage 5 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_STILLSAND_DESIGNER_ON_CODEX_DRAFT_LEFT_UNREAD",
@@ -708,9 +761,39 @@
    "run": "rm-role-designercodex-1796899149",
    "stage": 4,
    "summary": "The Stillsand Cold Reader exam passes after the coverage repairs. The read map showed that all 20 scenarios could carry their independent verdicts forward. The score is 20 of 20 with zero core false accepts, and the prior control still qualifies. Recorded the read map against the current exam inputs. Runtime acceptance observations remain unrun."
+  },
+  {
+   "at": "2026-12-10T10:46:36Z",
+   "by": "program",
+   "inputs": {
+    "exam": "4da3b7d7843a09dbda5495fd6bf865440287b0b00403d9643c44820e24488f83",
+    "floor": "dfad7cee3761e30fbdb886a6ea0149b6cfa0f08ca5d372777ef749a0cc084eb8",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
+    "scenes": "31a4b7de639e8de5b64b1ef17da1e39a3cad6a58609ef74c2b09ff89544e09fb",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_lock.md": "362bd448c7976e7555a29a62f12aa3df111172ce38e6ab0c0a51398cd3e2e1ff"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "4c5b74f7e6e5a734c6574e44c5bd7dcb4e08b52d",
+    "floor": "4c5b74f7e6e5a734c6574e44c5bd7dcb4e08b52d",
+    "root": "4c5b74f7e6e5a734c6574e44c5bd7dcb4e08b52d",
+    "scenes": "4c5b74f7e6e5a734c6574e44c5bd7dcb4e08b52d",
+    "sheet": "4c5b74f7e6e5a734c6574e44c5bd7dcb4e08b52d",
+    "tree": "4c5b74f7e6e5a734c6574e44c5bd7dcb4e08b52d"
+   },
+   "run": "rm-role-designercodex-1796899366",
+   "stage": 5,
+   "summary": "locked by program: rm-coverage-judge-1796899447 returned covered and signed the tree"
   }
  ],
- "runner": "codex",
+ "runner": "claude",
  "runner_spend": [
   {
    "run": "rm-role-designercodex-1794797629",
@@ -843,5 +926,5 @@
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready"
+ "status": "locked"
 }
