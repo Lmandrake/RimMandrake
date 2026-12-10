@@ -107,3 +107,8 @@ START b9 2026-12-10 09:09:58
 DONE smoke_weather_chokes@swc_fix2 reload_rc=0 rc=1 111s 09:11:49
 DONE one_ash_one_smoke_harm@oneash_fix2 reload_rc=0 rc=1 83s 09:13:12
 END b9 2026-12-10 09:13:12
+START b10 2026-12-10 09:23:54
+DONE flamefang_venom@venom_r3 reload_rc=0 rc=1 377s 09:30:11
+DONE firehawk_first_sighting_letter@letter_r3 reload_rc=0 rc=1 33s 09:30:44
+DONE burrowers@burrow_r3 reload_rc=0 rc=1 23s 09:31:07
+END b10 2026-12-10 09:31:07

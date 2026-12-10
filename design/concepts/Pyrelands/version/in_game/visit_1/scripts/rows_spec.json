@@ -574,5 +574,31 @@
    }
   },
   "note": "on the fixed build 57744f672020: one ash store, one lung condition (RM_SmokeInhalation, no RM_FE_SmokeChoke) in plume and smoke weather"
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_r3",
+  "identity": "identity_fix.json",
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "unrepaired": "venom_wait_out's jawa/safe_advance chunk did not finish within the client's 60 s on the calm site twice (venom_r2, venom_r3); the other four rows PASS both times. Cause not yet read (the same advance runs ~175 ticks/s on this map in other chains); repair owed in the continuation",
+  "owner": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO"
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "letter_r3",
+  "identity": "identity_fix.json"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "letter_r3",
+  "identity": "identity_fix.json"
+ },
+ {
+  "test": "sc_ashwallow",
+  "label": "burrow_r3",
+  "identity": "identity_fix.json",
+  "outcome": "UNRESOLVED",
+  "note": "second calm-site sighting: the burrowed ashwallow downed by RM_SmokeInhalation with a burn. Read: Ignition's Breathing.ReadGear reads breath protection (ToxicEnvironmentResistance, gear extensions) only inside `if (p.apparel != null)`, so no animal, burrowed or not, is ever shielded from Ignition's fire smoke; Pyrelands' RM_Burrowed grants no protection either. Fix direction (two mods, DLLs): Ignition reads the stat for every pawn; RM_Burrowed offsets ToxicEnvironmentResistance; the burn under the dome is read next. Owed in the continuation"
  }
 ]
