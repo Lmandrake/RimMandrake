@@ -162,6 +162,22 @@ def t_snapshot_mode_reads_single_advancing_list():
                 ok(False, "stale snapshot must fail closed")
             except S.SettingUnreadable as exc:
                 ok("stale" in str(exc).lower(), "stale snapshot fails closed (%s)" % exc)
+    with _store_env(seed_legacy_row=True) as (tmp, db):
+        S.set_values({"ticket_lane.game_work_pause.on": True}, "test pause on", p=db)
+        S.set_values({"mod_pipeline.advancing": ["GimmeSomeSlack"]}, "test advancing", p=db)
+        C.queue_act("add", "Pyrelands", "add Pyrelands via queue", mods=["GimmeSomeSlack"], p=db)
+        C.queue_act("drop", "GimmeSomeSlack", "drop GimmeSomeSlack via queue",
+                    mods=["GimmeSomeSlack", "Pyrelands"], p=db)
+        snap_file = tmp / "snapshot.json"
+        payload = SNAP.build(p=db, now=time.time())
+        ok(OLD_KEY in payload["settings"],
+           "upgraded-store snapshot carries the retired %s row alongside live keys" % OLD_KEY)
+        SNAP.write_local(payload, snap_file)
+        with patch.dict(os.environ, {"RM_CONTROL_SNAPSHOT": str(snap_file),
+                                     "RM_CONTROL_DB": str(tmp / "nonexistent.db")}):
+            gp = LD._game_pause_setting()
+            ok(gp.get("on") is True and gp.get("advancing_mods") == ["Pyrelands"],
+               "snapshot mode reads effective queue and ignores retired row in snapshot (got %r)" % (gp,))
 
 
 def t_restore_replays_historical_old_key_acts():
