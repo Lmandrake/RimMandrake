@@ -1,6 +1,6 @@
 {
  "mod": "GimmeSomeSlack",
- "why": "walk_stage.py reads this: the walk save he walked and passed (0.2.0, 2026-11-24 about 12:19 PM PST), how to rebuild it, and the stations to capture. Stations 1-31: human_review.station_list() with rect_of(pad 1); 32-38: walk_brief/arrival_2.md's table. Stations 39-47: GSS 0.3.0's 7 new and 2 changed bars (review/stations_030.py), on a list with FlowWorks (walk_list_030.json). Station 48: fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS (review/station_048_rejoin.py).",
+ "why": "walk_stage.py reads this: the walk save he walked and passed (0.2.0, 2026-11-24 about 12:19 PM PST), how to rebuild it, and the stations to capture. Stations 1-31: human_review.station_list() with rect_of(pad 1); 32-38: walk_brief/arrival_2.md's table. Stations 39-47: GSS 0.3.0's 7 new and 2 changed bars (review/stations_030.py), on a list with FlowWorks (walk_list_030.json). Station 48: fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS (review/station_048_rejoin.py). Stations 49-51: GSS 0.4.0's shock floor, electrified water and wire-job bars (review/stations_040.py), in-game visit 1 of 0.4.0.",
  "save": "GSS_030_WALK_REBUILT_20261201_074844",
  "rebuild": {
   "why": "the steps that made the 0.2.0 walk map: the review map (stations 1-31), visit 2's stand (32, 33), lamp ticks (vanilla's PowerNetTick lights a lamp only after ticks: lesson 20261124T173325Z-BENCH-stage-lamps-need-ticks), the close-out stations (34-38)",
@@ -38,9 +38,16 @@
      "{out}",
      "--stage-only"
     ]
+   },
+   {
+    "run": "src/RimMandrake/GimmeSomeSlack/review/stations_040.py",
+    "args": [
+     "{out}",
+     "--stage-only"
+    ]
    }
   ],
-  "save_as": "GSS_030_WALK_REBUILT"
+  "save_as": "GSS_040_WALK_REBUILT"
  },
  "stations": [
   {
@@ -473,6 +480,33 @@
     41,
     24,
     11
+   ]
+  },
+  {
+   "name": "49_shock_floor_zaps_crossers",
+   "rect": [
+    137,
+    122,
+    20,
+    9
+   ]
+  },
+  {
+   "name": "50_live_wire_electrifies_water",
+   "rect": [
+    101,
+    118,
+    32,
+    21
+   ]
+  },
+  {
+   "name": "51_wire_work_is_a_colonist_job",
+   "rect": [
+    147,
+    106,
+    26,
+    12
    ]
   }
  ]

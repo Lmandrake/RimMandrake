@@ -5,7 +5,9 @@ python.exe, the game's bridge held, the walk small list (Gimme Some Slack; no Fl
     python.exe src\\RimMandrake\\GimmeSomeSlack\\review\\stations_040.py <out dir> [--no-stage | --stage-only]
 
 Everything sits on the free middle ground of the walk map (x 100-172, z 104-139), clear of stations 12-14 (x 99-131, z <= 102),
-15-17 (z >= 143) and 28 (x >= 175). Each plot is read first: a plot that holds a building or a pawn is not staged (COULD NOT LOOK).
+15-17 (z >= 143), 28 (x >= 175) and the map's title label at (115, 108). Each plot is read first: a plot that holds a building or a
+pawn is not staged (COULD NOT LOOK). The plants of the 5 rows south of each plot are cleared too: a tall jungle tree there draws over
+the plot (the first walk save of 0.4.0 hid the pond line of station 50 behind the trees of rows 114-117).
   49  shock floor laid like a floor: two strips of RM_ShockFloor across a path, each on a battery and a power switch. North strip:
       switch closed, the floor sparks and zaps a crosser (the message names the body). South strip: switch open, dead and harmless.
   50  a live wire electrifies water: two cut overhead wires, each from a battery-fed mast; one falls into a fresh-water pond, one
@@ -26,7 +28,7 @@ import validation as V  # noqa: E402
 import validation_aerial as VA  # noqa: E402
 from modcheck import reviewmap as RM  # noqa: E402
 
-FX, FZ = 102, 106                                # station 49: shock floor strips on rows FZ + 2 (live) and FZ + 6 (dead)
+FX, FZ = 138, 122                                # station 49: shock floor strips on rows FZ + 2 (live) and FZ + 6 (dead)
 F_RECT = (FX - 1, FZ, 20, 9)
 LIVE_ROW, DEAD_ROW = FZ + 2, FZ + 6
 FLOOR = 10                                       # cells of floor per strip
@@ -63,6 +65,7 @@ def plot_free(B, name, r):
 def clear(B, r):
     s = rect_s(r)
     B.call("jawa/destroy_batch", rects=s, categories="Plant,Item,Filth")
+    B.call("jawa/destroy_batch", rects=rect_s((r[0], r[1] - 5, r[2], 5)), categories="Plant")   # tall plants south draw over the plot
     B.call("jawa/set_terrain_batch", ops="Soil:" + s, clearOverlays=True)
     B.call("jawa/set_fog", action="unfog", rect=s)
     B.call("jawa/set_roof_batch", ops="None:" + s)
