@@ -1235,6 +1235,35 @@ def t_tip_check_ejects_a_break():
     ok(not (json.load(open(os.path.join(ROOT, "tip-check", "state.json"))).get("ejected")),
        "the ejected check read green and leaves the state")
 
+    # REPLAYED ON A MOVED ORIGIN: another publish lands between the test of the revert and its push (live, about one
+    # publish each three minutes); the revert is replayed onto it, and a replay that does not apply is not landed
+    for other, lands in (({"c.txt": "c1"}, True), ({"a.txt": "rewritten by a later publish"}, False)):
+        fresh_root()
+        clone = _checks_fixture(["a", "b"])
+        brk = land(clone, "bad", "the break of check_a")
+        peer = clone + "-peer"
+        subprocess.run(["git", "clone", "-q", os.path.join(os.path.dirname(clone), "origin.git"), peer], check=True,
+                       capture_output=True)
+        git(peer, "config", "user.email", "p@p"), git(peer, "config", "user.name", "p")
+
+        seen_moved = []
+
+        def land_after_a_peer(top, revert, base, say=print, other=other, peer=peer):
+            seen_moved.append(land_files(peer, other, "a publish that lands during the ejection"))
+            return TE.land(top, revert, base, say)
+        hooks = dict(eject_hooks({}), land=land_after_a_peer)
+        reading, out = run_tip(clone, [], [], eject_hooks=hooks)
+        up = origin_tip(clone)
+        if lands:
+            ok((reading.get("ejected") or {}).get("check_a.py") and git(clone, "rev-parse", up + "~1") == seen_moved[0]
+               and git(clone, "show", "%s:a.txt" % up) != "bad" and git(clone, "show", "%s:c.txt" % up) == "c1",
+               "the revert is replayed onto the moved origin/main and keeps the peer's work: %s %s"
+               % (reading.get("not_ejected"), out[-500:]))
+        else:
+            ok(not reading.get("ejected") and up == seen_moved[0]
+               and "does not replay" in (reading.get("not_ejected") or {}).get("check_a.py", ""),
+               "a revert that does not replay onto the moved origin/main is not landed: %s" % reading.get("not_ejected"))
+
     # THREE REDS, THREE BREAKS, ONE RUN
     fresh_root()
     clone = _checks_fixture(["a", "b", "c"])
