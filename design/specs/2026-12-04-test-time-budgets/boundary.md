@@ -263,6 +263,14 @@ A check holds a place inside a budget by its record: real catches per second of 
   selftest_tests_read_no_live_settings, selftest_settings_legacy_readers, selftest_control_settings, selftest_report_cards
   and selftest_ticket_lane_advancing_list went red in turn; every new tip brought a new red, so the dispatcher clone ran
   4:10 PM code for three hours (RIMMANDRAKE_RESCUE_STUCK_VERIFIED_POINTER_BEFORE_PIPELINE_FLAILS).
+- **tip_check_discards_a_fallback_without_held_reds.** Before resuming a saved fallback target, the tip check
+  discards it when any of its reds no longer holds the pointer: the red left `state.new_reds`, read green on the
+  newest tip in the fix-first reading, or is already known red on main. The current pass then uses the remaining
+  budget for its selected checks. A fallback whose reds still hold the pointer keeps its place before the pass;
+  a remaining held red gets a new fallback planned after the pass. Offline simulation: yes, saved fallback state
+  and a fixture clock decide whether an obsolete target consumes the pass's budget. Incident: on Archmagi,
+  `state.new_reds` and `reds_on_main` were empty, but a fallback for repaired checks still spent the run on old
+  commits; the 2026-12-10 13:28 PST reading ran one of 469 selected checks after printing zero seconds left.
 - **tip_check_rescues_a_held_pointer_at_once.** When a new red holds the pointer, the same pass starts the fix run of
   that red's fix ticket, with no wait for a lane pick: once per new red and pointer it lifts a stop on the ticket
   (`list_dispatch.py clear`) and raises it to the head of the line (`rimflow raise`); on every reading it starts the

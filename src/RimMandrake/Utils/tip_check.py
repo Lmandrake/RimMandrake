@@ -6,7 +6,8 @@ or, when it cannot be, the red holds the pointer, raises the alarm, files the on
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
 tip_check_red_holds_the_pointer, tip_check_does_not_reopen_for_stale_tip, tip_check_starts_the_pointer,
 tip_check_fits_its_budget, tip_check_drains_a_large_cut_set_in_budget,
-tip_check_moves_the_pointer_to_the_commit_before_a_break, tip_check_rescues_a_held_pointer_at_once,
+tip_check_moves_the_pointer_to_the_commit_before_a_break, tip_check_discards_a_fallback_without_held_reds,
+tip_check_rescues_a_held_pointer_at_once,
 tip_check_confirms_every_red_of_a_pass, tip_check_holds_no_pointer_for_a_red_with_no_break,
 tip_check_reads_a_landed_fix_first, tip_check_ejects_a_break, tip_check_ejects_only_a_clean_green_revert,
 tip_check_never_reverts_its_own_revert, tip_check_ejects_a_commit_once_a_day; the ejection's parts are in tip_eject.py).
@@ -914,6 +915,10 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     fb = state.get("fallback")
     if fb and fb.get("base") != pointer:
         state.pop("fallback", None)         # the pointer moved past it: a new search may follow
+    elif fb and not set(fb.get("reds") or ()) <= (set(state.get("new_reds") or ()) - fresh - known):
+        # A repaired red (including a fix read first above) no longer justifies checking old commits before the pass.
+        # If some reds remain held, the pass plans a new fallback for that set after checking the tip.
+        state.pop("fallback", None)         # tip_check_discards_a_fallback_without_held_reds
     elif fb and fb.get("target") and pointer != tip:
         # tip_check_moves_the_pointer_to_the_commit_before_a_break: a target that waited runs first
         try:

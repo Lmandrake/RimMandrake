@@ -1055,6 +1055,47 @@ def t_tip_check_moves_the_pointer_to_the_commit_before_a_break():
        % (reading.get("fallback"), out[-400:]))
 
 
+def t_tip_check_discards_a_fallback_without_held_reds():
+    """An old target must not spend the pass's budget after its red was repaired, including a fix read first now."""
+    for fixed_first in (False, True):
+        fresh_root()
+        clone = _checks_fixture(["a", "b", "c"])
+        base = VP.sha(ROOT)
+        target = land_files(clone, {"b.txt": "b2", "c.txt": "c2"}, "green before the break")
+        broken = land(clone, "bad", "the old break")
+        tip = land(clone, "good", "repair the old break")
+        state = {"base": base, "tip": broken if fixed_first else tip, "finished": False,
+                 "new_reds": {"check_a.py": "old red"} if fixed_first else {}, "reds_on_main": {},
+                 "fallback": {"base": base, "tip": broken, "key": [base, ["check_a.py"]],
+                              "reds": ["check_a.py"], "breaks": {"check_a.py": broken},
+                              "target": target, "done": [], "greens": []}}
+        state_path = os.path.join(ROOT, "tip-check", "state.json")
+        write(state_path, json.dumps(state))
+        clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=time.monotonic())
+        real_run = TC._run
+        targets = []
+
+        def run_with_old_target_cost(tree, *args, **kwargs):
+            result = real_run(tree, *args, **kwargs)
+            if git(tree, "rev-parse", "HEAD") == target:
+                targets.append(target)
+                clock.now += TB.TIP_BUDGET_S  # the old target's checks consume the run
+            return result
+
+        with mock.patch.object(TC, "time", clock), mock.patch.object(TC, "_run", side_effect=run_with_old_target_cost):
+            reading, out = run_tip(clone, [])
+        ok(not targets, "a fallback without held reds never checks its old target (fix first=%s)" % fixed_first)
+        ok({"check_b.py", "check_c.py"} <= set(reading["ran"]) and reading["left"] == 0,
+           "no red on main: the pass retains budget for both remaining checks (fix first=%s): %s %s"
+           % (fixed_first, reading, out[-400:]))
+        ok(reading["moved"] and VP.sha(ROOT) == tip,
+           "every selected check is verified before the pointer moves to the repaired tip: %s" % reading)
+        saved = json.load(open(state_path))
+        ok("fallback" not in saved, "the obsolete fallback is removed from saved state")
+        if fixed_first:
+            ok(reading.get("fix_read_first") == ["check_a.py"], "the fix-first reading ends the fallback's hold")
+
+
 def _checks_fixture(names, outside=None):
     """-> clone: one check per name, check_<n>.py reads <n>.txt ('bad' fails it); `outside`: an absolute path that the
     check of the name 'o' reads instead (a state outside the repo). The pointer is the first commit."""
@@ -3024,6 +3065,7 @@ def main():
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,
+             t_tip_check_discards_a_fallback_without_held_reds,
              t_tip_check_holds_no_pointer_for_a_red_with_no_break, t_tip_check_confirms_every_red_of_a_pass,
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
