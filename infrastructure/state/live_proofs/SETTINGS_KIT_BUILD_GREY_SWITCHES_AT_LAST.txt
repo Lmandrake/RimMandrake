@@ -1,0 +1,2 @@
+live-mods: GimmeSomeSlack
+live-proof A3: python.exe src/RimMandrake/GimmeSomeSlack/live_probes/gss_reset_all_live.py D:/ClaudeWork/rimmandrake/scratch/gss_reset_all/A3.json < /dev/null
