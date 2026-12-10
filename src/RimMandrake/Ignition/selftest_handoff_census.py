@@ -103,6 +103,16 @@ EFFECTS = [
 # class that reads fires and sets ash terrain lays ash on burned ground (map generation reads no fire, so the ruin scorch
 # stays its own). selftest_handoff_census_what_it_does.py plants all of
 # these, and a gizmo that starts no fire and a generation step that lays ash terrain, which stay green.
+# Judge look LOOK-Ignition-blind_round-1-604b83 (sealed refusal each_effect_once on d9cfa99f46): a Pyrelands class that burns
+# the cells under fires with TerrainGrid.Notify_TerrainBurned, a Pyrelands patch that gives vanilla Soil the burnedDef
+# RM_FE_Ash_Deep, and a new ground whose burnedDef is ash terrain all read PASS, because ash terrain under a fire was known
+# only as SetTerrain. Vanilla's own route (Fire.TryBurnFloor and Notify_TerrainBurned swap a cell to its TerrainDef's
+# burnedDef) now counts: a burnedDef that is ash terrain, in a def or a patch, and code that calls Notify_TerrainBurned in a
+# mod that has one. Pyrelands keeps its deep ash ground (Pyrelands scope 0.3.0, inv_ash_field: "Stays: deep ash ground ...
+# Changed: loose ash that blows and banks is Ignition's ash"; the hand-off table keeps "Deep ash terrain" in Pyrelands). So
+# the burnedDef of its four scorchable grounds and the furnace-beast bed's burn of its own cell are that kept ground
+# (KEPT_ASH_GROUND), named one by one: any other ground, patch or call that burns to ash terrain is a second ash.
+# selftest_handoff_census_burned_ground.py plants these, and a ground that burns to gravel, which stays green.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
@@ -110,7 +120,8 @@ EFFECTS = [
 # of the tuple in one class of a .cs file; "own_smoke": a .cs file that uses a smoke def of the mod's own (OWN_SMOKE_DEF)
 # and holds every regex of the tuple; "reach": (hook, body regexes, follow JobDefs): code that holds the hook and names a
 # class of the mod, in another file or another class, whose body holds every body regex (an order whose fire start is in
-# its job driver or a helper, a fire read whose smoke throw or ash terrain is in a helper).
+# its job driver or a helper, a fire read whose smoke throw or ash terrain is in a helper); "burned_ash": a burnedDef that is
+# ash terrain, or a Notify_TerrainBurned call in a mod that has one, outside the kept ground (KEPT_ASH_GROUND).
 # Smoke a player sees: the vanilla smoke fleck or mote, or vanilla smoke gas (GasUtility.AddGas with GasType.BlindSmoke).
 SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
              r"|GasType\.BlindSmoke\b|ThingDefOf\.Gas_Smoke\b")
@@ -150,6 +161,23 @@ OWN_SMOKE_DEF = r"(?i)<texPath>[^<]*smoke[^<]*</texPath>|<(?:defName|label)>[^<]
 # Ash laid on burned ground as terrain: a class that reads fires, sets terrain and names ash
 SET_TERRAIN = r"\bSetTerrain\s*\("
 ASH_WORD = r"\bash|Ash"
+# Ash laid on burned ground by vanilla's own route: Fire.TryBurnFloor and TerrainGrid.Notify_TerrainBurned swap a cell to
+# its TerrainDef's burnedDef. A burnedDef counts when it is ash terrain: its name reads ash, or the mod's TerrainDef of that
+# name has a label or texture that reads ash. A call of Notify_TerrainBurned counts in a mod that has such a burnedDef.
+BURNED_DEF = re.compile(r"<burnedDef>\s*([^<\s]+)\s*</burnedDef>")
+TERRAIN_DEF_BLOCK = re.compile(r"<TerrainDef\b[^>]*>[\s\S]*?</TerrainDef>")
+ASH_NAME = r"(?i)(?<![a-z])ash"
+NOTIFY_BURNED = r"\bNotify_TerrainBurned\s*\("
+# (tenant mod, file under that mod) -> the TerrainDefs of that file whose burnedDef to ash terrain is the deep ash ground the
+# tenant keeps, or None for a file whose Notify_TerrainBurned calls burn into that kept ground. Why: Pyrelands scope 0.3.0
+# (design/concepts/Pyrelands/version/next_version/scope_proposal_0.3.0.md, inv_ash_field and the hand-off table) keeps
+# deep ash terrain and its watered fertility in Pyrelands and moves only loose ash to Ignition. A ground the scope does not
+# name (another def, a patch on another mod's terrain, a new call) is not kept.
+KEPT_ASH_GROUND = {
+    ("Pyrelands", "Defs/TerrainDefs/ScorchableGround.xml"):
+        {"RM_FE_Ground_Sand", "RM_FE_Ground_Gravel", "RM_FE_Ground_Soil", "RM_FE_Ground_SoilRich"},
+    ("Pyrelands", "Source/CompFurnaceBedIgnition.cs"): None,
+}
 
 PRODUCER_APIS = {
     "blast smoke": [
@@ -171,7 +199,8 @@ PRODUCER_APIS = {
         (m, kind, pattern) for m in TENANTS
         for kind, pattern in (("cs", VANILLA_ASH), ("cs", SAND_WRITE), ("xml", SAND_RATE), ("def", ASH_FILTH),
                               ("class_all", (SET_TERRAIN, FIRE_READ, ASH_WORD)),
-                              ("reach", (FIRE_READ, (SET_TERRAIN, ASH_WORD), False)))
+                              ("reach", (FIRE_READ, (SET_TERRAIN, ASH_WORD), False)),
+                              ("burned_ash", ()))
     ],
     "lung condition from smoke": [
         (m, kind, pattern) for m in TENANTS
@@ -332,12 +361,54 @@ def _reach(mod_dir: Path, hook: str, body_all: tuple, jobs: bool) -> list[tuple[
     return hits
 
 
+def _burned_ash(mod: str, mod_dir: Path) -> list[tuple[str, str]]:
+    """-> [(file, what)]: the burnedDefs of the mod that are ash terrain (in a TerrainDef or a patch), and its calls of
+    Notify_TerrainBurned when it has one, less the kept deep ash ground (KEPT_ASH_GROUND)."""
+    xml = _mod_code(mod_dir, ".xml")
+    ash_terrains = set()
+    for code in xml.values():
+        for block in TERRAIN_DEF_BLOCK.finditer(code):
+            name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", block.group(0))
+            looks = re.findall(r"<(?:defName|label|texturePath)>([^<]*)</", block.group(0))
+            if name and any(re.search(ASH_NAME, v) for v in looks):
+                ash_terrains.add(name.group(1))
+
+    def is_ash(target: str) -> bool:
+        return target in ash_terrains or bool(re.search(ASH_NAME, target))
+
+    hits, burns_to_ash = [], False
+    for rel, code in sorted(xml.items()):
+        blocks = [(b.start(), b.end(), re.search(r"<defName>\s*([^<\s]+)\s*</defName>", b.group(0)))
+                  for b in TERRAIN_DEF_BLOCK.finditer(code)]
+        kept = KEPT_ASH_GROUND.get((mod, rel)) or set()
+        for m in BURNED_DEF.finditer(code):
+            if not is_ash(m.group(1)):
+                continue
+            burns_to_ash = True
+            owner = next((n.group(1) if n else "a TerrainDef" for s, e, n in blocks if s <= m.start() < e), None)
+            if owner is not None and owner in kept:
+                continue
+            hits.append((rel, "%s burns to %s" % (owner or "a patch", m.group(1))))
+    if burns_to_ash:
+        for rel, code in sorted(_mod_code(mod_dir, ".cs").items()):
+            if (mod, rel) in KEPT_ASH_GROUND and KEPT_ASH_GROUND[(mod, rel)] is None:
+                continue
+            m = re.search(NOTIFY_BURNED, code)
+            if m:
+                hits.append((rel, "%s into a burnedDef of ash terrain" % m.group(0)))
+    return hits
+
+
 def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
     """-> {tenant mod: [file (the API it uses), ...]} for the producer APIs of `effect` (PRODUCER_APIS)."""
     found: dict[str, list[str]] = {}
     for mod, kind, pattern in PRODUCER_APIS.get(effect, []):
         mod_dir = mods / mod
         if not mod_dir.is_dir():
+            continue
+        if kind == "burned_ash":
+            for rel, hit in _burned_ash(mod, mod_dir):
+                found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
             continue
         if kind == "reach":
             for rel, hit in _reach(mod_dir, *pattern):

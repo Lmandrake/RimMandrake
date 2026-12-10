@@ -74,7 +74,11 @@ that walk, and nobody read it as a second store.
   Ignition's wind"). Recommendation: put Pyrelands' burn-line wind in the first Wind-contract batch of small reads, as a
   patch version, before Pyrelands 0.3.0.
 - **Ash is doubled and waits for Pyrelands 0.3.0.** Two ash stores, two looks, on the same burned ground. The plan
-  already moves Pyrelands' ash to Ignition at 0.3.0. Ignition 0.2.0 (foam) can stay between them.
+  already moves Pyrelands' ash to Ignition at 0.3.0. Ignition 0.2.0 (foam) can stay between them. The deep ash
+  ground is not a second ash: Pyrelands' scorchable grounds burn to the terrain `RM_FE_Ash_Deep` (vanilla `burnedDef`),
+  and Pyrelands scope 0.3.0 keeps that terrain and its watered fertility in Pyrelands (`inv_ash_field`). Only the loose
+  ash moves. The handoff census names this kept ground one def at a time (`KEPT_ASH_GROUND` in
+  `src/RimMandrake/Ignition/selftest_handoff_census.py`); any other ground that burns to ash terrain counts as doubled.
 - **Smoke harm is not double-counted.** Each smoke is charged by one mod. Pyrelands' smoke weather and Ignition's plume
   are different smokes, and a pawn in both carries two lung conditions. This is owed at Pyrelands 0.3.0: the smoke
   weather declares to Ignition as weather smoke, and `RM_FE_SmokeChoke` leaves.
