@@ -34,6 +34,7 @@ class WalkOrder(unittest.TestCase):
         self.assertTrue(all(s.get("bars") or s.get("open") for s in stations))
         self.assertEqual([s.get("number") for s in stations], list(range(1, len(stations) + 1)))
         labels, _ = W.walk_labels([("GimmeSomeSlack", cfg)], read=lambda m: (None, None, None))
+        self.assertEqual(len(labels), len(stations))
         for label, station in zip(labels, stations):
             self.assertIn(station["question"], label["sub"].replace(W.SIGN_BREAK, " "))
             for issue in station.get("open", []):
@@ -141,10 +142,21 @@ class WalkOrder(unittest.TestCase):
              patch.object(R, "stage", side_effect=lambda b: (visits.append(48) or {"A": 1}, {})), \
              patch.object(F, "stage", side_effect=lambda b: visits.extend([49, 50, 51])):
             S.build(bridge, cfg)
-        self.assertEqual(visits, ["fresh", 33, 39, 47, 43, 48, 49, 50, 51])
-        self.assertEqual(list(S.L.SITE), stations[33]["rect"])
-        self.assertEqual([s["n"] for s in built], [3])
-        self.assertEqual(list(S.H.rect_of(built[0])), stations[3]["rect"])
+            self.assertEqual(visits, ["fresh", 33, 39, 47, 43, 48, 49, 50, 51])
+            self.assertEqual(list(S.L.SITE), stations[33]["rect"])
+            self.assertEqual([s["n"] for s in built], [3])
+            self.assertEqual(list(S.H.rect_of(built[0])), stations[3]["rect"])
+            call = bridge.call
+
+            def failed_reset(tool, **kwargs):
+                if tool == "jawa/set_terrain_batch":
+                    return dict(success=False, error="planted terrain failure")
+                return call(tool, **kwargs)
+
+            with patch.object(bridge, "call", side_effect=failed_reset), self.assertRaisesRegex(
+                RuntimeError, "set_terrain_batch.*planted terrain failure"
+            ):
+                S.build(bridge, cfg)
 
     def test_legacy_configs_keep_their_coordinates(self):
         import walk_order as O
@@ -154,6 +166,12 @@ class WalkOrder(unittest.TestCase):
             dict(name="one", topic="Power", bars=["power"], question="Powered?", rect=[0, 0, 20, 20])])
         with self.assertRaises(ValueError):
             O.plan(tiny)
+        for key, value in (("origin", [12.5, 20]), ("size", [250.5, 250]), ("gap", 24.5)):
+            malformed = copy.deepcopy(tiny)
+            malformed["layout"].update(size=[250, 250])
+            malformed["layout"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                O.plan(malformed)
         no_reason = copy.deepcopy(tiny)
         no_reason["layout"]["size"] = [250, 250]
         no_reason["stations"][0]["bars"] = []

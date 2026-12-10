@@ -53,10 +53,15 @@ def build(bridge, cfg, *, fresh=True):
         review.fresh_map()
     review.calm()
     # Clear the new disposable map, including historical random buildings and vegetation between the bays.
-    bridge.call("jawa/destroy_batch", rects="0,0,250,250", categories="Plant,Item,Filth,Building")
-    bridge.call("jawa/set_terrain_batch", ops="Soil:0,0,250,250", clearOverlays=True)
-    bridge.call("jawa/set_roof_batch", ops="None:0,0,250,250")
-    bridge.call("jawa/set_fog", action="unfog", rect="0,0,250,250")
+    for tool, params in (
+        ("jawa/destroy_batch", dict(rects="0,0,250,250", categories="Plant,Item,Filth,Building")),
+        ("jawa/set_terrain_batch", dict(ops="Soil:0,0,250,250", clearOverlays=True)),
+        ("jawa/set_roof_batch", dict(ops="None:0,0,250,250")),
+        ("jawa/set_fog", dict(action="unfog", rect="0,0,250,250")),
+    ):
+        result = bridge.call(tool, **params)
+        if result.get("success") is False:
+            raise RuntimeError("%s refused: %s" % (tool, result))
     for station in cfg["stations"]:
         n = station["source_number"]
         if n == 3:

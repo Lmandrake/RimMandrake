@@ -10,6 +10,8 @@ def plan(config):
     x0, z0 = layout["origin"]
     sx, sz = layout["size"]
     gap = layout.get("gap", 24)  # more than Slack's longest automatic mast link (20 cells)
+    if any(type(cells) is not int for cells in (x0, z0, sx, sz, gap)):
+        raise ValueError("layout origin, size and gap must use integer cell counts")
     if min(x0, z0, gap) < 0 or gap < 1:
         raise ValueError("layout origin and gap do not describe a walk")
     topics = {}

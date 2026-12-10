@@ -256,12 +256,20 @@ def t_the_model_watch_can_read_processes_without_proc():
     check("model_watch_uses_ps_without_proc", run.call_count == 1)
 
 
-def t_no_step_names_a_model_door():
-    src = open(os.path.join(HERE, "walk_stage.py"), encoding="utf-8").read()
+def _model_doors(src):
     body = src.split('ACCEPT = "walk_stage_accept.json"')[0]
-    bad = [w for w in ("anthropic", "gpt_consult", "role_launch", "detached_helper", "claude -p", '"claude"', "'claude'")
-           if w in body]
+    return [word for word in ("anthropic", "gpt_consult", "role_launch", "detached_helper", "claude -p",
+                              '"claude"', "'claude'", '"codex"', "'codex'", '"codex.exe"', "'codex.exe'")
+            if word in body]
+
+
+def t_no_step_names_a_model_door():
+    with open(os.path.join(HERE, "walk_stage.py"), encoding="utf-8") as f:
+        src = f.read()
+    bad = _model_doors(src)
     check("stager_names_no_model_door", not bad, str(bad))
+    planted = 'subprocess.run(["codex", "exec", "stage the walk"])\n' + src
+    check("stager_detects_a_planted_codex_call", bool(_model_doors(planted)))
 
 
 def t_the_acceptance_verdict_needs_every_row():

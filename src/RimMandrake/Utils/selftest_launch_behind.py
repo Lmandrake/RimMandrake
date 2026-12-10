@@ -900,7 +900,7 @@ def _sink_topmost_faults(cs):
     lifts = [move for move in moves if not re.match(r"new\s+IntPtr\s*\(\s*-2\s*\)\s*,", move)]
     if not lifts or any(not re.match(r"after\s*,", move) for move in lifts):
         bad.append("Sink must pass after as hWndInsertAfter when lifting a window")
-    if "IsTopmost(w)" not in sink:
+    if not re.search(r"\|\|\s*IsTopmost\(w\)\s*\)\s*continue\s*;", sink):
         bad.append("Sink does not skip or guard IsTopmost(w)")
     if "new IntPtr(-2)" not in sink:
         bad.append("Sink has no HWND_NOTOPMOST (-2) guard if a lifted window became topmost")
@@ -931,6 +931,12 @@ def t_lifting_his_windows_never_sets_topmost():
     check("sink_topmost_anchor_bypass_planted_red", bypass != launch_behind.CS and bool(red),
           "; ".join(red) if red else ("the lift bypass went undetected" if bypass != launch_behind.CS
                                      else "the plant did not apply"))
+
+    skip = "|| IsTopmost(w)) continue;"
+    inverted = launch_behind.CS.replace(skip, "|| !IsTopmost(w)) continue;", 1)
+    red = _sink_topmost_faults(inverted)
+    check("sink_topmost_skip_inversion_planted_red", inverted != launch_behind.CS and bool(red),
+          "; ".join(red) or "the inverted skip went undetected")
 
 
 def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", switch_name="switch", acquire_name="acquire"):
