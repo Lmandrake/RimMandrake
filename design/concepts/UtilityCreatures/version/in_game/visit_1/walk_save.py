@@ -76,6 +76,20 @@ def nature_yard(b, cx, cz, animals):
     return cast
 
 
+def _handler(b, x, z, tries=8):
+    """A colonist with Animals 20 and Handling at priority 1. A backstory can disable Handling while Animals stays
+    settable (walk_v3 on ArchBig, 2026-12-10: 'Handling' is DISABLED for this pawn), so another colonist is spawned."""
+    last = None
+    for _ in range(tries):
+        c = V._capable_colonist(b, x, z, "Animals")
+        try:
+            V._call(b, "jawa/set_work_priority", pawnId=c["sid"], workType="Handling", priority=1)
+            return c
+        except V.CouldNotAsk as e:
+            last = e
+    raise V.CouldNotAsk("no colonist of %d could take Handling: %s" % (tries, last))
+
+
 def command_stations(b, wx, wz):
     V._clear_site(b, wx - 18, wz - 18, wx + 18, wz + 18)
     V._call(b, "jawa/set_terrain_batch", ops="Soil:%s" % V._rect(wx - 16, wz - 16, wx + 16, wz + 16))
@@ -96,8 +110,7 @@ def command_stations(b, wx, wz):
     fel_u = V._spawn(b, "RM_UtilityFeller", wx - 12, wz - 6)
     V._spawn(b, "Megavole", wx, wz - 6)
     V._spawn(b, "Muffalo", wx - 3, wz - 6)
-    handler = V._capable_colonist(b, wx - 6, wz - 10, "Animals")
-    V._call(b, "jawa/set_work_priority", pawnId=handler["sid"], workType="Handling", priority=1)
+    handler = _handler(b, wx - 6, wz - 10)
     for a, tr in ((dig, "RM_Train_DigPit"), (fel, "RM_Train_ClearTrees")):
         V._call(b, "jawa/animal_train", pawn=a["sid"], trainable="Obedience", complete=True)
         V._call(b, "jawa/animal_train", pawn=a["sid"], trainable=tr, complete=True)
