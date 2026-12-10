@@ -1,6 +1,10 @@
 {
- "leaf": "sunbeam_arrest_treats",
- "base_tree": "009e1c2eef5e2f3a39488c898d93671354b782afcd24eedaef97b4f8c67aa9ad",
+ "leaf": "touched_reads_early",
+ "base_tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
+ "base_sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
  "by": "designer_stage.py exam-control",
- "at": "2026-11-16T17:09:35Z"
+ "strip": [
+  "the early state precedes any mutation"
+ ],
+ "at": "2026-12-10T11:00:55Z"
 }

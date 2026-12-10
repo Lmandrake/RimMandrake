@@ -121,16 +121,16 @@
     "A near worker is interrupted mid-haul, walks in carrying the load and is inside before the light changes."
    ],
    "reject": [
-    "The near workers were already standing under the roof when the tells began.",
+    "The near workers were already under the roof when the tells began, standing or working indoors (cleaning, crafting, resting), so nobody is seen getting in during the lead.",
     "Every pawn on the map is teleported to safety, or colonists ignore the order and keep working until burned."
    ],
-   "lazy": "The near workers were already standing under the roof when the tells began.",
+   "lazy": "The near workers were already under the roof when the tells began, standing or working indoors (cleaning, crafting, resting), so nobody is seen getting in during the lead.",
    "range": {
     "varies": "Near workers at 6 to 12 cells and far workers at 50 to 70 cells from a roofed refuge; order given at the first tell; different work tasks.",
     "left_out": "A colonist-initiated automatic shelter job (none is promised: the player gives the order); the exact lead length."
    },
    "sees": {
-    "instrument": "State read of pawn positions and the shade grid at the first tell and at Burn start.",
+    "instrument": "State read of pawn positions and the shade grid at the first tell and at Burn start; at the first tell every one of the four reads open ground, and the near pair reads shade only at Burn start.",
     "start": "Saved site, two colonists working near a roofed refuge and two far from it, outside, before a natural tells window.",
     "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
     "control": "Tells off and the same order given at Burn start: the near pair is still in the open at the Burn; rules out the near pair being safe by position alone.",

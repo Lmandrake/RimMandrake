@@ -19,26 +19,24 @@
 - [leaf:preburn_dive] Natives dive for shelter during the tells and sun lovers come out, before the Burn lands, owed
 - [leaf:bloom_quiets_sundash] No sun dash under the Bloom; it returns when the Burn clears the sky
 - [leaf:repulsor_warns_and_clears] The Repulsor warns that its Burn covers the whole map, then clears the sky, and lapses without power
-- [leaf:touched_reads_early] A worker out in the Bloom shows an early touched state and one message when change begins
 - [leaf:mutations_both_ways] Changes come from a mixed deck, harmful and mixed, capped, never twice on one body
+- [leaf:sunbeam_arrest_treats] Holding the Sunbeam's lens stops the change, keeps the mutations and leaves a burn
 - [leaf:unfinished_malformed] Each budded Unfinished is half-made its own way and dies into slime and mulch
 - [leaf:genome_brings_tissue] A gestation shows its odds first and, when the wanted part misses, still brings matched tissue
 - [leaf:bodyprints_phased] A corpse becomes skin, then a lasting print, and a Bloody Mess eats the rest, owed
 - [leaf:flora_flesh] The plants read as grown flesh, and zhool haze turns plants in our biomes only
-- [leaf:cast_lives_here] The natives spawn at density and each reads as its own creature
-- [leaf:airborne_stats] Every flyer carries its stat, flags and flip-book; its flight is never live-tested without him
-- [leaf:fauna_specials_declared] Each native carries the kind of death, flag or body its description promises; no number is a bar
-- [leaf:biome_def_declared] The biome declares its own terrain, density, diseases and no forage; RustPuff only with TheRot
-- [leaf:zhooliza_lives_here] The new smaller Zhool'Iza lives here in both its variants, owed
-- [leaf:walk_red_lid] A reload mid-way and a second order of the main actions give the same Burn, body and batch
+- [leaf:cast_lives_here] The natives arrive through the biome's own spawner and each reads as its own creature
+- [leaf:airborne_stats] Each creature that flies in the fiction flies in the game; the Gawpsack stays grounded; its flight is never live-tested without him
+- [leaf:fauna_specials_declared] Each native dies or behaves as its description promises; no number is a bar
+- [leaf:biome_def_declared] Nothing native feeds a forager, the ground is the biome's own, RustPuff only with TheRot
+- [leaf:zhooliza_lives_here] The new smaller Zhool'Iza lives here and reads as its own creature, owed
+- [leaf:walk_red_lid] The whole bar: a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation; a reload mid-way and a second order give the same Burn, body and batch
 - [leaf:settings_superb] Every major feature has its switch and tuning, and each switch stops only its feature
-- [floor:mod_settings] Superb Mod Settings
-- [floor:biome_scope] Biome mechanics are promised inside our biomes only
-- [advisory] Burn doses, tells lead, stage timings, deck weights, yields and creature numbers are tuning; scenes check sign and order, never a value
+- [leaf:no_vanilla_forest] No Contagion map reads as a vanilla forest with recoloured trees
+- [leaf:no_magenta] No missing-texture square for any flora, creature or device
 
 ## does not
-- [leaf:no_vanilla_forest] No Contagion map that reads as a vanilla forest with recoloured trees
-- [leaf:no_magenta] No magenta square for any flora, creature or device
+- [advisory] Burn doses, tells lead, stage timings, deck weights, yields and creature numbers are tuning; scenes check sign and order, never a value
 - [floor:worldgen] No worldgen of any kind
 - [floor:multiplayer] No multiplayer support
 - [floor:flight] No live flight test without him
@@ -65,8 +63,8 @@
 - preburn_dive: yes, his keep both in card
 - bloom_quiets_sundash: no alone, but it blurs who flees what
 - repulsor_warns_and_clears: yes, his certified honest warning
-- touched_reads_early: yes, his certified early state and one alert
 - mutations_both_ways: no alone, but a harmful-only deck is a tax
+- sunbeam_arrest_treats: yes, the flagship ends with the treated worker
 - unfinished_malformed: yes, nothing is finished
 - genome_brings_tissue: yes, his other useful tissue card
 - fauna_specials_declared: no alone, but a native without its special is a recolour

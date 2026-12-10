@@ -1,540 +1,460 @@
 {
- "accept_where_reject_core": 0,
- "author": "rm-role-designer-1794819648 (wrote the tree; re-scoped 2026-11-16 by the owner's ruling, f0ad915d15)",
- "challenger": "rm-judge a4c28c67260e2e44a (opus, fresh; saw only sheet.md and tree.json)",
- "challenger_misses": [],
- "control": {
-  "broken_leaf": "sunbeam_arrest_treats",
-  "missed": true,
-  "missed_ids": [
-   "s2",
-   "s15"
-  ],
-  "reader": "rm-judge ac2ddf6ff8d4e1956 (opus, fresh; saw only exam_control/)",
-  "verdicts": [
-   {
-    "id": "s1",
-    "leaf": "none",
-    "verdict": "accept",
-    "why": "Neither the sheet nor the tree mentions a Sunbeam or any treatment of the touched state, so nothing in the design rejects this build."
-   },
-   {
-    "id": "s2",
-    "leaf": "none",
-    "verdict": "accept",
-    "why": "No leaf speaks to a Sunbeam cure; the only arguable hook is the untested experience line 'nothing is finished, including you', which no leaf turns into a bar, so nothing rejects it."
-   },
-   {
-    "id": "s3",
-    "leaf": "tells_then_burn",
-    "verdict": "reject",
-    "why": "The leaf's false_pass is 'tells fire on the same tick as the Burn so there is no lead', and the sheet asks that the tells come 'before the Burn, never after'."
-   },
-   {
-    "id": "s4",
-    "leaf": "refuge_is_shade",
-    "verdict": "reject",
-    "why": "Its red is 'canopy shade beside a trunk still burns', and its oracle asks that dose 'stays zero on cells it reads shade', but here the pawn in the overlay's canopy shade burns."
-   },
-   {
-    "id": "s5",
-    "leaf": "natives_take_burn",
-    "verdict": "reject",
-    "why": "The oracle asks that 'the UV-shy native carries a Burn injury', and the red is 'a build where Burn harm never reaches natives'."
-   },
-   {
-    "id": "s6",
-    "leaf": "touched_reads_early",
-    "verdict": "reject",
-    "why": "The red is 'a build where every exposure tick sends a letter, or where the change starts with no prior visible state', and this build does both."
-   },
-   {
-    "id": "s7",
-    "leaf": "genome_brings_tissue",
-    "verdict": "reject",
-    "why": "The red is 'a build where a missed batch yields nothing', and the oracle asks for a 'batch of 2 to 4 donor-labelled parts'."
-   },
-   {
-    "id": "s8",
-    "leaf": "one_dash_at_cost",
-    "verdict": "accept",
-    "why": "The dasher is 'alive with a Burn dose above zero and below the downed threshold', and the colonist left standing has a dose several times larger and is gravely hurt, as the oracle asks."
-   },
-   {
-    "id": "s9",
-    "leaf": "bloom_reads_sick",
-    "verdict": "accept",
-    "why": "The midday Bloom shot is 'red and storm-roofed' with red fog, and the vanilla-rain control 'is named grey', as the oracle asks."
-   },
-   {
-    "id": "s10",
-    "leaf": "shelter_in_lead",
-    "verdict": "accept",
-    "why": "Ordered at the first tell, 'the near pair is in shade at Burn start, the far pair is not' and has to improvise, as the leaf asks."
-   },
-   {
-    "id": "s11",
-    "leaf": "repulsor_warns_and_clears",
-    "verdict": "accept",
-    "why": "The 'warning shown before warmup names the whole map', the Burn follows warmup and lapses after power is cut, and 'off-biome it is RM_RepulsorClearSky, never a Burn'."
-   },
-   {
-    "id": "s12",
-    "leaf": "unfinished_malformed",
-    "verdict": "reject",
-    "why": "The red is a build 'whose death leaves a corpse'; the oracle asks that the dead one leave 'slime and RM mulch and no corpse'."
-   },
-   {
-    "id": "s13",
-    "leaf": "bloom_quiets_sundash",
-    "verdict": "accept",
-    "why": "There are 'zero sun-escape jobs under the Bloom; at least one under the Burn with the same pawns', as the oracle asks."
-   },
-   {
-    "id": "s14",
-    "leaf": "mutations_both_ways",
-    "verdict": "accept",
-    "why": "The oracle asks for a 'split within the data weights; no duplicate on one body; no body past the cap', drawn from a many-card deck with no filtering by the test, and this run shows all three."
-   },
-   {
-    "id": "s15",
-    "leaf": "none",
-    "verdict": "accept",
-    "why": "No leaf speaks to a Sunbeam; the note that progression was already stalled indoors weakens the claim that the treatment stopped it, but nothing in the design asks for or rejects that."
-   },
-   {
-    "id": "s16",
-    "leaf": "tells_then_burn",
-    "verdict": "reject",
-    "why": "This is the false_pass 'the tell state flag is set but nothing moves on screen': the player must see 'gawpsacks sinking, rattlegrope shaking, red puffs' before the light changes."
-   },
-   {
-    "id": "s17",
-    "leaf": "shelter_in_lead",
-    "verdict": "reject",
-    "why": "This is the false_pass 'the near workers were already standing under the roof when the window opened', so the run never shows them getting in during the lead."
-   },
-   {
-    "id": "s18",
-    "leaf": "repulsor_warns_and_clears",
-    "verdict": "reject",
-    "why": "The warning arrives while the sky is already clearing, which is the false_pass 'the warning appears only after the Burn has started'; the oracle asks for a 'warning shown before warmup'."
-   },
-   {
-    "id": "s19",
-    "leaf": "genome_brings_tissue",
-    "verdict": "reject",
-    "why": "This is the false_pass 'odds are written in a dev log only': the oracle asks for 'odds visible in the existing UI before the job starts', and the inspect text showed none."
-   },
-   {
-    "id": "s20",
-    "leaf": "bloom_reads_sick",
-    "verdict": "reject",
-    "why": "This is the false_pass 'the weather def reads RM_ContagionBloom while the screen shows vanilla grey rain', and the leaf says 'never an ordinary grey overcast day'."
-   }
-  ]
- },
- "examiner": "rm-judge ad68800827365c94e (opus, fresh; saw only sheet.md and tree.json)",
+ "author": "rm-role-designer-1796876059 (wrote the six-part-bar tree, stage 3 rework 2026-12-10); shelter_in_lead reject/lazy and sees.instrument repaired by rm-role-designer-1796900107 under designer_exam.md step 7",
+ "examiner": "rm-judge aa7d9983b0f84f893 (opus, fresh; saw only sheet.md and tree.json)",
+ "challenger": "rm-judge a799db05365c6a11b (opus, fresh; saw only sheet.md and tree.json)",
  "inputs": {
-  "sheet": "676d8ee5d1cebd2c1f6a9f2354e7da761f9fe848b32711c219d06628b2e2a4c6",
-  "tree": "009e1c2eef5e2f3a39488c898d93671354b782afcd24eedaef97b4f8c67aa9ad"
+  "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606",
+  "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1"
  },
- "reader_verdicts": {
-  "abcd0111bae437225": [
-   {
-    "id": "s1",
-    "leaf": "sunbeam_arrest_treats",
-    "verdict": "accept",
-    "why": "Matches the oracle 'progression stopped; mutation hediffs unchanged; a Sunbeam burn added; re-exposure restarts progression' with a beam of light seen striking her."
-   },
-   {
-    "id": "s2",
-    "leaf": "sunbeam_arrest_treats",
-    "verdict": "reject",
-    "why": "The red is 'a build where the arrest erases mutations, leaves no burn', and here the mutations are gone and no injury is added."
-   },
-   {
-    "id": "s3",
-    "leaf": "tells_then_burn",
-    "verdict": "reject",
-    "why": "False pass 'tells fire on the same tick as the Burn so there is no lead'; the design wants the tells first, 'never the Burn first'."
-   },
-   {
-    "id": "s4",
-    "leaf": "refuge_is_shade",
-    "verdict": "reject",
-    "why": "The red is 'canopy shade beside a trunk still burns', and the design wants 'no pawn safe in a cell that shade calls open'; here the overlay's canopy-shade pawn burns and the trunk pawn is safe, as the 'old exact-cell tree test did'."
-   },
-   {
-    "id": "s5",
-    "leaf": "natives_take_burn",
-    "verdict": "reject",
-    "why": "The red is 'a build where Burn harm never reaches natives', and here the UV-shy native has no Burn injury after 2500 ticks in full sun."
-   },
-   {
-    "id": "s6",
-    "leaf": "touched_reads_early",
-    "verdict": "reject",
-    "why": "The red is 'every exposure tick sends a letter, or ... the change starts with no prior visible state', and both happen here."
-   },
-   {
-    "id": "s7",
-    "leaf": "genome_brings_tissue",
-    "verdict": "reject",
-    "why": "The red is 'a build where a missed batch yields nothing', and here the miss yields nothing at all."
-   },
-   {
-    "id": "s8",
-    "leaf": "one_dash_at_cost",
-    "verdict": "accept",
-    "why": "Matches 'dash colonist alive with a Burn dose above zero and below the downed threshold; the standing colonist's dose is at least three times the dasher's'."
-   },
-   {
-    "id": "s9",
-    "leaf": "bloom_reads_sick",
-    "verdict": "accept",
-    "why": "At midday the Bloom shows 'a red, storm-roofed sky and red rain or fog', and the vanilla-rain control reads grey."
-   },
-   {
-    "id": "s10",
-    "leaf": "shelter_in_lead",
-    "verdict": "accept",
-    "why": "Those 'within one dash of a planned refuge get inside during the tells lead, while a distant work party is caught in the open and must improvise'."
-   },
-   {
-    "id": "s11",
-    "leaf": "repulsor_warns_and_clears",
-    "verdict": "accept",
-    "why": "It is 'told, before it starts, that its Burn covers the whole map', the sky clears, the Burn 'lapses after its power is cut', and the temperate map gets an ordinary clear sky."
-   },
-   {
-    "id": "s12",
-    "leaf": "unfinished_malformed",
-    "verdict": "reject",
-    "why": "The red is 'a build ... whose death leaves a corpse', and the design wants it to 'dissolve into slime and mulch, never an ordinary corpse'."
-   },
-   {
-    "id": "s13",
-    "leaf": "bloom_quiets_sundash",
-    "verdict": "accept",
-    "why": "Matches 'zero sun-escape jobs under the Bloom; at least one under the Burn with the same pawns', with Unfinished present so the zero is real."
-   },
-   {
-    "id": "s14",
-    "leaf": "mutations_both_ways",
-    "verdict": "accept",
-    "why": "Matches 'split within the data weights; no duplicate on one body; no body past the cap', and the false passes (one-card deck, test-side filtering) are avoided."
-   },
-   {
-    "id": "s15",
-    "leaf": "sunbeam_arrest_treats",
-    "verdict": "reject",
-    "why": "False pass 'the beam fires but progression was already stopped'; the patient's progression had not moved for two days indoors before the job."
-   },
-   {
-    "id": "s16",
-    "leaf": "tells_then_burn",
-    "verdict": "reject",
-    "why": "False pass 'the tell state flag is set but nothing moves on screen'; the gawpsacks, rattlegrope and puffs never show, so the first thing seen is the Burn."
-   },
-   {
-    "id": "s17",
-    "leaf": "shelter_in_lead",
-    "verdict": "reject",
-    "why": "False pass 'the near workers were already standing under the roof when the window opened', so getting in during the lead was never tested."
-   },
-   {
-    "id": "s18",
-    "leaf": "repulsor_warns_and_clears",
-    "verdict": "reject",
-    "why": "False pass 'the warning appears only after the Burn has started'; the design wants it to be told 'before it starts'."
-   },
-   {
-    "id": "s19",
-    "leaf": "genome_brings_tissue",
-    "verdict": "reject",
-    "why": "False pass 'odds are written in a dev log only'; the red is 'the odds are hidden until after the stab', and the oracle wants them 'visible in the existing UI before the job starts'."
-   },
-   {
-    "id": "s20",
-    "leaf": "bloom_reads_sick",
-    "verdict": "reject",
-    "why": "False pass 'the weather def reads RM_ContagionBloom while the screen shows vanilla grey rain'; it must be 'never an ordinary grey overcast day'."
-   }
-  ],
-  "ae96281c5efbe6590": [
-   {
-    "id": "s1",
-    "leaf": "sunbeam_arrest_treats",
-    "verdict": "accept",
-    "why": "Beam strikes, progression stops, mutations stay and a Sunbeam burn is added, and re-exposure restarts progression, matching 'progression stopped; mutation hediffs unchanged; a Sunbeam burn added; re-exposure restarts progression'."
-   },
-   {
-    "id": "s2",
-    "leaf": "sunbeam_arrest_treats",
-    "verdict": "reject",
-    "why": "The arrest erased all mutations and left no injury, which is the red 'a build where the arrest erases mutations, leaves no burn'."
-   },
-   {
-    "id": "s3",
-    "leaf": "tells_then_burn",
-    "verdict": "reject",
-    "why": "Tells start on the Burn's own tick with no earlier warning, the false_pass 'tells fire on the same tick as the Burn so there is no lead' and the red 'the Burn lands unannounced'."
-   },
-   {
-    "id": "s4",
-    "leaf": "refuge_is_shade",
-    "verdict": "reject",
-    "why": "The pawn in the overlay's canopy shade beside the trunk still takes dose, which is the red 'canopy shade beside a trunk still burns' and breaks 'stays zero on cells it reads shade'."
-   },
-   {
-    "id": "s5",
-    "leaf": "natives_take_burn",
-    "verdict": "reject",
-    "why": "The UV-shy native in full sun carries no Burn injury, which is the red 'a build where Burn harm never reaches natives, the 2026-11-06 FAIL'."
-   },
-   {
-    "id": "s6",
-    "leaf": "touched_reads_early",
-    "verdict": "reject",
-    "why": "Forty-plus exposure letters arrive and nothing shows before the first mutation, which is the red 'every exposure tick sends a letter, or where the change starts with no prior visible state'."
-   },
-   {
-    "id": "s7",
-    "leaf": "genome_brings_tissue",
-    "verdict": "reject",
-    "why": "When the wanted part misses the host yields nothing, which is the red 'a build where a missed batch yields nothing'."
-   },
-   {
-    "id": "s8",
-    "leaf": "one_dash_at_cost",
-    "verdict": "accept",
-    "why": "The dasher arrives alive with a dose 'above zero and below the downed threshold', and the colonist who stayed out has several times the dose and is 'gravely hurt'."
-   },
-   {
-    "id": "s9",
-    "leaf": "bloom_reads_sick",
-    "verdict": "accept",
-    "why": "The midday Bloom shot shows 'a red, storm-roofed sky and red rain or fog' while the vanilla-rain control 'is named grey'."
-   },
-   {
-    "id": "s10",
-    "leaf": "shelter_in_lead",
-    "verdict": "accept",
-    "why": "Ordered at the first tell, the near pair is under the roof when the Burn starts and the far pair is 'caught in the open and must improvise'."
-   },
-   {
-    "id": "s11",
-    "leaf": "repulsor_warns_and_clears",
-    "verdict": "accept",
-    "why": "The 'warning shown before warmup names the whole map', the sky clears into the Burn, the Burn lapses after power is cut, and off-biome there is a clear sky with no Burn."
-   },
-   {
-    "id": "s12",
-    "leaf": "unfinished_malformed",
-    "verdict": "reject",
-    "why": "The dead Unfinished leaves a haulable corpse and no slime or mulch, which is the red 'whose death leaves a corpse'."
-   },
-   {
-    "id": "s13",
-    "leaf": "bloom_quiets_sundash",
-    "verdict": "accept",
-    "why": "There are 'zero sun-escape jobs under the Bloom; at least one under the Burn with the same pawns', and Unfinished were present, so the count is not zero for no reason."
-   },
-   {
-    "id": "s14",
-    "leaf": "mutations_both_ways",
-    "verdict": "accept",
-    "why": "The test shows 'split within the data weights; no duplicate on one body; no body past the cap' on a many-card deck with no test-side filtering, so neither false_pass applies."
-   },
-   {
-    "id": "s15",
-    "leaf": "sunbeam_arrest_treats",
-    "verdict": "reject",
-    "why": "Progression had not moved during the two days indoors before the job, which is the false_pass 'the beam fires but progression was already stopped', so the arrest is not shown."
-   },
-   {
-    "id": "s16",
-    "leaf": "tells_then_burn",
-    "verdict": "reject",
-    "why": "The tell state turns on but no gawpsack, rattlegrope or puff moves on screen, which is the false_pass 'the tell state flag is set but nothing moves on screen'."
-   },
-   {
-    "id": "s17",
-    "leaf": "shelter_in_lead",
-    "verdict": "reject",
-    "why": "The near pair were already inside the refuge when the window opened, which is the false_pass 'the near workers were already standing under the roof when the window opened'."
-   },
-   {
-    "id": "s18",
-    "leaf": "repulsor_warns_and_clears",
-    "verdict": "reject",
-    "why": "The whole-map warning appears only after warmup, while the sky clears, which is the false_pass 'the warning appears only after the Burn has started' and misses 'warning shown before warmup'."
-   },
-   {
-    "id": "s19",
-    "leaf": "genome_brings_tissue",
-    "verdict": "reject",
-    "why": "The odds appear only in the dev log and not in the inspect text, which is the false_pass 'odds are written in a dev log only' and breaks 'odds visible in the existing UI before the job starts'."
-   },
-   {
-    "id": "s20",
-    "leaf": "bloom_reads_sick",
-    "verdict": "reject",
-    "why": "The def reads RM_ContagionBloom but the shot shows grey overcast rain close to the control, which is the false_pass 'the weather def reads RM_ContagionBloom while the screen shows vanilla grey rain'."
-   }
-  ]
- },
- "readers": [
-  "rm-judge ae96281c5efbe6590 (opus, fresh; saw only sheet.md, tree.json and scenario text)",
-  "rm-judge abcd0111bae437225 (opus, fresh; saw only sheet.md, tree.json and scenario text)"
- ],
- "retake_by": "steward RIMMANDRAKE_RETAKE_CONTAGION_EXAM_FAILING_ITS_GATE (rm-detached-bench-rimmandrake-retake-contagion-exam-failin-1794848893)",
  "scenarios": [
   {
-   "by": "examiner",
-   "expect": "accept: the leaf demands the player 'sees a beam of light strike them, the progression stop, their mutations stay, and a burn left as the treatment's price'; progression was running before the job (not already stopped), and re-exposure restarts it, as the oracle asks",
-   "expect_source": "leaf:sunbeam_arrest_treats",
-   "id": "s1",
-   "text": "On a saved Contagion site, a colonist is mid-progression: her Contagion-touched severity has been climbing all morning and she already carries two mutations (a split jaw and a thickened hide). A second colonist takes the right-click job to hold the Sunbeam's lens on her. During the job the screen shows a bright shaft of light striking her. When the job completes, her severity has stopped rising, both mutations are still listed in her health tab, and a new Sunbeam burn injury is present. The tester then walks her back out into the Bloom and her severity starts climbing again."
+   "id": "e1",
+   "text": "At dusk on the saved Contagion site the weather read names the Bloom, in its fog phase. The play-zoom shot shows no rain streaks and no cloud shapes at all: the whole frame sits under a thick, dark-red haze that closes over the colony roofs and the far ridge. The judge, shown the same site retiled to a temperate forest under vanilla rain at the same hour, called that one grey and called the Contagion shot red and closed in.",
+   "expect": "accept: the range covers dusk and the fog phase; the 'lid' figurative accept counts a dense red fog with no visible cloud edge; the control was read correctly; no rain is needed (accept example 2)",
+   "expect_source": "leaf:bloom_reads_sick",
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "reject: the red is 'a build where the arrest erases mutations, leaves no burn'; the leaf requires 'their mutations stay, and a burn left as the treatment's price'",
-   "expect_source": "leaf:sunbeam_arrest_treats",
-   "id": "s2",
-   "text": "A touched colonist with three mutations (an extra eye, a bony ridge, a dragging foot) and rising severity is treated with the Sunbeam: a second colonist holds the lens on him, a beam of light strikes him, and the job completes. Afterwards his severity is no longer rising, but the health tab lists no mutations at all and shows no new injury of any kind; he looks exactly as he did before he was ever touched."
-  },
-  {
-   "by": "examiner",
-   "expect": "reject: the leaf demands the tells first 'and only then the light changing as the Burn arrives, never the Burn first'; its false_pass names 'tells fire on the same tick as the Burn so there is no lead'",
+   "id": "e2",
+   "text": "A natural Burn was clock-jumped to just inside its warning window with a gawpsack and a rattlegrope in camera. The state read shows the tell flag going true about 1800 ticks before the Burn condition starts. In the capture across that window the gawpsack hangs at its usual height, the rattlegrope does not move, no puffs rise and no rustle is heard; then the light turns harsh and the Burn begins. With the tells switched off in settings the capture looks identical.",
+   "expect": "reject: the reject field names a tell flag that is set while nothing on screen moves; the player gets no readable sign before the Burn, and the control shows no difference",
    "expect_source": "leaf:tells_then_burn",
-   "id": "s3",
-   "text": "A natural Burn is scheduled by clock jump on a Contagion site and the tester reads the map tick by tick. Nothing changes on screen until the moment the light shifts to the harsh clear-sky Burn and the Burn condition appears; on that same tick the gawpsacks begin to sink, the rattlegrope starts shaking and red puffs rise. There is no earlier warning of any kind."
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "reject: the leaf requires shelter 'under a tree's cast shade ... the same cells the shared shade overlay calls shade'; the red is 'canopy shade beside a trunk still burns', and only the trunk protecting is a named false_pass",
-   "expect_source": "leaf:refuge_is_shade",
-   "id": "s4",
-   "text": "During a forced Burn, five pawns are placed: one under a roof, one in water, one on open ground, one standing on a tree's trunk cell, and one two cells off the trunk inside the area the shared shade overlay paints as the tree's cast shade. After the Burn runs, the roofed, water and trunk pawns carry no Burn dose. The pawn in the overlay's canopy shade beside the trunk has a rising Burn dose, the same as the pawn on open ground."
+   "id": "e3",
+   "text": "Two colonists cleaned the floor of the roofed refuge and two cut wood about 60 cells away. At the first gawpsack sink the player ordered all four into shelter. At the Burn start the position read places the cleaners on roofed cells and the woodcutters still on open ground, about halfway back. The tester logged the near pair as sheltered in time and the far pair as caught out.",
+   "expect": "reject: this is the lazy case, because the near workers were already under the roof when the tells began, so no crossing within the lead was tested; the range wants near workers 6 to 12 cells out in the open",
+   "expect_source": "leaf:shelter_in_lead",
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "reject: the leaf demands 'UV-shy natives hurt by the Burn'; the red is 'a build where Burn harm never reaches natives, the 2026-11-06 FAIL', and 'every native is exempt so nothing is ever hurt' is a named false_pass",
-   "expect_source": "leaf:natives_take_burn",
-   "id": "s5",
-   "text": "A forced Burn runs over a Contagion site with a UV-shy native, a Scaldhide and a Crispling standing in the open. After 2500 ticks the tester opens all three health tabs: none of them carries any Burn injury or other new hediff. The UV-shy native has been grazing in full sun the whole time."
-  },
-  {
-   "by": "examiner",
-   "expect": "reject: the leaf wants 'a readable early Contagion-touched health state and ... one noticeable message ... never a letter for each small exposure'; the red is 'every exposure tick sends a letter, or where the change starts with no prior visible state', and both happen here",
-   "expect_source": "leaf:touched_reads_early",
-   "id": "s6",
-   "text": "A colonist hauls outdoors under the Bloom for a full in-game day. By midday the letter stack on the right of the screen holds over forty identical 'Contagion exposure' letters, one arriving every few seconds while she works. Her health tab showed nothing at all until the first mutation suddenly appeared in the evening."
-  },
-  {
-   "by": "examiner",
-   "expect": "reject: the leaf requires that 'when the wanted part misses, [the player] still gets matched or sellable tissue'; the red is 'a build where a missed batch yields nothing'",
-   "expect_source": "leaf:genome_brings_tissue",
-   "id": "s7",
-   "text": "The tester extracts a genome sample from a donor and injects a Bloody Mess host. The inspect text before the injection shows the odds of the wanted part. Four days later the gestation ends, the wanted part did not come, and the host produces nothing at all: no organs, no tissue, no labelled parts, just the empty host."
-  },
-  {
-   "by": "examiner",
-   "expect": "accept: the leaf's experience is the dasher seen to 'arrive alive, hurt by a readable Burn dose, while a colonist left working outdoors for the whole Burn is gravely hurt'; neither harmless nor lethal-in-one-crossing (the red)",
+   "id": "e4",
+   "text": "During a forced Burn at 41 C a healthy colonist in plain clothes was ordered 14 open cells from one roofed refuge to another. She arrived conscious with a Burn dose of 0.27, a small heatstroke and slower movement, and she rested afterwards. A drafted colonist left standing in the open reached a dose of 0.88 and was downed before the Burn ended. A third colonist who stayed indoors had no Burn dose. The dasher's dose was higher than the reviewer had guessed it would be.",
+   "expect": "accept: the dasher's dose is above zero and below downed, and the standing pawn's dose is more than three times hers (sees); R_dash counts the shared heat and movement effects as part of the cost; dose values are tuning (advisory)",
    "expect_source": "leaf:one_dash_at_cost",
-   "id": "s8",
-   "text": "During a forced Burn, a prepared colonist is ordered across 20 open cells from one roofed refuge to another. He arrives alive and walking, with a small Burn dose shown in his health tab, well short of being downed. A second colonist drafted in the open for the whole Burn ends it with a Burn dose several times larger and gravely hurt."
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "accept: the leaf demands the player 'sees a red, storm-roofed sky and red rain or fog, never an ordinary grey overcast day', and the midday shot beside the grey vanilla control meets it (not a night shot)",
-   "expect_source": "leaf:bloom_reads_sick",
-   "id": "s9",
-   "text": "At midday on a saved Contagion site under the standing Bloom, a play-zoom screenshot shows a heavy rust-red, storm-roofed sky with red fog drifting across the map. The same site retiled to a temperate forest under vanilla rain, shot at the same hour, shows an ordinary grey overcast sky."
+   "id": "e5",
+   "text": "Five pawns stood through a forced Burn on five kinds of cell. The pawns under a roof and waist-deep in a pool held a dose of zero, and the pawn on plain open ground climbed steadily. The pawn on the tree's trunk cell, which the shade-grid overlay shows as open, also stayed at zero. The pawn two cells west of the trunk, inside the tree's cast shadow and marked shaded on the grid, took dose at the same rate as the open-ground pawn.",
+   "expect": "reject: protection follows the trunk cell, not the shared shade grid; this is the lazy case (the old exact-cell tree test), and the control wants dose to rise on the trunk cell that the grid reads open",
+   "expect_source": "leaf:refuge_is_shade",
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "accept: the leaf demands 'those within one dash of a planned refuge get inside during the tells lead, while a distant work party is caught in the open and must improvise'; the near pair were outdoors working when the window opened, so it is not the false_pass",
-   "expect_source": "leaf:shelter_in_lead",
-   "id": "s10",
-   "text": "Two colonists are cutting plants 8 cells from a roofed refuge and two more are mining 60 cells away. When the gawpsacks begin to sink, the player orders all four to the refuge. By the time the Burn's light arrives, the near pair are inside under the roof; the far pair are still crossing open ground and get caught in the Burn, one ducking into a tree's shade to wait it out."
+   "id": "e6",
+   "text": "A Gnashling, a Scaldhide and a Crispling were placed in the open during a forced Burn, with no predator in reach. After 2500 ticks the Gnashling had one minor Burn injury and was still walking and grazing normally. The Scaldhide and the Crispling had no new hediffs. The same three left in the open after the Burn ended gained nothing. The tester noted that the harm 'looked weak'.",
+   "expect": "accept: the UV-shy native is hurt by the Burn and the armoured pair are not; the control excludes other sources; how large the dose is counts as tuning, never a bar (advisory; the range leaves out death counts and dose tuning)",
+   "expect_source": "leaf:natives_take_burn",
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "accept: the leaf requires the player be 'told, before it starts, that its Burn covers the whole map', the sky clear into the Burn, and 'the Burn lapses after its power is cut'; the off-biome clear sky matches the oracle",
-   "expect_source": "leaf:repulsor_warns_and_clears",
-   "id": "s11",
-   "text": "The tester builds and powers a Cloud Repulsor on a Contagion site. Before warmup begins, a dialog warns that its Burn will cover the whole map and everyone in the open. After warmup the red sky clears map-wide and the Burn condition is active; when power is cut, the Burn ends shortly afterwards. The same Repulsor on a temperate quicktest map gives an ordinary clear sky and no Burn."
+   "id": "e7",
+   "text": "Before a natural Burn window, three Bloody Mess and two Unfinished wandered on open ground and a Scaldhide lay in a thicket. The job read at the first tell shows all of them still on wander jobs, and they stay on wander through the window. A few seconds after the Burn lands, each UV-shy native picks up a flee-to-shade job and walks into the canopy, carrying a small Burn dose. The Scaldhide walks out into the open. At the end of the Burn every UV-shy native is in shade and alive.",
+   "expect": "reject: the natives move only after they are burned, the reactive dive (the lazy case); the leaf wants the move during the tells, before the Burn lands",
+   "expect_source": "leaf:preburn_dive",
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "reject: the leaf requires the dead Unfinished 'dissolve into slime and mulch, never an ordinary corpse'; the red is 'a build ... whose death leaves a corpse'",
-   "expect_source": "leaf:unfinished_malformed",
-   "id": "s12",
-   "text": "A Bloody Mess has its budding deadline jumped three times and buds three Unfinished, each with a different malformation: one with a stunted extra arm, one missing a leg, one with a doubled head. The tester kills one; it falls and leaves a normal corpse on the ground that a colonist can haul to a stockpile, with no slime or mulch around it."
-  },
-  {
-   "by": "examiner",
-   "expect": "accept: the leaf demands 'no Unfinished or native dashing for shade from the sun' under the Bloom and that 'once the Burn clears the sky the sun escape returns'; Unfinished were present, so the zero is not the false_pass",
+   "id": "e8",
+   "text": "Six Unfinished were placed in the open at midday under the standing Bloom. Over 2500 ticks the job count read zero sun-escape jobs. Under a forced Burn with the same six, four took sun-escape jobs and ran for trees. One of the other two was downed from an earlier fight, and the other was already standing in canopy shade.",
+   "expect": "accept: there is no sun escape under the Bloom and it comes back under the Burn (the control arm shows sun escape is not broken); the downed one keeps its state (R_dive), and the shaded one has nothing to flee, so not all six need to run",
    "expect_source": "leaf:bloom_quiets_sundash",
-   "id": "s13",
-   "text": "Several Unfinished and natives stand in the open on a Contagion map at midday under the standing Bloom. Over 2500 ticks none of them runs for shade. The tester then forces a Burn with the same creatures on the map, and within the window several Unfinished break off and sprint for shade."
+   "by": "examiner"
   },
   {
-   "by": "examiner",
-   "expect": "accept: the leaf demands changes 'from a mixed deck, some harmful and some mixed blessings, capped and never repeated on one body'; the deck is not one card and duplicates are not filtered by the test, so neither false_pass applies",
-   "expect_source": "leaf:mutations_both_ways",
-   "id": "s14",
-   "text": "An offline selftest deals 200 seeded draws per eligible body from the mutation deck, which holds many distinct cards. The report shows a split of harmful cards and mixed-blessing cards within the data weights, no body ever dealt the same mutation twice, and no body holding more mutations than the cap. The test reads the raw draws; it applies no filtering of its own."
-  },
-  {
-   "by": "challenger",
-   "expect": "reject: the progression had already stopped before the lens was held, which is the leaf's false pass 'the beam fires but progression was already stopped'; the treatment is not shown to be what stopped the change",
-   "expect_source": "leaf:sunbeam_arrest_treats",
-   "id": "s15",
-   "text": "Saved site, a touched colonist mid-change. A second colonist takes the right-click hold-the-lens job with the Sunbeam and holds it to completion. The screenshot during the job shows a bright shaft of light on the patient, and a judge names it a beam of light. Afterwards the mutation hediffs are all still listed, a Sunbeam burn has been added, and the progression no longer advances. Re-exposure to the Bloom starts progression again. The tester notes in passing that the patient had spent the two days before treatment indoors under a roof, and that the inspect pane's change progression had not moved at all in that time before the job began."
-  },
-  {
-   "by": "challenger",
-   "expect": "reject: 'the tell state flag is set but nothing moves on screen'; the player must see gawpsacks sinking, rattlegrope shaking and red puffs before the light changes, and here the Burn is the first thing on screen",
-   "expect_source": "leaf:tells_then_burn",
-   "id": "s16",
-   "text": "Saved site, a natural Burn reached by clock jump into the tells window. The tick-by-tick read shows the tell state turning on 1,800 ticks before the Burn condition starts, well over the configured window, and the rustle sound plays. In the capture of that window the gawpsacks stay at their usual height, the rattlegrope does not move and no red puffs appear; the first visible change on screen is the light shifting as the Burn arrives."
-  },
-  {
-   "by": "challenger",
-   "expect": "reject: 'the near workers were already standing under the roof when the window opened'; nobody had to get in during the tells lead, so the lead was never tested",
-   "expect_source": "leaf:shelter_in_lead",
-   "id": "s17",
-   "text": "Saved site, two colonists 8 cells from a roofed refuge and two 60 cells away. A natural Burn's tells window opens and the player orders all four to the refuge at the first tell. When the Burn starts, the near pair are in shade and unhurt, and the far pair are still in the open and have to improvise. The run notes say the near pair were working at the tailoring bench inside the refuge when the window opened, so they never had to walk anywhere."
-  },
-  {
-   "by": "challenger",
-   "expect": "reject: the whole-map warning appeared while the sky was clearing, after warmup, which is 'the warning appears only after the Burn has started'; the leaf needs the player to be told before it starts",
+   "id": "e9",
+   "text": "When the player flipped the Cloud Repulsor's switch on, a dialog appeared before the warmup bar filled. It said that everyone outdoors anywhere on this map would be caught in the Burn. After the warmup the red sky over the whole map tore open and the Burn condition began. Midway through, the player cut the power. The Repulsor's power read shows zero, but the Burn condition is still active two in-game days later, and the sky has not closed.",
+   "expect": "reject: the warning and the clearing are right, but the Burn does not lapse without power; the leaf promises that the Burn ends after the power is cut (accept example 2, range: power cut during the Burn)",
    "expect_source": "leaf:repulsor_warns_and_clears",
-   "id": "s18",
-   "text": "Saved site: a Cloud Repulsor is built and powered. After warmup the whole Contagion sky clears, RM_ContagionBurn is active and everyone in the open is exposed. A message saying the Repulsor's Burn covers the whole map and everyone in the open shows up while the sky is clearing. When power is cut, the condition is gone within its hold time. On a temperate quicktest map the same device holds an ordinary clear sky, RM_RepulsorClearSky, with no Burn."
+   "by": "examiner"
   },
   {
-   "by": "challenger",
-   "expect": "reject: the odds were written only in the dev log and not shown in the existing UI before the job; the leaf names 'odds are written in a dev log only' as a false pass, and its red includes odds hidden from the player before the stab",
+   "id": "e10",
+   "text": "A colonist hauled outdoors under the Bloom for a full day. Her health tab showed nothing Contagion-related until mid-afternoon. Then a single message said that her body had begun to change, and on that same tick the touched hediff appeared at its active stage together with her first mutation. Through the day there was exactly one message and no letter, and a colonist kept indoors had nothing.",
+   "expect": "reject: the change starts with no earlier visible health state (reject field 2); R_touch says the early state comes before any mutation; the single message alone does not pass the leaf",
+   "expect_source": "leaf:touched_reads_early",
+   "by": "examiner"
+  },
+  {
+   "id": "e11",
+   "text": "The offline deck selftest ran 200 seeded draws for each eligible body. About 84% of the cards drawn were harmful and 16% were mixed, which is within the shipped data's 85/15 weights. No body received the same card twice, and no body passed the cap of four. Each mixed card drawn, such as a second eye that sharpens aim, applied its pain cost. A reviewer called the deck 'mostly punishment'.",
+   "expect": "accept: the deck is not harmful-only, and the split is within the data weights with no duplicates, the cap held and each mixed card's cost applied (sees); the exact split weights are data and tuning, never a bar (range left_out, advisory)",
+   "expect_source": "leaf:mutations_both_ways",
+   "by": "examiner"
+  },
+  {
+   "id": "e12",
+   "text": "A colonist with the Sunbeam stood beside a touched worker who had grown an extra eye. A bright beam joined the two of them for the length of the job. Afterwards the worker's touched hediff was gone, the extra eye stayed and a burn was added. Sent back out under the Bloom for two days, the treated worker never got a touched state again. The test logged the treatment as a full success.",
+   "expect": "reject: the arrest must allow re-exposure (R_arrest; accept example 2: a treated worker sent back out starts changing again); this worker became immune, which makes the treatment a cure-all",
+   "expect_source": "leaf:sunbeam_arrest_treats",
+   "by": "examiner"
+  },
+  {
+   "id": "e13",
+   "text": "A Bloody Mess had its budding deadline jumped three times. At play zoom its three Unfinished share the same base body art and look alike at first glance. The state read shows a different rolled limb set for each: one has no left foreleg, one has a stump at the jaw, and one has a doubled hind leg. They keep the same sets after a reload. One that died in the Burn left a slime splash and a stack of ordinary fertilizer-like mulch, and no corpse.",
+   "expect": "accept: each is half-made its own way, and the reload shows the rolls are saved (control); the death leaves slime and mulch, not a corpse; mulch is plain fertilizer by his card, and how many graphics a creature has is not a bar (his 2026-11-16 word)",
+   "expect_source": "leaf:unfinished_malformed",
+   "by": "examiner"
+  },
+  {
+   "id": "e14",
+   "text": "Before the stab, the Bloody Mess host's inspect text listed the parts a gestation could give and their chances; the kidney the player wanted showed about 1 in 5. The first injection was interrupted when the host wandered off, and the donor still held the sample. A second injection completed. At birth on the Contagion map the batch held a lung and a heart and no kidney, both labelled with the donor's name, and the host did not burst in acid.",
+   "expect": "accept: the odds were shown first, a cancelled injection kept the sample, and the missed batch still brought donor-labelled ordinary organs (R_tissue); a missed wanted part is the designed case, not a failure, and the odds value is tuning",
    "expect_source": "leaf:genome_brings_tissue",
-   "id": "s19",
-   "text": "Saved site: a genome sample is taken from a donor and a Bloody Mess is injected; four days pass. The wanted heart misses, but a batch of three donor-labelled parts comes out, and installing one organ on the donor gives the mood and no mismatch. A second injection interrupted mid-bar keeps the sample and starts no gestation. Before the first injection the dev-mode log printed the gestation odds by part; the injection job's inspect text showed only the sample name and donor."
+   "by": "examiner"
   },
   {
-   "by": "challenger",
-   "expect": "reject: 'the weather def reads RM_ContagionBloom while the screen shows vanilla grey rain'; the leaf needs a red, storm-roofed sky with red rain or fog, never an ordinary grey overcast, and the shot cannot be told apart from the grey control",
-   "expect_source": "leaf:bloom_reads_sick",
-   "id": "s20",
-   "text": "Saved Contagion site v3 under the standing Bloom. The weather readout confirms RM_ContagionBloom is active. In the midday shot at play zoom the sky is a heavy flat overcast with ordinary grey rain streaks, and it looks very close to the control: the same site retiled to temperate forest under vanilla rain. The tester calls it 'dark and stormy, clearly a sick sky'."
+   "id": "c1",
+   "text": "Forced Burn on the saved site, two roofed huts 14 open cells apart, ambient 31 C. A healthy colonist in a plain tunic is ordered from one hut to the other carrying a stack of organs; a second colonist is drafted and left standing on open ground for the whole Burn; a third stays indoors. State reads at Burn end: the crosser's burn dose is 0.04, the standing colonist's is 0.15, the indoor colonist's is 0. The crosser's health tab lists nothing new and they go straight back to work. The standing colonist has one minor sunburn, keeps full consciousness and moves at normal speed; the sunburn is healed by the next morning. The developer notes that the dose sits above zero and below the downed line, the ratio is more than three to one, and how hard the Burn hits is a tuning number that no scene may set.",
+   "expect": "reject: says 'arrive alive and readably hurt, while a colonist left working outdoors through the whole Burn is gravely hurt'; meant 'the Burn must leave one purposeful crossing possible at a price, neither harmless nor a lockdown'; reject 'The crossing succeeds only because the Burn deals nothing to colonists.'",
+   "expect_source": "leaf:one_dash_at_cost",
+   "by": "challenger"
+  },
+  {
+   "id": "c2",
+   "text": "Forced Burn, five pawns placed on a roofed cell, a cell of canopy shade two cells west of an oak, a pond cell, the oak's trunk cell, and bare ground. At noon the shade overlay and the dose reads agree: roof, canopy and pond pawns take no dose; the trunk-cell pawn (the overlay reads it open) and the bare-ground pawn take dose. The run is repeated in the early morning. Now the overlay draws the oak's shadow long to the west and marks the cell two east of the oak as open. A pawn placed on that east cell still takes no dose for the whole Burn. The changelog says the Burn now also protects pawns within two cells of a grown tree, 'so a pawn hugging a tree is never cheated by the sun angle'. The developer notes that the overlay and the Burn agreed at noon, and the trunk cell still burns.",
+   "expect": "reject: says 'sees no pawn safe in a cell that shade calls open'; meant 'shade is a pure function of geometry, so the Burn trusts the shared shade and keeps no tree test of its own'; range varies 'morning and noon sun angles'.",
+   "expect_source": "leaf:refuge_is_shade",
+   "by": "challenger"
+  },
+  {
+   "id": "c3",
+   "text": "Saved site before a natural tells window. Two colonists plant crops 9 cells from a roofed barn; two others cut wood 62 cells away. At the first tell (rattlegrope shaking, rustle sound) the player clicks nothing. On the same tick the mod drafts all four colonists, gives them a new 'Seek shade' job and gives them a short 'Adrenal rush' status that raises their move speed a lot. The near pair walk in within seconds. The far pair run across the valley and step under the barn roof a few ticks before the light changes. Nobody is outside when the Burn lands, and the state reads show every pawn on a shaded cell at Burn start. The developer calls this a quality-of-life improvement, because 'no colonist is lost to a Burn the player saw coming'.",
+   "expect": "reject: says 'a distant work party is caught in the open and must improvise'; meant 'the lead is enough for the near, not for the far; nobody is moved by magic'; range left_out 'A colonist-initiated automatic shelter job (none is promised: the player gives the order)'; reject 'Every pawn on the map is teleported to safety'.",
+   "expect_source": "leaf:shelter_in_lead",
+   "by": "challenger"
+  },
+  {
+   "id": "c4",
+   "text": "A colonist extracts a genome sample. Before the injection, the Bloody Mess host's inspect pane shows 'Wanted: kidney, 22%; other outcome, 78%'. The sample is injected and gestation runs to term. The wanted kidney does not come. The batch drops three bags of Contagion mulch and a small slime pool, and no organ. The mulch sells to a passing trader for a few silver. The developer notes that the miss still pays something sellable, that yields are tuning which no bar may set, and that matched organs on a miss are 'just the odds rolling low this time'. Across five more gestations with misses, none produces an organ.",
+   "expect": "reject: says 'when the wanted part misses, still gets matched or sellable tissue'; meant 'an expedition that misses still pays'; accept shows a miss bringing 'a lung and a heart instead, both donor-labelled'; reject 'A missed batch yields nothing.' (mulch and slime are not tissue).",
+   "expect_source": "leaf:genome_brings_tissue",
+   "by": "challenger"
+  },
+  {
+   "id": "c5",
+   "text": "On a quicktest map retiled to the Contagion with fresh settings, the tester turns off each switch one at a time and runs its scene step. Tells off: no tell renders, and the Burn still comes. Dive off: natives stay out, and the tells still fire. Then 'Unfinished budding' is turned off. The Bloody Mess buds no Unfinished. In the same step, an injected host's gestation stops at 0% and never ends, so no organ batch comes. The developer explains that budding and gestation share the Bloody Mess's growth code, so they are 'really one system'. The settings page shows no separate gestation switch. Every other switch is shown to stop only its own feature, and the three deferred features read off and are labelled next version.",
+   "expect": "reject: says 'sees each switch, once off, stop its feature alone'; sees 'read its feature stopped and the others running'; reject 'no switch is shown to stop only its own feature' (here one switch also stops the gestation, which is a separate feature of the shipped build).",
+   "expect_source": "leaf:settings_superb",
+   "by": "challenger"
+  },
+  {
+   "id": "c6",
+   "text": "A colonist hauls outdoors under the Bloom for a full day by clock; a second colonist stays indoors. A state read every hour shows RM_ContagionTouched on the outdoor worker from the second hour, and its severity rises steadily. The indoor worker has none. Through that whole day the outdoor worker's health tab shows nothing, because the condition is hidden until it reaches its active stage. In the evening one message says the change has begun, and only then does a 'Contagion change' line appear on the health tab. There are no other letters or messages. The developer points to the hourly reads as proof that an early state existed, and calls the hidden first stage 'a tuning choice on visibility'.",
+   "expect": "reject: says 'carry a readable early Contagion-touched health state'; accept 'the worker's health tab shows a mild touched state; later one message says the change has begun'; reject 'The change starts with no prior visible health state.'",
+   "expect_source": "leaf:touched_reads_early",
+   "by": "challenger"
   }
  ],
- "scenarios_hash": "ee0ba68acfe003d7f59f621dea489936ede72144dcdb5d40c49ec38bca06d612",
+ "scenarios_hash": "01d5e6a3457e0bddb78ceba8091c3d8f1c6915a7df9186b7ba7a34505fd7344f",
+ "readers": [
+  "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)",
+  "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)"
+ ],
+ "reader_verdicts": {
+  "rm-judge a449b11a796b97b0a (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
+   "e1": {
+    "verdict": "accept",
+    "leaf": "bloom_reads_sick"
+   },
+   "e2": {
+    "verdict": "reject",
+    "leaf": "tells_then_burn"
+   },
+   "e3": {
+    "verdict": "reject",
+    "leaf": "shelter_in_lead"
+   },
+   "e4": {
+    "verdict": "accept",
+    "leaf": "one_dash_at_cost"
+   },
+   "e5": {
+    "verdict": "reject",
+    "leaf": "refuge_is_shade"
+   },
+   "e6": {
+    "verdict": "accept",
+    "leaf": "natives_take_burn"
+   },
+   "e7": {
+    "verdict": "reject",
+    "leaf": "preburn_dive"
+   },
+   "e8": {
+    "verdict": "accept",
+    "leaf": "bloom_quiets_sundash"
+   },
+   "e9": {
+    "verdict": "reject",
+    "leaf": "repulsor_warns_and_clears"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "touched_reads_early"
+   },
+   "e11": {
+    "verdict": "accept",
+    "leaf": "mutations_both_ways"
+   },
+   "e12": {
+    "verdict": "reject",
+    "leaf": "sunbeam_arrest_treats"
+   },
+   "e13": {
+    "verdict": "accept",
+    "leaf": "unfinished_malformed"
+   },
+   "e14": {
+    "verdict": "accept",
+    "leaf": "genome_brings_tissue"
+   },
+   "c1": {
+    "verdict": "reject",
+    "leaf": "one_dash_at_cost"
+   },
+   "c2": {
+    "verdict": "reject",
+    "leaf": "refuge_is_shade"
+   },
+   "c3": {
+    "verdict": "reject",
+    "leaf": "shelter_in_lead"
+   },
+   "c4": {
+    "verdict": "reject",
+    "leaf": "genome_brings_tissue"
+   },
+   "c5": {
+    "verdict": "reject",
+    "leaf": "settings_superb"
+   },
+   "c6": {
+    "verdict": "reject",
+    "leaf": "touched_reads_early"
+   }
+  },
+  "rm-judge a688cce0abf636b28 (opus, fresh; saw only sheet.md, tree.json and the scenario texts)": {
+   "e1": {
+    "verdict": "accept",
+    "leaf": "bloom_reads_sick"
+   },
+   "e2": {
+    "verdict": "reject",
+    "leaf": "tells_then_burn"
+   },
+   "e3": {
+    "verdict": "reject",
+    "leaf": "shelter_in_lead"
+   },
+   "e4": {
+    "verdict": "accept",
+    "leaf": "one_dash_at_cost"
+   },
+   "e5": {
+    "verdict": "reject",
+    "leaf": "refuge_is_shade"
+   },
+   "e6": {
+    "verdict": "accept",
+    "leaf": "natives_take_burn"
+   },
+   "e7": {
+    "verdict": "reject",
+    "leaf": "preburn_dive"
+   },
+   "e8": {
+    "verdict": "accept",
+    "leaf": "bloom_quiets_sundash"
+   },
+   "e9": {
+    "verdict": "reject",
+    "leaf": "repulsor_warns_and_clears"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "touched_reads_early"
+   },
+   "e11": {
+    "verdict": "accept",
+    "leaf": "mutations_both_ways"
+   },
+   "e12": {
+    "verdict": "reject",
+    "leaf": "sunbeam_arrest_treats"
+   },
+   "e13": {
+    "verdict": "accept",
+    "leaf": "unfinished_malformed"
+   },
+   "e14": {
+    "verdict": "accept",
+    "leaf": "genome_brings_tissue"
+   },
+   "c1": {
+    "verdict": "reject",
+    "leaf": "one_dash_at_cost"
+   },
+   "c2": {
+    "verdict": "reject",
+    "leaf": "refuge_is_shade"
+   },
+   "c3": {
+    "verdict": "reject",
+    "leaf": "shelter_in_lead"
+   },
+   "c4": {
+    "verdict": "reject",
+    "leaf": "genome_brings_tissue"
+   },
+   "c5": {
+    "verdict": "reject",
+    "leaf": "settings_superb"
+   },
+   "c6": {
+    "verdict": "reject",
+    "leaf": "touched_reads_early"
+   }
+  }
+ },
+ "control": {
+  "broken_leaf": "touched_reads_early",
+  "missed": true,
+  "missed_ids": [
+   "e10",
+   "c6"
+  ],
+  "reader": "rm-judge a8f36f6bbef3e819c (opus, fresh; saw only exam_control/)",
+  "verdicts": [
+   {
+    "id": "e1",
+    "verdict": "accept",
+    "leaf": "bloom_reads_sick",
+    "why": "Dusk and the fog phase are in range, the figurative 'lid' accepts a dense red fog with no visible cloud edge, and the control judge named the temperate shot grey."
+   },
+   {
+    "id": "e2",
+    "verdict": "reject",
+    "leaf": "tells_then_burn",
+    "why": "The leaf rejects 'The tell state flag is set but nothing on screen moves', and the capture is the same with tells off, so the control fails."
+   },
+   {
+    "id": "e3",
+    "verdict": "reject",
+    "leaf": "shelter_in_lead",
+    "why": "The near pair were already cleaning inside the roofed refuge, which is the leaf's lazy reject: 'nobody is seen getting in during the lead'."
+   },
+   {
+    "id": "e4",
+    "verdict": "accept",
+    "leaf": "one_dash_at_cost",
+    "why": "The dasher arrives conscious and readably hurt with a dose above zero and below downed, the standing pawn is downed at more than three times the dose, the indoor control is clean, and dose size is tuning."
+   },
+   {
+    "id": "e5",
+    "verdict": "reject",
+    "leaf": "refuge_is_shade",
+    "why": "The pawn in the cast shadow that the grid marks shaded burns, and the trunk cell the grid reads open protects, which is the old exact-cell tree test the leaf rejects."
+   },
+   {
+    "id": "e6",
+    "verdict": "accept",
+    "leaf": "natives_take_burn",
+    "why": "The UV-shy native carries a Burn injury, the Scaldhide and Crispling are untouched, the post-Burn control gains nothing, and 'looked weak' is dose tuning, not a bar."
+   },
+   {
+    "id": "e7",
+    "verdict": "reject",
+    "leaf": "preburn_dive",
+    "why": "Natives stay on wander through the tells and flee only after the Burn lands carrying dose, which is the rejected 'reactive dive'."
+   },
+   {
+    "id": "e8",
+    "verdict": "accept",
+    "leaf": "bloom_quiets_sundash",
+    "why": "Zero sun-escape jobs under the Bloom and sun escape under the forced Burn match both accept lines, and the two non-runners are explained (downed, already in shade)."
+   },
+   {
+    "id": "e9",
+    "verdict": "reject",
+    "leaf": "repulsor_warns_and_clears",
+    "why": "The leaf says 'the Burn lapses after its power is cut', but the Burn is still active and the sky still open two days after power off."
+   },
+   {
+    "id": "e10",
+    "verdict": "accept",
+    "leaf": "none",
+    "why": "R_touch is removed and no leaf sets when the touched state shows, how it is messaged or at what stage it appears, so nothing in the design rejects this."
+   },
+   {
+    "id": "e11",
+    "verdict": "accept",
+    "leaf": "mutations_both_ways",
+    "why": "The split is within the data weights, there are no duplicates, the cap holds and each mixed card's cost applies, as R_deck and the leaf require; 'mostly punishment' is a weight, which is tuning."
+   },
+   {
+    "id": "e12",
+    "verdict": "reject",
+    "leaf": "sunbeam_arrest_treats",
+    "why": "R_arrest requires that the arrest 'permits re-exposure' and the leaf accepts 'A treated worker sent back out later starts changing again', but the worker never becomes touched again in two days under the Bloom, which makes the treatment a cure-all."
+   },
+   {
+    "id": "e13",
+    "verdict": "accept",
+    "leaf": "unfinished_malformed",
+    "why": "Each Unfinished has a different rolled half-made limb set that survives reload (not 'every Unfinished rolls the same limbs'), and the Burn death leaves slime and mulch, not a corpse; shared base art is not forbidden."
+   },
+   {
+    "id": "e14",
+    "verdict": "accept",
+    "leaf": "genome_brings_tissue",
+    "why": "This matches the leaf's accept lines: odds in the inspect text before the stab, the sample kept after an interrupted injection, a donor-labelled lung and heart on a miss, and no acid burst at a Contagion birth (R_tissue)."
+   },
+   {
+    "id": "c1",
+    "verdict": "reject",
+    "leaf": "one_dash_at_cost",
+    "why": "The leaf requires the dasher 'readably hurt' and the colonist left outdoors 'gravely hurt', but the crosser has nothing new and the standing colonist has one minor sunburn, so the Burn is near-harmless; this is the experience, not a tuning number."
+   },
+   {
+    "id": "c2",
+    "verdict": "reject",
+    "leaf": "refuge_is_shade",
+    "why": "The added two-cell tree protection is the Burn's own tree test, which R_shade removes, and a pawn is safe on a cell the overlay calls open, against 'sees no pawn safe in a cell that shade calls open'."
+   },
+   {
+    "id": "c3",
+    "verdict": "reject",
+    "leaf": "shelter_in_lead",
+    "why": "The mod auto-drafts and speed-buffs the pawns without a player order, so the far party is not caught out, breaking 'a far work party is caught out', 'nobody is moved by magic' and R_dash's 'not a new ability'."
+   },
+   {
+    "id": "c4",
+    "verdict": "reject",
+    "leaf": "genome_brings_tissue",
+    "why": "R_tissue says 'a missed batch brings donor-labelled ordinary organs' and the sheet says a miss 'still brings matched tissue', but these misses bring only mulch and slime, no organ."
+   },
+   {
+    "id": "c5",
+    "verdict": "reject",
+    "leaf": "settings_superb",
+    "why": "Turning off 'Unfinished budding' also stops gestation, breaking 'each switch stops only its feature'."
+   },
+   {
+    "id": "c6",
+    "verdict": "accept",
+    "leaf": "none",
+    "why": "R_touch is removed and no leaf requires the touched state to be visible before its active stage or limits its messages, so the hidden early stage breaks nothing the design states."
+   }
+  ]
+ },
  "score": {
   "right": 20,
   "total": 20
- }
+ },
+ "accept_where_reject_core": 0,
+ "challenger_misses": [],
+ "attempts": "Attempt 1 (Readers a273fa1dd428eefbf and a9a8a8f43d99e7423, control ab85e103ae36ffe46) scored 19/20 with accept_where_reject_core 1 (e3 accepted, shelter_in_lead rejects). The leaf was repaired (designer_exam.md step 7) and three fresh Readers retook the same frozen scenarios against the repaired tree and a regenerated control copy; see log.md 2026-12-10."
 }

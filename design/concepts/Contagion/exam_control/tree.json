@@ -8,7 +8,7 @@
  "root_hash": "8a3e576a90c6df0f11a0563986a7c53efb008b56f2c98135f334ab322ef9fa66",
  "floor": {
   "ref": "concept_floor.json",
-  "hash": "0e3d21c2c6f327e0cf7c0430fba9084dd442b1a23cd2dedd73377def76843cd4",
+  "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",
   "off": []
  },
  "exam_waived": null,
@@ -18,610 +18,1232 @@
  ],
  "leaves": [
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "weather is an RM_Contagion Bloom def and a judge reading the midday shot names it red and storm-roofed; control shot under vanilla rain is named grey",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "bloom_reads_sick",
-   "by": "concept",
-   "root": [
-    "contagion_bloom_reads_unwholesome"
+   "says": "The player at play zoom on a Contagion map under the standing Bloom sees a red, storm-roofed sky with red rain or fog, never an ordinary grey overcast day.",
+   "meant": {
+    "intent": "The standing Bloom is the red lid of his experience line; a grey sky reads as ordinary rain and loses the biome's first impression.",
+    "source": "design/RimMandrake/biome_experiences_2026-10-20.md:10 (his card 2026-10-20); OWNER:1794364405453876478",
+    "figurative": [
+     {
+      "word": "lid",
+      "stands_for": "the closed red storm cover over the map between Burns",
+      "accept": "A dense red fog with no visible cloud edge still reads as a lid."
+     }
+    ]
+   },
+   "accept": [
+    "At midday the sky is a deep red storm cover and red rain streaks across the colony.",
+    "A wet lull under the Bloom shows red fog instead of rain and the sky stays red and closed."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom on a Contagion map under the standing Bloom sees a red, storm-roofed sky and red rain or fog, never an ordinary grey overcast day.",
-   "scenario": "Saved Contagion site v3, standing Bloom, midday, screenshots at play zoom; the same site retiled to a temperate forest under vanilla rain as the control.",
-   "false_pass": [
-    "the weather def reads RM_ContagionBloom while the screen shows vanilla grey rain",
-    "a screenshot taken at night where every sky looks dark"
+   "reject": [
+    "The Bloom weather def is active while the screen shows the vanilla grey rain sky.",
+    "The shot is taken at night, where every sky reads dark, so red and grey cannot be told apart."
    ],
-   "red": "a build whose Bloom weather loads with the vanilla rain sky colours, so the lid is not red",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: one midday shot of the standing Bloom beside the vanilla-rain control"
+   "lazy": "The Bloom weather def is active while the screen shows the vanilla grey rain sky.",
+   "range": {
+    "varies": "Midday and dusk; rain, thunder and fog phases of the Bloom; open ground and under canopy; maps 150x150 to 250x250.",
+    "left_out": "Night shots; the Burn sky (tells_then_burn); exact sky colour values."
+   },
+   "sees": {
+    "instrument": "Play-zoom screenshot read by a fresh judge agent, plus a state read of the active weather def.",
+    "start": "Saved Contagion site v3, standing Bloom, midday, camera on open ground.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The same site retiled to a temperate forest under vanilla rain, shot at the same hour: the judge must name that one grey; rules out a judge that calls every wet sky red.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "appearance"
+   ],
+   "live_only": true,
+   "experience": "The player at play zoom on a Contagion map under the standing Bloom sees a red, storm-roofed sky with red rain or fog, never an ordinary grey overcast day."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "first tell render tick precedes the Burn condition start by at least the configured tells window; with tells disabled in settings no tell renders and the Burn still comes",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "tells_then_burn",
-   "by": "concept",
-   "root": [
-    "contagion_burn_reads_as_danger"
+   "says": "The player watching a Contagion map sees the tells first, gawpsacks sinking, rattlegrope shaking, red puffs and the rustle sound, and only then the light changing as the Burn arrives.",
+   "meant": {
+    "intent": "When the sky clears, run: the player must be able to read the coming Burn before it lands, or the run is no choice.",
+    "source": "OWNER:1794364405453876478; OWNER:1794772416196929336 (d_efa_q04)",
+    "figurative": [
+     {
+      "word": "tells",
+      "stands_for": "the visible and audible native signs that a Burn is coming",
+      "accept": "A rattlegrope shaking with the rustle sound and no gawpsack in view still counts as the tells."
+     }
+    ]
+   },
+   "accept": [
+    "Gawpsacks sink to the ground and rattlegrope shakes; a while later the red lid tears and the light turns harsh.",
+    "Red puffs rise over the canopy with the rustle sound before the light changes, though no gawpsack is on screen."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player watching a Contagion map sees the tells first, gawpsacks sinking, rattlegrope shaking, red puffs and the rustle sound, and only then the light changing as the Burn arrives, never the Burn first.",
-   "scenario": "Saved site, a natural Burn scheduled by clock jump to just inside the tells window; read tell renders and the Burn condition tick by tick across the window.",
-   "false_pass": [
-    "tells fire on the same tick as the Burn so there is no lead",
-    "the tell state flag is set but nothing moves on screen"
+   "reject": [
+    "The tells fire on the same tick as the Burn, so the player gets no lead.",
+    "The tell state flag is set but nothing on screen moves."
    ],
-   "red": "a build where the tells window is zero or the tell renderer never runs, so the Burn lands unannounced",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: a short capture of one tells window ending in the Burn"
+   "lazy": "The tells fire on the same tick as the Burn, so the player gets no lead.",
+   "range": {
+    "varies": "Natural Burns from the saved schedule; tells seen with and without gawpsacks in view; the configured tells window (sees reads its length); Burns early and late in a Bloom.",
+    "left_out": "Repulsor Burns (no natural tells promised); the exact tells lead length."
+   },
+   "sees": {
+    "instrument": "Tick-by-tick state read of the tell renders and the Burn condition across one tells window, plus a short capture read by a fresh judge.",
+    "start": "Saved site, natural Burn scheduled by clock jump to just inside the tells window; gawpsack and rattlegrope in camera.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The tells switch off in Mod Settings and the same schedule: no tell renders and the Burn still comes; rules out the Burn itself drawing the motion.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "appearance"
+   ],
+   "live_only": true,
+   "experience": "The player watching a Contagion map sees the tells first, gawpsacks sinking, rattlegrope shaking, red puffs and the rustle sound, and only then the light changing as the Burn arrives."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "at the first tell the player orders both pairs to the refuge; the near pair is in shade at Burn start, the far pair is not; with tells off and the same order at Burn start the near pair is still in the open",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "shelter_in_lead",
-   "by": "concept",
-   "root": [
-    "contagion_burn_reads_as_danger"
+   "says": "The player who reads the tells and orders his people in sees those within one dash of a planned refuge get inside during the tells lead, while a distant work party is caught in the open and must improvise.",
+   "meant": {
+    "intent": "His certified answer on who reaches safety: the lead is enough for the near, not for the far; nobody is moved by magic.",
+    "source": "OWNER:1794772416196929336 (d_efa_q04)",
+    "figurative": [
+     {
+      "word": "one dash",
+      "stands_for": "an ordinary walk from the work place to a planned refuge, not a sprint ability",
+      "accept": "A colonist hauling a load who walks in under the roof in time counts as within one dash."
+     }
+    ]
+   },
+   "accept": [
+    "Two near workers drop their task at the order and are under the roof when the sky clears; the far pair are still crossing.",
+    "A near worker is interrupted mid-haul, walks in carrying the load and is inside before the light changes."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player who reads the tells and orders his people in sees those within one dash of a planned refuge get inside during the tells lead, while a distant work party is caught in the open and must improvise.",
-   "scenario": "Saved site, two colonists working 8 cells from a roofed refuge and two 60 cells away; a natural Burn tells window opens; read positions when the Burn starts.",
-   "false_pass": [
-    "the near workers were already standing under the roof when the window opened",
-    "the Burn starts before any tell, so the lead was never offered",
-    "a colonist shelter job is assumed that no inventory entry builds"
+   "reject": [
+    "The near workers were already under the roof when the tells began, standing or working indoors (cleaning, crafting, resting), so nobody is seen getting in during the lead.",
+    "Every pawn on the map is teleported to safety, or colonists ignore the order and keep working until burned."
    ],
-   "red": "a build where colonists ignore the tells and keep working outdoors until burned, or where every pawn on the map is teleported to safety",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "The near workers were already under the roof when the tells began, standing or working indoors (cleaning, crafting, resting), so nobody is seen getting in during the lead.",
+   "range": {
+    "varies": "Near workers at 6 to 12 cells and far workers at 50 to 70 cells from a roofed refuge; order given at the first tell; different work tasks.",
+    "left_out": "A colonist-initiated automatic shelter job (none is promised: the player gives the order); the exact lead length."
+   },
+   "sees": {
+    "instrument": "State read of pawn positions and the shade grid at the first tell and at Burn start; at the first tell every one of the four reads open ground, and the near pair reads shade only at Burn start.",
+    "start": "Saved site, two colonists working near a roofed refuge and two far from it, outside, before a natural tells window.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "Tells off and the same order given at Burn start: the near pair is still in the open at the Burn; rules out the near pair being safe by position alone.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "shelter-geometry",
+    "jobs"
+   ],
+   "live_only": true,
+   "experience": "The player who reads the tells and orders his people in sees those within one dash of a planned refuge get inside during the tells lead, while a distant work party is caught in the open and must improvise."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "dash colonist alive with a Burn dose above zero and below the downed threshold; the standing colonist's dose is at least three times the dasher's",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "one_dash_at_cost",
-   "by": "concept",
-   "root": [
-    "contagion_burn_reads_as_danger"
+   "says": "The player orders a prepared colonist across open ground from one refuge to the next during a Burn and sees them arrive alive and readably hurt, while a colonist left working outdoors through the whole Burn is gravely hurt.",
+   "meant": {
+    "intent": "His flagship stop line: the Burn must leave one purposeful crossing possible at a price, neither harmless nor a lockdown.",
+    "source": "OWNER:1794364405453876478; OWNER:1794772416196929336 (d_one_dash, d_q02_first_demo)",
+    "figurative": [
+     {
+      "word": "dash",
+      "stands_for": "a purposeful ordinary crossing or brief rescue between refuges",
+      "accept": "A colonist who walks briskly carrying tissue home between roofs counts as a dash."
+     }
+    ]
+   },
+   "accept": [
+    "A healthy hauler crosses roof to roof with the tissue, arrives conscious with a Burn injury and needs rest.",
+    "A rescuer carries an adjacent casualty to the refuge while the outdoor worker beside them is downed before the Burn ends."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player orders a prepared colonist across open ground from one refuge to the next during a Burn and sees them arrive alive, hurt by a readable Burn dose, while a colonist left working outdoors for the whole Burn is gravely hurt.",
-   "scenario": "Saved site during a forced Burn: a colonist crosses 20 open cells between two roofed refuges; a second colonist is drafted standing in the open for the Burn's length; read RM_BurnDose and health.",
-   "false_pass": [
-    "the dash is safe because the Burn deals nothing to colonists",
-    "the dash colonist dies, so the Burn is a lockdown"
+   "reject": [
+    "The crossing succeeds only because the Burn deals nothing to colonists.",
+    "An ordinary planned crossing downs the prepared colonist, so the Burn is a lockdown."
    ],
-   "red": "a build where the Burn is either harmless to colonists or lethal within one crossing, so the dash is no choice: the lockdown he would stop the review on",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: the dash and its cost, the flagship stop line"
+   "lazy": "The crossing succeeds only because the Burn deals nothing to colonists.",
+   "range": {
+    "varies": "Healthy adults in ordinary clothes; crossings of 8 to 20 open cells; Burn start, middle and end; ambient 25 to 45 C.",
+    "left_out": "Wounded or overheated colonists, long unplanned routes, every return crossing; exact dose values."
+   },
+   "sees": {
+    "instrument": "State read of RM_BurnDose, health and consciousness for both pawns over the Burn; dasher dose above zero and below downed, standing pawn's dose at least three times the dasher's.",
+    "start": "Saved site during a forced Burn: two roofed refuges with open ground between; one prepared colonist ordered across, one drafted in the open.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "A third colonist stays inside the refuge: no Burn dose; rules out harm from heat or another source.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "shelter-geometry",
+    "pawn-health",
+    "jobs"
+   ],
+   "live_only": true,
+   "experience": "The player orders a prepared colonist across open ground from one refuge to the next during a Burn and sees them arrive alive and readably hurt, while a colonist left working outdoors through the whole Burn is gravely hurt."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "dose rises exactly on cells the shade grid reads open and stays zero on cells it reads shade, across all five placements",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "refuge_is_shade",
-   "by": "concept",
-   "root": [
-    "contagion_burn_reads_as_danger"
+   "says": "The player sees a pawn shelter from the Burn under a roof, under a tree's cast shade or in water, the same cells the shared shade overlay calls shade, and sees no pawn safe in a cell that shade calls open.",
+   "meant": {
+    "intent": "His geometry ruling: shade is a pure function of geometry, so the Burn trusts the shared shade and keeps no tree test of its own.",
+    "source": "OWNER:1792410159931371546; OWNER:1794774451598713765 (d_burn_refuge_is_geometry)",
+    "figurative": []
+   },
+   "accept": [
+    "A pawn standing in the cast shadow beside a tree trunk takes no Burn while the shade overlay marks that cell shaded.",
+    "A pawn wading in a pool stays unburned while one on the bank burns."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees a pawn take shelter from the Burn under a roof, under a tree's cast shade or in water, the same cells the shared shade overlay calls shade, and sees no pawn safe in a cell that shade calls open.",
-   "scenario": "Saved site, forced Burn: pawns placed on a roofed cell, a cell in a tree's cast canopy shade off the trunk cell, a water cell, a trunk cell whose shade grid reads open, and plain open ground; read RM_MapComponent_ShadeGrid and Burn dose per pawn.",
-   "false_pass": [
-    "only the trunk cell protects, as the old exact-cell tree test did",
-    "the scene places every pawn on a roof so geometry is never tested"
+   "reject": [
+    "Only the trunk cell protects, as the old exact-cell tree test did.",
+    "Every pawn is placed under a roof, so the canopy and water are never tested."
    ],
-   "red": "a build that keeps the Burn's own exact-cell tree test beside the shared shade grid, so canopy shade beside a trunk still burns",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "Only the trunk cell protects, as the old exact-cell tree test did.",
+   "range": {
+    "varies": "Roof, cast canopy shade off the trunk cell, water, a trunk cell the grid reads open, plain open ground; morning and noon sun angles.",
+    "left_out": "Parasol cover; heat from Direct Sun (the shared heat path, not this bar)."
+   },
+   "sees": {
+    "instrument": "State read of RM_MapComponent_ShadeGrid and each pawn's Burn dose across the placements.",
+    "start": "Saved site, forced Burn, five pawns placed on the five cell kinds.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The trunk cell the grid reads open: dose rises there; rules out a tree test that protects by cell content instead of geometry.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "shelter-geometry",
+    "pawn-health"
+   ],
+   "live_only": true,
+   "experience": "The player sees a pawn shelter from the Burn under a roof, under a tree's cast shade or in water, the same cells the shared shade overlay calls shade, and sees no pawn safe in a cell that shade calls open."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "the UV-shy native carries a Burn injury; Scaldhide and Crispling carry none; with the Burn ended none gains one",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "natives_take_burn",
-   "by": "concept",
-   "root": [
-    "contagion_burn_reads_as_danger"
+   "says": "The player sees UV-shy natives hurt by the Burn while the armoured Scaldhide and Crispling walk through it unharmed.",
+   "meant": {
+    "intent": "The Burn must be a real force on the valley's life, and the armoured natives' immunity is what makes them read as Burn creatures.",
+    "source": "delegated: from design/concepts/Contagion/rewrite_choices.md (carries the deleted the_contagion.md) and record c_proof (native harm read FAIL on 2026-11-06)",
+    "figurative": []
+   },
+   "accept": [
+    "A Bloody Mess caught in the open carries a Burn injury while a Scaldhide grazes beside it untouched.",
+    "A Crispling crosses the open valley through the Burn and comes out unhurt."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees UV-shy natives hurt by the Burn while the armoured Scaldhide and Crispling walk through it unharmed.",
-   "scenario": "Saved site, a forced Burn with a UV-shy native, a Scaldhide and a Crispling in the open; read hediffs after 2500 ticks.",
-   "false_pass": [
-    "the UV-shy native was killed by a predator, not the Burn",
-    "every native is exempt so nothing is ever hurt"
+   "reject": [
+    "Every native is exempt, so nothing on the map is ever hurt by the Burn.",
+    "The UV-shy native was killed by a predator, not the Burn."
    ],
-   "red": "a build where Burn harm never reaches natives, the 2026-11-06 FAIL, or where armour exemptions are lost",
-   "tier_proposed": "quicktest",
-   "owner_part": "no"
+   "lazy": "Every native is exempt, so nothing on the map is ever hurt by the Burn.",
+   "range": {
+    "varies": "Forced and natural Burns; UV-shy natives of several races; the armoured pair; the Scorchpod leaker.",
+    "left_out": "Native death counts; tuning of the dose."
+   },
+   "sees": {
+    "instrument": "State read of hediffs on each native after 2500 ticks of Burn in the open.",
+    "start": "Saved site, forced Burn, a UV-shy native, a Scaldhide and a Crispling placed in the open, no predator in reach.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The same three in the open with the Burn ended: none gains a Burn injury; rules out the injury coming from elsewhere.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "shelter-geometry",
+    "pawn-health"
+   ],
+   "live_only": true,
+   "experience": "The player sees UV-shy natives hurt by the Burn while the armoured Scaldhide and Crispling walk through it unharmed."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "at Burn start the UV-shy natives are sheltered with zero Burn dose and the sun lover is in the open; control with the dive setting off: they are hit in the open",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "preburn_dive",
-   "by": "concept",
-   "root": [
-    "contagion_burn_reads_as_danger"
+   "says": "The player sees natives dive for shelter during the tells, before the Burn lands, and sun lovers come out as the others go, so who flees what reads ahead of time.",
+   "meant": {
+    "intent": "His keep-both-in card: the Dive is a warning the player reads from the natives, not a reaction after harm.",
+    "source": "OWNER:1792162786418789127; OWNER:1794775183428997853",
+    "figurative": [
+     {
+      "word": "dive",
+      "stands_for": "a native leaving the open for shelter by walking or running there",
+      "accept": "Natives walking quickly into the canopy shade counts as a dive."
+     }
+    ]
+   },
+   "accept": [
+    "As the gawpsacks sink, Bloody Mess and Unfinished walk off into the canopy and the Scaldhide comes out onto the open ground.",
+    "A native far from shade starts toward it at the first tell and is still moving when the light changes."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees natives dive for shelter during the tells, before the Burn lands, and sun lovers come out as the others go, so who flees what reads ahead of time.",
-   "scenario": "Saved site, a natural Burn tells window; UV-shy natives and a sun-loving native in the open; read positions and jobs at window start and at Burn start.",
-   "false_pass": [
-    "natives move only after they are already burned, the reactive dive that exists today",
-    "the dive is a teleport"
+   "reject": [
+    "Natives move only after they are already burned, the reactive dive that exists today.",
+    "The natives vanish from the open and appear in shelter, a teleport."
    ],
-   "red": "a build where the only dive is the reactive sprint after damage, so the Burn hurts first and natives flee after",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "Natives move only after they are already burned, the reactive dive that exists today.",
+   "range": {
+    "varies": "Natural tells windows; natives near and far from shade; drafted, downed and manhunter natives keep their states.",
+    "left_out": "Repulsor Burns; a native with no reachable shelter (it stays and is hurt, readably)."
+   },
+   "sees": {
+    "instrument": "State read of native positions, jobs and Burn dose at the first tell and at Burn start.",
+    "start": "Saved site before a natural tells window; UV-shy natives and a sun lover in the open.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The Dive setting off and the same window: the UV-shy natives are hit in the open; rules out shelter by chance wandering.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "shelter-geometry",
+    "jobs",
+    "settings"
+   ],
+   "live_only": true,
+   "experience": "The player sees natives dive for shelter during the tells, before the Burn lands, and sun lovers come out as the others go, so who flees what reads ahead of time."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "zero sun-escape jobs under the Bloom; at least one under the Burn with the same pawns",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "bloom_quiets_sundash",
-   "by": "concept",
-   "root": [
-    "contagion_bloom_reads_unwholesome"
+   "says": "The player under the standing Bloom sees no Unfinished or native dashing for shade from the sun; once the Burn clears the sky the sun escape returns.",
+   "meant": {
+    "intent": "Who flees what must read: between Burns the covered sky gives no sun to flee, so only the tells move the natives.",
+    "source": "OWNER:1794774451598713765 (d_bloom_quiets_sundash); OWNER:1792410159931371546",
+    "figurative": []
+   },
+   "accept": [
+    "Unfinished wander the open at midday under the Bloom and none runs for a tree.",
+    "When the Burn lands the same Unfinished run for shade."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player under the standing Bloom sees no Unfinished or native dashing for shade from the sun; once the Burn clears the sky the sun escape returns.",
-   "scenario": "Saved site, standing Bloom at midday with Unfinished in the open; count sun-escape jobs over 2500 ticks; then force a Burn and count again.",
-   "false_pass": [
-    "no Unfinished were on the map, so the count is zero for no reason",
-    "sun escape is switched off globally"
+   "reject": [
+    "Sun escape is switched off everywhere, so the Burn gets none either.",
+    "No Unfinished were on the map, so nothing dashed for no reason."
    ],
-   "red": "a build where the sun-escape trigger reads raw sun angle and ignores the weather's sunExposureFactor, so Unfinished dash under a covered sky",
-   "tier_proposed": "quicktest",
-   "owner_part": "no"
+   "lazy": "Sun escape is switched off everywhere, so the Burn gets none either.",
+   "range": {
+    "varies": "Midday and afternoon under the Bloom; the Burn; Unfinished and other sun-escape natives.",
+    "left_out": "Other biomes' clear skies (the shared rule covers them)."
+   },
+   "sees": {
+    "instrument": "State read counting sun-escape jobs over 2500 ticks under the Bloom, then under a forced Burn, same pawns.",
+    "start": "Saved site, standing Bloom at midday, Unfinished placed in the open.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The forced Burn arm with the same pawns: sun-escape jobs appear; rules out sun escape broken outright.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "shelter-geometry",
+    "jobs"
+   ],
+   "live_only": true,
+   "experience": "The player under the standing Bloom sees no Unfinished or native dashing for shade from the sun; once the Burn clears the sky the sun escape returns."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "warning shown before warmup names the whole map; RM_ContagionBurn condition after warmup; condition gone within its hold time after power off; off-biome it is RM_RepulsorClearSky, never a Burn",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "repulsor_warns_and_clears",
-   "by": "concept",
-   "root": [
-    "contagion_repulsor_clears_sky"
+   "says": "The player switching on a Cloud Repulsor is told before it starts that its Burn covers the whole map and everyone in the open; once warm, the whole Contagion sky clears into the Burn, and the Burn lapses after its power is cut.",
+   "meant": {
+    "intent": "His certified honest warning: a colony that starts its own Burn knows the distant work party is in it.",
+    "source": "OWNER:1794772416196929336 (d_efa_q04)",
+    "figurative": [
+     {
+      "word": "whole map",
+      "stands_for": "every outdoor cell of the map the Repulsor stands on",
+      "accept": "A warning that says everyone outdoors on this map will be in the Burn counts."
+     }
+    ]
+   },
+   "accept": [
+    "Powering the Repulsor shows a warning naming the whole map before the warmup bar fills; the sky then clears and the Burn runs.",
+    "Cutting power mid-Burn lets the red lid close again a little later."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player switching on a Cloud Repulsor is told, before it starts, that its Burn covers the whole map and everyone in the open; once warm, the whole Contagion sky clears into the Burn, and the Burn lapses after its power is cut.",
-   "scenario": "Saved site: build and power a Repulsor; read the warning text before warmup, the condition and weather after warmup, then cut power and read the lapse; the same on a temperate quicktest map, where it holds an ordinary clear sky.",
-   "false_pass": [
-    "the warning appears only after the Burn has started",
-    "the Burn was a natural one that happened to start"
+   "reject": [
+    "The warning appears only after the Burn has started.",
+    "The Burn was a natural one that happened to start, and the Repulsor never caused it."
    ],
-   "red": "a build where the Repulsor starts a map-wide Burn with no warning, or never lapses after power loss",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: the warning text and the sky clearing"
+   "lazy": "The warning appears only after the Burn has started.",
+   "range": {
+    "varies": "On the Contagion and on a temperate map (an ordinary clear sky there, never a Burn); ground and gravship hardpoint Repulsors; power cut during warmup and during the Burn.",
+    "left_out": "Repulsor fuel or power numbers."
+   },
+   "sees": {
+    "instrument": "State read of the warning text before warmup, the game condition after warmup and after power off; a fresh judge reads the warning.",
+    "start": "Saved site, a built Repulsor with a switch, no natural Burn due.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The temperate map with the same Repulsor: RM_RepulsorClearSky, never a Burn; rules out the condition coming from the weather clock.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "settings"
+   ],
+   "live_only": true,
+   "experience": "The player switching on a Cloud Repulsor is told before it starts that its Burn covers the whole map and everyone in the open; once warm, the whole Contagion sky clears into the Burn, and the Burn lapses after its power is cut."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "the touched hediff is visible before the first mutation; exactly one transition message at the active-change stage; zero letters for sub-threshold exposure",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "touched_reads_early",
-   "by": "concept",
-   "root": [
-    "contagion_bloom_reads_unwholesome"
-   ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees a colonist who works out in the Bloom carry a readable early Contagion-touched health state and get one noticeable message when exposure turns into active change, never a letter for each small exposure.",
-   "scenario": "Saved site, a colonist working outdoors under the Bloom for a day by clock; count letters and messages and read RM_ContagionTouched severity and stage across the day.",
-   "false_pass": [
-    "the test sets the severity by hand",
-    "no letter fires because the colonist was indoors"
-   ],
-   "red": "a build where every exposure tick sends a letter, or where the change starts with no prior visible state",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
-  },
-  {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "split within the data weights; no duplicate on one body; no body past the cap",
-   "tier_reason": null,
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "mutations_both_ways",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed"
+   "says": "The player sees a touched colonist's changes come from a mixed deck, some harmful and some mixed blessings with a real cost, capped and never repeated on one body.",
+   "meant": {
+    "intent": "Nothing is finished, including you: change must be a bargain, never a free upgrade nor a pure tax.",
+    "source": "delegated: from his experience line and OWNER:1794364405453876478",
+    "figurative": [
+     {
+      "word": "mixed blessings",
+      "stands_for": "changes that bring a gain and a real cost together",
+      "accept": "An extra eye that sharpens aim but adds pain counts as a mixed blessing."
+     }
+    ]
+   },
+   "accept": [
+    "One worker grows a painful useless growth; another gains a sharper eye that hurts.",
+    "A long-touched colonist stops gaining changes once the cap is reached."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees a touched colonist's changes come from a mixed deck, some harmful and some mixed blessings, capped and never repeated on one body.",
-   "scenario": "Selftest over the mutation deck: 200 seeded draws per eligible body; read harmful versus mixed split, duplicates and the cap.",
-   "false_pass": [
-    "the deck has only one card so the split is trivially met",
-    "duplicates are filtered by the test, not the deck"
+   "reject": [
+    "The deck deals only harmful cards.",
+    "The same mutation is dealt twice on one body, or the cap is ignored."
    ],
-   "red": "a build whose deck deals only harmful cards, or deals the same mutation twice, or ignores the cap",
-   "tier_proposed": "offline",
-   "owner_part": "no"
+   "lazy": "The deck deals only harmful cards.",
+   "range": {
+    "varies": "Seeded draws across eligible bodies, every eligible body part, a body near the cap.",
+    "left_out": "The exact split weights and cap value (data, a check)."
+   },
+   "sees": {
+    "instrument": "Offline selftest over the mutation deck: 200 seeded draws per eligible body; split within the data weights, no duplicate per body, none past the cap; each mixed card's cost applies.",
+    "start": "The shipped deck data, no test-only cards.",
+    "on": "The shipped deck data and eligibility code, run offline against fake bodies.",
+    "control": "A body already holding a card: that card is never drawn again for it; rules out duplicates filtered by the test rather than the deck.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back."
+   },
+   "touches": [
+    "pawn-health"
+   ],
+   "live_only": false,
+   "experience": "The player sees a touched colonist's changes come from a mixed deck, some harmful and some mixed blessings with a real cost, capped and never repeated on one body."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "three buds with pairwise different rolled limb sites; the dead one leaves slime and RM mulch and no corpse",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
+   "id": "sunbeam_arrest_treats",
+   "says": "The player orders a colonist to hold the Sunbeam's lens on a touched worker and sees a beam of light strike them, the progression stop, their mutations stay, and a burn left as the treatment's price.",
+   "meant": {
+    "intent": "The flagship ends with the treated worker: treatment is a choice with a price, never a cure-all.",
+    "source": "OWNER:1794772416196929336 (d_q02_first_demo, d_efa_q05)",
+    "figurative": [
+     {
+      "word": "beam of light",
+      "stands_for": "a visible bright projection from the lens to the patient",
+      "accept": "A bright violet shaft drawn between the pair counts as a beam of light."
+     }
+    ]
+   },
+   "accept": [
+    "The treater stands beside the worker, a bright beam joins them, and afterwards the worker keeps their new eye and has a burn.",
+    "A treated worker sent back out later starts changing again."
+   ],
+   "reject": [
+    "The touched state is removed outright and the mutations go with it.",
+    "The job completes with no beam on screen and no burn left."
+   ],
+   "lazy": "The touched state is removed outright and the mutations go with it.",
+   "range": {
+    "varies": "Workers at early and active stages; treaters near and far; the job interrupted and resumed; re-exposure after treatment.",
+    "left_out": "Sunbeam combat damage (sc_sunbeam_fires); exact burn severity."
+   },
+   "sees": {
+    "instrument": "State read of the job, hediffs before and after and re-exposure progression, plus a capture during the job read by a fresh judge.",
+    "start": "Saved site, a touched colonist mid-progression and a second colonist with a Sunbeam.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The same job cancelled before completion: progression continues and no burn is added; rules out progression stopping on its own.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "pawn-health",
+    "jobs",
+    "appearance"
+   ],
+   "live_only": true,
+   "experience": "The player orders a colonist to hold the Sunbeam's lens on a touched worker and sees a beam of light strike them, the progression stop, their mutations stay, and a burn left as the treatment's price."
+  },
+  {
    "id": "unfinished_malformed",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed"
+   "says": "The player sees the Unfinished budded by a Bloody Mess each look differently half-made, and sees one that dies dissolve into slime and mulch, never an ordinary corpse.",
+   "meant": {
+    "intent": "Nothing is finished: the valley's failed life must look failed, and its death must leave a readable remain.",
+    "source": "delegated: from his experience line; OWNER:1792111464689406295 (mulch is plain fertilizer)",
+    "figurative": [
+     {
+      "word": "half-made",
+      "stands_for": "a body with limbs or parts rolled missing or misplaced",
+      "accept": "An Unfinished with a stump where an arm should be counts as half-made."
+     }
+    ]
+   },
+   "accept": [
+    "Three budded Unfinished stand together, each missing or doubling different parts.",
+    "A killed Unfinished leaves a slime splash and a pile of mulch where it fell."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees the Unfinished budded by a Bloody Mess each look differently half-made, and sees one that dies dissolve into slime and mulch, never an ordinary corpse.",
-   "scenario": "Saved site, a Bloody Mess with its budding deadline jumped three times; screenshot each Unfinished at play zoom; kill one and read what it leaves.",
-   "false_pass": [
-    "every Unfinished rolled the same limbs",
-    "the dead one left a corpse that was hauled away before the read"
+   "reject": [
+    "Every Unfinished rolls the same limbs.",
+    "The dead one leaves an ordinary corpse."
    ],
-   "red": "a build whose variation comp never rolls, or whose death leaves a corpse",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: the three Unfinished side by side"
+   "lazy": "Every Unfinished rolls the same limbs.",
+   "range": {
+    "varies": "Buds from several Bloody Mess hosts; death by Burn, combat and old age.",
+    "left_out": "A numbered spread of limb rolls; mulch quantity."
+   },
+   "sees": {
+    "instrument": "Play-zoom captures read by a fresh judge plus a state read of rolled limb sites and of what a death leaves.",
+    "start": "Saved site, a Bloody Mess with its budding deadline jumped three times.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "Reload the save after budding: each Unfinished keeps its rolled parts; rules out the look being rerolled at draw time.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "map-ecology",
+    "tissue-identity",
+    "appearance"
+   ],
+   "live_only": true,
+   "experience": "The player sees the Unfinished budded by a Bloody Mess each look differently half-made, and sees one that dies dissolve into slime and mulch, never an ordinary corpse."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "odds visible in the existing UI before the job starts; batch of 2 to 4 donor-labelled parts; matched install gives the mood and no mismatch; the interrupted injection keeps the sample and starts no gestation",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "genome_brings_tissue",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed"
+   "says": "The player who extracts a genome sample, injects a Bloody Mess and waits out the gestation sees the odds before committing and, when the wanted part misses, still gets matched or sellable tissue.",
+   "meant": {
+    "intent": "His other-useful-tissue card: an expedition that misses still pays, and the odds are clear before the stab.",
+    "source": "OWNER:1794364405453876478; OWNER:1794775178054255737; OWNER:1794790897891226312",
+    "figurative": [
+     {
+      "word": "odds",
+      "stands_for": "the chance of the wanted part shown in the existing inspect text",
+      "accept": "An inspect line naming the possible parts and how likely each is counts as the odds."
+     }
+    ]
+   },
+   "accept": [
+    "Before injecting, the host's inspect text shows the chance of a kidney; the batch brings a lung and a heart instead, both donor-labelled.",
+    "A cancelled injection leaves the sample in the colonist's hand and starts no gestation."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player who extracts a genome sample, injects a Bloody Mess and waits out the gestation sees the odds before committing and, when the wanted part misses, still gets matched or sellable tissue.",
-   "scenario": "Saved site: extract a sample from a donor, inject a host, jump four days; read the odds shown before the injection, the batch and its donor labels; install one organ on the donor; interrupt a second injection mid-bar.",
-   "false_pass": [
-    "the batch is spawned by the test",
-    "odds are written in a dev log only"
+   "reject": [
+    "A missed batch yields nothing.",
+    "The odds are hidden until after the stab, or an interrupted injection still spends the sample."
    ],
-   "red": "a build where a missed batch yields nothing, the odds are hidden until after the stab, or an interrupted injection still spends the sample",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "A missed batch yields nothing.",
+   "range": {
+    "varies": "Several donors; ordinary organ outcomes; an interrupted injection; a host that wanders; birth on a Contagion map.",
+    "left_out": "Monstrous outputs and grown limbs (0.2.0, OWNER:1794842455892769878); exact odds values."
+   },
+   "sees": {
+    "instrument": "State read of the inspect text before the job, the batch contents and labels after gestation, the matched-install mood, and the sample after a cancel.",
+    "start": "Saved site, a donor colonist and a Bloody Mess host; sample extracted in the scene.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "A non-donor patient installing the same part: no matched mood; rules out the mood coming from any install.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "pawn-health",
+    "jobs",
+    "tissue-identity"
+   ],
+   "live_only": true,
+   "experience": "The player who extracts a genome sample, injects a Bloody Mess and waits out the gestation sees the odds before committing and, when the wanted part misses, still gets matched or sellable tissue."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "corpse, collapsed skin and print exist in order; the Bloody Mess consumption removes the skin; the final print yields a sample",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "bodyprints_phased",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed"
+   "says": "The player sees a corpse collapse to skin, the skin to a lasting anatomical print, a Bloody Mess physically eat what is left, and the final print still sampleable.",
+   "meant": {
+    "intent": "His keep-both-in card: a death in the valley leaves a readable sequence, not an instant splash.",
+    "source": "OWNER:1792162786418789127; OWNER:1794775188884938035",
+    "figurative": [
+     {
+      "word": "eat",
+      "stands_for": "a Bloody Mess walking to the remains and consuming them",
+      "accept": "A Bloody Mess that crawls onto the skin and leaves nothing behind counts as eating it."
+     }
+    ]
+   },
+   "accept": [
+    "A native corpse left in the open sags to skin, then to a print on the ground, and a Bloody Mess crawls over and the skin is gone.",
+    "Days later the print is still there and a colonist can take a sample from it."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees a corpse collapse to skin, the skin to a lasting anatomical print, a Bloody Mess physically eat what is left, and the final print still sampleable.",
-   "scenario": "Saved site: a native corpse left in the open; jump the phase clock through each stage; a Bloody Mess nearby; read the thing at each phase and sample the final print.",
-   "false_pass": [
-    "the phases are spawned by the test",
-    "instant slime death stands in for the sequence"
+   "reject": [
+    "A death goes straight to slime, the sequence absent today.",
+    "The phases are spawned by the test, not reached from a real death."
    ],
-   "red": "a build where a death goes straight to slime, the sequence absent today",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "A death goes straight to slime, the sequence absent today.",
+   "range": {
+    "varies": "Native and colonist corpses; with and without a Bloody Mess nearby; reload mid-sequence.",
+    "left_out": "Ridge husks and print scanning (Draftprints, 0.2.0); exact phase durations."
+   },
+   "sees": {
+    "instrument": "State read of the thing at each phase and of the sample job on the final print.",
+    "start": "Saved site, a native killed in the open, a Bloody Mess in reach.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "No Bloody Mess on the map: the skin stays; rules out the skin vanishing on a timer instead of being eaten.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "tissue-identity",
+    "map-ecology"
+   ],
+   "live_only": true,
+   "experience": "The player sees a corpse collapse to skin, the skin to a lasting anatomical print, a Bloody Mess physically eat what is left, and the final print still sampleable."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "every rostered plant renders its own RM art and a judge agent reads each patch as grown flesh, not vanilla; convertible plants counted before the haze clock jump and converted after on the Contagion; none converted off-biome",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "flora_flesh",
-   "by": "concept",
-   "root": [
-    "contagion_flora_reads_as_flesh"
+   "says": "The player at play zoom sees the Contagion's plants read as grown flesh, visibly unlike vanilla plants, and sees zhool haze turn ordinary plants in our biomes only.",
+   "meant": {
+    "intent": "The land must read as a place of failed biology, not a recoloured meadow.",
+    "source": "delegated: from design/concepts/Contagion/rewrite_choices.md (carries the deleted the_contagion.md) and CONTAGION_RULED_CONTENT_1; OWNER:1794842455892769878 (no yield or variant bar)",
+    "figurative": [
+     {
+      "word": "grown flesh",
+      "stands_for": "plants with meat, vein, eye or skin forms",
+      "accept": "A shrub that looks like knotted red tissue counts as grown flesh."
+     }
+    ]
+   },
+   "accept": [
+    "Eyebark trunks, bleedleaf and meatvine read as tissue beside the alien sand.",
+    "Near a zhool, ordinary grass in the Contagion turns to lashgrass over a few days."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom sees the Contagion's plants read as grown flesh, visibly unlike vanilla plants, and sees zhool haze turn ordinary plants in owned biomes only.",
-   "scenario": "Saved site at play zoom, one patch per rostered plant; a zhool in a mixed patch with its haze clock jumped; the same zhool on a temperate quicktest map as the control.",
-   "false_pass": [
-    "the test plants the converted species",
-    "the haze runs on the temperate map too"
+   "reject": [
+    "The flora loads with donor or vanilla art.",
+    "The haze converts plants on a temperate map too."
    ],
-   "red": "a build where flora loads with donor or vanilla art, or the haze converts plants outside our biomes",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: one shot of the flora patches at play zoom"
+   "lazy": "The flora loads with donor or vanilla art.",
+   "range": {
+    "varies": "Patches of each rostered plant; young and mature; a zhool in mixed patches on the Contagion and on a temperate map.",
+    "left_out": "Yields and growth speeds (OWNER:1794842455892769878); how many graphics a plant has."
+   },
+   "sees": {
+    "instrument": "Play-zoom capture read by a fresh judge, and a state read of convertible plants before and after the haze clock jump.",
+    "start": "Saved site at play zoom with one patch per rostered plant and a zhool in a mixed patch.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The same zhool on a temperate quicktest map: none converted; rules out conversion by any zhool anywhere.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "map-ecology",
+    "appearance",
+    "settings"
+   ],
+   "live_only": true,
+   "experience": "The player at play zoom sees the Contagion's plants read as grown flesh, visibly unlike vanilla plants, and sees zhool haze turn ordinary plants in our biomes only."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "every roster row spawns at least once within the day and is captured at play zoom; a judge agent names each capture as a distinct creature and none as another row's; no species renders the missing texture",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "cast_lives_here",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed",
-    "contagion_never_magenta"
+   "says": "The player sees the Contagion's natives arrive on their own through the biome's spawner and each read as its own creature, never a missing-texture square.",
+   "meant": {
+    "intent": "Life: an empty biome reads dead, and a native that reads as another is a recolour.",
+    "source": "delegated: from CONTAGION_RULED_CONTENT_1 (English grotesque cast); OWNER:1794842455892769878",
+    "figurative": []
+   },
+   "accept": [
+    "Gnashlings, a Peeper and Skinflaps move across the map without being placed, each unlike the others.",
+    "A Gorekite and a Sparkleech are told apart at play zoom."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees the Contagion's natives spawn at density and each read as its own creature, never a magenta square.",
-   "scenario": "Saved site, wild animals spawned to the biome's density over a day by clock; screenshot each species at play zoom; count spawns per roster row.",
-   "false_pass": [
-    "the test spawns the animals by hand",
-    "one species fills the whole count"
+   "reject": [
+    "The test spawns the animals by hand.",
+    "One species fills the whole map while the rest never appear."
    ],
-   "red": "a build where animalDensity is unset so nothing spawns, or a race loads with no texture",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: the cast sheet at play zoom"
+   "lazy": "The test spawns the animals by hand.",
+   "range": {
+    "varies": "Each roster row through the biome's own spawner; maps 150x150 to 250x250; day and Bloom light.",
+    "left_out": "Density numbers and herd sizes; Titan passage kinds (another sitting)."
+   },
+   "sees": {
+    "instrument": "State read of which rows the biome's own spawner produced, plus play-zoom captures read by a fresh judge naming each distinct.",
+    "start": "Saved site with the native population cleared, then the biome spawner run.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "A capture of two different rows given to the judge unlabelled: it must not name them the same; rules out a judge that names every creature distinct.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "map-ecology",
+    "appearance",
+    "flight"
+   ],
+   "live_only": true,
+   "experience": "The player sees the Contagion's natives arrive on their own through the biome's spawner and each read as its own creature, never a missing-texture square."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "every flyer resolves MaxFlightTime above zero and its four-facing frame set; Gawpsack carries none; Blisterfloat and Gorekite read FAIL until RIMMANDRAKE_DRAW_CONTAGION_FLIPBOOKS_TWO_FLYERS_HALF_DRAWN lands",
-   "tier_reason": null,
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "airborne_stats",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed"
+   "says": "The player sees each Contagion creature that flies in the fiction fly in the game, lifting off and landing with a flying body, while the Gawpsack stays a grounded floater.",
+   "meant": {
+    "intent": "Standing ruling: if it flies in the fiction, it flies in the game.",
+    "source": "design/RimMandrake/standing_rulings.md §If it flies in the fiction, it flies in the game",
+    "figurative": []
+   },
+   "accept": [
+    "A Skinflap lifts off the ground and its body changes to a flying pose in each facing.",
+    "A Gorekite flies across a river and lands on the far bank."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The tester reading defs sees each flyer of the Contagion carry the MaxFlightTime stat, its race flags and a whole-body flip-book; the flight itself is never tested live without him.",
-   "scenario": "Selftest over the race defs of Blisterfloat, Sparkleech, Skinflap and Gorekite; read MaxFlightTime, race flags and flyingAnimationFramePathPrefix frames on disk.",
-   "false_pass": [
-    "the stat is present on the parent def only",
-    "frames exist for one facing"
+   "reject": [
+    "A flyer carries the flight stat on its parent def only and never takes off.",
+    "Flying frames exist for one facing only."
    ],
-   "red": "a build where a flyer loses its MaxFlightTime stat or its flip-book frames",
-   "tier_proposed": "offline",
-   "owner_part": "no"
+   "lazy": "A flyer carries the flight stat on its parent def only and never takes off.",
+   "range": {
+    "varies": "Blisterfloat, Sparkleech, Skinflap and Gorekite; four facings; the Gawpsack as the grounded case.",
+    "left_out": "Automated pawn flight testing (the bridge cannot capture it; a live flight test is his act)."
+   },
+   "sees": {
+    "instrument": "Offline def read of MaxFlightTime, race flags and the four-facing flip-book frames on disk for each flyer; Pawn_FlightTracker state read in game; the flight look itself is a human's (his) look.",
+    "start": "The shipped race defs and textures.",
+    "on": "The shipped race defs and textures, read offline; in game, the mod's small_list.json.",
+    "control": "The Gawpsack: no flight stat and no frames; rules out a check that passes any creature.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back."
+   },
+   "touches": [
+    "flight"
+   ],
+   "live_only": false,
+   "experience": "The player sees each Contagion creature that flies in the fiction fly in the game, lifting off and landing with a flying body, while the Gawpsack stays a grounded floater."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "each switch off stops its feature alone; reset restores shipped defaults",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "settings_superb",
-   "by": "concept",
-   "root": [
-    "contagion_bloom_reads_unwholesome"
+   "says": "The player opening the Contagion's Mod Settings finds each major feature with its own switch and its tuning, and sees each switch, once off, stop its feature alone.",
+   "meant": {
+    "intent": "Standing ruling: every mod ships superb Mod Settings, with plain on/off switches whose defaults are shipped behaviour.",
+    "source": "design/RimMandrake/standing_rulings.md §Every mod ships superb Mod Settings; OWNER:1794842455892769878",
+    "figurative": []
+   },
+   "accept": [
+    "Turning the Dive off leaves natives in the open at the Burn while the tells and the Burn still come.",
+    "The Coalescence, Grown Limbs and Helix trade switches read off and labelled next version on a fresh install."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player opening the Contagion's Mod Settings finds every major feature with its own switch and its tuning, and sees each switch, once off, stop exactly its feature.",
-   "scenario": "Quicktest map retiled to the Contagion: flip each feature switch off, run its scene step, read that the feature stops and the others run; reset to defaults.",
-   "false_pass": [
-    "a switch is read back but nothing checks the behaviour",
-    "all switches are flipped at once"
+   "reject": [
+    "A switch is read back but nothing checks the behaviour.",
+    "Switches are flipped all at once, so no switch is shown to stop only its own feature."
    ],
-   "red": "a build where a switch round-trips but the feature ignores it",
-   "tier_proposed": "quicktest",
-   "owner_part": "no"
+   "lazy": "A switch is read back but nothing checks the behaviour.",
+   "range": {
+    "varies": "Each major switch of the shipped screen, one at a time; reset to defaults; a fresh install.",
+    "left_out": "Tuning values themselves."
+   },
+   "sees": {
+    "instrument": "Live state read per switch: flip one off, run its scene step, read its feature stopped and the others running.",
+    "start": "Quicktest map retiled to the Contagion, fresh settings.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The same step with the switch on: the feature runs; rules out the feature being broken rather than switched.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "settings"
+   ],
+   "live_only": true,
+   "experience": "The player opening the Contagion's Mod Settings finds each major feature with its own switch and its tuning, and sees each switch, once off, stop its feature alone."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "a judge does not name the Contagion shot a forest",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": "a Contagion map that reads as a plain vanilla forest with recoloured trees",
-   "wall_expect_h": null,
    "id": "no_vanilla_forest",
-   "by": "concept",
-   "root": [
-    "contagion_never_vanilla_forest"
+   "says": "The player at play zoom never sees a Contagion map that reads as a vanilla forest with recoloured trees.",
+   "meant": {
+    "intent": "The biome must not be a tinted vanilla forest.",
+    "source": "delegated: from design/concepts/Contagion/rewrite_choices.md (carries the deleted the_contagion.md) and CONTAGION_RULED_CONTENT_1",
+    "figurative": []
+   },
+   "accept": [
+    "A judge shown the map at play zoom describes a flesh valley under a red sky.",
+    "The canopy is eyebark and halfmade trees, not oaks."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom never sees a Contagion map that reads as a vanilla forest with recoloured trees.",
-   "scenario": "Saved site at play zoom beside a temperate forest quicktest map; a judge reads both.",
-   "false_pass": [
-    "the judge is shown only close-ups"
+   "reject": [
+    "The judge is shown only close-ups, never the map at play zoom.",
+    "The roster falls back to vanilla trees under a red filter."
    ],
-   "red": "a build where the roster falls back to vanilla trees",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "The judge is shown only close-ups, never the map at play zoom.",
+   "range": {
+    "varies": "Normal play-zoom views of several parts of the map; sparse and dense canopy.",
+    "left_out": "Close-up art judging (flora_flesh)."
+   },
+   "sees": {
+    "instrument": "Play-zoom capture beside a temperate forest capture, read by a fresh judge.",
+    "start": "Saved site and a temperate forest quicktest map at the same hour.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The temperate forest capture: the judge must name it a forest; rules out a judge that names nothing a forest.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "appearance"
+   ],
+   "live_only": true,
+   "experience": "The player at play zoom never sees a Contagion map that reads as a vanilla forest with recoloured trees."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "every texPath resolves to a file on disk",
-   "tier_reason": null,
-   "cannot_show": "a magenta square for any flora, creature or device",
-   "wall_expect_h": null,
    "id": "no_magenta",
-   "by": "concept",
-   "root": [
-    "contagion_never_magenta"
+   "says": "The player never sees a missing-texture square for any Contagion flora, creature or device.",
+   "meant": {
+    "intent": "A missing texture is broken, whatever else works.",
+    "source": "delegated: from the floor's text and naming lines",
+    "figurative": []
+   },
+   "accept": [
+    "Every Contagion plant, creature and device draws its own art on the site captures.",
+    "A device only built late, the Sunbeam, draws its own art when placed."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player never sees a magenta square for any Contagion flora, creature or device.",
-   "scenario": "Offline texture resolution over every Contagion def's texPath, then the cast and flora screenshots.",
-   "false_pass": [
-    "only defs with a texPath are checked"
+   "reject": [
+    "Only defs with a texPath are checked.",
+    "A renamed texture leaves a def pointing at nothing."
    ],
-   "red": "a build where a renamed texture leaves a def pointing at nothing",
-   "tier_proposed": "offline",
-   "owner_part": "no"
+   "lazy": "Only defs with a texPath are checked.",
+   "range": {
+    "varies": "Every Contagion def that draws, deferred ones included; the cast and flora captures.",
+    "left_out": "Art quality judgement."
+   },
+   "sees": {
+    "instrument": "Offline texture resolution over every Contagion def's graphic paths, then the cast and flora captures.",
+    "start": "The shipped mod folder.",
+    "on": "The shipped mod folder, read offline.",
+    "control": "A planted broken path in a copy of one def: the check fails on it; rules out a check that passes everything.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back."
+   },
+   "touches": [
+    "appearance"
+   ],
+   "live_only": false,
+   "experience": "The player never sees a missing-texture square for any Contagion flora, creature or device."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "every row of the table reads its special present on the resolved race; a missing special fails by name; one row per inventory special, none skipped; no number is read",
-   "tier_reason": null,
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "fauna_specials_declared",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed"
+   "says": "The player sees each Contagion native die or behave the way its description promises: acid bursts, slime deaths, armoured natives untouched by the Burn, predators hunting and the Zhool drawn with its own body.",
+   "meant": {
+    "intent": "A native without its promised special is a recolour.",
+    "source": "delegated: from RM_ContagionFauna.xml descriptions and CONTAGION_RULED_CONTENT_1; OWNER:1794842455892769878",
+    "figurative": []
+   },
+   "accept": [
+    "A Scorchpod bursts in acid when killed and a Skinflap dissolves to slime.",
+    "A Bloodlurk stalks prey at the pool margin while a Peeper only browses."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The tester reading defs sees each Contagion native carry the kind of special its description promises: acid deaths on Bloody Mess, Scorchpod and Bulloo, slime deaths on the goo-buds, the Scorchpod leaker and the armored natives' Burn class, the flyers' flight, the Bloodlurk and Eyestinger as predators, and the Zhool's and Bulloo's custom bodies and render trees.",
-   "scenario": "Selftest over RM_ContagionFauna.xml, RM_ContagionBulloos.xml and RM_OcularJelly_Twitch.xml, each race resolved through its ParentName: read the table's special per row, as a kind, never a value. Table (defName: special): RM_BloodyMess, RM_Scorchpod, RM_InfectedAerofleet: deathAction DeathActionProperties_ScaledExplosion; RM_Skinflap, RM_Gorekite, RM_Danglemaw, RM_Crispling, RM_Sloshbelly, RM_Ogleknot: deathAction DeathActionProperties_Vanish; RM_Scorchpod: listed in RM_Contagion's RM_ContagionSkyExtension leakerNatives; RM_Scaldhide, RM_Crispling: listed in armoredNatives; RM_Gnashling: herdAnimal; RM_Bloodlurk, RM_Eyestinger, RM_Danglemaw: predator; RM_Peeper: not a predator; RM_ContagionIkee: defName present and distinct from any vanilla or donor ikee defName; RM_SparkleechGrub: grounded (no MaxFlightTime) while RM_Sparkleech flies; RM_Blisterfloat: MaxFlightTime declared and canLeaveMapFlying; RM_InfectedAerofleet: body RM_BullooBody; RM_OcularJelly: body RM_ZhoolBody, renderTree RM_OcularJelly_Twitch with life stages; RM_InfectedAerofleet and RM_OcularJelly: VEF CompProperties_Floating and CompProperties_AsexualReproduction declared (a def read, run without VEF loaded; the live VEF behaviour is out of this leaf because VEF is not on the minimal list). Sizes, speeds, chances, meat, armor and commonality are tuning and are not read (owner 2026-11-16, OWNER:1794842455892769878).",
-   "false_pass": [
-    "the fields are read from the parent def only",
-    "a description that names no special is skipped silently"
+   "reject": [
+    "The kind of special is read from the parent def only.",
+    "A native loses its acid or slime death and dies like a plain animal."
    ],
-   "red": "a build where a native loses its acid or slime death, or the Zhool loses its render tree and draws as a plain blob",
-   "tier_proposed": "offline",
-   "owner_part": "no"
+   "lazy": "The kind of special is read from the parent def only.",
+   "range": {
+    "varies": "Each native race resolved through its ParentName; deaths, predator flags, armoured and leaker classes, custom bodies.",
+    "left_out": "Meat and leather amounts and any number (OWNER:1794842455892769878)."
+   },
+   "sees": {
+    "instrument": "Offline def read of a table of natives and their kind of special (deathAction class, predator flag, armoured or leaker list, render tree), as kinds never values.",
+    "start": "The post-patch race defs.",
+    "on": "The shipped race defs, read offline.",
+    "control": "A planted race with no special in a copy: the read fails by name; rules out a read that skips a row.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back."
+   },
+   "touches": [
+    "map-ecology"
+   ],
+   "live_only": false,
+   "experience": "The player sees each Contagion native die or behave the way its description promises: acid bursts, slime deaths, armoured natives untouched by the Burn, predators hunting and the Zhool drawn with its own body."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "each declared field present on the post-patch def (terrain its own, plant and animal density nonzero, forage zero; no density value is read); every disease def resolves; RustPuff present with TheRot and absent without; TentacularPlant absent from wildPlants; validate_patch reports every operation matched; the workerClass's GetScore is -100 or less on every return and biomeRarityFactor is absent from every Contagion .cs file",
-   "tier_reason": null,
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "biome_def_declared",
-   "by": "concept",
-   "root": [
-    "contagion_never_vanilla_forest"
+   "says": "The player on a Contagion map finds nothing native that feeds a forager, the biome's own ground underfoot, and RustPuff only when its own mod is loaded.",
+   "meant": {
+    "intent": "Land: no native food supply and its own ground, as the biome's rulings ask.",
+    "source": "design/RimMandrake/biome_rulings.md; delegated: from design/concepts/Contagion/rewrite_choices.md (carries the deleted the_contagion.md)",
+    "figurative": []
+   },
+   "accept": [
+    "A forager on the Contagion finds nothing to gather and the colony brings food from elsewhere.",
+    "With TheRot off, no RustPuff appears; with it on, RustPuff grows here."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The tester reading defs sees RM_Contagion declare its own terrain, a nonzero plant and animal density, its disease table and zero forage, keep the RustPuff row only when TheRot is loaded, leave the legacy TentacularPlant off the roster, and the Acoustic Scanner payload patch match AcousticScanner's defs. The scoped-out placement worker is retired: the workerClass on RM_Contagion never scores a tile and no rarity setting remains.",
-   "scenario": "Selftest over the post-patch RM_Contagion def: the fingerprinted offline def dump (refresh.py) read only when its fingerprint matches the current mod set, else UNMEASURED; the RustPuff guard parsed with and without TheRot's packageId, every disease def in the disease table resolved in that dump, and validate_patch.py over RM_AcousticPayload_Contagion.xml with --defs. Absence arm, over RM_Contagion.xml and src/RimMandrake/Contagion/Source: the workerClass named on the BiomeDef has a GetScore that returns -100 or less on every return, and biomeRarityFactor appears in no Contagion .cs file; red until RIMMANDRAKE_RETIRE_CONTAGION_BIOME_SCORER_WORLD_IS_FROZEN lands.",
-   "false_pass": [
-    "counting <li> instead of parsing the elements",
-    "the guard read with TheRot present only",
-    "the raw XML read instead of the patched def",
-    "a stale dump whose fingerprint does not match",
-    "a GetScore read only for its first return",
-    "the rarity setting removed from the UI but still scribed"
+   "reject": [
+    "The biome falls back to vanilla terrain or forage.",
+    "RustPuff is listed without its mod, so its row errors."
    ],
-   "red": "a build whose biome falls back to vanilla terrain or forage, lists RustPuff without its mod, or whose scanner payload matches nothing",
-   "tier_proposed": "offline",
-   "owner_part": "no"
+   "lazy": "The biome falls back to vanilla terrain or forage.",
+   "range": {
+    "varies": "The post-patch biome def with and without TheRot; terrains, plants, animals, diseases.",
+    "left_out": "Density numbers; worldgen of any kind; tile scoring (retired)."
+   },
+   "sees": {
+    "instrument": "Offline read of the fingerprinted post-patch RM_Contagion def: own terrain, forage zero, diseases resolve, RustPuff guarded; validate_patch.py over the scanner payload.",
+    "start": "The fingerprinted def dump; UNMEASURED when the fingerprint does not match.",
+    "on": "The fingerprinted offline def dump of the current mod set.",
+    "control": "The guard parsed with and without TheRot's packageId: RustPuff present only with it; rules out an unconditional row.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back."
+   },
+   "touches": [
+    "map-ecology"
+   ],
+   "live_only": false,
+   "experience": "The player on a Contagion map finds nothing native that feeds a forager, the biome's own ground underfoot, and RustPuff only when its own mod is loaded."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "both variants spawn from the roster and a judge agent names each a Zhool'Iza distinct from the Zhool",
-   "tier_reason": "sky, weather, pawn health, jobs and things are runtime state of a running Contagion map; the offline selftest proves only the pure rules",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "zhooliza_lives_here",
-   "by": "concept",
-   "root": [
-    "contagion_unfinished_read_malformed"
+   "says": "The player at play zoom sees the new smaller Zhool'Iza living in the Contagion, reading as its own creature beside the Zhool.",
+   "meant": {
+    "intent": "He commissioned the smaller Zhool'Iza; it is owed work.",
+    "source": "OWNER:1792850998917276023",
+    "figurative": []
+   },
+   "accept": [
+    "A small Zhool'Iza drifts beside a full Zhool and a viewer tells them apart at once.",
+    "The Zhool'Iza arrives through the biome's own spawner on a fresh map."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom sees the new smaller Zhool'Iza in the Contagion in both of its whole-body variants, reading as its own creature beside the Zhool; it is owed work.",
-   "scenario": "Saved site after ZHOOLIZA_BUILD_FROM_JELLY_RENDERS lands: spawn by the biome roster over a day, capture each variant at play zoom beside a Zhool.",
-   "false_pass": [
-    "the test spawns it by hand",
-    "one variant shown twice"
+   "reject": [
+    "The test spawns it by hand.",
+    "It is a scaled-down Zhool with nothing of its own."
    ],
-   "red": "a build where the Zhool'Iza is absent from the roster or draws one variant only",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: one capture of both variants at play zoom"
+   "lazy": "The test spawns it by hand.",
+   "range": {
+    "varies": "The biome spawner over a day; beside a Zhool; its whole-body looks.",
+    "left_out": "How many graphics it has."
+   },
+   "sees": {
+    "instrument": "Play-zoom capture read by a fresh judge plus a state read that the roster produced it.",
+    "start": "Saved site after ZHOOLIZA_BUILD_FROM_JELLY_RENDERS lands, native population left to the spawner.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "A plain Zhool shown alone to the judge: not named a Zhool'Iza; rules out a judge that names any jelly so.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "map-ecology",
+    "appearance"
+   ],
+   "live_only": true,
+   "experience": "The player at play zoom sees the new smaller Zhool'Iza living in the Contagion, reading as its own creature beside the Zhool."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "after reload the Burn clock, touched severity and gestation match the save; both orders give the same batch and letters; the repeated dash costs a dose again",
-   "tier_reason": "the walk is the mod in play on the full list",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "walk_red_lid",
-   "by": "concept",
-   "root": [
-    "contagion_bloom_reads_unwholesome",
-    "contagion_burn_reads_as_danger",
-    "contagion_repulsor_clears_sky"
+   "says": "On a prepared Contagion colony with every 0.1.0 mechanic on, the player lives a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and after a mid-way reload and a second order of the main actions the sky and the body tell the same story.",
+   "meant": {
+    "intent": "The whole bar: the mod complete across its cycle, holding its state through a reload and its outcome through another order of the main actions.",
+    "source": "OWNER:1794364405453876478; design/validation_walks/RimMandrake/Contagion.md (validated, d_walk_bars_delegated)",
+    "figurative": [
+     {
+      "word": "one story",
+      "stands_for": "the sky clock and the body changes read as causes of each other",
+      "accept": "Workers touched during the Bloom and treated after a Burn read as one cycle."
+     }
+    ]
+   },
+   "accept": [
+    "A worker touched under the Bloom shelters at the tells, a hauler dashes home with tissue, the save is reloaded mid-way, and the gestation and Burn carry on as saved.",
+    "Running the Repulsor Burn before the birth, and then in the second order the birth before it, gives the same batch and the same letters."
    ],
-   "leaf_kind": "walk",
-   "clause_kind": "preserve",
-   "experience": "The player walks a lived-in Contagion colony through a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and the sky and the body tell one story.",
-   "scenario": "Load a lived-in Contagion save made mid-way through two in-game weeks; take a natural Burn with one dash, then a Repulsor Burn and a gestation; reload and take them in the second order, gestation first; repeat the dash on the next Burn; read doses, hediffs, the batch and letters each time.",
-   "false_pass": [
-    "a fresh map stands in for the lived-in save",
-    "the second order is never run"
+   "reject": [
+    "A reload compared with itself, so nothing saved is ever tested.",
+    "The Burn schedule, touched progression or gestation is lost on reload, or the order of the Repulsor Burn and the gestation changes the outcome."
    ],
-   "red": "a build where the Burn schedule, touched progression or gestation is lost on reload, or the order of the Repulsor Burn and the gestation changes the outcome",
-   "tier_proposed": "live_full",
-   "owner_part": "no"
+   "lazy": "A reload compared with itself, so nothing saved is ever tested.",
+   "range": {
+    "varies": "Script: touch a colonist, inject a host, jump the Burn clock to mid-tells, save, reload and compare; a natural Burn starts by its own clock and one dash is ordered; then, from one checkpoint, a Repulsor Burn and a birth, repeated in a second order. Colony of 4 to 10.",
+    "left_out": "Season-long play (play testing, not acceptance); the Coalescence, Grown Limbs and Helix trade (0.2.0)."
+   },
+   "sees": {
+    "instrument": "State read after the reload of the Burn clock, touched severity and gestation deadline against the saved ones; batch and letters compared across both orders; the dasher's dose; the one story is judged at his walk.",
+    "start": "Prepared colony on the saved Contagion site with every 0.1.0 mechanic on; a colonist touched and a host injected before the save; reload mid-way.",
+    "on": "Every Contagion 0.1.0 feature on at shipped defaults, all five DLC, the mod's small_list.json; the Coalescence, the Grown Limbs and Helix trade off as 0.1.0 ships them (OWNER:1794842455892769878); no sky override, frozen pawn or hand-set health unless the scene's start names it.",
+    "control": "The two orders from the same checkpoint: a difference names the order as cause; rules out a reload compared with itself.",
+    "reset": "scene_snapshot.py saves before and reloads after; any Mod Setting the scene changed is put back.",
+    "live_only_why": "The reading needs a running Contagion map: weather, render, paths, jobs and health change tick by tick there, and an offline selftest proves only the pure rules beneath them."
+   },
+   "touches": [
+    "sky-clock",
+    "pawn-health",
+    "tissue-identity"
+   ],
+   "live_only": true,
+   "whole": true,
+   "experience": "On a prepared Contagion colony with every 0.1.0 mechanic on, the player lives a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and after a mid-way reload and a second order of the main actions the sky and the body tell the same story."
   }
- ]
+ ],
+ "checks": [
+  {
+   "id": "C_defs",
+   "what": "Post-patch RM_Contagion parsed as XML: own terrain, forage zero, diseases resolve, RustPuff guarded by TheRot, legacy TentacularPlant off the roster."
+  },
+  {
+   "id": "C_flight",
+   "what": "Each flyer resolves MaxFlightTime and its four-facing frame set; the Gawpsack carries none."
+  },
+  {
+   "id": "C_textures",
+   "what": "Every Contagion graphic path resolves to a file on disk."
+  },
+  {
+   "id": "C_deck",
+   "what": "Mutation deck selftest: seeded draws, split within data weights, no duplicate per body, cap held."
+  },
+  {
+   "id": "C_deferred_off",
+   "what": "With default settings on a fresh map, the Coalescence, Grown Limbs and Helix trade things, jobs, letters and incidents are absent and the log is clean; with each setting on they are present (RIMMANDRAKE_BUILD_CONTAGION_DEFERRED_SWITCHES_OFF_SUITE_OPTS_IN)."
+  },
+  {
+   "id": "C_scorer_retired",
+   "what": "The workerClass on RM_Contagion never scores a tile and no Contagion .cs file reads biomeRarityFactor."
+  },
+  {
+   "id": "C_payload",
+   "what": "validate_patch.py over RM_AcousticPayload_Contagion.xml with --defs: every operation matched."
+  },
+  {
+   "id": "C_log",
+   "what": "A Contagion map loads and runs a Bloom and a Burn with no red error lines from the mod."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "sky-clock",
+   "members": [
+    "bloom_reads_sick",
+    "tells_then_burn",
+    "shelter_in_lead",
+    "one_dash_at_cost",
+    "natives_take_burn",
+    "preburn_dive",
+    "bloom_quiets_sundash",
+    "repulsor_warns_and_clears",
+    "walk_red_lid",
+    "R_clock",
+    "R_dive",
+    "R_touch"
+   ],
+   "holds_together": "argued",
+   "why": "One saved Burn clock drives the tells, the Dive, the Burn, sun-escape suppression and exposure; each bar reads a different phase of it, so they agree by construction; the Repulsor forces the same Burn condition and skips the tells, which tells_then_burn excludes."
+  },
+  {
+   "thing": "appearance",
+   "members": [
+    "bloom_reads_sick",
+    "tells_then_burn",
+    "sunbeam_arrest_treats",
+    "unfinished_malformed",
+    "flora_flesh",
+    "cast_lives_here",
+    "no_vanilla_forest",
+    "no_magenta",
+    "zhooliza_lives_here",
+    "R_naming"
+   ],
+   "holds_together": "argued",
+   "why": "Each look bar reads a different object (sky, tells, plants, natives, beam, remains), so one cannot pass by another's art."
+  },
+  {
+   "thing": "shelter-geometry",
+   "members": [
+    "shelter_in_lead",
+    "one_dash_at_cost",
+    "refuge_is_shade",
+    "natives_take_burn",
+    "preburn_dive",
+    "bloom_quiets_sundash",
+    "R_shade",
+    "R_dive",
+    "R_dash"
+   ],
+   "holds_together": "argued",
+   "why": "Shelter, dash, refuge, Dive and native harm all read the one shared shade grid (R_shade), so a cell is shade for all of them or for none."
+  },
+  {
+   "thing": "jobs",
+   "members": [
+    "shelter_in_lead",
+    "one_dash_at_cost",
+    "preburn_dive",
+    "bloom_quiets_sundash",
+    "sunbeam_arrest_treats",
+    "genome_brings_tissue",
+    "R_dive",
+    "R_dash",
+    "R_arrest",
+    "R_tissue"
+   ],
+   "holds_together": "argued",
+   "why": "Shelter orders, the Dive, the dash, the arrest and the injection are separate jobs; R_dive keeps sun escape from cancelling a Dive and player orders override automatic ones as vanilla does."
+  },
+  {
+   "thing": "pawn-health",
+   "members": [
+    "one_dash_at_cost",
+    "refuge_is_shade",
+    "natives_take_burn",
+    "mutations_both_ways",
+    "sunbeam_arrest_treats",
+    "genome_brings_tissue",
+    "walk_red_lid",
+    "R_shade",
+    "R_dash",
+    "R_touch",
+    "R_deck",
+    "R_arrest",
+    "R_tissue"
+   ],
+   "holds_together": "argued",
+   "why": "Burn dose, touched progression, mutations, arrest and tissue installs are separate hediffs on one body; the dash and arrest bars read different ones, and the walk reads that a reload keeps them all."
+  },
+  {
+   "thing": "settings",
+   "members": [
+    "preburn_dive",
+    "repulsor_warns_and_clears",
+    "flora_flesh",
+    "settings_superb",
+    "R_scope",
+    "R_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Each switch stops only its feature (settings_superb); the deferred switches default off without touching kept features (C_deferred_off)."
+  },
+  {
+   "thing": "map-ecology",
+   "members": [
+    "unfinished_malformed",
+    "bodyprints_phased",
+    "flora_flesh",
+    "cast_lives_here",
+    "fauna_specials_declared",
+    "biome_def_declared",
+    "zhooliza_lives_here",
+    "R_clock",
+    "R_life"
+   ],
+   "holds_together": "argued",
+   "why": "The spawner, budding, flora and remains share the map; R_life and R_clock keep births and deaths readable without a flood, and the defs bars read the same roster the live bars see."
+  },
+  {
+   "thing": "tissue-identity",
+   "members": [
+    "unfinished_malformed",
+    "genome_brings_tissue",
+    "bodyprints_phased",
+    "walk_red_lid",
+    "R_scope",
+    "R_tissue",
+    "R_life"
+   ],
+   "holds_together": "argued",
+   "why": "Samples, batches, remains and prints carry donor identity through one path; the walk checks the batch holds across order and reload."
+  },
+  {
+   "thing": "flight",
+   "members": [
+    "cast_lives_here",
+    "airborne_stats",
+    "R_flight"
+   ],
+   "holds_together": "argued",
+   "why": "The cast bar sees flyers among the natives; airborne_stats and R_flight hold the flight itself."
+  }
+ ],
+ "rules": [
+  {
+   "id": "R_scope",
+   "rule": "Design Version 0.1.0 carries the Bloom, the tells, the Burn, the Dive, refuge geometry, touched progression and arrest, the Repulsor and its warning, the Unfinished, the ordinary genome batch, Bodyprints and the cast. The Coalescence, the Grown Limbs and Helix trade (draftprints and contracts) stay built and ship switched off, labelled next version (OWNER:1794842455892769878).",
+   "touches": [
+    "settings",
+    "tissue-identity"
+   ]
+  },
+  {
+   "id": "R_shade",
+   "rule": "Burn harm and refuge read one shared geometric shade service (RM_MapComponent_ShadeGrid): roof, cast canopy shade, water. The Burn's own exact-cell tree test is removed. No biome-specific sun or heat (OWNER:1792410159931371546).",
+   "touches": [
+    "shelter-geometry",
+    "pawn-health"
+   ]
+  },
+  {
+   "id": "R_clock",
+   "rule": "The natural Burn schedule is saved across load; tells precede every natural Burn; no random weather decider starts a Burn; budding suspends in a Burn and resumes without a catch-up burst.",
+   "touches": [
+    "sky-clock",
+    "map-ecology"
+   ]
+  },
+  {
+   "id": "R_dive",
+   "rule": "The Dive runs during the tells on the shared path and shelter engine, never a teleport; drafted, downed and manhunter natives keep their states; sun escape reads weather-scaled exposure and never cancels a valid Dive job.",
+   "touches": [
+    "sky-clock",
+    "shelter-geometry",
+    "jobs"
+   ]
+  },
+  {
+   "id": "R_dash",
+   "rule": "A dash is an ordinary player-ordered trip, not a new ability or safe distance; its cost is Burn dose plus the shared heat and movement effects.",
+   "touches": [
+    "shelter-geometry",
+    "pawn-health",
+    "jobs"
+   ]
+  },
+  {
+   "id": "R_touch",
+   "rule": "(removed)",
+   "touches": [
+    "sky-clock",
+    "pawn-health"
+   ]
+  },
+  {
+   "id": "R_deck",
+   "rule": "The mutation deck is data: a weighted split of harmful and mixed cards, no duplicate on one body, a finite cap, each mixed card's cost applied.",
+   "touches": [
+    "pawn-health"
+   ]
+  },
+  {
+   "id": "R_arrest",
+   "rule": "The Sunbeam arrest stops current progression, keeps existing mutations, leaves a burn and permits re-exposure; a cancelled job changes nothing.",
+   "touches": [
+    "pawn-health",
+    "jobs"
+   ]
+  },
+  {
+   "id": "R_tissue",
+   "rule": "Gestation odds show in the existing inspect text before injection; a cancelled injection keeps the sample; a missed batch brings donor-labelled ordinary organs; birth on the Contagion suppresses the host's acid burst only for the birth.",
+   "touches": [
+    "tissue-identity",
+    "jobs",
+    "pawn-health"
+   ]
+  },
+  {
+   "id": "R_life",
+   "rule": "Natives arrive through the biome's own spawner; no roster eviction; deaths leave a readable remain (slime, mulch or the Bodyprint sequence), never a silent vanish.",
+   "touches": [
+    "map-ecology",
+    "tissue-identity"
+   ]
+  },
+  {
+   "id": "R_settings",
+   "rule": "Every major feature has a plain on/off switch whose default is shipped behaviour, through the shared SettingsKit; scenes put back what they change.",
+   "touches": [
+    "settings"
+   ]
+  },
+  {
+   "id": "R_flight",
+   "rule": "Flyers carry MaxFlightTime, race flags and four-facing flip-books; flight is read from Pawn_FlightTracker; a live flight test is his act.",
+   "touches": [
+    "flight"
+   ]
+  },
+  {
+   "id": "R_naming",
+   "rule": "RM_ names and the English grotesque register; slimes carry long single names (his 2026-09-24 note); no Star Wars IP names.",
+   "touches": [
+    "appearance"
+   ]
+  }
+ ],
+ "whole": "walk_red_lid"
 }
