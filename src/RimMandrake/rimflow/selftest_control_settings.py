@@ -2133,14 +2133,25 @@ def t_a_canonical_write_keeps_derived_rows_for_deployed_readers(tmp):
                         row = conn.execute("SELECT rev,act FROM settings WHERE name=?", (name,)).fetchone()
                         assert (row["rev"], row["act"]) == (act["rev"], act["id"])
                         assert S.setting(name, p=db) == value * factor
-            S.set_values({"role_schedule.seat_restart.bench.backstop_human_idle_s": 1500},
-                         "alias writes still change the canonical presence value", p=db)
+            alias_act = S.set_values({"role_schedule.seat_restart.bench.backstop_human_idle_s": 1500},
+                                     "alias writes still change the canonical presence value", p=db)
             assert S.setting(canonical, p=db) == 25
             rows = physical_rows()
             assert all(json.loads(rows[name]) == 25 * factor for name, (_source, factor) in aliases.items())
             refused(C.Refused, lambda: S.set_values({canonical: 26, "slot_allocator.presence.bench_min": 27},
                                                     "conflicting aliases are no independent controls", p=db))
             assert physical_rows() == rows
+            undone = C.undo(alias_act["id"], "undo keeps physical mirrors aligned", p=db)
+            assert undone["ok"], undone
+            undo_act = undone["act"]
+            assert S.setting(canonical, p=db) == 24
+            rows = physical_rows()
+            with closing(C.read(db)) as conn:
+                for name, (_source, factor) in aliases.items():
+                    assert json.loads(rows[name]) == 24 * factor, (name, rows)
+                    row = conn.execute("SELECT rev,act FROM settings WHERE name=?", (name,)).fetchone()
+                    assert (row["rev"], row["act"]) == (undo_act["rev"], undo_act["id"])
+                    assert S.setting(name, p=db) == 24 * factor
 
 
 def _legacy_presence_store(tmp):
@@ -2203,6 +2214,18 @@ def t_a_canonical_only_journal_materializes_legacy_mirrors(tmp):
         assert got[canonical] == (21, canonical_act["rev"], canonical_act["id"])
         for name, value in mirrors.items():
             assert got[name] == (value, compat_act["rev"], compat_act["id"]), (name, got[name], compat_act)
+        # A canonical-only store with no prior physical alias rows restores without fabricating alias rows.
+        clean_db = tmp / "canonical-only-clean.db"
+        C.init(clean_db, seed_settings=False)
+        S.seed_fixture_store(clean_db, steps=["slot-allocator"])
+        S.set_values({canonical: 21}, "canonical write with no legacy mirror rows", p=clean_db)
+        assert set(_presence_rows(clean_db)) == {canonical}
+        clean_source = tmp / "canonical-only-clean.jsonl"
+        C.export_acts(clean_source, p=clean_db)
+        clean_restored = tmp / "canonical-only-clean-restored.db"
+        S.restore(clean_source, clean_restored)
+        assert _presence_rows(clean_restored) == _presence_rows(clean_db), (
+            _presence_rows(clean_restored), _presence_rows(clean_db))
 
 
 def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
@@ -2237,9 +2260,13 @@ def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
             broken.write_text("".join(json.dumps(row) + "\n" for row in bad))
             refused(C.Refused, lambda: S.restore(broken, tmp / (label + ".db")))
         rejects(1, "before", {canonical: 999}, "ordinary-before-mismatch")
+        rejects(1, "before", {}, "ordinary-empty-before")
+        rejects(1, "before", {canonical: None}, "ordinary-null-before")
         rejects(2, "after", {**mirrors, "slot_allocator.presence.bench_min": 99}, "wrong-derived-mirror")
         rejects(2, "after", {**mirrors, canonical: 21}, "mixed-canonical-and-mirrors")
         rejects(3, "before", dict.fromkeys(mirrors, 999), "non-null-alias-before-mismatch")
+        rejects(3, "after", {**mirrors, "slot_allocator.presence.bench_min": 99}, "null-before-wrong-derived-mirror")
+        rejects(3, "after", {**mirrors, canonical: 21}, "null-before-mixed-canonical-and-mirrors")
 
 
 def main():
