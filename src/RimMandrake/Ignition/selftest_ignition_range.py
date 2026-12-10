@@ -75,6 +75,19 @@ class FakeSession:
 
 
 class RangeTests(unittest.TestCase):
+    def test_mech_cast_wait_is_measured_when_pen_pin_skips_it(self):
+        from unittest.mock import Mock
+        session=Mock()
+        session._aliases={'mech':'Mech1'}
+        def look(tool,**args):
+            if tool=='jawa/pen_pin':return dict(success=True,pawns=[],skipped=[dict(pawn='Mech1',reason='not an animal')])
+            if tool=='jawa/ordered_job':return dict(success=True,afterJobDef='Wait',nowRunningRequested=True)
+            if tool=='jawa/list_pawns':return dict(success=True,pawns=[dict(id='Mech1',x=10,z=20)])
+            raise AssertionError(tool)
+        session._look=Mock(side_effect=look)
+        adapter._pin(session,[dict(alias='mech',cell=[10,20])])
+        self.assertTrue(any(call.args[0]=='jawa/ordered_job' and call.kwargs['waitTicks']==0 for call in session._look.call_args_list))
+
     def test_manifest_covers_plan(self):
         spec = range_live.config(ROOT, "Ignition")
         plan = live_plan.parse((ROOT / "design/concepts/Ignition/version/live_plan.md").read_text())

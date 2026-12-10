@@ -158,3 +158,8 @@ before clearing the loaded map.
 roof setup on the full range and cleanup before quiet is armed. Roof calls fit
 the tool's cell bound. An unarmed calm profile needs no leave call, so cleanup
 cannot replace a setup fault with a second refusal.
+
+**test_mech_cast_wait_is_measured_when_pen_pin_skips_it** in the Ignition adapter
+checks a mech cast member. The pen tool selects animals and humanlikes. A skipped
+cast member instead receives an ordered Wait with zero ticks advanced; its job
+and saved position are read back before staging can complete.

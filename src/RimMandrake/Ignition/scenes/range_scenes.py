@@ -142,6 +142,16 @@ def _pin(session, pawns):
     result = _checked(session, "jawa/pen_pin", pawns=",".join(ids), includeHumanlike=True,
                       restore=False, ticks=600000)
     actual = {row["pawn"]: [row["x"], row["z"]] for row in result["pawns"] if row["job"] == "Wait"}
+    # pen_pin selects animals and humanlikes. A mech is a real cast member too.
+    # Order Wait without advancing the clock and confirm both job and position.
+    missing = set(ids) - set(actual)
+    for pawn in sorted(missing):
+        job = _checked(session, "jawa/ordered_job", pawnId=pawn, jobDef="Wait", waitTicks=0)
+        if job.get("afterJobDef") != "Wait" or job.get("nowRunningRequested") is not True:
+            raise RangeFault(f"range cast did not take Wait: {pawn}: {job}")
+    if missing:
+        rows = _checked(session, "jawa/list_pawns", limit=10000)["pawns"]
+        actual.update({p["id"]: [p.get("x"), p.get("z")] for p in rows if p["id"] in missing})
     if actual != ids:
         raise RangeFault(f"range cast did not wait at the saved stations: expected {ids}, got {actual}")
 
