@@ -1,0 +1,5 @@
+judge: 22 claim(s), 1 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look ashfall_darkens_drifts       EXPECTED -- dense wild grass and brush field; small dark burrow-like hole in a clearing 
+judge   1/1 parallel ashfall_darkens_drifts       pyre_ashfall_darkens_drifts      k=0 UNJUDGEABLE (14s)
+records: 1 refusal(s), 0 passed, 21 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=0 FAIL=0 UNMEASURED=134  pass-1 doubts=0 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_afd_r2.json

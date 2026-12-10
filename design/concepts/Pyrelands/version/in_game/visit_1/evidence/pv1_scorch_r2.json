@@ -1,0 +1,2564 @@
+{
+  "mod": "Pyrelands",
+  "mode": "live",
+  "started_utc": "2026-12-10T14:49:44Z",
+  "expected": [
+    "pyre_plant_distribution_correct",
+    "pyre_animal_distribution_correct",
+    "pyre_mapgen_log_clean",
+    "pyre_ground_deep_ash",
+    "pyre_ash_fertile_when_watered",
+    "pyre_fresh_burn_feeds_the_field",
+    "pyre_grass_chokes_ground",
+    "pyre_embergrass_regrows",
+    "pyre_burn_line_present",
+    "pyre_scorchfruit_fire_born",
+    "pyre_scorchfruit_produces",
+    "pyre_scorchfruit_spoils_fast",
+    "pyre_ruins_scorched",
+    "pyre_firehawk_carries_ember",
+    "pyre_furnacebeast_warmth",
+    "pyre_furnacebeast_heats_room",
+    "pyre_burrowers_dive",
+    "pyre_ashfall_darkens_drifts",
+    "pyre_cinderfall_distinct",
+    "pyre_blackrain_reads",
+    "pyre_cannot_ordinary_rain"
+  ],
+  "expected_source": "VALIDATED walk Pyrelands.md",
+  "bars": [
+    {
+      "id": "pyre_plant_distribution_correct",
+      "status": "UNMEASURED",
+      "evidence": "visual bar: state PASS, not yet judged (run judge_cli.py) [plant_distribution_correct=PASS]",
+      "evidenceFull": "plant_distribution_correct=PASS",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "PASS",
+      "state_evidence": "plant_distribution_correct=PASS"
+    },
+    {
+      "id": "pyre_animal_distribution_correct",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_mapgen_log_clean",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_ground_deep_ash",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_ash_fertile_when_watered",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_fresh_burn_feeds_the_field",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_grass_chokes_ground",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_embergrass_regrows",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_burn_line_present",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]; skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]; skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]; skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_scorchfruit_fire_born",
+      "status": "FAIL",
+      "evidence": "scorchfruit_fire_born=FAIL [{'execution': 'ran', 'detail': 'ExpectationFailed: no ScorchFruit spawned inside the burned cohort 178,48,24,24', 'evidence': [{'call': \"set_setting(RimMandrake.Pyrelands.RM_PyrelandsSettings, {'burnLineEnabled': False, 'fireHawkSpreadEnabled': False, 'fireClockEnabled': False, 'burrowOnFireEnabled']",
+      "evidenceFull": "scorchfruit_fire_born=FAIL [{'execution': 'ran', 'detail': 'ExpectationFailed: no ScorchFruit spawned inside the burned cohort 178,48,24,24', 'evidence': [{'call': \"set_setting(RimMandrake.Pyrelands.RM_PyrelandsSettings, {'burnLineEnabled': False, 'fireHawkSpreadEnabled': False, 'fireClockEnabled': False, 'burrowOnFireEnabled': False, 'furnaceThermalEnabled': False})\", 'result': True}, {'call': 'bridge_call jawa/map_info', 'result': {'success': True, 'tile': 4326, 'tileValid': True, 'mapId': 1, 'sizeX': 250, 'sizeZ': 250, 'cellCount': 62500, 'tileInfo': {'biome': 'RM_Pyrelands', 'hilliness': 'Flat', 'hillinessInt': 1, 'elevation': 257.0, 'rainfall': 0.0, 'swampiness': 0.0, 'temperature': 50.0, 'pollution': 0.0, 'waterCovered': False, 'isSurfaceTile': True}, 'mapBiome': 'RM_Pyrelands', 'mapBiomeLabel': 'the Pyrelands', 'outdoorTempNow': 56.443115, 'latitude': 1.4229561e-09, 'longitude': 0.78062326, 'season': 'PermanentSummer', 'mapParent': {'defName': 'Settlement', 'label': 'Northstar Pyrelands', 'faction': 'PlayerColony', 'factionName': 'Northstar Pyrelands'}, 'playerSettlementsOnThisTile': 1, 'ticksGame': 741501, 'operation': {'OperationId': 'op_2bcf5d3f76a246d49c2bb376ed560ff9', 'Status': 'Completed', 'Success': True, 'DurationMs': 14}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/map_fire', 'result': {'success': True, 'action': 'extinguish', 'cellsTried': 62500, 'firesStarted': 0, 'firesExtinguished': 0, 'ignitionFrontExtinguished': 0, 'ignitionEmbersCleared': 0, 'cellsFailed': 0, 'errors': [], 'errorsTruncated': False, 'ticksGame': 741501, 'operation': {'OperationId': 'op_310ad0b46b99463b96cb71a01a8199be', 'Status': 'Completed', 'Success': True, 'DurationMs': 20}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 1413 thing(s) across 1600 cell(s); 2 pawn(s) left alone.', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 1413, 'pawnsSkipped': 2, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 1413}, 'samples': [{'x': 40, 'z': 41, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 42, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 43, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 44, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 45, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 46, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 47, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 48, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223742, 'frameReply': 223742, 'sameFrame': True, 'rows': 1413, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63935', 'x': 40, 'z': 41, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63738', 'x': 40, 'z': 42, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass34571', 'x': 40, 'z': 43, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass29492', 'x': 40, 'z': 44, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass35351', 'x': 40, 'z': 45, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass37139', 'x': 40, 'z': 46, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass43586', 'x': 40, 'z': 47, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass56204', 'x': 40, 'z': 48, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass36530', 'x': 40, 'z': 49, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass65920', 'x': 40, 'z': 50, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass50967', 'x': 40, 'z': 51, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass14263', 'x': 40, 'z': 52, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass47856', 'x': 40, 'z': 53, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass42680', 'x': 40, 'z': 54, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass62685', 'x': 40, 'z': 55, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass21908', 'x': 40, 'z': 57, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass46820', 'x': 40, 'z': 58, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass26463', 'x': 40, 'z': 59, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass62683', 'x': 40, 'z': 60, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass29353', 'x': 40, 'z': 61, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass39071', 'x': 40, 'z': 62, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass17316', 'x': 40, 'z': 63, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass56216', 'x': 40, 'z': 64, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass32383', 'x': 40, 'z': 65, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass44669', 'x': 40, 'z': 66, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass66961', 'x': 40, 'z': 67, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51218', 'x': 40, 'z': 68, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass62288', 'x': 40, 'z': 69, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass61072', 'x': 40, 'z': 70, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass22052', 'x': 40, 'z': 71, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass24278', 'x': 40, 'z': 72, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass25928', 'x': 40, 'z': 73, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass42714', 'x': 40, 'z': 74, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass45673', 'x': 40, 'z': 75, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass65320', 'x': 40, 'z': 76, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass55122', 'x': 40, 'z': 77, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass45723', 'x': 40, 'z': 78, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63045', 'x': 40, 'z': 79, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass52056', 'x': 41, 'z': 42, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass34426', 'x': 41, 'z': 43, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass31648', 'x': 41, 'z': 44, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass56008', 'x': 41, 'z': 45, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38941', 'x': 41, 'z': 46, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64564', 'x': 41, 'z': 47, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass51751', 'x': 41, 'z': 48, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass15959', 'x': 41, 'z': 49, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass61567', 'x': 41, 'z': 50, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass53771', 'x': 41, 'z': 51, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass18149', 'x': 41, 'z': 52, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass14083', 'x': 41, 'z': 53, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': 'e0e8779252bf6266'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_e61208041d324dee8381fef504075c92', 'Status': 'Completed', 'Success': True, 'DurationMs': 2260}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 1328 thing(s) across 1600 cell(s).', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 1328, 'pawnsSkipped': 0, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 1328}, 'samples': [{'x': 40, 'z': 170, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 171, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 172, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 173, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 174, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 175, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 176, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 178, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223744, 'frameReply': 223744, 'sameFrame': True, 'rows': 1328, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass26352', 'x': 40, 'z': 170, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass60455', 'x': 40, 'z': 171, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass28549', 'x': 40, 'z': 172, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass45482', 'x': 40, 'z': 173, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20348', 'x': 40, 'z': 174, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass55634', 'x': 40, 'z': 175, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass59950', 'x': 40, 'z': 176, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass36595', 'x': 40, 'z': 178, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass36428', 'x': 40, 'z': 179, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass41054', 'x': 40, 'z': 180, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass14155', 'x': 40, 'z': 181, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass34564', 'x': 40, 'z': 182, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass19485', 'x': 40, 'z': 183, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass54103', 'x': 40, 'z': 184, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37367', 'x': 40, 'z': 185, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass26539', 'x': 40, 'z': 186, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass65734', 'x': 40, 'z': 187, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40486', 'x': 40, 'z': 188, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23173', 'x': 40, 'z': 189, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44968', 'x': 40, 'z': 190, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass52704', 'x': 40, 'z': 191, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass35408', 'x': 40, 'z': 192, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass49054', 'x': 40, 'z': 193, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass32499', 'x': 40, 'z': 194, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass18119', 'x': 40, 'z': 195, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass25360', 'x': 40, 'z': 196, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass67259', 'x': 40, 'z': 197, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass36278', 'x': 40, 'z': 198, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass60312', 'x': 40, 'z': 199, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63963', 'x': 40, 'z': 200, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass43911', 'x': 40, 'z': 201, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass32864', 'x': 40, 'z': 202, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass34876', 'x': 40, 'z': 203, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass54519', 'x': 40, 'z': 204, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23996', 'x': 40, 'z': 205, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass56079', 'x': 40, 'z': 206, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37770', 'x': 40, 'z': 207, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass60506', 'x': 40, 'z': 208, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass37175', 'x': 40, 'z': 209, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass45794', 'x': 41, 'z': 170, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass34810', 'x': 41, 'z': 171, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass49805', 'x': 41, 'z': 172, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass37916', 'x': 41, 'z': 173, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass49780', 'x': 41, 'z': 174, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass48088', 'x': 41, 'z': 175, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63327', 'x': 41, 'z': 176, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass50042', 'x': 41, 'z': 177, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63883', 'x': 41, 'z': 179, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40125', 'x': 41, 'z': 180, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40267', 'x': 41, 'z': 181, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': '3b8e71021106f6ff'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_d7fd2659ade34bb08ffc138da4cedb0e', 'Status': 'Completed', 'Success': True, 'DurationMs': 2221}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 1459 thing(s) across 1600 cell(s).', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 1459, 'pawnsSkipped': 0, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 1459}, 'samples': [{'x': 170, 'z': 170, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 170, 'z': 171, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 170, 'z': 172, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 170, 'z': 173, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 174, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 175, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 170, 'z': 176, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 177, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223746, 'frameReply': 223746, 'sameFrame': True, 'rows': 1459, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63397', 'x': 170, 'z': 170, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass56298', 'x': 170, 'z': 171, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass24302', 'x': 170, 'z': 172, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass57975', 'x': 170, 'z': 173, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44542', 'x': 170, 'z': 174, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass59331', 'x': 170, 'z': 175, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass57150', 'x': 170, 'z': 176, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass56864', 'x': 170, 'z': 177, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass52003', 'x': 170, 'z': 178, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass47853', 'x': 170, 'z': 179, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass21251', 'x': 170, 'z': 180, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass66145', 'x': 170, 'z': 181, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass56902', 'x': 170, 'z': 182, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass72240', 'x': 170, 'z': 183, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass41693', 'x': 170, 'z': 184, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass27375', 'x': 170, 'z': 185, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass67594', 'x': 170, 'z': 186, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass53354', 'x': 170, 'z': 187, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31103', 'x': 170, 'z': 188, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31411', 'x': 170, 'z': 189, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass36573', 'x': 170, 'z': 191, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass25201', 'x': 170, 'z': 192, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40706', 'x': 170, 'z': 193, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass48615', 'x': 170, 'z': 195, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass60480', 'x': 170, 'z': 196, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63593', 'x': 170, 'z': 197, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass25963', 'x': 170, 'z': 198, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass27804', 'x': 170, 'z': 199, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass47151', 'x': 170, 'z': 200, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass52049', 'x': 170, 'z': 201, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass31906', 'x': 170, 'z': 202, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass27270', 'x': 170, 'z': 203, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass64609', 'x': 170, 'z': 205, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44508', 'x': 170, 'z': 206, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass41664', 'x': 170, 'z': 207, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64743', 'x': 170, 'z': 208, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass49705', 'x': 170, 'z': 209, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass43358', 'x': 171, 'z': 170, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass67433', 'x': 171, 'z': 171, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass45578', 'x': 171, 'z': 172, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass58713', 'x': 171, 'z': 173, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass17739', 'x': 171, 'z': 174, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass53508', 'x': 171, 'z': 175, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass52703', 'x': 171, 'z': 177, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass52265', 'x': 171, 'z': 178, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass58738', 'x': 171, 'z': 179, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass22191', 'x': 171, 'z': 180, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass50630', 'x': 171, 'z': 181, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass51153', 'x': 171, 'z': 182, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass14323', 'x': 171, 'z': 183, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': '5fbe7254df0456b1'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_f9cdca57cc4844c795bbb44b5c9557ca', 'Status': 'Completed', 'Success': True, 'DurationMs': 2032}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 929 thing(s) across 1600 cell(s); 1 pawn(s) left alone.', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 929, 'pawnsSkipped': 1, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 929}, 'samples': [{'x': 170, 'z': 40, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 41, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 170, 'z': 42, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 43, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 44, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 170, 'z': 45, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 46, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 47, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223748, 'frameReply': 223748, 'sameFrame': True, 'rows': 929, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass16650', 'x': 170, 'z': 40, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass44700', 'x': 170, 'z': 41, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass29410', 'x': 170, 'z': 42, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44758', 'x': 170, 'z': 43, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass42763', 'x': 170, 'z': 44, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass18758', 'x': 170, 'z': 45, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20863', 'x': 170, 'z': 46, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20679', 'x': 170, 'z': 47, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63062', 'x': 170, 'z': 48, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass19385', 'x': 170, 'z': 49, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass14039', 'x': 170, 'z': 50, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass52733', 'x': 170, 'z': 51, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass67034', 'x': 170, 'z': 52, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44009', 'x': 170, 'z': 53, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass45859', 'x': 170, 'z': 56, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass45706', 'x': 170, 'z': 57, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass25639', 'x': 170, 'z': 58, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37819', 'x': 170, 'z': 59, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass65612', 'x': 170, 'z': 61, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass15380', 'x': 170, 'z': 62, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass64325', 'x': 170, 'z': 63, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass28753', 'x': 170, 'z': 64, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass61061', 'x': 170, 'z': 65, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40748', 'x': 170, 'z': 66, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass42213', 'x': 170, 'z': 67, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass41793', 'x': 170, 'z': 68, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass41943', 'x': 170, 'z': 69, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass72494', 'x': 170, 'z': 70, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass58332', 'x': 170, 'z': 71, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass25039', 'x': 170, 'z': 72, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass52389', 'x': 170, 'z': 73, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass53041', 'x': 170, 'z': 74, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass28693', 'x': 170, 'z': 75, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20721', 'x': 170, 'z': 76, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass50354', 'x': 170, 'z': 77, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20737', 'x': 170, 'z': 79, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass45640', 'x': 171, 'z': 40, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass30764', 'x': 171, 'z': 41, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass31251', 'x': 171, 'z': 42, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass25249', 'x': 171, 'z': 43, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass59602', 'x': 171, 'z': 44, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40884', 'x': 171, 'z': 45, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass60383', 'x': 171, 'z': 46, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass43201', 'x': 171, 'z': 47, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass58342', 'x': 171, 'z': 48, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass16789', 'x': 171, 'z': 49, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass17652', 'x': 171, 'z': 50, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass56668', 'x': 171, 'z': 51, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23962', 'x': 171, 'z': 52, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass26255', 'x': 171, 'z': 53, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': 'cf1b78d887da41d4'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_d42ac6a1cca84f369ca659c10200f39f', 'Status': 'Completed', 'Success': True, 'DurationMs': 1329}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 576 thing(s) across 1600 cell(s); 1 pawn(s) left alone.', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 576, 'pawnsSkipped': 1, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 576}, 'samples': [{'x': 40, 'z': 105, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 106, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 107, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 108, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 109, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 40, 'z': 110, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 40, 'z': 111, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 41, 'z': 105, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223750, 'frameReply': 223750, 'sameFrame': True, 'rows': 576, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38781', 'x': 40, 'z': 105, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40057', 'x': 40, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass18497', 'x': 40, 'z': 107, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass34826', 'x': 40, 'z': 108, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass56270', 'x': 40, 'z': 109, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass61201', 'x': 40, 'z': 110, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass50428', 'x': 40, 'z': 111, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass65081', 'x': 41, 'z': 105, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass64998', 'x': 41, 'z': 106, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass55301', 'x': 41, 'z': 107, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38114', 'x': 41, 'z': 108, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass14600', 'x': 41, 'z': 109, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass66562', 'x': 41, 'z': 110, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass42372', 'x': 41, 'z': 111, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass55100', 'x': 41, 'z': 112, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass55302', 'x': 42, 'z': 105, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass29568', 'x': 42, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64058', 'x': 42, 'z': 107, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass46402', 'x': 42, 'z': 108, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass41653', 'x': 42, 'z': 110, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass62176', 'x': 42, 'z': 111, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass64516', 'x': 43, 'z': 105, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass35369', 'x': 43, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass16985', 'x': 43, 'z': 108, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass33354', 'x': 43, 'z': 109, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51027', 'x': 43, 'z': 110, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass30403', 'x': 44, 'z': 105, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass55322', 'x': 44, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63157', 'x': 44, 'z': 107, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass17688', 'x': 44, 'z': 108, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63263', 'x': 44, 'z': 109, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass34701', 'x': 44, 'z': 110, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass42537', 'x': 45, 'z': 105, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass20049', 'x': 45, 'z': 106, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51458', 'x': 45, 'z': 107, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass55595', 'x': 45, 'z': 108, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38136', 'x': 45, 'z': 109, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass47704', 'x': 46, 'z': 105, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass28843', 'x': 46, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass30249', 'x': 46, 'z': 107, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass58480', 'x': 46, 'z': 108, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass28796', 'x': 46, 'z': 144, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass38146', 'x': 47, 'z': 105, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass17890', 'x': 47, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass50327', 'x': 47, 'z': 107, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass29111', 'x': 47, 'z': 143, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass33352', 'x': 47, 'z': 144, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass66690', 'x': 48, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38066', 'x': 48, 'z': 143, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass48265', 'x': 48, 'z': 144, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': '6c237486de408670'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_34d83f09778e4c7bafc0f591159bfef1', 'Status': 'Completed', 'Success': True, 'DurationMs': 871}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 1494 thing(s) across 1600 cell(s); 2 pawn(s) left alone.', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 1494, 'pawnsSkipped': 2, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 1494}, 'samples': [{'x': 170, 'z': 105, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 106, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 107, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 108, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 170, 'z': 109, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 110, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 111, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 170, 'z': 112, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223752, 'frameReply': 223752, 'sameFrame': True, 'rows': 1494, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20774', 'x': 170, 'z': 105, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass34062', 'x': 170, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23301', 'x': 170, 'z': 107, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass59509', 'x': 170, 'z': 108, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63229', 'x': 170, 'z': 109, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass49462', 'x': 170, 'z': 110, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass59954', 'x': 170, 'z': 111, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass38067', 'x': 170, 'z': 112, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass42980', 'x': 170, 'z': 113, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass46778', 'x': 170, 'z': 114, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass54536', 'x': 170, 'z': 115, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass39086', 'x': 170, 'z': 116, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass55786', 'x': 170, 'z': 117, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass29142', 'x': 170, 'z': 118, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass49967', 'x': 170, 'z': 119, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass32573', 'x': 170, 'z': 120, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37072', 'x': 170, 'z': 121, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64970', 'x': 170, 'z': 122, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass35155', 'x': 170, 'z': 123, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass24022', 'x': 170, 'z': 124, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass22701', 'x': 170, 'z': 125, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31476', 'x': 170, 'z': 126, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass15201', 'x': 170, 'z': 127, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass53375', 'x': 170, 'z': 128, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass54803', 'x': 170, 'z': 129, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass30023', 'x': 170, 'z': 130, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38282', 'x': 170, 'z': 131, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40533', 'x': 170, 'z': 132, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass15765', 'x': 170, 'z': 133, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass24654', 'x': 170, 'z': 134, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass58137', 'x': 170, 'z': 135, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38876', 'x': 170, 'z': 136, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass14119', 'x': 170, 'z': 137, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass55080', 'x': 170, 'z': 138, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass26076', 'x': 170, 'z': 139, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40652', 'x': 170, 'z': 140, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass34979', 'x': 170, 'z': 141, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass23409', 'x': 170, 'z': 142, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass21829', 'x': 170, 'z': 143, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass66200', 'x': 170, 'z': 144, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass58299', 'x': 171, 'z': 105, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass37823', 'x': 171, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51160', 'x': 171, 'z': 107, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass15997', 'x': 171, 'z': 108, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass21824', 'x': 171, 'z': 109, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass14731', 'x': 171, 'z': 110, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass45130', 'x': 171, 'z': 111, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44889', 'x': 171, 'z': 112, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass48977', 'x': 171, 'z': 113, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass22095', 'x': 171, 'z': 114, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': '97d17cc5b292508c'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_bc8c56968d1444fa8fd82d7ca2198942', 'Status': 'Completed', 'Success': True, 'DurationMs': 2154}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 1437 thing(s) across 1600 cell(s).', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 1437, 'pawnsSkipped': 0, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 1437}, 'samples': [{'x': 105, 'z': 11, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 105, 'z': 12, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 105, 'z': 14, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 105, 'z': 15, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 105, 'z': 16, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 105, 'z': 17, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 105, 'z': 18, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 105, 'z': 19, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223754, 'frameReply': 223754, 'sameFrame': True, 'rows': 1437, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37002', 'x': 105, 'z': 11, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass52995', 'x': 105, 'z': 12, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63054', 'x': 105, 'z': 14, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass30393', 'x': 105, 'z': 15, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23400', 'x': 105, 'z': 16, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass72459', 'x': 105, 'z': 17, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass52618', 'x': 105, 'z': 18, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass20659', 'x': 105, 'z': 19, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass25478', 'x': 105, 'z': 20, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass53579', 'x': 105, 'z': 21, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass60675', 'x': 105, 'z': 23, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass26667', 'x': 105, 'z': 24, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass28124', 'x': 105, 'z': 25, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass61228', 'x': 105, 'z': 26, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass37454', 'x': 105, 'z': 27, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass36377', 'x': 105, 'z': 28, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63891', 'x': 105, 'z': 29, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64273', 'x': 105, 'z': 30, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass23724', 'x': 105, 'z': 31, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass29821', 'x': 105, 'z': 32, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44463', 'x': 105, 'z': 33, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass41853', 'x': 105, 'z': 34, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass47256', 'x': 105, 'z': 35, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass66296', 'x': 105, 'z': 36, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass39738', 'x': 105, 'z': 37, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass34827', 'x': 105, 'z': 38, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass33053', 'x': 105, 'z': 39, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass66083', 'x': 105, 'z': 40, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass72218', 'x': 105, 'z': 42, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass52535', 'x': 105, 'z': 43, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass72348', 'x': 105, 'z': 44, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass47254', 'x': 105, 'z': 45, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass54369', 'x': 105, 'z': 46, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass25563', 'x': 105, 'z': 47, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass19655', 'x': 105, 'z': 48, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass65366', 'x': 105, 'z': 49, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass20759', 'x': 106, 'z': 10, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass15547', 'x': 106, 'z': 11, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass28583', 'x': 106, 'z': 12, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass21205', 'x': 106, 'z': 13, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass58045', 'x': 106, 'z': 14, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass37115', 'x': 106, 'z': 15, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass59367', 'x': 106, 'z': 16, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass27525', 'x': 106, 'z': 17, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass53605', 'x': 106, 'z': 18, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20333', 'x': 106, 'z': 19, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass34869', 'x': 106, 'z': 20, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass18096', 'x': 106, 'z': 21, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23299', 'x': 106, 'z': 22, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass45963', 'x': 106, 'z': 23, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': '2caa584931dc7797'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_5cebb4105adc4207bd67574570e1f752', 'Status': 'Completed', 'Success': True, 'DurationMs': 1920}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 1183 thing(s) across 1600 cell(s).', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 1183, 'pawnsSkipped': 0, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 1183}, 'samples': [{'x': 10, 'z': 80, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 10, 'z': 81, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 10, 'z': 82, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 10, 'z': 83, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 10, 'z': 84, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 10, 'z': 85, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 10, 'z': 86, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 10, 'z': 87, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223756, 'frameReply': 223756, 'sameFrame': True, 'rows': 1183, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass65876', 'x': 10, 'z': 80, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass39413', 'x': 10, 'z': 81, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass56321', 'x': 10, 'z': 82, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass14449', 'x': 10, 'z': 83, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass19237', 'x': 10, 'z': 84, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37248', 'x': 10, 'z': 85, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31318', 'x': 10, 'z': 86, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass51639', 'x': 10, 'z': 87, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass58196', 'x': 10, 'z': 88, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass60792', 'x': 10, 'z': 89, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass17306', 'x': 10, 'z': 90, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass60063', 'x': 10, 'z': 91, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass42950', 'x': 10, 'z': 92, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass16670', 'x': 10, 'z': 93, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass57307', 'x': 10, 'z': 94, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass14527', 'x': 10, 'z': 95, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51288', 'x': 10, 'z': 96, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass43202', 'x': 10, 'z': 97, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31574', 'x': 10, 'z': 98, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass21784', 'x': 10, 'z': 99, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23232', 'x': 10, 'z': 100, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass27517', 'x': 10, 'z': 101, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass56214', 'x': 10, 'z': 102, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31909', 'x': 10, 'z': 103, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass18946', 'x': 10, 'z': 106, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass50960', 'x': 10, 'z': 107, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass25695', 'x': 10, 'z': 108, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass66014', 'x': 10, 'z': 109, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass57862', 'x': 10, 'z': 110, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass38131', 'x': 10, 'z': 111, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass62492', 'x': 10, 'z': 112, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass53178', 'x': 10, 'z': 113, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64621', 'x': 10, 'z': 114, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass46347', 'x': 10, 'z': 117, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass27942', 'x': 10, 'z': 118, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass39927', 'x': 10, 'z': 119, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51583', 'x': 11, 'z': 80, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass34116', 'x': 11, 'z': 81, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass65340', 'x': 11, 'z': 82, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass31868', 'x': 11, 'z': 83, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass33363', 'x': 11, 'z': 84, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass54880', 'x': 11, 'z': 85, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass46670', 'x': 11, 'z': 86, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass40500', 'x': 11, 'z': 87, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass47085', 'x': 11, 'z': 88, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass19670', 'x': 11, 'z': 89, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass29706', 'x': 11, 'z': 90, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass66946', 'x': 11, 'z': 91, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass19668', 'x': 11, 'z': 92, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass52605', 'x': 11, 'z': 93, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': 'bbfbc61c87a63f87'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_76ea574513f148808ccb0d9021b62b7d', 'Status': 'Completed', 'Success': True, 'DurationMs': 1543}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 861 thing(s) across 1600 cell(s); 2 pawn(s) left alone.', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 861, 'pawnsSkipped': 2, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 861}, 'samples': [{'x': 200, 'z': 81, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 82, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 83, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 200, 'z': 84, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 85, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 200, 'z': 86, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 200, 'z': 92, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 93, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223758, 'frameReply': 223758, 'sameFrame': True, 'rows': 861, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass45847', 'x': 200, 'z': 81, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass36536', 'x': 200, 'z': 82, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass39477', 'x': 200, 'z': 83, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass63977', 'x': 200, 'z': 84, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass25689', 'x': 200, 'z': 85, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass49435', 'x': 200, 'z': 86, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass62106', 'x': 200, 'z': 92, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass32163', 'x': 200, 'z': 93, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass47321', 'x': 200, 'z': 94, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass26917', 'x': 200, 'z': 95, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass62563', 'x': 200, 'z': 96, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass58926', 'x': 200, 'z': 97, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass35415', 'x': 200, 'z': 98, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass50502', 'x': 200, 'z': 99, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass59820', 'x': 200, 'z': 100, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31160', 'x': 200, 'z': 101, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20551', 'x': 200, 'z': 102, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass60503', 'x': 200, 'z': 103, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass41624', 'x': 200, 'z': 104, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass46534', 'x': 201, 'z': 80, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass46477', 'x': 201, 'z': 81, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass58072', 'x': 201, 'z': 82, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass62137', 'x': 201, 'z': 83, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass27039', 'x': 201, 'z': 84, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass54381', 'x': 201, 'z': 85, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass27677', 'x': 201, 'z': 86, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass15459', 'x': 201, 'z': 87, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass55510', 'x': 201, 'z': 94, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass35320', 'x': 201, 'z': 95, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass59165', 'x': 201, 'z': 96, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass45329', 'x': 201, 'z': 97, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass53667', 'x': 201, 'z': 98, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass16958', 'x': 201, 'z': 99, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass38447', 'x': 201, 'z': 100, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass16986', 'x': 201, 'z': 101, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass56886', 'x': 201, 'z': 102, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass23360', 'x': 201, 'z': 103, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass32220', 'x': 201, 'z': 104, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass44125', 'x': 202, 'z': 80, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass61215', 'x': 202, 'z': 81, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37760', 'x': 202, 'z': 82, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass27727', 'x': 202, 'z': 83, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass25734', 'x': 202, 'z': 84, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass44699', 'x': 202, 'z': 85, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass16629', 'x': 202, 'z': 86, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass45270', 'x': 202, 'z': 87, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass18488', 'x': 202, 'z': 88, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass63249', 'x': 202, 'z': 89, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass41975', 'x': 202, 'z': 99, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64925', 'x': 202, 'z': 100, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': 'ca9efcf04b072063'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_0010edb7cb424533a182c7e7d736ce0f', 'Status': 'Completed', 'Success': True, 'DurationMs': 1236}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/destroy_batch', 'result': {'success': True, 'message': 'Destroyed 1391 thing(s) across 1600 cell(s); 1 pawn(s) left alone.', 'cellsExamined': 1600, 'outOfBounds': 0, 'destroyed': 1391, 'pawnsSkipped': 1, 'undestroyableSkipped': 0, 'perCategory': {'Plant': 1391}, 'samples': [{'x': 200, 'z': 145, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 200, 'z': 146, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 147, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}, {'x': 200, 'z': 148, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 149, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 150, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 151, 'def': 'RM_FE_Plant_EmberGrass', 'category': 'Plant'}, {'x': 200, 'z': 152, 'def': 'RM_FE_Plant_Quickgrass', 'category': 'Plant'}], 'readBack': {'ok': True, 'tool': 'jawa/destroy_batch', 'faults': [], 'frameOpen': 223760, 'frameReply': 223760, 'sameFrame': True, 'rows': 1391, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass53333', 'x': 200, 'z': 145, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass30240', 'x': 200, 'z': 146, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass65328', 'x': 200, 'z': 147, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass31188', 'x': 200, 'z': 148, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass26133', 'x': 200, 'z': 149, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass20833', 'x': 200, 'z': 150, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass42037', 'x': 200, 'z': 151, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass41484', 'x': 200, 'z': 152, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass25671', 'x': 200, 'z': 153, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass66847', 'x': 200, 'z': 154, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass26482', 'x': 200, 'z': 155, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass15087', 'x': 200, 'z': 156, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass36206', 'x': 200, 'z': 157, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass64115', 'x': 200, 'z': 158, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass30785', 'x': 200, 'z': 159, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass62729', 'x': 200, 'z': 160, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass43541', 'x': 200, 'z': 161, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass19049', 'x': 200, 'z': 162, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass17680', 'x': 200, 'z': 163, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass49001', 'x': 200, 'z': 164, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass62909', 'x': 200, 'z': 165, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass42549', 'x': 200, 'z': 166, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass22331', 'x': 200, 'z': 167, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass37081', 'x': 200, 'z': 168, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass54940', 'x': 200, 'z': 169, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass22154', 'x': 201, 'z': 145, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass33730', 'x': 201, 'z': 146, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51640', 'x': 201, 'z': 147, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass35192', 'x': 201, 'z': 148, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass26371', 'x': 201, 'z': 149, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass17690', 'x': 201, 'z': 150, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass40622', 'x': 201, 'z': 151, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass57253', 'x': 201, 'z': 152, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass24643', 'x': 201, 'z': 153, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass58660', 'x': 201, 'z': 154, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass25965', 'x': 201, 'z': 155, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass65115', 'x': 201, 'z': 156, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass27715', 'x': 201, 'z': 157, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass33747', 'x': 201, 'z': 158, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass51726', 'x': 201, 'z': 159, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass16781', 'x': 201, 'z': 160, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass59529', 'x': 201, 'z': 161, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass40673', 'x': 201, 'z': 162, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass37884', 'x': 201, 'z': 163, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass48945', 'x': 201, 'z': 164, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass46803', 'x': 201, 'z': 165, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass57178', 'x': 201, 'z': 166, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass44717', 'x': 201, 'z': 167, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_Quickgrass44062', 'x': 201, 'z': 168, 'got': {'def': 'RM_FE_Plant_Quickgrass', 'destroyed': 'True'}}, {'op': 'gone', 'id': 'RM_FE_Plant_EmberGrass39530', 'x': 201, 'z': 169, 'got': {'def': 'RM_FE_Plant_EmberGrass', 'destroyed': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': 'a459becea4762931'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_68e2c3544ae54b3cb286a90328e361b4', 'Status': 'Completed', 'Success': True, 'DurationMs': 1852}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/list_things', 'result': {'success': True, 'things': [], 'scanned': 42882, 'countReturned': 0, 'countMatched': 0, 'isCompleteList': True, 'truncated': 0, 'pawnsSkipped': 30, 'perDef': {}, 'ticksGame': 741501, 'message': 'NOTHING MATCHED. 42882 thing(s) were examined, so this is a filter result, not an empty map \u2014 check the defName spelling, the rect and the group before concluding the thing is absent.', 'operation': {'OperationId': 'op_a0f87269a8b444e18573b0ce3810380a', 'Status': 'Completed', 'Success': True, 'DurationMs': 5}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/list_things', 'result': {'success': True, 'things': [], 'scanned': 42882, 'countReturned': 0, 'countMatched': 0, 'isCompleteList': True, 'truncated': 0, 'pawnsSkipped': 30, 'perDef': {}, 'ticksGame': 741501, 'message': 'NOTHING MATCHED. 42882 thing(s) were examined, so this is a filter result, not an empty map \u2014 check the defName spelling, the rect and the group before concluding the thing is absent.', 'operation': {'OperationId': 'op_ecac7391816c4d9cacb19daeaf0f39d9', 'Status': 'Completed', 'Success': True, 'DurationMs': 13}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'ScorchFruit left on the map after the cap-budget clear', 'result': 0}, {'call': 'bridge_call jawa/set_terrain_batch', 'result': {'success': True, 'message': 'Applied 4/4 op(s): 448 cell(s) changed, 0 already correct.', 'layer': 'top', 'opsRequested': 4, 'opsApplied': 4, 'cellsRequested': 448, 'cellsChanged': 448, 'cellsAlreadyCorrect': 0, 'cellsOutOfBounds': 0, 'cellsFailedVerify': 0, 'refreshed': True, 'cellsRefreshed': 448, 'errors': [], 'samples': [{'x': 174, 'z': 44, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}, {'x': 174, 'z': 45, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}, {'x': 174, 'z': 46, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}, {'x': 174, 'z': 47, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}, {'x': 175, 'z': 44, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}, {'x': 175, 'z': 45, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}, {'x': 175, 'z': 46, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}, {'x': 175, 'z': 47, 'before': 'RM_FE_Ash_Deep', 'after': 'Concrete', 'applied': True}], 'mapSize': {'x': 250, 'z': 250}, 'readBack': {'ok': True, 'tool': 'jawa/set_terrain_batch', 'faults': [], 'frameOpen': 223763, 'frameReply': 223763, 'sameFrame': True, 'rows': 448, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'terrain', 'x': 174, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 174, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 174, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 174, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 175, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 175, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 175, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 175, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 176, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 176, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 176, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 176, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 177, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 177, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 177, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 177, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 178, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 178, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 178, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 178, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 179, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 179, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 179, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 179, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 180, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 180, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 180, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 180, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 181, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 181, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 181, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 181, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 182, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 182, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 182, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 182, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 183, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 183, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 183, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 183, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 184, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 184, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 184, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 184, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 185, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 185, 'z': 45, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 185, 'z': 46, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 185, 'z': 47, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 186, 'z': 44, 'got': {'terrain': 'Concrete'}}, {'op': 'terrain', 'x': 186, 'z': 45, 'got': {'terrain': 'Concrete'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': 'a336d3ff46be799d'}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_68e195a247ed4473aa31c6187b504baf', 'Status': 'Completed', 'Success': True, 'DurationMs': 0}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/set_plants', 'result': {'success': False, 'message': 'Planted 0, cleared 0.', 'planted': 0, 'cleared': 0, 'rejected': 0, 'rejectionReasons': {}, 'rejectedCells': [], 'cellsSkippedByDensity': 0, 'cellsOutOfBounds': 0, 'growth': 1.0, 'errors': [], 'ticksGame': 741501, 'operation': {'OperationId': 'op_f50679f545174ee08116a21b94c58c9a', 'Status': 'Completed', 'Success': True, 'DurationMs': 3}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/set_terrain', 'result': {'success': True, 'message': 'Set terrain to RM_FE_Ground_Soil on 576 cell(s).', 'terrainDef': 'RM_FE_Ground_Soil', 'terrainLabel': 'soil', 'layer': 'top', 'cellsRequested': 576, 'cellsChanged': 576, 'cellsAlreadyCorrect': 0, 'cellsOutOfBounds': 0, 'cellsFailedVerify': 0, 'refreshed': True, 'samples': [{'x': 178, 'z': 48, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}, {'x': 178, 'z': 49, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}, {'x': 178, 'z': 50, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}, {'x': 178, 'z': 51, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}, {'x': 178, 'z': 52, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}, {'x': 178, 'z': 53, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}, {'x': 178, 'z': 54, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}, {'x': 178, 'z': 55, 'before': 'RM_FE_Ash_Deep', 'after': 'RM_FE_Ground_Soil', 'applied': True}], 'mapSize': {'x': 250, 'z': 250}, 'ticksGame': 741501, 'operation': {'OperationId': 'op_fe5af2f3ba63453096242b43f5b0a16c', 'Status': 'Completed', 'Success': True, 'DurationMs': 3}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/set_plants', 'result': {'success': True, 'message': 'Planted 576, cleared 0.', 'planted': 576, 'cleared': 0, 'rejected': 0, 'rejectionReasons': {}, 'rejectedCells': [], 'cellsSkippedByDensity': 0, 'cellsOutOfBounds': 0, 'growth': 1.0, 'errors': [], 'ticksGame': 741501, 'operation': {'OperationId': 'op_03b0fa77891f4b2a8a4d1f431f31f91b', 'Status': 'Completed', 'Success': True, 'DurationMs': 9}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call rimworld/list_colonists', 'result': {'success': True, 'count': 3, 'colonists': [{'pawnId': 'Thing_Human68793', 'thingIdNumber': 68793, 'className': 'Verse.Pawn', 'defName': 'Human', 'kindDef': 'Colonist', 'name': 'Pepper', 'fullName': \"Taras 'Pepper' Jefferson\", 'label': 'Pepper<color=#999999FF>, Jailbird</color>', 'selected': False, 'drafted': False, 'downed': False, 'dead': False, 'spawned': True, 'map': '0', 'mapId': 'Map_1', 'mapIndex': 0, 'position': {'x': 166, 'z': 120}, 'job': 'GotoWander', 'faction': 'Northstar Pyrelands', 'factionDef': 'PlayerColony', 'factionIsPlayer': True, 'factionHostileToPlayer': False, 'humanlike': True, 'animal': False, 'mechanoid': False, 'insect': False}, {'pawnId': 'Thing_Human68787', 'thingIdNumber': 68787, 'className': 'Verse.Pawn', 'defName': 'Human', 'kindDef': 'Colonist', 'name': 'Rae', 'fullName': \"Rachael 'Rae' Logan\", 'label': 'Rae<color=#999999FF>, Architect</color>', 'selected': False, 'drafted': False, 'downed': False, 'dead': False, 'spawned': True, 'map': '0', 'mapId': 'Map_1', 'mapIndex': 0, 'position': {'x': 167, 'z': 117}, 'job': 'Wait_Wander', 'faction': 'Northstar Pyrelands', 'factionDef': 'PlayerColony', 'factionIsPlayer': True, 'factionHostileToPlayer': False, 'humanlike': True, 'animal': False, 'mechanoid': False, 'insect': False}, {'pawnId': 'Thing_Human68790', 'thingIdNumber': 68790, 'className': 'Verse.Pawn', 'defName': 'Human', 'kindDef': 'Colonist', 'name': 'Robinson', 'fullName': 'Winnie Robinson', 'label': 'Robinson<color=#999999FF>, Colonist</color>', 'selected': False, 'drafted': False, 'downed': False, 'dead': False, 'spawned': True, 'map': '0', 'mapId': 'Map_1', 'mapIndex': 0, 'position': {'x': 167, 'z': 123}, 'job': 'GotoWander', 'faction': 'Northstar Pyrelands', 'factionDef': 'PlayerColony', 'factionIsPlayer': True, 'factionHostileToPlayer': False, 'humanlike': True, 'animal': False, 'mechanoid': False, 'insect': False}], 'operation': {'OperationId': 'op_5713980e3959464697621a427c34f337', 'Status': 'Completed', 'Success': True, 'DurationMs': 9}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/set_draft', 'result': {'success': True, 'drafted': True, 'fireAtWill': True, 'wasDrafted': False, 'changed': True, 'operation': {'OperationId': 'op_b60d7ca207a445eba2d684d03a54b768', 'Status': 'Completed', 'Success': True, 'DurationMs': 5}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/set_draft', 'result': {'success': True, 'drafted': True, 'fireAtWill': True, 'wasDrafted': False, 'changed': True, 'operation': {'OperationId': 'op_f75f2a3c96b04f28a6a32e1585a818cc', 'Status': 'Completed', 'Success': True, 'DurationMs': 5}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/set_draft', 'result': {'success': True, 'drafted': True, 'fireAtWill': True, 'wasDrafted': False, 'changed': True, 'operation': {'OperationId': 'op_ddd4c967879c40f08fda32d7bfbd3cf0', 'Status': 'Completed', 'Success': True, 'DurationMs': 5}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'bridge_call jawa/map_fire', 'result': {'success': True, 'action': 'start', 'cellsTried': 576, 'firesStarted': 576, 'firesExtinguished': 0, 'ignitionFrontExtinguished': 0, 'ignitionEmbersCleared': 0, 'cellsFailed': 0, 'errors': [], 'errorsTruncated': False, 'ticksGame': 741501, 'operation': {'OperationId': 'op_eba549ca280c46a59cc71f73811c0ff7', 'Status': 'Completed', 'Success': True, 'DurationMs': 16}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 741501}}}, {'call': 'wait_ticks(6000) -> 6000 real tick(s) over 3 call(s)', 'result': {'success': True, 'executed': 2000}}, {'call': \"fed low colonists ['Human68787']\", 'result': ['Human68787']}, {'call': 'wait_ticks(5600) -> 5600 real tick(s) over 3 call(s)', 'result': {'success': True, 'executed': 1600}}, {'call': 'bridge_call rimworld/list_colonists', 'result': {'success': True, 'count': 3, 'colonists': [{'pawnId': 'Thing_Human68793', 'thingIdNumber': 68793, 'className': 'Verse.Pawn', 'defName': 'Human', 'kindDef': 'Colonist', 'name': 'Pepper', 'fullName': \"Taras 'Pepper' Jefferson\", 'label': 'Pepper<color=#999999FF>, Jailbird</color>', 'selected': False, 'drafted': False, 'downed': False, 'dead': False, 'spawned': True, 'map': '0', 'mapId': 'Map_1', 'mapIndex': 0, 'position': {'x': 174, 'z': 111}, 'job': 'Skygaze', 'faction': 'Northstar Pyrelands', 'factionDef': 'PlayerColony', 'factionIsPlayer': True, 'factionHostileToPlayer': False, 'humanlike': True, 'animal': False, 'mechanoid': False, 'insect': False}, {'pawnId': 'Thing_Human68787', 'thingIdNumber': 68787, 'className': 'Verse.Pawn', 'defName': 'Human', 'kindDef': 'Colonist', 'name': 'Rae', 'fullName': \"Rachael 'Rae' Logan\", 'label': 'Rae<color=#999999FF>, Architect</color>', 'selected': False, 'drafted': False, 'downed': False, 'dead': False, 'spawned': True, 'map': '0', 'mapId': 'Map_1', 'mapIndex': 0, 'position': {'x': 191, 'z': 103}, 'job': 'GoSwimming', 'faction': 'Northstar Pyrelands', 'factionDef': 'PlayerColony', 'factionIsPlayer': True, 'factionHostileToPlayer': False, 'humanlike': True, 'animal': False, 'mechanoid': False, 'insect': False}, {'pawnId': 'Thing_Human68790', 'thingIdNumber': 68790, 'className': 'Verse.Pawn', 'defName': 'Human', 'kindDef': 'Colonist', 'name': 'Robinson', 'fullName': 'Winnie Robinson', 'label': 'Robinson<color=#999999FF>, Colonist</color>', 'selected': False, 'drafted': False, 'downed': False, 'dead': False, 'spawned': True, 'map': '0', 'mapId': 'Map_1', 'mapIndex': 0, 'position': {'x': 179, 'z': 127}, 'job': 'Skygaze', 'faction': 'Northstar Pyrelands', 'factionDef': 'PlayerColony', 'factionIsPlayer': True, 'factionHostileToPlayer': False, 'humanlike': True, 'animal': False, 'mechanoid': False, 'insect': False}], 'operation': {'OperationId': 'op_dabb44c691a54dc4abc3b949ed40d7ad', 'Status': 'Completed', 'Success': True, 'DurationMs': 12}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 753101}}}, {'call': 'bridge_call jawa/set_draft', 'result': {'success': True, 'drafted': False, 'fireAtWill': True, 'wasDrafted': False, 'changed': False, 'operation': {'OperationId': 'op_85b2c313e1604dea8e79a02df5b2c45f', 'Status': 'Completed', 'Success': True, 'DurationMs': 4}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 753101}}}, {'call': 'bridge_call jawa/set_draft', 'result': {'success': True, 'drafted': False, 'fireAtWill': True, 'wasDrafted': False, 'changed': False, 'operation': {'OperationId': 'op_a3a673f0ef774ebca71580f6f0ac1c9a', 'Status': 'Completed', 'Success': True, 'DurationMs': 2}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 753101}}}, {'call': 'bridge_call jawa/set_draft', 'result': {'success': True, 'drafted': False, 'fireAtWill': True, 'wasDrafted': False, 'changed': False, 'operation': {'OperationId': 'op_221bcb6c776b4eb9a7d5d2677b019f28', 'Status': 'Completed', 'Success': True, 'DurationMs': 5}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 753101}}}, {'call': 'bridge_call jawa/list_things', 'result': {'success': True, 'things': [], 'scanned': 43743, 'countReturned': 0, 'countMatched': 0, 'isCompleteList': True, 'truncated': 0, 'pawnsSkipped': 30, 'perDef': {}, 'ticksGame': 753101, 'message': 'NOTHING MATCHED. 43743 thing(s) were examined, so this is a filter result, not an empty map \u2014 check the defName spelling, the rect and the group before concluding the thing is absent.', 'operation': {'OperationId': 'op_2032a7ac63244530ae656afd2c51ab2d', 'Status': 'Completed', 'Success': True, 'DurationMs': 21}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 753101}}}, {'call': 'ScorchFruit inside the burned cohort', 'result': 0}], 'freshness': 'fresh'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "FAIL",
+      "state_evidence": "scorchfruit_fire_born=FAIL [{'execution': 'ran', 'detail': 'ExpectationFailed: no ScorchFruit spawned inside the burned cohort 178,48,24,24', 'evidence': [{'call': \"set_setting(RimMandrake.Pyrelands.RM_PyrelandsSettings, {'burnLineEnabled': False, 'fireHawkSpreadEnabled': False, 'fireClockEnabled': False, 'burrowOnFireEnabled']"
+    },
+    {
+      "id": "pyre_scorchfruit_produces",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_scorchfruit_spoils_fast",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_ruins_scorched",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_firehawk_carries_ember",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_furnacebeast_warmth",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_furnacebeast_heats_room",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_burrowers_dive",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_ashfall_darkens_drifts",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_cinderfall_distinct",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_blackrain_reads",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "must",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "pyre_cannot_ordinary_rain",
+      "status": "UNMEASURED",
+      "evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "evidenceFull": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]",
+      "visual": true,
+      "polarity": "cannot",
+      "state_status": "UNMEASURED",
+      "state_evidence": "skipped#0=UNMEASURED [{'detail': 'UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)'}]"
+    },
+    {
+      "id": "plant_census.firecast_counts",
+      "status": "PASS",
+      "functional": true,
+      "evidence": "PASS",
+      "evidenceFull": "PASS"
+    },
+    {
+      "id": "plant_census.wild_plant_allowlist_day",
+      "status": "PASS",
+      "functional": true,
+      "evidence": "PASS",
+      "evidenceFull": "PASS"
+    },
+    {
+      "id": "scorchfruit_fire_born.scorchfruit_off_burn_bears_none",
+      "status": "PASS",
+      "functional": true,
+      "evidence": "PASS",
+      "evidenceFull": "PASS"
+    },
+    {
+      "id": "ruins.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "burn_line.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "burn_line.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "burn_line.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "opening_front.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "opening_front.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "startup_and_def_wiring.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "ash_fertility_watered.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "ash_fertility_watered.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fresh_burn_bonus.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "ambient_ash_drift.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_tick_effects.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_tick_effects.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "ashfall_weather_accumulation.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "cinderfall.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "cinderfall.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "cinderfall.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "blackrain.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "blackrain.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "soaked_map_stays_smooth.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "no_ordinary_rain.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "no_ordinary_rain.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firehawk.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firehawk.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "furnace_sleep.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "heat_dome.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "heat_dome.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "heat_dome.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "embergrass_regrow.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "embergrass_regrow.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "embergrass_regrow.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "ullai_and_giant.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "ullai_and_giant.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "ullai_and_giant.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#4",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#5",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#6",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#7",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "gpt_hunt_plausible.skipped#8",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "sand_shovel.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "flamefang_venom.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "flamefang_venom.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "flamefang_venom.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "flamefang_venom.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "flamefang_venom.skipped#4",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "rite_hook_alone.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "rite_hook_alone.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firefoam_sprayer.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firefoam_sprayer.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#4",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#5",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#6",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "walk_season.skipped#7",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "foreign_arrivals.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "foreign_arrivals.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "foreign_arrivals.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_sense.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_sense.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_sense.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_sense.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_sense.skipped#4",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "regrow_growth.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "burn_line_walk.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "burn_line_off_control.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "furnace_hide_bank.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roof_withers.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roof_withers.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roof_withers.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "herd_thirst.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firehawk_first_sighting_letter.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firehawk_first_sighting_letter.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firehawk_first_sighting_letter.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firehawk_crestfeather_yield.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "firehawk_mapwide_carry.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "reload_keeps_the_burn.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "full_list_smoke.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "grass_seen_under_ash.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "grass_seen_under_ash.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "grass_seen_under_ash.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "grass_seen_under_ash.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_catches_and_runs.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_catches_and_runs.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_catches_and_runs.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_catches_and_runs.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "fire_catches_and_runs.skipped#4",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roofed_grass_declines.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roofed_grass_declines.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roofed_grass_declines.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roofed_grass_declines.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roofed_grass_declines.skipped#4",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roofed_grass_declines.skipped#5",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "roofed_grass_declines.skipped#6",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#1",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#2",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#3",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#4",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#5",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#6",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "smoke_weather_chokes.skipped#7",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "burn_comes_from_upwind.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    },
+    {
+      "id": "one_ash_one_smoke_harm.skipped#0",
+      "status": "UNMEASURED",
+      "functional": true,
+      "evidence": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)"
+    }
+  ],
+  "preflight": [
+    {
+      "name": "tool_census",
+      "status": "PASS",
+      "evidence": "607 tools, all 4 required present",
+      "required": true
+    },
+    {
+      "name": "game_loaded",
+      "status": "PASS",
+      "evidence": "ticksGame=681501 map=250x250",
+      "required": true
+    },
+    {
+      "name": "no_modal",
+      "status": "PASS",
+      "evidence": "open blocking windows: none",
+      "required": true
+    },
+    {
+      "name": "paused",
+      "status": "PASS",
+      "evidence": "paused=True; ticksGame 681501 -> 681501",
+      "required": true
+    },
+    {
+      "name": "dev_god_mode",
+      "status": "PASS",
+      "evidence": "dev on",
+      "required": true
+    },
+    {
+      "name": "modlist",
+      "status": "PASS",
+      "evidence": "20 active, sha256 b16cf1b56ea06270 (disk = NEXT load, not proof of the running list)",
+      "required": true
+    }
+  ],
+  "compat": [],
+  "config": "current",
+  "config_list": null,
+  "chains_selected": [
+    "plant_census",
+    "scorchfruit_fire_born"
+  ],
+  "chains_skipped": [
+    "mapgen_log",
+    "animal_census",
+    "grass_cover",
+    "ruins",
+    "burn_line",
+    "opening_front",
+    "startup_and_def_wiring",
+    "ground_deep_ash",
+    "ash_fertility_watered",
+    "fresh_burn_bonus",
+    "ambient_ash_drift",
+    "fire_tick_effects",
+    "ashfall_weather_accumulation",
+    "ashfall_drifts",
+    "cinderfall",
+    "blackrain",
+    "soaked_map_stays_smooth",
+    "no_ordinary_rain",
+    "scorchfruit_produces",
+    "scorchfruit_spoils",
+    "firehawk",
+    "furnace_warmth",
+    "furnace_room",
+    "furnace_sleep",
+    "burrowers",
+    "heat_dome",
+    "embergrass_regrow",
+    "ullai_and_giant",
+    "gpt_hunt_plausible",
+    "sand_shovel",
+    "flamefang_venom",
+    "rite_hook_alone",
+    "firefoam_sprayer",
+    "walk_season",
+    "foreign_arrivals",
+    "fire_sense",
+    "regrow_growth",
+    "burn_line_walk",
+    "burn_line_off_control",
+    "furnace_hide_bank",
+    "roof_withers",
+    "herd_thirst",
+    "firehawk_first_sighting_letter",
+    "firehawk_crestfeather_yield",
+    "firehawk_mapwide_carry",
+    "reload_keeps_the_burn",
+    "full_list_smoke",
+    "grass_seen_under_ash",
+    "fire_catches_and_runs",
+    "roofed_grass_declines",
+    "smoke_weather_chokes",
+    "burn_comes_from_upwind",
+    "one_ash_one_smoke_harm"
+  ],
+  "bar_text": {
+    "pyre_plant_distribution_correct": {
+      "polarity": "must",
+      "text": "every wild plant on a fresh Pyrelands map is ember grass, quick grass or scorch-fruit; no other wild plant species grows there."
+    },
+    "pyre_animal_distribution_correct": {
+      "polarity": "must",
+      "text": "every wild animal on a fresh Pyrelands map belongs to the biome's fire-ecology cast, no other kind wanders in, and the small common grazers outnumber the big predators."
+    },
+    "pyre_mapgen_log_clean": {
+      "polarity": "must",
+      "text": "generating a fresh Pyrelands map raises no error message on screen."
+    },
+    "pyre_ground_deep_ash": {
+      "polarity": "must",
+      "text": "a fresh Pyrelands map is almost all deep ash; only small pockets of unburned soil and gravel remain, and standing water is ringed with richer ground."
+    },
+    "pyre_ash_fertile_when_watered": {
+      "polarity": "must",
+      "text": "a crop on deep ash beside a watered channel grows clearly faster than the same crop on dry ash."
+    },
+    "pyre_fresh_burn_feeds_the_field": {
+      "polarity": "must",
+      "text": "ground that has just burned grows noticeably faster for a few days, and black rain compounds that advantage rather than washing it away."
+    },
+    "pyre_grass_chokes_ground": {
+      "polarity": "must",
+      "text": "open ground is carpeted densely in grass; there are no bare-dirt expanses where grass should carry the ground."
+    },
+    "pyre_embergrass_regrows": {
+      "polarity": "must",
+      "text": "a burned patch of grass is visibly re-greening within a few days and largely green again within about a week, at the biome's own heat."
+    },
+    "pyre_burn_line_present": {
+      "polarity": "must",
+      "text": "a fresh Pyrelands map shows grass fire burning somewhere and moving like a natural grass fire, with a visibly scorched trail behind it."
+    },
+    "pyre_scorchfruit_fire_born": {
+      "polarity": "must",
+      "text": "scorch-fruit appears only on freshly burned ground, never as ordinary wild growth on unburned land."
+    },
+    "pyre_scorchfruit_produces": {
+      "polarity": "must",
+      "text": "a ripe scorch-fruit plant yields edible fruit that a colonist can harvest, and eating it raises a hungry colonist's food meter."
+    },
+    "pyre_scorchfruit_spoils_fast": {
+      "polarity": "must",
+      "text": "unrefrigerated, harvested scorch-fruit rots within about four days, and a ripe unharvested plant withers within about a day."
+    },
+    "pyre_ruins_scorched": {
+      "polarity": "must",
+      "text": "ruins on a fresh Pyrelands map stand blackened and fire-scarred, not pristine."
+    },
+    "pyre_firehawk_carries_ember": {
+      "polarity": "must",
+      "text": "a fire-hawk picks up a burning twig and a new fire starts where it drops it, ahead of the existing blaze."
+    },
+    "pyre_furnacebeast_warmth": {
+      "polarity": "must",
+      "text": "a pawn standing in the open near a furnace-beast shows a readable warmth status that disappears after it walks away."
+    },
+    "pyre_furnacebeast_heats_room": {
+      "polarity": "must",
+      "text": "an enclosed room holding a furnace-beast becomes clearly hotter than a comparable room without one."
+    },
+    "pyre_burrowers_dive": {
+      "polarity": "must",
+      "text": "when fire reaches a burrowing grazer it shows a readable burrowed status and comes through unharmed once the fire has passed."
+    },
+    "pyre_ashfall_darkens_drifts": {
+      "polarity": "must",
+      "text": "ash fall dims the map and lays visible loose-ash drifts that keep accumulating while it lasts."
+    },
+    "pyre_cinderfall_distinct": {
+      "polarity": "must",
+      "text": "cinderfall is recognisable at a glance as its own weather, not ash fall renamed."
+    },
+    "pyre_blackrain_reads": {
+      "polarity": "must",
+      "text": "black rain falls visibly dark, plainly different from ordinary blue-grey rain."
+    },
+    "pyre_cannot_ordinary_rain": {
+      "polarity": "cannot",
+      "text": "ordinary rain falling on a Pyrelands map; its only wet weather is black rain."
+    }
+  },
+  "bar_text_source": "design\\validation_walks\\RimMandrake\\Pyrelands.md (hash 6ad3da0a6e44abb1094d65b4d4918cb8e839049de167f2abf59f48d61fdd2cf7)",
+  "components": [
+    {
+      "chain": "plant_census",
+      "name": "plant_distribution_correct",
+      "verdict": "PASS",
+      "evidenceFull": "PASS",
+      "shows": [
+        "pyre_plant_distribution_correct"
+      ],
+      "screenshots": [
+        {
+          "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\plant_distribution_correct_1796914188611_2_stitched__cell_rect.png",
+          "win": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\plant_distribution_correct_1796914188611_2_stitched__cell_rect.png",
+          "wsl": "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Screenshots/plant_distribution_correct_1796914188611_2_stitched__cell_rect.png"
+        }
+      ]
+    },
+    {
+      "chain": "plant_census",
+      "name": "firecast_counts",
+      "verdict": "PASS",
+      "evidenceFull": "PASS",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "plant_census",
+      "name": "wild_plant_allowlist_day",
+      "verdict": "PASS",
+      "evidenceFull": "PASS",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "scorchfruit_fire_born",
+      "name": "scorchfruit_fire_born",
+      "verdict": "FAIL",
+      "evidenceFull": "ExpectationFailed: no ScorchFruit spawned inside the burned cohort 178,48,24,24",
+      "shows": [
+        "pyre_scorchfruit_fire_born"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "scorchfruit_fire_born",
+      "name": "scorchfruit_off_burn_bears_none",
+      "verdict": "PASS",
+      "evidenceFull": "PASS",
+      "shows": [],
+      "screenshots": [
+        {
+          "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\scorchfruit_off_burn_bears_none_1796914293774_3__cell_rect.png",
+          "win": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\scorchfruit_off_burn_bears_none_1796914293774_3__cell_rect.png",
+          "wsl": "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Screenshots/scorchfruit_off_burn_bears_none_1796914293774_3__cell_rect.png"
+        }
+      ]
+    },
+    {
+      "chain": "mapgen_log",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_mapgen_log_clean"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "animal_census",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_animal_distribution_correct"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "grass_cover",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_grass_chokes_ground"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "ruins",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_ruins_scorched"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "ruins",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_line",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_burn_line_present"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_line",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_line",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_line",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "opening_front",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "opening_front",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "startup_and_def_wiring",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ground_deep_ash",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_ground_deep_ash"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "ash_fertility_watered",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_ash_fertile_when_watered"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "ash_fertility_watered",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ash_fertility_watered",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fresh_burn_bonus",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_fresh_burn_feeds_the_field"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "fresh_burn_bonus",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ambient_ash_drift",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_tick_effects",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_tick_effects",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ashfall_weather_accumulation",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ashfall_drifts",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_ashfall_darkens_drifts"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "cinderfall",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_cinderfall_distinct"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "cinderfall",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "cinderfall",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "cinderfall",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "blackrain",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_blackrain_reads"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "blackrain",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "blackrain",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "soaked_map_stays_smooth",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "no_ordinary_rain",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_cannot_ordinary_rain"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "no_ordinary_rain",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "no_ordinary_rain",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "scorchfruit_produces",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_scorchfruit_produces"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "scorchfruit_spoils",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_scorchfruit_spoils_fast"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_firehawk_carries_ember"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "furnace_warmth",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_furnacebeast_warmth"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "furnace_room",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_furnacebeast_heats_room"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "furnace_sleep",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "burrowers",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_burrowers_dive"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "heat_dome",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "heat_dome",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "heat_dome",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "embergrass_regrow",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_embergrass_regrows"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "embergrass_regrow",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "embergrass_regrow",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "embergrass_regrow",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ullai_and_giant",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ullai_and_giant",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "ullai_and_giant",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#4",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#5",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#6",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#7",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "gpt_hunt_plausible",
+      "name": "skipped#8",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "sand_shovel",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "flamefang_venom",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "flamefang_venom",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "flamefang_venom",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "flamefang_venom",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "flamefang_venom",
+      "name": "skipped#4",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "rite_hook_alone",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "rite_hook_alone",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firefoam_sprayer",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firefoam_sprayer",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#4",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#5",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#6",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "walk_season",
+      "name": "skipped#7",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "foreign_arrivals",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "foreign_arrivals",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "foreign_arrivals",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_sense",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_sense",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_sense",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_sense",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_sense",
+      "name": "skipped#4",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "regrow_growth",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_line_walk",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [
+        "pyre_burn_line_present"
+      ],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_line_walk",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_line_off_control",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "furnace_hide_bank",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roof_withers",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roof_withers",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roof_withers",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "herd_thirst",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk_first_sighting_letter",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk_first_sighting_letter",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk_first_sighting_letter",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk_crestfeather_yield",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "firehawk_mapwide_carry",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "reload_keeps_the_burn",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "full_list_smoke",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "grass_seen_under_ash",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "grass_seen_under_ash",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "grass_seen_under_ash",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "grass_seen_under_ash",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_catches_and_runs",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_catches_and_runs",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_catches_and_runs",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_catches_and_runs",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "fire_catches_and_runs",
+      "name": "skipped#4",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roofed_grass_declines",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roofed_grass_declines",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roofed_grass_declines",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roofed_grass_declines",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roofed_grass_declines",
+      "name": "skipped#4",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roofed_grass_declines",
+      "name": "skipped#5",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "roofed_grass_declines",
+      "name": "skipped#6",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#1",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#2",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#3",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#4",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#5",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#6",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "smoke_weather_chokes",
+      "name": "skipped#7",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "burn_comes_from_upwind",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    },
+    {
+      "chain": "one_ash_one_smoke_harm",
+      "name": "skipped#0",
+      "verdict": "UNMEASURED",
+      "evidenceFull": "UNMEASURED: chain not run (--chains plant_census,scorchfruit_fire_born)",
+      "shows": [],
+      "screenshots": []
+    }
+  ],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 1,
+    "UNMEASURED": 130
+  },
+  "all_green": false,
+  "timing": {
+    "n": 608,
+    "total_ms": 107242.779,
+    "mean_ms": 176.3861,
+    "p50_ms": 16.7064,
+    "p95_ms": 1553.1732,
+    "by_tool": {
+      "jawa/static_call": {
+        "n": 4,
+        "mean_ms": 73.205,
+        "errors": 0
+      },
+      "rimworld/get_game_info": {
+        "n": 64,
+        "mean_ms": 15.3447,
+        "errors": 0
+      },
+      "jawa/map_info": {
+        "n": 33,
+        "mean_ms": 16.306,
+        "errors": 0
+      },
+      "rimworld/get_ui_state": {
+        "n": 1,
+        "mean_ms": 18.4658,
+        "errors": 0
+      },
+      "rimbridge/get_bridge_status": {
+        "n": 1,
+        "mean_ms": 18.6612,
+        "errors": 0
+      },
+      "jawa/prefs": {
+        "n": 1,
+        "mean_ms": 17.9396,
+        "errors": 0
+      },
+      "jawa/world_mutators_get": {
+        "n": 1,
+        "mean_ms": 17.6595,
+        "errors": 0
+      },
+      "jawa/list_things": {
+        "n": 15,
+        "mean_ms": 20.3741,
+        "errors": 0
+      },
+      "jawa/get_roof_batch": {
+        "n": 20,
+        "mean_ms": 16.3283,
+        "errors": 0
+      },
+      "rimworld/get_cell_info": {
+        "n": 20,
+        "mean_ms": 16.6704,
+        "errors": 0
+      },
+      "jawa/cell_temperature": {
+        "n": 20,
+        "mean_ms": 16.7133,
+        "errors": 0
+      },
+      "jawa/world_tile_get": {
+        "n": 1,
+        "mean_ms": 17.4278,
+        "errors": 0
+      },
+      "jawa/weather_get": {
+        "n": 2,
+        "mean_ms": 16.5435,
+        "errors": 0
+      },
+      "jawa/time_clock": {
+        "n": 1,
+        "mean_ms": 16.1805,
+        "errors": 0
+      },
+      "jawa/incident_queue_clear": {
+        "n": 1,
+        "mean_ms": 16.4486,
+        "errors": 0
+      },
+      "jawa/list_pawns": {
+        "n": 74,
+        "mean_ms": 18.0296,
+        "errors": 0
+      },
+      "jawa/window_list_close": {
+        "n": 2,
+        "mean_ms": 15.9079,
+        "errors": 0
+      },
+      "rimworld/jump_camera_to_cell": {
+        "n": 2,
+        "mean_ms": 19.9863,
+        "errors": 0
+      },
+      "jawa/drain_log": {
+        "n": 2,
+        "mean_ms": 20.5734,
+        "errors": 0
+      },
+      "jawa/name_colony": {
+        "n": 1,
+        "mean_ms": 27.2468,
+        "errors": 0
+      },
+      "jawa/pawn_need": {
+        "n": 171,
+        "mean_ms": 17.8227,
+        "errors": 0
+      },
+      "jawa/get_defs": {
+        "n": 1,
+        "mean_ms": 16.9648,
+        "errors": 0
+      },
+      "jawa/set_plants": {
+        "n": 6,
+        "mean_ms": 16.8786,
+        "errors": 0
+      },
+      "jawa/clear_ui": {
+        "n": 3,
+        "mean_ms": 16.2942,
+        "errors": 0
+      },
+      "rimworld/screenshot_cell_rect": {
+        "n": 5,
+        "mean_ms": 478.3158,
+        "errors": 0
+      },
+      "jawa/colonists_every_map": {
+        "n": 5,
+        "mean_ms": 23.3808,
+        "errors": 0
+      },
+      "rimworld/list_colonists": {
+        "n": 9,
+        "mean_ms": 15.6503,
+        "errors": 0
+      },
+      "jawa/mod_settings_field": {
+        "n": 46,
+        "mean_ms": 26.2502,
+        "errors": 0
+      },
+      "jawa/safe_advance": {
+        "n": 46,
+        "mean_ms": 1634.2072,
+        "errors": 0
+      },
+      "jawa/destroy_batch": {
+        "n": 22,
+        "mean_ms": 894.7167,
+        "errors": 0
+      },
+      "jawa/map_fire": {
+        "n": 6,
+        "mean_ms": 31.6436,
+        "errors": 0
+      },
+      "jawa/set_terrain_batch": {
+        "n": 2,
+        "mean_ms": 15.2515,
+        "errors": 0
+      },
+      "jawa/set_terrain": {
+        "n": 3,
+        "mean_ms": 16.7983,
+        "errors": 0
+      },
+      "jawa/set_draft": {
+        "n": 12,
+        "mean_ms": 16.533,
+        "errors": 0
+      },
+      "jawa/set_roof_batch": {
+        "n": 2,
+        "mean_ms": 26.012,
+        "errors": 0
+      },
+      "jawa/export_things": {
+        "n": 1,
+        "mean_ms": 15.3782,
+        "errors": 0
+      },
+      "jawa/get_terrain_batch": {
+        "n": 1,
+        "mean_ms": 16.7841,
+        "errors": 0
+      },
+      "rimworld/get_cells_info": {
+        "n": 1,
+        "mean_ms": 17.428,
+        "errors": 0
+      }
+    }
+  },
+  "partial": false,
+  "mod_hash": "edbf5550bb81e1be24c31673ff44bf5e9c3d9f39b3b63dc3c39c5ff8fd9cc0d1"
+}

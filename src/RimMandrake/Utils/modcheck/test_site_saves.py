@@ -77,8 +77,11 @@ SITES = {
               "suites": ["FlowWorks/northstar/extension_proof.py --live --site river"]},
     # visit5 (RIMMANDRAKE_ROUTE_PYRE_TESTQ_OFF_STEVE_NO_SITE_THERE): the site Pyrelands in-game visit 5 built on tier
     # pyrelands; calm3's header named three retired donors and the site was never on SteveDesktop.
-    "pyrelands": {"save": None, "profile": "danger", "size": 250, "temp": None, "minColonists": 3, "tag": "visit5",
-                  "suites": ["Pyrelands/northstar_site.py --reload-only --tag visit5, then northstar_driver run"]},
+    # v030 (Pyrelands 0.3.0 visit 1, 2026-12-10, ArchBig): visit5 holds a drug-policy entry for RM_RimeNoduleEuphoric, which
+    # TerminalBiomes 379b8cb7707 made inedible, so every pawn's drug check logged "RM_RimeNoduleEuphoric is not ingestible."
+    # and failed the five registered-site scenes' no-error rows. Rebuilt from the 0.3.0 fixture v030v1big (tile 4326).
+    "pyrelands": {"save": None, "profile": "danger", "size": 250, "temp": None, "minColonists": 3, "tag": "v030",
+                  "suites": ["Pyrelands/northstar_site.py --reload-only --tag v030, then northstar_driver run"]},
     # BIOME_SPRINT_PROVE_SCRUB_SETS_PACE: a scratch-world RM_Cauldron patch, danger-cleaned (wildlife and vents stay).
     # Single source: src/RimMandrake/Cauldron/site_spec.py site_entry() (selftest_cauldron_site.py compares the two).
     # `builder` = the module whose build_site_save(session, work_dir) `build cauldron` runs.

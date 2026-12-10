@@ -1,0 +1,5 @@
+judge: 22 claim(s), 1 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look scorchfruit_spoils_fast      ODD -- The rectangular walled room in the centre has no visible door on any side, a
+judge   1/1 parallel scorchfruit_spoils_fast      pyre_scorchfruit_spoils_fast     k=0 UNJUDGEABLE (7s)
+records: 1 refusal(s), 0 passed, 21 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=0 FAIL=0 UNMEASURED=134  pass-1 doubts=1 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_spoils_1.json

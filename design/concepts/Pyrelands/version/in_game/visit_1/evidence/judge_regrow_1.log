@@ -1,0 +1,7 @@
+judge: 22 claim(s), 2 call(s), 20 undecidable before asking; jobs=6 model=opus
+open look embergrass_regrows           ODD -- The whole patch of soil and plants: a perfect square with hard straight edge
+open look grass_chokes_ground          EXPECTED -- whole map; colonists Pepper, Rae and Robinson at centre beside a grey rock p
+judge   1/2 parallel embergrass_regrows           pyre_embergrass_regrows          k=0 UNJUDGEABLE (9s)
+judge   2/2 parallel grass_chokes_ground          pyre_grass_chokes_ground         k=0 YES (10s)
+records: 1 refusal(s), 1 passed, 20 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=4 FAIL=0 UNMEASURED=130  pass-1 doubts=1 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_regrow_1.json

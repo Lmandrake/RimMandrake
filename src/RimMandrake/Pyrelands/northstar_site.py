@@ -474,6 +474,19 @@ def name_colony(s, centre):
 
 # ------------------------------------------------------------------ §3.5-3.7 environment
 
+def isolate_settings(s, fields, changed):
+    """Turn the named Pyrelands settings OFF (read back). `changed` (the caller's dict) gets each field's prior value BEFORE
+    that field is written, so a throw midway still leaves the caller's finally everything it must put back."""
+    for f in fields:
+        changed[f] = _call(s, "jawa/mod_settings_field", typeName=P.SETTINGS, action="get", field=f).get("value")
+        # restore-check: ok -- the caller's finally (settle_site -> restore_isolation) writes `changed` back
+        _call(s, "jawa/mod_settings_field", typeName=P.SETTINGS, action="set", field=f, value="false")
+        after = _call(s, "jawa/mod_settings_field", typeName=P.SETTINGS, action="get", field=f).get("value")
+        if P._norm_val(after) is not False:
+            raise SiteError("%s did not read back false (%r)" % (f, after))
+    return changed
+
+
 def isolate(s, settings_off=ISOLATION_OFF, changed=None):
     """Fire/migration mechanics OFF (read back), storyteller quiet, queue empty, Clear locked,
     fog off (rect unfog, never unfogAll), normal speed pin off. Returns what was changed.
@@ -621,7 +634,16 @@ def settle_site(s, tile, map_id, sleep=time.sleep):
     # the shared quiet isolated profile (isolated suite; the receipt rides on the returned map_info). A load resets
     # DebugSettings.enableStoryteller, so it is applied after EVERY load, before the settle ticks.
     quiet = _QS().site_profile_receipt(s, "pyrelands_settle_%s" % tile)
-    st = _call(s, "rimworld/step_game_ticks", ticks=SETTLE_TICKS, pauseFirst=True, timeoutMs=120000)
+    # The fixture is saved at tick 0 with the opening front not yet done. With the fire clock on, the settle lights it on
+    # every reload; on 0.3.0's Ignition-paced fire that front ran across the site and smoked the colonists (ArchBig
+    # 2026-12-10). Held off for the settle, the front is skipped for good (RM_BurnKernel.OpeningFront: off at its first
+    # watch -> Skip -> done), and the clock is put back to its prior value before any chain runs.
+    clock_before = {}
+    try:
+        isolate_settings(s, ("fireClockEnabled",), clock_before)
+        st = _call(s, "rimworld/step_game_ticks", ticks=SETTLE_TICKS, pauseFirst=True, timeoutMs=120000)
+    finally:
+        restore_isolation(s, clock_before)
     if st.get("completedTicks") is not None and int(st["completedTicks"]) < SETTLE_TICKS:
         raise SiteError("settle_site stepped %s of %d ticks: %s" % (st.get("completedTicks"), SETTLE_TICKS, str(st)[:160]))
     _call(s, "jawa/incident_queue_clear")          # anything queued during the settle

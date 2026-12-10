@@ -1,0 +1,5 @@
+judge: 22 claim(s), 1 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look ash_fertile_when_watered     ODD -- small blue-grey square object on the right edge of the brown ground patch, a
+judge   1/1 parallel ash_fertile_when_watered     pyre_ash_fertile_when_watered    k=0 UNJUDGEABLE (11s)
+records: 1 refusal(s), 0 passed, 21 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=2 FAIL=0 UNMEASURED=132  pass-1 doubts=1 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_afw_r2.json

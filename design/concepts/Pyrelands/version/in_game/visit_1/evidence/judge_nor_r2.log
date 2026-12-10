@@ -1,0 +1,7 @@
+judge: 22 claim(s), 3 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look cannot_ordinary_rain         EXPECTED -- Small brown dirt patch with a dark hole, left of centre, surrounded by grass
+judge   1/3 parallel cannot_ordinary_rain         pyre_cannot_ordinary_rain        k=2 UNJUDGEABLE (13s)
+judge   2/3 parallel cannot_ordinary_rain         pyre_cannot_ordinary_rain        k=1 UNJUDGEABLE (14s)
+judge   3/3 parallel cannot_ordinary_rain         pyre_cannot_ordinary_rain        k=0 UNJUDGEABLE (14s)
+records: 1 refusal(s), 0 passed, 21 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=2 FAIL=0 UNMEASURED=132  pass-1 doubts=0 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_nor_r2.json

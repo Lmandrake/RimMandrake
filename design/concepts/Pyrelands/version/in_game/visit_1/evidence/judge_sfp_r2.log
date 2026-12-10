@@ -1,0 +1,5 @@
+judge: 22 claim(s), 1 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look scorchfruit_produces         ODD -- five identical red spotted spheres in a straight evenly spaced row along the
+judge   1/1 parallel scorchfruit_produces         pyre_scorchfruit_produces        k=0 UNJUDGEABLE (8s)
+records: 1 refusal(s), 0 passed, 21 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=0 FAIL=0 UNMEASURED=134  pass-1 doubts=1 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_sfp_r2.json

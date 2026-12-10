@@ -1386,8 +1386,8 @@ def mapgen_log(t):
         # exceptions; the burnedDef allowlist is retired, so any such line refuses).
         if _live(t):
             pf = _preflight_module()
-            from game_paths import LOCALLOW
-            path = os.path.join(LOCALLOW, "Player.log")
+            from game_paths import PLAYER_LOG     # this game's own log (Logs.a on ArchBig beside ArchSmall)
+            path = PLAYER_LOG
             if not os.path.isfile(path):
                 _unmeasured(t, "no Player.log at %s" % path)
             with open(path, "rb") as fh:

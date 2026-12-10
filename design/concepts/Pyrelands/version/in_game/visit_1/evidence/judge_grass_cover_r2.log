@@ -1,0 +1,5 @@
+judge: 22 claim(s), 1 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look grass_chokes_ground          ODD -- the plant cover across the whole map: olive bushes and bright orange plants 
+judge   1/1 parallel grass_chokes_ground          pyre_grass_chokes_ground         k=0 YES (15s)
+records: 0 refusal(s), 1 passed, 21 could not look, 0 could not record -> refusals.jsonl:5740
+Pyrelands: NOT GREEN  PASS=1 FAIL=0 UNMEASURED=133  pass-1 doubts=1 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_grass_cover_r2.json

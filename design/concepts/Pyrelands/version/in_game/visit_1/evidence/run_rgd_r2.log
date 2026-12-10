@@ -1,0 +1,207 @@
+[fcr-check] stage (pace 0.25): wind set None (asked 90); spark (12, 125); corridor None; rows read 19; fuel_walk None of 150 (walkable rows 0 of 19)
+[fcr-check] baseline: firePace read back 0.25 (asked 0.25)
+[fcr-check] stage (pace 1.0): wind set None (asked 90); spark (12, 125); corridor None; rows read 1; fuel_walk None of 150 (walkable rows 0 of 1)
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[swc-check] Ignition's wind fixture not cleared: 'NoneType' object has no attribute 'call'
+[fcr-check] stage (pace 0.25): wind set None (asked 90); spark (12, 125); corridor None; rows read 19; fuel_walk None of 150 (walkable rows 0 of 19)
+[fcr-check] baseline: firePace read back 0.25 (asked 0.25)
+[fcr-check] stage (pace 1.0): wind set None (asked 90); spark (12, 125); corridor None; rows read 1; fuel_walk None of 150 (walkable rows 0 of 1)
+[swc-check] Ignition's wind fixture not cleared: 'NoneType' object has no attribute 'call'
+[modcheck] chain roofed_grass_declines START 14:58:29Z
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[pyre-note] open ground 74,116,32,19 (margin 2): {"left": [], "terrain": {"RM_FE_Ground_Soil": 828}, "roofed": 0}
+[rgd-check] stage: A plants 188 of 188 cells (limit >= 151), B 25 of 25 (limit >= 20), lamps 4 (limit 4), subject HP 1 (limit 1)
+[rgd-check] capture roofed drawn looks {'fresh': 188}, mismatches 0 (limit 0) of 188 judged, 0 in transit
+[pyre-note] colony vitals after roofed_grass_stage: {"colonists": 3, "offsite": 0, "damage": ["Human75828 died during the row (cause UNREAD: the pawn is on no list, corpses included)", "Human75831 died during the row (cause UNREAD: the pawn is on no list, corpses included)", "Human75834 died during the row (cause UNREAD: the pawn is on no list, corpses included)", "hostiles on the map: none"]}
+[pyre] 06:58:40 roofed_grass_stage UNMEASURED UNMEASURED: RESTART (damage to the test, not a verdict): Human75828 died during the row (cause UNREAD: the pawn is on no list, corpses included); Human75831 died during the row (cause UNREAD: the pawn is on no list, corpses included); Human75834 died during the row (cause UNREAD: the pawn is on no l
+[rgd-check] capture wilting drawn looks {}, mismatches 0 (limit 0) of 0 judged, 0 in transit
+[rgd-check] capture wither_end drawn looks {}, mismatches 0 (limit 0) of 0 judged, 0 in transit
+[rgd-check] wither: PyrelandsMechanicsGate on: ok worst=True limit=True cases=1
+[rgd-check] wither: A's patch (grown ember grass, the subject apart): ok worst=187 limit=>= 150 cases=1
+[rgd-check] wither: A's plants at full HP when roofed: ok worst=0 limit=== 0 below 28 cases=187
+[rgd-check] wither: B's control plants: ok worst=25 limit=>= 20 cases=1
+[rgd-check] wither: reads: ok worst=12 limit=> 0 cases=1
+[rgd-check] wither: A cells roofed at every read: ok worst=192 limit=== 192 cases=12
+[rgd-check] wither: B cells roofed at any read: ok worst=0 limit=== 0 cases=12
+[rgd-check] wither: fires in the scene at any read: NOT worst=101 limit=== 0 cases=12
+[rgd-check] wither: A's HP rise between reads (HP never comes back under a roof): ok worst=0 limit=== 0 cases=1863
+[rgd-check] wither: A's look falls back between reads (wilting, then withered): ok worst=0 limit=== 0 cases=1863
+[rgd-check] wither: A plant reads without a wither line under the roof: ok worst=0 limit=== 0 cases=1863
+[rgd-check] wither: deaths never read wilting before: ok worst=0 limit=== 0 cases=187
+[rgd-check] wither: deaths never read withered before: NOT worst=109 limit=== 0 cases=187
+[rgd-check] wither: deaths that never lost HP before: ok worst=0 limit=== 0 cases=187
+[rgd-check] wither: deaths with no dead grass on their cell at the read they vanish: NOT worst=181 limit=== 0 cases=187
+[rgd-check] wither: share of the patch dead in one hour: NOT worst=0.824 limit=<= 0.15 cases=12
+[rgd-check] wither: the deaths' 5th..95th percentile span (ticks): NOT worst=5000 limit=>= 30000 cases=187
+[rgd-check] wither: deaths read at or before the earliest death time: NOT worst=25000 limit=> 34000 cases=187
+[rgd-check] wither: B plant reads with a wither line (never roofed): ok worst=0 limit=== 0 cases=300
+[rgd-check] wither: B's plants lost: ok worst=0 limit=== 0 cases=25
+[rgd-check] wither: B's HP lost (worst plant): ok worst=0 limit=<= 0 cases=300
+[rgd-check] wither: dead grass in B: ok worst=0 limit=== 0 cases=12
+[pyre-note] wither: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\roofed_grass\\20261210_065829\\manifest.json", "not": ["fires in the scene at any read", "deaths never read withered before", "deaths with no dead grass on their cell at the read they vanish", "share of the patch dead in one hour", "the deaths' 5th..95th percentile span (ticks)", "deaths read at or before the earliest death time"]}
+[pyre-note] colony vitals after roofed_grass_withers_unevenly: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 06:59:11 roofed_grass_withers_unevenly UNMEASURED UNMEASURED: wither: fires in the scene at any read 101 (limit == 0)
+[rgd-check] subject: the subject's HP when roofed: ok worst=1 limit=== 1 cases=1
+[rgd-check] subject: the first read's tick after the roof: ok worst=2500 limit=>= 2001 cases=1
+[rgd-check] subject: the 1-HP subject standing at the first read: ok worst=False limit=False cases=1
+[rgd-check] subject: dead grass on the subject's cell at the first read: ok worst=True limit=True cases=1
+[pyre-note] subject: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\roofed_grass\\20261210_065829\\manifest.json", "not": []}
+[pyre-note] colony vitals after roofed_grass_one_hp_dies_next_long_tick: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 06:59:11 roofed_grass_one_hp_dies_next_long_tick PASS 
+GOVERNOR_STOP {"utc": "2026-12-10T14:59:12Z", "message": "safe_advance stopped after 120 of 2000 tick(s): hurt: health 1 -> 0.95; newest hediff Burn/Leg age 30", "state": "stopped", "executed": 120, "requested": 2000, "stopBy": {"seq": 485, "kind": "hurt", "severity": "damage", "tick": 713070, "map": 1, "subjectId": 76259, "subject": "Brandt", "critical": false, "declared": false, "detail": "health 1 -> 0.95; newest hediff Burn/Leg age 30"}, "refused": null, "abortWhy": null, "triggers": [{"seq": 485, "kind": "hurt", "severity": "damage", "tick": 713070, "map": 1, "subjectId": 76259, "subject": "Brandt", "critical": false, "declared": false, "detail": "health 1 -> 0.95; newest hediff Burn/Leg age 30"}], "argv": ["src/RimMandrake/Utils/northstar_driver/cli.py", "run", "--mod", "Pyrelands", "--plan", "src/RimMandrake/Pyrelands/northstar_plan.py", "--no-record", "--chains", "roofed_grass_declines", "--out", "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_rgd_r2.json"]}
+[pyre-note] colony vitals after dead_grass_can_be_cut: {"colonists": 4, "offsite": 0, "damage": []}
+[pyre] 06:59:12 dead_grass_can_be_cut UNMEASURED surprise: safe_advance stopped after 120 of 2000 tick(s): hurt: health 1 -> 0.95; newest hediff Burn/Leg age 30
+[pyre] 06:59:12 dead_grass_crumbles_unevenly UNMEASURED a surprise ended this chain earlier: surprise: safe_advance stopped after 120 of 2000 tick(s): hurt: health 1 -> 0.95; newest hediff Burn/Leg age 30
+[rgd-check] captures: captures taken: ok worst=3 limit=== 3 cases=3
+[pyre-note] heat guard (row start, row roofed_grass_captures_lit): {"cleared": [["Human76259", 0.0203]], "failed": [], "read": true}
+[rgd-check] captures: A's lit share at the darkest capture: ok worst=1.0 limit=>= 0.90 at groundGlow >= 0.3 cases=3
+[rgd-check] captures: fewest plants with a withered line or dead at the best capture (dead 0, withered 0): NOT worst=0 limit=>= 1 cases=3
+[rgd-check] captures: plants drawn in another look than their stage line: ok worst=0 limit=== 0 (0 in transit, not judged) cases=188
+[rgd-check] captures: plants drawn wilting at the best capture: NOT worst=0 limit=>= 1 cases=3
+[pyre-note] captures: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\roofed_grass\\20261210_065829\\manifest.json", "not": ["fewest plants with a withered line or dead at the best capture (dead 0, withered 0)", "plants drawn wilting at the best capture"]}
+[pyre-note] colony vitals after roofed_grass_captures_lit: {"colonists": 4, "offsite": 0, "damage": []}
+[pyre] 06:59:12 roofed_grass_captures_lit UNMEASURED UNMEASURED: captures: fewest plants with a withered line or dead at the best capture (dead 0, withered 0) 0 (limit >= 1)
+[rgd-check] error lines since the mark: 0 (limit 0) of 0 lines read
+[pyre-note] error lines since the scene's mark: {"errors": [], "lines": 0}
+[pyre-note] colony vitals after roofed_grass_no_error_line: {"colonists": 4, "offsite": 0, "damage": []}
+[pyre] 06:59:12 roofed_grass_no_error_line PASS 
+[modcheck] chain roofed_grass_declines END 43s PASS=2 FAIL=0 UNMEASURED=5 NOT_RUN=0 hold=0.1s body=43.3s teardown=0.1s
+component roofed_grass_declines/roofed_grass_stage: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "UNMEASURED: RESTART (damage to the test, not a verdict): Human75828 died during the row (cause UNREAD: the pawn is on no list, corpses included); Human75831 died during the row (cause UNREAD: the pawn is on no list, corpses included); Human75834 died during the row (cause UNREAD: the pawn is on no list, corpses included); hostiles on the map: none", "evidence": [{"call": "on_site: loaded the registered site NS_Pyrelands_site_1_417df172fdb5_v030", "result": {"success": true, "tile": 4326, "tileValid
+component roofed_grass_declines/roofed_grass_withers_unevenly: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "UNMEASURED: wither: fires in the scene at any read 101 (limit == 0)", "evidence": [{"call": "wait_ticks(2500) -> 2500 real tick(s) over 2 call(s)", "result": {"success": true, "executed": 500}}, {"call": "bridge_call jawa/list_things", "result": {"success": true, "things": [{"id": "RM_FE_DeadGrass75611", "def": "RM_FE_DeadGrass", "label": "Dead ember grass (95%)", "x": 86, "z": 124, "spawned": true, "rot": 0, "stackCount": 1, "hitPoints": 19, "maxHitPoints": 20}], "scanned": 56953, "countReturned":
+component roofed_grass_declines/dead_grass_can_be_cut: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "surprise: safe_advance stopped after 120 of 2000 tick(s): hurt: health 1 -> 0.95; newest hediff Burn/Leg age 30", "evidence": [{"call": "bridge_call jawa/list_things", "result": {"success": true, "things": [], "scanned": 56041, "countReturned": 0, "countMatched": 0, "isCompleteList": true, "truncated": 0, "pawnsSkipped": 33, "perDef": {}, "ticksGame": 713007, "message": "NOTHING MATCHED. 56041 thing(s) were examined, so this is a filter result, not an empty map \u2014 check the defName spelling, th
+component roofed_grass_declines/dead_grass_crumbles_unevenly: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "a surprise ended this chain earlier: surprise: safe_advance stopped after 120 of 2000 tick(s): hurt: health 1 -> 0.95; newest hediff Burn/Leg age 30", "evidence": [], "screenshots": [], "sequences": [], "checkpoints": [], "shows": [], "surprises": null, "freshness": "fresh", "validity": null, "suspected_cause": null, "cause_confidence": null, "lead": null}
+component roofed_grass_declines/roofed_grass_captures_lit: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "UNMEASURED: captures: fewest plants with a withered line or dead at the best capture (dead 0, withered 0) 0 (limit >= 1)", "evidence": [{"call": "captures: the checks", "result": {"manifest": "D:\\ClaudeWork\\rimmandrake\\roofed_grass\\20261210_065829\\manifest.json", "not": ["fewest plants with a withered line or dead at the best capture (dead 0, withered 0)", "plants drawn wilting at the best capture"]}}, {"call": "UNMEASURED", "result": "captures: fewest plants with a withered line or dead at th
+component mapgen_log/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_mapgen_log_clean"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component plant_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_plant_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component plant_census/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component plant_census/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component animal_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_animal_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component grass_cover/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_grass_chokes_ground"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ruins/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ruins_scorched"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ruins/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_line/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_line/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_line/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_line/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component opening_front/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component opening_front/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component startup_and_def_wiring/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "biomeGenerationEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ground_deep_ash/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ground_deep_ash"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ash_fertility_watered/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ash_fertile_when_watered"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ash_fertility_watered/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ash_fertility_watered/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fresh_burn_bonus/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_fresh_burn_feeds_the_field"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fresh_burn_bonus/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ambient_ash_drift/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ambientAshEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_tick_effects/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashDustingEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_tick_effects/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "scorchFruitEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ashfall_weather_accumulation/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashfallAccumulationEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ashfall_drifts/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ashfall_darkens_drifts"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component cinderfall/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cinderfall_distinct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component cinderfall/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component cinderfall/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component cinderfall/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component blackrain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_blackrain_reads"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component blackrain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component blackrain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": "blackRainDousingEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component soaked_map_stays_smooth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component no_ordinary_rain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cannot_ordinary_rain"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component no_ordinary_rain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component no_ordinary_rain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component scorchfruit_fire_born/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_fire_born"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component scorchfruit_fire_born/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component scorchfruit_produces/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_produces"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component scorchfruit_spoils/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_spoils_fast"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_firehawk_carries_ember"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component furnace_warmth/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_warmth"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component furnace_room/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_heats_room"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component furnace_sleep/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burrowers/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burrowers_dive"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component heat_dome/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component heat_dome/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component heat_dome/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component embergrass_regrow/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_embergrass_regrows"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component embergrass_regrow/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component embergrass_regrow/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component embergrass_regrow/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ullai_and_giant/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ullaiEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ullai_and_giant/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "furnaceBeastGiant", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component ullai_and_giant/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component gpt_hunt_plausible/skipped#8: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component sand_shovel/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component flamefang_venom/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component flamefang_venom/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component flamefang_venom/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component flamefang_venom/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component flamefang_venom/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component rite_hook_alone/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component rite_hook_alone/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firefoam_sprayer/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firefoam_sprayer/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component walk_season/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component foreign_arrivals/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component foreign_arrivals/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component foreign_arrivals/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_sense/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_sense/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_sense/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_sense/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_sense/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component regrow_growth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_line_walk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_line_walk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_line_off_control/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component furnace_hide_bank/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component roof_withers/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component roof_withers/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component roof_withers/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component herd_thirst/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk_first_sighting_letter/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk_first_sighting_letter/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireHawkSightingLetterEnabled", "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk_first_sighting_letter/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk_crestfeather_yield/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component firehawk_mapwide_carry/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component reload_keeps_the_burn/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component full_list_smoke/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component grass_seen_under_ash/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component grass_seen_under_ash/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component grass_seen_under_ash/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component grass_seen_under_ash/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_catches_and_runs/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_catches_and_runs/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_catches_and_runs/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_catches_and_runs/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component fire_catches_and_runs/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component smoke_weather_chokes/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component burn_comes_from_upwind/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+component one_ash_one_smoke_harm/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains roofed_grass_declines)"}
+Pyrelands: NOT GREEN  PASS=2 FAIL=0 UNMEASURED=132  calls=634 mean=63.364ms  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_rgd_r2.json
+[bridge split] 49.6 s wall: load 0.0 / ticks 25.6 / reads 5.1 / other 5.9 / outside calls 13.0 s
+[bridge split] WARN 124 calls of jawa/pawn_need (0.8 s): batch them
+[bridge split] WARN 72 calls of jawa/list_things (1.4 s): batch them
+[bridge split] WARN 63 calls of rimworld/get_game_info (0.9 s): batch them
+[bridge split] WARN 57 calls of jawa/list_pawns (1.0 s): batch them

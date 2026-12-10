@@ -1,0 +1,5 @@
+judge: 22 claim(s), 1 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look cinderfall_distinct          EXPECTED -- whole view: dense autumn grass and red brush over dark soil, bare dirt strip
+judge   1/1 parallel cinderfall_distinct          pyre_cinderfall_distinct         k=0 NO (17s)
+records: 1 refusal(s), 0 passed, 21 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=3 FAIL=1 UNMEASURED=130  pass-1 doubts=0 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_cinder_r2.json

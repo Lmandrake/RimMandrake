@@ -1,0 +1,5 @@
+judge: 22 claim(s), 1 call(s), 21 undecidable before asking; jobs=6 model=opus
+open look animal_distribution_correct  EXPECTED -- whole view: orange and olive grass on soil meeting a grey stone patch at low
+judge   1/1 parallel animal_distribution_correct  pyre_animal_distribution_correct k=0 UNJUDGEABLE (9s)
+records: 1 refusal(s), 0 passed, 21 could not look, 0 could not record -> []
+Pyrelands: NOT GREEN  PASS=0 FAIL=0 UNMEASURED=134  pass-1 doubts=0 could-not-look=0  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_animal_r2.json

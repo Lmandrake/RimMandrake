@@ -1,0 +1,476 @@
+[
+ {
+  "test": "P_startup_and_def_wiring",
+  "label": "startup_and_def_wiring",
+  "site": "burning"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_log",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "validation.mapgen_log read LOCALLOW Player.log, not this game's Logs.a; fixed test-first (selftest_pyrelands_site test_mapgen_log_reads_this_games_log), rerun mapgen_r2"
+ },
+ {
+  "test": "sc_populations",
+  "label": "plant_census",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "the census probe's one-plant list_things(limit=1) refused as truncated (fixed test-first); the allowlist day's advance timed out on the burning site. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "P_animal_census",
+  "label": "animal_census",
+  "site": "burning"
+ },
+ {
+  "test": "P_grass_cover",
+  "label": "grass_cover",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "fresh-map census refused: 120 cells burned by the opening front the settle lit. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_ruins",
+  "label": "ruins",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "fresh-map census refused: 120 cells burned. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "P_ambient_ash_drift",
+  "label": "ambient_ash_drift",
+  "site": "burning"
+ },
+ {
+  "test": "sc_fire_dusts_ash",
+  "label": "fire_tick_effects",
+  "site": "burning",
+  "components": [
+   "ash_dusting"
+  ]
+ },
+ {
+  "test": "P_ashfall_weather_accumulation",
+  "label": "ashfall_weather_accumulation",
+  "site": "burning"
+ },
+ {
+  "test": "P_ashfall_drifts",
+  "label": "ashfall_drifts",
+  "site": "burning"
+ },
+ {
+  "test": "P_blackrain",
+  "label": "blackrain",
+  "site": "burning"
+ },
+ {
+  "test": "sc_no_rain",
+  "label": "no_ordinary_rain",
+  "site": "burning"
+ },
+ {
+  "test": "sc_ash_watered",
+  "label": "ash_fertility_watered",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "a colonist downed mid-advance (health 0.76). the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "P_scorchfruit_produces",
+  "label": "scorchfruit_produces",
+  "site": "burning"
+ },
+ {
+  "test": "sc_firehawk",
+  "label": "firehawk",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "list_things(Fire) truncated at 2000 (2018 fires of the wildfire). the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_furnace",
+  "label": "furnace_warmth",
+  "site": "burning"
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "furnace_room",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the room plot kept a grass plant (could not be made open ground); PASS on the rerun froom_r2"
+ },
+ {
+  "test": "sc_ashwallow",
+  "label": "burrowers",
+  "site": "burning"
+ },
+ {
+  "test": "sc_heat_dome",
+  "label": "heat_dome",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "state rows PASS; the judge clause was not asked on this run (burning site); rerun dome_r2"
+ },
+ {
+  "test": "sc_ullai",
+  "label": "ullai_and_giant",
+  "site": "burning"
+ },
+ {
+  "test": "sc_sand_shovel",
+  "label": "sand_shovel",
+  "site": "burning"
+ },
+ {
+  "test": "sc_rite_hook_alone",
+  "label": "rite_hook_alone",
+  "site": "burning"
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "flamefang_venom",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "safe_advance 60 s call timeouts on the burning site. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_foreign_arrivals",
+  "label": "foreign_arrivals",
+  "site": "burning"
+ },
+ {
+  "test": "sc_fire_sense",
+  "label": "fire_sense",
+  "site": "burning"
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "firehawk_first_sighting_letter",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "toggle-off row: the hawk never carried an ember with the letter off (no opportunity). the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "firehawk_first_sighting_letter",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "same run as firehawk_first_sighting_letter: toggle-off row had no opportunity. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "firehawk_crestfeather_yield",
+  "label": "firehawk_crestfeather_yield",
+  "site": "burning"
+ },
+ {
+  "test": "sc_reload_keeps_the_burn",
+  "label": "reload_keeps_the_burn",
+  "site": "burning"
+ },
+ {
+  "test": "sc_burn_comes_from_upwind",
+  "label": "burn_comes_from_upwind",
+  "site": "burning"
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "one_ash_one_smoke_harm",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "run on the burning site; the same FAIL on the calm rerun oneash_r2 is the reading that counts. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "scorch",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "run on the burning site; the calm rerun scorch_r2 is the reading that counts. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_fire_walks_with_wind",
+  "label": "wind_burn_live.py",
+  "site": "burning",
+  "script": "script_wind_burn_live.log",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "run on the burning fixture; the calm rerun wind_r2 reads the same. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "smoke_weather_chokes",
+  "site": "visit5",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "colonists died during the stage; no-error row failed on the jelly line. the registered site NS_..._visit5 (2026-11-22) holds a drug-policy entry for RM_RimeNoduleEuphoric, which TerminalBiomes 379b8cb7707 made inedible: 'RM_RimeNoduleEuphoric is not ingestible.' from Pawn_DrugPolicyTracker in the log. Registered site rebuilt on current defs (NS_..._v030); TerminalBiomes item RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_1",
+  "site": "visit5",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the burn stopped at hour 6 (a capture rect out of bounds); no-error row failed on the jelly line. the registered site NS_..._visit5 (2026-11-22) holds a drug-policy entry for RM_RimeNoduleEuphoric, which TerminalBiomes 379b8cb7707 made inedible: 'RM_RimeNoduleEuphoric is not ingestible.' from Pawn_DrugPolicyTracker in the log. Registered site rebuilt on current defs (NS_..._v030); TerminalBiomes item RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "roofed_grass_declines",
+  "site": "visit5",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "a colonist downed then died of RM_SmokeInhalation during the row. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "grass_seen_under_ash",
+  "site": "visit5",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "stage and both pairs PASS; the no-error row failed only on the jelly line. the registered site NS_..._visit5 (2026-11-22) holds a drug-policy entry for RM_RimeNoduleEuphoric, which TerminalBiomes 379b8cb7707 made inedible: 'RM_RimeNoduleEuphoric is not ingestible.' from Pawn_DrugPolicyTracker in the log. Registered site rebuilt on current defs (NS_..._v030); TerminalBiomes item RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES"
+ },
+ {
+  "test": "sc_three_skies",
+  "label": "cinderfall",
+  "site": "burning",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "safe_advance 60 s timeout on the burning site. the fixture's reload lit the opening front on every load (settle ran with the fire clock on); on 0.3.0's fire it became a site-wide wildfire: 110 fires at the first chain, 1,497 after 5,000 ticks, colonists burned and smoked, 60 s advance timeouts. Repaired 5826c85823 (settle holds fireClockEnabled off; selftest red/green); reruns below"
+ },
+ {
+  "test": "P_startup_and_def_wiring",
+  "label": "sdw_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_r2",
+  "site": "fixture",
+  "note": "repaired check: validation.py reads game_paths.PLAYER_LOG (selftest red on the parent, green on the fix)"
+ },
+ {
+  "test": "sc_populations",
+  "label": "census_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_animal_census",
+  "label": "animal_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_grass_cover",
+  "label": "grass_cover_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_ruins",
+  "label": "ruins_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_ambient_ash_drift",
+  "label": "drift_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_fire_dusts_ash",
+  "label": "fte_r2",
+  "site": "fixture",
+  "components": [
+   "ash_dusting"
+  ]
+ },
+ {
+  "test": "P_ashfall_weather_accumulation",
+  "label": "awa_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_ashfall_drifts",
+  "label": "afd_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_blackrain",
+  "label": "blackrain_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_no_rain",
+  "label": "nor_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_ash_watered",
+  "label": "afw_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_scorchfruit_produces",
+  "label": "sfp_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_firehawk",
+  "label": "firehawk_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_furnace",
+  "label": "fw_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "froom_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_ashwallow",
+  "label": "burrow_r2",
+  "site": "fixture",
+  "outcome": "UNRESOLVED",
+  "note": "the burrowed ashwallow came out downed: RM_SmokeInhalation 0.96 (collapse), RM_EyeSting, a burn; PASS on the first (burning-site) run. Whether Ignition's fire smoke now reaches a domed burrower (mod) or the front stood on it longer than the dome holds (scene) is not yet told apart"
+ },
+ {
+  "test": "sc_ullai",
+  "label": "ullai_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_sand_shovel",
+  "label": "shovel_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_rite_hook_alone",
+  "label": "rite_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_r2",
+  "site": "fixture",
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "one jawa/safe_advance call did not finish within the client's 60 s on the calm site (venom_wait_out); the other four rows PASS"
+ },
+ {
+  "test": "sc_foreign_arrivals",
+  "label": "foreign_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_fire_sense",
+  "label": "sense_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "letter_r2",
+  "site": "fixture",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "toggle-off row: the staged hawk never carried an ember with the letter off (no opportunity); the once and words rows PASS"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "letter_r2",
+  "site": "fixture",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "same run: the toggle-off row had no opportunity"
+ },
+ {
+  "test": "firehawk_crestfeather_yield",
+  "label": "crest_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_reload_keeps_the_burn",
+  "label": "reload_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_burn_comes_from_upwind",
+  "label": "upwind_r2",
+  "site": "fixture"
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "oneash_r2",
+  "site": "fixture",
+  "outcome": "UNRESOLVED",
+  "note": "FAIL 'expected only Ignition smoke harm outdoors and clean lungs in the closed room': the smoke weather gave the outdoor colonist no RM_SmokeInhalation, as in sc_smoke_weather_chokes (3 runs). Cause under diagnosis (Smoke.xml declares amount 0.65 every 18 cells to Ignition)"
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "scorch_r2",
+  "site": "fixture",
+  "outcome": "UNRESOLVED",
+  "note": "UNRESOLVED: fire runs far past the pad on 0.3.0. Probe (Transient, ArchBig 07:20): lit 48,48,24,24, 29 pods at +1,500 ticks, the 40-pod map cap at +2,000, 21 at +3,000 as the burn re-burned them, 1,184 fires off the pad; the roll itself works. Whether the pads' firebreaks no longer hold Ignition's carried fire (scene) or the fire floods (mod; sc_fire_walks_with_wind reads 598 fires against a line of 60) is not yet told apart"
+ },
+ {
+  "test": "sc_fire_walks_with_wind",
+  "label": "wind_r2",
+  "site": "fixture",
+  "script": "script_wind_r2.log",
+  "outcome": "UNRESOLVED",
+  "note": "F and R: 598 fires against a one-fire-life line limit of 60, 35 in a lane (limit 4), 194 in the outer lanes (limit 0); the no-wind control spreads less sideways (46). Same FAIL on Steve2 03:43 (J20261210T101143Z-90cb02). Check written for 0.3.0 and never seen green on it; whether the limits model Ignition's fire life or the fire floods is not yet told apart"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_r3",
+  "site": "registered",
+  "outcome": "UNRESOLVED",
+  "note": "smoke_chokes_outdoors FAIL: the outdoor colonist O carries no RM_SmokeInhalation at any of 16 reads to tick 10000 (third run); mask and sky rows owed. Cause under diagnosis"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_4",
+  "site": "registered",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the rebuilt registered site has no spark row with a corridor clear of pawns and ruins (19 rows, 0 clean): the new site's geometry; scene repair owed"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_r3",
+  "site": "registered",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "138 fires in the scene and a colonist downed by RM_SmokeInhalation 0.98 on the rebuilt registered site: a fire source the scene does not hold; scene repair owed"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_1",
+  "site": "fixture",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "burn_line_present, walks_hourly and off_control PASS by state; burned_share RESTART: the four-day front reached the site's colonists (one downed: burns 9.93 shoulder ...); the scene does not keep the colonists out of the burn now that the fire runs. The hourly captures' judge is owed"
+ },
+ {
+  "test": "sc_burn_compounds",
+  "label": "fbb_1",
+  "site": "fixture"
+ },
+ {
+  "test": "P_scorchfruit_spoils",
+  "label": "spoils_1",
+  "site": "fixture"
+ }
+]
