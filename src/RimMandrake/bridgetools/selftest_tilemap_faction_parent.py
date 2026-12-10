@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selftest_tilemap_faction_parent.py - jawa/world_tile_map_generate never makes a factionless Settlement.
+"""selftest_tilemap_faction_parent.py - jawa/world_tile_map_generate checks parent creation and dry-run map size.
 
 TILEMAP_GENERATE_FIX_FACTIONLESS_PARENT, measured live 2026-10-24: with the default
 suggestedMapParent=Settlement on a tile with no MapParent, GetOrGenerateMap added a Settlement
@@ -32,6 +32,13 @@ def problems(body: str) -> list[str]:
     dry = body.find("if (dryRun)")
     if gen < 0 or dry < 0:
         return out + ["GetOrGenerateMap call or dryRun branch not found"]
+    # A 100x100 existing map on a world with a 250x250 default must preview
+    # its own dimensions, just as the live call reports the reused map's size.
+    preview = body[dry:gen]
+    if not re.search(r"var previewSize = existing\?\.Size \?\? size;.*?"
+                     r"mapSize = new \{ x = previewSize\.x, z = previewSize\.z \}",
+                     preview, re.DOTALL):
+        out.append("dry-run reuse reports the generation size instead of the existing map size")
     pre = body[:gen]
     if "typeof(Settlement).IsAssignableFrom" not in pre:
         out.append("no Settlement-class test before GetOrGenerateMap")
@@ -56,6 +63,7 @@ def main() -> int:
         print("FAIL", p)
     # sanity probes: each mutation of the fix must be caught, or the checks are blind
     mutations = {
+        "existing_size_ignored": body.replace("existing?.Size ?? size", "size"),
         "default_faction_dropped": body.replace('string faction = "Player"', 'string faction = ""'),
         "faction_not_set": body.replace(".SetFaction(parentFac)", "").replace("SettleUtility.AddNewHome(pt, parentFac)", ""),
         "class_test_dropped": body.replace("typeof(Settlement).IsAssignableFrom", "true || X"),
@@ -67,7 +75,7 @@ def main() -> int:
             bad.append(name)
     if bad:
         return 1
-    print("PASS world_tile_map_generate creates a Settlement parent with a faction (default Player); 4 probes caught")
+    print("PASS world_tile_map_generate creates a factioned Settlement parent and previews the reused map size; 5 probes caught")
     return 0
 
 

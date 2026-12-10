@@ -715,6 +715,8 @@ namespace JawaBench.BridgeTools
                     : (Find.World != null ? Find.World.info.initialMapSize : new IntVec3(250, 1, 250));
 
                 if (dryRun)
+                {
+                    var previewSize = existing?.Size ?? size;
                     return new
                     {
                         success = true,
@@ -727,8 +729,9 @@ namespace JawaBench.BridgeTools
                         parentFaction = parentFactionOut,
                         parentCreated = mustCreateParent,
                         wasAlreadyGenerated = existing != null,
-                        mapSize = new { x = size.x, z = size.z }
+                        mapSize = new { x = previewSize.x, z = previewSize.z }
                     };
+                }
 
                 // TILEGEN_SILENT_REUSE_1 - diagnostic instrumentation, not a fix. Three
                 // sessions of static tracing (culminating in a full decompile of the
