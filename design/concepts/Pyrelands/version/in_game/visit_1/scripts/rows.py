@@ -31,6 +31,10 @@ def row_of(s):
         cs = [c for c in json.load(open(p))["components"] if c.get("chain") in ch and not str(c.get("name")).startswith("skipped")]
         if s.get("components"):
             cs = [c for c in cs if c["name"] in s["components"]]
+        for j in s.get("judges", []):      # a scene's visual clause: the blind judge's answer file (evidence/judges/)
+            ok = re.search(j["want"], open(os.path.join(E, j["file"]), errors="replace").read()) is not None
+            cs = [c for c in cs if c["name"] != j.get("replaces")] + [
+                {"name": "judge:" + j["file"], "verdict": "PASS" if ok else "FAIL", "evidenceFull": j["want"]}]
         vs = [c["verdict"] for c in cs]
         v = "FAIL" if "FAIL" in vs else "PASS" if vs and all(x == "PASS" for x in vs) else "UNMEASURED"
         det = "; ".join("%s %s%s" % (c["name"], c["verdict"], "" if c["verdict"] == "PASS" else ": " + str(c.get("evidenceFull"))[:160])
@@ -40,7 +44,7 @@ def row_of(s):
            "site_checked": s.get("site_checked", True), "game": "archmagi", "command": cmd,
            "evidence": os.path.join(REL, os.path.relpath(p, VD)), "held": s.get("held", HELD), "detail": det, "run": lab,
            "by": "visit_1/scripts/rows.py", "site": SITES[s.get("site", "fixture")]}
-    for k in ("class", "note", "repair", "mod_fix", "unrepaired", "owner", "unfixed", "filed", "classed", "judge"):
+    for k in ("class", "note", "repair", "mod_fix", "unrepaired", "owner", "unfixed", "filed", "classed", "judges"):
         if s.get(k):
             row[k] = s[k]
     if row["outcome"] not in ("SUCCESS", "MOD FAILURE"):
@@ -64,8 +68,9 @@ def main():
             continue
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             json.dump(row, f)
+        ident = open(os.path.join(E, s["identity"])).read().strip() if s.get("identity") else IDENT
         r = subprocess.run([sys.executable, os.path.join(ROOT, "src/RimMandrake/rimflow/maturation.py"), "visit-row", "Pyrelands",
-                            "--visit", "1", "--row", f.name, "--identity", IDENT], cwd=ROOT, capture_output=True, text=True)
+                            "--visit", "1", "--row", f.name, "--identity", ident], cwd=ROOT, capture_output=True, text=True)
         os.unlink(f.name)
         if r.returncode != 0:
             raise SystemExit("visit-row refused %s %s: %s %s" % (row["test"], lab_of(s), r.stdout[-400:], r.stderr[-400:]))

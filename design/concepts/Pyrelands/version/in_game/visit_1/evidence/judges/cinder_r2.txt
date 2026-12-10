@@ -1,0 +1,9 @@
+DISTINCT: YES
+ALIKE: none
+NOTES:
+A: Dark charcoal ground, sparse rust-colored grass, and a pale plume left of center.
+B: Dark ground, dense muted olive and rust grass, and a pale plume left of center.
+C: Brighter dense olive and orange grass, with visible diagonal rain streaks.
+D: Warm brown ground with pale speckles and sparse, bright orange grass.
+CONFIDENCE: high
+WHY: A and D have much sparser vegetation than B and C. Ground color, brightness, and visible rain distinguish the captures within those pairs.

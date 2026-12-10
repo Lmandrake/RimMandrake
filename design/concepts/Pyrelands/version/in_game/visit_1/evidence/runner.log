@@ -99,3 +99,11 @@ START b7 2026-12-10 07:51:01
 DONE grass_cover,embergrass_regrow@regrow_1 reload_rc=0 rc=1 420s 07:58:01
 DONE scorchfruit_spoils@spoils_1 reload_rc=0 rc=1 271s 08:02:32
 END b7 2026-12-10 08:02:32
+START b8 2026-12-10 08:52:09
+DONE smoke_weather_chokes@swc_fix reload_rc=0 rc=1 97s 08:53:46
+DONE one_ash_one_smoke_harm@oneash_fix reload_rc=0 rc=1 78s 08:55:04
+END b8 2026-12-10 08:55:04
+START b9 2026-12-10 09:09:58
+DONE smoke_weather_chokes@swc_fix2 reload_rc=0 rc=1 111s 09:11:49
+DONE one_ash_one_smoke_harm@oneash_fix2 reload_rc=0 rc=1 83s 09:13:12
+END b9 2026-12-10 09:13:12

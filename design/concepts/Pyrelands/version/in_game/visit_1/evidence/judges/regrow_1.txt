@@ -1,0 +1,2 @@
+VERDICT: YES / CONFIDENCE: high
+WHY: Standing green and yellow-green grass covers much of the patch, mixed with orange vegetation. Grey bare ground remains visible, especially in the center, but does not dominate.

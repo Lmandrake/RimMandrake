@@ -472,5 +472,107 @@
   "test": "P_scorchfruit_spoils",
   "label": "spoils_1",
   "site": "fixture"
+ },
+ {
+  "test": "sc_heat_dome",
+  "label": "dome_r2",
+  "judges": [
+   {
+    "file": "judges/dome_r2.txt",
+    "want": "DOMED:\\s*B",
+    "replaces": "dome_body_graphic_pair_judge"
+   }
+  ],
+  "note": "state rows PASS; the blind judge, shown the two captures unlabelled in a shuffled order (key in judges/dome_r2.key.json: B = domed), named B domed, high"
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_r3",
+  "site": "registered",
+  "judges": [
+   {
+    "file": "judges/gsua_r3_light.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "x"
+   },
+   {
+    "file": "judges/gsua_r3_deep.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "y"
+   }
+  ],
+  "note": "blind judge, pairs unlabelled and shuffled (keys in judges/gsua_r3_*.key.json: A = G both): grass named in G for the light and the deep pair, high"
+ },
+ {
+  "test": "sc_grass_regreens",
+  "label": "regrow_1",
+  "judges": [
+   {
+    "file": "judges/regrow_1.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "z"
+   }
+  ],
+  "note": "blind judge: the regrowth capture shows living grass standing over most of the burned patch, high"
+ },
+ {
+  "test": "sc_three_skies",
+  "label": "cinder_r2",
+  "judges": [
+   {
+    "file": "judges/cinder_r2.txt",
+    "want": "DISTINCT:\\s*YES",
+    "replaces": "w"
+   }
+  ],
+  "note": "blind judge, four sky captures shuffled (ash fall, cinderfall, black rain, vanilla rain; key judges/cinder_r2.key.json): each told apart, none alike, high"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_fix2",
+  "site": "registered",
+  "identity": "identity_fix.json",
+  "judges": [
+   {
+    "file": "judges/swc_fix2_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ],
+  "mod_fix": {
+   "commit": "57744f672020",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958",
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py swc_r3 smoke_weather_chokes --skip smoke_sky_reads_as_smoke smoke_mask_helps",
+    "rc": 1,
+    "on": "03f6cb6577b"
+   },
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py swc_fix2 smoke_weather_chokes --skip smoke_sky_reads_as_smoke",
+    "rc": 0,
+    "on": "57744f672020"
+   }
+  },
+  "note": "on the fixed build (57744f672020: Smoke.xml weather smoke 1.0 every 9 cells): O carries RM_SmokeInhalation with Breathing lowered, M's dose at most half, R clean; blind sky judge CHOKING SMOKE high. Fresh reader of the fix: the steward's run (fix_reviews.jsonl)"
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "oneash_fix2",
+  "identity": "identity_fix.json",
+  "mod_fix": {
+   "commit": "57744f672020",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958",
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py oneash_r2 one_ash_one_smoke_harm",
+    "rc": 1,
+    "on": "03f6cb6577b"
+   },
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py oneash_fix2 one_ash_one_smoke_harm",
+    "rc": 0,
+    "on": "57744f672020"
+   }
+  },
+  "note": "on the fixed build 57744f672020: one ash store, one lung condition (RM_SmokeInhalation, no RM_FE_SmokeChoke) in plume and smoke weather"
  }
 ]

@@ -1,0 +1,2 @@
+GRASS: A / CONFIDENCE: high
+WHY: A shows dense, standing grass blades across the ground. B shows bare, mottled ash with no visible grass.

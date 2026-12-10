@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Blind GPT judges for the visit's visual clauses: each capture copied to a neutral name in a seeded shuffle (the key is
+written beside the answer, never shown), one gpt_consult --lockdown call per question -> evidence/judges/<name>.txt + .key.json.
+python3 judge_blind.py <name>..."""
+import json, os, random, shutil, subprocess, sys
+H = os.path.dirname(os.path.abspath(__file__)); VD = os.path.dirname(H); J = os.path.join(VD, "evidence", "judges")
+ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6))
+S = "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Screenshots/"
+TMP = os.path.join(ROOT, "Transient", "pyre_v1", "judge_imgs")
+FORM = " Judge only what you see. Reply exactly in the form asked, then WHY: one or two sentences."
+Q = {
+ "dome_r2": ({"domed": "ashwallow_domed_1796913274587_3__cell_rect.png", "standing": "ashwallow_standing_1796913276714_4__cell_rect.png"},
+             "Two captures of the same small animal in a RimWorld map. In one it has dug itself into the ground and shows only a low dome-shaped mound; in the other it stands normally. Which image shows the animal dug in as a dome? Reply: DOMED: A or B / CONFIDENCE: high|medium|low."),
+ "gsua_r3_light": ({"G": "gsua_light_G_1796915934329_1__cell_rect.png", "B": "gsua_light_B_1796915935465_2__cell_rect.png"},
+             "Two captures of RimWorld ground after an ash fall. In one, grass still stands visible under the ash; in the other the ground holds no grass, only bare ash. Which image holds grass? Reply: GRASS: A or B / CONFIDENCE: high|medium|low."),
+ "gsua_r3_deep": ({"G": "gsua_deep_G_1796916003410_3__cell_rect.png", "B": "gsua_deep_B_1796916003969_4__cell_rect.png"},
+             "Two captures of RimWorld ground after a heavy ash fall. In one, grass still stands visible under the ash; in the other the ground holds no grass, only bare ash. Which image holds grass? Reply: GRASS: A or B / CONFIDENCE: high|medium|low."),
+ "regrow_1": ({"only": "embergrass_regrows_1796918256613_3__cell_rect.png"},
+             "One capture of a patch of a RimWorld map some days after a grass fire burned it. Does the patch show green or living grass standing again over most of it, rather than grey ash over bare ground? Reply: VERDICT: YES or NO / CONFIDENCE: high|medium|low."),
+ "cinder_r2": ({"ashfall": "sky_RM_FE_Weather_AshFall_1796915272196_4_stitched__cell_rect.png", "cinderfall": "sky_RM_FE_Weather_Cinderfall_1796915323925_6_stitched__cell_rect.png",
+                "blackrain": "sky_RM_FE_BlackRain_1796915388303_8_stitched__cell_rect.png", "rain": "sky_Rain_1796915442535_10_stitched__cell_rect.png"},
+             "Four captures of the same part of a RimWorld map, each under a different weather (the order is random). Can each capture be told apart from the other three by what it shows? Reply: DISTINCT: YES or NO / ALIKE: the letters of any two that look the same, or none / NOTES: one line per image naming what you see / CONFIDENCE: high|medium|low."),
+}
+
+
+def main(names):
+    os.makedirs(J, exist_ok=True); os.makedirs(TMP, exist_ok=True)
+    for name in names:
+        imgs, q = Q[name]
+        keys = sorted(imgs); random.Random(name).shuffle(keys)
+        args, key = [], {}
+        for i, k in enumerate(keys):
+            letter = "ABCD"[i]
+            dst = os.path.join(TMP, "%s_%s.png" % (name, letter))
+            shutil.copyfile(S + imgs[k], dst)
+            args += ["-i", dst]; key[letter] = k
+        out = os.path.join(J, name + ".txt")
+        prompt = ("Images in order: %s. " % ", ".join("ABCD"[:len(keys)])) + q + FORM
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "src/RimMandrake/Utils/gpt_consult.py"), "--lockdown", "--out", out]
+                           + args + [prompt], cwd=ROOT, capture_output=True, text=True, timeout=900)
+        json.dump({"key": key, "files": imgs, "rc": r.returncode}, open(os.path.join(J, name + ".key.json"), "w"), indent=1)
+        txt = open(out).read() if os.path.exists(out) else "(no answer) " + r.stderr[-300:]
+        print("==", name, key, "|", " ".join(l.strip() for l in txt.splitlines() if l.strip().startswith(("DOMED", "GRASS", "VERDICT", "DISTINCT", "ALIKE", "CONFIDENCE")))[:300])
+
+
+main(sys.argv[1:])
