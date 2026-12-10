@@ -7888,3 +7888,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-27-lane-bundle-sweep/boundary.md` (136 lines, 9 promises), `src/RimMandrake/rimflow/selftest_lane_sweep.py` (221 lines, 9 `t_` tests all invoked in `main()`), and `src/RimMandrake/rimflow/lane_sweep.py` (650 lines) whole. Verified all 9 promises hold and pass, including the newly added `sweep-keeps-its-stores-in-memory` (`lane_sweep.MEMORY_DIR = "/dev/shm"`, `scratch_dir()`, temp dir fallback, cleanup on exit) and `sweep-uses-fixture-readings` (`RM_HANDOFF_JOURNAL` isolating `handoff_record.LIVE_JOURNAL` reads to 0, zero host account/mod/readiness/systemd/unblock calls, 1 settings load per regime, untouched caller outcome-check cache), all 6 planted faults caught (`block_on_done`, `chain_no_row`, `load_no_row`, `loc_old_line`, `system_per_ticket`, `bundle_no_end`), and 10 regimes / 4,555 cases / 0 findings on shipped code. Ran `selftest_lane_sweep.py` (`ALL PASS`, 16.44 s elapsed / 15.71 s CPU, RC=0 standalone and under `RM_UNDER_SELFTEST=1`), `boundary_check.py` (`promises covered 9 of 9`, RC=0), `time_budget_lint.py` (`RESULT: GREEN`, RC=0), and `code_review_status.py check src/RimMandrake/rimflow/lane_sweep.py` (`CLEAN`, RC=0). No significant findings. Marked both files clean at `1c5d7f13beb` (`RESULT: 0 left of 2395 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_lane_sweep (1 file)   Thu Dec 10 00:32:17 PST 2026
+- files: src/RimMandrake/rimflow/selftest_lane_sweep.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_lane_sweep.py` (241 lines, 9 `t_` tests all invoked in `main()`) whole against `design/specs/2026-11-27-lane-bundle-sweep/boundary.md` (136 lines, 9 promises) and `src/RimMandrake/rimflow/lane_sweep.py` (650 lines). Verified all 9 promises hold and pass, including the unwritable-`MEMORY_DIR` fallback case (`read_only_access` + `read_only_mkdtemp` raising `PermissionError` if `dir == mem`) in `t_sweep_keeps_its_stores_in_memory`. Ran `selftest_lane_sweep.py` (`ALL PASS`, 16.02 s elapsed / 15.30 s CPU, RC=0 standalone and under `RM_UNDER_SELFTEST=1`), `boundary_check.py` (`promises covered 9 of 9`, RC=0), and `time_budget_lint.py` (`RESULT: GREEN`, RC=0). No significant findings. Marked clean at `1d35e56cef8` (`RESULT: 0 left of 2395 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
