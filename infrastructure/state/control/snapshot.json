@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1796885853.1187527,
+ "last_act_at": 1796887153.2414055,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -23,14 +23,6 @@
    "date": "2026-12-05",
    "mod": "ColdStorage",
    "said": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
-  },
-  "DirectSun": {
-   "act": "ct_000681",
-   "at_pacific": "2026-12-06 12:12:34 AM PST",
-   "control": true,
-   "date": "2026-12-06",
-   "mod": "DirectSun",
-   "said": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -58,10 +50,10 @@
    "store": true
   }
  },
- "rev": 899,
+ "rev": 902,
  "schema": 1,
- "sent_at": 1796886551.8439555,
- "sent_at_utc": "2026-12-10T07:09:11Z",
+ "sent_at": 1796887451.9221437,
+ "sent_at_utc": "2026-12-10T07:24:11Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -679,7 +671,7 @@
   "ticket_lane.bundle_full_n": 5,
   "ticket_lane.bundle_hold_h": 4.0,
   "ticket_lane.chain_take": true,
-  "ticket_lane.claude_for_mod_builds_only": true,
+  "ticket_lane.claude_for_mod_builds_only": false,
   "ticket_lane.claude_pause.on": false,
   "ticket_lane.claude_pause.reason": "its stated end: the system account reset, Wed 2026-12-09 12:00 PM PST (system reads 100% left, MEASURED 20:06Z); the user's 12-08 order bounded the pause there",
   "ticket_lane.claude_pause.since": "",
@@ -728,28 +720,7 @@
   "ticket_lane.max_live": 2,
   "ticket_lane.max_never_started": 2,
   "ticket_lane.max_runs_per_item": 2,
-  "ticket_lane.narrowed": [
-   {
-    "now": "off",
-    "reach": "stage",
-    "setting": "onboard_classes.game",
-    "since": "2026-11-26T19:35:00-08:00",
-    "until": "until the pipeline repairs end or the accounts reset (Wed Dec 2)",
-    "usual": "on",
-    "what": "Old game tickets are not onboarded by the ticket lane",
-    "why": "the owner's card answer of 2026-11-26 (RIMMANDRAKE_THROTTLE_GAME_WORK_WHEN_REPAIRS_END_ROOM_SHORT): the week's account room ends before the resets, so pipeline repairs go first."
-   },
-   {
-    "now": true,
-    "reach": "stage",
-    "said": "Anything non-essential is now routed to CODEX. We CANNOT burn up Steve's account by 7pm tonight...",
-    "setting": "claude_pause.on",
-    "since": "2026-12-01T14:40:00-08:00",
-    "until": "until the system account resets, Wed 2026-12-02 12:00 PM PST",
-    "usual": false,
-    "what": "The ticket lane starts no Claude runs on Archmagi or SteveDesktop"
-   }
-  ],
+  "ticket_lane.narrowed": [],
   "ticket_lane.no_home_shape_per_day": 5,
   "ticket_lane.onboard_classes": {
    "game": "on",
@@ -772,16 +743,6 @@
    "scope": "mod:ColdStorage",
    "until": null,
    "why": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
-  },
-  {
-   "act": "ct_000681",
-   "at_pacific": "2026-12-06 12:12:34 AM PST",
-   "date": "2026-12-06",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:DirectSun",
-   "until": null,
-   "why": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
   },
   {
    "act": "ct_000665",
