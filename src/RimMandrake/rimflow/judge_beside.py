@@ -1607,6 +1607,25 @@ def expand_folder_evidence(verdict_obj, given):
     return notes
 
 
+def repair_fault_classes(verdict_obj):
+    """The tool repairs a fault of form itself (standing_rulings.md §A fault of form is repaired where it is found): a
+    refusal whose key.fault_class is a word outside FAULT_CLASSES gets "other" (the list's class for a fault of no listed
+    class) and keeps the judge's word in key.fault_class_said. Measured 2026-12-07 PST: ExplosiveKnockback's blind look
+    (rm-card-look-explosiveknockback-1-bb3c79a4cdb5) returned three refusals keyed 'check_blind_spot' and stopped as a
+    real stop; the room-repair answer is not asked again for form. A missing or empty class stays a form error.
+    -> notes "fault_class 'x' -> other" (the verdict is changed in place)."""
+    notes = []
+    refs = verdict_obj.get("refusals") if isinstance(verdict_obj, dict) else None
+    for ref in refs if isinstance(refs, list) else ():
+        key = ref.get("key") if isinstance(ref, dict) else None
+        said = key.get("fault_class") if isinstance(key, dict) else None
+        if isinstance(said, str) and said.strip() and said not in FAULT_CLASSES:
+            key["fault_class_said"] = said
+            key["fault_class"] = "other"
+            notes.append("fault_class %r -> other" % said)
+    return notes
+
+
 def repair_room(root, commit, mod, room, missing_paths, manifest):
     """Copy missing repo-relative paths from `commit` into `room` when a judge returns COULD NOT LOOK for absent
     inputs. Strictly refuses symlinks, paths outside the repo, `.git`, and forbidden mod paths (`FORBIDDEN_MOD_PATHS`).
@@ -1896,7 +1915,7 @@ def run_look(
                 norm_v, reclassed = normalize_and_classify_verdict(
                     raw_v, scope=computed_scope, bars=bars, kind=kind, round_checks_map=rc_map,
                 )
-                ev_rep = expand_folder_evidence(norm_v, cur_given)
+                ev_rep = expand_folder_evidence(norm_v, cur_given) + repair_fault_classes(norm_v)
                 v_errs = validate_verdict(norm_v, cur_given)
                 return norm_v, reclassed, ev_rep, v_errs
 

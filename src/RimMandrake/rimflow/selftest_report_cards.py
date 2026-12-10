@@ -1988,6 +1988,42 @@ def t_a_refusal_is_a_record_of_the_refusal_contract():
     return missing_key and empty_would_pass
 
 
+def t_a_fault_class_outside_the_list_is_repaired_to_other():
+    """A fault of form is repaired where it is found (standing_rulings.md §A fault of form is repaired where it is found).
+    Measured 2026-12-07 08:48-09:07 PST: ExplosiveKnockback's blind look (rm-card-look-explosiveknockback-1-bb3c79a4cdb5)
+    returned three refusals, each keyed fault_class 'check_blind_spot' (the list has 'other' for a fault of no listed
+    class), stopped as a real stop, and spent the fifth of its tries. The program writes 'other' and keeps the judge's
+    word in key.fault_class_said; a refusal with no class at all is still a form error."""
+    root, sha, tt = _make_mod_repo()
+    calls = []
+
+    def runner(packet, launch, attempt, retry_errors):
+        calls.append(retry_errors)
+        v = _valid_refusal(sha, key_override={"line_item": "B1", "target_id": "zero_input",
+                                              "fault_class": "check_blind_spot"})
+        return {"verdict_obj": v, "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+    given = lambda pkt: {"sha": sha, "criteria": {"B1": "B1: works cleanly"},
+                         "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]}
+    stopped = None
+    res = {}
+    try:
+        res = JB.run_look(root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+                          "roles/code_review.md", {"B1": "B1: works cleanly"}, runner, test_table=tt,
+                          given_builder=given)
+    except JB.Refused as exc:
+        stopped = str(exc)
+    key = ((res.get("refusals") or [{}])[0]).get("key") or {}
+    bare = _valid_refusal(sha, key_override={"line_item": "B1", "target_id": "zero_input", "fault_class": ""})
+    notes = JB.repair_fault_classes(bare)
+    return ok(stopped is None and calls == [None] and res.get("verdict") == "REFUSE"
+              and key.get("fault_class") == "other" and key.get("fault_class_said") == "check_blind_spot"
+              and notes == [] and any("fault key" in e or "fault_class" in e for e in JB.validate_verdict(
+                  bare, given({"room": "x"}))),
+              "a-fault-class-outside-the-list-is-repaired-to-other: no stop, no re-ask, key other (stopped=%s, calls=%s, "
+              "key=%s, empty class left alone: %s)" % (stopped, calls, key, notes))
+
+
 def t_a_refusal_still_malformed_after_the_reask_is_set_aside():
     """A fault of form never stops the work (standing_rulings.md §A fault of form is repaired where it is found). Measured
     2026-12-06: the WreckedMachines blind look (rm-card-look-wreckedmachines-1-5ab5bc1e58df) returned 25 refusals; after the
@@ -4697,6 +4733,7 @@ def main(argv=None):
              t_a_look_packet_folds_large_rooms_under_a_size_guard,
              t_the_program_takes_the_evidence_of_a_live_look,
              t_the_look_holds_the_games_lock, t_a_live_look_cites_its_evidence_not_the_mod_tree,
+             t_a_fault_class_outside_the_list_is_repaired_to_other,
              t_a_look_whose_tick_or_scene_moved_is_taken_again,
              t_a_look_on_a_build_that_the_game_has_not_loaded_is_refused,
              t_a_link_among_the_files_to_copy_is_refused,

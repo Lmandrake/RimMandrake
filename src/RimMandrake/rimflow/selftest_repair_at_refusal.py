@@ -812,6 +812,47 @@ def t_a_router_wait_on_the_card_look_is_a_wait():
           "and stay form (%s)" % (fault_bad or "all 5 ok"))
 
 
+def t_a_card_look_waits_for_the_push_of_its_commit():
+    """Ignition 2026-12-07 08:52 PST: the tick launched its card look on d75dd3de3023, its own 'ledger: DISPATCHER notes'
+    commit made 7 s before and not yet on origin/main. The look unit exited 2 at once ('look commit must be on
+    origin/main in this clone'), wrote no record, and the tick read 'the automatic cycle ended and wrote no record':
+    the visit's one cycle spent by a race. A HEAD that origin/main does not hold yet is a wait (WAIT_MARK, no try); a
+    HEAD it holds starts the look."""
+    import subprocess
+    import judge_beside as JB
+    from unittest import mock
+    repo = tempfile.mkdtemp(prefix="cardlook_push_", dir=os.environ.get("TMPDIR") or None)
+    _git(repo, "init", "-q", "-b", "main")
+    with open(os.path.join(repo, "a.txt"), "w") as f:
+        f.write("a\n")
+    _git(repo, "add", "a.txt")
+    _git(repo, "commit", "-q", "-m", "pushed")
+    pushed = _git(repo, "rev-parse", "HEAD")
+    _git(repo, "update-ref", "refs/remotes/origin/main", pushed)
+    with open(os.path.join(repo, "a.txt"), "a") as f:
+        f.write("ledger\n")
+    _git(repo, "commit", "-q", "-am", "ledger: DISPATCHER notes (1)")
+    local = _git(repo, "rev-parse", "HEAD")
+    started = []
+
+    def runner(argv, **kw):
+        started.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    with mock.patch.object(JB, "built_or_refuse", lambda *a, **k: None):
+        rc1, text1, unit1 = MD.launch_card_look(repo, "ExplosiveKnockback", "opus", 1, 1000, NOW, runner=runner)
+        n1 = len(started)
+        _git(repo, "update-ref", "refs/remotes/origin/main", local)
+        rc2, text2, unit2 = MD.launch_card_look(repo, "ExplosiveKnockback", "opus", 1, 1000, NOW, runner=runner)
+    check(rc1 == 2 and unit1 is None and n1 == 0 and text1.startswith(MD.M.WAIT_MARK) and AUT.wait_refusal(text1)
+          and FF.fault_class(text1) == "wait" and local[:12] in text1,
+          "a-card-look-waits-for-the-push-of-its-commit: an unpushed HEAD starts no unit and returns WAIT_MARK "
+          "(rc=%s, started=%s, class=%s, %s)" % (rc1, n1, FF.fault_class(text1), text1))
+    check(rc2 == 0 and unit2 and unit2.endswith(local[:12]) and len(started) == 1,
+          "a-card-look-waits-for-the-push-of-its-commit: once origin/main holds HEAD the look starts on it "
+          "(rc=%s, unit=%s, started=%s, %s)" % (rc2, unit2, len(started), text2))
+
+
 def main():
     for t in (t_form_note_repairs_and_continues, t_form_refusal_names_its_repair, t_every_brief_carries_the_repair_line,
               t_a_launch_that_never_started_is_form, t_a_repair_launch_refused_names_the_conductor,
@@ -824,7 +865,7 @@ def main():
               t_a_pool_refusal_is_a_wait, t_a_pool_refused_repair_launch_spends_no_try,
               t_an_owed_pool_refusal_owes_no_repair, t_a_pool_refused_cert_rerun_starts_again,
               t_a_raced_cert_rerun_publish_starts_again, t_the_cert_rerun_writes_the_derived_testq_blocks,
-              t_a_router_wait_on_the_card_look_is_a_wait):
+              t_a_router_wait_on_the_card_look_is_a_wait, t_a_card_look_waits_for_the_push_of_its_commit):
         try:
             t()
         except Exception as e:      # noqa: BLE001  one test's crash is that test's FAIL

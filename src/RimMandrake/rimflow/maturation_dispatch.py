@@ -3446,6 +3446,18 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_se
     sha = RC.git_head(root)
     if not isinstance(sha, str):
         return 2, "The commit for the blind look could not be read", None
+    # The look judges a commit origin/main holds (judge_beside.published_commit). The tick's own ledger commit is HEAD
+    # until its push: Ignition's look on d75dd3de3023 (a "ledger: DISPATCHER notes" commit made 7 s before) exited 2 at
+    # once on 2026-12-07 08:52 PST, wrote no record, and spent the visit's automatic cycle. Exit 1 of the ancestry test
+    # is "not yet there": a wait that spends nothing; any other result goes on (published_commit refuses it by name).
+    try:
+        anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", sha, "origin/main"],
+                             capture_output=True, text=True, timeout=60).returncode  # budget: class=call
+    except (OSError, subprocess.SubprocessError):
+        anc = None
+    if anc == 1:
+        return 2, "%s the blind look of %s waits: this tree's HEAD %s is not on origin/main yet (its push is owed)" % (
+            M.WAIT_MARK, mod, sha[:12]), None
     try:    # a blind look starts only on a built mod (design/specs/2026-12-03-mod-built-check/boundary.md)
         JB.built_or_refuse(root, mod, sha)
     except (JB.Refused, JB.CouldNotLook) as exc:
