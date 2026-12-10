@@ -1,513 +1,242 @@
 {
  "mod": "GimmeSomeSlack",
- "why": "walk_stage.py reads this: the walk save he walked and passed (0.2.0, 2026-11-24 about 12:19 PM PST), how to rebuild it, and the stations to capture. Stations 1-31: human_review.station_list() with rect_of(pad 1); 32-38: walk_brief/arrival_2.md's table. Stations 39-47: GSS 0.3.0's 7 new and 2 changed bars (review/stations_030.py), on a list with FlowWorks (small_list.json names the joint list since 0.3.0). Station 48: fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS (review/station_048_rejoin.py). Stations 49-51: GSS 0.4.0's shock floor, electrified water and wire-job bars (review/stations_040.py), in-game visit 1 of 0.4.0.",
- "save": "GSS_030_WALK_REBUILT_20261201_074844",
+ "why": "Lean 0.4.0 walk: three new shared bays and five open visual or behaviour questions replace the historical 51-station gallery. Source numbers identify recipes only; walking numbers come from walk_order.py.",
+ "save": "GSS_040_GROUPED_WALK",
+ "layout": {
+  "origin": [
+   16,
+   30
+  ],
+  "size": [
+   250,
+   250
+  ],
+  "gap": 24
+ },
  "rebuild": {
-  "why": "the steps that made the 0.2.0 walk map: the review map (stations 1-31), visit 2's stand (32, 33), lamp ticks (vanilla's PowerNetTick lights a lamp only after ticks: lesson 20261124T173325Z-BENCH-stage-lamps-need-ticks), the close-out stations (34-38)",
+  "save_as": "GSS_040_GROUPED_WALK",
   "steps": [
    {
-    "run": "src/RimMandrake/GimmeSomeSlack/human_review.py",
+    "run": "src/RimMandrake/GimmeSomeSlack/review/walk_save.py",
     "args": [
-     "--build",
+     "{out}",
      "--fresh-map"
     ]
-   },
-   {
-    "run": "src/RimMandrake/GimmeSomeSlack/review/stand_020.py",
-    "args": []
-   },
-   {
-    "ticks": 1800
-   },
-   {
-    "run": "src/RimMandrake/GimmeSomeSlack/review/close_020_stations.py",
-    "args": [
-     "{out}"
-    ]
-   },
-   {
-    "run": "src/RimMandrake/GimmeSomeSlack/review/stations_030.py",
-    "args": [
-     "{out}",
-     "--stage-only"
-    ]
-   },
-   {
-    "run": "src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py",
-    "args": [
-     "{out}",
-     "--stage-only"
-    ]
-   },
-   {
-    "run": "src/RimMandrake/GimmeSomeSlack/review/stations_040.py",
-    "args": [
-     "{out}",
-     "--stage-only"
-    ]
    }
-  ],
-  "save_as": "GSS_040_WALK_REBUILT"
+  ]
  },
  "stations": [
   {
-   "name": "01_ground_cords_scrapper",
-   "rect": [
-    141,
+   "name": "ground_cords_modern",
+   "source_number": 3,
+   "source_rect": [
+    189,
     41,
     18,
     9
-   ]
-  },
-  {
-   "name": "02_ground_cords_industrial",
-   "rect": [
-    165,
-    41,
-    18,
-    9
-   ]
-  },
-  {
-   "name": "03_ground_cords_modern",
+   ],
    "rect": [
     189,
     41,
     18,
     9
-   ]
+   ],
+   "topic": "Appearance",
+   "bars": [
+    "four_styles"
+   ],
+   "open": [
+    "Modern live cut end uses an orange fray on a non-orange cord."
+   ],
+   "question": "Does the Modern live end match its cord colour?",
+   "look": "Does the Modern live end match its cord colour?",
+   "test_now": "Compare the blue cord and its live cut end."
   },
   {
-   "name": "04_ground_cords_futuristic",
-   "rect": [
-    213,
-    41,
-    18,
-    9
-   ]
-  },
-  {
-   "name": "05_modern_every_colour_entry",
-   "rect": [
-    141,
-    7,
-    18,
-    25
-   ]
-  },
-  {
-   "name": "06_overhead_four_looks",
-   "rect": [
-    165,
-    7,
-    33,
-    27
-   ]
-  },
-  {
-   "name": "07_merge_bigger_run_wins",
-   "rect": [
-    163,
-    79,
-    18,
-    7
-   ]
-  },
-  {
-   "name": "08_merge_a_tie",
-   "rect": [
-    187,
-    79,
-    16,
-    7
-   ]
-  },
-  {
-   "name": "09_split_keeps_the_look",
-   "rect": [
-    209,
-    79,
-    16,
-    7
-   ]
-  },
-  {
-   "name": "10_restyle_this_run_yours",
-   "rect": [
-    163,
-    92,
-    28,
-    8
-   ]
-  },
-  {
-   "name": "11_older_save_no_stored_look",
-   "rect": [
-    207,
-    92,
-    28,
-    10
-   ]
-  },
-  {
-   "name": "12_wall_rock_entries",
-   "rect": [
-    99,
-    91,
-    16,
-    11
-   ]
-  },
-  {
-   "name": "13_cut_fallen_span",
-   "rect": [
-    99,
-    72,
-    32,
-    13
-   ]
-  },
-  {
-   "name": "14_power_tap",
-   "rect": [
-    99,
-    53,
-    16,
-    13
-   ]
-  },
-  {
-   "name": "15_pole_cluster",
-   "rect": [
-    11,
-    143,
-    42,
-    28
-   ]
-  },
-  {
-   "name": "16_electric_room",
-   "rect": [
-    61,
-    143,
+   "name": "launch_names_wires_that_snap",
+   "source_number": 39,
+   "source_rect": [
+    63,
     37,
-    24
-   ]
+    26,
+    37
+   ],
+   "rect": [
+    63,
+    37,
+    26,
+    37
+   ],
+   "topic": "Appearance",
+   "bars": [
+    "wires_lean_with_ignition_wind"
+   ],
+   "open": [
+    "Industrial pole art has painted cable stubs beside the live spans."
+   ],
+   "question": "Do overhead wires meet the pole without stray painted wires?",
+   "look": "Do overhead wires meet the pole without stray painted wires?",
+   "test_now": "Inspect the Industrial insulators; use wind settings for the wire lean."
   },
   {
-   "name": "17_over_the_unknown",
-   "rect": [
-    107,
-    143,
-    38,
-    24
-   ]
-  },
-  {
-   "name": "18_map_edge",
-   "rect": [
-    221,
-    225,
-    30,
-    26
-   ]
-  },
-  {
-   "name": "19_river_crossing",
-   "rect": [
-    11,
-    191,
-    32,
-    24
-   ]
-  },
-  {
-   "name": "20_roof_boundary",
-   "rect": [
-    53,
-    191,
-    36,
-    22
-   ]
-  },
-  {
-   "name": "21_long_span_diagonals",
-   "rect": [
-    95,
-    191,
-    46,
-    36
-   ]
-  },
-  {
-   "name": "22_converging_hub",
-   "rect": [
-    155,
-    191,
-    34,
-    34
-   ]
-  },
-  {
-   "name": "23_nets_side_by_side_half_built",
-   "rect": [
-    195,
-    191,
+   "name": "cord_enters_pump_at_corner",
+   "source_number": 47,
+   "source_rect": [
     28,
-    26
-   ]
-  },
-  {
-   "name": "24_waterproof_conduit_four_looks",
-   "rect": [
-    141,
-    57,
-    20,
-    14
-   ]
-  },
-  {
-   "name": "25_conduit_kinds",
-   "rect": [
-    169,
-    57,
-    18,
-    13
-   ]
-  },
-  {
-   "name": "26_wall_brackets_every_face",
-   "rect": [
-    193,
-    57,
-    18,
-    16
-   ]
-  },
-  {
-   "name": "27_tap_clamp_poses",
-   "rect": [
-    217,
-    57,
-    20,
-    16
-   ]
-  },
-  {
-   "name": "28_auto_link_selected",
-   "rect": [
-    175,
-    119,
-    16,
-    16
-   ]
-  },
-  {
-   "name": "29_fallen_wire_hazards",
-   "rect": [
-    205,
-    119,
+    93,
     22,
-    12
-   ]
-  },
-  {
-   "name": "30_claim_their_pole",
-   "rect": [
-    233,
-    119,
-    16,
-    16
-   ]
-  },
-  {
-   "name": "31_styled_blueprints",
-   "rect": [
-    59,
-    177,
-    26,
-    6
-   ]
-  },
-  {
-   "name": "32_one_line_every_piece",
-   "rect": [
-    20,
-    60,
-    33,
-    11
-   ]
-  },
-  {
-   "name": "33_wall_lamps_four_looks",
-   "rect": [
-    20,
-    74,
-    33,
-    13
-   ]
-  },
-  {
-   "name": "34_battery_four_looks",
-   "rect": [
-    16,
-    24,
-    31,
-    11
-   ]
-  },
-  {
-   "name": "35_three_poles_two_spans",
-   "rect": [
-    50,
-    26,
-    19,
     9
-   ]
-  },
-  {
-   "name": "36_pole_lamp_takes_cord_end",
-   "rect": [
-    72,
-    24,
-    7,
-    9
-   ]
-  },
-  {
-   "name": "37_switch_glow_out",
-   "rect": [
-    84,
-    26,
-    9,
-    9
-   ]
-  },
-  {
-   "name": "38_fallen_wire",
-   "rect": [
-    96,
-    26,
-    13,
-    7
-   ]
-  },
-  {
-   "name": "39_launch_names_wires_that_snap",
-   "rect": [
-    63,
-    37,
-    26,
-    37
-   ]
-  },
-  {
-   "name": "40_launch_forgets_unlinked_wire",
-   "rect": [
-    63,
-    37,
-    26,
-    37
-   ]
-  },
-  {
-   "name": "41_launch_warning_switch_off",
-   "rect": [
-    63,
-    37,
-    26,
-    37
-   ]
-  },
-  {
-   "name": "42_gravship_keeps_connections",
-   "rect": [
-    63,
-    37,
-    26,
-    37
-   ]
-  },
-  {
-   "name": "43_fallen_wire_curves_onto_ground",
-   "rect": [
-    57,
-    92,
-    33,
-    18
-   ]
-  },
-  {
-   "name": "44_shock_switch_plain",
-   "rect": [
-    57,
-    92,
-    16,
-    18
-   ]
-  },
-  {
-   "name": "45_shock_reach_setting",
-   "rect": [
-    57,
-    92,
-    16,
-    18
-   ]
-  },
-  {
-   "name": "46_every_switch_off_vanilla_power",
-   "rect": [
-    8,
-    95,
-    16,
-    7
-   ]
-  },
-  {
-   "name": "47_cord_enters_pump_at_corner",
+   ],
    "rect": [
     28,
     93,
     22,
     9
-   ]
+   ],
+   "topic": "Connections",
+   "bars": [
+    "cord_enters_pipe_device_at_corner"
+   ],
+   "open": [
+    "The pump cord loops to the far corner despite a nearer conduit."
+   ],
+   "question": "Does the cord enter the nearest pump corner?",
+   "look": "Does the cord enter the nearest pump corner?",
+   "test_now": "Compare both pumps with their adjoining conduit."
   },
   {
-   "name": "48_rejoined_cut_wire_leaves_ground",
+   "name": "rejoined_cut_wire_leaves_ground",
+   "source_number": 48,
+   "source_rect": [
+    16,
+    41,
+    24,
+    11
+   ],
    "rect": [
     16,
     41,
     24,
     11
-   ]
+   ],
+   "topic": "Connections",
+   "bars": [
+    "rejoined_cut_wire_leaves_ground"
+   ],
+   "open": [
+    "Restoring one cut span can clear the other cut span through the rejoin rule."
+   ],
+   "question": "Does rejoining the cut leave exactly the intended wire?",
+   "look": "Does rejoining the cut leave exactly the intended wire?",
+   "test_now": "Cut and rejoin the three-pole line."
   },
   {
-   "name": "49_shock_floor_zaps_crossers",
+   "name": "fallen_wire_curves_onto_ground",
+   "source_number": 43,
+   "source_rect": [
+    57,
+    92,
+    33,
+    18
+   ],
+   "rect": [
+    57,
+    92,
+    33,
+    18
+   ],
+   "topic": "Electrical hazards",
+   "bars": [
+    "fallen_wire_curves_onto_ground"
+   ],
+   "open": [
+    "The fallen-wire curve and its ground shock cells need the player look."
+   ],
+   "question": "Does the fallen wire curve naturally onto the ground?",
+   "look": "Does the fallen wire curve naturally onto the ground?",
+   "test_now": "Inspect the live half beside the wall and the dead half on open ground."
+  },
+  {
+   "name": "shock_floor_zaps_crossers",
+   "source_number": 49,
+   "source_rect": [
+    137,
+    122,
+    20,
+    9
+   ],
    "rect": [
     137,
     122,
     20,
     9
-   ]
+   ],
+   "topic": "Electrical hazards",
+   "bars": [
+    "shock_floor_laid_like_floor",
+    "shock_floor_zaps_crossers",
+    "zap_reads_the_body",
+    "zap_tells_the_player",
+    "new_switches_plain_default_on"
+   ],
+   "open": [
+    "Dedicated shock-floor mat art is still a stand-in."
+   ],
+   "question": "Does the live floor zap while the dead floor stays safe?",
+   "look": "Does the live floor zap while the dead floor stays safe?",
+   "test_now": "Draft a colonist over each strip; inspect the zap message and battery. Toggle shock floors off and on."
   },
   {
-   "name": "50_live_wire_electrifies_water",
+   "name": "live_wire_electrifies_water",
+   "source_number": 50,
+   "source_rect": [
+    101,
+    118,
+    32,
+    21
+   ],
    "rect": [
     101,
     118,
     32,
     21
-   ]
+   ],
+   "topic": "Electrical hazards",
+   "bars": [
+    "live_wire_electrifies_liquid",
+    "electrified_liquid_shown_and_cut",
+    "liquid_conducts_by_its_nature"
+   ],
+   "open": [],
+   "question": "Does the sea carry the live tip farther than the pond?",
+   "look": "Does the sea carry the live tip farther than the pond?",
+   "test_now": "Inspect crackling water, then open the pond switch; the pond clears at once."
   },
   {
-   "name": "51_wire_work_is_a_colonist_job",
+   "name": "wire_work_is_a_colonist_job",
+   "source_number": 51,
+   "source_rect": [
+    147,
+    106,
+    26,
+    12
+   ],
    "rect": [
     147,
     106,
     26,
     12
-   ]
+   ],
+   "topic": "Wire work",
+   "bars": [
+    "retract_broken_wires_job",
+    "link_is_colonist_job",
+    "unlink_is_colonist_job"
+   ],
+   "open": [],
+   "question": "Does a colonist do the wire work before power changes?",
+   "look": "Does a colonist do the wire work before power changes?",
+   "test_now": "Link west to middle, cancel and relink. Order it down; cancel and retry. Cut a span and order Retract broken wires."
   }
  ]
 }

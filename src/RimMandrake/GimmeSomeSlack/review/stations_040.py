@@ -44,6 +44,23 @@ RECTS = {"49_shock_floor_zaps_crossers": F_RECT, "50_live_wire_electrifies_water
 rows = []
 
 
+def configure_walk(stations):
+    """Use the walk planner's three bay rectangles; standalone live checks keep their original defaults."""
+    global FX, FZ, F_RECT, LIVE_ROW, DEAD_ROW, WX, WZ, W_RECT, POND_Z, SEA_Z
+    global JX, JZ, J_RECT, J_MASTS, RECTS
+    by_source = {s["source_number"]: s for s in stations}
+    F_RECT = tuple(by_source[49]["rect"])
+    FX, FZ = F_RECT[0] + 1, F_RECT[1]
+    LIVE_ROW, DEAD_ROW = FZ + 2, FZ + 6
+    W_RECT = tuple(by_source[50]["rect"])
+    WX, WZ = W_RECT[0] + 1, W_RECT[1]
+    POND_Z, SEA_Z = WZ + 4, WZ + 14
+    J_RECT = tuple(by_source[51]["rect"])
+    JX, JZ = J_RECT[0] + 1, J_RECT[1]
+    J_MASTS = [(JX + 2, JZ + 5), (JX + 12, JZ + 5), (JX + 22, JZ + 5)]
+    RECTS = {by_source[n]["name"]: by_source[n]["rect"] for n in (49, 50, 51)}
+
+
 def row(name, verdict, detail):
     rows.append((name, verdict, detail))
     print("%-14s %s  %s" % (verdict, name, json.dumps(detail, default=str)[:700]), flush=True)

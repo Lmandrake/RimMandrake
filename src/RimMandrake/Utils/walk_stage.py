@@ -167,6 +167,14 @@ def load_config(mod, path=None, root=REPO):
                     bad.append("rebuild step %d is neither {run, args} nor {ticks} nor {load: <save>}" % i)
     if bad:
         raise Stop("config", "%s: %s" % (p, "; ".join(bad)))
+    if c.get("layout"):
+        import walk_order
+        try:
+            c = walk_order.plan(c)
+        except (ValueError, KeyError, TypeError) as e:
+            raise Stop("config", "%s: %s" % (p, e))
+        if not c["stations"]:
+            raise Stop("config", "%s: no station decides a bar or open issue" % p)
     return c
 
 
@@ -253,7 +261,10 @@ def on_game(rebuild, game):
 
 def stage_job(cfg, action, name, mod, game=None):
     """-> the stage phase's job for save_decision's (action, name); its rebuild steps run on `game` (on_game)."""
+    import walk_order
+    post = walk_order.signpost(mod, cfg)
     return {"do": "stage", "action": action, "save": name, "resave": resave_name(cfg["save"]),
+            "signposts": cfg.get("signposts") or ([post] if post else []),
             "rebuild": on_game(cfg.get("rebuild"), game), "stations": cfg["stations"], "mod": mod,
             "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], _now())}
 
@@ -383,7 +394,9 @@ def joint_config(cfgs, save=None):
                                              ", ".join(mods[:k]), m))
                 steps.append(dict(s))
         rebuild = {"steps": steps, "save_as": "JOINT_%s_REBUILT" % "_".join(mods)}
-    return {"save": save or "JOINT_%s_WALK" % "_".join(mods), "mods": mods, "rebuild": rebuild,
+    import walk_order
+    posts = [p for m, c in cfgs if (p := walk_order.signpost(m, c))]
+    return {"save": save or "JOINT_%s_WALK" % "_".join(mods), "mods": mods, "rebuild": rebuild, "signposts": posts,
             "stations": [{"mod": r["mod"], "n": r["n"], "name": r["name"], "rect": r["rect"]} for r in rows]}
 
 
@@ -496,7 +509,7 @@ def walk_labels(cfgs, read=read_rows, joint=False):
                 notes.append("%s station %d %s has no test_now: its label is written from its name; write what "
                              "changed since his last walk in walk_stage.json" % (mod, n, s["name"]))
             lines = []
-            for head, body in [("LOOK", look), ("TEST NOW", now)] + [("OPEN", o) for o in opened]:
+            for head, body in [("QUESTION", _one_line(s.get("question"))), ("LOOK", look), ("TEST NOW", now)] + [("OPEN", o) for o in opened]:
                 if body:
                     lines += _wrap("%s: %s" % (head, body))
             x, z, w, h = s["rect"]
@@ -1006,7 +1019,7 @@ def _stage(job, call, res, step):
             fail("pause", "ticksGame %s -> %s over 2 s" % (a, b), blind=a is None)
         res["tick"] = b
         step("pause", "paused at tick %s" % b)
-        labels = job.get("labels") or []
+        labels = (job.get("labels") or []) + (job.get("signposts") or [])
         if labels:
             _place_labels(labels, call, res, fail)
             step("labels", "%d station labels placed (tag %s)" % (res["labels"], LABEL_TAG))

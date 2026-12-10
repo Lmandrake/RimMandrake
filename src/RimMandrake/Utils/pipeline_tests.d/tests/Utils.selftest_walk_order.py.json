@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_walk_order.py",
+  "seconds": 1,
+  "inputs": [
+    "design/specs/2026-12-10-walk-order/boundary.md",
+    "design/concepts/GimmeSomeSlack/version/walk_stage.json",
+    "src/RimMandrake/GimmeSomeSlack/review/stations_040.py",
+    "src/RimMandrake/GimmeSomeSlack/review/walk_save.py"
+  ]
+}

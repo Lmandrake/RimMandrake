@@ -1,0 +1,102 @@
+"""Build Slack's retained bays at walk_stage.json's planned coordinates, on a fresh disposable map."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+
+GSS = Path(__file__).resolve().parents[1]
+UTILS = GSS.parent / "Utils"
+sys.path[:0] = [str(GSS), str(GSS / "northstar"), str(UTILS)]
+import human_review as H
+import stations_030 as T
+import station_048_rejoin as R
+import stations_040 as F
+import walk_stage as W
+
+FIELDS = {
+    39: ("GX", "GZ", "G_RECT", "SHIP_POLE", "SHIP_PARTNER", "SHIP_CUT", "GROUND", "GROUND_CUT"),
+    43: ("AX", "AZ", "M1", "M2", "M3", "WALL", "F_RECT", "LIVE_RECT"),
+    47: ("PX", "PZ", "P_RECT"),
+    48: ("X0", "Z0", "A", "B", "C", "BATTERY", "RECT"),
+}
+BASE = {n: {key: deepcopy(getattr(R if n == 48 else T, key)) for key in keys} for n, keys in FIELDS.items()}
+
+
+def configure(cfg):
+    """Relocate existing recipes from their source rectangles; repeat calls never accumulate offsets."""
+    F.configure_walk(cfg["stations"])
+    for station in cfg["stations"]:
+        n = station["source_number"]
+        if n not in FIELDS:
+            continue
+        dx = station["rect"][0] - station["source_rect"][0]
+        dz = station["rect"][1] - station["source_rect"][1]
+        module = R if n == 48 else T
+        for key, value in BASE[n].items():
+            if isinstance(value, int):
+                value += dz if key in ("GZ", "AZ", "PZ", "Z0") else dx
+            elif isinstance(value, list):
+                value = [(x + dx, z + dz) for x, z in value]
+            else:
+                value = (value[0] + dx, value[1] + dz, *value[2:])
+            setattr(module, key, value)
+
+
+def build(bridge, cfg, *, fresh=True):
+    configure(cfg)
+    review = H.Review(bridge, None)
+    if fresh:
+        review.fresh_map()
+    review.calm()
+    # Clear the new disposable map, including historical random buildings and vegetation between the bays.
+    bridge.call("jawa/destroy_batch", rects="0,0,250,250", categories="Plant,Item,Filth,Building")
+    bridge.call("jawa/set_terrain_batch", ops="Soil:0,0,250,250", clearOverlays=True)
+    bridge.call("jawa/set_roof_batch", ops="None:0,0,250,250")
+    bridge.call("jawa/set_fog", action="unfog", rect="0,0,250,250")
+    for station in cfg["stations"]:
+        n = station["source_number"]
+        if n == 3:
+            recipe = next(s for s in H.station_list() if s["n"] == n)
+            dx = station["rect"][0] - station["source_rect"][0]
+            dz = station["rect"][1] - station["source_rect"][1]
+            recipe["origin"] = (recipe["origin"][0] + dx, recipe["origin"][1] + dz)
+            review.build([recipe], "StarWarsJawa")
+    bridge.ap("defaults")
+    bridge.ap("set:wireWorkIsJob=false")
+    bridge.ap("set:autoLink=false")
+    T.rows.clear()
+    T.stage_ship(bridge)
+    T.stage_pump(bridge)
+    T.stage_fallen(bridge)
+    bridge.ap("set:wireWorkIsJob=false")
+    ids, reading = R.stage(bridge)
+    if ids is None:
+        raise RuntimeError("rejoin bay did not stage: %s" % reading)
+    # The three new bays share no historical location or sign numbering with their standalone checks.
+    F.rows.clear()
+    F.stage(bridge)
+    bridge.ap("set:autoLink=true")
+    bridge.call("rimworld/set_god_mode", enabled=False)
+    bridge.call("rimworld/pause_game", pause=True)
+    faults = [row for row in T.rows + F.rows if row[1] != "PASS"]
+    if review.notes or faults:
+        raise RuntimeError("walk staging: %s" % (review.notes + faults))
+    return {"stations": cfg["stations"], "groups": cfg["groups"]}
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out")
+    parser.add_argument("--fresh-map", action="store_true", required=True)
+    args = parser.parse_args(argv)
+    result = build(F.VA.A(), W.load_config("GimmeSomeSlack"))
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "walk_layout.json").write_text(json.dumps(result, indent=2) + "\n")
+    print("STAGED %d bays in %d topic groups" % (len(result["stations"]), len(result["groups"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
