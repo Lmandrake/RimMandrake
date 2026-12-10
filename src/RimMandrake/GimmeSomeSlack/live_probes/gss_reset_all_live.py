@@ -11,7 +11,8 @@ Settings window, driven through the real window on BOTH tabs (Cables, Overhead l
 Before each tab's run every scalar setting is moved off its shipped value (bool flipped, number nudged, enum to another
 member) and read back after the window has drawn, so a slider that clamps on draw cannot pass for a reset. A field the
 perturbation could not move is named as UNPROVEN, never counted as reset. The pre-test values are written back at the end
-(the per-def `excludedConduits` list cannot be written through the bridge: its pre-test value is reported).
+(the per-def `excludedConduits` list is neither read nor written: the bridge prints a list as its .NET type name, so a
+Reset all clears it for good on the test game).
 
 python.exe (Windows Python: the bridge is on Windows loopback), bridge held, GSS deployed; any game state.
 argv: optional out JSON path. Exit 0 = asks, cancel and confirm PASS on both tabs and the restore held; 1 = a FAIL;
@@ -235,8 +236,6 @@ def main():
         original = read_all(call, fields)
         if all(v is None for v in original.values()):
             raise Unmeasured("no GSS setting read back: GSS not loaded?")
-        report["excludedConduits_before"] = (call("jawa/mod_settings_fields", typeName=CLASSES["cables"][0],
-                                                  fields="excludedConduits").get("values") or {}).get("excludedConduits")
         call("jawa/window_list_close", action="close", typeName="Dialog_MessageBox", closeAll=True, doCloseSound=False)
         call("jawa/window_list_close", action="close", typeName="Dialog_ModSettings", closeAll=True, doCloseSound=False)
         opened = call("rimworld/open_mod_settings", modId=MODTYPE, replaceExisting=True)
