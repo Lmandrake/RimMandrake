@@ -76,6 +76,9 @@ def t_a_run_in_flight_within_its_timeout_is_alive(tmp):
     got = L.check(LINE, now=NOW, runner=sysd(running()))
     check(got is None, "a-run-in-flight-within-its-timeout-is-alive: the 812 s beat that ended exit 0 holds (got %r)"
           % got)
+    got = L.check(LINE, now=NOW, runner=sysd(running(start=FIRED - 5)))
+    check(got is None, "a-run-in-flight-within-its-timeout-is-alive: a run begun 5 s before firing holds (got %r)"
+          % got)
 
 
 def t_a_dead_service_is_judged_as_before(tmp):
@@ -99,9 +102,11 @@ def t_a_run_with_no_finite_timeout_is_judged_as_before(tmp):
 
 
 def t_only_the_run_this_firing_started_counts(tmp):
-    got = L.check(LINE, now=NOW, runner=sysd(running(start=FIRED - 3600)))
-    check(bool(got) and "812 s old" in got, "only-the-run-this-firing-started-counts: a run begun an hour before the "
-                                            "last firing excuses nothing (got %r)" % got)
+    for seconds_before in (6, 3600):
+        got = L.check(LINE, now=NOW, runner=sysd(running(start=FIRED - seconds_before)))
+        check(bool(got) and "812 s old (max 600)" in got,
+              "only-the-run-this-firing-started-counts: a run begun %d s before firing excuses nothing (got %r)"
+              % (seconds_before, got))
 
 
 def t_a_simple_service_that_runs_counts(tmp):
