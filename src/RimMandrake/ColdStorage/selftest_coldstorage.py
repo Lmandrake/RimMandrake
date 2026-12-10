@@ -56,6 +56,7 @@ def static_checks():
     fails += cold_aging_dish_checks(ET, re)
     fails += drinks_chiller_checks(ET)
     fails += ancient_loot_checks(ET)
+    fails += next_version_extras_checks(ET, re)
     return fails
 
 
@@ -107,6 +108,91 @@ def ancient_loot_checks(ET):
                     fails.append("ancient loot: %s %s minMaxRange must start at 0 (loot, not a fixture)" % (room, p.tag))
     if adds < 4:
         fails.append("ancient loot: only %d room Adds read (instrument blind?)" % adds)
+    return fails
+
+
+def next_version_extras_checks(ET, re):
+    """RIMMANDRAKE_SWITCH_COLDSTORAGE_EXTRAS_OFF_UNTIL_NEXT pins: the six next-version extras (salt-crust, sand-dry,
+    brine, evaporative crock, frost aging, drinks chiller) default off in RM_ColdStorageSettings, its ExposeData and
+    its ResetToDefaults, are labelled 'next version' in Keyed/ColdStorage.xml, and keep all defs in the tree.
+    Kept 0.1.0 features (methodResin and the core cooling units) stay enabled by default."""
+    fails = []
+    mod_cs = open(os.path.join(HERE, "Source", "RM_ColdStorageMod.cs"), encoding="utf-8").read()
+    defs_cs = open(os.path.join(HERE, "Source", "ColdStorageDefs.cs"), encoding="utf-8").read()
+    aging_cs = open(os.path.join(HERE, "Source", "CompColdAging.cs"), encoding="utf-8").read()
+    keyed_path = os.path.join(HERE, "Languages", "English", "Keyed", "ColdStorage.xml")
+    keyed_root = ET.parse(keyed_path).getroot()
+    keyed = {el.tag: (el.text or "") for el in keyed_root}
+
+    reset_m = re.search(r"public static void ResetToDefaults\(\)\s*\{([\s\S]*?)\n        \}", mod_cs)
+    reset_body = reset_m.group(1) if reset_m else ""
+    expose_m = re.search(r"public override void ExposeData\(\)\s*\{([\s\S]*?)\n        \}", mod_cs)
+    expose_body = expose_m.group(1) if expose_m else ""
+    if not reset_body or not expose_body:
+        return ["next-version extras: could not parse ExposeData/ResetToDefaults in RM_ColdStorageMod.cs"]
+
+    off_bools = ("methodSandDry", "methodBrine", "methodEvaporativeCrock", "methodSaltCrust", "methodFrostAging")
+    for field in off_bools:
+        if not re.search(r"public static bool %s = false;" % field, mod_cs):
+            fails.append("RM_ColdStorageMod.cs: %s does not default to false" % field)
+        if not re.search(r'Scribe_Values\.Look\(ref %s,\s*"%s",\s*false\)' % (field, field), expose_body):
+            fails.append("RM_ColdStorageMod.cs: ExposeData default for %s is not false" % field)
+        if not re.search(r"\b%s = false;" % field, reset_body):
+            fails.append("RM_ColdStorageMod.cs: ResetToDefaults does not set %s = false" % field)
+
+    # Kept 0.1.0 resin method stays on by default.
+    if not re.search(r"public static bool methodResin = true;", mod_cs):
+        fails.append("RM_ColdStorageMod.cs: kept methodResin must stay true by default")
+
+    # Drinks chiller defaults into disabledUnits in field init, PostLoadInit fallback, and ResetToDefaults.
+    dc_pat = r'disabledUnits = new List<string>\s*\{\s*"RSW_DrinksChiller"\s*\}'
+    if not re.search(r"public static List<string> " + dc_pat, mod_cs):
+        fails.append("RM_ColdStorageMod.cs: disabledUnits field does not default to containing RSW_DrinksChiller")
+    if not re.search(dc_pat, reset_body):
+        fails.append("RM_ColdStorageMod.cs: ResetToDefaults does not reset disabledUnits to RSW_DrinksChiller")
+    if not re.search(r'disabledUnits = disabledUnits \?\? new List<string>\s*\{\s*"RSW_DrinksChiller"\s*\}', expose_body):
+        fails.append("RM_ColdStorageMod.cs: ExposeData PostLoadInit does not fall back to RSW_DrinksChiller")
+    for kept_unit in ("RSW_CoolingSupplyUnit", "RSW_CoolingUnit_Wall", "RSW_CoolingChamber", "RSW_CryoUnit"):
+        if re.search(r"disabledUnits\s*=\s*new List<string>\s*\{[^}]*%s" % kept_unit, mod_cs):
+            fails.append("RM_ColdStorageMod.cs: kept unit %s must not be in default disabledUnits" % kept_unit)
+
+    # FrostAging gate enum, GateOpen mapping, CompColdAging guard, and Seals_Frost recipes.
+    if not re.search(r"\bFrostAging\b", defs_cs):
+        fails.append("ColdStorageDefs.cs: ColdStorageGate enum lacks FrostAging")
+    if not re.search(r"case ColdStorageGate\.FrostAging:\s*return methodFrostAging;", mod_cs):
+        fails.append("RM_ColdStorageMod.cs: GateOpen does not map ColdStorageGate.FrostAging to methodFrostAging")
+    if "RM_ColdStorageSettings.methodFrostAging" not in aging_cs:
+        fails.append("CompColdAging.cs: does not check RM_ColdStorageSettings.methodFrostAging")
+
+    frost_root = ET.parse(os.path.join(HERE, "Defs", "Seals", "Seals_Frost.xml")).getroot()
+    frost_recipes = {d.findtext("defName"): d for d in frost_root if d.tag == "RecipeDef"}
+    for rname in ("RM_WrapFrostCureMeat", "RM_WrapFrostCureRoe"):
+        rec = frost_recipes.get(rname)
+        if rec is None:
+            fails.append("Seals_Frost.xml: missing recipe %s" % rname)
+            continue
+        gates = [li.findtext("gate") for li in rec.findall("modExtensions/li") if li.get("Class") == GATE_EXT]
+        if "FrostAging" not in gates:
+            fails.append("Seals_Frost.xml: %s lacks ColdStorageGateExtension gate FrostAging" % rname)
+
+    # All six next-version switches are labelled "next version" in Keyed/ColdStorage.xml.
+    nv_keys = (
+        "RM_ColdStorage_SettingSandDry",
+        "RM_ColdStorage_SettingBrine",
+        "RM_ColdStorage_SettingCrock",
+        "RM_ColdStorage_SettingSaltCrust",
+        "RM_ColdStorage_SettingFrostAging",
+        "RM_ColdStorage_SettingUnitBuildableNextVersion",
+    )
+    for k in nv_keys:
+        if k not in keyed:
+            fails.append("Keyed/ColdStorage.xml: missing key %s" % k)
+        elif "next version" not in keyed[k].lower():
+            fails.append("Keyed/ColdStorage.xml: %s (%r) is not labelled 'next version'" % (k, keyed[k]))
+    for src_name, src_text in (("RM_ColdStorageMod.cs", mod_cs), ("CompColdAging.cs", aging_cs)):
+        for key in sorted(set(re.findall(r'"(RM_ColdStorage_\w+)"\.Translate', src_text))):
+            if key not in keyed:
+                fails.append("%s: key %s missing from Keyed/ColdStorage.xml" % (src_name, key))
     return fails
 
 

@@ -173,6 +173,11 @@
       <li>ButcherSpot</li>
     </recipeUsers>
     <researchPrerequisite>RM_ResinWork</researchPrerequisite>
+    <modExtensions>
+      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+        <gate>FrostAging</gate>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
   <RecipeDef ParentName="RM_SealRecipeBase">
@@ -206,6 +211,7 @@
     <researchPrerequisite>RM_ResinWork</researchPrerequisite>
     <modExtensions>
       <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+        <gate>FrostAging</gate>
         <hideIfIngredientEmpty>true</hideIfIngredientEmpty>
       </li>
     </modExtensions>

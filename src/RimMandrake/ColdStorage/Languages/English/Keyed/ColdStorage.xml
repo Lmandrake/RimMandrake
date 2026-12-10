@@ -50,9 +50,9 @@
   <RM_ColdStorage_SettingsMethods>Methods</RM_ColdStorage_SettingsMethods>
   <RM_ColdStorage_SettingsMethodsNote>A method switched off hides its stations and recipes. Goods already made keep their properties.</RM_ColdStorage_SettingsMethodsNote>
   <RM_ColdStorage_SettingResin>Resin sealing</RM_ColdStorage_SettingResin>
-  <RM_ColdStorage_SettingSandDry>Sand drying</RM_ColdStorage_SettingSandDry>
-  <RM_ColdStorage_SettingBrine>Brine pickling</RM_ColdStorage_SettingBrine>
-  <RM_ColdStorage_SettingCrock>Evaporative crocks</RM_ColdStorage_SettingCrock>
+  <RM_ColdStorage_SettingSandDry>Sand drying (next version)</RM_ColdStorage_SettingSandDry>
+  <RM_ColdStorage_SettingBrine>Brine pickling (next version)</RM_ColdStorage_SettingBrine>
+  <RM_ColdStorage_SettingCrock>Evaporative crocks (next version)</RM_ColdStorage_SettingCrock>
   <RM_ColdStorage_SettingsBehaviour>Behaviour</RM_ColdStorage_SettingsBehaviour>
   <RM_ColdStorage_SettingHopper>Units can feed a nutrient paste dispenser</RM_ColdStorage_SettingHopper>
   <RM_ColdStorage_SettingHopperDesc>Units built to do so act as hoppers when placed against a dispenser.</RM_ColdStorage_SettingHopperDesc>
@@ -65,6 +65,7 @@
   <RM_ColdStorage_SettingsUnits>Units</RM_ColdStorage_SettingsUnits>
   <RM_ColdStorage_SettingsUnitsNote>A unit switched off leaves the build menu; built ones keep working. Burning fuel instead of power applies after a restart.</RM_ColdStorage_SettingsUnitsNote>
   <RM_ColdStorage_SettingUnitBuildable>{0}: buildable</RM_ColdStorage_SettingUnitBuildable>
+  <RM_ColdStorage_SettingUnitBuildableNextVersion>{0} (next version): buildable</RM_ColdStorage_SettingUnitBuildableNextVersion>
   <RM_ColdStorage_SettingUnitFuel>{0}: burn {1} instead of power</RM_ColdStorage_SettingUnitFuel>
   <RM_ColdStorage_SettingUnitFuelDesc>The unit needs no power line but must be refuelled. Takes effect after a restart.</RM_ColdStorage_SettingUnitFuelDesc>
   <RM_ColdStorage_Detent>{0}: {1}</RM_ColdStorage_Detent>
@@ -80,7 +81,9 @@
   <RM_ColdStorage_BreakSealCancel>Cancel break seal</RM_ColdStorage_BreakSealCancel>
   <RM_ColdStorage_BreakSealOrder>Break the seal on {0}</RM_ColdStorage_BreakSealOrder>
   <RM_ColdStorage_ProductRuined>{0} botched the sealing: {1} spoiled into {2}.</RM_ColdStorage_ProductRuined>
-  <RM_ColdStorage_SettingSaltCrust>Salt crusting</RM_ColdStorage_SettingSaltCrust>
+  <RM_ColdStorage_SettingSaltCrust>Salt crusting (next version)</RM_ColdStorage_SettingSaltCrust>
+  <RM_ColdStorage_SettingFrostAging>Frost aging (next version)</RM_ColdStorage_SettingFrostAging>
+  <RM_ColdStorage_SettingFrostAgingDesc>Deep-cold curing for frost-aged meat and roe. Off: frost-curing recipes are hidden and items with cold aging stay as plain goods without aging.</RM_ColdStorage_SettingFrostAgingDesc>
   <RM_ColdStorage_SettingResinRate>Resin tap yield: x{0}</RM_ColdStorage_SettingResinRate>
   <RM_ColdStorage_SettingSandTemp>Sand drying needs an outdoor temperature of at least {0}</RM_ColdStorage_SettingSandTemp>
   <RM_ColdStorage_StationRoofed>Needs the open sky: something roofs it over.</RM_ColdStorage_StationRoofed>

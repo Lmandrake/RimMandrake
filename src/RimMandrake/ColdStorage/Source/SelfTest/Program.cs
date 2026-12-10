@@ -68,6 +68,7 @@ namespace RimMandrake.ColdStorage.SelfTest
             EncaseShock();
             EncasedStackSum();
             ColdAging();
+            NextVersionFrostAgingToggle();
             Console.WriteLine("coldstorage selftest: " + pass + " passed, " + fail + " failed");
             return fail == 0 ? 0 : 1;
         }
@@ -567,6 +568,22 @@ namespace RimMandrake.ColdStorage.SelfTest
             Check("inverted gate: unreadable opens", ColdStorageKernel.GateOpen(true, true, false, false, true));
             Check("inverted gate: own off closes", !ColdStorageKernel.GateOpen(false, true, true, false, true));
             Check("not inverted: same as before", ColdStorageKernel.GateOpen(true, true, true, true, false));
+        }
+
+        // 28. RIMMANDRAKE_SWITCH_COLDSTORAGE_EXTRAS_OFF_UNTIL_NEXT: frost aging has its own switch (default off);
+        // when off, ColdAgingTicks returns -1 and ColdAccrue does not advance coldTicks so Cuisine's preserved dishes
+        // carrying CompColdAging stay plain goods without aging or error.
+        private static void NextVersionFrostAgingToggle()
+        {
+            Check("frost off, seal aging on: never ages", ColdStorageKernel.ColdAgingTicks(15f, 1f, true, false) == -1);
+            Check("frost off, seal aging off: never ages", ColdStorageKernel.ColdAgingTicks(15f, 1f, false, false) == -1);
+            Check("frost on, seal aging off: paused by seal aging switch", ColdStorageKernel.ColdAgingTicks(15f, 1f, false, true) == -1);
+            Check("frost on, seal aging on: normal 15 days", ColdStorageKernel.ColdAgingTicks(15f, 1f, true, true) == 15 * 60000);
+            Check("frost on, Cuisine 5-day coodler roe ages normally", ColdStorageKernel.ColdAgingTicks(5f, 1f, true, true) == 5 * 60000);
+            Check("frost off: cold sample accrues nothing", ColdStorageKernel.ColdAccrue(100, 1000, 1250, -30f, -25f, 60000, false) == 100);
+            Check("frost off: negative coldTicks clamps to 0", ColdStorageKernel.ColdAccrue(-5, 1000, 1250, -30f, -25f, 60000, false) == 0);
+            Check("frost on: cold sample accrues normally", ColdStorageKernel.ColdAccrue(100, 1000, 1250, -30f, -25f, 60000, true) == 350);
+            Check("frost on: warm sample still pauses", ColdStorageKernel.ColdAccrue(100, 1000, 1250, -10f, -25f, 60000, true) == 100);
         }
     }
 }

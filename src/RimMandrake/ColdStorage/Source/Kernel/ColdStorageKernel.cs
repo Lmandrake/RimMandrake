@@ -613,6 +613,23 @@ namespace RimMandrake.ColdStorage
             return sum >= int.MaxValue ? int.MaxValue : (int)sum;
         }
 
+        /// <summary>RIMMANDRAKE_SWITCH_COLDSTORAGE_EXTRAS_OFF_UNTIL_NEXT: cold aging gated by the frost-aging switch.
+        /// While frost aging is off, coldTicks does not advance so items carrying CompColdAging stay plain goods.</summary>
+        public static int ColdAccrue(int coldTicks, int lastTick, int now, float temperature, float maxTemp, int maxStep, bool frostAgingOn)
+        {
+            if (!frostAgingOn)
+            {
+                return coldTicks < 0 ? 0 : coldTicks;
+            }
+            return ColdAccrue(coldTicks, lastTick, now, temperature, maxTemp, maxStep);
+        }
+
+        /// <summary>Ticks a cold-aging item needs while both frost aging and seal aging are on; -1 when either is off.</summary>
+        public static int ColdAgingTicks(float agingDays, float agingMult, bool sealAgingOn, bool frostAgingOn)
+        {
+            return AgingTicks(agingDays, agingMult, sealAgingOn && frostAgingOn);
+        }
+
         /// <summary>Cold ticks of a merged stack: stack-weighted, as <see cref="MergedSealTick"/>.</summary>
         public static int MergedColdTicks(int ticksA, int countA, int ticksB, int countB)
         {

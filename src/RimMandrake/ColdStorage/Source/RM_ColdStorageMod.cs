@@ -24,12 +24,13 @@ namespace RimMandrake.ColdStorage
         public static float agingTimeMultiplier = 1f;     // 0.25 - 4
         public static float sealFailureMultiplier = 1f;   // 0 - 3; 0 = sealed goods never ruin
 
-        // Methods: off hides the station and its recipes
+        // Methods: off hides the station and its recipes. Next-version extras default off.
         public static bool methodResin = true;
-        public static bool methodSandDry = true;
-        public static bool methodBrine = true;
-        public static bool methodEvaporativeCrock = true;
-        public static bool methodSaltCrust = true;
+        public static bool methodSandDry = false;
+        public static bool methodBrine = false;
+        public static bool methodEvaporativeCrock = false;
+        public static bool methodSaltCrust = false;
+        public static bool methodFrostAging = false;
 
         // Seals line stations
         public static float resinTapRateMultiplier = 1f; // 0 - 3; 0 = taps draw nothing
@@ -45,8 +46,13 @@ namespace RimMandrake.ColdStorage
 
         // Per unit, by defName. Disabled units leave the build menu (built ones keep working). Fuel units burn their
         // fuelAlternative instead of drawing power; that swaps the unit's comps, so it applies after a restart.
-        public static List<string> disabledUnits = new List<string>();
+        public static List<string> disabledUnits = new List<string> { "RSW_DrinksChiller" };
         public static List<string> fuelUnits = new List<string>();
+
+        public static bool IsNextVersionUnit(ThingDef def)
+        {
+            return def != null && def.defName == "RSW_DrinksChiller";
+        }
 
         public static bool UnitEnabled(ThingDef def)
         {
@@ -83,10 +89,11 @@ namespace RimMandrake.ColdStorage
             Scribe_Values.Look(ref agingTimeMultiplier, "agingTimeMultiplier", 1f);
             Scribe_Values.Look(ref sealFailureMultiplier, "sealFailureMultiplier", 1f);
             Scribe_Values.Look(ref methodResin, "methodResin", true);
-            Scribe_Values.Look(ref methodSandDry, "methodSandDry", true);
-            Scribe_Values.Look(ref methodBrine, "methodBrine", true);
-            Scribe_Values.Look(ref methodEvaporativeCrock, "methodEvaporativeCrock", true);
-            Scribe_Values.Look(ref methodSaltCrust, "methodSaltCrust", true);
+            Scribe_Values.Look(ref methodSandDry, "methodSandDry", false);
+            Scribe_Values.Look(ref methodBrine, "methodBrine", false);
+            Scribe_Values.Look(ref methodEvaporativeCrock, "methodEvaporativeCrock", false);
+            Scribe_Values.Look(ref methodSaltCrust, "methodSaltCrust", false);
+            Scribe_Values.Look(ref methodFrostAging, "methodFrostAging", false);
             Scribe_Values.Look(ref resinTapRateMultiplier, "resinTapRateMultiplier", 1f);
             Scribe_Values.Look(ref sandDryMinTemp, "sandDryMinTemp", 35f);
             Scribe_Values.Look(ref unitsActAsHoppers, "unitsActAsHoppers", true);
@@ -95,9 +102,9 @@ namespace RimMandrake.ColdStorage
             Scribe_Values.Look(ref wallUnitsAirtight, "wallUnitsAirtight", true);
             Scribe_Collections.Look(ref disabledUnits, "disabledUnits", LookMode.Value);
             Scribe_Collections.Look(ref fuelUnits, "fuelUnits", LookMode.Value);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                disabledUnits = disabledUnits ?? new List<string>();
+                disabledUnits = disabledUnits ?? new List<string> { "RSW_DrinksChiller" };
                 fuelUnits = fuelUnits ?? new List<string>();
             }
             RimMandrake.Shared.PatchApplier.AfterExpose();
@@ -114,17 +121,18 @@ namespace RimMandrake.ColdStorage
             agingTimeMultiplier = 1f;
             sealFailureMultiplier = 1f;
             methodResin = true;
-            methodSandDry = true;
-            methodBrine = true;
-            methodEvaporativeCrock = true;
-            methodSaltCrust = true;
+            methodSandDry = false;
+            methodBrine = false;
+            methodEvaporativeCrock = false;
+            methodSaltCrust = false;
+            methodFrostAging = false;
             resinTapRateMultiplier = 1f;
             sandDryMinTemp = 35f;
             unitsActAsHoppers = true;
             showClimateReadout = true;
             wallUnitsBlockLight = false;
             wallUnitsAirtight = true;
-            disabledUnits = new List<string>();
+            disabledUnits = new List<string> { "RSW_DrinksChiller" };
             fuelUnits = new List<string>();
         }
 
@@ -138,6 +146,7 @@ namespace RimMandrake.ColdStorage
                 case ColdStorageGate.Brine: return methodBrine;
                 case ColdStorageGate.EvaporativeCrock: return methodEvaporativeCrock;
                 case ColdStorageGate.SaltCrust: return methodSaltCrust;
+                case ColdStorageGate.FrostAging: return methodFrostAging;
                 default: return true;
             }
         }
@@ -188,6 +197,7 @@ namespace RimMandrake.ColdStorage
             list.CheckboxLabeled("RM_ColdStorage_SettingBrine".Translate(), ref methodBrine);
             list.CheckboxLabeled("RM_ColdStorage_SettingCrock".Translate(), ref methodEvaporativeCrock);
             list.CheckboxLabeled("RM_ColdStorage_SettingSaltCrust".Translate(), ref methodSaltCrust);
+            list.CheckboxLabeled("RM_ColdStorage_SettingFrostAging".Translate(), ref methodFrostAging, "RM_ColdStorage_SettingFrostAgingDesc".Translate());
             Slider(list, "RM_ColdStorage_SettingResinRate", ref resinTapRateMultiplier, 0f, 3f);
             list.Label("RM_ColdStorage_SettingSandTemp".Translate(sandDryMinTemp.ToStringTemperature("F0")));
             sandDryMinTemp = Mathf.Round(list.Slider(sandDryMinTemp, 15f, 50f));
@@ -214,7 +224,10 @@ namespace RimMandrake.ColdStorage
                     continue;
                 }
                 bool on = UnitEnabled(d);
-                list.CheckboxLabeled("RM_ColdStorage_SettingUnitBuildable".Translate(d.LabelCap), ref on);
+                string buildableKey = IsNextVersionUnit(d)
+                    ? "RM_ColdStorage_SettingUnitBuildableNextVersion"
+                    : "RM_ColdStorage_SettingUnitBuildable";
+                list.CheckboxLabeled(buildableKey.Translate(d.LabelCap), ref on);
                 Toggle(disabledUnits, d.defName, !on);
                 CompProperties_StorageClimate p = d.GetCompProperties<CompProperties_StorageClimate>();
                 if (p != null && p.fuelAlternative != null)

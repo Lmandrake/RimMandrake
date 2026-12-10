@@ -17,6 +17,7 @@ namespace RimMandrake.ColdStorage
         /// <summary>No switch of ours: the gate reads only <see cref="ColdStorageGateExtension.settingField"/> (another
         /// mod's switch, e.g. the Sump's tar sealing).</summary>
         External,
+        FrostAging,
     }
 
     /// <summary>

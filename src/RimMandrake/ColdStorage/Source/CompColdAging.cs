@@ -27,7 +27,8 @@ namespace RimMandrake.ColdStorage
 
         public CompProperties_ColdAging Props => (CompProperties_ColdAging)props;
 
-        public int AgingTicks => ColdStorageKernel.AgingTicks(Props.agingDays, RM_ColdStorageSettings.agingTimeMultiplier, RM_ColdStorageSettings.sealAgingEnabled);
+        public int AgingTicks => ColdStorageKernel.ColdAgingTicks(Props.agingDays, RM_ColdStorageSettings.agingTimeMultiplier,
+            RM_ColdStorageSettings.sealAgingEnabled, RM_ColdStorageSettings.methodFrostAging);
 
         public override void PostExposeData()
         {
@@ -81,6 +82,11 @@ namespace RimMandrake.ColdStorage
             {
                 return;
             }
+            if (!RM_ColdStorageSettings.methodFrostAging)
+            {
+                lastSampleTick = -1;
+                return;
+            }
             int now = Find.TickManager.TicksGame;
             if (now == lastSampleTick)
             {
@@ -88,7 +94,8 @@ namespace RimMandrake.ColdStorage
             }
             if (parent.MapHeld != null)
             {
-                coldTicks = ColdStorageKernel.ColdAccrue(coldTicks, lastSampleTick, now, parent.AmbientTemperature, Props.maxTemperature, MaxStep);
+                coldTicks = ColdStorageKernel.ColdAccrue(coldTicks, lastSampleTick, now, parent.AmbientTemperature, Props.maxTemperature, MaxStep,
+                    RM_ColdStorageSettings.methodFrostAging);
             }
             lastSampleTick = now;
             int need = AgingTicks;
@@ -115,7 +122,7 @@ namespace RimMandrake.ColdStorage
             foreach (CompColdAging c in batch)
             {
                 c.queued = false;
-                if (!c.parent.Destroyed)
+                if (!c.parent.Destroyed && RM_ColdStorageSettings.methodFrostAging)
                 {
                     CompSealed.Replace(c.parent, c.Props.agesInto);
                 }
@@ -124,6 +131,10 @@ namespace RimMandrake.ColdStorage
 
         public override string CompInspectStringExtra()
         {
+            if (!RM_ColdStorageSettings.methodFrostAging || Props.agesInto == null)
+            {
+                return null;
+            }
             int need = AgingTicks;
             string limit = Props.maxTemperature.ToStringTemperature("F0");
             if (need < 0)
