@@ -6545,6 +6545,7 @@ def _r6_burn_line(t, share=True):
     with _comp(t, "burn_line_walks_hourly"):
         _r6_shelter(t)
         _set(t, {"burnLineEnabled": True, "fireClockEnabled": True})
+        _set_ignition(t, {"movingFireEnabled": True})
         _extinguish(t)
         rearm_tick = _r6_tick(t)
         if t.session is not None:

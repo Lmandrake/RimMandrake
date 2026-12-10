@@ -318,6 +318,12 @@ def chain_checks():
         res, _ = run_fake_burn_line(V, _FakeGame(V, line, [0.01, 0.05, 0.1, 0.2, 0.3]))
         out.append(("chain: a control that never floods is UNMEASURED, never PASS",
                     res.get("burn_line_burned_share") == "UNMEASURED"))
+        g = _FakeGame(V, line, flood)
+        g.ign_settings["movingFireEnabled"] = False
+        res, _ = run_fake_burn_line(V, g)
+        out.append(("chain: even when moving fire starts off, the start and first arm use it and the control disables it",
+                    res.get("burn_line_burned_share") == "PASS"
+                    and g.wind_at_reads == [True] * (V.R6_SHARE_DAYS + 1) + [False] * V.R6_SHARE_DAYS))
         g = _FakeGame(V, line, flood, cut_hour=5)
         res, _ = run_fake_burn_line(V, g)
         out.append(("chain: an hourly watch cut short still reads the full window",

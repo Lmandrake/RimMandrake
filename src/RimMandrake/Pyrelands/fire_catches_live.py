@@ -661,9 +661,15 @@ def register(suite, V):
                         print("[fcr-check] baseline: pace %s head %.1f at %r, %d hours (cases 1)" % (
                             PACE_MIN, base["head"], bp["spark"], base["hours"]), flush=True)
                 V._independent(t)
-                # the pace-PACE_MIN pass's own log window, read before the reload; the error-line row reads it with the shipped one
-                blines = (V._log_since(t, bp["mark"]) or []) if bp.get("mark") is not None else []
-                state["base_errs"], state["base_lines"] = error_lines(blines), len(blines)
+                with V._comp(t, "fire_catches_baseline_log"):
+                    if V._live(t):
+                        lines = V._log_since(t, bp.get("mark"))
+                        errs = error_lines(lines)
+                        print("[fcr-check] baseline error lines: %d (limit 0) of %d lines read"
+                              % (len(errs), len(lines)), flush=True)
+                        if errs:
+                            V._fail("%d new baseline error line(s) in the log: %r" % (len(errs), errs[:2]))
+                V._independent(t)
             with V._comp(t, "fire_catches_stage"):
                 slow = os.environ.get(PLANT_SLOW_ENV) == "1"
                 if slow:
@@ -723,10 +729,9 @@ def register(suite, V):
             with V._comp(t, "fire_catches_no_error_line"):
                 lines = V._log_since(t, state.get("mark"))
                 if V._live(t):
-                    errs = state.get("base_errs", []) + error_lines(lines)   # both passes' windows: the baseline one kept
-                    print("[fcr-check] error lines since the marks: %d (limit 0) of %d lines read (pace-%s pass %d, shipped %d)"
-                          % (len(errs), state.get("base_lines", 0) + len(lines or []), PACE_MIN, state.get("base_lines", 0),
-                             len(lines or [])), flush=True)
+                    errs = error_lines(lines)
+                    print("[fcr-check] shipped error lines: %d (limit 0) of %d lines read"
+                          % (len(errs), len(lines)), flush=True)
                     if errs:
                         V._fail("%d new error line(s) in the log: %r" % (len(errs), errs[:2]))
         finally:

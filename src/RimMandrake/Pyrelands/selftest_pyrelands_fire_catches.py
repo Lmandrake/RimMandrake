@@ -462,7 +462,7 @@ class Game(object):
             [(W.SPARK_X, sz, -1)] if self.ungov_at is not None and h >= self.ungov_at else [])
 
 
-def run(game, env=None, reading=None):
+def run(game, env=None, reading=None, baseline_log_unreadable=False):
     out = {"verdicts": {}, "notes": [], "why": {}}
 
     class Stop(Exception):
@@ -545,13 +545,18 @@ def run(game, env=None, reading=None):
             raise Stop(v, a[-1])
         return f
 
+    def log_since(t, mark):
+        if baseline_log_unreadable and len(game.loads) == 1:
+            ns._unmeasured(t, "log window unknown: baseline mark expired")
+        return game.log
+
     chains = {}
     ns = types.SimpleNamespace(
         _teardown=lambda **k: (lambda fn: fn), _comp=lambda t, n, **k: Comp(n), _live=lambda t: True,
         _independent=lambda t: None, _load_registered_site=lambda t: (game.reload(), (1, None))[1], _on_site=lambda t: None,
         _note=lambda t, n, v: out["notes"].append((n, v)), _wait=lambda t, n: game.advance(n),
         _extinguish=lambda t: [game.sim.burn.__setitem__((z, x), game.tick) for x, z in game.put_out], _ash=lambda t, r=None: {"weather": game.weather}, _map_size=lambda t: (250, 250),
-        _plants=plants, _rs=V._rs, _log_mark=lambda t: "m", _log_since=lambda t, m: game.log,
+        _plants=plants, _rs=V._rs, _log_mark=lambda t: "m", _log_since=log_since,
         _set=lambda t, v: game.set(v), _set_ignition=lambda t, v: game.set_ignition(v),
         _session_call=lambda t, tool, **kw: t.bridge_call(tool, **kw),
         _r6_shelter=lambda t: setattr(game, "shelters", game.shelters + 1),
@@ -744,6 +749,16 @@ gm.plants_cut = True
 y = run(gm, reading=reading)
 check("planted an incomplete plant read: the stage is UNMEASURED and lights nothing", y["verdicts"].get("fire_catches_stage")
       == "UNMEASURED" and "plants unreadable" in y["why"].get("fire_catches_stage", "") and not gm.lit, (y["verdicts"], y["why"]))
+
+try:
+    unread = run(Game(), reading=reading, baseline_log_unreadable=True)
+except Exception as ex:
+    unread = {"verdicts": {}, "why": str(ex)}
+check("an expired baseline log leaves the shipped burn measurable and the baseline log owed",
+      unread["verdicts"].get("fire_catches_baseline_log") == "UNMEASURED"
+      and unread["verdicts"].get("fire_catches_burn") == "PASS"
+      and unread["verdicts"].get("fire_catches_no_error_line") == "PASS"
+      and bool(unread.get("manifest")), unread.get("why"))
 
 # ---- 4. the record
 check("validation.py registers fire_catches_and_runs", any(
