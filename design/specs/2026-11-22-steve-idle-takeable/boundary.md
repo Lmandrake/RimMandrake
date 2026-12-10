@@ -64,6 +64,14 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   the point reads MEASURED `waiting` and names the unread mods (`unread`): the waiting count is real.
 - **the-rule-alarms-to-the-conductor-log.** `ops_watch_rules.json` holds the target on `steve.idle_with_takeable_min`:
   over 30, an alarm with a fixed name, the Conductor log, and a why that names the danger and the 5.5 h.
+- **a-builder-run-holding-a-game-holds-back-the-lane.** (test `t_a_builder_run_holding_a_game_holds_back_the_lane`
+  in selftest_steve_idle_takeable.py.) While a live ledger run of the mod of an earlier stage than its open visit (the
+  builder that moved it on) holds an Arch game (the lock's `role_unit` is the run's unit), the reading's `checks` and
+  `scripts` of that mod are empty and `builder_pass` names the run's units and the checks held back: the run writes early
+  rows that reach main only when it lands, so the lane would run the same checks on the same build (FlowWorks 0.2.0
+  visit 2, 2026-12-09: 39 checks twice, over-measure alarm). The visit's own driver, an ended run, a run holding no game
+  and a lock that could not be read hold nothing back (the last says `builder_pass_unread`). Not promised: a job already
+  queued or running, or a gap between the builder's two games.
 
 ## ROUTING PROMISES (each one is owed a test of the same name in selftest_steve_visit_feed.py)
 

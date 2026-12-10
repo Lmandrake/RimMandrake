@@ -8052,7 +8052,25 @@ def _aut(rows, mod):
     return any(r["mod"] == mod and r.get("aut") for r in rows)
 
 
-def ingame_testq(root, facts, holds):
+def builder_pass_units(st, mod, locks):
+    """-> (units, why): the units of `mod`'s live ledger runs of an EARLIER stage than the visit (the builder or fixer run
+    that moved the mod on and still goes) that hold an Arch game now (the lock's role_unit is the run's unit), or why the
+    locks could not be read ([] and why: the caller sends as before, and says so). Such a run is writing early rows, which
+    reach origin/main only when it lands; the lane's visit feed reads main, so it would run the same checks on the same
+    build (FlowWorks 0.2.0 visit 2, 2026-12-09: 39 checks twice). The visit's own driver (stage in_game) holds games for
+    the checks that carry no testq block; it holds back nothing."""
+    runs = [r for r in (((st or {}).get("mods") or {}).get(mod) or {}).get("ledger_runs") or []
+            if isinstance(r, dict) and r.get("unit") and not r.get("ended") and r.get("stage") != "in_game"]
+    if not runs:
+        return [], None
+    bad = [l for l in locks or [] if not isinstance(l, dict) or l.get("state") == "UNKNOWN" or l.get("code") == 2]
+    if bad:
+        return [], "; ".join(str(l.get("cause") or l.get("state") or l)[:160] for l in bad if isinstance(l, dict)) or "a lock is unreadable"
+    held = {l.get("role_unit") for l in locks or [] if l.get("state") == "HELD" and l.get("role_unit")}
+    return sorted(r["unit"] for r in runs if r["unit"] in held), None
+
+
+def ingame_testq(root, facts, holds, st=None, locks=None):
     """-> {mod: entry} for every in-game mod this tick read (the reading's `ingame_testq` block; page
     design/specs/2026-11-22-steve-idle-takeable/boundary.md): visit, opened, owed, blocked, held (the owner's hold),
     hold_unreadable, ran_in_visit (testq checks with a row in this visit's own folder) and checks {id: [chains]}: the
@@ -8085,6 +8103,12 @@ def ingame_testq(root, facts, holds):
                         "blocked": list(f.get("blocked") or []), "held": bool(h),
                         "hold_unreadable": bool(h and h.get("unreadable")), "ran_in_visit": sorted(ran & tq),
                         "checks": waiting, "scripts": scripts}
+            units, bp_why = builder_pass_units(st, mod, locks)
+            if bp_why:
+                out[mod]["builder_pass_unread"] = bp_why
+            elif units and (waiting or scripts):      # its early rows are not on main yet: the lane waits for them
+                out[mod]["builder_pass"] = {"units": units, "held_back": sorted(set(waiting) | set(scripts))}
+                out[mod]["checks"], out[mod]["scripts"] = {}, {}
             if tt is None:
                 out[mod]["error"] = "version/test_table.json: %s" % terr
                 continue
@@ -8787,7 +8811,12 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             rd["pipeline_pause"]["said"].append(x)
     rd["voids"] = RV.status_lines(st, record)
     try:    # in-game checks owed to SteveDesktop and the Arch drivers (ops_watch reads this block)
-        rd["ingame_testq"] = ingame_testq(root, facts, holds)
+        try:
+            import game_lock as GL
+            locks = fx["game_locks"]() if callable(fx.get("game_locks")) else GL.query_all(pipe=False)
+        except Exception as e:      # noqa: BLE001  locks not read: the checks wait as before, and the entry says so
+            locks = [{"state": "UNKNOWN", "code": 2, "cause": "game locks: %s: %s" % (type(e).__name__, e)}]
+        rd["ingame_testq"] = ingame_testq(root, facts, holds, st=st, locks=locks)
     except Exception as e:      # noqa: BLE001  this reading failing never costs the tick; ops_watch reads UNMEASURED
         rd["ingame_testq_error"] = "%s: %s" % (e.__class__.__name__, str(e))
     try:    # a DIVERGING stage is a Needs Conductor line; it pauses nothing (maturation_convergence.py)

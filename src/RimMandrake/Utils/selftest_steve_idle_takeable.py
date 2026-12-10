@@ -183,6 +183,53 @@ def t_the_dispatch_reading_names_each_waiting_check():
           "the-dispatch-reading-names-each-waiting-check: the owner's hold is carried (%s)" % ((b or {}).get("Hx")))
 
 
+def t_a_builder_run_holding_a_game_holds_back_the_lane():
+    """FlowWorks 0.2.0 visit 2, 2026-12-09: the mod's builder run (ledger run of stage offline_build, unit U) ran the 49 changed
+    checks as early rows on ArchBig/ArchSmall from 19:42 to 20:55, rows that reach origin/main only when it lands (20:50), while
+    the lane's visit feed read the same 49 as waiting and ran 39 of them on Steve1 at the same build: 39 checks measured
+    twice. A live ledger run of an EARLIER stage that holds an Arch game (its unit is the lock's role_unit) is writing early
+    rows: the reading names its checks as held back, not waiting."""
+    import maturation_dispatch as MD
+    import control
+    control.init(os.environ["RM_CONTROL_DB"])
+    root = TMP / "root_bp"
+    tests = {"a": {"kind": "live", "stage": "6", "testq": {"chains": ["ca"], "by": "testq_blocks.py"}},
+             "b": {"kind": "live", "stage": "6", "testq": {"chains": ["cb"], "by": "testq_blocks.py"}}}
+    wjson(root / "design" / "concepts" / "Fx" / "version" / "test_table.json", {"tests": tests})
+    wjson(os.environ["RM_OWNER_HOLD_FILE"], {"holds": []})
+    f_in = {"stage": "in_game", "visit": 2, "opened": "2026-12-09T19:34:00-08:00", "owed": "run", "blocked": [],
+            "to_run": ["a", "b"], "testq": ["a", "b"], "live_units": []}
+    U = "rm-detached-bench-rimmandrake-autobuild-fx-1"
+
+    def runs(**kw):
+        r = {"run": "run-1", "unit": U, "item": "AUTOBUILD_FX", "at": 1.0, "stage": "offline_build"}
+        r.update(kw)
+        return {"mods": {"Fx": {"ledger_runs": [r]}}}
+
+    def lock(unit=U, state="HELD", game="a"):
+        return {"game": game, "state": state, "code": 75 if state == "HELD" else 0, "role_unit": unit}
+
+    def read(st, locks):
+        return MD.ingame_testq(str(root), {"Fx": dict(f_in)}, {}, st=st, locks=locks).get("Fx") or {}
+
+    got = read(runs(), [lock(), lock(None, "FREE", "b")])
+    check(got.get("checks") == {} and got.get("builder_pass") == {"units": [U], "held_back": ["a", "b"]},
+          "builder-run-holds-back-the-lane: its unit holds an Arch game: no check waits, both are held back (%s)" % (got,))
+    for what, st, locks in (
+            ("the run holds no game now", runs(), [lock(None, "FREE")]),
+            ("another unit holds the game", runs(), [lock("rm-detached-bench-other-2")]),
+            ("the run is of the in-game stage (the visit's own driver)", runs(stage="in_game"), [lock()]),
+            ("the run has ended", runs(ended=2.0), [lock()]),
+            ("no ledger run", {"mods": {"Fx": {}}}, [lock()])):
+        got = read(st, locks)
+        check(got.get("checks") == {"a": ["ca"], "b": ["cb"]} and not got.get("builder_pass"),
+              "builder-run-holds-back-the-lane: %s: both checks still wait (%s)" % (what, got.get("checks")))
+    got = read(runs(), [{"game": "a", "state": "UNKNOWN", "code": 2, "cause": "the lock is unreadable"}])
+    check(got.get("checks") == {"a": ["ca"], "b": ["cb"]} and "unreadable" in str(got.get("builder_pass_unread")),
+          "builder-run-holds-back-the-lane: a lock that could not be read sends as before and says so (%s)" % (
+              got.get("builder_pass_unread"),))
+
+
 # ------------------------------------------------------------------------------------------------ the ops_watch side
 def t_idle_or_filler_with_takeable_waiting_alarms():
     # (1) today: braked, nothing running, 34 waiting, the last real job 5.5 h ago
@@ -392,7 +439,7 @@ def t_an_owner_pause_is_quiet():
 
 
 def main():
-    for t in (t_an_owner_pause_is_quiet, t_the_dispatch_reading_names_each_waiting_check, t_idle_or_filler_with_takeable_waiting_alarms,
+    for t in (t_an_owner_pause_is_quiet, t_the_dispatch_reading_names_each_waiting_check, t_a_builder_run_holding_a_game_holds_back_the_lane, t_idle_or_filler_with_takeable_waiting_alarms,
               t_nothing_takeable_is_quiet, t_commissioned_or_takeable_work_is_busy, t_could_not_look_is_unmeasured,
               t_the_rule_alarms_to_the_conductor_log):
         try:
