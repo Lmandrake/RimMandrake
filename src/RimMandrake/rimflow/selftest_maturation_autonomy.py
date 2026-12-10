@@ -895,8 +895,17 @@ def due_grant_checks(root):
         json.dump(dst, f)
     before = open(sp, "rb").read()
 
+    landed_states = []
+    stage_path = Path(sp)
+    landing_failure = RuntimeError("land.sh exited 1")
+
     def no_land(subject, paths):
-        raise RuntimeError("land.sh exited 1")
+        landed_states.append(json.loads(stage_path.read_bytes())["status"])
+        raise landing_failure
+
+    def land(subject, paths):
+        landed_states.append(json.loads(stage_path.read_bytes())["status"])
+        return "PUBLISHED abc1234 " + paths[0]
 
     def fake_release(d, why):
         with open(os.path.join(d, "stage.json"), "w") as f:
@@ -904,13 +913,14 @@ def due_grant_checks(root):
     try:
         A.release_and_land(root, "P", now=CLOCK, land=no_land, release=fake_release)
         raised = False
-    except Exception:       # noqa: BLE001
-        raised = True
-    ok(hasattr(A, "release_and_land") and raised and open(sp, "rb").read() == before,
-       "due grant: a failed landing puts stage.json back")
-    ok(hasattr(A, "release_and_land") and A.release_and_land(
-        root, "P", now=CLOCK, land=lambda s, p: "PUBLISHED abc1234 " + p[0], release=fake_release)
-       == "PUBLISHED abc1234 design/concepts/P/stage.json", "due grant: the landing names the concept's stage.json")
+    except RuntimeError as exc:
+        raised = exc is landing_failure
+    ok(raised and landed_states == ["ready"] and stage_path.read_bytes() == before,
+       "due grant: a failed landing sees a ready stage.json and restores its original bytes")
+    out = A.release_and_land(root, "P", now=CLOCK, land=land, release=fake_release)
+    ok(out == "PUBLISHED abc1234 design/concepts/P/stage.json" and landed_states[-1:] == ["ready"]
+       and json.loads(stage_path.read_bytes())["status"] == "ready",
+       "due grant: a successful landing sees and preserves the concept's ready stage.json")
     shutil.rmtree(os.path.join(root, "design", "concepts", "P"), ignore_errors=True)
 
 
