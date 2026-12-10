@@ -28,6 +28,8 @@ A list item's cmd: check that names a pipeline tool newer than the verified poin
 Same cause reaches list-item outcome checks: a check cmd:python3 <pipeline tool> reads 'could not look' (file not found) in the lane while the runner clone's verified pointer predates the tool. Read verified_pointer.py show and tip-check/reading.json first; if only the pointer lags and its named breaks pass on main, repair nothing and check whether the need already holds on origin/main (2026-12-10: visit_fix_reads.py at 55753b6c06, pointer b8c434fe053d).
 
 The same lag also blinds the lane's outcome checks: a check whose tool landed after the pointer prints 'No such file' in /home/mandrake/rm/dispatch (git status there shows the tool as D) and reads could-not-look for ticks on end, while the same check holds in a fresh clone. Test 'git merge-base --is-ancestor <tool's add commit> <pointer sha>' before repairing the check.
+
+A list-effect check of the form cmd:python3 <tool> reads exit 2 'No such file' in ~/rm/dispatch on Archmagi when <tool> is newer than the verified pointer: 'verified_pointer.py show' lists the tool as '(held absent)'. The check itself is sound; read it in a clone level with origin/main, and the lane sees it once the tip check moves the pointer.
 item: RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/clone-landing-commits/SKILL.md
