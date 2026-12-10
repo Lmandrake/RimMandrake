@@ -8546,3 +8546,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`, `polish.md`, and `src/RimMandrake/rimflow/selftest_repair_at_refusal.py` whole alongside `resolve_landings`, `landing_wait`, `cert_rerun_decide`, and `_tick` in `src/RimMandrake/rimflow/maturation_dispatch.py`. Verified `boundary_check.py` covers `23 of 23` promises (RC=0), `code_review_status.py check src/RimMandrake/rimflow/form_fault.py` reads CLEAN (`23/23`), and `selftest_repair_at_refusal.py` passes `0 failed` (RC=0) both standalone and under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`. Verified `cert-refusal-waits-for-repair-landing` caches non-True landings once before `decide()` via `resolve_landings`, holds `cert_rerun_decide` from booking `"did not hold"` or owing a second repair while waiting, and books the fault/repair once the fixed code lands; the leaked temp dirs and `RM_CARDS_LOOK_STORE` isolation note are already recorded in `polish.md` (no live files written). Marked both files clean at `578b4cdfe1b` (7 left of 2444 matched before next sync).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE list-dispatch (2 files)   Thu Dec 10 13:08:25 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-23-list-dispatch/boundary.md`, `polish.md`, and `src/RimMandrake/rimflow/selftest_list_dispatch.py` whole. Verified `boundary_check.py` covers `76 of 76` promises (RC=0), `selftest_list_dispatch.py` passes (`selftest_list_dispatch: PASS (0 fail)`, RC=0) under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`, and `code_review_status.py check src/RimMandrake/rimflow/list_dispatch.py` reads CLEAN across all 28 boundary pages (RC=0). Verified test isolation (`own_dir_for_run`, isolated `RM_LIST_DISPATCH_DIR`/`RM_WORK_BUNDLE_DIR`/`RM_DISPATCHER_STATE`, `_SM.own_world`, and unresolvable `run_host.HOSTS`), including `t_a_host_row_carries_its_load_and_machine_line` (`host_load`, `host_facts`, `machine_reading`, codex fallback, and unread `None`). Marked both files clean at `81eb3f89122` (5 left of 2444 matched before next sync).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
