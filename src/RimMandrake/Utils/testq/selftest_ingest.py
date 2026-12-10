@@ -356,7 +356,7 @@ def peer_dirty_checks():
 
 
 def crash_checks():
-    """A record whose ingest raises (a rimflow call timing out) is retried and counted like a returned error; it
+    """A rimflow timeout leaves the record pending without spending a try, even one try short of the limit. It
     neither stops the records after it nor crashes ingest.py - a crash there failed the unit every tick, so no record
     ever reached its last try and the fill line after it never ran (the rig idled)."""
     import ingest as I
@@ -366,6 +366,8 @@ def crash_checks():
         os.makedirs(os.path.join(tmp, "done"))
         boom, fine = done_rec(ITEM), done_rec(None)
         boom["job"]["id"], fine["job"]["id"] = "A_boom", "B_fine"
+        prior_tries = I.MAX_TRIES - 1
+        boom["ingest_pending"] = {"tries": prior_tries, "last": 0, "error": "verify refused: no item"}
         for rec in (boom, fine):
             S.dump(rec, os.path.join(tmp, "done", rec["job"]["id"] + ".json"))
 
@@ -382,8 +384,10 @@ def crash_checks():
         a = json.load(open(os.path.join(tmp, "done", "A_boom.json")))
         b = json.load(open(os.path.join(tmp, "done", "B_fine.json")))
         check(rc == 0, "an ingest_one that raises does not crash ingest.py: %s" % rc)
-        check("crash: TimeoutExpired" in (a.get("ingest_pending") or {}).get("error", ""),
-              "the raising record is pending a retry with its crash counted: %s" % a.get("ingest_pending"))
+        pending = a.get("ingest_pending") or {}
+        check("ingested" not in a and pending.get("tries") == prior_tries
+              and "crash: TimeoutExpired" in pending.get("error", ""),
+              "a timeout leaves the record pending without spending its last try: %s" % a)
         check("ingested" in b, "the record after it is still ingested")
     finally:
         I.T.QHOME, I.ingest_one = saved[0], saved[1]
