@@ -535,6 +535,14 @@ def census(root, mod, sites_k=3, faults=(), only_files=(), extra_roots=(), folde
             base[c] = r
             log("baseline rc=%s %5.1fs labels=%d %s" % (r["rc"], r["seconds"], len(r["labels"]), c))
         rec["baseline"] = {c: {k: v for k, v in r.items() if k != "output"} for c, r in base.items()}
+        # a blind command turns every plant that no other command reads red into COULD NOT LOOK, so no file could read
+        # UNGUARDED: stop here, not after days of plants (FlowWorks 2026-12-10: 7 of 145 blind, 1.5 h on plant 1)
+        blind = [c for c, r in base.items() if r["rc"] is None or (r["rc"] != 0 and not r["labels"])]
+        if blind:
+            rec.update(state=CNL, why="blind at the baseline (red with no FAIL label, or no exit), so no plant could "
+                                      "read SURVIVED: %s" % "; ".join("%s (rc %s: %s)" % (c, base[c]["rc"],
+                                                                                       base[c]["tail"]) for c in blind))
+            plants = []
         for p in plants:
             log("plant %s (%s)" % (p["id"], ", ".join(p["files"])))
             pristine = {}

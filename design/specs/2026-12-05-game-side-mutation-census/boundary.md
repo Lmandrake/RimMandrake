@@ -35,6 +35,9 @@ The question: which game-side C# files of a mod can hold a fault that no offline
 - **The baseline.** Each command runs once on the unplanted copy and keeps its exit code and its `FAIL` labels (a line
   that starts with `FAIL` or `ERROR`, up to its first colon that ends a word, with an `(rc=N)` dropped; unittest's
   `FAIL: test_x (mod.Case)` is kept whole).
+- **A blind baseline stops the census.** A command whose baseline is red with no `FAIL` label, or did not exit, is
+  blind: every plant it would read can only read COULD NOT LOOK, so no file can read UNGUARDED. The census then plants
+  nothing and returns COULD NOT LOOK, naming each blind command with its exit and last line, and writes no record.
 - **A plant.** By default one plant for each game-side file: up to `--sites` (default 3) operator flips spread evenly
   over the file's code (`==`/`!=`, `<=`/`>`, `>=`/`<`, `&&`/`||`, `true`/`false`; never in a comment, a string, a
   character, a preprocessor line or an `operator` declaration). With `--faults`, each given patch is one plant
@@ -141,6 +144,8 @@ The question: which game-side C# files of a mod can hold a fault that no offline
   `.git` changes (the census's own `git status` passes `--no-optional-locks`).
 - **the-copy-and-its-build-stage-are-under-the-storage-root.** By default each command runs in a folder under the
   storage root's `scratch/mutation_census` with `WINBUILD_ROOT` in that folder, and the folder is gone after.
+- **a-blind-baseline-stops-the-census-before-any-plant.** A fixture whose second command exits 1 with no `FAIL`
+  label reads COULD NOT LOOK naming that command, with no plant read and no copy left.
 - **a-stopped-census-leaves-no-copy.** A `run` stopped by SIGTERM exits non-zero and leaves no copy.
 - **show-prints-the-census-line.** `report_cards.py show <Mod>` prints the `game-side census:` line under the Offline
   build card, and its exit code does not change for it.

@@ -437,6 +437,21 @@ def t_a_stopped_census_leaves_no_copy():
     return ok, "copy made %s rc %s left %s out %s" % (made, p.returncode, left, out[-300:])
 
 
+def t_a_blind_baseline_stops_the_census_before_any_plant():
+    # Archmagi 2026-12-10: 7 of FlowWorks' 145 baseline commands were blind (red with no FAIL label, or past the hang
+    # guard), so every plant could only read COULD NOT LOOK; the census ran 1.5 hours on its first plant of 250
+    root = fixture("blind")
+    write(root, "src/RimMandrake/FixMod/other_check.py", "import sys\nprint('no such file')\nsys.exit(1)\n")
+    git(root, "commit", "-qam", "blind")
+    rec = census(root)
+    ok = (rec.get("state") == MC.CNL and "python3 src/RimMandrake/FixMod/other_check.py" in (rec.get("why") or "")
+          and not any(p.get("reading") for p in rec.get("plants", [])) and "baseline" in rec
+          and not [x for x in os.listdir(os.path.join(_TMP, "scratch")) if x.startswith(MOD + "-")])
+    return ok, "state %s why %s readings %s scratch %s" % (rec.get("state"), rec.get("why"),
+                                                          [p.get("reading") for p in rec.get("plants", [])],
+                                                          os.listdir(os.path.join(_TMP, "scratch")))
+
+
 def main():
     tests = (t_game_side_files_name_the_game, t_sites_skip_comments_strings_and_operator_declarations,
              t_a_plant_flips_spread_sites, t_offline_commands_drop_the_parts_of_a_whole,
@@ -445,7 +460,8 @@ def main():
              t_the_record_round_trips, t_show_prints_the_census_line,
              t_the_copy_holds_the_sibling_folders_the_mod_build_reads,
              t_the_copy_holds_all_of_src_with_media_linked, t_the_copy_answers_git_from_the_clones_objects,
-             t_the_copy_and_its_build_stage_are_under_the_storage_root, t_a_stopped_census_leaves_no_copy)
+             t_the_copy_and_its_build_stage_are_under_the_storage_root, t_a_stopped_census_leaves_no_copy,
+             t_a_blind_baseline_stops_the_census_before_any_plant)
     failed = 0
     try:
         for t in tests:
