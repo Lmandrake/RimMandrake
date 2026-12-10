@@ -23,7 +23,8 @@
   "C_SPEED": "T_SPEED_READING",
   "C_RATE": "T_RATE_READING",
   "C_LOG": "T_LOG_CLEAN",
-  "C_STUMPS_NOT_TREES": "T_STUMPS_NOT_TREES"
+  "C_STUMPS_NOT_TREES": "T_STUMPS_NOT_TREES",
+  "C_COMMAND_LEAVES_PEN": "T_COMMAND_LEAVES_PEN"
  },
  "checks_with_no_bar": {},
  "stage3_build_list": [
@@ -393,6 +394,21 @@
    "new": true,
    "item": "RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE",
    "check": "C_STUMPS_NOT_TREES"
+  },
+  "T_COMMAND_LEAVES_PEN": {
+   "id": "T_COMMAND_LEAVES_PEN",
+   "kind": "offline",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py",
+   "observes": "Offline, the mod holds a postfix on Pawn.FenceBlocked (read by RimWorld 1.7's gate and path grid) and one on AnimalPenUtility.NeedsToBeManagedByRope (read by vanilla's handlers), each false only while the animal's command is active and each switched by commandsEnabled: a commanded roamer walks out through its pen gate and is not roped back until the command ends (found live in Stage 6 visit 1, sc_command_yard).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py",
+    "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py",
+   "new": true,
+   "item": "RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE",
+   "check": "C_COMMAND_LEAVES_PEN"
   }
  },
  "bars": [
@@ -483,13 +499,16 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_command_yard"
+    "sc_command_yard",
+    "T_COMMAND_LEAVES_PEN"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "scope": "approved",
-   "offline_decides": [],
+   "offline_decides": [
+    "T_COMMAND_LEAVES_PEN"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_decider_runnable_today": true,
@@ -526,14 +545,16 @@
    "proves_at": "6",
    "decides": [
     "sc_command_yard",
-    "T_STUMPS_NOT_TREES"
+    "T_STUMPS_NOT_TREES",
+    "T_COMMAND_LEAVES_PEN"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "scope": "approved",
    "offline_decides": [
-    "T_STUMPS_NOT_TREES"
+    "T_STUMPS_NOT_TREES",
+    "T_COMMAND_LEAVES_PEN"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -812,7 +833,8 @@
    "proves_at": "6",
    "decides": [
     "sc_command_yard",
-    "T_STUMPS_NOT_TREES"
+    "T_STUMPS_NOT_TREES",
+    "T_COMMAND_LEAVES_PEN"
    ],
    "supports": [
     "T_SPEED_READING",
@@ -820,7 +842,8 @@
     "sc_whole_season"
    ],
    "offline_decides": [
-    "T_STUMPS_NOT_TREES"
+    "T_STUMPS_NOT_TREES",
+    "T_COMMAND_LEAVES_PEN"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -834,14 +857,17 @@
    "kind": "experience",
    "proves_at": "6",
    "decides": [
-    "sc_command_yard"
+    "sc_command_yard",
+    "T_COMMAND_LEAVES_PEN"
    ],
    "supports": [
     "T_SPEED_READING",
     "T_LOG_CLEAN",
     "sc_whole_season"
    ],
-   "offline_decides": [],
+   "offline_decides": [
+    "T_COMMAND_LEAVES_PEN"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_decider_runnable_today": true,
@@ -985,13 +1011,16 @@
    "kind": "experience",
    "proves_at": "6",
    "decides": [
-    "sc_whole_season"
+    "sc_whole_season",
+    "T_COMMAND_LEAVES_PEN"
    ],
    "supports": [
     "T_LOG_CLEAN",
     "LOOK_STAGE8"
    ],
-   "offline_decides": [],
+   "offline_decides": [
+    "T_COMMAND_LEAVES_PEN"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_decider_runnable_today": true,

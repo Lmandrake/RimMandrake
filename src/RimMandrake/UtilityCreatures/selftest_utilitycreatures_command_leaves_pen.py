@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""T_COMMAND_LEAVES_PEN (bars clear_trees, inv_cutter_ordered_cut, dig_pit, inv_digger_ordered_pit, whole_utility): a
+roamer under a command walks out through its pen's gate and is not roped back until the command ends.
+
+RimWorld 1.7 reads Pawn.FenceBlocked (not ShouldAvoidFences) in Building_Door.PawnCanOpen, so a patch of
+ShouldAvoidFences alone leaves the gate shut to a commanded roamer; and vanilla's handlers rope every roamer for which
+AnimalPenUtility.NeedsToBeManagedByRope is true, which drops a command in progress (in-game visit 1, sc_command_yard:
+the penned feller stood at its gate in its fell job for 20,000 ticks; the digger was roped into the pen with its pit
+undug, end reason OtherJob).
+
+The mod's source holds a postfix on Pawn.FenceBlocked and one on AnimalPenUtility.NeedsToBeManagedByRope, each turning
+the answer false only while the animal's command is active, and each switched by commandsEnabled.
+
+    python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py
+"""
+import glob
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "Source")
+
+
+def strip_cs_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def patch_class(text, target_re):
+    """The body of the class carrying a [HarmonyPatch] whose target matches target_re, or None."""
+    for m in re.finditer(r"\[HarmonyPatch\(([^\]]*)\)\]\s*(?:\[[^\]]*\]\s*)*public static class (\w+)\s*\{", text):
+        if re.search(target_re, m.group(1)):
+            start, depth, i = m.end(), 1, m.end()
+            while depth and i < len(text):
+                depth += {"{": 1, "}": -1}.get(text[i], 0)
+                i += 1
+            return m.group(0) + text[start:i]
+    return None
+
+
+def main():
+    text = "\n".join(strip_cs_comments(open(p, encoding="utf-8").read())
+                     for p in sorted(glob.glob(os.path.join(SOURCE, "*.cs"))))
+    bad, cases = [], 0
+    for name, target in (("Pawn.FenceBlocked", r"typeof\(Pawn\),\s*nameof\(Pawn\.FenceBlocked\),\s*MethodType\.Getter"),
+                         ("AnimalPenUtility.NeedsToBeManagedByRope",
+                          r"typeof\(AnimalPenUtility\),\s*nameof\(AnimalPenUtility\.NeedsToBeManagedByRope\)")):
+        cases += 1
+        body = patch_class(text, target)
+        if body is None:
+            bad.append("no Harmony patch of %s" % name)
+            continue
+        if "PatchFeature" not in body or "commandsEnabled" not in body:
+            bad.append("the %s patch is not switched by commandsEnabled" % name)
+        if "HasActiveCommand" not in body or not re.search(r"__result\s*=\s*false", body):
+            bad.append("the %s patch does not turn the answer false while a command is active" % name)
+    print("METRICS[command_leaves_pen]: cases_read=%d worst_faults=%d limit=0" % (cases, len(bad)))
+    for b in bad:
+        print("FAIL:", b, file=sys.stderr)
+    return 0 if not bad else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -660,7 +660,8 @@ def sc_command_yard(S, plant=None):
         if sf.get("pen") != "none" and _in(*map(int, sf["pos"].split(",")), pen_box):
             back = sf
             break
-    S.claim("clear_trees.back_in_pen", back is not None, "the feller back in its pen: %s" % (back or _state(b, fel["nid"])))
+    S.claim("clear_trees.back_in_pen", left_pen and back is not None,
+            "left the pen %s; back in its pen: %s" % (left_pen, back or _state(b, fel["nid"])))
 
     # Changed FlowWorks dig-depth setting: the ordered cell reaches the colonist depth of that setting.
     prior = _call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get", field="maxDigDepth").get("value")

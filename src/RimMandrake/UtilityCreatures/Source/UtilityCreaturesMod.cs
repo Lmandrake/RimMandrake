@@ -183,6 +183,55 @@ namespace RimMandrake.UtilityCreatures
 	}
 
 	/// <summary>
+	/// R_COMMAND_LEAVES_PEN, the gate: RimWorld 1.7's Building_Door.PawnCanOpen and the path grid read Pawn.FenceBlocked,
+	/// not ShouldAvoidFences, so a commanded roamer stood at its shut pen gate (in-game visit 1). FenceBlocked is false
+	/// while the command is active and vanilla's again the moment it ends.
+	/// </summary>
+	[HarmonyPatch(typeof(Pawn), nameof(Pawn.FenceBlocked), MethodType.Getter)]
+	[PatchFeature("Command opens the pen gate", typeof(UtilityCreaturesSettings), nameof(UtilityCreaturesSettings.commandsEnabled))]
+	public static class RM_Patch_CommandOpensPenGate
+	{
+		[HarmonyPostfix]
+		public static void Postfix(Pawn __instance, ref bool __result)
+		{
+			if (!__result || !UtilityCreaturesSettings.commandsEnabled || __instance == null)
+			{
+				return;
+			}
+			CompUtilityCreature comp = __instance.TryGetComp<CompUtilityCreature>();
+			if (comp != null && comp.HasActiveCommand)
+			{
+				__result = false;
+			}
+		}
+	}
+
+	/// <summary>
+	/// R_COMMAND_LEAVES_PEN, the handlers: vanilla's handlers rope every roamer that AnimalPenUtility.NeedsToBeManagedByRope
+	/// names, and the rope job dropped a command in progress (in-game visit 1: the digger roped into the pen, its pit
+	/// undug). While its command is active the animal is not rope-managed; when the command ends, the handlers take it
+	/// back to its pen.
+	/// </summary>
+	[HarmonyPatch(typeof(AnimalPenUtility), nameof(AnimalPenUtility.NeedsToBeManagedByRope))]
+	[PatchFeature("Handlers wait for the command", typeof(UtilityCreaturesSettings), nameof(UtilityCreaturesSettings.commandsEnabled))]
+	public static class RM_Patch_HandlersWaitForCommand
+	{
+		[HarmonyPostfix]
+		public static void Postfix(Pawn pawn, ref bool __result)
+		{
+			if (!__result || !UtilityCreaturesSettings.commandsEnabled || pawn == null)
+			{
+				return;
+			}
+			CompUtilityCreature comp = pawn.TryGetComp<CompUtilityCreature>();
+			if (comp != null && comp.HasActiveCommand)
+			{
+				__result = false;
+			}
+		}
+	}
+
+	/// <summary>
 	/// Bar given_up / inv_interrupted_dropped: when any other job takes an animal mid-command
 	/// (hunger, sleep, fleeing danger, downed, mental state, etc.), the command is dropped and
 	/// the animal shows why via floating text and its inspect line. Reloading a save does not
