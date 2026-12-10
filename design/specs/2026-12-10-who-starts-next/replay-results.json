@@ -719,7 +719,7 @@
     ],
     "gaps": [
       "Start time is the latest known request time for journalled starts; earlier denied requests are not journalled.",
-      "Review loop records have unit start seconds in filenames; scans are modelled independent, although the loop can also take close-gating fresh reads.",
+      "Review loop records have unit start seconds in filenames; missing per-session dependency facts are class C, never E.",
       "Recorded loads are exogenous. Counterfactual CPU consumption, completion times, account samples at each request and freeze load relief are not measured.",
       "Each load sample offers one admission opportunity per machine; the replay compares order, not throughput.",
       "Observed review durations can be shifted to modeled starts for cgroup-effect diagnostics; the diagnostic does not change recorded loads or predict provider survival."
@@ -756,13 +756,13 @@
       },
       "rm-gemini-outside-reviewer-1796864046": {
         "at": 1796864348.5141122,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
       "rm-gemini-outside-reviewer-1796864946": {
         "at": 1796864992.7051864,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
@@ -774,7 +774,7 @@
       },
       "rm-gemini-outside-reviewer-1796865846": {
         "at": 1796866295.765836,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
@@ -792,25 +792,25 @@
       },
       "rm-gemini-outside-reviewer-1796866746": {
         "at": 1796868252.2534509,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
       "rm-gemini-outside-reviewer-1796867646": {
         "at": 1796868905.0214722,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
       "rm-gemini-outside-reviewer-1796868547": {
         "at": 1796869559.1799693,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
       "rm-gemini-outside-reviewer-1796869447": {
         "at": 1796870206.508206,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
@@ -822,7 +822,7 @@
       },
       "rm-gemini-outside-reviewer-1796870347": {
         "at": 1796870853.6680377,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
@@ -846,7 +846,7 @@
       },
       "rm-gemini-outside-reviewer-1796871247": {
         "at": 1796873466.0154274,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
@@ -857,8 +857,14 @@
         "why": "the host has a free Claude slot and its live plan account has room"
       },
       "rm-gemini-outside-reviewer-1796872148": {
+        "at": 1796874125.5666971,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796873048": {
         "at": 1796874789.0229144,
-        "rank": "E",
+        "rank": "C",
         "machine": "Archmagi",
         "why": "ordered to Gemini and this machine has room"
       },
@@ -1290,7 +1296,6 @@
       }
     },
     "waiting": [
-      "rm-gemini-outside-reviewer-1796873048",
       "rm-gemini-outside-reviewer-1796873948",
       "rm-gemini-outside-reviewer-1796874848",
       "rm-gemini-outside-reviewer-1796875749",
@@ -1349,7 +1354,7 @@
     ],
     "gaps": [
       "Start time is the latest known request time for journalled starts; earlier denied requests are not journalled.",
-      "Review loop records have unit start seconds in filenames; scans are modelled independent, although the loop can also take close-gating fresh reads.",
+      "Review loop records have unit start seconds in filenames; missing per-session dependency facts are class C, never E.",
       "Recorded loads are exogenous. Counterfactual CPU consumption, completion times, account samples at each request and freeze load relief are not measured.",
       "Each load sample offers one admission opportunity per machine; the replay compares order, not throughput.",
       "Observed review durations can be shifted to modeled starts for cgroup-effect diagnostics; the diagnostic does not change recorded loads or predict provider survival."
@@ -1363,67 +1368,34 @@
     },
     "freeze_diagnostic": {
       "label": "historical schedule, no predicted load relief or provider survival",
-      "events": [
-        {
-          "at": 1796914456,
-          "verb": "freeze",
-          "unit": "rm-gemini-outside-reviewer-1796914456",
-          "machine": "Archmagi",
-          "ok": true,
-          "why": "offline recorded-schedule diagnostic"
-        },
-        {
-          "at": 1796922558,
-          "verb": "freeze",
-          "unit": "rm-gemini-outside-reviewer-1796922558",
-          "machine": "Archmagi",
-          "ok": true,
-          "why": "offline recorded-schedule diagnostic"
-        },
-        {
-          "at": 1796923458,
-          "verb": "freeze",
-          "unit": "rm-gemini-outside-reviewer-1796923458",
-          "machine": "Archmagi",
-          "ok": true,
-          "why": "offline recorded-schedule diagnostic"
-        },
-        {
-          "at": 1796925258,
-          "verb": "freeze",
-          "unit": "rm-gemini-outside-reviewer-1796925258",
-          "machine": "Archmagi",
-          "ok": true,
-          "why": "offline recorded-schedule diagnostic"
-        }
-      ]
+      "events": []
     }
   },
   "freeze_wait_comparison": [
     {
       "wait_s": 60,
-      "freeze_count": 4,
-      "first_freeze": 1796914456
+      "freeze_count": 0,
+      "first_freeze": null
     },
     {
       "wait_s": 146,
-      "freeze_count": 4,
-      "first_freeze": 1796914456
+      "freeze_count": 0,
+      "first_freeze": null
     },
     {
       "wait_s": 300,
-      "freeze_count": 4,
-      "first_freeze": 1796914456
+      "freeze_count": 0,
+      "first_freeze": null
     },
     {
       "wait_s": 600,
-      "freeze_count": 4,
-      "first_freeze": 1796914456
+      "freeze_count": 0,
+      "first_freeze": null
     },
     {
       "wait_s": 900,
-      "freeze_count": 2,
-      "first_freeze": 1796923458
+      "freeze_count": 0,
+      "first_freeze": null
     }
   ],
   "proposal_basis": {

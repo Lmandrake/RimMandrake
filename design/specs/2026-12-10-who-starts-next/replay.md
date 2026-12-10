@@ -30,21 +30,22 @@ The sample has 66 machine-open Archmagi disk readings. The observed ratio quarti
 in the window: 91 route-journal starts, 57 reviewer starts, and the waiting judge. There are 186 disk load readings
 across the two machines and additional exact load refusals from the judge record.
 
-The freeze diagnostic uses the 57 real review end receipts and the exact judge refusals. The diagnostic calls
-`waiting_starts.maintain` with fake cgroup effects. The diagnostic keeps the observed running schedule separate
+The freeze diagnostic reads the 57 real review end receipts and the exact judge refusals. The diagnostic calls
+`waiting_starts.maintain` with fake cgroup effects. No historical session has a complete dependency reading,
+so the historical sessions are C and cannot be frozen. The freeze-count comparison is unmeasured for proved E jobs. The diagnostic keeps the observed running schedule separate
 from the ordering replay's changed start times. The diagnostic predicts neither provider survival nor load relief.
 The freeze-wait comparison is in `replay-results.json`:
 
 | Wait seconds | Historical review freezes | First hypothetical freeze |
 |---:|---:|---|
-| 60 | 4 | 2026-12-10 06:54:16 PST |
-| 146 | 4 | 2026-12-10 06:54:16 PST |
-| 300 | 4 | 2026-12-10 06:54:16 PST |
-| 600 | 4 | 2026-12-10 06:54:16 PST |
-| 900 | 2 | 2026-12-10 09:24:18 PST |
+| 60 | 0 (no proved E job) | UNMEASURED |
+| 146 | 0 (no proved E job) | UNMEASURED |
+| 300 | 0 (no proved E job) | UNMEASURED |
+| 600 | 0 (no proved E job) | UNMEASURED |
+| 900 | 0 (no proved E job) | UNMEASURED |
 
-The five-minute proposal avoids freezing on the first refusal or a single retry. The five-minute wait still
-acts during the recorded multi-hour refusal. The Conductor sets all four numbers after reading this evidence.
+The five-minute proposal avoids freezing on the first refusal or a single retry. The five-minute wait expires
+during the recorded multi-hour refusal. The missing dependency readings prevent a measured choice among freeze waits. The Conductor sets all four numbers after reading this evidence.
 The proposed values are calibration choices, not a measured throughput optimum.
 
 ## Recorded sources and limits
@@ -55,9 +56,9 @@ The fixture names the exact source for each request and load. Archmagi's source 
 The reviewer end times come from systemd's ENDED receipts. The replay preserves those source references.
 
 Earlier refused requests are absent from the route journal. A start receipt is the latest known request time.
-The reviewer loop mixes independent scans and close-gating reads; treating the historical sessions as independent
-is an explicit replay assumption. The new runtime protects a review cgroup when the review calls a higher-class
-judge or fresh reader. Unread dependency facts are C. No provider call is inferred to have survived a freeze.
+The reviewer loop mixes independent scans and close-gating reads. Each historical review session has class C
+because the per-session dependency reading is missing. No historical session is guessed to be E. The new runtime checks the open fix-read queue before classing a reviewer independent. The runtime also protects
+a review cgroup when the review calls a higher-class judge or fresh reader. Unread dependency facts are C. No provider call is inferred to have survived a freeze.
 The replay holds account room and slots open to isolate ordering. Separate stays-green tests exercise each
 account line, the lane caps, the disk floor, holds, stops and the unchanged machine line for every class.
 One measured load event gives one admission opportunity per machine. The replay cannot predict throughput,

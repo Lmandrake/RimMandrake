@@ -65,13 +65,13 @@ def run(machine, room, store, argv, prompt, *, kind="", runner=subprocess.run, p
     try:
         packed = runner(["tar", "-C", room, "-cf", "-", "."], capture_output=True, timeout=CARRY_S)
         if packed.returncode:
-            return CARRY_FAILED, "", "judge_remote: the room could not be packed: %s" % (packed.stderr or b"").decode("utf-8", "replace")[:300]
+            return CARRY_FAILED, "", "judge_remote: the room could not be packed: %s" % (packed.stderr or b"").decode("utf-8", "replace")
         up = runner(_ssh(machine, "rm -rf %s && mkdir -p %s && tar -x -C %s" % (q(room), q(room), q(room))),
                     input=packed.stdout, capture_output=True, timeout=CARRY_S)
     except (OSError, subprocess.SubprocessError) as exc:
         return CARRY_FAILED, "", "judge_remote: the room could not be carried to %s: %s: %s" % (machine, type(exc).__name__, exc)
     if up.returncode:
-        return CARRY_FAILED, "", "judge_remote: the room could not be carried to %s: %s" % (machine, (up.stderr or b"").decode("utf-8", "replace")[:300])
+        return CARRY_FAILED, "", "judge_remote: the room could not be carried to %s: %s" % (machine, (up.stderr or b"").decode("utf-8", "replace"))
     # 2. the judge, in its room on that machine, with the same few variables a local judge gets
     env = "RM_JUDGE_ROOM=%s RM_JUDGE_KIND=%s CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1" % (q(room), q(kind))
     cmd = "cd %s && %s %s" % (q(room), env, " ".join(q(a) for a in argv))

@@ -228,7 +228,7 @@ def t_keeper_asks_the_router():
         return SimpleNamespace(returncode=0,stdout='',stderr='')
     with TemporaryDirectory() as t,patch.object(K,'plan',return_value=dict(at=1000,action='start',unit='rm-review',why='idle',healthy=True)):
         launch=[]
-        rc,rec=K.tick(apply=True,state_dir=t,fx=dict(waiting_policy=P,runner=runner,route=lambda req:dict(provider=None,why='class A judge waiting'),launch=lambda *a:launch.append(a)),now=1000)
+        rc,rec=K.tick(apply=True,state_dir=t,fx=dict(waiting_policy=P,items={},runner=runner,route=lambda req:dict(provider=None,why='class A judge waiting'),launch=lambda *a:launch.append(a)),now=1000)
         check.assertEqual(launch,[]);check.assertEqual(rec['status'],'waiting');check.assertEqual(rc,0)
 
 def t_designer_and_coverage_ask():
@@ -248,6 +248,19 @@ def t_designer_and_coverage_ask():
     check.assertEqual(W.rank(W.project(bundle,snap()),snap())['rank'],'A')
 
 
+def t_review_with_a_close_gate_is_not_e():
+    import outside_reviewer_keeper as K
+    import fresh_reader as FR
+    from types import SimpleNamespace
+    captured=[]
+    with TemporaryDirectory() as t,patch.object(K,'plan',return_value=dict(at=1000,action='start',unit='rm-review',why='idle',healthy=True)):
+        items={'READ_FIX':dict(state='ready',title=FR.title('a'*40,['src/RimMandrake/rimflow/work_router.py'],'maker'))}
+        K.tick(apply=True,state_dir=t,fx=dict(waiting_policy=P,items=items,
+            route=lambda req:(captured.append(req) or dict(provider=None,why='load'))),now=1000)
+    check.assertFalse(captured[0].get('independent_review'),captured[0])
+    check.assertEqual(captured[0]['kind'],'fresh_reader')
+
+
 def main():
     t_dec10_judge_precedes_later_reviews()
     t_facts_decide_class()
@@ -263,7 +276,8 @@ def main():
     t_switch_off_is_unchanged()
     t_keeper_asks_the_router()
     t_designer_and_coverage_ask()
-    print('PASS: '+str(14))
+    t_review_with_a_close_gate_is_not_e()
+    print('PASS: '+str(15))
     return 0
 
 

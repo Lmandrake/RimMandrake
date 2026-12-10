@@ -367,6 +367,30 @@ def _record_alarm(alarm_state, why, now, alarm_fn):
     return new_state, err
 
 
+def review_request(model=DEFAULT_MODEL, items=None):
+    """A generic reviewer is independent only after reading that no fix-close read is waiting."""
+    req=dict(item='outside-reviewer:Archmagi',kind='review',family=FAMILY,needs='offline',
+             provider_order='gemini',model=model,keep_model=True,pins={'machine':'Archmagi'},work='pipeline')
+    import fresh_reader as FR
+    try:
+        if items is None:
+            import model as LM
+            items=LM.replay(LM.read()).items
+        for iid,it in sorted(items.items()):
+            state=it.get('state') if isinstance(it,dict) else it.state
+            if state is None: raise ValueError('state of '+iid)
+            if state in ('done','dropped','superseded') or not FR.is_reader(it): continue
+            title=it.get('title') if isinstance(it,dict) else it.title
+            paths,sha,maker=FR.parse_title(title)
+            req.update(kind='fresh_reader',fix_kind='repair',parent_unit=maker,
+                       fix_impact={'unread':['dependencies of fix '+str(sha or iid)]})
+            return req
+        req['independent_review']=True
+    except Exception as exc:
+        req['impact']={'unread':['reviewer close-gating queue: '+str(exc)]}
+    return req
+
+
 def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None, model=DEFAULT_MODEL):
     """Run one keeper beat. -> (exit_code, record)."""
     fx = fx if fx is not None else {}
@@ -422,9 +446,7 @@ def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None
     p = fx.get("waiting_policy") if "waiting_policy" in fx else WS.policy()
     if p.get("enabled"):
         import work_router as WR
-        req = dict(item="outside-reviewer:Archmagi", kind="review", family=FAMILY, independent_review=True,
-                   needs="offline", provider_order="gemini", model=model, keep_model=True,
-                   pins={"machine":"Archmagi"}, work="pipeline")
+        req = review_request(model, fx.get("items"))
         route = fx["route"](req) if "route" in fx else WR.route_start(req, binds=True)
         if not route.get("provider"):
             rec.update(status="waiting", action="wait", why=route.get("why") or "waiting for the work router",

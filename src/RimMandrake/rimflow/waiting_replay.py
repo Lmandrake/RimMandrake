@@ -63,7 +63,7 @@ def freeze_replay(fixture, policy):
     import waiting_starts as W
     events=[]
     for r in fixture['requests']:
-        if r['kind']=='review':
+        if r['kind']=='review' and W.rank(r,{})['rank']=='E':
             events.append((r['at'],'start',r))
             if r.get('ended_at'): events.append((r['ended_at'],'end',r))
     for r in fixture.get('judge_refusals') or []:
