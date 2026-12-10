@@ -44,6 +44,8 @@ class Fake(object):
         if tool == "hang":
             time.sleep(30)
         return {"success": True, "tool": tool, "args": args, "letter": self.letter}
+    def tools(self):
+        return [{"name": "jawa/map_info"}]
     def close(self):
         pass
 
@@ -67,6 +69,7 @@ def relay(mode="ok", **kw):
 def test_relay_answers_a_call():
     b = relay()
     try:
+        assert b.tools() == [{"name": "jawa/map_info"}]
         d = b.call("rimworld/get_game_info", {"x": 1})
         assert d == {"success": True, "tool": "rimworld/get_game_info", "args": {"x": 1}, "letter": "b"}, d
         args = {"payload": "x" * (2 ** 20)}
@@ -183,6 +186,13 @@ def test_relay_env_crosses_the_take():
         assert k in names, (k, env["WSLENV"])
     assert "GABP_TOKEN" not in env, "ArchBig's relay kept another game's token"
     assert "GABP_TOKEN" not in names
+
+
+def test_scene_open_connects_through_the_platform_bridge():
+    from unittest.mock import patch
+    with patch.object(SW, "bridge", return_value="relay") as connector:
+        assert SW.RealWorld().connect("b") == "relay"
+        connector.assert_called_once_with("b")
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

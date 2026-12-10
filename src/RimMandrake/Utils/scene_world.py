@@ -235,12 +235,18 @@ class RelayBridge(object):
                 pass
         self.P = None
 
+    def tools(self):
+        return self._exchange("tools/list", {}, "tools")["tools"]
+
     def call(self, tool, args):
+        return self._exchange(tool, args, "call")
+
+    def _exchange(self, tool, args, op):
         if self.P is None or self.P.poll() is not None:
             self._kill()
             self._open()
         deadline = time.monotonic() + self.call_s
-        request = json.dumps({"op": "call", "tool": tool, "args": args}).encode("utf-8") + b"\n"
+        request = json.dumps({"op": op, "tool": tool, "args": args}).encode("utf-8") + b"\n"
         try:
             sent = self._send(request, deadline)
         except OSError as e:
@@ -294,7 +300,7 @@ def serve_relay(letter, inp, out):
             if msg.get("op") == "close":
                 break
             try:
-                send({"ok": b.call(msg.get("tool"), msg.get("args") or {})})
+                send({"ok": {"tools": b.tools()} if msg.get("op") == "tools" else b.call(msg.get("tool"), msg.get("args") or {})})
             except CallFailed as e:
                 send({"error": "CallFailed", "msg": str(e)})
             except Fault as e:
@@ -392,7 +398,7 @@ class RealWorld(object):
         return "released" if r.get("ok") else "NOT RELEASED: %s" % r.get("why")
 
     def connect(self, letter):
-        return RealBridge(letter)
+        return bridge(letter)
 
     def game_health(self, letter):
         return _import("game_watcher", HERE).read(letter)
