@@ -1,0 +1,1 @@
+{"at": "2026-12-10T18:39:30Z", "build": "sha256:05811b8fe391102443252bb18104bcdb9178f47ab9d60bf37c6540f5cb776b4e", "captures": ["lamp_row", "side_lamps"], "game": "b", "mod": "GimmeSomeSlack", "scene": "sc_wall_lamp_looks", "state": "master_off", "state_reads": ["lamp_row_looks", "side_lamp_looks"], "tick": 38}
