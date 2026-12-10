@@ -254,10 +254,17 @@
     "ref": "run rm-role-designer-1796876059",
     "stage": 3,
     "tokens": 867259
+   },
+   {
+    "at": "2026-12-10T09:13:59Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796893684",
+    "stage": 2,
+    "tokens": 329087
    }
   ],
   "reserve": 60000,
-  "spent": 13385489
+  "spent": 13714576
  },
  "coverage_releases": [
   {
@@ -830,10 +837,50 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1796876059: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T09:08:42Z",
+   "stage": 2,
+   "what": "invalidated",
+   "why": "inputs changed since stage 2 was accepted: owner; back to stage 2 (his new words to take in: OWNER:1796893606763344883)"
+  },
+  {
+   "at": "2026-12-10T09:08:43Z",
+   "stage": 2,
+   "what": "park_lifted",
+   "why": "his word on RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME lifts the ceiling park"
+  },
+  {
+   "at": "2026-12-10T09:08:43Z",
+   "stage": 2,
+   "what": "over_budget",
+   "why": "13385489 of 4000000 spent; run rm-role-designer-1796893684 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-10T09:08:43Z",
+   "stage": 2,
+   "what": "open",
+   "why": "run rm-role-designer-1796893684, stage 2, budget 3940000"
+  },
+  {
+   "at": "2026-12-10T09:14:00Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run rm-role-designer-1796893684: stage 2 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
+ "loop_since": "2026-12-10T09:08:43Z",
  "mod": "Contagion",
+ "parks": [
+  {
+   "at": "2026-12-10T04:26:29Z",
+   "by": "lift_park: OWNER:1796893606763344883 after the crossing",
+   "kind": "ceiling",
+   "lifted_at": "2026-12-10T09:08:43Z",
+   "why": "the judge-and-rework loop has spent 8795304 tokens since 2026-11-16T00:15:08Z, past its ceiling of 8000000 (2x the cap)"
+  }
+ ],
  "recovery": [],
  "results": [
   {
@@ -924,33 +971,6 @@
    "run": "rm-role-designer-1794773367",
    "stage": 1,
    "summary": "Stage 1 done: root approved as written by the owner (OWNER:1794772416196929336, 2026-11-15 ~11:55 AM PST, a_root answer (a)). The same event certifies q02 (first demonstration A) and decisions d_efa_q04/q05/q08, recorded as owner decisions. It moves the grown-limb work to Design Version 0.2.0: d_efa_q07 deleted, the five limbs and limb_removal set to scope later. Filed RIMMANDRAKE_DESIGN_CONTAGION_LIMB_COSTS_FIVE_LIMBS_WAIT (v2, Divergent, acceptance test none: tuning he judges in play)."
-  },
-  {
-   "at": "2026-11-15T20:29:36Z",
-   "inputs": {
-    "exam": null,
-    "floor": null,
-    "owner": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a",
-    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
-    "scenes": null,
-    "sheet": null,
-    "tree": null
-   },
-   "manifest": {
-    "designer.md": "2e7b332764d2380de35dd3075fb4060e707d9968fa95d29c0fa53557c2fd6f29",
-    "designer_dialogue.md": "60eedbdcfb85880d16d3b952c486b223752d9ad4b9859da3ad42de5f23778dba"
-   },
-   "outcome": "done",
-   "owner_uncited": [
-    "1794751310354805960"
-   ],
-   "quick_look": {
-    "offer": false,
-    "why": "no question goes to him this run; the staged walk for demonstration A is written as stage 3 showcase scenes"
-   },
-   "run": "rm-role-designer-1794774283",
-   "stage": 2,
-   "summary": "Stage 2 done with no ask sent. All ten contradictions resolved: c_local by his certified d_efa_q04/d_one_dash; c_canopy, c_sundash, c_dive, c_bodyprints by delegated Evidence-for-Ask calls (OWNER:1794774451598713765): Burn refuges follow the shared shade geometry, the Bloom quiets the sun dash via the existing weather factor (fix filed RIMMANDRAKE_FIX_SUNDASH_READ_WEATHER_COVER_HEAT_ALREADY_DOES), the pre-Burn Dive and Bodyprints stay in 0.1.0 per his 2026-10-16 card. The proof and doc contradictions are stage 3 work."
   },
   {
    "at": "2026-11-15T21:25:54Z",
@@ -1053,33 +1073,6 @@
    "summary": "Root validation decided without asking him: the drafted ask was struck by a fresh review because the walk's bars are NEW (never validated) and delegable under delegation_policy §2.1, and his 2026-11-15 ruling moves the one doubtful line (grown limb) to 0.2.0. Logged delegated (OWNER:1794816612487799110, evidence-for-ask), recorded as d_walk_bars_delegated. The Designer may not bind bars, so the act is filed for the Conductor as RIMMANDRAKE_VALIDATE_CONTAGION_WALK_BARS_LIMB_LINE_WAITS with its acceptance test (FAIL 3/3 on base). Once it passes and the concept is unblocked, stage 3 writes against the validated root and works the 31 coverage gaps of rm-coverage-judge-1794788108 (g27: take limb_still_grows out of the 0.1.0 tree)."
   },
   {
-   "at": "2026-11-16T09:00:51Z",
-   "inputs": {
-    "exam": "d7ab9110c711550d64ed89d60a09dbccba1545cf92100f6429e8288e8d95ea07",
-    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
-    "owner": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a",
-    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
-    "scenes": "0a5d99349d37cf82f302ef21ab2b771a524ac041d93bcd36cd50a4a78e989ba4",
-    "sheet": "e0e9a86330827203b114a0265ed56d80d9b1b4bc6ef4940b0144e6e5aab76cf3",
-    "tree": "c70f85d18e377f8aefee5015757c13698c75a8e0fccd7be5cb7659b889988f69"
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_dialogue.md": "60eedbdcfb85880d16d3b952c486b223752d9ad4b9859da3ad42de5f23778dba"
-   },
-   "outcome": "done",
-   "owner_uncited": [
-    "1794751310354805960"
-   ],
-   "quick_look": {
-    "offer": false,
-    "why": "No question goes to him: the decision is enacted, and what remains is stage-3 tree writing."
-   },
-   "run": "rm-role-designer-1794819505",
-   "stage": 2,
-   "summary": "The root-validation decision that sent the concept back is settled: the walk design/validation_walks/RimMandrake/Contagion.md is VALIDATED (db22459dac, delegated new bars under delegation_policy §2.1, grown-limb bar parked for 0.2.0 per OWNER:1794772416196929336; acceptance test PASS 3/3). No ask is sent; every contradiction carries its resolution. The gate's 'root is not VALIDATED' count is gone. What it still refuses is stage-3 work: the tree cites the old root hash, three leaves (genome_brings_tissue, limb_still_grows, walk_red_lid) cite the parked bar contagion_grown_limb_visible, and there is no coverage signature. Stage 3 re-stamps root_hash, takes limb_still_grows out of the 0.1.0 tree, fixes coverage gaps g1-g26 and g28-g31 from rm-coverage-judge-1794788108 in coverage_fixes.json, and sends g27 to the criteria fixer."
-  },
-  {
    "at": "2026-11-16T09:34:35Z",
    "outcome": "rejected",
    "run": "rm-role-designer-1794821256",
@@ -1113,7 +1106,13 @@
    ]
   },
   {
-   "at": "2026-12-10T04:26:30Z",
+   "at": "2026-12-10T09:08:42Z",
+   "outcome": "invalidated",
+   "stage": 2,
+   "why": "inputs changed since stage 2 was accepted: owner; back to stage 2 (his new words to take in: OWNER:1796893606763344883)"
+  },
+  {
+   "at": "2026-12-10T09:14:00Z",
    "inputs": {
     "exam": "5980bdb1c7dbfbbd4ab8a4da9ebaeb77f8e2f65d017a6e2763dc921ce3ec4221",
     "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
@@ -1125,32 +1124,31 @@
    },
    "manifest": {
     "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
-    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
-    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+    "designer_dialogue.md": "57cb590a87a5403719363a5ef4c5ccf1386c21cc0dea7f29b2115fee13f556a4"
    },
    "outcome": "done",
    "owner_uncited": [],
    "pinned_at": {
-    "exam": "16874443cd857c00de93f75737dc54de2c61c6f5",
-    "floor": "16874443cd857c00de93f75737dc54de2c61c6f5",
-    "root": "16874443cd857c00de93f75737dc54de2c61c6f5",
-    "scenes": "16874443cd857c00de93f75737dc54de2c61c6f5",
-    "sheet": "16874443cd857c00de93f75737dc54de2c61c6f5",
-    "tree": "16874443cd857c00de93f75737dc54de2c61c6f5"
+    "exam": "3aea8e94072aeeb2b9806f25e21ba4e1de6c37b4",
+    "floor": "3aea8e94072aeeb2b9806f25e21ba4e1de6c37b4",
+    "root": "3aea8e94072aeeb2b9806f25e21ba4e1de6c37b4",
+    "scenes": "3aea8e94072aeeb2b9806f25e21ba4e1de6c37b4",
+    "sheet": "3aea8e94072aeeb2b9806f25e21ba4e1de6c37b4",
+    "tree": "3aea8e94072aeeb2b9806f25e21ba4e1de6c37b4"
    },
    "quick_look": {
     "offer": false,
-    "why": "This run rewrote the design text only; no question is put to him, and the live walk is already offered through the scenes."
+    "why": "no question goes to him in this run; the reopen carried no design input"
    },
-   "run": "rm-role-designer-1796876059",
-   "stage": 3,
-   "summary": "Stage 3 rework. tree.json was stale on two counts: it carried old-kind leaves (experience/false_pass/red), which the writer now refuses for a mod, and its floor stamp predated the current concept_floor.json. Rewrote all 25 leaves as six-part bars under the same ids (scenes' requirements still bind), walk_red_lid as the one whole bar, with 8 checks, 13 rules and 9 argued meetings; concept_tree.py write PASS, lint (Gate A) PASS, showcases accepted (4). Scope follows his rulings in record.json: the Coalescence, Grown Limbs and Helix trade are 0.2.0 and switched off (R_scope, C_deferred_off); Repulsor, Dive and Bodyprints stay. The Designer Cleanse proposal was not applied (cleanse_plan.py check reads CHANGED_SINCE_APPROVAL). Def-read leaves now state player experiences, with def reads in sees and checks. sheet.md: every bar on a does line; floor and advisory tags moved off it. plan.md: stale Coalescence/limb lines corrected, offline simulation answer and Early look line added. record.json: owner_elsewhere_reviewed (7) and old_rulings_reviewed (2, homed in R_naming). The root-validation return in the packet is settled: the walk was validated at db22459dac (d_walk_bars_delegated), and coverage_fixes.json already claims the 25 gaps of the latest verdict rm-coverage-judge-1794821839; the 1794788108 gaps were claimed by run rm-role-designer-1794819648."
+   "run": "rm-role-designer-1796893684",
+   "stage": 2,
+   "summary": "Stage 2 reopened only because the Conductor's ceiling-release act (OWNER-shard event 1796893606763344883, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS, no words of his) landed on the concept item. Taken in as decision d_ceiling_release_2026_12_10 (CONDUCTOR:1796893606763344883): spend and pacing only, no design change. No ask is sent (all answered or struck); every core contradiction (c_dive, c_canopy, c_local, c_sundash) stays resolved. The tree, sheet, scenes and floor are unchanged since stage 3 was accepted tonight (rm-role-designer-1796876059), so stage 3 should close on a lint-and-validate pass with no rework. Pipeline defect observed: a Conductor release note filed on the item reopens stage 2 and erases the accepted stage 3 result, against the release's own words 'stage 4 once'; filed as a lesson."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 3,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }
