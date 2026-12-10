@@ -196,6 +196,7 @@
   "src/RimMandrake/rimflow/maturation_autonomy.py::chain_owed::or-empty": 2,
   "src/RimMandrake/rimflow/maturation_autonomy.py::coverage_stopped::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_autonomy.py::designer_chain::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation_autonomy.py::designer_hold::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_autonomy.py::designer_state::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_autonomy.py::designer_unit::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_autonomy.py::exam_gate::or-empty": 1,
@@ -1019,6 +1020,9 @@
   ],
   "src/RimMandrake/rimflow/maturation_autonomy.py::designer_chain::except-returns-empty": [
    "RARE (failed-before-reads an-unreadable-dispatcher-state-or-schedule): None also means under the cap: the row reads designer_wait, role_launch.chain_ask still refuses at the launch (state.json written atomically)"
+  ],
+  "src/RimMandrake/rimflow/maturation_autonomy.py::designer_hold::except-returns-empty": [
+   "NOT A COLLAPSE: None names no wait, so the row stays 'waiting on nothing running' and the stall alarm still rings (selftest_maturation_autonomy designer_hold_checks)"
   ],
   "src/RimMandrake/rimflow/maturation_autonomy.py::designer_state::except-returns-empty": [
    "RARE (failed-before-reads an-unreadable-concept-stage): None for absent and unreadable alike; _designer_lane says designer_unreadable, but final_stop/coverage_stopped see no stop first (stage.json written temp + os.replace)"
