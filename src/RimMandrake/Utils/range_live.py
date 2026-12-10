@@ -53,6 +53,7 @@ def input_hash(root, mod, spec):
     paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py', 'stage_map.py', 'scene_stations.py'))
     paths.add(root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools' / 'JawaBenchRangeTools.cs')
     paths.add(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs')
+    paths.add(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs')
     if mod == 'Ignition':
         paths.add(root / 'src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py')
     # Stable logical names, so two clones read the same fingerprint.

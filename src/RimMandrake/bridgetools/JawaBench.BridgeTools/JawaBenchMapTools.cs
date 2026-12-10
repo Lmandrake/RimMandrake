@@ -1111,7 +1111,7 @@ namespace JawaBench.BridgeTools
 
                         // GenSpawn.Spawn below does WipeExistingThings(..., Vanish) itself.
                         var t = ThingMaker.MakeThing(td, useStuff);
-                        if (fac != null) t.SetFactionDirect(fac);
+                        if (fac != null && td.CanHaveFaction) t.SetFactionDirect(fac);
                         if (setQ)
                         {
                             var cq = t.TryGetComp<CompQuality>();
