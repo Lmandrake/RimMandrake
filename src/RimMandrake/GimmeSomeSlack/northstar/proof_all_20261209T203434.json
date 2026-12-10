@@ -1,0 +1,816 @@
+{
+ "mod": "GimmeSomeSlack",
+ "script": "proof_all.py",
+ "tier": "UNMATCHED",
+ "mode": "live",
+ "started": "2026-12-09T20:34:34",
+ "no_shots": true,
+ "rows": [
+  {
+   "id": "P1_fresh_map",
+   "status": "PASS",
+   "class": "SITE",
+   "detail": {
+    "fresh": false,
+    "mapMode": "save",
+    "start": true,
+    "programState": "Playing",
+    "map": {
+     "sizeX": 250,
+     "sizeZ": 250,
+     "mapBiome": "AridShrubland",
+     "longitude": -8.651216
+    },
+    "wait_s": 0.1,
+    "wait": "reached map_ready after 0.0s",
+    "siteSave": {
+     "save": "RM_TestSite_calm_v3",
+     "load_s": 4.9,
+     "ready_s": 7.7,
+     "verified": true,
+     "problems": []
+    }
+   },
+   "block": "preflight"
+  },
+  {
+   "id": "P2_tier_running_startup_log_clean",
+   "status": "FAIL",
+   "class": "MOD",
+   "detail": {
+    "running": 22,
+    "mod_on": true,
+    "assembly_matches": 1,
+    "modSettingsEntries": [
+     "RimMandrake: Gimme Some Slack"
+    ],
+    "modHandles": 2,
+    "startupErrorsNamingMod": [
+     "2026-12-09 20:23:24.912 ERROR [Verse] XML error: <placingDraggableDimensions>2</placingDraggableDimensions> doesn't correspond to any field in type ThingDef. Context: <ThingDef ParentName=\"BuildingBas"
+    ],
+    "warnPlusEntries": 83,
+    "sanity_RimBridge_line_seen": true,
+    "startupLogSource": "Player.log"
+   },
+   "block": "preflight"
+  },
+  {
+   "id": "P3_probes_site_pinned_region_empty",
+   "status": "PASS",
+   "class": "SITE",
+   "detail": {
+    "channels": {
+     "cord": true,
+     "aerial": true
+    },
+    "weatherLocked": true,
+    "local_hour_before": 6,
+    "pinned_noon": true,
+    "nonColonistsDestroyed": 0,
+    "hostileBuildingsDestroyed": [],
+    "fogTriggersDisarmed": {
+     "found": 0,
+     "byDef": {},
+     "destroyed": 0,
+     "left": 0,
+     "verified": true,
+     "error": null
+    },
+    "fogTriggersAfterQuiet": {
+     "found": 0,
+     "byDef": {},
+     "destroyed": 0,
+     "left": 0,
+     "verified": true,
+     "error": null
+    },
+    "hostilePawnsLeft": [],
+    "mapFogCleared": {
+     "hostilesBefore": [],
+     "foggedBefore": 0,
+     "foggedNow": 0,
+     "releasedByUnfog": [],
+     "sweepPasses": 0,
+     "hostilesAfter": [],
+     "verified": true,
+     "error": null
+    },
+    "colonistsMoved": [
+     [
+      475,
+      [
+       122,
+       108
+      ],
+      [
+       125,
+       165
+      ],
+      true
+     ]
+    ],
+    "colonistsDrafted": [
+     475,
+     478,
+     483
+    ],
+    "pawnsInRegion": [],
+    "boardPitch": "18 boards, every plot pair >= GAP 12 apart"
+   },
+   "block": "preflight"
+  }
+ ],
+ "blocks": {
+  "preflight": {
+   "wall_s": 23.8,
+   "rows": 3,
+   "raised": null,
+   "nonColonistsDestroyedFirst": null
+  }
+ },
+ "doc": "design/RimMandrake/gimmesomeslack_verification_consolidation_2026-10-05.md",
+ "bridge_run": "62848a8003cc",
+ "run_identity": {
+  "run_id": "20261209T203434",
+  "job": "proof_all",
+  "host_os": "nt",
+  "started": "2026-12-09T20:34:34",
+  "git": {
+   "source": "git",
+   "sha": "b6816b43e593f537f1299f15d759ea09418141b6"
+  },
+  "deploy_start": {
+   "mod": "GimmeSomeSlack",
+   "at": "2026-12-09T20:34:34",
+   "state": "in-sync",
+   "reason": null,
+   "src_dir": "src/RimMandrake/GimmeSomeSlack",
+   "src_hash": "8ed53eea83a4d518",
+   "deployed_hash": "8ed53eea83a4d518",
+   "n_src": 404,
+   "n_deployed": 404,
+   "n_held": 163,
+   "drift": {
+    "new": 0,
+    "changed": 0,
+    "gone": 0,
+    "sample": []
+   },
+   "dlls": [
+    {
+     "dll": "Assemblies/RimMandrakeGimmeSomeSlack.dll",
+     "sha": "3af00d6fc8b5d9be",
+     "srchash": "# project: RimMandrake/GimmeSomeSlack/Source/RimMandrake_GimmeSo"
+    }
+   ],
+   "src_dirty": false
+  },
+  "settings_files": {
+   "dir": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Config",
+   "stale_sidecar_put_back": [],
+   "found": {
+    "Mod_GimmeSomeSlack_AerialLinesMod.xml": "(no <style>: the shipped default)",
+    "Mod_GimmeSomeSlack_FireHosesMod.xml": "(no <style>: the shipped default)",
+    "Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml": "(no <style>: the shipped default)"
+   },
+   "at_end": {
+    "Mod_GimmeSomeSlack_AerialLinesMod.xml": "(no <style>: the shipped default)",
+    "Mod_GimmeSomeSlack_FireHosesMod.xml": "(no <style>: the shipped default)",
+    "Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml": "(no <style>: the shipped default)"
+   },
+   "rewritten": [],
+   "after": {
+    "Mod_GimmeSomeSlack_AerialLinesMod.xml": "(no <style>: the shipped default)",
+    "Mod_GimmeSomeSlack_FireHosesMod.xml": "(no <style>: the shipped default)",
+    "Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml": "(no <style>: the shipped default)"
+   }
+  },
+  "deploy_end": {
+   "mod": "GimmeSomeSlack",
+   "at": "2026-12-09T20:35:05",
+   "state": "in-sync",
+   "reason": null,
+   "src_dir": "src/RimMandrake/GimmeSomeSlack",
+   "src_hash": "8ed53eea83a4d518",
+   "deployed_hash": "8ed53eea83a4d518",
+   "n_src": 404,
+   "n_deployed": 404,
+   "n_held": 164,
+   "drift": {
+    "new": 0,
+    "changed": 0,
+    "gone": 0,
+    "sample": []
+   },
+   "dlls": [
+    {
+     "dll": "Assemblies/RimMandrakeGimmeSomeSlack.dll",
+     "sha": "3af00d6fc8b5d9be",
+     "srchash": "# project: RimMandrake/GimmeSomeSlack/Source/RimMandrake_GimmeSo"
+    }
+   ],
+   "src_dirty": false
+  }
+ },
+ "offline": {
+  "red": [],
+  "steps": {
+   "validation_offline": {
+    "rows": 9,
+    "not_pass": [],
+    "statuses": {
+     "O8_lamp_mast_vanilla_register": "PASS",
+     "O7_gpt_read_fixes": "PASS",
+     "O1_mod_files": "PASS",
+     "O2_settings_defaults": "PASS",
+     "O5_style_art_sane": "PASS",
+     "O6_review_round1": "PASS",
+     "O3_core_selftest": "PASS",
+     "O3n_selftest_can_fail": "PASS",
+     "O4_python_oracle": "PASS"
+    },
+    "wall_s": 466.1
+   },
+   "matrix_selftest": {
+    "exit": 0,
+    "fail": [],
+    "summary": [
+     "63/63 checks passed (19 negative controls among them)"
+    ],
+    "wall_s": 9.7
+   },
+   "human_review_plan": {
+    "exit": 0,
+    "tail": [
+     "layout ok: 31 stations (1-11 style gallery) + art board M + free area; key sheet -> /home/mandrake/rm/runs/clones/RIMMANDRAKE_PROVE_OBS_REPORT_ON_A_KEPT_GSS_RESULT.det/Transient/mc_human_review"
+    ],
+    "wall_s": 0.2
+   },
+   "selftest_human_review": {
+    "exit": 0,
+    "tail": [
+     "41/41 checks passed"
+    ],
+    "wall_s": 0.2
+   },
+   "selftest_proof_all": {
+    "exit": 0,
+    "tail": [
+     "settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}"
+    ],
+    "wall_s": 22.4
+   },
+   "selftest_gss_stub_art_census": {
+    "exit": 0,
+    "tail": [
+     "PASS"
+    ],
+    "wall_s": 0.5
+   },
+   "selftest_gss_statics_census": {
+    "exit": 0,
+    "tail": [
+     "PASS"
+    ],
+    "wall_s": 0.2
+   },
+   "design_spec": {
+    "exit": 0,
+    "tail": [
+     "wrote /mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json"
+    ],
+    "wall_s": 0.4
+   }
+  },
+  "spec_posix": "/mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json",
+  "spec_win": "D:\\ClaudeWork\\rimmandrake\\scratch\\gss_proof\\scenes_design.json",
+  "wall_s": 500.4,
+  "accepted_red": []
+ },
+ "site_save": {
+  "site": "calm",
+  "save": "RM_TestSite_calm_v3",
+  "utc": "2026-12-10T04:34:41Z",
+  "problems": [],
+  "load_s": 4.9,
+  "quietMap": {
+   "profile": "quiet_site",
+   "suite": "isolated",
+   "row": "test_site_saves_load_calm",
+   "topic": null,
+   "controls": [
+    {
+     "name": "threat_structures_cleared",
+     "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+     "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+     "readBack": {
+      "removed": [],
+      "threatsAfter": 0,
+      "kept": 0,
+      "errors": []
+     }
+    },
+    {
+     "name": "hostiles_removed",
+     "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+     "hides": "combat interactions with the mod's things",
+     "readBack": {
+      "acted": 0,
+      "residue": []
+     }
+    },
+    {
+     "name": "proximity_letters_sent",
+     "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+     "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+     "readBack": {
+      "letters": [
+       [
+        "VoidMonolith",
+        "Fallen monolith",
+        true
+       ]
+      ],
+      "unsentAfter": 0
+     }
+    },
+    {
+     "name": "modal_broker",
+     "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+     "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+     "readBack": {
+      "handled": [
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 2,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:1:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 3,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:2:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 4,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:3:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 5,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:4:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 6,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:5:4:21",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 7,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:6:4:21",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 8,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:7:4:21",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 9,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:8:4:24",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 10,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:9:4:24",
+        "closed": true,
+        "error": null
+       }
+      ],
+      "unknown": []
+     }
+    }
+   ],
+   "notSuppressed": [
+    "active quests and their parts (never ended by default: ending a quest changes the world)",
+    "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+    "existing game conditions, map/world/game components and mod tickers",
+    "hives and other pawn-spawning structures, births, egg hatching, breeders",
+    "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+    "weather transitions, fires, existing hostile behaviour"
+   ],
+   "keepDefs": [],
+   "events": [],
+   "problems": [],
+   "verify": null,
+   "arrivals": [],
+   "note": "enableStoryteller is not saved with the game: re-apply after any load"
+  },
+  "sky": {
+   "weather": [
+    {
+     "after": "Clear",
+     "ok": true
+    },
+    {
+     "after": "Clear",
+     "ok": true
+    }
+   ],
+   "extinguished": 0,
+   "strayFires": 0,
+   "verified": true,
+   "error": null
+  },
+  "check": {
+   "site": "calm",
+   "utc": "2026-12-10T04:34:49Z",
+   "problems": [],
+   "map": {
+    "tile": 112579,
+    "mapId": 0,
+    "sizeX": 250,
+    "sizeZ": 250,
+    "mapBiome": "AridShrubland",
+    "outdoorTempNow": 13.9428425
+   },
+   "foggedCells": 0,
+   "triggers": 0,
+   "danger": [],
+   "ruins": 0,
+   "hostiles": [],
+   "threatStructures": [],
+   "fires": 0,
+   "weather": {
+    "current": "Clear",
+    "rainRate": 0.0
+   },
+   "colonists": [
+    [
+     "Human475",
+     false
+    ],
+    [
+     "Human478",
+     false
+    ],
+    [
+     "Human483",
+     false
+    ]
+   ],
+   "verified": true
+  },
+  "ready_s": 7.7,
+  "verified": true
+ },
+ "env": {
+  "running": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "dubwise.dubsbadhygiene.lite",
+   "owlchemist.cherrypicker",
+   "oskarpotocki.vanillafactionsexpanded.core",
+   "ray1203.simplecamerasetting",
+   "toastyman.moreritualseats",
+   "vanillaexpanded.vchemfuele",
+   "void.charactereditor",
+   "mandrake.rm.gimmesomeslack",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.hugethings",
+   "mandrake.rm.ignition",
+   "mandrake.rm.luminouspigment",
+   "mandrake.rm.biomes",
+   "mandrake.rm.patches"
+  ],
+  "running_sha256": "de1800b133d47c7f1900142e5314b1878e42c5732c325fc25a8dca7292ed42c3",
+  "assembly_matches": 1,
+  "assembly_sha256": "3af00d6fc8b5d9be36c0ffcd6cdcae5e304f13b37b43d03bbb29ad240c9d2f8c",
+  "tier": {
+   "name": null,
+   "written_for": "gimmesomeslack",
+   "source": "ModsConfig.xml activeMods",
+   "active": 22,
+   "active_equals_running": true
+  },
+  "flowworks_swim": {
+   "deepSwimEnabled": "True",
+   "swimOpenWaterEnabled": "False"
+  }
+ },
+ "mod_hash": "3f60f5c9ba8503abf84774d0b683d6c676ee26649983c4cb1d44aed448c2fd50",
+ "log_revive": {
+  "alive": true,
+  "sentinel": "[proof log sentinel] revive 1796877295305",
+  "emitted": true,
+  "why": null,
+  "cleared": true
+ },
+ "control_noise_calm": {
+  "calm": true,
+  "fogTriggers": {
+   "found": 0,
+   "byDef": {},
+   "destroyed": 0,
+   "left": 0,
+   "verified": true,
+   "error": null
+  },
+  "nonColonistsDestroyed": 0,
+  "hostileBuildingsDestroyed": [],
+  "mapFog": {
+   "hostilesBefore": [],
+   "foggedBefore": 0,
+   "foggedNow": 0,
+   "releasedByUnfog": [],
+   "sweepPasses": 0,
+   "hostilesAfter": [],
+   "verified": true,
+   "error": null
+  }
+ },
+ "control_noise": {
+  "save": "RM_gss_control_20261209203455.rws",
+  "loaded": true,
+  "loadSeconds": 3,
+  "errors": 1,
+  "distinct": [
+   "SaveableFromNode exception: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less th @ Verse.Map.get_Biome() in Assembly-CSharp.dll:token 0x6001447+0x0"
+  ]
+ },
+ "quiet_site": {
+  "profile": "quiet_site",
+  "suite": "isolated",
+  "row": "gss_proof_all",
+  "topic": null,
+  "controls": [
+   {
+    "name": "storyteller_off",
+    "what": "DebugSettings.enableStoryteller=false, threatScale 0, no big threats, incident queue cleared",
+    "hides": "storyteller-fired incidents incl. the mod's own IncidentDefs and conditions (seasonal flooding, cinderfall), pacing, threat-point scaling",
+    "readBack": {
+     "enableStoryteller": false,
+     "enableRandomMentalStates": false,
+     "enableRandomDiseases": false,
+     "logRaidInfo": true,
+     "threatScale": 0.0,
+     "allowBigThreats": false
+    }
+   },
+   {
+    "name": "random_events_off",
+    "what": "random mental states and diseases off; the Sickly trait (Immunity -1) removed from player colonists and read back, because its own disease roll obeys no DebugSettings field",
+    "hides": "mood-break and disease interactions with the mod; a row ABOUT disease or immunity must not use this control",
+    "readBack": {
+     "debug": "read back in storyteller_off readBack",
+     "diseaseTraits": {
+      "colonists": 3,
+      "removed": [],
+      "seen": {
+       "Human475": [
+        "SpeedOffset 2",
+        "Nudist 0"
+       ],
+       "Human478": [
+        "GreatMemory 0",
+        "NightOwl 0",
+        "DislikesWomen 0"
+       ],
+       "Human483": [
+        "SlowLearner 0",
+        "Industriousness 2",
+        "DislikesMen 0"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "name": "wild_spawner_off",
+    "what": "wild-animal replenishment blocked (jawa/wild_spawner_block, dead-man)",
+    "hides": "the mod's effect on ongoing wildlife arrival; mapgen wildlife is untouched",
+    "readBack": "blocked (read back)"
+   },
+   {
+    "name": "threat_structures_cleared",
+    "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+    "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+    "readBack": {
+     "removed": [],
+     "threatsAfter": 0,
+     "kept": 0,
+     "errors": []
+    }
+   },
+   {
+    "name": "hostiles_removed",
+    "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+    "hides": "combat interactions with the mod's things",
+    "readBack": {
+     "acted": 0,
+     "residue": []
+    }
+   },
+   {
+    "name": "toxic_sources_cleared",
+    "what": "toxic sources removed at setup and read back: toxic game conditions ended, ToxGas cleared, POLLUTED terrain within TOXIC_SCAN_RADIUS of every colonist repainted to its clean counterpart (Biotech pollution gives ToxicBuildup to a pawn standing on it); the receipt also counts stacked 'Forced weather' controllers",
+    "hides": "the mod's interaction with pollution, toxic fallout and tox gas near the colonists",
+    "readBack": {
+     "conditionsEnded": [],
+     "gasCleared": [
+      "ToxGas"
+     ],
+     "pollutedRepainted": 0,
+     "pollutedLeft": 0,
+     "stackedWeatherControllers": 2,
+     "unavailable": []
+    }
+   },
+   {
+    "name": "proximity_letters_sent",
+    "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+    "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+    "readBack": {
+     "letters": [
+      [
+       "VoidMonolith",
+       "Fallen monolith",
+       true
+      ]
+     ],
+     "unsentAfter": 0
+    }
+   },
+   {
+    "name": "queue_drain",
+    "what": "named queued incidents removed at every drain (default StrangerInBlackJoin: the colony-loss rescue is QUEUED by StorytellerComp_Triggered on the death and fires 180 ticks later through IncidentQueueTick, which runs even with the storyteller off)",
+    "hides": "the end-of-colony rescue; a row ABOUT that rescue must not use this control",
+    "readBack": {
+     "defs": [
+      "StrangerInBlackJoin",
+      "SeasonalFlooding"
+     ],
+     "atApply": []
+    }
+   },
+   {
+    "name": "modal_broker",
+    "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+    "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+    "readBack": {
+     "handled": [
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 13,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:10:4:18",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 14,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:11:4:18",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 15,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:12:4:18",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 16,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:13:4:18",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 17,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:14:4:21",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 18,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:15:4:21",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 19,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:16:4:21",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 20,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:17:4:24",
+       "closed": true,
+       "error": null
+      },
+      {
+       "type": "VEF.Factions.Dialog_NewFactionSpawning",
+       "window": 21,
+       "title": null,
+       "handler": "click Do nothing",
+       "target": "ui-element:18:4:24",
+       "closed": true,
+       "error": null
+      }
+     ],
+     "unknown": []
+    }
+   }
+  ],
+  "notSuppressed": [
+   "active quests and their parts (never ended by default: ending a quest changes the world)",
+   "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+   "existing game conditions, map/world/game components and mod tickers",
+   "hives and other pawn-spawning structures, births, egg hatching, breeders",
+   "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+   "weather transitions, fires, existing hostile behaviour"
+  ],
+  "keepDefs": [],
+  "events": [],
+  "problems": [],
+  "verify": null,
+  "arrivals": [],
+  "note": "enableStoryteller is not saved with the game: re-apply after any load"
+ },
+ "wall_s": 37.4,
+ "out": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_PROVE_OBS_REPORT_ON_A_KEPT_GSS_RESULT.det\\src\\RimMandrake\\GimmeSomeSlack\\northstar\\proof_all_20261209T203434.json",
+ "site_notes": [],
+ "certifiable": false,
+ "aborted": "preflight not green",
+ "quiet_site_restore": null,
+ "situational": {
+  "bland": true,
+  "companion": true,
+  "surprises": [],
+  "source": "run end, no Watch"
+ }
+}
