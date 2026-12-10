@@ -6,9 +6,9 @@ RIMMANDRAKE_ROUTE_LIVE_LOOK_TO_BRIDGE_FROM_WSL (WSL2 in NAT mode refuses 127.0.0
 look ended NO_GAME on Archmagi, 2026-12-04). The relay child here is this machine's python3 running scene_world's own
 relay loop with a fake RealBridge in place of the socket: no game, no python.exe, no network.
 """
-import inspect
 import os
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -172,10 +172,22 @@ def test_wsl_picks_the_relay_windows_the_socket():
 
 
 def test_live_look_opens_the_bridge_through_the_chooser():
+    from unittest.mock import patch
+
     import judge_beside as JB
-    src = inspect.getsource(JB.live_look)
-    assert "scene_world.bridge(" in src and "scene_world.RealBridge(" not in src, \
-        "judge_beside.live_look opens the socket itself: WSL python cannot reach it"
+
+    # Stop at bridge open so the selected game is checked without a live game or card run.
+    with tempfile.TemporaryDirectory() as store, \
+            patch.object(JB, "look_store", return_value=store), \
+            patch.object(JB, "scene_contract_at", return_value={}), \
+            patch.object(SW, "bridge", side_effect=Fault("NO_GAME", detail="offline test")) as connector:
+        try:
+            JB.live_look(".", "test-mod", "test-commit", None, None, "b", "test-scene")
+        except JB.CouldNotLook:
+            pass
+        else:
+            raise AssertionError("live look continued after bridge open failed")
+        connector.assert_called_once_with("b")
 
 
 def test_relay_env_crosses_the_take():
