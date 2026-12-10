@@ -622,6 +622,7 @@ def t_a_test_job_of_a_waiting_mod_is_not_queued_or_started():
     already pending re-read the one-mod rule; pipeline_admit.live_mod reads a mod that is not on the advancing list as
     not live (no fallback to every discovered concept). Ops jobs and --proofs jobs pass."""
     sys.path.insert(0, os.path.join(HERE, "..", "Utils", "testq"))
+    from unittest.mock import patch
     import control_settings as S
     import pipeline_admit as PA
     import testq as T
@@ -649,6 +650,14 @@ def t_a_test_job_of_a_waiting_mod_is_not_queued_or_started():
             ok(T.hold_refusal(job("Ignition")) is None, "testq submit admits Ignition's job")
             ok(T.hold_refusal(job("LeaningScrub", by=PA.OPS_REQUESTERS[0])) is None, "an Ops job passes")
             ok(T.hold_refusal(job("LeaningScrub", sel={"proofs": ["p1"]})) is None, "a --proofs job passes")
+            # An idle filler must stop at its own one-mod gate before it can pick a job.
+            with patch.multiple(T, QHOME=os.path.join(root, "testq"), switch_applies=lambda: False,
+                                pause_text_for=lambda mod: None, steve_running=lambda: [],
+                                steve_lanes=lambda: [T.STEVE]):
+                plan = T.fill_plan("LeaningScrub", n=1, cap=0, now=SMA.CLOCK)
+            ok(plan["verdict"] == "held" and "LeaningScrub" in plan["text"]
+               and "pipe set mod_pipeline.advancing" in plan["text"],
+               "testq filler refuses LeaningScrub before picking a job (read %r)" % (plan,))
             pend = [job("LeaningScrub"), job("Ignition")]
             waits = T.pending_refusals(pend)
             ok(set(waits) == {"job-LeaningScrub"} and "LeaningScrub" in waits["job-LeaningScrub"],
