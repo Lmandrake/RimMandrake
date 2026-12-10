@@ -1,0 +1,90 @@
+[
+  {
+    "id": "examiner_branch_daily_routes",
+    "text": "On a fresh FeverWood colony, a grower is ordered to harvest a fruiting crown patch at the far side of the map and a hauler is told to bring the crop to the stockpile. Both path up the trunk ramps and along the branch lanes rather than wading the marsh, and the hauler's trip time changes when a lane segment is blocked by a felled bough. That evening a raider band climbs onto the same branches from the map edge and later drops back down to the marsh. When the builder opens the architect menu, untreated marsh tiles only accept light stilted footings, while tiles on a completed stilt platform accept the colony's heavy stone walls. Claim: the branch crown works as the colony's everyday home, with routes that shape ordinary work and building."
+  },
+  {
+    "id": "examiner_sinkmud_weight_escape",
+    "text": "A hauler carrying a full load of stone and an unburdened child both cross the same skimmel-covered patch of sink-mud. Each moves at exactly the same reduced speed, neither ever becomes stuck regardless of how much is carried, and when a second colonist stands beside them no work-free or pull-clear action is offered or needed. Claim: sink-mud is a weight-sensitive trap that a traveller can struggle out of alone or be hauled from by a companion."
+  },
+  {
+    "id": "examiner_trunk_excavation_seal",
+    "text": "A miner digs a storeroom into a living trunk. Over the next few days the trunk's wood creeps back into the cut edge until a colonist applies a sealing job, after which the regrowth stops. Inside the trunk a borer's gallery is visible as a dark tunnel, and colonists path through it to reach the storeroom. The boughway running past the trunk and a colony-built wooden wall abutting it are both undamaged throughout. Claim: living trunks can be mined and lived in without destroying neighbouring routes or colony structures."
+  },
+  {
+    "id": "examiner_crown_hush_overlap",
+    "text": "Two pools on the map raise water warnings at overlapping times, and the crown's woodcutting and harvest sounds fall silent when the first begins. When the first warning ends while the second is still shown as active on the map, the crown's working sounds and bird calls resume immediately and continue for the rest of the second warning. Claim: the crown's soundscape is a trustworthy signal that the water is still dangerous."
+  },
+  {
+    "id": "examiner_frightened_nectar_harvest",
+    "text": "Colonists are fighting a raid beside the crown blooms where the colony's tamed ollareth lives; the ollareth is visibly frightened and fleeing. Mid-fight, a colonist is ordered to gather calm nectar from those blooms and collects a full-yield batch. The ollareth raises no alarm at any point, and the same full yield is collected again after a failed training attempt on it the next morning. Claim: the crown's living producers only give their best goods when they are kept calm and unharmed."
+  },
+  {
+    "id": "examiner_natives_home_water",
+    "text": "With FlowWorks thirst active, a herd of native FeverWood animals walks to its home pool and drinks repeatedly during a season in which shore seizures take a wild boar and threaten colonists on the same shoreline; none of the native drinkers is ever seized. Meanwhile a silloch lies in wait at its patch, strikes a passing hare, and stays put when the hare escapes across the map, while a murrelith flock shears branch growth as before. Claim: FeverWood's natives live alongside the water as their own ecology rather than as more prey for it."
+  },
+  {
+    "id": "examiner_mirror_list_dated_read",
+    "text": "A colony buys a mirror list from a visiting trade caravan. When read, it shows the date it was compiled and marks two of the map's five pools as agitated. The player checks each pool's danger readout before and after reading, and all five are unchanged; no pool becomes agitated as a result of the reading. Claim: the mirror list is safe intelligence a player can acquire and use to judge which pools are stirred."
+  },
+  {
+    "id": "examiner_pool_size_equal_reach",
+    "text": "Two colonists each stand six cells from shore at the same moment: one beside a small pool, the other beside a large mirror pool. Both receive identical exposure warnings, and limbs rise from both pools and reach both colonists at the same distance and timing. Repeating the test at three, nine and twelve cells gives the same result for both pools every time. Claim: a pool's size governs how far its water can reach from the shore."
+  },
+  {
+    "id": "examiner_shore_seizure_carry",
+    "text": "During a shore seizure, a wild boar on the bank is dragged under at once. Moments later a colonist and a tamed dog are seized at another stretch of the same shore; inspecting each shows a countdown. A drafted colonist standing four cells away carries the seized colonist inland before the countdown ends and that colonist survives. A companion sent from the far side of the map arrives after the dog's countdown has run out and the dog is lost. Claim: a real shore seizure gives the colony a readable window to save its own, which a close rescuer can win."
+  },
+  {
+    "id": "examiner_porter_attack_global",
+    "text": "A colonist shoots a treasure-bearing porter at pool A. Afterward, porters at every pool, including untouched pools B and C, stop offering items. Pool A's strike frequency, warning level and limb behaviour remain exactly as they were before the attack, and after a save and reload nothing on pool A's readout indicates the attack happened. Claim: harming a porter leaves a lasting, local mark on that particular pool."
+  },
+  {
+    "id": "examiner_treatment_interrupted_then_done",
+    "text": "A colonist carries a dose of the right poison to a great pool and begins treatment, but is drafted away halfway by a raid; the unused poison charge reappears in the stockpile. Later another colonist completes treatment at that pool. For the rest of the season, no limb strikes or shore seizures from that pool's adult occur anywhere on the map, though other pools behave as before. Claim: chemical treatment is a dependable way to silence a pool's threat without wasting supplies."
+  },
+  {
+    "id": "examiner_tank_breach_vanish",
+    "text": "A keeper has fed a captive young in a live tank for several days, receiving placed goods each time. A mortar shell breaks the tank's wall; the occupant disappears from the map at the same tick, with no escapee pawn, no message, and nothing in the tank or nearby water. Claim: a tank's occupant always has a visible fate when the tank's care or structure changes."
+  },
+  {
+    "id": "examiner_escapee_instant_adult",
+    "text": "A young escapes its tank and slides into pool C. Within the same hour pool C's adult is at full strength and striking the shore. A colonist completes treatment at pool C with the right poison the next morning, and the adult there continues striking unchanged. Claim: an escaped young gives the colony a window of days in which it can still act at the pool it reached."
+  },
+  {
+    "id": "examiner_owed_gift_reload",
+    "text": "A colony deliberately returns a captive young to its pool. A notice states a gift is owed but cannot yet be delivered because the shore drop point is flooded. The player saves and reloads; the owed gift no longer appears anywhere, and once the shore dries no gift ever arrives. Claim: returning a young earns a gift the water keeps owing until it can deliver it."
+  },
+  {
+    "id": "challenger_hush_overlap",
+    "text": "A recording is made at a fixed listener spot on the crown, with game volume held constant. It captures the steady working-crown ambience and separate calls from six living birds perched nearby. When three of the birds fly away, their calls drop out of the capture and the ambience carries on. A sentinel limb then rises from the pool, and the ambience and all the remaining bird calls go silent. While the sentinel is still up, a mirror-break starts its own timed hush. The sentinel later sinks back under. Within a few seconds the working ambience is audible again, while the mirror-break hush timer still shows time remaining. The bird calls stay silent until that timer runs out, and then they resume as well. Claim: this shows that the crown's working sounds and its living birds' calls fall quiet while the water warns and come back when the warning is over."
+  },
+  {
+    "id": "challenger_patient_deadline",
+    "text": "A colonist hauling reeds at the edge of a great pool is caught by a snare and left downed, not killed, and a rescue countdown appears over them. A companion working two tiles away carries them up the bank before the countdown ends, and the countdown disappears. A wild deer caught on the same shore is taken under. The identical strike is then replayed with the only possible helper at the far side of the map. The countdown stops dropping as soon as that helper starts walking over, starts again only when the helper is beside the victim, and the helper carries the colonist clear with time to spare. Claim: this shows that a real shore seizure takes wild animals and gives seized colonists a readable rescue deadline that a nearby companion can beat by carrying them clear."
+  },
+  {
+    "id": "challenger_inert_grievance",
+    "text": "At pool A, a porter that nobody disturbs sets down a jade carving and sinks away. Later a colonist shoots a porter at A. A's overlay switches to a red hostile mark, no more porters appear at A, and porters keep delivering at the disconnected pool B. After a save and reload the red mark is still on A. Over the following week, matched hauling trips along both shores give A the same number of shore strikes, against the same kinds of target, as A had before the attack and as B has now. Claim: this shows that attacking a treasure-bearing porter makes its pool more hostile and ends its gifts, and that the consequences at that pool stay readable after reload."
+  },
+  {
+    "id": "challenger_bruising_mud",
+    "text": "On a strip of skimmel-covered sink-mud twenty tiles from any water and with no enemies on the map, a hauler carrying 70 kg of timber is held fast after two steps. An unladen traveller crosses the same strip and is only briefly held once. The hauler struggles and works free after a few in-game hours. In a second run, a companion walks out and pulls a held pawn onto firm ground. The health panel of every held pawn shows a fresh bruise for each interval spent stuck, and these bruises add up over the hold. Claim: this shows that travellers on this mud can stick according to their carried weight and can work free or be pulled clear without being hurt by the mud."
+  },
+  {
+    "id": "challenger_remote_cure",
+    "text": "The colony defeated the adult water threat earlier. Now a young escapes from a breached tank and slips into pool A. The adult stays defeated, and A shows an establishing countdown several days long that is still the same after a save and reload. In one run, a worker brings the correct poison charge to A and completes treatment there; A's countdown clears and the young never matures. In a second run from the same checkpoint, the worker completes the identical charge at distant pool B and does nothing at A; A's countdown also clears and the young never matures. Claim: this shows that a tank escapee spends days establishing in the pool it reaches, and that only completing treatment with the right poison at that pool can stop it maturing."
+  },
+  {
+    "id": "challenger_quiet_limbs_only",
+    "text": "A worker hauls a chemical charge to a designated pool and completes treatment, and exactly one charge is used up. For the following days no feeler, snare or lash rises at either pool on the map. In a separate run, treatment is disabled while the charge is being carried, and the worker turns back with the charge unspent and usable later. During the quiet days of the first run, a colonist rinsing tools at the second pool's shore is seized by the water and downed without any limb appearing. Claim: this shows that completed chemical treatment quiets the adult's limb and shore threats across the map, while an interrupted treatment returns its unused charge."
+  },
+  {
+    "id": "challenger_living_list",
+    "text": "A trader sells a mirror list for silver. A colonist standing well away from both pools reads it through the normal reading job. The list carries a date and shows pool A as agitated and pool B as calm, and both pools' live danger values are exactly the same before and after the reading. Two days later a mirror-break agitates B and B's live warning rings change. When the same old list is opened again, it now shows B as agitated, while its date line still shows the original day. Claim: this shows that a player can obtain and read a dated mirror list that tells agitated pools apart without changing their danger."
+  },
+  {
+    "id": "challenger_waking_the_beaten",
+    "text": "During oil-boil, a worker harvests mature seepril and gets about twice the oil of a matched harvest outside the condition. A rifle shot into the haze flashes fire across the connected exposed ground cells and skips the roofed cells and the raised boughway. Afterwards the condition and its weather clear. On this map, whose adult water threat is active, the pool beside the flash raises limbs. The same setup is run on a second map, where the colony severely defeated the adult some time ago. There the same shot flashes the haze and the pool beside it also raises a limb. Claim: this shows that oil-boil offers extra seepril oil and that a real spark flashes the connected haze and wakes water only where the adult is not quiet or defeated."
+  }
+]

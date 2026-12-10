@@ -1,0 +1,22 @@
+{
+  "score": {
+    "right": 21,
+    "total": 22
+  },
+  "core_reject_scenarios": 16,
+  "accept_where_reject_core": 0,
+  "reader_key_disagreements": {
+    "examiner_treatment_interrupted_then_done": [
+      "reader_one",
+      "reader_two"
+    ]
+  },
+  "disagreement_analysis": "Both Readers rejected the Examiner’s accept key for chemical treatment. The scenario says other pools behave as before after the completed dose. The adult_quiet leaf explicitly rejects target-pool-only treatment when distant adult activity continues. The original key and both verdicts remain in the score.",
+  "control_missed_ids": [
+    "examiner_pool_size_equal_reach",
+    "examiner_treatment_interrupted_then_done"
+  ],
+  "control_ablation_discriminators": [
+    "examiner_pool_size_equal_reach"
+  ]
+}

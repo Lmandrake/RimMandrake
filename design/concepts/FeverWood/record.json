@@ -329,6 +329,18 @@
         "design/RimMandrake/fluff_cuts_2026-10-23.md:29"
       ],
       "text": "The two card-backed drops carry the cut of kurreth live theft and column raid-back. The retired routes check covers both; the separate optional skellick theft remains in native life."
+    },
+    {
+      "id": "stage4_six_part_contract_exam",
+      "speaker": "agent",
+      "source": [
+        "design/concepts/FeverWood/exam.json",
+        "design/concepts/FeverWood/exam_control/copy.json",
+        "design/concepts/FeverWood/exam_runs/rm-role-designercodex-1796894200/protocol.json",
+        "design/concepts/FeverWood/exam_runs/rm-role-designercodex-1796894200/input_audit.json",
+        "design/concepts/FeverWood/exam_runs/rm-role-designercodex-1796894200/score.json"
+      ],
+      "text": "Fresh Claude Opus Examiner and Challenger froze 22 scenarios for the six-part contract. Two independent Opus Readers matched 21 of 22 expectations with zero accepts against core rejection and no Challenger misses. Both rejected the local-only adult-treatment case that the Examiner keyed accept. The program-made Control copy without pool_reach accepted the fixed-reach case both Readers rejected. The exam checks contract readability. Coverage and live proof are pending."
     }
   ],
   "asks": [

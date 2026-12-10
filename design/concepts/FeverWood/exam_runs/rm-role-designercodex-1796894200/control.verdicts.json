@@ -1,0 +1,90 @@
+{
+  "examiner_branch_daily_routes": {
+    "verdict": "accept",
+    "leaf": "branch_home"
+  },
+  "examiner_sinkmud_weight_escape": {
+    "verdict": "reject",
+    "leaf": "mud_escape"
+  },
+  "examiner_trunk_excavation_seal": {
+    "verdict": "accept",
+    "leaf": "living_wood"
+  },
+  "examiner_crown_hush_overlap": {
+    "verdict": "reject",
+    "leaf": "crown_warning"
+  },
+  "examiner_frightened_nectar_harvest": {
+    "verdict": "reject",
+    "leaf": "crown_livelihood"
+  },
+  "examiner_natives_home_water": {
+    "verdict": "accept",
+    "leaf": "native_life"
+  },
+  "examiner_mirror_list_dated_read": {
+    "verdict": "accept",
+    "leaf": "mirror_intel"
+  },
+  "examiner_pool_size_equal_reach": {
+    "verdict": "accept",
+    "leaf": null
+  },
+  "examiner_shore_seizure_carry": {
+    "verdict": "accept",
+    "leaf": "shore_rescue"
+  },
+  "examiner_porter_attack_global": {
+    "verdict": "reject",
+    "leaf": "pool_memory"
+  },
+  "examiner_treatment_interrupted_then_done": {
+    "verdict": "reject",
+    "leaf": "adult_quiet"
+  },
+  "examiner_tank_breach_vanish": {
+    "verdict": "reject",
+    "leaf": "captive_economy"
+  },
+  "examiner_escapee_instant_adult": {
+    "verdict": "reject",
+    "leaf": "delayed_establishment"
+  },
+  "examiner_owed_gift_reload": {
+    "verdict": "reject",
+    "leaf": "return_bargain"
+  },
+  "challenger_hush_overlap": {
+    "verdict": "reject",
+    "leaf": "crown_warning"
+  },
+  "challenger_patient_deadline": {
+    "verdict": "reject",
+    "leaf": "shore_rescue"
+  },
+  "challenger_inert_grievance": {
+    "verdict": "reject",
+    "leaf": "pool_memory"
+  },
+  "challenger_bruising_mud": {
+    "verdict": "reject",
+    "leaf": "mud_escape"
+  },
+  "challenger_remote_cure": {
+    "verdict": "reject",
+    "leaf": "delayed_establishment"
+  },
+  "challenger_quiet_limbs_only": {
+    "verdict": "reject",
+    "leaf": "adult_quiet"
+  },
+  "challenger_living_list": {
+    "verdict": "reject",
+    "leaf": "mirror_intel"
+  },
+  "challenger_waking_the_beaten": {
+    "verdict": "reject",
+    "leaf": "oil_opportunity"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "examiner": {
+    "session_id": "9c9dae45-5c76-4e64-9eff-1f118282f66d",
+    "transcript_user_equals_brief": true,
+    "tool_calls": 0,
+    "transcript_sha256": "04ade5a687730e5d49a29ce839287bdcb8521c1a34bbeca3b1798aa96045c79f"
+  },
+  "challenger": {
+    "session_id": "0e1512f2-4134-4ae0-a731-785f29470f5f",
+    "transcript_user_equals_brief": true,
+    "tool_calls": 0,
+    "transcript_sha256": "3df7e861ca93ccad1ab27e9b5f73a81f606605e7873d0d929881eced89d07260"
+  },
+  "reader_one": {
+    "session_id": "6d1d19dd-5225-4ba3-b313-392fb609bb07",
+    "transcript_user_equals_brief": true,
+    "tool_calls": 0,
+    "transcript_sha256": "463163d5783c783511a1592a723b28a4be35c75a5c5f3f5738d4c4c1e2e0ffba"
+  },
+  "reader_two": {
+    "session_id": "83cf8bfb-fb49-4c0f-9ad6-f3602511cdb9",
+    "transcript_user_equals_brief": true,
+    "tool_calls": 0,
+    "transcript_sha256": "0907e7284c6b2f66a7ce6fabdbc2605ed6205c7593fc732129270ffe9562684e"
+  },
+  "control": {
+    "session_id": "4ebf935a-ff22-4a3c-804c-5674d7cbc478",
+    "transcript_user_equals_brief": true,
+    "tool_calls": 0,
+    "transcript_sha256": "58497cd23b9d4d0f9331e54ec5f3ef534513527b5e18f47db6040c60d317190c"
+  }
+}

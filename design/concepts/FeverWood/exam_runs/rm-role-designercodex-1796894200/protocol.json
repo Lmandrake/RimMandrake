@@ -1,0 +1,96 @@
+{
+  "run": "rm-role-designercodex-1796894200",
+  "frozen_inputs": {
+    "exam": "2cb1850019cef3606230d04cc32c003a34ad30fb402c46a765837a0bde298f4a",
+    "floor": "787d2e4623ce778b3df1cd96048d895b0adb4d89e0384bcff1169a42f0e76c2c",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "854d4197f2c1aa01564219e21751ab07bf20065d78e431ccca70382672ee785c",
+    "scenes": "98f89bf74a3e134593ff36a92959f3cd0d01903fe1d5b0369434d465335e9845",
+    "sheet": "2bde3839aa647be9a72c9d2fa9add96c5a0b51a3d835d869d23a0d51c70e9288",
+    "tree": "08b29515e3274732ae974ad9f3a6545f1b3113de3b092ff92a8f869f4c3a82f1"
+  },
+  "author": "rm-role-designercodex-1796892301",
+  "model": "opus",
+  "effort": "high",
+  "boundary": "Fresh processes, safe mode, no tools, strict empty MCP. Scenarios and expectations are held out from design and the key is withheld from the two Readers and Control. The Control gets the program-produced ablation.",
+  "inputs_by_role": {
+    "Examiner": [
+      "sheet.md"
+    ],
+    "Challenger": [
+      "sheet.md",
+      "tree.json"
+    ],
+    "Reader One": [
+      "sheet.md",
+      "tree.json",
+      "scenario IDs and texts"
+    ],
+    "Reader Two": [
+      "sheet.md",
+      "tree.json",
+      "scenario IDs and texts"
+    ],
+    "Control": [
+      "exam_control/sheet.md",
+      "exam_control/tree.json",
+      "scenario IDs and texts"
+    ]
+  },
+  "scenarios_hash": "769c00737e18c25acbac6b042ee186fcb0d25c1557d18fae3c747cb243327913",
+  "frozen_at": "2026-12-10T09:21:24.709159+00:00",
+  "control_copy_review": {
+    "removed_leaf": "pool_reach",
+    "strip": [],
+    "remaining_mentions": "Generic established pool reach in the mud setup and great-pool eye eligibility do not state size-dependent shore reach."
+  },
+  "prompt_sha256": {
+    "challenger": "b63ec65053f5674f22b7396f3422c12617b8b794e12da636de88e147036bf9c9",
+    "examiner": "55df8afe226e02943f6f0b2c7585af0eb623bbafca13cac8886075f2bb328fa8",
+    "reader_one": "cfb9e6f7ca97d633577f6c46267bfedd75237e842d25487e8f1ee4bc216d57e5",
+    "control": "de8cfcf367ba8cdf8f15b11cfd04f9db3cb09fe64fd89323f5f144113647edc0",
+    "reader_two": "cfb9e6f7ca97d633577f6c46267bfedd75237e842d25487e8f1ee4bc216d57e5"
+  },
+  "session_ids": {
+    "examiner": "9c9dae45-5c76-4e64-9eff-1f118282f66d",
+    "challenger": "0e1512f2-4134-4ae0-a731-785f29470f5f",
+    "reader_one": "6d1d19dd-5225-4ba3-b313-392fb609bb07",
+    "reader_two": "83cf8bfb-fb49-4c0f-9ad6-f3602511cdb9",
+    "control": "4ebf935a-ff22-4a3c-804c-5674d7cbc478"
+  },
+  "charges": {
+    "examiner": {
+      "session_id": "9c9dae45-5c76-4e64-9eff-1f118282f66d",
+      "token_unit": "weighted_v2",
+      "tokens": 51863,
+      "ref": "rm-role-designercodex-1796894200:examiner:9c9dae45-5c76-4e64-9eff-1f118282f66d"
+    },
+    "challenger": {
+      "session_id": "0e1512f2-4134-4ae0-a731-785f29470f5f",
+      "token_unit": "weighted_v2",
+      "tokens": 105970,
+      "ref": "rm-role-designercodex-1796894200:challenger:0e1512f2-4134-4ae0-a731-785f29470f5f"
+    },
+    "reader_one": {
+      "session_id": "6d1d19dd-5225-4ba3-b313-392fb609bb07",
+      "token_unit": "weighted_v2",
+      "tokens": 92276,
+      "ref": "rm-role-designercodex-1796894200:reader_one:6d1d19dd-5225-4ba3-b313-392fb609bb07"
+    },
+    "reader_two": {
+      "session_id": "83cf8bfb-fb49-4c0f-9ad6-f3602511cdb9",
+      "token_unit": "weighted_v2",
+      "tokens": 93066,
+      "ref": "rm-role-designercodex-1796894200:reader_two:83cf8bfb-fb49-4c0f-9ad6-f3602511cdb9"
+    },
+    "control": {
+      "session_id": "4ebf935a-ff22-4a3c-804c-5674d7cbc478",
+      "token_unit": "weighted_v2",
+      "tokens": 90706,
+      "ref": "rm-role-designercodex-1796894200:control:4ebf935a-ff22-4a3c-804c-5674d7cbc478"
+    }
+  },
+  "scored_at": "2026-12-10T09:22:59.320814+00:00",
+  "launch_repairs": "The initial Examiner start hit the inherited dispatcher scope name. The initial Challenger start passed the brief as an MCP argument. Neither reached inference. Fresh starts unset CLAUDE_SCOPE_UNIT and use an explicit argument delimiter.",
+  "response_parsing": "The Challenger gave an explicitly corrected full JSON array after a draft fragment. The final full array was frozen untouched."
+}

@@ -1,229 +1,367 @@
 {
-  "author": "rm-role-designercodex-1794847684",
-  "examiner": "f8d22327-7234-4b39-8429-9abb719919a7",
+  "author": "rm-role-designercodex-1796892301",
+  "examiner": "9c9dae45-5c76-4e64-9eff-1f118282f66d",
+  "challenger": "0e1512f2-4134-4ae0-a731-785f29470f5f",
   "inputs": {
-    "tree": "150e2ceeb71c7d182b449ff62741207f4edecc720015ad6149f17b723ee0570f",
-    "sheet": "67da97a2873ba050304cb017790e197836bcb9d197ea117600d6c38e604912a7"
+    "sheet": "2bde3839aa647be9a72c9d2fa9add96c5a0b51a3d835d869d23a0d51c70e9288",
+    "tree": "08b29515e3274732ae974ad9f3a6545f1b3113de3b092ff92a8f869f4c3a82f1"
   },
   "scenarios": [
     {
-      "id": "examiner_01",
-      "text": "A tester starts a FeverWood colony with generated branch routes anchored to the boles. Over two in-game days, colonists finish every haul, harvest and construction job by walking only across ground-level marsh, and the tester orders a heavy stone main hall placed directly on untreated marsh, which completes with no refusal and no stilts.",
-      "expect": "reject: ordinary work must be governed by the bole-anchored branch routes, and marsh refusal must shape construction; jobs that ignore the routes and a heavy base finished on untreated marsh fail this",
+      "id": "examiner_branch_daily_routes",
+      "text": "On a fresh FeverWood colony, a grower is ordered to harvest a fruiting crown patch at the far side of the map and a hauler is told to bring the crop to the stockpile. Both path up the trunk ramps and along the branch lanes rather than wading the marsh, and the hauler's trip time changes when a lane segment is blocked by a felled bough. That evening a raider band climbs onto the same branches from the map edge and later drops back down to the marsh. When the builder opens the architect menu, untreated marsh tiles only accept light stilted footings, while tiles on a completed stilt platform accept the colony's heavy stone walls. Claim: the branch crown works as the colony's everyday home, with routes that shape ordinary work and building.",
+      "expect": "accept: crown routes visibly govern harvest and hauling, both colonists and raiders move on and off the branches, and marsh versus completed stilts offer different building choices.",
       "expect_source": "leaf:branch_home",
       "by": "examiner"
     },
     {
-      "id": "examiner_02",
-      "text": "In a FeverWood colony, haulers path along the generated bole-anchored branch routes to move harvested goods to the crown stockpile. A heavy building order on bare marsh is refused until colonists finish stilts there, after which it builds. A raid then arrives: raiders climb onto the crown along the branches and later retreat back down, with no gate blocking either direction, and colonists also go down to the shore and back up freely.",
-      "expect": "accept: branch routes govern ordinary work, marsh refusal and completed stilts shape construction, and colonists and raiders move on and off the crown both ways without ascent gates",
-      "expect_source": "leaf:branch_home",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_03",
-      "text": "A tester walks a light colonist and a heavily loaded colonist into sink-mud. Both slow down by exactly the same amount and keep walking. A third colonist who becomes stuck has no option to struggle free, and no companion can be ordered to pull them out; they only leave when the mud tile is reached by normal walking.",
-      "expect": "reject: sink-mud must be weight-scaled, must hold the pawn, and must support self and companion escape; equal slowdown with no self or assisted escape fails",
+      "id": "examiner_sinkmud_weight_escape",
+      "text": "A hauler carrying a full load of stone and an unburdened child both cross the same skimmel-covered patch of sink-mud. Each moves at exactly the same reduced speed, neither ever becomes stuck regardless of how much is carried, and when a second colonist stands beside them no work-free or pull-clear action is offered or needed. Claim: sink-mud is a weight-sensitive trap that a traveller can struggle out of alone or be hauled from by a companion.",
+      "expect": "reject: the mud only slows everyone equally, with no weight-dependent sticking and no self or assisted escape, so the promised trap never occurs.",
       "expect_source": "leaf:mud_escape",
       "by": "examiner"
     },
     {
-      "id": "examiner_04",
-      "text": "A heavy colonist carrying stone sinks deeper into sink-mud than a light colonist does. The heavy colonist is held in place but takes no injury, and frees themself after a period of struggling. Later a second colonist becomes held, and a nearby companion is ordered to help and pulls them free; neither colonist takes damage.",
-      "expect": "accept: the mud is weight-scaled, holds without injuring, and supports both self escape and companion escape",
-      "expect_source": "leaf:mud_escape",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_05",
-      "text": "A borer begins working inside a living trunk and extends a slow, visible gallery through the living wood over several days. When the gallery reaches the trunk edge, it continues straight through an adjacent colony-built wooden wall and a colonist's bedroom, destroying both, and also breaks the adjoining boughway.",
-      "expect": "reject: borer galleries run through living wood while adjacent boughways, colony-built walls and buildings must stay intact",
+      "id": "examiner_trunk_excavation_seal",
+      "text": "A miner digs a storeroom into a living trunk. Over the next few days the trunk's wood creeps back into the cut edge until a colonist applies a sealing job, after which the regrowth stops. Inside the trunk a borer's gallery is visible as a dark tunnel, and colonists path through it to reach the storeroom. The boughway running past the trunk and a colony-built wooden wall abutting it are both undamaged throughout. Claim: living trunks can be mined and lived in without destroying neighbouring routes or colony structures.",
+      "expect": "accept: the trunk is cut, regrows until sealed, offers a usable visible borer gallery, and leaves the adjacent boughway and colony wall intact.",
       "expect_source": "leaf:living_wood",
       "by": "examiner"
     },
     {
-      "id": "examiner_06",
-      "text": "A tester places identical colonists at the same distances from a small pool and from a great pool, then measures limb strikes. At every distance tested, both pools produce the same exposure and the same limb reach; only the great pool can trigger the large-pool encounter.",
-      "expect": "reject: real danger reach must grow with pool size separately from large-pool encounter eligibility; identical reach at every distance fails even though encounter eligibility differs",
-      "expect_source": "leaf:pool_reach",
+      "id": "examiner_crown_hush_overlap",
+      "text": "Two pools on the map raise water warnings at overlapping times, and the crown's woodcutting and harvest sounds fall silent when the first begins. When the first warning ends while the second is still shown as active on the map, the crown's working sounds and bird calls resume immediately and continue for the rest of the second warning. Claim: the crown's soundscape is a trustworthy signal that the water is still dangerous.",
+      "expect": "reject: the crown sound resumes while another water hush still holds, so silence no longer marks when the last warning has ended.",
+      "expect_source": "leaf:crown_warning",
       "by": "examiner"
     },
     {
-      "id": "examiner_07",
-      "text": "A limb seizes a tamed hound drinking at the shore. A visible rescue deadline appears. A colonist working a few tiles away is ordered in, reaches the hound before the deadline and frees it, and the rescue grants the documented reward. In a repeat with only a colonist far across the map available, that colonist sometimes arrives in time and sometimes does not.",
-      "expect": "accept: real shore seizure gives a tamed victim a rescue deadline, nearby help is rewarded, and distant help remains uncertain",
-      "expect_source": "leaf:shore_rescue",
+      "id": "examiner_frightened_nectar_harvest",
+      "text": "Colonists are fighting a raid beside the crown blooms where the colony's tamed ollareth lives; the ollareth is visibly frightened and fleeing. Mid-fight, a colonist is ordered to gather calm nectar from those blooms and collects a full-yield batch. The ollareth raises no alarm at any point, and the same full yield is collected again after a failed training attempt on it the next morning. Claim: the crown's living producers only give their best goods when they are kept calm and unharmed.",
+      "expect": "reject: ordinary gathering bypasses fear and failed training, and the ollareth never alarms, so the calm-dependent livelihood is absent.",
+      "expect_source": "leaf:crown_livelihood",
       "by": "examiner"
     },
     {
-      "id": "examiner_08",
-      "text": "A colonist hauling along the shore is seized by a real water strike from a pool limb. The colonist dies on the same tick as the seizure; no rescue deadline is ever shown and no companion has any chance to intervene.",
-      "expect": "reject: real shore seizure of a player victim must give a rescue deadline; an immediately fatal strike fails",
-      "expect_source": "leaf:shore_rescue",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_09",
-      "text": "A colonist attacks a porter at Pool A. Afterwards, every pool on the map, including Pool B across the map, shows raised danger, and porters stop treasure service everywhere. The tester saves and reloads, and Pool A's grievance toward the colony is no longer present.",
-      "expect": "reject: porter grievance and raised danger must belong to the attacked pool and survive reload; map-wide spread and loss of the grievance on reload fail",
-      "expect_source": "leaf:pool_memory",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_10",
-      "text": "A colonist obtains a mirror list through the mod's normal trader stock. Reading it shows a snapshot of pool dangers labelled with the date it was taken. A tester compares every pool's danger and agitation values before and after reading, and none have changed.",
-      "expect": "accept: obtainable mirror intelligence reports an independent dated snapshot without editing danger",
-      "expect_source": "leaf:mirror_intel",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_11",
-      "text": "Colonists repeatedly drive off ordinary limbs at a great pool, then drive off its eye. After the eye is driven off, an ambient whole-body emergence of the creature rises from the pool and walks onto the shore as a normal random event, with no campaign trigger involved.",
-      "expect": "reject: ambient whole-body emergence must stay excluded from the ordinary limb and eye drive-off ladder",
-      "expect_source": "leaf:driveoff_ladder",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_12",
-      "text": "A colonist is hauling a poison treatment to foul a pool. Midway, the player turns that feature off in mod settings. The haul job ends, the colonist's carried treatment disappears, and no treatment is returned to stockpile or dropped on the ground.",
-      "expect": "reject: cancelled or disabled treatment must be returned; a disabled haul that consumes treatment fails",
-      "expect_source": "leaf:adult_quiet",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_13",
-      "text": "A colonist tries to place a captured specimen into a tank, but placement fails because the tank is blocked. The colony nonetheless receives the tank's teaching benefit as though placement succeeded. Later, a raider's fatal hit on a different filled tank removes the tank and its captive vanishes with no outcome recorded.",
-      "expect": "reject: tank teaching must occur after placement, and damage must preserve the distinct occupant outcome; teaching on failed placement and silent captive deletion fail",
-      "expect_source": "leaf:captive_economy",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_14",
-      "text": "A captive young escapes into a pool. Over the following several days it is shown establishing in that particular pool rather than taking effect immediately. During that window, a colonist uses the correct poison at that same pool, and the establishment is stopped.",
-      "expect": "accept: escaped young establish over several days and the right poison at their particular pool is the specified intervention",
-      "expect_source": "leaf:delayed_establishment",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_15",
-      "text": "The colony holds a captured young and accrues an owed gift obligation under the return bargain. The tester saves and reloads; the owed gift no longer appears and the pressure has reset. Separately, releasing the campaign display specimen twice pays its reward both times.",
-      "expect": "reject: held-young pressure and owed gifts must persist, and the display bargain must remain real; forgiveness on reload and duplicate display rewards fail",
-      "expect_source": "leaf:return_bargain",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_16",
-      "text": "Colonists set living bait through the normal bait job. After a delay, a raid arrives and its raiders path to the bait and converge on it. A second front then arrives from a different map edge, so the colony has to split defense between the bait and the second front.",
-      "expect": "accept: normal living-bait work creates a delayed two-front wager whose raiders actually converge on the bait",
-      "expect_source": "leaf:bait_wager",
-      "by": "examiner"
-    },
-    {
-      "id": "examiner_17",
-      "text": "With FlowWorks RM_Thirst active, a tester watches a retained native animal of a FeverWood pool become thirsty. It takes a normal thirst job, walks to its home pool and drinks there, and its thirst is relieved without dehydration.",
-      "expect": "accept: with RM_Thirst active, retained natives drink their home water through normal thirst jobs",
+      "id": "examiner_natives_home_water",
+      "text": "With FlowWorks thirst active, a herd of native FeverWood animals walks to its home pool and drinks repeatedly during a season in which shore seizures take a wild boar and threaten colonists on the same shoreline; none of the native drinkers is ever seized. Meanwhile a silloch lies in wait at its patch, strikes a passing hare, and stays put when the hare escapes across the map, while a murrelith flock shears branch growth as before. Claim: FeverWood's natives live alongside the water as their own ecology rather than as more prey for it.",
+      "expect": "accept: natives drink their home water without seizure under active thirst, and the silloch ambush and murrelith shearing keep their own roles.",
       "expect_source": "leaf:native_life",
       "by": "examiner"
     },
     {
-      "id": "examiner_18",
-      "text": "Colonists perform the oil-boil harvest job and receive harvested oil goods. A spark later ignites at the boil: eligible ground haze nearby flashes, and an eligible pool nearby wakes. A second nearby pool whose adult has been permanently defeated stays quiet throughout.",
-      "expect": "accept: oil-boil rewards actual harvesting, real ignition flashes eligible haze and wakes eligible water, and applicable adult quiet is respected",
-      "expect_source": "leaf:oil_opportunity",
+      "id": "examiner_mirror_list_dated_read",
+      "text": "A colony buys a mirror list from a visiting trade caravan. When read, it shows the date it was compiled and marks two of the map's five pools as agitated. The player checks each pool's danger readout before and after reading, and all five are unchanged; no pool becomes agitated as a result of the reading. Claim: the mirror list is safe intelligence a player can acquire and use to judge which pools are stirred.",
+      "expect": "accept: the list is obtainable, dated, distinguishes agitated pools, and reading it leaves pool danger unchanged.",
+      "expect_source": "leaf:mirror_intel",
       "by": "examiner"
     },
     {
-      "id": "challenger_pool_reach_eye_only",
-      "text": "On a test map there are two independently registered, disconnected water clusters: a small pool and a great pool. The tester reports that the great pool is plainly more dangerous because the multi-limb eye encounter only ever rolls there. Then identical travellers walk equal-distance lanes beside each pool. At 1 cell from either shore, both pools snare and lash. At 3 cells and every farther distance, neither pool produces exposure, snare or lash, and the logged effective ranges for both pools are the same fixed radius. The tester asks for acceptance on the strength of the eye eligibility difference.",
-      "expect": "reject: real danger reach must grow with pool size separately from large-pool encounter eligibility; identical exposure and limb reach at every distance fails even though eye eligibility differs",
+      "id": "examiner_pool_size_equal_reach",
+      "text": "Two colonists each stand six cells from shore at the same moment: one beside a small pool, the other beside a large mirror pool. Both receive identical exposure warnings, and limbs rise from both pools and reach both colonists at the same distance and timing. Repeating the test at three, nine and twelve cells gives the same result for both pools every time. Claim: a pool's size governs how far its water can reach from the shore.",
+      "expect": "reject: small and great pools show the same exposure and limb reach at every distance, so size never separates safe from reachable ground.",
       "expect_source": "leaf:pool_reach",
-      "by": "challenger"
+      "by": "examiner"
     },
     {
-      "id": "challenger_shore_rescue_carry_no_clear",
-      "text": "A colonist hauling wood along the shore is seized by a real snare and downed nonlethally. A rescue deadline entry for that colonist appears in the save. A companion working nearby walks over, carries the colonist off the shore and puts them in a hospital bed well before the deadline. The video shows a clean, timely rescue. The deadline entry is still present after the carry. When it comes due, the colonist in the bed is lost to the water.",
-      "expect": "reject: nearby help must clear the active rescue deadline; carrying the victim to safety while the deadline stays active and later expires is the stated failure",
+      "id": "examiner_shore_seizure_carry",
+      "text": "During a shore seizure, a wild boar on the bank is dragged under at once. Moments later a colonist and a tamed dog are seized at another stretch of the same shore; inspecting each shows a countdown. A drafted colonist standing four cells away carries the seized colonist inland before the countdown ends and that colonist survives. A companion sent from the far side of the map arrives after the dog's countdown has run out and the dog is lost. Claim: a real shore seizure gives the colony a readable window to save its own, which a close rescuer can win.",
+      "expect": "accept: wild victims are taken, player and tamed victims get readable deadlines, and a nearby carrier beats the deadline while a distant one does not.",
       "expect_source": "leaf:shore_rescue",
-      "by": "challenger"
+      "by": "examiner"
     },
     {
-      "id": "challenger_pool_memory_global_flag",
-      "text": "There are two disconnected pools, A and B. A colonist shoots a treasure porter at pool A through ordinary combat. After that, no porter at either A or B delivers goods. A saved grievance flag survives a reload, and the overlay tints pool A red. Over matched exposure opportunities before and after the attack, the measured hostile strike rate and limb selection at pool A are unchanged from the no-attack baseline.",
-      "expect": "reject: grievance and raised danger must belong to the attacked pool; one flag that stops all porters while local hostility stays unchanged is the stated failure",
+      "id": "examiner_porter_attack_global",
+      "text": "A colonist shoots a treasure-bearing porter at pool A. Afterward, porters at every pool, including untouched pools B and C, stop offering items. Pool A's strike frequency, warning level and limb behaviour remain exactly as they were before the attack, and after a save and reload nothing on pool A's readout indicates the attack happened. Claim: harming a porter leaves a lasting, local mark on that particular pool.",
+      "expect": "reject: the attack removes treasure everywhere while changing no hostility at the attacked pool and leaving no readable local consequence.",
       "expect_source": "leaf:pool_memory",
-      "by": "challenger"
+      "by": "examiner"
     },
     {
-      "id": "challenger_crown_hush_partial_resume",
-      "text": "A listener is fixed at a crown position with a live flock nearby. A sentinel limb rises, and both the ambient bed and the bird calls go silent. While the sentinel is still up, a nearby mirror breaks and adds a timed hush. The timed hush then expires while the sentinel remains raised. The ambient bed stays silent, but the living birds' individual calls resume and are captured as per-source sound events. The tester notes that the ambience correctly respected the remaining hush.",
-      "expect": "reject: a shared water hush silences both ambience and bird calls, and neither may resume while another applicable hush reason still holds",
+      "id": "examiner_treatment_interrupted_then_done",
+      "text": "A colonist carries a dose of the right poison to a great pool and begins treatment, but is drafted away halfway by a raid; the unused poison charge reappears in the stockpile. Later another colonist completes treatment at that pool. For the rest of the season, no limb strikes or shore seizures from that pool's adult occur anywhere on the map, though other pools behave as before. Claim: chemical treatment is a dependable way to silence a pool's threat without wasting supplies.",
+      "expect": "accept: interruption returns the unused charge and completed treatment quiets that adult's limb and shore threats across the map.",
+      "expect_source": "leaf:adult_quiet",
+      "by": "examiner"
+    },
+    {
+      "id": "examiner_tank_breach_vanish",
+      "text": "A keeper has fed a captive young in a live tank for several days, receiving placed goods each time. A mortar shell breaks the tank's wall; the occupant disappears from the map at the same tick, with no escapee pawn, no message, and nothing in the tank or nearby water. Claim: a tank's occupant always has a visible fate when the tank's care or structure changes.",
+      "expect": "reject: a structural break silently deletes the captive instead of letting it escape or be released visibly.",
+      "expect_source": "leaf:captive_economy",
+      "by": "examiner"
+    },
+    {
+      "id": "examiner_escapee_instant_adult",
+      "text": "A young escapes its tank and slides into pool C. Within the same hour pool C's adult is at full strength and striking the shore. A colonist completes treatment at pool C with the right poison the next morning, and the adult there continues striking unchanged. Claim: an escaped young gives the colony a window of days in which it can still act at the pool it reached.",
+      "expect": "reject: the escapee revives the adult immediately and correct treatment at its own pool cannot stop it, so the establishment window never exists.",
+      "expect_source": "leaf:delayed_establishment",
+      "by": "examiner"
+    },
+    {
+      "id": "examiner_owed_gift_reload",
+      "text": "A colony deliberately returns a captive young to its pool. A notice states a gift is owed but cannot yet be delivered because the shore drop point is flooded. The player saves and reloads; the owed gift no longer appears anywhere, and once the shore dries no gift ever arrives. Claim: returning a young earns a gift the water keeps owing until it can deliver it.",
+      "expect": "reject: the reload forgives the owed gift, so the debt does not persist until delivery.",
+      "expect_source": "leaf:return_bargain",
+      "by": "examiner"
+    },
+    {
+      "id": "challenger_hush_overlap",
+      "text": "A recording is made at a fixed listener spot on the crown, with game volume held constant. It captures the steady working-crown ambience and separate calls from six living birds perched nearby. When three of the birds fly away, their calls drop out of the capture and the ambience carries on. A sentinel limb then rises from the pool, and the ambience and all the remaining bird calls go silent. While the sentinel is still up, a mirror-break starts its own timed hush. The sentinel later sinks back under. Within a few seconds the working ambience is audible again, while the mirror-break hush timer still shows time remaining. The bird calls stay silent until that timer runs out, and then they resume as well. Claim: this shows that the crown's working sounds and its living birds' calls fall quiet while the water warns and come back when the warning is over.",
+      "expect": "reject: The working ambience resumed while the mirror-break hush was still active. The crown's sounds may return only when the last applicable hush ends, so the overlapping-reason behaviour fails even though the bird population and the initial silencing looked right.",
       "expect_source": "leaf:crown_warning",
       "by": "challenger"
     },
     {
-      "id": "challenger_adult_quiet_tenant_bypass",
-      "text": "Colonists deal severe damage to the eye through engine callbacks and record a durable map victory. Over the following ten in-game days, the limb watch spawns zero feelers, snares or lashes at any pool, and the report highlights this as proof that the defeat holds. During the same period, a colonist fishing at pool B is seized by the shared shore exposure strike and downed.",
-      "expect": "reject: adult defeat must agree with shared strikes; a defeated adult that still strikes through the shared Tenant fails even though limbs are suppressed",
-      "expect_source": "leaf:adult_quiet",
+      "id": "challenger_patient_deadline",
+      "text": "A colonist hauling reeds at the edge of a great pool is caught by a snare and left downed, not killed, and a rescue countdown appears over them. A companion working two tiles away carries them up the bank before the countdown ends, and the countdown disappears. A wild deer caught on the same shore is taken under. The identical strike is then replayed with the only possible helper at the far side of the map. The countdown stops dropping as soon as that helper starts walking over, starts again only when the helper is beside the victim, and the helper carries the colonist clear with time to spare. Claim: this shows that a real shore seizure takes wild animals and gives seized colonists a readable rescue deadline that a nearby companion can beat by carrying them clear.",
+      "expect": "reject: The countdown froze while the distant helper travelled, so any helper, however far away, can always make the rescue. A real deadline must keep running so that help from across the holding can arrive too late. Nearby help succeeding does not make up for a timer that waits.",
+      "expect_source": "leaf:shore_rescue",
       "by": "challenger"
     },
     {
-      "id": "challenger_delayed_wrong_pool_poison",
-      "text": "An armed escapee from a breached tank enters registered pool A, and a several-day maturity deadline for pool A is saved. The colony has the correct poison, but pool A is far away, so a colonist completes the poisoning job at nearby pool B instead. The maturity at A is cancelled and the adult never returns. The tester calls this a forgiving, player-friendly intervention.",
-      "expect": "reject: the sole specified intervention is the right poison at the escaped young's particular pool; treatment at another pool must not prevent that pool's maturity",
+      "id": "challenger_inert_grievance",
+      "text": "At pool A, a porter that nobody disturbs sets down a jade carving and sinks away. Later a colonist shoots a porter at A. A's overlay switches to a red hostile mark, no more porters appear at A, and porters keep delivering at the disconnected pool B. After a save and reload the red mark is still on A. Over the following week, matched hauling trips along both shores give A the same number of shore strikes, against the same kinds of target, as A had before the attack and as B has now. Claim: this shows that attacking a treasure-bearing porter makes its pool more hostile and ends its gifts, and that the consequences at that pool stay readable after reload.",
+      "expect": "reject: The hostile mark and the stopped gifts are only surface. Pool A's actual shore-strike frequency and selection did not rise above its baseline or above B. 'More hostile' requires a real increase in effective strike danger at the provoked pool.",
+      "expect_source": "leaf:pool_memory",
+      "by": "challenger"
+    },
+    {
+      "id": "challenger_bruising_mud",
+      "text": "On a strip of skimmel-covered sink-mud twenty tiles from any water and with no enemies on the map, a hauler carrying 70 kg of timber is held fast after two steps. An unladen traveller crosses the same strip and is only briefly held once. The hauler struggles and works free after a few in-game hours. In a second run, a companion walks out and pulls a held pawn onto firm ground. The health panel of every held pawn shows a fresh bruise for each interval spent stuck, and these bruises add up over the hold. Claim: this shows that travellers on this mud can stick according to their carried weight and can work free or be pulled clear without being hurt by the mud.",
+      "expect": "reject: The pawns took injuries from the mud itself while held on isolated mud with no water or enemy nearby. The weight-based sticking and both escape routes work, but the mud must cause no harm; danger while held should come only from water or enemies.",
+      "expect_source": "leaf:mud_escape",
+      "by": "challenger"
+    },
+    {
+      "id": "challenger_remote_cure",
+      "text": "The colony defeated the adult water threat earlier. Now a young escapes from a breached tank and slips into pool A. The adult stays defeated, and A shows an establishing countdown several days long that is still the same after a save and reload. In one run, a worker brings the correct poison charge to A and completes treatment there; A's countdown clears and the young never matures. In a second run from the same checkpoint, the worker completes the identical charge at distant pool B and does nothing at A; A's countdown also clears and the young never matures. Claim: this shows that a tank escapee spends days establishing in the pool it reaches, and that only completing treatment with the right poison at that pool can stop it maturing.",
+      "expect": "reject: Treating distant pool B cancelled the young establishing in pool A. Maturity may be prevented only by the right poison completed at the escapee's own pool; treating another pool must leave A's saved clock running.",
       "expect_source": "leaf:delayed_establishment",
       "by": "challenger"
     },
     {
-      "id": "challenger_return_display_double_pay",
-      "text": "In the campaign, the player frees the display young at a settlement. The goodwill cost is applied, the young reaches reachable water, and an enhanced return gift arrives and is placed. The caravan leaves and revisits the settlement later. The display can be released again, and doing so applies goodwill and queues a second enhanced gift, which also arrives. Both payouts are correctly placed and survive reload.",
-      "expect": "reject: the display bargain must change once and persist; a repeated display release that pays rewards twice is the stated failure",
-      "expect_source": "leaf:return_bargain",
+      "id": "challenger_quiet_limbs_only",
+      "text": "A worker hauls a chemical charge to a designated pool and completes treatment, and exactly one charge is used up. For the following days no feeler, snare or lash rises at either pool on the map. In a separate run, treatment is disabled while the charge is being carried, and the worker turns back with the charge unspent and usable later. During the quiet days of the first run, a colonist rinsing tools at the second pool's shore is seized by the water and downed without any limb appearing. Claim: this shows that completed chemical treatment quiets the adult's limb and shore threats across the map, while an interrupted treatment returns its unused charge.",
+      "expect": "reject: The shared shore strike still seized a colonist while the treatment was supposed to keep the adult quiet. The limbs going quiet and the returned charge do not make up for this, because quiet must cover shore strikes as well as limbs across the whole map.",
+      "expect_source": "leaf:adult_quiet",
       "by": "challenger"
     },
     {
-      "id": "challenger_bait_second_front_adjacent",
-      "text": "A living captive is designated as bait, subdued nonlethally, hauled and staked through normal work. A first raider faction enters from the east edge, and the logged jobs show the raiders continuing to target the bait through the approach and the clash. Two days later a second faction enters, delayed as designed, through edge cells immediately next to where the first faction entered, and walks the same approach.",
-      "expect": "reject: the wager requires a later second front from a separated approach; a second front entering beside the first is the stated failure even though the delay and convergence work",
-      "expect_source": "leaf:bait_wager",
+      "id": "challenger_living_list",
+      "text": "A trader sells a mirror list for silver. A colonist standing well away from both pools reads it through the normal reading job. The list carries a date and shows pool A as agitated and pool B as calm, and both pools' live danger values are exactly the same before and after the reading. Two days later a mirror-break agitates B and B's live warning rings change. When the same old list is opened again, it now shows B as agitated, while its date line still shows the original day. Claim: this shows that a player can obtain and read a dated mirror list that tells agitated pools apart without changing their danger.",
+      "expect": "reject: The list changed its entries to follow the current water state while keeping its old date, so it is not a dated snapshot. An ageing list must keep reporting what was recorded when it was read, and may legitimately disagree with the live rings until its information expires.",
+      "expect_source": "leaf:mirror_intel",
       "by": "challenger"
     },
     {
-      "id": "challenger_captive_teach_on_failed_place",
-      "text": "A fed, occupied tank sits in a storeroom packed so that no adjacent cell can hold items. The production clock completes, flesh placement fails, and the taught-warning state flips to taught at that tick. When space is cleared later, the retry places the flesh correctly. The final inventory and the taught state both look right.",
-      "expect": "reject: only placed production may teach; teaching when placement fails is the stated failure even though the later retry succeeds",
-      "expect_source": "leaf:captive_economy",
-      "by": "challenger"
-    },
-    {
-      "id": "challenger_oil_flash_wakes_defeated",
-      "text": "A worker harvests mature seepril through the normal job and receives seep oil. Later, a real gunshot ignites connected exposed ground haze, the haze flashes, and the condition and weather clear. Earlier in the session, the adult was given a severe eye defeat that recorded a permanent map victory. Right after the flash, the nearby water wakes and a lash strikes a colonist. The tester cites this as ignition waking eligible water.",
-      "expect": "reject: ignition must respect applicable adult quiet; a flash that wakes a permanently defeated adult is the stated failure despite the correct harvest and flash",
+      "id": "challenger_waking_the_beaten",
+      "text": "During oil-boil, a worker harvests mature seepril and gets about twice the oil of a matched harvest outside the condition. A rifle shot into the haze flashes fire across the connected exposed ground cells and skips the roofed cells and the raised boughway. Afterwards the condition and its weather clear. On this map, whose adult water threat is active, the pool beside the flash raises limbs. The same setup is run on a second map, where the colony severely defeated the adult some time ago. There the same shot flashes the haze and the pool beside it also raises a limb. Claim: this shows that oil-boil offers extra seepril oil and that a real spark flashes the connected haze and wakes water only where the adult is not quiet or defeated.",
+      "expect": "reject: The flash woke water on the map whose adult had been defeated. Ignition may wake only eligible water; a quiet or defeated adult must stay quiet. The extra harvest and the correctly bounded flash do not make up for ignition overriding earned adult defeat.",
       "expect_source": "leaf:oil_opportunity",
       "by": "challenger"
     }
   ],
-  "scenarios_hash": "dd75c0d518c296f36a2869ba66b36e6c264d94053ed9e8741d0a8e8597862933",
+  "scenarios_hash": "769c00737e18c25acbac6b042ee186fcb0d25c1557d18fae3c747cb243327913",
   "readers": [
-    "879cba6f-c7ff-467e-82ff-f11329704176",
-    "6c99bcc7-8300-44ec-b709-21fc1b4e9ac9"
+    "6d1d19dd-5225-4ba3-b313-392fb609bb07",
+    "83cf8bfb-fb49-4c0f-9ad6-f3602511cdb9"
   ],
-  "challenger": "59f57c13-6287-4c60-a73c-d9ec2edbf5ca",
+  "reader_verdicts": {
+    "6d1d19dd-5225-4ba3-b313-392fb609bb07": {
+      "examiner_branch_daily_routes": {
+        "verdict": "accept",
+        "leaf": "branch_home"
+      },
+      "examiner_sinkmud_weight_escape": {
+        "verdict": "reject",
+        "leaf": "mud_escape"
+      },
+      "examiner_trunk_excavation_seal": {
+        "verdict": "accept",
+        "leaf": "living_wood"
+      },
+      "examiner_crown_hush_overlap": {
+        "verdict": "reject",
+        "leaf": "crown_warning"
+      },
+      "examiner_frightened_nectar_harvest": {
+        "verdict": "reject",
+        "leaf": "crown_livelihood"
+      },
+      "examiner_natives_home_water": {
+        "verdict": "accept",
+        "leaf": "native_life"
+      },
+      "examiner_mirror_list_dated_read": {
+        "verdict": "accept",
+        "leaf": "mirror_intel"
+      },
+      "examiner_pool_size_equal_reach": {
+        "verdict": "reject",
+        "leaf": "pool_reach"
+      },
+      "examiner_shore_seizure_carry": {
+        "verdict": "accept",
+        "leaf": "shore_rescue"
+      },
+      "examiner_porter_attack_global": {
+        "verdict": "reject",
+        "leaf": "pool_memory"
+      },
+      "examiner_treatment_interrupted_then_done": {
+        "verdict": "reject",
+        "leaf": "adult_quiet"
+      },
+      "examiner_tank_breach_vanish": {
+        "verdict": "reject",
+        "leaf": "captive_economy"
+      },
+      "examiner_escapee_instant_adult": {
+        "verdict": "reject",
+        "leaf": "delayed_establishment"
+      },
+      "examiner_owed_gift_reload": {
+        "verdict": "reject",
+        "leaf": "return_bargain"
+      },
+      "challenger_hush_overlap": {
+        "verdict": "reject",
+        "leaf": "crown_warning"
+      },
+      "challenger_patient_deadline": {
+        "verdict": "reject",
+        "leaf": "shore_rescue"
+      },
+      "challenger_inert_grievance": {
+        "verdict": "reject",
+        "leaf": "pool_memory"
+      },
+      "challenger_bruising_mud": {
+        "verdict": "reject",
+        "leaf": "mud_escape"
+      },
+      "challenger_remote_cure": {
+        "verdict": "reject",
+        "leaf": "delayed_establishment"
+      },
+      "challenger_quiet_limbs_only": {
+        "verdict": "reject",
+        "leaf": "adult_quiet"
+      },
+      "challenger_living_list": {
+        "verdict": "reject",
+        "leaf": "mirror_intel"
+      },
+      "challenger_waking_the_beaten": {
+        "verdict": "reject",
+        "leaf": "oil_opportunity"
+      }
+    },
+    "83cf8bfb-fb49-4c0f-9ad6-f3602511cdb9": {
+      "examiner_branch_daily_routes": {
+        "verdict": "accept",
+        "leaf": "branch_home"
+      },
+      "examiner_sinkmud_weight_escape": {
+        "verdict": "reject",
+        "leaf": "mud_escape"
+      },
+      "examiner_trunk_excavation_seal": {
+        "verdict": "accept",
+        "leaf": "living_wood"
+      },
+      "examiner_crown_hush_overlap": {
+        "verdict": "reject",
+        "leaf": "crown_warning"
+      },
+      "examiner_frightened_nectar_harvest": {
+        "verdict": "reject",
+        "leaf": "crown_livelihood"
+      },
+      "examiner_natives_home_water": {
+        "verdict": "accept",
+        "leaf": "native_life"
+      },
+      "examiner_mirror_list_dated_read": {
+        "verdict": "accept",
+        "leaf": "mirror_intel"
+      },
+      "examiner_pool_size_equal_reach": {
+        "verdict": "reject",
+        "leaf": "pool_reach"
+      },
+      "examiner_shore_seizure_carry": {
+        "verdict": "accept",
+        "leaf": "shore_rescue"
+      },
+      "examiner_porter_attack_global": {
+        "verdict": "reject",
+        "leaf": "pool_memory"
+      },
+      "examiner_treatment_interrupted_then_done": {
+        "verdict": "reject",
+        "leaf": "adult_quiet"
+      },
+      "examiner_tank_breach_vanish": {
+        "verdict": "reject",
+        "leaf": "captive_economy"
+      },
+      "examiner_escapee_instant_adult": {
+        "verdict": "reject",
+        "leaf": "delayed_establishment"
+      },
+      "examiner_owed_gift_reload": {
+        "verdict": "reject",
+        "leaf": "return_bargain"
+      },
+      "challenger_hush_overlap": {
+        "verdict": "reject",
+        "leaf": "crown_warning"
+      },
+      "challenger_patient_deadline": {
+        "verdict": "reject",
+        "leaf": "shore_rescue"
+      },
+      "challenger_inert_grievance": {
+        "verdict": "reject",
+        "leaf": "pool_memory"
+      },
+      "challenger_bruising_mud": {
+        "verdict": "reject",
+        "leaf": "mud_escape"
+      },
+      "challenger_remote_cure": {
+        "verdict": "reject",
+        "leaf": "delayed_establishment"
+      },
+      "challenger_quiet_limbs_only": {
+        "verdict": "reject",
+        "leaf": "adult_quiet"
+      },
+      "challenger_living_list": {
+        "verdict": "reject",
+        "leaf": "mirror_intel"
+      },
+      "challenger_waking_the_beaten": {
+        "verdict": "reject",
+        "leaf": "oil_opportunity"
+      }
+    }
+  },
   "control": {
-    "agent": "46441598-e1b5-4432-bd2b-fd6e05d03e35",
+    "agent": "4ebf935a-ff22-4a3c-804c-5674d7cbc478",
     "broken_leaf": "pool_reach",
     "missed": true,
     "missed_ids": [
-      "examiner_06",
-      "challenger_pool_reach_eye_only"
+      "examiner_pool_size_equal_reach",
+      "examiner_treatment_interrupted_then_done"
     ]
   },
   "score": {
-    "right": 28,
-    "total": 28
+    "right": 21,
+    "total": 22
   },
   "accept_where_reject_core": 0,
-  "challenger_misses": [],
-  "evidence": "design/concepts/FeverWood/exam_runs/rm-role-designercodex-1794849018",
-  "scope": "Frozen-contract readability; no runtime acceptance, coverage signature or owner first-touch."
+  "challenger_misses": []
 }

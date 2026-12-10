@@ -114,10 +114,45 @@
     "ref": "Claude Opus control 46441598-e1b5-4432-bd2b-fd6e05d03e35",
     "stage": 4,
     "tokens": 70161
+   },
+   {
+    "at": "2026-12-10T09:20:37Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796894200:challenger:0e1512f2-4134-4ae0-a731-785f29470f5f",
+    "stage": 4,
+    "tokens": 105970
+   },
+   {
+    "at": "2026-12-10T09:20:53Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796894200:examiner:9c9dae45-5c76-4e64-9eff-1f118282f66d",
+    "stage": 4,
+    "tokens": 51863
+   },
+   {
+    "at": "2026-12-10T09:21:55Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796894200:reader_one:6d1d19dd-5225-4ba3-b313-392fb609bb07",
+    "stage": 4,
+    "tokens": 92276
+   },
+   {
+    "at": "2026-12-10T09:21:55Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796894200:reader_two:83cf8bfb-fb49-4c0f-9ad6-f3602511cdb9",
+    "stage": 4,
+    "tokens": 93066
+   },
+   {
+    "at": "2026-12-10T09:21:55Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796894200:control:4ebf935a-ff22-4a3c-804c-5674d7cbc478",
+    "stage": 4,
+    "tokens": 90706
    }
   ],
   "reserve": 60000,
-  "spent": 1780224
+  "spent": 2214105
  },
  "coverage_rounds": [
   {
@@ -600,6 +635,24 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1796892301: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T09:17:42Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796894200, stage 4, budget 2159776"
+  },
+  {
+   "at": "2026-12-10T09:24:37Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796894200: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T09:24:37Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 22 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_FEVERWOOD_DESIGNER_ON_CODEX_DRAFT_IN_HAND",
@@ -837,6 +890,35 @@
    "run": "rm-role-designercodex-1796892301",
    "stage": 3,
    "summary": "Rewrote the approved FeverWood colony contract in the current six-part format and stamped the validated north star and current floor. The sheet, 22 player bars, observation check, 51 planned scenes and seven showcases agree. Repaired archived source citations and mapped all ten prior coverage gaps to current evidence and controls, including the split campaign reagent and establishment scenes. Gate A, showcase and floor checks pass. The revised artifacts await the fresh exam and coverage review. Live proof remains unmeasured under the owner build hold."
+  },
+  {
+   "at": "2026-12-10T09:24:36Z",
+   "inputs": {
+    "exam": "d58b20d0bd58d63b8379672dd76949f282b911137c335f89b72581e83287678a",
+    "floor": "787d2e4623ce778b3df1cd96048d895b0adb4d89e0384bcff1169a42f0e76c2c",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "854d4197f2c1aa01564219e21751ab07bf20065d78e431ccca70382672ee785c",
+    "scenes": "98f89bf74a3e134593ff36a92959f3cd0d01903fe1d5b0369434d465335e9845",
+    "sheet": "2bde3839aa647be9a72c9d2fa9add96c5a0b51a3d835d869d23a0d51c70e9288",
+    "tree": "08b29515e3274732ae974ad9f3a6545f1b3113de3b092ff92a8f869f4c3a82f1"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "517426494f7793496d53c06ab2eda1ccac73f145",
+    "floor": "517426494f7793496d53c06ab2eda1ccac73f145",
+    "root": "517426494f7793496d53c06ab2eda1ccac73f145",
+    "scenes": "517426494f7793496d53c06ab2eda1ccac73f145",
+    "sheet": "517426494f7793496d53c06ab2eda1ccac73f145",
+    "tree": "517426494f7793496d53c06ab2eda1ccac73f145"
+   },
+   "run": "rm-role-designercodex-1796894200",
+   "stage": 4,
+   "summary": "FeverWood passed the independent cold-reader exam on the frozen tree and sheet at 21/22, with zero core false accepts and no Challenger misses. Both Readers rejected a local-only adult treatment that the Examiner had keyed accept. The program-generated control without pool_reach accepted the fixed-reach failure rejected by both Readers. The exam, control copy and retake read map are ready for launcher validation. Coverage review and live proof remain pending."
   }
  ],
  "runner": "codex",
@@ -949,10 +1031,18 @@
     "input_tokens": 3647179,
     "output_tokens": 24152
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796894200",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 3493364,
+    "output_tokens": 12769
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready"
 }
