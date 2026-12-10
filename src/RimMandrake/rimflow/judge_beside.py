@@ -2498,13 +2498,14 @@ def repaired_check_row_counts(row, sealed_verdicts):
 
 
 def assert_only_judge_writes_pass(actor, verdict_word, writer=None):
-    """Only a judge may write a PASS verdict: the program, the fixer and the builder cannot write one."""
-    if str(verdict_word or "").upper() != "PASS":
+    """Only a judge writes PASS or TO HIS EYE; the program, fixer and builder cannot grant either."""
+    word = normalize_verdict_word(verdict_word)
+    if word not in ("PASS", "TO HIS EYE"):
         return True
     if str(actor or "").lower() in NON_JUDGE_ACTORS or str(actor or "").lower() != "judge":
-        raise Refused("only a judge may write a PASS verdict; %r cannot write PASS" % actor)
+        raise Refused("only a judge may write a %s verdict; %r cannot write %s" % (word, actor, word))
     if writer is not None and not str(writer).startswith("JUDGE."):
-        raise Refused("PASS verdict must be written under a JUDGE.<id> writer, not %r" % writer)
+        raise Refused("%s verdict must be written under a JUDGE.<id> writer, not %r" % (word, writer))
     return True
 
 

@@ -132,6 +132,7 @@ def t_judge_seals_eye():
     failed = source(); failed['program_readings'][0]['verdict'] = 'FAIL'
     CASE.assertTrue(JB.validate_verdict(v, dict(given, eye_checks={'c1': failed})))
     CASE.assertTrue(JB.validate_verdict(v, {}))
+    CASE.assertRaises(JB.Refused, JB.assert_only_judge_writes_pass, 'builder', 'TO HIS EYE', writer='BUILDER')
     result = JB.run_judge_loop(str(S.TMP), S.MOD, 'live_game', S.SHA, ['b_one'], str(S.TMP),
                                'judge.md', {'b_one': 'lamps'}, lambda **kw: dict(v, writer='JUDGE.test'))
     CASE.assertFalse(result['stopped'], result)
