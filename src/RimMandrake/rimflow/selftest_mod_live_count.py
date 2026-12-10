@@ -188,11 +188,13 @@ def t_supply_cap_follows_account_runway_and_gate():
     assert s_pool["status"] == "MEASURED" and s_pool["pool_usable_pts"] == 30.0 and s_pool["cap"] == 4, s_pool
 
 
-def _pool_case(*, lukas_row):
+def _pool_case(*, lukas_row, drop_step=None):
     """The measured case of 2026-12-09 23:15 PST: system live at 93%, steven at 94% on its line schedule (52, 30, 20, 10),
     lukas a row that the caller gives (an estimate at 100% in the measured case)."""
     now = AP.stamp("2026-12-09T23:15:00-08:00")
     plan = _make_plan()
+    if drop_step is not None:
+        plan["steps"] = [s for s in plan["steps"] if s["use"] != drop_step]
     for s in plan["steps"]:
         if s["use"] == "steven":
             s.update(name="steven", leave=52.0,
@@ -237,6 +239,25 @@ def t_supply_counts_the_whole_claude_pool():
     # 5. an estimate is a ceiling: an estimate at 40% counts 50% of its 39 points above the line.
     s = _pool_case(lukas_row=_lukas_estimate(left=40.0))
     assert s["pool_usable_pts"] == 195.5, s
+    # 6. a stale measured reading counts as an estimate ceiling (50% of 79 points above line = 39.5).
+    stale_row = {"source": "MEASURED", "stale": True, "week_pct_left": 80.0, "age_min": 90.0,
+                 "week_resets_at": "2026-12-16T15:00:00-08:00"}
+    s = _pool_case(lukas_row=stale_row)
+    assert s["pool_usable_pts"] == 215.5, s
+    lukas_part = next(p for p in s["pool"] if p["account"] == "lukas")
+    assert lukas_part["basis"] == "estimate" and lukas_part["pts"] == 39.5, lukas_part
+    # 7. a reading whose reset has passed with no new reading counts nothing and is named with its reason.
+    passed_row = {"source": "ESTIMATE", "stale": False, "week_pct_left": 100.0, "age_min": 10.0,
+                  "week_resets_at": "2026-12-09T22:00:00-08:00"}
+    s = _pool_case(lukas_row=passed_row)
+    assert s["pool_usable_pts"] == 176.0, s
+    assert any(x["account"] == "lukas" and "RESET PASSED" in x["why"] for x in s["pool_left_out"]), s["pool_left_out"]
+    assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
+    # 8. an account that no step of the account plan uses counts nothing and is named with its reason.
+    s = _pool_case(lukas_row=row, drop_step="lukas")
+    assert s["pool_usable_pts"] == 176.0, s
+    assert any(x["account"] == "lukas" and "no step" in x["why"] for x in s["pool_left_out"]), s["pool_left_out"]
+    assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
 
 
 def t_codex_gemini_agy_are_not_in_the_count():
