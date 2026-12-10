@@ -67,6 +67,7 @@ def t_the_worker_stamps_at_the_tick_code_and_publishes_only_records(*, replay=Fa
     table = "design/concepts/%s/version/test_table.json" % MOD
     red_seen = "design/concepts/%s/version/evidence/red_seen.json" % MOD
     ran = []
+    dirty = []
 
     def runner(argv, **k):
         ran.append(list(argv))
@@ -79,13 +80,16 @@ def t_the_worker_stamps_at_the_tick_code_and_publishes_only_records(*, replay=Fa
             if failure:
                 return subprocess.CompletedProcess(argv, 1, "", "certificate failed")
             rows = [{"status": "REFUSED", "clause": "red_seen"}] if replay else []
-            verdict = {"ok": not replay, "rows": rows, "run": {"ran": 1}}
+            verdict = {"ok": not replay, "rows": rows}
+            if "--run" in argv:
+                verdict["run"] = {"ran": 1}
+                dirty.append(table)
             return subprocess.CompletedProcess(argv, 0, json.dumps(verdict), "")
         if "red-seen" in argv and "--replay" in argv:
+            dirty.append(red_seen)
             verdict = {"replayed": 1, "certificate": {"ok": True, "rows": []}}
             return subprocess.CompletedProcess(argv, 0, json.dumps(verdict), "")
         if argv[:2] == ["git", "status"]:
-            dirty = [table, red_seen] if replay else [table]
             return subprocess.CompletedProcess(argv, 0, "".join(" M %s\n" % path for path in dirty), "")
         if argv and argv[0] == "./publish":
             return subprocess.CompletedProcess(argv, 0, "PUBLISHED 0123abcd\n", "")
@@ -110,6 +114,7 @@ def t_the_worker_stamps_at_the_tick_code_and_publishes_only_records(*, replay=Fa
     cert = at(lambda a: "certificate" in a)
     back = at(lambda a: a[:3] == ["git", "checkout", "HEAD"])
     pub = at(lambda a: a and a[0] == "./publish")
+    ok(cert is not None and "--run" in ran[cert], "the certificate command actually runs the tests (--run)")
     ok(lay is not None and cert is not None and lay < cert and set(LAID) <= set(ran[lay]),
        "the tick's code is laid over the pool clone before `certificate --run` (%s)" % (ran[lay] if lay is not None
                                                                                        else ran))
