@@ -54,6 +54,19 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   that a host launched by itself (no record here). Test: `t_one_item_one_live_run_across_machines`.
 - **stop-runs-the-hosts-pipe.** `stop_argv` runs the host's own `./pipe stop <unit> --<mode>`.
 - **pipe-stop-routes-a-remote-unit.** `./pipe stop <unit>` on a unit whose record names a host runs that stop, nothing here.
+- **a-stop-by-attempt-id-reaches-the-hosts-unit.** `./pipe stop rm-attempt-<key>` (the marker of a launch that was cut off
+  here while its ssh ran: status `launching`, `pending_receipt`) reads the host's record of that attempt
+  (`run_host.lookup_attempt`) and runs the host's own stop of the unit it names, never of the attempt id. The host answers
+  one of four, said apart: STOPPED (`done`); WAS NOT RUNNING (the host's reading found no process in the unit, or holds no
+  run of the attempt); COULD NOT LOOK (the lookup or the ssh failed; the unit is not known stopped); NOT DONE (the host's
+  stop failed). Red on the base: the host was sent `./pipe stop rm-attempt-<key>`, answered `nothing was running in it`
+  with rc 0, and this machine printed `done`, while the run lived (2026-12-09, 9:18 to 9:22 PM PST, Archmagi to
+  SteveDesktop). Test: `t_a_stop_by_attempt_id_reaches_the_hosts_unit`.
+- **a-kill-by-unit-name-asks-the-hosts-when-nothing-here-held-it.** `./pipe stop <rm-detached unit> --kill` with no
+  detached record here and nothing killed here also sends each host with a stop door its own stop of that unit (as for an
+  item), so a unit whose launch was cut off here is reached. A unit with a record here, or one that this kill killed, sends
+  nothing. Red on the base: the stand-in row read `nothing was running in it` and the hosts were never asked. Test:
+  `t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it`.
 - **a-scope-stop-reaches-each-host-run.** `./pipe stop <item or scope>` (and a unit that no run here holds) also sends
   each host with a stop door its own `./pipe stop <target>` (`run_host.scope_stop_argv`, `control.host_stops`), with
   `RM_STOP_HERE=1` so that host sends nothing on. It prints one line per host: what the host's stop reached, `NOT

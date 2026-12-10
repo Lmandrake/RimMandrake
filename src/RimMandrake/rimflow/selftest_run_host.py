@@ -591,6 +591,95 @@ def t_a_scope_stop_reaches_each_host_run(_hostname):
         control.HOST_RUNNER = real
 
 
+def _stop_world(tmp):
+    import detached_helper as DH
+    os.environ["RM_DISPATCHER_STATE"] = tmp
+    os.environ["RM_CONTROL_DB"] = os.path.join(tmp, "c.db")
+    import control
+    control.init(os.environ["RM_CONTROL_DB"])
+    return control, DH
+
+
+def t_a_stop_by_attempt_id_reaches_the_hosts_unit():
+    """2026-12-09, 9:18 to 9:22 PM PST: `./pipe stop rm-attempt-<key> --kill` printed `stop on SteveDesktop: done` and
+    `nothing was running in it` while the unit it stood for lived on SteveDesktop. The host must be asked about the UNIT the
+    attempt began, and `done` is printed only for a kill that killed."""
+    import tempfile
+    UNIT = "rm-detached-bench-x-1796879812"
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}):
+        control, DH = _stop_world(tmp)
+        try:
+            marker = dict(R.record("SteveDesktop", "X", "rm-attempt-k01", "opus", 5, 100.0, attempt="k01"),
+                          status="launching", pending_receipt=True)
+            DH.write_record(marker)
+            ran = []
+
+            def host(stop_said, stop_rc=0, lookup=None, lookup_rc=0):
+                def runner(argv, **kw):
+                    ran.append(argv[-1])
+                    if "keys=" in argv[-1]:     # the attempt lookup
+                        return subprocess.CompletedProcess(argv, lookup_rc, json.dumps(lookup) if lookup_rc == 0 else "",
+                                                           "ssh lost" if lookup_rc else "")
+                    return subprocess.CompletedProcess(argv, stop_rc, stop_said, "")
+                return runner
+            found = {"unit": UNIT, "attempt": "k01", "account": "a", "status": "running"}
+            code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host(
+                "unit:%s stop --kill (named): %s dead in 40 ms" % (UNIT, UNIT), lookup=found))
+            text = "\n".join(lines)
+            stops = [c for c in ran if "./pipe stop" in c]
+            assert stops and UNIT in stops[0] and "rm-attempt-k01" not in stops[0], (stops, text)
+            assert code == control.OK and "done" in text and "NOT RUNNING" not in text, (code, text)
+            del ran[:]
+            code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host(
+                "unit:%s stop --kill (named): %s nothing was running in it" % (UNIT, UNIT), lookup=found))
+            text = "\n".join(lines)
+            assert "WAS NOT RUNNING" in text and ": done" not in text and "host" in text, text
+            del ran[:]
+            code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host("", lookup=None))
+            text = "\n".join(lines)
+            assert "WAS NOT RUNNING" in text and "k01" in text and not [c for c in ran if "./pipe stop" in c], (ran, text)
+            del ran[:]
+            code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host("", lookup_rc=255))
+            text = "\n".join(lines)
+            assert code != control.OK and "COULD NOT LOOK" in text and "WAS NOT RUNNING" not in text, (code, text)
+            code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host(
+                "SURVIVED: pids [1]", stop_rc=1, lookup=found))
+            assert code != control.OK and "NOT DONE" in "\n".join(lines), lines
+        finally:
+            os.environ.pop("RM_CONTROL_DB", None)
+
+
+def t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it():
+    import argparse
+    import tempfile
+    UNIT = "rm-detached-bench-x-1796879812"
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}):
+        control, DH = _stop_world(tmp)
+        ran = []
+
+        def host(argv, **kw):
+            ran.append(argv[-1])
+            return subprocess.CompletedProcess(argv, 0, "unit:%s stop --kill (named): %s dead in 40 ms" % (UNIT, UNIT), "")
+        real = getattr(control, "HOST_RUNNER", None)
+        try:
+            control.HOST_RUNNER = host
+            o = argparse.Namespace(target=UNIT, why="w", write_now=False, at_easy_spot=False, kill=True, end=False,
+                                   deadline=None, owner_said=None, per_ruling=None, idem=None)
+            code, lines = control.cmd_stop(o)
+            text = "\n".join(lines)
+            assert any("./pipe stop %s" % UNIT in c for c in ran), (ran, text)
+            assert "dead in 40 ms" in text and "THIS machine" in text, text
+            assert [l for l in lines if l.startswith("on ") and "dead in 40 ms" in l], lines
+            del ran[:]
+            DH.write_record(dict(R.record("SteveDesktop", "X", "rm-detached-bench-held-1", "opus", 5, 100.0), host=""))
+            o.target = "rm-detached-bench-held-1"
+            control.cmd_stop(o)
+            assert not ran, "a unit this machine holds a record of sent a host stop: %r" % ran
+        finally:
+            control.HOST_RUNNER = real
+            os.environ.pop("RM_CONTROL_DB", None)
+
+
 def t_launchers_bind_the_picked_account_and_stamp_the_run():
     assert R.bind_account("system", lambda: "steven")[0] is None
     assert "steven" in R.bind_account("system", lambda: "steven")[1]
@@ -783,6 +872,7 @@ def main():
              t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
              t_host_end_wakes_the_conductor_here_once, t_one_item_one_live_run_across_machines,
              t_a_scope_stop_reaches_each_host_run, t_a_refused_remote_launch_leaves_the_item_free,
+             t_a_stop_by_attempt_id_reaches_the_hosts_unit, t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it,
              t_status_reconciles_an_old_attempt_with_no_host_receipt, t_a_failed_host_clone_ends_launch_failed)
     bad = 0
     for f in tests:

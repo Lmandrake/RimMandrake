@@ -4311,14 +4311,33 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False, 
     rec = DH.read_record(t, root, create=False)
     if not (isinstance(rec, dict) and run_host.door(rec.get("host"))):
         return None
+    host = rec["host"]
+    if t.startswith("rm-attempt-") and rec.get("pending_receipt"):
+        # the marker of a launch cut off here while its ssh ran: the host knows the unit by the attempt key, never by this
+        # marker's name (2026-12-09: the host was sent the marker's name, found nothing, and this machine printed `done`)
+        known = run_host.lookup_attempt(host, rec.get("attempt"), runner=runner)
+        if known.kind == "could_not_look":
+            return FAILED, ["unit:%s stop on %s: COULD NOT LOOK (%s): the unit of attempt %s is not known, so nothing is "
+                            "known stopped; pipe stop %s again when the host answers" % (
+                                t, host, " ".join(str(known.cause).split())[:200], rec.get("attempt"), t)]  # cut-ok: terminal display
+        if known.kind == "empty":
+            return OK, ["unit:%s stop on %s: WAS NOT RUNNING (looked: the host holds no run of attempt %s; a launch still "
+                        "in flight there would record one, so stop again if it appears)" % (t, host, rec.get("attempt"))]
+        rec = dict(rec, unit=known.value["unit"])
     argv = run_host.stop_argv(rec, mode, why, end=end, idem=idem, options=options)
     try:
         r = runner(argv, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)  # budget: class=call
         rc, said = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
     except Exception as e:  # noqa: BLE001 - could not look: the unit is not known stopped
         rc, said = 99, "%s: %s" % (type(e).__name__, e)
-    head = "unit:%s stop on %s: %s" % (t, rec["host"], "done" if rc == 0 else "NOT DONE (rc %s)" % rc)
-    return (OK if rc == 0 else FAILED), [head, said[-400:] or "(the host said nothing)"]  # cut-ok: terminal display
+    tail = said[-400:] or "(the host said nothing)"  # cut-ok: terminal display
+    if rc != 0:
+        return FAILED, ["unit:%s stop on %s: NOT DONE (rc %s)" % (t, host, rc), tail]
+    if mode == "kill" and "nothing was running" in said and "dead in" not in said and "killed" not in said:
+        # the host looked and found nothing in the unit: that is "was not running", never "stopped"
+        return OK, ["unit:%s stop on %s: WAS NOT RUNNING (the host looked at %s: nothing was running in it)" % (
+            t, host, rec["unit"]), tail]
+    return OK, ["unit:%s stop on %s: done" % (t, host), tail]
 
 
 HOST_RUNNER = None      # a test's stand-in for subprocess.run of the host stops; a test process with none sends none
@@ -4369,6 +4388,24 @@ def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None, o
     return ok, lines
 
 
+def _unit_held_here(r):
+    """True when a unit stop's run is this machine's: it killed something, cancelled an unstarted run, or has a detached
+    record here. A detached unit that none of these holds may be a launch cut off here that lives on a host (its kill read
+    only a stand-in row: `nothing was running in it`, 2026-12-09), so the hosts are asked. Any other target is as before."""
+    if not r["scope"].startswith("unit:"):
+        return False
+    if r["cancelled"] or any(u.get("dead") for u in r["units"]):
+        return True
+    unit = r["scope"][5:]
+    if not unit.startswith("rm-detached-"):
+        return bool(r["units"])
+    try:
+        import detached_helper as DH
+        return isinstance(DH.read_record(unit, create=False), dict)
+    except Exception:  # noqa: BLE001 - could not look: ask the hosts too, never conclude "held here"
+        return False
+
+
 def cmd_stop(o):
     import run_host
 
@@ -4408,13 +4445,15 @@ def cmd_stop(o):
         return OK, lines
     bad = [u for u in r["units"] if not u.get("ok")]
     # a unit target goes on to the hosts only when no run of it lives here (a host run whose record this machine lacks)
-    far_ok, far = (True, []) if r["scope"].startswith("unit:") and (r["units"] or r["cancelled"]) else host_stops(
+    far_ok, far = (True, []) if _unit_held_here(r) else host_stops(
         o.target, mode, o.why, end=then == "end", idem=o.idem, options=options)
     head = "%s stop %s (%s%s): %s" % (r["scope"], "--" + mode.replace("_", "-"), "named" if named else
                                       "NO MODE GIVEN: the default; always name one", "" if r["store"] else
                                       "; STORE UNREADABLE: %s" % r.get("store_err"),
                                       "; ".join("%s %s" % (u["unit"], ("dead in %d ms" % u["ms"]) if u.get("dead")
                                                            else u["said"]) for u in r["units"]) or "[] no run live")
+    if far and r["scope"].startswith("unit:"):    # this machine's reading is not the answer: the hosts' lines are
+        head = head.replace("nothing was running in it", "nothing was running on THIS machine (the hosts' answers follow)")
     l2 = ("%s%s" % (_who_line(r["act"]) if r["act"] else "no act written",
                     "; cancelled before start: %s" % ", ".join(r["cancelled"]) if r["cancelled"] else ""))
     if mode == "kill":

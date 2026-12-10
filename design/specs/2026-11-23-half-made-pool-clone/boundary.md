@@ -28,9 +28,19 @@ take_clone reused any pool directory that had a `.git`. A hand moved the clone a
   files at all) is moved beside the pool's clones as `<name>.halfcheckout-<time>`, a fresh clone is made at its place, and the
   returned line says so in one line. Red on the base: `FileNotFoundError: './sync'`.
 - **a-half-made-clone-holding-work-is-never-destroyed.** A clone with no `./sync` that holds a commit on no remote ref, a
-  changed file or an untracked file is moved (whole, commit intact) to the agent storage root's retired-trees folder, and a
+  changed file or an untracked file is moved (whole, commit intact) to the agent storage root's retired-trees folder (or `<pool>/retired-trees` when that is on another filesystem), and a
   fresh clone is used. Nothing is deleted. A deleted file is not work (HEAD still holds it); a git answer that cannot be read
   counts as work.
+- **a-half-made-clone-is-never-copied-to-another-disk.** A half-made clone is set aside by a rename on its own filesystem, never
+  by a file-by-file copy: when the retired-trees folder stands on another filesystem than the pool, a clone holding work is
+  renamed into `<pool>/retired-trees/<name>.halfcheckout-<time>` (same disk, at once; the work stays whole, nothing is
+  deleted), and the returned line names that folder. The measured case: on 2026-12-09, 9:22 to 9:27 PM PST, Archmagi, a launch
+  cut off twice while its clone was made moved the half-made clone to `/mnt/d/ClaudeWork/retired-trees`; `shutil.move` fell
+  from `os.rename` (`Errno 18`) to a copy of every file onto the slow disk, and that copy outlasted each 110 s retry, so no
+  retry could finish. Red on the base: the clone lands in the other folder by a copy.
+- **a-launch-says-what-it-does-before-a-slow-step.** `take_clone` prints one line to stderr before each step that can take long
+  (setting a half-made clone aside, the `./sync` of a reused clone, the checkout of a fresh clone), so a launch that is cut
+  off or waited on is never silent. Red on the base: nothing printed before the fresh clone is made.
 - **a-directory-with-no-git-is-moved-aside-and-replaced.** A non-empty directory with no `.git` goes to retired-trees; an
   empty one is taken away; a fresh clone is made. Red on the base: scratch_clone refused "already exists".
 - **a-stale-lock-file-never-blocks-a-launch.** A `.det.lock` file left by a dead holder never blocks (flock dies with its

@@ -772,11 +772,34 @@ def move_half_made_aside(dest, name, runner=subprocess.run, now=None):
     if clone_holds_work(dest, runner) if is_git else True:
         target = os.path.join(retired_trees_root(), "%s.halfcheckout-%s" % (name, stamp))
         why = "holds work" if is_git else "is no git clone"
+        if not _same_filesystem(dest, os.path.dirname(target)):
+            # A move across filesystems is a file-by-file copy: 2026-12-09, a cut-off launch's half-made clone went to
+            # /mnt/d and the copy outlasted every retry. The work is kept whole on the pool's own disk instead.
+            target = os.path.join(pool_root(), "retired-trees", "%s.halfcheckout-%s" % (name, stamp))
     else:
         target = "%s.halfcheckout-%s" % (dest, stamp)
         why = "holds no work"
-    shutil.move(dest, target)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    os.rename(dest, target)     # never shutil.move: it copies when the rename crosses a filesystem
     return "%s %s, moved aside to %s" % (dest, why, target)
+
+
+def _same_filesystem(path, folder):
+    """True when a rename of `path` into `folder` (made if absent, judged by its nearest existing parent) stays on one disk."""
+    while folder and not os.path.exists(folder):
+        up = os.path.dirname(folder)
+        if up == folder:
+            break
+        folder = up
+    try:
+        return os.stat(path).st_dev == os.stat(folder).st_dev
+    except OSError:
+        return False
+
+
+def say(line):
+    """One progress line on stderr, at once: a launch that is cut off or waited on is never silent."""
+    print("launch: " + line, file=sys.stderr, flush=True)
 
 
 SCRATCH_CLONE = os.path.join(REPO, "src", "RimMandrake", "Utils", "scratch_clone.py")
@@ -805,8 +828,10 @@ def take_clone(item, runner=subprocess.run, name=None, full=True):
     dest = os.path.join(pool_root(), "clones", name)
     replaced = ""
     if os.path.isdir(dest) and not (os.path.isdir(os.path.join(dest, ".git")) and os.path.isfile(os.path.join(dest, "sync"))):
+        say("%s is a half-made clone: checking it for work, then setting it aside by a rename" % dest)
         replaced = "half-made clone replaced: " + move_half_made_aside(dest, name, runner) + "; "
     if os.path.isdir(os.path.join(dest, ".git")):
+        say("syncing the reused clone %s (up to minutes)" % dest)
         r = runner(["./sync"], cwd=dest, capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL)  # budget: class=call
         said = ((r.stdout or "") + (r.stderr or "")).strip()
         if r.returncode:    # a stale clone builds stale code: refused, as a new clone that fails is
@@ -821,6 +846,8 @@ def take_clone(item, runner=subprocess.run, name=None, full=True):
                 raise RuntimeError("reused %s but its shape failed (exit %d): %s" % (dest, s.returncode, shaped))
         return dest, "reused %s (sync exit 0: %s; %s; %s)" % (dest, said, shaped, seat_identity(dest))
     env = dict(os.environ, RM_SCRATCH_ROOT=pool_root(), RM_SEAT="clones")
+    say("making the clone %s (a checkout: minutes; a cut-off launch leaves it half-made and the next launch sets it aside)"
+        % dest)
     r = runner(["python3", SCRATCH_CLONE, "clone",
                 "detached run for " + item, "--name", name, "--checkout" if full else "--slim", "--fetch"],
                env=env, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch

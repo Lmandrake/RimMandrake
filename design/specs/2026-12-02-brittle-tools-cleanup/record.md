@@ -468,6 +468,22 @@ Fixed: 0df1f0d9327
 - **Act then:** The Conductor landed the six files (8a0b2ce5ac41) and deleted the clone. Ticket `RIMMANDRAKE_LAND_TRANSCRIPTS_OF_BORROWED_CLONE_RUNS_AT_END`, launched on SteveDesktop.
 - **Tools:** `src/RimMandrake/rimflow/detached_helper.py` (`return_clone`, `owns_clone`), `src/RimMandrake/Utils/scratch_clone.py` (`scratch_stranded`).
 
+### A stop of a run on another machine says "done" and "nothing was running" while the run lives
+
+- **Form:** A relay passes the name it was given to the other machine and prints that machine's exit code as the outcome. The name is not the other machine's name for the run, and the other machine answers "nothing was running" with exit code 0, so "done" stands over a live run.
+- **Seen:** 2026-12-09, 9:18 PM to 9:22 PM PST, Archmagi. A launch routed to SteveDesktop was cut off on Archmagi (marker `rm-attempt-a187e1439bec47b1a725b05e5495e3f7`, status `launching`, `pending_receipt` true); the run lived on SteveDesktop as unit `rm-detached-bench-rimmandrake-renew-system-signin-before-d-1796879812`. `./pipe stop <attempt id> --kill` printed `stop on SteveDesktop: done` and `nothing was running in it`; `./pipe stop <unit> --kill` printed `nothing was running in it` and never asked SteveDesktop (its stand-in row counted as "held here"). MEASURED from the two command outputs and `detached_helper.py status` (`host unit active`).
+- **Cost:** The Conductor believed the run dead for four minutes, and the next launch refused on `ONE LIVE RUN PER ITEM`. The Conductor ended the unit by hand with `systemctl --user stop` over ssh.
+- **Act then:** Fixed in `control.remote_stop` (the host's unit is read from the attempt by `run_host.lookup_attempt`; four answers said apart: stopped, WAS NOT RUNNING, COULD NOT LOOK, NOT DONE) and `control._unit_held_here` (a detached unit with no record here and nothing killed here is also asked of the hosts). Live proof 2026-12-09 10:52 PM PST: a `sleep` unit on Archmagi was stopped from SteveDesktop by unit name and read `inactive` after. Item `RIMMANDRAKE_FIX_REMOTE_STOP_SAYS_NOTHING_RAN_AND_HALF_CLONE_BLOCKS_RELAUNCH`.
+- **Tools:** `src/RimMandrake/rimflow/control.py` (`remote_stop`, `cmd_stop`), `src/RimMandrake/rimflow/run_host.py` (`lookup_attempt`), test `selftest_run_host.py`.
+
+### A cut-off launch leaves a half-made clone that the next launch copies to another disk, so no retry can finish
+
+- **Form:** A move helper falls back to a copy when a rename crosses a filesystem, silently, and the copy is slower than the retry window of the caller that was cut off.
+- **Seen:** 2026-12-09, 9:22 PM to 9:27 PM PST, Archmagi. A launch with `--host archmagi` was cut off twice by `timeout` while `take_clone` made `/home/mandrake/rm/runs/clones/<ITEM>.det`. Each retry ran `move_half_made_aside`, whose `shutil.move` to `/mnt/d/ClaudeWork/retired-trees` raised `Errno 18` on `os.rename` and fell to a file-by-file `copytree`; the copy outlasted each 110 s retry and the launch printed nothing. MEASURED from the Conductor's two cut-off launches; reproduced by `selftest_take_clone_half_made.py` (32 copy calls on the base).
+- **Cost:** A launch that could not start again after one interruption, for five minutes, with no line that said why. The Conductor deleted the clone by hand.
+- **Act then:** `move_half_made_aside` now renames only: a clone holding work goes to `<pool>/retired-trees` when the agent storage retired-trees folder is on another filesystem (the work stays whole, nothing is deleted), and `take_clone` prints one line on stderr before each slow step (`detached_helper.say`).
+- **Tools:** `src/RimMandrake/rimflow/detached_helper.py` (`move_half_made_aside`, `take_clone`), test `selftest_take_clone_half_made.py`.
+
 ## Reading of 2026-12-09: which forms repeat (Conductor)
 
 Counted from the `**Form:**` lines above (about 45 entries). Six classes recur; each is a clean-up of the class, not of a case.

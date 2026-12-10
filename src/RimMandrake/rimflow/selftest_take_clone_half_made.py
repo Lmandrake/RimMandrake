@@ -233,6 +233,55 @@ def t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w):
     check(SC.clone_unpushed(Path(d)) == ["dirty"], "a clone not set aside with every file deleted: still dirty")
 
 
+def t_a_half_made_clone_is_never_copied_to_another_disk(w):
+    """The measured case (2026-12-09, Archmagi): retired-trees on another filesystem than the pool; the move must be a rename
+    on the pool's own disk, never a file-by-file copy."""
+    import shutil
+    shm = tempfile.mkdtemp(prefix="half_made_other_fs_", dir="/dev/shm") if os.path.isdir("/dev/shm") else None
+    if shm is None or os.stat(shm).st_dev == os.stat(w.pool).st_dev:
+        check(False, "UNMEASURED: no second filesystem here (/dev/shm) to plant the cross-device case")
+        return
+    d = w.whole_clone("L_OTHERFS")
+    with open(os.path.join(d, "notes.md"), "w") as fh:
+        fh.write("not committed\n")
+    os.remove(os.path.join(d, "sync"))
+    old_retired, copied = w.retired, []
+    real_copytree, real_copy2 = shutil.copytree, shutil.copy2
+    shutil.copytree = lambda *a, **k: copied.append(a) or real_copytree(*a, **k)
+    shutil.copy2 = lambda *a, **k: copied.append(a) or real_copy2(*a, **k)
+    w.retired = os.path.join(shm, "retired-trees")
+    try:
+        got, line = w.take("L_OTHERFS")
+    finally:
+        shutil.copytree, shutil.copy2 = real_copytree, real_copy2
+        shutil.rmtree(shm, ignore_errors=True)
+        w.retired = old_retired
+    kept = w.aside(os.path.join(w.pool, "retired-trees"), "L_OTHERFS")
+    check(not copied, "retired-trees on another filesystem: no file is copied (%d copy call(s))" % len(copied))
+    check(got == d and w.usable(got) and kept and
+          os.path.isfile(os.path.join(w.pool, "retired-trees", kept[0], "notes.md")) and
+          os.path.isdir(os.path.join(w.pool, "retired-trees", kept[0], ".git")) and
+          "retired-trees" in line and "\n" not in line.strip(),
+          "retired-trees on another filesystem: the work is renamed into <pool>/retired-trees, whole, said in one line (%s)"
+          % line[:160])
+
+
+def t_a_launch_says_what_it_does_before_a_slow_step(w):
+    import contextlib
+    import io
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        got, line = w.take("M_QUIET")       # a fresh clone: the slow step is the checkout
+    check(got and "M_QUIET" in err.getvalue() and len(err.getvalue().strip().splitlines()) >= 1,
+          "a fresh clone: one line on stderr names it before the checkout (%r)" % err.getvalue()[:120])
+    d = w.dest("N_QUIET2")
+    git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        w.take("N_QUIET2")
+    check("half-made" in err.getvalue(), "a half-made clone: a line on stderr before it is set aside (%r)" % err.getvalue()[:120])
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="half_made_clone_") as tmp:
         w = World(tmp)
@@ -242,6 +291,8 @@ def main():
         t_a_directory_with_no_git_is_moved_aside_and_replaced(w)
         t_a_stale_lock_file_never_blocks_a_launch(w)
         t_a_set_aside_half_checkout_with_no_work_is_not_stranded(w)
+        t_a_half_made_clone_is_never_copied_to_another_disk(w)
+        t_a_launch_says_what_it_does_before_a_slow_step(w)
     print("%s: %d failure(s) of %d checks read (cases: complete, half-made no work, all files deleted, local commit, "
           "changed file, untracked file, no .git (full and empty), stale lock, set-aside reading)"
           % ("FAIL" if FAILS else "PASS", len(FAILS), CASES[0]))
