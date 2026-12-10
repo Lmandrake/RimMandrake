@@ -161,7 +161,7 @@ A check holds a place inside a budget by its record: real catches per second of 
   the pointer moves by the ordinary rule. Red there, or a later range that does not select it: the pinned pass goes on.
   Cause: a pass pinned on an old tip ended before the tip check read a fix that landed after that tip (2026-12-09).
   A deadline-cut check needs the same route: on 2026-12-10 the Stop-hold fixture's clone return scanned live borrower
-  roots, and the pinned pass kept retrying that version despite a landed fixture repair.
+  roots and was repeatedly cut on the pinned pass. The offline fixture verifies that a landed repair can end that pin.
 - **tip_check_ejects_a_break.** Design 0.2.0, part 1 (`design/specs/2026-12-09-pointer-ejects-a-break/design.md`). A
   new red (red on the tip, red again alone, not red on main before, green at the pointer's own commit) has its break
   searched: the first commit of the check's suspects in `pointer..tip` at which the check reads red, its parent green
