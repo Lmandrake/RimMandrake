@@ -37,7 +37,11 @@ def main():
     want = ports()
     host, port, token = rb.resolve_endpoint()
     S = rb.RimBridge(host=host, port=port, token=token, timeout=120.0)
-    S.connect()
+    try:
+        S.connect()
+    except rb.RimBridgeError as ex:   # an unreachable bridge is no reading (2), never a refuted port (1)
+        print("UNMEASURED: the bridge is not reachable: %s" % str(ex).splitlines()[0])
+        return 2
 
     def call(tool, **p):
         r = S.call(tool, p) or {}
@@ -55,12 +59,13 @@ def main():
         return 2
     res = call("jawa/get_defs", defs=";".join(want + ["TileMutatorDef/Caves"]), fields="label", limit=200)
     rows = res.get("defs") or res.get("rows") or []
-    found = {r.get("defName") for r in rows if isinstance(r, dict) and r.get("found", True)}
-    if "Caves" not in found:
+    # keyed Type/name: RM_TarLakes, RM_MagmaticQuagmire and RM_QuicksandPits are each a mutator AND a landmark
+    found = {"%s/%s" % (r.get("defType"), r.get("defName")) for r in rows if isinstance(r, dict) and r.get("found")}
+    if "TileMutatorDef/Caves" not in found:
         print("UNMEASURED: the vanilla control TileMutatorDef/Caves did not resolve: the instrument is blind (%s)"
               % res.get("message"))
         return 2
-    fails = ["L2: %s does not load in the running game" % w for w in want if w.split("/", 1)[1] not in found]
+    fails = ["L2: %s does not load in the running game" % w for w in want if w not in found]
 
     log = None
     for cand in rb._player_log_candidates():
