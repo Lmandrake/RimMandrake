@@ -110,9 +110,17 @@ def t_the_count_names_what_it_left_out(F):
 
 
 def t_an_error_text_is_the_tools_or_the_records(F):
-    for text, counts in (("crash: TimeoutExpired: x", False), ("crash: OSError: [Errno 5]", False), ("git: index.lock exists", False),
-                         ("Traceback (most recent call last): KeyError", False), ("verify refused: no item X", True)):
-        assert F.of_error(text).counts is counts, (text, F.of_error(text))
+    for text, word, counts in (
+        ("crash: TimeoutExpired: x", "TIMED OUT", False),
+        ("crash: OSError: [Errno 5]", "APPARATUS FAULT", False),
+        ("git: index.lock exists", "APPARATUS FAULT", False),
+        ("git fetch failed: error: cannot lock ref 'refs/remotes/origin/main': is at abc but expected def",
+         "APPARATUS FAULT", False),
+        ("Traceback (most recent call last): KeyError", "APPARATUS FAULT", False),
+        ("verify refused: no item X", "BAD REQUEST", True),
+    ):
+        r = F.of_error(text)
+        assert (r.word, r.counts) == (word, counts), (text, r)
     refusal = "verify refused: " + "x" * 600 + " check the item id"
     assert F.of_error(refusal).why == refusal, "the error reading keeps the whole refusal"
 

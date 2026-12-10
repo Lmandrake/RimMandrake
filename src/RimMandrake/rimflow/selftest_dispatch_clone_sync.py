@@ -697,6 +697,35 @@ def t_stale_clone_names_sync_cause():
            "stale_clone_names_sync_cause: no cause clause when clone_sync is absent (%s)" % plain)
 
 
+    import json
+
+    # Importing the shared fixture loads selftest_maturation_dispatch, which stubs pilot_ledger.
+    with mock.patch.object(MD, "pilot_ledger"), mock.patch.dict(os.environ):
+        import selftest_tick_names_steve_games as T
+
+    env_was = {k: os.environ.get(k) for k in T.ENV_KEYS}
+    rec_was = MD.DH.read_record
+    try:
+        T.setup()
+        T.set_blocks(T.W["root"], "Pyrelands", [])
+        cfg = T.W["two"]
+        now = T.SM.INGAME_CLOCK
+        os.makedirs(T.W["sd"], exist_ok=True)
+        with open(os.path.join(T.W["sd"], "state.json"), "w", encoding="utf-8") as fh:
+            json.dump({"clone": {"behind_since": now - 36 * 60}}, fh)
+        launch = mock.Mock(side_effect=AssertionError("a stale clone must hold the visit"))
+        fx = dict(T.W["fx"], facts=lambda: T.facts_for(cfg), clone=lambda: (5, 0),
+                  clone_head=lambda: None, sync_clone=lambda: mismatch, router_binds=False, launch=launch)
+        rd = MD.tick(T.W["root"], cfg, True, fx=fx, now=now, page=False)
+        row = rd["mods"]["Pyrelands"]
+        ok(row["decision"] == "stale_clone" and mismatch in row["why"] and not launch.called,
+           "stale_clone_names_sync_cause: the held mod's why names the sync refusal (%s)" % row["why"])
+        ok(any(line.startswith("stale_clone:") and mismatch in line for line in rd["needs_conductor"]),
+           "stale_clone_names_sync_cause: the tick's Needs Conductor line names the sync refusal")
+    finally:
+        T.restore(env_was, rec_was)
+
+
 def t_sync_clone_survives_reset_lock_and_fetch_race():
     """OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW (Archmagi 2026-12-09 23:11:53 PST and 23:43:33 PST):
     Under verified_pointer protected paths, a failed reset --mixed after read-tree -m -u base target must roll back

@@ -68,10 +68,10 @@ def t_unreadable_run_record_ends_nothing():
 
 def t_clone_age_counts_from_heads_last_move():
     """clone_reading: the clock restarts when the clone's origin base moves, never on a stuck or unknown one."""
-    st, t0, worst = {}, 1000.0, 0.0
+    st, t0 = {}, 1000.0
     for i in range(10):
-        worst = max(worst, MD.clone_reading(st, t0 + 90 * i, (2 + i % 3, 0), head="ff%d" % i)["behind_min"])
-    check(worst < MD.CLONE_STALE_MIN, "churn: a clone fast-forwarding every 90 s stays under the alarm line", worst)
+        r = MD.clone_reading(st, t0 + 90 * i, (2 + i % 3, 0), head="ff%d" % i)
+        check(r["behind_min"] == 0, "churn: fast-forward tick %d resets the behind clock" % i, r["behind_min"])
     st = {}
     for i in range(10):
         r = MD.clone_reading(st, t0 + 90 * i, (6, 0), head="stuck")

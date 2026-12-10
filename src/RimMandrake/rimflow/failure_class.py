@@ -120,7 +120,7 @@ def of_error(text):
     if "timeoutexpired" in low or "timed out" in low:
         return read(TIMED_OUT, t)
     if low.startswith("crash:") or "traceback (most recent call last)" in low or "could not read" in low \
-            or "index.lock" in low:
+            or "index.lock" in low or "cannot lock ref" in low:
         return read(LK.APPARATUS, t)
     return read(BAD_REQUEST, t) if t else read(None, "no error text")
 
