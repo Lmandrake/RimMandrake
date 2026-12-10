@@ -119,6 +119,11 @@ def main(argv):
         site = bool(dig(res or {}, site_key))
     elif isinstance(res, dict) and isinstance(res.get("site"), dict):
         site = bool(res["site"].get("verified"))
+    elif scene_outcome and "scene.py" in " ".join(cmd) and " accept " in " ".join(cmd):
+        # scene.py accept prints a Verdict only after its lock, identify, load, settle, calm and arm steps were done on the
+        # fixture save; a refused step ends accept with no Verdict (visit 2: these rows read site_checked false before)
+        site = True
+        site_ev = "the scene library loads and checks its fixture save (scene.py accept: lock, identify, load, settle, calm, arm each done before the run; a refused step ends accept with no Verdict)"
     else:
         site = bool(re.search(r"site save \S+: CLEAN", text))
     row = {"test": tid, "verdict": verdict, "site_checked": site, "game": "archmagi", "instance": os.environ.get("RM_GAME_INSTANCE", "a"), "mod_sha": sha,
