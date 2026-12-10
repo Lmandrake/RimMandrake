@@ -201,6 +201,7 @@ def t_given_faults_are_the_plants():
     fdir = os.path.join(_TMP, "faults_dir")
     os.makedirs(fdir)
     for fid, rel, old, new in (("R1", "Game/Read.cs", "a == b && c", "a != b && c"),
+                               ("R2", "Game/Read.cs", "public static class Read", "public static class Read /* r2 */"),
                                ("U1", "Game/Unread.cs", "x >= 3", "x < 3")):
         p = os.path.join(root, SRC, rel)
         orig = open(p).read()
@@ -213,7 +214,8 @@ def t_given_faults_are_the_plants():
             fh.write(d)
     rec = census(root, faults=[fdir])
     p = {x["id"]: x.get("reading") for x in rec.get("plants", [])}
-    ok = (rec.get("mode") == "faults" and p == {"R1": MC.RED, "U1": MC.SURVIVED}
+    ok = (rec.get("mode") == "faults" and p == {"R1": MC.RED, "R2": MC.SURVIVED, "U1": MC.SURVIVED}
+          and rec["files"].get(SRC + "/Game/Read.cs") == MC.GUARDED
           and rec["unguarded"] == [SRC + "/Game/Unread.cs"] and git(root, "status", "--porcelain") == "")
     return ok, "plants %s unguarded %s" % (p, rec.get("unguarded"))
 
@@ -257,19 +259,32 @@ def t_the_copy_holds_the_sibling_folders_the_mod_build_reads():
     # FlowWorks 2026-12-09: its C# test program compiles ..\..\..\_Shared\StylePicker\*.cs and its targets file reads
     # ../../LuminousPigment/Source and ../../Cauldron/Source; a copy without them failed 96 of 145 baseline commands, so
     # every file read COULD NOT LOOK
-    root = fixture("siblings")
+    check = (
+        'import os, sys\n'
+        'for parts in (("src", "RimMandrake", "Shared", "Lib", "Pick.cs"),\n'
+        '              ("src", "RimMandrake", "Other", "Source", "Bridge.cs")):\n'
+        '    open(os.path.join(*parts)).read()\n'
+        't = open("src/RimMandrake/FixMod/Source/Game/Read.cs").read()\n'
+        'ok = "return a == b && c;" in t\n'
+        'print("PASS [read]" if ok else "FAIL [read]: Lit no longer reads a == b && c")\n'
+        'sys.exit(0 if ok else 1)\n'
+    )
+    root = fixture("siblings", check=check)
     write(root, SRC + "/SelfTest/FixMod.SelfTest.csproj",
-          '<Project><ItemGroup><Compile Include="..\\..\\..\\Shared\\Lib\\Pick.cs" /></ItemGroup></Project>\n')
+          '<Project><ItemGroup><Compile Include="..\\..\\..\\Shared\\Lib\\*.cs" /></ItemGroup></Project>\n')
     write(root, SRC + "/SelfTest/Harness.targets",
-          '<Project><Target Name="X"><!-- File.ReadAllText(Path.Combine(Source, "../../Other/Source/Bridge.cs")) --></Target></Project>\n')
+          '<Project><Target Name="X"><!-- File.ReadAllText(Path.Combine(Source, "../../Other/Source")) --></Target></Project>\n')
     write(root, "src/RimMandrake/Shared/Lib/Pick.cs", "class Pick {}\n")
     write(root, "src/RimMandrake/Other/Source/Bridge.cs", "class Bridge {}\n")
     write(root, "src/RimMandrake/Other/Textures/big.png", "x")
     tt = json.load(open(os.path.join(root, "design/concepts/FixMod/version/test_table.json")))
     roots = MC.copy_roots(tt, "src/RimMandrake/FixMod", MOD, root=root)
     want = {"src/RimMandrake/Shared/Lib", "src/RimMandrake/Other/Source"}
-    ok = want <= set(roots) and "src/RimMandrake/Other" not in roots and "src/RimMandrake/Other/Textures" not in roots
-    return ok, "roots %s" % roots
+    rec = census(root)
+    ok = (want <= set(roots) and "src/RimMandrake/Other" not in roots and "src/RimMandrake/Other/Textures" not in roots
+          and rec.get("state") == "READ" and rec["files"].get(SRC + "/Game/Read.cs") == MC.GUARDED
+          and rec["unguarded"] == [SRC + "/Game/Unread.cs"])
+    return ok, "roots %s state %s files %s" % (roots, rec.get("state"), rec.get("files"))
 
 
 def main():
