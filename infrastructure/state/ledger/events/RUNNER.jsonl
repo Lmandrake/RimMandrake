@@ -15090,3 +15090,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","result":"broken","detail":"Ops alarm WRAPUP_DEBRIS: wrapup.debris_standing = 1 filed wrap-up rows still standing (MEASURED), line > 0","ts":"2026-12-10T22:07:18Z","tsn":1796940438881071106}
 {"seat":"RUNNER","event":"raise","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-10T22:07:31Z","tsn":1796940451766260054}
 {"seat":"RUNNER","event":"note","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","text":"ops_watch: cleared at 2026-12-10T22:06:18Z (maturation.ingame_visit_stuck_h now 0)","ts":"2026-12-10T22:07:43Z","tsn":1796940463948418588}
+{"seat":"RUNNER","event":"note","id":"OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW","text":"ops_watch: cleared at 2026-12-10T22:17:42Z (maturation.clone_behind_min now 4.2)","ts":"2026-12-10T22:18:01Z","tsn":1796941081576330849}
