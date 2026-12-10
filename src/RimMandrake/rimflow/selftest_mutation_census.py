@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -223,8 +224,18 @@ def t_given_faults_are_the_plants():
 def t_the_record_round_trips():
     root = fixture("record")
     none = MC.card_line(root, MOD)
-    rec = census(root)
-    MC.write_record(root, MOD, rec)
+    record = os.path.join(root, "design", "concepts", MOD, "version", "mutation_census.json")
+    out = io.StringIO()
+    utils = os.path.join(os.path.dirname(HERE), "Utils")
+    with (
+        mock.patch.object(MC, "REPO", root),
+        mock.patch.object(sys, "path", [utils] + sys.path),
+        mock.patch.dict(os.environ, {"RM_DATA_ROOT": _TMP}),
+        contextlib.redirect_stdout(out),
+    ):
+        rc = MC.main(["run", MOD, "--write"])
+    if rc != 0 or not os.path.isfile(record):
+        return False, "run --write returned %s, record exists %s: %s" % (rc, os.path.isfile(record), out.getvalue())
     line = MC.card_line(root, MOD)
     git(root, "add", "-A")
     git(root, "commit", "-qm", "record")
