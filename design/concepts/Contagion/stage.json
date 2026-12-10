@@ -268,10 +268,73 @@
     "ref": "run rm-role-designer-1796894036",
     "stage": 3,
     "tokens": 225928
+   },
+   {
+    "at": "2026-12-10T10:58:24Z",
+    "kind": "helper",
+    "ref": "Examiner aa7d9983b0f84f893 (opus), run rm-role-designer-1796900107",
+    "stage": 4,
+    "tokens": 55171
+   },
+   {
+    "at": "2026-12-10T10:58:24Z",
+    "kind": "helper",
+    "ref": "Challenger a799db05365c6a11b (opus), run rm-role-designer-1796900107",
+    "stage": 4,
+    "tokens": 40024
+   },
+   {
+    "at": "2026-12-10T11:00:54Z",
+    "kind": "helper",
+    "ref": "Reader a273fa1dd428eefbf (opus), attempt 1, run rm-role-designer-1796900107",
+    "stage": 4,
+    "tokens": 43738
+   },
+   {
+    "at": "2026-12-10T11:00:54Z",
+    "kind": "helper",
+    "ref": "Reader a9a8a8f43d99e7423 (opus), attempt 1",
+    "stage": 4,
+    "tokens": 62741
+   },
+   {
+    "at": "2026-12-10T11:00:55Z",
+    "kind": "helper",
+    "ref": "control Reader ab85e103ae36ffe46 (opus), attempt 1",
+    "stage": 4,
+    "tokens": 61863
+   },
+   {
+    "at": "2026-12-10T11:02:53Z",
+    "kind": "helper",
+    "ref": "Reader a449b11a796b97b0a (opus), attempt 2",
+    "stage": 4,
+    "tokens": 43292
+   },
+   {
+    "at": "2026-12-10T11:02:53Z",
+    "kind": "helper",
+    "ref": "Reader a688cce0abf636b28 (opus), attempt 2",
+    "stage": 4,
+    "tokens": 63180
+   },
+   {
+    "at": "2026-12-10T11:02:53Z",
+    "kind": "helper",
+    "ref": "control Reader a8f36f6bbef3e819c (opus), attempt 2",
+    "stage": 4,
+    "tokens": 48732
+   },
+   {
+    "at": "2026-12-10T11:06:41Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796900107",
+    "stage": 4,
+    "tokens": 1483915
    }
   ],
   "reserve": 60000,
-  "spent": 13940504
+  "spent": 15843160
  },
  "coverage_releases": [
   {
@@ -892,6 +955,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1796894036: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T10:55:45Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "13940504 of 4000000 spent; run rm-role-designer-1796900107 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-10T10:55:45Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1796900107, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-12-10T11:06:43Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1796900107: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T11:06:43Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1202,12 +1289,45 @@
    "run": "rm-role-designer-1796894036",
    "stage": 3,
    "summary": "Stage 3 re-closed with no rework. Stage 2 reopened only for the Conductor's ceiling-release act (CONDUCTOR:1796893606763344883, recorded as d_ceiling_release_2026_12_10: spend and pacing only, no design input), so the tree, sheet, scenes, floor and plan accepted at stage 3 tonight (run rm-role-designer-1796876059, commit 85a6792c76) are unchanged and still valid: concept_tree.py lint (Gate A) PASS; designer_stage.py showcases accepted (4 showcases: burn_dash 10 new, living_map 36, genome_bench 7, unfinished_harvest 4 at overlap 0.20 with its staging reason). The earlier rejected stage 3 run (rm-role-designer-1794861312, 2026-11-16, no result.json) is superseded by the accepted 2026-12-10 rework. Scope unchanged: the Coalescence, Grown Limbs and Helix trade stay Design Version 0.2.0 and switched off; the Repulsor, Dive and Bodyprints stay in 0.1.0."
+  },
+  {
+   "at": "2026-12-10T11:06:42Z",
+   "inputs": {
+    "exam": "84dac58b913a427c2ab7e9404849b3f58789ddd27ac6017709e6363b2ffb0f2c",
+    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
+    "scenes": "0c8a42acbfb3d96b4af9d7b6195cd172f6a5bb0ddeadff74be572c10134a5f42",
+    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
+    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606"
+   },
+   "manifest": {
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
+    "floor": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
+    "root": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
+    "scenes": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
+    "sheet": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
+    "tree": "5d6a3d6eae9da967eb8688ed9093cec68055be54"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him in this run; the exam needs no look at the running mod, and the live walk is already offered through the scenes."
+   },
+   "run": "rm-role-designer-1796900107",
+   "stage": 4,
+   "summary": "Stage 4 Cold Reader exam passed, 20/20, accept_where_reject_core 0, no Challenger miss. Whole retake (exam_retake plan WHOLE: no read map after the 2026-12-10 six-part-bar rewrite). Fresh Examiner wrote 14 scenarios (7 reject), fresh Challenger 6 (all reject on core leaves). Attempt 1 failed: one Reader accepted e3 (near workers already working inside the refuge at the first tell), which core leaf shelter_in_lead rejects. Repaired in this run by designer_exam.md step 7: shelter_in_lead's reject/lazy line now names workers already under the roof standing or working indoors, and its sees.instrument requires all four on open ground at the first tell; lint (Gate A) PASS; no other leaf, the sheet, scenes or floor changed. Three fresh Readers retook the same frozen scenarios against the repaired tree: 20/20; the control Reader on the program's copy without touched_reads_early (strip: 'the early state precedes any mutation') missed e10 and c6, both sourced on that leaf. Because the tree changed, the next open reopens stage 3 on the tree input; Gate A already passes on it and scenes, floor and showcases are unchanged."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }
