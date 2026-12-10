@@ -8237,3 +8237,13 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_repaired_look_reads_visit_rows.py.json` against `design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md` and `design/specs/2026-12-04-tests-name-their-part/boundary.md` alongside `src/RimMandrake/rimflow/selftest_repaired_look_reads_visit_rows.py` (9/9 PASS, `0 failed`, RC=0) and `judge_beside.repaired_look_rows`. Verified filename matches `shared_lists.row_name`, `shared_lists.read_pipeline_tests` reads cleanly with no twin, narrow `inputs` (`judge_beside.py`, `maturation.py`) cover every non-stdlib import exercised and pass `tests_name_their_part.py file` (`0 refused`), and `seconds: 3` fits runtime. Marked clean at `663049a8107` (`RESULT: 0 left of 2401 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Thu Dec 10 08:27:25 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 3402d886b -> e1ae5929b`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2401 matched`: read 2201, flagged 200), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 digest bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5 at `e1ae5929b`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
