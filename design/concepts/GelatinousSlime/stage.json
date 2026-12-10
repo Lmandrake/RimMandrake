@@ -100,10 +100,24 @@
     "ref": "rm-role-designercodex-1796892993: control 32ea3d5f-fd78-4019-9a10-91fff8ba78c2",
     "stage": 4,
     "tokens": 48690
+   },
+   {
+    "at": "2026-12-10T09:32:53Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796894763",
+    "stage": 5,
+    "tokens": 819402
+   },
+   {
+    "at": "2026-12-10T09:35:08Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796894763",
+    "stage": 5,
+    "tokens": 186603
    }
   ],
   "reserve": 60000,
-  "spent": 1947939
+  "spent": 2953944
  },
  "coverage_rounds": [
   {
@@ -151,6 +165,66 @@
    "tokens": 823859,
    "tree": "73a427218f9b65b4ad03c58cba26b209beb2e5900ee0d48bddb25e6df9d3eac8",
    "verdict": "not_covered"
+  },
+  {
+   "at": "2026-12-10T09:26:03Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 13,
+   "ids": [
+    "actual_vault_breach",
+    "archive_selection",
+    "chosen_gene_journey",
+    "chunk_shelf",
+    "chunk_weapon",
+    "dissolution",
+    "dwommo_flight",
+    "farm_conversion",
+    "farm_ruins",
+    "feature_settings",
+    "friend_rescue",
+    "fubbum_hunting",
+    "harvested_chunk",
+    "legacy_ground_flora",
+    "living_ecology",
+    "oomb_family",
+    "ordinary_absorption",
+    "seeker_scanner",
+    "settings_and_scope",
+    "slime_breach_api",
+    "slimification_ladder",
+    "titan_engulf",
+    "useful_body",
+    "visitor_ecology",
+    "warnings",
+    "wuum"
+   ],
+   "judge": "rm-coverage-judge-1796894763",
+   "judge_fixed": true,
+   "late": [
+    "ordinary_absorption"
+   ],
+   "new_on_unchanged": 0,
+   "new_unsettled": 1,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "unfixed": 13
+   },
+   "tokens": 1006005,
+   "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
   }
  ],
  "history": [
@@ -423,6 +497,18 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 23 scenarios"
+  },
+  {
+   "at": "2026-12-10T09:25:50Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796894675, stage 5, budget 1992061"
+  },
+  {
+   "at": "2026-12-10T09:37:25Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1796894675 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -743,6 +829,16 @@
    "run": "rm-role-designercodex-1796892993",
    "stage": 4,
    "summary": "The GelatinousSlime 0.1.0 cold-reader exam passed on the current frozen tree and sheet. Both fresh Opus Readers matched all 23 scenario expectations, with zero core false accepts and no Challenger misses. The fresh control Reader accepted e13 after the rain-water rule was removed by the program. Both full-design Readers rejected e13. All five helper sessions were independently identified and charged, and exam_retake.py recorded the read map. The exam checks the written design. Runtime evidence, including rain service and giant wake, and the owner’s in-game Titanoslime art verdict remain pending."
+  },
+  {
+   "at": "2026-12-10T09:37:25Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1796894675",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
   }
  ],
  "runner": "codex",
@@ -871,6 +967,11 @@
     "input_tokens": 2263044,
     "output_tokens": 10905
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796894675",
+   "runner": "codex",
+   "usage": "UNMEASURED"
   }
  ],
  "running": null,

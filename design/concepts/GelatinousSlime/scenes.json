@@ -72,8 +72,8 @@
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
         "Assert reachable compressor, slime pit, researched recipes, skilled workers and counted raw inputs. Finished outputs are absent."
       ],
-      "action": "Order the normal bills, haul the inputs, finish repeated work, build with the resulting blocks and eat the cooked meal.",
-      "expect": "Normal jobs consume the authored quantities and create usable blocks/meals. Repeated bills account for each input/output and the player sees construction and ingestion complete.",
+      "action": "Order the normal bills, haul the inputs, finish repeated work, build with the resulting blocks and eat the cooked meal. Record the time from each bill order to the worker's visible uptake.",
+      "expect": "Normal jobs consume the authored quantities and create usable blocks/meals. Repeated bills account for each input/output and the player sees construction and ingestion complete. An order-to-uptake reading exists for the latency floor line; its number is advisory.",
       "control": {
         "case": "Equivalent bills with one required ingredient missing and a counted stack of unused raw slime.",
         "expect": "The deficient bill cannot complete and unused raw slime stays unchanged. No output is credited before completed work.",
@@ -264,10 +264,10 @@
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
-        "Set up an identified susceptible pawn with uniquely labelled clothing, equipped item and carried stack. Establish film through ordinary ground contact and record initial corpse, terrain, smear and item census."
+        "Set up an identified susceptible pawn with uniquely labelled clothing, equipped item and carried stack. Establish film through ordinary ground contact and record initial corpse, terrain, smear and item census. Add a susceptible non-colonist animal carrying a uniquely labelled stack, and a caravan of two or more player pawns that holds one advanced untreated patient with uniquely labelled gear in ordinary (non-drying) country."
       ],
-      "action": "Take the untreated ordinary contact arm to actual dissolution. Record the pawn-linked sign and cause of loss, body disposition, the resultant slime/smear and exact recoverable belongings. Inspect the supported off-map outcome separately.",
-      "expect": "The untreated pawn dies of film with a readable loss sign, leaves the authored products where applicable and drops all tagged belongings on the map. A supported off-map arm accounts for the same victim and items through its own applicable transfer path.",
+      "action": "Take the untreated ordinary contact arm to actual dissolution. Record the pawn-linked sign and cause of loss, body disposition, the resultant slime/smear and exact recoverable belongings. Inspect the supported off-map outcome separately. Record the tick of every stage letter and of dissolution on the untreated map arm. Take the animal and the caravan patient to dissolution too.",
+      "expect": "The untreated pawn dies of film with a readable loss sign, leaves the authored products where applicable and drops all tagged belongings on the map. A supported off-map arm accounts for the same victim and items through its own applicable transfer path. The 'Returning to the flow' letter, whose text says the pawn is hours from dissolution, comes less than one in-game day before the recorded dissolution. The animal's dissolution sends no colonist letter, its inspect or loss record names absorption, and its labelled stack lies on the map. In the caravan, the patient leaves the caravan and every labelled apparel, equipment and inventory item is found by id in another member's inventory; the 'Returned to the flow' letter names the patient.",
       "control": {
         "case": "Use a matched advanced patient who exits or completes treatment before dissolution, plus a prematurely ended read.",
         "expect": "Retreated/treated and premature cases retain the victim and gear and cannot produce a terminal verdict.",
@@ -281,7 +281,9 @@
       "variants": [
         "ordinary map loss",
         "ordinary downed pawn",
-        "supported off-map transition"
+        "supported off-map transition",
+        "susceptible animal with carried stack",
+        "caravan member in ordinary country"
       ],
       "owner_attended": false,
       "source": [
@@ -350,14 +352,14 @@
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
-        "Assert lesser/ordinary/greater oombs and wuum with actual food opportunities, baseline film and nearby sentinels. Enumerate VEF present and absent supported contexts."
+        "Assert lesser/ordinary/greater oombs and wuum with actual food opportunities, baseline film and nearby sentinels. Enumerate VEF present and absent supported contexts. Place a matched susceptible outsider with zero film on the same tagged slime cells as the natives."
       ],
       "action": "Observe native resistance, reachable refuse feeding, actual death bursts and conditional wuum reproduction in the supported branch. Run ordinary feeding with later oomb advancement and fission off.",
-      "expect": "The present family members feed or act as authored, remain resistant and show their actual scaled bursts when killed. Wuum's retained optional reproduction depends on its framework while oomb feeding remains available with and without the later branch.",
+      "expect": "The present family members feed or act as authored, remain resistant and show their actual scaled bursts when killed. Wuum's retained optional reproduction depends on its framework while oomb feeding remains available with and without the later branch. Over the same ticks on the same tagged cells, each oomb size and the wuum keep zero film while the susceptible outsider's film rises.",
       "control": {
         "case": "Use a no-food route, outside-burst and resistant sentinels, and the VEF-absent case.",
         "expect": "No food means no credited feeding. The observed burst has the correct victims and the conditional reproduction resolves only where applicable.",
-        "rules_out": "One generic explosion or fixture-spawned animal supplying evidence for all species behaviours."
+        "rules_out": "One generic explosion or fixture-spawned animal supplying evidence for all species behaviours. A native reading clean only because its cell applies no contact."
       },
       "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
       "hold": "immediate",
@@ -394,10 +396,10 @@
         "Assert owner attendance before live advancement, correct Dwommo frames/flight fields, safe movement pads, and paired enabled/grounded setting state."
       ],
       "action": "In the owner-attended session follow actual Dwommo movement and animation across directions, then observe grounded mode. Read actual movement state alongside the capture sequence. Read the actual Pawn_FlightTracker state while the owner is present.",
-      "expect": "The enabled animal visibly uses its authored movement/animation and grounded mode changes its consumer. The owner can judge the moving creature at play zoom with a human scale reference.",
+      "expect": "The enabled animal visibly uses its authored movement/animation and grounded mode changes its consumer. The owner can judge the moving creature at play zoom with a human scale reference. With dwommoFlies on, Pawn_FlightTracker reads Flying true during at least one ordered move, with a takeoff and a landing transition each logged at its tick; the flip-book plays while Flying is true.",
       "control": {
         "case": "Grounded mode plus a planted missing numbered frame in an offline private checker fixture.",
-        "expect": "Grounding produces its expected state difference and the checker rejects the missing frame. Unattended live advancement remains unscheduled.",
+        "expect": "Grounding produces its expected state difference and the checker rejects the missing frame. Unattended live advancement remains unscheduled. With grounding on, Pawn_FlightTracker never reads Flying true over the same movement orders.",
         "rules_out": "FlyingAnimationFramePathPrefix presence or a still proving actual motion."
       },
       "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
@@ -424,10 +426,10 @@
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
-        "Assert hungry fubbum, reachable eligible prey, safe containment and the hunting setting. Record baseline prey/predator jobs."
+        "Assert hungry fubbum, reachable eligible prey, safe containment and the hunting setting. Record baseline prey/predator jobs. Place a matched susceptible outsider with zero film on the same tagged slime cells as the fubbum."
       ],
       "action": "Observe natural prey selection and completed hunting behaviour, then repeat in hunting-disabled mode.",
-      "expect": "Enabled predation uses its real job route. The disabled consumer blocks that behaviour while unrelated needs remain observable.",
+      "expect": "Enabled predation uses its real job route. The disabled consumer blocks that behaviour while unrelated needs remain observable. Over the same ticks on tagged slime the fubbum keeps zero film while the susceptible outsider's film rises.",
       "control": {
         "case": "Hunting off with the same reachable prey and hunger.",
         "expect": "No hunting job is credited in the disabled arm.",
@@ -459,12 +461,12 @@
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
         "Assert an existing generated map with recorded visitor-seed evidence, eligible neighbouring fauna and actual counts below/at the authored cap. Record faction/manhunter/job state before film."
       ],
-      "action": "Inspect the initial seeded outsiders, observe capped ongoing arrivals and their film course, and compare neutral susceptible outsiders to resistant natives through a stage transition.",
-      "expect": "Eligible neighbour fauna arrive partly absorbed through the authored seed/trickle. The cap and hostile filter hold, and increasing slimification itself adds no hostility or faction change.",
+      "action": "Inspect the initial seeded outsiders, observe capped ongoing arrivals and their film course, and compare neutral susceptible outsiders to resistant natives through a stage transition. On a disposable branch, form a map at an existing authored slime tile of the same world (no world creation) and read the seeded outsiders and their spawn ticks. Then save and reload the stop map below the cap and read the outsider census and seed record again.",
+      "expect": "Eligible neighbour fauna arrive partly absorbed through the authored seed/trickle. The cap and hostile filter hold, and increasing slimification itself adds no hostility or faction change. The seeded outsiders on the newly formed map carry partial film and spawn at its formation tick. The reload adds no seeded outsider and does not run the seed again; any later arrival comes from the capped trickle.",
       "control": {
         "case": "Cap-full map, ineligible/hostile candidate and matched neutral off-body outsider.",
         "expect": "The cap/filter reject extra arrivals and neutral control isolates film from predation/acid/unrelated aggression.",
-        "rules_out": "Hand-spawned animals passing arrival, or unrelated manhunting being attributed to film."
+        "rules_out": "Hand-spawned animals passing arrival, or unrelated manhunting being attributed to film. A seed that runs again on every load."
       },
       "restore": "Before mutation, persist scene-begin with a named recovery save and fingerprint plus exact map/global/settings snapshot. Include terrain/filth/plants, pawn ids and holders, health/genes/relations/memories, items, weather and its lock, camera/selection/time, research, archive entries/vats, campaign state and fixture ids as applicable. In finally restore the saved entry state and exact settings, remove all fixture products including corpses and held/world pawns, independently compare the manifest and only then scene-end. An interrupted or unequal recovery stays open. An owner-review scene uses scene-hold with the named save and an explicit review deadline, then recovers on release.",
       "hold": "immediate",
@@ -856,8 +858,8 @@
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
         "Use a compact working authored stop, all retained default mechanics active, sealed entry snapshot and one named worker with ordinary film from actual ground work, counted materials and an identified active bill or held recipe stock."
       ],
-      "action": "Save mid-stop. Continue to a real health/work observation, reload the checkpoint and make the same ordinary move/continue order. Compare health, warnings, stock and the phase of the job.",
-      "expect": "The same worker, film and stock come back at the saved point. The normal next transition occurs once from that point, with the player able to resume the trip or bill.",
+      "action": "Save mid-stop. Continue to a real health/work observation, reload the checkpoint and make the same ordinary move/continue order. Compare health, warnings, stock and the phase of the job. Over the mid-stop interval and across the reload, record attributed per-component tick time, frame and log windows around each job and transition, retained object and texture counts, and the save file size at the pre-contact save and at the mid-stop save.",
+      "expect": "The same worker, film and stock come back at the saved point. The normal next transition occurs once from that point, with the player able to resume the trip or bill. Readings exist for the tick_cost, long_stall, memory and save_size floor lines; their numbers are advisory.",
       "control": {
         "case": "Read the same fixture's save made before contact and the save before work started.",
         "expect": "The earlier snapshots show no film or completed output respectively and cannot satisfy a mid-stop observation.",
