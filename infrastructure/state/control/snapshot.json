@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1796885529.435814,
+ "last_act_at": 1796885853.1187527,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -58,10 +58,10 @@
    "store": true
   }
  },
- "rev": 898,
+ "rev": 899,
  "schema": 1,
- "sent_at": 1796885651.786884,
- "sent_at_utc": "2026-12-10T06:54:11Z",
+ "sent_at": 1796886551.8439555,
+ "sent_at_utc": "2026-12-10T07:09:11Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -316,7 +316,7 @@
   "mod_pipeline.blind_cycles_per_version": 1,
   "mod_pipeline.blind_enabled": true,
   "mod_pipeline.build_batch_bars": 6,
-  "mod_pipeline.build_provider": null,
+  "mod_pipeline.build_provider": "codex",
   "mod_pipeline.cap_tokens": 37500000,
   "mod_pipeline.enabled": true,
   "mod_pipeline.fault_repairs_most": 2,
