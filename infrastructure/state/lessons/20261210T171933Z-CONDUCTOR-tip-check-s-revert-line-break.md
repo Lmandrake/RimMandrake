@@ -1,0 +1,2 @@
+A tip check's revert line and break label can name an innocent commit when the real break is a commit that changed a data file the red check does not declare (2026-12-10: the Steve lane fixtures vs test_site_saves.json). _find_break searches only commits that select the check and does not read the blamed commit's parent. Run the red test at the blamed commit's parent before any revert; a fixture takes registry names from the registry, never a literal.
+home: src/RimMandrake/Utils/tip_check.py
