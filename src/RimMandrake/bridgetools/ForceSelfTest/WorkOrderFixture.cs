@@ -74,6 +74,10 @@ namespace JawaBench.BridgeTools
             if (host.StartGiven(order, answer).Queued)
                 return "FAIL a failed reservation reported the older job as queued";
 
+            option.action = () => queue.Add(new QueuedJob { job = new Job { loadID = 3, workGiverDef = new WorkGiverDef() } });
+            if (host.StartGiven(order, answer).Queued)
+                return "FAIL a job from another work giver was reported as queued";
+
             option.action = () => queue.Add(new QueuedJob { job = new Job { loadID = 2, workGiverDef = giver } });
             return host.StartGiven(order, answer).Queued ? "ok" : "FAIL the new work job was not reported as queued";
         }
