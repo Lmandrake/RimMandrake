@@ -87,7 +87,7 @@ def verdict(f=GOOD_F, r=GOOD_R, b=GOOD_B, c=GOOD_C):
     return W.verdict_rows(f, r, b, c)
 
 
-def live_start_and_restore(*, wrong_wind=False, refuse_restore=False):
+def live_start_and_restore(*, wrong_wind=False, refuse_restore=False, map_info=None, calls=None):
     """Drive main through the bridge with independently scripted wind and setting replies."""
     class Bridge:
         def __enter__(self):
@@ -97,6 +97,8 @@ def live_start_and_restore(*, wrong_wind=False, refuse_restore=False):
             pass
 
         def call(self, tool, params):
+            if calls is not None:
+                calls.append(tool)
             if tool == "jawa/mod_settings_field":
                 field = params["field"]
                 if params["action"] == "get":
@@ -116,7 +118,7 @@ def live_start_and_restore(*, wrong_wind=False, refuse_restore=False):
             if tool == "jawa/map_fire":
                 return {"firesStarted": 9}
             if tool == "jawa/map_info":         # a 250 x 250 Pyrelands map holds every strip (map_holds_strips)
-                return {"sizeX": 250, "sizeZ": 250, "mapBiome": "RM_Pyrelands"}
+                return {"sizeX": 250, "sizeZ": 250, "mapBiome": "RM_Pyrelands"} if map_info is None else map_info
 
     @contextlib.contextmanager
     def snapshot(*_):
@@ -425,6 +427,18 @@ check(callable(holds) and all(holds(m) for m in ({"sizeX": 150, "sizeZ": 150, "m
 check(callable(holds) and holds({"sizeX": 250, "sizeZ": 250, "mapBiome": "RM_TheRot"})
       and holds({"sizeX": 250, "sizeZ": 250}),
       "a map of another biome, or of an unread biome, is refused with its reason")
+
+
+for info, reason in (({"sizeX": 250, "sizeZ": 250, "mapBiome": "RM_TheRot"}, "RM_TheRot"),
+                     ({"sizeX": 150, "sizeZ": 150, "mapBiome": P}, "150 x 150")):
+    calls = []
+    refusal = ""
+    try:
+        live_start_and_restore(map_info=info, calls=calls)
+    except RuntimeError as exc:
+        refusal = str(exc)
+    check(refusal.startswith("the site cannot hold the scene:") and reason in refusal and "jawa/map_fire" not in calls,
+          "the live scene refuses %s before starting fires (refusal: %r)" % (info, refusal))
 
 print("%d of %d ok" % (total - bad, total))
 sys.exit(1 if bad else 0)

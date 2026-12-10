@@ -698,13 +698,28 @@ def t_the_wind_burn_scene_goes_to_the_lane():
     a site too small for its strips included, is UNMEASURED, never a FAIL. Its site is a map of the Pyrelands biome: the
     first lane run (J20261210T101143Z-90cb02) lit its strips on a quicktest map of RM_TheRot and read FAIL 6 of 11. The
     site is swept: the regenerated Pyrelands map held hostile insects (J20261210T113915Z-6ed184, site not usable)."""
-    spec = TABLES["Pyrelands"]["tt"]["tests"]["sc_fire_walks_with_wind"]
-    r, why = SC.route("Pyrelands", "sc_fire_walks_with_wind", spec)
+    tid = "sc_fire_walks_with_wind"
+    spec = TABLES["Pyrelands"]["tt"]["tests"][tid]
+    r, why = SC.route("Pyrelands", tid, spec)
     check(isinstance(r, dict) and r.get("read") == "exit012" and r.get("tier") == "pyrelands"
           and r.get("steps") == ["python.exe -u src/RimMandrake/Pyrelands/wind_burn_live.py"]
           and r.get("site") == "biome:RM_Pyrelands" and r.get("sweep") is True,
           "the-wind-burn-scene-goes-to-the-lane: one exit-code run on the pyrelands tier, on a swept Pyrelands map (read %s, "
           "why %s)" % (r, why))
+
+    def hostile_site(line, out):
+        if "live_site" in line:
+            return 0, "READY"
+        if "stage6_site" in line:
+            return 2, "SITE NOT USABLE: hostiles on the map: ['Megaspider']"
+        return 0, "all burn rows pass"
+
+    rows, lines = fake_run("Pyrelands", "pyrelands", {tid: spec}, hostile_site)
+    row = rows[tid]
+    check(any("stage6_site" in line and "--sweep" in line.split() for line in lines)
+          and not any("wind_burn_live.py" in line for line in lines)
+          and row["verdict"] == "UNMEASURED" and "hostiles on the map" in row["detail"],
+          "the-wind-burn-scene-goes-to-the-lane: hostiles after the sweep leave the scene unrun (%s)" % row)
 
 
 def main():
