@@ -1,0 +1,1 @@
+rimbridge/list_logs with minimumLevel=error and limit=500 returned 0 entries on Steve1 where the same call with limit=200 returned 78 a minute later (2026-12-10, one reading each); take log counts from Player.log with measure count-errors and a known-present line as the control.

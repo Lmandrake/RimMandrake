@@ -1,0 +1,1 @@
+On SteveDesktop the measure tool is a bash script without the execute bit: run it as 'bash ~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure ...'; run directly it says Permission denied, and under python3 it gives a SyntaxError.

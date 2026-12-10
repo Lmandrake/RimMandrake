@@ -1,0 +1,1 @@
+Diff the distinct-error sets of two game sessions' Player.log (measure count-errors on each) at the end of a live sitting: on 2026-12-10 one extra distinct error out of 103 was a SaveableFromNode exception that dropped Ignition's whole map component on every load, and no test or scene row had shown it.

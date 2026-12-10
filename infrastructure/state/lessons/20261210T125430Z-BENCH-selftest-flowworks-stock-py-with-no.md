@@ -1,0 +1,1 @@
+selftest_flowworks_stock.py with no --only prints nothing for about 18 minutes: start it through waitalive with --silence 30m, or the wait ends COULD NOT LOOK at 10 minutes while the test still runs (waitalive attach <name> takes it up again).

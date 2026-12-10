@@ -1,0 +1,1 @@
+A python.exe probe started from a detached unit on SteveDesktop fails with RmDataRootUnset until the shell sources infrastructure/stevedesktop/testcentre_env.sh and adds RM_HOST_GUARD_GEN to WSLENV; without the source the probe never reaches the bridge.
