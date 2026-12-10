@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.2.0",
-  "stage": "offline_build",
-  "stage_label": "Offline build (Stage 3)",
-  "since": "2026-12-07T09:02:53-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "blind_challenge",
+  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
+  "since": "2026-12-09T19:24:43-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-30T22:39:20-08:00",
@@ -129,6 +129,45 @@
         "version",
         "hold"
       ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-09T19:24:43-08:00",
+      "by": "RUNNER",
+      "why": "Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949, which goes on",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on bb37fd3225aa: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949, which goes on",
+        "card": "offline_build",
+        "card_by": "program",
+        "card_commit": "bb37fd3225aab4491203b548a7032b5e58027285"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "every_bar_has_a_check_that_runs",
+        "game_side_build",
+        "mod_built",
+        "table_version",
+        "one_round",
+        "judge_certificate"
+      ],
+      "round_not_opened": "the version's blind round is complete (cycle 2; the stage was left forward at 2026-12-06T18:32:06-08:00): a re-entry opens no new round (his card of 2026-11-29, one round per version)"
     }
-  ]
+  ],
+  "cards": {
+    "offline_build": {
+      "card": "offline_build",
+      "by": "program",
+      "commit": "bb37fd3225aab4491203b548a7032b5e58027285",
+      "at": "2026-12-10T03:23:37Z",
+      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949, which goes on",
+      "version": "0.2.0"
+    }
+  }
 }
