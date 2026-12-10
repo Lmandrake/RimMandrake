@@ -100,6 +100,12 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
   which the next launch reuses without the count or GB check. The pool's own alarm, `disk.pool_breach`, owns a pool
   that never frees. Pyrelands, 2026-11-22: its certificate rerun and that rerun's form repair were refused a clone 4
   times, and the repair's third refusal named the Conductor.
+- **a-router-wait-on-the-card-look-is-a-wait.** When the work router gives a blind look no route for a cause that ends
+  by itself (no Claude host with room on its plan account, a hold, a `./pipe` stop, a held game), `judge_beside.route_judge_look`
+  raises `RouteWait` and `maturation_dispatch.launch_card_look` returns a text that starts with `WAIT_MARK`: a wait, no
+  repair owed. A router answer that never ends by itself (`refused:`, an unknown model, a blind boundary, a pin conflict,
+  an unreadable order; `judge_beside.ROUTER_FAULT`) stays a fault of form. WreckedMachines, 2026-12-09: a capacity wait
+  on its blind look launched a form repair run.
 - **a-pool-refused-repair-launch-spends-no-try.** A repair launch refused a pool clone records `launch_failed` and adds
   no repair try, so it never names the Conductor. The next tick launches it again.
 - **an-owed-pool-refusal-owes-no-repair.** An owed form record whose text is a wait refusal is set to state `wait`

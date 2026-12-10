@@ -120,6 +120,15 @@ class Refused(Exception):
     """A look or prepare request was refused with a concrete reason and path to pass."""
 
 
+class RouteWait(Refused):
+    """The work router gave the judge no route for a cause that ends by itself (no host with room on its account, a
+    hold, a ./pipe stop, a held game): the caller waits and owes no repair (WreckedMachines' blind look, 2026-12-09)."""
+
+
+# a router answer that never ends by itself: a fault of form in the request, never a wait (work_router._route_offer)
+ROUTER_FAULT = re.compile(r"^(?:refused:|unknown model |blind boundary|pinned game \S+ runs on )|order is unreadable")
+
+
 class CouldNotLook(Exception):
     """An input, capture, or build reading could not be made: COULD NOT LOOK, never PASS or REFUSE."""
 
@@ -835,7 +844,10 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
         route = WR.route_start(req, snapshot=snapshot, binds=True, holds=holds, stops=stops, game_lock=game_lock)
     if not isinstance(route, dict) or not route.get("provider"):
         reason = (route or {}).get("why") if isinstance(route, dict) else "router returned no judge route"
-        raise Refused(str(reason or "no open route for judge"))
+        reason = str(reason or "no open route for judge")
+        if isinstance(route, dict) and route.get("why") and not ROUTER_FAULT.search(reason):
+            raise RouteWait(reason)
+        raise Refused(reason)
     if route.get("session") and route["session"] in makers:
         raise Refused("blind boundary: router returned maker session %s for judge" % route["session"])
     route.setdefault("excluded_sessions", list(makers))

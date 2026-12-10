@@ -760,6 +760,27 @@ def t_the_cert_rerun_writes_the_derived_testq_blocks():
           "(%s)" % runs[1][0].get("testq_error"))
 
 
+def t_a_router_wait_on_the_card_look_is_a_wait():
+    """The router found no host with room for the blind look (WreckedMachines, 2026-12-09): a wait that ends by itself,
+    never a form repair. A router answer that never ends by itself (an unknown model) stays a fault of form."""
+    import judge_beside as JB
+    from unittest import mock
+    cap = "wait for a Claude host with room on its plan account"
+    bad = "unknown model 'nosuch' (not in effort.py); valid names: opus, sonnet"
+    got = {}
+    with mock.patch.object(MD.RC, "git_head", lambda root: "a" * 40), \
+            mock.patch.object(JB, "built_or_refuse", lambda *a, **k: None):
+        for name, why in (("capacity", cap), ("unknown model", bad)):
+            fx = {"router_binds": lambda: True, "router_route": lambda req, w=why: {"provider": None, "why": w}}
+            got[name] = MD.launch_card_look("/nonexistent", "FakeFlow", "opus", 1, 1000, NOW, router_fx=fx)
+    rc_c, text_c, unit_c = got["capacity"]
+    rc_b, text_b, unit_b = got["unknown model"]
+    check(rc_c == 2 and unit_c is None and AUT.wait_refusal(text_c) and FF.fault_class(text_c) == "wait"
+          and cap in text_c and rc_b == 2 and unit_b is None and FF.fault_class(text_b) == "form" and bad in text_b,
+          "a-router-wait-on-the-card-look-is-a-wait: capacity %r -> %s; unknown model -> %s" % (
+              text_c, FF.fault_class(text_c), FF.fault_class(text_b)))
+
+
 def main():
     for t in (t_form_note_repairs_and_continues, t_form_refusal_names_its_repair, t_every_brief_carries_the_repair_line,
               t_a_launch_that_never_started_is_form, t_a_repair_launch_refused_names_the_conductor,
@@ -771,7 +792,8 @@ def main():
               t_a_refused_repair_launch_reuses_its_filed_item, t_repairing_is_a_named_wait_never_paused,
               t_a_pool_refusal_is_a_wait, t_a_pool_refused_repair_launch_spends_no_try,
               t_an_owed_pool_refusal_owes_no_repair, t_a_pool_refused_cert_rerun_starts_again,
-              t_a_raced_cert_rerun_publish_starts_again, t_the_cert_rerun_writes_the_derived_testq_blocks):
+              t_a_raced_cert_rerun_publish_starts_again, t_the_cert_rerun_writes_the_derived_testq_blocks,
+              t_a_router_wait_on_the_card_look_is_a_wait):
         try:
             t()
         except Exception as e:      # noqa: BLE001  one test's crash is that test's FAIL

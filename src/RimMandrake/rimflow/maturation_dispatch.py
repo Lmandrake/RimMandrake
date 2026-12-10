@@ -3459,8 +3459,10 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_se
                 binds=True, snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"),
                 stops=rfx.get("stops"), game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
             )
+        except JB.RouteWait as exc:     # no room, a hold, a stop: ends by itself, no repair owed (AUT.wait_refusal)
+            return 2, "%s the blind look of %s waits on router: %s" % (M.WAIT_MARK, mod, exc), None
         except JB.Refused as exc:
-            return 2, "The blind look of %s waits on router: %s" % (mod, exc), None
+            return 2, "The blind look of %s was refused by the router: %s" % (mod, exc), None
         model = jroute.get("model") or model
     unit = "rm-card-look-%s-%d-%s" % (mod.lower(), cycle, sha[:12])
     store = JB.look_store()
