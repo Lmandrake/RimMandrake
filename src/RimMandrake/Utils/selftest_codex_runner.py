@@ -108,6 +108,18 @@ class CodexRunnerTests(unittest.TestCase):
         self.assertIn("probe failed", str(c.exception))
         self.assertIn("codex exited 1", str(c.exception))
 
+    def test_probe_answering_usage_limit_is_a_hold(self):
+        """gpt_consult exit 21 (ALLOWANCE) is Codex saying that it is at its limit, not an unreadable meter: the launch
+        waits (codex_stop) and never launches degraded to fail (2026-12-10, incident roles-20261210041937)."""
+        said = subprocess.CompletedProcess([], 21, "", "You've hit your usage limit.\n[consult] VERDICT=ALLOWANCE exit=21")
+        with patch.object(AR.subprocess, "run", return_value=said), \
+                patch.object(AR, "_read_meter", side_effect=self.stale):
+            with self.assertRaises(AR.AtLine) as c:
+                AR.quota_gate()
+            r = RL.codex_reading()
+        self.assertIn("usage limit", str(c.exception))
+        self.assertIn("usage limit", RL.codex_stop({"runner": "codex"}, r) or "")
+
     def test_stale_probe_timeout_refuses_naming_probe(self):
         reader, _ = self.seq(self.stale())
         def slow():

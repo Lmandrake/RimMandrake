@@ -26,6 +26,10 @@ class Refused(RuntimeError):
 PROBE_TIMEOUT_S = 150   # a one-word gpt_consult answered in well under a minute on 2026-11-18; 150 s is 2x+ margin
 
 
+class ProbeAllowance(RuntimeError):
+    """The probe ended with gpt_consult exit 21 (ALLOWANCE): Codex itself says it is at its usage limit."""
+
+
 def codex_probe():
     """The cheapest call that makes Codex write a fresh rate-limit reading: the one-word gpt_consult the
     owner ran by hand on 2026-11-18 (it turned a 9.9 h stale ESTIMATE into MEASURED). Raises on any failure."""
@@ -33,7 +37,8 @@ def codex_probe():
                         "Reply with the single word: ok"], capture_output=True, text=True,
                        timeout=PROBE_TIMEOUT_S, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
-        raise RuntimeError("exit %s: %s" % (r.returncode, (r.stderr or r.stdout or "").strip()[-300:]))  # cut-ok: exception message
+        kind = ProbeAllowance if r.returncode == 21 else RuntimeError   # 21: gpt_consult.EXIT_ALLOWANCE
+        raise kind("exit %s: %s" % (r.returncode, (r.stderr or r.stdout or "").strip()[-300:]))  # cut-ok: exception message
 
 
 def _read_meter():
@@ -96,6 +101,8 @@ def quota_gate(points=None, probe=None, reader=None, answer=None):
     if _bad_key(points) and _stale(points) and (probe or from_meter):
         try:
             (probe or codex_probe)()
+        except ProbeAllowance as e:   # an answer, not a blind meter: the launch waits (role_launch.codex_stop)
+            raise AtLine("Codex at its usage limit (the refresh probe: %s)" % e, points) from e
         except Exception as e:
             raise Refused("Codex meter stale and the refresh probe failed: %s: %s" % (type(e).__name__, e)) from e
         try:

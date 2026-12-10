@@ -65,7 +65,7 @@ def check_route(machine, runner=subprocess.run):
     out, err = (r.stdout or "").strip(), (r.stderr or "").strip()
     if r.returncode == 0 and out:
         return OPEN, out.splitlines()[0]
-    said = (err or out or "exit %s" % r.returncode)[:200]
+    said = err or out or "exit %s" % r.returncode
     if _REFUSED_RX.search(err + out):
         return REFUSED, said
     if _UNREACHABLE_RX.search(err + out):
