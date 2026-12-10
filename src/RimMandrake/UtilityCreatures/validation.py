@@ -95,7 +95,11 @@ def _kv(text):
 
 
 def _state(bridge, nid):
-    st = _kv(_static(bridge, "ProofPawnState", str(nid)))
+    text = _static(bridge, "ProofPawnState", str(nid))
+    st = _kv(text)
+    m = re.search(r" inspect=(.*)$", text)
+    if m:
+        st["inspect"] = m.group(1).strip()  # the inspect line holds spaces: the rest of the reply
     if st.get("id") != str(nid):
         raise CouldNotAsk("ProofPawnState found no pawn %s" % nid)
     return st
@@ -215,18 +219,30 @@ def _colonists(bridge):
     return [p for p in res.get("pawns") or [] if p.get("intelligence") == "Humanlike" and not p.get("dead")]
 
 
+def _ready(bridge, *animals):
+    """Food and rest full for the commanded animals before a command section: the section is about the command, and
+    a hunger or sleep that falls in it is the given_up claim's own test, staged on purpose (visit 1: a clearing after
+    the load gave itself up on hunger)."""
+    for a in animals:
+        # RM_Thirst is FlowWorks' (on the small list): a thirsty penned animal paths to water it cannot reach, its
+        # path errors, vanilla starts Wait and the command reads that as an interruption (visit 1).
+        for need in ("Food", "Rest", "RM_Thirst"):
+            _call(bridge, "jawa/pawn_need", pawn=a["sid"], action="need", need=need, level=1.0)
+
+
 def _protect_colony(bridge, extra=()):
     """The colony's safety for a clock advance longer than a day (debug_process.md, A long clock advance): every
     colonist's food and rest, and the needs of the named animals, are topped up. Rows of these scenes are not about
     health, needs, damage or death; the topping is in each row's `held` list."""
     for p in _colonists(bridge):
-        for need in ("Food", "Rest"):
+        for need in ("Food", "Rest", "RM_Thirst"):
             try:
                 _call(bridge, "jawa/pawn_need", pawn=p["id"], action="need", need=need, level=1.0)
             except CouldNotAsk:
                 pass
     for sid in extra:
-        _call(bridge, "jawa/pawn_need", pawn=sid, action="need", need="Food", level=1.0)
+        for need in ("Food", "RM_Thirst"):
+            _call(bridge, "jawa/pawn_need", pawn=sid, action="need", need=need, level=1.0)
 
 
 def _clear_site(bridge, x0, z0, x1, z1):
@@ -252,9 +268,19 @@ def _log_mark(bridge):
     return {(m.get("type"), m.get("text")): int(m.get("repeats") or 1) for m in res.get("messages") or []}
 
 
+# Known noise of the small list, never charged to the mod: Cherry Picker (on the list) removes ResearchProjectDef/
+# Deathrest; vanilla ResearchManager.GetProgress adds a progress key for any project it is asked about, so a save made
+# after anything asked about a Deathrest building's prerequisite carries a key the load cannot resolve (visit 1:
+# seen on some scene reloads; controls of every non-mod scene step and of the commanded animals alone were clean;
+# neither UtilityCreatures nor FlowWorks holds research code). Each one seen is listed in LOG_NOISE_SEEN.
+LOG_NOISE = (re.compile(r"^Could not load reference to Verse\.ResearchProjectDef named Deathrest$"),
+             re.compile(r"^Null key while loading dictionary of Verse\.ResearchProjectDef and System\.Single\. label=progress$"))
+LOG_NOISE_SEEN = []
+
+
 def _log_new(bridge, mark):
     """Errors and warnings logged since `mark` (a message counts again when its repeat count grew). Every Error and
-    Exception counts; a warning counts when it names this mod or FlowWorks."""
+    Exception counts; a warning counts when it names this mod or FlowWorks. LOG_NOISE is recorded, not charged."""
     res = _call(bridge, "jawa/drain_log", errorsOnly=True, limit=1000)
     bad = []
     for m in res.get("messages") or []:
@@ -262,6 +288,9 @@ def _log_new(bridge, mark):
         if int(m.get("repeats") or 1) <= mark.get(key, 0):
             continue
         text = str(m.get("text") or "")
+        if any(rx.match(text.strip()) for rx in LOG_NOISE):
+            LOG_NOISE_SEEN.append(text[:200])
+            continue
         if m.get("type") in ("Error", "Exception") or re.search(r"UtilityCreatures|RM_Utility|FlowWorks", text):
             bad.append("%s: %s" % (m.get("type"), text[:300]))
     return bad
@@ -388,6 +417,7 @@ class Scene:
         else:
             verdict = "PASS"
         self.notes["advance_stops_passed"] = list(STOPS_PASSED)
+        self.notes["log_noise_seen"] = list(LOG_NOISE_SEEN)
         return {"scene": self.name, "verdict": verdict, "aborted": aborted, "claims": self.claims,
                 "notes": self.notes, "held": self.held, "shots": self.shot_paths}
 
@@ -410,7 +440,11 @@ def _fresh_map(bridge, tries=6):
         seen.append((info.get("mapBiome"), hostile[:5]))
         # A map that starts with hostiles (a mech cluster, an ancient danger) stops every advance: draw another.
         if info.get("mapBiome") in GROWS_TREES and not hostile:
-            return {"biome": info.get("mapBiome"), "tile": info.get("tile"), "drawn": seen}
+            # A dormant hive or a mech cluster is a threat structure: safe_advance stops on it from the first chunk.
+            probe = bridge.call("jawa/safe_advance", {"ticks": 60, "timeoutMs": 60000})
+            if isinstance(probe, dict) and probe.get("state") == "done":
+                return {"biome": info.get("mapBiome"), "tile": info.get("tile"), "drawn": seen}
+            seen.append(("advance stopped", ((probe or {}).get("stopBy") or {}).get("detail")))
     raise CouldNotAsk("no quick-test map of %d grew trees with no hostile on it: %s" % (tries, seen))
 
 
@@ -502,6 +536,9 @@ def sc_command_yard(S, plant=None):
            + [("Plant_Berry", cx - 10, cz + 7), ("Plant_TallGrass", cx - 9, cz + 7)])
     _call(b, "jawa/spawn_batch", ops="ChunkGranite:%d,%d" % (cx - 8, cz + 7))
     _call(b, "jawa/build_batch", ops="Wall:%d,%d" % (cx - 7, cz + 7), stuff="BlocksGranite", faction="player")
+    # Grass beside the pits: a hungry animal on bare soil finds no food and wanders, so its give-up reads OtherJob
+    # instead of hunger (visit 1); in play a field holds grass.
+    _call(b, "jawa/set_plants", ops="Plant_Grass:%s" % _rect(cx + 1, cz + 4, cx + 3, cz + 6), growth=1.0)
     keep = {(cx - 10, cz + 7): "Plant_Berry", (cx - 9, cz + 7): "Plant_TallGrass", (cx - 8, cz + 7): "ChunkGranite",
             (cx - 7, cz + 7): "Wall"}
     fence = ["Fence:%d,%d" % (x, z) for x in range(cx - 15, cx - 9) for z in (cz - 2, cz + 2)]
@@ -518,19 +555,22 @@ def sc_command_yard(S, plant=None):
     mv = _spawn(b, "Megavole", cx, cz - 6)
     mu = _spawn(b, "Muffalo", cx - 3, cz - 6)
     col = _capable_colonist(b, cx - 6, cz + 10, "Plants")
-    col2 = _capable_colonist(b, cx + 7, cz + 4, "Mining")
+    col2 = _capable_colonist(b, cx + 10, cz + 11, "Mining")
+    # The handler who takes the feller back to its pen after the command (vanilla's rope work).
+    handler = _capable_colonist(b, cx - 6, cz - 10, "Animals")
     S.notes["cast"] = {k: v["sid"] for k, v in dict(dig=dig, dig_u=dig_u, fel=fel, fel_u=fel_u, megavole=mv,
-                                                    muffalo=mu, colonist_cut=col, colonist_dig=col2).items()}
+                                                    muffalo=mu, colonist_cut=col, colonist_dig=col2,
+                                                    handler=handler).items()}
     # Matched colonist jobs: skill 20 in Plants (stand 2) and in Mining with a shovel (the colonist pit).
     # Every other colonist leaves the plants, the haul and the digging to the matched pair.
     for p in _colonists(b):
         for wt in ("PlantCutting", "Mining", "Hauling", "Handling"):
             _call(b, "jawa/set_work_priority", pawnId=p["id"], workType=wt, priority=0)
     _call(b, "jawa/set_work_priority", pawnId=col["sid"], workType="PlantCutting", priority=1)
-    _call(b, "jawa/set_work_priority", pawnId=col["sid"], workType="Handling", priority=2)
+    _call(b, "jawa/set_work_priority", pawnId=handler["sid"], workType="Handling", priority=1)
     _call(b, "jawa/set_work_priority", pawnId=col2["sid"], workType="Mining", priority=1)
-    _call(b, "jawa/spawn_batch", ops="RM_Shovel:%d,%d" % (cx + 7, cz + 5), stuff="Steel")
-    shovels = _things(b, _rect(cx + 7, cz + 5, cx + 7, cz + 5), defname="RM_Shovel")
+    _call(b, "jawa/spawn_batch", ops="RM_Shovel:%d,%d" % (cx + 10, cz + 12), stuff="Steel")
+    shovels = _things(b, _rect(cx + 10, cz + 12, cx + 10, cz + 12), defname="RM_Shovel")
     if shovels:
         _call(b, "jawa/inventory_transfer", pawn=col2["sid"], mode="add", thing=shovels[0]["id"])
 
@@ -570,6 +610,7 @@ def sc_command_yard(S, plant=None):
             "after the refusals: %s" % {k: (s.get("activeCmd"), s.get("remCells")) for k, s in st_after_refusal.items()})
 
     # The two valid commands, and the matched colonist jobs started on the same tick.
+    _ready(b, fel, dig)
     fell_ok = _drag(b, fel["nid"], cx - 10, cz + 6, cx - 7, cz + 7)
     dig_ok = _drag(b, dig["nid"], cx + 4, cz, cx + 5, cz)
     S.claim("clear_trees.drag_takes_trees_only", fell_ok.get("accepted") == "True" and fell_ok.get("cells") == "4",
@@ -577,7 +618,7 @@ def sc_command_yard(S, plant=None):
     S.claim("dig_pit.drag_accepted", dig_ok.get("accepted") == "True" and dig_ok.get("cells") == "2",
             "digger over 2 soil cells, one in the home area: %s" % dig_ok)
     # Trees take vanilla's chop-wood order (HarvestPlant); CutPlant skips a tree as the wrong type.
-    for des, rect, want in (("HarvestPlant", _rect(*stand2), 4), ("RM_DigCanal", _rect(cx + 8, cz + 4, cx + 9, cz + 4), 2)):
+    for des, rect, want in (("HarvestPlant", _rect(*stand2), 4), ("RM_DigCanal", _rect(cx + 11, cz + 10, cx + 12, cz + 10), 2)):
         r = _call(b, "jawa/designate_batch", action="add", designation=des, rect=rect)
         if int(r.get("added") or 0) != want:
             raise CouldNotAsk("the colonist control's %s order on %s placed %s of %d" % (des, rect, r.get("added"), want))
@@ -590,7 +631,7 @@ def sc_command_yard(S, plant=None):
     gave_up = {}
     left_pen, wood1_at_done, wood2_at_done = False, None, None
     poll = 250
-    for i in range(80):  # 20,000 ticks: a hang guard, the colonist's skill-20 cut of 4 oaks takes a few thousand
+    for i in range(240):  # 60,000 ticks: a hang guard (measured: colonist's 4 oaks 5,500; one animal cut 2,900+)
         tick = _advance(b, poll)
         t0 = t0 if t0 is not None else tick - poll
         el = tick - t0
@@ -633,8 +674,7 @@ def sc_command_yard(S, plant=None):
     S.claim("dig_pit.footprint_at_colonist_depth", done["dig"] is not None and all(v >= depth_cap and v <= depth_cap
                                                                                   for v in pit.values()),
             "pit depths %s, colonist depth %d (home-area cell %d,%d included)" % (pit, depth_cap, cx + 4, cz))
-    spoil = _count(b, _rect(cx + 2, cz - 2, cx + 7, cz + 2), "RM_Gravel")
-    S.claim("dig_pit.spoil", spoil > 0, "RM_Gravel beside the ordered pit: %d" % spoil)
+    S.notes["spoil_ordered_pit"] = _count(b, _rect(cx + 2, cz - 2, cx + 7, cz + 2), "RM_Gravel")
     mixed_depth = {"%d,%d" % (x, cz): _depth(b, x, cz) for x in (cx + 11, cx + 12)}
     S.claim("refused_at_drag.mixed_not_dug", all(v == 0 for v in mixed_depth.values()),
             "depths of the refused soil+tile footprint: %s" % mixed_depth)
@@ -667,12 +707,14 @@ def sc_command_yard(S, plant=None):
     prior = _call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get", field="maxDigDepth").get("value")
     try:
         _call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="set", field="maxDigDepth", value="6")
+        _ready(b, dig)
         deep_ok = _drag(b, dig["nid"], cx + 8, cz, cx + 8, cz)
-        for _ in range(60):
+        for _ in range(480):  # 120,000 ticks: a hang guard (measured: 2 cells to depth 4 in 19,000)
             _advance(b, 250)
             if _state(b, dig["nid"]).get("activeCmd") == "False":
                 break
         d6 = _depth(b, cx + 8, cz)
+        S.notes["changed_depth_end"] = {k: _state(b, dig["nid"]).get(k) for k in ("activeCmd", "giveUp", "remCells")}
     finally:
         _call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="set", field="maxDigDepth", value=str(prior))
     S.claim("dig_pit.changed_setting_depth", deep_ok.get("accepted") == "True" and deep_ok.get("targetDepth") == "6"
@@ -680,6 +722,7 @@ def sc_command_yard(S, plant=None):
 
     # given_up (save and load): the loaded game continues the same clearing with no new drag.
     _trees(b, [("Plant_TreeOak", x, cz + 13) for x in range(cx - 4, cx - 1)])
+    _ready(b, fel)
     fell2 = _drag(b, fel["nid"], cx - 4, cz + 13, cx - 2, cz + 13)
     _advance(b, 100)
     before = _state(b, fel["nid"])
@@ -702,6 +745,7 @@ def sc_command_yard(S, plant=None):
 
     # given_up (hunger): the hungry digger gives the command up, says why, does not return; a second drag finishes.
     pit2 = [(cx + 6, cz + 2), (cx + 7, cz + 2)]
+    _ready(b, dig)
     dig2 = _drag(b, dig["nid"], cx + 6, cz + 2, cx + 7, cz + 2)
     _advance(b, 250)
     _call(b, "jawa/pawn_need", pawn=dig["sid"], action="need", need="Food", level=0.0)
@@ -709,10 +753,10 @@ def sc_command_yard(S, plant=None):
     sd_h = _state(b, dig["nid"])
     S.notes["hungry_digger"] = sd_h
     S.claim("given_up.hunger_drops", dig2.get("accepted") == "True" and sd_h.get("activeCmd") == "False"
-            and sd_h.get("giveUp") not in ("None", "Completed") and sd_h.get("inspect", "none") != "none",
+            and sd_h.get("giveUp") == "Hunger" and "hungry" in sd_h.get("inspect", "").lower(),
             "after hunger: activeCmd %s giveUp %s inspect %s" % (sd_h.get("activeCmd"), sd_h.get("giveUp"),
                                                                 sd_h.get("inspect")))
-    _call(b, "jawa/pawn_need", pawn=dig["sid"], action="need", need="Food", level=1.0)
+    _ready(b, dig)
     rest = [c for c in pit2 if _depth(b, *c) < depth_cap]
     _advance(b, 1500)
     sd_nr = _state(b, dig["nid"])
@@ -724,7 +768,7 @@ def sc_command_yard(S, plant=None):
     else:
         xs, zs = [c[0] for c in rest], [c[1] for c in rest]
         again = _drag(b, dig["nid"], min(xs), min(zs), max(xs), max(zs))
-        for _ in range(60):
+        for _ in range(480):  # 120,000 ticks: a hang guard
             _advance(b, 250)
             if _state(b, dig["nid"]).get("activeCmd") == "False":
                 break
@@ -736,17 +780,18 @@ def sc_command_yard(S, plant=None):
     # same tick as the animal's pit. A plain FlowWorks order is one cut, so the player's next order follows each cut;
     # the colonist drinks, eats and rests as in play. 120,000 ticks is a hang guard (one cut measured 7,000-15,000
     # ticks at depth 2-3 on 2026-12-10), not a speed bar.
-    col_cells = [(cx + 8, cz + 4), (cx + 9, cz + 4)]
+    col_cells = [(cx + 11, cz + 10), (cx + 12, cz + 10)]
     a_dig = done["dig"] if gave_up.get("dig") in ok_end and all(v >= depth_cap for v in pit.values()) else None
     t_now = None
     for _ in range(120):
         if all(_depth(b, *c) >= depth_cap for c in col_cells):
             break
-        q = _call(b, "jawa/designate_batch", action="query", designation="RM_DigCanal", rect=_rect(cx + 8, cz + 4, cx + 9, cz + 4))
+        q = _call(b, "jawa/designate_batch", action="query", designation="RM_DigCanal", rect=_rect(cx + 11, cz + 10, cx + 12, cz + 10))
         if not q.get("total"):
-            _call(b, "jawa/designate_batch", action="add", designation="RM_DigCanal", rect=_rect(cx + 8, cz + 4, cx + 9, cz + 4))
+            _call(b, "jawa/designate_batch", action="add", designation="RM_DigCanal", rect=_rect(cx + 11, cz + 10, cx + 12, cz + 10))
         t_now = _advance(b, 1000)
     col_depths = [_depth(b, *c) for c in col_cells]
+    S.notes["spoil_colonist_pit"] = _count(b, _rect(cx + 9, cz + 8, cx + 14, cz + 12), "RM_Gravel")
     if done["col_dig"] is None and all(v >= depth_cap for v in col_depths):
         done["col_dig"] = (t_now or 0) - t_start
     sp["dig"] = {"animal": a_dig, "animal_end": gave_up.get("dig"), "colonist": done["col_dig"],
@@ -758,6 +803,15 @@ def sc_command_yard(S, plant=None):
     else:
         S.claim("inv_exceptional_at_task.dig_half", sp["dig"]["ratio"] is not None and sp["dig"]["ratio"] <= 0.5,
                 "dig ticks animal/colonist: %s" % sp["dig"])
+
+    # dig_pit spoil: FlowWorks rolls a cut's spoil at random (RM_DigDiscovery.OnCut, the same call a colonist's cut
+    # makes), so one 2-cell pit may show none; every animal cut of the scene is read together (the ordered pit, the
+    # changed-depth cell and the second pit: about a dozen cuts), the colonist's pit apart for comparison.
+    animal_cells = [(cx + 4, cz), (cx + 5, cz), (cx + 8, cz)] + pit2
+    S.notes["animal_cuts_depths"] = [_depth(b, *c) for c in animal_cells]
+    spoil = _count(b, _rect(cx + 2, cz - 3, cx + 10, cz + 4), "RM_Gravel")
+    S.claim("dig_pit.spoil", spoil > 0, "RM_Gravel beside the animal's pits after every cut: %d (depths %s; colonist "
+            "pit's %s)" % (spoil, S.notes["animal_cuts_depths"], S.notes.get("spoil_colonist_pit")))
 
     bad = _log_new(b, mark)
     S.claim("T_LOG_CLEAN.command_yard", not bad, "new errors: %s" % bad[:5])
@@ -1148,20 +1202,30 @@ def main(argv=None):
 
     host, port, token = resolve_endpoint()
     with RimBridge(host, port, token) as bridge:
-        S = Scene(args.scene, bridge, shots=args.shots)
-        S.notes["plant"] = args.plant
-        aborted = None
-        try:
-            if not args.keep_map and args.scene != "st_settings_page":
-                S.notes["fresh_map"] = _fresh_map(bridge)
-            CHAINS[args.scene](S, plant=args.plant)
-        except CouldNotAsk as e:
-            aborted = str(e)
-        finally:
+        redrawn = []
+        for attempt in range(3):
+            S = Scene(args.scene, bridge, shots=args.shots)
+            S.notes["plant"] = args.plant
+            S.notes["sites_redrawn"] = list(redrawn)
+            CAST_NIDS.clear()
+            aborted = None
             try:
-                _static(bridge, "ProofSettings", "reset")
-            except CouldNotAsk:
-                pass
+                if not args.keep_map and args.scene != "st_settings_page":
+                    S.notes["fresh_map"] = _fresh_map(bridge)
+                CHAINS[args.scene](S, plant=args.plant)
+            except CouldNotAsk as e:
+                aborted = str(e)
+            finally:
+                try:
+                    _static(bridge, "ProofSettings", "reset")
+                except CouldNotAsk:
+                    pass
+            # A site that does not read back clear on a fresh map (a steam geyser, a ruin) is the map's, not the
+            # mod's: draw another map, at most three in all.
+            if aborted and aborted.startswith("site ") and "did not read back clear" in aborted and not args.keep_map:
+                redrawn.append(aborted[:200])
+                continue
+            break
         res = S.result(aborted)
     text = json.dumps(res, indent=2, default=str)
     print(text)
