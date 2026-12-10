@@ -80,12 +80,14 @@ def cs_waits():
 def t_the_call_covers_the_servers_own_wait():
     # the incident, replayed: the shelter order of Pyrelands' _r6_shelter
     t, args, after = probe("jawa/order_pawn", {"pawnId": "a,b,c", "x": 10, "z": 10, "waitTicks": 2500,
-                                               "timeoutSeconds": 50, "stopOnArrival": True})
-    check(t is not None and t >= 50 + 5 and after == 30.0,
-          "order_pawn timeoutSeconds=50 on a 30 s client: the call's timeout covers 50 s + connect (%s), 30 s after (%s)"
+                                               "timeoutSeconds": 50, "stopOnArrival": True}, connect=10.0)
+    check(t is not None and t >= 50 + 10 and after == 30.0,
+          "order_pawn timeoutSeconds=50 on a 30 s client: the call's timeout covers 50 s + 10 s connect (%s), 30 s after (%s)"
           % (t, after))
     t, _, _ = probe("jawa/order_pawn", {"pawnId": "a", "x": 1, "z": 1})
     check(t is not None and t >= 30 + 5, "order_pawn with its default 30 s wait: timeout covers it (%s)" % t)
+    t, _, _ = probe("jawa/order_pawn", {"pawnId": "a", "x": 1, "z": 1, "timeoutSeconds": 999})
+    check(t == 300 + 5, "order_pawn: the 300 s server cap bounds the stretch (%s)" % t)
     t, _, _ = probe("jawa/pawn_flight", {"pawnId": "a"})
     check(t is not None and t >= 60 + 5, "pawn_flight's default 60 s wait is covered (%s)" % t)
     t, _, _ = probe("jawa/artboard_capture", {"timeoutMs": 500000})
