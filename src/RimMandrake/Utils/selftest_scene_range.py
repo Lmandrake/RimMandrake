@@ -182,6 +182,7 @@ class RangeTests(unittest.TestCase):
                 with patch.object(range_live, 'config', return_value=spec()), \
                      patch.object(range_live, 'input_hash', return_value='same'), \
                      patch.object(range_live, 'record_path', return_value=record), \
+                     patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}), \
                      patch.object(stage_map, 'outer', return_value=0) as make, \
                      patch.object(scene, 'open') as opened, \
                      patch.object(range_live, 'LibraryDriver'), \
@@ -391,6 +392,25 @@ class RangeTests(unittest.TestCase):
         driver.call = lambda *a, **k: dict(status='error', values=[])
         with self.assertRaisesRegex(R.RangeFault, 'hour'):
             driver.daylight()
+
+    def test_loaded_mod_list_is_measured_and_invalidates_reuse(self):
+        import range_live
+        status = dict(success=True, loadedSessionMatchesActive=True, restartRequired=False,
+                      loadedSessionHash='loaded', activeModCount=1,
+                      activeMods=[dict(packageId='core', loadedInSession=True, activeLoadOrder=0)])
+        one = range_live.mod_list_stamp(status)
+        changed = copy.deepcopy(status)
+        changed['activeMods'].append(dict(packageId='extra', loadedInSession=True, activeLoadOrder=1))
+        changed['activeModCount'] = 2
+        changed['loadedSessionHash'] = 'different'
+        two = range_live.mod_list_stamp(changed)
+        self.assertNotEqual(one, two)
+        old = dict(fingerprint='source', saved={'confirmed': True}, loaded_mods=one)
+        self.assertFalse(range_live.needs_rebuild(old, 'source', one))
+        self.assertTrue(range_live.needs_rebuild(old, 'source', two))
+        for bad in [dict(status, restartRequired=True), dict(status, loadedSessionMatchesActive=False),
+                    dict(status, activeMods=[]), dict(status, loadedSessionHash=None)]:
+            with self.assertRaises(R.RangeFault): range_live.mod_list_stamp(bad)
 
     def test_rehearsal_step_clock_does_not_leak_into_visits(self):
         import range_live

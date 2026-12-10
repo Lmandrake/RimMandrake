@@ -140,3 +140,9 @@ the 464-square range needed 150 seconds, beyond the SDK's one-minute default.
 The live range make validates the longer operation. The hang guard still bounds
 a generation that never returns. The SDK mechanism is defined in
 [RimBridgeServer's annotated tool provider](https://github.com/pardeike/RimBridgeServer/blob/main/Source/AnnotatedExtensionCapabilityProvider.cs).
+
+**test_loaded_mod_list_is_measured_and_invalidates_reuse** checks the actual loaded
+package order before range reuse. An extra loaded mod rebuilds the range before
+loading the previous save. An unread list or a pending restart refuses; the gate
+requires the measured list in the record. The declared small list remains a source
+input, and a joint rehearsal records the dependency-complete list it actually used.

@@ -64,6 +64,37 @@ def input_hash(root, mod, spec):
     return h.hexdigest()
 
 
+def mod_list_stamp(status):
+    rows = status.get('activeMods') or []
+    if (status.get('success') is not True or status.get('restartRequired') is not False
+            or status.get('loadedSessionMatchesActive') is not True
+            or not isinstance(status.get('loadedSessionHash'), str)
+            or not status['loadedSessionHash'] or len(rows) != status.get('activeModCount') or not rows
+            or any(not row.get('packageId') or row.get('loadedInSession') is not True
+                   or type(row.get('activeLoadOrder')) is not int for row in rows)):
+        raise R.RangeFault('loaded mod list unread or differs from configured list')
+    ordered = sorted(rows, key=lambda row: row['activeLoadOrder'])
+    if [row['activeLoadOrder'] for row in ordered] != list(range(len(rows))):
+        raise R.RangeFault('loaded mod order unread')
+    packages = [row['packageId'].lower() for row in ordered]
+    return dict(hash=R.fingerprint([], packages), packages=packages, loaded_session_hash=status['loadedSessionHash'])
+
+
+def runtime_mod_list(game):
+    import scene
+    _, _, letter = scene._game_key(game)
+    client = scene.WORLD.connect(letter)
+    try:
+        return mod_list_stamp(client.call('rimworld/get_mod_configuration_status', {}))
+    finally:
+        client.close()
+
+
+def needs_rebuild(previous, current, loaded):
+    return (not previous or previous.get('fingerprint') != current
+            or not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded)
+
+
 def record_path(mod):
     return R.record_dir(mod) / 'rehearsal.json'
 
@@ -97,6 +128,8 @@ def read_gate(root, mod, plan=None):
         current = input_hash(root, mod, spec)
         record = json.loads(record_path(mod).read_text(encoding='utf-8'))
         reading = R.record_reading(record, spec, current)
+        if not record.get('loaded_mods', {}).get('hash'):
+            return dict(state='REFUSED', why=['no measured loaded mod list; rehearse again'], path=command)
         if reading['state'] == 'OK':
             if not saved_file_matches(record['saved']):
                 return dict(state='REFUSED', why=['the range save changed; rehearse again'], path=command)
@@ -359,7 +392,8 @@ def main(argv=None):
                 raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
         import scene
         previous = json.loads(path.read_text()) if path.exists() else None
-        fresh = not previous or previous.get('fingerprint') != current or not previous.get('saved', {}).get('confirmed')
+        loaded = runtime_mod_list(args.game)
+        fresh = needs_rebuild(previous, current, loaded)
         empty_save = 'RM_Range_' + args.mod + '_EMPTY'
         if not fresh:
             try:
@@ -396,7 +430,7 @@ def main(argv=None):
                     out = R.null_run(driver, spec['null_ticks'])
                 else:
                     out = R.rehearse(driver, spec, current, previous)
-                out.update(game=args.game, command=command)
+                out.update(game=args.game, command=command, loaded_mods=loaded)
                 if args.verb == 'rehearse':
                     out['rehearsal_speed'] = args.speed
                 R.atomic_record(path.with_name('visit.json') if args.verb == 'visit' else path, out)
