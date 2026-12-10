@@ -8627,3 +8627,13 @@ Outcome: CLEAN
 - what: Read the updated `design/specs/2026-12-10-quiet-range/boundary.md` (165 lines) whole alongside `test_mech_cast_wait_is_measured_when_pen_pin_skips_it` in `src/RimMandrake/Ignition/selftest_ignition_range.py` and `_pin` in `src/RimMandrake/Ignition/scenes/range_scenes.py`. Verified `_pin` issues `jawa/ordered_job` (`jobDef="Wait"`, `waitTicks=0`) for any cast member skipped by `jawa/pen_pin`, refuses when `afterJobDef != "Wait"` or `nowRunningRequested is not True`, and reads back positions via `jawa/list_pawns`; verified under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`: `boundary_check.py` covers `7 of 7` promises (RC=0), `selftest_scene_range.py` passes (`Ran 34 tests`, `OK`, RC=0), and `selftest_ignition_range.py` passes (`Ran 23 tests`, `OK`, RC=0). Marked `design/specs/2026-12-10-quiet-range/boundary.md` clean at `eab961820fa` (`RESULT: 1 left of 2445 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf36` and left unmarked per reviewer-not-maker).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Thu Dec 10 14:10:50 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 352054c1e -> 5f5360804`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 4 open `RIMMANDRAKE_READ_VISIT_FIX_*` tickets, all 4 already named and completed in this log awaiting timer close; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_VISIT_FIX_018BA695082F_BESIDE_VISIT`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 5 left of 2445 matched`: `src/RimMandrake/rimflow/run_codex_job.py`, `design/specs/2026-12-01-conductor-jobs/boundary.md`, `design/specs/2026-12-10-quiet-range/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_conductor_jobs.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 digest bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
+- landed: main (this log entry)
+- machine: Archmagi (nothing)
