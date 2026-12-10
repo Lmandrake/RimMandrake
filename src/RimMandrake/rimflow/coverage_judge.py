@@ -1737,8 +1737,12 @@ def fresh_key(d, tree):
 
 
 def default_runner(argv, cwd, env, timeout):
-    """-> (exit code, stdout). The judge is a plain `claude -p` in the concept's clone."""
-    r = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
+    """Run the capped `claude -p` call in the concept's clone, with the prompt on stdin."""
+    prompt_at = argv.index("-p") + 1
+    prompt = argv[prompt_at]
+    command = argv[:prompt_at] + argv[prompt_at + 1:]
+    # The watchdog passes stdin to Claude. A full or delta brief can exceed the OS's per-argument limit.
+    r = subprocess.run(command, cwd=cwd, env=env, input=prompt, capture_output=True, encoding="utf-8", timeout=timeout)
     return r.returncode, r.stdout
 
 

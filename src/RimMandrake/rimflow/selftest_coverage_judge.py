@@ -4,6 +4,8 @@ stage 5 whose exam passed and that carries no valid signature; it signs only on 
 unchanged tree and sheet, as a coverage judge unit; and the role launcher adds it as the pre-launch step of a Designer run
 at stage 5 and at no other stage. The claude call, the ledger write and the gate's inputs are stubbed: no network,
 no model, no real concept is touched."""
+import errno
+import hashlib
 import json
 import os
 import sys
@@ -31,6 +33,33 @@ def check(name, ok, got=""):
     print("%s %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else "  got: %r" % (got,)))
     if not ok:
         FAILS.append(name)
+
+
+def prompt_transport(root):
+    fake = Path(root) / "fake-claude"
+    fake.write_text(
+        f"#!{sys.executable}\n"
+        "import hashlib, json, sys\n"
+        "args = sys.argv[1:]\n"
+        "digest = hashlib.sha256(sys.stdin.buffer.read()).hexdigest()\n"
+        "print(json.dumps([digest, args]))\n",
+        encoding="utf-8",
+    )
+    fake.chmod(0o700)
+    flags = ["-p", "--output-format", "json", "--resume", "test-session"]
+    # The same assertion catches the argv-size fault and an incomplete or altered stdin prompt.
+    for prompt in ("ordinary prompt\n", "Δ prompt\r\n" * 20000):
+        argv = [str(fake), flags[0], prompt, *flags[1:]]
+        try:
+            code, out = CJ.default_runner(CJ.spend_watchdog.wrap(argv, 1), root, os.environ, 10)
+            expected = [hashlib.sha256(prompt.encode("utf-8")).hexdigest(), flags]
+            got = json.loads(out) if code == 0 else (code, out)
+            check("watchdog sends all %d prompt bytes on stdin and preserves Claude flags" % len(prompt.encode("utf-8")),
+                  got == expected, got)
+        except OSError as e:
+            if e.errno != errno.E2BIG:
+                raise
+            check("watchdog launches an oversized coverage prompt", False, str(e))
 
 
 def concept(root, stage=5, status="open"):
@@ -222,6 +251,7 @@ def main():
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}
     try:
         with tempfile.TemporaryDirectory() as root:
+            prompt_transport(root)
             ops = os.path.join(root, "ops")
             os.makedirs(ops)
             os.environ.update(RM_REFUSAL_DIR=os.path.join(root, "refusals"), RM_OPS_WATCH_DIR=ops,
