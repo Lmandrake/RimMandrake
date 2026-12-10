@@ -11,9 +11,9 @@ RIMMANDRAKE_ADMIT_COLD_STORAGE_AS_PIPELINE_MOD_RIMFRIDGE_GONE). His words admit 
 
 ## The mod as it stands
 
-- **Waiting on:** his answer on the mod's home. His word of 2026-11-20 parks ColdStorage as "too small to be a mod
-  alone". Its readiness list (`version/readiness.md`, 2026-12-05) reads NOT READY for that reason alone; no pipeline
-  row blocks the Designer's stages. The switch stays OFF (`./pipe off ColdStorage`) until his answer.
+- **Waiting on:** the Designer's stages. His word of 2026-12-10, "Cold Storage can be developed by itself at least
+  initially.", lifts the park of 2026-11-20; the switch is ON (act `ct_000908`). Designer stage 0 is done on 2026-12-10:
+  the ladder stays in Cuisine and is named in `code_home.json`; stage 1 argues the root.
 - **Stage now:** Intake, ideas waiting, since 2026-11-20 11:58 AM PST.
 - **Mod:** `src/RimMandrake/ColdStorage` (mandrake.rm.coldstorage, namespace RimMandrake.ColdStorage), the generic
   engine and generic devices. The Star Wars cooling ladder a player builds lives in `src/RimStarWars/Cuisine`

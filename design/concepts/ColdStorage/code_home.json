@@ -1,0 +1,15 @@
+{
+ "mod": "ColdStorage",
+ "why": "Cold Storage is the RimMandrake engine in its own folder plus the Star Wars cooling ladder, which ships in Star Wars Cuisine's package (mandrake.rsw.cuisine) as one defs file whose every def carries MayRequire=\"mandrake.rm.coldstorage\". The Designer's stage 0 decision d_ladder_home (record.json; run rm-role-designer-1796922595, 2026-12-10) keeps the file where it ships: moving RSW_ defs into the RM package breaks the naming rule that one mod may not straddle tiers (design/NAMING_SCHEME_PLAN.md:30), and a new RSW package would add a mod to his list for no change the player sees. This file is how the pipeline reads a mod built inside another mod's folder (design/specs/2026-12-03-mod-built-check/boundary.md; DirectSun's code_home.json is the first). Cuisine's other cold-storage content (carbon-freezing press, Rakatan stasis skin, preserved dishes, the VCE ration-sealer reskin) is not listed: it is Cuisine's, read here as a neighbour. If Cuisine is admitted as a pipeline mod, its own code_home.json leaves RSW_CoolingUnits.xml out.",
+ "homes": [
+  {
+   "folder": "src/RimMandrake/ColdStorage"
+  },
+  {
+   "folder": "src/RimStarWars/Cuisine",
+   "only": [
+    "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml"
+   ]
+  }
+ ]
+}

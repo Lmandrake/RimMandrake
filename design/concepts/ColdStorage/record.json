@@ -1,0 +1,449 @@
+{
+ "root": null,
+ "scope": [
+  {
+   "id": "sc_reproduce_rimfridge",
+   "text": "The mod reproduces what RimFridge gave him, and is ticketed as part of a mod in the new system: \"Also we need to reproduce rimfridge. In the new system it needs to be ticketed into part of a mod.\" (2026-11-20, after RimFridge left his list that morning)",
+   "speaker": "owner",
+   "source": "OWNER:1795204148025349737"
+  },
+  {
+   "id": "sc_own_star_wars_freezers",
+   "text": "Our own Star Wars-type freezer units with our own properties, in a few sizes and tech levels; the local Star Wars ones are cruder devices that work by cold as a fridge does; Rakatan ones are full stasis chambers (ship unlock or loot); stranger versions seal in tar or sap, and canning comes through VFE; some must impart wonderful tastes, a critical interaction with Star Wars Cuisine (2026-10-26, his words in full on the event).",
+   "speaker": "owner",
+   "source": "OWNER:1793026673538706805"
+  },
+  {
+   "id": "sc_alone_at_first",
+   "text": "\"Cold Storage can be developed by itself at least initially.\" (2026-12-10). The mod advances as its own pipeline mod, not folded into Cuisine. \"At least initially\" leaves his word of 2026-11-20 (part of a larger mod, later) open for a later version.",
+   "speaker": "owner",
+   "source": "OWNER:1796922831599479798"
+  },
+  {
+   "id": "sc_part_of_larger_mod_later",
+   "text": "\"And the ColdStorage should likely be part of a larger RimMandrake mod, it's too small to be a mod alone. Something for later it seems.\" (2026-11-20). Read with sc_alone_at_first: a fold into a larger mod is a later step, not a bar of this version.",
+   "speaker": "owner",
+   "source": "OWNER:1795205109749033117"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d_advance_alone",
+   "text": "ColdStorage is designed and built as its own mod first (choice (a) of the readiness card). The park of 2026-11-20 is lifted by his word of 2026-12-10, not by an agent.",
+   "speaker": "owner",
+   "source": ["OWNER:1796922831599479798", "OWNER:1796523585376102328"]
+  },
+  {
+   "id": "d_stasis_strength_follows_grade",
+   "text": "Stasis strength follows the quality grade (Kludged 0.2, Refurbished 0.75, Original full); built as COLDSTORAGE_STASIS_WIRE_GRADE_FACTOR.",
+   "speaker": "owner",
+   "source": "OWNER:1793027548999599115"
+  },
+  {
+   "id": "d_rimfridge_dropped",
+   "text": "RimFridge left his list on 2026-11-20, ahead of our units (\"Agreed. Remove it now.\"); no saves are kept (\"We don't have saves to keep right now, remember? (1)\"). No bar of this mod reads or migrates RimFridge state.",
+   "speaker": "owner",
+   "source": ["OWNER:1795184485941902493", "OWNER:1793027547189804844"]
+  },
+  {
+   "id": "d_ladder_home",
+   "text": "The Star Wars cooling ladder stays in the file where it ships, src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml (package mandrake.rsw.cuisine, every def MayRequire mandrake.rm.coldstorage). ColdStorage's concept claims that one file through design/concepts/ColdStorage/code_home.json, so the build, census and fresh-read checks read it as ColdStorage's. Why: (1) moving RSW_ defs into the RM package breaks the naming rule that one mod may not straddle tiers (design/NAMING_SCHEME_PLAN.md:30) and puts Star Wars words into a package whose defs hold none; (2) a new RSW package (mandrake.rsw.coldstorage) adds a mod to his 315-mod list, a ModsConfig change and a manifest change, for no change a player sees; (3) renaming the units to generic RM_ defs defeats his 'Starwars-type freezer unit'. code_home.json is the pipeline's existing form for a mod built inside another mod's folder (src/RimMandrake/rimflow/mod_built.py code_homes, landed 58fcbefbb1 2026-12-05 18:52, twelve minutes after the readiness row 'Two packages' was written; DirectSun is the first user). Cost: the small list must carry Cuisine; a player with Cold Storage and without Cuisine has the crock and no powered fridge (contradiction c_rm_tier_alone_no_powered_fridge). Settled before any bar locks, as the Conductor's run-now asked.",
+   "speaker": "agent",
+   "source": ["design/concepts/ColdStorage/code_home.json", "src/RimMandrake/rimflow/mod_built.py:326", "design/NAMING_SCHEME_PLAN.md:30", "design/concepts/ColdStorage/version/readiness.md"]
+  },
+  {
+   "id": "d_neighbour_content_not_this_mod",
+   "text": "Content that runs on the engine but ships in another mod's package stays that mod's and is read here as a neighbour, not as this mod's inventory: Cuisine's carbon-freezing press and packs, Rakatan stasis casket and vault skin, preserved dishes and VCE ration-sealer reskin; TheSump's tar-sealing vat; StructureInjectionsRUT's stasis provisions in vault loot. Each of those mods is its own pipeline concept (design/concepts/Cuisine, TheSump, StructureInjectionsRUT). ColdStorage owns the contract they declare against (the method vocabulary, CompSealed, CompEncased, the stasis comp), per the ruling on a need that crosses two mods.",
+   "speaker": "agent",
+   "source": ["design/RimStarWars/cold_storage_line_2026-10-26.md:345", "design/RimMandrake/standing_rulings.md"]
+  }
+ ],
+ "asks": [
+  {
+   "id": "a_root",
+   "status": "draft",
+   "text": "Here is the mod in one sentence: 'From the first powered research a colonist can keep food cold in Star Wars cooling units of a few sizes and tech levels (a kitchen supply unit, a unit set in the wall, a walk-in chamber and a spacer cryo unit cold enough to freeze), so food in them stays fresh in a hot room the way RimFridge's did; before power, a clay evaporative crock cools a little in dry air.' Say 'yes', or change any word. If a walk first would help: a 25 C room on the small list with each unit holding meat beside meat on the floor, the crock in dry air and a wall unit in a prison wall.",
+   "decision": "the root sentence: what one promise Cold Storage 0.1.0 keeps",
+   "about": ["inv_rsw_cooling_ladder", "inv_cryo_unit", "inv_chill_engine", "inv_evaporative_crock", "inv_wall_unit", "inv_inspect_readout"],
+   "owner_cites": ["OWNER:1795204148025349737", "OWNER:1793026673538706805", "OWNER:1796922831599479798"],
+   "evidence_against": "The obvious root is RimFridge parity, his word of 2026-11-20. Against it: his words of 2026-10-26 name far more than a fridge ('Rakatan would be full Stasis Chambers', tar and sap seals, canning, and 'some of them would not only be food preservation but required to impart particularly wonderful tastes'), and that is what was built: of this mod's 12 C# files, the stasis, seal, aging and encasing code is the larger part (CompSealed, CompColdAging, Encasing, SealsLine, BreakSeal, the 4-grade stasis locker), all present and offline-tested. A fridge-only root sends every one of those to the next version, switched off by default. If the experience he pictures first is the stasis chamber or a taste that only preservation gives, the root is wrong.",
+   "offers_removal": false,
+   "source": ["OWNER:1795204148025349737", "OWNER:1793026673538706805"]
+  }
+ ],
+ "inventory": [
+  {
+   "id": "inv_chill_engine",
+   "text": "Chill: a storage building keeps its own cell temperature, driving toward a setpoint while powered or fuelled and drifting back toward the room at an insulation rate when not; things on its cells read that temperature, so vanilla rot does the rest (no rot math of ours). Survives save and load, and a minified or carried unit drifts to ambient.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Source/CompStorageClimate.cs, Source/StorageClimateRegistry.cs, Source/HarmonyPatches.cs (Thing.AmbientTemperature prefix), Source/Kernel/ColdStorageKernel.cs; built by COLD_STORAGE_ENGINE_BUILD_CLIMATE_COMP; fixed by ITEM:COLDSTORAGE_REGISTRY_FIX_STALE_AFTER_LOAD (2727a45c4a: every unit did nothing after a save/load), ITEM:COLDSTORAGE_MINIFIED_FIX_STALE_TEMP (c5b82ed617), ITEM:COLDSTORAGE_CLIMATE_FIX_TEXTURE_CCTOR (2727a45c4a)",
+   "proof": "current",
+   "proof_evidence": "offline only: python3 src/RimMandrake/ColdStorage/selftest_coldstorage.py, 214 passed 0 failed, 2026-12-10 09:13 PST on Archmagi (one day at 25 C: floor 60000 rot ticks, chill unit 2375). Live: never run (coldstorage_live_proof.py A1 has commands only, infrastructure/state/live_proofs/COLD_STORAGE_PROOF_VERIFY_ROT_RATES_LIVE.txt).",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1795204148025349737",
+   "source": ["ITEM:COLDSTORAGE_REGISTRY_FIX_STALE_AFTER_LOAD", "ITEM:COLDSTORAGE_MINIFIED_FIX_STALE_TEMP", "ITEM:COLDSTORAGE_CLIMATE_FIX_TEXTURE_CCTOR", "src/RimMandrake/ColdStorage/Source/CompStorageClimate.cs"]
+  },
+  {
+   "id": "inv_rsw_cooling_ladder",
+   "text": "The Star Wars cooling ladder a player builds after research RSW_CoolingUnits (after Electricity): RSW_CoolingSupplyUnit 1x1 (-5 C, 60 W), RSW_CoolingChamber 2x2 (-10 C, 150 W or chemfuel by setting); coarse setpoints (three detents: Cool, Cold, Deep); vanilla breakdown as frost-up (the unit warms until a pawn repairs it); food-only default storage.",
+   "impl": "present",
+   "impl_evidence": "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml (MayRequire mandrake.rm.coldstorage; CompProperties_StorageClimate, Breakdownable, Flickable, Power); built by COLD_STORAGE_COOLERS_BUILD_RSW_LADDER; claimed by design/concepts/ColdStorage/code_home.json (decision d_ladder_home)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py pins the ladder defs (214/0, 2026-12-10). Live: never run.",
+   "art": "stand-in vanilla textures (art_owed_check.py cooling: NOT MET, readiness.md 2026-12-05)",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml"
+  },
+  {
+   "id": "inv_cryo_unit",
+   "text": "RSW_CryoUnit 1x2, -25 C, 250 W, research RSW_CryoStorage (spacer, after RSW_CoolingUnits and Cryptosleep); gravship-safe: carried by a gravship with its contents and custom setpoint kept.",
+   "impl": "present",
+   "impl_evidence": "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml (RSW_CryoUnit, RSW_CryoStorage)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10). Live gravship carry (A6) never run.",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml"
+  },
+  {
+   "id": "inv_wall_unit",
+   "text": "RSW_CoolingUnit_Wall: a 1x1 unit set in a wall (-8 C, 80 W) serving the room-side cell; keeps a room closed; a prisoner inside may eat from it (social propriety patch, Biotech hemogen-pack rule kept); light-blocking and airtight by setting, re-synced when the setting changes in play.",
+   "impl": "present",
+   "impl_evidence": "RSW_CoolingUnit_Wall in src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml; propriety and light patches in src/RimMandrake/ColdStorage/Source/HarmonyPatches.cs and Kernel/ColdStorageKernel.cs; fixed by ITEM:COLDSTORAGE_WALL_PRISON_FIX_HEMOGEN and ITEM:COLDSTORAGE_WALL_LIGHT_FIX_RESYNC (bac56b6b50)",
+   "proof": "current",
+   "proof_evidence": "offline only: kernel decision functions in selftest_coldstorage.py (214/0, 2026-12-10). Live A5 never run.",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": ["ITEM:COLDSTORAGE_WALL_PRISON_FIX_HEMOGEN", "ITEM:COLDSTORAGE_WALL_LIGHT_FIX_RESYNC"]
+  },
+  {
+   "id": "inv_drinks_chiller",
+   "text": "RSW_DrinksChiller: the 2x2 chamber starting at 4 C with shelves set for drinks; own Mod Settings entry.",
+   "impl": "present",
+   "impl_evidence": "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml (b7e5a76822c; styleable fix 82601c3c80f1)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py pins it (214/0, 2026-12-10). No in-game run.",
+   "scope": "later",
+   "scope_why": "its pre-written ticket sits in design/concepts/ColdStorage/version/next_version/README.md (append-only; moved there 2026-12-01). A label-and-filter variant of the chamber; RimFridge's drinks feature was dropped by design (line doc §1).",
+   "source": "design/concepts/ColdStorage/version/next_version/README.md"
+  },
+  {
+   "id": "inv_evaporative_crock",
+   "text": "RM_EvaporativeCrock: day-one 1x1 cold box with no power and no research; cools below ambient only in dry air (useless in rain); needs water hauled.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Defs/ColdStorage_Units.xml; setting methodEvaporativeCrock in Source/RM_ColdStorageMod.cs",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10). No live clause covers the crock.",
+   "art": "stand-in (a plant pot texture, admission_proposal.md)",
+   "scope": "open_question",
+   "scope_why": "his words name 'cruder devices that work based on cold temperature' but not a pre-power crock; whether 0.1.0's root carries a day-one cold box is the root ask (a_root).",
+   "source": "src/RimMandrake/ColdStorage/Defs/ColdStorage_Units.xml"
+  },
+  {
+   "id": "inv_inspect_readout",
+   "text": "Inspect lines say what a unit holds and how cold it is (cold box temperature and setpoint; 'Stasis: holding'; sealed days and days to age); switchable.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Source/HarmonyPatches.cs and CompStorageClimate.cs; setting showClimateReadout; fixes ITEM:COLDSTORAGE_DECAY_READOUT_FIX_UNDER_STASIS and ITEM:COLDSTORAGE_SEALED_READOUT_FIX_GATE (c5b82ed617)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1795204148025349737",
+   "source": ["ITEM:COLDSTORAGE_DECAY_READOUT_FIX_UNDER_STASIS", "ITEM:COLDSTORAGE_SEALED_READOUT_FIX_GATE"]
+  },
+  {
+   "id": "inv_hopper_and_deep_storage",
+   "text": "Cooling units act as nutrient-paste hoppers (setting), and LWM Deep Storage, when loaded, gives them multi-stack storage.",
+   "impl": "present",
+   "impl_evidence": "setting unitsActAsHoppers in src/RimMandrake/ColdStorage/Source/RM_ColdStorageMod.cs; src/RimMandrake/ColdStorage/Patches/ColdStorage_LWMDeepStorage.xml, fixed by ITEM:COLDSTORAGE_LWM_FIX_COMPS_NOT_EXTENSION (2727a45c4a: was a load error and no deep storage)",
+   "proof": "current",
+   "proof_evidence": "offline only: static check in selftest_coldstorage.py (214/0, 2026-12-10).",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1795204148025349737",
+   "source": "ITEM:COLDSTORAGE_LWM_FIX_COMPS_NOT_EXTENSION"
+  },
+  {
+   "id": "inv_mod_settings",
+   "text": "A Mod Settings page: chill, stasis, stasis flicker and seal aging on/off; power, insulation, aging and seal-failure multipliers; one switch per method (resin, sand-dry, brine, crock, salt-crust); resin-tap rate; sand-dry minimum temperature; hoppers, readout, wall light, wall airtight; per-unit buildable and chemfuel switches.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Source/RM_ColdStorageMod.cs (19 saved values by Scribe_Values.Look, counted 2026-12-10, plus the per-unit entries)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10). No live check that a switch off leaves a clean load.",
+   "scope": "approved",
+   "scope_why": "superb Mod Settings is a standing ruling every mod keeps (standing_rulings.md §Every mod ships superb Mod Settings).",
+   "source": "src/RimMandrake/ColdStorage/Source/RM_ColdStorageMod.cs"
+  },
+  {
+   "id": "inv_stasis_engine",
+   "text": "Stasis: things on a stasis building's cells rot at (1 - strength) of normal and do not deteriorate while the field holds; food comes out unfrozen and fresh; strength follows the grade; a field can flicker (setting).",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Source/CompStorageClimate.cs, HarmonyPatches.cs (rot tick and FinalDeteriorationRate), ColdStorageStartup.cs GradeStrength; ITEM:COLDSTORAGE_STASIS_WIRE_GRADE_FACTOR (c5b82ed617)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (stasis 0 rot ticks over a day, 214/0, 2026-12-10). Live A2 never run, and A2 stages the Original grade, which a player never finds.",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": ["ITEM:COLDSTORAGE_STASIS_WIRE_GRADE_FACTOR", "OWNER:1793027548999599115"]
+  },
+  {
+   "id": "inv_stasis_locker",
+   "text": "RM_AncientStasisLocker in four grades (Wrecked, Kludged, Refurbished, Original) on the Wrecked Machines restore ladder; Wrecked and Kludged lockers are found against the walls of Odyssey frozen storage rooms and canteens and Ideology ancient-complex equipment rooms and labs (0 to 2 per room); plain loot without Wrecked Machines.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Defs/ColdStorage_StasisLockers.xml, ColdStorage_StasisLockerPrefabs.xml, Patches/ColdStorage_WreckedMachinesLadder.xml, Patches/ColdStorage_AncientComplexLoot.xml (STASIS_LOCKER_BUILD_ANCIENT_COMPLEX_LOOT ed029a74a6)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py pins the loot rooms (214/0, 2026-12-10). Never seen in a live ancient room.",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "src/RimMandrake/ColdStorage/Defs/ColdStorage_StasisLockers.xml"
+  },
+  {
+   "id": "inv_sealed_and_aging",
+   "text": "Sealed goods: a sealed food def does not rot; after N days it turns into its aged def (where the taste lives), stack and ingredients kept; a pawn can break a seal to get the plain food back; aging pauses or runs by the aging setting.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Source/CompSealed.cs, BreakSeal.cs, Defs/Seals/Seals_Bases.xml (RM_BreakSeal, RM_BreakSealJob)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (sealed 0 rot ticks over a day, 214/0, 2026-12-10). Live A3 and A4 never run.",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "src/RimMandrake/ColdStorage/Source/CompSealed.cs"
+  },
+  {
+   "id": "inv_resin_seal",
+   "text": "Resin line: RM_ResinTap beside a tree yields RM_SealingResin (2x on terroir trees); RM_ResinSealingJarShelf; resin-sealed fruit, meat and sweet age 20 days into amber-aged goods with an antiseptic effect and a strange-food thought for some; research RM_ResinWork.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml, Seals_Items.xml, Seals_Recipes.xml, Seals_Bases.xml; Source/SealsLine.cs (COLD_STORAGE_SEALS_BUILD_RESIN_SAND_BRINE)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "art": "stand-in",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml"
+  },
+  {
+   "id": "inv_sand_dry",
+   "text": "RM_SandDryingBox 2x2: dries meat, fruit and fungus into slow-rotting sand-dried goods only when it is hot outdoors (35 C by setting).",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml, Seals_Items.xml (RM_SandDried*), Seals_Recipes.xml (RM_SandDry*)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "art": "stand-in: the RM_SandDried* icons pointed at Kibble and Chemfuel textures absent in 1.6 (RIMMANDRAKE_POINT_SEAL_FOODS_AT_REAL_TEXTURES_SEVEN_BLANKS, done)",
+   "scope": "not_opened",
+   "scope_why": "his words of 2026-10-26 name tar, sap and canning; sand-drying comes from the Cuisine design's earlier ruling, not from a word on this mod.",
+   "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml"
+  },
+  {
+   "id": "inv_brine_pickle",
+   "text": "RM_BrineCrock 1x1: pickles meat, fish, roe, vegetables and eggs into RM_Pickled* goods that rot at 0.05 of normal.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml, Seals_Items.xml, Seals_Recipes.xml (RM_Pickle*)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "scope": "not_opened",
+   "scope_why": "not named in his words on this mod; it serves Cuisine's canon pickled dishes.",
+   "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml"
+  },
+  {
+   "id": "inv_salt_crust",
+   "text": "Plain salt-crust: RM_SaltCrustMeat and RM_SaltCrustFish bills make RM_SaltCrusted meat and fish (for salt that is not Grey Sea salt).",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Items.xml, Seals_Recipes.xml; setting methodSaltCrust",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "scope": "not_opened",
+   "scope_why": "not named in his words on this mod.",
+   "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Recipes.xml"
+  },
+  {
+   "id": "inv_frost_aging",
+   "text": "Frost aging: frost-curing meat and roe kept at or below -25 C (a cryo unit, or a nightside tile) for 15 cold days become frost-aged delicacies; warm time pauses the count and loses nothing.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Source/CompColdAging.cs; Defs/Seals/Seals_Frost.xml (COLD_STORAGE_CUISINE_BUILD_PRESERVE_DISHES 7417d810fa)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "src/RimMandrake/ColdStorage/Source/CompColdAging.cs"
+  },
+  {
+   "id": "inv_encasing_engine",
+   "text": "Encasing: a recipe freezes its food ingredients into the product, which holds the real items unticked (nothing rots), and a release recipe gives them back unchanged. Generic engine; Cuisine's carbon-freezing press is its only user.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Source/Encasing.cs, Patches/ColdStorage_EncasedStats.xml (COLD_STORAGE_CARBONFREEZE_BUILD_FOOD_PRESS)",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "scope": "not_opened",
+   "scope_why": "a contract for a neighbour (Cuisine's press, d_neighbour_content_not_this_mod); carbon-freezing is not named in his words.",
+   "source": "src/RimMandrake/ColdStorage/Source/Encasing.cs"
+  },
+  {
+   "id": "inv_method_vocabulary",
+   "text": "Nine ColdStorageMethodDefs (Chill, Stasis, CarbonFreeze, TarSeal, ResinSeal, SaltCrust, SandDry, Canned, Brine): the contract that neighbour recipes require and neighbour items declare.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/ColdStorage/Defs/ColdStorageMethodDefs.xml, Source/ColdStorageDefs.cs; declared against by src/RimStarWars/Cuisine/Patches/RSW_ColdStorageSeals.xml and src/RimMandrake/TheSump/Defs/ThingDefs_Buildings/RM_TarSealing.xml",
+   "proof": "current",
+   "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "src/RimMandrake/ColdStorage/Defs/ColdStorageMethodDefs.xml"
+  },
+  {
+   "id": "inv_ladder_research_layout",
+   "text": "The two research projects sit on free cells of the research tab (RSW_CoolingUnits at 5.00, 5.60; RSW_CryoStorage at 16.00, 5.60).",
+   "impl": "present",
+   "impl_evidence": "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml researchViewX/Y",
+   "proof": "missing",
+   "proof_evidence": "whether a vanilla or DLC project shares a cell is UNMEASURED without the game (COLD_STORAGE_RSW_RESEARCH_VERIFY_LAYOUT, open; bundle_0_1_0.md)",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1793026673538706805",
+   "source": "design/concepts/ColdStorage/version/bundle_0_1_0.md"
+  },
+  {
+   "id": "inv_clean_load",
+   "text": "Every def the mod ships loads with no red error, with Cuisine and TheSump present and with them absent (the ladder and the neighbour content stay out quietly by MayRequire).",
+   "impl": "present",
+   "impl_evidence": "doubled thingCategories children removed in ColdStorage, Cuisine and TheSump (COLD_STORAGE_DEFS_FIX_DOUBLED_CATEGORY de8ad06e48); seal textures repointed (RIMMANDRAKE_POINT_SEAL_FOODS_AT_REAL_TEXTURES_SEVEN_BLANKS)",
+   "proof": "missing",
+   "proof_evidence": "only the game shows a clean log; no load on the small list is recorded (bundle_0_1_0.md).",
+   "scope": "approved",
+   "scope_why": "a clean load is part of the standing graceful-degradation ruling every mod keeps.",
+   "source": "design/concepts/ColdStorage/version/bundle_0_1_0.md"
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "c_root_fridge_or_whole_line",
+   "text": "His word of 2026-11-20 asks to reproduce RimFridge; his words of 2026-10-26 name a whole preservation line (stasis, seals, tastes), and the line is built. The first-version rule keeps one promise. Which promise is 0.1.0's is the root ask a_root (stage 1).",
+   "status": "open",
+   "source": ["OWNER:1795204148025349737", "OWNER:1793026673538706805"]
+  },
+  {
+   "id": "c_rm_tier_alone_no_powered_fridge",
+   "text": "With d_ladder_home, a player who loads Cold Storage without Cuisine has the crock and the stasis lockers but no powered fridge. Agent's position: not a defect of 0.1.0. His list always carries Cuisine, his words ask for Star Wars freezers, and a generic RM fridge is a next-version idea, not a bar. Raised only if a stage 1 answer makes the RM tier a shipping target of its own.",
+   "status": "resolved_by_agent",
+   "source": ["design/concepts/ColdStorage/admission_proposal.md", "design/concepts/ColdStorage/code_home.json"]
+  },
+  {
+   "id": "c_built_extras_load_on",
+   "text": "Whatever the root keeps, the built parts outside it (seals, stasis lockers, frost aging, encasing) load today with stand-in art and no live run. The first-version rule moves each extra to the next version behind a Mod Setting that defaults off (a switch-off ticket, written at stage 3), unless deleting it would defeat the root. Resolved by the rule once a_root is answered; not an ask.",
+   "status": "waits_on_root",
+   "source": ["src/RimMandrake/rimflow/roles/designer.md", "design/concepts/ColdStorage/admission_proposal.md"]
+  }
+ ],
+ "neighbours": [
+  {
+   "name": "Star Wars Cuisine (mandrake.rsw.cuisine)",
+   "does": "ships the cooling ladder (claimed by this mod, d_ladder_home) and its own content on the engine: carbon-freezing press and packs (RSW_CarbonFreezing.xml), Rakatan stasis casket and vault skin (RSW_RakatanStasis.xml), preserved dishes that require a method (RSW_PreservedDishes.xml), the SaltCrust tag and VCE ration-sealer reskin (Patches/RSW_ColdStorageSeals.xml, RSW_VceRationSealer.xml)",
+   "owns": "the tastes ('required to impart particularly wonderful tastes') and the Star Wars skin beyond the ladder",
+   "source": "src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml"
+  },
+  {
+   "name": "The Sump (mandrake.rm.thesump)",
+   "does": "the tar-sealing vat and tar-sealed and pitch-aged goods, declared against this mod's TarSeal method",
+   "owns": "tar-sealing",
+   "source": "src/RimMandrake/TheSump/Defs/ThingDefs_Buildings/RM_TarSealing.xml"
+  },
+  {
+   "name": "StructureInjectionsRUT (mandrake.rut.injections)",
+   "does": "places Rakatan caskets and vaults with stasis-held provisions in vault and war-lab loot",
+   "owns": "where stasis chambers are found",
+   "source": "src/RimUtinni/StructureInjectionsRUT/Defs/VaultDungeons/SymbolDefs_Vaults.xml"
+  },
+  {
+   "name": "Wrecked Machines (mandrake.rm.wreckedmachines)",
+   "does": "the grade ladder the stasis locker restores along; this mod patches its ladder and reads its grade sliders",
+   "owns": "restoring a machine by grade",
+   "source": "src/RimMandrake/ColdStorage/Patches/ColdStorage_WreckedMachinesLadder.xml"
+  },
+  {
+   "name": "Machine Looks",
+   "does": "maps the fridge pictures (his word of 2026-11-20: fridge art belongs with the vanilla electrical reskins)",
+   "owns": "art of vanilla electrical machines; the ladder's own art runs on the art lane (COLD_STORAGE_LADDER_ART_JUDGE_SHEET)",
+   "source": "design/concepts/MachineLooks/admission_proposal.md"
+  },
+  {
+   "name": "Dubs Bad Hygiene Lite",
+   "does": "HygieneRefrigerator, a 20 W working fridge on his list: the vanilla-adjacent mod that already keeps food cold",
+   "owns": "nothing of this mod; it is why a fridge-only root must still read as ours (sizes, tech levels, Star Wars look) to be worth a mod",
+   "source": "design/RimStarWars/cold_storage_line_2026-10-26.md:56"
+  }
+ ],
+ "script_audit": [
+  {
+   "script": "src/RimMandrake/ColdStorage/coldstorage_live_proof.py (calls RimMandrake.ColdStorage.RM_ColdStorageProof.Run through jawa/static_call)",
+   "finding": "the staging and the verdicts are C# in the shipped DLL (Source/RM_ColdStorageProof.cs, 443 lines). Tests stay in Python and C# is only a generic bridge instrument (standing_rulings.md §What Python cannot reach goes into the bridge's C#). Stage 3 files the restaging of every clause as Python scenes on the scene library, and the probe leaves the DLL.",
+   "source": "src/RimMandrake/ColdStorage/Source/RM_ColdStorageProof.cs"
+  },
+  {
+   "scene": "A1 chill (RSW_CryoUnit)",
+   "has": "asserted start (a 25 C room; floor meat must rot at least 50000 ticks in a day or nothing is compared); a control (floor meat beside it); restore (destroys what it made)",
+   "lacks": "a control that rules out the alternative 'the room itself went cold' is there; missing: an unpowered case (drift back toward the room) and the small units (supply unit, chamber); no hold field",
+   "source": "src/RimMandrake/ColdStorage/coldstorage_live_proof.py"
+  },
+  {
+   "scene": "A2 stasis (RM_AncientStasisLocker_Original)",
+   "has": "the same room, floor-meat control and restore",
+   "lacks": "it stages the Original grade, which a player never finds and cannot reach by default; the grade a player meets (Kludged, strength 0.2) is unproven live. No flicker case.",
+   "source": "src/RimMandrake/ColdStorage/coldstorage_live_proof.py"
+  },
+  {
+   "scene": "A3 sealed, A4 aging",
+   "has": "floor-meat control (A3); the one-tick-short case is a real control for A4 (rules out aging early)",
+   "lacks": "no break-seal case; no aging-off setting case",
+   "source": "src/RimMandrake/ColdStorage/coldstorage_live_proof.py"
+  },
+  {
+   "scene": "A5 wall",
+   "has": "an outside prisoner as the control (rules out 'any prisoner may eat from any unit')",
+   "lacks": "the room-closed assertion is a cell count (25), not a temperature read of the served cell; no light-setting case",
+   "source": "src/RimMandrake/ColdStorage/coldstorage_live_proof.py"
+  },
+  {
+   "scene": "A6 gravship",
+   "has": "an asserted seed temperature (-28 C) and post-landing reads",
+   "lacks": "no control: nothing rules out the meat staying cold because the lift took too few ticks to warm it (an unpowered or unregistered unit after landing would read the same over a short span)",
+   "source": "src/RimMandrake/ColdStorage/coldstorage_live_proof.py"
+  },
+  {
+   "scene": "not staged by any clause",
+   "lacks": "the evaporative crock (dry versus humid air), frost-up breakdown, the research tab, Mod Settings off cases (chill off makes units plain shelves), a clean load with Cuisine absent",
+   "source": "src/RimMandrake/ColdStorage/coldstorage_live_proof.py"
+  }
+ ],
+ "built_reviewed": [
+  {"ref": "src/RimMandrake/ColdStorage", "covered_by": "inv_chill_engine"},
+  {"ref": "ITEM:COLDSTORAGE_CLIMATE_FIX_TEXTURE_CCTOR", "covered_by": "inv_chill_engine"},
+  {"ref": "ITEM:COLDSTORAGE_DECAY_READOUT_FIX_UNDER_STASIS", "covered_by": "inv_inspect_readout"},
+  {"ref": "ITEM:COLDSTORAGE_LWM_FIX_COMPS_NOT_EXTENSION", "covered_by": "inv_hopper_and_deep_storage"},
+  {"ref": "ITEM:COLDSTORAGE_MINIFIED_FIX_STALE_TEMP", "covered_by": "inv_chill_engine"},
+  {"ref": "ITEM:COLDSTORAGE_REGISTRY_FIX_STALE_AFTER_LOAD", "covered_by": "inv_chill_engine"},
+  {"ref": "ITEM:COLDSTORAGE_SEALED_READOUT_FIX_GATE", "covered_by": "inv_inspect_readout"},
+  {"ref": "ITEM:COLDSTORAGE_STASIS_WIRE_GRADE_FACTOR", "covered_by": "inv_stasis_engine"},
+  {"ref": "ITEM:COLDSTORAGE_WALL_LIGHT_FIX_RESYNC", "covered_by": "inv_wall_unit"},
+  {"ref": "ITEM:COLDSTORAGE_WALL_PRISON_FIX_HEMOGEN", "covered_by": "inv_wall_unit"},
+  {"ref": "ITEM:COLD_STORAGE_ENGINE_BUILD_CLIMATE_COMP", "covered_by": "inv_chill_engine"},
+  {"ref": "ITEM:COLD_STORAGE_COOLERS_BUILD_RSW_LADDER", "covered_by": "inv_rsw_cooling_ladder"},
+  {"ref": "ITEM:COLD_STORAGE_SEALS_BUILD_RESIN_SAND_BRINE", "covered_by": "inv_resin_seal"},
+  {"ref": "ITEM:COLD_STORAGE_STASIS_BUILD_RAKATAN_CHAMBERS", "covered_by": "inv_stasis_locker"},
+  {"ref": "ITEM:COLD_STORAGE_CARBONFREEZE_BUILD_FOOD_PRESS", "covered_by": "inv_encasing_engine"},
+  {"ref": "ITEM:COLD_STORAGE_TARSEAL_BUILD_SUMP_VAT", "not_a_capability": "TheSump's tar-sealing vat, a neighbour declaring against this mod's TarSeal method (d_neighbour_content_not_this_mod); the method def is inv_method_vocabulary"},
+  {"ref": "ITEM:COLD_STORAGE_CARBONFREEZE_REDRAW_INTERIM_ART", "not_a_capability": "art for Cuisine's carbon-freezing press (a neighbour's content), on the art lane"},
+  {"ref": "ITEM:RIMFRIDGE_DROP_FIX_INBOUND_REFS", "not_a_capability": "removal of RimFridge from his list and our references (done 2026-11-20); d_rimfridge_dropped"},
+  {"ref": "ITEM:RIMMANDRAKE_ADMIT_COLD_STORAGE_AS_PIPELINE_MOD_RIMFRIDGE_GONE", "not_a_capability": "the pipeline admission at intake; his words on it are in scope (sc_reproduce_rimfridge, sc_part_of_larger_mod_later)"},
+  {"ref": "ITEM:RIMMANDRAKE_ADMIT_MACHINE_LOOKS_MOD_WITH_FRIDGE_AND_BATTERY", "not_a_capability": "Machine Looks' admission; it takes fridge art, listed under neighbours"},
+  {"ref": "ITEM:RIMMANDRAKE_PREPARE_COLDSTORAGE_BY_HAND_SO_THAT_IT_CAN", "not_a_capability": "the readiness list and kept bundle (version/readiness.md, version/bundle_0_1_0.md), read for this inventory"},
+  {"ref": "ITEM:RIMMANDRAKE_POINT_SEAL_FOODS_AT_REAL_TEXTURES_SEVEN_BLANKS", "covered_by": "inv_clean_load"},
+  {"ref": "ITEM:RIMMANDRAKE_DEPLOY_KNOCKBACK_DRAWING_STORAGE_OPEN", "not_a_capability": "an Explosive Knockback deploy that removed its closed-container tag from our lockers; no capability of this mod"},
+  {"ref": "ITEM:RIMMANDRAKE_CONDUCTOR_SWITCH_ON_WRECKEDMACHINES_FLOWWORKS_AND", "not_a_capability": "a Conductor scheduling item that named this mod among mods to prepare"},
+  {"ref": "ITEM:RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_89CBCB2D92CD", "not_a_capability": "an outside def audit document of this mod (infrastructure/agents/outside_review/def_audit/ColdStorage.md), a review record"},
+  {"ref": "ITEM:NIGHTLY_COP_FIX_RED_HMGHDI_RQAA", "not_a_capability": "a nightly selftest timeout alarm that named selftest_coldstorage.py; the selftest passes today (214/0, 2026-12-10)"},
+  {"ref": "ITEM:SELFTEST_FIX_SIX_TIMEOUTS_AT_240S", "not_a_capability": "a selftest runner timeout fix that named selftest_coldstorage.py"},
+  {"ref": "src/RimMandrake/ColdStorage/Source/RM_ColdStorageProof.cs", "not_a_capability": "the live proof probe, a test in the shipped DLL; script_audit names it for restaging in Python"}
+ ],
+ "owner_elsewhere_reviewed": [
+  {"source": "OWNER:1796523585376102328", "not_design_input": "a seat's readiness note on the first-touch item under the Conductor's standing authority; it records that the item was kept and the mod read NOT READY, which his word OWNER:1796922831599479798 then answered (d_advance_alone)"}
+ ],
+ "failure_modes": [
+  "It is not the fridge he lost: food on a unit rots at room rate (the cell temperature never reaches the items, as after every save/load before 2727a45c4a), or the unit reads as a borrowed vanilla shelf, plant pot or cryptosleep casket, so dropping RimFridge cost him working cold storage that looks like ours. His promise was 'reproduce rimfridge' with 'our own Starwars-type freezer unit'.",
+  "The mod he called 'too small to be a mod alone' ships as an untested sprawl: seals, aging, frost-curing, stasis lockers and encasing load on by default with stand-in art and no live run, so the player meets strange half-finished things (a locker grade no one can find, sealed food that never shows a sign of aging) and cannot tell the fridge from the extras.",
+  "The two packages drift apart: the ladder ships in Cuisine while its settings and engine live here, so a Cold Storage switch shows nothing because Cuisine is off, Cuisine's own later design reshapes or claims the same file, or a check on this mod reads only one folder and calls the fridges 'not built'."
+ ]
+}
