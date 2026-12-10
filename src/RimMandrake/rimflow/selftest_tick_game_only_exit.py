@@ -379,8 +379,10 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
                           RM_CONDUCTOR_LOG=os.path.join(root, "clog"))
         t0 = SM.INGAME_CLOCK
 
+        state_path = os.path.join(sd, "state.json")
+
         def seed():     # the road back of visit 1, its one item fixer-run once and still open (Graffiti's state)
-            with open(os.path.join(sd, "state.json"), "w") as f:
+            with open(state_path, "w") as f:
                 json.dump({"mods": {mod: {"road_back": {"caused_by": ROUTE, "at": t0 - 7200, "from": "in_game",
                                                         "had_items": True},
                                           "fixers": {item: {"item": item, "unit": "u-fixer", "at": t0 - 3600, "cap": 10,
@@ -389,6 +391,7 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
                            "stevedesktop": (False, "remote game held (stand-in)"),
                            "stevedesktop.b": (False, "remote game held (stand-in)")}, "live": []}
         launched = []
+        open_items = [{"id": item, "needs": "game-up"}]
         cfg = dict(SD.load_cfg(), advancing=[mod], ingame_enabled=True, game_instances=["a", "b"],
                    ingame_cap_tokens=30 * SD.T, max_live=4)
 
@@ -403,7 +406,7 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
               "file": lambda it, title, why, **kw: (True, "filed %s" % it), "releases": lambda: ([], 0),
               "conductor_log": os.path.join(root, "clog"),
               "launch": lambda *a, **k: launched.append((a, k)) or (0, "DETACHED u-visit", "u-visit"),
-              "open_items": lambda ids, **kw: [{"id": item, "needs": "game-up"}], "live_endings": lambda ids: {},
+              "open_items": lambda ids, **kw: list(open_items), "live_endings": lambda ids: {},
               "ticket_runs": lambda i: [], "designer_state": lambda m: {}, "version_locked": lambda m: True,
               "version_evidence": lambda m: None, "from_game": lambda m: True, "cannot_start": lambda i: None,
               "walk_owed": lambda *a, **k: False, "facts": facts}
@@ -422,6 +425,23 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
         world["live"] = []
         r2 = tick(600)      # the carrying run ended (nothing live) and the item is still open: the pause, no 2nd launch
         ok_spent = r2.get("decision") == "fixer_spent" and len(launched) == 1
+        # The ended run carried only the first item. The expanded set gets a live try together.
+        other = "RIMMANDRAKE_REPAIR_X_BRIDGE_DRAWS_ANOTHER_ROW"
+        bookings = MD.read_state(state_path)["mods"][mod]["game_item_runs"]
+        # Start from an owed visit again. The fake driver writes no visit record, which would stop the next launch.
+        seed()
+        state = MD.read_state(state_path)
+        state["mods"][mod]["game_item_runs"] = bookings
+        fixers = state["mods"][mod]["fixers"]
+        fixers[other] = dict(fixers[item], item=other, unit="u-other-fixer")
+        with open(state_path, "w") as f:
+            json.dump(state, f)
+        open_items.append({"id": other, "needs": "bridge"})
+        expanded = tick(900)
+        expanded_launches = [kw for _args, kw in launched[1:]]
+        ok_expanded = (expanded.get("decision") == "launched" and len(expanded_launches) == 1
+                       and set(expanded_launches[0].get("game_items") or []) == {item, other})
+        open_items.pop()
         seed()
         shutil.rmtree(os.path.join(root, "briefs"), ignore_errors=True)
         world["games"].update({"a": (False, "held by rm-other-run (stand-in)"),
@@ -436,11 +456,12 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
                         launch=lambda *a, **k: seen.append(k) or (0, "DETACHED u", "u"), game_items=[item], game="a")
         ok_brief = bool(seen) and item in str(seen[0].get("preface")) and "LEFT OPEN:" in str(seen[0].get("preface")) \
             and "game_items" not in seen[0]
-        return ok_launch and ok_live and ok_spent and ok_wait and ok_brief, {"brief": ok_brief,
+        return ok_launch and ok_live and ok_spent and ok_expanded and ok_wait and ok_brief, {"brief": ok_brief,
                                                     "free": (r1.get("decision"), r1.get("why"), r1.get("need"),
                                                              [k for _a, k in first]),
                                                     "live": (running.get("decision"), running.get("why")),
                                                     "after": (r2.get("decision"), r2.get("why")),
+                                                    "expanded": (expanded.get("decision"), expanded_launches),
                                                     "held": (r3.get("decision"), text, r3.get("need"))}
     finally:
         for k, v in was.items():
