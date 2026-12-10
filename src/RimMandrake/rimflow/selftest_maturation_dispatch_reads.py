@@ -98,8 +98,9 @@ def t_clone_age_counts_from_heads_last_move():
     subprocess.run(["git", "-C", repo, "init", "-q"], check=True)
     subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty",
                     "-m", "x"], check=True)
+    subprocess.run(["git", "-C", repo, "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
     h = MD._head_sha(MD.clone_head(repo))
-    check(isinstance(h, str) and len(h) == 40, "clone_head: a real clone reads its HEAD sha (the probe can see)", h)
+    check(isinstance(h, str) and len(h) == 40, "clone_head: a real clone reads its origin base (the probe can see)", h)
 
 
 def main(argv=None):
