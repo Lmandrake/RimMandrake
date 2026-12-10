@@ -316,5 +316,33 @@ check("7 remainder=True runs run_selftests --nightly --remainder IN the clean cl
       rc_rem == 0 and seen_rem.get("cwd") == CL and seen_rem["argv"][1:] == [
           os.path.join(CL, "src", "RimMandrake", "Utils", "run_selftests.py"), "--nightly", "--remainder"], seen_rem)
 
+# RIMMANDRAKE_FIX_NIGHTLY_DOOR_ALARM_REFUSED_AS_A_TEST_PROCESS: run_selftests and all it starts are test processes and
+# may write nothing live, so the sweep hands its door reading up and nightly_scope files it
+from unittest import mock   # noqa: E402
+import run_selftests as RS   # noqa: E402
+handed = os.path.join(TMP, "handed.json")
+with mock.patch.object(P, "nightly_red_alarm") as filed_in_test:
+    RS.nightly_publish_alarm(CL, ("a" * 40, ["selftest_x.py"]), {"RM_NIGHTLY_ALARM_OUT": handed})
+check("8 under nightly_scope the sweep hands its door reading up and files nothing itself",
+      not filed_in_test.called and os.path.isfile(handed)
+      and json.load(open(handed)) == {"sha": "a" * 40, "red": ["selftest_x.py"]}, filed_in_test.call_args_list)
+
+
+def sweep_with_red(argv, **kw):
+    with open(kw["env"]["RM_NIGHTLY_ALARM_OUT"], "w") as f:
+        json.dump({"sha": "b" * 40, "red": ["selftest_y.py"]}, f)
+    return subprocess.CompletedProcess(argv, 1)
+
+
+with mock.patch.object(P, "nightly_red_alarm") as filed_up:
+    rc_red = NS.run(C, clone=CL, origin=O, out=buf, runner=sweep_with_red)
+check("8 nightly_scope files the handed reading once, from outside the test process tree",
+      rc_red == 1 and filed_up.call_count == 1 and filed_up.call_args.args[:3] == (CL, "b" * 40, ["selftest_y.py"])
+      and "RM_NIGHTLY_ALARM_OUT" not in filed_up.call_args.args[3], (rc_red, filed_up.call_args_list))
+with mock.patch.object(P, "nightly_red_alarm") as filed_green:
+    NS.run(C, clone=CL, origin=O, out=buf, runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0))
+check("8 a green sweep files nothing, an old hand-up never read again", not filed_green.called,
+      filed_green.call_args_list)
+
 print("RESULT: %s (%d fail)" % ("GREEN" if not FAILS else "RED", len(FAILS)))
 sys.exit(1 if FAILS else 0)

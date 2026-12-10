@@ -29,6 +29,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -143,7 +144,20 @@ def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdou
     argv = [sys.executable, os.path.join(clone, "src", "RimMandrake", "Utils", "run_selftests.py"), "--nightly"]
     if remainder:
         argv.append("--remainder")
-    r = runner(argv, cwd=clone, env=env, stdin=subprocess.DEVNULL)
+    # RIMMANDRAKE_FIX_NIGHTLY_DOOR_ALARM_REFUSED_AS_A_TEST_PROCESS: the runner may write nothing live, so it hands its
+    # door reading up in this file and the filing happens here, outside the test process tree
+    with tempfile.TemporaryDirectory(prefix="nightly_alarm_") as up:
+        env["RM_NIGHTLY_ALARM_OUT"] = handed = os.path.join(up, "door.json")
+        r = runner(argv, cwd=clone, env=env, stdin=subprocess.DEVNULL)
+        env.pop("RM_NIGHTLY_ALARM_OUT")
+        if os.path.exists(handed):
+            try:
+                with open(handed) as f:
+                    got = json.load(f)
+                import publish
+                publish.nightly_red_alarm(clone, got["sha"], got["red"], env)
+            except (OSError, ValueError, KeyError) as exc:
+                print("Nightly door could not file its handed alarm: %s" % exc, file=out, flush=True)
     return r.returncode
 
 

@@ -1134,8 +1134,15 @@ def _hour_too_short(path):
 
 def nightly_publish_alarm(root, reading, env):
     import publish
-    if reading is not None:
-        publish.nightly_red_alarm(str(root), *reading, env)
+    if reading is None:
+        return
+    up = (env or {}).get("RM_NIGHTLY_ALARM_OUT")
+    if up:      # this process and all it starts are test processes and may write nothing live: nightly_scope files it
+        with open(up, "w") as f:
+            json.dump({"sha": reading[0], "red": list(reading[1])}, f)
+        print("Nightly door alarm handed to nightly_scope to file.", flush=True)
+        return
+    publish.nightly_red_alarm(str(root), *reading, env)
 
 
 # A launched run's own account pick: detached_helper reads it from os.environ, so a suite started inside a detached run
@@ -1156,6 +1163,8 @@ def launch_pick_cleared():
 
 def main(argv=None) -> int:
     args = _parser().parse_args(argv)
+    # taken out of the environment before any check runs: a door check that runs the runner must never write it
+    alarm_up = os.environ.pop("RM_NIGHTLY_ALARM_OUT", None)
     nested = bool(os.environ.get("RM_SELFTEST_NESTED"))
     if not nested and not os.environ.get("RM_SELFTEST_SKIP_DISK_GUARD"):
         tmp = os.environ.get("TMPDIR", "/tmp")
@@ -1173,6 +1182,8 @@ def main(argv=None) -> int:
         _NIGHTLY[0] = nightly_plan(REPO_ROOT, args) if args.nightly and not nested else None
         door_rc, door_alarm = nightly_publish_door(REPO_ROOT) if args.nightly and not nested else (0, None)
         nightly_env = dict(os.environ) if door_alarm is not None else None
+        if nightly_env is not None and alarm_up:
+            nightly_env["RM_NIGHTLY_ALARM_OUT"] = alarm_up
         os.environ["RM_UNDER_SELFTEST"] = "1"      # rimflow/test_process.py: every mod test child is a test process
         os.environ["RM_SELFTEST_NESTED"] = "1"   # a test that runs the runner must not wait on our own lock
         try:
