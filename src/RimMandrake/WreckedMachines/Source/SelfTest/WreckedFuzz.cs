@@ -196,6 +196,12 @@ namespace RimMandrake.WreckedMachines.SelfTest
                             prev = o;
                         }
                         float vm = F(r, 0.5f, 20f);
+                        foreach (float ratio in new[] { l.kludged, l.refurbished })
+                        {
+                            float mood = RM_WreckedMachinesKernel.EmanatorMood(vm, ratio);
+                            float expected = vm * ratio;
+                            Check(Math.Abs(mood - expected) <= 1e-5f, $"emanator mood {mood}, expected {expected} from donor {vm} x ratio {ratio}");
+                        }
                         Check(RM_WreckedMachinesKernel.EmanatorMood(vm, l.kludged) < RM_WreckedMachinesKernel.EmanatorMood(vm, l.refurbished) + 1e-6f, "kludged emanator out-soothes refurbished");
                         Check(RM_WreckedMachinesKernel.EmanatorMood(vm, l.refurbished) < vm, "a refurbished emanator matches or beats the vanilla one");
                         int bc = r.Next(1, 200); float fac = F(r, 0.25f, 4f);
