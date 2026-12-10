@@ -27,11 +27,18 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_pe
 - A call that names no check keeps the focus. After `LAPSE_CALLS` such calls in a row, the focus clears.
 - The time from each call to the next call (to now, for the last call of a live run) goes to each check in the focus.
   The time of a long command, such as a scene run, is in the gap after that command.
+- A check stops at its row. A row is a line of `design/concepts/<Mod>/version/in_game/early_rows.jsonl` or of
+  `in_game/visit_<n>/rows.jsonl` in the run's clone whose `test` is the check, whose `at` is at or after the call
+  that last named the check, and whose `unit`, when it has one, is the run's unit. The time after the row's `at` is
+  not put on that check. A later call that names the check runs it again from that call.
 
 A call dated before the run's `at` is skipped before this count starts (a resumed session carries older calls).
 
 ## DOES NOT SURVIVE (not promised)
 
+- **a-check-with-no-row.** A check whose run writes no row (a mod with no `early_rows.jsonl` or visit rows, or a scene
+  library run only) stops only by the lapse or by bookkeeping, as before.
+- **an-unreadable-row-file.** A row file that cannot be read ends no check; the row says `rows_blind` with the cause.
 - **a-check-never-named.** A run that works on a check and never writes its id in a tool call puts no time on it.
 - **work-in-a-subagent.** The parent's call that waits on a subagent counts for the parent's focus. The subagent's own
   calls are not read.
@@ -51,6 +58,13 @@ A call dated before the run's `at` is skipped before this count starts (a resume
   any check. So the time of a check is at most the age of the run.
 - **the-focus-lapses.** The time after `LAPSE_CALLS` calls that do not name the check is not put on that check.
 - **bookkeeping-is-not-focus.** A call that names more than two checks, or claims an item, puts no time on any check.
+- **a-check-ends-at-its-row.** The time after a check's row is not put on that check, so a run that passed a check
+  and then waits is never long on it (2026-12-09: `LONG ON ONE CHECK` read 61 min on `sc_lake_endless`, which had
+  passed in 23.6 s). A row of another run, or a row older than the call that last named the check, ends nothing. A
+  later call that names the check starts its time again.
+- **a-wait-is-not-a-long-check.** A run with no check in focus whose last check stopped gets `WAITS <n> min after
+  <check>`, with how the check stopped (`row`, `lapse` or `bookkeeping`). The tick keeps the waits in its peek
+  block and asks the Conductor nothing about them; `LONG ON ONE CHECK` is said only of a check with that much time.
 - **a-blind-run-says-so.** A run whose transcript or test table cannot be read reads blind, with the cause. It is never
   a run with no long check.
 - **the-tick-reads-its-own-runs.** The tick peeks only at the units of its own facts. It never lists every run record

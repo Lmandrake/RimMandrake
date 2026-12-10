@@ -10,8 +10,9 @@ selftest_run_peek.py. No model, no tokens.
     run_peek.py live              exit 0 the applied tick wrote a fresh peek; 1 it did not; 2 could not look
 
 The applied tick (maturation_dispatch._tick) calls observe(): a run with LONG_S on one check gets ONE `LONG ON ONE
-CHECK:` line in the Conductor log and one Needs Conductor line, once per run and check. It stops nothing, launches
-nothing and writes no rimflow note.
+CHECK:` line in the Conductor log and one Needs Conductor line, once per run and check. A check's time stops at its row
+(early_rows.jsonl or a visit's rows.jsonl in the run's clone); a run with no check running reads `WAITS <n> min after
+<check>`, never long. It stops nothing, launches nothing and writes no rimflow note.
 """
 import argparse
 import datetime as dt
@@ -104,26 +105,87 @@ def calls(path):
     return out, undated
 
 
-def dwell(evs, ids, end, lapse=LAPSE_CALLS):
-    """-> ({check: seconds}, the focus at the end as a sorted list). The page's §How time is put on a check. Pure."""
+def row_ends(clone, mod, unit, since):
+    """-> ({check: [epoch of each of this run's rows, sorted]}, blind cause or None). The page's §How time is put on a
+    check: a row of `design/concepts/<mod>/version/in_game/early_rows.jsonl` or `in_game/visit_<n>/rows.jsonl` in the
+    run's clone, stamped at or after `since` (the run's launch), whose `unit` is the run's when it names one. A missing
+    file holds no rows; an unreadable one is the cause, and the rows that were read still count."""
+    if not clone or not mod:
+        return {}, None
+    base = os.path.join(clone, "design", "concepts", mod, "version", "in_game")
+    paths = [os.path.join(base, "early_rows.jsonl")]
+    try:
+        paths += sorted(os.path.join(base, d, "rows.jsonl") for d in os.listdir(base) if re.match(r"visit_\d+$", d))
+    except FileNotFoundError:
+        return {}, None
+    except OSError as e:
+        return {}, "%s: %s" % (base, e)
+    ends, why = {}, []
+    for p in paths:
+        try:
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                lines = fh.readlines()
+        except FileNotFoundError:
+            continue
+        except OSError as e:
+            why.append("%s: %s" % (p, e))
+            continue
+        for ln in lines:
+            try:
+                r = json.loads(ln)
+                t = ep(r.get("at"))
+            except (ValueError, TypeError, AttributeError):
+                continue                    # a line with no readable row or time ends nothing
+            if not isinstance(r.get("test"), str) or t < (since or 0) or (r.get("unit") and r.get("unit") != unit):
+                continue
+            ends.setdefault(r["test"], []).append(t)
+    for v in ends.values():
+        v.sort()
+    return ends, ("; ".join(why) or None)
+
+
+def dwell(evs, ids, end, lapse=LAPSE_CALLS, ends=None, out=None):
+    """-> ({check: seconds}, the focus at the end as a sorted list). The page's §How time is put on a check. Pure.
+    ends: {check: [row epochs]}; a check in focus stops at its first row at or after the call that last named it.
+    out: a dict that gets "stopped": {"check", "at", "by": row|lapse|bookkeeping} of the last check whose time stopped."""
     if not ids:
         return {}, []
+    ends = ends or {}
     pat = re.compile(r"(?<![A-Za-z0-9_])(%s)(?![A-Za-z0-9_])" % "|".join(
         sorted(map(re.escape, ids), key=len, reverse=True)))
-    tot, focus, quiet = {}, frozenset(), 0
+    tot, focus, quiet, named, stopped = {}, frozenset(), 0, {}, None
+
+    def later(cur, ks, at, by):
+        """-> the later of the stop so far and the stop of checks `ks` at `at`."""
+        k = min(ks, default=None)
+        return {"check": k, "at": at, "by": by} if k is not None and (cur is None or at >= cur["at"]) else cur
     for i, (t, text) in enumerate(evs):
         hits = set(pat.findall(text))
         if CLAIM.search(text) or len(hits) > 2:
+            stopped = later(stopped, focus, t, "bookkeeping")
             focus, quiet = frozenset(), 0
         elif hits:
             focus, quiet = frozenset(hits), 0
+            for k in hits:
+                named[k] = t
         else:
             quiet += 1
             if quiet >= lapse:
+                stopped = later(stopped, focus, t, "lapse")
                 focus = frozenset()
         nxt = evs[i + 1][0] if i + 1 < len(evs) else end
+        still = set()
         for k in focus:
-            tot[k] = tot.get(k, 0.0) + max(0.0, nxt - t)
+            row = next((e for e in ends.get(k) or () if e >= named.get(k, t)), None)
+            upto = nxt if row is None else min(nxt, row)
+            tot[k] = tot.get(k, 0.0) + max(0.0, upto - t)
+            if row is not None and row <= nxt:
+                stopped = later(stopped, [k], row, "row")
+            else:
+                still.add(k)
+        focus = frozenset(still)
+    if out is not None:
+        out["stopped"] = stopped
     return tot, sorted(focus)
 
 
@@ -160,10 +222,17 @@ def peek_run(rec, now, projects=None, repo=REPO, mod=None):
     except (CouldNotLook, RA.CouldNotLook) as e:
         row["blind"] = "could not look: %s" % e
         return row
-    tot, focus = dwell(evs, ids, now)
+    ends, rows_blind = row_ends(rec.get("clone"), row["mod"], rec.get("unit"), rec.get("at"))
+    if rows_blind:
+        row["rows_blind"] = rows_blind      # those rows end no check; said, never read as "no row"
+    info = {}
+    tot, focus = dwell(evs, ids, now, ends=ends, out=info)
     row["checks"] = [[k, round(v)] for k, v in sorted(tot.items(), key=lambda kv: (-kv[1], kv[0]))]
     row["long"] = [k for k, v in row["checks"] if v >= LONG_S]
     row["focus"] = focus
+    st = info.get("stopped")
+    if not focus and st:
+        row["waits"] = {"after": st["check"], "by": st["by"], "since": st["at"], "min": int(max(0, now - st["at"]) // 60)}
     row["calls"] = len(evs)
     if undated:
         row["undated_calls"] = undated      # counted in no check's time; said, never dropped
@@ -292,6 +361,7 @@ def observe(now, rd, fx=None, tick_dir=None, facts=None):
     rd["peek"] = {"at": now, "runs": len(rows), "told": told,
                   "checks": {r["unit"]: (r.get("checks") or [])[:3] for r in rows if not r.get("blind")},
                   "long": {r["unit"]: r["long"] for r in rows if r.get("long")},
+                  "waits": {r["unit"]: r["waits"] for r in rows if r.get("waits")},
                   "blind": {r["unit"]: r["blind"] for r in rows if r.get("blind")}}
     return rd
 
@@ -334,7 +404,15 @@ def show_text(rows, now):
         if r.get("long"):
             out.append("    LONG ON ONE CHECK: %s. Ask: is it sensible; defer, re-examine, replace with a cheaper test, "
                        "or raise with him." % ", ".join(r["long"]))
-        out.append("    now on: %s" % (", ".join(r.get("focus") or []) or "no one check"))
+        w = r.get("waits")
+        if w:
+            out.append("    WAITS %d min after %s (%s at %s); no check running" % (
+                w["min"], w["after"], {"row": "its row", "lapse": "last named", "bookkeeping": "cleared by bookkeeping"}
+                .get(w["by"], w["by"]), pst(w["since"])))
+        else:
+            out.append("    now on: %s" % (", ".join(r.get("focus") or []) or "no one check"))
+        if r.get("rows_blind"):
+            out.append("    rows could not be read (they end no check): %s" % r["rows_blind"])
         out.append("    last PROGRESS: %s" % (r.get("progress") or "none (looked)"))
         msg = r.get("message")
         out.append("    last message: %s" % ('"%s"' % msg if msg else "none (looked)" if msg == "" else

@@ -152,6 +152,68 @@ def t_bookkeeping_is_not_focus():
     check("bookkeeping-is-not-focus: a longer word is not the check", not tot, str(tot))
 
 
+def plant_rows(rec, rel, rows):
+    """Write `rows` as JSON lines at design/concepts/<MOD>/version/in_game/<rel> in the run's clone."""
+    p = os.path.join(rec["clone"], "design", "concepts", MOD, "version", "in_game", rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+
+
+def idle_after_row(unit, row_unit):
+    """The FlowWorks run of 2026-12-09: sc_gas runs 30 s and writes its PASS row, then the run makes three calls that
+    name no check over an hour (its own row is `row_unit`'s; a row of another unit is not its own)."""
+    rec, proj = world(TMP, unit, [call(T0, "python3 run_row.py sc_gas -- python.exe scenes.py --scene gas"),
+                                  call(T0 + 600, "git status"), call(T0 + 1800, "ls"), say(T0 + 1900, "Waiting.")])
+    plant_rows(rec, "early_rows.jsonl", [
+        {"test": "sc_gas", "verdict": "PASS", "at": iso(T0 - 100000), "unit": unit},   # an older run's: before `at`
+        {"test": "sc_gas", "verdict": "PASS", "at": iso(T0 + 30), "unit": row_unit}])
+    return rec, proj
+
+
+def t_a_check_ends_at_its_row():
+    """The 61-minute LONG ON ONE CHECK for sc_lake_endless (2026-12-09 9:22 PM): the check had passed in 23.6 s."""
+    now = T0 + 3700
+    rec, proj = idle_after_row("u-row", "u-row")
+    row = RP.peek_run(rec, now, proj, repo=TMP)
+    check("a-check-ends-at-its-row", row.get("checks") == [["sc_gas", 30]] and row.get("long") == []
+          and row.get("focus") == [], json.dumps(row)[:400])
+    rec2, proj2 = idle_after_row("u-notmine", "u-elsewhere")
+    r2 = RP.peek_run(rec2, now, proj2, repo=TMP)
+    check("a-check-ends-at-its-row: another run's row ends nothing", r2.get("long") == ["sc_gas"]
+          and r2.get("checks") == [["sc_gas", 3700]], json.dumps(r2)[:400])
+    rec3, proj3 = world(TMP, "u-rerun", [call(T0, "python3 scene.py run sc_gas"), call(T0 + 1000, "python3 scene.py "
+                                                                                       "run sc_gas --again")])
+    plant_rows(rec3, os.path.join("visit_1", "rows.jsonl"), [{"test": "sc_gas", "verdict": "FAIL", "at": iso(T0 + 30)}])
+    r3 = RP.peek_run(rec3, T0 + 1000 + RP.LONG_S, proj3, repo=TMP)
+    check("a-check-ends-at-its-row: a later call naming it runs it again (a visit row, no unit)",
+          r3.get("checks") == [["sc_gas", 30 + RP.LONG_S]] and r3.get("long") == ["sc_gas"]
+          and r3.get("focus") == ["sc_gas"], json.dumps(r3)[:400])
+    tot, focus = RP.dwell([(T0, "run sc_gas sc_spared"), (T0 + 100, "ls")], set(IDS), T0 + 200, ends={"sc_gas": [T0 + 40]})
+    check("a-check-ends-at-its-row: the other check in focus keeps its time", tot == {"sc_gas": 40, "sc_spared": 200}
+          and focus == ["sc_spared"], "%s %s" % (tot, focus))
+
+
+def t_a_wait_is_not_a_long_check():
+    now = T0 + 3700
+    rec, proj = idle_after_row("u-wait", "u-wait")
+    row = RP.peek_run(rec, now, proj, repo=TMP)
+    shown = RP.show_text([row], now)
+    w = row.get("waits") or {}
+    check("a-wait-is-not-a-long-check", w.get("after") == "sc_gas" and w.get("by") == "row" and w.get("min") == 61
+          and "WAITS 61 min after sc_gas" in shown and RP.HEAD not in shown, json.dumps(row)[:400] + " | " + shown)
+    logged = []
+    rd = RP.observe(now, {}, {"peek": lambda n, u: [row], "log": logged.append}, os.path.join(TMP, "tick_wait"), {})
+    check("a-wait-is-not-a-long-check: the tick asks nothing and keeps the wait", not logged
+          and not rd.get("needs_conductor") and rd["peek"]["waits"].get("u-wait", {}).get("after") == "sc_gas",
+          "%s | %s" % (logged, rd.get("peek")))
+    rec2, proj2 = fixture()[:2]
+    r2 = RP.peek_run(rec2, NOW, proj2, repo=TMP)
+    check("a-wait-is-not-a-long-check: a check still running is no wait", "waits" not in r2
+          and r2.get("long") == ["sc_barrage"], json.dumps(r2)[:300])
+
+
 def t_a_blind_run_says_so():
     _, proj, _, _, _ = fixture()
     nt, _ = world(TMP, "u-notable", long_run(), table=False)
@@ -276,7 +338,7 @@ def t_it_changes_no_run():
 
 def main():
     tests = (t_a_long_check_is_named, t_the_conductor_is_asked_once, t_the_focus_lapses, t_a_check_time_is_never_longer_than_the_run,
-             t_bookkeeping_is_not_focus,
+             t_bookkeeping_is_not_focus, t_a_check_ends_at_its_row, t_a_wait_is_not_a_long_check,
              t_a_blind_run_says_so, t_the_tick_reads_its_own_runs, t_one_run_never_stops_the_others,
              t_the_peek_fails_quiet_in_the_tick, t_live_says_the_tick_runs_it, t_it_changes_no_run)
     try:
