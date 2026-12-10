@@ -53,6 +53,8 @@ class FakeBridge:
         p = p or {}
         if t == "rimworld/get_game_info":
             return {"status": "main_menu"}
+        if t == "jawa/quiet_site" and p["action"] == "calm":
+            return {"success": True, "verdict": "CALM"}
         if t == "jawa/gravship_status":
             return {"success": True, "engineCount": 0}
         if t == "jawa/get_roof_batch":

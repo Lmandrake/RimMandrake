@@ -95,11 +95,6 @@ def calm_site():
          "fresh quicktest calmed (no hostile, hive or predator left): %s" % (c.get("verdict") or c.get("error")))
 
 
-calm_site()
-st = call("jawa/gravship_status")
-need(st.get("success") is True, "gravship_status answers")
-need(st.get("engineCount") == 0, "quicktest map has no engine (fresh baseline)")
-
 # -- 1. author a minimal ship ------------------------------------------------
 # Site + geometry per THRUSTER_INSTABUILD_NEVER_ACTIVE_1 (2026-08-29 mapping):
 # CompGravshipThruster.CanBeActive needs the 1x5 exhaust exclusion zone (offset
@@ -136,6 +131,11 @@ for _ in range(2):                      # an all-mountain map: reroll, ~90 s eac
 need(site is not None, "found a roof-free, dry 20x20 site (grid scan)")
 X, Z = site
 print("site:", site)
+
+calm_site()
+st = call("jawa/gravship_status")
+need(st.get("success") is True, "gravship_status answers")
+need(st.get("engineCount") == 0, "quicktest map has no engine (fresh baseline)")
 
 # Bulldoze the work rect plus the 8-row south margin the exhaust needs.
 # Building is included deliberately: stray mineables blockWind and the rect is
