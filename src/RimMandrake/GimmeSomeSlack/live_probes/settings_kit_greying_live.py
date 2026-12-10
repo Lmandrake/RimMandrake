@@ -63,7 +63,7 @@ def main():
             raise Unmeasured("%s.%s not readable: %s" % (cls, f, json.dumps(r)[:200]))
         return r.get("value")
 
-    def put(cls, f, v):
+    def set_field(cls, f, v):
         r = call("jawa/mod_settings_field", typeName=cls, action="set", field=f, value=str(v))
         if not r.get("success"):
             raise Unmeasured("%s.%s not writable: %s" % (cls, f, json.dumps(r)[:200]))
@@ -116,8 +116,8 @@ def main():
             target = "window:%s:%s" % (opened["dialog"]["windowId"], opened["dialog"]["windowType"])
             time.sleep(1.0)
             # live: master on, the click flips the dependent
-            put(cls, mf, "True")
-            put(cls, df, "False")
+            set_field(cls, mf, "True")
+            set_field(cls, df, "False")
             time.sleep(0.6)
             click(dl)
             row["live_after_click"] = get(cls, df)
@@ -125,8 +125,8 @@ def main():
                 raise Unmeasured("%s: with the master on, a click on %r changed nothing (the click route is dead)" % (name, dl))
             row["live"] = "PASS"
             # inert: master off, the click changes nothing; the value is kept
-            put(cls, df, "True")
-            put(cls, mf, "False")
+            set_field(cls, df, "True")
+            set_field(cls, mf, "False")
             time.sleep(0.8)
             row["capture_off"] = shot(name, "off", target)
             hit = click(dl)
@@ -140,7 +140,7 @@ def main():
             except Exception as e:  # noqa: BLE001 - a capture is evidence for the judge, never a verdict
                 row["capture_tooltip"] = "COULD NOT LOOK: %s" % e
             # kept: master back on, the dependent holds the value it had before the master went off
-            put(cls, mf, "True")
+            set_field(cls, mf, "True")
             time.sleep(0.6)
             row["kept_value"] = get(cls, df)
             row["kept"] = "PASS" if is_true(row["kept_value"]) else "FAIL"
@@ -155,8 +155,8 @@ def main():
                 pass
             try:
                 if orig and orig[0] is not None:
-                    put(cls, mf, orig[0])
-                    put(cls, df, orig[1])
+                    set_field(cls, mf, orig[0])
+                    set_field(cls, df, orig[1])
                     row["restored"] = (get(cls, mf), get(cls, df)) == orig
                 call("jawa/window_list_close", action="close", typeName="Dialog_ModSettings", closeAll=True, doCloseSound=False)
             except Exception as e:  # noqa: BLE001
