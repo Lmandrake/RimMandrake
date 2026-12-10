@@ -24,6 +24,8 @@ Seen again 2026-12-07: git status in /home/mandrake/rm/dispatch lists every comm
 Seen again 2026-12-10: a testq submit from SteveDesktop forwards to ~/rm/dispatch and is REFUSED with the old route's reason until the overlay is re-laid past the fix; a tip-check round with UNMEASURED checks leaves the pointer where it was (reading.json moved: False). Grep the dispatch tree for the change before resubmitting.
 
 A list item's cmd: check that names a pipeline tool newer than the verified pointer reads 'can't open file' in the lane's clone rm/dispatch (a runner clone): the tool is absent there by design until the tip check moves the pointer past the tool's commit. Read verified_pointer.py show on that clone before repairing the check.
+
+Same cause reaches list-item outcome checks: a check cmd:python3 <pipeline tool> reads 'could not look' (file not found) in the lane while the runner clone's verified pointer predates the tool. Read verified_pointer.py show and tip-check/reading.json first; if only the pointer lags and its named breaks pass on main, repair nothing and check whether the need already holds on origin/main (2026-12-10: visit_fix_reads.py at 55753b6c06, pointer b8c434fe053d).
 item: RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/clone-landing-commits/SKILL.md
