@@ -108,15 +108,15 @@ A check holds a place inside a budget by its record: real catches per second of 
   behave as before this page. `on` and `show` do the rest. A setting that cannot be read reads as off.
 - **tip_check_fits_its_budget.** The tip check fits its pass on the workers free now (the fit), and starts no check
   that cannot finish by its deadline (a_budgeted_check_starts_only_if_it_can_finish). A check red in the pass is run
-  again alone inside the deadline; when it does not fit what is left, it waits for the next run, which runs it alone
-  with no deadline (the `deadline_cut` retry). Only the alarm and the ticket of a new red run past the budget. Before
-  this, a pass of 326 checks took 719 s against 600 s (2026-12-06 19:03 PST): four checks cut at the deadline and two
-  reds confirmed past it.
+  again alone in the same run, past the budget (tip_check_confirms_every_red_of_a_pass). Only the confirmations, the
+  reading at the pointer's own commit, the break search, the alarm and the ticket of a new red run past the budget.
+  Before this, a pass of 326 checks took 719 s against 600 s (2026-12-06 19:03 PST): four checks cut at the deadline
+  and two reds confirmed past it.
 - **tip_check_drains_a_large_cut_set_in_budget.** When `state.deadline_cut` holds checks, a tip check run gives one
   cut check its full attempt alone (no deadline), then fits the remaining open checks into what is left of
   `TIP_BUDGET_S` on the verifier workers as an ordinary run does (if the lone attempt exhausts the budget, no second
   check starts past it). Only a check that started and was cut by the deadline (recorded by `door_timing` with
-  `rc=None`), or a red check whose solo confirmation could not fit in the budget, joins `deadline_cut`; checks
+  `rc=None`), or a red check whose solo confirmation was cut at `CHECK_CAP_S`, joins `deadline_cut`; checks
   deferred before starting never join it. Incident: on 2026-12-08 02:08 PST, 166 checks sat in `deadline_cut` and
   each run ran 1 check alone for hours, holding the pointer 160 commits behind origin/main
   (`RIMMANDRAKE_FIX_TIP_CHECK_DRAINS_DEADLINE_CUT_ONE_PER_RUN`).
@@ -126,12 +126,30 @@ A check holds a place inside a budget by its record: real catches per second of 
   longer than the budget cannot hold the pass for good. When every selected check of the pass has run green, or red only where it was already red on main,
   the pointer moves to that tip. A pass that the budget cuts goes on at the next run, on the same tip, while that tip is
   on origin/main.
-- **tip_check_red_holds_the_pointer.** A check red on the tip, red again alone, and not red on main before, holds the
-  pointer where it is. The tip check then raises the alarm (`tip:red:<test>` through `incident.signal`), files or notes
+- **tip_check_red_holds_the_pointer.** A check red on the tip, red again alone, not red on main before, and green at
+  the pointer's own commit (tip_check_holds_no_pointer_for_a_red_with_no_break), holds the pointer where it is. The tip check then raises the alarm (`tip:red:<test>` through `incident.signal`), files or notes
   the one fix ticket of that check (a fixed name per check, `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash>`; a closed ticket
   is reopened first, `rimflow live --result broken`, because a note on a done item reaches no worker), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
   the alarm, the ticket and the reading. The tip check never reverts by itself.
+- **tip_check_confirms_every_red_of_a_pass.** A run confirms each red of its pass alone in the same run, with no
+  deadline (each confirmation is bounded by `CHECK_CAP_S`, as a check alone is), and settles each: red on main, no
+  break, or a new red. Cause: a confirmation bound by the deadline declared one new red per run; three reds on one tip
+  took three runs (2026-12-09, 7:49 PM to 8:53 PM PST). The reds that went red that day have medians of 1 to 123 s.
+- **tip_check_holds_no_pointer_for_a_red_with_no_break.** When a new red is confirmed and a pointer exists, the same run
+  runs the check alone on a checkout of the pointer's own commit. Red there too: no commit of the range caused the red
+  (the cause is the test, the machine or an outside state such as a meter, a clock or a live setting). The check is
+  recorded red on main with the cause class `no-break` (state `no_break`, reading `no_break`), its one fix ticket is
+  filed as for a red already red on main (tip_check_red_on_main_files_its_fix_ticket, the ticket text names the cause
+  class), no alarm is raised, and the pointer is not held for it. Green at the pointer, or a reading that could not
+  tell: a new red, as before. Instance: on 2026-12-09 `selftest_designer_mend.py` read the live Codex meter and went red
+  when Codex had no quota left, and the pointer was held for it.
+- **tip_check_reads_a_landed_fix_first.** A new red holds the pointer on a pinned pass (tip_check_moves_the_pointer_on_green),
+  and a later commit of `tip..newest` selects the red check (the door's own selection). Then the next run first runs
+  that check alone on the newest tip. Green there ends the pinned pass: the pass takes the newest tip, with the check
+  counted green and the greens of the old tip carried as tip_check_carries_green_checks_while_red_holds_pointer says, and
+  the pointer moves by the ordinary rule. Red there, or a later range that does not select it: the pinned pass goes on.
+  Cause: a pass pinned on an old tip ended before the tip check read a fix that landed after that tip (2026-12-09).
 - **tip_check_does_not_reopen_for_stale_tip.** When a pinned multi-run pass sees a red at `tip` and that check's fix
   ticket is already closed (`REOPEN_STATES`) at a commit (`model.current_sha`) strictly after `tip` (resolved via
   `git rev-parse` and `git merge-base --is-ancestor`, so short 12-character closing SHAs compare cleanly), the tip
@@ -381,6 +399,11 @@ A check holds a place inside a budget by its record: real catches per second of 
   ~1–1.5 runnable tasks, so one verifier at a time with 3 concurrent checks fills 4 cores without CFS throttling or 8 GiB
   memory thrashing.
 
+- **The confirmations of a pass's reds and the reading at the pointer's own commit run past the budget**
+  (tip_check_confirms_every_red_of_a_pass, tip_check_holds_no_pointer_for_a_red_with_no_break). Danger of a bound
+  here: one new red declared per run, so three reds on one tip took three runs (2026-12-09, 7:49 PM to 8:53 PM PST)
+  while the pointer was held. Each is one check alone under `CHECK_CAP_S`; the reds of 2026-12-09 have medians of 1 to
+  123 s.
 - **The break search's probes run past the budget** (tip_check_moves_the_pointer_to_the_commit_before_a_break), as
   the alarm of a new red does. Danger of a bound here: a search cut by the deadline starts again at the next run and
   never ends, so the pointer stays held behind one break. The search is bounded by its own shape: at most

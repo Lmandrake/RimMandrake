@@ -730,8 +730,8 @@ def t_tip_check_drains_a_large_cut_set_in_budget():
 
 
 def t_tip_check_fits_its_budget():
-    """tip_check_fits_its_budget: the fit uses the checks free now, and a red met past the deadline is confirmed alone
-    on the next run, not past the budget."""
+    """tip_check_fits_its_budget: the fit uses the checks free now, and a red met at the deadline is confirmed alone in
+    the same run, past the budget (tip_check_confirms_every_red_of_a_pass)."""
     fresh_root()
     _, clone = tip_fixture()
     first = git(clone, "rev-parse", "HEAD")
@@ -742,12 +742,10 @@ def t_tip_check_fits_its_budget():
 
     def run_check(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
         calls.append(deadline)
-        if deadline is not None:
-            if len(calls) == 1:                     # the pass: red, and the budget ends with it
-                clock.now = deadline
-                return {"check_a.py": "FAIL a is bad"}, set(), []
-            return {}, {"check_a.py"}, []           # the confirmation inside the budget: no time left, deferred
-        return {"check_a.py": "FAIL a is bad"}, set(), []
+        bad = open(os.path.join(tree, "a.txt")).read().strip() == "bad"
+        if deadline is not None:                    # the pass: red, and the budget ends with it
+            clock.now = deadline
+        return ({"check_a.py": "FAIL a is bad"} if bad else {}), set(), []
 
     seen = {}
     real_fit = TB.fit
@@ -760,13 +758,11 @@ def t_tip_check_fits_its_budget():
             mock.patch.object(TC.TB, "fit", side_effect=fit_spy), \
             mock.patch.object(TC.TB, "workers_now", return_value=(2, "fixture")):
         r1, out1 = run_tip(clone, alarms)
-        n1 = len(alarms)
-        r2, out2 = run_tip(clone, alarms)
     ok(seen.get("workers") == 2, "the tip check fits on the checks free now: %s" % seen)
-    ok(n1 == 0 and not r1["moved"] and calls[1] is not None,
-       "a red met at the deadline is not confirmed past the budget: alarms=%d calls=%s" % (n1, calls))
-    ok(len(alarms) == 1 and r2["new_reds"] == ["check_a.py"],
-       "the next run confirms it alone and raises the alarm: %s %s" % (alarms, r2))
+    ok(len(calls) >= 2 and calls[0] is not None and calls[1] is None,
+       "the pass runs under the deadline and the confirmation past it: %s" % calls)
+    ok(len(alarms) == 1 and r1["new_reds"] == ["check_a.py"] and not r1["moved"],
+       "a red met at the deadline is confirmed in the same run and raises the alarm: %s %s" % (alarms, out1[-300:]))
 
 
 def t_tip_check_clears_its_alarm_on_green():
@@ -1015,6 +1011,127 @@ def t_tip_check_moves_the_pointer_to_the_commit_before_a_break():
     reading, out = run_tip(clone, [])
     ok(VP.sha(ROOT) == before, "the next run verifies the target first and moves the pointer: %s %s"
        % (reading.get("fallback"), out[-400:]))
+
+
+def _checks_fixture(names, outside=None):
+    """-> clone: one check per name, check_<n>.py reads <n>.txt ('bad' fails it); `outside`: an absolute path that the
+    check of the name 'o' reads instead (a state outside the repo). The pointer is the first commit."""
+    _, clone = tip_fixture()
+    rows = []
+    for n in names:
+        if n != "a":
+            write(os.path.join(clone, n + ".txt"), n + "1\n")
+            body = CHECK_BODY.replace("a.txt", outside if (n == "o" and outside) else n + ".txt")
+            write(os.path.join(clone, "check_%s.py" % n), "import sys\n" + body + "\n")
+        rows.append({"test": "check_%s.py" % n, "inputs": [n + ".txt"]})
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": rows}))
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "checks"), git(clone, "push", "-q", "origin", "main")
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    return clone
+
+
+def land_files(clone, files, msg):
+    for n, text in files.items():
+        write(os.path.join(clone, n), text + "\n")
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", msg), git(clone, "push", "-q", "origin", "main")
+    return git(clone, "rev-parse", "HEAD")
+
+
+def t_tip_check_holds_no_pointer_for_a_red_with_no_break():
+    """tip_check_holds_no_pointer_for_a_red_with_no_break: a new red that reads red at the pointer's own commit too is
+    no commit's fault (2026-12-09: selftest_designer_mend.py read the live Codex meter and held the pointer). It is red on
+    main with the cause class no-break, its fix ticket is filed, and the pointer moves."""
+    fresh_root()
+    outside = os.path.join(TMP, "outside_state.txt")
+    write(outside, "good\n")
+    clone = _checks_fixture(["a", "o"], outside=outside)
+    first = VP.sha(ROOT)
+    tip = land_files(clone, {"o.txt": "o2", "a.txt": "good too"}, "a change that selects check_o")
+    write(outside, "bad\n")                           # the outside state turns: red at every commit
+    alarms, tickets = [], []
+    reading, out = run_tip(clone, alarms, tickets)
+    ok(VP.sha(ROOT) == tip and reading["moved"], "a red with no break holds no pointer: %s -> %s; %s"
+       % (first[:12], (VP.sha(ROOT) or "")[:12], out[-500:]))
+    ok(not alarms and reading.get("no_break") == ["check_o.py"] and "check_o.py" in reading["red_on_main"],
+       "it raises no alarm and reads as red on main, cause no-break: %s %s" % (alarms, reading))
+    ok([t for t, _ in tickets] == ["check_o.py"] and "no-break" in tickets[0][1],
+       "its fix ticket is filed with the cause class: %s" % tickets)
+    ok("check_o.py" in TB.tip_reds(ROOT), "the check is recorded red on main")
+    # HOLDS: a red green at the pointer's commit is a new red, as before
+    write(outside, "good\n")
+    fresh_root()
+    clone = _checks_fixture(["a", "o"], outside=outside)
+    first = VP.sha(ROOT)
+    land_files(clone, {"a.txt": "bad"}, "a real break")
+    alarms = []
+    reading, _ = run_tip(clone, alarms)
+    ok(VP.sha(ROOT) == first and [a[0] for a in alarms] == ["check_a.py"] and not reading.get("no_break"),
+       "a red green at the pointer still holds it and raises its alarm: %s %s" % (alarms, reading.get("no_break")))
+
+
+def t_tip_check_confirms_every_red_of_a_pass():
+    """tip_check_confirms_every_red_of_a_pass: every red of a pass is confirmed in the same run, past the budget
+    (2026-12-09 7:49 PM to 8:53 PM PST: three reds on one tip took three runs)."""
+    fresh_root()
+    clone = _checks_fixture(["a", "b", "c"])
+    land_files(clone, {"a.txt": "bad", "b.txt": "bad", "c.txt": "bad"}, "one commit breaks three checks")
+    class Clock:                                    # the real clock, moved on by `skip` once the pass's batch ends
+        skip = 0.0
+
+        def __getattr__(self, name):
+            return getattr(time, name)
+
+        def monotonic(self):
+            return time.monotonic() + self.skip
+    clock = Clock()
+    real_run = TC._run
+
+    def run_then_end(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
+        got = real_run(tree, checks, what, timeout_s, deadline, estimate, max_workers=max_workers)
+        if deadline is not None:
+            clock.skip = TB.TIP_BUDGET_S + 1.0      # the pass's batch ends the budget
+        return got
+    alarms = []
+    with mock.patch.object(TC, "time", clock), mock.patch.object(P, "time", clock), \
+            mock.patch.object(TC, "_run", side_effect=run_then_end):
+        reading, out = run_tip(clone, alarms)
+    ok(sorted(reading["new_reds"]) == ["check_a.py", "check_b.py", "check_c.py"],
+       "the three reds are confirmed in one run: %s %s" % (reading["new_reds"], out[-500:]))
+    ok(sorted(a[0] for a in alarms) == ["check_a.py", "check_b.py", "check_c.py"], "each raises its alarm: %s" % alarms)
+
+
+def t_tip_check_reads_a_landed_fix_first():
+    """tip_check_reads_a_landed_fix_first: a new red holds the pointer on a pinned pass, and a later commit touches the
+    red check: the next run reads it on the newest tip first, and green there ends the hold (2026-12-09: a pass pinned
+    on an old tip ended before the tip check read a fix that landed after it)."""
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": [
+        {"test": "check_a.py", "inputs": ["a.txt"]}, {"test": "check_b.py", "inputs": ["a.txt", "b.txt"]}]}))
+    git(clone, "commit", "-qam", "check_b reads a.txt too"), git(clone, "push", "-q", "origin", "main")
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    first = VP.sha(ROOT)
+    pinned = land(clone, "bad", "the break of check_a")
+    one = lambda todo, *a, **k: (sorted(todo)[:1], sorted(todo)[1:])     # noqa: E731 - one check per run
+    with mock.patch.object(TC.TB, "fit", side_effect=one):
+        r1, _ = run_tip(clone, [])
+        ok(r1["new_reds"] == ["check_a.py"] and r1["left"] == 1, "run 1 holds the pointer, its pass cut: %s" % r1)
+        # STAYS PINNED: a later commit that does not touch the red check leaves the pinned pass as it was
+        unrelated = os.path.join(clone, "unrelated.txt")
+        write(unrelated, "x\n")
+        git(clone, "add", "-A"), git(clone, "commit", "-qm", "unrelated"), git(clone, "push", "-q", "origin", "main")
+        fresh_root_state = json.load(open(os.path.join(ROOT, "tip-check", "state.json")))
+        r2, _ = run_tip(clone, [])
+        ok(r2["tip"] == pinned and not r2.get("fix_read_first"),
+           "a later commit that does not touch the red leaves the pass pinned: %s" % r2)
+        # READS THE FIX FIRST: the fix lands; the next run reads check_a on the newest tip and the hold ends
+        json.dump(fresh_root_state, open(os.path.join(ROOT, "tip-check", "state.json"), "w"))
+        fix = land(clone, "good", "the fix of check_a")
+        r3, out3 = run_tip(clone, [])
+    ok(r3.get("fix_read_first") == ["check_a.py"] and r3["tip"] == fix,
+       "the landed fix is read first on the newest tip: %s %s" % (r3, out3[-500:]))
+    ok(VP.sha(ROOT) == fix, "the pointer moves to the newest tip: %s, want %s (was %s)"
+       % ((VP.sha(ROOT) or "")[:12], fix[:12], first[:12]))
 
 
 def t_tip_check_rescues_a_held_pointer_at_once():
@@ -2483,6 +2600,8 @@ def main():
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,
+             t_tip_check_holds_no_pointer_for_a_red_with_no_break, t_tip_check_confirms_every_red_of_a_pass,
+             t_tip_check_reads_a_landed_fix_first,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,

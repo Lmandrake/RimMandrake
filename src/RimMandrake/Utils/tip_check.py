@@ -6,7 +6,9 @@ and offers the revert.
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
 tip_check_red_holds_the_pointer, tip_check_does_not_reopen_for_stale_tip, tip_check_starts_the_pointer,
 tip_check_fits_its_budget, tip_check_drains_a_large_cut_set_in_budget,
-tip_check_moves_the_pointer_to_the_commit_before_a_break, tip_check_rescues_a_held_pointer_at_once). Items
+tip_check_moves_the_pointer_to_the_commit_before_a_break, tip_check_rescues_a_held_pointer_at_once,
+tip_check_confirms_every_red_of_a_pass, tip_check_holds_no_pointer_for_a_red_with_no_break,
+tip_check_reads_a_landed_fix_first). Items
 RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR and
 RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE. Unit: rm-tip-check.{service,timer}.
 
@@ -15,9 +17,11 @@ RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE. Unit: rm-tip-check.{s
 
 A pass is one tip: its checks are the door's own selection of the range pointer..tip, in record order (test_budget.py).
 A run takes what fits the budget; a pass that the budget cuts goes on at the next run on the same tip, while that tip is
-on origin/main. A check red on the tip is run again alone; red again, it is a red of main. A red that was not red on main
-before (tip check state `reds_on_main`, or the refresh's reds) is NEW: the pointer stays, and the alarm, the ticket and
-the revert offer follow. A red already red on main does not hold the pointer. A new red's break is then searched, and
+on origin/main. A check red on the tip is run again alone in the same run; red again, it is a red of main. A red that was
+not red on main before (tip check state `reds_on_main`, or the refresh's reds) is read at the pointer's own commit: red
+there too, it is red on main with the cause class no-break and holds nothing; green there, it is NEW: the pointer stays,
+and the alarm, the ticket and the revert offer follow. A held red that a later commit touches is read on the newest tip
+first. A red already red on main does not hold the pointer. A new red's break is then searched, and
 the pointer moves to the commit before the earliest break when every check it owes reads green there (state
 `fallback`); while a new red holds the pointer, every run starts its fix run at once and writes a Conductor log line.
 It shares one verifier lock with the door read refresh (rm-verifier.slice); finding it held, it waits up to
@@ -580,6 +584,81 @@ def _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say
     return True
 
 
+# ---- tip_check_holds_no_pointer_for_a_red_with_no_break, tip_check_reads_a_landed_fix_first -------------------------
+
+NO_BREAK = "no-break"      # the cause class of a red that reads red at the pointer's own commit too
+
+
+def _settle_new_reds(top, root, state, reading, pending, rows, pointer, tip, say, alarm_fn, ticket_fn):
+    """Each new red of this run (pending: {test: {out, revert, why}}) is read alone at the pointer's own commit. Red there
+    too: no commit of the range caused it (the test, the machine or an outside state). It is recorded as red on main with
+    the cause class NO_BREAK, its fix ticket is filed, and it holds no pointer. Green there, or not readable: the alarm of
+    a new red, as before. -> the tests that stay new reds."""
+    new = []
+    on_main = state.setdefault("reds_on_main", {})
+    for t in sorted(pending):
+        p = pending[t]
+        at_pointer = None
+        if pointer and t in rows:
+            try:
+                at_pointer = _red_at(top, pointer, t, rows[t], say)
+            except (P.Refuse, OSError) as e:
+                say("tip_check: %s could not be read at the pointer %s: %s" % (t, pointer[:12], e))
+        if at_pointer:
+            (state.get("new_reds") or {}).pop(t, None)
+            on_main[t] = p["out"]
+            state.setdefault("no_break", {})[t] = {"pointer": pointer, "tip": tip, "at": _now()}
+            reading["red_on_main"].append(t)
+            reading.setdefault("no_break", []).append(t)
+            say("tip_check: %s is red at the pointer's own commit %s too: cause class %s, the pointer is not held"
+                % (t, pointer[:12], NO_BREAK))
+            if t not in state.setdefault("alarmed", {}):
+                try:
+                    if ticket_fn(top, t, "cause class %s: red on the tip check at origin/main %s and red at the "
+                                 "pointer's own commit %s too, so no commit of the range caused it (the test, the "
+                                 "machine or an outside state): %s"
+                                 % (NO_BREAK, tip[:12], pointer[:12],
+                                    " | ".join(P.red_reading(p["out"]) or ["no FAIL line"])), say=say, tip=tip):
+                        state["alarmed"][t] = fix_item(t)
+                except TicketNotFiled:
+                    reading["unrecorded"].append(t)
+            continue
+        new.append(t)
+        reading["revert"][t] = p["revert"]
+        why = alarm_fn(top, t, p["why"], p["revert"], say=say, tip=tip)
+        if why:
+            reading["unrecorded"].append(t)
+        else:
+            state.setdefault("alarmed", {})[t] = fix_item(t)
+    return new
+
+
+def _read_fix_first(top, state, tip, newest, say):
+    """A new red holds the pointer on a pinned pass, and a later commit of tip..newest selects the red check (the door's
+    own selection). The red check runs alone on the newest tip first. -> the held reds that read green there."""
+    held = sorted(state.get("new_reds") or {})
+    green = set()
+    if not held or not tip or tip == newest:
+        return green
+    with P.full_head_tree(top, rev=newest, what="the newest tip (a fix may have landed)", lands=True,
+                          lane=TIP_LANE) as tree:
+        changed = _diff(tree, tip, newest)
+        if not changed:
+            return green
+        rows = _selected(tree, changed, tip)[0]
+        for t in held:
+            if t not in rows or not os.path.exists(os.path.join(tree, t)):
+                continue
+            reds, um, _tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None, None, max_workers=1)
+            if t in um:
+                say("tip_check: %s could not be read on the newest tip %s" % (t, newest[:12]))
+            elif t in reds:
+                say("tip_check: %s is still red on the newest tip %s" % (t, newest[:12]))
+            else:
+                green.add(t)
+    return green
+
+
 def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None, ticket_fn=None, rescue_fn=None):
     """One run. -> the reading (also written to reading.json)."""
     root = root or P.RM_ROOT
@@ -654,6 +733,18 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     pinned = state.get("tip")
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
+    fresh = set()
+    if tip != newest and pointer and state.get("new_reds"):
+        # tip_check_reads_a_landed_fix_first: a later commit touches a held red; it is read on the newest tip first
+        try:
+            fresh = _read_fix_first(top, state, tip, newest, say)
+        except (P.Refuse, OSError) as e:
+            say("tip_check: the newest tip could not be read first: %s" % e)
+        if fresh:
+            say("tip_check: %s read green on the newest tip %s: the pinned pass on %s ends, the pass takes the newest tip"
+                % (", ".join(sorted(fresh)), newest[:12], tip[:12]))
+            tip = newest
+            reading["fix_read_first"] = sorted(fresh)
     reading["tip"] = tip
     known = set(state.get("reds_on_main") or {})
     try:
@@ -684,6 +775,14 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     done = set(state.get("done", ()))
     green_at = set(state.get("green_at", ()))
     on_main = state.setdefault("reds_on_main", {})
+    for t in sorted(fresh):             # read green on this tip already (_read_fix_first)
+        done.add(t)
+        green_at.add(t)
+        on_main.pop(t, None)
+        reading["green"].append(t)
+        if t in state.get("alarmed", {}) and \
+                not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
+            state["alarmed"].pop(t, None)
     base = pointer
     if not base:
         pr = P.run(top, "rev-parse", "--verify", tip + "~1", check=False)
@@ -740,7 +839,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         typical = rec.typical_s()
         first = [t for t in todo if t in set(changed or ())]
         retry = set(state.get("deadline_cut", ())) & set(todo)
-        timings, new = [], []
+        timings, pending = [], {}
 
         def run_batch(kept, alone, run_workers):
             fails, unmeasured, batch_tm = {}, set(), []
@@ -781,10 +880,10 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                         if not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
                             state["alarmed"].pop(t, None)
                     continue
-                # a red is confirmed alone inside the budget (tip_check_fits_its_budget); one that does not fit what is left
-                # waits for the next run, where it runs alone with no deadline (the deadline_cut retry)
-                again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None if alone else deadline,
-                                     None if alone else (lambda x: rec.median_s(x, typical)), max_workers=1)
+                # tip_check_confirms_every_red_of_a_pass: a red is confirmed alone in the same run, past the budget as the
+                # alarm is (a confirmation bound by the deadline declared one new red per run: three reds on one tip took
+                # three runs, 2026-12-09 7:49 PM to 8:53 PM PST)
+                again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None, None, max_workers=1)
                 timings.extend(tm)
                 if t in um:
                     reading["unmeasured"] = sorted(set(reading["unmeasured"]) | {t})
@@ -815,18 +914,14 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                         except TicketNotFiled:
                             reading["unrecorded"].append(t)     # the check stays out of state.alarmed: the next run files it
                     continue
-                new.append(t)
+                # a new red holds the pointer from here; its alarm waits until the tree is given back and the check has
+                # been read at the pointer's own commit (_settle_new_reds)
                 state.setdefault("new_reds", {})[t] = out
                 revert, touched = revert_offer(tree, base, tip, rows[t][1], changed)
-                reading["revert"][t] = revert
                 fails_line = " | ".join(P.red_reading(out) or ["no FAIL line"])
-                why = alarm_fn(top, t, "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
-                               % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line), revert,
-                               say=say, tip=tip)
-                if why:
-                    reading["unrecorded"].append(t)
-                else:
-                    state.setdefault("alarmed", {})[t] = fix_item(t)
+                pending[t] = {"out": out, "revert": revert,
+                              "why": "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
+                                     % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line)}
 
         ran_alone = False
         if retry:
@@ -856,24 +951,30 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                     run_batch(kept, alone, run_workers)
         reading["left"] = len(left)
         state["deadline_cut"] = sorted(retry)
-        reading["new_reds"] = new
         state["done"] = sorted(done)
         state["green_at"] = sorted(green_at)
-        _append_record(root, {"at": reading["at"], "tip": tip, "checks": timings, "new_reds": new})
-        if all(t in done for t in rows) and not state.get("new_reds"):
-            VP.write(tip, root, why="tip check: every selected check of %s..%s green or red on main before"
-                     % ((base or "")[:12], tip[:12]))
-            reading["moved"] = True
-            reading["pointer"] = tip
-            state.update(finished=True, green_at=[], base=tip)
-        elif all(t in done for t in rows):
-            state.update(finished=True)          # a finished pass with a new red: the next run takes the newest tip
-        if pointer and state.get("new_reds") and \
-                (state.get("fallback") or {}).get("key") != [base, sorted(state["new_reds"])]:
+        if pointer and state.get("new_reds"):
             for t in state["new_reds"]:
                 if t in rows:
-                    new_rows[t] = rows[t]
                     suspects[t] = _suspects(tree, base, tip, rows[t][1], changed)
+    # the tip lane's tree is given back: a new red is read at the pointer's own commit, then alarmed
+    new = _settle_new_reds(top, root, state, reading, pending, rows, pointer, tip, say, alarm_fn, ticket_fn)
+    reading["new_reds"] = new
+    _append_record(root, {"at": reading["at"], "tip": tip, "checks": timings, "new_reds": new})
+    if all(t in done for t in rows) and not state.get("new_reds"):
+        VP.write(tip, root, why="tip check: every selected check of %s..%s green or red on main before"
+                 % ((base or "")[:12], tip[:12]))
+        reading["moved"] = True
+        reading["pointer"] = tip
+        state.update(finished=True, green_at=[], base=tip)
+        return
+    if all(t in done for t in rows):
+        state.update(finished=True)          # a finished pass with a new red: the next run takes the newest tip
+    if pointer and state.get("new_reds") and \
+            (state.get("fallback") or {}).get("key") != [base, sorted(state["new_reds"])]:
+        for t in state["new_reds"]:
+            if t in rows and t in suspects:
+                new_rows[t] = rows[t]
     # tip_check_moves_the_pointer_to_the_commit_before_a_break: the search and the target take the tip lane's tree
     # after the pass has given it back
     if new_rows and len(new_rows) == len(state.get("new_reds") or {}):
