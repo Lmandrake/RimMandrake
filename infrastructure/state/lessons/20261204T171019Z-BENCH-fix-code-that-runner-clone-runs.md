@@ -26,6 +26,8 @@ Seen again 2026-12-10: a testq submit from SteveDesktop forwards to ~/rm/dispatc
 A list item's cmd: check that names a pipeline tool newer than the verified pointer reads 'can't open file' in the lane's clone rm/dispatch (a runner clone): the tool is absent there by design until the tip check moves the pointer past the tool's commit. Read verified_pointer.py show on that clone before repairing the check.
 
 Same cause reaches list-item outcome checks: a check cmd:python3 <pipeline tool> reads 'could not look' (file not found) in the lane while the runner clone's verified pointer predates the tool. Read verified_pointer.py show and tip-check/reading.json first; if only the pointer lags and its named breaks pass on main, repair nothing and check whether the need already holds on origin/main (2026-12-10: visit_fix_reads.py at 55753b6c06, pointer b8c434fe053d).
+
+The same lag also blinds the lane's outcome checks: a check whose tool landed after the pointer prints 'No such file' in /home/mandrake/rm/dispatch (git status there shows the tool as D) and reads could-not-look for ticks on end, while the same check holds in a fresh clone. Test 'git merge-base --is-ancestor <tool's add commit> <pointer sha>' before repairing the check.
 item: RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/clone-landing-commits/SKILL.md
