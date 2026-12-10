@@ -70,8 +70,11 @@ A check holds a place inside a budget by its record: real catches per second of 
   (RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B, its third ring). `door_first` holds the danger the guard keeps off main, never `true`.
 - **door_never_defers_an_edited_check.** While the budget is on, a selected check whose own file the change edits is
   never deferred and never cut: when it does not fit the budget, it runs anyway, beside the checks of the fit, with no
-  deadline (`publish.NEVER_DEFERRED` on a copy of its row), and its red refuses the publish as any red does. Every other
-  check keeps the budget. Instance: the door of 00d8599edd (2026-12-09 4:21 PM PST) edited
+  deadline (`publish.NEVER_DEFERRED` on a copy of its row), and its red refuses the publish as any red does. A door
+  that selects an edited pipeline test also waits for its independent tree with no deadline (`publish.lane_deadline`),
+  so the edited check is not deferred with the whole door: on 2026-12-09 three of 39 SteveDesktop publishes that
+  selected a pipeline test found no tree within the budget and ran no check at all (none of 95 on Archmagi). Every
+  other check keeps the budget; an edited whole-tree check whose door finds no tree is still deferred. Instance: the door of 00d8599edd (2026-12-09 4:21 PM PST) edited
   selftest_control_settings.py and selftest_settings_legacy_readers.py, deferred both with 339 others, and both went
   red on main and held the pointer (RIMMANDRAKE_RESCUE_STUCK_VERIFIED_POINTER_BEFORE_PIPELINE_FLAILS). The rule is
   narrow on evidence: every rimflow test reads 550 to 565 files (`door_inputs`), so "never defer a check that reads a

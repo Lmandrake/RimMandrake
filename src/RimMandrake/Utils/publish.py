@@ -1642,7 +1642,7 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
             checkout = full_head_tree(top, rev=rev, what=what, lands=True,
                                       lane=RECOVERY_LANE if recovery else TEXT_LANE)
             if budget is not None:
-                _LANE_DEADLINE[0] = budget["deadline"]
+                _LANE_DEADLINE[0] = lane_deadline(budget, selected, changed)
                 try:
                     with checkout as tree:
                         _LANE_DEADLINE[0] = None
@@ -1805,6 +1805,18 @@ def door_budget(top):
 
 # door_never_defers_an_edited_check: the key on a check row (a copy, never the shared list) that runs it with no deadline
 NEVER_DEFERRED = "_never_deferred"
+
+
+def lane_deadline(budget, selected, changed):
+    """door_never_defers_an_edited_check: -> the deadline of the door's wait for its independent tree: None (no
+    deadline) when the change edits a selected pipeline test, so the edited check is not deferred with the whole door,
+    else the budget's deadline (door_never_waits_for_a_slot)."""
+    edited = set(changed or ()) & {c["test"] for c in selected or ()}
+    if edited:
+        print("door budget: the change edits %s: the door waits for its tree with no deadline" % ", ".join(sorted(edited)),
+              flush=True)
+        return None
+    return budget["deadline"]
 
 
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):

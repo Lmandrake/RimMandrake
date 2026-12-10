@@ -274,6 +274,12 @@ def t_door_never_defers_an_edited_check():
        % drec.get("deferred"))
     ok(not any(c.get(P.NEVER_DEFERRED) for c in ran.get("tree", [])), "the fitted checks keep the budget: %s"
        % ran.get("tree"))
+    # the tree: a door that selects an edited check waits for its tree with no deadline; any other keeps the budget
+    budget = {"deadline": 123.0}
+    ok(P.lane_deadline(budget, [{"test": "edited_long.py"}], ["edited_long.py", "x.txt"]) is None,
+       "an edited selected check waits for its tree with no deadline")
+    ok(P.lane_deadline(budget, [{"test": "other.py"}], ["x.txt"]) == 123.0,
+       "a door with no edited check keeps the budget's deadline for its tree")
     # the check runner: a never-deferred row starts and finishes past the deadline; a budgeted one is deferred
     fresh_root()
     tree = os.path.join(TMP, "never_deferred")
