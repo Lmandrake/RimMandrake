@@ -192,23 +192,72 @@ def t_a_source_outside_the_clone_never_widens_it():
 
 
 
-def t_a_compose_only_run_leaves_the_caller_shape_alone():
+def t_a_compose_run_widens_for_media_and_restores_slim():
+    """biomes_compose.build copies member media from SRC_ROOT on disk, so a non-gate --compose biomes run in a slim
+    clone must widen before staging and restore slim after; only --compose biomes --gate skips media and shape reads."""
     with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp, "caller")
+        # 1. --compose biomes --gate never inspects or changes the caller's sparse shape.
+        root = Path(tmp, "gate_caller")
         src = root / "src"
         src.mkdir(parents=True)
         staged = Path(tmp, "staged", "Composed")
         staged.mkdir(parents=True)
-        with patch.object(S, "is_slim", side_effect=AssertionError("compose inspected caller shape")), \
-                patch.object(S, "shape", side_effect=AssertionError("compose changed caller shape")), \
+        with patch.object(S, "is_slim", side_effect=AssertionError("composed gate inspected caller shape")), \
+                patch.object(S, "shape", side_effect=AssertionError("composed gate changed caller shape")), \
                 patch.object(D, "mod_dirs", return_value={}), patch.object(D, "load_holds", return_value=[]), \
                 patch.object(D.biomes_compose, "folded_ids", return_value=[]), \
                 patch.object(D.biomes_compose, "build", return_value=("Composed", str(staged), [])), \
                 patch.object(D, "_run", return_value=0):
-            rc = main_in(str(root), str(src), ["--compose", "biomes"])
-        check("compose-only plan never inspects or changes the caller shape", rc == 0, str(rc))
-        # Ordinary --with sources still need full media, followed by restoration of the original slim shape.
-        staged.mkdir(parents=True)
+            rc = main_in(str(root), str(src), ["--compose", "biomes", "--gate"])
+        check("composed --gate never inspects or changes the caller shape", rc == 0, str(rc))
+
+        # 2. Real slim clone + real biomes_compose.build: --compose biomes plan and --apply --prune must widen so
+        # member media are staged (no false drift, no deleted game textures) and then restore the clone to slim.
+        clone, game = Path(tmp, "clone"), Path(tmp, "game")
+        csrc = clone / "src"
+        tier = csrc / D.SRC_TIERS[0]
+        mod = tier / "BiomeA"
+        (mod / "About").mkdir(parents=True)
+        (mod / "About/About.xml").write_text("<ModMetaData><name>BiomeA</name><packageId>t.biomea</packageId></ModMetaData>")
+        (mod / "Textures").mkdir()
+        (mod / "Textures/rock.png").write_bytes(b"PNGDATA")
+        (tier / "Shell/Assemblies").mkdir(parents=True)
+        Path(D.biomes_compose.manifest_path(str(csrc))).write_text(json.dumps({
+            "target": "Composed", "compose_wave": 1,
+            "entries": [{"key": "BiomeA", "source": "BiomeA", "wave": 1, "label": "BiomeA"}],
+            "shell": {"source": "Shell", "assemblies": []},
+            "about": {"name": "Composed", "packageId": "t.composed", "author": "test",
+                      "supportedVersions": ["1.6"], "description": "test"},
+        }))
+        git(str(clone), "init", "-q")
+        git(str(clone), "add", ".")
+        git(str(clone), "commit", "-qm", "seed")
+        game.mkdir()
+        cfg = game_config(str(game))
+        with patch.multiple(D, ROOT=str(clone), SRC_ROOT=str(csrc), HOLD_FILE=str(csrc / "DEPLOY_HOLD.txt"),
+                            _MODS=[str(game)], _CONFIG=[cfg]), \
+                patch.object(D.biomes_compose, "scratch_dir", return_value=tmp), \
+                patch.object(sys, "argv", ["deploy", "--compose", "biomes", "--apply"]):
+            rc_seed = D.main()
+        deployed_png = game / "Composed/Biomes/BiomeA/Textures/rock.png"
+        check("seed compose deploy from full clone ships member media", rc_seed == 0 and deployed_png.exists(),
+              str((rc_seed, deployed_png.exists())))
+
+        S.shape(str(clone), slim=True)
+        for argv in (["--compose", "biomes"], ["--compose", "biomes", "--apply", "--prune"]):
+            with patch.multiple(D, ROOT=str(clone), SRC_ROOT=str(csrc), HOLD_FILE=str(csrc / "DEPLOY_HOLD.txt"),
+                                _MODS=[str(game)], _CONFIG=[cfg]), \
+                    patch.object(D.biomes_compose, "scratch_dir", return_value=tmp), \
+                    patch.object(sys, "argv", ["deploy"] + argv):
+                rc = D.main()
+            check("slim %s sees member media with no false drift" % " ".join(argv), rc == 0, str(rc))
+            check("slim %s keeps deployed member media" % " ".join(argv),
+                  deployed_png.exists() and deployed_png.read_bytes() == b"PNGDATA")
+            check("slim %s restores the clone to slim" % " ".join(argv),
+                  S.is_slim(str(clone)) and not (mod / "Textures/rock.png").exists())
+
+        # 3. Compose with ordinary --with sources also widens before media reads and restores the slim shape.
+        staged.mkdir(parents=True, exist_ok=True)
         shape = {"slim": True}
         widened = []
 
@@ -295,7 +344,7 @@ def t_a_deploy_command_returns_its_clone_slim():
 def main():
     for t in (t_a_slim_clone_is_made_full_before_the_plan, t_a_run_that_stops_before_the_plan_never_widens,
               t_a_gate_plan_never_widens, t_composed_gate_skips_media, t_a_source_outside_the_clone_never_widens_it,
-              t_a_deploy_command_returns_its_clone_slim, t_a_compose_only_run_leaves_the_caller_shape_alone):
+              t_a_deploy_command_returns_its_clone_slim, t_a_compose_run_widens_for_media_and_restores_slim):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a test that cannot run is a FAIL

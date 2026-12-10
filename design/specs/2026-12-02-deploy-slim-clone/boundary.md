@@ -38,9 +38,10 @@ Archmagi).
   clone slim. Measured 2026-12-02: the `--gate` plans of `selftest_game_hold_split_install.py` flipped a slim clone.
 - **a-source-outside-the-clone-never-widens-it.** When `SRC_ROOT` does not lie inside `ROOT` (a selftest's temporary
   repo), `main()` leaves `ROOT` as it is: a slim clone stays slim.
-- **a-compose-only-run-leaves-the-caller-shape-alone.** A compose-only plan uses its separate staging tree and neither
-  inspects nor changes the caller's sparse shape. A compose with ordinary `--with` sources keeps the ordinary media
-  widening and restoration. The initial shape is captured only at the branch that can widen the caller.
+- **a-compose-run-widens-for-media-and-restores-slim.** A `--compose biomes --gate` plan reads DLLs only and neither
+  inspects nor changes the caller's sparse shape. A non-gate `--compose biomes` plan or `--apply` widens a slim clone
+  before `biomes_compose.build` reads member media from disk. It restores the slim shape when the command ends, with
+  or without `--with`. The initial shape is captured only at the branch that can widen the caller.
 
 - **a-deploy-command-returns-its-clone-slim.** A plan, apply, pull, refused target or exception restores a clone that started slim after all media reads end. A clone that started full stays full. Modified and untracked media survive restoration, including media imported by `--pull`. The December 10 quiet-map Codex job stayed about 5.8 GB after an Ignition plan; full media are needed during deployment, not throughout the remaining job.
 

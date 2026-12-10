@@ -742,7 +742,7 @@ def _main(shape_state=None):
     own = os.path.realpath(SRC_ROOT) == os.path.realpath(ROOT) or \
         os.path.realpath(SRC_ROOT).startswith(os.path.realpath(ROOT) + os.sep)
     slim_note = None
-    if own and not args.gate and (not args.compose or args.with_mods):
+    if own and not args.gate:
         if shape_state is not None:
             import scratch_clone
             shape_state.update(root=ROOT, was_slim=scratch_clone.is_slim(ROOT))
