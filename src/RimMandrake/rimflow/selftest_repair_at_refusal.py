@@ -688,19 +688,21 @@ def t_a_raced_cert_rerun_publish_starts_again():
     check(res.get("race") and dropped and not res.get("published"),
           "a-raced-cert-rerun-publish-starts-again: the worker reads a race %s and drops its commit %s" % (
               res.get("race"), dropped))
-    # must stay a hand merge: a conflict in any other file drops nothing
-    conflict = conflict.replace(rel, "src/RimMandrake/rimflow/cli.py")
-    calls.clear()
-    MD.rerun_dir = lambda: d
-    try:
-        other = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
-                                     now=lambda: NOW)
-    finally:
-        MD.rerun_dir = old
-    check(not other.get("race") and ["git", "reset", "--hard", "origin/main"] not in calls
-          and "publish exit" in str(other.get("error")),
-          "a-raced-cert-rerun-publish-starts-again: a conflict in another file is no race and drops nothing (%s)" %
-          str(other.get("error"))[:60])
+    # A conflict outside the table needs a hand merge, even when the table is also listed.
+    table_conflict = conflict
+    other_path = "src/RimMandrake/rimflow/cli.py"
+    for paths in (other_path, rel + ", " + other_path):
+        conflict = table_conflict.replace(rel, paths)
+        calls.clear()
+        MD.rerun_dir = lambda: d
+        try:
+            other = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
+                                         now=lambda: NOW)
+        finally:
+            MD.rerun_dir = old
+        check(not other.get("race") and ["git", "reset", "--hard", "origin/main"] not in calls
+              and "publish exit" in str(other.get("error")),
+              "a-raced-cert-rerun-publish-starts-again: conflict in %s drops nothing (%s)" % (paths, other))
     key = MD.stale_key(CERT)
     s = {"cert_rerun": {"key": key, "unit": "rm-cert-rerun-x", "at": NOW - 600, "failed": None, "tries": 1}}
     f = {"certificate": CERT, "cert_rerun_result": dict(res, key=key, unit="rm-cert-rerun-x")}
@@ -712,8 +714,7 @@ def t_a_raced_cert_rerun_publish_starts_again():
     # a result written before the worker read races (no `race` field) is read by its conflict text on the table
     s = {"cert_rerun": {"key": key, "unit": "rm-cert-rerun-x", "at": NOW - 600, "failed": None, "tries": 1}}
     f = {"certificate": CERT, "cert_rerun_result": {"unit": "rm-cert-rerun-x", "ok": False, "published": None,
-                                                     "error": "publish exit 2: tree checks green\n" + conflict.replace(
-                                                         "src/RimMandrake/rimflow/cli.py", rel)}}
+                                                     "error": "publish exit 2: tree checks green\n" + table_conflict}}
     row = {"mod": mod}
     got = MD.cert_rerun_decide({}, s, f, row, lambda dd, w, need=None: None, NOW)
     check(got == "launch" and not s.get("form_repairs"),

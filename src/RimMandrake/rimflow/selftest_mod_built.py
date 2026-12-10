@@ -743,11 +743,13 @@ def t_a_look_room_is_built_dry_before_a_look_launches():
             bad = R.commit("a table that names no file: " + label)
             git(R.root, "update-ref", "refs/remotes/origin/main", bad)
             rc_l, why_l, unit_l = MD.launch_card_look(R.root, MOD, "opus", 1, 1000.0, 0.0, runner=runner)
-            err = io.StringIO()
-            with contextlib.redirect_stderr(err):
-                rcs = [JB.main(["look", MOD, kind, "--sha", bad],
-                               root=R.root, runner=runner) for kind in ("blind_round", "live_game", "art", "walk_brief")]
-            out.append((label, rc_l, unit_l, why_l, rcs, err.getvalue()))
+            rcs, errors = [], []
+            for kind in ("blind_round", "live_game", "code_fix", "repaired_check", "art", "walk_brief"):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    rcs.append(JB.main(["look", MOD, kind, "--sha", bad], root=R.root, runner=runner))
+                errors.append(err.getvalue())
+            out.append((label, rc_l, unit_l, why_l, rcs, errors))
         # a sound table builds the room dry and is not refused by it
         R.put({CON + "/version/test_table.json": BASE[CON + "/version/test_table.json"]})
         good = R.commit("the sound table")
@@ -758,16 +760,16 @@ def t_a_look_room_is_built_dry_before_a_look_launches():
     want = {"source": ("fire", "nosuch.json", CON + "/nosuch.json"),
             "reads": ("smoke", "design/nothing/here.py", "design/nothing/here.py")}
     ok = not calls and dry == []
-    for label, rc_l, unit_l, why_l, rcs, err in out:
+    for label, rc_l, unit_l, why_l, rcs, errors in out:
         ident, value, path = want[label]
-        for text in (why_l, err):
+        for text in [why_l, *errors]:
             ok = ok and text.count("REPAIR:") >= 1 and ident in text and value in text and path in text
             ok = ok and CON + "/version/test_table.json" in text.split("REPAIR:", 1)[1]
             ok = ok and FF.fault_class(text) == "form"
         ok = ok and rc_l == 2 and unit_l is None and why_l.startswith(FF.FORM_HEAD) and set(rcs) == {2}
     # a refused-for-form launch books no failed try; a failure of substance still does
     ok = ok and MD.card_look_refusal_spends(why_l) is False and MD.card_look_refusal_spends("judge service exited 1")
-    return ok, (calls, dry, [(l, r, u, w[:400], rc, e[:400]) for l, r, u, w, rc, e in out])
+    return ok, (calls, dry, [(l, r, u, w[:400], rc, [e[:400] for e in errors]) for l, r, u, w, rc, errors in out])
 
 
 def main():

@@ -397,7 +397,7 @@ def t_a_legacy_ledger_item_passes():
 
 def t_a_bar_source_names_a_real_file():
     for source, good in (("nosuch.json", False), ("record", True), ("record.json", True), ("record+tree", False),
-                         ("OWNER: the owner said so", True)):
+                         ("nosuch.json+record", False), ("OWNER: the owner said so", True)):
         tt = table()
         tt["bars"][1]["source"] = source
         root = fixture(tt)
@@ -407,8 +407,10 @@ def t_a_bar_source_names_a_real_file():
                 ok(rc == 0 and pf and pf["verdict"] == "pass", "bar source %r: verdict pass, exit 0 (%s)" % (
                     source, (pf or {}).get("refusals")))
             else:
-                name = source.split("+")[-1] if "+" in source else source
-                ok(rc == 1 and has(pf, "bar_sources_real", "Stage 2", "b2") and has(pf, "bar_sources_real", "Stage 2", name)
+                name = "tree.json" if source == "record+tree" else "nosuch.json"
+                ok(rc == 1 and has(pf, "bar_sources_real", "Stage 2", "b2") and any(r["check"] == "bar_sources_real" and r["route"] == "Stage 2"
+                           and repr(name) in r["evidence"] and CON + "/" + name in r["evidence"]
+                           for r in pf["refusals"])
                    and any("test_table.json" in r["smallest_fix"] for r in pf["refusals"] if r["check"] == "bar_sources_real"),
                    "bar source %r: a Stage 2 refusal naming the bar, the value and the file to fix, exit 1 (%s)" % (
                        source, (pf or {}).get("refusals")))
