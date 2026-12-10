@@ -6,7 +6,13 @@
  "root_ref": "design/validation_walks/RimMandrake/FeverWood.md#north-star",
  "root_state": "VALIDATED",
  "root_hash": "c568d46eacf7ba06d5b50540916e2c474b7d9fc46dc6eedfb4492c5522a8b418",
- "coverage": null,
+ "coverage": {
+  "signed_by": "CoverageJudge",
+  "at": "2026-12-10T09:57:25Z",
+  "tree_hash": "08b29515e3274732ae974ad9f3a6545f1b3113de3b092ff92a8f869f4c3a82f1",
+  "sheet_hash": "2bde3839aa647be9a72c9d2fa9add96c5a0b51a3d835d869d23a0d51c70e9288",
+  "ledger_item": "RIMMANDRAKE_ADMIT_FEVERWOOD_DESIGNER_ON_CODEX_DRAFT_IN_HAND"
+ },
  "floor": {
   "ref": "concept_floor.json",
   "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",

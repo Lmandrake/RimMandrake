@@ -149,10 +149,24 @@
     "ref": "rm-role-designercodex-1796894200:control:4ebf935a-ff22-4a3c-804c-5674d7cbc478",
     "stage": 4,
     "tokens": 90706
+   },
+   {
+    "at": "2026-12-10T09:57:25Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796896449",
+    "stage": 5,
+    "tokens": 511306
+   },
+   {
+    "at": "2026-12-10T09:57:46Z",
+    "kind": "stage",
+    "ref": "run rm-role-designercodex-1796896333",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 2214105
+  "spent": 2725411
  },
  "coverage_rounds": [
   {
@@ -189,6 +203,33 @@
    "tokens": 971599,
    "tree": "26618044eb57637847e65c0167d49ef3d356ac95c7224145e1c2965f967e259d",
    "verdict": "not_covered"
+  },
+  {
+   "at": "2026-12-10T09:54:10Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1796896449",
+   "judge_fixed": false,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": 511306,
+   "tree": "08b29515e3274732ae974ad9f3a6545f1b3113de3b092ff92a8f869f4c3a82f1",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "covered",
+   "void_system": null
   }
  ],
  "draft_input": {
@@ -653,6 +694,18 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 22 scenarios"
+  },
+  {
+   "at": "2026-12-10T09:53:59Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796896333, stage 5, budget 1725895"
+  },
+  {
+   "at": "2026-12-10T09:57:49Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796896333: stage 5 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_FEVERWOOD_DESIGNER_ON_CODEX_DRAFT_IN_HAND",
@@ -919,9 +972,39 @@
    "run": "rm-role-designercodex-1796894200",
    "stage": 4,
    "summary": "FeverWood passed the independent cold-reader exam on the frozen tree and sheet at 21/22, with zero core false accepts and no Challenger misses. Both Readers rejected a local-only adult treatment that the Examiner had keyed accept. The program-generated control without pool_reach accepted the fixed-reach failure rejected by both Readers. The exam, control copy and retake read map are ready for launcher validation. Coverage review and live proof remain pending."
+  },
+  {
+   "at": "2026-12-10T09:57:48Z",
+   "by": "program",
+   "inputs": {
+    "exam": "d58b20d0bd58d63b8379672dd76949f282b911137c335f89b72581e83287678a",
+    "floor": "787d2e4623ce778b3df1cd96048d895b0adb4d89e0384bcff1169a42f0e76c2c",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "854d4197f2c1aa01564219e21751ab07bf20065d78e431ccca70382672ee785c",
+    "scenes": "98f89bf74a3e134593ff36a92959f3cd0d01903fe1d5b0369434d465335e9845",
+    "sheet": "2bde3839aa647be9a72c9d2fa9add96c5a0b51a3d835d869d23a0d51c70e9288",
+    "tree": "08b29515e3274732ae974ad9f3a6545f1b3113de3b092ff92a8f869f4c3a82f1"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_lock.md": "362bd448c7976e7555a29a62f12aa3df111172ce38e6ab0c0a51398cd3e2e1ff"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "311a0634f5a678dda90567030f4be33bdb389de0",
+    "floor": "311a0634f5a678dda90567030f4be33bdb389de0",
+    "root": "311a0634f5a678dda90567030f4be33bdb389de0",
+    "scenes": "311a0634f5a678dda90567030f4be33bdb389de0",
+    "sheet": "311a0634f5a678dda90567030f4be33bdb389de0",
+    "tree": "311a0634f5a678dda90567030f4be33bdb389de0"
+   },
+   "run": "rm-role-designercodex-1796896333",
+   "stage": 5,
+   "summary": "locked by program: rm-coverage-judge-1796896449 returned covered and signed the tree"
   }
  ],
- "runner": "codex",
+ "runner": "claude",
  "runner_spend": [
   {
    "run": "rm-role-designercodex-1794794776",
@@ -1044,5 +1127,5 @@
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready"
+ "status": "locked"
 }
