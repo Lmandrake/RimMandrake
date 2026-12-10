@@ -9,7 +9,9 @@ pipeline that carries the mod. The mod's open work is on `bundle_0_1_0.md`. The 
 
 ## Verdict
 
-**NOT READY.** One row reads BLOCKS, and the block is his word, not a pipeline defect:
+**READY for the Designer stages.** He answered the open point on 2026-12-10: "Cold Storage can be developed by itself at
+least initially." That is choice (a) below. `./pipe on ColdStorage` is done (act `ct_000908`) and the first Designer run
+is requested. The row "Two packages" still blocks the build, not the design. The block that stood until then:
 
 - On 2026-11-20 (ledger `OWNER` note, 20:05Z) he said: "And the ColdStorage should likely be part of a larger
   RimMandrake mod, it's too small to be a mod alone. Something for later it seems." The ledger recorded it as "it is
