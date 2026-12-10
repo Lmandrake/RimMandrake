@@ -122,13 +122,19 @@ def t_a_plan_decides_every_locked_bar():
 def t_a_plan_names_real_scenarios_and_checks():
     ghost = chk(page(GOOD_SCEN, [("fire_spreads", "front"), ("smoke_rises", "room"), ("pawns_flee", "front, ghost"),
                                  ("settings_switch", "offline: T_NONE")]))
+    live_as_offline = chk(page(GOOD_SCEN, GOOD_MATRIX[:-1] + [("settings_switch", "offline: sc_front")]))
     bad_run = chk(page([("front", "sc_front, T_KERNEL", "fire_spreads, pawns_flee", "a", "b"), GOOD_SCEN[1]],
                        GOOD_MATRIX))
     disagree = chk(page([("front", "sc_front", "fire_spreads", "a", "b"), GOOD_SCEN[1]], GOOD_MATRIX))
+    extra_bar = chk(page([("front", "sc_front", "fire_spreads, pawns_flee, smoke_rises", "a", "b"), GOOD_SCEN[1]],
+                         GOOD_MATRIX))
     return (any("ghost" in w for w in ghost) and any("T_NONE" in w for w in ghost)
+            and any("sc_front" in w and "not an offline check" in w for w in live_as_offline)
             and any("T_KERNEL" in w and "not a live check" in w for w in bad_run)
-            and any("pawns_flee" in w and "scenario row does not name" in w for w in disagree)), {
-        "ghost": ghost, "bad_run": bad_run, "disagree": disagree}
+            and any("pawns_flee" in w and "scenario row does not name" in w for w in disagree)
+            and any("smoke_rises" in w and "matrix row" in w for w in extra_bar)), {
+        "ghost": ghost, "live_as_offline": live_as_offline, "bad_run": bad_run, "disagree": disagree,
+        "extra_bar": extra_bar}
 
 
 def t_a_bar_may_name_two_offline_checks():
@@ -214,10 +220,12 @@ def t_the_live_card_waits_for_the_build_and_offline_cards():
 def t_the_live_card_waits_for_a_landed_plan():
     absent = {"state": LP.REFUSED, "why": ["there is no live plan"], "path": LP.path_to_pass(MOD)}
     g = RC.live_card_gate(COMPLETE_STATES, absent, MOD)
+    blind_plan = {"state": LP.CNL, "why": ["origin/main could not be read"], "path": LP.path_to_pass(MOD)}
+    g_cnl = RC.live_card_gate(COMPLETE_STATES, blind_plan, MOD)
     real = RC.live_gate(Repo(None).root, MOD, fx_states=lambda m: COMPLETE_STATES)
-    return (g["state"] == RC.GATE_REFUSED and real["state"] == RC.GATE_REFUSED
+    return (g["state"] == RC.GATE_REFUSED and g_cnl["state"] == RC.CNL and real["state"] == RC.GATE_REFUSED
             and all(x in real["path"] for x in ("live_plan.md", "live_plan.py draft", "live_plan.py check"))), {
-        "g": g, "real": real}
+        "g": g, "g_cnl": g_cnl, "real": real}
 
 
 def t_a_fast_add_row_waits_only_for_the_plan():
@@ -263,13 +271,18 @@ def t_live_row_refuses_a_run_the_gate_refuses():
     refused = lambda root, mod, check=None: RC.live_card_gate(     # noqa: E731
         dict(COMPLETE_STATES, blind_challenge=(RC.OPEN, "running")), LP.read(root, mod), mod, False, check)
     rc1, out1, wrote1 = _live_row(r.root, refused)
+    blind = lambda root, mod, check=None: {     # noqa: E731
+        "state": RC.CNL, "why": ["git could not be read"], "path": "read again when the cause clears"}
+    rc_cnl, out_cnl, wrote_cnl = _live_row(r.root, blind)
     not_in_plan = lambda root, mod, check=None: RC.live_card_gate(     # noqa: E731
         COMPLETE_STATES, LP.read(root, mod), mod, False, check)
     rc2, out2, wrote2 = _live_row(r.root, not_in_plan, test="sc_switch")
     rc3, out3, wrote3 = _live_row(r.root, not_in_plan, test="sc_front")
     return (rc1 == 2 and not wrote1 and "path to pass" in out1 and "report_cards.py show" in out1
+            and rc_cnl == 2 and not wrote_cnl and "path to pass: read again" in out_cnl
             and rc2 == 2 and not wrote2 and "in no scenario" in out2
-            and rc3 == 0 and wrote3), {"1": (rc1, out1[-300:]), "2": (rc2, out2[-300:]), "3": (rc3, out3[-300:])}
+            and rc3 == 0 and wrote3), {
+        "1": (rc1, out1[-300:]), "cnl": (rc_cnl, out_cnl[-300:]), "2": (rc2, out2[-300:]), "3": (rc3, out3[-300:])}
 
 
 def _route(plan_state, live=(), s=None):
