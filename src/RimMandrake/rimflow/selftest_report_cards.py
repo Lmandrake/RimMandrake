@@ -2859,6 +2859,153 @@ def t_live_look_reads_every_thing_of_a_crowded_station():
               % (read, cut))
 
 
+def t_a_scene_contract_reads_things_and_earlier_states():
+    """A live look's contract may name read-only thing reads (jawa/thing_read over one of its rects) and earlier states of
+    the scene whose evidence `judge_beside.py capture` sealed before the look; the look attaches each earlier state,
+    stamped with its own build and tick. GimmeSomeSlack sc_wall_lamp_looks, ArchSmall 2026-12-10 10:14 PST (look
+    LOOK-GimmeSomeSlack-live_game-1-61b91b): the judge could decide none of wall_lamp_takes_looks, because the packet read
+    only def, x, z and rot per lamp (no look) and one frozen look cannot show the master switch off. Red before: no
+    check_scene_contract, no thing read, no earlier state."""
+    rect = [10, 20, 8, 4]
+    good = {"bars": ["B1"], "captures": {"wall": rect},
+            "thing_reads": {"lamps": {"rect": "wall", "members": ["StyleDef", "Rotation", "Graphic"], "defName": ["WallLamp"]}},
+            "state_reads": ["map", "wall", "lamps"],
+            "states": {"master_off": {"captures": ["wall"], "state_reads": ["lamps"]}}}
+    accepted = JB.check_scene_contract(json.loads(json.dumps(good))) == good
+    bad_cases = {
+        "a thing read over an unknown rect": dict(good, thing_reads={"lamps": {"rect": "nowhere", "members": ["StyleDef"]}}),
+        "a member that is a path": dict(good, thing_reads={"lamps": {"rect": "wall", "members": ["Graphic.path"]}}),
+        "a thing read named like a rect": dict(good, thing_reads={"wall": {"rect": "wall", "members": ["StyleDef"]}}),
+        "a state of an unknown capture": dict(good, states={"master_off": {"captures": ["roof"]}}),
+        "a state read nobody can take": dict(good, states={"master_off": {"captures": ["wall"], "state_reads": ["ghost"]}}),
+        "a state with no capture": dict(good, states={"master_off": {"captures": []}}),
+    }
+    refused = {}
+    for what, contract in bad_cases.items():
+        try:
+            JB.check_scene_contract(contract)
+            refused[what] = False
+        except JB.Refused:
+            refused[what] = True
+
+    asked = []
+
+    class Bridge:
+        def __init__(self, truncated=False):
+            self.truncated = truncated
+
+        def call(self, tool, args):
+            asked.append((tool, dict(args)))
+            if tool != "jawa/thing_read":
+                return {"success": True}
+            row = {"success": True, "rows": [{"id": "WallLamp1", "values": {"StyleDef": "WallLamp_Modern"}}], "matched": 1,
+                   "operation": {"OperationId": "op_1"}}
+            if self.truncated is not None:
+                row["truncated"] = self.truncated
+            return row
+
+    read = JB.LiveEvidence(_TMP, MOD, "b", good, _TMP, Bridge(), "fixture").read_state("lamps")
+    tool, args = asked[-1]
+    read_ok = (tool == "jawa/thing_read" and args.get("members") == "StyleDef,Rotation,Graphic" and args.get("rect") == "10,20,8,4"
+               and args.get("defName") == "WallLamp" and args.get("limit") == JB.EVERY_THING
+               and read.get("rows") and "operation" not in read)
+    cut = {}
+    for label, flag in (("cut", True), ("unsaid", None)):
+        try:
+            JB.LiveEvidence(_TMP, MOD, "b", good, _TMP, Bridge(truncated=flag), "fixture").read_state("lamps")
+            cut[label] = "read"
+        except JB.CouldNotLook:
+            cut[label] = "could not look"
+
+    store = tempfile.mkdtemp(prefix="states_", dir=_TMP)
+    look_folder = tempfile.mkdtemp(prefix="look_", dir=_TMP)
+    process = {"pid": 7, "start": 1000.0}
+
+    def shoot(self, name):
+        path = os.path.join(self.folder, "%s-%s.png" % (name, "ab12"))
+        with open(path, "wb") as fh:
+            fh.write(b"PNG of " + name.encode())
+        return {"path": path}
+
+    def live(contract=good, folder=look_folder):
+        return JB.LiveEvidence(_TMP, MOD, "b", json.loads(json.dumps(contract)), folder, Bridge(), "fixture", scene="sc_wall")
+
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store}), \
+            patch.object(JB.LiveEvidence, "identity", return_value=("fixture-build", "fixture-list")), \
+            patch.object(JB.LiveEvidence, "process", lambda self: dict(process)), \
+            patch.object(JB.LiveEvidence, "read_tick", lambda self: 40), \
+            patch.object(JB.LiveEvidence, "pause", lambda self: None), \
+            patch.object(JB.LiveEvidence, "take_capture", shoot):
+        rec = live().save_state("master_off")
+        got = live().earlier_state("master_off")
+        round_trip = (rec.get("tick") == 40 and rec.get("build") == "fixture-build" and got and got["build"] == "fixture-build"
+                      and got["tick"] == 40 and [c["name"] for c in got["captures"]] == ["wall"]
+                      and all(os.path.dirname(c["path"]) == look_folder and open(c["path"], "rb").read() == b"PNG of wall"
+                              for c in got["captures"])
+                      and [r["name"] for r in got["state_reads"]] == ["lamps"])
+        unknown_state = False
+        try:
+            live().save_state("master_on")
+        except JB.Refused:
+            unknown_state = True
+        stale = {}
+        process["start"] = 2000.0                    # the game was started again since the capture
+        try:
+            live().earlier_state("master_off")
+            stale["another game process"] = "read"
+        except JB.CouldNotLook:
+            stale["another game process"] = "could not look"
+        process["start"] = 1000.0
+        moved = dict(good, states={"master_off": {"captures": ["wall"]}})     # the contract's state changed since
+        try:
+            live(moved).earlier_state("master_off")
+            stale["another contract part"] = "read"
+        except JB.CouldNotLook:
+            stale["another contract part"] = "could not look"
+        kept = JB.state_dir(MOD, "b", "sc_wall", "master_off")
+        shot = [f for f in os.listdir(kept) if f.endswith(".png")][0]
+        with open(os.path.join(kept, shot), "wb") as fh:
+            fh.write(b"another picture")
+        try:
+            live().earlier_state("master_off")
+            stale["a changed capture"] = "read"
+        except JB.CouldNotLook:
+            stale["a changed capture"] = "could not look"
+        missing = live().earlier_state("no_such_state")
+
+    class Earlier(FakeBridge):
+        def __init__(self, state, **kw):
+            FakeBridge.__init__(self, **kw)
+            self.state = state
+
+        def earlier_state(self, name):
+            return self.state
+
+    then = {"build": "buildB", "tick": 450, "captures": [{"name": "wall", "path": "/captures/off.png"}],
+            "state_reads": [{"name": "lamps", "data": {"rows": []}}]}
+    states_contract = {"captures": ["wall"], "state_reads": ["lamps"], "states": {"master_off": {"captures": ["wall"]}}}
+    ev = JB.gather_live_evidence(states_contract, Earlier(then, build="buildB", tick=500), "buildB")
+    attached = ([(c["name"], c.get("state"), c["tick"]) for c in ev["captures"]]
+                == [("wall", None, 500), ("master_off.wall", "master_off", 450)]
+                and [(r["name"], r.get("state"), r["tick"]) for r in ev["state_reads"]]
+                == [("lamps", None, 500), ("master_off.lamps", "master_off", 450)])
+    outcomes = {}
+    for label, state, exc in (("absent", None, JB.CouldNotLook), ("another build", dict(then, build="buildA"), JB.Refused),
+                              ("after the look's start", dict(then, tick=501), JB.CouldNotLook)):
+        try:
+            JB.gather_live_evidence(states_contract, Earlier(state, build="buildB", tick=500), "buildB")
+            outcomes[label] = "taken"
+        except exc:
+            outcomes[label] = exc.__name__
+    return ok(accepted and all(refused.values()) and read_ok and cut == {"cut": "could not look", "unsaid": "could not look"}
+              and round_trip and unknown_state and set(stale.values()) == {"could not look"} and missing is None
+              and attached and outcomes == {"absent": "CouldNotLook", "another build": "Refused",
+                                            "after the look's start": "CouldNotLook"},
+              "a scene contract reads things and earlier states: accepted %s, refused %s, thing read %s, cut %s, round trip %s, "
+              "unknown state refused %s, stale %s, missing %s, attached %s, outcomes %s"
+              % (accepted, refused, read_ok, cut, round_trip, unknown_state, stale, missing, attached, outcomes))
+
+
 def t_a_screen_scene_is_pictured_by_the_games_screen_capture():
     """A scene whose contract says `capture_with: screen` is pictured by the game's own screen capture
     (rimworld/screenshot_cell_rect), copied into the judge's room; any other scene keeps the off-screen artboard. Seen live
@@ -4922,6 +5069,7 @@ def main(argv=None):
              t_program_live_look_takes_the_picture_in_the_held_game,
              t_live_look_reads_every_thing_of_a_crowded_station,
              t_live_look_fingerprint_ignores_the_call_envelope,
+             t_a_scene_contract_reads_things_and_earlier_states,
              t_a_screen_scene_is_pictured_by_the_games_screen_capture,
              t_a_screen_scene_with_ppc_is_shot_at_that_measured_zoom,
              t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit,

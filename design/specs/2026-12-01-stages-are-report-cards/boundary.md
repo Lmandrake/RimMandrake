@@ -365,6 +365,18 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   (`modcheck/play_zoom.py`: a probe at the current zoom, then the zoom that gives `ppc`; a rect larger than the screen
   is shot in parts and stitched); a zoom it cannot reach stops the look as COULD NOT LOOK. (The case: a 28-cell gallery
   rect came out at about 38 px per cell, and a judge refused three bars that are read at 64.)
+- **a-scene-contract-reads-things-and-earlier-states.**
+  A scene's contract may name `thing_reads` (each one read-only `jawa/thing_read` of named fields or properties of the
+  things in one of its capture rects, a reply that the tool cut stopping the look as COULD NOT LOOK) and `states`
+  (earlier states of the scene, each naming some of its captures and state reads). `judge_beside.py capture <Mod> --sha
+  <commit> --scene <scene> --state <name>` takes the program's evidence of the state that the builder has staged, stamped
+  with the loaded build, the game process and the game tick, and keeps it with each picture's sha256; the look attaches
+  every earlier state that its contract names, under `<state>.<name>` with its own tick. An earlier state with no
+  capture, or one taken in another run of the game, for another contract part, or with a picture changed since, stops
+  the look as COULD NOT LOOK; one taken on another build is refused with its path to pass; a malformed thing read or
+  state is refused when the contract is read. (The case: GimmeSomeSlack wall_lamp_takes_looks, 2026-12-10, look
+  LOOK-GimmeSomeSlack-live_game-1-61b91b: the packet read only def, x, z and rot of each lamp, and one frozen look
+  cannot show the master switch off, so the judge could decide none of the bar.)
 - **the-look-holds-the-game's-lock.**
   From the start of a look at a live game to its seal, the game's driver lock names the look; after the seal it
   names the builder run again.

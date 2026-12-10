@@ -25,6 +25,10 @@ class SteeringContext(unittest.TestCase):
             "RM_UNDER_SELFTEST": "1",
         })
         self.env.start()
+        # a mod holder's run (RM_MODLEDGER_WRITER=HOLDER.run-...) that runs this file must not make it write as that
+        # holder: modledger.append refuses a DISPATCH line then (a GimmeSomeSlack holder run, 2026-12-10)
+        for key in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN"):
+            os.environ.pop(key, None)
         self.addCleanup(self.env.stop)
         C.init(seed_settings=False)
         S.seed_fixture_store(os.environ["RM_CONTROL_DB"], steps=["steering-context", "steering-rest"])

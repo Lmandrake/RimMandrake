@@ -1486,6 +1486,25 @@ def gather_live_evidence(scene_contract, bridge, loaded_build, builder_captures=
         if sr is None or (isinstance(sr, dict) and sr.get("error")):
             raise CouldNotLook("named state read %r could not be taken" % name)
         state_reads.append({"name": name, "data": sr, "build": loaded_build, "tick": tick_start})
+    # an earlier state of the scene (contract `states`): its evidence was taken by the program before the look
+    # (judge_beside.py capture) on the same build in the same run of the game, and is attached with its own tick
+    for state in (scene_contract or {}).get("states") or ():
+        earlier = getattr(bridge, "earlier_state", None)
+        got = earlier(state) if callable(earlier) else None
+        if not got:
+            raise CouldNotLook("the scene's earlier state %r has no capture in this run of the game: stage it, then run "
+                               "judge_beside.py capture <Mod> --sha <commit> --scene <scene> --state %s" % (state, state))
+        if got.get("build") != loaded_build:
+            raise Refused("the earlier state %r was captured on build %s, not the loaded build %s. Path to pass: stage it "
+                          "and capture it again on the loaded build." % (state, got.get("build"), loaded_build))
+        if type(got.get("tick")) is not int or got["tick"] > tick_start:
+            raise CouldNotLook("the earlier state %r is stamped after the look's start (tick %s > %s)"
+                               % (state, got.get("tick"), tick_start))
+        for cap in got.get("captures") or ():
+            captures.append(dict(cap, name="%s.%s" % (state, cap["name"]), state=state, build=got["build"], tick=got["tick"]))
+        for sr in got.get("state_reads") or ():
+            state_reads.append({"name": "%s.%s" % (state, sr["name"]), "state": state, "data": sr["data"],
+                                "build": got["build"], "tick": got["tick"]})
     return {
         "loaded_build": loaded_build,
         "tick_start": tick_start,
@@ -2911,6 +2930,12 @@ that folder once instead of listing every file inside it.
 def look_store():
     import detached_helper as DH
     return os.environ.get("RM_CARDS_LOOK_STORE") or os.path.join(DH.state_dir(), "judge_looks")
+
+
+def state_dir(mod, game, scene, state):
+    """-> where the kept evidence of an earlier state of a live scene lives (LiveEvidence.save_state), under the look
+    store: one folder per mod, game, scene and state, replaced by each new capture."""
+    return os.path.join(look_store(), mod, "states", str(game), scene, state)
 
 
 def published_commit(root, sha):
@@ -4487,10 +4512,10 @@ EVERY_THING = 1_000_000     # more things than a capture rect can hold: the cap 
 class LiveEvidence:
     """The builder's foreground reader keeps the unit's lock and takes evidence from the committed scene contract."""
 
-    def __init__(self, root, mod, game, contract, folder, bridge, commit):
+    def __init__(self, root, mod, game, contract, folder, bridge, commit, scene=None):
         self.root, self.mod, self.game = root, mod, game
         self.contract, self.folder, self.bridge = contract, folder, bridge
-        self.commit = commit
+        self.commit, self.scene = commit, scene
 
     def call(self, tool, **args):
         from scene_core import CallFailed, Fault, ReplyLost
@@ -4566,6 +4591,18 @@ class LiveEvidence:
     def _read_state(self, name):
         if name == "map":
             return self.call("jawa/map_info")
+        tr = (self.contract.get("thing_reads") or {}).get(name)
+        if tr is not None:
+            # a read-only reflection read of the things in one capture rect (the companion's own read-only list holds
+            # jawa/thing_read): what a picture alone cannot name, such as the look a lamp stores in its StyleDef
+            args = {"members": ",".join(tr["members"]), "rect": ",".join(map(str, self.contract["captures"][tr["rect"]])),
+                    "limit": EVERY_THING}
+            if tr.get("defName"):
+                args["defName"] = ",".join(tr["defName"])
+            row = self.call("jawa/thing_read", **args)
+            if row.get("truncated") is not False:
+                raise CouldNotLook("the thing read %s was incompletely read" % name)
+            return row
         if name not in self.contract["captures"]:
             raise CouldNotLook("no capture rect named %s in this scene" % name)
         # the tool returns 200 things when the caller names no limit, and a station can hold more (a burning grass bank
@@ -4575,6 +4612,89 @@ class LiveEvidence:
         if row.get("isCompleteList") is not True:
             raise CouldNotLook("the things in the capture rect were incompletely read")
         return row
+
+    def process(self):
+        """-> {pid, start} of the one game process of this game: an earlier state is attached only in the run of the
+        game that it was taken in."""
+        import game_instance as GI
+        try:
+            procs = GI.procs(self.game)
+        except GI.Blind as exc:
+            raise CouldNotLook(str(exc)) from exc
+        if len(procs) != 1 or not procs[0].get("start"):
+            raise CouldNotLook("the game process could not be read as one process")
+        return {"pid": procs[0]["pid"], "start": procs[0]["start"]}
+
+    def save_state(self, state):
+        """Take the program's evidence of the earlier state `state` as the game stands now: the captures and state reads
+        that the contract's `states` part names, stamped with the loaded build, the game process and the game tick, and
+        keep it (with each picture's sha256) for the look that follows. A tick that moved while it was taken stops it.
+        -> the record."""
+        part = (self.contract.get("states") or {}).get(state)
+        if not isinstance(part, dict) or not self.scene:
+            raise Refused("the committed scene names no earlier state %r" % (state,))
+        build, _mod_list = self.identity()
+        proc = self.process()
+        self.pause()
+        tick = self.read_tick()
+        if tick is None:
+            raise CouldNotLook("could not read the game tick of the earlier state %s" % state)
+        where = state_dir(self.mod, self.game, self.scene, state)
+        os.makedirs(os.path.dirname(where), mode=0o700, exist_ok=True)
+        fresh = tempfile.mkdtemp(prefix=state + "-", dir=os.path.dirname(where))
+        kept, self.folder = self.folder, fresh
+        try:
+            caps = []
+            for name in part["captures"]:
+                path = self.take_capture(name)["path"]
+                caps.append({"name": name, "file": os.path.basename(path), "sha256": sha256_file(path)})
+            reads = [{"name": n, "data": self.read_state(n)} for n in part.get("state_reads") or ()]
+            if self.read_tick() != tick:
+                raise CouldNotLook("the game tick moved while the earlier state %s was taken" % state)
+            rec = {"mod": self.mod, "game": self.game, "scene": self.scene, "state": state, "part": part,
+                   "commit": self.commit, "build": build, "process": proc, "tick": tick, "captures": caps,
+                   "state_reads": reads, "at": iso()}
+            with open(os.path.join(fresh, "state.json"), "w", encoding="utf-8") as fh:
+                json.dump(rec, fh, sort_keys=True)
+        except BaseException:
+            shutil.rmtree(fresh, ignore_errors=True)
+            raise
+        finally:
+            self.folder = kept
+        shutil.rmtree(where, ignore_errors=True)
+        os.rename(fresh, where)
+        return rec
+
+    def earlier_state(self, state):
+        """-> the kept evidence of the earlier state `state` ({build, tick, captures: [{name, path}] copied into this
+        look's evidence folder, state_reads: [{name, data}]}), or None when none was taken. Evidence taken in another run
+        of the game, for another contract part of the state, or whose picture changed since, stops the look."""
+        where = state_dir(self.mod, self.game, self.scene or "", state)
+        path = os.path.join(where, "state.json")
+        if not self.scene or not os.path.isfile(path):
+            return None
+        try:
+            with open(path, encoding="utf-8") as fh:
+                rec = json.load(fh)
+        except (OSError, ValueError) as exc:
+            raise CouldNotLook("the earlier state %s could not be read: %s" % (state, exc)) from exc
+        if rec.get("process") != self.process():
+            raise CouldNotLook("the earlier state %s was taken in another run of the game: stage it and capture it again"
+                               % state)
+        if rec.get("part") != (self.contract.get("states") or {}).get(state) or rec.get("mod") != self.mod \
+                or rec.get("scene") != self.scene:
+            raise CouldNotLook("the earlier state %s was taken for another contract of the scene: capture it again" % state)
+        caps = []
+        for c in rec.get("captures") or ():
+            src = os.path.join(where, os.path.basename(str(c.get("file"))))
+            if not os.path.isfile(src) or sha256_file(src) != c.get("sha256"):
+                raise CouldNotLook("the earlier state %s's capture %s is missing or changed since it was taken"
+                                   % (state, c.get("name")))
+            local = os.path.join(self.folder, "%s.%s" % (state, os.path.basename(src)))
+            shutil.copyfile(src, local)
+            caps.append({"name": c["name"], "path": local})
+        return {"build": rec.get("build"), "tick": rec.get("tick"), "captures": caps,
+                "state_reads": list(rec.get("state_reads") or ())}
 
     def scene_fingerprint(self):
         return _seal_digest({"map": self.read_state("map"), "build": self.identity(),
@@ -4625,11 +4745,63 @@ def game_path_here(p):
     return p
 
 
-def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
+_CONTRACT_NAME = r"[A-Za-z0-9_-]+"
+_THING_MEMBER = r"[A-Za-z_][A-Za-z0-9_]*"      # one field or property of the thing: never a path or a call
+_THING_DEF = r"[A-Za-z0-9_.]+"
+
+
+def check_scene_contract(contract):
+    """-> `contract`, a committed scene of version/judge_look_scenes.json, or Refused naming its fault. Its keys:
+    bars, captures (name -> [x, z, w, h]), capture_with, ppc, state_reads (map, a capture name or a thing read name),
+    thing_reads (name -> {rect: a capture name, members: [field or property names], defName: [defNames]}: one read-only
+    jawa/thing_read over that rect), and states (name -> {captures: [capture names], state_reads: [...]}: an earlier
+    state of the scene whose evidence `judge_beside.py capture` seals before the look, for a bar that one frozen look
+    cannot show, such as a switch flipped and back)."""
+    if not isinstance(contract, dict) or not contract.get("bars") or not isinstance(contract.get("captures"), dict) \
+            or not contract["captures"]:
+        raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
+    if contract.get("capture_with", "artboard") not in ("artboard", "screen"):
+        raise Refused("the committed scene's capture_with is artboard (the default) or screen, not %r" % (contract.get("capture_with"),))
+    for name, rect in contract["captures"].items():
+        if (not re.fullmatch(_CONTRACT_NAME, name) or not isinstance(rect, list) or len(rect) != 4 or
+                not all(type(n) is int for n in rect) or min(rect[:2]) < 0 or min(rect[2:]) < 1):
+            raise Refused("the committed scene has a malformed capture rectangle")
+    reads = contract.get("thing_reads") or {}
+    if not isinstance(reads, dict):
+        raise Refused("the committed scene's thing_reads is a map of name to {rect, members, defName}")
+    for name, tr in reads.items():
+        defs = tr.get("defName") if isinstance(tr, dict) else None
+        if not (re.fullmatch(_CONTRACT_NAME, name) and name != "map" and name not in contract["captures"]
+                and isinstance(tr, dict) and tr.get("rect") in contract["captures"]
+                and isinstance(tr.get("members"), list) and tr["members"]
+                and all(isinstance(m, str) and re.fullmatch(_THING_MEMBER, m) for m in tr["members"])
+                and (defs is None or (isinstance(defs, list) and defs
+                                      and all(isinstance(d, str) and re.fullmatch(_THING_DEF, d) for d in defs)))):
+            raise Refused("the committed scene has a malformed thing read %r: a name of its own, the rect of one of its "
+                          "captures, and members that are field or property names" % (name,))
+    readable = {"map"} | set(contract["captures"]) | set(reads)
+    states = contract.get("states") or {}
+    if not isinstance(states, dict):
+        raise Refused("the committed scene's states is a map of name to {captures, state_reads}")
+    for name, part in states.items():
+        if not (re.fullmatch(_CONTRACT_NAME, name) and isinstance(part, dict) and isinstance(part.get("captures"), list)
+                and part["captures"] and all(c in contract["captures"] for c in part["captures"])
+                and all(r in readable for r in part.get("state_reads") or ())):
+            raise Refused("the committed scene has a malformed earlier state %r: name one or more of its captures, and "
+                          "state reads it can take" % (name,))
+    return contract
+
+
+def scene_contract_at(root, mod, pin, scene):
+    """-> the committed contract of `scene` at commit `pin`, checked (check_scene_contract)."""
+    data = _commit_json(root, pin, "design/concepts/%s/version/judge_look_scenes.json" % mod)
+    return check_scene_contract((data.get("scenes") or {}).get(scene))
+
+
+def _held_game(game):
+    """-> (the game key, its shown name): the named game, or the one game this builder holds."""
     import game_lock as GL
     import game_names
-    import scene_world
-    from scene_core import Fault
 
     if not game:
         games = [g["game"] for g in GL.query_all() if g.get("mine")]
@@ -4637,20 +4809,39 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
             raise Refused("a live look needs one game already held by this builder")
         game = games[0]
     g = GL.check_game(game)
-    game = game_names.show(g)
+    return g, game_names.show(g)
+
+
+def capture_state(root, mod, commit, game, scene, state):
+    """Seal the program's evidence of the earlier state `state` of `scene` as the game stands now (the builder staged
+    it), for the live look that follows: -> the record (LiveEvidence.save_state)."""
+    import scene_world
+    from scene_core import Fault
+
+    g, _shown = _held_game(game)
+    contract = scene_contract_at(root, mod, commit, scene)
+    if state not in (contract.get("states") or {}):
+        raise Refused("the committed scene %s names no earlier state %r" % (scene, state))
+    try:
+        bridge = scene_world.bridge(g)
+    except Fault as exc:
+        raise CouldNotLook(str(exc)) from exc
+    try:
+        live = LiveEvidence(root, mod, g, contract, look_store(), bridge, commit, scene=scene)
+        live.generation = live.holder(g)
+        return live.save_state(state)
+    finally:
+        bridge.close()
+
+
+def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
+    import scene_world
+    from scene_core import Fault
+
+    g, game = _held_game(game)
 
     def scene_at(pin):
-        data = _commit_json(root, pin, "design/concepts/%s/version/judge_look_scenes.json" % mod)
-        contract = (data.get("scenes") or {}).get(scene)
-        if not isinstance(contract, dict) or not contract.get("bars") or not contract.get("captures"):
-            raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
-        if contract.get("capture_with", "artboard") not in ("artboard", "screen"):
-            raise Refused("the committed scene's capture_with is artboard (the default) or screen, not %r" % (contract.get("capture_with"),))
-        for name, rect in contract["captures"].items():
-            if (not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not isinstance(rect, list) or len(rect) != 4 or
-                    not all(type(n) is int for n in rect) or min(rect[:2]) < 0 or min(rect[2:]) < 1):
-                raise Refused("the committed scene has a malformed capture rectangle")
-        return contract
+        return scene_contract_at(root, mod, pin, scene)
 
     contract = scene_at(commit)
     store = look_store()
@@ -4664,7 +4855,7 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
     try:
         with tempfile.TemporaryDirectory(prefix="evidence-", dir=store) as folder:
             bounded = card_launch_runner(mod, "live_game", model, None, runner, game=g)
-            live = LiveEvidence(root, mod, g, contract, folder, bridge, commit)
+            live = LiveEvidence(root, mod, g, contract, folder, bridge, commit, scene=scene)
             generation = live.holder(g)
 
             def inspect(pin, prep, room, scope):
@@ -4723,9 +4914,26 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
     subp.add_argument("--scene")
     subp.add_argument("--cycle", type=int, help=argparse.SUPPRESS)
     subp.add_argument("--cap-tokens", type=float, help=argparse.SUPPRESS)
+    cp = sub.add_parser("capture", help="seal the program's evidence of an earlier state of a live scene (its contract's "
+                                        "`states`), staged by the builder, for the live look that follows")
+    cp.add_argument("mod")
+    cp.add_argument("--sha", required=True, help="the published commit whose judge_look_scenes.json names the state")
+    cp.add_argument("--scene", required=True)
+    cp.add_argument("--state", required=True)
+    cp.add_argument("--game")
     a = ap.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.mod):
         ap.error("expected a mod name")
+    if a.cmd == "capture":
+        try:
+            rec = capture_state(root, a.mod, published_commit(root, a.sha), a.game, a.scene, a.state)
+        except (Refused, CouldNotLook, OSError, ValueError) as exc:
+            print("Capture could not finish: %s" % exc, file=sys.stderr)
+            return 2
+        print(json.dumps({k: rec[k] for k in ("mod", "game", "scene", "state", "build", "tick", "at")}
+                         | {"captures": [c["name"] for c in rec["captures"]], "state_reads": [r["name"] for r in rec["state_reads"]]},
+                         sort_keys=True))
+        return 0
     if a.cmd in ("prepare", "look"):
         entered_cycle = False
         try:

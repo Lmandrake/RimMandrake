@@ -1,26 +1,72 @@
 {
   "mod": "GimmeSomeSlack",
   "version": "0.4.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json). Each scene is staged by its own command on the gimmesomeslack small list and judged where it stands, with no reload. sc_wall_lamp_looks: northstar/scene_rows.py wall_lamp_looks stages its plot at SC0 = (14, 165), 30 x 12 cells (validation.py --scene scene_wall_lamp_looks): four wall lamps on a steel wall, one per look, a fifth and a standing lamp in Industrial, and wall lamps facing east, west and south. sc_fallen_wire_curve_look: validation_aerial.py --fallen-curve stages three masts 12 cells apart at z = 185 (AX0, AZ0 = 90, 180) on a soil site (88, 170, 46, 32), a steel wall at x = 96; the masts' wires fall, one on open ground and one beside the wall. sc_look_menu_icons has no contract here: its bar is about the build and Restyle menus, which a capture of map cells does not show.",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json). Each scene is staged by its own command on the gimmesomeslack small list and judged where it stands, with no reload. sc_wall_lamp_looks: northstar/scene_rows.py wall_lamp_looks stages its plot at SC0 = (14, 165), 30 x 12 cells (validation.py --scene scene_wall_lamp_looks): four wall lamps on a steel wall at z = 172, one per look, a fifth that follows the cord's restyle and a standing lamp, and wall lamps facing south (20, 174), east (39, 169) and west (41, 169); it ends with the cord restyled Modern and the master switch on. Two closer rects (lamp_row, side_lamps) at 96 px per cell, and jawa/thing_read of each lamp's StyleDef (the look it stores), Rotation and Graphic. Its earlier state master_off (the bar's 'with the master switch off it draws the vanilla wall lamp') is staged by live_probes/master_switch_live.py off and sealed by judge_beside.py capture --state master_off, then the switch goes on again and the look is taken: a judge on the 2026-12-10 contract (one master-on capture, thing lists of def, x, z, rot) answered COULD NOT LOOK (LOOK-GimmeSomeSlack-live_game-1-61b91b). sc_fallen_wire_curve_look: validation_aerial.py --fallen-curve stages three masts 12 cells apart at z = 185 (AX0, AZ0 = 90, 180) on a soil site (88, 170, 46, 32), a steel wall at x = 96; the masts' wires fall, one on open ground and one beside the wall. sc_look_menu_icons has no contract here: its bar is about the build and Restyle menus, which a capture of map cells does not show.",
   "scenes": {
     "sc_wall_lamp_looks": {
       "bars": [
         "wall_lamp_takes_looks"
       ],
       "capture_with": "screen",
-      "ppc": 64,
+      "ppc": 96,
       "captures": {
-        "wall_lamps": [
-          14,
-          165,
-          30,
-          12
+        "lamp_row": [
+          15,
+          169,
+          23,
+          7
+        ],
+        "side_lamps": [
+          37,
+          166,
+          6,
+          7
         ]
+      },
+      "thing_reads": {
+        "lamp_row_looks": {
+          "rect": "lamp_row",
+          "members": [
+            "StyleDef",
+            "Rotation",
+            "Graphic"
+          ],
+          "defName": [
+            "WallLamp",
+            "StandingLamp"
+          ]
+        },
+        "side_lamp_looks": {
+          "rect": "side_lamps",
+          "members": [
+            "StyleDef",
+            "Rotation",
+            "Graphic"
+          ],
+          "defName": [
+            "WallLamp"
+          ]
+        }
       },
       "state_reads": [
         "map",
-        "wall_lamps"
-      ]
+        "lamp_row",
+        "side_lamps",
+        "lamp_row_looks",
+        "side_lamp_looks"
+      ],
+      "states": {
+        "master_off": {
+          "captures": [
+            "lamp_row",
+            "side_lamps"
+          ],
+          "state_reads": [
+            "lamp_row_looks",
+            "side_lamp_looks"
+          ]
+        }
+      }
     },
     "sc_fallen_wire_curve_look": {
       "bars": [
