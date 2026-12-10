@@ -51,9 +51,15 @@
     <snowRate>0</snowRate>
     <sandRate>0</sandRate>
     <modExtensions>
+      <!-- amount 1.0 every 9 cells, not 0.65 every 18: live on ArchBig (2026-12-10, Pyrelands 0.3.0 visit 1) 0.65/18 left
+           ~0.013 of head-height smoke on an open cell after Ignition's plumes spread it (RM_EyeSting 0.013, no
+           RM_SmokeInhalation in 7,500 ticks, three scene runs). Ignition clears the lungs faster than any haze under
+           AvoidHarm 0.05 adds, and a pawn walks out of harm, so the field needs a floor near 0.05, not banks with clean gaps:
+           3.0 every 18 swung 0.01..0.2 and still cleared; 1.0 every 9 put 0.24 on a colonist who stayed out by 7,500 ticks.
+           The offline twin had assumed 0.3. -->
       <li Class="RimMandrake.Ignition.RM_IgnitionWeatherSmoke" MayRequire="mandrake.rm.ignition">
-        <amount>0.65</amount>
-        <spacing>18</spacing>
+        <amount>1.0</amount>
+        <spacing>9</spacing>
       </li>
     </modExtensions>
     <windSpeedFactor>0.6</windSpeedFactor>
