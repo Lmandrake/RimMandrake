@@ -101,7 +101,8 @@ class VisitReads(unittest.TestCase):
 
     def test_recorded_utility_visit_offers_reads(self):
         import visit_fix_reads as V
-        jobs = V.offers(str(V.ROOT), 'UtilityCreatures', 1)
+        with patch.object(M, 'fix_reviews', return_value=[]):
+            jobs = V.offers(str(V.ROOT), 'UtilityCreatures', 1)
         self.assertTrue(jobs)
         self.assertTrue(all(j['kind'] == 'fresh_reader' and 'provider_order' not in j for j in jobs))
         base = Path(M.mod_dir(str(V.ROOT), 'UtilityCreatures')) / M.INGAME_DIR / 'visit_1'
