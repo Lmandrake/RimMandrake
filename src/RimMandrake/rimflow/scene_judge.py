@@ -23,7 +23,12 @@ from scene_hands import trace_fault
 ROLES = ("forbidden", "opportunity", "exposure", "success", "cast_activity")
 PLAN_KEYS = set(ROLES) | {"request", "claim", "version", "kind", "allowed_miss", "external"}
 TAP_PROBES = {"count", "seq", "before", "after"}
-EXIT = {word: code for code, word in enumerate(OUTCOMES)}
+# The exit code is a contract (0..6, REFUSED 7), so it is pinned here, never derived from live_kinds.OUTCOMES: TO HIS EYE
+# entered OUTCOMES at index 1 and shifted every code, putting COULD NOT LOOK on 7, the code of REFUSED. The judge never
+# returns TO HIS EYE (that is a separate grant, to_his_eye.py).
+EXIT = {word: code for code, word in enumerate((SUCCESS, MOD_FAILURE, RANDOM_MISS, ENVIRONMENT, APPARATUS, UNRESOLVED,
+                                                NO_LOOK))}
+assert set(EXIT) <= set(OUTCOMES)
 VERSION = "1"
 
 
