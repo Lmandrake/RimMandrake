@@ -608,6 +608,8 @@ def t_a_stop_by_attempt_id_reaches_the_hosts_unit():
     """2026-12-09, 9:18 to 9:22 PM PST: `./pipe stop rm-attempt-<key> --kill` printed `stop on SteveDesktop: done` and
     `nothing was running in it` while the unit it stood for lived on SteveDesktop. The host must be asked about the UNIT the
     attempt began, and `done` is printed only for a kill that killed."""
+    import argparse
+    from functools import partial
     import tempfile
     UNIT = "rm-detached-bench-x-1796879812"
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}):
@@ -627,9 +629,14 @@ def t_a_stop_by_attempt_id_reaches_the_hosts_unit():
                     return subprocess.CompletedProcess(argv, stop_rc, stop_said, stop_err)
                 return runner
             found = {"unit": UNIT, "attempt": "k01", "account": "a", "status": "running"}
-            code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host(
-                "unit:%s stop --kill (named): %s dead in 40 ms" % (UNIT, UNIT), lookup=found))
+            stopped = host("unit:%s stop --kill (named): %s dead in 40 ms" % (UNIT, UNIT), lookup=found)
+            args = argparse.Namespace(target="rm-attempt-k01", why="w", write_now=False, at_easy_spot=False,
+                                      kill=True, end=False, deadline=None, owner_said=None, per_ruling=None, idem=None)
+            with patch.object(control, "remote_stop", partial(control.remote_stop, runner=stopped)), \
+                    patch.object(control, "stop", side_effect=AssertionError("attempt stop fell through to a local stop")):
+                code, lines = control.cmd_stop(args)
             text = "\n".join(lines)
+            assert ran and "keys=" in ran[0] and "k01" in ran[0], ran
             stops = [c for c in ran if "./pipe stop" in c]
             assert stops and UNIT in stops[0] and "rm-attempt-k01" not in stops[0], (stops, text)
             assert code == control.OK and "done" in text and "NOT RUNNING" not in text, (code, text)
