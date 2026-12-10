@@ -1424,8 +1424,8 @@ def drip_verdict(spans, drip_on, depth=0.12, reach=0.45):
     """M21c/d. spans: the styles probe's span rows of the scene's link. Every Power strand's built point count must be
     the formula's for the switch's value (+-1: the probe prints ends to 4 places, which can move a ceil) and NOT the other
     formula's. A deployed build without strandPts -> (UNMEASURED, HARNESS); strands where the two formulas sit within 2
-    of each other decide nothing; none decisive -> (UNMEASURED, SITE). Also verts == 2 * sum(points) (one ribbon pair per
-    sample) or FAIL."""
+    of each other decide nothing; none decisive -> (UNMEASURED, SITE). Also the mesh's vertices fit its strands
+    (ribbon_verts_ok: a ribbon pair per sample plus the UV cut stations) or FAIL."""
     pw = [s for s in spans or [] if s.get("kind") == "Power"]
     if not pw or any("strandPts" not in s or "strandEnds" not in s for s in pw):
         return "UNMEASURED", "HARNESS", []
@@ -1439,8 +1439,34 @@ def drip_verdict(spans, drip_on, depth=0.12, reach=0.45):
             checks.append({"pts": cnt, "want": want, "other": other, "ok": abs(cnt - want) <= 1 and abs(cnt - other) > 1})
     if not checks:
         return "UNMEASURED", "SITE", checks
-    verts_ok = all(s.get("verts") == 2 * sum(s["strandPts"]) for s in pw)
+    verts_ok = all(ribbon_verts_ok(s, depth) for s in pw)
     return ("PASS" if verts_ok and all(c["ok"] for c in checks) else "FAIL"), "MOD", checks
+
+
+def ribbon_verts_ok(span, depth=0.12):
+    """The span mesh's vertex count against its strands (SpanMesh.Build): two vertices per UV station, and a station per
+    sampled point plus the cut stations Core/UvRun.Stations adds where a strand's u (arc length / (4 x width)) crosses a
+    whole number: one or two per crossing (one when a point sits on the whole number). So verts - 2 x points is even and
+    half of it lies between the crossings the chord alone forces (less one per strand) and twice the crossings of a
+    generous arc (1.25 x chord, plus a drip loop at each end, plus half a cell). A span row without its width (an older
+    probe) keeps only the parity and floor reading. The rule before 2026-12-10 (verts == 2 x points) predates the UV cut
+    of 5d1919f666 and misread every cut span (+252 on the 12-cell Scrapper span, both settings, visit 1)."""
+    pts = sum(span.get("strandPts") or [])
+    verts = span.get("verts")
+    if not isinstance(verts, int):
+        return False
+    extra = verts - 2 * pts
+    if extra < 0 or extra % 2:
+        return False
+    w = span.get("width")
+    if not w or w <= 0:
+        return True
+    lo = hi = 0
+    for ax, az, bx, bz in span.get("strandEnds") or []:
+        chord = math.hypot(bx - ax, bz - az)
+        lo += max(0, int(math.floor(chord / (4 * w))) - 1)
+        hi += 2 * (int(math.ceil((1.25 * chord + 2 * math.pi * max(0.0, depth) * 2 + 0.5) / (4 * w))) + 1)
+    return lo <= extra // 2 <= hi
 
 
 def _aerial_setting(B, key):
@@ -1613,7 +1639,7 @@ def _four_switches(B, rows, res):
     # PROVE  a fresh linked F1-F2 pair; set the switch OFF / ON (readback); styles -> the span's strandPts, strandEnds,
     #        verts (SpanMeshFor rebuilds on the switch: it is in the mesh signature).
     # EXPECT every Power strand's point count = SpanCurve's n+1 OFF, SpanCurveDrip's n'+13 ON (drip_expected_points),
-    #        from its own reported ends; verts = 2 x the points.
+    #        from its own reported ends; verts fit the strands (2 x the points plus the UV cut stations, ribbon_verts_ok).
     # LIES   this reads the built mesh data, not the picture: a shader or draw that hid the loop would still PASS, and
     #        the loop's depth/shape is not judged (a screenshot review owns that). A build without strandPts (the probe
     #        field landed with this row) is UNMEASURED/HARNESS until GimmeSomeSlack is redeployed.

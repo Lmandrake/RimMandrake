@@ -186,6 +186,20 @@ def t_m21():
         check("M21d OFF counts fail ON (the switch did nothing)", A.drip_verdict(sp_off, True)[:2] == ("FAIL", "MOD"))
         check("M21c ON counts fail OFF", A.drip_verdict(sp_on, False)[:2] == ("FAIL", "MOD"))
         check("M21 verts not 2x points fails", A.drip_verdict([dict(sp_on[0], verts=10)], True)[:2] == ("FAIL", "MOD"))
+    if has(A, "ribbon_verts_ok"):
+        # visit 1 (ArchSmall, 2026-12-10): the 12-cell Scrapper span (width 0.14), three strands, read 438 verts OFF
+        # (31 points each) and 540 ON (48 each): 2 x points + 252, the UV cut (u crosses ~21 whole numbers per strand,
+        # two stations each). The rule before read both FAIL.
+        e3 = [[0.0, 0.0, 12.0, 0.0], [0.0, 0.2, 12.0, 0.2], [0.0, 0.4, 12.0, 0.4]]
+        live_off = [{"kind": "Power", "strandPts": [31] * 3, "strandEnds": e3, "verts": 438, "width": 0.14}]
+        live_on = [{"kind": "Power", "strandPts": [48] * 3, "strandEnds": e3, "verts": 540, "width": 0.14}]
+        check("M21c live cut span OFF (438 verts) passes", A.drip_verdict(live_off, False)[:2] == ("PASS", "MOD"))
+        check("M21d live cut span ON (540 verts) passes", A.drip_verdict(live_on, True)[:2] == ("PASS", "MOD"))
+        check("M21 a span with no UV cut (verts == 2 x points, the 1.7 clamp fault) fails",
+              A.drip_verdict([dict(live_on[0], verts=288)], True)[:2] == ("FAIL", "MOD"))
+        check("M21 odd vertex excess fails", A.drip_verdict([dict(live_on[0], verts=541)], True)[:2] == ("FAIL", "MOD"))
+        check("M21 far too many cut stations fails", A.drip_verdict([dict(live_on[0], verts=288 + 2 * 400)], True)[:2] == ("FAIL", "MOD"))
+        check("M21 verts missing fails", A.drip_verdict([dict(live_on[0], verts=None)], True)[:2] == ("FAIL", "MOD"))
         check("M21 an old build without strandPts is UNMEASURED HARNESS",
               A.drip_verdict([{"kind": "Power", "verts": 144}], True)[:2] == ("UNMEASURED", "HARNESS"))
         check("M21 no Power span is UNMEASURED HARNESS", A.drip_verdict([], True)[:2] == ("UNMEASURED", "HARNESS"))
