@@ -258,19 +258,20 @@ class Game(object):
         v.hediffs.append({"def": VENOM, "severity": s, "part": None, "tended": False})
 
     def health_step(self):
-        dt = (self.tick - self.last_health) / float(DAY)
+        start = self.last_health
+        dt = (self.tick - start) / float(DAY)
         self.last_health = self.tick
         if dt <= 0:
             return
         for p in self.colonists():
-            tended = p.tended_until > self.tick
+            tended_ticks = max(0, min(self.tick, p.tended_until) - start)
             for h in list(p.hediffs):
                 if h["def"] != VENOM:
                     continue
                 immune = p.immunity >= 1.0
                 d = (VD["rise"] if not immune else (VD["fall"] if self.immune_falls else 0.0)) * dt
-                if tended and self.tend:
-                    d += VD["tended"] * p.tend_q * dt
+                if self.tend:
+                    d += VD["tended"] * p.tend_q * tended_ticks / DAY
                 if not immune:
                     p.immunity = min(1.0, p.immunity + VD["immunity"] * dt)
                 h["severity"] += d
@@ -526,6 +527,16 @@ def main():
     a = ap.parse_args()
     global VD
     VD = vd.read(a.defs)
+    # The final treated hour still counts when its health read lands at expiry.
+    g = Game()
+    patient = g.spawn("Colonist", "player", 0, 0)
+    g.add_venom(patient, 0.5)
+    patient.tended_until, patient.tend_q = 12 * HOUR, 0.7
+    g.last_health, g.tick = 11 * HOUR, 12 * HOUR
+    g.health_step()
+    expected = 0.5 + (VD["rise"] + VD["tended"] * patient.tend_q) * HOUR / DAY
+    check("the health read at tend expiry includes the final treated hour",
+          abs(patient.sev(VENOM) - expected) < 1e-9, "got %r, expected %r" % (patient.sev(VENOM), expected))
     V = load_validation(a.validation)
     keys = sorted(GRID)
     cases = [dict(zip(keys, vals)) for vals in itertools.product(*(GRID[k] for k in keys))]
