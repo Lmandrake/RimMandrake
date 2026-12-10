@@ -8110,7 +8110,10 @@ def ingame_testq(root, facts, holds, st=None, locks=None):
             # a run of the visit is a row in its own folder: an early row of the visit (carried_rows' `_early`) is one that
             # to_run already read, so a check it holds is owed again (a change since touched it), never ran
             # (OPS_INGAME_VISIT_NO_PROGRESS_FYQL: FlowWorks visit 2 owed 37 checks after three fixes, and the lane sent none)
-            own = M._jsonl(os.path.join(M.mod_dir(root, mod), M.INGAME_DIR, "visit_%s" % n, "rows.jsonl")) or []
+            own_p = os.path.join(M.mod_dir(root, mod), M.INGAME_DIR, "visit_%s" % n, "rows.jsonl")
+            own = M._jsonl(own_p) if os.path.exists(own_p) else []     # no file: the visit has yet to record a row
+            if own is None:     # there and unreadable: the mod reads `error` (below), never as a visit with no runs
+                raise ValueError("visit_%s/rows.jsonl is there and cannot be read" % n)
             ran = {r.get("test") or r.get("id") for r in own if isinstance(r, dict) and not M.BM.LK.spoiled(r)} - {None, ""}
             tq = set(f.get("testq") or [])
             waiting, scripts = {}, {}
