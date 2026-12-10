@@ -172,11 +172,15 @@ def _exit012(tid, spec):
     if not lines:
         return None
     f = spec["file"].replace("\\", "/")
-    # wind_burn_live lights its strips on the current map and reads it as Pyrelands ground: its site is that biome (a
-    # quicktest RM_TheRot map read FAIL 6 of 11, J20261210T101143Z-90cb02, OPS_INGAME_VISIT_NO_PROGRESS_FYQL)
-    site = "biome:" + PYRE_BIOME if f.endswith("/wind_burn_live.py") else "game"
-    return {"key": "exit012:" + f, "read": "exit012", "tier": "pyrelands", "build": "release", "site": site,
-            "steps": [("python.exe -u %s %s" % (f, x)).strip() for x in lines]}
+    # wind_burn_live lights its strips on the current map and reads it as Pyrelands ground
+    # (OPS_INGAME_VISIT_NO_PROGRESS_FYQL): its site is that biome (a quicktest RM_TheRot map read FAIL 6 of 11,
+    # J20261210T101143Z-90cb02), swept of the insects its map makes (J20261210T113915Z-6ed184: site not usable); the
+    # scene counts Fire only and turns firehawk spread off
+    wind = f.endswith("/wind_burn_live.py")
+    r = {"key": "exit012:" + f, "read": "exit012", "tier": "pyrelands", "build": "release",
+         "site": "biome:" + PYRE_BIOME if wind else "game",
+         "steps": [("python.exe -u %s %s" % (f, x)).strip() for x in lines]}
+    return dict(r, sweep=True) if wind else r
 
 
 ROUTES = (

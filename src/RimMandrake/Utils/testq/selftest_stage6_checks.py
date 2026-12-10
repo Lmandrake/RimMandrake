@@ -696,13 +696,14 @@ def t_the_wind_burn_scene_goes_to_the_lane():
     """OPS_INGAME_VISIT_NO_PROGRESS_FYQL: Pyrelands' sc_fire_walks_with_wind (wind_burn_live.py) was the one check of its 42
     with no route, so its visit waited hours for an Arch Claude driver. It is read by its exit code (exit012): a crash,
     a site too small for its strips included, is UNMEASURED, never a FAIL. Its site is a map of the Pyrelands biome: the
-    first lane run (J20261210T101143Z-90cb02) lit its strips on a quicktest map of RM_TheRot and read FAIL 6 of 11."""
+    first lane run (J20261210T101143Z-90cb02) lit its strips on a quicktest map of RM_TheRot and read FAIL 6 of 11. The
+    site is swept: the regenerated Pyrelands map held hostile insects (J20261210T113915Z-6ed184, site not usable)."""
     spec = TABLES["Pyrelands"]["tt"]["tests"]["sc_fire_walks_with_wind"]
     r, why = SC.route("Pyrelands", "sc_fire_walks_with_wind", spec)
     check(isinstance(r, dict) and r.get("read") == "exit012" and r.get("tier") == "pyrelands"
           and r.get("steps") == ["python.exe -u src/RimMandrake/Pyrelands/wind_burn_live.py"]
-          and r.get("site") == "biome:RM_Pyrelands",
-          "the-wind-burn-scene-goes-to-the-lane: one exit-code run on the pyrelands tier, on a Pyrelands map (read %s, "
+          and r.get("site") == "biome:RM_Pyrelands" and r.get("sweep") is True,
+          "the-wind-burn-scene-goes-to-the-lane: one exit-code run on the pyrelands tier, on a swept Pyrelands map (read %s, "
           "why %s)" % (r, why))
 
 
