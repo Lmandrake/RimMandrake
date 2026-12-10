@@ -43,6 +43,8 @@
         <statOffsets>
           <ArmorRating_Heat>4.0</ArmorRating_Heat>
           <Flammability>-1.0</Flammability>
+          <!-- under the dome it breathes no smoke: a fire mod's lung harm reads this vanilla stat (bar ashwallow_dives_unharmed) -->
+          <ToxicEnvironmentResistance MayRequire="Ludeon.RimWorld.Biotech">0.95</ToxicEnvironmentResistance>
         </statOffsets>
       </li>
     </stages>

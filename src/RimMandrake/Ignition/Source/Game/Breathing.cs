@@ -148,9 +148,11 @@ namespace RimMandrake.Ignition
                     // the native seal: gear immune to tox gas exposure (a gas mask) keeps gas and smoke out of the mouth
                     if (a.def.apparel != null && a.def.apparel.immuneToToxGasExposure) bp = Math.Max(bp, 0.95f);
                 }
-                // the native read: the worn gear's toxic environment resistance (a gas mask) stops the lung dose
-                bp = Math.Max(bp, Math.Min(0.95f, p.GetStatValue(StatDefOf.ToxicEnvironmentResistance)));
             }
+            // the native read, for every pawn (an animal wears nothing): the pawn's toxic environment resistance stops the
+            // lung dose, whether a gas mask, a gene, a race or a health condition gives it (a burrowed animal's dome)
+            if (StatDefOf.ToxicEnvironmentResistance != null)
+                bp = Math.Max(bp, Math.Min(0.95f, p.GetStatValue(StatDefOf.ToxicEnvironmentResistance)));
             breathProtection = bp;
             eyeProtection = ep;
         }
