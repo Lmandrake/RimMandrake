@@ -641,6 +641,13 @@ def t_a_fresh_tree_goes_to_the_machine_kept_root():
             os.environ.pop(k, None)
         os.environ["RM_TREECHECK_KEPT_ROOT"], os.environ[KN_ENV] = mroot, "1"
         P.RM_ROOT = P.MACHINE_RM_ROOT = fake_rm
+        fresh_root = os.path.join(mroot, "fresh")
+        stale = os.path.join(fresh_root, P.CHECKTREE_PREFIX + "stale99")
+        young = os.path.join(fresh_root, P.CHECKTREE_PREFIX + "young99")
+        os.makedirs(os.path.join(stale, "src"))
+        os.makedirs(os.path.join(young, "src"))
+        old = time.time() - P.CHECKTREE_STALE_S - 60
+        os.utime(stale, (old, old))
         flag = os.path.join(BASE, "fresh-held.flag")
         h = subprocess.Popen([sys.executable, "-c", HOLDER, kept_at(mroot) + ".lock", flag])
         for _ in range(200):
@@ -660,10 +667,14 @@ def t_a_fresh_tree_goes_to_the_machine_kept_root():
             else:
                 os.environ[k] = v
     real = os.path.realpath(t)
-    check(real.startswith(os.path.realpath(mroot) + os.sep) and seen.get("exists") and why is None
+    want_fresh = os.path.realpath(fresh_root)
+    check(real.startswith(want_fresh + os.sep) and seen.get("exists") and why is None
           and not os.path.exists(t),
           "a-fresh-tree-goes-to-the-machine-kept-root: with the one kept tree held, the call's own tree was %s (want "
-          "under %s), exact: %s, removed after: %s" % (t, mroot, why, not os.path.exists(t)))
+          "under %s), exact: %s, removed after: %s" % (t, fresh_root, why, not os.path.exists(t)))
+    check(not os.path.exists(stale) and os.path.isdir(young),
+          "a-fresh-tree-goes-to-the-machine-kept-root: a leftover in %s older than CHECKTREE_STALE_S is removed and a "
+          "young one stays (stale=%s, young=%s)" % (fresh_root, os.path.exists(stale), os.path.isdir(young)))
 
 
 def t_a_tree_left_in_the_default_root_is_removed():
@@ -769,6 +780,8 @@ MUTANTS = [
     ("alternates not repointed", '            f.write(_objects_of(top) + "\\n")', "            pass"),
     ("origin stays the last clone's", '    r = _treegit(tree, "config", "remote.origin.url", top)', '    r = _treegit(tree, "config", "core.bare")'),
     ("a fresh tree in the git dir again", "    fresh_dir = _machine_fresh_dir(top) or gitdir\n", "    fresh_dir = gitdir\n"),
+    ("a fresh tree skips the fresh subfolder", '    d = os.path.join(machine, "fresh")\n', "    d = machine\n"),
+    ("a stale leftover in the machine fresh dir stays", "    for d in sorted({gitdir, fresh_dir}):\n", "    for d in (gitdir,):\n"),
     ("the machine root reaches a fixture root", '        if machine and not os.environ.get("PUBLISH_RM_ROOT") and',
      "        if machine and"),
     ("the machine root reaches a patched root", "os.path.realpath(RM_ROOT) == os.path.realpath(MACHINE_RM_ROOT):",
