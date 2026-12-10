@@ -34,8 +34,8 @@ SKIP_DIRS = {"obj", "bin", "SelfTest"}
 
 # A static FIELD declaration (not a method/property/const): `... static [readonly] <type> <name> (=|;)`
 # a generic type may hold a tuple "(" but never a method name's "(" (a static method with a default argument is no field)
-FIELD = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*(?:(?:private|internal|public|protected)\s+)*static\s+(?:readonly\s+|volatile\s+)*"
-                   r"(?P<type>[A-Za-z_][\w.]*(?:<(?:[^=;(]|(?<!\w)\()*>)?(?:\[\])?)\s+(?P<names>\w+(?:\s*,\s*\w+)*)\s*(?:=|;)")
+FIELD = re.compile(r"^[ \t]*(?:\[[^\]]*\]\s*)*(?:(?:private|internal|public|protected)\s+)*static\s+(?:readonly\s+|volatile\s+)*"
+                   r"(?P<type>[A-Za-z_][\w.]*(?:<(?:[^=;({}\r\n]|(?<!\w)\()*>)?(?:\[\])?)\s+(?P<names>\w+(?:\s*,\s*\w+)*)\s*(?:=|;)", re.MULTILINE)
 PER_GAME_KEY = r"(?:(?:int|long|Thing|Pawn|Map|Ideo|Faction|Game|Region|Gravship)\b|\()"
 COLLECTION = re.compile(r"^(?:[\w.]*\.)?(?:Dictionary|HashSet|List|Queue|SortedDictionary|SortedSet|Stack)<\s*" + PER_GAME_KEY)
 OBJECT = re.compile(r"^(?:Map|Pawn|Thing|Game|Gravship|Ideo|Faction|RM_MapComponent_\w+|MapComponent_\w+)$")
@@ -251,6 +251,14 @@ def risky(ftype: str, name: str) -> bool:
     return ftype in ("int", "long") and bool(TICKNAME.search(name))
 
 
+def risky_fields(source):
+    for match in FIELD.finditer(source):
+        ftype = match.group("type")
+        for name in (n.strip() for n in match.group("names").split(",")):
+            if risky(ftype, name):
+                yield name, source.count("\n", 0, match.start()) + 1, ftype
+
+
 def scan():
     found = {}
     for root in ROOTS:
@@ -262,21 +270,24 @@ def scan():
                 path = os.path.join(dp, fn)
                 rel = os.path.relpath(path, REPO).replace(os.sep, "/")
                 with open(path, encoding="utf-8-sig", errors="replace") as fh:
-                    for ln, line in enumerate(fh, 1):
-                        if "static" not in line or re.search(r"\bconst\b|\bstatic\s+(?:class|extern)\b", line):
-                            continue
-                        m = FIELD.match(line)
-                        if not m:
-                            continue
-                        ftype = m.group("type")
-                        for name in [n.strip() for n in m.group("names").split(",")]:
-                            if risky(ftype, name):
-                                found[rel + "::" + name] = (ln, ftype)
+                    for name, ln, ftype in risky_fields(fh.read()):
+                        found[rel + "::" + name] = (ln, ftype)
     return found
 
 
 def main() -> int:
     fails = []
+    # The unreviewed cache must be found even when its name starts on the next line.
+    declaration = (
+        "    private static Dictionary<int, int>\n"
+        "        lastHandled = new Dictionary<int, int>();\n"
+        "    private static Dictionary<int, int>\n"
+        "        BuildCache(int size = 0) => new Dictionary<int, int>(size);\n"
+    )
+    if list(risky_fields(declaration)) != [
+        ("lastHandled", 1, "Dictionary<int, int>"),
+    ]:
+        fails.append("scanner missed a static cache declared across two lines")
     found = scan()
     if len(found) < 20:   # the instrument must be able to see: the census (REVIEWED) is far above 20 rows
         fails.append("scan found only %d per-game statics; the regex has gone blind" % len(found))
@@ -293,7 +304,7 @@ def main() -> int:
             src = fh.read()
         if bool(re.search(pat, src)) != must:
             fails.append("REGRESSION %s: %s" % (rel, msg))
-    checks = 2 + len(found) + len(REGRESSIONS)
+    checks = 3 + len(found) + len(REGRESSIONS)
     if fails:
         for f in fails:
             print("FAIL", f)
