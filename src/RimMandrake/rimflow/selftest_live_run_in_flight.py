@@ -7,6 +7,11 @@ read "last firing of rm-metronome.timer is 812 s old (max 600)" while beat 31696
 1000 s) and the beat ended exit 0 at 16:32:13 PST; the ring reopened two items and launched their fixers. The same ring
 hit rm-dispatcher.timer on 2026-11-04 (623 s, max 600). Page: design/specs/2026-12-06-live-line-run-in-flight/boundary.md.
 
+Second instance (RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE, 2026-12-10T12:48:26Z): the deadman read
+"last firing of rm-maturation-page.timer is 22820 s old (max 21600)" on Archmagi while the pipeline started
+rm-maturation-page.service on change about once a minute; each run restarts the timer's OnUnitInactiveSec countdown,
+so the timer never fired, and the line held only when a sweep met a run in flight.
+
     python3 src/RimMandrake/rimflow/selftest_live_run_in_flight.py [--at <sha>]
 
 --at <sha> runs the same cases on live_line.py as it stood at that commit (the class guard's replay of the instance:
@@ -150,6 +155,37 @@ def t_systemd_spans_read(tmp):
         check(got == want, "systemd-spans-read: %r -> %r (got %r)" % (text, want, got))
 
 
+PAGE_NOW = 1_796_906_906        # 2026-12-10T12:48:26Z, the ring on rm-maturation-page.timer
+PAGE_FIRED = PAGE_NOW - 22820   # the timer's last firing, 2026-12-09 22:28 PST
+PAGE_LINE = "unit=rm-maturation-page.timer max_age=6h"
+
+
+def finished(start, result="success"):
+    return {"SubState": "dead", "ActiveState": "inactive", "ExecMainStartTimestamp": "@%d" % start,
+            "Result": result, "TimeoutStartUSec": "30min"}
+
+
+def t_a_finished_run_started_on_demand_counts_as_a_firing(tmp):
+    got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(finished(PAGE_NOW - 60), timer="rm-maturation-page.timer",
+                                                       fired=PAGE_FIRED))
+    check(got is None, "a-finished-run-started-on-demand-counts-as-a-firing: a page build begun 60 s ago, ended "
+                       "success, holds the 22820 s old timer (got %r)" % got)
+
+
+def t_a_failed_run_on_demand_proves_nothing(tmp):
+    got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(finished(PAGE_NOW - 60, "exit-code"),
+                                                       timer="rm-maturation-page.timer", fired=PAGE_FIRED))
+    check(bool(got) and "22820 s old (max 21600)" in got, "a-failed-run-on-demand-proves-nothing: a run that ended "
+                                                          "exit-code leaves the old words (got %r)" % got)
+
+
+def t_a_stale_run_on_demand_is_broken(tmp):
+    got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(finished(PAGE_NOW - 22000), timer="rm-maturation-page.timer",
+                                                       fired=PAGE_FIRED - 10000))
+    check(bool(got) and "22000 s old (max 21600)" in got and "rm-maturation-page.service" in got,
+          "a-stale-run-on-demand-is-broken: the newest run, 22000 s old, is broken and named (got %r)" % got)
+
+
 def load_at(sha, tmp):
     """live_line.py as it stood at commit `sha`, loaded as a module from `tmp`."""
     src = SP.run(["git", "show", "%s:src/RimMandrake/rimflow/live_line.py" % sha], cwd=HERE, capture_output=True,
@@ -182,6 +218,9 @@ def main():
         t_a_reading_is_never_excused(tmp)
         t_an_owned_timer_reads_the_metronome_run(tmp)
         t_systemd_spans_read(tmp)
+        t_a_finished_run_started_on_demand_counts_as_a_firing(tmp)
+        t_a_failed_run_on_demand_proves_nothing(tmp)
+        t_a_stale_run_on_demand_is_broken(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%d failure(s)" % len(FAILS))

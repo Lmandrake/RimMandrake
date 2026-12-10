@@ -23,6 +23,10 @@ Once the commit is older than max_age with no newer reading, the unit missed its
 A timer's last firing older than max_age while the run that firing started is still in flight, inside the service's own
 finite TimeoutStartUSec, holds: the timer cannot fire again until that run ends (_in_flight;
 design/specs/2026-12-06-live-line-run-in-flight/boundary.md). A `reading=` line is judged by its reading alone.
+
+A service that something else also starts restarts the timer's countdown at the end of each run, so the timer may never
+fire while the work runs often. The service's last run, begun after the firing and ended success, stands as the firing
+(_on_demand_run; the same page, version 0.2.0).
 """
 import json
 import os
@@ -328,6 +332,9 @@ def check(line, settings=None, now=None, not_before=0, runner=subprocess.run, st
         if mt is None:
             return "%s has no last firing" % unit
         name = "last firing of %s" % unit
+        run = _on_demand_run(unit, mt, runner)
+        if run:
+            mt, name = run
     if mt - now > 300:
         return "%s is dated %d s in the future" % (name, mt - now)
     if mt < not_before:        # before the age test: a stale reading under a fresh commit is still a wait
@@ -359,6 +366,27 @@ def _span_s(text):
             return None
         total += float(m.group(1)) * SPAN_S[m.group(2)]
     return int(total) if total == int(total) else total
+
+
+def _on_demand_run(timer, fired, runner):
+    """A service that something else also starts (the pipeline starts rm-maturation-page.service on each change)
+    restarts the timer's OnUnitInactiveSec countdown at the end of every run, so the timer may never fire while the
+    work runs each minute (RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE, 2026-12-10: "22820 s old"
+    with the page built a minute before). -> (its start, a name) for the service's last run when that run has ended
+    success and began after the firing | None: the firing is judged as before. A run in flight is `_in_flight`'s."""
+    if not timer.endswith(".timer"):
+        return None
+    svc = (_systemctl_show(timer, "Triggers", runner).split() or [""])[0]
+    if not svc.endswith(".service"):
+        return None
+    if _systemctl_show(svc, "SubState", runner) in ("start", "running"):
+        return None
+    if _systemctl_show(svc, "Result", runner) != "success":
+        return None
+    start = _systemctl_show(svc, "ExecMainStartTimestamp", runner)
+    if not start.isdigit() or int(start) <= fired:
+        return None
+    return int(start), "last run of %s (started after the timer's last firing)" % svc
 
 
 def _in_flight(timer, fired, now, runner):
