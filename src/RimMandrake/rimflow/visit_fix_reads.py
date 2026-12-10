@@ -19,6 +19,16 @@ ROOT = Path(__file__).resolve().parents[3]
 EFFECT = 'cmd:python3 ' + TOOL + ' holds '
 
 
+def row_fixes(row):
+    """Read both the deciding fix and earlier fixes retained on a visit row."""
+    seen = set()
+    for fix in [row.get('mod_fix')] + list(row.get('mod_fixes') or []):
+        if not isinstance(fix, dict) or not fix.get('commit') or fix['commit'] in seen:
+            continue
+        seen.add(fix['commit'])
+        yield fix, fix.get('unit') or row.get('unit')
+
+
 def changed_paths(root, sha):
     import work_bundle
     r = subprocess.run(['git', '-C', str(root), 'diff-tree', '--no-commit-id', '--name-only', '-r', sha],
@@ -35,13 +45,11 @@ def offers(root, mod, visit):
         raise OSError(str(base / 'rows.jsonl') + ' is unreadable')
     reviews = M.fix_reviews(str(base / M.FIX_REVIEWS))
     out, seen = [], set()
-    for row in rows or []:
-        fix = row.get('mod_fix') or {}
-        sha = fix.get('commit') if isinstance(fix, dict) else None
-        if not sha or sha in seen or M.mod_fix_shown(row) is not None:
+    for fix, maker in (pair for row in rows or [] for pair in row_fixes(row)):
+        sha = fix['commit']
+        if sha in seen or M.mod_fix_shown({'mod_fix': fix}) is not None:
             continue
         seen.add(sha)
-        maker = fix.get('unit') or row.get('unit')
         if M.review_state(reviews, sha, maker)['state'] == 'sound':
             continue
         paths = changed_paths(root, sha)
@@ -99,8 +107,8 @@ def complete(root, mod, visit, sha, reader):
     import maturation as M
     base = Path(M.mod_dir(root, mod)) / M.INGAME_DIR / ('visit_%d' % visit)
     rows = M._jsonl(str(base / 'rows.jsonl'))
-    makers = [r.get('mod_fix', {}).get('unit') or r.get('unit') for r in rows or []
-              if isinstance(r.get('mod_fix'), dict) and M._names({'fix':r['mod_fix'].get('commit')}, sha)]
+    makers = [maker for row in rows or [] for fix, maker in row_fixes(row)
+              if M._names({'fix': fix['commit']}, sha)]
     if not makers or not reader or any(set(M.run_lineage(reader)) & set(M.run_lineage(m)) for m in makers):
         return dict(ok=False, why='the read names no independent reader of this visit fix')
     paths = changed_paths(root, sha)
@@ -131,9 +139,8 @@ def paperwork(root, mod):
             why.append('visit %d rows.jsonl is unreadable' % visit)
         reviews.extend(M.fix_reviews(str(base / M.FIX_REVIEWS)))
         for row in rows or []:
-            fix = row.get('mod_fix')
-            if isinstance(fix, dict) and fix.get('commit'):
-                fixes[fix['commit']] = fix.get('unit') or row.get('unit')
+            for fix, maker in row_fixes(row):
+                fixes[fix['commit']] = maker
     visits = M.visit_numbers(root, mod)
     if visits:
         for sha in M.landed_at_walk(root, mod, M.load(root, mod) or {}, max(visits)):
@@ -160,7 +167,7 @@ def defer_census(root, mod, built, rec):
     if not all(str(w).startswith(MB.PAGE + ' (last changed in ') and ' is older than the change ' in str(w)
                for w, _ in faults):
         return built
-    fixes = any(isinstance(r.get('mod_fix'), dict) for n in M.visit_numbers(root, mod)
+    fixes = any(any(row_fixes(r)) for n in M.visit_numbers(root, mod)
                 for r in M._jsonl(os.path.join(M.mod_dir(root, mod), M.INGAME_DIR, 'visit_%d' % n, 'rows.jsonl')) or [])
     if not fixes:
         return built
@@ -201,8 +208,8 @@ def main(argv=None):
                                         'visit_%d' % a.visit, M.FIX_REVIEWS))
     rows = M._jsonl(os.path.join(M.mod_dir(str(ROOT), a.mod), M.INGAME_DIR,
                                'visit_%d' % a.visit, 'rows.jsonl')) or []
-    makers = [r.get('mod_fix', {}).get('unit') or r.get('unit') for r in rows
-              if isinstance(r.get('mod_fix'), dict) and M._names({'fix':r['mod_fix'].get('commit')}, a.sha)]
+    makers = [maker for row in rows for fix, maker in row_fixes(row)
+              if M._names({'fix': fix['commit']}, a.sha)]
     ok = bool(makers) and all(M.review_state(reviews, a.sha, maker)['state'] == 'sound' for maker in makers)
     print('SOUND' if ok else 'OWED'); return 0 if ok else 1
 

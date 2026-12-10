@@ -11,6 +11,27 @@ import selftest_wrong_check_fixed_in_sitting as F
 
 
 class VisitReads(unittest.TestCase):
+    def test_all_recorded_fixes_get_reads(self):
+        import visit_fix_reads as V
+        extra = dict(F.MOD_FIX, commit='abc1234def', unit='earlier-fixer')
+        rows = F.mod_fixed()
+        rows[1]['mod_fixes'] = [extra, dict(F.MOD_FIX)]
+        root = F.visit('visit_multiple_fixes', rows)
+        with patch.object(V, 'changed_paths', return_value=['code.py']):
+            jobs = V.offers(root, F.MOD, 1)
+        self.assertEqual({j['fix'] for j in jobs}, {extra['commit'], F.MOD_FIX['commit']})
+        self.assertEqual(len(jobs), 2)
+        with patch.object(V, 'census_holds', return_value=True), patch('mod_built.read', return_value={'state':'BUILT'}):
+            self.assertTrue(any(extra['commit'] in w for w in V.paperwork(root, F.MOD)))
+            with patch.object(V, 'changed_paths', return_value=['code.py']), patch.object(V, 'read_holds', return_value=True):
+                self.assertFalse(V.complete(root, F.MOD, 1, extra['commit'], 'earlier-fixer')['ok'])
+                self.assertTrue(V.complete(root, F.MOD, 1, extra['commit'], 'independent-reader')['ok'])
+            self.assertFalse(any(extra['commit'] in w for w in V.paperwork(root, F.MOD)))
+        queued = []
+        with patch.object(V, 'enqueue', side_effect=lambda *a: queued.append(a) or []):
+            M.record_visit_row(root, F.MOD, 1, F.row('c2', mod_fixes=[extra]))
+        self.assertEqual(len(queued), 1)
+
     def test_visit_row_queues_independent_read(self):
         import visit_fix_reads as V
         root = F.visit('visit_enqueue', F.mod_fixed())
@@ -83,6 +104,39 @@ class VisitReads(unittest.TestCase):
         jobs = V.offers(str(V.ROOT), 'UtilityCreatures', 1)
         self.assertTrue(jobs)
         self.assertTrue(all(j['kind'] == 'fresh_reader' and 'provider_order' not in j for j in jobs))
+        base = Path(M.mod_dir(str(V.ROOT), 'UtilityCreatures')) / M.INGAME_DIR / 'visit_1'
+        rows = M._jsonl(str(base / 'rows.jsonl'))
+        expected = {f['commit'] for row in rows for f in [row.get('mod_fix', {})] + row.get('mod_fixes', []) if f.get('commit')}
+        # Frozen source records name every visit fix, including those superseded on the same check.
+        with patch.object(M, 'fix_reviews', return_value=[]), patch.object(V, 'changed_paths', return_value=['code.py']):
+            self.assertEqual({j['fix'] for j in V.offers(str(V.ROOT), 'UtilityCreatures', 1)}, expected)
+
+    def test_router_replay_live_look_before_build_and_review(self):
+        import selftest_waiting_starts as S
+        import work_router as R
+        jobs = [S.offer('build', 'A', 'build'), S.offer('review', 'E'), S.offer('look', 'A')]
+        jobs[0]['first_at'] = jobs[1]['first_at'] = 1
+        jobs[2]['first_at'] = 100
+        planned = R.plan(S.snap(offers=jobs))
+        self.assertEqual([r['item'] for r in planned], ['look', 'build', 'review'])
+        self.assertIsNotNone(planned[0]['provider'])
+        self.assertTrue(all(r['provider'] is None for r in planned[1:]))
+
+    def test_recorded_utility_exit_and_tag(self):
+        import visit_fix_reads as V
+        # Use the recorded visit and its test table. Only the remote game/save identity is a stand-in;
+        # this offline replay cannot decide whether Archmagi's deployed build and save are current.
+        save = F.put(F.TMP, 'utility_walk.rws', '<?xml version="1.0"?><savegame><meta/></savegame>')
+        native = M.native_to_here
+        with patch.object(M, 'native_to_here', side_effect=lambda p: save if str(p).lower().endswith('.rws') else native(p)), \
+             patch.object(M.BM, 'check_visit', return_value={'read':True,'rerun':[],'rows':{},'walk_why':[]}), \
+             patch.object(M, 'fix_reviews', return_value=[]):
+            ex = M.read_ingame_exit(str(V.ROOT), 'UtilityCreatures', 1)
+            self.assertEqual(ex['state'], 'met', ex['why'])
+            self.assertTrue(ex['fix_readers_owed'])
+            with patch.object(M, '_not_own_repo', return_value=None):
+                tag = M.tag_pass(str(V.ROOT), 'UtilityCreatures', '0.1.0')
+            self.assertEqual(tag['untagged']['step'], 'paperwork', tag)
 
     def test_filing_reuses_ticket_lane_without_provider(self):
         import visit_fix_reads as V
@@ -117,6 +171,7 @@ def t_visit_row_queues_independent_read():
 def t_paperwork_holds_tag_not_visit():
     VisitReads('test_paperwork_holds_tag_not_visit').debug()
     VisitReads('test_stale_census_deferred_only_after_visit_fix').debug()
+    VisitReads('test_recorded_utility_exit_and_tag').debug()
 
 
 def t_completed_read_clears_debt():
@@ -125,6 +180,11 @@ def t_completed_read_clears_debt():
 
 def t_live_loop_first_after_emergency():
     VisitReads('test_live_loop_first_after_emergency').debug()
+    VisitReads('test_router_replay_live_look_before_build_and_review').debug()
+
+
+def t_all_recorded_fixes_get_reads():
+    VisitReads('test_all_recorded_fixes_get_reads').debug()
 
 
 def t_passing_visit_stays_green():
@@ -133,7 +193,8 @@ def t_passing_visit_stays_green():
 
 def main():
     tests = [t_visit_row_queues_independent_read, t_paperwork_holds_tag_not_visit,
-             t_completed_read_clears_debt, t_live_loop_first_after_emergency, t_passing_visit_stays_green]
+             t_completed_read_clears_debt, t_live_loop_first_after_emergency, t_passing_visit_stays_green,
+             t_all_recorded_fixes_get_reads]
     suite = unittest.TestSuite(unittest.FunctionTestCase(t) for t in tests)
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
 

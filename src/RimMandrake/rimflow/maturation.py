@@ -7889,7 +7889,7 @@ def record_visit_row(root, mod, n, row, by="BENCH"):
         text = fh.read()
         fh.write(("\n" if text and not text.endswith("\n") else "") + json.dumps(r, ensure_ascii=False, sort_keys=True)
                  + "\n")
-    if isinstance(r.get("mod_fix"), dict):
+    if isinstance(r.get("mod_fix"), dict) or r.get("mod_fixes"):
         import visit_fix_reads as VFR
         try:
             VFR.enqueue(root, mod, n)

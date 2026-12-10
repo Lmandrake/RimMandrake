@@ -8,6 +8,7 @@ Tests: `src/RimMandrake/rimflow/selftest_visit_fix_reads.py`.
 
 ## PROMISES
 
+- **all_recorded_fixes_get_reads.** A row may list earlier fixes in `mod_fixes` beside its deciding `mod_fix`. Every distinct fix gets a read job and holds the pass tag until read; repeated commits get one job. Completion accepts either field. UtilityCreatures visit 1 supplies the recorded multi-fix case.
 - **visit_row_queues_independent_read.** Recording a landed mod fix offers its own read through the existing ticket lane. The deterministic ticket has no provider order. The read does not wait for a finished visit or a steward slot. Repeated records retain one job.
 - **paperwork_holds_tag_not_visit.** An owed fresh read of a tested fix leaves the Stage 6 exit met and stays visible as pass paperwork. The pass tag refuses while any visit fix lacks its independent read. A stale census alone also holds the tag, while walk preparation continues. Actual failures, broken mod files and unread evidence remain failures.
 - **completed_read_clears_debt.** A read job records sound only after the existing fresh-reader evidence check passes; a missing reading clears nothing. The job also brings the build census up to date.
