@@ -184,6 +184,7 @@ class RangeTests(unittest.TestCase):
                      patch.object(range_live, 'record_path', return_value=record), \
                      patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}), \
                      patch.object(stage_map, 'outer', return_value=0) as make, \
+                     patch.object(range_live, 'empty_stage_reusable', return_value=False), \
                      patch.object(scene, 'open') as opened, \
                      patch.object(range_live, 'LibraryDriver'), \
                      patch.object(R, 'rehearse', return_value={'state': 'COMPLETE'}) as rehearse, \
@@ -392,6 +393,42 @@ class RangeTests(unittest.TestCase):
         driver.call = lambda *a, **k: dict(status='error', values=[])
         with self.assertRaisesRegex(R.RangeFault, 'hour'):
             driver.daylight()
+
+    def test_large_build_roof_calls_fit_and_unarmed_cleanup_preserves_errors(self):
+        from unittest.mock import patch
+        import range_live
+        import stage_map
+        calls=[]
+        driver=range_live.LibraryDriver(None,{})
+        def call(tool,**args):
+            calls.append((tool,args))
+            if tool=='jawa/map_info':return dict(sizeX=464,sizeZ=464)
+            if tool=='jawa/drain_log':return dict(messages=[])
+            if tool=='jawa/calm_profile':return dict(armed=False)
+            if tool=='jawa/set_roof_batch':
+                x,z,w,h=map(int,args['ops'].split(':')[1].split(','))
+                if w*h>70000:raise R.RangeFault('Too many cells')
+            return dict(success=True)
+        driver.call=call;driver.daylight=lambda:None;driver.defs=lambda:'defs'
+        with patch.object(stage_map,'empty_map'):
+            driver.build([])
+        roofs=[args['ops'] for tool,args in calls if tool=='jawa/set_roof_batch']
+        self.assertGreater(len(roofs),1)
+        driver.close()
+        self.assertFalse(any(tool=='jawa/calm_profile' and args.get('action')=='leave' for tool,args in calls))
+
+    def test_empty_fixture_reuse_requires_a_real_save_and_room(self):
+        import json
+        import range_live
+        with tempfile.TemporaryDirectory() as tmp:
+            meta, save = Path(tmp)/'stage.json', Path(tmp)/'stage.rws'
+            meta.write_text(json.dumps(dict(schema=1, kind='settlement', size=[464,464])))
+            self.assertFalse(range_live.stage_has_room(meta, save, 464))
+            save.write_text('save exists')
+            self.assertTrue(range_live.stage_has_room(meta, save, 464))
+            self.assertFalse(range_live.stage_has_room(meta, save, 465))
+            meta.write_text('broken')
+            self.assertFalse(range_live.stage_has_room(meta, save, 100))
 
     def test_loaded_mod_list_is_measured_and_invalidates_reuse(self):
         import range_live

@@ -146,3 +146,15 @@ package order before range reuse. An extra loaded mod rebuilds the range before
 loading the previous save. An unread list or a pending restart refuses; the gate
 requires the measured list in the record. The declared small list remains a source
 input, and a joint rehearsal records the dependency-complete list it actually used.
+
+**test_empty_fixture_reuse_requires_a_real_save_and_room** checks reuse of a
+registered settlement base. An absent save, corrupt record or undersized base
+requires a new map. Rehearsal still rebuilds the range, clears the base and stages
+every bay after source changes; it need not generate another world tile. Scene
+open retains the canonical-save refusal, and the driver checks actual dimensions
+before clearing the loaded map.
+
+**test_large_build_roof_calls_fit_and_unarmed_cleanup_preserves_errors** checks
+roof setup on the full range and cleanup before quiet is armed. Roof calls fit
+the tool's cell bound. An unarmed calm profile needs no leave call, so cleanup
+cannot replace a setup fault with a second refusal.

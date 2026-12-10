@@ -95,6 +95,28 @@ def needs_rebuild(previous, current, loaded):
             or not previous.get('saved', {}).get('confirmed') or previous.get('loaded_mods') != loaded)
 
 
+def stage_has_room(meta, save, size):
+    try:
+        stage = json.loads(Path(meta).read_text())
+        return (Path(save).is_file() and stage.get('schema') == 1 and stage.get('kind') == 'settlement'
+                and len(stage.get('size', [])) == 2 and all(type(n) is int and n >= size for n in stage['size']))
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def empty_stage_reusable(game, save, size):
+    import game_instance
+    import game_paths
+    import rmpaths
+    letter = game_instance.check_name(game)
+    config_path = game_instance.mods_config(letter)
+    native = config_path if os.name == 'nt' else game_paths.win_to_wsl(config_path)
+    fixture = Path(native).parent.parent / 'Saves' / (save + '.rws')
+    root = rmpaths.rm_win if os.name == 'nt' else rmpaths.rm_str
+    meta = Path(root('scratch', 'scene_stages', 'made', save + '.json'))
+    return stage_has_room(meta, fixture, size)
+
+
 def record_path(mod):
     return R.record_dir(mod) / 'rehearsal.json'
 
@@ -195,7 +217,10 @@ class LibraryDriver:
         class Client:
             def call(_self, tool, args, check=False): return self.call(tool, **args)
         stage_map.empty_map(Client(), width, height, lambda line: None)
-        self.call('jawa/set_roof_batch', ops='none:0,0,%d,%d' % (width, height))
+        for z in range(0, height, 100):
+            for x in range(0, width, 100):
+                self.call('jawa/set_roof_batch', ops='none:%d,%d,%d,%d' %
+                          (x, z, min(100, width-x), min(100, height-z)))
         self.daylight()
         for bay in bays:
             cells = R.wall_cells(bay)
@@ -348,7 +373,10 @@ class LibraryDriver:
 
     def close(self):
         try: self.call('jawa/range_environment', action='release')
-        finally: self.call('jawa/calm_profile', action='leave', driver=self.s.id)
+        finally:
+            status = self.call('jawa/calm_profile', action='read')
+            if status.get('armed') or status.get('awaitingGame'):
+                self.call('jawa/calm_profile', action='leave', driver=self.s.id)
 
 
 def main(argv=None):
@@ -409,7 +437,8 @@ def main(argv=None):
             bays = R.layout(spec['scenes'])
             size = max(max(b['rect'][0] + b['rect'][2] + b['firebreak'],
                            b['rect'][1] + b['rect'][3] + b['firebreak']) for b in bays) + R.FIREBREAK
-            if stage_map.outer(['make', args.game, '--kind', 'settlement', '--size', str(size), '--save', empty_save]):
+            if not empty_stage_reusable(args.game, empty_save, size) and stage_map.outer(
+                    ['make', args.game, '--kind', 'settlement', '--size', str(size), '--save', empty_save]):
                 raise R.RangeFault('the empty stage map could not be made')
         base = empty_save if fresh else previous['save']
         # Open without a destructive calm: a pre-existing fault remains observable.
