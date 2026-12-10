@@ -227,11 +227,15 @@ def t_hold_allows_end_after_three_blocks_with_refusals_on_end_record():
 
 
 def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
+    import control
     import detached_helper as DH
     import gemini_lane as GL
+    import machine_route
+    import run_host
     import run_codex_job as RCJ
     import run_gemini_job as RGJ
     import scratch_reap
+    import ticket_preflight
 
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -275,7 +279,9 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
                 check(f"{harness}: passing canary leaves no refusal files in real state",
                       not (state / "filing_refusals").exists(), list(state.rglob("*")) if state.exists() else [])
 
-            # 2. Failure modes: crash (exit 1), bad JSON, allow/wrong decision, timeout, missing config
+            # A hook that always blocks must still prove it saw the planted refusal.
+            hold_decisions = {"claude": "block", "codex": "block", "agy": "continue"}
+            # 2. Failure modes, including a hold that ignores the planted refusal.
             bad_cases = [
                 ("crash", "import sys; sys.stderr.write('boom\\n'); sys.exit(1)", "hook_crashed"),
                 ("bad_json", "print('{not json')", "bad_json"),
@@ -283,7 +289,9 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
                 ("timeout", "import time; time.sleep(5)", "timeout"),
             ]
             for harness in SH.HARNESSES:
-                for label, code, want_cause in bad_cases:
+                unrelated_hold = {"decision": hold_decisions[harness], "reason": "always hold"}
+                ignores_refusal = ("ignores_refusal", f"print({json.dumps(unrelated_hold)!r})", "not_refused")
+                for label, code, want_cause in [*bad_cases, ignores_refusal]:
                     ws = base / f"bad_{harness}_{label}"
                     ws.mkdir()
                     bad_script = ws / "bad_hook.py"
@@ -405,16 +413,38 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
             check("gemini_lane.run: crashing hook fails canary and does NOT start agy",
                   res["state"] == "void" and not started and "canary" in res.get("why", "").lower(), (res, started))
 
-            # 3d. detached_helper.canary_gate
+            # 3d. detached_helper.launch must refuse before handing off to control.
             cl_dir = base / "launcher_claude"
             cl_dir.mkdir()
             (cl_dir / ".claude").mkdir()
             (cl_dir / ".claude" / "settings.json").write_text(json.dumps({
                 "hooks": {"Stop": [{"hooks": [{"type": "command", "command": f"{sys.executable} {crash_script}"}]}]}
             }), encoding="utf-8")
-            refusal = DH.stop_hold_canary_refusal(str(cl_dir))
-            check("detached_helper: crashing Claude hook fails canary gate before launch",
-                  bool(refusal) and "canary" in refusal.lower(), refusal)
+            bounded = cl_dir / "src" / "RimMandrake" / "Utils" / "claude_bounded.sh"
+            bounded.parent.mkdir(parents=True)
+            bounded.touch()
+            item = "RIMMANDRAKE_CANARY_TEST_ITEM"
+            # Keep the real runner so the launch takes the canary path. Stub unrelated
+            # live services and intercept the provider handoff itself.
+            with contextlib.ExitStack() as stack:
+                for name in ("drain_refusal", "origin_gate", "hold_until_returned", "clone_holders",
+                             "item_held", "router_claim_refusal", "account_warning", "_journal_detached_start"):
+                    stack.enter_context(patch.object(DH, name, return_value=None))
+                stack.enter_context(patch.object(ticket_preflight, "Shadow",
+                                                 return_value=DH._NoShadow("isolated Stop hold test")))
+                stack.enter_context(patch.object(run_host, "bind_account", return_value=(None, None)))
+                stack.enter_context(patch.object(machine_route, "launch_text", return_value={
+                    "text": "", "printed": "", "answer": machine_route.OPEN,
+                }))
+                stack.enter_context(patch.object(DH.run_tmp, "prepare", return_value=str(base)))
+                provider = stack.enter_context(patch.object(
+                    control, "launch_unit", return_value=subprocess.CompletedProcess([], 0, "", ""),
+                ))
+                rc, refusal = DH.launch("BENCH", item, "Test stop canary.", "sonnet", None, 0,
+                                        known={item}, clone=str(cl_dir), skip_launch_checks="Stop hold fixture")
+            check("detached_helper.launch: crashing Claude hook refuses before provider start",
+                  rc == 2 and "canary failed (hook_crashed)" in refusal and not provider.called,
+                  (rc, refusal, provider.call_count))
 
 
 def t_augur_tap_still_writes_session_record_with_hold_installed():
