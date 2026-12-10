@@ -915,9 +915,9 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     fb = state.get("fallback")
     if fb and fb.get("base") != pointer:
         state.pop("fallback", None)         # the pointer moved past it: a new search may follow
-    elif fb and not set(fb.get("reds") or ()) <= (set(state.get("new_reds") or ()) - fresh - known):
-        # A repaired red (including a fix read first above) no longer justifies checking old commits before the pass.
-        # If some reds remain held, the pass plans a new fallback for that set after checking the tip.
+    elif fb and not (set(fb.get("reds") or ()) & (set(state.get("new_reds") or ()) - fresh - known)):
+        # No red of this fallback still holds the pointer (including fixes read first above). A partly repaired
+        # fallback still verifies a safe prefix, so keep its progress while any of its reds remains held.
         state.pop("fallback", None)         # tip_check_discards_a_fallback_without_held_reds
     elif fb and fb.get("target") and pointer != tip:
         # tip_check_moves_the_pointer_to_the_commit_before_a_break: a target that waited runs first

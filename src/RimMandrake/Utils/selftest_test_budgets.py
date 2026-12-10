@@ -1096,6 +1096,34 @@ def t_tip_check_discards_a_fallback_without_held_reds():
         if fixed_first:
             ok(reading.get("fix_read_first") == ["check_a.py"], "the fix-first reading ends the fallback's hold")
 
+    # STAYS GREEN: one repaired red does not throw away the safe prefix while another red still holds the pointer.
+    fresh_root()
+    clone = _two_check_fixture()
+    base = VP.sha(ROOT)
+    target = land_b(clone, "b2", "safe prefix")
+    broken = land(clone, "bad", "a still holds the pointer")
+    tip = land_b(clone, "b3", "b is repaired, a stays red")
+    state_path = os.path.join(ROOT, "tip-check", "state.json")
+    write(state_path, json.dumps({"base": base, "tip": tip, "finished": False,
+          "new_reds": {"check_a.py": "still red"}, "reds_on_main": {},
+          "fallback": {"base": base, "tip": tip, "key": [base, ["check_a.py", "check_b.py"]],
+                       "reds": ["check_a.py", "check_b.py"], "breaks": {"check_a.py": broken},
+                       "target": target, "done": [], "greens": []}}))
+    clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=time.monotonic())
+    real_run = TC._run
+
+    def spend_on_tip(tree, *args, **kwargs):
+        result = real_run(tree, *args, **kwargs)
+        if git(tree, "rev-parse", "HEAD") == tip:
+            clock.now += TB.TIP_BUDGET_S
+        return result
+
+    with mock.patch.object(TC, "time", clock), mock.patch.object(TC, "_run", side_effect=spend_on_tip):
+        reading, out = run_tip(clone, [])
+    ok(VP.sha(ROOT) == target and not reading["moved"],
+       "a partly repaired fallback verifies the safe prefix first; the remaining red still holds the tip: %s %s"
+       % (reading, out[-400:]))
+
 
 def _checks_fixture(names, outside=None):
     """-> clone: one check per name, check_<n>.py reads <n>.txt ('bad' fails it); `outside`: an absolute path that the
