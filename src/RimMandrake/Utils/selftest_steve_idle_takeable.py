@@ -458,10 +458,36 @@ def t_an_owner_pause_is_quiet():
           "owner-pause: a PAUSED lane reads 0 quiet (%s %s %s)" % (p.get("m"), p.get("v"), (p.get("x") or {}).get("state")))
 
 
+def t_an_early_row_the_visit_owes_again_still_goes_to_the_lane():
+    """OPS_INGAME_VISIT_NO_PROGRESS_FYQL, 2026-12-10: FlowWorks visit 2's builder ran its checks as early rows (19:42-20:55),
+    then three Test Pilot fixes changed its C# (03:51-04:47), so to_run (which already reads early rows of the visit) owed
+    37 checks again. The lane's `ran` read the same early rows as runs of the visit and sent none of the ~30 it could take:
+    checks {} and scripts {} for hours. Only the visit's own rows (its folder's rows.jsonl) are runs of the visit here."""
+    import maturation_dispatch as MD
+    reset()
+    root = TMP / "root_early"
+    tests = {"a": {"kind": "live", "stage": "6", "testq": {"chains": ["ca"], "by": "testq_blocks.py"}},
+             "b": {"kind": "live", "stage": "6", "testq": {"chains": ["cb"], "by": "testq_blocks.py"}},
+             "s": {"kind": "live", "stage": "6", "testq": {"check": {"tier": "flowworks"}}}}
+    wjson(root / "design" / "concepts" / "Fx" / "version" / "test_table.json", {"tests": tests})
+    vd = root / "design" / "concepts" / "Fx" / "version" / "in_game"
+    (vd / "visit_2").mkdir(parents=True, exist_ok=True)
+    (vd / "early_rows.jsonl").write_text("".join(json.dumps({"test": t, "verdict": "PASS", "before_visit": 2,
+                                                             "at": "2026-12-09T20:11:58-08:00"}) + "\n" for t in ("a", "s")))
+    (vd / "visit_2" / "rows.jsonl").write_text(json.dumps({"test": "b", "verdict": "PASS"}) + "\n")
+    f_in = {"stage": "in_game", "visit": 2, "opened": "2026-12-09T19:34:00-08:00", "owed": "run", "blocked": [],
+            "to_run": ["a", "b", "s"], "testq": ["a", "b", "s"], "live_units": []}
+    got = MD.ingame_testq(str(root), {"Fx": dict(f_in)}, {}, st={"mods": {}}, locks=[]).get("Fx") or {}
+    check(got.get("checks") == {"a": ["ca"]} and got.get("scripts") == {"s": {"tier": "flowworks", "build": "release"}}
+          and got.get("ran_in_visit") == ["b"],
+          "an-early-row-the-visit-owes-again-still-goes-to-the-lane: a and s wait for the lane, b ran in the visit (%s)"
+          % {k: got.get(k) for k in ("checks", "scripts", "ran_in_visit", "error")})
+
+
 def main():
     for t in (t_an_owner_pause_is_quiet, t_the_dispatch_reading_names_each_waiting_check, t_a_builder_run_holding_a_game_holds_back_the_lane, t_idle_or_filler_with_takeable_waiting_alarms,
               t_nothing_takeable_is_quiet, t_commissioned_or_takeable_work_is_busy, t_could_not_look_is_unmeasured,
-              t_the_rule_alarms_to_the_conductor_log):
+              t_the_rule_alarms_to_the_conductor_log, t_an_early_row_the_visit_owes_again_still_goes_to_the_lane):
         try:
             t()
         except (Exception, SystemExit) as e:  # noqa: BLE001  a test that raises is a red, named

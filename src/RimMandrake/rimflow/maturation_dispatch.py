@@ -8107,8 +8107,11 @@ def ingame_testq(root, facts, holds, st=None, locks=None):
             n = f.get("visit")
             tt, terr = M.read_json(root, mod, "version/test_table.json")
             tests = (tt or {}).get("tests") or {}
-            ran = {t for t, r in M.BM.carried_rows(root, mod, n).items()
-                   if t and isinstance(r, dict) and r.get("_visit") == n and not M.BM.LK.spoiled(r)}
+            # a run of the visit is a row in its own folder: an early row of the visit (carried_rows' `_early`) is one that
+            # to_run already read, so a check it holds is owed again (a change since touched it), never ran
+            # (OPS_INGAME_VISIT_NO_PROGRESS_FYQL: FlowWorks visit 2 owed 37 checks after three fixes, and the lane sent none)
+            own = M._jsonl(os.path.join(M.mod_dir(root, mod), M.INGAME_DIR, "visit_%s" % n, "rows.jsonl")) or []
+            ran = {r.get("test") or r.get("id") for r in own if isinstance(r, dict) and not M.BM.LK.spoiled(r)} - {None, ""}
             tq = set(f.get("testq") or [])
             waiting, scripts = {}, {}
             for k in f.get("to_run") or []:
