@@ -574,7 +574,7 @@ def rank(mod, n, now, recs, dry_of, world=None, g=None, prober=None, exclude=())
     done, held_now = s0["settled"], set(s0["held"])
     known = list(pr.get("chains") or [])
     offline = set(pr.get("offline") or [])
-    names = [c for c in known if c not in offline] or sorted(st)
+    names = [c for c in (known or sorted(st)) if c not in offline]
     if known:
         names += [c for c in sorted(st) if c not in known and c not in offline]     # modcheck dropped: submit decides
     names = [c for c in dict.fromkeys(names) if c not in set(exclude)]

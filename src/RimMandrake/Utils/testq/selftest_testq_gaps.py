@@ -264,6 +264,12 @@ def t_never_run_and_identity():
     recs = [rec(1, 20, [("alpha", "a1", "PASS"), ("core_offline", "c", "PASS")], ident=None)]
     r = rank(recs, ["alpha", "core_offline"], prober=fake_probe(["alpha", "core_offline"], offline=["core_offline"]))
     check(r["pick"] == ["alpha"], "an offline chain is never filler: %s" % r["pick"])
+
+    failed_offline = rec(1, 20, [("core_offline", "c", "FAIL")])
+    r = rank([failed_offline], None, prober=fake_probe(["core_offline"], offline=["core_offline"]),
+             g=fake_git(logs={"s0": [("c0ffee1", "Fix core_offline")]}))
+    check(r["counts"]["fix_landed"] == 0 and r["pick"] == [],
+          "an all-offline catalogue cannot restore a historical FAIL as filler: %s" % r["text"])
     r = rank(recs, ["alpha", "beta_b"], exclude={"beta_b"})
     check("beta_b" not in r["pick"], "an excluded chain (modcheck refused it) is never picked")
     failed = rec(1, 20, [("alpha", "a1", "PASS")], outcome="FAILED")
@@ -482,7 +488,10 @@ def t_probe_once_per_process():
 
     def run(cmd, input=None, **kw):
         calls.append(input)
-        out = "not json" if "BLIND" in input else json.dumps({"chains": ["alpha"], "offline": [], "n": len(calls)})
+        items = json.loads(input)["items"]
+        links = {"X": [items["X"]]} if "X" in items else {}
+        out = "not json" if "BLIND" in items else json.dumps(
+            {"chains": ["alpha"], "offline": [], "n": len(calls), "item_chains": links})
         return subprocess.CompletedProcess(cmd, 0, out, "")
 
     def g(*args):
@@ -508,6 +517,13 @@ def t_probe_once_per_process():
             G.probe(MOD, {"X": "t"}, ["s1"])
             G.probe(MOD, {"X": "t"}, ["s1"])
             check(len(calls) == 7, "no HEAD to key on: no memo, every call runs: %d runs" % len(calls))
+
+            head[0] = "h3"
+            a = G.probe(MOD, {"X": "alpha"}, ["s1"])
+            b = G.probe(MOD, {"X": "beta"}, ["s1"])
+            check(len(calls) == 9 and a["item_chains"] == {"X": ["alpha"]}
+                  and b["item_chains"] == {"X": ["beta"]},
+                  "changed text for the same item probes again and returns new links: %s" % b["item_chains"])
     finally:
         G._PROBE_MEMO.clear()
 
