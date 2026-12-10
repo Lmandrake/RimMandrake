@@ -399,12 +399,11 @@ class CodexRunnerTests(unittest.TestCase):
         self.assertEqual((r["state"], r["week_left"], r["at_line"]), ("MEASURED", 24.5, why))
         with patch.object(AR, "quota_gate", side_effect=AR.Refused("Codex weekly meter unreadable: x")):
             self.assertEqual(RL.codex_reading()["state"], "UNMEASURED")
-        for path in (FIXTURE_ROOT / "rimflow/dispatcher_schedule.json",
-                     HERE.parent / "rimflow/dispatcher_schedule.json"):
-            sch = json.load(open(path))
-            dc = [r for r in sch["roles"] if r.get("name") == "DesignerCodex"][0]
-            self.assertEqual((dc["runner"], dc["sweeps_runner"]), ("codex", "codex"))
-            self.assertFalse([k for r in sch["roles"] for k in r if "week_left" in k], path)
+        path = FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"   # tests read the named fixture, never the live store
+        sch = json.load(open(path))
+        dc = [r for r in sch["roles"] if r.get("name") == "DesignerCodex"][0]
+        self.assertEqual((dc["runner"], dc["sweeps_runner"]), ("codex", "codex"))
+        self.assertFalse([k for r in sch["roles"] for k in r if "week_left" in k], path)
 
     def test_quota_uses_newest_account_reading_from_either_home(self):
         """The account meter is the newest reading in any known session folder; readings are never added."""
