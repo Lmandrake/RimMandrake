@@ -288,17 +288,17 @@
   "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
  },
  "T_SITE": {
-  "at": "2026-12-10T08:13:17Z",
+  "at": "2026-12-10T16:27:43Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 2 failure(s)",
-  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -69,7 +69,7 @@\n \n         // Ships OFF, labelled unsupported (owner card 2026-11-13: \"ship biomeGenerationEnabled OFF, labelled\n         // unsupported\"): players receive the frozen world and never generate one, so this switch is untested.\n-        public static bool biomeGenerationEnabled = false;\n+        public static bool biomeGenerationEnabled = true;\n \n         // PYRELANDS_FLORA_LEAK_1 \u2014 a Harmony postfix on WildPlantSpawner strips\n         // any wild-plant candidate off the RM_FE_ grass allowlist on a\n",
+  "patch": "--- a/src/RimMandrake/Pyrelands/northstar_site.py\n+++ b/src/RimMandrake/Pyrelands/northstar_site.py\n@@ -640,7 +640,6 @@\n     # watch -> Skip -> done), and the clock is put back to its prior value before any chain runs.\n     clock_before = {}\n     try:\n-        isolate_settings(s, (\"fireClockEnabled\",), clock_before)\n         st = _call(s, \"rimworld/step_game_ticks\", ticks=SETTLE_TICKS, pauseFirst=True, timeoutMs=120000)\n     finally:\n         restore_isolation(s, clock_before)\n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
+   "src/RimMandrake/Pyrelands/northstar_site.py"
   ],
-  "patch_sha": "8e3457b26ad8010b",
+  "patch_sha": "508a35c9f2ea7833",
   "rc": 1,
-  "test_blob": "db06d2c05ad625c4de2eae7f887e49a4bd5125cc"
+  "test_blob": "f73a60bf26f3add97d320d0b29e3eeb64dc1e49f"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
