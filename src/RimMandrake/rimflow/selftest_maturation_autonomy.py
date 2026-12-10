@@ -844,6 +844,76 @@ def repin_wait_checks(root):
     shutil.rmtree(os.path.join(root, "design", "concepts", "P"), ignore_errors=True)
 
 
+def due_grant_checks(root):
+    """RIMMANDRAKE_FIX_GRANTED_LOOK_NEVER_APPLIED_ON_UNLOCKED_CONCEPT ("due grant"): an UNLOCKED concept's grant whose
+    --after items are all closed waits on nothing (grant_waits reads []), and no locked-change chain ever runs for it:
+    the pipeline applies the release itself as an act (autorelease: no brief, no run, one landing). GelatinousSlime sat
+    paused on it 2026-12-10. An open item or a locked concept applies nothing."""
+    import types
+    import maturation_autonomy as A
+    vd = os.path.join(root, "design", "concepts", "P", "version")
+    os.makedirs(vd, exist_ok=True)
+
+    def version(state):
+        with open(os.path.join(vd, "VERSION.json"), "w") as f:
+            json.dump({"mod": "P", "version": "0.1.0", "state": state}, f)
+    grant = {"at": "2026-11-15T14:30:00Z", "why": "per d_x", "after": ["FIX_T"]}
+    dst = dict(STOP, coverage_release_granted=grant,
+               history=STOP["history"] + [{"at": grant["at"], "what": "coverage_release_granted"}])
+    item = lambda state: {"FIX_T": types.SimpleNamespace(state=state, kind="task", caused_by=None)}     # noqa: E731
+    x = lambda items: {"ledger_items": lambda: items}       # noqa: E731
+    version("draft")
+    r, la = _res(root, {"mods": {}}, dst, [], extra=x(item("done")))
+    ok(r.get("aut") == "autorelease" and la == ["P"] and r.get("klass") == "launch" and not r.get("need")
+       and "|release|" in str(r.get("steward_key")),
+       "due grant: an unlocked concept's due grant is applied by the pipeline (read %s, %s)" % (
+           r.get("decision"), str(r.get("need"))[:100]))
+    r, la = _res(root, {"mods": {}}, dst, [], extra=x(item("doing")))
+    ok(r.get("aut") != "autorelease" and la == [], "due grant: an open --after item applies nothing (read %s)" %
+       r.get("decision"))
+    version("locked")
+    r, la = _res(root, {"mods": {}}, dst, [], extra=dict(x(item("done")), repin_plan=lambda m: (["OWNER:1@a"], None)))
+    ok(r.get("aut") != "autorelease", "due grant: a locked concept waits on its re-pin, never this act (read %s)" %
+       r.get("decision"))
+    version("draft")
+    key = "0.1.0|release|%s" % grant["at"]
+    st = {"mods": {"P": {"steward": {key: {"item": None, "failed": "Refused: parked", "tries": 1}}}}}
+    r, la = _res(root, st, dst, [], extra=x(item("done")))
+    ok(la == [] and r.get("decision") == "launch_failed" and "release" in str(r.get("why")),
+       "due grant: a failed act is not retried on its own (read %s)" % r.get("decision"))
+    calls = []
+    st = {"mods": {"P": {}}}
+    row = {"mod": "P", "aut": "autorelease", "decision": "autorelease", "steward_key": key}
+    A.execute(root, dict(CFG), st, [row], ["P"], CLOCK, {"known": lambda: set(), "autorelease":
+              lambda rt, m, now=None: calls.append(m) or "PUBLISHED abc1234"})
+    ok(calls == ["P"] and (st["mods"]["P"]["steward"].get(key) or {}).get("landed") == "PUBLISHED abc1234"
+       and row.get("decision") == "launched", "due grant: execute applies the release and books the landing "
+       "(read %s, %s)" % (calls, row.get("decision")))
+    # release_and_land: the real act lifts the stop; an unlanded release is no release
+    sp = os.path.join(root, "design", "concepts", "P", "stage.json")
+    with open(sp, "w") as f:
+        json.dump(dst, f)
+    before = open(sp, "rb").read()
+
+    def no_land(subject, paths):
+        raise RuntimeError("land.sh exited 1")
+
+    def fake_release(d, why):
+        with open(os.path.join(d, "stage.json"), "w") as f:
+            json.dump(dict(dst, status="ready"), f)
+    try:
+        A.release_and_land(root, "P", now=CLOCK, land=no_land, release=fake_release)
+        raised = False
+    except Exception:       # noqa: BLE001
+        raised = True
+    ok(hasattr(A, "release_and_land") and raised and open(sp, "rb").read() == before,
+       "due grant: a failed landing puts stage.json back")
+    ok(hasattr(A, "release_and_land") and A.release_and_land(
+        root, "P", now=CLOCK, land=lambda s, p: "PUBLISHED abc1234 " + p[0], release=fake_release)
+       == "PUBLISHED abc1234 design/concepts/P/stage.json", "due grant: the landing names the concept's stage.json")
+    shutil.rmtree(os.path.join(root, "design", "concepts", "P"), ignore_errors=True)
+
+
 def exam_gate_checks(root):
     """RIMMANDRAKE_RETAKE_FAILING_EXAM_NOT_SILENT ("exam gate"): a stage-5 concept whose exam fails its gate is owed
     work: one exam_retake steward whose brief is roles/designer_exam.md in full; a spent retake is PAUSED with the
@@ -1321,6 +1391,7 @@ def main():
         paused_fix_checks(root)
         final_look_checks(root)
         repin_wait_checks(root)
+        due_grant_checks(root)
         exam_gate_checks(root)
         worked_after_checks(root)
         rearrival_checks(root)

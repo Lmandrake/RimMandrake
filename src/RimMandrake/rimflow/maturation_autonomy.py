@@ -465,7 +465,7 @@ def stop_tickets(dst, s, items):
 
 # the pipeline's acts on a concept: one landing each (autodeploy: one deploy), no run, no slot
 ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard", "autoexit",
-        "autopreflight", "autotableflags")
+        "autopreflight", "autotableflags", "autorelease")
 ITEM_NAME = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){3,}\b")
 
 
@@ -998,6 +998,45 @@ def repin_owed(root, mod, dst, items=None):
     return bool(w) and all(str(x).startswith(REPIN_WAIT) for x in w)
 
 
+def release_due(root, mod, dst, items=None):
+    """RIMMANDRAKE_FIX_GRANTED_LOOK_NEVER_APPLIED_ON_UNLOCKED_CONCEPT -> True when the standing grant waits on nothing
+    (coverage_judge.grant_waits reads []). Asked only on a coverage-stopped concept: a LOCKED one gets there through its
+    re-pin's locked_change, which owes the chain whose release applies the grant; an unlocked one owes no chain, so its
+    due grant had no applier (GelatinousSlime stayed paused 2026-12-10 with its fix item closed)."""
+    import coverage_judge as CJ
+    items = ledger_items() if items is None else items
+    return CJ.grant_waits(dst or {}, lambda ids: {i: getattr(items.get(i), "state", None) for i in ids},
+                          d=M.mod_dir(root, mod)) == []
+
+
+def release_and_land(root, mod, now=None, land=None, release=None):
+    """The pipeline applies a due grant: coverage_judge.release (the one final look), then stage.json landed in one
+    landing. -> the landing's last line. An unlanded release is no release: stage.json is put back byte for byte, and
+    the act's own retry count decides."""
+    import coverage_judge as CJ
+    import designer_stage as DS
+    d = M.mod_dir(root, mod)
+    rel = "design/concepts/%s/stage.json" % mod
+    with open(os.path.join(root, rel), "rb") as f:
+        was = f.read()
+    why = ("the grant's --after items are closed and nothing else is owed: the Maturation tick applies the one granted "
+           "look (RIMMANDRAKE_FIX_GRANTED_LOOK_NEVER_APPLIED_ON_UNLOCKED_CONCEPT)")
+    subject = "maturation: the pipeline applies %s's granted coverage look" % mod
+    try:
+        (release or CJ.release)(d, why)
+        if land:
+            return land(subject, [rel])
+        p = subprocess.run([DS.LAND, "-m", subject, rel], cwd=root, capture_output=True, text=True, timeout=21600,  # budget: class=publish
+                           env=dict(os.environ, LAND_REPO=root))
+        if p.returncode:
+            raise RuntimeError("land.sh exited %d: %s" % (p.returncode, p.stderr.strip()))
+        return (p.stdout.strip().splitlines() or ["PUBLISHED ?"])[-1]
+    except Exception:
+        with open(os.path.join(root, rel), "wb") as f:
+            f.write(was)
+        raise
+
+
 def repin_and_land(root, mod, sources, now=None, land=None, repin=None):
     """The pipeline's re-pin of a LOCKED concept whose grant waits on it: designer_stage.repin with the sources
     designer_stage.repin_sources found (his cards only, every check a hand re-pin passes), then stage.json landed in one
@@ -1142,6 +1181,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                                              "reads unlocked; ",
                                  "autorepin": "the pipeline's re-pin of %s was tried (%s) and the grant still waits on "
                                               "the re-pin; ",
+                                 "autorelease": "the pipeline's release of %s's granted look was tried (%s) and "
+                                                "judging still reads stopped; ",
                                  "autounblock": "the pipeline's lift of %s's Designer block was tried (%s) and stage.json "
                                                 "still reads blocked; ",
                                  "autogameonly": "the pipeline's game-only exit of %s to Stage 6 was tried (%s) and the "
@@ -1265,6 +1306,17 @@ def _stop_tickets(fx, row, s, dst, now, kind="stop", root=None, ver=None, cfg=No
             owed = False
         if owed:
             _repin_route(fx, root, row, dst, ver)
+            return
+        try:
+            due = release_due(root, row["mod"], dst, fx["ledger_items"]() if "ledger_items" in fx else None)
+        except Exception:   # noqa: BLE001  an unreadable grant or ledger leaves the plain pause
+            due = False
+        if due:
+            at = dst["coverage_release_granted"].get("at")
+            row.update(aut="autorelease", decision="autorelease", steward_key="%s|release|%s" % (ver, at), need=None,
+                       why="judging stopped; the grant (%s) waits on nothing: the pipeline applies its one granted "
+                           "look" % at)
+            row["steward_why"] = "the granted coverage look that is due"
             return
     if not tk:
         return
@@ -3169,6 +3221,14 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 row.update(decision="launched", why="the program completed %s's %s card%s: %s" % (
                     row["mod"], RC.CARD_NAME.get(row["card"], row["card"]),
                     " and moved it to %s" % M.label(row["card_to"]) if row.get("card_to") else "", text))
+                continue
+            if row["aut"] == "autorelease":  # RIMMANDRAKE_FIX_GRANTED_LOOK_NEVER_APPLIED_ON_UNLOCKED_CONCEPT: an act
+                text = fx.get("autorelease", release_and_land)(root, row["mod"], now=now)
+                st["mods"][row["mod"]].setdefault("steward", {})[row["steward_key"]] = {
+                    "item": None, "unit": None, "at": now, "failed": None,
+                    "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1, "landed": text}
+                row.update(decision="launched", why="the pipeline applied %s's granted coverage look: %s" % (
+                    row["mod"], text))
                 continue
             if row["aut"] == "autorepin":    # RIMMANDRAKE_REPIN_WHEN_GRANT_ITEMS_CLOSE: an act like the autolock
                 text = fx.get("autorepin", repin_and_land)(root, row["mod"], row["repin_sources"], now=now)

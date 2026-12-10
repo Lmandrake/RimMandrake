@@ -925,6 +925,7 @@ TICK_LAUNCH = {
     "autolock": ("tick: locks 0.1.0", "the tick locking version 0.1.0"),
     "autorepin": ("tick: re-pins", "the tick re-pinning the version"),
     "autounblock": ("tick: lifts block", "the tick lifting a cleared Designer block"),
+    "autorelease": ("tick: grants look", "the tick applying a granted coverage look"),
     "autogameonly": ("tick: game-only exit", "the tick taking the game-only exit to Stage 6"),
     "autovisit": ("tick: opens visit", "the tick sending the mod back to Stage 6"),
     "autodeploy": ("tick: walk deploy", "the tick deploying the walk build"),
