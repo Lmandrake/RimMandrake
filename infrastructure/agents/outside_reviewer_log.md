@@ -8501,3 +8501,21 @@ Outcome: CLEAN
 - what: Verified `fresh_reader.py holds 1d63bdf7803ad2e75508e06922fc09f5f8efa11d` exits 0 (9 fresh reads already complete, 2 FLAGGED) and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`. Ran `visit_fix_reads.py complete UtilityCreatures 1 1d63bdf7803ad2e75508e06922fc09f5f8efa11d --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
 - landed: main (fix_reviews.jsonl sound entry and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE game-names-and-steve-games (6 files)   Thu Dec 10 12:33:58 PST 2026
+- files: src/RimMandrake/rimflow/game_names.py, design/specs/2026-11-22-game-names/boundary.md, design/specs/2026-11-23-tick-names-steve-games/boundary.md, design/specs/2026-11-29-stage-host/boundary.md, src/RimMandrake/rimflow/fixtures/settings/rimflow/maturation_dispatch.json, src/RimMandrake/rimflow/maturation_dispatch.json
+- result: CLEAN
+- what: Read `game_names.py`, the three boundary pages (`2026-11-22-game-names`, `2026-11-23-tick-names-steve-games`, `2026-11-29-stage-host`), and both `maturation_dispatch.json` files whole. Verified `code_review_status.py check src/RimMandrake/rimflow/game_names.py` reads CLEAN (`4/4` and `5/5`), `boundary_check.py` covers `4 of 4`, `5 of 5`, and `10 of 10` promises respectively, and all dependent selftests pass under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`: `selftest_game_names.py` (`0 FAIL`, 36 planted FAIL), `selftest_tick_names_steve_games.py` (`0 failed`), `selftest_drivers_hold_steve_games.py` (`0 failed`, all 6 0.2.0 SteveDesktop driver promises pass), `selftest_stage_host.py` (`ALL PASS`), and `selftest_control_settings.py` (`34 settings promises passed`, confirming `host_games: ["stevedesktop", "stevedesktop.b"]` in both live definitions and fixture). Marked all 6 files clean at `104d5104528` (`RESULT: 26 left of 2444 matched`).
+- landed: main (6 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE visit-fix-reads-and-blind-fix-chains (10 files)   Thu Dec 10 12:35:24 PST 2026
+- files: src/RimMandrake/rimflow/selftest_blind_readers_fix.py, src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py, design/specs/2026-11-20-wrong-check-fixed-in-sitting/boundary.md, design/specs/2026-11-25-blind-readers-fix/boundary.md, design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md, design/specs/2026-12-10-visit-fix-reads/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-10-visit-fix-reads.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_visit_fix_reads.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.visit_fix_reads.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_visit_fix_reads.py.json
+- result: CLEAN
+- what: Read `selftest_blind_readers_fix.py`, `selftest_wrong_check_fixed_in_sitting.py`, the four boundary pages (`2026-11-20-wrong-check-fixed-in-sitting`, `2026-11-25-blind-readers-fix`, `2026-12-05-batch-fix-before-counted-pass`, `2026-12-10-visit-fix-reads`), and the 4 `visit-fix-reads` JSON rows whole alongside `visit_fix_reads.py` and `selftest_visit_fix_reads.py`. Verified `boundary_check.py` covers `18/18`, `13/13`, `18/18`, and `6/6` promises respectively (all RC=0), and all four selftests pass under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`: `selftest_wrong_check_fixed_in_sitting.py` (23 tests + every planted fault caught), `selftest_blind_readers_fix.py --mutants` (14/14 + all mutants caught), `selftest_batch_fix.py` (18/18), and `selftest_visit_fix_reads.py` (6/6 OK, `2.35s` within `seconds: 15`). Verified `tests_name_their_part.py file` (`1 declaration file(s) read, 0 refused`, RC=0) and all `shared_lists.row_name` filenames match with no twins. Marked all 10 files clean at `104d5104528` (`RESULT: 16 left of 2444 matched`).
+- landed: main (10 clean records and this log entry)
+- machine: nothing
