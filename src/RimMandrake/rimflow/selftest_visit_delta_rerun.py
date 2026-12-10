@@ -28,6 +28,14 @@ def t_missing_walk_defers_untouched_rows():
     ASSERT.assertEqual(set(res["rerun"]), {"changed", "new", "unread"})
     ASSERT.assertEqual(set(res["waiting"]), {"kept", "unknown"})
     ASSERT.assertEqual(res["count"], 0)
+    # The advance gate also needs the unread-walk fact now that waiting is separate from reruns.
+    import selftest_wrong_check_fixed_in_sitting as fixture
+    root = fixture.visit("delta_unread_walk", [])
+    waiting = dict(res, rerun=[])
+    reading = dict(state="not_met", why=["walk missing"], build_match=waiting)
+    with patch.object(M, "read_ingame_exit", return_value=reading):
+        gate = M.evaluate(root, fixture.MOD, "pre_human", steward="the rows were read")
+    ASSERT.assertTrue(any(r["clause"] == "build_match" for r in gate["verdict"]["refusals"]), gate["verdict"]["passed"])
     ASSERT.assertTrue(res["walk_why"])
     ASSERT.assertTrue(all(not r["counts"] for r in res["rows"].values()))
     # The actual command must not print waiting rows as RERUN or pass an unreadable walk.

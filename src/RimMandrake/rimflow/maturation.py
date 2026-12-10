@@ -1498,7 +1498,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                     bm_good = reading["state"] == "met"
                 else:
                     bm_read = BM.summary(bm) if bm else "visit %d has no Exit block to read" % n
-                    bm_good = bool(bm) and bm["read"] > 0 and not bm["rerun"] and not bm.get("deploy")
+                    bm_good = bool(bm) and bm["read"] > 0 and not bm["rerun"] and not bm.get("deploy") and not bm.get("walk_why")
                 bm_how = "none in the request"
                 if not bm_good and owner:   # his word passes it under exit_met's own rule (owner_override)
                     ev, bm_how = owner_override(root, mod, owner, ingame_openings(rec).get(n),

@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_visit_delta_rerun.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/build_match.py",
+    "src/RimMandrake/rimflow/maturation.py::ingame_brief_text",
+    "src/RimMandrake/rimflow/maturation.py::evaluate",
+    "src/RimMandrake/rimflow/rerun_relation.py",
+    "src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py",
+    "design/concepts/GimmeSomeSlack/version/test_table.json",
+    "design/concepts/GimmeSomeSlack/version/exercises.json",
+    "design/concepts/GimmeSomeSlack/code_home.json",
+    "src/RimMandrake/rimflow/selftest_visit_delta_rerun.py"
+  ],
+  "_why": "Missing walk saves expanded 159 source-related checks to all 234; verify the waiting list, exit gate and sitting command against the recorded poll fix"
+}
