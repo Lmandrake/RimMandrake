@@ -327,6 +327,14 @@ def t_test_settings_read_uses_saved_state_and_localizes_all_off_error():
 
 
 def main():
+    # The boundary checker follows explicit named entries; discovery also runs every newer regression.
+    t_test_null_names_interferers()
+    t_test_fire_bays_are_separated()
+    t_test_fingerprint_changes()
+    t_test_rehearsal_records_each_bar()
+    t_test_failed_null_never_runs_scene()
+    t_test_gate_requires_current_saved_rehearsals()
+    t_test_interferer_refuses_before_stage()
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(RangeTests)
     result = unittest.TextTestRunner().run(suite)
     if not result.wasSuccessful():
