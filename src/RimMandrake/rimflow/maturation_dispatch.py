@@ -7587,7 +7587,8 @@ def running_code_part(rd):
 
 def status_lines(rd, now, unit_state=None):
     """`status`: the reading's age leads when it is older than two ticks (then nothing below it is current), and a
-    "waiting on <unit>" whose unit has ended says DEAD, so a stopped tick cannot leave a dead run reading as live."""
+    "waiting on <unit>" whose unit has ended says DEAD, so a stopped tick cannot leave a dead run reading as live.
+    A run still on record as running on another host is that host's to judge: this machine's systemd never holds it."""
     if unit_state is None:
         import role_launch as RL
         unit_state = RL.unit_state
@@ -7605,7 +7606,13 @@ def status_lines(rd, now, unit_state=None):
         if r.get("klass") == "wait" or "waiting on" in (txt or ""):
             units = list(dict.fromkeys(UNIT_RX.findall(txt or "") + [u for u in (r.get("live") or [])
                                                                     if isinstance(u, str)]))
-            dead = ["%s %s" % (u, st) for u, st in ((u, unit_state(u)) for u in units) if st in DH.DEAD_STATES]
+            records = {u: DH.read_record(u, create=False) for u in units}
+            far = {u: x["host"] for u, x in records.items()
+                   if x and x.get("host") and x.get("status") in ("launching", "running")}
+            dead = ["%s %s" % (u, st) for u, st in ((u, unit_state(u)) for u in units if u not in far)
+                    if st in DH.DEAD_STATES]
+            if far:
+                txt = "%s [on %s: not read from here]" % (txt, ", ".join(sorted(set(far.values()))))
             if dead:
                 txt = "%s [DEAD: %s; the next tick re-decides]" % (txt, ", ".join(dead))
         out.append("%-20s %-7s %-13s %s (%s min)" % (mod, r.get("klass"), r["decision"], txt, r.get("for_min", "?")))

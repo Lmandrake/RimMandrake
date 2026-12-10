@@ -891,6 +891,18 @@ def clone_status_main():
     gf = [ln for ln in lines if ln.startswith("Graffiti")]
     ok(py and "DEAD: rm-role-designer-17 inactive" in py[0], "a wait on a dead unit is marked DEAD (%s)" % py)
     ok(gf and "DEAD" not in gf[0], "a wait on a live unit is not (%s)" % gf)
+    # measured 2026-12-09 9:40 PM PST: a live SteveDesktop run read "[DEAD: ... inactive]" off this machine's systemd
+    import detached_helper as DH
+    unit, was = "rm-detached-remote-x-1", DH.read_record
+    DH.read_record = lambda u, *a, **k: {"unit": u, "host": "SteveDesktop", "status": "running"} if u == unit else None
+    try:
+        far = [ln for ln in MD.status_lines(dict(rd, mods={"Ignition": {"klass": "wait", "decision": "live",
+               "for_min": 40, "status": "waiting on %s" % unit}}), CLOCK, unit_state=lambda u: "inactive")
+               if ln.startswith("Ignition")]
+    finally:
+        DH.read_record = was
+    ok(far and "DEAD" not in far[0] and "on SteveDesktop" in far[0],
+       "a wait on a run on another host is never marked DEAD from here, and names the host (%s)" % far)
     states["rm-maturation-dispatch.timer"] = "active"
     lines = MD.status_lines(dict(rd, at=CLOCK - 30), CLOCK, unit_state=lambda u: states.get(u, "unknown"))
     ok(lines[0] == "reading at old", "a fresh reading leads with its time as before (%r)" % lines[0])
