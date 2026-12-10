@@ -14,8 +14,16 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1796925462.8085523,
+ "last_act_at": 1796927262.860349,
  "mod_switches": {
+  "ColdStorage": {
+   "act": "ct_000910",
+   "at_pacific": "2026-12-10 10:27:42 AM PST",
+   "control": true,
+   "date": "2026-12-10",
+   "mod": "ColdStorage",
+   "said": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+  },
   "MachineLooks": {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
@@ -42,10 +50,10 @@
    "store": true
   }
  },
- "rev": 909,
+ "rev": 910,
  "schema": 1,
- "sent_at": 1796926158.9489594,
- "sent_at_utc": "2026-12-10T18:09:18Z",
+ "sent_at": 1796927958.9937074,
+ "sent_at_utc": "2026-12-10T18:39:18Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -726,6 +734,16 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_000910",
+   "at_pacific": "2026-12-10 10:27:42 AM PST",
+   "date": "2026-12-10",
+   "layer": "control",
+   "said": "Please pause the cold storage after its current design passes. I'm worried it is insufficiently defined to continue and it just burning tokens. Don't throw away its work, just pause that mod after the current efforts.",
+   "scope": "mod:ColdStorage",
+   "until": null,
+   "why": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+  },
   {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
