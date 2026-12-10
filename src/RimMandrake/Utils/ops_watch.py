@@ -1251,6 +1251,13 @@ def c_steve_takeable(now, rules, ctx):
         if state == "pending" and j.get("owner_gate") and j.get("mod") in waiting:
             g = chains(j)
             waiting[j["mod"]] = {k: v for k, v in waiting[j["mod"]].items() if not (set(v) & g)}
+    # The done history scan uses glob, which treats an unreadable directory as empty.
+    done_dir = qhome() / "done"
+    try:
+        with os.scandir(done_dir):
+            pass
+    except OSError as e:
+        return {STEVE_TAKEABLE_KEY: U("testq %s unreadable: %s" % (done_dir, e), unit)}
     # a check is drained when each of its chains ran DONE for the mod since the visit opened
     bad = list(ctx.get("steve_jobs_bad") or [])
     since = min(opened.values()) if opened else now - 7 * DAY

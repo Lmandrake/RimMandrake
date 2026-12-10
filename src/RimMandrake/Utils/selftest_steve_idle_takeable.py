@@ -427,11 +427,13 @@ def t_could_not_look_is_unmeasured():
         b[m].update(held=True, hold_unreadable=True)
     dispatch(b)
     cases.append(("the owner's hold unreadable", read("the owner's hold unreadable")))
-    reset()
-    dispatch(today())
     import shutil
-    shutil.rmtree(TMP / "testq" / "running")
-    cases.append(("the running dir unreadable", read("the running dir unreadable")))
+    for directory in ("running", "pending", "done"):
+        reset()
+        dispatch(today())
+        shutil.rmtree(TMP / "testq" / directory)
+        label = "the %s dir unreadable" % directory
+        cases.append((label, read(label)))
     reset()
     dispatch({"Pyrelands": entry(6, NOW - 3600, {})})     # FlowWorks at in_game, missing from the reading
     cases.append(("an in-game mod missing, none known", read("an in-game mod missing, none known")))
