@@ -470,6 +470,20 @@ def t_a_live_writer_writes_no_old_line_off_the_conductor():
     """Every §7 writer site, each writer live (LIVE): its record first, its old line only for a record to the Conductor
     or the user (handoff_record.old_line_owed)."""
     assert LIVE, "runs in the live pass"
+    shadow_write = HR.shadow_write
+    early_lines = []
+
+    def check_record_order(record, *args, **kwargs):
+        # Read before the real write. The fixtures use distinct texts in each log.
+        with open(os.environ["RM_CONDUCTOR_LOG"], encoding="utf-8") as f:
+            before = " ".join(f.read().split())
+        rec, result = shadow_write(record, *args, **kwargs)
+        if rec is not None and rec["to"] in HR.KEEPS_OLD_LINE:
+            text = " ".join(record["text"].split())
+            if text and text in before:
+                early_lines.append((rec["writer"], text))
+        return rec, result
+
     for fn in (t_work_bundle_other_lines_shadow_and_match_census,
                t_list_dispatch_lines_shadow_and_match_census,
                t_detached_helper_run_ends_and_clone_kept_match_census,
@@ -478,7 +492,9 @@ def t_a_live_writer_writes_no_old_line_off_the_conductor():
                t_lander_left_open_and_publish_watchdog_shadow_and_match_census,
                t_small_table1_writers_shadow_and_match_census):
         try:
-            fn()
+            with patch.object(HR, "shadow_write", side_effect=check_record_order):
+                fn()
+            assert not early_lines, "old line appeared before its handoff record: %r" % (early_lines,)
         except AssertionError as e:
             raise AssertionError("%s: %s" % (fn.__name__[2:], e))
 
