@@ -367,9 +367,12 @@ class Game(object):
         if tool == "jawa/damage":
             self.things[self.num(kw["thingId"])]["hp"] -= int(kw["amount"])
             return {}
-        if tool == "jawa/destroy_batch":
-            for i in [k for k, th in self.things.items() if th["def"] == R.GRASS and self.in_rect(th, kw["rects"])]:
-                del self.things[i]
+        if tool == "jawa/destroy_batch":   # rects ';'-joined; Plant (the default) takes the grass, Building the torches
+            cats = str(kw.get("categories") or "Plant")
+            defs = ([R.GRASS] if "Plant" in cats else []) + (["TorchLamp"] if "Building" in cats else [])
+            for rr in str(kw["rects"]).split(";"):
+                for i in [k for k, th in self.things.items() if th["def"] in defs and self.in_rect(th, rr)]:
+                    del self.things[i]
             return {}
         if tool == "jawa/thing_graphic":
             # the engine's drawn graphic: ember grass draws its baked look folder by stage (RM_RoofWitherLook), dead
@@ -466,7 +469,7 @@ def run(game, env=None):
 
     ns = types.SimpleNamespace(
         _teardown=lambda **k: (lambda fn: fn), _comp=lambda t, n, **k: Comp(n), _live=lambda t: True,
-        _independent=lambda t: None, _unmeasured=stop("UNMEASURED"), _fail=stop("FAIL"),
+        _independent=lambda t: None, _unmeasured=stop("UNMEASURED"), _fail=stop("FAIL"), _isolate=lambda t: None,
         _wait=lambda t, n, fast=None: game.advance(n), _note=lambda t, k, v: game.notes.append((k, v)),
         _load_registered_site=lambda t: (1, ""), _pad=pad, _rs=V._rs, _r6_ops_cells=V._r6_ops_cells,
         R6_PAD_WITHER=V.R6_PAD_WITHER, _ten_gate_on=lambda t: True, _extinguish=lambda t: None,

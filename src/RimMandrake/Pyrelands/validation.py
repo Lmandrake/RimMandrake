@@ -4178,6 +4178,7 @@ def _bite_until(t, victim, biter_kind, x, z, hediff=None, max_ticks=6000, clear_
 
 
 @suite.chain("flamefang_venom")
+@_teardown()
 def flamefang_venom(t):
     """Scene sc_flamefang_venom (bar flamefang_bite_carries_venom). A clean colonist, a manhunting RM_Flamefang beside
     it: once a bite connects RM_FlamefangVenom is present and its severity rises hour by hour for six hours, untreated.
@@ -4186,6 +4187,13 @@ def flamefang_venom(t):
     _pad(t, PAD_VENOM)
     x, z = PAD_VENOM
     _GEN["venom_unfed"] = FEED_EVERY    # the chain's first wait feeds every pawn (_venom_wait)
+    # SITE (0.3.0 visit 1, ArchBig, three runs): the fire clock's Burn reaches the fixture about tick 802,000, two days into
+    # the ten-day wait-out; its fires (2,420 on the map by tick 835,000, evidence/stall_probe.json) slowed a 2,500-tick
+    # safe_advance chunk from 1.7 s to 45 s, past the bridge's 60 s per call, and put a colonist off the map. The fire clock
+    # is no part of this bar (the venom). Holding fireClockEnabled alone did not stop it (venom_rep: the stall again at tick
+    # 818,961), so the suite's whole fire set is held off (_isolate: burn line, hawk spread, fire clock, burrow, furnace, as
+    # scorchfruit_fire_born holds it) for the chain and put back at teardown.
+    _isolate(t)
     with _comp(t, "flamefang_bite_injects_venom"):
         cid = _spawn_colonist(t, x, z)
         row = _pawn_row(t, cid, health=True)
@@ -5750,6 +5758,7 @@ EG_CHARGE_HOURS = 6          # ExplosiveGrowthSettings.chargeHours as shipped (s
 PLANT_REGROW_WET_OFF_ENV = "PYRE_PLANT_REGROW_WET_ROOTS_OFF"
 PLANT_REGROW_NO_RING_ENV = "PYRE_PLANT_REGROW_NO_RING"   # planted state: grazers may reach the patches
 PLANT_REGROW_SOAK_DRY_ENV = "PYRE_PLANT_REGROW_SOAK_DRY"   # planted state: bursts land on the patch that must show none
+PLANT_VENOM_SHORT_ENV = "PYRE_PLANT_VENOM_WAITOUT_SHORT"   # planted state: the wait-out's days cut to 2,500 ticks
 PLANT_VENOM_TEND_WRONG_ENV = "PYRE_PLANT_VENOM_TEND_WRONG_PATIENT"   # planted state: the tend lands on the untended patient
 
 
@@ -5889,8 +5898,10 @@ def _ten_flamefang_venom(t):
             if got:
                 cleared[day] = got
             # ten days on the site: every pawn, the drafted subject included, is fed each FEED_EVERY ticks (visit 3: a
-            # bystander starved; visit 4: the subject itself, fed only once a day, reached Starving inside day 2)
-            _venom_wait(t, TEN_DAY, stop_on=WAIT_OUT_STOP_ON)
+            # bystander starved; visit 4: the subject itself, fed only once a day, reached Starving inside day 2).
+            # Planted state known bad (PLANT_VENOM_SHORT_ENV): each "day" is 2,500 ticks, so the venom is still there at the
+            # tenth read and the row must FAIL.
+            _venom_wait(t, 2500 if os.environ.get(PLANT_VENOM_SHORT_ENV) else TEN_DAY, stop_on=WAIT_OUT_STOP_ON)
         if _live(t):
             _note(t, "untended venom severity each day until it goes (immunity unread)",
                   {"days": days, "diedOnDay": died, "newWoundsByDay": wounds, "flamefangsCleared": cleared,

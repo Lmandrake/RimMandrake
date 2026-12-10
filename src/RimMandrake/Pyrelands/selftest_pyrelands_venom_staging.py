@@ -362,6 +362,8 @@ class Game(object):
             return {"success": True, "pawns": [self.row(p, kw.get("includeHealth")) for p in self.pawns.values()
                                                if (p.alive or kw.get("includeCorpses"))
                                                and (kw.get("faction") != "player" or p.faction == "player")]}
+        if tool == "jawa/mod_settings_field":   # the chain holds fireClockEnabled off (read first, put back at teardown)
+            return {"success": True, "value": True}
         if tool == "jawa/get_defs":
             if kw.get("defs") == "HediffDef/%s" % VENOM:
                 return {"success": True, "defs": [{"defName": VENOM, "fields": {"lethalSeverity": VD["lethal"]}}]}
@@ -455,6 +457,9 @@ def run_scene(V, game):
 
         def bridge_call(self, tool, **kw):
             return game.call(tool, **kw)
+
+        def set_setting(self, type_name, values):   # the chain's fire-clock hold: nothing in this fake reads it
+            pass
 
         def _record(self, *a):
             pass

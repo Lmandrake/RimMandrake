@@ -515,8 +515,30 @@ def register(suite, V):
             return sum(1 for c in cells_of(rect) if rc.get(c) == "RoofConstructed")
         return sum(1 for c in cells_of(rect) if rc.get(c) not in (None, "", "None"))
 
+    def light(t, on):
+        """The room's TorchLamps stand only while a capture is taken. SITE (0.3.0 visit 1, ArchBig, rgd_rep2 and
+        rgd_rep2_plant): Ignition 0.3.0 throws sparks from every lit hearth (a def with CompFireOverlay, RM_EmberKernel
+        HearthSparkRate), and four torches standing among room A's dry grass lit it about 24,000 ticks in (48 then 123 fires,
+        A's 187 plants burned to 0). A torch beside dry grass is a real fire hazard, not this bar's; lit only for a capture,
+        none stands through the wither."""
+        g = state["geo"]
+        if on:
+            t.bridge_call("jawa/spawn_batch", ops=";".join("TorchLamp:%d,%d" % c for c in g["lamps"]))
+            for lamp in V._things(t, "TorchLamp", V._rs(g["A"]), limit=20):
+                t.bridge_call("jawa/thing_refuel", thingId=lamp["id"], amount=100)
+            V._wait(t, 2)   # the glow grid takes the new lights on the next tick
+        else:
+            t.bridge_call("jawa/destroy_batch", rects=";".join("%d,%d,1,1" % c for c in g["lamps"]), categories="Building")
+
     def shot(t, label):
         g = state["geo"]
+        light(t, True)
+        try:
+            return _shot(t, label, g)
+        finally:
+            light(t, False)
+
+    def _shot(t, label, g):
         if CAL_CELLS and not state.get("zoomProbe"):   # learns the zoom on a rect that fits; never judged, never listed
             state["zoomProbe"] = t.screenshot(name="rgd_zoomprobe", rect=calibration_rect(g["A"]), ppc=V.R6_PLAY_PPC)
         glow = t.bridge_call("jawa/glow_at", rect=V._rs(g["A"]))
@@ -584,6 +606,12 @@ def register(suite, V):
             if not pl["cutBeforeCrumble"] or nums["remainsDef"] != DEAD:
                 V._unmeasured(t, "the scene's clock does not fit the shipped numbers: %r, remainsDef %r" % (pl, nums["remainsDef"]))
             state["gate"] = V._ten_gate_on(t)
+            # SITE (0.3.0 visit 1, ArchBig): 138 fires in the scene on the rebuilt registered site, and a colonist downed by
+            # smoke: the fire clock's Burn (about two days after the site's start, evidence/stall_probe.json: 2,420 fires by
+            # tick 835,000) arrives during the wither. No fire switch is part of this bar: the suite's fire set is held off
+            # (V._isolate, as scorchfruit_fire_born holds it; fireClockEnabled alone left 110 fires, rgd_rep_plant), put back at
+            # teardown.
+            V._isolate(t)
             t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
             V._extinguish(t)
             V._open_ground(t, g["scene"], margin=2)
@@ -622,6 +650,7 @@ def register(suite, V):
                 if len(lamps) != len(LAMPS) or not sub:
                     V._unmeasured(t, "the room is not staged: %d lamps of %d, subject %r" % (len(lamps), len(LAMPS),
                                                                                              bool(sub)))
+            light(t, False)   # staged and counted; from here a torch stands only for a capture
             shot(t, "roofed")
         V._independent(t)
         with V._comp(t, "roofed_grass_withers_unevenly"):
