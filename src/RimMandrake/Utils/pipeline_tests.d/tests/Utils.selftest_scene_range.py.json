@@ -1,0 +1,1 @@
+{"test":"src/RimMandrake/Utils/selftest_scene_range.py","seconds":1,"inputs":["src/RimMandrake/Utils/scene_range.py","src/RimMandrake/Utils/range_live.py","src/RimMandrake/Utils/scene.py","src/RimMandrake/rimflow/report_cards.py","design/specs/2026-12-10-quiet-range/boundary.md"]}

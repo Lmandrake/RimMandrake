@@ -73,7 +73,7 @@ More traps for this section: [references/traps.md](references/traps.md) § This 
 The bridge answers Python in milliseconds. Each call that *you* issue as the model is a slow, costly round trip. So
 **do not hand-drive the bridge call-by-call.**
 
-- Put the sequence into `stage_review.py`, or into a script beside it, with a flag for your case.
+- For ad hoc visual review, put the sequence into `stage_review.py` or a script beside it.
 - Run the script once. Spend your turn on the result: LOOK at it.
 - A biome review is ~50 bridge calls. Those calls make one Python invocation and one screenshot to read, not fifty turns
   of yours.
@@ -88,12 +88,11 @@ For example, build a new `--two-pass`, a `--biome` preset, or a batch mode that 
 Do not crank such work by hand. The signal is this: you are about to issue the same three bridge calls a third time. Put
 them behind a flag instead.
 
-**A scene for a mechanism mod comes from the mod's own proof script**, never staged by hand. Use the script's
-`prepare_site`, its dry plot (a plot with no water source beside it) and its control cases. The reason: a hand-staged
-scene shows something that the proof never reproduces. Then the user judges a scene that nobody can rebuild.
-
-- Validate the site in the script first (water/source margin:
-  `skills/live-debugging-proof-harness/references/lightspeed-authoring.md` §4).
+For a pipeline mechanism scene, take the review from its rehearsed bay in the shared
+range (`RM_Range_<Mod>`). Check the fingerprint and run the null interval after
+loading before taking a reading or capture. Rebuild and rehearse a stale range.
+See `skills/rimworld-load-round/SKILL.md` § Quiet range saves for the commands.
+Keep the scene's site checks and control cases in its shared-library scene module.
 - Before the capture, pause, verify the pause, and read the state of the subject back.
 - To capture pawns after you step time, use `settled_shot` (`rimbench/shotsettle.py`, §2).
 
@@ -119,7 +118,7 @@ scene contract.
 ## The helper does the whole clean-stage in one call
 
 `src/RimMandrake/Utils/stage_review.py` composes every step below, with the read-backs and the traps already handled.
-Prefer the helper. Make manual calls only when a scene needs something that the helper does not cover.
+Use the helper for ad hoc visual reviews. Pipeline scenes use the shared quiet range.
 
 ```bash
 # art review — animals SPACED in a legible row on verified grass, shot + save:
@@ -365,7 +364,7 @@ A keeper save records its mod list, and the game refuses a load that misses any 
 
 ## 7. Reset cadence for a biome-by-biome campaign
 
-When you test every biome in turn, the reset rule is simple (the user, 2026-09-17):
+Use this reset cadence for ad hoc biome reviews (the user, 2026-09-17).
 
 - **If you changed files** (a def, a biome XML, an assembly): the running game holds the old defs in memory. A deploy to
   the Mods folder is not enough on its own. **Restart the game**, so that it parses the files at startup, then re-stage.

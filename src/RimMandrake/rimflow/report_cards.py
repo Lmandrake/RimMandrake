@@ -335,6 +335,12 @@ def fast_add_check(root, mod, check):
     return bool(isinstance(row, dict) and row.get("fast_add"))
 
 
+def rehearsal_read(root, mod, plan):
+    """Current saved range and rehearsal; never infer completeness from a live verdict."""
+    import range_live
+    return range_live.read_gate(root, mod, plan)
+
+
 def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None, fx_built=None):
     """The gate read on the clone now (impure; fx_* are a test's planted readers). fast_add None: read from the check's
     test-table row. A mod that does not read BUILT (mod_built.py) refuses the gate before the cards, except a fast
@@ -355,6 +361,15 @@ def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None
     except Exception as e:          # noqa: BLE001
         plan = {"state": CNL, "why": ["%s: %s" % (type(e).__name__, e)]}
     g = live_card_gate(states, plan, mod, fast_add, check)
+    if g["state"] == GATE_OPEN:
+        try:
+            rehearsal = rehearsal_read(root, mod, plan)
+        except Exception as exc:
+            rehearsal = {"state": CNL, "why": ["rehearsal unread: %s" % exc]}
+        if rehearsal.get("state") != "OK":
+            g = {"state": GATE_REFUSED if rehearsal.get("state") == "REFUSED" else CNL,
+                 "why": rehearsal.get("why") or ["rehearsal unread"],
+                 "path": rehearsal.get("path") or "read the range rehearsal again"}
     if built is None or built.get("state") == MB.BUILT:
         return g
     line = MB.summary(built, mod)

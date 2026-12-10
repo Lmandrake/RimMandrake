@@ -1,0 +1,183 @@
+{
+  "mod": "UtilityCreatures",
+  "version": "0.1.0",
+  "base": "fresh:quicktest",
+  "null_ticks": 250,
+  "defs": [
+    "DesignationDef/HarvestPlant",
+    "DesignationDef/RM_DigCanal",
+    "JobDef/RM_DigCanalJob",
+    "JobDef/RM_DigPitAnimal",
+    "JobDef/RM_FellTreeAnimal",
+    "JobDef/RM_MineRockAnimal",
+    "JobDef/RM_PlantSaplingAnimal",
+    "JobDef/RM_RefillPitAnimal",
+    "NeedDef/Food",
+    "NeedDef/RM_Thirst",
+    "NeedDef/Rest",
+    "PawnKindDef/Colonist",
+    "PawnKindDef/Megavole",
+    "PawnKindDef/Muffalo",
+    "PawnKindDef/RM_UtilityDigger",
+    "PawnKindDef/RM_UtilityFeller",
+    "TerrainDef/RM_Channel_Deep",
+    "TerrainDef/RM_Channel_Empty",
+    "TerrainDef/RM_Channel_Mid",
+    "TerrainDef/RM_Channel_Superdeep",
+    "TerrainDef/Sand",
+    "TerrainDef/Soil",
+    "TerrainDef/TileGranite",
+    "ThingDef/BlocksGranite",
+    "ThingDef/ChoppedStump",
+    "ThingDef/ChunkGranite",
+    "ThingDef/Fence",
+    "ThingDef/FenceGate",
+    "ThingDef/Granite",
+    "ThingDef/Megavole",
+    "ThingDef/Muffalo",
+    "ThingDef/PenMarker",
+    "ThingDef/Plant_Berry",
+    "ThingDef/Plant_Grass",
+    "ThingDef/Plant_TallGrass",
+    "ThingDef/Plant_TreeBirch",
+    "ThingDef/Plant_TreeOak",
+    "ThingDef/Plant_TreePine",
+    "ThingDef/Plant_TreePoplar",
+    "ThingDef/RM_Gravel",
+    "ThingDef/RM_Shovel",
+    "ThingDef/RM_UtilityDigger",
+    "ThingDef/RM_UtilityFeller",
+    "ThingDef/Steel",
+    "ThingDef/Wall",
+    "ThingDef/WoodLog",
+    "TrainableDef/Obedience",
+    "TrainableDef/RM_Train_ClearTrees",
+    "TrainableDef/RM_Train_DigPit"
+  ],
+  "scenes": [
+    {
+      "name": "command_yard",
+      "runs": [
+        "sc_command_yard",
+        "T_SPEED_READING"
+      ],
+      "bars": [
+        "inv_two_new_species",
+        "two_beasts",
+        "inv_training_directs",
+        "trained_command",
+        "inv_drag_command_one_area",
+        "inv_cutter_ordered_cut",
+        "clear_trees",
+        "inv_digger_ordered_pit",
+        "dig_pit",
+        "inv_exceptional_at_task",
+        "inv_refuse_at_click",
+        "refused_at_drag",
+        "inv_interrupted_dropped",
+        "given_up"
+      ],
+      "module": "src/RimMandrake/UtilityCreatures/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        39,
+        39
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": true
+    },
+    {
+      "name": "left_to_nature",
+      "runs": [
+        "sc_left_to_nature",
+        "T_RATE_READING"
+      ],
+      "bars": [
+        "inv_digger_own_digging",
+        "digger_nature",
+        "inv_digger_backfills",
+        "inv_cutter_own_behaviour",
+        "feller_nature",
+        "inv_feller_replants",
+        "inv_pen_contains_habit",
+        "pen_holds"
+      ],
+      "module": "src/RimMandrake/UtilityCreatures/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        43,
+        43
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "whole_season",
+      "runs": [
+        "sc_whole_season",
+        "T_LOG_CLEAN"
+      ],
+      "bars": [
+        "whole_utility"
+      ],
+      "module": "src/RimMandrake/UtilityCreatures/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        39,
+        39
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": true
+    },
+    {
+      "name": "settings_page",
+      "runs": [
+        "LIVE_SETTINGS_PAGE"
+      ],
+      "bars": [
+        "inv_mod_settings",
+        "settings"
+      ],
+      "module": "src/RimMandrake/UtilityCreatures/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    }
+  ]
+}

@@ -49,15 +49,47 @@ So the job has two halves, and you owe both:
 `rimworld-debug-testing` and `rimworld-start-prep` are not registered. Read them by path:
 `skills/rimworld-debug-testing/SKILL.md` and `skills/rimworld-start-prep/SKILL.md`.
 
-## The anatomy of a proof
+## Quiet range rehearsal
+
+Move each mod's live tests to the shared scene library and range when that mod
+next reaches a live visit. The port is complete when its scenes have been
+rehearsed on that range. Give each bar its own reading and reuse a bay for
+related bars when the readings can decide them separately.
+
+In `design/concepts/<Mod>/version/range.json`, set `mod`, positive `null_ticks`
+and `scenes`. Declare the held Defs in `defs` as `DefType/defName`. Each scene
+sets `name`, `bars`, `module`, `size` (width and height), `disturbs` and
+`interferers`. Use `reads_needs` when the scene reads a pawn need.
+Disturbances are `fire`, `smoke`, `wind`, `weather`, `time`, `temperature`,
+`explosion`, `liquid` and `none` (alone). Fire, smoke and explosion get
+separate bays with firebreaks. For interferer names see `skills/rimbridge/SKILL.md`
+§ Map authoring.
+
+At build stage, run `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`
+on a free game running the mod's small list. The shared program calls the
+module's `stage(session, bay)` for new bays, confirms the save before scene acts, and
+calls `read(session, staged)`. Return JSON-serializable staged state from
+`stage` and a mapping from bar ID to `value` and `evidence` from `read`.
+The record gives each bar's reading and each scene's staging and reading wall time.
+A FAIL reading can complete a rehearsal. Rehearsal checks the scene and gives
+no mod verdict. Where cheap, rehearse a planted fault to see a red reading.
+
+The program takes a null run before staging, before saving and after each load.
+A failed null run stops rehearsal with a SITE fault. The census checks for
+fire, hostiles, downed pawns, new things, errors and weather changes.
+Let the census see those conditions before any clearing.
+`report_cards.py live-gate <Mod>` requires complete rehearsals for all planned
+scenes on the current saved range. Use the commands in
+`skills/rimworld-load-round/SKILL.md` § Quiet range saves.
+
+## The anatomy of an existing proof harness
 
 The worked examples are these two scripts (row counts as of 2026-10-11):
 
 - `src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py` (105 rows);
 - `src/RimMandrake/FlowWorks/northstar/proof_hose.py` (66 rows).
 
-Their shared harness is `src/RimMandrake/Utils/validation_core.py`. Copy the shape of the two scripts. Reuse
-`validation_core`. Do not write a third harness.
+These scripts share `src/RimMandrake/Utils/validation_core.py`. Reuse its read-back and diagnostic helpers when porting a scene to the shared range.
 
 ```
 0. offline gate (WSL python3)  selftests, C# SelfTest, the scene catalog -> JSON; any red refuses to go live
@@ -249,8 +281,7 @@ raider (step 1) skips that patch, so step 1 shows nothing about the patch.
 
 ## Sites, clearing, calm
 
-The user's full list will not leave a map alone. Each block starts by making its site independent of the map. Then the
-block **reads the site back**:
+In an existing proof harness outside the quiet range, each block prepares its site and reads it back.
 
 - **Re-calm before every block**, not once per run.
   - Wild animals respawn after a one-off non-colonist sweep. A predator downed two colonists in the middle of a run.

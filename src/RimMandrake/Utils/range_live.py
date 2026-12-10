@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Build/rehearse a mod's saved quiet range on a named free game.
+
+  range_live.py rehearse UtilityCreatures --game Steve1
+  range_live.py check UtilityCreatures
+  range_live.py unrun UtilityCreatures --why 'game has another mod list'
+  range_live.py plant-fire Ignition --game Steve1
+
+Scene modules expose stage(session, bay) and read(session, staged), with separate
+readings for every bar. UNRUN never satisfies live-gate. No mod verdict is written.
+"""
+import argparse
+import importlib.util
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import scene_range as R
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE.parent / 'rimflow'))
+
+
+def config(root, mod):
+    import re
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', mod):
+        raise R.RangeFault('invalid mod name: ' + mod)
+    path = Path(root) / 'design' / 'concepts' / mod / 'version' / 'range.json'
+    return R.validate(json.loads(path.read_text(encoding='utf-8')))
+
+
+def input_hash(root, mod, spec):
+    """Hash repository inputs, including patches and assemblies of small-list local mods."""
+    import scene
+    root = Path(root)
+    base = root / 'design' / 'concepts' / mod / 'version'
+    paths = {base / name for name in ('range.json', 'live_plan.md', 'locked_bars.json')}
+    small = base / 'small_list.json'
+    paths.add(small)
+    # Def XML and source stamps: another local mod can patch a held def or its policy.
+    paths.update((root / 'src').rglob('*.xml'))
+    paths.update((root / 'src').rglob('*.srchash'))
+    for row in spec['scenes']:
+        module = root / row['module']
+        paths.add(module)
+        imports = scene.scene_imports(str(module), str(root))
+        paths.update(Path(p) for p in imports[0])
+        if imports[2]:
+            raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
+    paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py'))
+    paths.add(root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools' / 'JawaBenchRangeTools.cs')
+    # Stable logical names, so two clones read the same fingerprint.
+    import hashlib
+    h = hashlib.sha256()
+    for path in sorted(paths):
+        h.update(path.relative_to(root).as_posix().encode())
+        h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def record_path(mod):
+    return R.record_dir(mod) / 'rehearsal.json'
+
+
+def read_gate(root, mod, plan=None):
+    command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod
+    try:
+        spec = config(root, mod)
+        import live_plan
+        scenarios = live_plan.parse((Path(root) / 'design' / 'concepts' / mod / 'version' / 'live_plan.md').read_text(encoding='utf-8'))['scenarios']
+        actual = {row['name']: set(row['bars']) for row in scenarios}
+        declared = {row['name']: set(row['bars']) for row in spec['scenes']}
+        if actual != declared:
+            return dict(state='REFUSED', why=['range scene bars differ from the live plan'], path=command)
+        if plan is not None:
+            names = set((plan.get('runs') or {}).values())
+            if names != {s['name'] for s in spec['scenes']}:
+                return dict(state='REFUSED', why=['range scenes differ from the live plan'], path=command)
+        current = input_hash(root, mod, spec)
+        record = json.loads(record_path(mod).read_text(encoding='utf-8'))
+        reading = R.record_reading(record, spec, current)
+        if reading['state'] == 'OK':
+            import hashlib
+            import game_paths
+            saved = record['saved']
+            path = saved.get('path')
+            if not path:
+                raise R.RangeFault('the saved range has no file path')
+            native = path if os.name == 'nt' else game_paths.win_to_wsl(path)
+            if hashlib.sha256(Path(native).read_bytes()).hexdigest() != saved.get('sha256'):
+                return dict(state='REFUSED', why=['the range save changed; rehearse again'], path=command)
+        reading['path'] = command
+        return reading
+    except FileNotFoundError as exc:
+        return dict(state='REFUSED', why=['range or rehearsal absent: ' + str(exc)], path=command)
+    except (OSError, ValueError, TypeError, AttributeError, R.RangeFault) as exc:
+        return dict(state='COULD NOT LOOK', why=['range could not be read: ' + str(exc)], path=command)
+
+
+class LibraryDriver:
+    def __init__(self, session, spec):
+        self.s, self.spec = session, spec
+        self.modules = {}
+        self.loaded_defs = None
+        self.log_seen = {}
+        self.expected_pins = None
+
+    def call(self, tool, **args):
+        out = self.s._look(tool, **args)
+        if not isinstance(out, dict) or out.get('success') is False or out.get('error'):
+            raise R.RangeFault('%s: %s' % (tool, out))
+        return out
+
+    def build(self, bays):
+        import stage_map
+        info = self.call('jawa/map_info')
+        width, height = int(info['sizeX']), int(info['sizeZ'])
+        if any(b['rect'][0] + b['rect'][2] + b['firebreak'] >= width or
+               b['rect'][1] + b['rect'][3] + b['firebreak'] >= height for b in bays):
+            raise R.RangeFault('range bays do not fit %sx%s; make a larger test map' % (width, height))
+        # This is the disposable current test map, held by scene.open. Canonical saves are refused there.
+        class Client:
+            def call(_self, tool, args, check=False): return self.call(tool, **args)
+        stage_map.empty_map(Client(), width, height, lambda line: None)
+        self.call('jawa/set_roof_batch', ops='none:0,0,%d,%d' % (width, height))
+        for bay in bays:
+            x, z, w, h = bay['rect']
+            ops = ['Wall:%d,%d,%d,1' % (x, z, w),
+                   'Wall:%d,%d,%d,1' % (x, z+h-1, w),
+                   'Wall:%d,%d,1,%d' % (x, z+1, h-2),
+                   'Wall:%d,%d,1,%d' % (x+w-1, z+1, h-2)]
+            self.call('jawa/build_batch', ops=';'.join(ops), stuff=bay['wall'], faction='none')
+        self.call('jawa/map_commit')
+        self.loaded_defs = self.defs()
+
+    def defs(self):
+        names = sorted(set(self.spec.get('defs', [])) | {'TerrainDef/Granite_Rough', 'ThingDef/Wall', 'ThingDef/BlocksGranite'})
+        values = []
+        for at in range(0, len(names), 100):
+            out = self.call('jawa/get_defs', defs=';'.join(names[at:at+100]), deep=True, limit=100)
+            if out.get('notFound') or len(out.get('defs', [])) != len(names[at:at+100]) or any(row.get('found') is not True for row in out.get('defs', [])):
+                raise R.RangeFault('held range defs could not be read: ' + str(out.get('notFound')))
+            values.extend(out['defs'])
+        return R.fingerprint([], values)
+
+    def load(self, save):
+        import scene
+        expected = self.loaded_defs
+        if self.s._insession:
+            self.s._end_hand('close', self.s.id)
+            self.s._insession = False
+        self.s._load({'did': []}, save, self.s._receipt('range.load'))
+        self.s._settle({'did': []}, save)
+        self.s._arm({'did': []}, self.s.contract, self.s._receipt('range.rearm'))
+        actual = self.defs()
+        if expected and actual != expected:
+            raise R.RangeFault('range loaded def fingerprint is stale; rebuild the range')
+        self.loaded_defs = actual
+
+    def quiet(self, scene=None):
+        disturbances = set((scene or {}).get('disturbs', []))
+        out = self.call('jawa/range_environment', action='arm', time='time' not in disturbances,
+                        temperature='temperature' not in disturbances)
+        self.expected_pins = ('time' not in disturbances, 'temperature' not in disturbances)
+        if out.get('timePinned') != ('time' not in disturbances) or out.get('temperaturePinned') != ('temperature' not in disturbances):
+            raise R.RangeFault('range environment pins did not read back')
+        ps = self.call('jawa/list_pawns', limit=10000).get('pawns')
+        if not isinstance(ps, list):
+            raise R.RangeFault('cast needs census unread')
+        spec = dict(profile='standard', version=1, clear=False, weather='Clear')
+        if 'weather' in disturbances:
+            spec['except'] = 'weather'
+        if not (scene or {}).get('reads_needs'):
+            spec['holdNeeds'] = ','.join(str(p['id']) for p in ps)
+        else:
+            spec['except'] = ','.join(filter(None, [spec.get('except'), 'needs_hold']))
+        calm = self.call('jawa/calm_profile', action='arm', driver=self.s.id, spec=json.dumps(spec))
+        if calm.get('success') is not True:
+            raise R.RangeFault('calm profile unread')
+
+    def snapshot(self):
+        if self.expected_pins is not None:
+            pins = self.call('jawa/range_environment', action='read')
+            if (pins.get('timePinned'), pins.get('temperaturePinned')) != self.expected_pins:
+                raise R.RangeFault('SITE: range environment pin expired or failed')
+        things = self.call('jawa/list_things', limit=100000)
+        if things.get('isCompleteList') is not True:
+            raise R.RangeFault('range thing census truncated')
+        pawns = self.call('jawa/list_pawns', limit=10000)
+        hostile = self.call('jawa/list_pawns', faction='hostile', limit=10000)
+        weather = self.call('jawa/weather_get')
+        log = self.call('jawa/drain_log', errorsOnly=True, limit=1000)
+        if not isinstance(pawns.get('pawns'), list) or not isinstance(log.get('messages'), list):
+            raise R.RangeFault('range pawn or error census unread')
+        errors = []
+        for row in log['messages']:
+            key = row.get('type', '') + ':' + row.get('text', '')
+            count = row.get('repeats', 1)
+            if count > self.log_seen.get(key, 0): errors.append(key)
+            self.log_seen[key] = count
+        current_weather = weather.get('currentWeather') or weather.get('weather')
+        if isinstance(current_weather, dict):
+            current_weather = current_weather.get('current')
+        if weather.get('readErrors'):
+            raise R.RangeFault('weather read errors: ' + str(weather['readErrors']))
+        if not isinstance(current_weather, str):
+            raise R.RangeFault('range weather unread: ' + str(weather))
+        return dict(fires=[t['id'] for t in things['things'] if t.get('def') == 'Fire'],
+                    things=[t['id'] for t in things['things']], hostiles=[p['id'] for p in hostile['pawns']],
+                    downed=[p['id'] for p in pawns['pawns'] if p.get('downed')], errors=errors, weather=current_weather)
+
+    def advance(self, ticks):
+        out = self.call('jawa/safe_advance', ticks=ticks, timeoutMs=120000)
+        if out.get('state') != 'done':
+            raise R.RangeFault('SITE: null interval stopped: ' + str(out))
+
+    def save(self, save):
+        self.call('rimworld/pause_game', pause=True)
+        self.call('rimworld/save_game', saveName=save)
+        digest, why = self.s._fixture_sha(save)
+        if not digest:
+            raise R.RangeFault('saved range not readable: ' + str(why))
+        return dict(save=save, confirmed=True, sha256=digest, defs=self.loaded_defs, path=str(Path(self.s._saves) / (save + '.rws')))
+
+    def module(self, scene):
+        name = scene['name']
+        if name not in self.modules:
+            path = ROOT / scene['module']
+            module_spec = importlib.util.spec_from_file_location('range_scene_' + name, path)
+            module = importlib.util.module_from_spec(module_spec)
+            module_spec.loader.exec_module(module)
+            self.modules[name] = module
+        return self.modules[name]
+
+    def stage(self, scene, bay):
+        data = self.module(scene).stage(self.s, bay)
+        return dict(data=data, aliases=dict(self.s._aliases))
+
+    def read(self, scene, staged):
+        import scene_names
+        self.s._aliases.update(staged['aliases'])
+        if staged['aliases']:
+            scene_names._bind(self.s, self.s._receipt('range.bind'), list(staged['aliases']))
+        return self.module(scene).read(self.s, staged['data'])
+
+    def close(self):
+        try: self.call('jawa/range_environment', action='release')
+        finally: self.call('jawa/calm_profile', action='leave', driver=self.s.id)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('verb', choices=['rehearse', 'visit', 'check', 'unrun', 'plant-fire'])
+    ap.add_argument('mod')
+    ap.add_argument('--game')
+    ap.add_argument('--why')
+    ap.add_argument('--scene', help='visit only this scenario of the saved range')
+    args = ap.parse_args(argv)
+    command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game %s' % (args.mod, args.game or '<free-game>')
+    try:
+        if args.verb == 'check':
+            out = read_gate(ROOT, args.mod)
+            print(json.dumps(out, indent=2))
+            return 0 if out['state'] == 'OK' else 1
+        spec = config(ROOT, args.mod)
+        current = input_hash(ROOT, args.mod, spec)
+        path = record_path(args.mod)
+        if args.verb == 'unrun':
+            out = dict(state='UNRUN', command=command, why=args.why or 'no rehearsal was run', fingerprint=current,
+                       scenes={s['name']: dict(state='UNRUN', command=command, bars=s['bars']) for s in spec['scenes']})
+            R.atomic_record(path, out)
+            print(json.dumps(out, indent=2))
+            return 0
+        if not args.game:
+            ap.error('--game names the free game')
+        if args.verb == 'visit':
+            import report_cards
+            gate = report_cards.live_gate(str(ROOT), args.mod)
+            if gate['state'] != report_cards.GATE_OPEN:
+                raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
+        import scene
+        previous = json.loads(path.read_text()) if path.exists() else None
+        fresh = not previous or previous.get('fingerprint') != current or not previous.get('saved', {}).get('confirmed')
+        empty_save = 'RM_Range_' + args.mod + '_EMPTY'
+        if fresh and args.verb == 'visit':
+            raise R.RangeFault('saved range is stale or absent; rehearse before visiting')
+        if fresh:
+            import stage_map
+            bays = R.layout(spec['scenes'])
+            size = max(max(b['rect'][0] + b['rect'][2] + b['firebreak'],
+                           b['rect'][1] + b['rect'][3] + b['firebreak']) for b in bays) + R.FIREBREAK
+            if stage_map.outer(['make', args.game, '--kind', 'settlement', '--size', str(size), '--save', empty_save]):
+                raise R.RangeFault('the empty stage map could not be made')
+        base = empty_save if fresh else previous['save']
+        # Open without a destructive calm: a pre-existing fault remains observable.
+        with scene.open(args.game, needs={'mods': [args.mod], 'map': base}) as session:
+            driver = LibraryDriver(session, spec)
+            # Invalidate the old complete record before any live action.
+            if args.verb != 'visit':
+                R.atomic_record(path, dict(state='INCOMPLETE', command=command, fingerprint=current))
+            try:
+                if args.verb == 'visit':
+                    driver.loaded_defs = previous['saved'].get('defs')
+                    out = R.visit(driver, spec, current, previous, args.scene)
+                elif args.verb == 'plant-fire':
+                    R.prepare(driver, spec, None, current)
+                    bay = R.layout(spec['scenes'])[0]['rect']
+                    driver.call('jawa/map_fire', action='start', rect='%d,%d,1,1' % (bay[0]+2, bay[1]+2), fireSize=1.0)
+                    out = R.null_run(driver, spec['null_ticks'])
+                else:
+                    out = R.rehearse(driver, spec, current, previous)
+                out.update(game=args.game, command=command)
+                R.atomic_record(path.with_name('visit.json') if args.verb == 'visit' else path, out)
+                print(json.dumps(out, indent=2))
+                return 0 if out['state'] in ('COMPLETE', 'SITE') and (args.verb == 'plant-fire' or out['state'] == 'COMPLETE') else 1
+            finally:
+                driver.close()
+    except Exception as exc:
+        # A bridge or missing tool is UNRUN, never a fabricated null success.
+        out = dict(state='UNRUN', command=command, why=type(exc).__name__ + ': ' + str(exc),
+                   scenes={row['name']: dict(state='UNRUN', command=command, bars=row['bars'])
+                           for row in (locals().get('spec') or {}).get('scenes', [])})
+        R.atomic_record(record_path(args.mod).with_name('visit.json') if args.verb == 'visit' else record_path(args.mod), out)
+        print(json.dumps(out, indent=2))
+        return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

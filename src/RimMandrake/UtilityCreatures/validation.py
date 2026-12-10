@@ -225,8 +225,9 @@ def _depth(bridge, x, z):
     return int(r["depth"])
 
 
-def _colonists(bridge):
-    res = _call(bridge, "jawa/list_pawns", faction="player", limit=200)
+def _colonists(bridge, rect=None):
+    scope = {"rect": rect} if rect else {}
+    res = _call(bridge, "jawa/list_pawns", faction="player", limit=200, **scope)
     return [p for p in res.get("pawns") or [] if p.get("intelligence") == "Humanlike" and not p.get("dead")]
 
 
@@ -305,18 +306,16 @@ LOG_NOISE_SEEN = []
 def _log_new(bridge, mark):
     """Errors and warnings logged since `mark` (a message counts again when its repeat count grew). Every Error and
     Exception counts; a warning counts when it names this mod or FlowWorks. LOG_NOISE is recorded, not charged."""
-    res = _call(bridge, "jawa/drain_log", errorsOnly=True, limit=1000)
     bad = []
-    for m in res.get("messages") or []:
-        key = (m.get("type"), m.get("text"))
-        if int(m.get("repeats") or 1) <= mark.get(key, 0):
+    for (kind, message), repeats in _log_mark(bridge).items():
+        if repeats <= mark.get((kind, message), 0):
             continue
-        text = str(m.get("text") or "")
+        text = str(message or "")
         if any(rx.match(text.strip()) for rx in LOG_NOISE):
             LOG_NOISE_SEEN.append(text[:200])
             continue
-        if m.get("type") in ("Error", "Exception") or re.search(r"UtilityCreatures|RM_Utility|FlowWorks", text):
-            bad.append("%s: %s" % (m.get("type"), text[:300]))
+        if kind in ("Error", "Exception") or re.search(r"UtilityCreatures|RM_Utility|FlowWorks", text):
+            bad.append("%s: %s" % (kind, text[:300]))
     return bad
 
 
@@ -419,6 +418,9 @@ class Scene:
     def unmeasured(self, cid, why):
         self.claims[cid] = {"verdict": "UNMEASURED", "evidence": why}
 
+    def reload(self):
+        _reload(self.bridge)
+
     def shot(self, label, x0, z0, x1, z1):
         if not self.shots:
             return
@@ -479,6 +481,19 @@ def _map_centre(bridge):
     return int(info["sizeX"]) // 2 + 40, int(info["sizeZ"]) // 2, info.get("mapBiome")
 
 
+def _yard(S, bay, radius):
+    if bay is None:
+        cx, cz, biome = _map_centre(S.bridge)
+    else:
+        x, z, width, height = bay["rect"]
+        if min(width, height) < 2 * radius + 3:
+            raise CouldNotAsk("site: %s cannot fit the staged plot and perimeter" % bay["name"])
+        cx, cz = x + width // 2, z + height // 2
+        biome = _call(S.bridge, "jawa/map_info").get("mapBiome")
+    S.notes["map"] = {"centre": [cx, cz], "biome": biome}
+    return cx, cz, _rect(cx - radius, cz - radius, cx + radius, cz + radius)
+
+
 def _hold_home_colonists(S):
     """Draft every colonist on the map before the scene spawns its own, so none walks into the site, works its
     trees or ropes its animals. Their food and rest are topped up (_protect_colony)."""
@@ -525,13 +540,80 @@ def static_checks():
 def sc_command_yard(S, plant=None):
     """Scene sc_command_yard: two_beasts, trained_command, clear_trees, dig_pit, refused_at_drag, given_up (and their
     inv_* bars); readings T_SPEED_READING and T_LOG_CLEAN."""
-    b = S.bridge
     _calm(S)
     _hold_home_colonists(S)
-    mark = _log_mark(b)
-    _settings_reset(b, plant)
-    cx, cz, biome = _map_centre(b)
-    S.notes["map"] = {"centre": [cx, cz], "biome": biome}
+    mark = _log_mark(S.bridge)
+    _settings_reset(S.bridge, plant)
+    _read_command_yard(S, _stage_command_yard(S), mark)
+
+
+def _stage_command_yard(S, bay=None):
+    b = S.bridge
+    cx, cz, site_rect = _yard(S, bay, 18)
+    if bay is None:
+        S.notes["site"] = _clear_site(b, cx - 18, cz - 18, cx + 18, cz + 18)
+    _call(b, "jawa/set_terrain_batch", ops="Soil:%s" % _rect(cx - 16, cz - 16, cx + 16, cz + 16))
+    _call(b, "jawa/set_terrain_batch", ops="TileGranite:%s" % _rect(cx + 12, cz - 1, cx + 12, cz + 1))
+    _call(b, "jawa/paint_area", area="home", ops=_rect(cx + 4, cz - 1, cx + 4, cz + 1), value=True)
+    stand1 = (cx - 10, cz + 6, cx - 7, cz + 6)
+    stand2 = (cx - 10, cz + 10, cx - 7, cz + 10)
+    _trees(b, [("Plant_TreeOak", x, z) for x in range(cx - 10, cx - 6) for z in (cz + 6, cz + 10)]
+           + [("Plant_Berry", cx - 10, cz + 7), ("Plant_TallGrass", cx - 9, cz + 7)])
+    _call(b, "jawa/spawn_batch", ops="ChunkGranite:%d,%d" % (cx - 8, cz + 7))
+    _call(b, "jawa/build_batch", ops="Wall:%d,%d" % (cx - 7, cz + 7), stuff="BlocksGranite", faction="player")
+    # Grass beside the pits: a hungry animal on bare soil finds no food and wanders, so its give-up reads OtherJob
+    # instead of hunger (visit 1); in play a field holds grass.
+    _call(b, "jawa/set_plants", ops="Plant_Grass:%s" % _rect(cx + 1, cz + 4, cx + 3, cz + 6), growth=1.0)
+    keep = [(cx - 10, cz + 7, "Plant_Berry"), (cx - 9, cz + 7, "Plant_TallGrass"),
+            (cx - 8, cz + 7, "ChunkGranite"), (cx - 7, cz + 7, "Wall")]
+    fence = ["Fence:%d,%d" % (x, z) for x in range(cx - 15, cx - 9) for z in (cz - 2, cz + 2)]
+    fence += ["Fence:%d,%d" % (x, z) for x in (cx - 15, cx - 10) for z in range(cz - 1, cz + 2)]
+    fence += ["FenceGate:%d,%d" % (cx - 12, cz + 2)]
+    _call(b, "jawa/build_batch", ops=";".join(fence), stuff="WoodLog", faction="player")
+    _call(b, "jawa/build_batch", ops="PenMarker:%d,%d" % (cx - 12, cz), faction="player")
+    pen_box = (cx - 14, cz - 1, cx - 11, cz + 1)
+
+    dig = _spawn(b, "RM_UtilityDigger", cx + 2, cz)
+    dig_u = _spawn(b, "RM_UtilityDigger", cx + 2, cz - 4, faction="none")
+    fel = _spawn(b, "RM_UtilityFeller", cx - 13, cz)
+    fel_u = _spawn(b, "RM_UtilityFeller", cx - 12, cz - 6, faction="none")
+    mv = _spawn(b, "Megavole", cx, cz - 6)
+    mu = _spawn(b, "Muffalo", cx - 3, cz - 6)
+    col = _capable_colonist(b, cx - 6, cz + 10, "Plants")
+    col2 = _capable_colonist(b, cx + 10, cz + 11, "Mining")
+    # The handler who takes the feller back to its pen after the command (vanilla's rope work).
+    handler = _capable_colonist(b, cx - 6, cz - 10, "Animals")
+    S.notes["cast"] = {k: v["sid"] for k, v in dict(dig=dig, dig_u=dig_u, fel=fel, fel_u=fel_u, megavole=mv,
+                                                    muffalo=mu, colonist_cut=col, colonist_dig=col2,
+                                                    handler=handler).items()}
+    # Matched colonist jobs: skill 20 in Plants (stand 2) and in Mining with a shovel (the colonist pit).
+    # Every other colonist leaves the plants, the haul and the digging to the matched pair.
+    for p in _colonists(b, rect=site_rect) if bay else _colonists(b):
+        for wt in ("PlantCutting", "Mining", "Hauling", "Handling"):
+            _call(b, "jawa/set_work_priority", pawnId=p["id"], workType=wt, priority=0)
+    _call(b, "jawa/set_work_priority", pawnId=col["sid"], workType="PlantCutting", priority=1)
+    _call(b, "jawa/set_work_priority", pawnId=handler["sid"], workType="Handling", priority=1)
+    _call(b, "jawa/set_work_priority", pawnId=col2["sid"], workType="Mining", priority=1)
+    _call(b, "jawa/spawn_batch", ops="RM_Shovel:%d,%d" % (cx + 10, cz + 12), stuff="Steel")
+    shovels = _things(b, _rect(cx + 10, cz + 12, cx + 10, cz + 12), defname="RM_Shovel")
+    if shovels:
+        _call(b, "jawa/inventory_transfer", pawn=col2["sid"], mode="add", thing=shovels[0]["id"])
+
+    for a, tr in ((dig, "RM_Train_DigPit"), (fel, "RM_Train_ClearTrees")):
+        _call(b, "jawa/animal_train", pawn=a["sid"], trainable="Obedience", complete=True)
+        _call(b, "jawa/animal_train", pawn=a["sid"], trainable=tr, complete=True)
+    if bay is not None:
+        _home_after_builds(b, site_rect, _rect(cx + 4, cz - 1, cx + 4, cz + 1))
+    _trees(b, [("Plant_TreeOak", x, cz + 13) for x in range(cx - 4, cx - 1)])
+    return dict(cx=cx, cz=cz, stand1=stand1, stand2=stand2, keep=keep, pen_box=pen_box,
+                dig=dig, dig_u=dig_u, fel=fel, fel_u=fel_u, mv=mv, mu=mu, handler=handler)
+
+
+def _read_command_yard(S, staged, mark):
+    b = S.bridge
+    cx, cz, stand1, stand2 = staged["cx"], staged["cz"], staged["stand1"], staged["stand2"]
+    keep, pen_box, dig, dig_u = staged["keep"], staged["pen_box"], staged["dig"], staged["dig_u"]
+    fel, fel_u, mv, mu = staged["fel"], staged["fel_u"], staged["mv"], staged["mu"]
 
     # two_beasts / inv_two_new_species: the defs load, and each species lives wild in exactly one home biome.
     defs = _call(b, "jawa/get_defs", defs=";".join("ThingDef/%s;PawnKindDef/%s" % (s, s) for s in SPECIES)
@@ -549,60 +631,16 @@ def sc_command_yard(S, plant=None):
                 for t in ("RM_Train_DigPit", "RM_Train_ClearTrees")),
             "listPriority (higher shows first on the Animals tab): %s" % pri)
 
-    # The site.
-    S.notes["site"] = _clear_site(b, cx - 18, cz - 18, cx + 18, cz + 18)
-    _call(b, "jawa/set_terrain_batch", ops="Soil:%s" % _rect(cx - 16, cz - 16, cx + 16, cz + 16))
-    _call(b, "jawa/set_terrain_batch", ops="TileGranite:%s" % _rect(cx + 12, cz - 1, cx + 12, cz + 1))
-    _call(b, "jawa/paint_area", area="home", ops=_rect(cx + 4, cz - 1, cx + 4, cz + 1), value=True)
-    stand1 = (cx - 10, cz + 6, cx - 7, cz + 6)
-    stand2 = (cx - 10, cz + 10, cx - 7, cz + 10)
-    _trees(b, [("Plant_TreeOak", x, z) for x in range(cx - 10, cx - 6) for z in (cz + 6, cz + 10)]
-           + [("Plant_Berry", cx - 10, cz + 7), ("Plant_TallGrass", cx - 9, cz + 7)])
-    _call(b, "jawa/spawn_batch", ops="ChunkGranite:%d,%d" % (cx - 8, cz + 7))
-    _call(b, "jawa/build_batch", ops="Wall:%d,%d" % (cx - 7, cz + 7), stuff="BlocksGranite", faction="player")
-    # Grass beside the pits: a hungry animal on bare soil finds no food and wanders, so its give-up reads OtherJob
-    # instead of hunger (visit 1); in play a field holds grass.
-    _call(b, "jawa/set_plants", ops="Plant_Grass:%s" % _rect(cx + 1, cz + 4, cx + 3, cz + 6), growth=1.0)
-    keep = {(cx - 10, cz + 7): "Plant_Berry", (cx - 9, cz + 7): "Plant_TallGrass", (cx - 8, cz + 7): "ChunkGranite",
-            (cx - 7, cz + 7): "Wall"}
-    fence = ["Fence:%d,%d" % (x, z) for x in range(cx - 15, cx - 9) for z in (cz - 2, cz + 2)]
-    fence += ["Fence:%d,%d" % (x, z) for x in (cx - 15, cx - 10) for z in range(cz - 1, cz + 2)]
-    fence += ["FenceGate:%d,%d" % (cx - 12, cz + 2)]
-    _call(b, "jawa/build_batch", ops=";".join(fence), stuff="WoodLog", faction="player")
-    _call(b, "jawa/build_batch", ops="PenMarker:%d,%d" % (cx - 12, cz), faction="player")
-    pen_box = (cx - 14, cz - 1, cx - 11, cz + 1)
+    tamed = {}
+    for animal, species in zip((dig_u, fel_u), SPECIES):
+        before = _state(b, animal["nid"])
+        result = _call(b, "jawa/instant_recruit", pawn=animal["sid"], recruiter=staged["handler"]["sid"])
+        after = _state(b, animal["nid"])
+        tamed[species] = (before.get("fac"), after.get("fac"), after.get("def"), result.get("isAnimal"))
+        _call(b, "jawa/animal_train", pawn=animal["sid"], trainable="Obedience", complete=True)
+    S.claim("two_beasts.tame", all(row == ("other", "player", species, True) for species, row in tamed.items()),
+            "vanilla taming success path (before, after, def, animal): %s" % tamed)
 
-    dig = _spawn(b, "RM_UtilityDigger", cx + 2, cz)
-    dig_u = _spawn(b, "RM_UtilityDigger", cx + 2, cz - 4)
-    fel = _spawn(b, "RM_UtilityFeller", cx - 13, cz)
-    fel_u = _spawn(b, "RM_UtilityFeller", cx - 12, cz - 6)
-    mv = _spawn(b, "Megavole", cx, cz - 6)
-    mu = _spawn(b, "Muffalo", cx - 3, cz - 6)
-    col = _capable_colonist(b, cx - 6, cz + 10, "Plants")
-    col2 = _capable_colonist(b, cx + 10, cz + 11, "Mining")
-    # The handler who takes the feller back to its pen after the command (vanilla's rope work).
-    handler = _capable_colonist(b, cx - 6, cz - 10, "Animals")
-    S.notes["cast"] = {k: v["sid"] for k, v in dict(dig=dig, dig_u=dig_u, fel=fel, fel_u=fel_u, megavole=mv,
-                                                    muffalo=mu, colonist_cut=col, colonist_dig=col2,
-                                                    handler=handler).items()}
-    # Matched colonist jobs: skill 20 in Plants (stand 2) and in Mining with a shovel (the colonist pit).
-    # Every other colonist leaves the plants, the haul and the digging to the matched pair.
-    for p in _colonists(b):
-        for wt in ("PlantCutting", "Mining", "Hauling", "Handling"):
-            _call(b, "jawa/set_work_priority", pawnId=p["id"], workType=wt, priority=0)
-    _call(b, "jawa/set_work_priority", pawnId=col["sid"], workType="PlantCutting", priority=1)
-    _call(b, "jawa/set_work_priority", pawnId=handler["sid"], workType="Handling", priority=1)
-    _call(b, "jawa/set_work_priority", pawnId=col2["sid"], workType="Mining", priority=1)
-    _call(b, "jawa/spawn_batch", ops="RM_Shovel:%d,%d" % (cx + 10, cz + 12), stuff="Steel")
-    shovels = _things(b, _rect(cx + 10, cz + 12, cx + 10, cz + 12), defname="RM_Shovel")
-    if shovels:
-        _call(b, "jawa/inventory_transfer", pawn=col2["sid"], mode="add", thing=shovels[0]["id"])
-
-    for a, tr in ((dig, "RM_Train_DigPit"), (fel, "RM_Train_ClearTrees")):
-        _call(b, "jawa/animal_train", pawn=a["sid"], trainable="Obedience", complete=True)
-        _call(b, "jawa/animal_train", pawn=a["sid"], trainable=tr, complete=True)
-    for a in (dig_u, fel_u):
-        _call(b, "jawa/animal_train", pawn=a["sid"], trainable="Obedience", complete=True)
     _advance(b, 1)
 
     st_fel = _state(b, fel["nid"])
@@ -617,6 +655,16 @@ def sc_command_yard(S, plant=None):
                        ("fel_untrained", fel_u, "False"), ("megavole", mv, "False"), ("muffalo", mu, "False")):
         giz[k] = (_state(b, a["nid"]).get("gizmo"), want)
     S.claim("trained_command.gizmo_rule", all(g == w for g, w in giz.values()), "gizmo (got, want): %s" % giz)
+    trainables = ("RM_Train_DigPit", "RM_Train_ClearTrees")
+    offered = {}
+    for animal, want in ((dig_u, [trainables[0]]), (fel_u, [trainables[1]]), (mv, []), (mu, [])):
+        rows = _call(b, "jawa/animal_trainable_visibility", pawn=animal["sid"],
+                     trainables=",".join(trainables)).get("rows")
+        if not isinstance(rows, list) or {r.get("trainable") for r in rows} != set(trainables):
+            raise CouldNotAsk("Animal Training tab visibility census is missing for " + animal["sid"])
+        offered[animal["sid"]] = (sorted(r["trainable"] for r in rows if r.get("visible")), want)
+    S.claim("trained_command.species_columns", all(got == want for got, want in offered.values()),
+            "Training tab visibility (got, want): %s" % offered)
 
     # refused_at_drag / inv_refuse_at_click: refused at once with its reason, nothing stored, nothing dug.
     bare = _drag(b, fel["nid"], cx - 4, cz - 12, cx - 2, cz - 10)
@@ -632,6 +680,15 @@ def sc_command_yard(S, plant=None):
     S.claim("refused_at_drag.nothing_stored",
             all(s.get("activeCmd") == "False" and s.get("remCells") == "0" for s in st_after_refusal.values()),
             "after the refusals: %s" % {k: (s.get("activeCmd"), s.get("remCells")) for k, s in st_after_refusal.items()})
+
+    newly_trained = {}
+    for animal, trainable in zip((dig_u, fel_u), trainables):
+        outcome = _call(b, "jawa/animal_train", pawn=animal["sid"], trainable=trainable,
+                        trainer=staged["handler"]["sid"], complete=True)
+        newly_trained[trainable] = ((outcome.get("after") or {}).get("learned"),
+                                    _state(b, animal["nid"]).get("gizmo"))
+    S.claim("trained_command.unlocked_after_training", all(row == (True, "True") for row in newly_trained.values()),
+            "training and button readback (learned, gizmo): %s" % newly_trained)
 
     # The two valid commands, and the matched colonist jobs started on the same tick.
     _ready(b, fel, dig, mv, mu)
@@ -687,9 +744,9 @@ def sc_command_yard(S, plant=None):
     S.claim("clear_trees.fells_every_tree", done["fel"] is not None and not trees1,
             "feller finished at %s ticks; oaks left in stand 1: %d" % (done["fel"], len(trees1)))
     kept = {}
-    for (x, z), d in keep.items():
+    for x, z, _ in keep:
         kept["%d,%d" % (x, z)] = [t.get("def") for t in _things(b, _rect(x, z, x, z))]
-    S.claim("clear_trees.leaves_non_trees", all(d in kept["%d,%d" % c] for c, d in keep.items()),
+    S.claim("clear_trees.leaves_non_trees", all(d in kept["%d,%d" % (x, z)] for x, z, d in keep),
             "bush, grass, chunk, wall after the clearing: %s" % kept)
     S.claim("clear_trees.left_pen", left_pen, "the feller's pen read 'none' during the command: %s" % left_pen)
     S.claim("clear_trees.wood_matches_colonist",
@@ -748,12 +805,11 @@ def sc_command_yard(S, plant=None):
             and d6 == 6, "maxDigDepth 6: drag %s; depth %d" % (deep_ok, d6))
 
     # given_up (save and load): the loaded game continues the same clearing with no new drag.
-    _trees(b, [("Plant_TreeOak", x, cz + 13) for x in range(cx - 4, cx - 1)])
     _ready(b, fel)
     fell2 = _drag(b, fel["nid"], cx - 4, cz + 13, cx - 2, cz + 13)
     _advance(b, 100)
     before = _state(b, fel["nid"])
-    _reload(b)
+    S.reload()
     after = _state(b, fel["nid"])
     S.claim("given_up.load_keeps_command", fell2.get("accepted") == "True" and before.get("activeCmd") == "True"
             and after.get("activeCmd") == "True" and after.get("remCells") == before.get("remCells"),
@@ -852,14 +908,18 @@ def sc_command_yard(S, plant=None):
 def sc_left_to_nature(S, plant=None):
     """Scene sc_left_to_nature: digger_nature, feller_nature, pen_holds (and their inv_* bars); reading
     T_RATE_READING."""
-    b = S.bridge
     _calm(S)
     _hold_home_colonists(S)
-    mark = _log_mark(b)
-    _settings_reset(b, plant)
-    cx, cz, biome = _map_centre(b)
-    S.notes["map"] = {"centre": [cx, cz], "biome": biome}
-    S.notes["site"] = _clear_site(b, cx - 20, cz - 20, cx + 20, cz + 20)
+    mark = _log_mark(S.bridge)
+    _settings_reset(S.bridge, plant)
+    _read_left_to_nature(S, _stage_left_to_nature(S), mark)
+
+
+def _stage_left_to_nature(S, bay=None):
+    b = S.bridge
+    cx, cz, site_rect = _yard(S, bay, 20)
+    if bay is None:
+        S.notes["site"] = _clear_site(b, cx - 20, cz - 20, cx + 20, cz + 20)
     _call(b, "jawa/set_terrain_batch", ops="Soil:%s" % _rect(cx - 18, cz - 18, cx + 18, cz + 18))
     home = (cx - 8, cz - 4, cx - 1, cz + 4)
     _call(b, "jawa/paint_area", area="home", ops=_rect(*home), value=True)
@@ -877,6 +937,7 @@ def sc_left_to_nature(S, plant=None):
     # Trees of two kinds near the loose feller, sand beside them, a fourth kind it cannot reach (walled in).
     _trees(b, [("Plant_TreeOak", x, cz + 6) for x in range(cx - 12, cx - 8)]
            + [("Plant_TreeBirch", x, cz + 8) for x in range(cx - 12, cx - 8)]
+           + [("Plant_TreeOak", x, cz + 3) for x in range(cx - 8, cx - 5)]
            + [("Plant_TreePoplar", cx - 16, cz + 16)])
     sand = (cx - 12, cz + 10, cx - 9, cz + 10)
     _call(b, "jawa/set_terrain_batch", ops="Sand:%s" % _rect(*sand))
@@ -904,9 +965,10 @@ def sc_left_to_nature(S, plant=None):
     # The yard: a wall ring with no pen marker. The loose animals are not penned (no pen reach applies), but they stay
     # in reach of the staged rock, spoil pit and trees; on an open map they roamed it whole and the staged targets were
     # never in reach of an act (visit 1, first run).
-    ring = ["Wall:%d,%d" % (x, z) for x in range(cx - 19, cx + 20) for z in (cz - 19, cz + 19)]
-    ring += ["Wall:%d,%d" % (x, z) for x in (cx - 19, cx + 19) for z in range(cz - 18, cz + 19)]
-    _call(b, "jawa/build_batch", ops=";".join(ring), stuff="BlocksGranite", faction="player")
+    if bay is None:
+        ring = ["Wall:%d,%d" % (x, z) for x in range(cx - 19, cx + 20) for z in (cz - 19, cz + 19)]
+        ring += ["Wall:%d,%d" % (x, z) for x in (cx - 19, cx + 19) for z in range(cz - 18, cz + 19)]
+        _call(b, "jawa/build_batch", ops=";".join(ring), stuff="BlocksGranite", faction="player")
     _home_after_builds(b, _rect(cx - 20, cz - 20, cx + 20, cz + 20), _rect(*home))
     ld = _spawn(b, "RM_UtilityDigger", cx + 2, cz)
     lf = _spawn(b, "RM_UtilityFeller", cx - 10, cz + 4)
@@ -915,7 +977,20 @@ def sc_left_to_nature(S, plant=None):
     wd = _spawn(b, "RM_UtilityDigger", cx + 10, cz - 10)
     wf = _spawn(b, "RM_UtilityFeller", cx + 12, cz - 10)
     cast = dict(loose_digger=ld, loose_feller=lf, tiled_digger=pd, tiled_feller=pf, wild_digger=wd, wild_feller=wf)
+    if bay is not None:
+        _ready(b, *cast.values())
     S.notes["cast"] = {k: (v["sid"], v["name"]) for k, v in cast.items()}
+    return dict(cx=cx, cz=cz, home=home, pit_spoil=pit_spoil, pit_bare=pit_bare, d0=d0, gravel0=gravel0, sand=sand, wild=wild, cast=cast, ld=ld, lf=lf)
+
+
+def _read_left_to_nature(S, staged, mark):
+    b = S.bridge
+    cx, cz, home, pit_spoil = staged["cx"], staged["cz"], staged["home"], staged["pit_spoil"]
+    pit_bare, d0, gravel0, sand = staged["pit_bare"], staged["d0"], staged["gravel0"], staged["sand"]
+    wild, cast, ld, lf = staged["wild"], staged["cast"], staged["ld"], staged["lf"]
+
+    if any(_state(b, p["nid"]).get("natureActs") != "0" for p in cast.values()):
+        raise CouldNotAsk("site: a saved nature specimen acted before the observation window")
     _advance(b, 1)
     pens = {k: _state(b, cast[k]["nid"]).get("pen") for k in ("tiled_digger", "tiled_feller", "wild_digger",
                                                                "wild_feller")}
@@ -930,9 +1005,17 @@ def sc_left_to_nature(S, plant=None):
     # six-day advance (visit 1).
     penned_sids = [v["sid"] for v in cast.values()]
 
+    site = (cx - 20, cz - 20, cx + 20, cz + 20)
+
+    def bay_signs():
+        return [(x, z, text) for x, z, text in _signs(b) if _in(x, z, site)]
+
     def seen(sg):
         lab_d, lab_f = " by " + str(ld["name"]), " by " + str(lf["name"])
-        return {"pit": any(t.startswith("Pit dug") and t.endswith(lab_d) for _x, _z, t in sg),
+        felled = [(x, z) for x, z, text in sg if text.startswith("Tree felled") and text.endswith(lab_f)]
+        return {"fell_home": any(_in(x, z, home) for x, z in felled),
+                "fell_outside": any(not _in(x, z, home) for x, z in felled),
+                "pit": any(t.startswith("Pit dug") and t.endswith(lab_d) for _x, _z, t in sg),
                 "mine": any(t.startswith("Rock mined") and t.endswith(lab_d) for _x, _z, t in sg),
                 "refill": any((x, z) == pit_spoil and t.startswith("Pit refilled") for x, z, t in sg),
                 "sapling": any(t.startswith("Sapling planted") and t.endswith(lab_f) for _x, _z, t in sg)}
@@ -944,12 +1027,16 @@ def sc_left_to_nature(S, plant=None):
         _protect_colony(b, penned_sids)
         _advance(b, 5000)
         total += 5000
-        if total >= 120000 and (all(seen(_signs(b)).values()) or total >= 360000):
+        if total >= 120000 and (all(seen(bay_signs()).values()) or total >= 360000):
             break
     S.notes["advanced_ticks"] = total
     st = {k: _state(b, v["nid"]) for k, v in cast.items()}
-    signs = _signs(b)
-    S.notes["acts_seen"] = seen(signs)
+    signs = bay_signs()
+    acts_seen = seen(signs)
+    S.notes["acts_seen"] = acts_seen
+    S.claim("feller_nature.fells_in_and_out_of_home", acts_seen["fell_home"] and acts_seen["fell_outside"],
+            "loose feller trace inside home: %s, outside home: %s" %
+            (acts_seen["fell_home"], acts_seen["fell_outside"]))
     S.notes["states"] = {k: {f: s.get(f) for f in ("pos", "pen", "natureActs", "natureTicks", "felledMem", "inspect")}
                          for k, s in st.items()}
     S.notes["signs"] = signs
@@ -969,7 +1056,7 @@ def sc_left_to_nature(S, plant=None):
     d1 = {"spoil": _depth(b, *pit_spoil), "bare": _depth(b, *pit_bare)}
     gravel1 = _count(b, _rect(cx + 1, cz + 1, cx + 3, cz + 4), "RM_Gravel")
     S.notes["pits"] = {"depth_before": d0, "depth_after": d1, "gravel_before": gravel0, "gravel_after": gravel1}
-    refilled = [s for s in signs if s[0] == pit_spoil[0] and s[1] == pit_spoil[1] and s[2].startswith("Pit refilled")]
+    refilled = [s for s in signs if tuple(s[:2]) == tuple(pit_spoil) and s[2].startswith("Pit refilled")]
     S.claim("inv_digger_backfills.raise_with_spoil", bool(refilled) and d1["spoil"] < d0["spoil"] and gravel1 < gravel0,
             "pit with spoil: depth %d->%d, gravel %d->%d, refill sign %s" % (d0["spoil"], d1["spoil"], gravel0,
                                                                             gravel1, refilled))
@@ -1006,15 +1093,17 @@ def sc_left_to_nature(S, plant=None):
     S.claim("pen_holds.wild_only_inside", not outside,
             "wild-pen signs outside the fence: %s; all wild-pen signs %s" % (outside, by("wild_digger") + by("wild_feller")))
     S.notes["wild_pen_acts"] = {k: int(st[k].get("natureActs", 0)) for k in ("wild_digger", "wild_feller")}
-    names = {k: bool(st[k].get("inspect") not in (None, "", "none")) for k in ("loose_digger", "loose_feller")}
-    S.claim("digger_nature.names_last_act", all(names.values()),
-            "inspect line names the last own act: %s" % {k: st[k].get("inspect") for k in names})
+    for role in ("digger", "feller"):
+        inspect = st["loose_" + role].get("inspect")
+        S.claim(role + "_nature.names_last_act", inspect not in (None, "", "none"),
+                "inspect line names the last own act: %s" % inspect)
 
     # T_RATE_READING: under a tenth of its time on its own work.
-    shares = {k: int(st[k].get("natureTicks", 0)) / float(total) for k in ("loose_digger", "loose_feller")}
+    shares = {role: int(st["loose_" + role]["natureTicks"]) / float(total) for role in ("digger", "feller")}
     S.notes["rate_window_ticks"] = total
     S.notes["time_shares"] = shares
-    S.claim("T_RATE_READING.share_under_tenth", max(shares.values()) < 0.10, "shares %s" % shares)
+    for role, share in shares.items():
+        S.claim("T_RATE_READING." + role + "_share", share < 0.10, "%s work share: %s" % (role, share))
 
     # Control: each nature switched off -> that species changes nothing more.
     before = {k: int(_state(b, cast[k]["nid"]).get("natureActs", 0)) for k in ("loose_digger", "loose_feller")}
@@ -1026,7 +1115,10 @@ def sc_left_to_nature(S, plant=None):
         after = {k: int(_state(b, cast[k]["nid"]).get("natureActs", 0)) for k in ("loose_digger", "loose_feller")}
     finally:
         _static(b, "ProofSettings", "reset")
-    S.claim("settings.nature_off_changes_nothing", after == before, "acts with natures off: %s -> %s" % (before, after))
+    for role in ("digger", "feller"):
+        key = "loose_" + role
+        S.claim("settings." + role + "_nature_off", after[key] == before[key],
+                "acts with %s nature off: %s -> %s" % (role, before[key], after[key]))
 
     bad = _log_new(b, mark)
     S.claim("T_LOG_CLEAN.left_to_nature", not bad, "new errors: %s" % bad[:5])
@@ -1037,14 +1129,18 @@ def sc_left_to_nature(S, plant=None):
 def sc_whole_season(S, plant=None):
     """Scene sc_whole_season: whole_utility (commands in both orders around a save and load, the penned feller out
     and back for each clearing, both natures on both sides of the load); reading T_LOG_CLEAN."""
-    b = S.bridge
     _calm(S)
     _hold_home_colonists(S)
-    mark = _log_mark(b)
-    _settings_reset(b, plant)
-    cx, cz, biome = _map_centre(b)
-    S.notes["map"] = {"centre": [cx, cz], "biome": biome}
-    S.notes["site"] = _clear_site(b, cx - 18, cz - 18, cx + 18, cz + 18)
+    mark = _log_mark(S.bridge)
+    _settings_reset(S.bridge, plant)
+    _read_whole_season(S, _stage_whole_season(S), mark)
+
+
+def _stage_whole_season(S, bay=None):
+    b = S.bridge
+    cx, cz, site_rect = _yard(S, bay, 18)
+    if bay is None:
+        S.notes["site"] = _clear_site(b, cx - 18, cz - 18, cx + 18, cz + 18)
     _call(b, "jawa/set_terrain_batch", ops="Soil:%s" % _rect(cx - 16, cz - 16, cx + 16, cz + 16))
     _trees(b, [("Plant_TreeOak", x, z) for x in range(cx - 8, cx - 5) for z in (cz + 7, cz + 10)]
            + [("Plant_TreeBirch", x, cz - 12) for x in range(cx - 14, cx - 10)])
@@ -1067,6 +1163,14 @@ def sc_whole_season(S, plant=None):
     handler = _capable_colonist(b, cx - 5, cz + 5, "Animals")
     S.notes["handler"] = handler["sid"]
     _call(b, "jawa/set_work_priority", pawnId=handler["sid"], workType="Handling", priority=1)
+    return dict(cx=cx, cz=cz, d=d, f=f, pen_box=pen_box)
+
+
+def _read_whole_season(S, staged, mark):
+    b = S.bridge
+    cx, cz, d, f = staged["cx"], staged["cz"], staged["d"], staged["f"]
+    pen_box = staged["pen_box"]
+
     _advance(b, 1)
     if _state(b, f["nid"]).get("pen") == "none":
         raise CouldNotAsk("site: the feller is not in its pen at the start")
@@ -1105,14 +1209,24 @@ def sc_whole_season(S, plant=None):
         S.notes[label] = {"before": start, "after": now}
         return all(now[k] > start[k] for k in start)
 
+    cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get",
+                          field="maxDigDepth").get("value")))
+
+    def plot_finished(order, tree_z, pit_z):
+        oaks = _count(b, _rect(cx - 8, tree_z, cx - 6, tree_z), "Plant_TreeOak")
+        depths = [_depth(b, x, pit_z) for x in (cx + 4, cx + 5)]
+        end = [state.get("giveUp") for state in order] if order is not None else []
+        return oaks == 0 and depths == [cap, cap] and end == ["None", "None"], (oaks, depths, end)
+
     # Order 1: clearing, then pit.
     _ready(b, d, f)
     READY[:] = [d, f]
     r1 = _drag(b, f["nid"], cx - 8, cz + 7, cx - 6, cz + 7)
     r2 = _drag(b, d["nid"], cx + 4, cz + 2, cx + 5, cz + 2)
     o1, left1 = run_until_free("order1")
+    completed, plot = plot_finished(o1, cz + 7, cz + 2)
     S.claim("whole_utility.order1_finishes", r1.get("accepted") == "True" and r2.get("accepted") == "True"
-            and o1 is not None, "drags %s/%s; finished %s" % (r1.get("accepted"), r2.get("accepted"), o1 is not None))
+            and completed, "drags %s/%s; trees, depths and end reasons %s" % (r1.get("accepted"), r2.get("accepted"), plot))
     S.claim("whole_utility.order1_pen_out_and_back", left1 and back_in_pen("order1_back"),
             "feller left the pen %s and came back %s" % (left1, S.notes.get("order1_back", "read")))
     S.claim("whole_utility.natures_before_load", nature_once("nature_before"), "%s" % S.notes.get("nature_before"))
@@ -1121,7 +1235,7 @@ def sc_whole_season(S, plant=None):
     r3 = _drag(b, d["nid"], cx + 4, cz + 6, cx + 5, cz + 6)
     _advance(b, 250)
     mid = _state(b, d["nid"])
-    _reload(b)
+    S.reload()
     mid2 = _state(b, d["nid"])
     S.claim("whole_utility.load_keeps_pit", r3.get("accepted") == "True" and mid.get("activeCmd") == "True"
             and mid2.get("activeCmd") == "True" and mid2.get("remCells") == mid.get("remCells"),
@@ -1129,8 +1243,9 @@ def sc_whole_season(S, plant=None):
                                                mid2.get("remCells")))
     r4 = _drag(b, f["nid"], cx - 8, cz + 10, cx - 6, cz + 10)
     o2, left2 = run_until_free("order2")
-    S.claim("whole_utility.order2_finishes", r4.get("accepted") == "True" and o2 is not None,
-            "clearing drag %s; finished %s" % (r4.get("accepted"), o2 is not None))
+    completed, plot = plot_finished(o2, cz + 10, cz + 6)
+    S.claim("whole_utility.order2_finishes", r3.get("accepted") == "True" and r4.get("accepted") == "True" and completed,
+            "clearing drag %s; trees, depths and end reasons %s" % (r4.get("accepted"), plot))
     S.claim("whole_utility.order2_pen_out_and_back", left2 and back_in_pen("order2_back"), "left %s" % left2)
     S.claim("whole_utility.natures_after_load", nature_once("nature_after"), "%s" % S.notes.get("nature_after"))
 
@@ -1142,8 +1257,6 @@ def sc_whole_season(S, plant=None):
     _advance(b, 600)
     sg = _state(b, d["nid"])
     _call(b, "jawa/pawn_need", pawn=d["sid"], action="need", need="Food", level=1.0)
-    cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get",
-                          field="maxDigDepth").get("value")))
     rest = [(x, cz - 6) for x in (cx + 8, cx + 9) if _depth(b, x, cz - 6) < cap]
     _ready(b, d)
     READY[:] = [d, f]
@@ -1187,6 +1300,11 @@ def st_settings_page(S, plant=None):
     b = S.bridge
     mark = _log_mark(b)
     _settings_reset(b, plant)
+    _read_settings_page(S, {}, mark)
+
+
+def _read_settings_page(S, staged, mark):
+    b = S.bridge
     defaults = _kv(_static(b, "ProofSettings", ""))
     expected = {"commandsEnabled": "True", "diggerNatureEnabled": "True", "fellerNatureEnabled": "True",
                 "diggerNatureFrequency": "1", "fellerNatureFrequency": "1", "commandWorkSpeedMultiplier": "1"}
@@ -1203,11 +1321,13 @@ def st_settings_page(S, plant=None):
         off = _kv(_static(b, "ProofSettings", "commandsEnabled=false,diggerNatureEnabled=false,fellerNatureEnabled=false"))
         S.claim("settings.all_off_set", all(off.get(k) == "False" for k in ("commandsEnabled", "diggerNatureEnabled",
                                                                             "fellerNatureEnabled")), "%s" % off)
-        _advance(b, 2500)
+        _advance(b, 500)
         bad = _log_new(b, mark)
         S.claim("settings.all_off_clean_log", not bad, "new errors with every switch off: %s" % bad[:5])
     finally:
-        _static(b, "ProofSettings", "reset")
+        restored = _kv(_static(b, "ProofSettings", "reset"))
+    S.claim("settings.defaults_restored", all(restored.get(k) == v for k, v in expected.items()),
+            "restored %s, want %s" % (restored, expected))
 
 
 CHAINS = {

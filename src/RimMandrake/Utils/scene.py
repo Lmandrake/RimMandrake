@@ -120,15 +120,24 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
     game = LAUNCH.get("game") or game        # `accept --game <name>`: the free game, named at the command line (never the environment)
     name, key, letter = _game_key(game)
     needs = dict(needs or {})
-    odd = sorted(set(needs) - {"mods", "map", "calm", "overlay"})
+    odd = sorted(set(needs) - {"mods", "map", "calm", "overlay", "interferers"})
     if odd:
-        raise Refused("BAD_ARGS", "needs takes mods, map, calm and overlay, not %s" % ", ".join(odd))
+        raise Refused("BAD_ARGS", "needs takes mods, map, calm, overlay and interferers, not %s" % ", ".join(odd))
     if needs.get("calm") not in (None,) + CALM_PROFILES:
         raise Refused("BAD_ARGS", "no calm profile %r; the profiles: %s" % (needs["calm"], ", ".join(CALM_PROFILES)))
     if LAUNCH.get("overlay"):                  # the drawn mutant of a red run (scene_mutants.py): the scene cannot add its own
         if needs.get("overlay") not in (None, "none"):
             raise Refused("MUTANT_AND_OVERLAY", "a red run's session overlay is its mutant; remove the scene's own overlay from needs")
         needs["overlay"] = LAUNCH["overlay"]
+    if "interferers" in needs:
+        import scene_range
+        declared = needs["interferers"]
+        if not isinstance(declared, list):
+            raise Refused("BAD_ARGS", "interferers is a list of named range interferers")
+        try:
+            scene_range.interferers(declared, dict(fires=[], hostiles=[], downed=[], errors=[], weather="Clear"))
+        except scene_range.RangeFault as exc:
+            raise Refused("BAD_ARGS", str(exc))
     overlay = needs.get("overlay")
     if overlay is not None and overlay != "none":
         if (not isinstance(overlay, dict) or set(overlay) != {"name", "entries"}
@@ -155,6 +164,7 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
     except KeyError as e:
         raise Refused("BAD_ARGS", "needs['mods']: %s" % (e.args[0],))
     s = Session(W, name, key, letter, contract, with_owner=with_owner)
+    s._interferers = needs.get("interferers")
     report = PhaseReport({"phase": p, "state": "not reached", "did": [], "put_back": []} for p in PHASES)
     s.opened = report
     rec = s._receipt("scene.open")
@@ -597,6 +607,13 @@ class Session(object):
             p["did"].append(self._answer_load_windows(p))
 
     def _calm(self, p, profile, rec):
+        if getattr(self, "_interferers", None) is not None:
+            import range_live
+            import scene_range
+            try:
+                scene_range.require_clear(self._interferers, range_live.LibraryDriver(self, {}).snapshot())
+            except scene_range.RangeFault as exc:
+                raise Fault("SITE", detail=str(exc))
         if profile is None:
             p["did"].append("nothing: no calm profile was asked for")
             return

@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Offline checks for the saved-range adapter and its bar routing."""
+import ast
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import range_scenes as scenes
+
+V = scenes.V
+ROOT = Path(V.REPO)
+sys.path.extend(str(ROOT / "src/RimMandrake" / path) for path in ("Utils", "rimflow"))
+import live_plan
+import range_live
+import scene_range
+
+
+class SettingsSession:
+    defaults = dict(zip(V.SETTINGS_FIELDS, ("True", "True", "True", "1", "1", "1")))
+
+    def __init__(self, errors=False):
+        self.settings = dict(self.defaults, diggerNatureFrequency="2")
+        self.calls = []
+        self.errors = errors
+        self.ticked = False
+
+    def _look(self, tool, **args):
+        self.calls.append((tool, args))
+        result = {"success": True}
+        if tool == "jawa/static_call" and args["method"] == "ProofSettings":
+            request = args["args"].strip()
+            if request == "reset":
+                self.settings = dict(self.defaults)
+            elif request:
+                updates = V._kv(request.replace(",", " "))
+                self.settings.update({key: val.capitalize() for key, val in updates.items()})
+            result["result"] = " ".join("%s=%s" % item for item in self.settings.items())
+        elif tool == "jawa/mod_settings_field":
+            result["fields"] = list(self.settings)
+        elif tool == "jawa/drain_log":
+            result["messages"] = ([{"type": "Error", "text": "planted all-off error"}]
+                                  if self.ticked and self.errors else [])
+        elif tool == "jawa/safe_advance":
+            assert args["ticks"] == 500 and all(self.settings[k] == "False" for k in V.SETTINGS_FIELDS[:3])
+            result.update(state="done", executed=500, tickTo=501)
+            self.ticked = True
+        else:
+            raise AssertionError(f"Unexpected call {tool} {args}")
+        return result
+
+
+class StageSession:
+    """Fixture placement only. An act or fresh-map request fails the test."""
+
+    def __init__(self, bay):
+        self.rect = bay["rect"]
+        self.pawns = []
+
+    def _look(self, tool, **args):
+        out = {"success": True}
+        if tool == "jawa/spawn_pawn":
+            x, z, width, height = self.rect
+            assert x < args["x"] < x + width - 1 and z < args["z"] < z + height - 1
+            pawn = {"id": "Pawn%d" % (100 + len(self.pawns)), "name": args["kindDef"], "ok": True, "spawned": True,
+                    "intelligence": "Humanlike" if args["kindDef"] == "Colonist" else "Animal"}
+            self.pawns.append(pawn)
+            out["pawns"] = [pawn]
+        elif tool == "jawa/list_pawns":
+            assert "rect" in args, "A bay cannot configure another bay's colonists"
+            out["pawns"] = self.pawns
+        elif tool == "jawa/list_things":
+            out["things"] = [{"id": "Shovel1"}] if args.get("defName") == "RM_Shovel" else []
+        elif tool == "jawa/flowworks_excavation_report":
+            out["depth"] = 3
+        elif tool not in {"jawa/map_info", "jawa/set_terrain_batch", "jawa/paint_area", "jawa/set_plants",
+                          "jawa/build_batch", "jawa/spawn_batch", "jawa/set_pawn_skill", "jawa/set_work_priority",
+                          "jawa/inventory_transfer", "jawa/animal_train", "jawa/flowworks_excavation_drive",
+                          "jawa/pawn_need", "jawa/map_commit"}:
+            raise AssertionError(f"Unexpected staging tool {tool}")
+        return out
+
+
+class UtilityRangeTests(unittest.TestCase):
+    def test_manifest_and_independent_observations_match_live_plan(self):
+        spec = range_live.config(ROOT, "UtilityCreatures")
+        plan = live_plan.parse((ROOT / "design/concepts/UtilityCreatures/version/live_plan.md").read_text())
+        self.assertEqual({r["name"]: (r["bars"], r["runs"]) for r in spec["scenes"]},
+                         {r["name"]: (r["bars"], r["runs"]) for r in plan["scenarios"]})
+        self.assertEqual({r for row in spec["scenes"] for r in row["runs"]}, {
+            "sc_command_yard", "sc_left_to_nature", "sc_whole_season", "LIVE_SETTINGS_PAGE",
+            "T_SPEED_READING", "T_RATE_READING", "T_LOG_CLEAN",
+        })
+        tree = ast.parse(Path(V.__file__).read_text())
+        functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+        dynamic = {"digger_nature.names_last_act", "feller_nature.names_last_act", "T_RATE_READING.digger_share",
+                   "T_RATE_READING.feller_share", "settings.digger_nature_off", "settings.feller_nature_off"}
+        for row in spec["scenes"]:
+            name = row["name"]
+            mapping = scenes.BARS[name]
+            self.assertEqual(set(mapping), set(row["bars"]))
+            self.assertEqual(len({keys[0] for keys in mapping.values()}), len(mapping))
+            calls = {node.args[0].value for node in ast.walk(functions[scenes.READERS[name].__name__])
+                     if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                     and node.func.attr in ("claim", "unmeasured") and isinstance(node.args[0], ast.Constant)}
+            mapped = {claim for keys in mapping.values() for claim in keys}
+            if name in scenes.SUPPORT_LOG:
+                mapped.add(scenes.SUPPORT_LOG[name][1])
+            self.assertEqual(mapped - dynamic, calls)
+        import scene
+        modules, _, unread = scene.scene_imports(str(Path(scenes.__file__).resolve()), str(ROOT))
+        self.assertFalse(unread)
+        self.assertIn(str(Path(V.__file__).resolve()), modules)
+        self.assertEqual(len(range_live.input_hash(ROOT, "UtilityCreatures", spec)), 64)
+
+    def test_real_stages_place_their_cast_without_running_the_simulation(self):
+        spec = range_live.config(ROOT, "UtilityCreatures")
+        for bay in scene_range.layout(spec["scenes"]):
+            session = StageSession(bay)
+            staged = json.loads(json.dumps(scenes.stage(session, bay)))
+            self.assertEqual(staged["name"], bay["name"])
+            self.assertEqual(staged["cast_nids"], [p["id"][4:] for p in session.pawns])
+            if bay["name"] in scenes.STAGES:
+                self.assertTrue(session.pawns)
+
+    def test_stage_state_survives_json_and_read_never_calls_stage(self):
+        spec = range_live.config(ROOT, "UtilityCreatures")
+        for bay in scene_range.layout(spec["scenes"]):
+            name = bay["name"]
+            if name == "settings_page":
+                continue
+            sentinel = {"plot": bay["rect"], "specimens": ["Pawn911"]}
+            session = object()
+            with patch.dict(scenes.STAGES, {name: lambda _, selected: sentinel if selected is bay else None}), \
+                 patch.object(V, "_call") as call:
+                saved = json.loads(json.dumps(scenes.stage(session, bay)))
+            call.assert_called_once()
+            self.assertEqual(call.call_args.args[1], "jawa/map_commit")
+            seen = {}
+
+            def read_saved(scene, state, _mark):
+                seen.update(state)
+                self.assertIs(scene.session, session)
+                primary = next(iter(scenes.BARS[name].values()))[0]
+                scene.claim(primary, False, "planted fault")
+                raise V.CouldNotAsk("bridge stopped")
+
+            with patch.dict(scenes.READERS, {name: read_saved}), patch.object(V, "_log_mark"), \
+                 patch.object(V, "_static", return_value=" ".join("%s=%s" % item for item in SettingsSession.defaults.items())), \
+                 patch.dict(scenes.STAGES, {name: None}):
+                result = scenes.read(session, saved)
+            self.assertEqual(seen, sentinel)
+            self.assertEqual(set(result), set(scenes.BARS[name]))
+            self.assertTrue(any(row["value"] == "UNMEASURED" for row in result.values()))
+            evidence = next(iter(result.values()))["evidence"]
+            self.assertIn("planted fault", json.dumps(evidence))
+
+    def test_settings_read_uses_saved_state_and_localizes_all_off_error(self):
+        session = SettingsSession(errors=True)
+        saved = json.loads(json.dumps(scenes.stage(session, {"name": "settings_page"})))
+        self.assertEqual(session.calls, [])
+        readings = scenes.read(session, saved)
+        self.assertEqual(readings["inv_mod_settings"]["value"], "PASS")
+        self.assertEqual(readings["settings"]["value"], "FAIL")
+        self.assertIn("planted all-off error", json.dumps(readings["settings"]))
+        self.assertEqual(session.settings["diggerNatureFrequency"], "2")
+
+
+if __name__ == "__main__":
+    unittest.main()

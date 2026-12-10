@@ -1,0 +1,79 @@
+# Quiet ranges and scene rehearsals, version 0.1.0
+
+Item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL.
+Design: ../2026-12-10-lean-live-visits/design.md, Parts A and B.
+Code: `src/RimMandrake/Utils/scene_range.py`, `src/RimMandrake/Utils/range_live.py`,
+`src/RimMandrake/Utils/prove_quiet_range.py` and
+`src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs`.
+Gate: `src/RimMandrake/rimflow/report_cards.py`.
+Tests: `src/RimMandrake/Utils/selftest_scene_range.py`.
+
+Offline simulation: yes for the layout, null comparison, fingerprints and record reader;
+no for a real save, the null interval or scene staging. A fake driver proves the Python
+protocol, never an observation of RimWorld.
+
+## Promises
+
+- **test_null_names_interferers**: a clean, complete census passes. Fire, hostile,
+  downed pawn, new thing, error and weather changes fail with the interferer named,
+  including a fire present before the interval. Missing readings never pass.
+- **test_fire_bays_are_separated**: bays have a stone wall and nonflammable floor;
+  fire, smoke and explosion bays stand apart with a firebreak. Quiet bays cluster.
+- **test_fingerprint_changes**: mod-list, def, scene code, plan or layout changes
+  invalidate the range. The rebuild happens before loading the old save.
+- **test_rehearsal_records_each_bar**: every scene stages and runs, records each bar
+  separately and records its wall time; rehearsal makes no acceptance verdict.
+  Missing readings prevent a complete record. The staged range is saved before acts
+  and restored afterwards, so a visit has no staging act to repeat.
+- **test_failed_null_never_runs_scene**: a dirty null interval prevents scene acts
+  and prevents a successful range record. Every load gets a new null interval.
+- **test_gate_requires_current_saved_rehearsals**: live-gate opens only when every
+  scenario has a complete rehearsal on the current saved range. UNRUN names its
+  exact command and never opens the gate. Unreadable records never open the gate.
+- **test_interferer_refuses_before_stage**: scene.open checks a declared list before
+  the scene stages, without clearing an interferer. An unknown interferer refuses.
+
+Additional regression tests: **test_report_cards_reads_rehearsal** exercises the
+actual report-card entry point; **test_saved_range_is_not_staged_again** checks
+reuse; **test_open_checks_interferers_before_calm** checks the open phase;
+**test_wsl_scene_connect_uses_relay** checks the platform connection.
+The live command `prove_quiet_range.py --game <game> --mod Ignition --out <file>`
+checks pinned absolute time while simulation ticks run.
+The command also checks temperature pins, declared disturbances, save/load,
+a fire-scene rehearsal and the opening-front plant. Getter pins are scoped to the Game and
+expire after the driver's fault-guard interval; release runs in finally.
+
+## Inputs and records
+
+`design/concepts/<Mod>/version/range.json` declares scene disturbance, bay size,
+interferers, module, entry points and def inputs. No mod has a second range builder.
+Each module supplies `stage(session, bay)` and `read(session, staged)` returning a
+mapping of bar ids to readings. A reading carries a value and evidence; FAIL is a
+valid rehearsal reading, while UNMEASURED is not.
+The range reader also hashes the mod's small list, locked bars, live plan, manifest,
+scene modules and their repo imports. The def census contributes its own hash.
+Range records are under the agent storage root `scratch/scene_ranges/<Mod>/`.
+A record is published atomically after the game confirms the save. On a failed
+rehearsal the record is incomplete. An old successful record cannot mask a new fault.
+
+No feature switch: the live-gate reader is active. Revert the implementation commit
+if the reader wrongly holds a complete rehearsal. Never replace UNRUN with SUCCESS.
+
+## Utility Creatures adapter
+
+Code: `src/RimMandrake/UtilityCreatures/validation.py` and
+`src/RimMandrake/UtilityCreatures/range_scenes.py`.
+Tests: `src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py`.
+
+- **test_manifest_and_independent_observations_match_live_plan**: four bays cover
+  the seven check ids and each live-plan bar with its own observation.
+- **test_real_stages_place_their_cast_without_running_the_simulation**: staging
+  creates the cast inside the bay without advancing the clock.
+- **test_stage_state_survives_json_and_read_never_calls_stage**: saved state
+  reconstructs each reader without placing the initial cast again.
+- **test_settings_read_uses_saved_state_and_localizes_all_off_error**: a failing
+  setting observation affects that setting's bar and preserves the other readings.
+
+**test_visit_uses_saved_stages_only** in the range selftest checks the visit path.
+`range_live.py visit <Mod> --game <game> [--scene <scenario>]` reads the saved bays
+only after live-gate opens. A stale range returns the rehearsal command.

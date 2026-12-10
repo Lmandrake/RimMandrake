@@ -2639,6 +2639,16 @@
    "required": [],
    "source": "csharp"
   },
+  "jawa/range_environment": {
+   "parameters": [
+    "action",
+    "degrees",
+    "temperature",
+    "time"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/reach_edge": {
    "parameters": [
     "cells",

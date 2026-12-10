@@ -30,9 +30,8 @@ requires a companion that can return this record.
 
 ## State changes
 
-It takes the driver lock of that game. It may load a map. It applies the calm profile. It arms the recorders that the
-contract needs, and the standard cast taps (spawn, death, damage), for the whole session. At close: the trace gets its
-closing record, live settings are put back, calm is undone, the lock is released, and the game stays paused. It never restarts a game, never
+The session takes the driver lock of that game. The session may load a map. The session applies the calm profile. The session arms the recorders that the contract needs. Standard cast taps are not yet available. At close: the trace gets its
+closing record, live settings are put back, calm is undone, the lock is released, and the game stays paused. The session never restarts a game, never
 changes the mod list, and never puts the game in focus or in fullscreen.
 
 ## Refuses
@@ -57,7 +56,7 @@ with scene.open("ArchSmall", contract=moat,
     print(s.opened)          # six phases, each done or refused
 ```
 
-On visit 9 that save was not on ArchSmall. Here that is `FIXTURE_MISSING` with the copy command, before any load.
+On visit 9 that save was not on ArchSmall. The missing fixture reads `FIXTURE_MISSING` with the copy command, before any load.
 
 ## The red check
 
@@ -70,5 +69,14 @@ With no `map`, nothing is loaded and the receipt says so. `fresh:quicktest` is t
 taps that are not built are lines of `could_not_look`. `NOT_CALM`, `LOAD_FAILED`, `LOAD_NOT_SETTLED`, `NO_MAP`, `NO_GAME` and
 `WRONG_GAME` are faults, and each carries the phase report. `WRONG_BUILD` compares the needed mods' DLLs with the DLLs of this commit;
 the companion is compared and reported (`is_source_at_this_commit`), and a difference does not refuse. `scene.attach` takes the session of a dead driver;
-`scene.py end-session <game>` ends it without a look. It does six things in one call. The phase report is the guard; if agents cannot diagnose a refusal from the report,
+`scene.py end-session <game>` ends it without a look. The call does six things. The phase report is the guard; if agents cannot diagnose a refusal from the report,
 `open` is split. A load on the full mod list takes many minutes, and `open` does not hide that time.
+
+## Quiet-range interferers
+
+`needs["interferers"]` is a list of `fire`, `hostile`, `downed`, `error` or
+`weather`. The library reads the list after loading and settling and before any
+destructive calm or staging. A present interferer raises `SITE` with its name;
+an unknown name raises `BAD_ARGS` before the game is taken. A range manifest
+records each scene's disturbances and interferer list; `range_live.py rehearse`
+checks those lists before staging each bay.

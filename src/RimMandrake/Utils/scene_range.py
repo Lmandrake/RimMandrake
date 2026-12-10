@@ -1,0 +1,231 @@
+"""Quiet range records and rehearsal protocol. See design/specs/2026-12-10-quiet-range/boundary.md."""
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+FIREBREAK = 8  # bare stone wider than vanilla's short fire-spread reach; destructive bays get two rings between them
+DISTURBS = {'fire', 'smoke', 'wind', 'weather', 'time', 'temperature', 'explosion', 'liquid', 'none'}
+DANGEROUS = {'fire', 'smoke', 'explosion'}
+CENSUS = {'fire': 'fires', 'hostile': 'hostiles', 'downed': 'downed', 'error': 'errors'}
+
+
+class RangeFault(RuntimeError):
+    pass
+
+
+def validate(spec):
+    scenes = spec.get('scenes')
+    if not scenes or not isinstance(spec.get('null_ticks'), int) or spec['null_ticks'] <= 0:
+        raise RangeFault('a range names scenes and a positive null_ticks interval')
+    names = set()
+    for scene in scenes:
+        if not scene.get('name') or scene['name'] in names or not scene.get('bars'):
+            raise RangeFault('each scene names its own name and bars')
+        names.add(scene['name'])
+        if not scene.get('disturbs') or set(scene['disturbs']) - DISTURBS:
+            raise RangeFault('unknown or absent scene disturbance')
+        if 'none' in scene['disturbs'] and len(scene['disturbs']) != 1:
+            raise RangeFault('none cannot accompany another disturbance')
+        if len(scene.get('size', [])) != 2 or any(type(n) is not int or n < 3 for n in scene['size']):
+            raise RangeFault('a bay size has two integer dimensions of at least three cells')
+        if 'interferers' not in scene:
+            raise RangeFault('each scene declares its interferers')
+        interferers(scene['interferers'], dict(fires=[], hostiles=[], downed=[], errors=[], weather='Clear'))
+    return spec
+
+
+def layout(scenes):
+    """Stable one-row layout: quiet bays together, hazardous bays beyond their own firebreaks."""
+    out, x = [], FIREBREAK
+    for scene in sorted(scenes, key=lambda s: bool(set(s['disturbs']) & DANGEROUS)):
+        ring = FIREBREAK if set(scene['disturbs']) & DANGEROUS else 2
+        x += max(ring, FIREBREAK * 2 - 2) if ring == FIREBREAK else ring
+        w, h = scene['size']
+        out.append(dict(name=scene['name'], rect=[x, FIREBREAK + ring, w, h], firebreak=ring,
+                        terrain='Granite_Rough', wall='BlocksGranite'))
+        x += w + ring
+    return out
+
+
+def interferers(declared, snapshot):
+    found = []
+    for name in declared:
+        if name not in CENSUS and name != 'weather':
+            raise RangeFault('unknown interferer: ' + str(name))
+        key = CENSUS.get(name, name)
+        if key not in snapshot:
+            raise RangeFault('unread interferer: ' + name)
+        if (name == 'weather' and snapshot[key] != 'Clear') or (name != 'weather' and snapshot[key]):
+            found.append('%s: %s' % (name, snapshot[key]))
+    return found
+
+
+def require_clear(declared, snapshot):
+    found = interferers(declared, snapshot)
+    if found:
+        raise RangeFault('SITE: ' + '; '.join(found))
+
+
+def null_reading(before, after):
+    found = []
+    for label, snap in [('before', before), ('after', after)]:
+        missing = (set(CENSUS.values()) | {'things', 'weather'}) - set(snap)
+        if missing:
+            found.append('%s unread: %s' % (label, ', '.join(sorted(missing))))
+        for name, key in CENSUS.items():
+            if snap.get(key):
+                found.append('%s %s: %s' % (label, name, snap[key]))
+    if before.get('weather') != after.get('weather'):
+        found.append('weather: %s -> %s' % (before.get('weather'), after.get('weather')))
+    new = set(after.get('things', [])) - set(before.get('things', []))
+    if new:
+        found.append('new thing: ' + ', '.join(sorted(new)))
+    return dict(state='SITE' if found else 'PASS', interferers=found, before=before, after=after)
+
+
+def fingerprint(paths, facts):
+    digest = hashlib.sha256(json.dumps(facts, sort_keys=True, separators=(',', ':')).encode())
+    for p in sorted({Path(p) for p in paths}):
+        digest.update(str(p).encode())
+        digest.update(p.read_bytes())  # an unread input is never an unchanged input
+    return digest.hexdigest()
+
+
+def null_run(driver, ticks):
+    before = driver.snapshot()
+    driver.advance(ticks)
+    return dict(null_reading(before, driver.snapshot()), ticks=ticks)
+
+
+def prepare(driver, spec, previous, current):
+    validate(spec)
+    if not previous or previous.get('fingerprint') != current or not previous.get('saved', {}).get('confirmed'):
+        driver.build(layout(spec['scenes']))
+    else:
+        if hasattr(driver, 'loaded_defs'):
+            driver.loaded_defs = previous['saved'].get('defs')
+        driver.load(previous['save'])
+    # No clear=true after a load: a reload-triggered front must remain visible to the null run.
+    driver.quiet()
+    reading = null_run(driver, spec['null_ticks'])
+    if reading['state'] != 'PASS':
+        raise RangeFault('SITE: ' + '; '.join(reading['interferers']))
+    return reading
+
+
+def rehearse(driver, spec, current, previous=None):
+    """Driver protocol is also implemented by range_live.LibraryDriver. Never judge the mod here."""
+    validate(spec)
+    record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={},
+                  save='RM_Range_' + spec['mod'], saved={}, at=time.time())
+    try:
+        record['null'] = prepare(driver, spec, previous, current)
+        bays = {b['name']: b for b in layout(spec['scenes'])}
+        staged, stage_times = {}, {}
+        reusable = previous and previous.get('fingerprint') == current and previous.get('staged') and previous.get('saved', {}).get('confirmed')
+        for scene in spec['scenes']:
+            started = time.monotonic()
+            require_clear(scene['interferers'], driver.snapshot())
+            staged[scene['name']] = previous['staged'][scene['name']] if reusable else driver.stage(scene, bays[scene['name']])
+            stage_times[scene['name']] = time.monotonic() - started
+        record['staged'] = staged
+        driver.quiet()
+        record['null_before_save'] = null_run(driver, spec['null_ticks'])
+        if record['null_before_save']['state'] != 'PASS':
+            raise RangeFault('SITE: ' + '; '.join(record['null_before_save']['interferers']))
+        record['saved'] = driver.save(record['save'])
+        if record['saved'].get('confirmed') is not True:
+            raise RangeFault('the range save was not confirmed')
+        for scene in spec['scenes']:
+            started = time.monotonic()
+            driver.quiet(scene)
+            readings = driver.read(scene, staged[scene['name']])
+            row = dict(readings=readings, wall_seconds=time.monotonic() - started + stage_times[scene['name']])
+            record['scenes'][scene['name']] = row
+            missing = set(scene['bars']) - set(readings)
+            unread = [bar for bar, reading in readings.items() if not isinstance(reading, dict)
+                      or reading.get('value') in (None, 'UNMEASURED', 'UNRUN', 'COULD NOT LOOK') or not reading.get('evidence')]
+            if missing or unread:
+                raise RangeFault('%s: missing readings %s; unread %s' % (scene['name'], sorted(missing), unread))
+            # Restore all staged bays, rather than leaving this scene's acts in the range.
+            driver.load(record['save'])
+            driver.quiet()
+            check = null_run(driver, spec['null_ticks'])
+            row['null_after_load'] = check
+            if check['state'] != 'PASS':
+                raise RangeFault('SITE: ' + '; '.join(check['interferers']))
+        record['state'] = 'COMPLETE'
+    except RangeFault as exc:
+        record['why'] = str(exc)
+        if str(exc).startswith('SITE:'):
+            record['state'] = 'SITE'
+    return record
+
+
+def record_reading(record, spec, current):
+    why = []
+    if not isinstance(record, dict):
+        return dict(state='REFUSED', why=['no rehearsal record'])
+    if record.get('state') != 'COMPLETE':
+        why.append('rehearsal ' + str(record.get('state')))
+    if record.get('fingerprint') != current:
+        why.append('range fingerprint is stale; rebuild and rehearse')
+    if record.get('saved', {}).get('confirmed') is not True:
+        why.append('no confirmed range save')
+    if record.get('null', {}).get('state') != 'PASS' or record.get('null_before_save', {}).get('state') != 'PASS':
+        why.append('no clean null run before staging and saving')
+    for scene in spec['scenes']:
+        row = record.get('scenes', {}).get(scene['name'], {})
+        readings = row.get('readings', {})
+        if row.get('null_after_load', {}).get('state') != 'PASS':
+            why.append(scene['name'] + ': no clean null after loading')
+        if not isinstance(row.get('wall_seconds'), (int, float)) or row.get('wall_seconds', -1) < 0:
+            why.append(scene['name'] + ': no wall time')
+        for bar in scene['bars']:
+            reading = readings.get(bar, {})
+            if reading.get('value') in (None, 'UNRUN', 'UNMEASURED', 'COULD NOT LOOK') or not reading.get('evidence'):
+                why.append(scene['name'] + ': no reading for ' + bar)
+    return dict(state='REFUSED' if why else 'OK', why=why)
+
+
+def record_dir(mod):
+    import rmpaths
+    return Path((rmpaths.rm_win if os.name == 'nt' else rmpaths.rm_str)('scratch', 'scene_ranges', mod))
+
+
+def atomic_record(path, record):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix('.tmp.' + str(os.getpid()))
+    tmp.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+    os.replace(tmp, path)
+
+
+def visit(driver, spec, current, record, scene_name=None):
+    """Load the rehearsed range and read saved bays. No builder or staging call is reachable."""
+    reading = record_reading(record, spec, current)
+    if reading['state'] != 'OK':
+        raise RangeFault('; '.join(reading['why']))
+    if scene_name and scene_name not in {s['name'] for s in spec['scenes']}:
+        raise RangeFault('unknown range scene: ' + scene_name)
+    out = dict(state='COMPLETE', fingerprint=current, scenes={})
+    for scene in spec['scenes']:
+        if scene_name and scene['name'] != scene_name:
+            continue
+        driver.load(record['save'])
+        driver.quiet()
+        null = null_run(driver, spec['null_ticks'])
+        if null['state'] != 'PASS':
+            raise RangeFault('SITE: ' + '; '.join(null['interferers']))
+        driver.quiet(scene)
+        started = time.monotonic()
+        values = driver.read(scene, record['staged'][scene['name']])
+        out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started)
+        if any(not isinstance(values.get(bar), dict) or values[bar].get('value') in (None, 'UNRUN', 'UNMEASURED', 'COULD NOT LOOK')
+               or not values[bar].get('evidence') for bar in scene['bars']):
+            out['state'] = 'INCOMPLETE'
+    driver.load(record['save'])
+    driver.quiet()
+    return out

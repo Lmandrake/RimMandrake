@@ -34,6 +34,7 @@ import control as _CONTROL           # noqa: E402
 _CONTROL.init(os.environ["RM_CONTROL_DB"])
 import live_plan as LP               # noqa: E402
 import report_cards as RC            # noqa: E402
+RC.rehearsal_read = lambda root, mod, plan: {"state": "OK", "why": ["planted complete rehearsal"]}
 import maturation as M               # noqa: E402
 import maturation_autonomy as AUT    # noqa: E402
 

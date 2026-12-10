@@ -38,6 +38,7 @@ import control as _CONTROL           # noqa: E402
 _CONTROL.init(os.environ["RM_CONTROL_DB"])
 import mod_built as MB               # noqa: E402
 import report_cards as RC            # noqa: E402
+RC.rehearsal_read = lambda root, mod, plan: {"state": "OK", "why": ["planted complete rehearsal"]}
 _REAL_READ = MB.read                 # selftest_maturation.stub_built replaces it in other selftests' processes
 
 MOD = "FixMod"

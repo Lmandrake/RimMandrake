@@ -363,6 +363,15 @@ dead and several downed. Neither call was wrong; only the combination was.
 
 ## 5. Map authoring
 
+For pipeline scenes, use the shared quiet range. Declare each bay's disturbances and
+interferers in `design/concepts/<Mod>/version/range.json`. The range program checks
+declared interferers before staging. When opening a scene directly, pass the list as
+`scene.open(..., needs={"interferers": [...]})`. Supported interferers are `fire`,
+`hostile`, `downed`, `error` and `weather` (anything other than Clear). The check
+names a present interferer and refuses before the calm step can clear it. The
+range program runs a separate null interval before staging and after each load.
+See `design/specs/2026-12-10-quiet-range/boundary.md`.
+
 **`references/map-authoring.md`** covers structures, terrain paint, batched spawns, ground clearance, and how to stage a
 pawn for a photograph. The file also covers the map-scoped tools. The world, pawn and event families have their own
 reference files. Read `references/map-authoring.md` before your first

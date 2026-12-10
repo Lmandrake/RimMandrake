@@ -375,6 +375,27 @@ python3 src/RimMandrake/Utils/whats_new.py --all                  # every seat's
 
 **Launch, not close.** Work *lands* at close, so at close the deltas are not written yet.
 
+## Quiet range saves
+
+For a pipeline visit, use the mod's small list and its rehearsed
+`RM_Range_<Mod>` save. Run `python3 src/RimMandrake/Utils/range_live.py check <Mod>`
+to check the record against the current repository inputs. This disk check
+covers the small list, plan, locked bars, manifest, scene code and repository
+imports, range code and source XML.
+
+Rebuild a stale range with
+`python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`.
+A changed repository fingerprint triggers a rebuild before the old range
+loads. The driver also compares live Defs after load against the saved or prior
+census when available. A Def mismatch stops the rehearsal and calls for a
+rebuild. `check` reads only the repository inputs and rehearsal record.
+The CLI has no visit command. The visit uses the saved bay and must run the
+null interval after load before any scene act. A dirty interval is a SITE fault.
+
+If rehearsal cannot run, record the reason and rerun command with
+`python3 src/RimMandrake/Utils/range_live.py unrun <Mod> --game <Game> --why "<reason>"`.
+UNRUN holds the live gate.
+
 ## 8. After the load: harvest the WHOLE log
 
 **You paid for a full load. Do not check only what you changed.**
