@@ -74,32 +74,37 @@ def close(d, root, outcome="done", errs=(), freeze=True):
 
 def t_exam_repair_repins_stage_three(base):
     import designer_stage as DS
-    root = os.path.join(base, "a")
-    d, _ = concept(root)
-    old = DS.input_hash(d, "tree")
-    repair_tree(d)
-    new = DS.input_hash(d, "tree")
-    put(d, "sheet.md", "sheet, shelter rule worded\n")
-    ok, why = close(d, root)
-    st = DS.load_state(d)
-    s3 = [r for r in st["results"] if r["stage"] == 3 and r["outcome"] == "done"]
-    check("exam-repair-repins-stage-three: the stage 4 close is accepted and the concept moves to stage 5",
-          ok and st["stage"] == 5, (ok, why, st["stage"]))
-    check("exam-repair-repins-stage-three: the tree really changed during the run", old != new, (old, new))
-    check("exam-repair-repins-stage-three: nothing is stale after the close",
-          DS.stale_stage(d, st, root) == (None, []), DS.stale_stage(d, st, root))
-    check("exam-repair-repins-stage-three: the stage 3 result pins the repaired tree and records the repin",
-          len(s3) == 1 and s3[0]["inputs"]["tree"] == new and s3[0].get("repinned")
-          and s3[0]["repinned"][-1]["inputs"] == ["sheet", "tree"] and "r4" in str(s3[0]["repinned"][-1]["sources"]),
-          s3)
-    check("exam-repair-repins-stage-three: the history names the run and the inputs",
-          any(h["what"] == "exam_repair_repin" and "r4" in h["why"] and "tree" in h["why"] for h in st["history"]),
-          st["history"][-3:])
-    # the next open does not reopen stage 3 and keeps the done stage 4 result
-    why_open = DS.reopen_if_stale(d, st, root)
-    check("exam-repair-repins-stage-three: the next open reopens nothing and the done stage 4 result stays",
-          why_open is None and any(r["stage"] == 4 and r["outcome"] == "done" for r in st["results"]),
-          (why_open, [(r["stage"], r["outcome"]) for r in st["results"]]))
+    for changed in (["tree"], ["sheet"], ["sheet", "tree"]):
+        name = "exam-repair-repins-stage-three (%s): " % ", ".join(changed)
+        root = os.path.join(base, "a-" + "-".join(changed))
+        d, st = concept(root)
+        opened = st["running"]["inputs"]
+        if "tree" in changed:
+            repair_tree(d)
+        if "sheet" in changed:
+            put(d, "sheet.md", "sheet, shelter rule worded\n")
+        current = DS.inputs(d, st, root)
+        moved = sorted(k for k in ("sheet", "tree") if opened[k] != current[k])
+        check(name + "the run changed the intended files", moved == changed, moved)
+
+        ok, why = close(d, root)
+        st = DS.load_state(d)
+        s3 = [r for r in st["results"] if r["stage"] == 3 and r["outcome"] == "done"]
+        check(name + "the stage 4 close is accepted and the concept moves to stage 5",
+              ok and st["stage"] == 5, (ok, why, st["stage"]))
+        stale = DS.stale_stage(d, st, root)
+        check(name + "nothing is stale after the close", stale == (None, []), stale)
+        check(name + "the stage 3 result pins the repaired hashes and records the repin",
+              len(s3) == 1 and all(s3[0]["inputs"][k] == current[k] for k in changed)
+              and s3[0].get("repinned") and s3[0]["repinned"][-1]["inputs"] == changed
+              and "r4" in str(s3[0]["repinned"][-1]["sources"]), s3)
+        check(name + "the history names the run and the inputs",
+              any(h["what"] == "exam_repair_repin" and "r4" in h["why"]
+                  and all(k in h["why"] for k in changed) for h in st["history"]), st["history"][-3:])
+        why_open = DS.reopen_if_stale(d, st, root)
+        check(name + "the next open reopens nothing and the done stage 4 result stays",
+              why_open is None and any(r["stage"] == 4 and r["outcome"] == "done" for r in st["results"]),
+              (why_open, [(r["stage"], r["outcome"]) for r in st["results"]]))
 
 
 def t_a_tree_change_outside_an_exam_repair_still_reopens_stage_three(base):
@@ -153,15 +158,19 @@ def t_a_tree_change_outside_an_exam_repair_still_reopens_stage_three(base):
     st = DS.load_state(d)
     check("a-tree-change-outside-an-exam-repair-still-reopens-stage-three: a rejected stage 4 close re-pins nothing",
           not ok and DS.stale_stage(d, st, root)[0] == 3, (ok, DS.stale_stage(d, st, root)))
-    # a stage 3 run never re-pins itself over a stage 3 pin through this path (only a stage 4 close does)
+    # The repair would qualify at stage 4. Only the stage differs here.
     root = os.path.join(base, "b5")
     d, st = concept(root)
+    repair_tree(d)
+    cur = DS.inputs(d, st, root)
+    put(d, "exam.json", json.dumps({"inputs": {"tree": cur["tree"], "sheet": cur["sheet"]}}))
     st["stage"] = 3
-    st["results"] = []
     st["running"]["stage"] = 3
-    DS.write_json(DS.state_path(d), st)
+    st["status"] = "locked"  # Keep the stage 3 result visible to accepted().
+    before = json.dumps(st)
+    repinned = DS.repin_exam_repair(st, d, st["running"], root, "abc")
     check("a-tree-change-outside-an-exam-repair-still-reopens-stage-three: the re-pin helper acts for stage 4 only",
-          DS.repin_exam_repair(st, d, {"run": "r4", "inputs": {}}, root, "abc") == [], "")
+          repinned == [] and json.dumps(st) == before, repinned)
 
 
 def main():
