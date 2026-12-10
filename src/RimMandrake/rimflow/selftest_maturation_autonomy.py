@@ -518,27 +518,40 @@ def queue_place_checks(root):
     zero-token certificate rerun, the offline builder on red deciders) keeps the visit's place in ingame_queue; the
     visit's own driver launch takes it off. Measured on Archmagi 2026-12-09/10: Pyrelands, queued at 20:11 PST, lost its
     place at each zero-token rerun (22:46, 00:11, 00:56), and GimmeSomeSlack, queued at 20:43, took ArchSmall at 01:04."""
-    import maturation_autonomy as A
-    facts = {"P": {"version": "0.1.0", "live_units": [], "owed": "run"}}
-    fx = {"designer_state": lambda m: {}, "version_locked": lambda m: True, "open_items": lambda ids, **kw: [],
-          "version_evidence": lambda m: []}
     since = CLOCK - 3600
+    state_path = Path(os.environ["RM_MATURATION_DISPATCH_DIR"]) / "state.json"
+    stale = {"bar": "core", "test": "T_CORE", "clause": "ran_on_this_build", "status": "REFUSED",
+             "observed": "the recorded run was on build old; ... hash to T_CORE-b1 now",
+             "smallest_fix": "rerun the certificate"}
+    red = {"bar": "core", "test": "T_RED", "clause": "green", "status": "REFUSED",
+           "observed": "rc 1: offline decider failed", "smallest_fix": "make T_RED green"}
+    for label, refusal, want, route in (
+        ("zero-token certificate rerun", stale, since, (["P"], [])),
+        ("offline builder on red deciders", red, since, ([], ["brief"])),
+        ("game driver", None, None, ([], ["stage"])),
+    ):
+        fresh_state()
+        state_path.write_text(json.dumps({"mods": {}, "ingame_queue": {"P": since}}), encoding="utf-8")
+        facts = ingame("P", "run", visit=2)
+        if refusal:
+            facts["certificate"] = {"ok": False, "rows": [refusal], "to": "in_game", "mod": "P"}
+        world = World({"P": facts})
+        reruns = []
 
-    def place(extra):
-        st = {"mods": {}, "ingame_queue": {"P": since}}
-        rows = [dict({"mod": "P", "stage": "in_game", "decision": "launched", "visit": 1, "why": "decide's reading"},
-                     **extra)]
-        A.resolve(root, dict(CFG), st, facts, rows, ["P"], CLOCK, fx)
-        return st["ingame_queue"].get("P")
+        def cert_rerun(mod, key):
+            reruns.append(mod)
+            return 0, "STARTED rm-cert-rerun-test", "rm-cert-rerun-test"
 
-    got = place({"cert_rerun_key": "P|0.1.0|abc", "unit": "rm-cert-rerun-p-1"})
-    ok(got == since, "queue-place: a zero-token certificate rerun keeps the visit's first-seen place (read %s, want %s)"
-       % (got, since))
-    got = place({"cert_reds": ["T_RED"], "unit": "rm-detached-p-reds"})
-    ok(got == since, "queue-place: the offline builder on red deciders keeps the visit's first-seen place (read %s, "
-       "want %s)" % (got, since))
-    got = place({"unit": "rm-detached-bench-rimmandrake-drive-p-in-game-1", "launch": {"rule": "decide_ingame"}})
-    ok(got is None, "queue-place: the visit's own game driver launch takes it off the queue (read %s)" % got)
+        fx = dict(world.fx(), cert_rerun=cert_rerun, pilot=lambda root, mod: False, ended=lambda ids: set())
+        rd = MD.tick(root, dict(CFG, advancing=["P"], game_instances=["a"], build_provider="claude"),
+                     True, fx=fx, now=CLOCK)
+        row = rd["mods"]["P"]
+        ok(row.get("decision") == "launched" and (reruns, [x[0] for x in world.launched]) == route,
+           "queue-place: the tick launches the %s (read %s, reruns %s, launches %s)"
+           % (label, row.get("status"), reruns, world.launched))
+        got = json.loads(state_path.read_text(encoding="utf-8")).get("ingame_queue", {}).get("P")
+        ok(got == want, "queue-place: after the %s launch the persisted queue entry reads %s (want %s)"
+           % (label, got, want))
 
 
 def road_back_checks(root):
