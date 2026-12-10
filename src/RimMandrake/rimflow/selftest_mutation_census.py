@@ -348,11 +348,12 @@ def t_the_copy_answers_git_from_the_clones_objects():
     # FlowWorks 2026-12-10: selftest_tank_art_edges reads `git show <rev>:<png>` and selftest_weir_looks `git rev-parse
     # --show-toplevel`; in a copy with no git both read rc 1 with no FAIL label, blind, so every plant read COULD NOT LOOK
     check = (
-        'import subprocess, sys\n'
+        'import os, subprocess, sys\n'
         'top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)\n'
         'old = subprocess.run(["git", "show", sys.argv[1] + ":README.md"], capture_output=True, text=True)\n'
-        'if top.returncode or old.stdout != "fixture\\n":\n'
-        '    print("no git here: %s %s" % (top.stderr, old.stderr)); sys.exit(1)\n'
+        'if (top.returncode or os.path.realpath(top.stdout.strip()) != os.path.realpath(os.getcwd())\n'
+        '        or old.stdout != "fixture\\n"):\n'
+        '    print("wrong git root or history: %s %s %s" % (top.stdout, top.stderr, old.stderr)); sys.exit(1)\n'
         't = open("src/RimMandrake/FixMod/Source/Game/Read.cs").read()\n'
         'ok = "return a == b && c;" in t\n'
         'print("PASS [read]" if ok else "FAIL [read]: Lit no longer reads a == b && c")\n'

@@ -1087,6 +1087,7 @@ class Live(object):
         self.jobcells = set()
         self.touched = set()        # (typeName, field) the run changed -> restored in finally
         self.debts = {}             # (typeName, field) -> wrapup.py debt token: what a crash before the restore leaves
+        self.gprobs = {}            # phase -> pulse contract problems
         self.gmism = {}             # phase -> {scene: mismatches} for G_every_cell_vs_oracle
 
     # ------------------------------------------------------------------ bookkeeping
@@ -1234,9 +1235,11 @@ class Live(object):
                 return n
         return "?"
 
-    def gmerge(self, phase, mism):
+    def gmerge(self, phase, mism, probs):
         """Add one L.pulses call's mismatches to G_every_cell_vs_oracle's record for `phase` (every call pulses
         EVERY excavated cell, so every call's divergences count, not only the last call's of the phase)."""
+        if probs:
+            self.gprobs.setdefault(phase, []).extend(probs)
         g = self.gmism.setdefault(phase, {})
         for scene, rows in mism.items():
             g.setdefault(scene, []).extend(rows)
@@ -1271,8 +1274,7 @@ class Live(object):
             self.o.pulse()
             dl = pul[p].get("dl")
             if dl is None:
-                if p == 1:
-                    probs.append("flowworks_pulse sent no per-cell dl: the water comparison is blind (old bridge DLL?)")
+                probs.append("flowworks_pulse pulse %d sent no per-cell dl" % p)
                 continue
             row = levels_of(dl)
             # GPT 6.2 (FW_PROOF_TOOLS_HARDEN_READ_GAPS): F is the floored whole notch, so 1,000/9,000 dL reads like the
@@ -1784,7 +1786,7 @@ def phase_A(L, args):
         L.vec.update(vec)
         # the per-direction E2_east_A/B/north/south/west rows and E2s_shared_source_oracle were each "scene == oracle
         # at every pulse": G_every_cell_vs_oracle fails whenever any of them would, naming the scene (cut 2026-10-05)
-        L.gmerge("A", mism)
+        L.gmerge("A", mism, probs)
         # both twins must have been READ: per_scene drops a scene with any cell missing, and None == None is no reading
         # IDENTITY IS THE PROMISE (CHARTER §A test is as strict as the harm it guards): the flow kernel is deterministic integer math,
         # so twin channels and a re-run must fill alike, and the kernel must equal its oracle (two implementations) cell for cell
@@ -1855,7 +1857,7 @@ def phase_B(L, args):
         try:
             L.dig_scene("E3_budget")
             probs, mism, vec, rec = L.pulses(10, "B")
-            L.gmerge("B", mism)
+            L.gmerge("B", mism, probs)
             b = Live.body_in(rec, L.ids.get("W2"))
             v = vec.get("E3_budget", [[]])
             cap2 = BODIES["W2"]["capacity"]
@@ -1876,7 +1878,7 @@ def phase_B(L, args):
                 L.row("E3n_budget_off_supplies", not probs and "E3_budget" not in mism and sum(v2[-1]) > int(BODIES["W2"]["capacity"]), "MOD",
                       (probs, mism.get("E3_budget", "")[:3]) if (probs or mism) else
                       "budget OFF: a spent pond supplies again (%s -> %s)" % (v[-1], v2[-1]))
-                L.gmerge("B", mism)
+                L.gmerge("B", mism, probs)
             finally:
                 L.sset(S_FW, "sourceBudgetEnabled", True)
                 L.o.budget = True
@@ -1895,7 +1897,7 @@ def phase_C(L, args):
             q = L.cells_read(SCENES["E5_sink_off"]["cells"])
             s0 = L.eng().get("sinkTransferredTotal")
             probs, mism, vec, rec = L.pulses(2, "C-off")
-            L.gmerge("C", mism)
+            L.gmerge("C", mism, probs)
             s1 = L.eng().get("sinkTransferredTotal")
             L.row("E5n_sinks_off", not probs and "E5_sink_off" not in mism and vec.get("E5_sink_off", [[]])[-1] == [1] * 10
                   and s0 is not None and s1 == s0 and not any(x.get("isSink") for x in q), "MOD",   # None == None is no reading
@@ -1910,7 +1912,7 @@ def phase_C(L, args):
         L.row("E5_sinks_back_on", not probs and "E5_sink_off" not in mism and abs((s1 - s0) - (L.o.drained_levels() - d0)) < 1e-3
               and L.o.drained_levels() > d0, "MOD", "sinks ON again: %s, total +%s (oracle +%s)" % (
                   vec.get("E5_sink_off", [[]])[-1], s1 - s0, L.o.drained_levels() - d0))
-        L.gmerge("C", mism)
+        L.gmerge("C", mism, probs)
 
 
 # ---------------------------------------------------------------------------- phase R (0 ticks)
@@ -1921,13 +1923,16 @@ def phase_R(L, args):
         a, r = L.vec.get("E2_east_A"), vec.get("E2_rerun")
         L.row("E2_rerun_determinism", not probs and a is not None and a == r and "E2_rerun" not in mism, "MOD",
               "E2_east_A (phase A) %s vs E2_rerun (dug later, other body) %s" % ((a or [])[:4], (r or [])[:4]))
-        L.gmerge("R", mism)
+        L.gmerge("R", mism, probs)
         # ONE row for the four 0-tick phases (was A/B/C/R_global_vs_oracle + five per-direction E2 rows + the
         # shared-source oracle row): every excavated cell == the oracle at every pulse, failing scenes named
         bad = {ph: {k: v[:2] for k, v in m.items()} for ph, m in sorted(L.gmism.items()) if m}
-        L.row("G_every_cell_vs_oracle", not bad and sorted(L.gmism) == ["A", "B", "C", "R"], "MOD",
-              bad or "every excavated cell == oracle at every pulse in phases %s (E2 east A/B, north, south, west, "
-              "shared-source pairs, budget, sinks, rerun)" % sorted(L.gmism))
+        if L.gprobs:
+            L.row("G_every_cell_vs_oracle", False, "HARNESS", (L.gprobs, bad), status="UNMEASURED")
+        else:
+            L.row("G_every_cell_vs_oracle", not bad and sorted(L.gmism) == ["A", "B", "C", "R"], "MOD",
+                  bad or "every excavated cell == oracle at every pulse in phases %s (E2 east A/B, north, south, west, "
+                  "shared-source pairs, budget, sinks, rerun)" % sorted(L.gmism))
 
 
 # ---------------------------------------------------------------------------- phase J (the ONLY ticks)
@@ -3131,6 +3136,7 @@ class MockBridge(object):
         # that was never held ("freed" from nothing). FAULT_STATUS pins the exact status each must now read.
         "forced_control_unmeasured": ["P3f_forced_entry_falls"],      # P3f's control order is never taken (0 ticks)
         "forced_lands_free": ["P3f_forced_entry_falls", "P4f_ladder_frees_forced"],   # the forced pawn lands unheld
+        "pulse_dl_missing_mid_B": ["E3_budget_exhaustion", "G_every_cell_vs_oracle"],
         "transient_B_divergence": ["G_every_cell_vs_oracle"],          # a non-E3 cell diverges mid phase B's 10 pulses
         "engine_lost_late": ["ABORT"],                                 # engine_state dies in the tail: rows must survive
         # 2026-10-11 re-review: each once read as PASS (or drove on) with no reading behind it
@@ -3147,7 +3153,8 @@ class MockBridge(object):
         "roof_read_blind": ["E6_roof_readback"],        # get_roof_batch fails: was a SITE FAIL
         "save_pulse_count": [],     # no row may go red: the map's own PulseCount (a loaded save) only shifts the tar stride
     }
-    FAULT_STATUS = {"forced_control_unmeasured": {"P3f_forced_entry_falls": "UNMEASURED"},
+    FAULT_STATUS = {"pulse_dl_missing_mid_B": {"G_every_cell_vs_oracle": "UNMEASURED"},
+                    "forced_control_unmeasured": {"P3f_forced_entry_falls": "UNMEASURED"},
                     "forced_lands_free": {"P3f_forced_entry_falls": "FAIL", "P4f_ladder_frees_forced": "UNMEASURED"},
                     "prefill_refused": {"E7a_fillin_displaces": "UNMEASURED", "E7b_overflow_sanctioned": "UNMEASURED"},
                     "ticks_frozen": {r: "UNMEASURED" for r in (
@@ -3680,6 +3687,8 @@ class MockBridge(object):
         for p in range(1, count + 1):
             self.do_pulse()
             pulses.append(snap(p))
+        if "pulse_dl_missing_mid_B" in self.faults and count == 10 and self.S("sourceBudgetEnabled"):
+            del pulses[3]["dl"]
         if "transient_B_divergence" in self.faults and count == 10:     # phase B's window only
             c = SCENES["E2_east_A"]["cells"][0]
             if c in cells:
