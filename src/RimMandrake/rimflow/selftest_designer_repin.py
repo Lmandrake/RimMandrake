@@ -3,7 +3,7 @@
 (RIMMANDRAKE_REPIN_LOCKED_CHANGE_STAGES_CARD_REOPENS_STAGE_ONE; refusal record
 design/concepts/Pyrelands/version/evidence/exam_and_judge_refusal_2026-11-14.json, clause stale_root_reopens_stage_1).
 
-The fixture is a scratch git repo (ext4, ~/rm/scratch, never /tmp) replaying the real Pyrelands history: the concept
+The fixture is a scratch git repo (in the run's TMPDIR: fixture_base) replaying the real Pyrelands history: the concept
 files as stage 3 accepted them (a0d5452ac6), the six maturation test-text corrections (08d917c12a, under his card "All
 four now, offline only" on the ADVANCE item) and his paving card "Drop the sentence" (f71693d77a), with the real
 stage.json, OWNER lines and a ledger event tying each commit to its card. Checks:
@@ -90,9 +90,16 @@ def owner_lines():
     return out
 
 
-def fixture(dated=False):
-    base = os.path.expanduser("~/rm/scratch")
+def fixture_base():
+    """The run's own TMPDIR (run_selftests gives each test one and removes it), else ~/.seat-tmp: ext4, never /tmp, and
+    never rm/scratch, where the stranded-clone sweep reads a left-over repo as a helper's unlanded work."""
+    base = os.environ.get("TMPDIR") or os.path.expanduser("~/.seat-tmp/selftest")
     os.makedirs(base, exist_ok=True)
+    return base
+
+
+def fixture(dated=False):
+    base = fixture_base()
     root = tempfile.mkdtemp(prefix="selftest-repin-", dir=base)
     d = os.path.join(root, SRC)
     os.makedirs(os.path.join(d, "version"))
@@ -547,9 +554,7 @@ def first_pin_checks():
 def tiny(commits):
     """A scratch repo holding one concept folder whose sheet.md goes through `commits` (bytes, or None = the file is
     absent in that commit), one commit each. -> (root, concept dir, [sha per commit])."""
-    base = os.path.expanduser("~/rm/scratch")
-    os.makedirs(base, exist_ok=True)
-    root = tempfile.mkdtemp(prefix="selftest-repin-edge-", dir=base)
+    root = tempfile.mkdtemp(prefix="selftest-repin-edge-", dir=fixture_base())
     d = os.path.join(root, "design", "concepts", "Edge")
     os.makedirs(d)
     git(root, "init", "-q", "-b", "main")
@@ -608,7 +613,7 @@ def anchor_edge_checks():
         shutil.rmtree(root, ignore_errors=True)
     # edge 2: a shallow clone in which the anchor resolves but the history between it and HEAD is cut
     root, d, sh = tiny([A, B, A + b"\n", C])
-    shallow = tempfile.mkdtemp(prefix="selftest-repin-shallow-", dir=os.path.expanduser("~/rm/scratch"))
+    shallow = tempfile.mkdtemp(prefix="selftest-repin-shallow-", dir=fixture_base())
     try:
         git(root, "config", "uploadpack.allowAnySHA1InWant", "true")
         subprocess.run(["git", "clone", "-q", "--depth=1", "file://" + root, shallow], capture_output=True, check=True,
@@ -645,7 +650,21 @@ def anchor_edge_checks():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def fixture_place_checks():
+    """0 a run that is killed leaves its fixtures behind (no `finally`). Under rm/scratch the stranded-clone sweep reads
+    such a repo as a helper's unlanded work and raises CLONE_POOL_BREACH (incident work_belt-20261210091356, 2026-12-10)."""
+    swept = os.path.realpath(os.path.expanduser("~/rm/scratch")) + os.sep
+    for name, make in (("replay", fixture), ("edge", lambda: tiny([b"a\n"]))):
+        root = make()[0]
+        try:
+            check("0 the %s fixture is outside rm/scratch, where the stranded-clone sweep looks" % name,
+                  not os.path.realpath(root).startswith(swept), root)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
+    fixture_place_checks()
     anchor_edge_checks()
     root, d, shas = fixture()
     try:
