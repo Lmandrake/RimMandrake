@@ -6,7 +6,13 @@
  "root_ref": "design/concepts/Cauldron/root.md#north-star",
  "root_state": "VALIDATED",
  "root_hash": "3e92b600dcb4f4889a522c7239974de04e8631165c198631fa72724a299cfa21",
- "coverage": null,
+ "coverage": {
+  "signed_by": "CoverageJudge",
+  "at": "2026-12-10T10:28:39Z",
+  "tree_hash": "591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8",
+  "sheet_hash": "a0c8fb3464aa6f8ce15683d7dc4e932c0b4d067d56c6bb4bd00b34752c14ad11",
+  "ledger_item": "RIMMANDRAKE_ADMIT_CAULDRON_DESIGNER_ON_CODEX_RANKED_SECOND"
+ },
  "floor": {
   "ref": "concept_floor.json",
   "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",
