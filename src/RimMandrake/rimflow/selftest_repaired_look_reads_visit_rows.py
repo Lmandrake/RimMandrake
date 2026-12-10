@@ -88,6 +88,29 @@ def main():
     ok(sel is None and err and "Refused" in err, "a commit no repaired row names: refused (%s)" % err)
     sel, err = call(repo({"README": []}))
     ok(sel is None and err and "Refused" in err, "no early rows and no visit rows: refused, not a crash (%s)" % err)
+
+    # the readings' evidence files go into the room under unique names (a judge may not read outside its room:
+    # GSS 0.4.0 visit 1's looks on be46e21b96 and 55676d8252 read COULD NOT LOOK and VOID on /mnt/d/... logs)
+    src = tempfile.mkdtemp(prefix="ev-")
+    for sub in ("p", "j"):
+        os.makedirs(os.path.join(src, sub))
+        open(os.path.join(src, sub, "floor.log"), "w").write(sub)
+    readings = {"sc_a": {"red": {"command": "x", "verdict": "FAIL",
+                                 "evidence": os.path.join(src, "p", "floor.log") + "; cycle_1/missing.json"},
+                         "green": {"command": "y", "verdict": "PASS", "evidence": [os.path.join(src, "j", "floor.log")]}}}
+    stage = tempfile.mkdtemp(prefix="stage-")
+    files = JB.stage_repair_evidence(readings, stage, root=src)
+    names = sorted(os.path.basename(f) for f in files)
+    ok(len(files) == 2 and len(set(names)) == 2 and all(os.path.isfile(f) for f in files),
+       "two logs with one basename are staged under two names (%s)" % names)
+    ok(sorted(open(f).read() for f in files) == ["j", "p"], "each staged file holds its own log")
+    red, green = readings["sc_a"]["red"], readings["sc_a"]["green"]
+    ok(red.get("evidence_in_room") and all(r.startswith("evidence/") for r in red["evidence_in_room"] + green["evidence_in_room"]),
+       "each reading names its room copies under evidence/ (%s, %s)" % (red.get("evidence_in_room"), green.get("evidence_in_room")))
+    ok(red.get("evidence") == red.get("evidence_in_room") and green.get("evidence") == green.get("evidence_in_room"),
+       "each reading's evidence names only room copies, so the judge reads nothing outside its room")
+    ok(red.get("evidence_not_found") == ["cycle_1/missing.json"], "a named file not on disk is said, not copied (%s)" % red.get(
+        "evidence_not_found"))
     print("%d failed" % len(FAILS))
     return 1 if FAILS else 0
 

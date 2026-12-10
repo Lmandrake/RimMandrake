@@ -3190,6 +3190,43 @@ def _repair_readings(row):
     return None
 
 
+def stage_repair_evidence(readings, stage, root="."):
+    """Copy each repair reading's evidence files that are on disk into `stage` under unique names, and name the room
+    copies on the reading (`evidence_in_room`: evidence/<name>; `evidence_not_found`: named but not on disk). A judge may
+    not read outside its room, so a reading whose log lies in a scratch folder voided the look (GSS 0.4.0 visit 1,
+    2026-12-10: 55676d8252 VOID, be46e21b96 COULD NOT LOOK). -> [staged paths] (selftest_repaired_look_reads_visit_rows.py)."""
+    import maturation as M
+
+    staged = []
+    for check, sides in sorted(readings.items()):
+        for side in ("red", "green"):
+            rd = sides.get(side)
+            if not isinstance(rd, dict):
+                continue
+            ev = rd.get("evidence")
+            named = [x.strip() for e in (ev if isinstance(ev, list) else [ev]) if isinstance(e, str)
+                     for x in e.split(";") if x.strip()]
+            inroom, missing = [], []
+            for n, e in enumerate(named):
+                p = M.native_to_here(e)
+                p = p if os.path.isabs(p) else os.path.join(root, p)
+                if not os.path.isfile(p) or os.path.islink(p):
+                    missing.append(e)
+                    continue
+                name = re.sub(r"[^A-Za-z0-9_.-]", "_", "%s__%s__%d__%s" % (check, side, n, os.path.basename(p)))
+                dst = os.path.join(stage, name)
+                shutil.copyfile(p, dst)
+                staged.append(dst)
+                inroom.append("evidence/" + name)
+            if inroom:          # the judge reads the room copies; the outside paths stay as a note it must not open
+                rd["evidence_in_room"] = inroom
+                rd["evidence_source_outside_room"] = rd.get("evidence")
+                rd["evidence"] = inroom
+            if missing:
+                rd["evidence_not_found"] = missing
+    return staged
+
+
 def repaired_look_rows(root, mod, commit):
     """Read the two recorded readings for a repaired builder check from the published early rows and the published
     rows of each in-game visit (version/in_game/visit_<N>/rows.jsonl): the exit reader owes the look for both."""
@@ -3360,6 +3397,13 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     if kind == "repaired_check":
         repaired = repaired_look_rows(root, mod, commit)
         scope = sorted(repaired)
+        ev_stage = os.path.join(look_store(), mod, "repair_evidence", commit[:12])     # emptied each look
+        shutil.rmtree(ev_stage, ignore_errors=True)
+        os.makedirs(ev_stage, mode=0o700, exist_ok=True)
+        ev_files = stage_repair_evidence(repaired, ev_stage, root=root)
+        if ev_files:
+            options["evidence_files"] = list(options.get("evidence_files") or ()) + ev_files
+            options["evidence_roots"] = list(options.get("evidence_roots") or ()) + [ev_stage]
         bars = {check: "The repaired check detects the planted fault and preserves the real result" for check in scope}
         options["pass_evidence"] = lambda _result: {"both_readings_shown": True}
     full_scope = list(scope)
