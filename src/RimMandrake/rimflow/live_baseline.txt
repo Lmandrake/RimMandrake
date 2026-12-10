@@ -16,6 +16,7 @@ unit=rm-scratch-reap.timer reading=/home/mandrake/.local/state/rm-scratch-reap/l
 unit=rm-family-clean.timer reading=/home/mandrake/.local/state/rm-family-clean/check_ok.txt max_age=30h host=stevedesktop
 unit=rm-selftests-nightly-catchup.timer reading=/mnt/d/ClaudeWork/rimmandrake/ops_watch/nightly_catchup.json max_age=3h
 unit=rm-selftests-nightly.timer max_age=75h
+unit=rm-status-mirror.timer max_age=2h
 unit=rm-streams-collect.timer max_age=2h
 unit=rm-telemetry-export.timer max_age=2h
 unit=rm-telemetry-health.timer max_age=2h

@@ -1,0 +1,23 @@
+# STATUS_MIRROR (Utils/status_mirror.py; item RIMMANDRAKE_MIRROR_STATUS_PAGES_TO_DRIVE_FOR_HIS_LAPTOP): copies FLEET_NOW.md,
+# MATURATION_NOW.md and MATURATION_NOW.html to G:\My Drive\Sync\RimMandrake_status, which the user's laptop syncs. No model,
+# no tokens. Archmagi only (the pages and the Drive are there). Exit 1 = a page is missing, 3 = the Drive is not reachable.
+# Reading: the Drive copy's content equals the source page (the program prints copied / unchanged per page).
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-status-mirror --apply --enable
+# Off:      systemctl --user disable --now rm-status-mirror.timer
+[Unit]
+Description=RimMandrake status pages copied to the user's Google Drive
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=RM_STATUS_MIRROR_SOURCES=/mnt/d/ClaudeWork/augur/dashboard/FLEET_NOW.md:/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md:/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.html
+Environment="RM_STATUS_MIRROR_TARGET=G:\\My Drive\\Sync\\RimMandrake_status"
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/status_mirror.py
+Nice=10
+MemoryMax=256M
+# Danger: a hung PowerShell or Drive call blocks every later copy (systemd starts no second run of a oneshot). The program
+# cuts each PowerShell call at 300 s (status_mirror.PS_TIMEOUT_S); two calls per run.
+# budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=UNMEASURED before the first run (PowerShell start ~1-2 s)
+TimeoutStartSec=900

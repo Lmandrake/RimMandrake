@@ -1,0 +1,11 @@
+# Every minute after the last run ends (a copy of an unchanged page writes nothing). Live promise: baseline line unit=rm-status-mirror.timer.
+[Unit]
+Description=RimMandrake status pages copied to the user's Google Drive, every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=1min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
