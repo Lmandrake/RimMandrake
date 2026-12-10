@@ -7807,3 +7807,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/game_versions.json` (11 lines) whole alongside `design/specs/2026-12-03-game-version-guard/boundary.md` (187 lines, 23 promises), `design/specs/2026-12-03-game-version-guard/polish.md`, `src/RimMandrake/Utils/game_version.py` (532 lines), and `src/RimMandrake/Utils/selftest_game_version_guard.py` (1204 lines). Verified valid JSON (`games: {}` matching 1.7 cutover; `workshop_measured["1.7"]` holds 3 lowercase packageIds `owlchemist.cherrypicker`, `adaptive.storage.framework`, `rw.mod.simplestairs`, each with concrete evidence, parsed cleanly by `game_version.exceptions()` and `game_version.measured("1.7")`), `boundary_check.py` (`promises covered 23 of 23`, RC=0), `selftest_game_version_guard.py` (`PASS selftest_game_version_guard: 0 failed, 0 could not look`, RC=0), and `code_review_status.py check` (`CLEAN`, RC=0). No significant findings. Marked clean at `4062c29ac9e` (`RESULT: 1 left of 2395 matched` after an upstream boundary edit arrived).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE easy-spot-stop-delivery (1 file)   Wed Dec  9 23:44:26 PST 2026
+- files: design/specs/2026-12-03-easy-spot-stop-delivery/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-03-easy-spot-stop-delivery/boundary.md` (58 lines, 6 promises) whole alongside `src/RimMandrake/rimflow/selftest_easy_spot_stop_reaches_run.py` (180 lines) and `src/RimMandrake/rimflow/control.py` (`show`, `cmd_stop`). Verified all 6 promises hold in code (`a-remote-stop-reaches-the-next-tool-call`, `an-ended-run-reports-an-unseen-order`, `a-state-reading-hides-an-order-on-an-ended-run`, `a-warn-order-on-a-run-ended-elsewhere-reads-as-ended`, `a-relay-with-no-run-fails`, `a-reason-starting-with-dashes-reaches-the-host`). Independently caught a Reason-2 test gap in `t_no_count_line_when_no_order_is_kept` (checking `"stop order "` instead of `"stop orders kept"` when N=0), which an upstream commit on `origin/main` fixed concurrently before landing; realigned to `701a70cce2b` and verified `selftest_easy_spot_stop_reaches_run.py` (`7/7 ok`, RC=0) and `boundary_check.py` (`promises covered 6 of 6`, RC=0). No remaining significant findings. Marked `boundary.md` clean at `701a70cce2b` (`RESULT: 1 left of 2395 matched` after an upstream edit to `selftest_fresh_reader_gemini_route.py` arrived).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
