@@ -328,6 +328,24 @@
    "stage": 3,
    "what": "close",
    "why": "run rm-role-designercodex-1796888701: stage 2 done"
+  },
+  {
+   "at": "2026-12-10T07:54:51Z",
+   "stage": 1,
+   "what": "invalidated",
+   "why": "inputs changed since stage 1 was accepted: root; back to stage 1"
+  },
+  {
+   "at": "2026-12-10T07:54:52Z",
+   "stage": 1,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796889212, stage 1, budget 2255114"
+  },
+  {
+   "at": "2026-12-10T07:57:50Z",
+   "stage": 2,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796889212: stage 1 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -369,72 +387,6 @@
    "summary": "Grounded the current source and specification, accounted for every required built reference, distinguished removed Glurro/Joining Water/cosmetics, recorded existing owner answers and neighbour ownership, audited all suite chains and specialised proof gates, and named three experience failure modes. Proposed an existing-content live walk. Offline suite and live-art instrument selftests passed. Offline art path check fails on its numbered Dwommo animation-prefix resolver and is recorded for stage-3 proof planning. Runtime proof remains stale or missing."
   },
   {
-   "at": "2026-11-16T05:13:01Z",
-   "inputs": {
-    "exam": null,
-    "floor": null,
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "23cfc23f4265f52ff71148df4f63e96b89cf3ed38d3bd3f89f535d6ceccd05e7",
-    "scenes": null,
-    "sheet": null,
-    "tree": null
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_dialogue.md": "60eedbdcfb85880d16d3b952c486b223752d9ad4b9859da3ad42de5f23778dba"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "quick_look": {
-    "offer": true,
-    "scene": "Existing RM_GelatinousSlime review map on the composed biomes package: ordinary archive selection, marked extraction, injection and friend-administered antidote during coma; separately view Titanoslime stages one and five. Exact review-save identity is unverified. Proposal only; this run performed no live action.",
-    "settles": [
-     "seeker_scanner",
-     "seeker_extraction",
-     "gene_injection",
-     "warnings",
-     "antidote",
-     "kit_art"
-    ]
-   },
-   "run": "rm-role-designercodex-1794805536",
-   "stage": 1,
-   "summary": "Adopted the independently reviewed existing-scope root through recorded Evidence-for-Ask delegation (CONDUCTOR:1794805789204977373). No owner question was sent: historical direction and recovered November answers support the synthesis, with no concrete contrary evidence. Offered the existing-content gene-expedition/rescue walk first. Preserved runtime, integration and art-review obligations; no flagship or first-touch certification supplied."
-  },
-  {
-   "at": "2026-11-16T06:26:14Z",
-   "inputs": {
-    "exam": null,
-    "floor": null,
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "23cfc23f4265f52ff71148df4f63e96b89cf3ed38d3bd3f89f535d6ceccd05e7",
-    "scenes": null,
-    "sheet": null,
-    "tree": null
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_dialogue.md": "60eedbdcfb85880d16d3b952c486b223752d9ad4b9859da3ad42de5f23778dba"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "quick_look": {
-    "offer": true,
-    "scene": "Existing RM_GelatinousSlime review map on the composed biomes package: normal archive selection, current location/extraction, ordered injection and friend treatment during coma; separate moving Titanoslime stages one and five. Exact review save remains unverified. Proposal only; authorised live runner must record recovery before changes and restore or hold the scene.",
-    "settles": [
-     "seeker_scanner",
-     "seeker_extraction",
-     "gene_injection",
-     "warnings",
-     "antidote",
-     "kit_art"
-    ]
-   },
-   "run": "rm-role-designercodex-1794809122",
-   "stage": 2,
-   "summary": "Resolved the design edges through eleven source-backed claim/attack/counterexample/boundary arguments and fresh independent review. Recorded Evidence-for-Ask edge delegation (CONDUCTOR:1794810108456236688); no owner question sent and no core contradiction remains unresolved. Preserved prior UI/family/weapon answers, every built/authored capability, archive/rain obligations and explicit technical delivery gaps. Added finite observation variants and labelled costs/defaults. Root unchanged; runtime proof unchanged; no bridge, restart or deployment, no flagship, waiver or first-touch certification."
-  },
-  {
    "at": "2026-11-16T09:57:03Z",
    "decision": "flagship_selection. Record the required pick for showcase 1 before completing stage 3. Proposed chosen_gene_friend_rescue is supported by the adopted root and existing-content walk. No concrete contrary evidence was found. Stage 2 should apply the Evidence-for-Ask delegated route and cite a Conductor event naming that flagship. Existing root and edge events explicitly exclude a pick.",
    "inputs": {
@@ -469,38 +421,6 @@
    "stage": 3,
    "summary": "Audited the role, stage state, working record, merged ledger and working/origin OWNER events. The required flagship has never been selected. Recorded a source-backed candidate, its playable sequence, proposed exercised capabilities, alternatives and delivery gaps in record.json. Return to stage 2 follows the showcase contract. Stage-3 artifacts and their gates remain pending.",
    "to": 2
-  },
-  {
-   "at": "2026-11-16T10:38:53Z",
-   "inputs": {
-    "exam": null,
-    "floor": null,
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "23cfc23f4265f52ff71148df4f63e96b89cf3ed38d3bd3f89f535d6ceccd05e7",
-    "scenes": null,
-    "sheet": null,
-    "tree": null
-   },
-   "manifest": {
-    "designer.md": "a56a6c88ffb81f160a2d59055cad605b75dce9ba36e9214d484be91b94e700e6",
-    "designer_dialogue.md": "60eedbdcfb85880d16d3b952c486b223752d9ad4b9859da3ad42de5f23778dba"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "quick_look": {
-    "offer": true,
-    "scene": "Proposed existing-content review map of the composed biomes package: normal archive choice, handheld location/extraction, ordered injection and completed friend-administered antidote, then retained target/rider/social effects. Exact save identity is unverified. An authorised live runner identifies it, records recovery and restores or explicitly holds the scene. This run performed no live action.",
-    "settles": [
-     "seeker_scanner",
-     "seeker_extraction",
-     "gene_injection",
-     "warnings",
-     "antidote"
-    ]
-   },
-   "run": "rm-role-designercodex-1794825203",
-   "stage": 2,
-   "summary": "Resolved flagship_selection through recorded Evidence-for-Ask delegation (CONDUCTOR:1794825281765620778): showcase 1 is chosen_gene_friend_rescue. Persisted the explicit conductor decision/flagship/source and five-move argument; no concrete contrary evidence or new owner ask. Stage 3 must bind its first showcase to this decision and retain orthogonal coverage and independent acceptance scenes. Root, inventory, runtime proof and delivery gaps are preserved. Existing-content walk remains offered with unverified save identity. No bridge, game restart or deployment."
   },
   {
    "at": "2026-11-16T11:59:18Z",
@@ -593,7 +513,13 @@
    "to": 2
   },
   {
-   "at": "2026-12-10T07:53:33Z",
+   "at": "2026-12-10T07:54:51Z",
+   "outcome": "invalidated",
+   "stage": 1,
+   "why": "inputs changed since stage 1 was accepted: root; back to stage 1"
+  },
+  {
+   "at": "2026-12-10T07:57:49Z",
    "inputs": {
     "exam": "6051e7edbbfc98219c4e9173eaa06f3709d4bc96b09366a8209d71c872161805",
     "floor": "d7dacc07f1a217ec8328ff05ca30cb09f06b0c2b6147f797144835dd30238e49",
@@ -610,12 +536,12 @@
    "outcome": "done",
    "owner_uncited": [],
    "pinned_at": {
-    "exam": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
-    "floor": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
-    "root": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
-    "scenes": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
-    "sheet": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
-    "tree": "03bab674fdc19612994bb70cb1b7fc4c7a854a24"
+    "exam": "cfc2c648185d0e28a8f00a5e4a09111919097246",
+    "floor": "cfc2c648185d0e28a8f00a5e4a09111919097246",
+    "root": "cfc2c648185d0e28a8f00a5e4a09111919097246",
+    "scenes": "cfc2c648185d0e28a8f00a5e4a09111919097246",
+    "sheet": "cfc2c648185d0e28a8f00a5e4a09111919097246",
+    "tree": "cfc2c648185d0e28a8f00a5e4a09111919097246"
    },
    "quick_look": {
     "offer": true,
@@ -627,9 +553,9 @@
      "pit_solvent"
     ]
    },
-   "run": "rm-role-designercodex-1796888701",
-   "stage": 2,
-   "summary": "Resolved first_version_signature_and_flagship from the owner cards. Recorded the 0.1.0 root and Contact film showcase with both draws: raw slime as antitoxin and the slime pit. The earlier gene-rescue showcase and acquired gene resistance belong to 0.2.0. The proposed walk is unrun. Stage 3 owns the artifact rewrite and validation."
+   "run": "rm-role-designercodex-1796889212",
+   "stage": 1,
+   "summary": "Revalidated the unchanged whole-concept root against its recorded Evidence-for-Ask approval (CONDUCTOR:1794805789204977373). The root metadata links to the separate 0.1.0 application of the owner cards. Contact film leads the first stop, which retains both raw slime as antitoxin and the slime pit (OWNER:1795182897774510770, OWNER:1795343122636604906). The gene journey and acquired gene resistance are scoped to 0.2.0. The proposed quick look remains unrun."
   }
  ],
  "runner": "codex",
@@ -726,10 +652,18 @@
     "input_tokens": 1217535,
     "output_tokens": 8580
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796889212",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 412222,
+    "output_tokens": 2446
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 3,
+ "stage": 2,
  "status": "ready"
 }
