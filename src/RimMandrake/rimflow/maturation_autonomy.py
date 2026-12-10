@@ -1055,10 +1055,14 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
         if row.get("stage") in ROAD_BACK_STAGES:
             # a Stage 8 walk that did not pass sends its findings down a road no tick steward opened
             fx.get("adopt_walk", adopt_walk_road_back)(root, mod, s)
-        # the in-game queue: a visit owed waits its turn by first-seen time
-        if row.get("stage") == "in_game" and f.get("owed") == "run" and dec not in LAUNCH:
+        # the in-game queue: a visit owed waits its turn by first-seen time. Only the launch of its game driver is its
+        # turn: a zero-token certificate rerun or the offline builder on red deciders drives no game
+        # (maturation_dispatch's in_game branch) and keeps the place (OPS_INGAME_VISIT_NO_PROGRESS_FYQL: Pyrelands lost
+        # its place at three reruns and GimmeSomeSlack, queued later, took ArchSmall)
+        driven = dec in LAUNCH and not (row.get("cert_rerun_key") or row.get("cert_reds"))
+        if row.get("stage") == "in_game" and f.get("owed") == "run" and not driven:
             queue.setdefault(mod, now)
-        elif dec in LAUNCH or f.get("owed") not in ("run", "fix"):     # a batch fix keeps the visit's place
+        elif driven or f.get("owed") not in ("run", "fix"):     # a batch fix keeps the visit's place
             queue.pop(mod, None)
         _mark_worked(s, ver, row.get("stage"), f.get("live_units"), now, f.get("ended_runs"))
         # a Conductor hold reads no Designer state either: no stop route may launch past it

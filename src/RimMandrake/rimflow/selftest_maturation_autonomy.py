@@ -512,6 +512,35 @@ def evidence_and_act_checks():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def queue_place_checks(root):
+    """OPS_INGAME_VISIT_NO_PROGRESS_FYQL ("queue-place"): the longest waiter gets the free game
+    (design/specs/2026-11-15-maturation-autonomy-section.md, wait), so a launch of an in-game row that drives no game (a
+    zero-token certificate rerun, the offline builder on red deciders) keeps the visit's place in ingame_queue; the
+    visit's own driver launch takes it off. Measured on Archmagi 2026-12-09/10: Pyrelands, queued at 20:11 PST, lost its
+    place at each zero-token rerun (22:46, 00:11, 00:56), and GimmeSomeSlack, queued at 20:43, took ArchSmall at 01:04."""
+    import maturation_autonomy as A
+    facts = {"P": {"version": "0.1.0", "live_units": [], "owed": "run"}}
+    fx = {"designer_state": lambda m: {}, "version_locked": lambda m: True, "open_items": lambda ids, **kw: [],
+          "version_evidence": lambda m: []}
+    since = CLOCK - 3600
+
+    def place(extra):
+        st = {"mods": {}, "ingame_queue": {"P": since}}
+        rows = [dict({"mod": "P", "stage": "in_game", "decision": "launched", "visit": 1, "why": "decide's reading"},
+                     **extra)]
+        A.resolve(root, dict(CFG), st, facts, rows, ["P"], CLOCK, fx)
+        return st["ingame_queue"].get("P")
+
+    got = place({"cert_rerun_key": "P|0.1.0|abc", "unit": "rm-cert-rerun-p-1"})
+    ok(got == since, "queue-place: a zero-token certificate rerun keeps the visit's first-seen place (read %s, want %s)"
+       % (got, since))
+    got = place({"cert_reds": ["T_RED"], "unit": "rm-detached-p-reds"})
+    ok(got == since, "queue-place: the offline builder on red deciders keeps the visit's first-seen place (read %s, "
+       "want %s)" % (got, since))
+    got = place({"unit": "rm-detached-bench-rimmandrake-drive-p-in-game-1", "launch": {"rule": "decide_ingame"}})
+    ok(got is None, "queue-place: the visit's own game driver launch takes it off the queue (read %s)" % got)
+
+
 def road_back_checks(root):
     """RIMMANDRAKE_RUN_ROAD_BACK_FIXERS_SAME_STAGE_SKIPPED_THEM (acceptance test folded in, watched failing on
     e696f33db1): a blind_challenge -> blind_challenge road back gives each open item its fixer before the next cycle
@@ -1274,6 +1303,7 @@ def main():
         routes = json.load(open(str(FIXTURE_ROOT / "rimflow/alarm_routes.json")))
         rs = routes.get("routes", routes) if isinstance(routes, dict) else routes
         ok("maturation.stalled" in json.dumps(rs), "alarm_routes.json routes maturation.stalled")
+        queue_place_checks(root)
         road_back_checks(root)
         paused_fix_checks(root)
         final_look_checks(root)
