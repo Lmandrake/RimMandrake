@@ -8459,3 +8459,36 @@ Outcome: CLEAN
 - what: Read `RM_CompUtilityCreature.cs` and `RM_UtilityCreaturesDefOf.cs` whole alongside `selftest_utilitycreatures_stumps_not_trees.py` and `design/concepts/UtilityCreatures/version/locked_bars.json`. Verified `RM_TreeRule.IsFellableTree` excludes stumps (`def?.plant != null && def.plant.IsTree && !def.plant.isStump`) and is used consistently in `TryIssueCommand`, `EvaluateFellerNature`, and remembered-tree filtering; `RM_UtilityCreaturesDefOf` declares all 10 verified DefOf fields with `EnsureInitializedInCtor`; `CompUtilityCreature` enforces pen-only reach for nature acts (`IsCellWithinPenReach`), fence-ignoring reach + `ReleaseFromHandlers` for player commands, single saved command record (`PostExposeData`), and gizmo gating. Ran all 11 offline `UtilityCreatures` selftests (including `selftest_utilitycreatures_stumps_not_trees.py`, `selftest_utilitycreatures_species_defs.py`, `selftest_utilitycreatures_command_leaves_pen.py`, and all 4 C# kernel suites via `dotnet.exe`): all 11 passed (0 failures). Marked both files clean at `a2a8e158b00`, verified `fresh_reader.py holds` exited 0 and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`, and ran `visit_fix_reads.py complete UtilityCreatures 1 40b11bd165ba61617bc2250653d421e0253c4d6a --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
 - landed: main (2 clean records, fix_reviews.jsonl sound entry, and this log entry)
 - machine: nothing
+
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_0045149DA6BF_BESIDE_VISIT   Thu Dec 10 12:26:12 PST 2026
+- files: src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py, src/RimMandrake/UtilityCreatures/validation.py (all 3 already held clean or FLAGGED records)
+- result: CLEAN
+- what: Verified `fresh_reader.py holds 0045149da6bf65b83b3c722310ffee4b0391e543` exits 0 (`RM_CompUtilityCreature.cs` CLEAN, `selftest_utilitycreatures_command_leaves_pen.py` already read, `validation.py` FLAGGED) and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`. Ran `visit_fix_reads.py complete UtilityCreatures 1 0045149da6bf65b83b3c722310ffee4b0391e543 --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
+- landed: main (fix_reviews.jsonl sound entry and this log entry)
+- machine: nothing
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_018BA695082F_BESIDE_VISIT   Thu Dec 10 12:26:12 PST 2026
+- files: src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py, src/RimMandrake/UtilityCreatures/validation.py (all 3 already held clean or FLAGGED records)
+- result: CLEAN
+- what: Verified `fresh_reader.py holds 018ba695082f2f140936761a2cda643e16fd2f6e` exits 0 (`UtilityCreaturesMod.cs` FLAGGED, `selftest_utilitycreatures_command_leaves_pen.py` already read, `validation.py` FLAGGED) and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`. Ran `visit_fix_reads.py complete UtilityCreatures 1 018ba695082f2f140936761a2cda643e16fd2f6e --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
+- landed: main (fix_reviews.jsonl sound entry and this log entry)
+- machine: nothing
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_1D4B30C9AD36_BESIDE_VISIT   Thu Dec 10 12:26:12 PST 2026
+- files: src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs, src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py, src/RimMandrake/UtilityCreatures/validation.py (all 3 already held clean or FLAGGED records)
+- result: CLEAN
+- what: Verified `fresh_reader.py holds 1d4b30c9ad3696431b283ae82449dbaf9d43ee33` exits 0 (`UtilityCreaturesMod.cs` FLAGGED, `selftest_utilitycreatures_command_leaves_pen.py` already read, `validation.py` FLAGGED) and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`. Ran `visit_fix_reads.py complete UtilityCreatures 1 1d4b30c9ad3696431b283ae82449dbaf9d43ee33 --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
+- landed: main (fix_reviews.jsonl sound entry and this log entry)
+- machine: nothing
+
+
+## RIMMANDRAKE_READ_VISIT_FIX_C830B2E83C0F_BESIDE_VISIT   Thu Dec 10 12:26:12 PST 2026
+- files: src/RimMandrake/UtilityCreatures/Defs/ThinkTreeDefs/ThinkTreeDefs_UtilityCreatures.xml (the other 2 files of the ticket already held fresh-read records)
+- result: CLEAN
+- what: Read `ThinkTreeDefs_UtilityCreatures.xml` whole alongside `selftest_utilitycreatures_command_think_order.py` (`METRICS[command_think_order]: cases_read=3 worst_faults=0 limit=0`, RC=0) and `selftest_utilitycreatures_species_defs.py` (`cases_read=17 worst_faults=0 limit=0`, RC=0). Verified `RM_UtilityCreatures_Command` inserts `JobGiver_RM_UtilityCommand` at `Animal_PreMain` (priority 90) and `RM_UtilityCreatures_Behavior` inserts `JobGiver_RM_UtilityNature` at `Animal_PreWander` (priority 90) with valid XML and matching C# class names. Marked `ThinkTreeDefs_UtilityCreatures.xml` clean at `b97a7d4f05c`, confirmed `fresh_reader.py holds` exited 0 and `mod_built.read('.', 'UtilityCreatures')` reads `BUILT []`, and ran `visit_fix_reads.py complete UtilityCreatures 1 c830b2e83c0f434c914fa00b6169097d09fa33bb --reader OUTSIDE_REVIEWER` so `visit_fix_reads.py holds` exited 0 (`SOUND`).
+- landed: main (1 clean record, fix_reviews.jsonl sound entry, and this log entry)
+- machine: nothing
