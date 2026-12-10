@@ -33,7 +33,7 @@ class BuildingSubjects(unittest.TestCase):
   self.assertNotIn('desert sitting 1',brief);self.assertNotIn('ADULT · MALE',brief)
 
 
- def test_non_roster_building_omits_missing_canon_badge(self):
+ def test_non_roster_building_states_no_canon_entry(self):
   biome = "SUBJECTS_coolers"
   row = {"key": "Cooler", "kind": "building", "label": "Cooler",
          "defNames": ["Cooler"], "canon": {"entry": None}, "art": {"resources": []}}
@@ -56,6 +56,8 @@ class BuildingSubjects(unittest.TestCase):
    html = gate.call_args.args[0]
    items = json.loads(re.search(r'<script id="ITEMS" type="application/json">(.*?)</script>', html, re.S).group(1))
    cooler = next(item for item in items if item["id"] == "Cooler")
-   self.assertFalse(cooler.get("canonTag"), cooler.get("canonTag"))
+   self.assertIn("no canon-library entry", cooler.get("canonTag") or "")
+   self.assertNotIn("not yet checked", cooler["canonTag"])
+   self.assertTrue(A.SG.check_canon({"census_rows": [row], "html": html}, items).ok)
 
 if __name__=='__main__':unittest.main()

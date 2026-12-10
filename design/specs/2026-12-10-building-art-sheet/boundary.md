@@ -9,4 +9,6 @@ Promises, tested by `src/RimMandrake/Utils/art/selftest_building_subjects.py`:
 - `effects_omit_unknown_spawn_data`: an absent spawn commonality contributes no field; a measured zero remains visible.
 - `subject_brief_describes_subjects`: a subject sheet describes its supplied subjects without unrelated animal slots or a past biome sitting.
 
-Non-roster subjects show no missing-creature-canon badge. Canon reference pictures remain when an entry exists. The biome sheet keeps its roster instructions. Art choices, letters, saved picks and installation are unchanged.
+- `non_roster_building_states_no_canon_entry`: a building without an entry says no canon-library entry, without an unchecked-creature claim, and passes the existing canon gate.
+
+Non-roster subjects state when no canon entry exists. Canon reference pictures remain when an entry exists. The biome sheet keeps its roster instructions. Art choices, letters, saved picks and installation are unchanged.

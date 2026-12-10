@@ -3458,8 +3458,8 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
         tier, tier_text = _tier(r)
         if base:
             tier, tier_text = "canon", f"canon Star Wars creature (entry for the base species: {base})"
-        canon_tag = ((canon_state(key) or "no canon-library entry for this subject — judge on its own")
-                     if not canon and r["kind"] in ("fauna", "flora", "fish") else "")
+        canon_tag = ((canon_state(key) if r["kind"] in ("fauna", "flora", "fish") else "")
+                     or "no canon-library entry for this subject — judge on its own") if not canon else ""
         flags = []
         nco = noncanon_option(r) if canon else None
         if canon and not nco:
