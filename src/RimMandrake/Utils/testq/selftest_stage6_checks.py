@@ -722,6 +722,30 @@ def t_the_wind_burn_scene_goes_to_the_lane():
           "the-wind-burn-scene-goes-to-the-lane: hostiles after the sweep leave the scene unrun (%s)" % row)
 
 
+def t_a_concept_scene_in_its_own_file_goes_to_the_lane():
+    """OPS_INGAME_VISIT_NO_PROGRESS_FYQL: FlowWorks' sc_pit_crowd is a concept scene registered from its own file
+    (pit_crowd_live.py adds scene_pit_crowd to concept_scenes.STAGE3_SCENES and runs concept_scenes.main), but the concept
+    route matched concept_scenes.py only, so the check waited for an Arch Claude driver with FlowWorks visit 2 (9 checks
+    owed and none run for 7.9 h, 2026-12-10). Its own file runs it, read as every concept scene is."""
+    tid = "sc_pit_crowd"
+    spec = TABLES["FlowWorks"]["tt"]["tests"][tid]
+    r, why = SC.route("FlowWorks", tid, spec)
+    check(isinstance(r, dict) and r.get("read") == "concept" and r.get("tier") == "flowworks"
+          and r.get("steps") == ["python.exe -u src/RimMandrake/FlowWorks/northstar/pit_crowd_live.py --scene scene_pit_crowd "
+                                 "--out {wout}"],
+          "a-concept-scene-in-its-own-file-goes-to-the-lane: its own file runs it on the flowworks tier, read as a concept "
+          "scene (read %s, why %s)" % (r, why))
+    r, why = SC.route("FlowWorks", "x", concept("scene_fill_front"))
+    check(isinstance(r, dict) and r.get("steps") == [
+        "python.exe -u %s --scene scene_fill_front --out {wout}" % FWC],
+        "a-concept-scene-in-its-own-file-goes-to-the-lane: a scene of concept_scenes.py still runs there (%s, %s)" % (r, why))
+    r, why = SC.route("FlowWorks", "x", concept("scene_x", file="src/RimMandrake/FlowWorks/northstar/live_chemfuel_blast.py",
+                                                command="python.exe src\\RimMandrake\\FlowWorks\\northstar\\live_chemfuel_blast.py"))
+    check(r is None and "no program reads a verdict" in str(why),
+          "a-concept-scene-in-its-own-file-goes-to-the-lane: a file that registers no scene gets no concept route (%s, %s)"
+          % (r, why))
+
+
 def main():
     if "--mutants" in sys.argv:
         return mutants()
@@ -732,7 +756,8 @@ def main():
               t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time, t_a_visit_row_is_written_once,
               t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,
-              t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane):
+              t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane,
+              t_a_concept_scene_in_its_own_file_goes_to_the_lane):
         t()
     shutil.rmtree(TMP, ignore_errors=True)
     print("selftest_stage6_checks: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))

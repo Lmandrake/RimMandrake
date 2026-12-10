@@ -54,13 +54,33 @@ def _cmd(spec):
 CONCEPT_TIERS = {"scene_source_pays": "fw_gss_sitting"}
 
 
+FWN = "src/RimMandrake/FlowWorks/northstar/"
+
+
 def _concept(tid, spec):
     entry = str(spec.get("entry") or "")
     if not entry.startswith("scene_"):
         return None
+    # a scene in its own file registers itself in concept_scenes.STAGE3_SCENES and runs concept_scenes.main, so that
+    # file runs it (pit_crowd_live.py: OPS_INGAME_VISIT_NO_PROGRESS_FYQL); a file that registers no scene gets no route
+    f = str(spec.get("file") or "").replace("\\", "/")
+    if not (f.startswith(FWN) and f != FWN + "concept_scenes.py" and _registers(f, entry)):
+        f = FWN + "concept_scenes.py"
+        if not re.search(r"FlowWorks/northstar/concept_scenes\.py", _cmd(spec)):
+            return None
     return {"key": "concept:" + entry, "read": "concept", "build": "release",
             "tier": spec.get("tier") or CONCEPT_TIERS.get(entry, "flowworks"),
-            "steps": ["python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene %s --out {wout}" % entry]}
+            "steps": ["python.exe -u %s --scene %s --out {wout}" % (f, entry)]}
+
+
+def _registers(f, entry):
+    """-> True when the file at F (repo-relative) adds ENTRY to concept_scenes.STAGE3_SCENES."""
+    try:
+        with open(os.path.join(REPO, f), encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return False
+    return bool(re.search(r"STAGE3_SCENES\[['\"]%s['\"]\]\s*=" % re.escape(entry), text))
 
 
 def _gss_scene(tid, spec):
@@ -184,7 +204,7 @@ def _exit012(tid, spec):
 
 
 ROUTES = (
-    (r"FlowWorks/northstar/concept_scenes\.py", _concept),
+    (r"FlowWorks/northstar/\w+\.py", _concept),
     (r"GimmeSomeSlack/validation\.py --scene", _gss_scene),
     (r"GimmeSomeSlack/northstar/gravship_scene\.py", _gss_gravship),
     (r"GimmeSomeSlack/(northstar/proof_all|validation)\.py", _gss_proof),

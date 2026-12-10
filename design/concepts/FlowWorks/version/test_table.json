@@ -3819,6 +3819,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written 2026-11-24 in an offline run; its verdicts read on known readings by selftest_pit_crowd.py"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_moat_walkers": {
