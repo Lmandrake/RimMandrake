@@ -1,0 +1,2 @@
+A held tip pointer can come from a slow selftest that really calls a pipeline tool: a simulation's stand-in set (lane_sweep fx) missed the unblock effect, ran cli.py on the checkout's ledger each tick, and held the verifier lock past the tip check's 600 s wait. When the tip check says 'another verifier holds the lock', read the refresh's child processes (ps --forest).
+home: skills/measuring-large-artifacts
