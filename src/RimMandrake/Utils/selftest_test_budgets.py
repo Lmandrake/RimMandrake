@@ -865,6 +865,135 @@ def t_tip_check_carries_green_checks_while_red_holds_pointer():
        "pass 3 runs only check_a, carries check_b and check_c, and moves the pointer: %s" % r3)
 
 
+def _two_check_fixture():
+    """-> clone: check_a reads a.txt, check_b reads b.txt ('bad' fails either); the pointer is the first commit."""
+    _, clone = tip_fixture()
+    write(os.path.join(clone, "b.txt"), "b1\n")
+    write(os.path.join(clone, "check_b.py"), "import sys\n" + CHECK_BODY.replace("a.txt", "b.txt") + "\n")
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": [
+        {"test": "check_a.py", "inputs": ["a.txt"]}, {"test": "check_b.py", "inputs": ["b.txt"]}]}))
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "two checks"), git(clone, "push", "-q", "origin", "main")
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    return clone
+
+
+def land_b(clone, text, msg):
+    write(os.path.join(clone, "b.txt"), text + "\n")
+    git(clone, "commit", "-qam", msg)
+    git(clone, "push", "-q", "origin", "main")
+    return git(clone, "rev-parse", "HEAD")
+
+
+def t_tip_check_moves_the_pointer_to_the_commit_before_a_break():
+    """tip_check_moves_the_pointer_to_the_commit_before_a_break: one break must not hold back the verified commits
+    before it (2026-12-09: the pointer sat at 3e43d6b3bf0a for three hours while five checks went red in turn)."""
+    # MOVES: b1 b2 (green), a breaks, b3 (green): the pointer moves to b2, the commit before the break
+    fresh_root()
+    clone = _two_check_fixture()
+    land_b(clone, "b2", "green b")
+    before = land_b(clone, "b3", "green b again")
+    land(clone, "bad", "the break of check_a")
+    land_b(clone, "b4", "green b after the break")
+    alarms = []
+    reading, out = run_tip(clone, alarms)
+    fb = reading.get("fallback") or {}
+    ok(VP.sha(ROOT) == before, "a break moves the pointer to the commit before it: pointer %s, want %s; %s %s"
+       % ((VP.sha(ROOT) or "")[:12], before[:12], fb, out[-600:]))
+    ok(fb.get("target") == before and fb.get("moved"), "the reading names the target and the move: %s" % fb)
+    ok(alarms and alarms[0][0] == "check_a.py", "the new red still raises its alarm: %s" % alarms)
+    # ONE SEARCH: the same pointer and the same new reds are not searched again
+    reading2, _ = run_tip(clone, alarms)
+    ok(not (reading2.get("fallback") or {}).get("probes"), "no second search for the same pointer and reds: %s"
+       % reading2.get("fallback"))
+    ok(VP.sha(ROOT) == before, "the pointer stays at the commit before the break while check_a is red")
+    # the fix lets the pointer reach the tip
+    tip = land(clone, "good", "the fix of check_a")
+    reading3, out3 = run_tip(clone, alarms)
+    ok(reading3["moved"] and VP.sha(ROOT) == tip, "the fix moves the pointer to the tip: %s" % out3[-300:])
+
+    # STEPS BACK: b breaks, a breaks, b is fixed: at the commit before a's break b is red, so the target steps back
+    fresh_root()
+    clone = _two_check_fixture()
+    good_b = land_b(clone, "b2", "green b")
+    land_b(clone, "bad", "the break of check_b")
+    land(clone, "bad", "the break of check_a")
+    land_b(clone, "b3", "the fix of check_b")
+    reading, out = run_tip(clone, [])
+    ok(VP.sha(ROOT) == good_b, "a red at the target steps the target back to the commit before its break: pointer %s, "
+       "want %s; %s %s" % ((VP.sha(ROOT) or "")[:12], good_b[:12], reading.get("fallback"), out[-600:]))
+
+    # STAYS: the break is the first commit after the pointer
+    fresh_root()
+    clone = _two_check_fixture()
+    first = VP.sha(ROOT)
+    land(clone, "bad", "the break, first after the pointer")
+    land_b(clone, "b2", "green b")
+    reading, _ = run_tip(clone, [])
+    fb = reading.get("fallback") or {}
+    ok(VP.sha(ROOT) == first and not fb.get("moved") and fb.get("why"),
+       "a break first after the pointer leaves the pointer, and says why: %s" % fb)
+
+    # WAITS: the target's checks that do not fit the budget run first at the next run
+    fresh_root()
+    clone = _two_check_fixture()
+    before = land_b(clone, "b2", "green b")
+    land(clone, "bad", "the break of check_a")
+    land_b(clone, "b3", "green b")
+    with mock.patch.object(TC, "_fallback_room", return_value=0.0):
+        reading, _ = run_tip(clone, [])
+    ok(VP.sha(ROOT) != before and (reading.get("fallback") or {}).get("waits"),
+       "a target whose checks do not fit waits: %s" % reading.get("fallback"))
+    reading, out = run_tip(clone, [])
+    ok(VP.sha(ROOT) == before, "the next run verifies the target first and moves the pointer: %s %s"
+       % (reading.get("fallback"), out[-400:]))
+
+
+def t_tip_check_rescues_a_held_pointer_at_once():
+    """tip_check_rescues_a_held_pointer_at_once: a new red that holds the pointer starts its fix run in the same pass
+    and writes a Conductor log line; a second reading with the pointer still held writes it again with the age
+    (2026-12-09: RIMMANDRAKE_FIX_TIP_CHECK_RED_29EC5267 sat with no run from 5:15 PM to 7:01 PM PST)."""
+    fresh_root()
+    origin, clone = tip_fixture()
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    land(clone, "bad", "a change that breaks the check")
+    calls = []
+    with mock.patch.object(TC, "rescue", side_effect=lambda top, root, t, item, pointer, first, say=print:
+                           calls.append((t, item, pointer, first))):
+        run_tip(clone, [])
+        ok(calls == [("check_a.py", TC.fix_item("check_a.py"), VP.sha(ROOT), True)],
+           "a new red that holds the pointer starts its rescue in the same pass, once as new: %s" % calls)
+        run_tip(clone, [])
+        ok(len(calls) == 2 and calls[1][3] is False, "a second reading still held rescues again, not as new: %s" % calls)
+        land(clone, "good", "the fix")
+        run_tip(clone, [])
+        ok(len(calls) == 2, "a green check that moved the pointer starts no rescue: %s" % calls)
+    # the rescue itself: clear and raise once, the run-now each reading, one Conductor log line each with the danger
+    log = os.path.join(TMP, "conductor.md")
+    argvs = []
+
+    def fake_run(argv, **k):
+        argvs.append(list(argv))
+        return types.SimpleNamespace(returncode=0, stdout="ok", stderr="")
+    at = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - 3 * 3600))
+    VP._write_json(os.path.join(ROOT, VP.POINTER_REL), {"sha": "c" * 40, "at": at})
+    item = TC.fix_item("check_a.py")
+    quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, True, run=fake_run, log_path=log)
+    joined = [" ".join(a) for a in argvs]
+    ok(any("list_dispatch.py clear " + item in j for j in joined), "a new red lifts the ticket's stop: %s" % joined)
+    ok(any(" raise " + item in j for j in joined), "a new red raises the ticket: %s" % joined)
+    ok(any(j.startswith("systemd-run --user") and "tick --apply --only " + item in j for j in joined),
+       "the run-now starts in its own user unit: %s" % joined)
+    argvs.clear()
+    quiet(TC.start_rescue, "/top", ROOT, "check_a.py", item, "c" * 40, False, run=fake_run, log_path=log)
+    joined = [" ".join(a) for a in argvs]
+    ok(not any(" clear " in j or " raise " in j for j in joined) and any("--only " + item in j for j in joined),
+       "a later reading starts the run-now again, with no second clear or raise: %s" % joined)
+    lines = [ln for ln in open(log).read().splitlines() if "TIP CHECK RESCUE" in ln]
+    ok(len(lines) == 2, "one Conductor log line per reading: %s" % lines)
+    ok(lines and all("cccccccccccc" in ln and "3h" in ln and "danger" in ln.lower() for ln in lines),
+       "each line names the pointer, its age and the danger it guards: %s" % lines)
+
+
 def t_tip_check_runs_under_the_door_bypass():
     fresh_root()
     origin, clone = tip_fixture()
@@ -2124,6 +2253,7 @@ def main():
              t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
+             t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,

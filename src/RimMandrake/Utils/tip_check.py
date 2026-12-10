@@ -5,7 +5,8 @@ and offers the revert.
 
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
 tip_check_red_holds_the_pointer, tip_check_starts_the_pointer, tip_check_fits_its_budget,
-tip_check_drains_a_large_cut_set_in_budget). Items
+tip_check_drains_a_large_cut_set_in_budget, tip_check_moves_the_pointer_to_the_commit_before_a_break,
+tip_check_rescues_a_held_pointer_at_once). Items
 RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR and
 RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE. Unit: rm-tip-check.{service,timer}.
 
@@ -16,7 +17,9 @@ A pass is one tip: its checks are the door's own selection of the range pointer.
 A run takes what fits the budget; a pass that the budget cuts goes on at the next run on the same tip, while that tip is
 on origin/main. A check red on the tip is run again alone; red again, it is a red of main. A red that was not red on main
 before (tip check state `reds_on_main`, or the refresh's reds) is NEW: the pointer stays, and the alarm, the ticket and
-the revert offer follow. A red already red on main does not hold the pointer.
+the revert offer follow. A red already red on main does not hold the pointer. A new red's break is then searched, and
+the pointer moves to the commit before the earliest break when every check it owes reads green there (state
+`fallback`); while a new red holds the pointer, every run starts its fix run at once and writes a Conductor log line.
 It shares one verifier lock with the door read refresh (rm-verifier.slice); finding it held, it waits up to
 door_reads_refresh.TIP_WAIT_S, and the refresh gives it the lock after its batch (door_reads_refresh.give_way). With no pointer yet, the first finished
 pass sets it, and its reds are recorded as red on main.
@@ -31,6 +34,7 @@ import fcntl
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import sys
 import time
@@ -206,13 +210,298 @@ def _append_record(root, line):
         print("WARNING: the tip check record was not written (%s)" % e)
 
 
-def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None, ticket_fn=None):
+# ---- tip_check_rescues_a_held_pointer_at_once -------------------------------------------------------------------
+
+RESCUE_UNIT = "rm-tip-rescue-"
+RESCUE_DANGER = ("danger: the dispatcher and the runner clones run the pointer's code, so every repair that needs a "
+                 "later commit (a mod's owed build, a settings change) waits until the pointer passes it")
+
+
+def _age_text(seconds):
+    if seconds is None:
+        return "age unknown"
+    m = int(max(0, seconds) // 60)
+    return "%dh%02dm" % (m // 60, m % 60)
+
+
+def rescue(top, root, test, item, pointer, first, say=print):
+    """A new red holds the pointer: start its fix run now (start_rescue). A selftest, or a clone that does not hold the
+    door, starts nothing and writes nothing."""
+    if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
+        return None
+    return start_rescue(top, root, test, item, pointer, first, say=say)
+
+
+def start_rescue(top, root, test, item, pointer, first, run=subprocess.run, log_path=None, say=print):
+    """The fix run of a red that holds the pointer, with no wait for a lane pick: in one transient user unit, the stop
+    lifted and the ticket raised (first reading of this red and pointer only), then the Workshop Pipeline's run-now on
+    the ticket (every gate of the lane still applies). Then one Conductor log line with the pointer's age and the danger
+    it guards. -> what the start did (one line)."""
+    rimflow = os.path.join(top, "src", "RimMandrake", "rimflow")
+    ld, cli = os.path.join(rimflow, "list_dispatch.py"), os.path.join(rimflow, "cli.py")
+    why = "tip check: the new red %s holds the verified pointer at %s" % (test, (pointer or "none")[:12])
+    steps = []
+    if first:
+        steps += [[sys.executable, ld, "clear", item, "--why", why],
+                  [sys.executable, cli, "raise", item, "--why", why, "--publish"]]
+    steps.append([sys.executable, ld, "tick", "--apply", "--only", item])
+    script = "; ".join(shlex.join(s) for s in steps)
+    unit = RESCUE_UNIT + hashlib.sha1(item.encode()).hexdigest()[:8]
+    argv = ["systemd-run", "--user", "--collect", "--unit", unit, "--working-directory", top,
+            "-p", "MemoryMax=2G", "-E", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "-E", "PYTHONUNBUFFERED=1",
+            "-E", "RM_ROLE_UNIT=rm-list-dispatch.service", "-E", "RIMFLOW_SEAT=RUNNER",
+            "-E", "RM_FILING_PROGRAM=tip_check", "/bin/sh", "-c", script]
+    try:
+        r = run(argv, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
+        did = ("started %s (%s)" % (unit, "stop lifted, raised, run-now" if first else "run-now")
+               if r.returncode == 0 else
+               "not started: systemd-run exited %d: %s" % (r.returncode,
+                                                            ((r.stderr or r.stdout or "").strip().splitlines()
+                                                             or ["no output"])[-1][:200]))   # cut-ok: one line
+    except (OSError, subprocess.SubprocessError) as e:
+        did = "not started: %s" % e
+    doc, _why = VP.read(root)
+    age = _age_text(VP._age_s(doc.get("at")) if doc.get("sha") == pointer else None)
+    line = ("%s — TIP CHECK RESCUE: the verified pointer %s is %s old and held by the new red %s; fix ticket %s: %s. %s"
+            % (_now().replace("+00:00", "Z"), (pointer or "none")[:12], age, test, item, did, RESCUE_DANGER))
+    sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
+    try:
+        import conductor_log_guard as CLG
+        path = log_path or os.environ.get("RM_CONDUCTOR_LOG") or CLG.LIVE
+        CLG.refuse_if_test(path)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n" + line + "\n")
+    except OSError as e:
+        say("tip_check: the rescue line could not be written: %s" % e)
+    say("tip_check: RESCUE %s: %s" % (item, did))
+    return did
+
+
+def _rescue_held(top, root, state, newest, say, rescue_fn):
+    """Every new red that holds the pointer starts (or starts again) its fix run; an entry ends when its check is no
+    longer alarmed, is red on main, or the pointer reached the tip."""
+    pointer = VP.sha(root)
+    held = state.setdefault("rescue", {})
+    for t in (state.get("new_reds") or {}):
+        if (held.get(t) or {}).get("pointer") != pointer:
+            held[t] = {"pointer": pointer, "since": _now(), "first": True}
+    alarmed, on_main = state.get("alarmed") or {}, state.get("reds_on_main") or {}
+    for t in list(held):
+        if pointer == newest or t not in alarmed or t in on_main:
+            held.pop(t)
+            continue
+        first = bool(held[t].pop("first", False))
+        try:
+            rescue_fn(top, root, t, fix_item(t), pointer, first, say=say)
+        except (OSError, RuntimeError, ValueError) as e:
+            say("tip_check: the rescue of %s failed: %s" % (t, e))
+
+
+# ---- tip_check_moves_the_pointer_to_the_commit_before_a_break -----------------------------------------------------
+
+def _fallback_room(deadline):
+    """-> the seconds left for the target's checks."""
+    return max(0.0, deadline - time.monotonic())
+
+
+def _suspects(tree, base, tip, row, changed):
+    """-> the commits of base..tip (first parent) that touch the check, its imports or its declared inputs, oldest
+    first (the revert offer's commits; every commit of the range when none touches them)."""
+    _line, touched = revert_offer(tree, base, tip, row, changed)
+    paths = [p for p in touched if not p.startswith("(")]
+    r = P.run(tree, "log", "--first-parent", "--reverse", "--format=%H", "%s..%s" % (base, tip),
+              *(["--"] + paths if paths else []), check=False)
+    return [x for x in (r.stdout or "").split() if x]
+
+
+def _red_at(top, rev, test, row, say):
+    """-> True red, False green (or the check is not in that commit), None could not tell: the check alone at rev."""
+    with P.full_head_tree(top, rev=rev, what="a suspect of the break", lands=True, lane=TIP_LANE) as tree:
+        if not os.path.exists(os.path.join(tree, test)):
+            return False
+        what, c = row
+        reds, um, _tm = _run(tree, [c], what, P.CHECK_CAP_S, None, None, max_workers=1)
+    if test in um:
+        return None
+    return test in reds
+
+
+def _find_break(top, base, suspects, test, row, say, fb):
+    """Binary search for the first suspect at which the check reads red. -> its sha, or None (fb['why'] says why)."""
+    lo, hi = 0, len(suspects)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        fb["probes"] = fb.get("probes", 0) + 1
+        red = _red_at(top, suspects[mid], test, row, say)
+        if red is None:
+            fb["why"] = "%s could not be read at %s" % (test, suspects[mid][:12])
+            return None
+        if red:
+            hi = mid
+        else:
+            lo = mid + 1
+    if lo >= len(suspects):
+        fb["why"] = "no suspect of %s reads red (%d commit(s) touch it)" % (test, len(suspects))
+        return None
+    return suspects[lo]
+
+
+def _selected(tree, changed, lo):
+    cfg, pcfg = P._committed(tree, P.TREE_CHECKS), P.pipeline_cfg(tree)
+    rows = {}
+    for c in (P._tree_selected(tree, changed, cfg, (lo, None), committed=True, bypass=False) if cfg else []):
+        rows.setdefault(c["test"], ("tree check", c))
+    for c in (P.selected_pipeline(tree, changed, pcfg, (lo, None), "HEAD") if pcfg else []):
+        rows.setdefault(c["test"], ("pipeline check", c))
+    return rows, cfg, pcfg
+
+
+def _diff(tree, a, b):
+    d = P.run(tree, "diff", "--name-only", "--no-renames", "-z", a, b, check=False)
+    return None if d.returncode else sorted(x for x in d.stdout.split("\0") if x)
+
+
+def _fallback(top, root, state, reading, deadline, known, say, first_in_run):
+    """Verify the target of state['fallback'] (the parent of the earliest break) and move the pointer there when every
+    check it owes reads green or red on main. A new red at the target steps the target back to the commit before its
+    break. -> True when the pointer moved."""
+    fb = state["fallback"]
+    out = reading.setdefault("fallback", {})
+    out.update(target=fb.get("target"), breaks=fb.get("breaks"), probes=fb.get("probes", 0), moved=False, waits=False)
+    base = fb["base"]
+    on_main = state.get("reds_on_main") or {}
+    alarmed = state.get("alarmed") or {}
+    while fb.get("target"):
+        target = fb["target"]
+        if target == base:
+            fb.update(target=None, why="the break is the first commit after the pointer")
+            break
+        room = _fallback_room(deadline)
+        if room <= 0.0 and not first_in_run:
+            fb["waits"] = True
+            break
+        with P.full_head_tree(top, rev=target, what="the commit before the break", lands=True, lane=TIP_LANE) as tree:
+            rows, cfg, pcfg = _selected(tree, _diff(tree, base, target), base)
+            for what, listed in (("tree check", (cfg or {}).get("checks") or []),
+                                 ("pipeline check", (pcfg or {}).get("tests") or [])):
+                for c in listed:
+                    if c["test"] in alarmed or c["test"] in fb["reds"]:
+                        rows.setdefault(c["test"], (what, c))
+            carried = set()
+            for rev, greens in fb.get("proofs", []):
+                touched = set(_selected(tree, _diff(tree, target, rev), target)[0])
+                carried |= {t for t in greens if t not in touched}
+            carried -= set(alarmed) | set(fb["reds"]) | set(on_main)
+            done = set(fb.get("done", ()))
+            todo = [t for t in rows if t not in carried and t not in done and os.path.exists(os.path.join(tree, t))]
+            rec = TB.record(top, root)
+            typical = rec.typical_s()
+            kept, left = (TB.fit(todo, rec, room, workers=min(TB.workers_now()[0], VERIFIER_MAX_WORKERS))
+                          if todo else ([], []))
+            if todo and not kept:
+                if not first_in_run:
+                    fb["waits"] = True
+                    break
+                kept, left = todo[:1], todo[1:]
+            first_in_run = False
+            reds, um = {}, set()
+            for what in ("tree check", "pipeline check"):
+                part = [rows[t][1] for t in kept if rows[t][0] == what]
+                if part:
+                    r_, u_, _tm = _run(tree, part, what, P.CHECK_CAP_S, None if len(kept) == 1 else deadline,
+                                       None if len(kept) == 1 else (lambda x: rec.median_s(x, typical)),
+                                       max_workers=min(TB.workers_now()[0], VERIFIER_MAX_WORKERS))
+                    reds.update(r_)
+                    um |= u_
+            new_red = None
+            greens = set(fb.get("greens", ()))
+            for t in kept:
+                if t in um:
+                    continue
+                if t in reds:
+                    again, u2, _tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None, None, max_workers=1)
+                    if t in u2:
+                        um.add(t)           # not read alone: it is owed again, never counted green
+                        continue
+                    if t in again and t not in known:
+                        new_red = new_red or t
+                        continue
+                    if t in again and t in known:
+                        done.add(t)
+                        continue
+                done.add(t)
+                greens.add(t)
+            fb.update(done=sorted(done), greens=sorted(greens))
+            if new_red is None and (left or (set(kept) & um)):
+                fb["waits"] = True
+                break
+        if new_red is not None:
+            # a check red at the target and green at the pointer: the target steps back to the commit before its break
+            with P.full_head_tree(top, rev=target, what="the commit before the break", lands=True,
+                                  lane=TIP_LANE) as tree:
+                sus = _suspects(tree, base, target, rows[new_red][1], _diff(tree, base, target))
+            brk = _find_break(top, base, sus, new_red, rows[new_red], say, fb)
+            if brk is None:
+                fb.update(target=None, why="%s is red at %s and %s" % (new_red, target[:12], fb.get("why")))
+                break
+            fb.setdefault("breaks", {})[new_red] = brk
+            fb.setdefault("proofs", []).append([target, sorted(greens)])
+            pr = P.run(top, "rev-parse", "--verify", brk + "~1", check=False)
+            fb.update(target=(pr.stdout or "").strip() or None, done=[], greens=[])
+            continue
+        VP.write(target, root, why="tip check: the commit before the break of %s; every selected check of %s..%s green "
+                 "or red on main before" % (", ".join("%s at %s" % (t, b[:12]) for t, b in
+                                                     sorted((fb.get("breaks") or {}).items())), base[:12], target[:12]))
+        say("tip_check: pointer MOVED to %s, the commit before the break (%s)" % (target[:12], fb.get("breaks")))
+        out.update(target=target, breaks=fb.get("breaks"), probes=fb.get("probes", 0), moved=True, waits=False,
+                   why=None)
+        # settled: the same reds from the new pointer break at its first commit, so they are not searched again
+        state["fallback"] = {"key": [target, list(fb["reds"])], "base": target, "target": None, "reds": fb["reds"],
+                             "breaks": fb.get("breaks"), "why": "moved to the commit before the break"}
+        state["base"] = target
+        reading["pointer"] = target
+        return True
+    out.update(target=fb.get("target"), breaks=fb.get("breaks"), probes=fb.get("probes", 0),
+               moved=False, waits=bool(fb.get("waits")), why=fb.get("why"))
+    if not fb.get("waits"):
+        fb.pop("waits", None)
+    return False
+
+
+def _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say):
+    """Search the break of each new red and set state['fallback'] on the parent of the earliest one."""
+    key = [base, sorted(new_rows)]
+    if (state.get("fallback") or {}).get("key") == key:
+        return False
+    fb = {"key": key, "base": base, "tip": tip, "reds": sorted(new_rows), "breaks": {}, "probes": 0,
+          "proofs": [[tip, sorted(set(state.get("green_at") or ()))]], "done": [], "greens": []}
+    state["fallback"] = fb
+    order = {s: i for i, s in enumerate(P.run(top, "rev-list", "--first-parent", "--reverse", "%s..%s" % (base, tip),
+                                              check=False).stdout.split())}
+    for t in sorted(new_rows):
+        brk = _find_break(top, base, suspects.get(t) or [], t, new_rows[t], say, fb)
+        if brk is None:
+            fb["target"] = None
+            reading["fallback"] = {"target": None, "moved": False, "probes": fb["probes"], "why": fb.get("why"),
+                                   "breaks": fb["breaks"]}
+            return False
+        fb["breaks"][t] = brk
+    earliest = min(fb["breaks"].values(), key=lambda s: order.get(s, len(order)))
+    pr = P.run(top, "rev-parse", "--verify", earliest + "~1", check=False)
+    fb["target"] = (pr.stdout or "").strip() or None
+    say("tip_check: the break of %s: target %s" % (", ".join("%s at %s" % (t, b[:12]) for t, b in fb["breaks"].items()),
+                                                    (fb["target"] or "none")[:12]))
+    return True
+
+
+def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None, ticket_fn=None, rescue_fn=None):
     """One run. -> the reading (also written to reading.json)."""
     root = root or P.RM_ROOT
     state_dir = os.path.join(root, STATE_REL)
     os.makedirs(state_dir, exist_ok=True)
     alarm_fn = alarm_fn or alarm
     ticket_fn = ticket_fn or ticket
+    rescue_fn = rescue_fn or rescue
     budget_s = TB.TIP_BUDGET_S if budget_s is None else budget_s
     t0 = time.monotonic()
     reading = {"at": _now(), "tip": None, "pointer": VP.sha(root), "newest": None, "selected": 0, "ran": [],
@@ -243,6 +532,8 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
         state_path = os.path.join(state_dir, "state.json")
         state, _why = DRR._read_json(state_path)
         _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn, ticket_fn)
+        if not reading["could_not_look"] and reading["newest"]:
+            _rescue_held(top, root, state, reading["newest"], say, rescue_fn)   # tip_check_rescues_a_held_pointer_at_once
         DRR._write_json(state_path, state)
         reading["seconds"] = round(time.monotonic() - t0, 1)
         DRR._write_json(os.path.join(state_dir, "reading.json"), reading)
@@ -278,6 +569,21 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     reading["tip"] = tip
+    known = set(state.get("reds_on_main") or {})
+    try:
+        known |= set(P.refresh_reds())
+    except P.Refuse:
+        pass        # the refresh's reds could not be read: only the tip check's own count as red on main
+    fb = state.get("fallback")
+    if fb and fb.get("base") != pointer:
+        state.pop("fallback", None)         # the pointer moved past it: a new search may follow
+    elif fb and fb.get("target") and pointer != tip:
+        # tip_check_moves_the_pointer_to_the_commit_before_a_break: a target that waited runs first
+        try:
+            if _fallback(top, root, state, reading, deadline, known, say, first_in_run=True):
+                pointer = VP.sha(root)
+        except (P.Refuse, OSError) as e:
+            reading.setdefault("fallback", {})["why"] = "the target could not be checked out: %s" % e
     if pointer == tip:
         state.update(tip=tip, base=tip, finished=True, done=[], green_at=[], deadline_cut=[])
         return
@@ -299,11 +605,8 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     state["base"] = base
     d = P.run(top, "diff", "--name-only", "--no-renames", "-z", base, tip, check=False) if base else None
     changed = None if (d is None or d.returncode) else sorted(x for x in d.stdout.split("\0") if x)
-    known = set(on_main)
-    try:
-        known |= set(P.refresh_reds())
-    except P.Refuse:
-        pass        # the refresh's reds could not be read: only the tip check's own count as red on main
+    known |= set(on_main)
+    new_rows, suspects = {}, {}
     with ExitStack() as stack:
         try:
             tree = stack.enter_context(P.full_head_tree(top, rev=tip, what="origin/main", lands=True, lane=TIP_LANE))
@@ -477,6 +780,20 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
             state.update(finished=True, green_at=[], base=tip)
         elif all(t in done for t in rows):
             state.update(finished=True)          # a finished pass with a new red: the next run takes the newest tip
+        if pointer and state.get("new_reds") and \
+                (state.get("fallback") or {}).get("key") != [base, sorted(state["new_reds"])]:
+            for t in state["new_reds"]:
+                if t in rows:
+                    new_rows[t] = rows[t]
+                    suspects[t] = _suspects(tree, base, tip, rows[t][1], changed)
+    # tip_check_moves_the_pointer_to_the_commit_before_a_break: the search and the target take the tip lane's tree
+    # after the pass has given it back
+    if new_rows and len(new_rows) == len(state.get("new_reds") or {}):
+        try:
+            if _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say):
+                _fallback(top, root, state, reading, deadline, known, say, first_in_run=False)
+        except (P.Refuse, OSError) as e:
+            reading.setdefault("fallback", {})["why"] = "the break could not be searched: %s" % e
 
 
 def main(argv=None):

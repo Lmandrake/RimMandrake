@@ -142,6 +142,37 @@ A check holds a place inside a budget by its record: real catches per second of 
   under the same pointer carries forward checks that passed on the previous tip and are untouched by `prev_tip..tip`
   (never carrying `alarmed`, `new_reds`, or `reds_on_main`), so a single red does not re-run ~328 already-green checks
   on every unrelated commit.
+- **tip_check_moves_the_pointer_to_the_commit_before_a_break.** One break must not hold back the verified commits
+  before it. When a pass on the tip holds new reds and the pointer exists, the tip check looks for the break of each new
+  red: the first commit of `pointer..tip` (first parent) at which the check reads red. The suspects are the commits of
+  the range that touch the check, its imports or its declared inputs (the revert offer's commits), oldest first; the
+  search is a binary search over them, one probe per step, each probe the check alone on a checkout of the suspect.
+  The target is the parent of the earliest break. The tip check then runs, at the target, every check that
+  `pointer..target` selects, every alarmed check and every new red, except the checks carried from the tip: green on
+  the tip and not selected by `target..tip` (never an alarmed check, a new red or a red on main). When every one of them
+  reads green, or red only where it was red on main before, the pointer moves to the target, and the tip pass goes on
+  from it. A new red at the target is searched the same way and the target steps back to the commit before its break.
+  The pointer stays, and the reading's `fallback` says why, when no suspect reads red, when the break is the first
+  commit after the pointer, or when a check is red at the target and its break cannot be found. The target's checks
+  fit the run's budget; those that do not fit run first at the next run (state `fallback`), before the tip pass. One
+  search per pointer and set of new reds: a later run with the same pointer and the same new reds does not search
+  again. Incident: on 2026-12-09 the pointer sat at 3e43d6b3bf0a from 4:10 PM to 7:03 PM PST while
+  selftest_tests_read_no_live_settings, selftest_settings_legacy_readers, selftest_control_settings, selftest_report_cards
+  and selftest_ticket_lane_advancing_list went red in turn; every new tip brought a new red, so the dispatcher clone ran
+  4:10 PM code for three hours (RIMMANDRAKE_RESCUE_STUCK_VERIFIED_POINTER_BEFORE_PIPELINE_FLAILS).
+- **tip_check_rescues_a_held_pointer_at_once.** When a new red holds the pointer, the same pass starts the fix run of
+  that red's fix ticket, with no wait for a lane pick: once per new red and pointer it lifts a stop on the ticket
+  (`list_dispatch.py clear`) and raises it to the head of the line (`rimflow raise`); on every reading it starts the
+  Workshop Pipeline's run-now on the ticket (`list_dispatch.py tick --apply --only <ticket>`) in its own transient
+  user unit (`systemd-run --user`, `rm-tip-rescue-<hash>`), and does not wait for it. The run-now keeps every gate of
+  the lane (a live run, the slots, a hold, a `pipe off`) and goes to Claude (list_dispatch's run-now rule); a raised
+  ticket that the run-now cannot place goes first at the lane's next full tick, where every provider can take it. Each
+  reading also writes one line to the Conductor log (`TIP CHECK RESCUE:`), with the pointer's sha and age, the red, its
+  ticket, what the start did, and the danger the line guards: the dispatcher and the runner clones run the pointer's
+  code, so every repair that needs a later commit waits until the pointer passes it. A second reading with the pointer
+  still held writes the line again with the new age. A selftest, or a clone that does not hold the door, starts
+  nothing and writes nothing. Incident: on 2026-12-09 RIMMANDRAKE_FIX_TIP_CHECK_RED_29EC5267 (selftest_control_settings)
+  was reopened at 5:15 PM PST and no fix run started on it before the check read green at 7:01 PM.
 - **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that
   the timers and the launchers run from) holds the newest data and the pointer's code. After each sync, every `.py` and
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs from the pointer takes the pointer's
@@ -319,6 +350,14 @@ A check holds a place inside a budget by its record: real catches per second of 
   while 18–55% of CPU was idle (`design/specs/2026-12-06-archmagi-load/measurement.md`). Evidence: each selftest spawns
   ~1–1.5 runnable tasks, so one verifier at a time with 3 concurrent checks fills 4 cores without CFS throttling or 8 GiB
   memory thrashing.
+
+- **The break search's probes run past the budget** (tip_check_moves_the_pointer_to_the_commit_before_a_break), as
+  the alarm of a new red does. Danger of a bound here: a search cut by the deadline starts again at the next run and
+  never ends, so the pointer stays held behind one break. The search is bounded by its own shape: at most
+  ceil(log2(suspects + 1)) probes per new red, each one check alone under `CHECK_CAP_S`. Measured for the five reds of
+  2026-12-09 over the whole range 3e43d6b3bf0a..cc612119a386 (199 commits): 1 to 21 suspects each (at most 5 probes),
+  and 0.6 s to 156 s per run of each check (record.jsonl), so the worst search held the verifier about 13 minutes past
+  the budget; the door read refresh waits that long for the verifier lock.
 
 ## What this page does not survive
 
