@@ -186,6 +186,25 @@ def t_m21():
         check("M21d OFF counts fail ON (the switch did nothing)", A.drip_verdict(sp_off, True)[:2] == ("FAIL", "MOD"))
         check("M21c ON counts fail OFF", A.drip_verdict(sp_on, False)[:2] == ("FAIL", "MOD"))
         check("M21 verts not 2x points fails", A.drip_verdict([dict(sp_on[0], verts=10)], True)[:2] == ("FAIL", "MOD"))
+    if has(A, "zap_row"):
+        z0 = {"shocks": 5, "knockouts": 3, "kills": 0, "empStuns": 0, "staggers": 1}
+        hit = dict(z0, shocks=6, knockouts=4, lastOutcome="KnockbackAndKnockout",
+                   lastMessage="Jige was thrown back, lightly burned, and knocked out by a live fallen wire.")
+        check("ZB1 a healthy colonist knocked out and named passes",
+              A.zap_row(z0, hit, "knockouts", "KnockbackAndKnockout", "knocked out", "Jige", ("kills",))[0] == "PASS")
+        check("ZB1 no zap at all fails (the shock-off plant)",
+              A.zap_row(z0, dict(z0), "knockouts", "KnockbackAndKnockout", "knocked out", "Jige", ("kills",))[0] == "FAIL")
+        check("ZB1 a message naming another pawn fails",
+              A.zap_row(z0, hit, "knockouts", "KnockbackAndKnockout", "knocked out", "Hoyt", ("kills",))[0] == "FAIL")
+        check("ZB1 a mechanoid knocked out (forbidden) fails",
+              A.zap_row(z0, dict(hit, empStuns=1, lastOutcome="EmpStun", lastMessage="Lifter 1 was EMP-stunned by x."),
+                        "empStuns", "EmpStun", "EMP-stunned", "Lifter 1", ("knockouts", "kills"))[0] == "FAIL")
+        weak = dict(z0, shocks=6, kills=1, lastOutcome="HeartAttackDeath",
+                    lastMessage="Ana touched a live fallen wire, and her weak heart gave out.")
+        check("ZB1 the weak heart gives out passes",
+              A.zap_row(z0, weak, "kills", "HeartAttackDeath", "weak heart gave out", "Ana", ("knockouts",))[0] == "PASS")
+        check("ZB1 a weak-heart colonist only knocked out fails",
+              A.zap_row(z0, hit, "kills", "HeartAttackDeath", "weak heart gave out", "Jige", ("knockouts",))[0] == "FAIL")
     if has(A, "ribbon_verts_ok"):
         # visit 1 (ArchSmall, 2026-12-10): the 12-cell Scrapper span (width 0.14), three strands, read 438 verts OFF
         # (31 points each) and 540 ON (48 each): 2 x points + 252, the UV cut (u crosses ~21 whole numbers per strand,

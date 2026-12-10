@@ -2581,50 +2581,95 @@ def SF1_shock_floor_live_and_dead(B, rows):
     B.ap("defaults")
 
 
+def zap_row(before, after, counter, outcome, words, name, spared=()):
+    """One ZB1 crossing: (status, detail). PASS when the zap counter of this body moved, the last zap is this body's
+    outcome, the message names the pawn and says what happened, and no counter in spared moved (a forbidden effect: a
+    mechanoid or a very large animal knocked out, a healthy colonist killed). No zap at all is FAIL (the opportunity
+    was valid: the pawn stood on a live shock cell of a fallen wire)."""
+    b, a = before or {}, after or {}
+    moved = (a.get(counter) or 0) > (b.get(counter) or 0)
+    msg = a.get("lastMessage") or ""
+    forbidden = [c for c in spared if (a.get(c) or 0) > (b.get(c) or 0)]
+    ok = moved and a.get("lastOutcome") == outcome and words in msg and (not name or name in msg) and not forbidden
+    return ("PASS" if ok else "FAIL"), {"before": b, "after": a, "counter": counter, "want": outcome, "name": name,
+                                        "forbidden": forbidden}
+
+
 def ZB1_zap_bodies_and_messages(B, rows):
-    """0.4.0 sc_zap_bodies_live (bars zap_reads_the_body, zap_tells_the_player). Kind A. Small list: healthy colonist,
-    weak-heart colonist, very large animal (Elephant), and mechanoid each cross a live wire; reads knockback/knockout/
-    burn, heart-attack death, large-animal stagger+burn without knockout, mechanoid EMP stun without knockout, and
-    player messages naming victim, source and outcome.
+    """0.4.0 sc_zap_bodies_live (bars zap_reads_the_body, zap_tells_the_player). Kind A. Small list, no raid. The bar's
+    bodies each cross a LIVE FALLEN WIRE (the bar: "each cross a live wire"): two masts 12 cells apart, the first fed by
+    a full battery, the second killed, so the first holds a live fallen wire whose shock cells the aerial census lists.
+    One pawn at a time is spawned on a shock cell of its own and read after 6 ticks (the shock check runs every 4):
+    a weak-heart colonist (vanilla HeartArteryBlockage on the heart, added before any tick) dies of a heart attack;
+    a healthy colonist is thrown back, knocked out and burned; a mechanoid is EMP-stunned, not knocked out; a very
+    large animal (elephant) is staggered and burned, not knocked out. Each message names the pawn and the outcome.
+    A pawn still standing after its read vanishes (jawa/pawn_force_incapacitate vanish) so a re-zap cannot overwrite
+    the next pawn's message. Minimum force: the pawn is placed on the cell (step 1); walking it there would test the
+    pathing, not the zap, and the zap rule decides nothing about how the pawn arrived.
+    Repaired 2026-12-10 (visit 1, SITE): the scene before stood the bodies on a shock floor built over conduit cells
+    and read no zap at all; it never staged the weak-heart colonist.
     Run: python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py --zap-bodies"""
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
-    B.ap("set:shockOn=true")
-    B.ap("set:shockFloorsEnabled=true")
-    site = (AX0 - 2, AZ0 - 8, 30, 20)
+    # the known-bad state for the scene's own red reading: GSS_PLANT_ZAP=shockoff stages the same wire with the shock
+    # switch off, so no body is zapped and every crossing row must read FAIL
+    plant = os.environ.get("GSS_PLANT_ZAP", "")
+    B.ap("set:shockOn=%s" % ("false" if plant == "shockoff" else "true"))
+    site = (AX0 - 2, AZ0 - 10, 46, 32)
     B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
     B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
     B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
     B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
-    bat_pos = (AX0 + 2, AZ0 + 4)
-    sf_cells = [(AX0 + 4 + i * 2, AZ0 + 4) for i in range(4)]
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerConduit:%d,%d,0" % (bat_pos[0], bat_pos[1], AX0 + 3, AZ0 + 4), faction="player")
-    B.call("jawa/build_batch", ops=V.ops("PowerConduit", [(AX0 + 4 + i, AZ0 + 4) for i in range(8)]), faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", sf_cells), faction="player", wipeExisting=False)
+    m1, m2 = (AX0 + 2, AZ0 + 5), (AX0 + 14, AZ0 + 5)
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 5), faction="player")
+    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [m1, m2]), faction="player", wipeExisting=False)
     B.call("jawa/map_commit")
-    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=3).get("things") or []:
+    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 5), limit=3).get("things") or []:
         B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-    B.ticks(12)
-    z0 = B.ap("zapstats")
-    # 1. Very large animal (Elephant) -> staggered + burned, NOT knocked out
-    sp_el = _spawn_one(B, "Elephant", sf_cells[0], "player")
-    B.ticks(16)
-    z_el = B.ap("zapstats")
-    el_ok = z_el.get("staggers", 0) > z0.get("staggers", 0) and "staggered" in (z_el.get("lastMessage") or "")
-    V.row(rows, "ZB1_large_animal_staggers", *_spawned_or(sp_el, "PASS" if el_ok else "FAIL"), dict({"before": z0, "after": z_el}, spawn=sp_el))
-    # 2. Mechanoid -> EMP-stunned, NOT knocked out
-    sp_m = _spawn_one(B, "Mech_Lifter", sf_cells[1], "player")
-    B.ticks(16)
-    z_m = B.ap("zapstats")
-    mech_ok = z_m.get("empStuns", 0) > z_el.get("empStuns", 0) and "EMP-stunned" in (z_m.get("lastMessage") or "")
-    V.row(rows, "ZB1_mechanoid_emp_stun", *_spawned_or(sp_m, "PASS" if mech_ok else "FAIL"), dict({"before": z_el, "after": z_m}, spawn=sp_m))
-    # 3. Person-sized pawn -> knockback + knockout + burn + message
-    sp_h = _spawn_one(B, "Colonist", sf_cells[2], "player")
-    B.ticks(16)
-    z_h = B.ap("zapstats")
-    hum_ok = z_h.get("knockouts", 0) > z_m.get("knockouts", 0) and "knocked out" in (z_h.get("lastMessage") or "")
-    V.row(rows, "ZB1_human_knockout_and_message", *_spawned_or(sp_h, "PASS" if hum_ok else "FAIL"), dict({"before": z_m, "after": z_h}, spawn=sp_h))
+    B.ticks(4)
+    ab = anchors_by_pos(B.ap("census"))
+    if m1 in ab and m2 in ab and not any(l.get("other") == ab[m2]["id"] and l.get("state") == "Up" for l in ab[m1].get("links") or []):
+        B.ap("link:%d,%d" % (ab[m1]["id"], ab[m2]["id"]))
+    B.ticks(3)
+    if m2 in ab:
+        B.ap("kill:%d" % ab[m2]["id"])
+    B.ticks(4)
+    B.ap("poll")
+    B.ticks(8)
+    c1 = B.ap("census")
+    a1 = anchors_by_pos(c1).get(m1) or {}
+    cells = sorted({tuple(x) for x in c1.get("shockCellList") or []}, key=lambda c: (abs(c[0] - m1[0]) + abs(c[1] - m1[1]), c))
+    picks = []
+    for c in cells:   # four cells at least 2 apart (a knocked-back pawn lands near its own cell, never on the next)
+        if all(abs(c[0] - p[0]) + abs(c[1] - p[1]) >= 3 for p in picks):
+            picks.append(c)
+    staged = a1.get("fallenLive") is True and len(picks) >= 4
+    V.row(rows, "ZB1_staged", "PASS" if staged else "UNMEASURED", "HARNESS" if staged else "SITE",
+          {"fallenLive": a1.get("fallenLive"), "shockCells": len(cells), "picks": picks[:4]})
+    if not staged:
+        return
+    bodies = (("ZB1_weak_heart_dies", "Colonist", "kills", "HeartAttackDeath", "weak heart gave out", ("knockouts",), True),
+              ("ZB1_human_knockout_and_message", "Colonist", "knockouts", "KnockbackAndKnockout", "knocked out", ("kills",), False),
+              ("ZB1_mechanoid_emp_stun", "Mech_Lifter", "empStuns", "EmpStun", "EMP-stunned", ("knockouts", "kills"), False),
+              ("ZB1_large_animal_staggers", "Elephant", "staggers", "StaggerAndBurn", "staggered", ("knockouts", "kills"), False))
+    for (rid, kind, counter, outcome, words, spared, weak), cell in zip(bodies, picks):
+        sp = _spawn_one(B, kind, cell, "player")
+        pawn = ((sp.get("pawns") or [{}])[0] or {}) if isinstance(sp, dict) else {}
+        hed = None
+        if weak and pawn.get("id"):
+            hed = B.call("jawa/pawn_health", pawn=pawn["id"], action="add", hediff="HeartArteryBlockage", bodyPart="Heart")
+            if not (isinstance(hed, dict) and hed.get("success")):
+                V.row(rows, rid, "UNMEASURED", "HARNESS", {"spawn": sp, "hediff": hed})
+                continue
+        z0 = B.ap("zapstats")
+        B.ticks(6)
+        z1 = B.ap("zapstats")
+        st, d = zap_row(z0, z1, counter, outcome, words, pawn.get("name"), spared)
+        d.update(spawn={"id": pawn.get("id"), "name": pawn.get("name"), "at": list(cell)}, hediff=hed)
+        V.row(rows, rid, *_spawned_or(sp, st), d)
+        if pawn.get("id") and not weak:
+            B.call("jawa/pawn_force_incapacitate", pawn=pawn["id"], action="vanish")
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "ZB1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
