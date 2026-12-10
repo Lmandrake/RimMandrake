@@ -303,7 +303,10 @@ def reopen(top, item, state, text, say=print):
             r = subprocess.run([sys.executable, cli, "live", item, "--result", "broken", "--detail",
                                 ("ejected by the tip check: " + text)[:300]],      # cut-ok: a detail line
                                cwd=top, env=env, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
-            say("tip_eject: reopened %s: %s" % (item, ((r.stdout + r.stderr).strip().splitlines() or ["(no output)"])[-1]))
+            detail = ((r.stdout + r.stderr).strip().splitlines() or ["(no output)"])[-1]
+            if r.returncode:
+                return "could not reopen %s (live exited %d): %s" % (item, r.returncode, detail)
+            say("tip_eject: reopened %s: %s" % (item, detail))
         r = subprocess.run([sys.executable, cli, "note", item, "--text", "ejected by the tip check: " + text[:1500],  # cut-ok: a note
                             "--publish"], cwd=top, env=env, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
     except (OSError, subprocess.SubprocessError) as e:
