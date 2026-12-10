@@ -446,10 +446,15 @@ def test_finish_kicks():
     scripts = argv[argv.index("-c") + 2:len(argv) - 1 - argv[::-1].index("--")]     # the resolver's own `--`
     check("I: the step never runs first from the run's own clone (its return deletes it)",
           scripts and not scripts[0].startswith(clone + "/"), str(scripts))
-    # The kick's unit launches the continuation, whose unit takes the machine's settings from the kick's environment
-    # (DH.machine_setenv). SteveDesktop 2026-12-10: a kick without them started a resumed run whose publishes made two
-    # 5.7 GB check trees in ~/rm/treecheck-kept on the 80 GB work disk, not in RM_TREECHECK_KEPT_ROOT, and the pool read
-    # SHORT (LIVE_RESTORE_RM_POOL_ROOM).
+
+
+def t_the_continuation_carries_the_machine_settings():
+    """The kick's unit launches the continuation, whose unit takes the machine's settings from the kick's environment
+    (DH.machine_setenv). SteveDesktop 2026-12-10: a kick without them started a resumed run whose publishes made two
+    5.7 GB check trees in ~/rm/treecheck-kept on the 80 GB work disk, not in RM_TREECHECK_KEPT_ROOT, and the pool read
+    SHORT (LIVE_RESTORE_RM_POOL_ROOM)."""
+    clone = os.path.join(TMP, "clones", "kickenv")
+    os.makedirs(clone, exist_ok=True)
     with patch.dict(os.environ, {"RM_TREECHECK_KEPT_ROOT": "/fake/kept", "RM_POOL_FLOOR_GB": "12"}):
         argv = LOC.kick_argv({"unit": "rm-detached-bench-x-1", "state": STATE, "seat": "BENCH", "clone": clone})
     head = argv[:argv.index("--")]
@@ -1643,7 +1648,8 @@ def t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows():
 def main():
     for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
               t_a_continuation_that_landed_nothing_is_an_alarm, test_capped, test_killed_voided, test_gates,
-              test_finish_kicks, test_launch_records_opt_in, test_waiting,
+              test_finish_kicks, t_the_continuation_carries_the_machine_settings, test_launch_records_opt_in,
+              test_waiting,
               t_an_owed_run_is_continued_to_close_or_say, t_an_owed_continuation_that_ends_owed_again_is_an_alarm,
               t_a_left_open_in_the_result_counts_as_the_note, t_a_left_open_mention_inside_a_sentence_is_not_a_note,
               t_a_late_remark_keeps_the_report,
