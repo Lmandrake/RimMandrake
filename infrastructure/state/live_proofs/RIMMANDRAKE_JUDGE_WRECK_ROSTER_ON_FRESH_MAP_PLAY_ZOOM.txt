@@ -1,0 +1,9 @@
+# The junk roster on a map made fresh on the 1.7 build: A1 reads the whole map's junk (jawa/list_things) against
+# design/Jawa/worldbuilding/junk/junk_roster.json and records the game version and the junk defs seen (for a
+# junk_live_seen.json reading); S1 then captures, at about 32 px per cell, the 30 x 18 cell window that holds the most
+# junk, for a fresh judge (it decides nothing itself). Readings: Transient/junk_roster_live_A1.json and _S1.json,
+# picture Transient/junk_roster_live_S1.png. All five DLC. StarWarsRaces loads too: without it no quicktest map
+# generates (J20261126T193905Z-e58a2a). Read-only, no flyer.
+live-mods: StarWarsRaces, StarWarsPatches, FallLineArrivals
+live-proof A1: python.exe src/RimStarWars/StarWarsPatches/prove_junk_roster_live.py A1 < /dev/null
+live-proof S1: python.exe src/RimStarWars/StarWarsPatches/prove_junk_roster_live.py S1 < /dev/null

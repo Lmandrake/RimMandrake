@@ -10,11 +10,16 @@ A map with fewer than MIN_JUNK junk things decides nothing: that is UNMEASURED, 
 A2, the Fall Line: `jawa/static_call` FallLineOldJunk.Report must read junkDensityFactor=0, preventStepListed=True and
 noOldJunk=True. Also: no Player.log line names an AncientJunk_Roster patch failure.
 
-    python.exe src/RimStarWars/StarWarsPatches/prove_junk_roster_live.py [A1|A2]   (no argument: both)
+S1, the look (decides nothing; a judge looks): one capture at play zoom (about 32 px per cell, art_judge_brief.md B2) of
+the window of SHOT_W x SHOT_H cells that holds the most junk things on the map, measured px per cell and the defs in view.
+A1's reading also carries the game version (jawa/running_mods) and the junk defs the map showed, for junk_live_seen.json.
+
+    python.exe src/RimStarWars/StarWarsPatches/prove_junk_roster_live.py [A1|A2|S1]   (no argument: A1 and A2)
     python3 src/RimStarWars/StarWarsPatches/prove_junk_roster_live.py --selftest   (offline: judge() on planted maps)
 
 Exit 0 = the clause holds, 1 = it does not, 2 = UNMEASURED (no bridge, no game, mod not loaded, too little junk).
-It writes Transient/junk_roster_live_<clause>.json, the reading, after the verdict is known.
+It writes Transient/junk_roster_live_<clause>.json, the reading, after the verdict is known; S1 also writes
+Transient/junk_roster_live_S1.png. S1 exits 0 when the capture is written, 2 when it could not be made.
 """
 import json
 import os
@@ -32,6 +37,10 @@ PATCH_ERR = re.compile(r"AncientJunk_Roster(Cut|Text)", re.I)
 # The sanity floor: a vanilla quicktest map with Ideology carries dozens of AncientJunkClusters things; under 5 the
 # map (or the instrument) saw too little to decide anything.
 MIN_JUNK = 5
+# S1: a 30 x 18 cell window is about what a 1920 x 1080 screen shows at 32 px per cell (60 x 34 cells at full screen is
+# more than one cluster; the judge reads the wrecks, not the map).
+SHOT_W, SHOT_H, PLAY_PX = 30, 18, 32
+EXTRA = {}    # clause -> extra fields of its reading
 
 
 def roster():
@@ -63,12 +72,33 @@ def judge(things, kept, cut):
     return ("FAIL" if bad else "PASS"), lines + bad
 
 
+def densest_window(points, w, h):
+    """points [(x, z)] -> (x0, z0): the corner of the w x h cell window that holds the most points (ties: the first
+    found). Each window is tried with a point on its south-west corner, which is enough: shifting a best window until a
+    point sits on its west edge and one on its south edge loses none. Pure."""
+    best, corner = -1, (0, 0)
+    xs = sorted({x for x, _ in points})
+    zs = sorted({z for _, z in points})
+    for x0 in xs:
+        for z0 in zs:
+            n = sum(1 for x, z in points if x0 <= x < x0 + w and z0 <= z < z0 + h)
+            if n > best:
+                best, corner = n, (x0, z0)
+    return corner
+
+
+def game_version(b):
+    r = b.call("jawa/running_mods", details=False, assembly="", loadedOf="ours") or {}
+    ld = r.get("loaded") if isinstance(r, dict) else None
+    return (ld or {}).get("gameVersion") if isinstance(ld, dict) else None
+
+
 def write(clause, verdict, lines):
     out = os.path.join(REPO, "Transient", "junk_roster_live_%s.json" % clause)
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
-            json.dump({"clause": clause, "verdict": verdict, "lines": lines}, f, indent=1)
+            json.dump(dict({"clause": clause, "verdict": verdict, "lines": lines}, **EXTRA.get(clause, {})), f, indent=1)
     except OSError as e:
         print("note: reading not written (%s)" % e)
 
@@ -104,7 +134,73 @@ def a1(b):
         return "UNMEASURED", ["the BuildingArtificial sweep gave no complete reading: %r" % (str(g)[:200],)]
     things += [t for t in g.get("things") or [] if str(t.get("def") or "").startswith("Ancient") and t.get("def") not in family]
     v, lines = judge(things, kept, cut)
-    return v, ["scanned %s" % r.get("scanned")] + lines
+    gv = game_version(b)
+    EXTRA["A1"] = {"game_version": gv, "defs": sorted({str(t.get("def")) for t in things})}
+    return v, ["scanned %s" % r.get("scanned"), "game version %s" % gv] + lines
+
+
+def junk_points(b):
+    _, _, family = roster()
+    r = b.call("jawa/list_things", defName=",".join(sorted(family)), limit=20000) or {}
+    out = []
+    for t in (r.get("things") or []) if isinstance(r, dict) else []:
+        p = t.get("position") or {}
+        if isinstance(p, dict) and p.get("x") is not None and p.get("z") is not None:
+            out.append((int(p["x"]), int(p["z"]), str(t.get("def"))))
+    return out
+
+
+def shot(b, x0, z0, root, name):
+    """One screenshot_cell_rect of the S1 window at rootSize root -> (path, px per cell) or (None, why)."""
+    import shutil
+    import time
+    b.call("jawa/clear_ui", all=True)
+    b.call("rimworld/jump_camera_to_cell", x=x0 + SHOT_W // 2, z=z0 + SHOT_H // 2)
+    b.call("rimworld/set_camera_zoom", rootSize=root)
+    time.sleep(2.0)       # a capture right after a camera move can miss realtime draws (rimworld-live-review traps)
+    r = b.call("rimworld/screenshot_cell_rect", x=x0, z=z0, width=SHOT_W, height=SHOT_H, paddingCells=0,
+               fileName="%s_%d" % (name, int(time.time())), rootSize=root) or {}
+    src = r.get("path") or r.get("filePath")
+    for _ in range(20):
+        if src and os.path.exists(src):
+            break
+        time.sleep(0.5)
+    if not src or not os.path.exists(src):
+        return None, "no capture file: %s" % str(r)[:200]
+    dst = os.path.join(REPO, "Transient", name + ".png")
+    shutil.copyfile(src, dst)
+    time.sleep(1.0)       # take_screenshot names files by the second
+    try:
+        from PIL import Image
+        with Image.open(dst) as im:
+            return dst, im.size[0] / float(SHOT_W)
+    except Exception as e:  # noqa: BLE001 - an unreadable capture is no look
+        return None, "capture unreadable: %s" % e
+
+
+def s1(b):
+    if not wait_map(b):
+        return "UNMEASURED", ["no current map answered within 120 s"]
+    pts = junk_points(b)
+    if len(pts) < MIN_JUNK:
+        return "UNMEASURED", ["only %d junk things with a position: nothing to look at" % len(pts)]
+    x0, z0 = densest_window([(x, z) for x, z, _ in pts], SHOT_W, SHOT_H)
+    inside = sorted(d for x, z, d in pts if x0 <= x < x0 + SHOT_W and z0 <= z < z0 + SHOT_H)
+    b.call("rimworld/set_time_speed", speed=0)
+    # Calibrate: rootSize is half the visible height in cells, so px per cell scales as 1 / rootSize. One trial capture
+    # measures this screen, the second is taken at the rootSize that gives PLAY_PX.
+    root = 17.0
+    path, ppc = shot(b, x0, z0, root, "junk_roster_live_S1_trial")
+    if not path:
+        return "UNMEASURED", ["trial capture: %s" % ppc]
+    root = round(root * ppc / PLAY_PX, 2)
+    path, ppc = shot(b, x0, z0, root, "junk_roster_live_S1")
+    if not path:
+        return "UNMEASURED", ["capture: %s" % ppc]
+    EXTRA["S1"] = {"game_version": game_version(b), "picture": os.path.relpath(path, REPO), "window": [x0, z0, SHOT_W, SHOT_H],
+                   "root_size": root, "px_per_cell": round(ppc, 1), "junk_in_view": inside}
+    return "CAPTURED", ["window x %d z %d, %d x %d cells, rootSize %s, %.1f px per cell" % (x0, z0, SHOT_W, SHOT_H, root, ppc),
+                        "junk in view %d: %s" % (len(inside), ", ".join(sorted(set(inside))))]
 
 
 def a2(b):
@@ -139,6 +235,11 @@ def selftest():
         ("'tankard' is not an earth noun", ok(8) + [{"def": k[2], "label": "old tankard"}], "PASS"),
     ]
     bad = 0
+    pts = [(10, 10), (12, 11), (14, 13), (100, 100), (101, 102), (103, 101), (104, 104), (102, 99)]
+    win = densest_window(pts, 12, 8)
+    got_n = sum(1 for x, z in pts if win[0] <= x < win[0] + 12 and win[1] <= z < win[1] + 8)
+    print("%s  the play-zoom window holds the densest cluster (got %s, %d things)" % ("ok  " if got_n == 5 else "FAIL", win, got_n))
+    bad += got_n != 5
     for name, things, want in cases:
         got = judge(things, kept, cut)[0]
         print("%s  %s (got %s)" % ("ok  " if got == want else "FAIL", name, got))
@@ -150,7 +251,7 @@ def selftest():
 def main(argv):
     if "--selftest" in argv:
         return selftest()
-    want = [a for a in argv if a in ("A1", "A2")] or ["A1", "A2"]
+    want = [a for a in argv if a in ("A1", "A2", "S1")] or ["A1", "A2"]
     try:
         import validation_core as vc
         b = vc.Bridge()
@@ -160,14 +261,14 @@ def main(argv):
     codes = []
     for cl in want:
         try:
-            v, lines = (a1 if cl == "A1" else a2)(b)
+            v, lines = {"A1": a1, "A2": a2, "S1": s1}[cl](b)
         except Exception as e:  # noqa: BLE001 - a failed call is no verdict
             v, lines = "UNMEASURED", ["bridge call failed: %s" % str(e)[:300]]
         for ln in lines:
             print("%s  %s" % (cl, ln))
         print("%s %s" % (cl, v))
         write(cl, v, lines)
-        codes.append({"PASS": 0, "FAIL": 1}.get(v, 2))
+        codes.append({"PASS": 0, "CAPTURED": 0, "FAIL": 1}.get(v, 2))
     return 1 if 1 in codes else (2 if 2 in codes else 0)
 
 
