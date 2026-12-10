@@ -1,0 +1,3 @@
+A site fixture saved before a once-only map event has fired (Pyrelands' opening front: openingDone false at tick 0) replays that event on EVERY reload whose settle ticks run with the event's switch on; when a later build makes the event stronger (0.3.0's faster fire) the replay spoils every scene on the site (Pyrelands 0.3.0 visit 1: a site-wide wildfire, colonists smoked, 60 s advance timeouts). Settle with the event's switch held off so it is skipped for good, and probe a reloaded fixture's fire/threat count before a pass.
+item: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO
+home: skills/live-debugging-proof-harness/references/sites-and-timing.md
