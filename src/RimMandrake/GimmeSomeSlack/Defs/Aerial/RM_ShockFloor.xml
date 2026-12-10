@@ -28,7 +28,7 @@
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
     <repairEffect>Repair</repairEffect>
-    <placingDraggableDimensions>2</placingDraggableDimensions>
+    <drawStyleCategory>Floors</drawStyleCategory>
     <graphicData>
       <texPath>RimMandrake/GimmeSomeSlack/EndFrayed_Dead</texPath>
       <graphicClass>Graphic_Single</graphicClass>
