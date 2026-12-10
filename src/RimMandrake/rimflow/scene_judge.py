@@ -652,7 +652,7 @@ def _judge(run_dir, rejudge, ledger_root=None, checks=None):
             try:
                 os.link(temp, first_path)
             except FileExistsError:
-                return _judge(run_dir, rejudge, ledger_root)     # checks.json is kept already
+                return _judge(run_dir, rejudge, ledger_root, checks)     # checks.json is kept already: keep_checks matches it
     ledger_append(run, matching[0], record, result, rejudge, ledger_root)
     return result
 
