@@ -3,8 +3,7 @@
 RIMMANDRAKE_RECORD_RED_SEEN_PER_TEST_OR_PASSED_GREEN (spec: design/specs/2026-11-15-cheap-guards-at-every-door.md,
 guard PRE_JUDGEMENT_CERTIFICATE). Written by the filing seat; the builder does not edit it.
 
-    python3 src/RimMandrake/rimflow/acceptance/guard_judge_certificate_accept.py              # "PASS 18/18" when built
-    python3 src/RimMandrake/rimflow/acceptance/guard_judge_certificate_accept.py --red-seen   # "PASS 28/28" (second ticket)
+    python3 src/RimMandrake/rimflow/acceptance/guard_judge_certificate_accept.py   # "PASS 28/28": both tickets are built
 
 THE CONTRACT IT FIXES: `src/RimMandrake/rimflow/judge_certificate.py`. No model is called anywhere in it.
   build_id(root, paths) -> str      a hash of the CONTENT of those repo-relative files (a missing one hashes as missing)
@@ -116,7 +115,10 @@ def cli(root, *a):
 
 
 def main():
-    red = "--red-seen" in sys.argv
+    # both tickets are built: red_seen refuses an unproven test, so the first ticket's "red_seen only warns" no longer
+    # holds and the second ticket's contract runs always (the bare run read 14/18 at the publish door on the built code,
+    # RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_TWO, 2026-12-10); --red-seen stays accepted
+    red = True
     try:
         import judge_certificate as JC
     except Exception as e:  # noqa: BLE001
