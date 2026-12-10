@@ -13,7 +13,7 @@
   "test_blob": "12e0c904d9cb882a8ba65799d311e5bf9a6a27ea"
  },
  "T_COMMAND_THINK_ORDER": {
-  "at": "2026-12-10T12:16:11Z",
+  "at": "2026-12-10T23:55:56Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
   "last": "METRICS[command_think_order]: cases_read=3 worst_faults=1 limit=0",
@@ -23,7 +23,7 @@
   ],
   "patch_sha": "425e38ddf37151bc",
   "rc": 1,
-  "test_blob": "a44e206992e619d7e2004e76d7447cd4d5240e51"
+  "test_blob": "480afc6c44502cee6cc674d83671f99189467dca"
  },
  "T_GIZMO_RULE": {
   "at": "2026-12-06T22:14:00Z",
@@ -50,6 +50,19 @@
   "patch_sha": "cfbf5d92f2dedf88",
   "rc": 1,
   "test_blob": "f36747c6fe50c4a4800ce1f64d48cddeb892b726"
+ },
+ "T_NATURE_URGE_WAITS": {
+  "at": "2026-12-10T23:56:13Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
+  "last": "SUMMARY suite=urge checks=10 failures=2",
+  "patch": "diff --git a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs\n--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs\n@@ -211,7 +211,7 @@\n \t\t\t\turge = default;\n \t\t\t\treturn;\n \t\t\t}\n-\t\t\turge.Wanting = true;\n+\t\t\turge.Wanting = false;\n \t\t\turge.RecheckIn = UrgeRecheckRareTicks - 1;\n \t\t}\n \n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs"
+  ],
+  "patch_sha": "918c9c47e8818825",
+  "rc": 1,
+  "test_blob": "7630ba416779e940f1328271a96351f77b99718f"
  },
  "T_ORDER_KERNEL": {
   "at": "2026-12-10T12:16:09Z",

@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-06T18:32:32-08:00",
-  "since_from": "advance by CONDUCTOR",
+  "since": "2026-12-10T15:56:44-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-11-28T21:49:50-08:00",
@@ -124,6 +124,22 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-10T15:56:44-08:00",
+      "by": "BENCH",
+      "why": "Steward run RIMMANDRAKE_ROUTE_UTILITYCREATURES_VISIT_ONE_FAILURES_BACK: visit 1 passed 7/7 Stage-6 checks on 018ba695082 with 0 open strange items and all 7 visit-1 mod fixes reviewed sound in fix_reviews.jsonl; no mod-wrong or unrepaired check remains from visit 1, so no road-back ticket is filed. Later commits 25744f9cf32, 0b5df79429d and 43ca46b63eb changed validation.py and mod Source/Defs/DLL so build_match requires re-running all 7 Stage-6 checks on the new build; opening Stage 6 visit 2 and refreshed offline red-seen and certificate (24/24 bars OK).",
+      "unit": "rm-gemini-job-5d5839c7c29345ae99bf2dc4b749f746",
+      "item": null,
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ],

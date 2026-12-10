@@ -11,17 +11,14 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:32 PM PST).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 6:32 PM PST (`version/stage_record.json`).
-- **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
-  RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
-- **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design. His answers so far and the open points:
-  `admission_proposal.md`.
+- **Waiting on:** Stage 6 visit 2 live re-run of the 7 Stage-6 checks on the current build after live item RIMMANDRAKE_READ_UTILITYCREATURES_BUILD_STATE_THEN_JUDGE_WALK_LOOK closes and the Offline build card auto-completes.
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-10 3:56 PM PST (`version/stage_record.json`).
+- **Mod:** `src/RimMandrake/UtilityCreatures` (`mandrake.rm.utilitycreatures`, namespace `RimMandrake.UtilityCreatures`, prefix `RM_`; built, `mod_built.py check UtilityCreatures` BUILT: built 31, partial 2 for custom species art/names awaiting species design sittings).
+- **Design Version:** 0.1.0, locked on 2026-12-06 (`version/VERSION.json`, 28 locked bars in `version/locked_bars.json`).
 - **Design input:** `design/pre_design_concepts/utility_creatures.md` (his words, both design-talk passes, word for
-  word); the dry walk `design/concepts/_dry_walk/UtilityCreatures/` (a stand-in's answers, input only).
-- **First-touch Designer item:** RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS.
-- **Next:** on his recorded answer to turn 2, a new Designer press runs stage 2 (the edge: which meta-rule the digger
-  follows, the feller's own behaviour, the ordered dig's result, the form of training).
+  word); `plan.md`, `tree.json`, `record.json`, `scenes.json`.
+- **Stage 6 visits:** visit 1 (`version/in_game/visit_1/SUMMARY.md`) passed 7 of 7 checks on `018ba695082` with 0 open strange items and all 7 visit-1 mod fixes reviewed `sound` (`fix_reviews.jsonl`); visit 2 opened on 2026-12-10 to re-run the 7 checks on the updated build after `25744f9cf32`, `0b5df79429d`, and `43ca46b63eb`.
+- **Next:** once live item `RIMMANDRAKE_READ_UTILITYCREATURES_BUILD_STATE_THEN_JUDGE_WALK_LOOK` closes and the `Offline build` card auto-completes from the green certificate, Stage 6 visit 2 runs the 7 checks on the current build.
 
 ## History
 
@@ -90,4 +87,12 @@ Admission does not move it past intake.
 - Owner said: OWNER:1796610713485254902
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 2:49 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:49 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-10 3:56 PM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: Steward run RIMMANDRAKE_ROUTE_UTILITYCREATURES_VISIT_ONE_FAILURES_BACK: visit 1 passed 7/7 Stage-6 checks on 018ba695082 with 0 open strange items and all 7 visit-1 mod fixes reviewed sound in fix_reviews.jsonl; no mod-wrong or unrepaired check remains from visit 1, so no road-back ticket is filed. Later commits 25744f9cf32, 0b5df79429d and 43ca46b63eb changed validation.py and mod Source/Defs/DLL so build_match requires re-running all 7 Stage-6 checks on the new build; opening Stage 6 visit 2 and refreshed offline red-seen and certificate (24/24 bars OK).
+- Checks passed: order, by, version, hold.
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 6:32 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:32 PM PST).
 - Record: `version/stage_record.json`.
