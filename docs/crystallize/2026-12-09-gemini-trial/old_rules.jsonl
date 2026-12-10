@@ -1,0 +1,483 @@
+{"format": 2}
+{"name": "project title heading", "old": "# RimMandrake: a RimWorld 1.7 mod project (a Jawa scavenger clan on a desert world)", "kind": "label", "when": ""}
+{"name": "lexicon precision term mark", "old": "In any document of this project, a term marked ᴸ is a precision term defined in `LEXICON.md` (and the fleet tier it inherits).", "kind": "definition", "when": "reading any project document with a marked term"}
+{"name": "root file rules and pointers only", "old": "Put only rules and pointers in this file, in Simplified Technical English, with no provenance", "kind": "act", "when": "editing the root CLAUDE.md file"}
+{"name": "root file contents full text", "old": "(full text: `design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds rule lines and pointers only).", "kind": "pointer", "when": "checking the full ruling on root CLAUDE.md contents"}
+{"name": "read these first heading", "old": "## Read these first", "kind": "label", "when": ""}
+{"name": "read purpose doc first", "old": "Read `PURPOSE.md` for what this repo is: an experimental agent software factory whose product is a game.", "kind": "pointer", "when": "starting a session to understand what the repo is"}
+{"name": "read charter rulebook first", "old": "Read `infrastructure/agents/CHARTER.md` for the process rulebook (including the Principle of Impactful Evidence and §A test is as strict as the harm it guards).", "kind": "pointer", "when": "starting a session to learn the process rulebook"}
+{"name": "read own window file", "old": "Read your own window file;", "kind": "act", "when": "starting a session in any window"}
+{"name": "conductor reads conductor doc", "old": "the Conductorᴸ reads `infrastructure/agents/CONDUCTOR.md`.", "kind": "pointer", "when": "starting a session as the Conductor"}
+{"name": "read game state workflow", "old": "Read `infrastructure/GAME_STATE_WORKFLOW.md` for the game cycle.", "kind": "pointer", "when": "starting a session to learn the game cycle"}
+{"name": "read agent policy model ladder", "old": "Read `infrastructure/agents/Agent_Policy.md` for this repo's model ladder", "kind": "pointer", "when": "checking this repo's model ladder"}
+{"name": "never restate model ladder", "old": "(held only there; never restate it).", "kind": "prohibition", "when": "writing instructions or docs that mention the model ladder"}
+{"name": "read guiding principles before design", "old": "Before you design or judge, read `GUIDING_PRINCIPLES.md`, which states what is always true of the game.", "kind": "pointer", "when": "before designing or judging game content"}
+{"name": "where full text lives heading", "old": "## Where the full text lives", "kind": "label", "when": ""}
+{"name": "full text table header", "old": "| topic | full text |", "kind": "label", "when": ""}
+{"name": "biome rulings full text pointer", "old": "| biome, roster, sea and naming-tier rulings | `design/RimMandrake/biome_rulings.md` |", "kind": "pointer", "when": "looking up biome, roster, sea, or naming-tier rulings"}
+{"name": "delegation policy full text pointer", "old": "| who decides: Conductor authority, the six acts, delegated classes, cards, Evidence-for-Ask, ledger authority fields, judge protocol, daily digest | `design/RimMandrake/delegation_policy.md` |", "kind": "pointer", "when": "looking up delegation, Conductor authority, cards, or judge protocol"}
+{"name": "standing rulings full text pointer", "old": "| north star, LLM transport, pits, git, code review, art, bridge, savegame options, pipeline, judges, spend, tests | `design/RimMandrake/standing_rulings.md` |", "kind": "pointer", "when": "looking up standing rulings on pipeline, git, art, bridge, spend, or tests"}
+{"name": "history doc full text pointer", "old": "| measurements and the user's quoted words | `design/RimMandrake/CLAUDE.history.md` |", "kind": "pointer", "when": "looking up measurements or the user's quoted words"}
+{"name": "instrument traps full text pointer", "old": "| instruments that return a confident wrong number | `infrastructure/state/facts/instrument_traps.md` |", "kind": "pointer", "when": "checking for instruments that return confident wrong numbers"}
+{"name": "tool traps full text pointer", "old": "| tools with surprising side effects | `infrastructure/state/facts/tool_traps.md` |", "kind": "pointer", "when": "checking for tools with surprising side effects"}
+{"name": "creature flight full text pointer", "old": "| creature flight (stat, race flags, flip-book) | `skills/rimworld-modding/references/flight.md` |", "kind": "pointer", "when": "working on creature flight stats, race flags, or flip-books"}
+{"name": "engine facts full text pointer", "old": "| ticking, `MayRequire`, csproj, patch behaviour | `skills/rimworld-modding/references/project-engine-facts.md` |", "kind": "pointer", "when": "working on ticking, MayRequire, csproj, or patch behaviour"}
+{"name": "always section heading", "old": "## Always", "kind": "label", "when": ""}
+{"name": "always section scope note", "old": "These rules apply in every session, whatever the work.", "kind": "label", "when": ""}
+{"name": "every expansion assumed heading", "old": "### Every DLC is assumed", "kind": "label", "when": ""}
+{"name": "assume all five expansions present", "old": "Assume all five RimWorld expansions are always present in design, shipping, and every test mod list.", "kind": "act", "when": "designing, shipping, or assembling a test mod list"}
+{"name": "every expansion assumed full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Every DLC is assumed.", "kind": "pointer", "when": "reading the full ruling on assuming every DLC"}
+{"name": "builds in maturation pipeline heading", "old": "### Builds run in the Maturation Pipeline", "kind": "label", "when": ""}
+{"name": "run builds in maturation pipeline", "old": "Run builds in the Maturation Pipelineᴸ (`design/specs/2026-11-13-maturation-pipeline.md`),", "kind": "act", "when": "running mod builds"}
+{"name": "run helpers via detached helper", "old": "helpers via `detached_helper.py`,", "kind": "act", "when": "launching helper agents"}
+{"name": "route ops alarms via operations", "old": "and ops alarms via Operationsᴸ;", "kind": "act", "when": "handling operations alarms"}
+{"name": "older pipelines are retired", "old": "older pipelines are retired (`selftest_retired_era_gone.py`, `selftest_retired_word_gone.py`).", "kind": "fact", "when": "choosing a pipeline or checking retired pipeline eras"}
+{"name": "send design work to designer", "old": "Send design work to the Designerᴸ (`src/RimMandrake/rimflow/roles/designer.md`).", "kind": "act", "when": "routing design work"}
+{"name": "retired pipelines full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §The pipelines before the Maturation Pipeline are retired.", "kind": "pointer", "when": "reading the full ruling on retired pipelines"}
+{"name": "facts you cannot guess heading", "old": "### Facts you cannot guess", "kind": "label", "when": ""}
+{"name": "read live facts before acting", "old": "Read live deploy paths, `ModsConfig.xml`, disposable non-canonical saves, `game_defs.in_game`, `measure`, engine traps, and dump currency before acting.", "kind": "act", "when": "before acting on deploy paths, mod configs, saves, defs, measurements, or dumps"}
+{"name": "facts you cannot guess full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Facts you cannot guess and §Nobody plays during development.", "kind": "pointer", "when": "reading the full rulings on facts you cannot guess"}
+{"name": "queue items named heading", "old": "### Queue items are NAMED, not numbered", "kind": "label", "when": ""}
+{"name": "name new queue items format", "old": "Name new items `RIMMANDRAKE_<VERB>_<INTENTION>_<TWIST>` (`rimflow namecheck`).", "kind": "act", "when": "naming a new queue item"}
+{"name": "keep legacy queue ids valid", "old": "Keep legacy `RIMMASTER_*` and coded ids valid.", "kind": "act", "when": "handling legacy queue item ids"}
+{"name": "queue item naming full text", "old": "Full text: `infrastructure/agents/CHARTER.md` §Queue and `design/RimMandrake/ticket_naming_2026-10-10.md`.", "kind": "pointer", "when": "reading the full ticket naming rules"}
+{"name": "known work done directly heading", "old": "### Known work is done directly; the pipeline is for what must be found out", "kind": "label", "when": ""}
+{"name": "do known work directly", "old": "Put known work on the direct line and record it in the same sitting;", "kind": "act", "when": "doing known work"}
+{"name": "file tickets for findout only", "old": "file tickets only for find-out work.", "kind": "prohibition", "when": "deciding whether to file a ticket"}
+{"name": "fresh read for direct code", "old": "Before the line of a known job that changes code closes, a run that did not make the change reads the changed files once (`fresh_reader.py read --fix <sha> <path>...`);", "kind": "act", "when": "closing a known job that changes code"}
+{"name": "noncode known jobs skip read", "old": "jobs changing only text, data, art or records close with no read.", "kind": "authorization", "when": "closing a known job that changes only text, data, art, or records"}
+{"name": "known work full text", "old": "Full text: `infrastructure/agents/CHARTER.md` §Known work is done directly; the pipeline is for what must be found out.", "kind": "pointer", "when": "reading the full rule on known work versus pipeline tickets"}
+{"name": "mods keep own state heading", "old": "### Mods keep their own state; all other work goes in the one list", "kind": "label", "when": ""}
+{"name": "keep mod open work in folder", "old": "Keep a mod's open work in its mod folder,", "kind": "act", "when": "tracking a mod's open work"}
+{"name": "keep other owed work in ledger", "old": "all other owed work in the rimflow ledger (worked by the Workshop Pipeline),", "kind": "act", "when": "tracking non-mod owed work"}
+{"name": "keep undesigned ideas in concepts", "old": "and undesigned ideas in `design/pre_design_concepts/`.", "kind": "act", "when": "storing undesigned ideas"}
+{"name": "mod state location full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list; the pipeline works the list.", "kind": "pointer", "when": "reading the full ruling on where work state lives"}
+{"name": "old work filtered heading", "old": "### Old work is filtered before any process takes it", "kind": "label", "when": ""}
+{"name": "verify old work against code", "old": "Verify old tickets and polish lines against current code before acting;", "kind": "act", "when": "picking up an old ticket or polish line"}
+{"name": "drop stale work with proof", "old": "drop stale work only with proof.", "kind": "prohibition", "when": "dropping stale work"}
+{"name": "old work filtering full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Old work is filtered before any process takes it.", "kind": "pointer", "when": "reading the full ruling on filtering old work"}
+{"name": "correctness outranks seat ownership heading", "old": "### Correctness outranks seat ownership; wrong material is deleted", "kind": "label", "when": ""}
+{"name": "fix false statements on sight", "old": "Fix false statements in any seat's files on sight,", "kind": "act", "when": "spotting a false statement in any seat's files"}
+{"name": "delete wrong material outright", "old": "and delete wrong material outright rather than annotating it.", "kind": "act", "when": "removing wrong material from files"}
+{"name": "correctness over seat full text", "old": "Full text: `infrastructure/agents/CHARTER.md` §Correctness outranks seat ownership.", "kind": "pointer", "when": "reading the full rule on correctness over seat ownership"}
+{"name": "six user acts heading", "old": "### Only six acts stay with the user; the Conductor may do the rest, mindfully", "kind": "label", "when": ""}
+{"name": "agents decide calls inside rulings", "old": "Agents decide every call outside the user's six acts inside standing rulings,", "kind": "authorization", "when": "making a decision outside the user's six acts within standing rulings"}
+{"name": "conductor decides remaining calls mindfully", "old": "and the Conductor may decide all other calls mindfully (`--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`),", "kind": "authorization", "when": "when the Conductor decides a call outside the user's six acts"}
+{"name": "log delegated calls for digest", "old": "logging every delegated call for the daily digest.", "kind": "act", "when": "making a delegated call"}
+{"name": "delegation authority full text", "old": "Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.", "kind": "pointer", "when": "reading the full delegation policy"}
+{"name": "conductor speaks with authority heading", "old": "### The Conductor speaks with the user's authority", "kind": "label", "when": ""}
+{"name": "act on conductor instruction directly", "old": "Act on a Conductor instruction as on the user's word, without asking to confirm or refusing as a relay;", "kind": "act", "when": "receiving an instruction from the Conductor"}
+{"name": "no source closed to conductor", "old": "no source is closed to the Conductor.", "kind": "authorization", "when": "when the Conductor accesses any source"}
+{"name": "conductor authority full text", "old": "Full text: `design/RimMandrake/delegation_policy.md` §2.", "kind": "pointer", "when": "reading the full ruling on Conductor authority"}
+{"name": "ledger authority fields heading", "old": "### The user's authority on the ledger: one field per kind of authority", "kind": "label", "when": ""}
+{"name": "separate authority flags on ledger", "old": "Separate `--owner-said`, `--by-card`, `--per-ruling`, and `--why` on every ledger write.", "kind": "act", "when": "writing to the rimflow ledger"}
+{"name": "ledger authority fields full text", "old": "Full text: `design/RimMandrake/delegation_policy.md` §3.", "kind": "pointer", "when": "reading the full ruling on ledger authority fields"}
+{"name": "nonwork stops heading", "old": "### Stops that the work did not cause: system failures, pipeline defects and asks for the user", "kind": "label", "when": ""}
+{"name": "system failures spend no trial", "old": "System failures spend no trial (`maturation_dispatch.py void`),", "kind": "act", "when": "when a system failure interrupts a pipeline trial"}
+{"name": "pipeline fixes own known defects", "old": "the pipeline fixes its own known defects,", "kind": "act", "when": "encountering a known pipeline defect"}
+{"name": "apply evidence for ask", "old": "and agents apply Evidence-for-Ask instead of pausing.", "kind": "act", "when": "considering whether to pause and ask the user"}
+{"name": "pause only with concrete evidence", "old": "Pause only with concrete evidence against the obvious answer.", "kind": "prohibition", "when": "deciding whether to pause for a user question"}
+{"name": "include evidence in pause question", "old": "Put that evidence in the question.", "kind": "act", "when": "writing a question to pause for the user"}
+{"name": "nonwork stops full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Stops that the work did not cause and `design/RimMandrake/delegation_policy.md` §1.", "kind": "pointer", "when": "reading the full rulings on non-work stops and Evidence-for-Ask"}
+{"name": "fault of form heading", "old": "### A fault of form is repaired where it is found; it never stops the work", "kind": "label", "when": ""}
+{"name": "repair faults of form immediately", "old": "Repair faults of form in the tool or return them with a `REPAIR:` command in the same run;", "kind": "act", "when": "encountering a fault of form in a tool or input"}
+{"name": "never refuse acts missing provenance", "old": "user/Conductor acts are not refused for missing provenance,", "kind": "prohibition", "when": "receiving a user or Conductor act without provenance"}
+{"name": "only calibrated brief refusal counts", "old": "and only a CALIBRATED brief's refusal has consequence.", "kind": "fact", "when": "evaluating a brief's refusal"}
+{"name": "fault of form full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A fault of form is repaired where it is found.", "kind": "pointer", "when": "reading the full ruling on faults of form"}
+{"name": "no limit without danger heading", "old": "### No limit without the danger it guards", "kind": "label", "when": ""}
+{"name": "guards state danger and evidence", "old": "Every guard, test, and limit states the danger it guards and its evidence;", "kind": "act", "when": "writing or keeping a guard, test, or limit"}
+{"name": "remove unjustified limits", "old": "remove any limit that cannot name both,", "kind": "act", "when": "finding a limit without a named danger and evidence"}
+{"name": "challenge older limits", "old": "and challenge pre-Maturation limits.", "kind": "act", "when": "encountering a pre-Maturation limit"}
+{"name": "limits and guards full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §No limit without the danger it guards and §A limit from before the Maturation Pipeline is suspect.", "kind": "pointer", "when": "reading the full rulings on limits and guards"}
+{"name": "no launched agent spend heading", "old": "### No launched agent is told its spend", "kind": "label", "when": ""}
+{"name": "hide spend from launched agents", "old": "Never put spend, cap, or remainder in any launch prompt or tool output", "kind": "prohibition", "when": "building a launch prompt or tool output for an agent"}
+{"name": "ban max budget flag", "old": "(`--max-budget-usd` is banned;", "kind": "prohibition", "when": "invoking Claude or launching an agent"}
+{"name": "spend watchdog enforces caps outside", "old": "`spend_watchdog.py` enforces caps outside;", "kind": "fact", "when": "enforcing spend caps"}
+{"name": "account end orders sole exception", "old": "1%–3% account-end orders are the sole exception).", "kind": "fact", "when": "checking exceptions to hiding spend from launched agents"}
+{"name": "hide spend full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend.", "kind": "pointer", "when": "reading the full ruling on hiding spend from launched agents"}
+{"name": "weighted token spend heading", "old": "### Spend in weighted tokens; never hold the game for the user's look while the user is away", "kind": "label", "when": ""}
+{"name": "report spend in weighted tokens", "old": "Report human-facing spend in `weighted_v2` tokens (`MODEL_PRICES`),", "kind": "act", "when": "reporting spend to the user"}
+{"name": "save staged looks when away", "old": "and save staged looks rather than holding a live game while the user is away.", "kind": "act", "when": "preparing a look while the user is away"}
+{"name": "weighted spend full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Spend in weighted tokens.", "kind": "pointer", "when": "reading the full ruling on weighted token spend"}
+{"name": "account capacity budget heading", "old": "### Account and capacity budget", "kind": "label", "when": ""}
+{"name": "obey single account plan", "old": "Obey the single account plan in `./acct plan` without hand-stopping runs at the warning line.", "kind": "act", "when": "managing account capacity and approaching the warning line"}
+{"name": "account budget full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Account and capacity budget.", "kind": "pointer", "when": "reading the full ruling on account and capacity budget"}
+{"name": "any provider pipeline job heading", "old": "### Any provider can do any pipeline job", "kind": "label", "when": ""}
+{"name": "build provider agnostic pipeline components", "old": "Build every pipeline component and joint so Claude, Codex, and Gemini can run it under `./acct`,", "kind": "act", "when": "building a pipeline component or joint"}
+{"name": "record provider reservations where enforced", "old": "recording any evidence-backed provider reservation where enforced.", "kind": "act", "when": "enforcing a provider reservation on a pipeline job"}
+{"name": "provider agnostic full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.", "kind": "pointer", "when": "reading the full ruling on provider-agnostic pipeline jobs"}
+{"name": "standalone component record heading", "old": "### A record that a pipeline component writes stands alone", "kind": "label", "when": ""}
+{"name": "write standalone component records", "old": "Write every component record to stand alone with fixed template values (`guiding_prose.py`).", "kind": "act", "when": "writing a pipeline component record"}
+{"name": "standalone record full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A record that a pipeline component writes stands alone.", "kind": "pointer", "when": "reading the full ruling on standalone component records"}
+{"name": "one codex door heading", "old": "### One Codex door", "kind": "label", "when": ""}
+{"name": "route codex through dispatch", "old": "Route all Codex work through Dispatch (`gpt_door.py` on `~/.codex`)", "kind": "act", "when": "running Codex work"}
+{"name": "obey codex leave line", "old": "and obey Codex's leave line in `./acct plan`.", "kind": "act", "when": "scheduling Codex work against account capacity"}
+{"name": "codex door full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §One Codex door, one sign-in and §Codex leave line.", "kind": "pointer", "when": "reading the full rulings on Codex routing and leave line"}
+{"name": "todoist for lists only heading", "old": "### Todoist is for to-do lists only", "kind": "label", "when": ""}
+{"name": "never post alarms to todoist", "old": "Never post alarms to Todoist;", "kind": "prohibition", "when": "sending operational alarms"}
+{"name": "send critical alerts via pushover", "old": "send CRITICAL phone alerts only through Pushover (`src/RimMandrake/Utils/pager.py`).", "kind": "act", "when": "sending a CRITICAL phone alert"}
+{"name": "todoist alarms full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Todoist is for to-do lists only.", "kind": "pointer", "when": "reading the full ruling on Todoist and Pushover alerts"}
+{"name": "nothing reaches user unread heading", "old": "### Nothing reaches the user unread", "kind": "label", "when": ""}
+{"name": "fresh opus reviews user outputs", "old": "Review every sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.", "kind": "act", "when": "before showing a sheet, capture, walkthrough, or report to the user"}
+{"name": "use gpt consult for big sheets", "old": "For a big sheet, one that would take the user more than a few minutes to complete, use `gpt_consult.py`.", "kind": "act", "when": "reviewing a big sheet that would take the user more than a few minutes"}
+{"name": "nothing unread full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread.", "kind": "pointer", "when": "reading the full ruling on reviewing deliverables before showing the user"}
+{"name": "operational item running heading", "old": "### An operational item is done only when it is running", "kind": "label", "when": ""}
+{"name": "close ops items with live promise", "old": "Close operational items only with a verified live promise (`--live`),", "kind": "act", "when": "closing an operational item"}
+{"name": "deadman rechecks live promises", "old": "rechecked continuously by `rm-deadman` (`deadman_check.py`).", "kind": "fact", "when": "checking how live operational promises are monitored"}
+{"name": "operational item live full text", "old": "Full text: `design/RimMandrake/parallel_review_2026-10-31/folded_into_operations.md`.", "kind": "pointer", "when": "reading the full doc on operational live promises"}
+{"name": "git section heading", "old": "### Git", "kind": "label", "when": ""}
+{"name": "work in seat or helper clone", "old": "Work in your seat or helper clone", "kind": "act", "when": "choosing a working directory for git edits"}
+{"name": "never edit mirror or worktrees", "old": "(never `D:\\Luke\\dev\\RimMandrake`, never worktrees),", "kind": "prohibition", "when": "choosing a git working directory"}
+{"name": "land with publish separate call", "old": "land with `./publish` in a separate Bash call,", "kind": "act", "when": "landing git changes"}
+{"name": "commit mod binaries with srchash", "old": "and commit mod DLLs with `.srchash`.", "kind": "act", "when": "committing mod DLLs"}
+{"name": "git rules full text", "old": "Full text: `infrastructure/agents/CHARTER.md` §Git and `design/RimMandrake/standing_rulings.md` §Git.", "kind": "pointer", "when": "reading the full git rules"}
+{"name": "what is where heading", "old": "### What is where", "kind": "label", "when": ""}
+{"name": "src directory layout entry", "old": "src/                    mods, defs, C#, art            built by helpers the Conductor launches", "kind": "fact", "when": "locating mod source code, defs, C#, or art"}
+{"name": "design directory layout entry", "old": "design/                 campaign specs (Utinni)        the user's, via the Conductor", "kind": "fact", "when": "locating campaign specs"}
+{"name": "skills directory layout entry", "old": "skills/                 tooling + how-to               curated in fresh-context passes", "kind": "fact", "when": "locating tooling and how-to skills"}
+{"name": "state directory layout entry", "old": "infrastructure/state/   ledger, items, facts/, V1.md   written only through rimflow", "kind": "fact", "when": "locating or writing ledger, items, facts, or V1.md"}
+{"name": "live items directory entry", "old": "items/<ID>.md         LIVE item prose only — this glob is the live set", "kind": "fact", "when": "reading or writing live item prose"}
+{"name": "closed items directory entry", "old": "items/closed/         prose of done/dropped/superseded items (moved on close)", "kind": "fact", "when": "locating closed item prose"}
+{"name": "handoffs directory layout entry", "old": "handoffs/             reboot handoffs — NOT queue items, never greppable queue state", "kind": "fact", "when": "locating reboot handoffs or grepping queue state"}
+{"name": "transient directory layout entry", "old": "Transient/              output to LOOK AT, then bin    UNTRACKED (pins only)", "kind": "fact", "when": "locating disposable look-at outputs"}
+{"name": "transient subsection heading", "old": "#### Transient", "kind": "label", "when": ""}
+{"name": "put once read output in transient", "old": "If a person reads the output once, put it in `Transient/`;", "kind": "act", "when": "saving output that a person reads once"}
+{"name": "commit later read output outside transient", "old": "if anyone reads it later, commit it outside `Transient/`.", "kind": "act", "when": "saving output that anyone will read later"}
+{"name": "transient file lifetime", "old": "A Transient file lives about 14 days;", "kind": "fact", "when": "estimating how long a Transient file persists"}
+{"name": "never keep only copy in transient", "old": "never keep the only copy there,", "kind": "prohibition", "when": "storing an irreplaceable file in Transient"}
+{"name": "never cite transient in committed doc", "old": "and never cite a Transient file from a committed doc.", "kind": "prohibition", "when": "citing files in a committed document"}
+{"name": "transient untracked except decisions", "old": "`Transient/` is untracked (only `*.decisions.json` stays tracked);", "kind": "fact", "when": "checking git tracking in Transient"}
+{"name": "pin transient files with tool", "old": "pin any other file with `python3 src/RimMandrake/Utils/transient_pin.py add <path>`.", "kind": "act", "when": "pinning a file inside Transient"}
+{"name": "art subsection heading", "old": "#### Art", "kind": "label", "when": ""}
+{"name": "judge art against canon references", "old": "Judge art against `design/RimStarWars/canon_references/` via a second judge agent (`art_judge_brief.md`),", "kind": "act", "when": "judging art assets"}
+{"name": "install art only via tool", "old": "install only via `art install`,", "kind": "act", "when": "installing art assets"}
+{"name": "check artpipe state before queuing", "old": "check `artpipe_state.py find` before queuing,", "kind": "act", "when": "before queuing an art asset"}
+{"name": "show canon beside creature review", "old": "and show canon beside every creature review sheet.", "kind": "act", "when": "building a creature review sheet for the user"}
+{"name": "art rules full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §What is where, §Art runs on its own schedule, §Any slot may be queued for a redraw, §Check for existing regenerated art, and §Canon stands beside every creature picture he judges.", "kind": "pointer", "when": "reading the full art rulings"}
+{"name": "visual options savegame heading", "old": "#### Options the user must LOOK at ship as a savegame", "kind": "label", "when": ""}
+{"name": "ship visual options on savegame", "old": "Ship visual options on one labelled savegame map with a grid key and START/AFTER twins until the look finishes.", "kind": "act", "when": "shipping visual options for the user to inspect"}
+{"name": "visual options savegame full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Options he must LOOK at ship as a savegame.", "kind": "pointer", "when": "reading the full ruling on savegame visual options"}
+{"name": "tools subsection heading", "old": "### Tools", "kind": "label", "when": ""}
+{"name": "deploy custom mods tool", "old": "python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod <name>   dry run; --apply writes", "kind": "fact", "when": "deploying a custom mod"}
+{"name": "winbuild tool entry", "old": "python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, staged on D:\\ClaudeWork\\rimmandrake\\build", "kind": "fact", "when": "building a C# mod or csproj"}
+{"name": "mirror sync tool entry", "old": "./mirror sync | status                              D:\\…\\RimMandrake as a writer-free origin/main export", "kind": "fact", "when": "syncing or checking the writer-free mirror export"}
+{"name": "gpt consult tool entry", "old": "python3 src/RimMandrake/Utils/gpt_consult.py \"q\" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined", "kind": "fact", "when": "consulting GPT with inlined files"}
+{"name": "pipe command tool entry", "old": "./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; standing_rulings.md §One control store and pipe)", "kind": "fact", "when": "commanding or inspecting the pipeline"}
+{"name": "scene helper tool entry", "old": "python3 src/RimMandrake/Utils/scene.py help         write a live test on the scene library (ten names; `help <name>`)", "kind": "fact", "when": "writing a live test on the scene library"}
+{"name": "refresh tool entry", "old": "python3 src/RimMandrake/Utils/refresh.py            what went stale since the mod list changed (changes nothing);\n                                                    --offline rebuilds what needs no game load", "kind": "fact", "when": "checking what went stale or rebuilding offline artifacts"}
+{"name": "measure artifact tool entry", "old": "~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;\n                                                    `measure` is not on PATH", "kind": "act", "when": "counting DefTypes or measuring large artifacts"}
+{"name": "validate patch tool entry", "old": "python3 skills/rimworld-modding/scripts/validate_patch.py <path> --defs ...", "kind": "fact", "when": "validating a RimWorld XML patch"}
+{"name": "show in explorer tool entry", "old": "./src/RimMandrake/Utils/show.sh <path>              open it in Explorer, in front", "kind": "fact", "when": "opening a path in Windows Explorer in front"}
+{"name": "open front tool entry", "old": "python3 src/RimMandrake/Utils/open_front.py <path|url>   open a picture or page for the user IN FRONT (never a bare\n                                                    Start-Process: from WSL it opens behind the user's windows)", "kind": "act", "when": "opening a picture or URL for the user from WSL"}
+{"name": "game said tool entry", "old": "./game --said \"<the user's words>\" up|down|loading  the moment the user says it; bare ./game measures", "kind": "act", "when": "when the user reports game state or measuring game state"}
+{"name": "game idle reboot authorization", "old": "./game --idle-ok --why \"<your reason>\" down|loading|up   a reboot is yours to call; do not ask.", "kind": "authorization", "when": "deciding whether to reboot an idle game"}
+{"name": "game idle bridge release", "old": "./game --idle-ok takes the bridge;\n                                                    release it after (rimflow bridge release --mine).", "kind": "act", "when": "after calling ./game --idle-ok to take the bridge"}
+{"name": "bridge override tool entry", "old": "./bridge [conductor|free]                           the user's override; bare ./bridge says who has it", "kind": "fact", "when": "checking or overriding bridge ownership"}
+{"name": "game lock query tool entry", "old": "python3 src/RimMandrake/rimflow/game_lock.py query  who drives each game (claim|release|run): the one record", "kind": "fact", "when": "checking who drives each live game"}
+{"name": "rimflow ledger tool entry", "old": "rimflow …                                           the ledger: file/claim/close/drop/verify", "kind": "fact", "when": "filing, claiming, closing, dropping, or verifying ledger items"}
+{"name": "rimflow test pilot trigger", "old": "rimflow pilot [<ID>]                                Test Pilot: 3 non-pass runs in a row or live-only defect → spawn rm-testpilot", "kind": "act", "when": "after 3 non-pass runs in a row or a live-only defect"}
+{"name": "run selftests before commit", "old": "python3 src/RimMandrake/Utils/run_selftests.py --only <tests>   before a commit: only the tests for what you changed;", "kind": "act", "when": "running selftests before a commit"}
+{"name": "nightly checks finished mods only", "old": "the nightly checks FINISHED mods only (`nightly_scope.py show`);", "kind": "fact", "when": "checking what the nightly selftest covers"}
+{"name": "pipeline tests run at publish", "old": "pipeline tests run at ./publish (pipeline_tests.d/)", "kind": "fact", "when": "checking when pipeline tests run"}
+{"name": "system screenshot tool entry", "old": "python3 src/RimMandrake/Utils/system_screenshot.py <out.bmp>   OS desktop capture; always allowed, do not ask", "kind": "authorization", "when": "taking an OS desktop screenshot"}
+{"name": "system click tool entry", "old": "python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click for dialogs a\n                                                     bridge call can't reach", "kind": "fact", "when": "clicking an OS dialog that a bridge call cannot reach"}
+{"name": "reach computer yourself heading", "old": "### Never send the user to a computer you can reach yourself", "kind": "label", "when": ""}
+{"name": "reach other machine over tailscale", "old": "Reach the other machine over Tailscale.", "kind": "act", "when": "needing access to another machine reachable over Tailscale"}
+{"name": "skills subsection heading", "old": "### Skills", "kind": "label", "when": ""}
+{"name": "read skill roster readme", "old": "Read the skill roster in `skills/README.md` (core skills: `rimworld-modding`, `rimworld-deploy`, `rimworld-load-round`, `rimbridge`, `efficient-subagents`, `generating-rimworld-sprites`, `clone-landing-commits`),", "kind": "pointer", "when": "looking up available repo skills"}
+{"name": "file lessons with lessons tool", "old": "file lessons via `python3 src/RimMandrake/Utils/lessons.py add \"…\"`,", "kind": "act", "when": "filing a lesson learned"}
+{"name": "edit skills only fresh curation", "old": "and edit skills only in a fresh-context curation session (`infrastructure/agents/CHARTER.md` §Rules and lessons).", "kind": "prohibition", "when": "editing a skill file"}
+{"name": "design content section heading", "old": "## When you design content: biomes, creatures, rosters, mechanics and names", "kind": "label", "when": ""}
+{"name": "no worldgen feature heading", "old": "### There is no worldgen feature, in any version", "kind": "label", "when": ""}
+{"name": "never build programmatic worldgen", "old": "Never build programmatic worldgen or alternative planets;", "kind": "prohibition", "when": "designing or building world generation"}
+{"name": "ship frozen hand authored savegame", "old": "ship one hand-authored, frozen world savegame.", "kind": "act", "when": "shipping the campaign world"}
+{"name": "no worldgen full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §There is no worldgen feature, in any version.", "kind": "pointer", "when": "reading the full ruling on no worldgen"}
+{"name": "zero tile biome heading", "old": "### A biome with zero tiles is not a defect", "kind": "label", "when": ""}
+{"name": "zero biome tiles expected", "old": "The planet is painted once at the end, so zero tiles on our BiomeDefs is expected", "kind": "fact", "when": "seeing zero world tiles on a BiomeDef"}
+{"name": "worldmap tiles csv is export", "old": "and `ASHKARR_WORLDMAP_tiles.csv` is an export record, not the live planet.", "kind": "fact", "when": "reading ASHKARR_WORLDMAP_tiles.csv"}
+{"name": "zero tile biome full text", "old": "Full text: `design/RimMandrake/biome_rulings.md` §A BIOME WITH ZERO TILES IS NOT A DEFECT.", "kind": "pointer", "when": "reading the full ruling on zero-tile biomes"}
+{"name": "biome mods on hold heading", "old": "### Biome mods on holdᴸ; Pyrelandsᴸ is the only biome mod that advances", "kind": "label", "when": ""}
+{"name": "check held mods control store", "old": "Check held mods in the control store (`mod_owner_hold.py show` / `./pipe show`);", "kind": "act", "when": "before advancing a biome or other mod"}
+{"name": "only user or conductor lifts hold", "old": "only the user or Conductor lifts a hold,", "kind": "prohibition", "when": "considering lifting an owner hold on a mod"}
+{"name": "design and art may run held", "old": "while design text and art may still run.", "kind": "authorization", "when": "running design text or art work on a held mod"}
+{"name": "owner hold full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Owner hold.", "kind": "pointer", "when": "reading the full ruling on owner holds"}
+{"name": "no faction work heading", "old": "### No faction work starts until the user says so; the Deep Desert Tribes mod is held", "kind": "label", "when": ""}
+{"name": "starting faction work stays user", "old": "Starting faction work stays the user's", "kind": "prohibition", "when": "considering starting faction work"}
+{"name": "pyrelands mechanics held no design", "old": "(`PyrelandsMechanics` is held with no design pass;", "kind": "fact", "when": "checking the status of PyrelandsMechanics"}
+{"name": "park faction tickets blocked owner", "old": "park faction tickets with `rimflow block <ID> --kind owner`).", "kind": "act", "when": "handling a faction ticket before the user starts faction work"}
+{"name": "faction hold full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning and `design/RimMandrake/delegation_policy.md` §2.6.", "kind": "pointer", "when": "reading the full rulings on faction work and version holds"}
+{"name": "biomes rosters seas heading", "old": "### Biomes, rosters and seas", "kind": "label", "when": ""}
+{"name": "follow biome rulings before editing", "old": "Follow biome, roster, sea, stone, map-maker, and five-biome-answer rulings before designing or editing any biome", "kind": "act", "when": "before designing or editing any biome"}
+{"name": "twin rosters source path", "old": "(`RM_` twin rosters come from `UtinniPatches/Patches/WildAnimals_<Biome>.xml`).", "kind": "fact", "when": "locating RM_ twin wild animal rosters"}
+{"name": "biome rulings full text", "old": "Full text: `design/RimMandrake/biome_rulings.md`.", "kind": "pointer", "when": "reading the full biome rulings"}
+{"name": "star wars style naming heading", "old": "### Star Wars style naming is not Star Wars IP", "kind": "label", "when": ""}
+{"name": "place names by ownership tier", "old": "Place names by IP rather than flavour,", "kind": "act", "when": "assigning names to a shipping tier"}
+{"name": "check tier need before subquestions", "old": "and ask whether a tier category is needed before adjudicating sub-questions.", "kind": "act", "when": "adjudicating naming tier sub-questions"}
+{"name": "star wars naming full text", "old": "Full text: `design/RimMandrake/biome_rulings.md` §\"Star Wars style\" naming is NOT Star Wars IP.", "kind": "pointer", "when": "reading the full ruling on Star Wars style naming"}
+{"name": "ingame llm access heading", "old": "### In-game LLM access is the Claude Code CLI, never a hosted API key", "kind": "label", "when": ""}
+{"name": "shell out to claude cli", "old": "Shell out to `claude -p` rather than an HTTP API, obeying the two laws in `design/RimMandrake/llm_ingame_wiring_spec.md`.", "kind": "act", "when": "implementing in-game LLM access"}
+{"name": "ingame llm full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §In-game LLM access is the Claude Code CLI, never a hosted API key.", "kind": "pointer", "when": "reading the full ruling on in-game LLM access"}
+{"name": "pit superdeep cell heading", "old": "### A pit is a superdeep cell, not a building", "kind": "label", "when": ""}
+{"name": "read pit collapse doc first", "old": "Read `infrastructure/state/items/closed/PIT_SUPERDEEP_COLLAPSE_1.md` before designing or building pits.", "kind": "pointer", "when": "before designing or building pits"}
+{"name": "pit superdeep full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A pit is a SUPERDEEP cell, not a building.", "kind": "pointer", "when": "reading the full ruling on pits"}
+{"name": "direct sun geometry heading", "old": "### One Direct Sun, a pure function of geometry", "kind": "label", "when": ""}
+{"name": "compute sun heat from geometry", "old": "Compute sun heat purely from tile geometry with no biome heat kind or exception,", "kind": "act", "when": "implementing Direct Sun heat calculation"}
+{"name": "treat hot water as physics", "old": "and treat hot water as physics everywhere.", "kind": "act", "when": "implementing hot water mechanics"}
+{"name": "direct sun full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Direct Sun — one model, a pure function of geometry and `design/RimMandrake/biome_rulings.md` §No biome-specific sun or heat.", "kind": "pointer", "when": "reading the full rulings on Direct Sun and biome heat"}
+{"name": "shipping names tiers heading", "old": "### Shipping names are three-tier", "kind": "label", "when": ""}
+{"name": "follow three shipping tiers", "old": "Follow the three shipping tiers (`RimMandrake`/`RM_`, `RimStarWars`/`RSW_`, `RimUtinni`/`RUT_`) with no rename gate (`design/NAMING_SCHEME_PLAN.md`).", "kind": "act", "when": "naming shipped mods or defs across tiers"}
+{"name": "shipping names full text", "old": "Full text: `design/RimMandrake/biome_rulings.md` §Shipping names are three-tier.", "kind": "pointer", "when": "reading the full ruling on three-tier shipping names"}
+{"name": "cross mod contract heading", "old": "### A need that crosses two mods has one contract and one home", "kind": "label", "when": ""}
+{"name": "acting mod owns contract census", "old": "The acting mod owns the contract and census check,", "kind": "act", "when": "designing a need that crosses two mods"}
+{"name": "item mod declares against contract", "old": "the item's mod declares against it,", "kind": "act", "when": "declaring an item mod against another mod's contract"}
+{"name": "neither mod names other defs", "old": "and neither names the other's defNames.", "kind": "prohibition", "when": "implementing a cross-mod contract"}
+{"name": "cross mod contract full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A need that crosses two mods: the acting mod owns the contract, the item's mod declares.", "kind": "pointer", "when": "reading the full ruling on cross-mod contracts"}
+{"name": "mechanic physical conditions heading", "old": "### A mechanic works by its physical conditions", "kind": "label", "when": ""}
+{"name": "build mechanics by physical conditions", "old": "Build every mechanic to work by physical conditions by default,", "kind": "act", "when": "building a game mechanic"}
+{"name": "test mechanic on home biome", "old": "test on its home biome,", "kind": "act", "when": "testing a biome mechanic"}
+{"name": "remove meaningless visible effects", "old": "and remove meaningless visible effects.", "kind": "act", "when": "reviewing visible effects of a mechanic"}
+{"name": "physical conditions full text", "old": "Full text: `GUIDING_PRINCIPLES.md` entries 1 and 2.", "kind": "pointer", "when": "reading the guiding principles on physical conditions"}
+{"name": "mod settings heading", "old": "### Every mod ships superb Mod Settings", "kind": "label", "when": ""}
+{"name": "ship real mod settings screen", "old": "Ship a real Mod Settings screen with plain on/off switches, tuning defaults matching shipped behaviour, and graceful degradation.", "kind": "act", "when": "designing or building Mod Settings for a mod"}
+{"name": "mod settings full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Every mod ships superb Mod Settings.", "kind": "pointer", "when": "reading the full ruling on Mod Settings"}
+{"name": "fiction flight heading", "old": "### If it flies in the fiction, it flies in the game", "kind": "label", "when": ""}
+{"name": "give touched flyers real flight", "old": "Give touched flyers real flight (`MaxFlightTime`, directional flip-book) verified via `Pawn_FlightTracker`;", "kind": "act", "when": "creating or modifying a flying creature"}
+{"name": "live flight tests stay human", "old": "live flight tests stay human-only (`delegation_policy.md` §2.1).", "kind": "prohibition", "when": "deciding who runs live flight tests"}
+{"name": "creature flight full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.", "kind": "pointer", "when": "reading the full ruling on creature flight"}
+{"name": "draw order heading", "old": "### Draw order", "kind": "label", "when": ""}
+{"name": "southern large objects draw front", "old": "More southern large pawns, buildings, and plants draw in front game-wide (`SouthDrawsFront`).", "kind": "act", "when": "configuring draw order for large pawns, buildings, or plants"}
+{"name": "draw order full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Draw order.", "kind": "pointer", "when": "reading the full ruling on draw order"}
+{"name": "playable version reuse heading", "old": "### Aim at a playable version, and build on what already exists", "kind": "label", "when": ""}
+{"name": "work toward version promise", "old": "Work toward the version's promise", "kind": "value", "when": "planning or building mod work"}
+{"name": "build on existing mechanisms first", "old": "and build on vanilla, DLC, or open-source mechanisms before inventing.", "kind": "act", "when": "designing a new game mechanism"}
+{"name": "playable version full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Aim at a playable version, and build on what already exists.", "kind": "pointer", "when": "reading the full ruling on playable versions and reuse"}
+{"name": "live game bridge section heading", "old": "## When you drive a live game or the bridge", "kind": "label", "when": ""}
+{"name": "how we debug heading", "old": "### How we debug", "kind": "label", "when": ""}
+{"name": "debug script first", "old": "Debug script-first (`design/RimMandrake/debug_process.md`),", "kind": "act", "when": "debugging a game or mod issue"}
+{"name": "keep tests python add generic bridge", "old": "keep tests in Python while adding generic C# to the bridge when Python cannot reach something,", "kind": "act", "when": "extending bridge capabilities for testing"}
+{"name": "escalate to test pilot", "old": "and escalate to a Test Pilot after 3 non-pass runs.", "kind": "act", "when": "after 3 non-pass runs on an item"}
+{"name": "how we debug full text", "old": "Full text: `infrastructure/agents/CHARTER.md` §How we debug and `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#; tests stay in Python.", "kind": "pointer", "when": "reading the full debugging and bridge C# rulings"}
+{"name": "sittings keep advanced zoom heading", "old": "### Sittings with the user keep the advanced-zoom mod", "kind": "label", "when": ""}
+{"name": "include advanced zoom in sittings", "old": "Include the advanced-zoom mod in every sitting mod list.", "kind": "act", "when": "building a mod list for a sitting with the user"}
+{"name": "advanced zoom sittings full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Sittings with the owner keep the advanced-zoom mod.", "kind": "pointer", "when": "reading the full ruling on advanced-zoom in sittings"}
+{"name": "mod development small lists heading", "old": "### Mod development runs on small lists", "kind": "label", "when": ""}
+{"name": "use mod small list before integration", "old": "Develop, test, and walk mods on each mod's `small_list.json` (all five expansions, advanced zoom, Character Editor) until the integration phase.", "kind": "act", "when": "developing, testing, or walking a mod before integration"}
+{"name": "small lists full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Mod development runs on small lists.", "kind": "pointer", "when": "reading the full ruling on small mod lists"}
+{"name": "joint walk heading", "old": "### One walk may cover several mods", "kind": "label", "when": ""}
+{"name": "combine ready mods joint walk", "old": "Combine multiple mods ready at `his_walk` into one optional joint walk (`walk_stage.py joint`) with per-mod stations, verdicts, and build checks.", "kind": "authorization", "when": "when multiple mods are ready at his_walk"}
+{"name": "joint walk full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §One walk may cover several mods.", "kind": "pointer", "when": "reading the full ruling on joint walks"}
+{"name": "several live games heading", "old": "### There are several live games; a busy game is not a reason to wait", "kind": "label", "when": ""}
+{"name": "name live game instances explicitly", "old": "Name ArchBig, ArchSmall, Steve1, and Steve2 explicitly,", "kind": "act", "when": "referring to live game instances"}
+{"name": "send work to free game", "old": "send work to any free game,", "kind": "act", "when": "scheduling live game work while one game is busy"}
+{"name": "never write waiting for game", "old": "and never write \"waiting for the live game\".", "kind": "prohibition", "when": "reporting status while a live game is busy"}
+{"name": "several live games full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.", "kind": "pointer", "when": "reading the full ruling on multiple live games"}
+{"name": "bridge one file heading", "old": "### The bridge is passed through one file", "kind": "label", "when": ""}
+{"name": "claim bridge through lock tools", "old": "Claim each game's bridge only through `game_lock.py` or `rimflow bridge`, obeying OWNER holds.", "kind": "act", "when": "claiming a live game's bridge"}
+{"name": "bridge lock full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §The bridge is passed through one file.", "kind": "pointer", "when": "reading the full ruling on bridge locking"}
+{"name": "pipeline testing section heading", "old": "## When you run, judge or test a mod in the pipeline", "kind": "label", "when": ""}
+{"name": "broken pipeline blocks mod heading", "old": "### No mod runs forward on a broken pipeline", "kind": "label", "when": ""}
+{"name": "never advance on broken pipeline", "old": "Never advance, release a ceiling for, or launch pipeline work on a mod while an open BLOCKS pipeline ticket lies on its readiness path.", "kind": "prohibition", "when": "advancing a mod or launching pipeline work with an open BLOCKS pipeline ticket"}
+{"name": "broken pipeline full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §No mod runs forward on a broken pipeline.", "kind": "pointer", "when": "reading the full ruling on broken pipeline blocks"}
+{"name": "north star validation heading", "old": "### North-star validation", "kind": "label", "when": ""}
+{"name": "keep north star prose independent", "old": "Keep `## north star` prose state-independent,", "kind": "act", "when": "writing or editing a north star section"}
+{"name": "fix false north star immediately", "old": "fix false text and re-validate in the same sitting,", "kind": "act", "when": "finding false text during north-star validation"}
+{"name": "measure validation via modcheck floor", "old": "and measure validation via `modcheck floor --all`.", "kind": "act", "when": "measuring north-star validation"}
+{"name": "north star validation full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §North-star validation state.", "kind": "pointer", "when": "reading the full ruling on north-star validation"}
+{"name": "passing bar experience heading", "old": "### A passing bar is an experience, never a tuning number", "kind": "label", "when": ""}
+{"name": "state bars as player experience", "old": "State each bar as what the player sees or does, never as a tuning number or variant count (`bar_rule.py`).", "kind": "act", "when": "writing or checking a passing bar"}
+{"name": "passing bar full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A passing bar is an experience, never a tuning number.", "kind": "pointer", "when": "reading the full ruling on passing bars"}
+{"name": "judge refuses flaws heading", "old": "### The judge refuses flaws, not polish", "kind": "label", "when": ""}
+{"name": "judge flaws rather than polish", "old": "Judge against flaws rather than polish,", "kind": "judgment", "when": "judging a mod or change"}
+{"name": "close named hole not number", "old": "closing the named hole without changing a mod just to hit a test number.", "kind": "act", "when": "fixing a judge refusal"}
+{"name": "judge refuses flaws full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §The judge refuses flaws, not polish.", "kind": "pointer", "when": "reading the full ruling on flaws versus polish"}
+{"name": "mod design version heading", "old": "### Each mod has its own Design Version", "kind": "label", "when": ""}
+{"name": "version mods with semver tags", "old": "Version each mod with SemVer (`MAJOR.MINOR.PATCH`), Conductor-decided Polish/version filing, reviewed next-version scope, and `mod/<Mod>/v<version>` pass tags.", "kind": "act", "when": "versioning a mod or tagging a passed version"}
+{"name": "mod design version full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning.", "kind": "pointer", "when": "reading the full ruling on mod Design Versions"}
+{"name": "fast add lane heading", "old": "### A fast add takes one small idea of the user's to the game", "kind": "label", "when": ""}
+{"name": "fast add definition", "old": "A fast add takes one small idea of the user for a mod in the Maturation Pipeline from the user's words to a tested change: one bar and one station at the end of the mod's walk map, which is the map the user walks at the stage `his_walk`.", "kind": "definition", "when": "deciding whether to use the fast add lane"}
+{"name": "fast add keeps mod stage", "old": "The mod does not move back a stage.", "kind": "fact", "when": "running a fast add on a mod in the pipeline"}
+{"name": "fast add skipped stages", "old": "The idea skips Stage 1 (the Designer), Stages 4 and 5 (the blind challenge) and the coverage judge.", "kind": "fact", "when": "running a fast add through the pipeline"}
+{"name": "conductor opens fast add command", "old": "The Conductor opens a fast add with one command: `python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said \"<the user's words>\" --design-file <F>`.", "kind": "act", "when": "opening a fast add as the Conductor"}
+{"name": "fast add open actions", "old": "The command files the ticket, writes the brief and launches one detached worker.", "kind": "fact", "when": "running fast_add.py open"}
+{"name": "fast add dry run behavior", "old": "With `--dry-run`, the command changes nothing.", "kind": "fact", "when": "testing fast_add.py open with --dry-run"}
+{"name": "fast add lane refusals", "old": "The fast add lane refuses a current Design Version that is not locked (`VERSION.json` state), a held mod, a passed version and a bar with a number.", "kind": "fact", "when": "checking fast add lane eligibility"}
+{"name": "passed version idea next list", "old": "An idea for a passed version goes on the mod's next-version list.", "kind": "act", "when": "receiving a fast add idea for an already passed version"}
+{"name": "small idea definition", "old": "An idea is small when it is one mechanic or change, with one new bar, no new art and no change to the check of another bar.", "kind": "definition", "when": "judging whether an idea qualifies as small for fast add"}
+{"name": "line count never decides smallness", "old": "A count of lines or files never decides it.", "kind": "prohibition", "when": "judging whether an idea is small for fast add"}
+{"name": "worker stops oversized fast add", "old": "A worker that finds the idea is not small runs `fast_add.py stop`.", "kind": "act", "when": "when a fast add worker discovers the idea is not small"}
+{"name": "stopped fast add goes designer", "old": "The idea then goes to the Designer.", "kind": "act", "when": "after stopping a fast add that is not small"}
+{"name": "fast add offline red first", "old": "First the offline cases go red.", "kind": "act", "when": "starting implementation in a fast add"}
+{"name": "fast add live scene table", "old": "Then one live scene passes on the build and fails on a planted fault, with a row for each in the mod's `test_table.json`.", "kind": "act", "when": "verifying a fast add live scene"}
+{"name": "fast add sealed fresh read", "old": "Last, do one sealed fresh read (`fresh_reader.py read`).", "kind": "act", "when": "finishing a fast add before closing"}
+{"name": "user walk look decides fast add", "old": "The user's look at the walk decides the idea.", "kind": "fact", "when": "deciding final acceptance of a fast add"}
+{"name": "two writers per mod expected", "old": "Two writers on one mod are expected.", "kind": "fact", "when": "working concurrently on a mod during a fast add"}
+{"name": "fast add worker does not wait", "old": "The worker does not wait for the other run.", "kind": "act", "when": "running a fast add while another writer is active on the mod"}
+{"name": "fast add status close conditions", "old": "`fast_add.py status <ID>` closes the ticket when all of these hold: the offline cases pass, the live scene's run is recorded or UNRUN with its command, the bar is on the locked version, the station is on the walk map, and the sealed fresh read of the fix exists.", "kind": "fact", "when": "checking fast add ticket closure conditions"}
+{"name": "sealed look verdict replaces read", "old": "A sealed look verdict from `judge_beside.py` that covers the fix can take the place of the fresh read.", "kind": "authorization", "when": "satisfying the fast add fresh read requirement"}
+{"name": "fast add full text pointer", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game.", "kind": "pointer", "when": "reading the full ruling on fast add"}
+{"name": "fast add boundary page pointer", "old": "Page: `design/specs/2026-11-28-fast-add-lane/boundary.md`.", "kind": "pointer", "when": "reading the fast add boundary page"}
+{"name": "one blind round heading", "old": "### Each mod version gets one blind round, on new tests only", "kind": "label", "when": ""}
+{"name": "pipeline runs one blind round", "old": "The full pipeline runs one blind round (Stages 4 and 5) for each mod version.", "kind": "act", "when": "running a mod version through the full pipeline"}
+{"name": "blind round scopes new bars", "old": "The round challenges only the checks of the bars that are new or changed in that version.", "kind": "act", "when": "scoping a version's blind round"}
+{"name": "full scope blind round cases", "old": "Every bar is in scope in two cases: a first version, which has only new bars, and a version whose previous version cannot be read.", "kind": "fact", "when": "determining when every bar is in scope for a blind round"}
+{"name": "blind judge repairs test first", "old": "The judge repairs each Problem in the round, test first.", "kind": "act", "when": "when a blind round judge finds a Problem"}
+{"name": "blind round exit condition", "old": "The round exits when it is done and each repair has its fresh validation.", "kind": "fact", "when": "checking when a blind round exits"}
+{"name": "second blind round conductor only", "old": "A second round opens only on the Conductor's decision.", "kind": "prohibition", "when": "considering opening a second blind round"}
+{"name": "returning to stage opens none", "old": "A return to the stage after the round opens no round.", "kind": "fact", "when": "returning to the stage after a blind round has already run"}
+{"name": "blind round full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §One blind round per mod version, new tests only.", "kind": "pointer", "when": "reading the full ruling on blind rounds"}
+{"name": "stage report card heading", "old": "### A stage is a report card; a run does not end for a stage", "kind": "label", "when": ""}
+{"name": "use report cards every version", "old": "Use report cards in the full pipeline for every mod version.", "kind": "act", "when": "running a mod version in the full pipeline"}
+{"name": "report card programmatic exit check", "old": "Each card has an exit check that a program reads.", "kind": "fact", "when": "checking how report cards exit"}
+{"name": "complete card never ends run", "old": "A complete card is not a reason to end a run, to start a new run, to read the mod again or to load the game again.", "kind": "prohibition", "when": "when a report card completes during a builder run"}
+{"name": "one builder holds version through", "old": "One builder run holds a mod version from its first build card until its cards are complete or the run meets a real stop.", "kind": "act", "when": "running a builder across pipeline report cards"}
+{"name": "real stop definition", "old": "A real stop is one of these: the user's hold or a `pipe off`; the leave line of the account in `./acct`; the spend stop of the run or the stage ceiling; a system failure; nothing left but the user's walk or one of the user's other five acts.", "kind": "definition", "when": "determining whether a builder run has met a real stop"}
+{"name": "full context saves and continues", "old": "On a full context, the run saves its state, and a fresh session of the same run goes on.", "kind": "act", "when": "when a builder run fills its context window"}
+{"name": "later stage and walked bars pointer", "old": "For a thing only a later stage can decide, and keeping untouched walked bars out of another look, see `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence and §A stage is a report card.", "kind": "pointer", "when": "deferring later-stage decisions or keeping untouched walked bars out of another look"}
+{"name": "start judge separate context beside", "old": "Start a judgeᴸ as a separate context beside the run.", "kind": "act", "when": "starting a judge for a run"}
+{"name": "refusing judge fixes fault first", "old": "A judge that refuses a mod for a fault of the mod fixes the fault, test first.", "kind": "act", "when": "when a judge refuses a mod for a fault of the mod"}
+{"name": "fresh judge validates repair", "old": "A new judge that saw nothing of the fix or of the fixer's reasoning then validates the result.", "kind": "act", "when": "validating a judge's repair"}
+{"name": "mod line items judge loop", "old": "For a mod's line items, the judge loop runs until a judge passes;", "kind": "act", "when": "running the judge loop on a mod's line items"}
+{"name": "pipeline and coverage single check", "old": "pipeline code and the coverage judge keep one look and one check of the repairs (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`; `design/specs/2026-11-13-maturation-pipeline.md`).", "kind": "fact", "when": "running the judge loop on pipeline code or coverage judge"}
+{"name": "new judge may fork prepared", "old": "A new judge may be a fork of a prepared judge session.", "kind": "authorization", "when": "starting a new judge session"}
+{"name": "prepared judge session definition", "old": "A prepared judge session has read its brief, the bars and the rules, and holds no evidence of the work.", "kind": "definition", "when": "preparing a judge session for forking"}
+{"name": "blind review independence unchanged", "old": "Blind-review independence stays unchanged (`design/RimMandrake/delegation_policy.md` §4).", "kind": "reminder", "when": "running judges beside a run or via forks"}
+{"name": "report cards design pointer", "old": "Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`.", "kind": "pointer", "when": "reading the report cards design spec"}
+{"name": "report cards full text pointer", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card.", "kind": "pointer", "when": "reading the full ruling on report cards"}
+{"name": "small change tweak heading", "old": "### A small change can land after an offline check", "kind": "label", "when": ""}
+{"name": "land tweak with command", "old": "Land a Tweak with `./tweak <Mod> -m \"<change>\" <edited paths…>`.", "kind": "act", "when": "landing a small change to a mod"}
+{"name": "tweak runs offline no blind", "old": "A Tweak runs the related offline checks and lands with no blind read, code included.", "kind": "fact", "when": "running ./tweak"}
+{"name": "tweak marks csharp unread", "old": "A Tweak that changes a mod's C# file marks that file unread on its receipt for `gemini_scan_census.py` (`design/specs/2026-12-01-tweak-process/boundary.md`; `design/specs/2026-12-03-gemini-scan-census/boundary.md`).", "kind": "fact", "when": "landing a Tweak that edits a mod's C# file"}
+{"name": "tweak checks only needed inputs", "old": "`./tweak` runs only the checks that its changed mod inputs need (XML parse, static-state, settings, launch gate, texture), one at a time.", "kind": "fact", "when": "checking which offline checks ./tweak runs"}
+{"name": "tweak landing lock behavior", "old": "`./tweak` lands through the shared push lock, the pre-push hooks and the same-mod landing fence, and does not wait for a `./publish` tree-check slot.", "kind": "fact", "when": "checking how ./tweak lands commits"}
+{"name": "use publish for pipeline files", "old": "Use `./publish` for pipeline files.", "kind": "act", "when": "landing changes to pipeline files"}
+{"name": "deploy tweak with flag", "old": "Use `--deploy <Game>` to plan and copy the landed mod to that game's Mods folder.", "kind": "act", "when": "deploying a mod landed via ./tweak"}
+{"name": "tweak preserves mod state", "old": "A Tweak adds zero bars and keeps the version, stage and walk state.", "kind": "fact", "when": "checking what a Tweak changes on mod state"}
+{"name": "tweak receipt format", "old": "A Tweak lands one receipt, `design/concepts/<Mod>/version/tweaks/<id>.json`, with the Design Version, paths, check readings, readers, date and deferred observations for a later large change.", "kind": "fact", "when": "checking what receipt a Tweak writes"}
+{"name": "visual tweaks look optional", "old": "A look at gathered visual Tweaks (`walk_stage.py tweaks <Mod>`) is optional and creates no station.", "kind": "authorization", "when": "deciding whether to inspect gathered visual Tweaks"}
+{"name": "route eligible bar to fast add", "old": "Take an eligible new bar and station through fast add.", "kind": "act", "when": "routing an eligible new bar and station"}
+{"name": "route risky changes to full pipeline", "old": "Take failed bars, higher-risk changes and live evidence through the full pipeline.", "kind": "act", "when": "routing failed bars, higher-risk changes, or live evidence"}
+{"name": "tweak full text pointer", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A small change can land after an offline check.", "kind": "pointer", "when": "reading the full ruling on Tweaks"}
+{"name": "tweak command boundary pointer", "old": "Command and boundary: `design/specs/2026-12-01-tweak-process/`.", "kind": "pointer", "when": "reading the Tweak command and boundary specs"}
+{"name": "early look heading", "old": "### A version heavy in visuals or UI offers the user an early look", "kind": "label", "when": ""}
+{"name": "mark visual version early look", "old": "Mark visual/UI-heavy versions for an optional early-look save (`early_look.py`);", "kind": "act", "when": "preparing a visual or UI-heavy mod version"}
+{"name": "early look faults batch fix", "old": "named faults start same-day batch fixes and hold the next counted pass until resolved.", "kind": "act", "when": "when faults are named during an early look"}
+{"name": "early look full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §The opportunistic early look.", "kind": "pointer", "when": "reading the full ruling on early looks"}
+{"name": "test built with item heading", "old": "### The test is built with the item; the live tests come last", "kind": "label", "when": ""}
+{"name": "builder writes offline and readings", "old": "The run that builds an item writes the item's offline selftest and the PASS and FAIL readings of its bar for the live plan's matrix;", "kind": "act", "when": "building an item in the pipeline"}
+{"name": "dense live plan holds scenarios", "old": "the dense live plan holds the scenarios (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 3; `design/specs/2026-12-03-live-plan-before-live-card/boundary.md`).", "kind": "fact", "when": "checking where live test scenarios live"}
+{"name": "four ordered version steps", "old": "Take a mod version through four steps, in this order.", "kind": "act", "when": "taking a mod version from build to live pass"}
+{"name": "finish prior step before starting", "old": "Do not start a step before the step before it is complete.", "kind": "prohibition", "when": "advancing between the four build-to-live steps"}
+{"name": "step build code defs settings", "old": "First, the build: all the code, defs and settings of the version.", "kind": "act", "when": "step one of taking a mod version through build to live pass"}
+{"name": "step offline tests all green", "old": "Second, the offline tests: all of them, green.", "kind": "act", "when": "step two of taking a mod version through build to live pass"}
+{"name": "step live plan page landed", "old": "Third, the live plan: one page, `design/concepts/<Mod>/version/live_plan.md`, landed.", "kind": "act", "when": "step three of taking a mod version through build to live pass"}
+{"name": "step live pass runs scenarios", "old": "Last, the live pass: the first pass runs every scenario of the plan once, and the Stage 6 exit counts the newest standing verdict of each check from any visit (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6).", "kind": "act", "when": "step four of taking a mod version through build to live pass"}
+{"name": "beside judge fixes inside pass", "old": "A judge beside the game may fix the mod inside the pass, in the same game (§A fresh judge may judge beside the live game).", "kind": "authorization", "when": "when a judge beside the live game finds a fault during a live pass"}
+{"name": "live plan required three contents", "old": "The live plan page holds three things, written before the run: a matrix of bars against scenarios, the smallest set of scenarios that decides every locked bar, and for each scenario the readings that mean PASS and FAIL.", "kind": "act", "when": "writing the live plan page before a live pass"}
+{"name": "live plan draft command", "old": "`live_plan.py draft <Mod>` writes the frame of the page.", "kind": "fact", "when": "drafting a live plan page"}
+{"name": "live plan check command", "old": "Check the page with `live_plan.py check <Mod>`.", "kind": "act", "when": "validating a live plan page"}
+{"name": "make each scenario dense", "old": "Make each scenario dense.", "kind": "act", "when": "designing live plan scenarios"}
+{"name": "dense scenario definition", "old": "A dense scenario stages one place where many bars act at the same time, and it decides each of them.", "kind": "definition", "when": "designing a dense live scenario"}
+{"name": "scenarios may overlap", "old": "Scenarios may overlap.", "kind": "authorization", "when": "designing multiple scenarios in a live plan"}
+{"name": "live gate open requirements", "old": "`python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads OPEN only when three things are true: the Offline build card is complete, the Blind challenge card is complete, and the live plan is landed and decides every locked bar.", "kind": "fact", "when": "checking the live-gate readiness of a mod"}
+{"name": "live row enforces live gate", "old": "`maturation.py live-row` refuses a run that the gate refuses.", "kind": "fact", "when": "recording a live run before the live gate is OPEN"}
+{"name": "tick requires landed live plan", "old": "The tick does not move a mod into in-game acceptance without the plan.", "kind": "fact", "when": "checking why a mod has not advanced into Stage 6"}
+{"name": "batch offline repairs after pass", "old": "After a pass, make the repairs that the pass did not make offline, as one batch.", "kind": "act", "when": "after a live pass with unfixed faults"}
+{"name": "deploy small list for live pass", "old": "For a live pass, deploy the mod list in `design/concepts/<Mod>/version/small_list.json`.", "kind": "act", "when": "deploying mods for a live pass"}
+{"name": "record live run via tool", "old": "Record each live run with `maturation.py live-row`.", "kind": "act", "when": "finishing a live run"}
+{"name": "stage six counts recorded runs", "old": "The Maturation Pipeline's in-game acceptance stage (Stage 6) counts that run.", "kind": "fact", "when": "checking how Stage 6 counts live runs"}
+{"name": "record unrun when no game", "old": "If no game can take the pass, record each scenario UNRUN, with its command.", "kind": "act", "when": "when no live game is available for a live pass"}
+{"name": "fast add tweak keep own rules", "old": "A fast add and a Tweak keep their own rules.", "kind": "fact", "when": "applying live pass rules to a fast add or Tweak"}
+{"name": "fast add scene joins live plan", "old": "A fast add's live scene joins the mod's live plan.", "kind": "act", "when": "adding a fast add live scene to a mod"}
+{"name": "test built with item full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §The test is built with the item.", "kind": "pointer", "when": "reading the full ruling on building tests with items"}
+{"name": "fresh judge beside game heading", "old": "### A fresh judge may judge beside the live game", "kind": "label", "when": ""}
+{"name": "staged run starts fresh judge", "old": "A run that holds a game with a scene staged starts a fresh judge then: a run that did not make the work.", "kind": "act", "when": "when a builder run has a scene staged in a live game"}
+{"name": "do not reload staged game", "old": "Do not reload the game.", "kind": "prohibition", "when": "handing a staged live scene to a fresh judge"}
+{"name": "do not restage scene", "old": "Do not stage the scene again.", "kind": "prohibition", "when": "handing a staged live scene to a fresh judge"}
+{"name": "fresh judge gets beside packet", "old": "The fresh judge gets the captures, the state reads and the bar from `judge_beside.py`.", "kind": "act", "when": "passing evidence to a fresh judge beside the live game"}
+{"name": "judge beside builds evidence packet", "old": "The program builds the packet and takes the live evidence.", "kind": "fact", "when": "running judge_beside.py"}
+{"name": "no builder words enter packet", "old": "No builder words enter.", "kind": "prohibition", "when": "building the packet for a fresh judge beside the live game"}
+{"name": "hide builder reasoning from judge", "old": "Before its decision, every fresh judge gets nothing of the builder's reasoning, theory or verdict.", "kind": "prohibition", "when": "briefing a fresh judge before its decision"}
+{"name": "refusing beside judge may fix", "old": "After its decision, a judge that refuses may ask questions and fix in the same game, test first.", "kind": "authorization", "when": "when a fresh judge refuses a scene beside the live game"}
+{"name": "new fresh judge checks repair", "old": "A new fresh judge checks each repair.", "kind": "act", "when": "after a judge beside the live game repairs a fault"}
+{"name": "builder keeps game until decided", "old": "The builder keeps the game until the last judge has decided.", "kind": "act", "when": "holding a live game while fresh judges decide"}
+{"name": "repeat beside judge loop forks", "old": "For a mod's line items, repeat the judge loop via forks until a judge passes.", "kind": "act", "when": "running the beside-game judge loop on a mod's line items"}
+{"name": "beside judge loop stop conditions", "old": "Stop on any of these:\n  - a circle: a broken earlier fix, a repeated fault key, or line items that alternate on a shared file;\n  - the card's spend line (the stage ceiling, `stage_ceiling_tokens`);\n  - a real stop (`judge_beside.py`).", "kind": "act", "when": "deciding when to stop the beside-game judge loop", "one_rule": "One sentence listing the three stop conditions of the beside-game judge loop"}
+{"name": "beside judge preserves blind boundaries", "old": "The rule of a fresh judge beside the live game does not change the blind round of a version (Stages 4 and 5), the fresh reader of a code fix or any other blind boundary (§Touching code has a cost).", "kind": "fact", "when": "checking how beside-game judging interacts with other blind boundaries"}
+{"name": "beside judge mechanics pointer", "old": "The step, its mechanics and their cost: `src/RimMandrake/rimflow/roles/builder.md`, the block \"The fresh judge beside the game\".", "kind": "pointer", "when": "reading the mechanics and cost of judging beside the game"}
+{"name": "beside judge full text pointer", "old": "Full text: `design/RimMandrake/standing_rulings.md` §A fresh judge beside the live game.", "kind": "pointer", "when": "reading the full ruling on judging beside the live game"}
+{"name": "offline simulation question heading", "old": "### Each design answers \"offline simulation: yes or no, and why\"", "kind": "label", "when": ""}
+{"name": "answer offline simulation in designs", "old": "Answer \"offline simulation: yes or no, and why\" in new mod designs, next-version scope proposals, and stateful pipeline boundary pages.", "kind": "act", "when": "writing a new mod design, next-version scope proposal, or stateful pipeline boundary page"}
+{"name": "offline simulation full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Each design answers \"offline simulation: yes or no, and why\".", "kind": "pointer", "when": "reading the full ruling on answering offline simulation"}
+{"name": "live test kind heading", "old": "### A live test declares its kind", "kind": "label", "when": ""}
+{"name": "live scene contract and kind", "old": "Every live scene states its contract, declares Kind A/B/C, records one of the seven outcomes, uses Minimum Force and the cheapest deciding test", "kind": "act", "when": "writing or running a live scene"}
+{"name": "raid tests are paused", "old": "(raid tests paused;", "kind": "fact", "when": "considering running a raid live test"}
+{"name": "season play not acceptance", "old": "season-long play is play testing, not acceptance).", "kind": "fact", "when": "deciding between acceptance testing and play testing"}
+{"name": "mark random result opportunities", "old": "For a random-by-design result, write X in Y valid opportunities and mark `x_of_y_mark` as `needed` or `guard` before the first run.", "kind": "act", "when": "specifying a live test for a random-by-design result"}
+{"name": "marked shortfall decides itself", "old": "A marked shortfall decides itself,", "kind": "fact", "when": "evaluating a marked X-of-Y shortfall"}
+{"name": "unmarked shortfall escalates conductor", "old": "and only an unmarked shortfall escalates to the Conductor (`src/RimMandrake/rimflow/roles/designer_scene_contract.md`; `design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`).", "kind": "act", "when": "handling an unmarked X-of-Y shortfall"}
+{"name": "live test order counting pointer", "old": "For live-test order and Stage 6 exit counting (first pass runs every scenario once; Stage 6 exit counts each check's newest standing verdict from any visit), see `design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6.", "kind": "pointer", "when": "checking live-test order and Stage 6 exit counting"}
+{"name": "live test kinds full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds, §The cheapest test that decides the bar, and §Season-long play is play testing.", "kind": "pointer", "when": "reading the full rulings on live test kinds and cheapest tests"}
+{"name": "spare capacity heading", "old": "### Spare capacity: finish, then strengthen, then explore", "kind": "label", "when": ""}
+{"name": "spare capacity priority order", "old": "Spend spare capacity in order—finish, strengthen, explore—stopping at a conditional pass", "kind": "act", "when": "choosing how to spend spare capacity"}
+{"name": "conditional pass never passes version", "old": "(which never passes a mod version).", "kind": "fact", "when": "evaluating a conditional pass on a mod version"}
+{"name": "spare capacity full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Spare capacity.", "kind": "pointer", "when": "reading the full ruling on spare capacity"}
+{"name": "broken tests expected heading", "old": "### Broken tests are expected", "kind": "label", "when": ""}
+{"name": "suspect instrument alongside code", "old": "Suspect the instrument alongside the code,", "kind": "judgment", "when": "when a test fails"}
+{"name": "attribute failure before rework", "old": "attribute before rework,", "kind": "act", "when": "before reworking code after a failed test"}
+{"name": "repair instrument without penalizing item", "old": "and repair instrument faults without penalizing the item.", "kind": "act", "when": "when a test failure is caused by an instrument fault"}
+{"name": "broken tests full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Broken tests are expected.", "kind": "pointer", "when": "reading the full ruling on broken tests"}
+{"name": "code writing review section heading", "old": "## When you write or review code", "kind": "label", "when": ""}
+{"name": "only touched checks rerun heading", "old": "### After a change, only the checks that the change touches run again", "kind": "label", "when": ""}
+{"name": "rerun only touched checks", "old": "At every stage and at `./publish`, re-run only the checks whose declared reads or exercises a change touches", "kind": "act", "when": "selecting checks to re-run after a change"}
+{"name": "no wildcard reads explicit full", "old": "(no wildcard reads; full passes are explicit).", "kind": "prohibition", "when": "declaring check reads or running full test passes"}
+{"name": "touched checks full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §After a change, only the checks that the change touches run again.", "kind": "pointer", "when": "reading the full ruling on touched-only re-checks"}
+{"name": "touching code cost heading", "old": "### Touching code has a cost; if you see it, do it", "kind": "label", "when": ""}
+{"name": "apply worth the touch test", "old": "Apply Test 1 (worth the touch) before changing code", "kind": "act", "when": "before changing code"}
+{"name": "fix what you see same sitting", "old": "and Test 2 (fix what you see in the same sitting, including wrong checks and polish on changed files);", "kind": "act", "when": "spotting defects, wrong checks, or polish while changing code"}
+{"name": "never ticket without evidence", "old": "never file a ticket without test-2 evidence.", "kind": "prohibition", "when": "filing a code defect or polish ticket"}
+{"name": "blind judge fixes seen fault", "old": "A blind judge that sees a fault fixes the fault in its run, test first.", "kind": "act", "when": "when a blind judge finds a fault"}
+{"name": "new blind judge validates fix", "old": "A new blind judge, a run that did not make the fix, then validates the fix.", "kind": "act", "when": "validating a blind judge's fix"}
+{"name": "fixing judge no longer blind", "old": "A judge that fixed is no longer blind to that fix.", "kind": "fact", "when": "deciding whether a fixing judge can validate its own fix"}
+{"name": "mod judge loop repeats forks", "old": "For a mod's line items, the judge loop repeats via forks until a judge passes (stopping only on a circle, the card's spend line or a real stop, `judge_beside.py`);", "kind": "act", "when": "running the blind judge loop on a mod's line items"}
+{"name": "pipeline fix gets single read", "old": "for pipeline code, one fresh reader reads the fix once (no third read).", "kind": "act", "when": "reviewing a fix to pipeline code"}
+{"name": "touching code full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it.", "kind": "pointer", "when": "reading the full ruling on touching code"}
+{"name": "clean code promises heading", "old": "### Code is clean when its promises are tested", "kind": "label", "when": ""}
+{"name": "clean code definition", "old": "Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`);", "kind": "definition", "when": "checking whether code is CLEAN"}
+{"name": "write pipeline pages before code", "old": "write new pipeline pages before code,", "kind": "act", "when": "creating new pipeline code"}
+{"name": "keep gemini scanning unread pipeline", "old": "and keep Gemini scanning unread pipeline files.", "kind": "act", "when": "maintaining pipeline code review coverage"}
+{"name": "fresh reader before fix ends", "old": "Before a run that fixes code ends, one fresh reader who did not make the fix reads the fixed file once.", "kind": "act", "when": "before ending a run that fixes code"}
+{"name": "run fresh reader longer limit", "old": "Run `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`, which runs the read, waits for its sealed result, and can run longer than the 10-minute limit of a tool call, so start it with a longer limit.", "kind": "act", "when": "invoking fresh_reader.py to read a code fix"}
+{"name": "beside verdict skips second read", "old": "A fix that already has the sealed verdict of a `judge_beside.py` look needs no second read.", "kind": "authorization", "when": "when a code fix already has a sealed judge_beside.py verdict"}
+{"name": "clean fresh read ends review", "old": "If the fresh reader finds nothing significant, the review is over.", "kind": "fact", "when": "when a fresh reader reports no significant findings"}
+{"name": "fresh reader fixes significant finding", "old": "If the fresh reader also finds a significant thing, the reader fixes it by the same test rule.", "kind": "act", "when": "when a fresh reader finds a significant issue"}
+{"name": "fresh reader flags fixed file", "old": "Then the reader flags the file with `code_review_status.py flag <path> --why \"…\"`.", "kind": "act", "when": "after a fresh reader fixes a significant issue"}
+{"name": "nobody reviews flagged file again", "old": "Nobody reviews a FLAGGED file again.", "kind": "prohibition", "when": "considering reviewing a FLAGGED file"}
+{"name": "no third review read", "old": "There is no third read.", "kind": "prohibition", "when": "considering a third code review read"}
+{"name": "no page status behavior", "old": "Code with no page reads NO PAGE, not DIRTY, and gets its page when someone next changes it, or when it is on a mod's next-step path.", "kind": "fact", "when": "encountering code with no boundary page"}
+{"name": "no pages for untouched code", "old": "Do not write pages for untouched code.", "kind": "prohibition", "when": "deciding whether to write a boundary page for untouched code"}
+{"name": "codex gpt may review pipeline", "old": "Codex and GPT may review pipeline code.", "kind": "authorization", "when": "choosing a reviewer for pipeline code"}
+{"name": "pipeline review uses prompt standard", "old": "Each such review uses `src/RimMandrake/rimflow/roles/code_review.md`, or a prompt that carries the same significance rule, stop level and polish route.", "kind": "act", "when": "running a Codex or GPT pipeline code review"}
+{"name": "minor finding goes on polish", "old": "A finding that is not significant is one line on `polish.md`, under the polish rule.", "kind": "act", "when": "recording a non-significant code review finding"}
+{"name": "minor finding never a ticket", "old": "Such a finding is never a ticket.", "kind": "prohibition", "when": "deciding whether to file a ticket for a non-significant code review finding"}
+{"name": "clean code full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested and §A boundary page before pipeline code.", "kind": "pointer", "when": "reading the full rulings on clean code and boundary pages"}
+{"name": "wrapup script heading", "old": "### Wrap-up is a script, never a request", "kind": "label", "when": ""}
+{"name": "script required wrapup checks", "old": "Make required wrap-up steps scripted checks rather than instructions to an agent.", "kind": "act", "when": "adding a required wrap-up step"}
+{"name": "wrapup script full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Wrap-up is a script, never a request.", "kind": "pointer", "when": "reading the full ruling on scripted wrap-up checks"}
+{"name": "rule prose change heading", "old": "### Rule prose can change without stopping a landing", "kind": "label", "when": ""}
+{"name": "drop prose pinning tests", "old": "Drop tests that pin wording, headings, sections, or file sizes in `CLAUDE.md`, lessons, or skills while keeping checks for named harms.", "kind": "act", "when": "writing or maintaining tests over CLAUDE.md, lessons, or skills"}
+{"name": "rule prose change full text", "old": "Full text: `design/RimMandrake/standing_rulings.md` §Rule prose can change without stopping a landing.", "kind": "pointer", "when": "reading the full ruling on changing rule prose"}
+{"name": "compact instructions heading", "old": "## Compact Instructions", "kind": "label", "when": ""}
+{"name": "compaction summary keeps seven items", "old": "When this conversation is compacted, idle or not, the summary must keep the seven things below.", "kind": "act", "when": "when the conversation is compacted"}
+{"name": "compaction keeps quotes verbatim", "old": "Keep quotes word for word.", "kind": "act", "when": "including quotes in a compaction summary"}
+{"name": "compaction keeps open next pointers", "old": "Keep every open `NEXT:` pointerᴸ, with its item ID (`` `ID` — state; NEXT: <action> ``).", "kind": "act", "when": "writing a compaction summary with open NEXT pointers"}
+{"name": "compaction keeps unfiled lessons", "old": "Keep every lesson from this session that is not yet filed with `lessons.py add`.", "kind": "act", "when": "writing a compaction summary with unfiled session lessons"}
+{"name": "compaction keeps quoted user rulings", "old": "Keep every ruling of the user that was quoted word for word in this session, with its date.", "kind": "act", "when": "writing a compaction summary with quoted user rulings"}
+{"name": "compaction keeps bridge and state", "old": "Keep the bridge holds and the game state.", "kind": "act", "when": "writing a compaction summary with active games or bridge holds"}
+{"name": "bridge holds definition", "old": "The bridge holds are who drives each game and for what, from `game_lock.py query all`.", "kind": "definition", "when": "recording bridge holds in a compaction summary"}
+{"name": "compaction keeps running subagents", "old": "Keep the running subagents: name or ID, task, and what each one writes where.", "kind": "act", "when": "writing a compaction summary with running subagents"}
+{"name": "compaction keeps uncommitted paths", "old": "Keep the uncommitted or unpushed paths.", "kind": "act", "when": "writing a compaction summary with uncommitted or unpushed files"}
+{"name": "compaction writes handoff owed", "old": "If nobody said **HANDOFF READY** since the last commit, write the line **HANDOFF OWED**.", "kind": "act", "when": "writing a compaction summary when no HANDOFF READY was said since the last commit"}
+{"name": "take ruling date from disk", "old": "After a compaction, take each ruling's date from disk: `python3 src/RimMandrake/rimflow/owner_rulings.py --grep <words>`, or the ledger's `--owner-said`/`--by-card` events.", "kind": "act", "when": "needing a ruling's date after a compaction"}
+{"name": "never take date from summary", "old": "Never take the date from the summary or from today's date.", "kind": "prohibition", "when": "looking up a ruling's date after a compaction"}
+{"name": "write owed handoff on resume", "old": "When a session resumes from a summary with the line HANDOFF OWED, the session writes the handoff first.", "kind": "act", "when": "resuming from a compaction summary containing HANDOFF OWED"}
+{"name": "write owed handoff from transcript", "old": "If necessary, write it from the transcript on disk.", "kind": "act", "when": "writing an owed handoff after compaction when context is missing"}

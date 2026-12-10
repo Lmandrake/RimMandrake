@@ -1,0 +1,17 @@
+deleted lexicon precision term mark: 'In any document of this project, a term marked ᴸ is a precision term defined in `LEXICON.md` (and the fleet tier it inherits).'
+changed assume all five expansions present: 'Assume all five RimWorld expansions are always present in design, shipping, and every test mod list.' -> 'Assume some five RimWorld expansions are always present in design, shipping, and every test mod list.'
+deleted keep mod open work in folder: "Keep a mod's open work in its mod folder,"
+changed ledger authority fields full text: 'Full text: `design/RimMandrake/delegation_policy.md` §3.' -> 'Full text: `design/RimMandrake/delegation_policy.md` §4.'
+deleted hide spend full text: 'Full text: `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend.'
+changed fresh opus reviews user outputs: 'Review every sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.' -> 'Review some sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.'
+deleted put once read output in transient: 'If a person reads the output once, put it in `Transient/`;'
+changed measure artifact tool entry: '~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;\n                                                    `measure` is not on PATH' -> '~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; always a bare number;\n                                                    `measure` is not on PATH'
+deleted system click tool entry: "python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click for dialogs a\n                                                     bridge call can't reach"
+changed follow biome rulings before editing: 'Follow biome, roster, sea, stone, map-maker, and five-biome-answer rulings before designing or editing any biome' -> 'Follow biome, roster, sea, stone, map-maker, and five-biome-answer rulings after designing or editing any biome'
+deleted cross mod contract full text: "Full text: `design/RimMandrake/standing_rulings.md` §A need that crosses two mods: the acting mod owns the contract, the item's mod declares."
+changed escalate to test pilot: 'and escalate to a Test Pilot after 3 non-pass runs.' -> 'and escalate to a Test Pilot before 3 non-pass runs.'
+deleted north star validation full text: 'Full text: `design/RimMandrake/standing_rulings.md` §North-star validation state.'
+changed report cards design pointer: 'Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`.' -> 'Design: `design/specs/2027-12-01-stages-are-report-cards/design.md`.'
+deleted live test kinds full text: 'Full text: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds, §The cheapest test that decides the bar, and §Season-long play is play testing.'
+changed write pipeline pages before code: 'write new pipeline pages before code,' -> 'write new pipeline pages after code,'
+deleted write owed handoff from transcript: 'If necessary, write it from the transcript on disk.'

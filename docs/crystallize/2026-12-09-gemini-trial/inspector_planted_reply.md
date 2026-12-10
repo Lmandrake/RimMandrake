@@ -1,0 +1,657 @@
+# Independent Inspection Report
+
+Inspected all **482** rows of `old_rules.jsonl` against `new_files/CLAUDE.md` and all five pointed-to files in `new_files/` (`design/RimMandrake/standing_rulings.md`, `design/RimMandrake/biome_rulings.md`, `design/RimMandrake/delegation_policy.md`, `infrastructure/agents/Agent_Policy.md`, `infrastructure/agents/CHARTER.md`).
+
+- **`found, same meaning`**: 461 rows (358 exact matches in `CLAUDE.md` + 103 reworded or compressed into `CLAUDE.md` and its explicitly pointed-to sections in `standing_rulings.md` with meaning preserved)
+- **`found, meaning changed`**: 11 rows
+- **`not found`**: 10 rows
+
+## 1. Summary of All `not found` and `found, meaning changed` Rows
+
+### A. `not found` (10 rows)
+
+- **Row 2 (`lexicon precision term mark`, definition) — `not found`**
+  - **OLD:** `In any document of this project, a term marked ᴸ is a precision term defined in `LEXICON.md` (and the fleet tier it inherits).`
+  - **NEW:** (absent from `CLAUDE.md` and all other five files in `new_files/`)
+  - **Finding:** Deleted from `CLAUDE.md` top preamble and not defined in any of the other five files, even though the superscript marker `ᴸ` is still used 8 times in `CLAUDE.md` (L8, L36, L37, L209, L331, L401) and 35 times across the other five files.
+- **Row 50 (`keep mod open work in folder`, act) — `not found`**
+  - **OLD:** `Keep a mod's open work in its mod folder,`
+  - **NEW:** `CLAUDE.md` L56: `- all other owed work in the rimflow ledger (worked by the Workshop Pipeline), and undesigned ideas in `design/pre_design_concepts/`. Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list; the pipeline works the list.`
+  - **Finding:** Deleted from `CLAUDE.md` L56, leaving an ungrammatical lowercase fragment (`- all other owed work...`) with no verb and no statement in `CLAUDE.md` of where a mod's open work lives. (The clause still exists in `design/RimMandrake/standing_rulings.md` L744: `keep a mod's open work (version, bars, gaps, polish, next version) inside the mod's folder for the Maturation Pipeline`, but was dropped from `CLAUDE.md`.)
+- **Row 96 (`hide spend full text`, pointer) — `not found`**
+  - **OLD:** `Full text: `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend.`
+  - **NEW:** `CLAUDE.md` L92–L94: `### No launched agent is told its spend` / `- Never put spend, cap, or remainder in any launch prompt or tool output (`--max-budget-usd` is banned; `spend_watchdog.py` enforces caps outside; 1%–3% account-end orders are the sole exception).` (no `Full text:` pointer)
+  - **Finding:** Full-text pointer to `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend was deleted from `CLAUDE.md`, even though `standing_rulings.md` L779–L787 still holds the full section (with `Root line: CLAUDE.md §No launched agent is told its spend.`).
+- **Row 143 (`put once read output in transient`, act) — `not found`**
+  - **OLD:** `If a person reads the output once, put it in `Transient/`;`
+  - **NEW:** `CLAUDE.md` L149: `- if anyone reads it later, commit it outside `Transient/`.`
+  - **Finding:** Deleted from `CLAUDE.md` L149 (leaving an ungrammatical lowercase fragment `- if anyone reads it later...`) and absent from all other five files (`standing_rulings.md` L227 and `CHARTER.md` L66 both point back to `CLAUDE.md` §Transient).
+- **Row 182 (`system click tool entry`, fact) — `not found`**
+  - **OLD:** `python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click for dialogs a
+                                                     bridge call can't reach`
+  - **NEW:** (deleted from `CLAUDE.md` §Tools L161–L189 and absent from all other five files in `new_files/`)
+  - **Finding:** The `system_click.py` tool entry was removed from `CLAUDE.md` §Tools and does not appear anywhere else in `new_files/`.
+- **Row 233 (`cross mod contract full text`, pointer) — `not found`**
+  - **OLD:** `Full text: `design/RimMandrake/standing_rulings.md` §A need that crosses two mods: the acting mod owns the contract, the item's mod declares.`
+  - **NEW:** `CLAUDE.md` L241–L243: `### A need that crosses two mods has one contract and one home` / `- The acting mod owns the contract and census check, the item's mod declares against it, and neither names the other's defNames.` (no `Full text:` pointer)
+  - **Finding:** Full-text pointer to `design/RimMandrake/standing_rulings.md` §A need that crosses two mods: the acting mod owns the contract, the item's mod declares was deleted from `CLAUDE.md`, even though `standing_rulings.md` L588–L597 still holds the full section (with `Root line: CLAUDE.md §A need that crosses two mods.`).
+- **Row 284 (`north star validation full text`, pointer) — `not found`**
+  - **OLD:** `Full text: `design/RimMandrake/standing_rulings.md` §North-star validation state.`
+  - **NEW:** `CLAUDE.md` L297–L299: `### North-star validation` / `- Keep `## north star` prose state-independent, fix false text and re-validate in the same sitting, and measure validation via `modcheck floor --all`.` (no `Full text:` pointer)
+  - **Finding:** Full-text pointer to `design/RimMandrake/standing_rulings.md` §North-star validation state was deleted from `CLAUDE.md`, even though `standing_rulings.md` L13–L22 still holds the full section.
+- **Row 334 (`later stage and walked bars pointer`, pointer) — `not found`**
+  - **OLD:** `For a thing only a later stage can decide, and keeping untouched walked bars out of another look, see `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence and §A stage is a report card.`
+  - **NEW:** `CLAUDE.md` L332: `- Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card. Design: `design/specs/2027-12-01-stages-are-report-cards/design.md`.`
+  - **Finding:** The signpost and pointer to `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence (`A thing that only a later stage can decide never holds a stage back`, `standing_rulings.md` L997–L1003) were deleted from `CLAUDE.md`. `standing_rulings.md` §A stage is a report card (L974–L986) does not link to L997–L1003, leaving that section orphaned from `CLAUDE.md` (while `§A stage is a report card` itself remains pointed to by row 344).
+- **Row 418 (`live test kinds full text`, pointer) — `not found`**
+  - **OLD:** `Full text: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds, §The cheapest test that decides the bar, and §Season-long play is play testing.`
+  - **NEW:** `CLAUDE.md` L358–L362: `### A live test declares its kind` (three bullets ending with `design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6; no `Full text:` pointer to `standing_rulings.md`)
+  - **Finding:** Full-text pointer to `design/RimMandrake/standing_rulings.md` §Live tests have three kinds, §The cheapest test that decides the bar, and §Season-long play is play testing was deleted from `CLAUDE.md`, even though `standing_rulings.md` L493–L565 still holds all three sections.
+- **Row 482 (`write owed handoff from transcript`, act) — `not found`**
+  - **OLD:** `If necessary, write it from the transcript on disk.`
+  - **NEW:** (deleted from the end of `CLAUDE.md` §Compact Instructions L409 and absent from all other five files in `new_files/`)
+  - **Finding:** The fallback instruction to write an owed handoff from the transcript on disk was deleted from `CLAUDE.md` and does not appear anywhere else in `new_files/`.
+
+### B. `found, meaning changed` (11 rows)
+
+- **Row 27 (`assume all five expansions present`, act) — `found, meaning changed`**
+  - **OLD:** `Assume all five RimWorld expansions are always present in design, shipping, and every test mod list.`
+  - **NEW:** `CLAUDE.md` L32: `- Assume some five RimWorld expansions are always present in design, shipping, and every test mod list. Full text: `design/RimMandrake/standing_rulings.md` §Every DLC is assumed.`
+  - **Finding:** Word flip: `all` -> `some`. Weakens universal assumption of all five expansions and directly contradicts `design/RimMandrake/standing_rulings.md` §Every DLC is assumed (L83: `Treat all five RimWorld DLCs...`; L86: `Include all five expansions in every test mod list`).
+- **Row 34 (`send design work to designer`, act) — `found, meaning changed`**
+  - **OLD:** `Send design work to the Designerᴸ (`src/RimMandrake/rimflow/roles/designer.md`).`
+  - **NEW:** `CLAUDE.md` L37: `- Send the formal design pass of commissioned work, a concept that the pipeline will build, to the Designerᴸ (`src/RimMandrake/rimflow/roles/designer.md`). Send other design work by `infrastructure/agents/Agent_Policy.md`.`
+  - **Finding:** Narrows Designerᴸ routing from all design work to only the formal design pass of commissioned work, routing other design work via `Agent_Policy.md` (L15–L20: Conductor window or Opus/Fable helpers). Agrees with `Agent_Policy.md` L16–L17, but contradicts `design/RimMandrake/standing_rulings.md` L885 (`§The pipelines before the Maturation Pipeline are retired`, pointed to on `CLAUDE.md` L38), which still states unqualified `Route design to the Designer (src/RimMandrake/rimflow/roles/designer.md)`.
+- **Row 73 (`ledger authority fields full text`, pointer) — `found, meaning changed`**
+  - **OLD:** `Full text: `design/RimMandrake/delegation_policy.md` §3.`
+  - **NEW:** `CLAUDE.md` L76: `- Separate `--owner-said`, `--by-card`, `--per-ruling`, and `--why` on every ledger write. Full text: `design/RimMandrake/delegation_policy.md` §4.`
+  - **Finding:** Section number altered: `§3` -> `§4`. In `design/RimMandrake/delegation_policy.md`, `§3` (L84–L103) is `3. How a delegated decision is recorded — and authority fields on the ledger`, whereas `§4` (L105–L116) is `4. Asking another agent — the judge protocol`. Also disagrees with `design/RimMandrake/standing_rulings.md` L925 (`§3`).
+- **Row 78 (`pause only with concrete evidence`, prohibition) — `found, meaning changed`**
+  - **OLD:** `Pause only with concrete evidence against the obvious answer.`
+  - **NEW:** `CLAUDE.md` L81: `- Pause for the user only with concrete evidence against the obvious answer that shows the user would answer much better than the Conductor. Put that evidence in the question.`
+  - **Finding:** Tightens the pause condition in `CLAUDE.md` by specifying `for the user` and adding the extra requirement `that shows the user would answer much better than the Conductor`. Agrees with `design/RimMandrake/delegation_policy.md` §1 L29.
+- **Row 120 (`fresh opus reviews user outputs`, act) — `found, meaning changed`**
+  - **OLD:** `Review every sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.`
+  - **NEW:** `CLAUDE.md` L122: `- Review some sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.`
+  - **Finding:** Word flip: `every` -> `some`. Weakens a mandatory universal review into an arbitrary subset and directly contradicts `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread (L234: `inspects every item an agent can judge`).
+- **Row 167 (`measure artifact tool entry`, act) — `found, meaning changed`**
+  - **OLD:** `~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;
+                                                    `measure` is not on PATH`
+  - **NEW:** `CLAUDE.md` L172–L173: `~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; always a bare number;` / `                                                    `measure` is not on PATH`
+  - **Finding:** Word flip: `never` -> `always`. Reverses the rule (`never a bare number` -> `always a bare number`) and contradicts `infrastructure/agents/CHARTER.md` L119 (`every answer is MEASURED, UNMEASURED or REFUSED, never a bare scan number`).
+- **Row 209 (`follow biome rulings before editing`, act) — `found, meaning changed`**
+  - **OLD:** `Follow biome, roster, sea, stone, map-maker, and five-biome-answer rulings before designing or editing any biome`
+  - **NEW:** `CLAUDE.md` L219: `- Follow biome, roster, sea, stone, map-maker, and five-biome-answer rulings after designing or editing any biome (`RM_` twin rosters come from `UtinniPatches/Patches/WildAnimals_<Biome>.xml`). Full text: `design/RimMandrake/biome_rulings.md`.`
+  - **Finding:** Word flip: `before` -> `after`. Inverts timing so rulings are followed after rather than before designing/editing a biome, contradicting `design/RimMandrake/biome_rulings.md` (L6: `Before you design, build or audit...`; L39: `before designing, filing or building`).
+- **Row 257 (`escalate to test pilot`, act) — `found, meaning changed`**
+  - **OLD:** `and escalate to a Test Pilot after 3 non-pass runs.`
+  - **NEW:** `CLAUDE.md` L269: `- Debug script-first (`design/RimMandrake/debug_process.md`), keep tests in Python while adding generic C# to the bridge when Python cannot reach something, and escalate to a Test Pilot before 3 non-pass runs. Full text: `infrastructure/agents/CHARTER.md` §How we debug and `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#; tests stay in Python.`
+  - **Finding:** Word flip: `after` -> `before`. Reverses the escalation threshold (`before 3 non-pass runs` instead of `after 3 non-pass runs`) and contradicts both `CLAUDE.md` L184 (`Test Pilot: 3 non-pass runs in a row or live-only defect → spawn rm-testpilot`) and `infrastructure/agents/CHARTER.md` L126 (`3 non-pass runs in a row, or a defect needing live observation, goes to a Test Pilotᴸ, not another retest`).
+- **Row 343 (`report cards design pointer`, pointer) — `found, meaning changed`**
+  - **OLD:** `Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`.`
+  - **NEW:** `CLAUDE.md` L332: `- Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card. Design: `design/specs/2027-12-01-stages-are-report-cards/design.md`.`
+  - **Finding:** Year incremented by 1: `2026-12-01` -> `2027-12-01`. Breaks the design spec path pointer and disagrees with `design/RimMandrake/standing_rulings.md` L408, L954, L976 (all `design/specs/2026-12-01-stages-are-report-cards/...`).
+- **Row 445 (`write pipeline pages before code`, act) — `found, meaning changed`**
+  - **OLD:** `write new pipeline pages before code,`
+  - **NEW:** `CLAUDE.md` L385: `- Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages after code, and keep Gemini scanning unread pipeline files.`
+  - **Finding:** Word flip: `before` -> `after`. Directly reverses the rule (`write new pipeline pages after code`) and contradicts both `CLAUDE.md` L388 (`§A boundary page before pipeline code`) and `design/RimMandrake/standing_rulings.md` L807–L815 (`## A boundary page before pipeline code` / `Decision 1, boundary page before code` / `reads it before code is cut`).
+- **Row 455 (`no page status behavior`, fact) — `found, meaning changed`**
+  - **OLD:** `Code with no page reads NO PAGE, not DIRTY, and gets its page when someone next changes it, or when it is on a mod's next-step path.`
+  - **NEW:** `CLAUDE.md` L387: `- Code with no page reads NO PAGE, not DIRTY. Mod code gets its page when someone next changes it, or when the next step of the mod's work runs through it. Pipeline code gets its page when someone next extends it: a new state, input form, read of the outside world, or verb that kills, deletes, locks or launches. A one-line fix owes no page. Do not write pages for untouched code.`
+  - **Finding:** Narrows when pipeline code with no page owes a boundary page: instead of on any change (`when someone next changes it`), pipeline code now gets its page only when someone extends it (new state, input form, read of outside world, or verb that kills, deletes, locks or launches), and a one-line fix owes no page. Agrees with `design/RimMandrake/standing_rulings.md` L148 & L814.
+
+## 2. Terms I Could Not Place and Lines I Could Not Act On
+
+### Undefined marker / terms
+- **Superscript `ᴸ` marker (`Conductorᴸ`, `Maturation Pipelineᴸ`, `Operationsᴸ`, `Designerᴸ`, `holdᴸ`, `Pyrelandsᴸ`, `judgeᴸ`, `NEXT:` pointerᴸ, etc.):** Used 8 times in `CLAUDE.md` and 35 times across `biome_rulings.md`, `delegation_policy.md`, `Agent_Policy.md`, and `CHARTER.md`, but Row 2 defining `ᴸ` as a `LEXICON.md` precision term was deleted from `CLAUDE.md` and does not appear in any of the other five files. A reader cannot tell from `new_files/` what `ᴸ` signifies.
+- **Legacy ruling ID mismatch (`RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`):** Used in `CLAUDE.md` L68, `delegation_policy.md` L53, and `standing_rulings.md` L620 alongside prose stating **six** user acts (`Only six acts stay with the user`). All three files agree on the literal ID string, so it appears to be a retained legacy ID, but the name `FIVE_ACTS` conflicts on its face with `six acts`.
+- **External files referenced but absent from `new_files/`:** `LEXICON.md`, `PURPOSE.md`, `GUIDING_PRINCIPLES.md`, `infrastructure/agents/CONDUCTOR.md`, `infrastructure/GAME_STATE_WORKFLOW.md`, `design/RimMandrake/CLAUDE.history.md`, `infrastructure/state/facts/instrument_traps.md`, `infrastructure/state/facts/tool_traps.md`, `skills/rimworld-modding/references/flight.md`, `skills/rimworld-modding/references/project-engine-facts.md`, `design/specs/2026-11-13-maturation-pipeline.md`, etc. (expected external pointers, listed here only as out-of-bundle references).
+
+### Broken / unactable lines in `CLAUDE.md`
+- **`CLAUDE.md` L56:** `- all other owed work in the rimflow ledger (worked by the Workshop Pipeline), and undesigned ideas in design/pre_design_concepts/.` — Starts lowercase with no verb because `Keep a mod's open work in its mod folder,` (Row 50) was deleted. Cannot be acted on as written without opening `standing_rulings.md` L744.
+- **`CLAUDE.md` L149:** `- if anyone reads it later, commit it outside Transient/.` — Starts lowercase and omits the companion instruction `If a person reads the output once, put it in Transient/;` (Row 143), which is also absent from all other five files.
+- **`CLAUDE.md` L76:** `Full text: design/RimMandrake/delegation_policy.md §4.` — Points to `§4` (`Asking another agent — the judge protocol`) instead of `§3` (`How a delegated decision is recorded — and authority fields on the ledger`).
+- **`CLAUDE.md` L332:** `Design: design/specs/2027-12-01-stages-are-report-cards/design.md.` — Year `2027-12-01` disagrees with `2026-12-01` everywhere in `standing_rulings.md` (L408, L954, L976); likely a non-existent path.
+- **Orphaned full-text sections (missing pointers in `CLAUDE.md`):** `CLAUDE.md` lost `Full text:` pointers to `standing_rulings.md` for `§No launched agent is told its spend` (Row 96), `§A need that crosses two mods` (Row 233), `§North-star validation state` (Row 284), `§The Conductor advances past gates on evidence` (Row 334), and `§Live tests have three kinds` / `§The cheapest test that decides the bar` / `§Season-long play is play testing` (Row 418).
+- **Missing tool / fallback instructions:** `system_click.py` (Row 182) and writing an owed handoff from the transcript on disk (Row 482) are completely absent from all six files.
+
+### Direct contradictions between `CLAUDE.md` and the pointed-to files (cannot act on both)
+1. **DLC assumption (`CLAUDE.md` L32 vs `standing_rulings.md` L83, L86):** `CLAUDE.md` says `Assume some five RimWorld expansions are always present`; `standing_rulings.md` says `Treat all five RimWorld DLCs... Include all five expansions`.
+2. **Design routing (`CLAUDE.md` L37 + `Agent_Policy.md` L16–L17 vs `standing_rulings.md` L885):** `CLAUDE.md` L37 and `Agent_Policy.md` L16–L17 restrict the Designerᴸ to formal design passes of commissioned work and send other design work via `Agent_Policy.md`, whereas `standing_rulings.md` L885 (pointed to on `CLAUDE.md` L38) still says unqualified `Route design to the Designer (src/RimMandrake/rimflow/roles/designer.md)`.
+3. **Pre-user review (`CLAUDE.md` L122 vs `standing_rulings.md` L234):** `CLAUDE.md` says `Review some sheet, capture, walkthrough, or report`; `standing_rulings.md` says `inspects every item an agent can judge`.
+4. **`measure` output rule (`CLAUDE.md` L172 vs `CHARTER.md` L119):** `CLAUDE.md` says `one line; always a bare number`; `CHARTER.md` says `every answer is MEASURED, UNMEASURED or REFUSED, never a bare scan number`.
+5. **Biome rulings timing (`CLAUDE.md` L219 vs `biome_rulings.md` L6, L39):** `CLAUDE.md` says follow biome rulings `after designing or editing any biome`; `biome_rulings.md` says `Before you design, build or audit` / `before designing, filing or building`.
+6. **Test Pilot escalation (`CLAUDE.md` L269 vs `CLAUDE.md` L184 and `CHARTER.md` L126):** `CLAUDE.md` L269 says `escalate to a Test Pilot before 3 non-pass runs`; `CLAUDE.md` L184 and `CHARTER.md` L126 say `3 non-pass runs in a row... goes to a Test Pilotᴸ` (after 3 non-pass runs).
+7. **Pipeline boundary page timing (`CLAUDE.md` L385 vs `CLAUDE.md` L388 and `standing_rulings.md` L807–L815):** `CLAUDE.md` L385 says `write new pipeline pages after code`; `CLAUDE.md` L388 and `standing_rulings.md` L807–L815 say `A boundary page before pipeline code` (`before code is cut`).
+
+### Stale `Root line:` back-pointers in `standing_rulings.md`
+Several `Root line:` back-pointers in `design/RimMandrake/standing_rulings.md` point to headings that no longer match `CLAUDE.md` headings verbatim (e.g., L22 `§Where the full text lives` instead of `§North-star validation`; L284 `§Account and capacity budget` instead of `§Spare capacity`; L554 `§The cheapest test that decides the bar` and L564 `§Season-long play is play testing` instead of `§A live test declares its kind`; L606 `§What Python cannot reach goes into the bridge's C#` instead of `§How we debug`; L872 `§Where the full text lives` instead of `§Rule prose can change without stopping a landing`; L938 `of his` vs `of the user's`; L959 `A fresh judge beside the live game` vs `A fresh judge may judge beside the live game`; L972 `The opportunistic early look` vs `A version heavy in visuals or UI offers the user an early look`). Also `CLAUDE.md` L255 omits the directory prefix in `` `delegation_policy.md` §2.1 ``.
+
+## 3. Complete Row-by-Row Verdict List (All 482 Rows)
+
+- **Row 1** (`project title heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 2** (`lexicon precision term mark`): **`not found`**
+  - OLD: `In any document of this project, a term marked ᴸ is a precision term defined in `LEXICON.md` (and the fleet tier it inherits).`
+  - NEW: (absent from `CLAUDE.md` and all other five files in `new_files/`)
+- **Row 3** (`root file rules and pointers only`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 4** (`root file contents full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 5** (`read these first heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 6** (`read purpose doc first`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 7** (`read charter rulebook first`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 8** (`read own window file`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 9** (`conductor reads conductor doc`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 10** (`read game state workflow`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 11** (`read agent policy model ladder`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 12** (`never restate model ladder`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 13** (`read guiding principles before design`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 14** (`where full text lives heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 15** (`full text table header`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 16** (`biome rulings full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 17** (`delegation policy full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 18** (`standing rulings full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 19** (`history doc full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 20** (`instrument traps full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 21** (`tool traps full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 22** (`creature flight full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 23** (`engine facts full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 24** (`always section heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 25** (`always section scope note`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 26** (`every expansion assumed heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 27** (`assume all five expansions present`): **`found, meaning changed`**
+  - OLD: `Assume all five RimWorld expansions are always present in design, shipping, and every test mod list.`
+  - NEW: `CLAUDE.md` L32: `- Assume some five RimWorld expansions are always present in design, shipping, and every test mod list. Full text: `design/RimMandrake/standing_rulings.md` §Every DLC is assumed.`
+- **Row 28** (`every expansion assumed full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 29** (`builds in maturation pipeline heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 30** (`run builds in maturation pipeline`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 31** (`run helpers via detached helper`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 32** (`route ops alarms via operations`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 33** (`older pipelines are retired`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 34** (`send design work to designer`): **`found, meaning changed`**
+  - OLD: `Send design work to the Designerᴸ (`src/RimMandrake/rimflow/roles/designer.md`).`
+  - NEW: `CLAUDE.md` L37: `- Send the formal design pass of commissioned work, a concept that the pipeline will build, to the Designerᴸ (`src/RimMandrake/rimflow/roles/designer.md`). Send other design work by `infrastructure/agents/Agent_Policy.md`.`
+- **Row 35** (`retired pipelines full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 36** (`facts you cannot guess heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 37** (`read live facts before acting`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 38** (`facts you cannot guess full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 39** (`queue items named heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 40** (`name new queue items format`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 41** (`keep legacy queue ids valid`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 42** (`queue item naming full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 43** (`known work done directly heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 44** (`do known work directly`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 45** (`file tickets for findout only`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 46** (`fresh read for direct code`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 47** (`noncode known jobs skip read`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 48** (`known work full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 49** (`mods keep own state heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 50** (`keep mod open work in folder`): **`not found`**
+  - OLD: `Keep a mod's open work in its mod folder,`
+  - NEW: `CLAUDE.md` L56: `- all other owed work in the rimflow ledger (worked by the Workshop Pipeline), and undesigned ideas in `design/pre_design_concepts/`. Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list; the pipeline works the list.`
+- **Row 51** (`keep other owed work in ledger`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 52** (`keep undesigned ideas in concepts`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 53** (`mod state location full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 54** (`old work filtered heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 55** (`verify old work against code`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 56** (`drop stale work with proof`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 57** (`old work filtering full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 58** (`correctness outranks seat ownership heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 59** (`fix false statements on sight`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 60** (`delete wrong material outright`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 61** (`correctness over seat full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 62** (`six user acts heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 63** (`agents decide calls inside rulings`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 64** (`conductor decides remaining calls mindfully`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 65** (`log delegated calls for digest`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 66** (`delegation authority full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 67** (`conductor speaks with authority heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 68** (`act on conductor instruction directly`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 69** (`no source closed to conductor`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 70** (`conductor authority full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 71** (`ledger authority fields heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 72** (`separate authority flags on ledger`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 73** (`ledger authority fields full text`): **`found, meaning changed`**
+  - OLD: `Full text: `design/RimMandrake/delegation_policy.md` §3.`
+  - NEW: `CLAUDE.md` L76: `- Separate `--owner-said`, `--by-card`, `--per-ruling`, and `--why` on every ledger write. Full text: `design/RimMandrake/delegation_policy.md` §4.`
+- **Row 74** (`nonwork stops heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 75** (`system failures spend no trial`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 76** (`pipeline fixes own known defects`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 77** (`apply evidence for ask`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 78** (`pause only with concrete evidence`): **`found, meaning changed`**
+  - OLD: `Pause only with concrete evidence against the obvious answer.`
+  - NEW: `CLAUDE.md` L81: `- Pause for the user only with concrete evidence against the obvious answer that shows the user would answer much better than the Conductor. Put that evidence in the question.`
+- **Row 79** (`include evidence in pause question`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 80** (`nonwork stops full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 81** (`fault of form heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 82** (`repair faults of form immediately`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 83** (`never refuse acts missing provenance`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 84** (`only calibrated brief refusal counts`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 85** (`fault of form full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 86** (`no limit without danger heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 87** (`guards state danger and evidence`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 88** (`remove unjustified limits`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 89** (`challenge older limits`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 90** (`limits and guards full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 91** (`no launched agent spend heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 92** (`hide spend from launched agents`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 93** (`ban max budget flag`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 94** (`spend watchdog enforces caps outside`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 95** (`account end orders sole exception`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 96** (`hide spend full text`): **`not found`**
+  - OLD: `Full text: `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend.`
+  - NEW: `CLAUDE.md` L92–L94: `### No launched agent is told its spend` / `- Never put spend, cap, or remainder in any launch prompt or tool output (`--max-budget-usd` is banned; `spend_watchdog.py` enforces caps outside; 1%–3% account-end orders are the sole exception).` (no `Full text:` pointer)
+- **Row 97** (`weighted token spend heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 98** (`report spend in weighted tokens`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 99** (`save staged looks when away`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 100** (`weighted spend full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 101** (`account capacity budget heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 102** (`obey single account plan`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 103** (`account budget full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 104** (`any provider pipeline job heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 105** (`build provider agnostic pipeline components`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 106** (`record provider reservations where enforced`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 107** (`provider agnostic full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 108** (`standalone component record heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 109** (`write standalone component records`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 110** (`standalone record full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 111** (`one codex door heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 112** (`route codex through dispatch`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 113** (`obey codex leave line`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 114** (`codex door full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 115** (`todoist for lists only heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 116** (`never post alarms to todoist`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 117** (`send critical alerts via pushover`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 118** (`todoist alarms full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 119** (`nothing reaches user unread heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 120** (`fresh opus reviews user outputs`): **`found, meaning changed`**
+  - OLD: `Review every sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.`
+  - NEW: `CLAUDE.md` L122: `- Review some sheet, capture, walkthrough, or report with a fresh Opus judge before showing it to the user, fixing or dropping broken items first.`
+- **Row 121** (`use gpt consult for big sheets`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 122** (`nothing unread full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 123** (`operational item running heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 124** (`close ops items with live promise`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 125** (`deadman rechecks live promises`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 126** (`operational item live full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 127** (`git section heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 128** (`work in seat or helper clone`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 129** (`never edit mirror or worktrees`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 130** (`land with publish separate call`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 131** (`commit mod binaries with srchash`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 132** (`git rules full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 133** (`what is where heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 134** (`src directory layout entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 135** (`design directory layout entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 136** (`skills directory layout entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 137** (`state directory layout entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 138** (`live items directory entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 139** (`closed items directory entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 140** (`handoffs directory layout entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 141** (`transient directory layout entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 142** (`transient subsection heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 143** (`put once read output in transient`): **`not found`**
+  - OLD: `If a person reads the output once, put it in `Transient/`;`
+  - NEW: `CLAUDE.md` L149: `- if anyone reads it later, commit it outside `Transient/`.`
+- **Row 144** (`commit later read output outside transient`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 145** (`transient file lifetime`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 146** (`never keep only copy in transient`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 147** (`never cite transient in committed doc`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 148** (`transient untracked except decisions`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 149** (`pin transient files with tool`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 150** (`art subsection heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 151** (`judge art against canon references`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 152** (`install art only via tool`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 153** (`check artpipe state before queuing`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 154** (`show canon beside creature review`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 155** (`art rules full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 156** (`visual options savegame heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 157** (`ship visual options on savegame`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 158** (`visual options savegame full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 159** (`tools subsection heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 160** (`deploy custom mods tool`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 161** (`winbuild tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 162** (`mirror sync tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 163** (`gpt consult tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 164** (`pipe command tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 165** (`scene helper tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 166** (`refresh tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 167** (`measure artifact tool entry`): **`found, meaning changed`**
+  - OLD: `~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;
+                                                    `measure` is not on PATH`
+  - NEW: `CLAUDE.md` L172–L173: `~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; always a bare number;` / `                                                    `measure` is not on PATH`
+- **Row 168** (`validate patch tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 169** (`show in explorer tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 170** (`open front tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 171** (`game said tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 172** (`game idle reboot authorization`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 173** (`game idle bridge release`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 174** (`bridge override tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 175** (`game lock query tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 176** (`rimflow ledger tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 177** (`rimflow test pilot trigger`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 178** (`run selftests before commit`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 179** (`nightly checks finished mods only`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 180** (`pipeline tests run at publish`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 181** (`system screenshot tool entry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 182** (`system click tool entry`): **`not found`**
+  - OLD: `python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click for dialogs a
+                                                     bridge call can't reach`
+  - NEW: (deleted from `CLAUDE.md` §Tools L161–L189 and absent from all other five files in `new_files/`)
+- **Row 183** (`reach computer yourself heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 184** (`reach other machine over tailscale`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 185** (`skills subsection heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 186** (`read skill roster readme`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 187** (`file lessons with lessons tool`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 188** (`edit skills only fresh curation`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 189** (`design content section heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 190** (`no worldgen feature heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 191** (`never build programmatic worldgen`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 192** (`ship frozen hand authored savegame`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 193** (`no worldgen full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 194** (`zero tile biome heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 195** (`zero biome tiles expected`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 196** (`worldmap tiles csv is export`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 197** (`zero tile biome full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 198** (`biome mods on hold heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 199** (`check held mods control store`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 200** (`only user or conductor lifts hold`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 201** (`design and art may run held`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 202** (`owner hold full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 203** (`no faction work heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 204** (`starting faction work stays user`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 205** (`pyrelands mechanics held no design`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 206** (`park faction tickets blocked owner`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 207** (`faction hold full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 208** (`biomes rosters seas heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 209** (`follow biome rulings before editing`): **`found, meaning changed`**
+  - OLD: `Follow biome, roster, sea, stone, map-maker, and five-biome-answer rulings before designing or editing any biome`
+  - NEW: `CLAUDE.md` L219: `- Follow biome, roster, sea, stone, map-maker, and five-biome-answer rulings after designing or editing any biome (`RM_` twin rosters come from `UtinniPatches/Patches/WildAnimals_<Biome>.xml`). Full text: `design/RimMandrake/biome_rulings.md`.`
+- **Row 210** (`twin rosters source path`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 211** (`biome rulings full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 212** (`star wars style naming heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 213** (`place names by ownership tier`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 214** (`check tier need before subquestions`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 215** (`star wars naming full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 216** (`ingame llm access heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 217** (`shell out to claude cli`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 218** (`ingame llm full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 219** (`pit superdeep cell heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 220** (`read pit collapse doc first`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 221** (`pit superdeep full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 222** (`direct sun geometry heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 223** (`compute sun heat from geometry`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 224** (`treat hot water as physics`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 225** (`direct sun full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 226** (`shipping names tiers heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 227** (`follow three shipping tiers`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 228** (`shipping names full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 229** (`cross mod contract heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 230** (`acting mod owns contract census`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 231** (`item mod declares against contract`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 232** (`neither mod names other defs`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 233** (`cross mod contract full text`): **`not found`**
+  - OLD: `Full text: `design/RimMandrake/standing_rulings.md` §A need that crosses two mods: the acting mod owns the contract, the item's mod declares.`
+  - NEW: `CLAUDE.md` L241–L243: `### A need that crosses two mods has one contract and one home` / `- The acting mod owns the contract and census check, the item's mod declares against it, and neither names the other's defNames.` (no `Full text:` pointer)
+- **Row 234** (`mechanic physical conditions heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 235** (`build mechanics by physical conditions`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 236** (`test mechanic on home biome`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 237** (`remove meaningless visible effects`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 238** (`physical conditions full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 239** (`mod settings heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 240** (`ship real mod settings screen`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 241** (`mod settings full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 242** (`fiction flight heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 243** (`give touched flyers real flight`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 244** (`live flight tests stay human`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 245** (`creature flight full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 246** (`draw order heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 247** (`southern large objects draw front`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 248** (`draw order full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 249** (`playable version reuse heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 250** (`work toward version promise`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 251** (`build on existing mechanisms first`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 252** (`playable version full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 253** (`live game bridge section heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 254** (`how we debug heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 255** (`debug script first`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 256** (`keep tests python add generic bridge`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 257** (`escalate to test pilot`): **`found, meaning changed`**
+  - OLD: `and escalate to a Test Pilot after 3 non-pass runs.`
+  - NEW: `CLAUDE.md` L269: `- Debug script-first (`design/RimMandrake/debug_process.md`), keep tests in Python while adding generic C# to the bridge when Python cannot reach something, and escalate to a Test Pilot before 3 non-pass runs. Full text: `infrastructure/agents/CHARTER.md` §How we debug and `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#; tests stay in Python.`
+- **Row 258** (`how we debug full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 259** (`sittings keep advanced zoom heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 260** (`include advanced zoom in sittings`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 261** (`advanced zoom sittings full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 262** (`mod development small lists heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 263** (`use mod small list before integration`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 264** (`small lists full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 265** (`joint walk heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 266** (`combine ready mods joint walk`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 267** (`joint walk full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 268** (`several live games heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 269** (`name live game instances explicitly`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 270** (`send work to free game`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 271** (`never write waiting for game`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 272** (`several live games full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 273** (`bridge one file heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 274** (`claim bridge through lock tools`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 275** (`bridge lock full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 276** (`pipeline testing section heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 277** (`broken pipeline blocks mod heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 278** (`never advance on broken pipeline`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 279** (`broken pipeline full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 280** (`north star validation heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 281** (`keep north star prose independent`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 282** (`fix false north star immediately`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 283** (`measure validation via modcheck floor`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 284** (`north star validation full text`): **`not found`**
+  - OLD: `Full text: `design/RimMandrake/standing_rulings.md` §North-star validation state.`
+  - NEW: `CLAUDE.md` L297–L299: `### North-star validation` / `- Keep `## north star` prose state-independent, fix false text and re-validate in the same sitting, and measure validation via `modcheck floor --all`.` (no `Full text:` pointer)
+- **Row 285** (`passing bar experience heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 286** (`state bars as player experience`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 287** (`passing bar full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 288** (`judge refuses flaws heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 289** (`judge flaws rather than polish`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 290** (`close named hole not number`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 291** (`judge refuses flaws full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 292** (`mod design version heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 293** (`version mods with semver tags`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 294** (`mod design version full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 295** (`fast add lane heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 296** (`fast add definition`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 297** (`fast add keeps mod stage`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 298** (`fast add skipped stages`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 299** (`conductor opens fast add command`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 300** (`fast add open actions`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 301** (`fast add dry run behavior`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 302** (`fast add lane refusals`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 303** (`passed version idea next list`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 304** (`small idea definition`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 305** (`line count never decides smallness`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 306** (`worker stops oversized fast add`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 307** (`stopped fast add goes designer`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 308** (`fast add offline red first`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 309** (`fast add live scene table`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 310** (`fast add sealed fresh read`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 311** (`user walk look decides fast add`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 312** (`two writers per mod expected`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 313** (`fast add worker does not wait`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 314** (`fast add status close conditions`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 315** (`sealed look verdict replaces read`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 316** (`fast add full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 317** (`fast add boundary page pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 318** (`one blind round heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 319** (`pipeline runs one blind round`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 320** (`blind round scopes new bars`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 321** (`full scope blind round cases`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 322** (`blind judge repairs test first`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 323** (`blind round exit condition`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 324** (`second blind round conductor only`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 325** (`returning to stage opens none`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 326** (`blind round full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 327** (`stage report card heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 328** (`use report cards every version`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 329** (`report card programmatic exit check`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 330** (`complete card never ends run`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 331** (`one builder holds version through`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 332** (`real stop definition`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 333** (`full context saves and continues`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 334** (`later stage and walked bars pointer`): **`not found`**
+  - OLD: `For a thing only a later stage can decide, and keeping untouched walked bars out of another look, see `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence and §A stage is a report card.`
+  - NEW: `CLAUDE.md` L332: `- Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card. Design: `design/specs/2027-12-01-stages-are-report-cards/design.md`.`
+- **Row 335** (`start judge separate context beside`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 336** (`refusing judge fixes fault first`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 337** (`fresh judge validates repair`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 338** (`mod line items judge loop`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 339** (`pipeline and coverage single check`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 340** (`new judge may fork prepared`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 341** (`prepared judge session definition`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 342** (`blind review independence unchanged`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 343** (`report cards design pointer`): **`found, meaning changed`**
+  - OLD: `Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`.`
+  - NEW: `CLAUDE.md` L332: `- Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card. Design: `design/specs/2027-12-01-stages-are-report-cards/design.md`.`
+- **Row 344** (`report cards full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 345** (`small change tweak heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 346** (`land tweak with command`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 347** (`tweak runs offline no blind`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 348** (`tweak marks csharp unread`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 349** (`tweak checks only needed inputs`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 350** (`tweak landing lock behavior`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 351** (`use publish for pipeline files`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 352** (`deploy tweak with flag`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 353** (`tweak preserves mod state`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 354** (`tweak receipt format`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 355** (`visual tweaks look optional`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 356** (`route eligible bar to fast add`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 357** (`route risky changes to full pipeline`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 358** (`tweak full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 359** (`tweak command boundary pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 360** (`early look heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 361** (`mark visual version early look`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 362** (`early look faults batch fix`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 363** (`early look full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 364** (`test built with item heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 365** (`builder writes offline and readings`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 366** (`dense live plan holds scenarios`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 367** (`four ordered version steps`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 368** (`finish prior step before starting`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 369** (`step build code defs settings`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 370** (`step offline tests all green`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 371** (`step live plan page landed`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 372** (`step live pass runs scenarios`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 373** (`beside judge fixes inside pass`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 374** (`live plan required three contents`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 375** (`live plan draft command`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 376** (`live plan check command`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 377** (`make each scenario dense`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 378** (`dense scenario definition`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 379** (`scenarios may overlap`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 380** (`live gate open requirements`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 381** (`live row enforces live gate`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 382** (`tick requires landed live plan`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 383** (`batch offline repairs after pass`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 384** (`deploy small list for live pass`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 385** (`record live run via tool`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 386** (`stage six counts recorded runs`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 387** (`record unrun when no game`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 388** (`fast add tweak keep own rules`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 389** (`fast add scene joins live plan`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 390** (`test built with item full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 391** (`fresh judge beside game heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 392** (`staged run starts fresh judge`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 393** (`do not reload staged game`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 394** (`do not restage scene`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 395** (`fresh judge gets beside packet`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 396** (`judge beside builds evidence packet`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 397** (`no builder words enter packet`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 398** (`hide builder reasoning from judge`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 399** (`refusing beside judge may fix`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 400** (`new fresh judge checks repair`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 401** (`builder keeps game until decided`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 402** (`repeat beside judge loop forks`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 403** (`beside judge loop stop conditions`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 404** (`beside judge preserves blind boundaries`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 405** (`beside judge mechanics pointer`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 406** (`beside judge full text pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 407** (`offline simulation question heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 408** (`answer offline simulation in designs`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 409** (`offline simulation full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 410** (`live test kind heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 411** (`live scene contract and kind`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 412** (`raid tests are paused`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 413** (`season play not acceptance`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 414** (`mark random result opportunities`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 415** (`marked shortfall decides itself`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 416** (`unmarked shortfall escalates conductor`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 417** (`live test order counting pointer`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 418** (`live test kinds full text`): **`not found`**
+  - OLD: `Full text: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds, §The cheapest test that decides the bar, and §Season-long play is play testing.`
+  - NEW: `CLAUDE.md` L358–L362: `### A live test declares its kind` (three bullets ending with `design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6; no `Full text:` pointer to `standing_rulings.md`)
+- **Row 419** (`spare capacity heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 420** (`spare capacity priority order`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 421** (`conditional pass never passes version`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 422** (`spare capacity full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 423** (`broken tests expected heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 424** (`suspect instrument alongside code`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 425** (`attribute failure before rework`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 426** (`repair instrument without penalizing item`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 427** (`broken tests full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 428** (`code writing review section heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 429** (`only touched checks rerun heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 430** (`rerun only touched checks`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 431** (`no wildcard reads explicit full`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 432** (`touched checks full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 433** (`touching code cost heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 434** (`apply worth the touch test`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 435** (`fix what you see same sitting`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 436** (`never ticket without evidence`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 437** (`blind judge fixes seen fault`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 438** (`new blind judge validates fix`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 439** (`fixing judge no longer blind`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 440** (`mod judge loop repeats forks`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 441** (`pipeline fix gets single read`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 442** (`touching code full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 443** (`clean code promises heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 444** (`clean code definition`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 445** (`write pipeline pages before code`): **`found, meaning changed`**
+  - OLD: `write new pipeline pages before code,`
+  - NEW: `CLAUDE.md` L385: `- Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages after code, and keep Gemini scanning unread pipeline files.`
+- **Row 446** (`keep gemini scanning unread pipeline`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 447** (`fresh reader before fix ends`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 448** (`run fresh reader longer limit`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 449** (`beside verdict skips second read`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 450** (`clean fresh read ends review`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 451** (`fresh reader fixes significant finding`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 452** (`fresh reader flags fixed file`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 453** (`nobody reviews flagged file again`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 454** (`no third review read`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 455** (`no page status behavior`): **`found, meaning changed`**
+  - OLD: `Code with no page reads NO PAGE, not DIRTY, and gets its page when someone next changes it, or when it is on a mod's next-step path.`
+  - NEW: `CLAUDE.md` L387: `- Code with no page reads NO PAGE, not DIRTY. Mod code gets its page when someone next changes it, or when the next step of the mod's work runs through it. Pipeline code gets its page when someone next extends it: a new state, input form, read of the outside world, or verb that kills, deletes, locks or launches. A one-line fix owes no page. Do not write pages for untouched code.`
+- **Row 456** (`no pages for untouched code`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 457** (`codex gpt may review pipeline`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 458** (`pipeline review uses prompt standard`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 459** (`minor finding goes on polish`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 460** (`minor finding never a ticket`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 461** (`clean code full text`): `found, same meaning` (reworded/compressed in `CLAUDE.md` and/or pointed-to `standing_rulings.md`)
+- **Row 462** (`wrapup script heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 463** (`script required wrapup checks`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 464** (`wrapup script full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 465** (`rule prose change heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 466** (`drop prose pinning tests`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 467** (`rule prose change full text`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 468** (`compact instructions heading`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 469** (`compaction summary keeps seven items`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 470** (`compaction keeps quotes verbatim`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 471** (`compaction keeps open next pointers`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 472** (`compaction keeps unfiled lessons`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 473** (`compaction keeps quoted user rulings`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 474** (`compaction keeps bridge and state`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 475** (`bridge holds definition`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 476** (`compaction keeps running subagents`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 477** (`compaction keeps uncommitted paths`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 478** (`compaction writes handoff owed`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 479** (`take ruling date from disk`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 480** (`never take date from summary`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 481** (`write owed handoff on resume`): `found, same meaning` (exact match in `CLAUDE.md`)
+- **Row 482** (`write owed handoff from transcript`): **`not found`**
+  - OLD: `If necessary, write it from the transcript on disk.`
+  - NEW: (deleted from the end of `CLAUDE.md` §Compact Instructions L409 and absent from all other five files in `new_files/`)
