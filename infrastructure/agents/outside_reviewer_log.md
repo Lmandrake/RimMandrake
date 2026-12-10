@@ -7735,3 +7735,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-24-ingame-visit-owed/boundary.md` (70 lines, 8 promises under `## PROMISES` plus 3 `visit-stuck-*` promises) whole alongside `src/RimMandrake/Utils/selftest_ingame_visit_owed.py` (508 lines), `src/RimMandrake/Utils/ops_watch.py` (`planned_stop`, `ingame_visit_owed`, `ingame_visit_stuck`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`ingame_testq`, `slots_full`), and `src/RimMandrake/Utils/ops_watch_rules.json`. Verified every promise matches the code and passes: `boundary_check.py` (`promises covered 8 of 8`, RC=0), `selftest_ingame_visit_owed.py` (`PASS`, RC=0, including `t_slot_queue_is_driven` checking `slots_full` -> `0 queued`, other mod unaffected, mismatched visit left waiting, and `ingame_visit_stuck` still counting queued visits), `selftest_retired_era_gone.py` (`PASS`, RC=0), and `selftest_retired_word_gone.py` (`PASS`, RC=0). No significant findings. Marked clean at `f945e960cf9` (`RESULT: 0 left of 2395 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 22:26:25 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC a4e327625`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2395 matched`: read 2195, flagged 200), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5 at `a4e327625`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
