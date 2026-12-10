@@ -253,12 +253,32 @@ def t_show_prints_the_census_line():
     return ok, "rc %s out %s" % (rc, out)
 
 
+def t_the_copy_holds_the_sibling_folders_the_mod_build_reads():
+    # FlowWorks 2026-12-09: its C# test program compiles ..\..\..\_Shared\StylePicker\*.cs and its targets file reads
+    # ../../LuminousPigment/Source and ../../Cauldron/Source; a copy without them failed 96 of 145 baseline commands, so
+    # every file read COULD NOT LOOK
+    root = fixture("siblings")
+    write(root, SRC + "/SelfTest/FixMod.SelfTest.csproj",
+          '<Project><ItemGroup><Compile Include="..\\..\\..\\Shared\\Lib\\Pick.cs" /></ItemGroup></Project>\n')
+    write(root, SRC + "/SelfTest/Harness.targets",
+          '<Project><Target Name="X"><!-- File.ReadAllText(Path.Combine(Source, "../../Other/Source/Bridge.cs")) --></Target></Project>\n')
+    write(root, "src/RimMandrake/Shared/Lib/Pick.cs", "class Pick {}\n")
+    write(root, "src/RimMandrake/Other/Source/Bridge.cs", "class Bridge {}\n")
+    write(root, "src/RimMandrake/Other/Textures/big.png", "x")
+    tt = json.load(open(os.path.join(root, "design/concepts/FixMod/version/test_table.json")))
+    roots = MC.copy_roots(tt, "src/RimMandrake/FixMod", MOD, root=root)
+    want = {"src/RimMandrake/Shared/Lib", "src/RimMandrake/Other/Source"}
+    ok = want <= set(roots) and "src/RimMandrake/Other" not in roots and "src/RimMandrake/Other/Textures" not in roots
+    return ok, "roots %s" % roots
+
+
 def main():
     tests = (t_game_side_files_name_the_game, t_sites_skip_comments_strings_and_operator_declarations,
              t_a_plant_flips_spread_sites, t_offline_commands_drop_the_parts_of_a_whole,
              t_a_red_baseline_reads_new_labels, t_a_compile_error_on_the_plant_is_invalid,
              t_the_census_names_the_unread_file_and_not_the_read_one, t_given_faults_are_the_plants,
-             t_the_record_round_trips, t_show_prints_the_census_line)
+             t_the_record_round_trips, t_show_prints_the_census_line,
+             t_the_copy_holds_the_sibling_folders_the_mod_build_reads)
     failed = 0
     try:
         for t in tests:

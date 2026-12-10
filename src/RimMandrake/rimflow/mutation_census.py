@@ -251,10 +251,45 @@ def offline_commands(tt):
     return [c for c in cmds if whole(c) == c or whole(c) not in cmds]
 
 
-def copy_roots(tt, folder, mod, extra=()):
+SIBLING_REF = re.compile(r"(?:\.\.[\\/])+([A-Za-z_][\w.-]*)[\\/]([A-Za-z_][\w-]*)")
+
+
+def build_sibling_roots(root, folder):
+    """-> the folders beside the mod folder that its build files (.csproj, .targets, .props) name by a `..` path: for
+    `..\\..\\..\\_Shared\\StylePicker\\X.cs` or `../../Cauldron/Source/Y.cs`, `<tier>/_Shared/StylePicker` and
+    `<tier>/Cauldron/Source` when that folder is in the repo (FlowWorks 2026-12-09: a copy without them failed 96 of
+    145 baseline commands, so every file read COULD NOT LOOK)."""
+    if not root:
+        return set()
+    tier = folder.rsplit("/", 1)[0]
+    mod_name = folder.rsplit("/", 1)[-1]
+    out = set()
+    for d, _dirs, files in os.walk(os.path.join(root, folder)):
+        if "/obj" in d.replace(os.sep, "/") or "/bin" in d.replace(os.sep, "/"):
+            continue
+        for f in files:
+            if not f.endswith((".csproj", ".targets", ".props")):
+                continue
+            try:
+                with open(os.path.join(d, f), encoding="utf-8-sig", errors="replace") as fh:
+                    text = fh.read()
+            except OSError:
+                continue
+            for top, sub in SIBLING_REF.findall(text):
+                if top == mod_name or top in (".", ".."):
+                    continue
+                cand = "%s/%s/%s" % (tier, top, sub)
+                if os.path.isdir(os.path.join(root, cand)):
+                    out.add(cand)
+    return out
+
+
+def copy_roots(tt, folder, mod, extra=(), root=None):
     """-> sorted repo roots the copy holds: the mod folder, Utils, the mod's design folder, the folder of each path
-    an offline row names in reads, file or command, and each extra root."""
+    an offline row names in reads, file or command, the sibling folders the mod's build files name
+    (build_sibling_roots, given root), and each extra root."""
     roots = {folder, "src/RimMandrake/Utils", "design/concepts/%s" % mod}
+    roots |= build_sibling_roots(root, folder)
     for r in _rows(tt):
         if r.get("kind") != "offline":
             continue
@@ -473,7 +508,7 @@ def census(root, mod, sites_k=3, faults=(), only_files=(), extra_roots=(), folde
                 text = fh.read()
             planted, where = plant(text, sites_k)
             plants.append({"id": os.path.basename(f), "files": [f], "sites": where, "planted": planted})
-    roots = copy_roots(tt, rel, mod, extra_roots)
+    roots = copy_roots(tt, rel, mod, extra_roots, root=root)
     if scratch is None:
         sys.path.insert(0, os.path.join(root, "src", "RimMandrake", "Utils"))
         import rmpaths
@@ -652,7 +687,7 @@ def main(argv=None):
             tt = json.load(fh)
         for c in offline_commands(tt):
             print("command: %s" % c)
-        print("roots: %s" % ", ".join(copy_roots(tt, rel, a.mod, a.extra)))
+        print("roots: %s" % ", ".join(copy_roots(tt, rel, a.mod, a.extra, root=REPO)))
         for f in game_side_files(REPO, rel):
             if a.file and f not in a.file:
                 continue
