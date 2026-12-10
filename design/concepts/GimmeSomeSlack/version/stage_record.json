@@ -105,9 +105,9 @@
     "blind_challenge": {
       "card": "blind_challenge",
       "by": "program",
-      "commit": "89d0e441ddb60ca4644836757e4a9d4aa7e1e975",
-      "at": "2026-12-07T05:48:47Z",
-      "why": "blind cycle 1: exit met (the block says exit_met true and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 FAIL left as Polish, not part of passing (the steward confirms the move): L1_WIREJOB_UNLINK_CREATES_NO_POWER (RIMMANDRAKE_STOP_CUT_WIRE_UNLINK_REPOWERING_ITS_NETS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: L1_NOT_KERNEL_CORDS_JOIN_STUBS_ON_POSITION_AND_SLOPE, L1_NOT_KERNEL_ELECTRIFIED_LIQUID_SHOWN_AND_CUT, L1_NOT_KERNEL_FALLEN_WIRE_CURVES_ONTO_GROUND, L1_NOT_KERNEL_LAUNCH_NAMES_WIRES_THAT_SNAP, L1_NOT_KERNEL_LAUNCH_WARNING_FORGETS_UNLINKED_WIRE, L1_NOT_KERNEL_LINK_IS_COLONIST_JOB, L1_NOT_KERNEL_LIQUID_CONDUCTS_BY_ITS_NATURE, L1_NOT_KERNEL_LIVE_WIRE_ELECTRIFIES_LIQUID)",
+      "commit": "7a19bcd5bc9fd613716838e9e9df30d8f0d87d77",
+      "at": "2026-12-10T10:15:18Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.4.0"
     }
   }
