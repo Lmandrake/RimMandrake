@@ -2036,11 +2036,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 11.77,
+    "seconds": 11.97,
     "last": "T_CRESTFEATHER_OWN_ART_OFFLINE: PASS: 0 of 9 checks failed (worst: none)",
-    "at": "2026-12-06T17:28:29Z",
+    "at": "2026-12-10T06:49:05Z",
     "result": "PASS",
-    "build": "e003f4354550ffe70d23",
+    "build": "c457ebf3d5055b2f1f25",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_crestfeather_own_art.py",
     "margins": []
    },
