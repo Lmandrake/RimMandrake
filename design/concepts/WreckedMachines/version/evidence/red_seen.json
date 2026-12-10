@@ -169,16 +169,17 @@
   "test_blob": "32aa08b551d646d0376de3548ce7f23dff7f107b"
  },
  "sc_wreck_link_tags": {
-  "at": "2026-11-27T15:23:03Z",
+  "at": "2026-12-10T19:10:44Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
   "file": "src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
-  "last": "wrecked_links: 9 wrecked defs judged, 5 owe pipes, 8 owe conduit, 1 problems",
+  "last": "wrecked_links: 28 wrecked defs judged, 5 owe pipes, 27 owe conduit, 1 problems",
   "patch": "--- a/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml\n+++ b/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml\n@@ -69,8 +69,7 @@\n     <tickerType>Never</tickerType>\n     <minifiedDef>MinifiedThing</minifiedDef>\n     <building>\n-      <buildingTags>\n-        <li>RM_RuinDrawsConduit</li>   <!-- WRECKED_LINKS_FIX_RUINS_SNUB_THEIR_PIPES: draw only; it joins no net -->\n+      <buildingTags>   <!-- WRECKED_LINKS_FIX_RUINS_SNUB_THEIR_PIPES: draw only; it joins no net -->\n       </buildingTags>\n     </building>\n     <comps>\n",
   "patch_files": [
    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml"
   ],
   "patch_sha": "38f3a2637b8b3a2e",
   "rc": 1,
-  "test_blob": "f158de9c5c76d21310cbb8ba9266595e8353c202"
+  "test_blob": "c795151c066eef5b8d70ddc8766b5f49a6db3a99",
+  "test_entry": "f4e12ea11a377366ca205ca53cf746e2c32d04128a7b477dba125e8d338d6549"
  }
 }
