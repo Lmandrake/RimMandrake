@@ -59,7 +59,7 @@ def check_route(machine, runner=subprocess.run):
     try:
         r = runner(argv, capture_output=True, text=True, timeout=CALL_S, stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired:
-        return UNREACHABLE, "ssh gave no answer in %d s" % CALL_S
+        return COULD_NOT_LOOK, "ssh gave no answer in %d s" % CALL_S
     except Exception as e:  # noqa: BLE001 - the call itself failed: no reading, not a closed route
         return COULD_NOT_LOOK, "%s: %s" % (type(e).__name__, e)
     out, err = (r.stdout or "").strip(), (r.stderr or "").strip()

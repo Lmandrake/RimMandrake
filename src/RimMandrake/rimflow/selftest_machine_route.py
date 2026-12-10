@@ -23,10 +23,11 @@ class Fake:
     """A runner that records its calls and answers once."""
 
     def __init__(self, rc=0, out="", err="", boom=None):
-        self.calls, self.rc, self.out, self.err, self.boom = [], rc, out, err, boom
+        self.calls, self.kwargs, self.rc, self.out, self.err, self.boom = [], [], rc, out, err, boom
 
     def __call__(self, argv, **kw):
         self.calls.append(argv)
+        self.kwargs.append(kw)
         if self.boom:
             raise self.boom
         return subprocess.CompletedProcess(argv, self.rc, self.out, self.err)
@@ -56,7 +57,7 @@ def t_the_route_check_gives_one_of_four_answers():
         (Fake(0, ""), MR.COULD_NOT_LOOK),                       # exit 0 and no host name is not an open route
         (Fake(1, "", "something else"), MR.COULD_NOT_LOOK),
         (Fake(boom=OSError("no ssh")), MR.COULD_NOT_LOOK),
-        (Fake(boom=subprocess.TimeoutExpired("ssh", 30)), MR.UNREACHABLE),
+        (Fake(boom=subprocess.TimeoutExpired("ssh", 30)), MR.COULD_NOT_LOOK),
     )
     for fk, want in cases:
         got = MR.check_route("SteveDesktop", runner=fk)
@@ -79,6 +80,14 @@ def t_a_closed_route_never_refuses_the_launch():
     nolog = MR.launch_text("SteveDesktop", runner=Fake(255, "", "Permission denied"), now=1.0,
                            log_path="/nonexistent_dir_x/log.md", tell=lambda *a: 1 / 0)
     assert "closed now" in nolog["text"] and nolog["log"] == "kept in the run record: no Conductor log on this host", nolog
+    # default _tell path writes via detached_helper.conductor_line (not swallowed by except)
+    default_path = os.path.join(log, "conductor.md")
+    real = MR.launch_text("SteveDesktop", runner=Fake(boom=subprocess.TimeoutExpired("ssh", 30)), now=1.0,
+                          log_path=default_path)
+    assert "the route to Archmagi is closed now: could not look" in real["text"], real
+    assert real["log"] == "written to " + default_path, real
+    written = open(default_path, encoding="utf-8").read()
+    assert "ROUTE CHECK" in written and "the route to Archmagi is closed now: could not look" in written, written
     # a failing log write is not a refusal either
     bad = MR.launch_text("SteveDesktop", runner=Fake(255, "", "Permission denied"), now=1.0, log_path=path,
                          tell=lambda *a: 1 / 0)
@@ -89,6 +98,7 @@ def t_the_check_runs_once_and_only_on_steve():
     fk = Fake(0, "Archmagi\n")
     MR.launch_text("SteveDesktop", runner=fk, now=1.0)
     assert len(fk.calls) == 1 and fk.calls[0][-2:] == ["archmagi", "hostname"] and "BatchMode=yes" in fk.calls[0], fk.calls
+    assert "ConnectTimeout=10" in fk.calls[0] and (fk.kwargs[0].get("timeout") or 0) > 0, (fk.calls, fk.kwargs)
     fa = Fake(0, "x\n")
     r = MR.launch_text("Archmagi", runner=fa, now=1.0)
     assert fa.calls == [] and r["answer"] is None and "Archmagi" in r["text"], (fa.calls, r)
