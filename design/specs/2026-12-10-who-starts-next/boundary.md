@@ -22,8 +22,9 @@ Tests: `src/RimMandrake/rimflow/selftest_waiting_starts.py`.
 - **unread_is_c.** An unread dependency is C with the missing fact named, never E. Test `unread_is_c`.
 - **fresh_read_inherits_fix.** A close-gating fresh read inherits its fix's dependency facts and kind, including
   A/B; an ordinary unread-code review stays E. Test `fresh_read_inherits_fix`.
-- **one_order_all_lanes.** The router compares waiting starts across lanes by class, judge/repair/build/design/review,
-  stages left to the user's walk, then first wait. Retry does not reset age; age does not raise class. Both the
+- **one_order_all_lanes.** The router orders emergency repairs, then live judging, repair and retest, then other work.
+  For starts with the same priority, class, judge/repair/build/design/review, stages left to the user's walk, then
+  first wait decide. Retry does not reset age; age does not raise class. Both the
   planner and the synchronous start door use this order. Test `one_order_all_lanes`.
 - **lower_lines_are_stored.** A/B retain the machine line; C/D/E use control-store shares below that line.
   Unset shares refuse enablement, not guess values. Test `lower_lines_are_stored`.

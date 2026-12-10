@@ -26,7 +26,9 @@ RIMMANDRAKE_RANK_WAITING_STARTS_BY_WHAT_EACH_HOLDS_UP. The card, whole, is on th
 
 ### Rank classes
 
-A waiting start gets one class from facts that a program reads. A lower letter starts first.
+A waiting start gets one class from facts that a program reads. Emergency repairs start first, followed by live
+judging, repair and retest (`design/specs/2026-12-10-lean-live-visits/design.md`, Part F). For starts with the same
+priority, a lower letter starts first.
 
 | class | the start holds up | examples |
 |---|---|---|
@@ -46,7 +48,7 @@ A waiting start gets one class from facts that a program reads. A lower letter s
 ### One place decides
 
 Every start already asks the work router (`design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md`).
-The class and the tie-breaks become the router's order for all lanes. A lane's own cap still holds inside the lane.
+The start priority, class and tie-breaks become the router's order for all lanes. A lane's own cap still holds inside the lane.
 
 ### Start lines
 
