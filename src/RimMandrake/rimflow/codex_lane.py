@@ -1483,7 +1483,7 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
     and rings ONE alarm; silence alone never kills a run and never starts a second run.
     """
     import control as C
-    from whole_jobs import unit_end
+    from whole_jobs import change_file_block, unit_end
 
     fx = fx or {}
     rec = cst["items"][iid]
@@ -1541,7 +1541,7 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
     result = rec.get("remote_result") if rec.get("host") else result_of(rec["job"])
     end = (rec.get("remote_end") or {}) if rec.get("host") else (fx.get("whole_unit_end") or unit_end)(rec["unit"])
     import waiting_starts as WS
-    if WS.restart_frozen(cst, iid, rec, result, end, now, files=change_file_block):
+    if WS.restart_frozen(cst, iid, rec, result, end, now, files=fx.get("routed_files") or change_file_block):
         return
     settle_and_climb(cst, iid, result, end, now, fx)
 

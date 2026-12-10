@@ -197,6 +197,30 @@ def t_freeze_end_is_system_failure():
             check.assertIn('review freeze',W.freeze_cause('rm-review',ended_at=1050,path=p))
             W.journal_end('rm-review',False,ended_at=1050,path=p)
             check.assertIn('review freeze',W.freeze_cause('rm-review',path=p))
+    # reconcile_routed must wire waiting_starts.restart_frozen without NameError and honor fx["routed_files"].
+    import codex_lane as CL
+    with TemporaryDirectory() as t:
+        p = Path(t) / 'waiting.json'
+        job = Path(t) / 'job'
+        job.mkdir()
+        (job / 'result.json').write_text(json.dumps({'outcome': 'hang guard'}), encoding='utf-8')
+        s = W.empty()
+        s['frozen']['rm-review'] = {'at': 1000}
+        W.save(s, p)
+        rec = dict(unit='rm-review', state='sent', attempt='old', job=str(job),
+                   request={'provider': 'gemini', 'paths': ['src/a.py']}, voids=2, whole=True)
+        cst = {'items': {'job': rec}}
+        files = []
+        fx = {'whole_unit_end': lambda _u: {'ended_at': 1150}, 'routed_files': lambda *a: files.append(a)}
+        with patch.dict(os.environ, {'RM_WAITING_STARTS_STATE': str(p)}), patch.object(RJ, 'safe_record_end') as journal:
+            CL.reconcile_routed(cst, 'job', 1200, fx, alive=lambda _u: False)
+        new = cst['items']['job']
+        check.assertEqual(new['state'], 'queued')
+        check.assertTrue(new.get('system_failure'))
+        check.assertNotIn('attempt', new)
+        check.assertEqual(files, [('job', ['src/a.py'], False)])
+        check.assertEqual(journal.call_args.kwargs['outcome'], RJ.OUTCOME_KILLED_SYSTEM)
+        check.assertFalse(W.read(p)['frozen'])
 
 def t_failure_after_thaw_counts_normally():
     unit = 'rm-review'
