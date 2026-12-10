@@ -11,6 +11,10 @@ Tests: `src/RimMandrake/rimflow/selftest_waiting_starts.py`.
 
 ## PROMISES
 
+- **current_synchronous_offer_survives_ledger_prune.** A current start request receives a route or an explicit wait
+  even when its generated ID is absent from the open ledger. Stale waits for closed tickets are still removed.
+  Evidence: `fresh_reader.py read` crashed in `work_router.route_start` when admission removed the fresh read's
+  generated ticket ID before returning its row.
 - **facts_decide_class.** Dependency facts decide the class. A live holder or game is A. An open readiness-path fault is B.
   A mod stage is C. A design alone is D. A proved independent review or polish is E. The test `facts_decide_class` covers each class.
 - **unread_is_c.** An unread dependency is C with the missing fact named, never E. Test `unread_is_c`.

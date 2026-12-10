@@ -286,6 +286,7 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
     validate(p)
     with transaction(path) as s:
         now=snap['at']
+        wanted={o['item'] for o in offers}
         for o in offers:
             prev=s['waiting'].get(o['item']) or {}
             req=project(o,snap); req['first_at']=prev.get('first_at',now)
@@ -297,7 +298,9 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
             if 'load_since' in prev: req['load_since']=prev['load_since']
             s['waiting'][o['item']]=dict(req,**rank(req,snap))
         for iid,req in list(s['waiting'].items()):
-            if snap.get('open_items') is not None and iid.startswith('RIM') and iid not in snap['open_items']:
+            # A synchronous request (fresh reads have generated RIM... ids) is live evidence of owed work.
+            # Only abandoned waits are pruned by the ledger; the current request must receive a route or a wait.
+            if snap.get('open_items') is not None and iid.startswith('RIM') and iid not in snap['open_items'] and iid not in wanted:
                 s['waiting'].pop(iid);continue
             req=project(req,snap)
             s['waiting'][iid]=dict(req,**rank(req,snap))
@@ -313,7 +316,7 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
             if req['load_wait_machines']: req.setdefault('load_since',now)
             else: req.pop('load_since',None)
         maintain(s,snap,p,effect,checkpoint=lambda v: save(v,path))
-        wanted={o['item'] for o in offers}; out=[r for r in rows if r['item'] in wanted]
+        out=[r for r in rows if r['item'] in wanted]
         for r in out:
             if r.get('provider'):
                 req=s['waiting'].pop(r['item']);req.update(machine=r['machine'])

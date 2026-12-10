@@ -363,12 +363,34 @@ def t_review_with_a_close_gate_is_not_e():
     check.assertEqual(captured[0]['kind'],'fresh_reader')
 
 
+
+def t_current_synchronous_offer_survives_ledger_prune():
+    """A fresh read is a generated request, not an open ledger ticket; stale waits still disappear."""
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json'
+        s=snap(load=25)
+        stale=offer('RIMMANDRAKE_STALE_REVIEW_ONE','E')
+        W.admit([stale],s,route,P,path=path,effect=lambda *a:(True,''))
+        current=offer('RIMMANDRAKE_READ_FIX_1234567890_WITH_FRESH_EYES','A','fresh_reader')
+        s=snap(at=1100,load=1);s['open_items']=set()
+        with patch.dict(os.environ,{'RM_WAITING_STARTS_STATE':str(path)}):
+            got=R.route_start(current,snapshot=s,binds=True,holds={},stops={},game_lock={})
+        check.assertEqual(got['item'],current['item'])
+        check.assertIsNotNone(got['provider'],got)
+        check.assertNotIn(stale['item'],W.read(path)['waiting'])
+        s=snap(at=1200,load=25);s['open_items']=set()
+        with patch.dict(os.environ,{'RM_WAITING_STARTS_STATE':str(path)}):
+            waiting=R.route_start(current,snapshot=s,binds=True,holds={},stops={},game_lock={})
+        check.assertIsNone(waiting['provider'])
+        check.assertIn('load',waiting['why'].lower())
+
 def main():
     t_dec10_judge_precedes_later_reviews()
     t_facts_decide_class()
     t_unread_is_c()
     t_fresh_read_inherits_fix()
     t_one_order_all_lanes()
+    t_current_synchronous_offer_survives_ledger_prune()
     t_lower_lines_are_stored()
     t_all_existing_stops_bind()
     t_freeze_only_e()
@@ -383,7 +405,7 @@ def main():
     t_keeper_asks_the_router()
     t_designer_and_coverage_ask()
     t_review_with_a_close_gate_is_not_e()
-    print('PASS: '+str(19))
+    print('PASS: '+str(20))
     return 0
 
 
