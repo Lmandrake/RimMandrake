@@ -512,7 +512,7 @@
 - Classify `ENVIRONMENT FAULT` only when the record proves something outside the tested behavior spoiled the opportunity; if the mod could have spoiled it, classify `UNRESOLVED`.
 - Any forbidden effect is `MOD FAILURE` in any run, even a spoiled one. Only `SUCCESS` speaks for the mod; no other outcome requires a later pass to cancel it.
 
-- `TO HIS EYE` is granted only by an independent judge or the Conductor, never a maker of the check or scene. Every program reading passes; no error or unresolved cause remains. The grant records runs and hours, one yes-or-no walk question, measurements, leaning and pictures. It does not hold Stage 6, and does not pass the bar or version. His answer and pictures remain references for the next version. Command and evidence contract: `design/specs/2026-12-10-to-his-eye/boundary.md`.
+- `TO HIS EYE` is granted only by an independent judge or the Conductor, never a maker of the check or scene. Every program reading passes; no error or unresolved cause remains. The grant records runs and hours, one yes-or-no walk question, measurements, leaning and pictures. The TO HIS EYE grant does not hold Stage 6, and does not pass the bar or version. His answer and pictures remain references for the next version. Command and evidence contract: `design/specs/2026-12-10-to-his-eye/boundary.md`.
 
 ### 3. The kind says how a scene is judged
 - An untagged scene is **Kind A (deterministic)**: it creates a valid opportunity on demand and the result is not random; one valid run decides `PASS` or `FAIL` (never use counts like "4 of 5").

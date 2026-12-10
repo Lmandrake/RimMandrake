@@ -169,6 +169,18 @@ def keep_answer(root, mod, check, answer, pictures, owner_event, fix_item=None):
     p = Path(root) / 'design/concepts' / mod / REFERENCE_FILE
     with p.open('a') as f:
         f.write(json.dumps(pair, ensure_ascii=False, sort_keys=True) + '\n')
+    # The answer resolves this check, while his existing walk result still owns the version verdict.
+    import build_match as BM
+    source = BM.carried_rows(str(root), mod)[check]
+    answered = dict(source, verdict='PASS' if answer == 'yes' else 'FAIL',
+                    outcome='SUCCESS' if answer == 'yes' else 'MOD FAILURE',
+                    human_answer=pair, at=dt.datetime.now(dt.timezone.utc).isoformat())
+    if answer == 'no':
+        answered.update({'class': 'MOD', 'owner': fix_item})
+    base = Path(root) / 'design/concepts' / mod / 'version/in_game'
+    _, directory = max((int(v.name[6:]), v) for v in base.glob('visit_*') if v.name[6:].isdigit())
+    with (directory / 'rows.jsonl').open('a') as f:
+        f.write(json.dumps(answered, ensure_ascii=False, sort_keys=True) + '\n')
     return pair
 
 
@@ -215,7 +227,7 @@ def main(argv=None, *, root=ROOT, env=None):
             import concept_tree as CT
             event = CT.owner_events(str(root)).get(str(a.owner_event), {})
             pair = keep_answer(root, a.mod, a.check, a.answer, a.pictures, event, a.fix_item)
-            print('RECORDED answer %s: %s; publish design/concepts/%s/%s' % (
+            print('RECORDED answer %s: %s; publish design/concepts/%s/%s and the latest visit rows.jsonl' % (
                 a.answer, pair['question'], a.mod, REFERENCE_FILE))
             return 0
         import build_match as BM

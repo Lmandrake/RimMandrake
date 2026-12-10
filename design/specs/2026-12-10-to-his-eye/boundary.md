@@ -54,7 +54,7 @@ the independent judge or Conductor decides and records the reason.
   launched judge supplies its own question and leaning. The grant command can use that seal.
 
 - **answers-kept.** his recorded yes/no answer and both sets of pictures remain outside
-  the version directory. A no without the walk's live fixer is refused. The next visual
+  the version directory. An answer writes the check's human verdict and removes the open question from counts and labels. A no without the walk's live fixer is refused. The next visual
   judge's room includes the reference record and pictures available at the judged commit.
 
 ## LIFE CYCLES

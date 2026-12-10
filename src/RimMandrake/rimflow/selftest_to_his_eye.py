@@ -79,7 +79,7 @@ def t_independent_grant():
     root = S.visit('eye_grant', [source(), S.row('c2'), S.row('c3')])
     p = Path(root) / 'details.json'; p.write_text(json.dumps(details()))
     env = {'AGENT_SEAT': 'BENCH', 'RM_ROLE_UNIT': 'scene-maker'}
-    with contextlib.redirect_stdout(io.StringIO()) as out:
+    with patch.object(E, 'stop_check'), contextlib.redirect_stdout(io.StringIO()) as out:
         rc = E.main(['grant', S.MOD, 'c1', '--details', str(p)], root=root, env=env)
     CASE.assertNotEqual(rc, 0)
     CASE.assertIn('Conductor', out.getvalue())
@@ -146,6 +146,7 @@ def t_answers_kept():
     CASE.assertEqual(pair['question'], details()['question'])
     CASE.assertEqual(pair['pictures'], ['evidence/lamps.png', 'evidence/look.png'])
     CASE.assertEqual(E.reference_pairs(root, S.MOD), [pair])
+    CASE.assertNotIn('c1', E.current(root, S.MOD)[1])
     CASE.assertRaises(ValueError, E.keep_answer, root, S.MOD, 'c1', 'yes', [], {'tsn': 124})
     CASE.assertRaises(ValueError, E.keep_answer, root, S.MOD, 'c1', 'no', ['evidence/look.png'],
                       {'tsn': 125, 'ownerSaid': 'No, the wall lamps need fixing.'})
