@@ -398,20 +398,28 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
             check("run_gemini_job: crashing hook fails canary and does NOT start agy",
                   res["ok"] is False and not started and "canary" in str(res.get("state", "")).lower(), (res, started))
 
-            # 3c. gemini_lane.run
+            # 3c. gemini_lane.run (keep default runner=subprocess.run and canary=None so the real default canary path runs)
             gl_dir = base / "launcher_gl"
             gl_dir.mkdir()
             (gl_dir / ".agents").mkdir()
             (gl_dir / ".agents" / "hooks.json").write_text(json.dumps({
                 "stop_hold": {"Stop": [{"type": "command", "command": f"{sys.executable} {crash_script}"}]}
             }), encoding="utf-8")
-            started = []
-            res = GL.run(str(gl_dir), "prompt", GL.DEFAULT_MODEL, str(gl_dir), None,
-                         runner=lambda *a, **k: started.append("gl"),
-                         canary=lambda c: SH.start_canary("agy", c, host="TestHost", state_dir=str(state),
-                                                          route_down_path=route_book))
+            gl_started = gl_dir / "agy_started"
+            fake_agy = gl_dir / "fake_agy.py"
+            fake_agy.write_text(
+                f"#!/usr/bin/env python3\nfrom pathlib import Path\nPath({str(gl_started)!r}).write_text('started', encoding='utf-8')\n",
+                encoding="utf-8",
+            )
+            fake_agy.chmod(0o755)
+            gl_db = str(base / "gl_control.db")
+            control.init(gl_db, seed_owner_holds=True)
+            with patch.object(GL, "agy_exe", return_value=str(fake_agy)):
+                res = GL.run(str(gl_dir), "prompt", GL.DEFAULT_MODEL, str(gl_dir), None,
+                             machine="TestHost", control_db=gl_db)
             check("gemini_lane.run: crashing hook fails canary and does NOT start agy",
-                  res["state"] == "void" and not started and "canary" in res.get("why", "").lower(), (res, started))
+                  res["state"] == "void" and not gl_started.exists() and "canary" in res.get("why", "").lower(),
+                  (res, gl_started.exists()))
 
             # 3d. detached_helper.launch must refuse before handing off to control.
             cl_dir = base / "launcher_claude"
