@@ -429,6 +429,7 @@ def t_blind_roles_get_none():
 
 
 def t_every_detached_launch_carries_the_packet():
+    import control
     import detached_helper as DH
     import list_dispatch as LD
     with tempfile.TemporaryDirectory() as d:
@@ -437,11 +438,31 @@ def t_every_detached_launch_carries_the_packet():
         chk(lambda: m.startswith("Do the work.") and "ITEM PACKET of " + IT in m and "the newest note" in m
             and m.index("the newest note") < m.index("You are a DETACHED helper"),
             "every-detached-launch-carries-the-packet: between the brief and the footer")
-    src = inspect.getsource(DH._launch_locked)
-    chk(lambda: re.search(r"brief_message\(brief, item, seat, clone, max_s, rec\.get\(\"env\"\)\)", src),
-        "every-detached-launch-carries-the-packet: _launch_locked, with the run's env")
-    chk(lambda: src.index('rec["brief_src"]') < src.index("brief_message("),
-        "every-detached-launch-carries-the-packet: the kept brief holds none, so a relaunch carries one, not two")
+        state = os.path.join(d, "state")
+        journal = os.path.join(d, "route_journal.jsonl")
+        with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state, "RM_ROUTE_JOURNAL": journal,
+                                     "RM_PICKED_ACCOUNT": ""}), \
+                patch.object(DH, "clone_holders", return_value=[]), patch.object(DH, "launch_argv", return_value=[]), \
+                patch.object(control, "launch_unit", return_value=subprocess.CompletedProcess([], 0)):
+            rc1, _ = DH._launch_locked("BENCH", IT, "Do the work.", "sonnet", 60, 0, 10.0, None, c, c,
+                                       skip_launch_checks="selftest", env={"RM_CONTROL_STAGE": "offline_build"})
+            rc2, _ = DH._launch_locked("BENCH", IT, "Do the work.", "sonnet", 60, 0, 11.0, None, c, c,
+                                       skip_launch_checks="selftest", env={"RM_CONTROL_STAGE": "blind_challenge"})
+        rec1 = DH.read_record(DH.unit_name("BENCH", IT, 10.0), state) or {}
+        rec2 = DH.read_record(DH.unit_name("BENCH", IT, 11.0), state) or {}
+
+        def _read(path):
+            if not path or not os.path.isfile(path):
+                return ""
+            with open(path, encoding="utf-8") as fh:
+                return fh.read()
+
+        msg1, src1, msg2 = _read(rec1.get("brief_file")), _read(rec1.get("brief_src")), _read(rec2.get("brief_file"))
+        chk(lambda: rc1 == 0 and rc2 == 0 and "ITEM PACKET of " + IT in msg1 and "the newest note" in msg1
+            and "ITEM PACKET" not in msg2 and "You start fresh (blind judge)" in msg2,
+            "every-detached-launch-carries-the-packet: _launch_locked, with the run's env")
+        chk(lambda: src1 == "Do the work." and "ITEM PACKET" not in src1,
+            "every-detached-launch-carries-the-packet: the kept brief holds none, so a relaunch carries one, not two")
     chk(lambda: "ITEM PACKET" in LD.brief_text(IT, {"title": "t", "effect": "cmd:x"}, {"run_n": 1}),
         "every-detached-launch-carries-the-packet: the Workshop Pipeline's Work brief reads it")
 
