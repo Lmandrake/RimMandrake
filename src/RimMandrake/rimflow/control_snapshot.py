@@ -94,6 +94,15 @@ def use_snapshot():
     return is_stevedesktop() and not C.test_process()
 
 
+def _holds(decl, row):
+    """-> True when this code's declaration accepts the stored value of `row`."""
+    try:
+        decl.value_type.checked(json.loads(row["value"]))
+    except (ValueError, TypeError, OverflowError):
+        return False
+    return True
+
+
 def build(p=None, *, now=None):
     """Build one whole snapshot dict from a single SQLite snapshot transaction on Archmagi's store."""
     ts = float(time.time() if now is None else now)
@@ -106,8 +115,15 @@ def build(p=None, *, now=None):
                 rows = {r["name"]: r for r in conn.execute("SELECT name, value, rev, act FROM settings")}
                 for name, decl in sorted(S.DECLARATIONS.items()):
                     source = S.SETTING_ALIASES.get(name, (name, 1))[0]
-                    if source in rows:
+                    if source in rows and _holds(S.DECLARATIONS.get(source, decl), rows[source]):
                         settings_map[name] = S._stored(decl, conn)
+                # This sender runs the tip-check pointer's code, which can be older than the code that declared or
+                # widened a row: such a row goes as stored, and each reader's own declaration validates it
+                # (snapshot_settings). Leaving it out kept new steps' rows from SteveDesktop, and validating it here
+                # stopped every copy (item RIMMANDRAKE_SEND_UNDECLARED_STORE_ROWS_PAST_OLD_SENDER).
+                for name, r in rows.items():
+                    if name not in settings_map:
+                        settings_map[name] = json.loads(r["value"])
             qrows = C._queue_rows(conn)
             base_adv = settings_map.get("mod_pipeline.advancing")
             advancing = (C._queue_order(qrows, [C.key(m) for m in base_adv])
