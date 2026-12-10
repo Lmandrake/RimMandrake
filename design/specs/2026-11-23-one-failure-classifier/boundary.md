@@ -19,7 +19,7 @@ Words: a **counter** counts bad outcomes of a piece of work and then stops, give
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **an-outcome-word.** One of the seven outcomes of `live_kinds.py`, or one of the run words below, in any letter case.
+- **an-outcome-word.** One of the outcomes of `live_kinds.py` (`TO HIS EYE` never counts), or one of the run words below, in any letter case.
 - **a-row.** A `rows.jsonl` row with `outcome`, or with `verdict` and `class` (read by `live_kinds.outcome` first).
 - **a-run-record.** A detached run record (`detached_helper`), read by `run_void.system_cause`.
 - **a-stop-order.** The stop order a run obeyed, as `control.run_stop` returns it ({act, kind, mode, then}).

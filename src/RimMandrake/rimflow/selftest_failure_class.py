@@ -13,8 +13,9 @@ import live_kinds as LK  # noqa: E402
 
 def t_only_the_works_own_outcome_counts(F):
     assert {w for w in F.WORDS if F.read(w).counts} == {"MOD FAILURE", "ENDED", "BAD REQUEST"}
-    assert set(LK.OUTCOMES) <= set(F.WORDS), "the seven outcomes are live_kinds' own"
-    assert len(F.WORDS) == len(set(F.WORDS)) == 15
+    assert set(LK.OUTCOMES) <= set(F.WORDS), "the outcomes are live_kinds' own"
+    assert len(F.WORDS) == len(set(F.WORDS)) == 16
+    assert not F.read(LK.TO_HIS_EYE).counts and F.read("to_his_eye").classed, "a question for his walk is no failure"
     assert F.read("mod_failure").counts and not F.read("could-not look").counts, "any letter case, _ or - for a space"
     assert F.of_row({"outcome": "MOD FAILURE", "verdict": "FAIL"}).counts
     assert not F.of_row({"outcome": "RANDOM MISS", "verdict": "FAIL"}, {"test_kind": "B", "x_of_y": [1, 2]}).counts

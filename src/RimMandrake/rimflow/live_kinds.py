@@ -10,7 +10,8 @@ import re
 SUCCESS, MOD_FAILURE, RANDOM_MISS = "SUCCESS", "MOD FAILURE", "RANDOM MISS"
 ENVIRONMENT, APPARATUS, UNRESOLVED, NO_LOOK = "ENVIRONMENT FAULT", "APPARATUS FAULT", "UNRESOLVED", "COULD NOT LOOK"
 TO_HIS_EYE = "TO HIS EYE"
-OUTCOMES = (SUCCESS, TO_HIS_EYE, MOD_FAILURE, RANDOM_MISS, ENVIRONMENT, APPARATUS, UNRESOLVED, NO_LOOK)
+# scene_judge's exit code is a word's place here, so a new outcome goes at the end
+OUTCOMES = (SUCCESS, MOD_FAILURE, RANDOM_MISS, ENVIRONMENT, APPARATUS, UNRESOLVED, NO_LOOK, TO_HIS_EYE)
 REFUSED = "REFUSED"         # not an outcome: the row's words cannot be read, and the exit names them
 SPOILING = (ENVIRONMENT, APPARATUS, NO_LOOK)
 NO_BUDGET = (APPARATUS, NO_LOOK, TO_HIS_EYE)    # our own fault or no reading spends no trial (standing_rulings, No trial is spent)
