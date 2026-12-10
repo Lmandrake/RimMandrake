@@ -278,8 +278,7 @@ def main():
             cen.write_text(json.dumps({"biome_order": ["RM_Test"], "git_head": "x",
                                        "biomes": {"RM_Test": {"label": "Test", "rows": [row_a, row_b]}}}))
             bout = tmp / "sheet" / "test_sheet.html"
-            # the sheet build rewrites BIOME_OUT/scale_ground_measured.json, a TRACKED file in the real tree: a fixture build
-            # writes it under tmp (red census 2026-11-22: it dirtied every clone that ran the suite and blocked their pulls)
+            # a fixture build keeps its outputs under tmp, never in the real tree (red census 2026-11-22)
             art_sheet.BIOME_OUT = tmp / "biome_out"
             art_sheet.BIOME_OUT.mkdir(parents=True, exist_ok=True)
             rb = art_sheet.generate_biome("RM_Test", cen, bout, "T", allow_failing="selftest fixture")
@@ -301,6 +300,25 @@ def main():
             chk = subprocess.run([sys.executable, str(art_sheet.SKILL / "check_sheet.py"), str(bout), "--decisions",
                                   str(tmp / "sheet" / "test_sheet.decisions.json")], capture_output=True, text=True)
             check(chk.returncode == 0, "biome sheet passes check_sheet.py")
+            # the ground-colour record travels in the sheet's own snapshot. A shared tracked file that every build rewrote
+            # stayed dirty in the building clone: the pin commit of a sheet left it out and rang disk.seat_dirt
+            import scaled_review_gate as _gate
+            check(not (art_sheet.BIOME_OUT / "scale_ground_measured.json").exists(),
+                  "a sheet build writes no shared ground record")
+            bsnap = json.loads((L.ledger_dir() / "sheets" / "test_sheet.snapshot.json").read_text())
+            check("source" in (bsnap.get("ground") or {}) and bsnap["ground"] == art_sheet.GROUND_LOG["RM_Test"],
+                  "the snapshot carries the build's ground-colour record")
+            keep_dir, _gate.SHEET_DIR = _gate.SHEET_DIR, art_sheet.BIOME_OUT
+            try:
+                check(_gate._ground_for("RM_Test", bsnap) == bsnap["ground"],
+                      "the gate reads the ground record from the snapshot, with no shared record")
+                (art_sheet.BIOME_OUT / "scale_ground_measured.json").write_text(
+                    json.dumps({"RM_Test": {"rgb": [1, 2, 3], "source": "old record"}}))
+                check(_gate._ground_for("RM_Test", {}) == {"rgb": [1, 2, 3], "source": "old record"},
+                      "a sheet built before this reads the committed shared record")
+            finally:
+                _gate.SHEET_DIR = keep_dir
+                (art_sheet.BIOME_OUT / "scale_ground_measured.json").unlink(missing_ok=True)
             rb2 = art_sheet.generate_biome("RM_Test", cen, bout, "T", allow_failing="selftest fixture")
             check(rb2["wrote_decisions"] and rb2["snapshotId"] == rb["snapshotId"], "biome rebuild: untouched prefill regenerated, letters stable")
             bdec["savedBy"], bdec["writeCount"] = "serve_sheet.py", 1

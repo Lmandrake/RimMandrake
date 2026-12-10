@@ -3026,14 +3026,6 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
             scale_panel.set_terrain(scale_panel.DEFAULT_TERRAIN)
         scale_res = scale_panel.Resolver()
         GROUND_LOG[biome] = {"rgb": list(_rgb) if _rgb else None, "source": _src if not SCALE_BIOMES.get(biome) else "hand-measured override"}
-        _gp = BIOME_OUT / "scale_ground_measured.json"
-        try:
-            _g = json.loads(_gp.read_text()) if _gp.is_file() else {}
-            if _g.get(biome) != GROUND_LOG[biome]:
-                _g[biome] = GROUND_LOG[biome]
-                _gp.write_text(json.dumps(_g, indent=1, sort_keys=True))
-        except (OSError, ValueError):
-            pass
     # the in-game label + description on every row (owner, Vapaad note 2026-10-04: "Your sheets need to include
     # the animal descriptions as well for reference") — from the live dump, post-patch
     try:
@@ -3660,6 +3652,9 @@ def generate_biome(biome: str, census_path: Path = CENSUS, out_html: Path | None
     new_id = hashlib.sha1(json.dumps(snap_rows, sort_keys=True).encode()).hexdigest()[:16]
     snap["snapshotId"] = prev.get("snapshotId") if keeps_snapshot_id(prev_rows, snap_rows) and prev.get("snapshotId") \
         else new_id
+    # the ground colour the panels were drawn on, for the gate (outside snapshotId). It travels with this sheet's own
+    # snapshot: a shared tracked file that every build rewrote stayed dirty in the building clone
+    snap["ground"] = GROUND_LOG.get(biome)
     for it in ordered:
         it["rev"] = snap["snapshotId"]     # the inventory revision a schema-2 record is saved against
         it["build"] = snap["built"]        # the page stamps it on each click as seen_build (enact.ruled_snapshot)

@@ -156,7 +156,11 @@ def failed_canon() -> set:
     return out
 
 
-def _ground_for(biome: str) -> dict | None:
+def _ground_for(biome: str, snap: dict | None = None) -> dict | None:
+    """The build's ground-colour record: in the sheet's snapshot; a sheet built before 2026-12-10 has it in the shared
+    scale_ground_measured.json, which no build writes any more."""
+    if (snap or {}).get("ground"):
+        return snap["ground"]
     try:
         return json.loads((SHEET_DIR / "scale_ground_measured.json").read_text()).get(biome)
     except (OSError, ValueError):
@@ -183,7 +187,7 @@ def load_ctx(html_path: Path) -> dict:
         ctx["problems"].append(f"UNMEASURED: decisions file {dp.name} is not JSON")
     biome = (ctx["snap"] or {}).get("biome") or ""
     ctx["biome"] = biome
-    ctx["ground"] = _ground_for(biome)
+    ctx["ground"] = _ground_for(biome, ctx["snap"])
     try:
         import art_sheet
         cpath = Path(art_sheet.CENSUS)

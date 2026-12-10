@@ -55,16 +55,16 @@ def sluice():
     missing = sorted({i["id"] for i in items} - set(snap.get("rows") or {}))
     check(bool(snap) and not missing, f"snapshot committed and names every sheet row (missing: {missing})")
     # requirement 2 exactly as the gate runs it, on the committed HTML and the image files committed beside it
-    ground = G._ground_for(snap.get("biome") or "")
+    ground = G._ground_for(snap.get("biome") or "", snap)
     ctx = {"html": html, "sheet_dir": SHEET_DIR, "ground": ground, "biome": snap.get("biome")}
     c = G.check_scale(ctx, items)
     ground_lines = [p for p in c.problems if "ground" in p]
     row_lines = [p for p in c.problems if p not in ground_lines]
     check(not row_lines, f"req 2 scale panels: {c.note}; row problems: {row_lines[:6]}")
     if ground is None:
-        # the ground record (scale_ground_measured.json) is rewritten by every sheet build and stays untracked; its
-        # check ran at build time and is sealed in the stamp above
-        print(f"NOTE ground colour not re-measured offline (untracked record); stamp covers it: {ground_lines}")
+        # no record for this older sheet in its snapshot or the shared file; its check ran at build time and is sealed
+        # in the stamp above
+        print(f"NOTE ground colour not re-measured offline (no record); stamp covers it: {ground_lines}")
     else:
         check(not ground_lines, f"ground colour record: {ground_lines}")
     panels = 0
