@@ -180,16 +180,35 @@ def t_clone_unlanded_batches_mirror_blob_checks(work: Path, scr: Path, plant) ->
     """Page: design/specs/2026-12-03-unlanded-asks-github/boundary.md (OPS_SEATS_READING_RESTORE_IMJA_SQKP).
     Verifies clone_unlanded checks many dirty files in O(1) git cat-file subprocesses while preserving verdicts."""
     import scratch_reap as sr
+    shards = (
+        ("infrastructure/state/ledger/events/BATCH_A.jsonl", '{"a":0}\n', '{"a":0}\n{"a":1}\n{"b":2}\n', '{"a":0}\n{"a":1}\n'),
+        ("infrastructure/state/ledger/events/BATCH_B.jsonl", '{"c":0}\n', '{"c":0}\n{"c":3}\n{"d":4}\n', '{"c":0}\n{"c":3}\n'),
+        ("infrastructure/state/code_review/BATCH_C.jsonl", '{"e":0}\n', '{"e":0}\n{"e":5}\n{"f":6}\n', '{"e":0}\n{"unlanded":9}\n'),
+    )
+    for rel, base_txt, _, _ in shards:
+        (work / rel).parent.mkdir(parents=True, exist_ok=True)
+        (work / rel).write_text(base_txt)
+    sh("git", "-C", str(work), "add", ".")
+    sh("git", "-C", str(work), "commit", "-q", "-m", "batch noise shard base")
+    sh("git", "-C", str(work), "push", "-q", str(BASE / "mirror.git"), "HEAD:refs/remotes/origin/main")
     c = plant("batch_noise")
     for i in range(12):
         (work / f"bsame_{i:02d}.txt").write_text(f"landed {i}\n")
+    for rel, _, landed_txt, _ in shards:
+        (work / rel).write_text(landed_txt)
     sh("git", "-C", str(work), "add", ".")
     sh("git", "-C", str(work), "commit", "-q", "-m", "batch noise seed")
     sh("git", "-C", str(work), "push", "-q", str(BASE / "mirror.git"), "HEAD:refs/remotes/origin/main")
-    for i in range(12):
+    for i in range(11):
         (c / f"bsame_{i:02d}.txt").write_text(f"landed {i}\n")
+    # Symlink whose target has the exact mirror bytes of bsame_11.txt must stay held (lstat, not stat).
+    sym_target = BASE / "sym_target_11.txt"
+    sym_target.write_text("landed 11\n")
+    os.symlink(sym_target, c / "bsame_11.txt")
     for i in range(5):
         (c / f"bdiff_{i:02d}.txt").write_text(f"local {i}\n")
+    for rel, _, _, local_txt in shards:
+        (c / rel).write_text(local_txt)
     (c / "a.txt").unlink()
     sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
     sr._TRUE_TIP.clear()
@@ -205,8 +224,10 @@ def t_clone_unlanded_batches_mirror_blob_checks(work: Path, scr: Path, plant) ->
         holds, _ = sc.clone_unlanded(c)
     finally:
         sr.git = real_git
-    check(holds == ["6 dirty file(s)"], f"12 mirror-identical excused, 5 local edits + 1 deletion held: {holds}")
-    check(len(calls) <= 2, f"clone_unlanded uses <=2 cat-file calls across 18 dirty paths (got {len(calls)})")
+    check(holds == ["8 dirty file(s)"],
+          f"11 mirror-identical + 2 held shards excused; 5 edits + 1 deletion + 1 symlink + 1 unlanded shard held: {holds}")
+    check(len(calls) == 2,
+          f"clone_unlanded uses 2 batched cat-file calls across 21 dirty paths incl. 3 shards (got {len(calls)}: {calls})")
 
 
 def t_clone_unlanded_skips_unchecked_and_creating_clones(work: Path, scr: Path, plant) -> None:
@@ -222,6 +243,14 @@ def t_clone_unlanded_skips_unchecked_and_creating_clones(work: Path, scr: Path, 
     (nc / "stray.txt").write_text("stray\n")
     check(any("dirty file(s)" in h for h in sc.clone_unlanded(nc)[0]),
           f"--no-checkout clone with a file outside .git still reads dirty: {sc.clone_unlanded(nc)}")
+    (nc / "stray.txt").unlink()
+    nc_env = {**os.environ, "GIT_AUTHOR_DATE": "1700009900 +0000", "GIT_COMMITTER_DATE": "1700009900 +0000"}
+    unpushed_sha = subprocess.check_output(
+        ["git", "-C", str(nc), "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "unpushed on no-checkout"],
+        text=True, env=nc_env).strip()
+    sh("git", "-C", str(nc), "update-ref", "HEAD", unpushed_sha)
+    check(not (nc / ".git" / "index").exists() and sc.clone_unlanded(nc)[0] == ["1 commit(s) on no remote"],
+          f"--no-checkout clone with an unpushed commit still holds the commit: {sc.clone_unlanded(nc)}")
     lk = plant("creating_flock")
     (lk / "a.txt").write_text("partial\n")
     lf = lk / ".git" / sc.CREATING_LOCK
