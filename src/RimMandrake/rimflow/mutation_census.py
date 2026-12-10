@@ -251,45 +251,12 @@ def offline_commands(tt):
     return [c for c in cmds if whole(c) == c or whole(c) not in cmds]
 
 
-SIBLING_REF = re.compile(r"(?:\.\.[\\/])+([A-Za-z_][\w.-]*)[\\/]([A-Za-z_][\w-]*)")
-
-
-def build_sibling_roots(root, folder):
-    """-> the folders beside the mod folder that its build files (.csproj, .targets, .props) name by a `..` path: for
-    `..\\..\\..\\_Shared\\StylePicker\\X.cs` or `../../Cauldron/Source/Y.cs`, `<tier>/_Shared/StylePicker` and
-    `<tier>/Cauldron/Source` when that folder is in the repo (FlowWorks 2026-12-09: a copy without them failed 96 of
-    145 baseline commands, so every file read COULD NOT LOOK)."""
-    if not root:
-        return set()
-    tier = folder.rsplit("/", 1)[0]
-    mod_name = folder.rsplit("/", 1)[-1]
-    out = set()
-    for d, _dirs, files in os.walk(os.path.join(root, folder)):
-        if "/obj" in d.replace(os.sep, "/") or "/bin" in d.replace(os.sep, "/"):
-            continue
-        for f in files:
-            if not f.endswith((".csproj", ".targets", ".props")):
-                continue
-            try:
-                with open(os.path.join(d, f), encoding="utf-8-sig", errors="replace") as fh:
-                    text = fh.read()
-            except OSError:
-                continue
-            for top, sub in SIBLING_REF.findall(text):
-                if top == mod_name or top in (".", ".."):
-                    continue
-                cand = "%s/%s/%s" % (tier, top, sub)
-                if os.path.isdir(os.path.join(root, cand)):
-                    out.add(cand)
-    return out
-
-
-def copy_roots(tt, folder, mod, extra=(), root=None):
-    """-> sorted repo roots the copy holds: the mod folder, Utils, the mod's design folder, the folder of each path
-    an offline row names in reads, file or command, the sibling folders the mod's build files name
-    (build_sibling_roots, given root), and each extra root."""
-    roots = {folder, "src/RimMandrake/Utils", "design/concepts/%s" % mod}
-    roots |= build_sibling_roots(root, folder)
+def copy_roots(tt, folder, mod, extra=()):
+    """-> sorted repo roots the copy holds: all of src (a test reads other mods, other tiers and src's build props by
+    path: FlowWorks 2026-12-09, 26 of the first 77 baseline commands read rc 1 in a copy of the mod folder and Utils,
+    3 of 26 in a copy of all of src), the mod's design folder, the folder of each path an offline row names in reads,
+    file or command, and each extra root. The mod folder is under src. Media is linked, not copied (make_copy)."""
+    roots = {folder, "src", "design/concepts/%s" % mod}
     for r in _rows(tt):
         if r.get("kind") != "offline":
             continue
@@ -386,7 +353,7 @@ def fault_patches(paths):
 
 
 # ------------------------------------------------------------------ the copy and the runs (impure)
-def _listed(root, roots):
+def _listed(root, roots, media=False):
     p = subprocess.run(["git", "-C", root, "ls-files", "-co", "--exclude-standard", "-z", "--"] + list(roots),
                        capture_output=True, timeout=GIT_GUARD_S)
     if p.returncode != 0:
@@ -394,7 +361,7 @@ def _listed(root, roots):
     top = subprocess.run(["git", "-C", root, "ls-files", "-co", "--exclude-standard", "-z", "--", ":(glob)*"],
                          capture_output=True, timeout=GIT_GUARD_S)
     names = [x for x in (p.stdout + b"\0" + top.stdout).decode(errors="replace").split("\0") if x]
-    return sorted({x for x in names if not x.lower().endswith(MEDIA) and os.path.isfile(os.path.join(root, x))})
+    return sorted({x for x in names if x.lower().endswith(MEDIA) is media and os.path.isfile(os.path.join(root, x))})
 
 
 def make_copy(root, roots, dest):
@@ -409,6 +376,14 @@ def make_copy(root, roots, dest):
                        shell=True, capture_output=True, executable="/bin/bash", timeout=COPY_GUARD_S)
     if p.returncode != 0:
         raise RuntimeError("the copy failed: %s" % p.stderr.decode(errors="replace"))
+    # media is never planted: a link to the working tree's file, so a test that reads a picture reads it (FlowWorks
+    # 2026-12-09: selftest_hose_ports and the pipe-pole art test read rc 1 in a copy without PNGs)
+    for x in _listed(root, roots, media=True):
+        target = os.path.join(dest, x)
+        if os.path.lexists(target):
+            continue
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        os.symlink(os.path.join(os.path.realpath(root), x), target)
     return len(files)
 
 
@@ -508,7 +483,7 @@ def census(root, mod, sites_k=3, faults=(), only_files=(), extra_roots=(), folde
                 text = fh.read()
             planted, where = plant(text, sites_k)
             plants.append({"id": os.path.basename(f), "files": [f], "sites": where, "planted": planted})
-    roots = copy_roots(tt, rel, mod, extra_roots, root=root)
+    roots = copy_roots(tt, rel, mod, extra_roots)
     if scratch is None:
         sys.path.insert(0, os.path.join(root, "src", "RimMandrake", "Utils"))
         import rmpaths
@@ -687,7 +662,7 @@ def main(argv=None):
             tt = json.load(fh)
         for c in offline_commands(tt):
             print("command: %s" % c)
-        print("roots: %s" % ", ".join(copy_roots(tt, rel, a.mod, a.extra, root=REPO)))
+        print("roots: %s" % ", ".join(copy_roots(tt, rel, a.mod, a.extra)))
         for f in game_side_files(REPO, rel):
             if a.file and f not in a.file:
                 continue

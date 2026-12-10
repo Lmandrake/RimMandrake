@@ -278,13 +278,49 @@ def t_the_copy_holds_the_sibling_folders_the_mod_build_reads():
     write(root, "src/RimMandrake/Other/Source/Bridge.cs", "class Bridge {}\n")
     write(root, "src/RimMandrake/Other/Textures/big.png", "x")
     tt = json.load(open(os.path.join(root, "design/concepts/FixMod/version/test_table.json")))
-    roots = MC.copy_roots(tt, "src/RimMandrake/FixMod", MOD, root=root)
-    want = {"src/RimMandrake/Shared/Lib", "src/RimMandrake/Other/Source"}
-    rec = census(root)
-    ok = (want <= set(roots) and "src/RimMandrake/Other" not in roots and "src/RimMandrake/Other/Textures" not in roots
-          and rec.get("state") == "READ" and rec["files"].get(SRC + "/Game/Read.cs") == MC.GUARDED
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "siblings")
+    roots = MC.copy_roots(tt, "src/RimMandrake/FixMod", MOD)
+    rec = census(root)      # its check opens both sibling files in the copy: a copy without them reads COULD NOT LOOK
+    ok = ("src" in roots and rec.get("state") == "READ" and rec["files"].get(SRC + "/Game/Read.cs") == MC.GUARDED
           and rec["unguarded"] == [SRC + "/Game/Unread.cs"])
     return ok, "roots %s state %s files %s" % (roots, rec.get("state"), rec.get("files"))
+
+
+def t_the_copy_holds_all_of_src_with_media_linked():
+    # FlowWorks 2026-12-09, after b208d8a9c7: 26 of the first 77 baseline commands still read rc 1 in the copy, because
+    # tests read PNGs (selftest_hose_ports: Reel_PumpHookup.png) the copy left out, and Python tests read other mods
+    # by path (os.path.join(HERE, "..", "GimmeSomeSlack", "Textures"); TerminalBiomes/About/About.xml)
+    root = fixture("media")
+    write(root, "src/RimMandrake/FixMod/Textures/Hose/Reel.png", "PNGBYTES")
+    write(root, "src/RimMandrake/FixMod/pole_check.py",
+          'import os\nHERE = os.path.dirname(__file__)\nTEX = os.path.join(HERE, "..", "Slack", "Textures")\n'
+          'TB = os.path.join(os.path.dirname(HERE), "Biomes")\n')
+    write(root, "src/RimMandrake/Slack/Textures/Pole.png", "POLE")
+    write(root, "src/RimMandrake/Biomes/About/About.xml", "<ModMetaData/>")
+    write(root, "src/RimMandrake/Unnamed/About/About.xml", "<ModMetaData/>")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "media")
+    tt = json.load(open(os.path.join(root, "design/concepts/FixMod/version/test_table.json")))
+    roots = MC.copy_roots(tt, "src/RimMandrake/FixMod", MOD)
+    dest = os.path.join(_TMP, "media_copy")
+    MC.make_copy(root, roots, dest)
+
+    def read(rel):
+        try:
+            with open(os.path.join(dest, rel), encoding="utf-8") as fh:
+                return fh.read()
+        except OSError:
+            return None
+    got = {"own png": read("src/RimMandrake/FixMod/Textures/Hose/Reel.png"),
+           "sibling png": read("src/RimMandrake/Slack/Textures/Pole.png"),
+           "sibling about": read("src/RimMandrake/Biomes/About/About.xml"),
+           "unnamed": read("src/RimMandrake/Unnamed/About/About.xml")}
+    ok = (got == {"own png": "PNGBYTES", "sibling png": "POLE", "sibling about": "<ModMetaData/>",
+                  "unnamed": "<ModMetaData/>"}
+          and os.path.islink(os.path.join(dest, "src/RimMandrake/FixMod/Textures/Hose/Reel.png"))
+          and not os.path.islink(os.path.join(dest, "src/RimMandrake/Biomes/About/About.xml")))
+    return ok, "roots %s; read %s" % (roots, got)
 
 
 def main():
@@ -293,7 +329,8 @@ def main():
              t_a_red_baseline_reads_new_labels, t_a_compile_error_on_the_plant_is_invalid,
              t_the_census_names_the_unread_file_and_not_the_read_one, t_given_faults_are_the_plants,
              t_the_record_round_trips, t_show_prints_the_census_line,
-             t_the_copy_holds_the_sibling_folders_the_mod_build_reads)
+             t_the_copy_holds_the_sibling_folders_the_mod_build_reads,
+             t_the_copy_holds_all_of_src_with_media_linked)
     failed = 0
     try:
         for t in tests:
