@@ -1822,8 +1822,8 @@ def lane_deadline(budget, selected, changed):
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):
     """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first, door_never_defers_an_edited_check:
     the selected tree checks and pipeline tests, less the checks red on main, in record order, kept while they fit the
-    rest of the budget; the others are deferred to the tip check, except a check whose own file the change edits, which
-    runs beside them with no deadline."""
+    rest of the budget; the others are deferred to the tip check. A check whose own file the change edits runs with no
+    deadline, in the fit or beside it (a check-slot wait or its estimate at run time would defer it too)."""
     TB = _test_budget()
     cfg = _committed(tree, TREE_CHECKS)
     tree_sel = _tree_selected(tree, changed, cfg, base, committed=committed)
@@ -1845,7 +1845,7 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     keep = set(kept)
 
     def marked(c):
-        return dict(c, **{NEVER_DEFERRED: "the change edits it"}) if c["test"] in set(over) else c
+        return dict(c, **{NEVER_DEFERRED: "the change edits it"}) if c["test"] in set(edited) else c
     typical = budget["rec"].typical_s()
 
     def estimate(test):

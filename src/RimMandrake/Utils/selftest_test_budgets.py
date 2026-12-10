@@ -266,6 +266,9 @@ def t_door_never_defers_an_edited_check():
     finally:
         DT._STACK.remove(drec)
     pipe = {c["test"]: c for c in ran.get("pipe", [])}
+    tree_ran = {c["test"]: c for c in ran.get("tree", [])}
+    ok("cheap.py" in tree_ran and not tree_ran["cheap.py"].get(P.NEVER_DEFERRED), "an unedited check that fits keeps "
+       "the deadline: %s" % ran.get("tree"))
     ok("edited_long.py" in pipe and pipe["edited_long.py"].get(P.NEVER_DEFERRED),
        "an edited check that does not fit still runs, marked never deferred: %s" % ran.get("pipe"))
     ok("edited_long.py" not in (drec.get("deferred") or []), "the edited check is not deferred: %s" % drec.get("deferred"))
@@ -274,6 +277,23 @@ def t_door_never_defers_an_edited_check():
        % drec.get("deferred"))
     ok(not any(c.get(P.NEVER_DEFERRED) for c in ran.get("tree", [])), "the fitted checks keep the budget: %s"
        % ran.get("tree"))
+    # an edited check that fits the plan is marked too: the a1a53b031d2e door kept selftest_test_budgets.py in its fit
+    # and deferred it at run time ("the budget ended") behind a check-slot wait
+    ran.clear()
+    budget = {"deadline": time.monotonic() + 1000, "rec": rec, "red": set()}
+    drec = DT.begin(TMP)
+    try:
+        with mock.patch.object(P, "_committed", return_value={"checks": tree_rows}), \
+                mock.patch.object(P, "_tree_selected", return_value=tree_rows), \
+                mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+                mock.patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+                mock.patch.object(TB, "fit", side_effect=_fit1):
+            quiet(P._budgeted_checks, TMP, ["edited_long.py"], (None, None), pipe_rows, {}, budget, committed=True)
+    finally:
+        DT._STACK.remove(drec)
+    pipe = {c["test"]: c for c in ran.get("pipe", [])}
+    ok(pipe.get("edited_long.py", {}).get(P.NEVER_DEFERRED), "an edited check that fits the plan is marked never "
+       "deferred too: %s" % ran.get("pipe"))
     # the tree: a door that selects an edited check waits for its tree with no deadline; any other keeps the budget
     budget = {"deadline": 123.0}
     ok(P.lane_deadline(budget, [{"test": "edited_long.py"}], ["edited_long.py", "x.txt"]) is None,

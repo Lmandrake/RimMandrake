@@ -69,8 +69,10 @@ A check holds a place inside a budget by its record: real catches per second of 
   3 s live-settings lint, and a live `dispatcher_schedule.json` read landed and rang the tip check
   (RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B, its third ring). `door_first` holds the danger the guard keeps off main, never `true`.
 - **door_never_defers_an_edited_check.** While the budget is on, a selected check whose own file the change edits is
-  never deferred and never cut: when it does not fit the budget, it runs anyway, beside the checks of the fit, with no
-  deadline (`publish.NEVER_DEFERRED` on a copy of its row), and its red refuses the publish as any red does. A door
+  never deferred and never cut: it runs with no deadline (`publish.NEVER_DEFERRED` on a copy of its row), in the fit
+  or, when it does not fit the budget, beside it, and its red refuses the publish as any red does. A check that fits is
+  marked too: the door of a1a53b031d2e kept the edited selftest_test_budgets.py in its fit and its run-time deadline
+  still deferred it ("the budget ended") behind a check-slot wait. A door
   that selects an edited pipeline test also waits for its independent tree with no deadline (`publish.lane_deadline`),
   so the edited check is not deferred with the whole door: on 2026-12-09 three of 39 SteveDesktop publishes that
   selected a pipeline test found no tree within the budget and ran no check at all (none of 95 on Archmagi). Every
