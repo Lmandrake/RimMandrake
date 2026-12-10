@@ -1,0 +1,19 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Vulptex__VulptexYoung__east_redraw",
+  "question": "does the redrawn side view read as the same individual as its south and north, at one size on turning, whole, sharp, on one feet row, with no keyline",
+  "verdicts": [
+    {
+      "picture_sha256": "475a4708a92ad09bf103f06945360d2bdadfe4c42b93503b895b0e3a2af3f4b9",
+      "facing": "east",
+      "verdict": "KEEP",
+      "change": "side view redrawn with an image model from [east, south, north], tail curled over the back, fitted to the south's height and feet row (fit_east.py), edge rim recoloured from the pixels inside (defringe.py, the refusing judge's fix in judge_verdict_east_refused.md)",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge_verdict_east.md (2026-12-10, a judge new to the fix): VulptexYoung: PASS. Measured with PIL on the full 256x256 RGBA files. The candidate is a right-facing profile from a low ground camera, not top-down (C1). It reads as the same individual as the south and north. It has the same blue-white crystal-facet rendering, the same large faceted triangular ears, dark blue eyes, a black nose tip, toed paws and a spiked crystal tail brush. Mean body RGB is 173/189/217 against south 166/182/210 and north 162/180/213. Interior sharpness (mean |Laplacian|) is 40.1 against south 38.3 and north 37.6, so the candidate is as sharp as the other facings. Size on the rigid body (C2/C4): the ear tip is at y8 against south y7; the eye row is at about y101 against south's y100; crown-to-chin matches south within a few px on the 2x overlay; leg width at y210 is 13-14 px against south 15-18 and north 11-14. Height from ear tip to feet is 225 px against south 226 and north 212; the current east is 178 px (top y56, legs 8-10 px wide), so the turn-shrink is gone. At 32 px/cell (drawSize 0.9 and 1.2) the candidate stands in the same size class as south and north, and the current east visibly does not. Feet row (bottommost alpha>16 pixel): y232 for the candidate, south and north (the current east is y233). The candidate is whole on its canvas (D2/D3): bbox x19-236, y8-232; no canvas edge is touched; one connected component; corners at alpha 0. No rim or fringe (D4/B1a): the outer opaque ring luminance is 195.5 against 191.8 one to three px inside and 185.5 d"
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}

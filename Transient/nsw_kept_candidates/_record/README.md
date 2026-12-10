@@ -27,3 +27,6 @@
 - Sheet inputs changed: row RSW_Convor added (Convor_f, kept by him 2026-12-06, prefill keep); the rows of kept adults whose
   colour variant was made by program from them say his answer covers the variant. The served sheet must be rebuilt from
   `build_sheet.sh`, and the new RSW_Convor row needs its pre-review verdict.
+- VulptexYoung's east was also drawn smaller than its south (ear to feet 175 px against 224), which the lint does not
+  flag. It was redrawn (`fit_east.py`); the first judge refused a 1 px dark keyline (`judge_verdict_east_refused.md`,
+  its check `test_no_keyline.py` and fix `defringe.py`); a judge new to the fix passed it (`judge_verdict_east.md`).
