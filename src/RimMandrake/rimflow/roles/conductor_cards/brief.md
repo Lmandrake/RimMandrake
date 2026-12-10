@@ -5,8 +5,8 @@ fix: never launch a worker for an act that costs less than its brief.
 
 ## The launch
 - `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F> --model
-  sonnet|opus --budget-usd <cap>`. It survives your restart, and its end wakes this window. Use the Agent tool
-  only for the live fixer of a walk (`walk.md`), or on the user's order.
+  sonnet|opus --budget-usd <cap>`. It survives your restart, and its end wakes this window. Start no in-window
+  subagent. The only exception is the user's explicit order in the sitting.
 - Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the cap of the earlier run.
   Never tell the worker its spend (`CLAUDE.md` §No launched agent is told its spend).

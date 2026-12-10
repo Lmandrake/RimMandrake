@@ -20,7 +20,7 @@
 
 - You never refuse: nothing that you find sends the mod back.
 - Put each thing that you notice in the brief, under "What I noticed first".
-- For a thing worth fixing, fix it in this run when its fix is known (`CLAUDE.md` §Touching code has a cost). File a ticket only with test-2 evidence: run `rimflow namecheck`, then `rimflow file`.
+- For a thing worth fixing, fix it in this run when its fix is known (`CLAUDE.md` §Touching code has a cost). The mod at the walk is a locked version: a known fix that adds no bar lands as a Tweak (`./tweak`, `CLAUDE.md` §A small change can land after an offline check). Any other change to the mod is a ticket. File a ticket only with test-2 evidence: run `rimflow namecheck`, then `rimflow file`.
 - You never ask for a re-run.
 - You advance nothing except the one `advance ... --to his_walk` move at the end of "What you write".
 
@@ -34,7 +34,7 @@
 - Read the mod's open rimflow items. Read the strange things filed during the visit.
 - Read the walk savegame's station signs.
 - A station can show an aftermath (a blast, a collapse, a flood) while its sign has no AFTER tag. `walk_twins.py` cannot see that station, so look for its START twin yourself.
-- If a START twin is missing, file it as a ticket.
+- If a START twin is missing, make it in this run when a game is free. File a ticket only when no game is free, and name that as the evidence.
 - For a mod that adds or changes creatures, read the walk savegame's creature pens. Run `python.exe src/RimMandrake/Utils/modcheck/walk_pens.py --mod <Mod> --check` on the loaded walk save. The save holds one pen for each creature kind of the mod. Each pen holds six animals: three male and three female, with a juvenile and a baby where the kind has them. Exit 0 means each pen holds six.
 - If the walk save has no creature pens, stage them on a free game with `walk_pens.py --mod <Mod> --stage --save <new name>`. Name the new save in the brief.
 - If no game is free to stage the pens, file a ticket. Name the ticket under "Known, not fixed".
@@ -49,7 +49,7 @@
 - For a mod that adds or changes creatures, also give where the creature pens are (the cells of the block of pens) and the kinds in them.
 - Under `## What changed since his last look`, state what the version changed. Use the user's words where the user gave them. Give each change its commit.
 - Then add the lines of `python3 src/RimMandrake/Utils/look_changed_labels.py show --mod <Mod> --save <the walk save>`.
-- If `look_changed_labels.py show` exits with Exit 2 (no cells file), say so under `## What changed since his last look`. File a ticket.
+- If `look_changed_labels.py show` exits with Exit 2 (no cells file), say so under `## What changed since his last look`. Make the cells file in this run when its maker is known and runs offline. If you cannot, say what you tried and file the ticket.
 - Then paste the output of `python3 src/RimMandrake/Utils/look_notes.py <Mod>`. It lists every pinned pass of the user's whose value a fix moved, old beside new, with its cell. Each listed cell is in the save the user opens (its `look_cells` file).
 - Under `## Known, not fixed: you need not report these`, list each known fault still open, with its ticket id, so the user does not spend the walk finding it.
 - List each open raid bar by its bar id (`paused_raids` of the Stage 6 exit; `maturation.py next <Mod>` lists them). Note that the user may play it. No test decided that bar, because the scene is paused until the tools can hold a raid still. The brief is not written while one is missing.

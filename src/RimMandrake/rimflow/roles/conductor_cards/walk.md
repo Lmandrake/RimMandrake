@@ -26,12 +26,11 @@ several live games.
 - Pin each value the user passes: `python3 src/RimMandrake/Utils/look_notes.py pin <Mod> --id <PIN_ID> --said "<the user's
   words>" --cell <cell> --path <repo path> --regex "<one group: the value>"`. The next walk brief lists a moved pin,
   old by new.
-- A station fails: launch a live fixer at once, as a subagent of this window (the user's order for a walk sitting), on the
-  game in view. Explore, change, deploy and look together. Share each finding as it comes. File no
-  ticket until there is more than a problem. Record and land after the user sees the fix work.
-  The hook `block_agent_over_slots.py` reads the away interval and the helper limit from the control store.
-  Read `./pipe settings slot_allocator.presence.afk_min` and
-  `./pipe settings slot_allocator.conductor_window.cap_n`.
+- A station fails: launch a live fixer at once as a detached worker (`detached_helper.py launch --direct`) on the
+  game in view. A subagent holds this window from its restart. Name in its brief the game and `--despite-hold "the
+  user's walk"` for its claim. Stay with the user and read the fixer's findings as they come. Explore, change, deploy
+  and look together. File no ticket until there is more than a problem. Record and land after the user sees the fix
+  work.
 
 ## After the walk
 - Run `./pipe on game:ArchBig --why "walk over"` (or the game you held).
