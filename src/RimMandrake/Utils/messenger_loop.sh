@@ -23,7 +23,14 @@ while true; do
     echo "[messenger_loop] install-home failed: the old home (role and guard) stands. $out"
   fi
   t0=$SECONDS
-  if [ "$#" -gt 1 ] && _store_vals="$(python3 "$here/../rimflow/seat_model.py" values --seat messenger 2>/dev/null)" && [ -n "$_store_vals" ]; then
+  if [ "$#" -gt 1 ]; then
+    _store_vals="$(python3 "$here/../rimflow/seat_model.py" values --seat messenger)"
+    _sm_rc=$?
+    if [ "$_sm_rc" -ne 0 ] || [ -z "$_store_vals" ]; then
+      echo "[messenger_loop] control store unreadable for seat messenger (exit $_sm_rc); refusing to launch with stale model" >&2
+      [ "$_sm_rc" -ne 0 ] && exit "$_sm_rc"
+      exit 3
+    fi
     IFS=$'\t' read -r _sm_model _sm_effort <<< "$_store_vals"
     _cmd=()
     _skip=""

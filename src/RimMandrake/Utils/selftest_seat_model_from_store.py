@@ -154,6 +154,22 @@ def t_pipe_model_sets_seat_model_and_effort_fast_no_commit():
     check(rc5 == 0 and "claude-fable-5-2" in out5 and "high" in out5,
           "read-only ./pipe model conductor prints current model and effort", (rc5, out5))
 
+    # Resetting seats with 'default' restores each seat's shipped defaults (both positional and --effort)
+    rc6, out6, dt6 = _run_pipe(db, "model", "messenger", "default", "default", "--why", "reset messenger defaults")
+    check(rc6 == 0 and dt6 < 1.0, "./pipe model messenger default default exits 0 under 1 s (%.3f s)" % dt6, (rc6, out6))
+    got6 = SM.read_seat("messenger", p=db)
+    check(got6["model"] == "sonnet" and got6["effort"] == "low",
+          "messenger default default restores shipped sonnet / low", got6)
+    rc7, out7, dt7 = _run_pipe(db, "model", "conductor", "sonnet", "low", "--why", "move off conductor defaults")
+    check(rc7 == 0 and dt7 < 1.0, "move conductor off defaults under 1 s (%.3f s)" % dt7, (rc7, out7))
+    rc8, out8, dt8 = _run_pipe(db, "model", "conductor", "default", "--effort", "default",
+                               "--why", "reset conductor defaults")
+    check(rc8 == 0 and dt8 < 1.0, "./pipe model conductor default --effort default exits 0 under 1 s (%.3f s)" % dt8,
+          (rc8, out8))
+    got8 = SM.read_seat("conductor", p=db)
+    check(got8["model"] == "claude-fable-5-2" and got8["effort"] == "medium",
+          "conductor default --effort default restores shipped claude-fable-5-2 / medium", got8)
+
     head_after = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"],
                                 capture_output=True, text=True, check=True).stdout.strip()
     status_after = subprocess.run(["git", "-C", REPO, "status", "--porcelain"],
@@ -340,6 +356,28 @@ def t_unreadable_store_fails_closed_at_launch():
         check(rs.returncode != 0 and not os.path.exists(sl_out) and bool((rs.stderr or "").strip()),
               "seat_loop.sh fails closed on %s store without launching stale model" % label,
               (rs.returncode, os.path.exists(sl_out), rs.stderr))
+
+        ml_home = os.path.join(TMP, "ml_bad_home_%s" % label)
+        os.makedirs(os.path.join(ml_home, ".claude"), exist_ok=True)
+        with open(os.path.join(ml_home, ".claude", "settings.json"), "w", encoding="utf-8") as fh:
+            json.dump({"hooks": {}}, fh)
+        ml_claude = os.path.join(TMP, "ml_bad_claude_%s.json" % label)
+        with open(ml_claude, "w", encoding="utf-8") as fh:
+            json.dump({"projects": {}}, fh)
+        ml_out = os.path.join(TMP, "ml_bad_%s.txt" % label)
+        ml_stub = os.path.join(TMP, "ml_bad_%s_stub.sh" % label)
+        with open(ml_stub, "w", encoding="utf-8") as fh:
+            fh.write("#!/usr/bin/env bash\nprintf '%%s\\n' \"$@\" > %s\nexit 143\n" % ml_out)
+        os.chmod(ml_stub, 0o755)
+        ml_loop = os.path.join(REPO, "src", "RimMandrake", "Utils", "messenger_loop.sh")
+        ml_env = dict(os.environ, RM_CONTROL_DB=bad_path, MESSENGER_HOME=ml_home,
+                      MESSENGER_CLAUDE_JSON=ml_claude, SHELL="/bin/false")
+        rm = subprocess.run(["bash", ml_loop, ml_stub, "--name", "MESSENGER", "--model", "sonnet",
+                             "--effort", "low", "--remote-control", "MESSENGER"],
+                            cwd=REPO, env=ml_env, capture_output=True, text=True, timeout=15)
+        check(rm.returncode != 0 and not os.path.exists(ml_out) and bool((rm.stderr or "").strip()),
+              "messenger_loop.sh fails closed on %s store without launching stale model" % label,
+              (rm.returncode, os.path.exists(ml_out), rm.stderr))
 
     # Unmigrated seat-window-models rows: every reader stops with SettingMissing (no fallback to a default).
     unmigrated = os.path.join(TMP, "unmigrated_seat_models.db")
