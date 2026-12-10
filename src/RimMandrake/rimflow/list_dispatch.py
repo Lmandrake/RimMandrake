@@ -63,7 +63,9 @@ oldest item that another waits on, then oldest filing, one decision:
   stopped         a run ended on its own merits and the check fails with no named next act, or after max_runs_per_item
                   such runs, or a launch refused for its form: a Needs Conductor line, once
   system_wait     the last run died of a cause outside the work, or max_never_started launches in a row never started:
-                  nothing is spent (failure_class), the next launch waits SYSTEM_WAIT_S
+                  nothing is spent (failure_class), the next launch waits SYSTEM_WAIT_S; or its check cannot run
+                  because it names a file that this runner clone holds absent at the last-verified pointer
+                  (verified_pointer.held_absent): it waits for the tip check, never blind, never a repair run
   disabled | pipeline_paused | account_hold | chain_stop | machine_load | slots_full | pool_full   the gates
                   machine_load: the larger of the 1 and 5 minute load averages is at or over machine_load_per_core times
                   the cores: nothing launches on this machine, own slots included (a host with room still takes it); a
@@ -2143,6 +2145,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("in_bundle" if run.get("bundle") else "live", "its check is unmeasured (%s), but %s works it"
                     % (_one(it.get("out") or verdict, 120), "the live work bundle %s" % run["bundle"]
                        if run.get("bundle") else ", ".join(run["live"])))
+                continue
+            ph = it.get("pointer_held")
+            if ph:      # the check is sound; the runner clone runs the pointer's code, which lacks the file it names
+                put("system_wait", "its check names %s, which this runner clone holds absent at the last-verified "
+                    "pointer %s (code the tip check has not passed yet): it reads again when the pointer passes it, "
+                    "not a fault of the check" % (ph.get("path"), str(ph.get("pointer") or "unknown")[:10]))
                 continue
             if not waits_for_game(it):
                 # one item's check that cannot look: blind for its first ticks (a file or an event that lands minutes
@@ -4495,6 +4503,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         if above:
             d["chain_taken_above"] = above
         d["clone_exists"] = _clone_exists(iid)
+    mark_pointer_held(ordered, root)
     live = None if runs is None else sum(len(r["live"]) for r in runs.values())
     load = load_now()
     block_wait = block_wait_scan(w, open_, op, now)
@@ -4722,6 +4731,51 @@ def waits_for_game(it):
     it = it if isinstance(it, dict) else {}
     return (it.get("needs") in GAME_NEEDS and it.get("verdict") == "unmeasured"
             and str(it.get("out") or "").startswith("exit 2 "))
+
+
+# A check whose file the runner clone holds back (OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK_WTHJ, 2026-12-10
+# 20:31Z to 21:06Z): the runner clone runs the last-verified pointer's code, so a file that landed after the pointer is
+# absent there. A check naming it exits 2 ("can't open file") though nothing is wrong with the check. At least eight items read
+# blind and rang LIST_GATE_BLIND while the pointer stood at b8c434fe05. A missing file the pointer does not hold stays blind.
+MISSING_FILE_RX = re.compile(r"can't open file '([^']+)'|No such file or directory: '([^']+)'"
+                             r"|([^\s:'\"]+): No such file or directory")
+
+
+def _missing_paths(out, root):
+    """-> the repo-relative paths that a check's output says are missing (absolute paths outside `root` left out)."""
+    found = []
+    for m in MISSING_FILE_RX.finditer(str(out or "")):
+        p = next(g for g in m.groups() if g)
+        if os.path.isabs(p):
+            rel = os.path.relpath(p, root)
+            if rel.startswith(".."):
+                continue
+            p = rel
+        p = os.path.normpath(p)
+        if p not in found:
+            found.append(p)
+    return found
+
+
+def mark_pointer_held(ordered, root, held_absent=None):
+    """Set d["pointer_held"] = {"path", "pointer"} on each unmeasured check whose missing file this runner clone holds
+    absent at the last-verified pointer. One read of the overlay record for the whole tick; an unreadable record marks
+    nothing (the row stays blind and the alarm names it)."""
+    want = {iid: _missing_paths(d.get("out"), root) for iid, d in (ordered or {}).items()
+            if isinstance(d, dict) and d.get("verdict") == "unmeasured"}
+    paths = sorted({p for ps in want.values() for p in ps})
+    if not paths:
+        return
+    if held_absent is None:
+        from verified_pointer import held_absent
+    try:
+        held, pointer = held_absent(root, paths)
+    except Exception:  # noqa: BLE001 - an unread overlay holds nothing back: the row reads blind, as before
+        return
+    for iid, ps in want.items():
+        hit = next((p for p in ps if p in held), None)
+        if hit:
+            ordered[iid]["pointer_held"] = {"path": hit, "pointer": pointer}
 
 
 def games_wanted(ordered):

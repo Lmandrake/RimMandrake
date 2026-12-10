@@ -450,6 +450,16 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   item RELAPSE_MATURATION_FIX_DIED_TWICE. `maturation.list_gate_blind_passes` rang in six episodes on 2026-11-26 and
   27, each a new reason why one item's check could not look; each was fixed by hand after an Operations read, and the
   incident `maturation-20261121225203` was tamed after two relapses.
+- **a-check-on-code-the-pointer-holds-back-waits-for-the-pointer.** An unmeasured check whose output names a missing
+  file (`can't open file '<path>'`, `No such file or directory`) that this runner clone holds absent at the
+  last-verified pointer (`verified_pointer.held_absent`: the overlay record lists the path as absent at the pointer and
+  the file is absent on disk) carries `pointer_held` from `mark_pointer_held` in `gather`. Its row reads `system_wait`,
+  naming the path and the pointer, with no `could_not_look` and no `check_blind`: `blind_hold` does not count it and no
+  repair run starts, because the check is sound and the code it runs waits for the tip check. A missing file that the
+  pointer does not hold, or an overlay record that cannot be read, stays `blind`. Why: on 2026-12-10 from 20:31Z to
+  21:06Z the pointer stood at b8c434fe05 while `visit_fix_reads.py` and its selftest landed at 55753b6c06; at least eight
+  items' checks named them, read blind and rang `LIST_GATE_BLIND` at 4 passes on
+  `OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK_WTHJ`.
 - **the-judge-filter-reads-the-ask-against-now.** `judge_facts(ask, root)`: stale when the ask names repo paths and
   every one is gone from `root`; an ask that names one path of now, or none, is not stale by program (the judge's own
   step 1 reads it against now). live when the ask names in-game captures, a screenshot, a live game or "on this build".

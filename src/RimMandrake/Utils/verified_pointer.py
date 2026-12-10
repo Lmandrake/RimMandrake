@@ -264,6 +264,22 @@ def laid_paths(repo):
     return {p for p, entries in _owned_entries(doc).items() if _matches(_file_entry(repo, p), entries)}
 
 
+def held_absent(repo, paths):
+    """-> (the paths of `paths` that a runner clone holds absent because they are absent at the pointer, the pointer's
+    sha), or (set(), None) when no overlay is laid or its record cannot be read. A check that names such a path cannot
+    run on this clone until the tip check passes a commit that has it: list_dispatch reads that as a wait for the
+    pointer, not as a fault of the check (OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK_WTHJ, 2026-12-10)."""
+    try:
+        doc, why = _read_json(_overlay_path(repo))
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        return set(), None
+    if why or not doc:
+        return set(), None
+    owned = _owned_entries(doc)
+    held = {p for p in paths if p in owned and _file_entry(repo, p) is None and _matches(None, owned[p])}
+    return held, doc.get("pointer")
+
+
 def describe_overlay(repo):
     """-> (info, None) or (None, cause) for `verified_pointer.py show`.
     info = {"pointer": str | None, "head": str | None, "paths": [(rel_path, status_tag), ...]}.

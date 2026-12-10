@@ -2284,6 +2284,55 @@ def t_a_live_check_with_no_game_takes_a_free_game_or_waits():
         "a row that takes a game is its own run, never in a bundle that may run on a host (%s)" % grows)
 
 
+def t_a_check_on_code_the_pointer_holds_back_waits_for_the_pointer():
+    # OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK_WTHJ, episode of 2026-12-10 20:31Z to 21:06Z: the runner clone
+    # (/home/mandrake/rm/dispatch) runs the last-verified pointer's code (verified_pointer.py, the owner's card of
+    # 2026-12-04 "Land first, pointer guards"). The pointer stood at b8c434fe05 (19:23Z); visit_fix_reads.py and its
+    # selftest landed at 55753b6c06 (20:00Z), so the runner held both absent. At least eight items' checks named them, exited 2
+    # ("can't open file"), read blind and rang LIST_GATE_BLIND at 4 passes, though no check had a fault: the code was
+    # waiting for the tip check. Such a row reads system_wait (a cause outside the work), never blind and never a repair run.
+    import verified_pointer as VP
+    root = tempfile.mkdtemp(prefix="ld_pointer_")
+    import subprocess as sp
+    sp.run(["git", "init", "-q", root], check=True)
+    os.makedirs(os.path.join(root, "src", "R"), exist_ok=True)
+    open(os.path.join(root, "src", "R", "old.py"), "w").write("x = 1\n")
+    gd = sp.run(["git", "-C", root, "rev-parse", "--absolute-git-dir"], capture_output=True, text=True).stdout.strip()
+    json.dump({"pointer": "b8c434fe05", "head": "55753b6c06", "paths": {
+        "src/R/new.py": {"h": "aaaa", "mode": None, "p": None},
+        "src/R/old.py": {"h": "bbbb", "mode": "100644", "p": "cccc"}}},
+        open(os.path.join(gd, VP.OVERLAY_FILE), "w"))
+    held, ptr = VP.held_absent(root, ["src/R/new.py", "src/R/old.py", "src/R/other.py"])
+    chk(lambda: held == {"src/R/new.py"} and ptr == "b8c434fe05",
+        "held_absent names only a path the overlay holds absent at the pointer (%s, %s)" % (held, ptr))
+    os.makedirs(os.path.join(root, "src", "R"), exist_ok=True)
+    plain = tempfile.mkdtemp(prefix="ld_plain_")
+    sp.run(["git", "init", "-q", plain], check=True)
+    chk(lambda: VP.held_absent(plain, ["src/R/new.py"]) == (set(), None), "a clone with no overlay holds nothing absent")
+    out = ("exit 2 (only 0 holds and 1 fails)\npython3: can't open file '%s/src/R/new.py': [Errno 2] No such file or "
+           "directory" % root)
+    other = out.replace("new.py", "other.py")
+    items = {"A": it(verdict="unmeasured", out=out), "B": it(verdict="unmeasured", out=other),
+             "C": it(verdict="fails", out=out), "D": it(verdict="unmeasured",
+                                                        out="exit 2 (only 0 holds and 1 fails)\nsrc/R/new.py: No such file or directory")}
+    LD().mark_pointer_held(items, root)
+    chk(lambda: items["A"].get("pointer_held", {}).get("path") == "src/R/new.py"
+        and items["A"]["pointer_held"].get("pointer") == "b8c434fe05" and "pointer_held" not in items["B"]
+        and "pointer_held" not in items["C"] and items["D"].get("pointer_held", {}).get("path") == "src/R/new.py",
+        "mark_pointer_held marks an unmeasured check whose missing file the pointer holds absent, and only that (%s)"
+        % {k: v.get("pointer_held") for k, v in items.items()})
+    rows, launches, _ = run({"A": items["A"]}, st={"items": {"A": {"blind_n": 2}}}, cfg=dict(CFG, blind_repair_passes=3))
+    r = rows["A"]
+    chk(lambda: r["decision"] == "system_wait" and launches == [] and not r.get("could_not_look")
+        and not r.get("check_blind") and "src/R/new.py" in r["why"] and "b8c434fe05" in r["why"],
+        "a check on code the pointer holds back waits for the pointer: system_wait, no repair run, not blind (%s)" % r)
+    bh = LD().blind_hold({"passes": 3}, list(rows.values()), NOW)
+    chk(lambda: bh["passes"] == 0, "a row that waits for the pointer is no could-not-look hold (%s)" % bh)
+    rows, launches, _ = run({"B": items["B"]})
+    chk(lambda: rows["B"]["decision"] == "blind" and rows["B"].get("could_not_look"),
+        "a missing file that the pointer does not hold stays blind: a fault of the check (%s)" % rows["B"])
+
+
 def t_a_check_that_stays_blind_gets_a_repair_run():
     # RELAPSE_MATURATION_FIX_DIED_TWICE: maturation.list_gate_blind_passes rang in six episodes on 2026-11-26 and 27,
     # each a new reason why one item's check could not look (a PATH, an unlanded file, a live bundle, no game, a bridge
@@ -3477,6 +3526,7 @@ def main():
               t_the_judge_filter_reads_the_ask_against_now,
               t_a_live_check_with_no_game_takes_a_free_game_or_waits,
               t_a_check_that_stays_blind_gets_a_repair_run,
+              t_a_check_on_code_the_pointer_holds_back_waits_for_the_pointer,
               t_the_code_review_pause_holds_every_review_ticket,
               t_the_code_review_pause_holds_a_review_by_what_it_is,
               t_the_shipped_pause_names_the_three_kinds_and_only_them,
