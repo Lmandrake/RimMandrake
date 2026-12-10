@@ -1,12 +1,13 @@
 # WB-game-mod-settings-20261210-092214
 
-State: working. 1 member.
+State: done. 1 member, 1 closed.
 
-- `SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST`: class REAL (one live criterion left). A1 holds (selftest_settings_kit.py and
-  selftest_settings_screens.py PASS 2026-12-10; GSS both tabs and Pyrelands wired). A2 validated 2026-10-24. A3 (Reset all
-  asks, Go back is a no-op, Confirm resets both GSS tabs) had no live reading for the Overhead tab. Shaped (3 parts,
-  93feed89bd). Instrument landed at c67693aa55: `src/RimMandrake/GimmeSomeSlack/live_probes/gss_reset_all_live.py` and its
-  fake-bridge selftest `selftest_gss_reset_all_live.py` (planted faults read red). Lane job J20261210T094101Z-9f80f3
-  (mods__base, GimmeSomeSlack deployed) submitted from the Archmagi scratch clone ~/rm/scratch/UNKNOWN/skit-a3-slim.
+- `SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST`: done 2026-12-10 (validated -> done at the built sha 5d0b1adbe8). A1: the kit
+  and screens selftests PASS, GSS and Pyrelands DLL stamps MATCH. A2 live: testq J20261210T100345Z-d83ca1
+  (settings_kit_greying_live.py, GSS and Pyrelands: click live with master on, inert with master off, value kept) and a
+  fresh rm-judge on the four captures (gss=PASS, pyrelands=PASS). A3 live: testq J20261210T094618Z-4fa9aa
+  (gss_reset_all_live.py, both GSS tabs: asks, Go back no change, Confirm resets all 51 settings). Instruments landed at
+  c67693aa55 and 919a7c33f1 with fake-bridge selftests; fresh-reader repairs 5d0b1adbe8 (verify the active tab) and
+  5cf4f4599b (capture folder made first); polish e98b4fc020.
 
-Next: read the job's result; on PASS record verify --criterion A3 and close.
+Next: nothing in this bundle.
