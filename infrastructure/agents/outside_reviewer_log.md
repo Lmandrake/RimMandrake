@@ -8414,3 +8414,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC f1d4c12cd`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2414 matched`: `design/specs/2026-12-10-building-art-sheet/boundary.md`, `design/specs/2026-12-10-delta-rerun-cause/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-delta-rerun-cause.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 digest bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE delta-rerun-cause (2 files)   Thu Dec 10 11:57:44 PST 2026
+- files: design/specs/2026-12-10-delta-rerun-cause/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-10-delta-rerun-cause.boundary.md.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-10-delta-rerun-cause/boundary.md` and `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-delta-rerun-cause.boundary.md.json` whole alongside `src/RimMandrake/rimflow/selftest_visit_delta_rerun.py` (4/4 PASS, RC=0), `src/RimMandrake/rimflow/build_match.py` (`compare`, `judge_row`, `main`), and `src/RimMandrake/rimflow/maturation.py` (`ingame_brief_text`). Verified `boundary_check.py` covers `4 of 4` promises (RC=0), `code_review_status.py check` reads CLEAN on both `build_match.py` and `maturation.py` (RC=0), `shared_lists.read_boundary_pages()` reads the row cleanly with no twin (`451` rows), and the filename matches `shared_lists.row_name`. Marked both files clean at `2e3094e2f53` (`RESULT: 2 left of 2414 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
