@@ -792,6 +792,17 @@ def t_superseded_item_lifts_whole_job_stop():
            "while item is open, whole_job_failed stop stays (dec=%r sends=%d)"
            % (rd_open["mods"]["FlowWorks"].get("decision"), len(world["whole_sends"])))
 
+        # Tick 4b: unreadable ledger -> fail closed, stop stays
+        def boom(_ids):
+            raise OSError("ledger unreadable in test")
+
+        fx["ended"] = boom
+        rd_unr = run_tick(apply=True, at=800)
+        ok(rd_unr["mods"]["FlowWorks"]["decision"] == "stopped" and len(world["whole_sends"]) == 2,
+           "when ledger cannot be read, whole_job_failed stop stays (dec=%r sends=%d)"
+           % (rd_unr["mods"]["FlowWorks"].get("decision"), len(world["whole_sends"])))
+        fx["ended"] = lambda ids: set(ids) & ended_ids
+
         # Tick 5: item superseded/done/dropped -> lifts stop and sends fresh whole job without Claude fallback
         ended_ids.add(item)
         rd_lift = run_tick(apply=True, at=850)
@@ -829,9 +840,37 @@ def t_readiness_row_reads_whole_job_stop():
         ok(row_sup["status"] == "lifts_next_tick" and row_sup["item_ended"] is True and item in row_sup["markdown_row"],
            "readiness_stop_row marks ended whole_job_failed stop lifts_next_tick (got %r)" % (row_sup,))
 
+        def boom(_ids):
+            raise OSError("ledger unreadable in test")
+
+        row_unr = MD.readiness_stop_row("FlowWorks", root=root, state_path=sp, fx={"ended": boom})
+        ok(row_unr["status"] == "could_not_look" and "COULD NOT LOOK" in row_unr["reading"],
+           "readiness_stop_row marks unreadable ledger could_not_look (got %r)" % (row_unr,))
+
         row_missing = MD.readiness_stop_row("FlowWorks", root=root, state_path=os.path.join(root, "absent_state.json"))
         ok(row_missing["status"] == "could_not_look" and "COULD NOT LOOK" in row_missing["reading"],
            "readiness_stop_row marks absent state.json could_not_look (got %r)" % (row_missing,))
+
+        row_clear = MD.readiness_stop_row("Pyrelands", root=root, state_path=sp)
+        ok(row_clear["status"] == "clear" and row_clear["stopped"] is False,
+           "readiness_stop_row marks clear when no stop stands (got %r)" % (row_clear,))
+
+        # Parked mods surface the standing stop in both held_rows (`pipe off`) and paused_rows (mod paused alone)
+        base, world, fx, run_tick = make_harness(root, sd, clog, mods=("FlowWorks",), autonomy=False)
+        C.switch("mod:FlowWorks", True, "parked for test", p=db, now=CLOCK)
+        rd_held = run_tick(apply=False, at=10)
+        held_row = rd_held["mods"]["FlowWorks"]
+        ok(held_row.get("decision") == "owner_hold" and isinstance(held_row.get("stopped"), dict)
+           and held_row["stopped"].get("item") == item and "standing stop:" in str(held_row.get("status") or ""),
+           "held_rows surfaces standing stop on a parked mod (got %r)" % (held_row,))
+        C.switch("mod:FlowWorks", False, "unpark for paused_rows test", p=db, now=CLOCK + 15)
+
+        fx["pause"] = lambda _t: {"mods": {"FlowWorks": {"why": "paused alone for test", "by": "BENCH", "at": CLOCK}}}
+        rd_paused = run_tick(apply=False, at=20)
+        paused_row = rd_paused["mods"]["FlowWorks"]
+        ok(paused_row.get("decision") == "pipeline_paused" and isinstance(paused_row.get("stopped"), dict)
+           and paused_row["stopped"].get("item") == item and "standing stop:" in str(paused_row.get("status") or ""),
+           "paused_rows surfaces standing stop on a paused mod (got %r)" % (paused_row,))
 
         # CLI `maturation_dispatch.py readiness FlowWorks --json` outputs the same row
         os.environ["RM_MATURATION_DISPATCH_DIR"] = sd
