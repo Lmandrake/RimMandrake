@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "76af4da6994e1a712b95976f57b722363605d581b002ede02682af6efb14387f",
+  "body_sha256": "223aabced5388b8c6a88374828489d3973b41950a1dec522419b0f851195c85b",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
-   "DISPATCH": 115250,
+   "DISPATCH": 115592,
    "HOLDER.run-1794816885": 928,
    "HOLDER.run-1794848129": 1121,
    "HOLDER.run-1794861652": 2822,
@@ -1914,7 +1914,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2203,
+  "events": 2204,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8306,7 +8306,7 @@
   ],
   "spend_tokens": 45401435,
   "spend_usd": 78.9355,
-  "stage": "blind_challenge",
+  "stage": "in_game",
   "superseded": [],
   "tests": [
    {

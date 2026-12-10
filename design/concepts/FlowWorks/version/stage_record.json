@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.2.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-09T19:24:43-08:00",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-09T19:34:41-08:00",
   "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
@@ -158,6 +158,30 @@
         "judge_certificate"
       ],
       "round_not_opened": "the version's blind round is complete (cycle 2; the stage was left forward at 2026-12-06T18:32:06-08:00): a re-entry opens no new round (his card of 2026-11-29, one round per version)"
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-09T19:34:41-08:00",
+      "by": "RUNNER",
+      "why": "Blind challenge complete: blind cycle 2: exit met (the version's blind round is complete (cycle 2; the stage was left forward at 2026-12-06T18:32:06-08:00): a re-entry opens no new round (his card of 2026-11-29, one round per version))",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 690ca0029980: blind cycle 2: exit met (the version's blind round is complete (cycle 2; the stage was left forward at 2026-12-06T18:32:06-08:00): a re-entry opens no new round (his card of 2026-11-29, one round per version))",
+        "card": "blind_challenge",
+        "card_by": "program",
+        "card_commit": "690ca0029980c87a36e3d09e33a108aa5b1293ed"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "judge_certificate"
+      ]
     }
   ],
   "cards": {
@@ -167,6 +191,14 @@
       "commit": "bb37fd3225aab4491203b548a7032b5e58027285",
       "at": "2026-12-10T03:23:37Z",
       "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949, which goes on",
+      "version": "0.2.0"
+    },
+    "blind_challenge": {
+      "card": "blind_challenge",
+      "by": "program",
+      "commit": "690ca0029980c87a36e3d09e33a108aa5b1293ed",
+      "at": "2026-12-10T03:33:44Z",
+      "why": "blind cycle 2: exit met (the version's blind round is complete (cycle 2; the stage was left forward at 2026-12-06T18:32:06-08:00): a re-entry opens no new round (his card of 2026-11-29, one round per version))",
       "version": "0.2.0"
     }
   }
