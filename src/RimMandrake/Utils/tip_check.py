@@ -4,9 +4,9 @@ budget of TIP_BUDGET_S; a green pass moves the pointer; a new red holds it, rais
 and offers the revert.
 
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
-tip_check_red_holds_the_pointer, tip_check_starts_the_pointer, tip_check_fits_its_budget,
-tip_check_drains_a_large_cut_set_in_budget, tip_check_moves_the_pointer_to_the_commit_before_a_break,
-tip_check_rescues_a_held_pointer_at_once). Items
+tip_check_red_holds_the_pointer, tip_check_does_not_reopen_for_stale_tip, tip_check_starts_the_pointer,
+tip_check_fits_its_budget, tip_check_drains_a_large_cut_set_in_budget,
+tip_check_moves_the_pointer_to_the_commit_before_a_break, tip_check_rescues_a_held_pointer_at_once). Items
 RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR and
 RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE. Unit: rm-tip-check.{service,timer}.
 
@@ -86,12 +86,13 @@ class TicketNotFiled(RuntimeError):
     """The fix ticket of a red check could not be filed; the next run files it again."""
 
 
-def ticket(top, test, text, say=print):
+def ticket(top, test, text, say=print, tip=None):
     """The one fix ticket of a red check, a fixed name per check: spawn it, or note the red on it when it exists
-    (a closed one is reopened first). The alarm of a NEW red calls it, and so does a red already red on main
-    (tip_check_red_on_main_files_its_fix_ticket), so that no window has to notice a red for its repair to start.
-    -> True when the ticket was filed or noted, False when this is a selftest or not the door's clone; raises TicketNotFiled when the
-    filing failed (the next run files it again)."""
+    (a closed one is reopened first, unless `tip` strictly predates its closing fix commit). The alarm of a NEW red
+    calls it, and so does a red already red on main (tip_check_red_on_main_files_its_fix_ticket), so that no window has
+    to notice a red for its repair to start.
+    -> True when the ticket was filed or noted, False when skipped as stale, this is a selftest or not the door's clone;
+    raises TicketNotFiled when the filing failed (the next run files it again)."""
     if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
         return False
     sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
@@ -104,19 +105,30 @@ def ticket(top, test, text, say=print):
                            timeout=P.GIT_TIMEOUT_S)
         return r.returncode, r.stdout + r.stderr
     try:
+        st, csha = item_record(item)
         with open(os.path.join(top, "src", "RimMandrake", "Utils", "ops_watch_rules.json")) as fh:
             parent = json.load(fh)["alarm"]["parent"]
-        file_fix(run_cli, item, test, text, parent, say=say)
+        return file_fix(run_cli, item, test, text, parent, state=lambda _iid: st, say=say,
+                        tip=tip, closed_sha=csha, is_ancestor=lambda a, b: _strict_ancestor(top, a, b))
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
         say("tip_check: the ticket %s could not be filed: %s" % (item, e))
         raise TicketNotFiled(str(e)) from e
-    return True
 
 
-def alarm(top, test, why, revert, say=print):
-    """incident.signal tip:red:<test>, then the one fix ticket (spawn, or a note on it when it exists). -> why the
-    alarm could not be recorded, or None."""
+def alarm(top, test, why, revert, say=print, tip=None):
+    """incident.signal tip:red:<test>, then the one fix ticket (spawn, or a note on it when it exists). When `tip`
+    strictly predates the closing fix commit of that check's closed ticket (tip_check_does_not_reopen_for_stale_tip),
+    skip the incident and the reopen so a stale pinned pass never charges a landed fix a false death. -> why the alarm
+    could not be recorded, or None."""
     if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
+        return None
+    item = fix_item(test)
+    csha, rwhy = _predates_close(top, item, tip)
+    if rwhy:
+        say("tip_check: %s; proceeding with alarm" % rwhy)
+    elif csha:
+        say("tip_check: skipped alarm and reopen of %s: red at %s predates closing fix %s"
+            % (item, str(tip)[:12], str(csha)[:12]))
         return None
     sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
     import incident
@@ -126,7 +138,7 @@ def alarm(top, test, why, revert, say=print):
     except (OSError, RuntimeError, ValueError) as e:
         return "could not record the tip check incident for %s: %s" % (test, e)
     try:
-        ticket(top, test, text, say=say)
+        ticket(top, test, text, say=say, tip=tip)
     except TicketNotFiled:
         pass        # said by ticket(); the incident is recorded, and the check stays alarmed for the next run
     return None
@@ -135,28 +147,71 @@ def alarm(top, test, why, revert, say=print):
 REOPEN_STATES = ("done", "built", "validated")     # a closed fix: a red on it again reopens it (overmeasure's rule)
 
 
-def item_state(iid):
-    """-> the ledger state of an item, or None when it is not filed."""
+def item_record(iid):
+    """-> (state, fix_sha) of an item in the ledger, or (None, None) when not filed."""
     sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
     import model
     it = model.replay(model.read()).items.get(iid)
-    return getattr(it, "state", None) if it else None
+    return (getattr(it, "state", None), model.current_sha(it)) if it else (None, None)
 
 
-def file_fix(cli, item, test, text, parent, state=item_state, say=print):
+def item_state(iid):
+    """-> the ledger state of an item, or None when it is not filed."""
+    return item_record(iid)[0]
+
+
+def _strict_ancestor(top, older, newer):
+    """-> True only when both commits resolve in `top`, differ, and `older` is an ancestor of `newer`."""
+    if not (top and older and newer):
+        return False
+    r1 = P.run(top, "rev-parse", "--verify", str(older) + "^{commit}", check=False)
+    r2 = P.run(top, "rev-parse", "--verify", str(newer) + "^{commit}", check=False)
+    s1, s2 = (r1.stdout or "").strip(), (r2.stdout or "").strip()
+    if r1.returncode or r2.returncode or not s1 or not s2 or s1 == s2:
+        return False
+    return P.run(top, "merge-base", "--is-ancestor", s1, s2, check=False).returncode == 0
+
+
+def _predates_close(top, item, tip, record=item_record, is_ancestor=None):
+    """-> (closing_sha, None) when `item` is closed (REOPEN_STATES) at a commit strictly after `tip`,
+    (None, None) when it does not predate a closing fix, or (None, why) when the ledger could not be read."""
+    if not tip:
+        return None, None
+    try:
+        st, csha = record(item)
+    except (OSError, ValueError) as e:
+        return None, "the ledger record of %s could not be read: %s" % (item, e)
+    if st not in REOPEN_STATES or not csha:
+        return None, None
+    anc = is_ancestor or (lambda a, b: _strict_ancestor(top, a, b))
+    return (csha, None) if anc(tip, csha) else (None, None)
+
+
+def file_fix(cli, item, test, text, parent, state=item_state, say=print, *,
+             tip=None, closed_sha=None, is_ancestor=None):
     """The one fix ticket of a red check: spawn it; when it exists, note the red on it, and when it is closed, reopen it
-    first (`rimflow live --result broken`), because a note on a done item reaches no worker. cli(*argv) -> (rc, out)."""
+    first (`rimflow live --result broken`), because a note on a done item reaches no worker. When `tip` strictly predates
+    the closing fix commit of a closed ticket, skip the reopen and note so a stale pinned pass never charges a landed fix
+    a false death. cli(*argv) -> (rc, out). -> True when filed or noted, False when skipped as stale."""
+    st = state(item)
+    if st in REOPEN_STATES and tip and closed_sha is not None:
+        csha = closed_sha(item) if callable(closed_sha) else closed_sha
+        if csha and is_ancestor is not None and is_ancestor(tip, csha):
+            say("tip_check: skipped reopen of %s: red at %s predates closing fix %s"
+                % (item, str(tip)[:12], str(csha)[:12]))
+            return False
     rc, out = cli("spawn", "--from", parent, "--name", item, "--for", "BENCH", "--kind", "alarm", "--needs", "offline",
                   "--title", "Tip check red on main: %s" % test, "--why", text[:1500],   # cut-ok: the alarm's reason line
                   "--publish")
     if rc and ("already" in out or "exists" in out):
-        if state(item) in REOPEN_STATES:
+        if st in REOPEN_STATES:
             rc, out = cli("live", item, "--result", "broken",
                           "--detail", ("red again on the tip check: " + text)[:300])    # cut-ok: a detail line
             say("tip_check: reopened %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
         note = "red again on the tip check: " + text[:1500]     # cut-ok: the alarm's reason line
         rc, out = cli("note", item, "--text", note, "--publish")
     say("tip_check: ticket %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
+    return True
 
 
 CLEARED_PREFIX = "ops_watch: cleared at"     # rimflow model.CLEARED_NOTE: a RUNNER note with it is the alarm's clear reading
@@ -287,19 +342,28 @@ def start_rescue(top, root, test, item, pointer, first, run=None, log_path=None,
     return did
 
 
-def _rescue_held(top, root, state, newest, say, rescue_fn):
+def _rescue_held(top, root, state, newest, say, rescue_fn, tip=None):
     """Every new red that holds the pointer starts (or starts again) its fix run; an entry ends when its check is no
-    longer alarmed, is red on main, or the pointer reached the tip."""
+    longer alarmed, is red on main, or the pointer reached the tip. A red measured on a stale pinned tip that strictly
+    predates the ticket's closing fix commit starts no rescue."""
     pointer = VP.sha(root)
     held = state.setdefault("rescue", {})
     for t in (state.get("new_reds") or {}):
         if (held.get(t) or {}).get("pointer") != pointer:
             held[t] = {"pointer": pointer, "since": _now(), "first": True}
     alarmed, on_main = state.get("alarmed") or {}, state.get("reds_on_main") or {}
+    check_stale = bool(tip and not os.environ.get("RM_UNDER_SELFTEST")
+                       and P.holds_the_door(top) and P.kept_root(top) is not None)
     for t in list(held):
         if pointer == newest or t not in alarmed or t in on_main:
             held.pop(t)
             continue
+        if check_stale:
+            csha, rwhy = _predates_close(top, fix_item(t), tip)
+            if rwhy:
+                say("tip_check: %s; proceeding with rescue" % rwhy)
+            elif csha:
+                continue
         first = bool(held[t].pop("first", False))
         try:
             rescue_fn(top, root, t, fix_item(t), pointer, first, say=say)
@@ -555,7 +619,7 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
         state, _why = DRR._read_json(state_path)
         _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn, ticket_fn)
         if not reading["could_not_look"] and reading["newest"]:
-            _rescue_held(top, root, state, reading["newest"], say, rescue_fn)   # tip_check_rescues_a_held_pointer_at_once
+            _rescue_held(top, root, state, reading["newest"], say, rescue_fn, tip=reading.get("tip"))   # tip_check_rescues_a_held_pointer_at_once
         DRR._write_json(state_path, state)
         reading["seconds"] = round(time.monotonic() - t0, 1)
         DRR._write_json(os.path.join(state_dir, "reading.json"), reading)
@@ -745,7 +809,8 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                         # 03:37Z with no ticket: nobody noticed). The ticket stays until the check reads green (the clear).
                         try:
                             if ticket_fn(top, t, "red on the tip check at origin/main %s, already red on main: %s"
-                                         % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say):
+                                         % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say,
+                                         tip=tip):
                                 state["alarmed"][t] = fix_item(t)
                         except TicketNotFiled:
                             reading["unrecorded"].append(t)     # the check stays out of state.alarmed: the next run files it
@@ -756,7 +821,8 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                 reading["revert"][t] = revert
                 fails_line = " | ".join(P.red_reading(out) or ["no FAIL line"])
                 why = alarm_fn(top, t, "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
-                               % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line), revert)
+                               % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line), revert,
+                               say=say, tip=tip)
                 if why:
                     reading["unrecorded"].append(t)
                 else:

@@ -538,8 +538,8 @@ def run_tip(clone, alarms, tickets=None, refresh=None, **kwargs):
     tickets = [] if tickets is None else tickets
     with mock.patch.object(P, "full_head_tree", side_effect=lambda top, rev, **k: _checkout(top, rev)), \
             mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value=refresh or {}):
-        reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev: alarms.append((t, why, rev)),
-                             ticket_fn=lambda top, t, text, say=print: tickets.append((t, text)) or True, **kwargs)
+        reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev, **k: alarms.append((t, why, rev)),
+                             ticket_fn=lambda top, t, text, say=print, **k: tickets.append((t, text)) or True, **kwargs)
     return reading, out
 
 
@@ -1158,6 +1158,134 @@ def t_tip_check_reopens_a_closed_fix_ticket():
     TC.file_fix(lambda *a: (calls.append(a[0]) or (0, "filed")), "RIMMANDRAKE_FIX_TIP_CHECK_RED_X", "check_a.py",
                 "red on the tip", "PARENT", state=lambda iid: None, say=lambda *_: None)
     ok(calls == ["spawn"], "a new red files the ticket once: %s" % calls)
+
+
+def t_tip_check_does_not_reopen_for_stale_tip():
+    """tip_check_does_not_reopen_for_stale_tip: a pinned pass on an older tip that predates a closed ticket's fix commit
+    still holds the pointer, but never reopens the closed ticket, notes it, signals an incident or launches a rescue
+    (2026-12-09: RIMMANDRAKE_FIX_TIP_CHECK_RED_B55B68BB closed at 55d87e21cece, then pinned pass at 03486f5b2f0a
+    reopened it as outage 3). A red AT or AFTER the closing commit (including a 12-char short closed_sha) or on a
+    no-code close still reopens."""
+    rf = os.path.join(HERE, "..", "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import incident as INC
+    import model as M
+
+    item = TC.fix_item("check_a.py")
+
+    def setup_repo():
+        fresh_root()
+        _, clone = tip_fixture()
+        write(os.path.join(clone, "check_b.py"), "print('ok')\n")
+        write(os.path.join(clone, P.TREE_CHECKS), json.dumps(
+            {"checks": [{"test": t, "inputs": ["a.txt"]} for t in ("check_a.py", "check_b.py")]}))
+        write(os.path.join(clone, "src", "RimMandrake", "Utils", "ops_watch_rules.json"),
+              json.dumps({"alarm": {"parent": "PARENT"}}))
+        git(clone, "add", "-A")
+        git(clone, "commit", "-qm", "add second check and alarm parent")
+        git(clone, "push", "-q", "origin", "main")
+        first = git(clone, "rev-parse", "HEAD")
+        VP.write(first, ROOT)
+        return clone, first
+
+    def run_real_tip(clone, item_rec, refresh=None, fit_override=None):
+        signals, cli_calls, rescues = [], [], []
+        real_run = subprocess.run
+
+        def fake_subproc(argv, *a, **k):
+            if len(argv) >= 2 and str(argv[1]).endswith("cli.py"):
+                verb = argv[2]
+                cli_calls.append(verb)
+                if verb == "spawn":
+                    return types.SimpleNamespace(returncode=1, stdout="", stderr="item already exists\n")
+                return types.SimpleNamespace(returncode=0, stdout="ok\n", stderr="")
+            return real_run(argv, *a, **k)
+
+        env = dict(os.environ, PUBLISH_RM_ROOT=ROOT, PUBLISH_TIMING_LOG=os.path.join(TMP, "stale_tip_timing.jsonl"))
+        env.pop("RM_UNDER_SELFTEST", None)
+        fake_world = types.SimpleNamespace(items={item: item_rec} if item_rec is not None else {})
+        stack = contextlib.ExitStack()
+        with stack:
+            stack.enter_context(mock.patch.dict(os.environ, env, clear=True))
+            stack.enter_context(mock.patch.object(P, "full_head_tree",
+                                                  side_effect=lambda top, rev, **k: _checkout(top, rev)))
+            stack.enter_context(mock.patch.object(P, "RM_ROOT", ROOT))
+            stack.enter_context(mock.patch.object(P, "holds_the_door", return_value=True))
+            stack.enter_context(mock.patch.object(P, "kept_root", return_value=ROOT))
+            stack.enter_context(mock.patch.object(P, "refresh_reds", return_value=refresh or {}))
+            stack.enter_context(mock.patch.object(INC, "signal",
+                                                  side_effect=lambda cfg, subj, text, ts: signals.append((subj, text))))
+            stack.enter_context(mock.patch.object(M, "read", return_value=[]))
+            stack.enter_context(mock.patch.object(M, "replay", return_value=fake_world))
+            stack.enter_context(mock.patch.object(TC.subprocess, "run", side_effect=fake_subproc))
+            if fit_override is not None:
+                stack.enter_context(mock.patch.object(TC.TB, "fit", side_effect=fit_override))
+            reading, out = quiet(TC.check, clone, root=ROOT,
+                                 rescue_fn=lambda *a, **k: rescues.append(a))
+        return reading, out, signals, cli_calls, rescues
+
+    # 1. Exact incident: pinned pass at bad_pinned (strict ancestor of fix_sha) finishes after fix_sha closed the ticket.
+    clone, first = setup_repo()
+    bad_pinned = land(clone, "bad", "break check_a")
+    r1, _, _, _, _ = run_real_tip(
+        clone, None,
+        fit_override=lambda todo, *a, **k: (["check_b.py"], [t for t in todo if t != "check_b.py"]))
+    ok(r1["tip"] == bad_pinned and r1["ran"] == ["check_b.py"], "pass pins bad_pinned after check_b: %s" % r1)
+    fix_sha = land(clone, "good", "fix check_a")
+    closed_item = types.SimpleNamespace(state="done", closed_sha=fix_sha, built_sha=None)
+    r2, out2, sigs2, calls2, rescues2 = run_real_tip(clone, closed_item)
+    ok(r2["tip"] == bad_pinned and r2["newest"] == fix_sha, "second run finishes pinned bad_pinned: %s" % r2)
+    ok(VP.sha(ROOT) == first and not r2["moved"], "stale red still holds the pointer at first: %s" % VP.sha(ROOT))
+    ok("live" not in calls2 and "note" not in calls2,
+       "stale pinned red before closing fix does not reopen or note the closed ticket: %s" % calls2)
+    ok(not sigs2, "stale pinned red before closing fix signals no new incident: %s" % sigs2)
+    ok(not rescues2, "stale pinned red before closing fix starts no rescue: %s" % rescues2)
+    ok("skipped" in out2 and bad_pinned[:12] in out2 and fix_sha[:12] in out2,
+       "skip message names both stale tip and closing fix: %s" % out2[-400:])
+    # Next pass moves to newest (fix_sha), runs check_a green and advances the pointer.
+    r3, _, sigs3, _, _ = run_real_tip(clone, closed_item)
+    ok(r3["tip"] == fix_sha and r3["moved"] and VP.sha(ROOT) == fix_sha and not sigs3,
+       "after pinned pass ends, next run verifies fix_sha green and moves pointer: %s" % r3)
+
+    # 2. Known red_on_main path on a stale pinned tip also skips reopening the closed ticket.
+    clone, first = setup_repo()
+    bad_pinned = land(clone, "bad", "break check_a")
+    run_real_tip(clone, None,
+                 fit_override=lambda todo, *a, **k: (["check_b.py"], [t for t in todo if t != "check_b.py"]))
+    fix_sha = land(clone, "good", "fix check_a")
+    closed_short = types.SimpleNamespace(state="done", closed_sha=fix_sha[:12], built_sha=None)
+    _, _, _, calls_m, _ = run_real_tip(clone, closed_short, refresh={"check_a.py": "red"})
+    ok("live" not in calls_m and "note" not in calls_m,
+       "known red_on_main on stale pinned tip before short closed_sha does not reopen: %s" % calls_m)
+
+    # 3. STAYS GREEN: a red AT the closing commit itself (even with a 12-char short closed_sha) MUST reopen.
+    clone, first = setup_repo()
+    bad_fix = land(clone, "bad", "supposed fix still red")
+    still_bad_item = types.SimpleNamespace(state="done", closed_sha=bad_fix[:12], built_sha=None)
+    _, _, sigs_same, calls_same, rescues_same = run_real_tip(clone, still_bad_item)
+    ok("live" in calls_same and "note" in calls_same and bool(sigs_same) and bool(rescues_same),
+       "red AT the closing commit (12-char closed_sha) still reopens, signals and rescues: %s %s %s"
+       % (calls_same, sigs_same, rescues_same))
+
+    # 4. STAYS GREEN: a regression AFTER the closing commit MUST reopen.
+    clone, first = setup_repo()
+    fix_sha = land(clone, "still good", "real fix")
+    VP.write(fix_sha, ROOT)
+    land(clone, "bad", "later regression")
+    after_item = types.SimpleNamespace(state="done", closed_sha=fix_sha, built_sha=None)
+    _, _, sigs_after, calls_after, rescues_after = run_real_tip(clone, after_item)
+    ok("live" in calls_after and "note" in calls_after and bool(sigs_after) and bool(rescues_after),
+       "regression AFTER the closing commit still reopens, signals and rescues: %s %s %s"
+       % (calls_after, sigs_after, rescues_after))
+
+    # 5. STAYS GREEN: a closed ticket with no closed_sha (no-code close) fails safe and still reopens.
+    clone, first = setup_repo()
+    land(clone, "bad", "break after no-code close")
+    nocode_item = types.SimpleNamespace(state="done", closed_sha=None, built_sha=None)
+    _, _, sigs_nc, calls_nc, _ = run_real_tip(clone, nocode_item)
+    ok("live" in calls_nc and "note" in calls_nc and bool(sigs_nc),
+       "closed ticket with no closed_sha fails safe and still reopens: %s %s" % (calls_nc, sigs_nc))
 
 
 def t_tip_check_accepts_green_solo_rerun():
@@ -2351,7 +2479,7 @@ def main():
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,
-             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
+             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_does_not_reopen_for_stale_tip, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,

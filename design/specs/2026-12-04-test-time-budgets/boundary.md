@@ -132,6 +132,15 @@ A check holds a place inside a budget by its record: real catches per second of 
   is reopened first, `rimflow live --result broken`, because a note on a done item reaches no worker), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
   the alarm, the ticket and the reading. The tip check never reverts by itself.
+- **tip_check_does_not_reopen_for_stale_tip.** When a pinned multi-run pass sees a red at `tip` and that check's fix
+  ticket is already closed (`REOPEN_STATES`) at a commit (`model.current_sha`) strictly after `tip` (resolved via
+  `git rev-parse` and `git merge-base --is-ancestor`, so short 12-character closing SHAs compare cleanly), the tip
+  check still holds the pointer at the base commit (never moving it to the red pinned commit), but skips signaling
+  `incident.signal`, skips reopening (`live --result broken`) and noting the closed ticket, and skips launching a
+  rescue unit for it. A red at the closing commit itself, at any commit after it, or on a ticket with no closing commit
+  SHA fails safe and still reopens. Incident: on 2026-12-09 `RIMMANDRAKE_FIX_TIP_CHECK_RED_B55B68BB` closed at
+  `55d87e21cece` (20:22 PST), and four minutes later a pinned pass finishing `03486f5b2f0a` (an ancestor of
+  `55d87e21cece`) saw the pre-fix failure and reopened the ticket as outage 3.
 - **tip_check_red_on_main_files_its_fix_ticket.** A check red on the tip, red again alone, and already red on main (the
   tip check's own `reds_on_main`, the door read refresh's reds, or the first pass with no pointer) holds no pointer and
   raises no alarm, but the tip check still files or notes its one fix ticket (`ticket()`, the same ticket as a new
