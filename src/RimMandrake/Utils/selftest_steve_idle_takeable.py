@@ -189,16 +189,20 @@ def t_a_builder_run_holding_a_game_holds_back_the_lane():
     the lane's visit feed read the same 49 as waiting and ran 39 of them on Steve1 at the same build: 39 checks measured
     twice. A live ledger run of an EARLIER stage that holds an Arch game (its unit is the lock's role_unit) is writing early
     rows: the reading names its checks as held back, not waiting."""
+    from unittest.mock import patch
+
     import maturation_dispatch as MD
     import control
+    reset()
     control.init(os.environ["RM_CONTROL_DB"])
     root = TMP / "root_bp"
     tests = {"a": {"kind": "live", "stage": "6", "testq": {"chains": ["ca"], "by": "testq_blocks.py"}},
-             "b": {"kind": "live", "stage": "6", "testq": {"chains": ["cb"], "by": "testq_blocks.py"}}}
+             "b": {"kind": "live", "stage": "6", "testq": {"chains": ["cb"], "by": "testq_blocks.py"}},
+             "script": {"kind": "live", "stage": "6", "testq": {"check": {"tier": "offline"}}}}
     wjson(root / "design" / "concepts" / "Fx" / "version" / "test_table.json", {"tests": tests})
     wjson(os.environ["RM_OWNER_HOLD_FILE"], {"holds": []})
     f_in = {"stage": "in_game", "visit": 2, "opened": "2026-12-09T19:34:00-08:00", "owed": "run", "blocked": [],
-            "to_run": ["a", "b"], "testq": ["a", "b"], "live_units": []}
+            "to_run": ["a", "b", "script"], "testq": ["a", "b", "script"], "live_units": []}
     U = "rm-detached-bench-rimmandrake-autobuild-fx-1"
 
     def runs(**kw):
@@ -212,9 +216,25 @@ def t_a_builder_run_holding_a_game_holds_back_the_lane():
     def read(st, locks):
         return MD.ingame_testq(str(root), {"Fx": dict(f_in)}, {}, st=st, locks=locks).get("Fx") or {}
 
-    got = read(runs(), [lock(), lock(None, "FREE", "b")])
-    check(got.get("checks") == {} and got.get("builder_pass") == {"units": [U], "held_back": ["a", "b"]},
-          "builder-run-holds-back-the-lane: its unit holds an Arch game: no check waits, both are held back (%s)" % (got,))
+    wjson(TMP / "disp" / "state.json", runs())
+    cfg = dict(MD.load_cfg(), advancing=["Fx"])
+    fx = {"autonomy": False, "facts": lambda: {"Fx": dict(f_in)}, "account": lambda: (True, ""),
+          "releases": lambda: [], "convergence": lambda r, d: d, "code": lambda: "tree",
+          "record": lambda unit: None}
+
+    def tick(locks):
+        with patch.object(MD, "decide", return_value=([], [])):
+            rd = MD.tick(str(root), cfg, False, fx=dict(fx, game_locks=lambda: locks), now=NOW, page=False)
+        return (rd.get("ingame_testq") or {}).get("Fx") or {}
+
+    got = tick([lock(None, "FREE")])
+    check(got.get("checks") == {"a": ["ca"], "b": ["cb"]}
+          and got.get("scripts") == {"script": {"tier": "offline", "build": "release"}},
+          "builder-run-holds-back-the-lane: the tick advertises chains and the script without a held game (%s)" % got)
+    got = tick([lock(), lock(None, "FREE", "b")])
+    check(got.get("checks") == {} and got.get("scripts") == {}
+          and got.get("builder_pass") == {"units": [U], "held_back": ["a", "b", "script"]},
+          "builder-run-holds-back-the-lane: the tick holds back both chain checks and the script (%s)" % got)
     for what, st, locks in (
             ("the run holds no game now", runs(), [lock(None, "FREE")]),
             ("another unit holds the game", runs(), [lock("rm-detached-bench-other-2")]),
