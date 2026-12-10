@@ -595,6 +595,14 @@ def t_a_lane_row_never_opens_a_visit():
     VR.write(d, VR.rows_of(vrec({"sc_a": "PASS", "sc_b": "FAIL"}), TAB, ID))
     check(len(open(os.path.join(d, "rows.jsonl")).read().splitlines()) == 2 and state() == "absent",
           n + "the rows that the lane writes open no visit: the driver is still owed (%s)" % state())
+    for name, expected in (("early_look_grid_key.md", "absent"), ("fix_reviews.jsonl", "absent"),
+                           ("driver_notes.md", "no_exit_block")):
+        extra = os.path.join(d, name)
+        with open(extra, "w") as f:
+            f.write("fixture\n")
+        got = state()
+        check(got == expected, n + "%s beside lane rows reads %s, expected %s" % (name, got, expected))
+        os.remove(extra)
     with open(os.path.join(d, "rows.jsonl"), "a") as f:
         f.write('{"test": "sc_a", "verdict": "PASS"}\n')
     check(state() == "no_exit_block", n + "a driver's row beside them is a record (%s)" % state())
