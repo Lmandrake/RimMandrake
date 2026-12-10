@@ -44,6 +44,12 @@ The scripted scenes below record an asserted start, action, expected observable,
 | Ordinary supporting work | workshop_jobs, settings_effects, resident_ecology, soorrak_jobs, salvage_fossils_scan | First construction and 40-colonist contention, every setting's effect timing, actual resident products/lifecycles, attended job regression, salvage/port/scanner seams |
 | Repeat walk | walk_accept, emptied_cave_stays_empty, workshop_before_or_after_cave | Mid-work save/load, emptied cave on repeat, and preparation before discovery in the second order |
 
+The coverage follow-up adds paired terrain travel and loaded biome-table reads to landscape_route, and pairs Direct Sun geometry, vanilla Heatstroke and shade pathing in sun_geometry. swim_fish_thumper tests damage surfacing and player-owned exclusion and captures the call ring separately from the wet footprint. shade_landmarks adds ordinary Oommok prints and quiet SetDepth/AddDepth erasure. resident_ecology covers giant and Duumma observations, optional hatch service absence, ambient exclusions and the campaign bloddle. pour_expiry_thumper follows a poured hourbloom through its plant lifespan. giant_history and campaign_encounters exercise separate canon remains and horn crafting. workshop_jobs adds sun-table performance and real trade, giant_visit adds lance scaling and art, and gale_phases adds a launch-ready weather comparison.
+
+The resident_ecology text check compares the loaded Gaanok description to a normal predator hunt. The current text promises harmless pace-matched caravan following while the actor can hunt and attack. ITEM:STILLSAND_ALIGN_GAANOK_INSPECT_TEXT_WITH_PREDATOR_AI aligns the description with the shipped slow predator and uses the current text as the rejecting control.
+
+package_floor schedules three cycles each of the wet, incident and corpse arms from pour_expiry_thumper, gale_phases and giant_history. Initial, peak, cleared and reloaded readings share a same-list baseline. The report records owned retained allocations, texture accounting and serialized save-size deltas for those cycles.
+
 The interaction scenes expedition_loop, sun_work_water, gale_signs_wet and giant_death_history join independently checked features. Each feature also has its own acceptance scene. Showcase selection removes no interaction or walk obligation.
 
 ## Showcase selection

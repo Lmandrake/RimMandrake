@@ -2529,6 +2529,17 @@
         "design/concepts/Stillsand/exam_runs/rm-role-designercodex-1796893446/protocol.json",
         "design/concepts/Stillsand/exam_runs/rm-role-designercodex-1796893446/score.json"
       ]
+    },
+    {
+      "id": "d_stage3_coverage_repairs",
+      "speaker": "agent",
+      "text": "Address the twelve open coverage gaps from rm-coverage-judge-1796895574 in the existing scene contracts. Preserve the judge-added crest-plate oven reading for independent review. Use the existing Stillsand home fixture and paired inputs for terrain checks, test the thumper ring against its call radius and its wet footprint independently, and schedule three paired floor cycles per arm. The Gaanok inspect-text correction is a builder obligation with its legacy wording as the rejecting control. All new observations remain unrun.",
+      "source": [
+        "design/concepts/Stillsand/coverage_verdict.json",
+        "design/concepts/Stillsand/coverage_fixes.json",
+        "design/concepts/Stillsand/plan.md",
+        "infrastructure/state/items/STILLSAND_ALIGN_GAANOK_INSPECT_TEXT_WITH_PREDATOR_AI.md"
+      ]
     }
   ],
   "asks": [

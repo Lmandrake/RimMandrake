@@ -12,7 +12,7 @@
     "memory": {
       "status": "applicable",
       "evidence_mode": "decomposed",
-      "establishes": "Short repeated create/use/clear/reload cycles, retained component allocations and owned texture accounting establish bounded retained state for these actions. Long-duration growth between distinct events remains inferred from ownership and cleanup, with no long soak required. Numeric thresholds remain advisory."
+      "establishes": "package_floor runs three create/use/clear/reload cycles each using pour_expiry_thumper, gale_phases and giant_history. Owned retained allocations and texture accounting against a same-list baseline establish the observed retained-state trend for those arms. Long-duration growth across other histories remains inferred. Numeric thresholds remain advisory."
     },
     "load_time": {
       "status": "applicable"
@@ -20,7 +20,7 @@
     "save_size": {
       "status": "applicable",
       "evidence_mode": "compressed",
-      "establishes": "Serialized before/after scene save copies with repeated compressed wet/incident/corpse cycles establish these persistent-state deltas. Rare unexercised histories remain inferred. Numeric thresholds remain advisory."
+      "establishes": "package_floor runs three compressed wet, incident and corpse cycles each, comparing serialized pre-use, peak, cleared and reloaded states to a same-list baseline. These measurements establish save deltas for the exercised histories. Rare unexercised histories remain inferred. Numeric thresholds remain advisory."
     },
     "save_compat": {
       "status": "applicable"

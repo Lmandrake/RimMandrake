@@ -1,0 +1,53 @@
+{
+  "against": "rm-coverage-judge-1796895574",
+  "claims": [
+    {
+      "gap": "g1",
+      "evidence": "scenes.json landscape_route. Matched Sand/deep-sand travel, surface census and fertility, ordinary rainfall and active disease selection, and existing road/river permissions have distinguishing controls on the home fixture."
+    },
+    {
+      "gap": "g2",
+      "evidence": "scenes.json resident_ecology and swim_fish_thumper. Aurrok grazing and giant stats/art, Oommok mirror hide and moving shade, live Duumma buried/body slots, service-absent Nizzek and direct swimmer hit with undamaged sibling."
+    },
+    {
+      "gap": "g3",
+      "evidence": "scenes.json resident_ecology compares loaded Gaanok text to a real hunt trace, with the legacy following claim as the failing control. ITEM:STILLSAND_ALIGN_GAANOK_INSPECT_TEXT_WITH_PREDATOR_AI records the text correction and its red/green observation, linked from plan.md."
+    },
+    {
+      "gap": "g4",
+      "evidence": "scenes.json resident_ecology reads final ambient pools and sowability with injected-entry controls. pour_expiry_thumper advances a poured hourbloom through its normal finite plant lifetime against a younger sibling."
+    },
+    {
+      "gap": "g5",
+      "evidence": "scenes.json resident_ecology grows and harvests campaign bloddle, giant_history reads actual canon corpse conversion and the separately supplied graveyard, and campaign_encounters crafts its horn before use. Each has an RM-only sibling."
+    },
+    {
+      "gap": "g6",
+      "evidence": "scenes.json shade_landmarks traces naturally walked Oommok prints and compares two incremental SetDepth/AddDepth erasure arms against stationary sand, with gale off and track age controlled."
+    },
+    {
+      "gap": "g7",
+      "evidence": "scenes.json swim_fish_thumper compares matched in-range wild and player-owned swimmers and captures the selection overlay against the call radius, with a distinct wet-footprint read."
+    },
+    {
+      "gap": "g8",
+      "evidence": "scenes.json workshop_jobs compares work-speed factors, ongoing bills and vanilla penalties. giant_visit measures lance hit damage at two eligible elevations and checks distinct base/top art."
+    },
+    {
+      "gap": "g9",
+      "evidence": "scenes.json workshop_jobs uses eligible normal trader stock generation and transactions for fine sand and the supplied krayt lens, with ineligible-stock and absent-pearl controls."
+    },
+    {
+      "gap": "g10",
+      "evidence": "scenes.json gale_phases issues the real shuttle launch order in gale and quiet, reads reason and departure, and compares actual movement, accuracy and sun-work consumers."
+    },
+    {
+      "gap": "g11",
+      "evidence": "scenes.json sun_geometry checks the ruled heat relation at both angles, matched vanilla felt heat and Heatstroke, and shade path preference with swapped shade and no-exposure-cost controls."
+    },
+    {
+      "gap": "g12",
+      "evidence": "scenes.json package_floor explicitly schedules three wet, incident and corpse create/use/clear/reload cycles per arm and compares measured checkpoints against a same-list baseline. floor.json names the measurements and inference limits."
+    }
+  ]
+}

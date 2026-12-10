@@ -413,6 +413,24 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designercodex-1796895444 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
+  },
+  {
+   "at": "2026-12-10T10:14:22Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T10:14:22Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796897593, stage 3, budget 1701256"
+  },
+  {
+   "at": "2026-12-10T10:23:11Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796897593: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_STILLSAND_DESIGNER_ON_CODEX_DRAFT_LEFT_UNREAD",
@@ -599,13 +617,29 @@
    "why": "inputs changed since stage 3 was accepted: tree, scenes; back to stage 3"
   },
   {
-   "at": "2026-12-10T08:34:19Z",
+   "at": "2026-12-10T09:48:25Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1796895444",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
+  },
+  {
+   "at": "2026-12-10T10:14:22Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T10:23:10Z",
    "inputs": {
-    "exam": "d103f013e7263a969a34565fcab9c62f7a8990e69d3e29d8588842a34c4c42da",
-    "floor": "874ebcc724b5e49e375d37339c77afb3d4e786d164e44b0a43331c51c79f5279",
+    "exam": "408ff77da02ef854d2cc11c677011cae81bb4bdf8dce852ba0c0575a3f03d5d3",
+    "floor": "dfad7cee3761e30fbdb886a6ea0149b6cfa0f08ca5d372777ef749a0cc084eb8",
     "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
-    "scenes": "6f1764bcdee684aab35be122260755519979951319d40be30def6e2cd1faefcb",
+    "scenes": "31a4b7de639e8de5b64b1ef17da1e39a3cad6a58609ef74c2b09ff89544e09fb",
     "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
     "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d"
    },
@@ -617,65 +651,16 @@
    "outcome": "done",
    "owner_uncited": [],
    "pinned_at": {
-    "exam": "c92806b473b77f56a9f031bc822c0a400aca8523",
-    "floor": "c92806b473b77f56a9f031bc822c0a400aca8523",
-    "root": "c92806b473b77f56a9f031bc822c0a400aca8523",
-    "scenes": "c92806b473b77f56a9f031bc822c0a400aca8523",
-    "sheet": "c92806b473b77f56a9f031bc822c0a400aca8523",
-    "tree": "c92806b473b77f56a9f031bc822c0a400aca8523"
+    "exam": "bd9c7606747b5615e7a4221665264c06a593a144",
+    "floor": "bd9c7606747b5615e7a4221665264c06a593a144",
+    "root": "bd9c7606747b5615e7a4221665264c06a593a144",
+    "scenes": "bd9c7606747b5615e7a4221665264c06a593a144",
+    "sheet": "bd9c7606747b5615e7a4221665264c06a593a144",
+    "tree": "bd9c7606747b5615e7a4221665264c06a593a144"
    },
-   "quick_look": {
-    "offer": true,
-    "scene": "The existing-code walk proposes a disposable composed-tier Stillsand fixture once the filed recovery work is ready. Cross open sand beside a giant, explore an unfamiliar rock-island cave, compare it with secured shelter, and use a practical find through ordinary workshop work. Show the current wet line and charged-thumper response on the same recoverable fixture.",
-    "settles": [
-     "expedition_ocean",
-     "prepared_harbour",
-     "practical_fortune",
-     "current_water"
-    ]
-   },
-   "run": "rm-role-designercodex-1796890768",
+   "run": "rm-role-designercodex-1796897593",
    "stage": 3,
-   "summary": "Revalidated the reopened Stillsand Write package. Carried the player bars into six-part form, kept the observer requirement as a regression check, pinned the current inherited floor, and repaired the retired-source citations. The approved root and all 71 inventory statuses are preserved. CONDUCTOR:1794824429827934950 keeps built water current and places shared agricultural film integration later, with FlowWorks 0.2.0 applying to FlowWorks. CONDUCTOR:1794824436177586321 already picks expedition_harbour_fortune as showcase 1. The existing bounded walk, interaction scenes and filed entry points remain in the proof plan. All runtime readings remain unrun."
-  },
-  {
-   "at": "2026-12-10T09:10:52Z",
-   "inputs": {
-    "exam": "408ff77da02ef854d2cc11c677011cae81bb4bdf8dce852ba0c0575a3f03d5d3",
-    "floor": "874ebcc724b5e49e375d37339c77afb3d4e786d164e44b0a43331c51c79f5279",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
-    "scenes": "6f1764bcdee684aab35be122260755519979951319d40be30def6e2cd1faefcb",
-    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
-    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d"
-   },
-   "manifest": {
-    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
-    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "0951809ec54f14785ebff34f1f6408632f43266c",
-    "floor": "0951809ec54f14785ebff34f1f6408632f43266c",
-    "root": "0951809ec54f14785ebff34f1f6408632f43266c",
-    "scenes": "0951809ec54f14785ebff34f1f6408632f43266c",
-    "sheet": "0951809ec54f14785ebff34f1f6408632f43266c",
-    "tree": "0951809ec54f14785ebff34f1f6408632f43266c"
-   },
-   "run": "rm-role-designercodex-1796893446",
-   "stage": 4,
-   "summary": "Passed the full Stillsand Cold Reader exam on the current frozen design. Both independent Claude Opus Readers matched all 20 expected verdicts, with zero core false accepts and zero Challenger misses. The separate Control accepted both hydration-selection violations after programmatic removal of the governing leaf and its paraphrase. Recorded the scenario read map and charged all five helper sessions. Runtime acceptance observations remain unrun."
-  },
-  {
-   "at": "2026-12-10T09:48:25Z",
-   "outcome": "rejected",
-   "run": "rm-role-designercodex-1796895444",
-   "stage": 5,
-   "why": [
-    "no result.json (a closing message is not a result)",
-    "Codex transport failed: no Codex transport result"
-   ]
+   "summary": "Updated the named Stillsand scene contracts and scheduled floor measurements for the twelve open coverage gaps. Saved repair claims against rm-coverage-judge-1796895574 and preserved its crest-plate oven check for the fresh judge. The existing scene build item covers the planned entry points and controls. Filed STILLSAND_ALIGN_GAANOK_INSPECT_TEXT_WITH_PREDATOR_AI with its rejecting legacy-text control. All runtime observations are unrun."
   }
  ],
  "runner": "codex",
@@ -790,10 +775,18 @@
    "run": "rm-role-designercodex-1796895444",
    "runner": "codex",
    "usage": "UNMEASURED"
+  },
+  {
+   "run": "rm-role-designercodex-1796897593",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 5480466,
+    "output_tokens": 19336
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready"
 }
