@@ -1,0 +1,28 @@
+{
+  "mod": "UtilityCreatures",
+  "version": "0.1.0",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from test_table.json), on the walk save UtilityCreatures_0.1.0_walk_v1 that design/concepts/UtilityCreatures/version/in_game/visit_1/walk_save.py stages on a fresh 250 x 250 quick-test map (Stage 6 visit 1, ArchBig): walk_nature is the walled yard of sc_left_to_nature after two game days (station N1 AFTER, centre 165,125: loose digger and feller, a tiled pen north-east, a wild-ground pen south-east) beside its START twin 70 cells south (centre 165,55, no animal); walk_beasts is the command stations' animals (centre 85,125): the trained feller in its pen, the trained and untrained diggers, the untrained feller, a megavole and a muffalo for scale and look.",
+  "scenes": {
+    "walk_nature": {
+      "bars": ["digger_nature", "feller_nature", "pen_holds", "inv_feller_replants", "inv_digger_backfills"],
+      "captures": {
+        "after_north": [146, 125, 39, 20],
+        "after_south": [146, 106, 39, 20],
+        "start_north": [146, 55, 39, 20],
+        "start_south": [146, 36, 39, 20]
+      },
+      "capture_with": "screen",
+      "ppc": 48,
+      "state_reads": ["map", "after_north", "after_south", "start_north", "start_south"]
+    },
+    "walk_beasts": {
+      "bars": ["two_beasts", "inv_two_new_species"],
+      "captures": {
+        "beasts": [70, 117, 21, 11]
+      },
+      "capture_with": "screen",
+      "ppc": 64,
+      "state_reads": ["map", "beasts"]
+    }
+  }
+}
