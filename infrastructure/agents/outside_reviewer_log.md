@@ -8378,3 +8378,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-23-bridge-v2-hands/boundary.md` whole alongside `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchHands.cs` (`Reader` / `ReaderNames`, lines 542-572) and `src/RimMandrake/bridgetools/selftest_run_until.py`. Verified all referenced code files, contracts, and sibling links exist, all four host readers (`drawn`, `ambientTemp`, `inspectString`, `room` with its six fields) match `JawaBenchHands.cs`, `boundary_check.py` covers `23 of 23` promises (RC=0), and `selftest_run_until.py` passes (`19 of 19 checks passed; acts inside a run: 2 of 2; host readers: 2 of 2; regressions: 2 of 2; plants all red`, RC=0). Marked clean at `30a2d14b7f1` (`RESULT: 0 left of 2411 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Thu Dec 10 11:11:48 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 21567999f -> 32d6f7914`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (`RESULT: 1 left of 2411 matched`: `src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 digest bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
