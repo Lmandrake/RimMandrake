@@ -205,8 +205,8 @@ def t_a_resumed_run_is_charged_its_own_part():
                "procs": lambda *a, **k: [], "stage_close": lambda c, u, t: (closed.append(t), (True, []))[1],
                "stage_land": lambda c, u: None, "stage_turn": lambda c: None, "program_closed": lambda c, u: None,
                "stage_status": lambda c: {"stage": 4, "status": "waiting_owner"}}
-        RL._supervise_one("Designer", rs, dict(RL.ROLE_DEFAULTS, name="Designer", model="opus", run_max_s=1800), obs, T,
-                          lambda **k: None, set())
+        RL._supervise_one("Designer", rs, dict(RL.ROLE_DEFAULTS, name="Designer", model="opus", run_max_s=1800),  # budget: fixture
+                          obs, T, lambda **k: None, set())
         return next(r for r in rs["runs"] if r["unit"] == "U6"), closed
     run, closed = harvest(80000, 50000)
     check(run["tokens"] == 30000 and run.get("session_tokens") == 80000 and closed == [30000],
