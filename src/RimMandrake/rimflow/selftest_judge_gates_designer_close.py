@@ -370,6 +370,10 @@ def t_stage_three_close_claims_the_open_verdict(tmp):
     put(d, CJ.VERDICT_FILE, {"verdict": "covered", "judge": judge, "hashes": {}, "gaps": []})
     check("stage-three-close-claims-the-open-verdict: a covered verdict owes no claims file",
           DS.fix_claim_errors(d) == [], DS.fix_claim_errors(d))
+    put(d, CJ.VERDICT_FILE, {"verdict": "not_covered", "judge": judge, "hashes": {}, "gaps": []})
+    errs = DS.fix_claim_errors(d)
+    check("stage-three-close-claims-the-open-verdict: a refusing verdict with no gaps owes no claims file",
+          errs == [], errs)
     # the whole stage-3 close reads it
     put(d, CJ.VERDICT_FILE, {"verdict": "not_covered", "judge": judge, "hashes": {},
                              "gaps": [{"gid": "g1", "ids": ["L1"], "what": "w"}]})
