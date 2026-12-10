@@ -267,7 +267,8 @@ def t_a_beside_look_uses_the_builders_slot():
     with patch.object(R, "_route_mark_for", return_value={"cause": "route held down"}):
         waits(snap_for(), "route held down")
     for field, value in (("status", "finished"), ("observed", "dead"), ("observed", DH.UNIT_COULD_NOT_LOOK),
-                         ("machine", STEVE), ("next_act_owner", "list_dispatch"), ("ended", NOW - 1)):
+                         ("machine", STEVE), ("provider", "Codex"), ("next_act_owner", "list_dispatch"),
+                         ("ended", NOW - 1)):
         waits(snap_for(dict(record, **{field: value})), "no free Claude slots")
     for field, value in (("RM_CONTROL_MOD", "OtherMod"), ("RM_CONTROL_STAGE", "blind_challenge"),
                          ("RM_READ_ONLY", "1"), ("RM_CONTROL_WORK", "pipeline")):
