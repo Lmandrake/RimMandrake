@@ -1,0 +1,45 @@
+{
+  "against": "rm-coverage-judge-1796898987",
+  "claims": [
+    {
+      "gap": "g1",
+      "evidence": "Your own round-4 repairs row (old g1) said repaired: scenes.json:559 settings_consumers setting_matrix lists only the retained 0.1.0 fields; their switches have off arms (film-off, engulf-off, solvent-off in settings_consumers' expect; hunting-off in fubbum_hunt scenes.json:421; grounding in dwommo_attended scenes.json:388); the floats left are tuning numbers, which the bar rule never makes a bar. The ids feature_settings, farm_conversion, archive_selection, chunk_weapon and chunk_shelf are no longer 0.1.0 tree leaves (tree.json leaves are ground, ordinary_absorption, escape, use_body, raw_slime_bargain, pit_solvent, living_ecology, titan_lifecycle, rain_water, settings_and_scope, repeat_walk); deferred_features_off (scenes.json:1027) exercises each of them as absent under defaults. slimification_ladder is read by contact_ladder (scenes.json:173); visitor_ecology by visitor_arrival (scenes.json:454); settings_and_scope by settings_consumers; titan_engulf by titan_engulf_rescue (scenes.json:487), with engulf-off releasing held prey in settings_consumers."
+    },
+    {
+      "gap": "g2",
+      "evidence": "Your own round-4 repairs row (old g2) said repaired: visitor_arrival (scenes.json:454) saves and reloads while paused and compares the outsider census and seed path trace; its expect requires 'Reload preserves the outsider identities without a second seed invocation or spawn', and its control rules out 'A seed that runs again on every load'. farm_ruins is not a 0.1.0 leaf: farms_and_ruins is in deferred_scenes at version 'later', and deferred_features_off (scenes.json:1027, variant 'fields and ruins') reads the existing farm outline as scenery with no later route at defaults."
+    },
+    {
+      "gap": "g3",
+      "evidence": "Your own round-4 repairs row (old g5) said repaired: chunk_shelf and harvested_chunk are scoped to 0.2.0 (chunk_ground_and_age is in deferred_scenes at version 0.2.0; neither id is a 0.1.0 tree leaf). deferred_features_off (scenes.json:1027) exercises chunk_shelf, chunk_ground and chunk_weapon as absent under defaults; the carry-tracker variant belongs to that 0.2.0 scene."
+    },
+    {
+      "gap": "g4",
+      "evidence": "Your own round-4 repairs row (old g6) said repaired: slime_breach_api and actual_vault_breach are deferred past 0.1.0 (v5_seal_and_generic_breach is in deferred_scenes at version 'later'; neither id is a 0.1.0 tree leaf). deferred_features_off (scenes.json:1027) exercises slime_breach_api and campaign_vault_seal as absent under defaults."
+    },
+    {
+      "gap": "g5",
+      "evidence": "scenes.json:259 terminal_belongings. Your round-4 look found the caravan arm unreachable (staged in ordinary country, where advanced film holds). Fixed in the start: the caravan has left the map onto the stop's own Gelatinous Slime world tile, and the start asserts the patient's film rises there (Slimification.cs IsBeingRead: off-map it reads the world tile's biome, BiomeOf -> Tile.PrimaryBiome). The expect names the off-map outcome: the patient leaves the caravan, every labelled apparel, equipment and inventory item is found by id in another member's inventory, and the 'Returned to the flow' letter names the patient (Dissolve sends it with TargetInfo.Invalid when MapHeld is null). The vague 'its own applicable transfer path' sentence now points at that caravan outcome. The old ordinary-country staging is now the control: that patient's film holds, the patient and gear stay, no letter."
+    },
+    {
+      "gap": "g6",
+      "evidence": "Your own round-4 repairs row (old g8) said repaired: terminal_belongings (scenes.json:259) records the tick of every stage letter and of dissolution, and its expect requires the 'Returning to the flow' letter (text: 'hours from dissolution') to come less than one in-game day before the recorded dissolution; contact_ladder (scenes.json:173) checks the warning names the actual pawn. The ordinary_absorption row failed only on the unreachable caravan staging of g5, now staged on the slime world tile with an ordinary-country control. The injected arm is 0.2.0 (gene_injection in deferred_features_off)."
+    },
+    {
+      "gap": "g7",
+      "evidence": "Your own round-4 repairs row (old g9) said repaired: seeker_scanner and chosen_gene_journey are scoped to 0.2.0 (archive_field_choice and seeker_lifecycle are in deferred_scenes at version 0.2.0; neither id is a 0.1.0 tree leaf). deferred_features_off (scenes.json:1027, variant 'archive choice and seeker') reads no craft, dialog, extraction marker, job or loaded dose under defaults."
+    },
+    {
+      "gap": "g8",
+      "evidence": "Your own round-4 repairs row (old g10) said repaired: useful_body is no longer a tree leaf; it was replaced by use_body, and resistance acquisition is 0.2.0. The prepared-floor routine is staged: contact_ladder (scenes.json:173) control runs the same route on deck/floor only and a resistant native on bare slime ('Floor and resistant controls acquire no film') beside the susceptible worker whose film rises on bare slime; contact_workday (scenes.json:1115) runs floor-only labour ('The floor-only worker gains no ground film')."
+    },
+    {
+      "gap": "g9",
+      "evidence": "Your own round-4 repairs row (old g11) said repaired: friend_rescue is not a 0.1.0 tree leaf; ordered_friend_rescue is in deferred_scenes at version 0.2.0 (the sheet's later section). The 0.1.0 helper completion is ordinary_antidote (scenes.json:958): ordered UseItem treatment read to completion on the same patient, with a cancel control."
+    },
+    {
+      "gap": "g10",
+      "evidence": "scenes.json:738 legacy_and_optional_services (the 0.1.0 entry). The expect now states the outcome from the authored defs: packaged legacy RM_Slime and RM_RichSlime carry no RM_SlimeTerrain tag (src/RimMandrake/GelatinousSlime/Defs/RM_GelatinousSlime_DonorPorts.xml), and the contact consumer SlimeUtility.IsBeingRead (Slimification.cs) gates film on that tag alone, so a susceptible pawn on either acquires no film over the read interval, exactly as on matched untagged ordinary ground, while on primary tagged RM_Slime_Hardened or RM_Slime_Rich it acquires film. The action stands one zero-film susceptible pawn on each of the four grounds for the same interval and records film after each. This follows the record's own decision 'Support follows authored framework/tag contracts' and the control 'The primary tag actually gates exposure'; it moves no bar."
+    }
+  ]
+}

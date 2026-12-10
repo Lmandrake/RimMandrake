@@ -264,13 +264,13 @@
       "implementation_status": "planned entry point and complete scene contract",
       "start": [
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
-        "Set up an identified susceptible pawn with uniquely labelled clothing, equipped item and carried stack. Establish film through ordinary ground contact and record initial corpse, terrain, smear and item census. Add a susceptible non-colonist animal carrying a uniquely labelled stack, and a caravan of two or more player pawns that holds one advanced untreated patient with uniquely labelled gear in ordinary (non-drying) country."
+        "Set up an identified susceptible pawn with uniquely labelled clothing, equipped item and carried stack. Establish film through ordinary ground contact and record initial corpse, terrain, smear and item census. Add a susceptible non-colonist animal carrying a uniquely labelled stack, and a caravan of two or more player pawns that holds one advanced untreated patient with uniquely labelled gear and has left the map onto the stop's own Gelatinous Slime world tile. Assert that the patient's film rises there (off-map, SlimeUtility.IsBeingRead reads the world tile's biome, so the stop's slime tile is contact country and ordinary country is not). Form a matched second caravan with one advanced untreated patient in ordinary (non-drying) country."
       ],
       "action": "Take the untreated ordinary contact arm to actual dissolution. Record the pawn-linked sign and cause of loss, body disposition, the resultant slime/smear and exact recoverable belongings. Inspect the supported off-map outcome separately. Record the tick of every stage letter and of dissolution on the untreated map arm. Take the animal and the caravan patient to dissolution too.",
-      "expect": "The untreated pawn dies of film with a readable loss sign, leaves the authored products where applicable and drops all tagged belongings on the map. A supported off-map arm accounts for the same victim and items through its own applicable transfer path. The 'Returning to the flow' letter, whose text says the pawn is hours from dissolution, comes less than one in-game day before the recorded dissolution. The animal's dissolution sends no colonist letter, its inspect or loss record names absorption, and its labelled stack lies on the map. In the caravan, the patient leaves the caravan and every labelled apparel, equipment and inventory item is found by id in another member's inventory; the 'Returned to the flow' letter names the patient.",
+      "expect": "The untreated pawn dies of film with a readable loss sign, leaves the authored products where applicable and drops all tagged belongings on the map. The supported off-map arm is the caravan arm below, and its outcome is the one stated there. The 'Returning to the flow' letter, whose text says the pawn is hours from dissolution, comes less than one in-game day before the recorded dissolution. The animal's dissolution sends no colonist letter, its inspect or loss record names absorption, and its labelled stack lies on the map. In the caravan, the patient leaves the caravan and every labelled apparel, equipment and inventory item is found by id in another member's inventory; the 'Returned to the flow' letter names the patient.",
       "control": {
-        "case": "Use a matched advanced patient who exits or completes treatment before dissolution, plus a prematurely ended read.",
-        "expect": "Retreated/treated and premature cases retain the victim and gear and cannot produce a terminal verdict.",
+        "case": "Use a matched advanced patient who exits or completes treatment before dissolution, plus a prematurely ended read, plus the matched caravan patient in ordinary (non-drying) country, read over the same interval as the slime-tile caravan arm.",
+        "expect": "Retreated/treated and premature cases retain the victim and gear and cannot produce a terminal verdict. The ordinary-country caravan patient's film holds (no rise over the interval), the patient stays in the caravan with every labelled item, and no 'Returned to the flow' letter names them.",
         "rules_out": "Wrong-victim loot, an unrelated corpse, premature exit, or silent loss of the victim and their belongings."
       },
       "restore": "Record scene-begin with an entry save and exact prior settings before mutation. Reload that save and independently verify affected pawn, holder, job, inventory, terrain, weather and setting identities before scene-end. If held for review, record scene-hold and finish recovery after release.",
@@ -283,7 +283,7 @@
         "ordinary downed pawn",
         "supported off-map transition",
         "susceptible animal with carried stack",
-        "caravan member in ordinary country"
+        "caravan member on the stop's Gelatinous Slime world tile (ordinary-country caravan as its control)"
       ],
       "owner_attended": false,
       "source": [
@@ -745,8 +745,8 @@
         "Assert an existing authored stop save, actual composed list and assembly identities, DLC, declared dependencies, shipped 0.1.0 settings or the named control variant, and a lossless log interval.",
         "Assert the old save or authored compatibility fixture with packaged legacy RM_Slime/RM_RichSlime terrain and local flora textures, declared optional services and actual top-terrain tags. Identify legitimate saved gene carriers and active film where the earlier save supplies them."
       ],
-      "action": "Exercise compatible ground, movement and actual legacy flora harvesting. Read contact application, existing carriers and preserved active state in the older save. Verify absent-service startup offline.",
-      "expect": "Authored legacy yields, art and saved identities load coherently. Explicitly reconcile the legacy contact tags with the consumer. Legacy resistance and current health are usable while new acquisition remains deferred.",
+      "action": "Exercise compatible ground, movement and actual legacy flora harvesting. Stand one susceptible pawn with zero film in turn on RM_Slime, RM_RichSlime, primary tagged RM_Slime_Hardened and matched untagged ordinary ground for the same read interval, and record its film after each. Read existing carriers and preserved active state in the older save. Verify absent-service startup offline.",
+      "expect": "Authored legacy yields, art and saved identities load coherently. Packaged legacy RM_Slime and RM_RichSlime carry no RM_SlimeTerrain tag (src/RimMandrake/GelatinousSlime/Defs/RM_GelatinousSlime_DonorPorts.xml), and the contact consumer (SlimeUtility.IsBeingRead) gates film on that tag alone, so legacy ground is not contact ground: a susceptible pawn standing on RM_Slime or RM_RichSlime acquires no film over the read interval, exactly as on matched untagged ordinary ground, while the same pawn on primary tagged RM_Slime_Hardened or RM_Slime_Rich acquires film. Legacy resistance and current health are usable while new acquisition remains deferred.",
       "control": {
         "case": "Compare primary tagged terrain, packaged legacy terrain, matched untagged ordinary ground and contents of the saved carrier before load.",
         "expect": "The primary tag actually gates exposure. A legacy mismatch is visible rather than inferred from def names. Existing carriers retain their data.",
