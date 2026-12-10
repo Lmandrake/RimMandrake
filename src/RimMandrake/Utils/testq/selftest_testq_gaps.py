@@ -488,10 +488,12 @@ def t_probe_once_per_process():
 
     def run(cmd, input=None, **kw):
         calls.append(input)
-        items = json.loads(input)["items"]
+        request = json.loads(input)
+        items = request["items"]
+        chains = ["sandswim"] if request["mod"] == "Stillsand" else ["alpha"]
         links = {"X": [items["X"]]} if "X" in items else {}
         out = "not json" if "BLIND" in items else json.dumps(
-            {"chains": ["alpha"], "offline": [], "n": len(calls), "item_chains": links})
+            {"chains": chains, "offline": [], "n": len(calls), "item_chains": links})
         return subprocess.CompletedProcess(cmd, 0, out, "")
 
     def g(*args):
@@ -524,6 +526,10 @@ def t_probe_once_per_process():
             check(len(calls) == 9 and a["item_chains"] == {"X": ["alpha"]}
                   and b["item_chains"] == {"X": ["beta"]},
                   "changed text for the same item probes again and returns new links: %s" % b["item_chains"])
+
+            other = G.probe("Stillsand", {"X": "beta"}, ["s1"])
+            check(len(calls) == 10 and other["chains"] == ["sandswim"],
+                  "another mod with the same items and since gets its own catalogue: %s" % other["chains"])
     finally:
         G._PROBE_MEMO.clear()
 
