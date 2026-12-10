@@ -1247,6 +1247,35 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_a_whole_job_placed_by_its_item_id_is_not_stopped():
+    """The case: act ct_000907 (2026-12-10T13:04Z). A pipe off on MachineLooks stopped rm-gemini-job-9bd404bf..., a
+    Gemini whole job on the pipeline item RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE, which
+    maturation_dispatch.overlay_whole_jobs placed on the mod only by the word MACHINE in its id. A whole job whose lane
+    record names the mod, a fleet row placed by its id, and a tracked whole job of the mod's own book: the first and
+    third are still stopped, the id-placed ones are not."""
+    id_u, fleet_u, mod_u = "rm-gemini-job-id", "rm-codex-job-id", "rm-gemini-job-mod"
+    items = {"RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_%s_STEVEDESKTOP_IDLE" % MOD.upper():
+             {"state": "sent", "unit": id_u, "whole": True, "direct": True, "kind": "gemini", "at": NOW - 60},
+             "RIMMANDRAKE_BUILD_ALPHA_VERSION": {"state": "sent", "unit": mod_u, "whole": True, "direct": True,
+                                                 "kind": "gemini", "mod": MOD, "at": NOW - 60}}
+    fleet = [{"item": "RIMMANDRAKE_FIX_%s_ROUTER_PAGE" % MOD.upper(), "unit": fleet_u, "status": "running",
+              "provider": "codex", "at": NOW - 60}]
+    facts = MD.overlay_whole_jobs(cfg(), {"mods": {}}, {MOD: offline_facts()},
+                                  {"whole_state": {"items": items, "fleet": fleet, "unread": None}})
+    f = facts[MOD]
+    st = {"mods": {MOD: {}}}
+    fx = Fx(acts_of={u: [NOW - 30] for u in (id_u, fleet_u, mod_u)},
+            pipe="pipe off: OFF (mod:%s, act ct_000665)" % MOD)
+    observe(st, facts, [], fx, NOW)
+    stopped = sorted(u for units, _w in fx.orders for u in units)
+    return ok(sorted(f["live_units"]) == sorted([id_u, fleet_u, mod_u])
+              and sorted(f.get("id_units") or []) == sorted([id_u, fleet_u]) and stopped == [mod_u],
+              "a-whole-job-placed-by-its-item-id-is-not-stopped: a pipe off writes no stop order for a whole job that "
+              "only a word in its item id places on the mod (lane record or fleet row), while a whole job whose "
+              "record names the mod is still stopped (live=%s id_units=%s stopped=%s)"
+              % (f["live_units"], f.get("id_units"), stopped))
+
+
 def t_his_hold_ignores_a_mod_word_in_item_id():
     """The cases: acts ct_000724 and ct_000726 (2026-12-06, Cauldron hold). Two staging runs of the crown shadow look
     on ArchSmall had no RM_CONTROL_MOD and were placed on the held mod only because their item id held the mod's word.
@@ -4916,6 +4945,7 @@ def main(argv=None):
              t_a_mod_stop_reaches_only_a_run_that_works_the_mod,
              t_a_design_pass_on_his_hold_leaves_a_text_run_alone,
              t_his_hold_ignores_a_mod_word_in_item_id,
+             t_a_whole_job_placed_by_its_item_id_is_not_stopped,
              t_the_room_holds_only_its_allowed_list,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,

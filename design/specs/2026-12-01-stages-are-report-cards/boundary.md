@@ -30,7 +30,8 @@ Code that this page names (built by tickets 1 to 6):
 - `src/RimMandrake/rimflow/modledger.py`: game state on `session.checkpoint`, stale causes marked `found on an older build`.
 - `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/maturation_dispatch.py`: `decide` reads a met exit beside a live builder run and starts a
-  card's judge beside it; the tick splits each kill before `decide` and calls `report_cards.observe` after it.
+  card's judge beside it; the tick splits each kill before `decide` and calls `report_cards.observe` after it;
+  `overlay_whole_jobs` puts a whole job that only its item id places on the mod in `id_units`.
 - `src/RimMandrake/rimflow/maturation_autonomy.py`: the act `autocard` (the program's completion of a card).
 - `src/RimMandrake/rimflow/control.py`: `order_runs(kind="stop")`.
 
@@ -252,6 +253,12 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   a design pass; a run launched on the held mod itself (RM_CONTROL_MOD) is still stopped. (The case: on 2026-12-06 the
   Cauldron hold stopped two ArchSmall crown shadow staging runs whose item id held CAULDRON, acts ct_000724 and
   ct_000726.)
+- **a-whole-job-placed-by-its-item-id-is-not-stopped.**
+  A Codex or Gemini whole job (a lane record or a fleet row) that only a word of its item id places on the mod (no
+  `mod` in its record, and not in the mod's own books) goes in `id_units`, and the mod's report card writes it no stop
+  order; a whole job whose record names the mod is still stopped. (The case: on 2026-12-10 the MachineLooks pipe off,
+  act ct_000907, stopped the Gemini job of the pipeline item
+  `RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE`, which the word MACHINE placed on the mod.)
 - **a-design-pass-on-his-hold-leaves-a-text-run-alone.**
   When his hold on a mod allows a design pass (`mod_owner_hold.py allow-design`), the hold's stop reaches only a
   live run that builds, tests, deploys or uses a game. A run whose launch declared text only (`--env

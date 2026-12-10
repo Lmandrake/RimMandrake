@@ -590,16 +590,23 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
         tracked_entries = _tracked_whole_entries(s)
         tracked_items = {x.get("item") for x in tracked_entries if x.get("item")}
         live = list(f["live_units"])
+        # a whole job that only a word of its item id places on the mod (no `mod` in its record, not in the mod's own
+        # books) does not work the mod: like a Claude run placed so (live_unit_facts), no stop order of the mod's
+        # report card reaches it (act ct_000907, 2026-12-10: a MachineLooks pipe off stopped the Gemini job of the
+        # pipeline item RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE, placed there by MACHINE)
+        id_units = list(f.get("id_units") or [])
         last_end = f.get("last_end")
         whole_live, whole_queued, by_item = [], [], {}
         for iid, rec in lane_items.items():
             if not isinstance(rec, dict):
                 continue
+            by_id = False
             if iid not in tracked_items:
                 if not (rec.get("direct") or rec.get("whole")):
                     continue
                 if _whole_item_mod(iid, rec, adv) != mod:
                     continue
+                by_id = rec.get("mod") != mod
             req = rec.get("request") if isinstance(rec.get("request"), dict) else {}
             prov = str(req.get("provider") or rec.get("provider") or "").strip().lower()
             if not prov:
@@ -626,6 +633,8 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
                 entry["unit"] = unit
                 if unit not in live:
                     live.append(unit)
+                    if by_id and unit not in id_units:
+                        id_units.append(unit)
                 whole_live.append(entry)
             elif rec.get("state") == "queued":
                 whole_queued.append(entry)
@@ -639,6 +648,7 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
             iid = row.get("item")
             if iid not in tracked_items and _whole_item_mod(iid, row, adv) != mod:
                 continue
+            by_id = iid not in tracked_items and row.get("mod") != mod
             prov = str(row.get("provider") or "").strip().lower()
             unit = row.get("unit")
             if not prov:
@@ -653,6 +663,8 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
             if row.get("status") == "running" and unit:
                 if unit not in live:
                     live.append(unit)
+                    if by_id and unit not in id_units:
+                        id_units.append(unit)
                 if not any(x.get("unit") == unit for x in whole_live):
                     entry = {"item": iid, "state": "sent", "unit": unit, "provider": prov,
                              "host": row.get("host") or "Archmagi", "at": row.get("at")}
@@ -681,6 +693,8 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
                  "whole_queued": whole_queued, "whole_by_item": by_item}
         if nc:
             extra["non_claude_units"] = nc
+        if id_units:
+            extra["id_units"] = id_units
         if ws["unread"]:
             extra["whole_job_unread"] = ws["unread"]
         out[mod] = dict(f, **extra)
