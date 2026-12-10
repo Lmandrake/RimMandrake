@@ -60,6 +60,14 @@ FUTURE_SKEW_S = 5 * 60
 # budget: danger=stale maturation demand raises slots on obsolete state; ends no work: prevents raising above static fallback
 READING_STALE_S = 10 * 60
 
+# Share of an estimated account's points above its line that the pool counts (a reading that is an estimate is a
+# ceiling: usage only rises inside a week). Page §LIMITS has the evidence. The count is read again every pass.
+# budget: danger=the plan burns into a leave line on a wrong estimate; ends no work: only sizes concurrent slot cap
+ESTIMATE_COUNT_PCT = 50.0
+# An estimate older than this counts nothing (longer than one 8-hour vault-token life plus a missed warm).
+# budget: danger=a figure unread for days counted as supply; ends no work: only leaves an account out of the pool
+ESTIMATE_MAX_AGE_H = 12.0
+
 DEFAULT_CEILING = 4
 DEFAULT_FALLBACK_MAX_LIVE = 2
 DEFAULT_LAUNCH_PER_CORE = 1.25
@@ -162,6 +170,77 @@ def _next_claude_refill_h(plan: dict, rd: dict, env, now: float) -> float | None
     return min(candidates) if candidates else None
 
 
+def pool_points(plan: dict, frame: dict, live: str | None, live_line: float | None) -> dict:
+    """The Claude pool: every Claude account that the plan uses before its reset, at the points above the leave line
+    that the plan's own rule gives at the moment before that reset (the reset event of account_plan.week_ahead).
+
+    A measured account counts its measured level. An estimate (or a stale figure) is a ceiling: ESTIMATE_COUNT_PCT of
+    its points, nothing when older than ESTIMATE_MAX_AGE_H. An account with no step, no reset time or no reading is left
+    out and named with its reason. -> {parts: [{account, pts, level, line, by_h, basis}], left_out: [{account, why}],
+    total, rate_pct_h, deadline_h, deadline_account}. rate None when no account has points due in the future."""
+    now = float(frame["now"])
+    rd = AP.readings_of(frame)
+    env = AP.frame_env(frame)
+    parts, left_out = [], []
+    for a in AP.claude_accounts(plan):
+        r = rd.get(a)
+        if not isinstance(r, dict):
+            left_out.append({"account": a, "why": "no reading"})
+            continue
+        reset = r.get("reset")
+        if not _is_num(reset) or reset <= now:
+            left_out.append({"account": a, "why": "no reset time"})
+            continue
+        before = AP.Env(float(reset) - 1.0, env.left, env.reset, burn=frame.get("burn_h"), entry=env.entry_left)
+        rl = AP.rule_of(plan, a, before)
+        line = rl["line"] if rl else AP.standing_line(plan, a, before)
+        if line is None and a == live:
+            line = live_line
+        if line is None:
+            left_out.append({"account": a, "why": "no step of the account plan uses it before its reset"})
+            continue
+        if r.get("ok") and _is_num(r.get("left")):
+            level, basis, share = float(r["left"]), "measured", 1.0
+        elif _is_num(r.get("last_left")) and not r.get("reset_passed"):
+            age = r.get("age_min")
+            if not _is_num(age) or age > ESTIMATE_MAX_AGE_H * 60.0:
+                left_out.append({"account": a, "why": "its estimate (%s%% left) is %s old, over %s h" % (
+                    _fmt_num(r["last_left"]), "of unknown age" if not _is_num(age) else "%s h" % _fmt_num(age / 60.0),
+                    _fmt_num(ESTIMATE_MAX_AGE_H))})
+                continue
+            level, basis, share = float(r["last_left"]), "estimate", ESTIMATE_COUNT_PCT / 100.0
+        else:
+            left_out.append({"account": a, "why": "unmeasured (%s)" % (r.get("state") or "UNMEASURED")})
+            continue
+        above = max(0.0, level - float(line))
+        parts.append({"account": a, "pts": round(above * share, 1), "level": round(level, 1), "line": float(line),
+                      "above_line": round(above, 1), "share_pct": round(share * 100.0, 1), "basis": basis,
+                      "by_h": round((float(reset) - now) / 3600.0, 2)})
+    parts.sort(key=lambda x: x["by_h"])
+    cum, rate, dl, dl_acct = 0.0, None, None, None
+    for x in parts:
+        cum += x["pts"]
+        if x["by_h"] > 0 and (rate is None or cum / x["by_h"] > rate):
+            rate, dl, dl_acct = cum / x["by_h"], x["by_h"], x["account"]
+    return {"parts": parts, "left_out": left_out, "total": round(cum, 1),
+            "rate_pct_h": None if rate is None else round(rate, 3), "deadline_h": dl, "deadline_account": dl_acct}
+
+
+def _pool_text(pool: dict) -> str:
+    out = []
+    for x in pool["parts"]:
+        if x["basis"] == "measured":
+            out.append("%s %s (measured %s%%, line %s%% at its reset)" % (
+                x["account"], _fmt_num(x["pts"]), _fmt_num(x["level"]), _fmt_num(x["line"])))
+        else:
+            out.append("%s %s (estimate: a ceiling of %s%% left, line %s%%, %s%% counted)" % (
+                x["account"], _fmt_num(x["pts"]), _fmt_num(x["level"]), _fmt_num(x["line"]), _fmt_num(x["share_pct"])))
+    text = "pool %s points: %s" % (_fmt_num(pool["total"]), "; ".join(out) or "none")
+    if pool["left_out"]:
+        text += "; not counted: " + "; ".join("%s (%s)" % (x["account"], x["why"]) for x in pool["left_out"])
+    return text
+
+
 def supply_capacity(plan: dict, frame: dict, decision: dict | None, bm: dict | None, *, now: float, ceiling: int) -> dict:
     """Compute concurrent Claude mod slots allowed by account supply.
 
@@ -236,27 +315,26 @@ def supply_capacity(plan: dict, frame: dict, decision: dict | None, bm: dict | N
         )
         return base
 
-    # 4. Pool usable points: live account + any other Claude accounts currently able to take over.
-    pool_usable = usable
-    for other in d.get("can_now") or ():
-        if other == live:
-            continue
-        orow = rd.get(other)
-        orl = AP.rule_of(plan, other, env)
-        if isinstance(orow, dict) and orow.get("ok") and _is_num(orow.get("left")) and orl is not None:
-            pool_usable += max(0.0, float(orow["left"]) - float(orl["line"]))
+    # 4. The whole Claude pool: every account that the plan uses before its reset (pool_points), not only the
+    #    accounts that can take over now.
+    pool = pool_points(plan, frame, live, line)
+    base["pool"] = pool["parts"]
+    base["pool_left_out"] = pool["left_out"]
+    pool_usable = max(usable, pool["total"])
     base["pool_usable_pts"] = round(pool_usable, 1)
 
     live_bm = ((bm_doc or {}).get("accounts") or {}).get(live) or {}
     bm_state = str(live_bm.get("state") or "off")
     base["burn_mode"] = bm_state
 
-    horizon_h = _next_claude_refill_h(plan, rd, env, now)
+    horizon_h = pool["deadline_h"]
+    if horizon_h is None:
+        horizon_h = _next_claude_refill_h(plan, rd, env, now)
     if horizon_h is not None:
         base["horizon_h"] = round(horizon_h, 2)
 
-    avail_rate = None
-    if horizon_h is not None and horizon_h > 0:
+    avail_rate = pool["rate_pct_h"]
+    if avail_rate is None and horizon_h is not None and horizon_h > 0:
         avail_rate = pool_usable / horizon_h
     if bm_state == "on" and _is_num(live_bm.get("target_burn_pct_h")):
         target_burn = float(live_bm["target_burn_pct_h"])
@@ -281,13 +359,14 @@ def supply_capacity(plan: dict, frame: dict, decision: dict | None, bm: dict | N
     base["cap"] = cap
     bm_tag = "; Burn Mode on" if bm_state == "on" else ""
     base["why"] = (
-        "%s has %s%% usable (%s%% pool) over %sh (%s%%/h -> %d slot(s) at %s%%/h/run%s)"
+        "%s has %s%% usable; %s; %s%%/h by the reset of %s in %sh -> %d slot(s) at %s%%/h/run%s"
         % (
             live,
             _fmt_num(usable),
-            _fmt_num(pool_usable),
-            _fmt_num(horizon_h) if horizon_h is not None else CNL,
+            _pool_text(pool),
             _fmt_num(avail_rate),
+            pool["deadline_account"] or "the next account",
+            _fmt_num(horizon_h) if horizon_h is not None else CNL,
             cap,
             _fmt_num(DEFAULT_RUN_BURN_PCT_H),
             bm_tag,

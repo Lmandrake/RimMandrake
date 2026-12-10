@@ -3,7 +3,7 @@
 Item `RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND`. Design: `design.md` sections 6.5 and 9 beside this
 page, and `demand_line_boundary.md`.
 
-Code: `src/RimMandrake/rimflow/mod_live_count.py` (`supply_capacity`, `load_capacity`, `demand_summary`,
+Code: `src/RimMandrake/rimflow/mod_live_count.py` (`supply_capacity`, `pool_points`, `load_capacity`, `demand_summary`,
 `compute_live_count`, `read_live_count`, `timed_pass`, `effective_max_live`, `status_line`, `format_live_count`,
 `main`), `src/RimMandrake/Utils/account_plan.py` (`tick`, `status_text`, `live-count` subcommand),
 `src/RimMandrake/rimflow/maturation_dispatch.py` (`read_auto_max_live`, `resolve_effective_max_live`, `tick`),
@@ -17,9 +17,10 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
 ## ACCEPTS
 
 - **Account supply** (`account_plan.plan_in_force()`, `account_plan.gather()`, `account_plan.decide()`,
-  `account_plan.burn_mode()`): the live Claude account's remaining percentage, leave line in force, warning zone,
-  5-hour short-window closure, Burn Mode state and target burn rate, other ready Claude accounts (`can_now`), and
-  time until the next Claude account reset/refill.
+  `account_plan.burn_mode()`, `account_plan.rule_of()`): the live Claude account's remaining percentage, leave line in
+  force, warning zone, 5-hour short-window closure, Burn Mode state and target burn rate; and, for every Claude account
+  of the plan, its level (measured, or an estimate read as a ceiling), the leave line that the plan's own rule gives
+  at the moment before its reset, and its reset time.
 - **Machine load** (`frame["load"]`, `frame["ncpu"]`, `ticket_lane.machine_load_per_core`,
   `ticket_lane.alarm_load_per_core`, `ticket_lane.load_per_run`, and current live Claude mod runs): headroom under
   the machine launch line (`machine_load_per_core * ncpu`) divided by `load_per_run`, plus the live Claude mod runs
@@ -55,9 +56,24 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
 - **supply_cap_follows_account_runway_and_gate.** When the account decision is `soft`, `stop`, `stopped`, or `switch`,
   or the 5-hour short window is exhausted, or usable points above the leave line are `<= 0`, `supply_capacity` returns
   `cap = 0`. In the warning zone it returns `cap = 1`. On an open measured account it computes sustainable concurrent
-  slots from usable Claude pool points, time to next Claude refill (or Burn Mode `target_burn_pct_h` when Burn Mode is
-  `on`), `DEFAULT_RUN_BURN_PCT_H`, and `MIN_PTS_PER_SLOT`, clamped to `[1, ceiling]`. On an unmeasured live meter it
-  returns `status = "COULD NOT LOOK"` and `cap = None`.
+  slots from the pool rate (see `supply_counts_the_whole_claude_pool`) or, when Burn Mode is `on`, the larger of that
+  rate and `target_burn_pct_h`, divided by `DEFAULT_RUN_BURN_PCT_H`, bounded by `MIN_PTS_PER_SLOT`, clamped to
+  `[1, ceiling]`. On an unmeasured live meter it returns `status = "COULD NOT LOOK"` and `cap = None`. These gates
+  and the warning zone stay as they were; only the pool below them changed.
+- **supply_counts_the_whole_claude_pool.** The pool is every Claude account that a step of the account plan uses
+  before that account's reset, counted at the points that the plan's own forecast (`account_plan.week_ahead`, the
+  reset event) says are above its leave line at its reset: its level minus the line that `rule_of` gives at the
+  moment before its reset (a line schedule counts at its end value), else the standing line. A measured account
+  counts at its measured level. An account whose reading is an estimate or stale counts as a ceiling (usage only
+  rises inside a week, so the true level is at or under the figure): `ESTIMATE_COUNT_PCT` of its points, and nothing
+  when the figure is older than `ESTIMATE_MAX_AGE_H`, has no reset time, or its reset has passed with no new reading.
+  An account that no step uses, or that has no reset time, counts nothing and is named with its reason. The rate is the
+  largest, over the accounts in the order of their resets, of the cumulative points divided by the hours to that
+  reset (the points of an account are due at its reset; the allocator's own pool pacing, `account_plan.pool_pace`,
+  has the same shape). `can_now` no longer decides what counts: the account plan decides what it will use. The
+  reported `why` names every account in the pool with its points and basis, and every account left out with its reason.
+- **codex_gemini_agy_are_not_in_the_count.** Only Claude accounts (`kind` `claude`) enter the pool; Codex, Gemini and
+  agy are not Claude runs and are never counted.
 - **load_cap_bounds_slots_by_machine_headroom.** When machine load is at or above the launch line
   (`machine_load_per_core * ncpu`) or alarm line, `load_capacity` returns `cap = 0`. Below the launch line it returns
   `min(ceiling, live_mod_runs + floor((launch_line - load) / load_per_run))`. When load, core count, or launch line is
@@ -96,6 +112,18 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
 - **READING_STALE_S = 600** (10 minutes; ten missed 1-minute `rm-maturation-dispatch.timer` ticks). Danger: reading
   stopped maturation demand as current and raising slots on stale state. Evidence: matches
   `quiet_scan.reading_max_age_s = 600`.
+- **ESTIMATE_COUNT_PCT = 50** (percent of an estimated account's points above its line that the pool counts).
+  Danger: the plan burns into a leave line on a wrong estimate. A higher share counts points that may be gone (the
+  account used by another machine since the reading); a lower share leaves the points to expire (the forecast's `points
+  erased` stays high). Evidence: lukas was MEASURED at 0% used every 15 minutes from 20:45 to 22:30 on 2026-12-09 after its
+  reset, then carried as an ESTIMATE when its vault token expired (`series.jsonl`); the same account ended the week
+  before at 99% used, so something else spends on it. The share is a decision, not a measurement. It is safe to be wrong
+  because the count is read again every pass (`account-plan.timer`, 5 minutes): a measured reading replaces the estimate
+  at once, and the account gates (stop, switch, warning zone) read the real meter of the live account, never this count.
+- **ESTIMATE_MAX_AGE_H = 12** (hours; an estimate older than this counts nothing). Danger: a figure that has not been
+  read for days counted as supply. Evidence: a vault token lives 8 hours (`expiresAt` of lukas, 2026-12-09) and the warm
+  of an account that is dormant runs at most once an hour, so a figure older than one full token life plus a missed warm
+  is a failure of the reader, not a quiet account.
 - **mod_pipeline.auto_max_live_ceiling = 4** (control store, bounds `1..12`). Danger: unbounded auto-sizing opening
   too many concurrent Claude mod runs on 14 cores. Evidence: historical ceiling of 4 across 2026-11-15 to 2026-12-07;
   10 runs at load 50 on 14 cores caused false timing reds on 2026-11-23 (`control_settings.py` declaration for

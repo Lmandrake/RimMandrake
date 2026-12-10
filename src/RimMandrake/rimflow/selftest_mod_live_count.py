@@ -188,6 +188,57 @@ def t_supply_cap_follows_account_runway_and_gate():
     assert s_pool["status"] == "MEASURED" and s_pool["pool_usable_pts"] == 30.0 and s_pool["cap"] == 4, s_pool
 
 
+def _pool_case(*, lukas_row):
+    """The measured case of 2026-12-09 23:15 PST: system live at 93%, steven at 94% on its line schedule (52, 30, 20, 10),
+    lukas a row that the caller gives (an estimate at 100% in the measured case)."""
+    now = AP.stamp("2026-12-09T23:15:00-08:00")
+    plan = _make_plan()
+    for s in plan["steps"]:
+        if s["use"] == "steven":
+            s.update(name="steven", leave=52.0,
+                     schedule="Mon 00:00=52 hold; Tue 06:00=30 hold; Wed 06:00=20 hold; Wed 13:00=10 hold",
+                     when="hours_since_reset <= 48 or hours_to_reset <= 62")
+    frame = _make_frame(live="system", system_left=93.0, steven_left=94.0, burn_h=0.7, now=now)
+    frame["rows"]["system"]["week_resets_at"] = "2026-12-16T11:59:00-08:00"
+    frame["rows"]["steven"]["week_resets_at"] = "2026-12-16T14:00:00-08:00"
+    frame["rows"]["lukas"] = lukas_row
+    d, bm = AP.decide(plan, frame), AP.burn_mode(plan, frame)
+    return MLC.supply_capacity(plan, frame, d, bm, now=now, ceiling=4)
+
+
+def _lukas_estimate(age_min=42.7, left=100.0):
+    return {"source": "ESTIMATE", "stale": False, "week_pct_left": left, "age_min": age_min,
+            "week_resets_at": "2026-12-16T15:00:00-08:00"}
+
+
+def t_supply_counts_the_whole_claude_pool():
+    """Promise: supply_counts_the_whole_claude_pool (the measured case: system 93% live, steven 94% on its schedule,
+    lukas an estimate at 100%; the old count read 1 slot and left 168 points to expire)."""
+    # 1. the measured case: system 92 + steven 84 (its schedule ends at 10%) + lukas 99 x 50% = 225.5 points.
+    s = _pool_case(lukas_row=_lukas_estimate())
+    assert s["status"] == "MEASURED" and s["pool_usable_pts"] == 225.5, s
+    assert s["cap"] == 2, s            # 225.5 / 159.75 h = 1.41 %/h -> 2 slots at 0.5 %/h/run (the old count: 1)
+    for name in ("system", "steven", "lukas"):
+        assert name in s["why"], s["why"]
+    assert "estimate" in s["why"] and "codex" not in s["why"] and "agy" not in s["why"], s["why"]
+    assert [a["account"] for a in s["pool"]] == ["system", "steven", "lukas"], s["pool"]
+    # 2. lukas measured at 100%: the whole 275 points count -> 1.72 %/h -> 3 slots.
+    row = {"source": "MEASURED", "stale": False, "week_pct_left": 100.0, "age_min": 5.0,
+           "week_resets_at": "2026-12-16T15:00:00-08:00"}
+    s = _pool_case(lukas_row=row)
+    assert s["pool_usable_pts"] == 275.0 and s["cap"] == 3, s
+    # 3. an estimate older than ESTIMATE_MAX_AGE_H counts nothing, and the why names it with its reason.
+    s = _pool_case(lukas_row=_lukas_estimate(age_min=13 * 60.0))
+    assert s["pool_usable_pts"] == 176.0, s
+    assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
+    # 4. no reading at all: nothing counted for lukas, and it is named.
+    s = _pool_case(lukas_row={})
+    assert s["pool_usable_pts"] == 176.0 and "lukas" in s["why"] and "not counted" in s["why"], s
+    # 5. an estimate is a ceiling: an estimate at 40% counts 50% of its 39 points above the line.
+    s = _pool_case(lukas_row=_lukas_estimate(left=40.0))
+    assert s["pool_usable_pts"] == 195.5, s
+
+
 def t_load_cap_bounds_slots_by_machine_headroom():
     """Promise: load_cap_bounds_slots_by_machine_headroom."""
     # 14 cores * 1.25 = 17.5 launch line, load_per_run = 2.0.
@@ -434,6 +485,7 @@ def t_genuine_hand_edit_of_max_live_still_records_hand_act():
 def main():
     tests = [
         t_supply_cap_follows_account_runway_and_gate,
+        t_supply_counts_the_whole_claude_pool,
         t_load_cap_bounds_slots_by_machine_headroom,
         t_demand_counts_live_plus_waiting_claude_mod_work,
         t_auto_max_live_never_mutates_plan_or_triggers_hand_act,

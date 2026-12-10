@@ -77,6 +77,12 @@ CLAUDE_ACCOUNT = os.environ.get("RM_CLAUDE_ACCOUNT") or str(Path.home() / ".loca
 WARM_EVERY = 60 * 60        # at most one switcher warm per dormant account per hour (each costs one model call)
 PULSE_USAGE = Path(os.environ.get("RM_PULSE_STATE", Path.home() / ".local/state/rm-dashboard")) / "usage.json"
 PULSE_FRESH = 20 * 60       # RimPulse's own endpoint reading counts as a measurement of now for this long
+# After a warm that answered "ok-not-due" (the token was still valid, so claude did not refresh it) the next warm is due
+# when the token has expired, never later than WARM_EVERY. Danger of the hour's wait: the token expires inside the margin
+# and the account reads UNMEASURED until the hour ends (lukas 2026-12-09: warm 22:45 not due, token out 23:00, next warm
+# 23:45). Danger of no wait: a model call per poll while the token stays valid. Ends no work: only times the next warm.
+NOT_DUE_GRACE_S = 60
+NOT_DUE_MIN_WAIT_S = 5 * 60
 VAULT_MARGIN = 15 * 60      # a vault token must stay valid this long, so the probe never triggers a refresh
 STALE_AFTER = 45 * 60       # a reader treats an older record as stale (three missed polls)
 LOCK_WAIT = 30
@@ -315,6 +321,25 @@ def switcher_module():
     return load_switcher(CLAUDE_ACCOUNT)
 
 
+def _reserve_until_expiry(name: str, t: float) -> None:
+    """A warm that was not due holds the hour only until the vault token has expired (see NOT_DUE_GRACE_S)."""
+    exp = vault_token_valid_until(name)
+    if not exp:
+        return
+    retry_at = max(exp + NOT_DUE_GRACE_S, t + NOT_DUE_MIN_WAIT_S)
+    path = DATA_DIR / "warm_state.json"
+    with open(DATA_DIR / ".warm.lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            st = json.loads(path.read_text())
+        except (OSError, ValueError):
+            st = {}
+        st[name] = min(t, retry_at - WARM_EVERY)   # next warm at retry_at (never later than the hour's reservation)
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(st))
+        os.replace(tmp, path)
+
+
 def warm(name: str, email: str, now: float, remotes=()) -> str:
     """Refresh a DORMANT login, at most once per WARM_EVERY. The caller has proven no remote has it live; this
     machine is proven HERE, under the switcher's own machine lock (the one `claude-account use` takes): its
@@ -357,6 +382,8 @@ def warm(name: str, email: str, now: float, remotes=()) -> str:
             res = ca.warm_one(name, health)
             ca.write_json_atomic(ca.HEALTH, health)
         result = str((res or {}).get("result"))
+        if result == "ok-not-due":
+            _reserve_until_expiry(name, t)
         ca.log_event(op="warm", results={name: result}, by="account_usage")
         return "warm " + result
     except Exception as e:  # noqa: BLE001 - a switcher that cannot be loaded, is busy or fails: no warm, poll goes on

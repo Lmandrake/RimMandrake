@@ -103,6 +103,7 @@ class FakeSwitcher:
         self.HEALTH = str(ROOT / "health.json")
         self.live, self.renew, self.busy, self.switch_on_lock = ("one", "a@x.test"), False, False, None
         self.locked, self.warmed, self.events = False, [], []
+        self.result = None     # a fixed warm_one result (the switcher answers "ok-not-due" while the token is valid)
 
     def MachineLock(self, wait=True):
         sw = self
@@ -143,7 +144,7 @@ class FakeSwitcher:
         self.warmed.append((a, self.live[0]))
         if self.renew:
             (acc / a / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": (NOW + 8 * 3600) * 1000}}))
-        health.setdefault(a, {})["warm"] = {"result": "renewed" if self.renew else "failed-auth"}
+        health.setdefault(a, {})["warm"] = {"result": self.result or ("renewed" if self.renew else "failed-auth")}
         return health[a]["warm"]
 
     def log_event(self, **kw):
@@ -288,6 +289,22 @@ rearm()
 au.remote_live = lambda t: ("there", "two")
 au.poll(NOW + 260)
 check("race: the remotes still on other logins at the recheck -> the warm runs", SW.warmed == [("four", "one")], SW.warmed)
+
+# ---- an "ok-not-due" warm (the token was still valid, so claude did not refresh it) must not hold the hour: the
+# token expires inside the margin, and the next warm is due when it has expired (measured 2026-12-09: lukas warmed
+# at 22:45 "ok-not-due", its token expired at 23:00, and the one-hour reservation left it UNMEASURED until 23:45)
+rearm()
+(acc / "four" / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": (NOW + 600) * 1000}}))
+SW.renew, SW.result = False, "ok-not-due"
+au.poll(NOW)
+check("not-due: the first warm runs inside the margin", SW.warmed == [("four", "one")], SW.warmed)
+au.poll(NOW + 300)
+check("not-due: no second warm while the token is still valid", SW.warmed == [("four", "one")], SW.warmed)
+SW.result = None
+au.poll(NOW + 700)
+check("not-due: a second warm runs once the token has expired, not an hour later",
+      SW.warmed == [("four", "one"), ("four", "one")], SW.warmed)
+SW.result = None
 
 # ---- the real switcher still offers what the locked warm uses (loaded, never called)
 real = Path.home() / ".local" / "bin" / "claude-account"
