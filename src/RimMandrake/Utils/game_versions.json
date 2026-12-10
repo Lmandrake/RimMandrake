@@ -4,7 +4,8 @@
   "workshop_measured": {
     "1.7": {
       "owlchemist.cherrypicker": "it declares no 1.7, and probe 3 of the 1.7 move read its cuts working on Steve1 1.7.5028 (PASS, design/specs/2026-12-03-rimworld-1-7-move/probe_results.md); his ruling keeps it on every list",
-      "adaptive.storage.framework": "it declares 1.4-1.6 only; ArchSmall (1.7.5028 rev893) loaded it in Ignition's small list to the main menu with 0 exceptions, 0 warnings and 0 errors, and the bridge answered (note of 2026-12-05T07:33Z on RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX). Menu-load evidence only: no scene used its storage"
+      "adaptive.storage.framework": "it declares 1.4-1.6 only; ArchSmall (1.7.5028 rev893) loaded it in Ignition's small list to the main menu with 0 exceptions, 0 warnings and 0 errors, and the bridge answered (note of 2026-12-05T07:33Z on RIMMANDRAKE_PLAN_CUTOVER_ALL_GAMES_TO_ONE_SEVEN_HE_SEES_NO_NEED_FOR_ONE_SIX). Menu-load evidence only: no scene used its storage",
+      "rw.mod.simplestairs": "it declares 1.4-1.6 only (Defs and Textures, no assembly; LoadFolders.xml stops at v1.6); ArchSmall (1.7.5028 rev893) loaded it at load order 25 on the MINIMAL list to the main menu on 2026-12-10 07:12Z, and the bridge read its ThingDefs Gomi_SimpleStair, Gomi_Handrail and Gomi_HighWall loaded with packageId rw.mod.simplestairs (jawa/get_def). The log holds 0 exceptions; its 24 distinct errors are cross-references of our own mods to mods MINIMAL leaves out, and none names stairs or Gomi. Def-load evidence: no scene built its stairs"
     }
   }
 }
