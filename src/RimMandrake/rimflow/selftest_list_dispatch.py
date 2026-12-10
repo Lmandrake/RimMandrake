@@ -3223,21 +3223,27 @@ def t_the_lane_flags_and_the_claude_pause_live_in_the_store():
                     and until in (reason or "")
                     if mode == "on" else reason is None),
                 "`pause claude %s` writes the store and the lane reads it (%s; %s)" % (mode, buf.getvalue().strip(), reason))
-            if mode == "on":
-                with tempfile.TemporaryDirectory(prefix="ld_claude_store_") as d, \
-                        patch.dict(os.environ, {"RM_LIST_DISPATCH_DIR": d}), \
-                        patch.object(ld, "_override_cfg_path", lambda _p: None):
-                    Path(d, "reading.json").write_text(
-                        json.dumps({"at": NOW, "at_pac": "then", "apply": True, "counts": {}, "items": {}}),
-                        encoding="utf-8",
-                    )
-                    for args in (("pause", "claude", "status"), ("status",)):
-                        with contextlib.redirect_stdout(io.StringIO()) as sbuf:
-                            src = ld.main(list(args))
-                        line = (sbuf.getvalue().splitlines() or [""])[0]
+            with tempfile.TemporaryDirectory(prefix="ld_claude_store_") as d, \
+                    patch.dict(os.environ, {"RM_LIST_DISPATCH_DIR": d}), \
+                    patch.object(ld, "_override_cfg_path", lambda _p: None):
+                Path(d, "reading.json").write_text(
+                    json.dumps({"at": NOW, "at_pac": "then", "apply": True, "counts": {}, "items": {}}),
+                    encoding="utf-8",
+                )
+                for args in (("pause", "claude", "status"), ("status",)):
+                    with contextlib.redirect_stdout(io.StringIO()) as sbuf:
+                        src = ld.main(list(args))
+                    out = sbuf.getvalue()
+                    line = (out.splitlines() or [""])[0]
+                    if mode == "on":
                         chk(lambda: src == 0 and line.startswith("Claude start pause: on")
                             and "selftest on" in line and until in line,
                             "`%s` reads the Claude pause reason and end from the store (%r)" % (" ".join(args), line))
+                    else:
+                        chk(lambda: src == 0 and line == "Claude start pause: off"
+                            and "Claude start pause: on" not in out and until not in out,
+                            "`%s` reads the Claude pause off from the store without stale end (%r)"
+                            % (" ".join(args), line))
     finally:
         CS.set_values({"ticket_lane.claude_pause.until": prev_until}, "selftest: restore claude_pause.until")
 
