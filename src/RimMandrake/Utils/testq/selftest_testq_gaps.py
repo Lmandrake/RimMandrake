@@ -472,9 +472,49 @@ def t_pilot_owner_only():
         TP.routed = real
 
 
+def t_probe_once_per_process():
+    """OPS_STEVE_FEED_IDLE_LANE_HURP: a fill whose pick names a chain modcheck no longer declares ranks twice, and each
+    ranking ran gapprobe.py again on the same inputs (FlowWorks: 2 probes of 78 s in one 224 s fill_plan, 2026-12-10).
+    probe answers once per process for one (HEAD, mod, items, since); a new HEAD, other inputs or a blind answer run it
+    again."""
+    import subprocess
+    calls, head = [], ["h1"]
+
+    def run(cmd, input=None, **kw):
+        calls.append(input)
+        out = "not json" if "BLIND" in input else json.dumps({"chains": ["alpha"], "offline": [], "n": len(calls)})
+        return subprocess.CompletedProcess(cmd, 0, out, "")
+
+    def g(*args):
+        return head[0] and head[0] + "\n" if args[:2] == ("rev-parse", "HEAD") else None
+
+    G._PROBE_MEMO.clear()
+    try:
+        with patch.object(G.subprocess, "run", run), patch.object(G, "git", g):
+            a = G.probe(MOD, {"X": "t"}, ["s1"])
+            b = G.probe(MOD, {"X": "t"}, ["s1"])
+            check(len(calls) == 1 and a == b, "the same inputs at one HEAD run gapprobe once: %d runs" % len(calls))
+            b["chains"].append("mutated")
+            check(G.probe(MOD, {"X": "t"}, ["s1"])["chains"] == ["alpha"], "a caller's edit never reaches the memo")
+            G.probe(MOD, {"X": "t"}, ["s2"])
+            check(len(calls) == 2, "another since runs it again: %d runs" % len(calls))
+            head[0] = "h2"
+            G.probe(MOD, {"X": "t"}, ["s1"])
+            check(len(calls) == 3, "a new HEAD runs it again: %d runs" % len(calls))
+            G.probe(MOD, {"BLIND": "t"}, [])
+            out = G.probe(MOD, {"BLIND": "t"}, [])
+            check(len(calls) == 5 and out.get("blind"), "a blind answer is never kept: %d runs" % len(calls))
+            head[0] = None
+            G.probe(MOD, {"X": "t"}, ["s1"])
+            G.probe(MOD, {"X": "t"}, ["s1"])
+            check(len(calls) == 7, "no HEAD to key on: no memo, every call runs: %d runs" % len(calls))
+    finally:
+        G._PROBE_MEMO.clear()
+
+
 def main():
     for t in (t_pilot_routed_skipped, t_pilot_owner_only, t_identity_and_verdicts, t_pass_and_unfixed_fail_never_filler, t_fix_landed, t_item_owed, t_shared_chain_owner,
-              t_unmeasured_and_dry, t_never_run_and_identity, t_flaky_is_reported_never_repeated, t_blind, t_real_probe, t_fill_plan, t_filler_queues_only_owed_work,
+              t_unmeasured_and_dry, t_never_run_and_identity, t_flaky_is_reported_never_repeated, t_blind, t_probe_once_per_process, t_real_probe, t_fill_plan, t_filler_queues_only_owed_work,
               fix_uses_passing_rows_item, owed_rank_overwrites_fix_owner, blind_plan_reports_no_owed_work):
         try:
             t()

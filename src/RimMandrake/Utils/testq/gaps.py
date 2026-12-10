@@ -232,19 +232,35 @@ def names_in(text, name):
 
 # ---------------------------------------------------------------- modcheck, through gapprobe.py
 
+_PROBE_MEMO = {}
+
+
 def probe(mod, items, since):
-    """-> gapprobe.py's answer {"chains", "offline", "item_chains", "changed"}, or {"blind": why}."""
+    """-> gapprobe.py's answer {"chains", "offline", "item_chains", "changed"}, or {"blind": why}.
+    Answered once per process for one (HEAD, mod, items, since): a fill whose pick names a chain modcheck no longer
+    declares ranks again (testq.fill_rank_declared), and each FlowWorks probe takes 78 s (2 of 224 s in one fill_plan,
+    2026-12-10, OPS_STEVE_FEED_IDLE_LANE_HURP). The danger of a memo is a stale answer: the key holds HEAD, so a commit
+    in this checkout runs the probe again; a blind answer is never kept; with no HEAD to read nothing is kept. An
+    uncommitted edit of this checkout during one process is not seen (the dispatch clone changes only before the tick,
+    at verified_pointer sync)."""
     script = os.path.join(HERE, "gapprobe.py")
     if not os.path.isfile(os.path.join(HERE, "..", "modcheck", "cli.py")):
         return {"blind": "no modcheck in this checkout (a sparse dispatch clone needs src/RimMandrake/Utils/modcheck)"}
     if not mod_dir_rel(mod):
         return {"blind": "no source for %s in this checkout" % mod}
+    stdin = json.dumps({"mod": mod, "items": items, "since": since}, sort_keys=True)
+    head = (git("rev-parse", "HEAD") or "").strip()
+    key = (head, stdin) if head else None
+    if key in _PROBE_MEMO:
+        return json.loads(_PROBE_MEMO[key])
     try:
-        r = subprocess.run([sys.executable, script], input=json.dumps({"mod": mod, "items": items, "since": since}),
+        r = subprocess.run([sys.executable, script], input=stdin,
                            capture_output=True, text=True, timeout=PROBE_TIMEOUT_S, cwd=repo_root())
         out = json.loads((r.stdout or "").strip().splitlines()[-1])
     except (OSError, subprocess.SubprocessError, ValueError, IndexError):
         return {"blind": "gapprobe failed: %s" % ((r.stderr or "").strip()[-200:] if "r" in locals() else "no run")}
+    if key and isinstance(out, dict) and not out.get("blind"):
+        _PROBE_MEMO[key] = json.dumps(out)     # kept as text: a caller's edit of its answer never reaches the memo
     return out
 
 
