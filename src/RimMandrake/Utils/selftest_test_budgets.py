@@ -243,6 +243,49 @@ def t_door_cuts_a_check_at_the_budget():
     ok(took < 30, "the check is ended near the budget, not at its own cap (%.1f s)" % took)
 
 
+def t_door_never_defers_an_edited_check():
+    """door_never_defers_an_edited_check: a selected check whose own file the change edits runs at the door whatever
+    the budget, side by side with the fit, and is neither deferred nor cut. Instance: the door of 00d8599edd edited
+    selftest_control_settings.py (84 s) and selftest_settings_legacy_readers.py (126 s), deferred both, and both went
+    red on main (RIMMANDRAKE_RESCUE_STUCK_VERIFIED_POINTER_BEFORE_PIPELINE_FLAILS)."""
+    ran = {}
+    rec = rec_of({"edited_long.py": (10, 0, 100.0), "other.py": (10, 0, 100.0), "cheap.py": (10, 0, 1.0)})
+    budget = {"deadline": time.monotonic() + 10, "rec": rec, "red": set()}
+    tree_rows = [{"test": "other.py"}, {"test": "cheap.py"}]
+    pipe_rows = [{"test": "edited_long.py"}]
+    import door_timing as DT
+    drec = DT.begin(TMP)
+    try:
+        with mock.patch.object(P, "_committed", return_value={"checks": tree_rows}), \
+                mock.patch.object(P, "_tree_selected", return_value=tree_rows), \
+                mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+                mock.patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+                mock.patch.object(TB, "fit", side_effect=_fit1):
+            _, out = quiet(P._budgeted_checks, TMP, ["edited_long.py"], (None, None), pipe_rows, {}, budget,
+                           committed=True)
+    finally:
+        DT._STACK.remove(drec)
+    pipe = {c["test"]: c for c in ran.get("pipe", [])}
+    ok("edited_long.py" in pipe and pipe["edited_long.py"].get(P.NEVER_DEFERRED),
+       "an edited check that does not fit still runs, marked never deferred: %s" % ran.get("pipe"))
+    ok("edited_long.py" not in (drec.get("deferred") or []), "the edited check is not deferred: %s" % drec.get("deferred"))
+    # STAYS: a check the change does not edit is still deferred when it does not fit
+    ok("other.py" in (drec.get("deferred") or []), "an unedited check that does not fit is deferred: %s"
+       % drec.get("deferred"))
+    ok(not any(c.get(P.NEVER_DEFERRED) for c in ran.get("tree", [])), "the fitted checks keep the budget: %s"
+       % ran.get("tree"))
+    # the check runner: a never-deferred row starts and finishes past the deadline; a budgeted one is deferred
+    fresh_root()
+    tree = os.path.join(TMP, "never_deferred")
+    os.makedirs(tree, exist_ok=True)
+    late = dict(check_script(tree, "late.py", "time.sleep(1)"), **{P.NEVER_DEFERRED: "edited by the change"})
+    plain = check_script(tree, "plain.py", "time.sleep(1)")
+    um = set()
+    quiet(P._run_tree_checks, tree, {"checks": [late, plain]}, unmeasured=um, deadline=time.monotonic() - 1)
+    ok("late.py" not in um and "plain.py" in um, "past the deadline the never-deferred check runs and the other is "
+       "deferred: unmeasured %s" % sorted(um))
+
+
 def t_a_red_at_the_door_still_refuses():
     fresh_root()
     tree = os.path.join(TMP, "red")
@@ -2246,7 +2289,7 @@ def t_maturation_page_shows_door_time():
 
 def main():
     tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
-             t_door_runs_a_class_guard_first, t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses,
+             t_door_runs_a_class_guard_first, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,

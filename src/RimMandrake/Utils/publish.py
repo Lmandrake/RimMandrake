@@ -1803,9 +1803,15 @@ def door_budget(top):
     return {"deadline": deadline, "rec": rec, "red": red, "t0": start}
 
 
+# door_never_defers_an_edited_check: the key on a check row (a copy, never the shared list) that runs it with no deadline
+NEVER_DEFERRED = "_never_deferred"
+
+
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):
-    """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first: the selected tree checks and pipeline tests, less the checks red on
-    main, in record order, kept while they fit the rest of the budget; the others are deferred to the tip check."""
+    """door_fits_its_budget, door_skips_red_on_main, door_runs_a_class_guard_first, door_never_defers_an_edited_check:
+    the selected tree checks and pipeline tests, less the checks red on main, in record order, kept while they fit the
+    rest of the budget; the others are deferred to the tip check, except a check whose own file the change edits, which
+    runs beside them with no deadline."""
     TB = _test_budget()
     cfg = _committed(tree, TREE_CHECKS)
     tree_sel = _tree_selected(tree, changed, cfg, base, committed=committed)
@@ -1816,9 +1822,18 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     workers, wwhy = TB.workers_now()
     # door_runs_a_class_guard_first: a row's `door_first` names the danger its class guard keeps off main
     guards = {c["test"] for c in tree_sel if str(c.get("door_first") or "").strip()}
-    kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(changed or ()) or t in guards],
+    edited = [t for t in rest if t in set(changed or ())]
+    kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(edited) or t in guards],
                         workers=workers)
+    over = [t for t in left if t in set(edited)]
+    if over:
+        print("door budget: %d check(s) that the change edits do not fit and run anyway, with no deadline (never "
+              "deferred): %s" % (len(over), ", ".join(over)))
+        kept, left = kept + over, [t for t in left if t not in set(over)]
     keep = set(kept)
+
+    def marked(c):
+        return dict(c, **{NEVER_DEFERRED: "the change edits it"}) if c["test"] in set(over) else c
     typical = budget["rec"].typical_s()
 
     def estimate(test):
@@ -1833,9 +1848,9 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
         _door_timing().note(deferred=sorted(red + left))
     print("door budget: %d of %d selected check(s) run now" % (len(kept), len(names)), flush=True)
     _run_selected_tree(tree, changed, cfg, base, committed=committed, forms=forms,
-                       selected=[c for c in tree_sel if c["test"] in keep], deadline=budget["deadline"],
+                       selected=[marked(c) for c in tree_sel if c["test"] in keep], deadline=budget["deadline"],
                        estimate=estimate, allow_mechanical=allow_mechanical)
-    pipe = [c for c in selected if c["test"] in keep]
+    pipe = [marked(c) for c in selected if c["test"] in keep]
     if pipe:
         run_selected_pipeline(tree, pipe, pcfg, base, committed=committed, forms=forms, changed=changed,
                               deadline=budget["deadline"], estimate=estimate, allow_mechanical=allow_mechanical)
@@ -3156,7 +3171,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     def one(c, tree=top, budgeted=True, bypass_cache=False):
         # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
         # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
-        end = deadline if budgeted else None
+        end = deadline if budgeted and not c.get(NEVER_DEFERRED) else None    # door_never_defers_an_edited_check
         t_wait = time.monotonic()
         if end is not None and t_wait >= end:
             deferred.add(c["test"])

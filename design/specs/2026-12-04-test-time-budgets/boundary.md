@@ -68,6 +68,20 @@ A check holds a place inside a budget by its record: real catches per second of 
   order. A cheap class guard with a long green record scores low and was deferred: the door of 14b3ec8ae8 deferred the
   3 s live-settings lint, and a live `dispatcher_schedule.json` read landed and rang the tip check
   (RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B, its third ring). `door_first` holds the danger the guard keeps off main, never `true`.
+- **door_never_defers_an_edited_check.** While the budget is on, a selected check whose own file the change edits is
+  never deferred and never cut: when it does not fit the budget, it runs anyway, beside the checks of the fit, with no
+  deadline (`publish.NEVER_DEFERRED` on a copy of its row), and its red refuses the publish as any red does. Every other
+  check keeps the budget. Instance: the door of 00d8599edd (2026-12-09 4:21 PM PST) edited
+  selftest_control_settings.py and selftest_settings_legacy_readers.py, deferred both with 339 others, and both went
+  red on main and held the pointer (RIMMANDRAKE_RESCUE_STUCK_VERIFIED_POINTER_BEFORE_PIPELINE_FLAILS). The rule is
+  narrow on evidence: every rimflow test reads 550 to 565 files (`door_inputs`), so "never defer a check that reads a
+  changed file" would have run 250 to 370 checks at each of that evening's doors; and a check that imports a changed
+  module directly was 91 checks at 14b3ec8ae8 and 124 at 00d8599edd. The edited-file rule, measured over the 199
+  commits of 3e43d6b3bf0a..cc612119a386: 24 commits (12%) edit a selected check, a median of 1 check each (most 8); the
+  longest such check per commit has a median of 4.8 s, 90th percentile 83.5 s, most 126 s (tip record medians). Such a
+  check goes first in the fit, so a door passes its 120 s only when the check outlasts it, or when it waits for a check
+  slot that other publishes hold: it waits with no deadline, as the comparison of a red on the base commit does. `door_first` (door_runs_a_class_guard_first) does not
+  generalise to this: it orders a check first in the fit and still lets the fit defer it.
 - **door_skips_red_on_main.** While the budget is on, a check that is red on main (a refresh red, or a red that the tip
   check recorded) does not run at the door. It runs on the tip check.
 - **door_never_waits_for_a_slot.** While the budget is on, a publish never takes the wide tree-check slot. A wait for an
