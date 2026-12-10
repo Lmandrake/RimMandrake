@@ -610,10 +610,19 @@ class GeminiPatchBack(unittest.TestCase):
     def test_a_refused_publish_after_a_three_way_landing_restores_the_clone(self):
         reader_patch = self._patch_from_base_then_main_moves('{"n": 1}\n{"main": 1}\n')
         (self.root / "notes.txt").write_text("caller scratch\n")
+        (self.root / "other.py").write_text("print('base')\n")
+        self.git("add", "other.py")
+        self.git("commit", "-qm", "add other")
+        (self.root / "other.py").write_text("print('caller staged edit')\n")
+        self.git("add", "other.py")
+        staged = self.git("diff", "--cached", "--", "other.py")
         out, calls, finished = self.run_repair(self.remote_output(self.reply(), reader_patch),
                                                publish_stdout="REFUSED: red", publish_rc=1)
         self.assertIsInstance(out, B.CouldNotLook)
-        self.assertEqual(self.git("status", "--porcelain"), "?? notes.txt\n", "the clone is back at HEAD, caller files kept")
+        self.assertEqual(self.git("diff", "--cached", "--", "other.py"), staged,
+                         "rollback must preserve the caller's unrelated staged edit")
+        self.assertEqual(self.git("status", "--porcelain"), "M  other.py\n?? notes.txt\n",
+                         "rollback restores the patch paths and keeps the caller's files")
         out2, _, _ = self.run_repair(self.remote_output(self.reply(), reader_patch))
         self.assertEqual(out2, "REPAIRED", "a retry after the refused publish lands")
 
