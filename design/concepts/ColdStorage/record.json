@@ -1,5 +1,10 @@
 {
- "root": null,
+ "root": {
+  "text": "His answer to the fridge-only sentence of ask a_root, in his words: \"Stasis and seals. This should also have the famous canon carbonite storage.\" With his order to reproduce RimFridge (sc_reproduce_rimfridge) and his pick 'Move into Cold Storage' for the powered units, Cold Storage 0.1.0 keeps a colony's food from spoiling by the means of a Star Wars world: powered cooling units of its own (the fridge he lost with RimFridge), ancient stasis that holds food unchanged, seals that keep food and age it, and the canon carbonite freezing; and it loads and works by itself.",
+  "source": "OWNER:1796923983310841817",
+  "speaker": "owner",
+  "answers": "a_root"
+ },
  "scope": [
   {
    "id": "sc_reproduce_rimfridge",
@@ -24,6 +29,18 @@
    "text": "\"And the ColdStorage should likely be part of a larger RimMandrake mod, it's too small to be a mod alone. Something for later it seems.\" (2026-11-20). Read with sc_alone_at_first: a fold into a larger mod is a later step, not a bar of this version.",
    "speaker": "owner",
    "source": "OWNER:1795205109749033117"
+  },
+  {
+   "id": "sc_root_stasis_seals_carbonite",
+   "text": "0.1.0 is stasis and seals with the cooling units, and carbonite storage is in it: \"Stasis and seals. This should also have the famous canon carbonite storage.\" (2026-12-10, his typed answer to a_root; he did not pick the fridge-first option). The fridge stays: his 'reproduce rimfridge' order is not withdrawn, and the same card moves the four powered units into this mod.",
+   "speaker": "owner",
+   "source": "OWNER:1796923983310841817"
+  },
+  {
+   "id": "sc_units_in_coldstorage",
+   "text": "The four powered cooling units move out of Cuisine's package into Cold Storage's own folder, so the mod loads and works by itself (his pick 'Move into Cold Storage', 2026-12-10). The card named the cost he accepted: Star Wars-named units in a mod of the plain RimMandrake tier, so either the names change or the mod changes tier; the Designer settles that (c_tier_after_move).",
+   "speaker": "owner",
+   "source": "OWNER:1796923983310841817"
   }
  ],
  "decisions": [
@@ -52,30 +69,29 @@
    ]
   },
   {
-   "id": "d_ladder_home",
-   "text": "The Star Wars cooling ladder stays in the file where it ships, src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml (package mandrake.rsw.cuisine, every def MayRequire mandrake.rm.coldstorage). ColdStorage's concept claims that one file through design/concepts/ColdStorage/code_home.json, so the build, census and fresh-read checks read it as ColdStorage's. Why: (1) moving RSW_ defs into the RM package breaks the naming rule that one mod may not straddle tiers (design/NAMING_SCHEME_PLAN.md:30) and puts Star Wars words into a package whose defs hold none; (2) a new RSW package (mandrake.rsw.coldstorage) adds a mod to his 315-mod list, a ModsConfig change and a manifest change, for no change a player sees; (3) renaming the units to generic RM_ defs defeats his 'Starwars-type freezer unit'. code_home.json is the pipeline's existing form for a mod built inside another mod's folder (src/RimMandrake/rimflow/mod_built.py code_homes, landed 58fcbefbb1 2026-12-05 18:52, twelve minutes after the readiness row 'Two packages' was written; DirectSun is the first user). Cost: the small list must carry Cuisine; a player with Cold Storage and without Cuisine has the crock and no powered fridge (contradiction c_rm_tier_alone_no_powered_fridge). Settled before any bar locks, as the Conductor's run-now asked.",
-   "speaker": "agent",
+   "id": "d_neighbour_content_not_this_mod",
+   "text": "Carbonite freezing is this mod's from 0.1.0 (his word, sc_root_stasis_seals_carbonite): Cuisine's carbon-freezing press, charge and packs (src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml) run on this mod's encasing engine and come into scope; where their file ships after the move is settled with the tier (c_tier_after_move). Other content on the engine stays its own mod's and is read here as a neighbour: Cuisine's Rakatan stasis casket and vault skin (an edge for stage 2: 'stasis' is in the root), preserved dishes and VCE ration-sealer reskin; TheSump's tar-sealing vat; StructureInjectionsRUT's stasis provisions in vault loot. ColdStorage owns the contract they declare against (the method vocabulary, CompSealed, CompEncased, the stasis comp), per the ruling on a need that crosses two mods.",
+   "speaker": "owner",
    "source": [
-    "design/concepts/ColdStorage/code_home.json",
-    "src/RimMandrake/rimflow/mod_built.py:326",
-    "design/NAMING_SCHEME_PLAN.md:30",
-    "design/concepts/ColdStorage/version/readiness.md"
+    "OWNER:1796923983310841817",
+    "design/RimStarWars/cold_storage_line_2026-10-26.md:345",
+    "design/RimMandrake/standing_rulings.md"
    ]
   },
   {
-   "id": "d_neighbour_content_not_this_mod",
-   "text": "Content that runs on the engine but ships in another mod's package stays that mod's and is read here as a neighbour, not as this mod's inventory: Cuisine's carbon-freezing press and packs, Rakatan stasis casket and vault skin, preserved dishes and VCE ration-sealer reskin; TheSump's tar-sealing vat; StructureInjectionsRUT's stasis provisions in vault loot. Each of those mods is its own pipeline concept (design/concepts/Cuisine, TheSump, StructureInjectionsRUT). ColdStorage owns the contract they declare against (the method vocabulary, CompSealed, CompEncased, the stasis comp), per the ruling on a need that crosses two mods.",
-   "speaker": "agent",
+   "id": "d_units_move_into_coldstorage",
+   "text": "The cooling ladder (src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml) leaves Cuisine's package and ships in Cold Storage's own folder; no def of the ladder needs Cuisine. Replaces the stage 0 agent decision to keep it in Cuisine. Until the build moves the file, design/concepts/ColdStorage/code_home.json claims it where it ships.",
+   "speaker": "owner",
    "source": [
-    "design/RimStarWars/cold_storage_line_2026-10-26.md:345",
-    "design/RimMandrake/standing_rulings.md"
+    "OWNER:1796923983310841817",
+    "design/concepts/ColdStorage/code_home.json"
    ]
   }
  ],
  "asks": [
   {
    "id": "a_root",
-   "status": "sent",
+   "status": "answered",
    "text": "The mod in one sentence, for 0.1.0: 'From the first powered research a colonist can store food cold in Star Wars cooling units of a few sizes and tech levels (a kitchen supply unit, a unit set in the wall, a walk-in chamber, and a spacer cryo unit cold enough to freeze), so food in them stays fresh in a hot room as it did in RimFridge; before power, a clay evaporative crock cools a little in dry air.' Say 'yes', or change any word. Two things come with this sentence. First, the four cooling units ship in Cuisine's package (their one file sits in Cuisine and is counted as Cold Storage's work), so they appear only when Cuisine is loaded (the full list's manifest carries both mods); Cold Storage loaded without Cuisine gives the crock alone. Second, the stasis lockers, seals, aging, frost-curing and encasing stay in the files but ship switched off until the next version. If the first thing you picture is instead a Rakatan stasis chamber or a taste only sealing gives, say which. A walk first is on offer: a 25 C room on the small list, each unit holding meat beside meat on the floor, the crock in dry air, and a wall unit in a prison wall.",
    "decision": "the root sentence: what one promise Cold Storage 0.1.0 keeps",
    "about": [
@@ -102,6 +118,11 @@
     "by": "rm-judge ae8a87c46f4e19465",
     "verdict": "pass",
     "why": "second review, after a strike of the first draft (units ship in Cuisine's package, unstated; C# share overstated; locker called C#): all three fixed. The clause 'as it always is on your list' was unproven (the live ModsConfig.xml is a 20-mod test list), so it now reads 'the full list's manifest carries both mods', measured in infrastructure/state/modlists/manifest.FULL.json on 2026-12-10."
+   },
+   "answer": {
+    "source": "OWNER:1796923983310841817",
+    "byCard": "Version one → Stasis and seals. This should also have the famous canon carbonite storage.; Unit home → Move into Cold Storage",
+    "at": "2026-12-10T17:33:03Z"
    }
   }
  ],
@@ -226,7 +247,7 @@
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (stasis 0 rot ticks over a day, 214/0, 2026-12-10). Live A2 never run, and A2 stages the Original grade, which a player never finds.",
    "scope": "opened_by_owner",
-   "scope_source": "OWNER:1793026673538706805",
+   "scope_source": "OWNER:1796923983310841817",
    "source": [
     "ITEM:COLDSTORAGE_STASIS_WIRE_GRADE_FACTOR",
     "OWNER:1793027548999599115"
@@ -240,7 +261,7 @@
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py pins the loot rooms (214/0, 2026-12-10). Never seen in a live ancient room.",
    "scope": "opened_by_owner",
-   "scope_source": "OWNER:1793026673538706805",
+   "scope_source": "OWNER:1796923983310841817",
    "source": "src/RimMandrake/ColdStorage/Defs/ColdStorage_StasisLockers.xml"
   },
   {
@@ -251,7 +272,7 @@
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (sealed 0 rot ticks over a day, 214/0, 2026-12-10). Live A3 and A4 never run.",
    "scope": "opened_by_owner",
-   "scope_source": "OWNER:1793026673538706805",
+   "scope_source": "OWNER:1796923983310841817",
    "source": "src/RimMandrake/ColdStorage/Source/CompSealed.cs"
   },
   {
@@ -263,7 +284,7 @@
    "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
    "art": "stand-in",
    "scope": "opened_by_owner",
-   "scope_source": "OWNER:1793026673538706805",
+   "scope_source": "OWNER:1796923983310841817",
    "source": "src/RimMandrake/ColdStorage/Defs/Seals/Seals_Stations.xml"
   },
   {
@@ -313,14 +334,15 @@
   },
   {
    "id": "inv_encasing_engine",
-   "text": "Encasing: a recipe freezes its food ingredients into the product, which holds the real items unticked (nothing rots), and a release recipe gives them back unchanged. Generic engine; Cuisine's carbon-freezing press is its only user.",
+   "text": "Encasing: a recipe freezes its food ingredients into the product, which holds the real items unticked (nothing rots), and a release recipe gives them back unchanged. Generic engine; the carbon-freezing press is its only user, so carbonite storage (in the root) needs it.",
    "impl": "present",
    "impl_evidence": "src/RimMandrake/ColdStorage/Source/Encasing.cs, Patches/ColdStorage_EncasedStats.xml (COLD_STORAGE_CARBONFREEZE_BUILD_FOOD_PRESS)",
    "proof": "current",
    "proof_evidence": "offline only: selftest_coldstorage.py (214/0, 2026-12-10).",
-   "scope": "not_opened",
+   "scope": "opened_by_owner",
    "scope_why": "a contract for a neighbour (Cuisine's press, d_neighbour_content_not_this_mod); carbon-freezing is not named in his words.",
-   "source": "src/RimMandrake/ColdStorage/Source/Encasing.cs"
+   "source": "src/RimMandrake/ColdStorage/Source/Encasing.cs",
+   "scope_source": "OWNER:1796923983310841817"
   },
   {
    "id": "inv_method_vocabulary",
@@ -354,34 +376,66 @@
    "scope": "approved",
    "scope_why": "a clean load is part of the standing graceful-degradation ruling every mod keeps.",
    "source": "design/concepts/ColdStorage/version/bundle_0_1_0.md"
+  },
+  {
+   "id": "inv_carbonite_freezing",
+   "text": "Carbonite freezing: RSW_CarbonFreezingPress (2x2, 300 W) freezes meat, fish, produce or a meal with an RSW_CarboniteCharge into RSW_CarbonitePack_* that never rot (the encasing engine holds the real items unticked); a thaw bill gives them back, with a small carbon-shock chance; research RSW_CarbonFreezing after RSW_CryoStorage. Ships today in Cuisine's package.",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml",
+    "ITEM:COLD_STORAGE_CARBONFREEZE_BUILD_FOOD_PRESS"
+   ],
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796923983310841817",
+   "source": [
+    "src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml"
+   ]
   }
  ],
  "contradictions": [
   {
    "id": "c_root_fridge_or_whole_line",
    "text": "His word of 2026-11-20 asks to reproduce RimFridge; his words of 2026-10-26 name a whole preservation line (stasis, seals, tastes), and the line is built. The first-version rule keeps one promise. Which promise is 0.1.0's is the root ask a_root (stage 1).",
-   "status": "open",
+   "status": "resolved",
    "source": [
     "OWNER:1795204148025349737",
-    "OWNER:1793026673538706805"
-   ]
+    "OWNER:1793026673538706805",
+    "OWNER:1796923983310841817"
+   ],
+   "resolved": true,
+   "resolution": "His answer to a_root: stasis and seals, with canon carbonite storage, and the fridge units moved into the mod; the root holds the whole preservation line."
   },
   {
    "id": "c_rm_tier_alone_no_powered_fridge",
    "text": "With d_ladder_home, a player who loads Cold Storage without Cuisine has the crock and the stasis lockers but no powered fridge. Agent's position: not a defect of 0.1.0. His list always carries Cuisine, his words ask for Star Wars freezers, and a generic RM fridge is a next-version idea, not a bar. Raised only if a stage 1 answer makes the RM tier a shipping target of its own.",
-   "status": "resolved_by_agent",
+   "status": "resolved",
    "source": [
     "design/concepts/ColdStorage/admission_proposal.md",
-    "design/concepts/ColdStorage/code_home.json"
-   ]
+    "design/concepts/ColdStorage/code_home.json",
+    "OWNER:1796923983310841817"
+   ],
+   "resolved": true,
+   "resolution": "Gone: his pick 'Move into Cold Storage' puts the powered units in this mod, so Cold Storage alone has a powered fridge."
   },
   {
    "id": "c_built_extras_load_on",
-   "text": "Whatever the root keeps, the built parts outside it (seals, stasis lockers, frost aging, encasing) load today with stand-in art and no live run. The first-version rule moves each extra to the next version behind a Mod Setting that defaults off (a switch-off ticket, written at stage 3), unless deleting it would defeat the root. Resolved by the rule once a_root is answered; not an ask.",
-   "status": "waits_on_root",
+   "text": "With the root now stasis, seals, carbonite and the cooling units, the built parts outside it are fewer. The first-version rule asks of each: frost aging (cold aging, not a seal), the sand-drying box, the brine crock and plain salt-crust (preservation methods; whether 'seals' covers them), the drinks chiller (already later). Each goes to the next version behind a Mod Setting that defaults off (a switch-off ticket at stage 3) unless deleting it would defeat the root. Settled at stage 2 by the rule, with his 2026-10-26 words on tastes read as the test; an ask only if his words cannot settle one.",
+   "status": "open",
    "source": [
     "src/RimMandrake/rimflow/roles/designer.md",
-    "design/concepts/ColdStorage/admission_proposal.md"
+    "design/concepts/ColdStorage/admission_proposal.md",
+    "OWNER:1796923983310841817"
+   ]
+  },
+  {
+   "id": "c_tier_after_move",
+   "core": true,
+   "status": "open",
+   "text": "Moving RSW_ units (and now the canon carbonite press) into mandrake.rm.coldstorage makes one mod straddle two naming tiers, which design/NAMING_SCHEME_PLAN.md §1 forbids ('One mod may not straddle; split it'). His card named the cost: the names change or the mod changes tier, and the Designer settles it. Agent's position for stage 2: the mod changes tier to RimStarWars (mandrake.rsw.coldstorage, folder src/RimStarWars/ColdStorage, RSW_ defs), because generic names defeat his 'Starwars-type freezer unit' and 'famous canon carbonite', and a Tatooine or Hoth campaign wants the whole line unchanged. Costs to weigh at stage 2: every MayRequire=\"mandrake.rm.coldstorage\" in Cuisine, TheSump and StructureInjectionsRUT, his ModsConfig and the manifests change, and plain RM_ defs (crock, resin, stasis locker, seals) are renamed.",
+   "source": [
+    "OWNER:1796923983310841817",
+    "design/NAMING_SCHEME_PLAN.md"
    ]
   }
  ],
