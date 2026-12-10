@@ -62,12 +62,15 @@ def repair_tree(d):
     put(d, "tree.json", json.dumps({"kind": "mod", "leaves": [leaf(1, "a pawn shelters in lead"), leaf(2)]}))
 
 
-def close(d, root, outcome="done", errs=(), freeze=True):
+def close(d, root, outcome="done", errs=(), freeze=True, extra=None):
     import designer_stage as DS
     if freeze:      # the exam that passed was run against the files as they are now (result_errors checks it)
         cur = DS.inputs(d, DS.load_state(d), root)
         put(d, "exam.json", json.dumps({"inputs": {"tree": cur["tree"], "sheet": cur["sheet"]}}))
-    put(d, "result.json", json.dumps({"run": "r4", "stage": 4, "outcome": outcome}))
+    res = {"run": "r4", "stage": 4, "outcome": outcome}
+    if extra:
+        res.update(extra)
+    put(d, "result.json", json.dumps(res))
     DS.result_errors = lambda res, dd, st, repo=root: list(errs)
     return DS.close_run(d, "r4", 1000, repo=root)
 
@@ -158,6 +161,16 @@ def t_a_tree_change_outside_an_exam_repair_still_reopens_stage_three(base):
     st = DS.load_state(d)
     check("a-tree-change-outside-an-exam-repair-still-reopens-stage-three: a rejected stage 4 close re-pins nothing",
           not ok and DS.stale_stage(d, st, root)[0] == 3, (ok, DS.stale_stage(d, st, root)))
+    # a non-done stage 4 close (e.g. blocked, where result_errors runs no exam check) re-pins nothing
+    root = os.path.join(base, "b7")
+    d, _ = concept(root)
+    repair_tree(d)
+    ok, why = close(d, root, outcome="blocked", extra={"on": "DEP_ITEM"})
+    st = DS.load_state(d)
+    check("a-tree-change-outside-an-exam-repair-still-reopens-stage-three: a non-done stage 4 close re-pins nothing",
+          ok and st["status"] == "blocked" and DS.stale_stage(d, st, root)[0] == 3
+          and not any(h["what"] == "exam_repair_repin" for h in st["history"]),
+          (ok, why, st["status"], DS.stale_stage(d, st, root)))
     # The repair would qualify at stage 4. Only the stage differs here.
     root = os.path.join(base, "b5")
     d, st = concept(root)
