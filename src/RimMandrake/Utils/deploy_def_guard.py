@@ -326,11 +326,12 @@ def check(post, pre, targets, repo, cmd, *, game_stats=None):
                                    fix(stale, frm, owners)), owners)
         elif to not in pdefs and to in rdefs:
             homes = sorted(rdefs[to])
+            owners = set(homes) | {mod} | set(predefs.get(to, {}))
             put("ALIAS-DANGLING %s %s -> %s: no deployed mod will define %s (repo ships it "
                 "from %s; alias in %s/%s)\n      fix: %s"
                 % (frm[0], frm[1], to[1], to[1], ", ".join(homes), mod, rel,
-                   cmd(sorted(set(homes) | targets), False)),
-                set(homes) | {mod} | set(predefs.get(to, {})))
+                   cmd(sorted(set(homes) | (targets if owners & targets else set())), False)),
+                owners)
 
     ralias = {}
     for _, _, f, t in raliases:

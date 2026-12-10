@@ -177,6 +177,8 @@ def dangling_alias_cases(tmp):
          "ALIAS-DANGLING ThingDef RSW_Ghost -> RM_Home" in ba and "--mod ModAlias --mod ModHome --apply" in ba),
         ("ALIAS-DANGLING: does not block an unrelated deploy (reported PRE-EXISTING)",
          not blk_o and "ALIAS-DANGLING ThingDef RSW_Ghost -> RM_Home" in oo),
+        ("ALIAS-DANGLING: pre-existing fix line names only the home mod, not this plan's target",
+         "--mod ModHome --apply" in oo and "ModOther" not in oo),
         ("ALIAS-DANGLING: clears once home mod defines `to` (control)",
          not blk_ok and "ALIAS-DANGLING" not in "\n".join(old_ok)),
     ]
