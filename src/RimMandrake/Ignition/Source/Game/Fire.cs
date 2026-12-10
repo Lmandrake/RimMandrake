@@ -50,9 +50,13 @@ namespace RimMandrake.Ignition
             NoteSpent(i);
             IntVec3 c = CellOf(i);
             Fire f = (Fire)c.GetFirstThing(map, ThingDefOf.Fire);
+            // the front spends the fuel it found: a plant that sprang up in the cell after its fire stood (another mod's
+            // fire-born plant, a scorch-fruit pod) is not that fuel and stays
+            int fireSpawned = f != null && !f.Destroyed ? f.spawnedTick : -1;
             if (f != null && f.parent == null && !f.Destroyed) f.Destroy();
             Plant p = c.GetPlant(map);
-            if (p != null && !p.Destroyed && !p.def.plant.IsTree) p.Destroy(DestroyMode.Vanish);
+            bool bornOfThisFire = p != null && fireSpawned >= 0 && p.spawnedTick > fireSpawned;
+            if (p != null && !p.Destroyed && !p.def.plant.IsTree && !bornOfThisFire) p.Destroy(DestroyMode.Vanish);
             FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
         }
 

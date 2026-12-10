@@ -2463,7 +2463,17 @@ def scorchfruit_fire_born(t):
         _plants(t, "RM_FE_Plant_EmberGrass", rect)
         _hold_site_colonists(t, True)
         _fire(t, rect)
-        _wait(t, 11600)
+        # the burn's own timeline, so a cohort with no fruit says whether the fire left the pad (the map cap filled
+        # elsewhere) or the pods were born and burned again: (tick, pods in the pad, pods on the map, fires in the pad,
+        # fires on the map)
+        timeline = []
+        for k in range(23):
+            _wait(t, 500)
+            if _live(t):
+                timeline.append((500 * (k + 1), _count(t, "RM_FE_Plant_ScorchFruit", _rs(rect)),
+                                 _count(t, "RM_FE_Plant_ScorchFruit"), _count(t, "Fire", _rs(rect)), _count(t, "Fire")))
+        _wait(t, 100)
+        _note(t, "burn timeline (tick, pods in pad, pods on map, fires in pad, fires on map)", timeline)
         _hold_site_colonists(t, False)
         n = _count(t, "RM_FE_Plant_ScorchFruit", _rs(rect))
         _note(t, "ScorchFruit inside the burned cohort", n)
