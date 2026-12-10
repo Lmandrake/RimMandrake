@@ -538,6 +538,40 @@ def main():
     check("the health read at tend expiry includes the final treated hour",
           abs(patient.sev(VENOM) - expected) < 1e-9, "got %r, expected %r" % (patient.sev(VENOM), expected))
     V = load_validation(a.validation)
+    # SITE (0.3.0 visit 1, venom_c2_plant and venom_c2): an earlier row's patient's corpse on the site map read as a
+    # colonist living off the map, and both wait-outs read RESTART. The wait-out takes the earlier rows' patients and
+    # fixtures off the map by vanish, and the player's humanlike corpses with them, before its own row starts.
+    calls = []
+
+    class _T(object):
+        session = object()
+        upstream_failed = False
+
+        def bridge_call(self, tool, **kw):
+            calls.append((tool, kw))
+            if tool == "jawa/pawn_force_incapacitate":
+                return {"destroyedAfter": kw["pawn"] != "STUCK"}
+            if tool == "jawa/list_pawns":
+                return {"pawns": [{"id": "DEAD1", "dead": True, "intelligence": "Humanlike", "x": 31, "z": 226},
+                                  {"id": "GONE", "dead": True, "intelligence": "Humanlike", "x": -1, "z": -1},
+                                  {"id": "SITE", "dead": False, "intelligence": "Humanlike", "x": 5, "z": 5},
+                                  {"id": "RAT", "dead": True, "intelligence": "Animal", "x": 9, "z": 9}]}
+            return {"success": True}
+    keep_live, keep_note = V._live, V._note
+    V._live, V._note = (lambda t: True), (lambda t, label, data: None)
+    try:
+        got = V._venom_clear_bystanders(_T(), ["P1", "STUCK"])
+    finally:
+        V._live, V._note = keep_live, keep_note
+    check("wait-out: the earlier rows' patients vanish; one that will not go is named",
+          got["vanished"] == ["P1"] and got["refused"] == ["STUCK"], got)
+    check("wait-out: a humanlike player corpse on the map is removed at its cell, nothing else",
+          [c for c in calls if c[0] == "jawa/destroy_batch"] == [("jawa/destroy_batch", {"rects": "31,226,1,1", "categories": "Item"})]
+          and got["corpses"] == ["DEAD1"], calls)
+    src = open(a.validation).read()
+    body = src[src.index("    retired = _retire_venom_patients(t)"):]
+    check("wait-out: the bystanders leave before the row's own vitals are read",
+          body.index("_venom_clear_bystanders(t, _GEN[\"not_subjects\"])") < body.index('with _comp(t, "venom_wait_out")'))
     keys = sorted(GRID)
     cases = [dict(zip(keys, vals)) for vals in itertools.product(*(GRID[k] for k in keys))]
     bad_rows, deaths, multi, gaps, peaks, starved, lows = [], [], [], [], [], [], []

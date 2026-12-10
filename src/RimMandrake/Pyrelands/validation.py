@@ -357,6 +357,25 @@ def _retire_venom_patients(t):
             if p.get("isPlayer") and not p.get("dead") and _has_hediff(p, VENOM)]
 
 
+def _venom_clear_bystanders(t, ids):
+    """Take the venom chain's earlier patients and fixtures (`ids`) off the map by Destroy(Vanish), and every humanlike
+    player corpse with them (an earlier row's patient the venom killed). Upkeep before the wait-out, never a verdict;
+    what was removed and what would not go is noted."""
+    if not _live(t):
+        return None
+    out = {"vanished": [], "refused": [], "corpses": []}
+    for pid in ids:
+        v = t.bridge_call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish") or {}
+        (out["vanished"] if v.get("destroyedAfter") is True else out["refused"]).append(pid)
+    r = t.bridge_call("jawa/list_pawns", faction="player", includeCorpses=True, limit=500) or {}
+    for q in r.get("pawns") or []:
+        if q.get("dead") and q.get("intelligence") == "Humanlike" and isinstance(q.get("x"), int) and q["x"] >= 0:
+            t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % (q["x"], q["z"]), categories="Item")
+            out["corpses"].append(q.get("id"))
+    _note(t, "venom wait-out: the earlier rows' patients and fixtures off the map (not this row's subjects)", out)
+    return out
+
+
 @contextlib.contextmanager
 def _comp(t, name, **kw):
     """t.component() plus the `_unmeasured` fix-up: the verdict stays UNMEASURED, its detail
@@ -5867,6 +5886,12 @@ def _ten_flamefang_venom(t):
     # are this chain's fixtures too, drafted or bitten for their own rows; a bystander's fate is not the wait-out's answer.
     fixtures = [p_ for p_ in _GEN.pop("venom_fixtures", None) or [] if p_ and p_ not in retired]
     _GEN["not_subjects"] = list(retired) + fixtures
+    # SITE (Pyrelands 0.3.0 visit 1, 2026-12-10, ArchSmall: venom_c2_plant and venom_c2): an earlier row's patient that
+    # died during the ten days left its corpse on the site map, and the vitals' off-site count (every map's colonist rows,
+    # corpses included, minus the current map's living colonists) read it as a colonist living off the map: RESTART on
+    # both runs. The earlier rows' patients and fixtures leave the map before the wait-out (vanished: no corpse, no death
+    # action; a shot downed one in visit 3), and so does any player corpse an earlier row left.
+    _venom_clear_bystanders(t, _GEN["not_subjects"])
     with _comp(t, "venom_wait_out"):
         if _live(t):
             _note(t, "earlier venom patients on the map, not this row's subjects", retired)
