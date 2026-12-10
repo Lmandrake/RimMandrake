@@ -193,6 +193,12 @@ def t_a_check_ends_at_its_row():
     tot, focus = RP.dwell([(T0, "run sc_gas sc_spared"), (T0 + 100, "ls")], set(IDS), T0 + 200, ends={"sc_gas": [T0 + 40]})
     check("a-check-ends-at-its-row: the other check in focus keeps its time", tot == {"sc_gas": 40, "sc_spared": 200}
           and focus == ["sc_spared"], "%s %s" % (tot, focus))
+    rec4, proj4 = world(TMP, "u-oldrow", [call(T0 + 100, "python3 scene.py run sc_gas")])
+    plant_rows(rec4, "early_rows.jsonl", [{"test": "sc_gas", "verdict": "PASS", "at": iso(T0 + 10), "unit": "u-oldrow"}])
+    r4 = RP.peek_run(rec4, T0 + 100 + RP.LONG_S, proj4, repo=TMP)
+    check("a-check-ends-at-its-row: a row after launch but older than the call ends nothing",
+          r4.get("checks") == [["sc_gas", RP.LONG_S]] and r4.get("long") == ["sc_gas"]
+          and r4.get("focus") == ["sc_gas"], json.dumps(r4)[:400])
 
 
 def t_a_wait_is_not_a_long_check():
