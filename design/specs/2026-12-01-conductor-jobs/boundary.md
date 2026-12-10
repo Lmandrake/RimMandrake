@@ -27,8 +27,8 @@ process, so the runner checks for both before saving and again before removal.
   The bundle also carries staged, untracked and ignored work under the detached-run rules. The receipt names the paths.
 - **a clone stays when return is unsafe.** A live process, another active job unit, a Git operation, or a failed
   preservation step keeps the clone. The receipt gives the reason.
-- **t_job_end_return_survives_hook_cleanup_failure.** An ended, fully pushed job still returns its owned clone when removal of temporary harness hooks fails. The return preserves any remaining hook files and records the receipt before the cleanup error propagates.
-- **t_an_object_lender_stays_for_its_borrower.** Return keeps a clone while another repository borrows its objects, and keeps the clone when the borrower map cannot be read. The scratch reaper's borrower scan supplies the evidence before removal. The reaper remains available for ordering returns after borrowers finish.
+- **job_end_return_survives_hook_cleanup_failure.** An ended, fully pushed job still returns its owned clone when removal of temporary harness hooks fails. The return preserves any remaining hook files and records the receipt before the cleanup error propagates.
+- **an_object_lender_stays_for_its_borrower.** Return keeps a clone while another repository borrows its objects, and keeps the clone when the borrower map cannot be read. The scratch reaper's borrower scan supplies the evidence before removal. The reaper remains available for ordering returns after borrowers finish.
 - **a borrowed directory stays.** With `cwd.txt`, either runner uses that directory and reports it as borrowed.
 - **whole_job_clones_fetch_current_source.** Both runners fetch origin when making a new clone. On December 1,
   both routed canary clones missed the published acceptance test because the local mirror was behind.
