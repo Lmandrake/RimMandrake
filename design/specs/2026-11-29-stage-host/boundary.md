@@ -22,7 +22,8 @@ hardware and config to support". His work switch was lifted the same night (`hos
 A run of the tick that needs no game starts on a host of `list_dispatch.json` `hosts` when two things hold:
 
 - Archmagi's load is at or over its line (`list_dispatch.machine_load`: the larger of the 1 and 5 minute load averages,
-  at or over `machine_load_per_core` times the cores; 28 on 14 cores);
+  at or over `machine_load_per_core` times the cores; its value is in the control store,
+  `./pipe settings ticket_lane.machine_load_per_core`);
 - that host has room (`list_dispatch.host_room`: its live Claude units plus those placed this tick under its
   `max_live`, its account over `min_left_pct`, its own account gate open, its disk able to hold a clone), and its work
   switch does not refuse mod work (`list_dispatch.switch_refuses`).
