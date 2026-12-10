@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-10-exam-repair-repins-stage-three/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_designer_exam_repair_repin.py"
+}

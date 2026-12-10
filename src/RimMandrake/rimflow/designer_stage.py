@@ -709,6 +709,48 @@ def reopen_if_stale(d, st, repo=REPO):
     return why
 
 
+# RIMMANDRAKE_REPIN_STAGE_THREE_WHEN_STAGE_FOUR_REPAIRS_THE_TREE: designer_exam.md step 7 has the stage 4 run mend the
+# tree (and the sheet that words it) when the exam fails. The accepted stage 3 result pins the tree from before the
+# mend, so the next open would send the concept back to stage 3 and erase the done stage 4 result (Contagion
+# 2026-12-10, run 1796900107: one stage 3 run and one more stage 4 run spent). The danger the stale check guards is
+# a tree changed that no exam read; a repair made inside the run whose exam passed against the repaired tree is read.
+EXAM_REPAIR_KEYS = EXAM_FROZEN      # the inputs step 7 repairs, and the ones exam.json is frozen against
+
+
+def repin_exam_repair(st, d, running, repo, pin_at):
+    """At a stage 4 close that accepted the exam: re-pin the accepted stage 3 result over the tree and sheet that the
+    closing run changed. A key is re-pinned only when ALL hold: stage 3's pin of it is the value the run was opened with
+    (the run changed it, not an earlier hand or run: open_run reopens stage 3 on an earlier change); it differs now;
+    exam.json is frozen against the current value (the exam read the repaired file); and no other input of stage 3
+    moved (a changed scenes.json, floor, root, or his words is no exam repair: stage 3 stays stale). Writes the
+    re-pin on the result and a history row; -> the re-pinned keys ([] when nothing was re-pinned, nothing written)."""
+    if st.get("stage") != 4 or not isinstance(running, dict):
+        return []
+    r3 = next((r for r in accepted(st) if r["stage"] == 3), None)
+    if r3 is None:
+        return []
+    cur = inputs(d, st, repo)
+    moved = [k for k in DEPS[3] if r3["inputs"].get(k) != cur.get(k)]
+    if not moved or any(k not in EXAM_REPAIR_KEYS for k in moved):
+        return []
+    opened = running.get("inputs") if isinstance(running.get("inputs"), dict) else {}
+    try:
+        ex = read_json(os.path.join(d, INPUT_FILES["exam"]))
+    except Refused:
+        return []
+    frozen = ex.get("inputs") if isinstance(ex, dict) and isinstance(ex.get("inputs"), dict) else {}
+    if any(opened.get(k) != r3["inputs"].get(k) or frozen.get(k) != cur.get(k) for k in moved):
+        return []
+    at = now_iso()
+    r3["inputs"] = dict(r3["inputs"], **{k: cur.get(k) for k in moved})
+    r3["pinned_at"] = dict(r3.get("pinned_at") or {}, **{k: pin_at for k in moved})
+    r3.setdefault("repinned", []).append({"at": at, "inputs": sorted(moved),
+                                          "sources": ["exam repair, stage 4 run %s" % running.get("run")]})
+    hist(st, "exam_repair_repin", "run %s repaired %s for the exam it passed; stage 3 re-pinned over it" % (
+        running.get("run"), ", ".join(sorted(moved))))
+    return sorted(moved)
+
+
 def hist(st, what, why):
     st.setdefault("history", []).append({"at": now_iso(), "what": what, "why": why, "stage": st.get("stage")})
 
@@ -3121,6 +3163,8 @@ def close_run(d, run, tokens=None, repo=REPO, runner="claude", usage=None, trans
         if k in res:
             entry[k] = res[k]
     st["results"].append(entry)
+    if out == "done" and stage == 4:
+        repin_exam_repair(st, d, r, repo, pin_at or PIN_UNREAD)
     if out == "done":
         # a return's decision is the work of the stage it went back to: once that stage is done it is settled, and a later
         # reopen must not re-send it as missing (RIMMANDRAKE_CLEAR_SETTLED_RETURN_DECISION_RESENT_TWO_DAYS_LATE)

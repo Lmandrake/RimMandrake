@@ -49,6 +49,7 @@
 7. **On failure, mend it now, in this same run.**
 - Do not end the run, and do not leave the repair to a later run.
 - `return` to stage 3 with the decision named. The `return` records the move and does not end your run.
+- Your repair of the tree or the sheet re-pins the accepted stage 3 result when this run closes with the exam passed (`designer_stage.py repin_exam_repair`). Repair nothing else (scenes, floor, root): a change there still sends the concept back to stage 3 at the next open.
 - Rewrite only the leaves that the misses name.
 - Take the exam again in this run by step 8. The Readers are fresh agents that never saw the old answers.
 - For a miss that needs the user's answer, act on the obvious answer and alert the user after.
