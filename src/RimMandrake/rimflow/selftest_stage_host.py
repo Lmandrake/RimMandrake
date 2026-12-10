@@ -366,6 +366,13 @@ def t_a_router_route_places_the_run_with_its_account():
                                             {"stage_host": reading(AT_LINE)}, takes_host, game="a").get("host"),
         "no_route_at_line": MD.placed_kw(CFG, MOD, {}, {}, {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
     }
+    # the rule's own off switch and its not-for list keep the run here, route or none
+    placed.update({
+        "steve_not_for_mod": MD.placed_kw(dict(CFG, stage_hosts_not_for={MOD: "a tool on Archmagi only"}), MOD, {},
+                                          {"router_route": steve}, {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
+        "steve_rule_off": MD.placed_kw(dict(CFG, stage_hosts=False), MOD, {}, {"router_route": steve},
+                                       {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
+    })
     SH._placed.clear()
     want_placed = {"steve_under_line": "SteveDesktop", "arch_at_line": None, "steve_session_here": None,
                    "steve_game_kw_here": None, "steve_game_arg_here": None, "no_route_at_line": "SteveDesktop"}
@@ -378,6 +385,7 @@ def t_a_router_route_places_the_run_with_its_account():
                             launch=lambda *a, **k: (seen.append(k), (0, "DETACHED u", "u"))[1], **kw)
             picked[name] = ((seen[0].get("env") or {}).get("RM_PICKED_ACCOUNT") if seen else "no launch")
     want_picked = {"steve_on_steve": "steven", "steve_here": None, "arch_here": "system", "arch_on_steve": None}
+    want_placed.update(steve_not_for_mod=None, steve_rule_off=None)
     return placed == want_placed and picked == want_picked, (placed, picked)
 
 

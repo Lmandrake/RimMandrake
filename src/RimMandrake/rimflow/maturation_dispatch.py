@@ -7177,7 +7177,8 @@ def placed_kw(cfg, mod, kw, row, fx, do_launch, game=None):
     import stage_host as SH
     session = kw.get("session") or (kw.get("judge_resume") or {}).get("session")
     route = row.get("router_route") if isinstance(row.get("router_route"), dict) else {}
-    keep = SH.stays(game or kw.get("game"), session, live=bool(kw.get("share")))
+    keep = (SH.stays(game or kw.get("game"), session, live=bool(kw.get("share"))) or not cfg.get("stage_hosts", True)
+            or (cfg.get("stage_hosts_not_for") or {}).get(mod))   # these keep it here: stage_host.where says why
     if route.get("machine") and not keep:
         # the router's route binds the machine with its account (one-decider step 3): Stage 3 started on Archmagi with
         # SteveDesktop's account and was refused (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE)
