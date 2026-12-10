@@ -69,6 +69,12 @@ def main():
         put(dep, "northstar/proof_all_old.json", "left as-is in the game copy")
         r = read()
         ok(str(r).startswith("sha256:"), "a held file left as-is in the game copy does not refuse the look (%s)" % r)
+        broad_hold = D.load_holds
+        D.load_holds = lambda: [{"pattern": MOD + "/northstar/proof_all_1.json", "reason": "held proof",
+                                 "lineno": 1, "hits": 0}]
+        r = read()
+        ok("different file list" in str(r), "an extra file beside a held proof still refuses (%s)" % r)
+        D.load_holds = broad_hold
         os.remove(os.path.join(dep, "Defs", "A.xml"))
         r = read()
         ok("different file list" in str(r), "a missing file no hold names still refuses (%s)" % r)

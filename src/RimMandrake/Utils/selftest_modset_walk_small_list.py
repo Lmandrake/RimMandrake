@@ -87,6 +87,14 @@ ok(names_walk_tier(small.get("tier")), "small_list.json names tier %s, or a join
 ok(not names_walk_tier("flowworks_list") and not names_walk_tier("joint__flowworks_list__ignition")
    and names_walk_tier("joint__gimmesomeslack_walk__flowworks_list"),
    "planted: a tier without the GSS walk tier is refused; the joint walk tier is taken")
+flowworks = "mandrake.rm.flowworks"
+joint_installed = installed()
+joint_installed.update({p: rec(p) for p in MB.TIERS["flowworks_list"]["want"]})
+joint_pids, joint_missing, joint_refusals = MB.resolve_tier(
+    "joint__gimmesomeslack_walk__flowworks_list", joint_installed)
+ok(want | {flowworks} <= set(joint_pids) and not joint_missing and not joint_refusals,
+   "the joint walk resolves with its base packages and FlowWorks (short %s, missing %s, refused %s)" %
+   (sorted((want | {flowworks}) - set(joint_pids)), joint_missing, joint_refusals))
 listed = {p.lower() for p in small.get("requires", []) + small.get("patch_targets", [])}
 for d in about_deps():
     ok(d in listed, "small_list.json names About.xml dependency %s" % d)

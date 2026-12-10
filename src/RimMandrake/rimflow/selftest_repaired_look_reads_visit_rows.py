@@ -64,12 +64,15 @@ def call(d, commit=SHA + "abcdef"):
 
 def main():
     V = "design/concepts/%s/version/in_game/visit_1/rows.jsonl" % MOD
-    sel, err = call(repo({V: [visit_row()]}))
+    row = visit_row()
+    sel, err = call(repo({V: [row]}))
     ok(sel is not None and "sc_a" in sel, "a builder-repaired visit row with no early_rows.jsonl is found (%s)" % err)
     if sel:
-        ok(sel["sc_a"]["red"].get("verdict") == "FAIL" and sel["sc_a"]["red"].get("command"),
+        ok(sel["sc_a"]["red"].get("verdict") == "FAIL" and
+           sel["sc_a"]["red"].get("command") == row["repair"]["planted"]["command"],
            "its red reading is the planted run's FAIL and command")
-        ok(sel["sc_a"]["green"].get("verdict") == "PASS" and sel["sc_a"]["green"].get("command"),
+        ok(sel["sc_a"]["green"].get("verdict") == "PASS" and
+           sel["sc_a"]["green"].get("command") == row["command"],
            "its green reading is the row's own PASS and command")
     E = "design/concepts/%s/version/in_game/early_rows.jsonl" % MOD
     early = {"test": "sc_e", "builder_repaired": True, "repair_commit": SHA,

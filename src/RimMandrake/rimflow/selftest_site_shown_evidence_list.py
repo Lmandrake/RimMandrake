@@ -44,6 +44,7 @@ def main():
         ok(not M._site_shown(root, {"evidence": os.path.join(d, "nomatch_*.json")}),
            "a glob that matches nothing: not shown")
         ok(not M._site_shown(root, {"evidence": os.path.join(d, "caps")}), "a folder alone is not a file: not shown")
+        ok(not M._site_shown(root, {"evidence": "ev/cap*"}), "a glob matching only a folder: not shown")
         ok(not M._site_shown(root, {}), "no evidence and no site reading: not shown")
         ok(not M._site_shown(root, {"evidence": " ; "}), "an evidence string of separators only: not shown")
         ok(M._site_shown(root, {"site": {"cells": 3}}), "a non-empty site reading: shown")
