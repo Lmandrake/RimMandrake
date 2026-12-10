@@ -144,6 +144,7 @@ _SINCE_PROTECT = [0]
 _SINCE_READY = [0]
 READY = []  # commanded animals whose needs the advance keeps full during a command section (emptied for a needs test)
 CAST_NIDS = set()
+STOP_ON = "colony_loss,colonist_hostile,hostile_arrival,threat_structure,modal_stuck,clock_discontinuity"
 STOPS_PASSED = []
 
 
@@ -164,7 +165,9 @@ def _advance(bridge, ticks):
     left, res = int(ticks), None
     for _ in range(8):
         try:
-            res = bridge.call("jawa/safe_advance", {"ticks": left, "timeoutMs": max(60000, left * 100)})
+            # Stops that end the colony's safety only; the cast's own state (downed, hungry, dead) is read by each claim,
+            # and wild animals downed far from the site stopped an advance eight times (visit 1).
+            res = bridge.call("jawa/safe_advance", {"ticks": left, "timeoutMs": max(60000, left * 100), "stopOn": STOP_ON})
         except Exception as e:  # noqa: BLE001
             raise CouldNotAsk("safe_advance raised %s: %s" % (type(e).__name__, e))
         done = int((res or {}).get("executed") or 0)
@@ -227,6 +230,16 @@ def _colonists(bridge):
     return [p for p in res.get("pawns") or [] if p.get("intelligence") == "Humanlike" and not p.get("dead")]
 
 
+def _home_after_builds(bridge, site_rect, home_rect=None):
+    """Vanilla's auto home area adds home around every player building as it spawns, so the fences and walls a scene
+    builds put its pens back into the home area, where a pit by nature is never dug (visit 1: penned diggers made no
+    act until home was cleared after the builds). Called after the last build: the site's home is cleared and the
+    scene's own home rect painted."""
+    _call(bridge, "jawa/paint_area", area="home", ops=site_rect, value=False)
+    if home_rect:
+        _call(bridge, "jawa/paint_area", area="home", ops=home_rect, value=True)
+
+
 def _ready(bridge, *animals):
     """Food and rest full for the commanded animals before a command section: the section is about the command, and
     a hunger or sleep that falls in it is the given_up claim's own test, staged on purpose (visit 1: a clearing after
@@ -263,6 +276,9 @@ def _clear_site(bridge, x0, z0, x1, z1):
         # GenDebug.ClearArea destroys pawns too: clearing a colonist ends the colony (GameEnder, visit 1).
         raise CouldNotAsk("site %s holds colonists %s; it is not cleared" % (rect, inside))
     _call(bridge, "jawa/clear_area", rect=rect, dryRun=False)
+    # The quick-test colony's home area reaches into the site, and a pit by nature is never dug in the home area: a
+    # penned digger had no ground to dig (visit 1). The site starts with no home; each scene paints its own.
+    _call(bridge, "jawa/paint_area", area="home", ops=rect, value=False)
     left = _things(bridge, rect)
     pawns = _call(bridge, "jawa/list_pawns", rect=rect, limit=50).get("pawns") or []
     if left or pawns:
@@ -618,8 +634,10 @@ def sc_command_yard(S, plant=None):
             "after the refusals: %s" % {k: (s.get("activeCmd"), s.get("remCells")) for k, s in st_after_refusal.items()})
 
     # The two valid commands, and the matched colonist jobs started on the same tick.
-    _ready(b, fel, dig)
-    READY[:] = [fel, dig]
+    _ready(b, fel, dig, mv, mu)
+    # The megavole and muffalo graze: fed, they leave the stand's bush and grass to the clearing claim (visit 1: the
+    # tall grass was gone after a run, eaten or not).
+    READY[:] = [fel, dig, mv, mu]
     fell_ok = _drag(b, fel["nid"], cx - 10, cz + 6, cx - 7, cz + 7)
     dig_ok = _drag(b, dig["nid"], cx + 4, cz, cx + 5, cz)
     S.claim("clear_trees.drag_takes_trees_only", fell_ok.get("accepted") == "True" and fell_ok.get("cells") == "4",
@@ -755,7 +773,7 @@ def sc_command_yard(S, plant=None):
     # given_up (hunger): the hungry digger gives the command up, says why, does not return; a second drag finishes.
     pit2 = [(cx + 6, cz + 2), (cx + 7, cz + 2)]
     _ready(b, dig)
-    READY[:] = []  # the hunger window: no top-up until the give-up is read
+    READY[:] = [fel, mv, mu]  # the hunger window: the digger is not topped up until its give-up is read
     dig2 = _drag(b, dig["nid"], cx + 6, cz + 2, cx + 7, cz + 2)
     _advance(b, 250)
     _call(b, "jawa/pawn_need", pawn=dig["sid"], action="need", need="Food", level=0.0)
@@ -768,7 +786,7 @@ def sc_command_yard(S, plant=None):
                                                                 sd_h.get("inspect")))
     _ready(b, dig)
     rest = [c for c in pit2 if _depth(b, *c) < depth_cap]
-    READY[:] = [fel, dig]
+    READY[:] = [fel, dig, mv, mu]
     _advance(b, 1500)
     sd_nr = _state(b, dig["nid"])
     S.claim("given_up.no_return", sd_nr.get("activeCmd") == "False" and all(_depth(b, *c) < depth_cap for c in rest),
@@ -889,6 +907,7 @@ def sc_left_to_nature(S, plant=None):
     ring = ["Wall:%d,%d" % (x, z) for x in range(cx - 19, cx + 20) for z in (cz - 19, cz + 19)]
     ring += ["Wall:%d,%d" % (x, z) for x in (cx - 19, cx + 19) for z in range(cz - 18, cz + 19)]
     _call(b, "jawa/build_batch", ops=";".join(ring), stuff="BlocksGranite", faction="player")
+    _home_after_builds(b, _rect(cx - 20, cz - 20, cx + 20, cz + 20), _rect(*home))
     ld = _spawn(b, "RM_UtilityDigger", cx + 2, cz)
     lf = _spawn(b, "RM_UtilityFeller", cx - 10, cz + 4)
     pd = _spawn(b, "RM_UtilityDigger", cx + 10, cz + 11)
@@ -984,6 +1003,7 @@ def sc_left_to_nature(S, plant=None):
     outside = [(k, s) for k in ("wild_digger", "wild_feller") for s in by(k) if not _in(s[0], s[1], wild)]
     S.claim("pen_holds.wild_only_inside", not outside,
             "wild-pen signs outside the fence: %s; all wild-pen signs %s" % (outside, by("wild_digger") + by("wild_feller")))
+    S.notes["wild_pen_acts"] = {k: int(st[k].get("natureActs", 0)) for k in ("wild_digger", "wild_feller")}
     names = {k: bool(st[k].get("inspect") not in (None, "", "none")) for k in ("loose_digger", "loose_feller")}
     S.claim("digger_nature.names_last_act", all(names.values()),
             "inspect line names the last own act: %s" % {k: st[k].get("inspect") for k in names})
@@ -1024,16 +1044,19 @@ def sc_whole_season(S, plant=None):
     S.notes["map"] = {"centre": [cx, cz], "biome": biome}
     S.notes["site"] = _clear_site(b, cx - 18, cz - 18, cx + 18, cz + 18)
     _call(b, "jawa/set_terrain_batch", ops="Soil:%s" % _rect(cx - 16, cz - 16, cx + 16, cz + 16))
-    _trees(b, [("Plant_TreeOak", x, z) for x in range(cx - 8, cx - 5) for z in (cz + 4, cz + 8)]
+    _trees(b, [("Plant_TreeOak", x, z) for x in range(cx - 8, cx - 5) for z in (cz + 7, cz + 10)]
            + [("Plant_TreeBirch", x, cz - 12) for x in range(cx - 14, cx - 10)])
     _call(b, "jawa/spawn_batch", ops="Granite:%d,%d;Granite:%d,%d" % (cx + 12, cz - 12, cx + 12, cz - 11))
-    fence = ["Fence:%d,%d" % (x, z) for x in range(cx - 9, cx - 3) for z in (cz - 2, cz + 2)]
-    fence += ["Fence:%d,%d" % (x, z) for x in (cx - 9, cx - 4) for z in range(cz - 1, cz + 2)]
-    fence += ["FenceGate:%d,%d" % (cx - 6, cz + 2)]
+    # The pen holds open soil enough for both natures: after its commands the digger is roped into this pen too, and
+    # a small pen the feller had filled with saplings left it no ground to dig (visit 1: 0 digger acts in 240,000 ticks).
+    fence = ["Fence:%d,%d" % (x, z) for x in range(cx - 12, cx - 2) for z in (cz - 4, cz + 4)]
+    fence += ["Fence:%d,%d" % (x, z) for x in (cx - 12, cx - 3) for z in range(cz - 3, cz + 4)]
+    fence += ["FenceGate:%d,%d" % (cx - 6, cz + 4)]
     _call(b, "jawa/build_batch", ops=";".join(fence), stuff="WoodLog", faction="player")
     _call(b, "jawa/build_batch", ops="PenMarker:%d,%d" % (cx - 6, cz), faction="player")
-    pen_box = (cx - 8, cz - 1, cx - 5, cz + 1)
+    pen_box = (cx - 11, cz - 3, cx - 4, cz + 3)
 
+    _home_after_builds(b, _rect(cx - 18, cz - 18, cx + 18, cz + 18))
     d = _spawn(b, "RM_UtilityDigger", cx + 2, cz)
     f = _spawn(b, "RM_UtilityFeller", cx - 7, cz)
     for a, tr in ((d, "RM_Train_DigPit"), (f, "RM_Train_ClearTrees")):
@@ -1082,7 +1105,7 @@ def sc_whole_season(S, plant=None):
     # Order 1: clearing, then pit.
     _ready(b, d, f)
     READY[:] = [d, f]
-    r1 = _drag(b, f["nid"], cx - 8, cz + 4, cx - 6, cz + 4)
+    r1 = _drag(b, f["nid"], cx - 8, cz + 7, cx - 6, cz + 7)
     r2 = _drag(b, d["nid"], cx + 4, cz + 2, cx + 5, cz + 2)
     o1, left1 = run_until_free("order1")
     S.claim("whole_utility.order1_finishes", r1.get("accepted") == "True" and r2.get("accepted") == "True"
@@ -1101,7 +1124,7 @@ def sc_whole_season(S, plant=None):
             and mid2.get("activeCmd") == "True" and mid2.get("remCells") == mid.get("remCells"),
             "before load %s/%s after %s/%s" % (mid.get("activeCmd"), mid.get("remCells"), mid2.get("activeCmd"),
                                                mid2.get("remCells")))
-    r4 = _drag(b, f["nid"], cx - 8, cz + 8, cx - 6, cz + 8)
+    r4 = _drag(b, f["nid"], cx - 8, cz + 10, cx - 6, cz + 10)
     o2, left2 = run_until_free("order2")
     S.claim("whole_utility.order2_finishes", r4.get("accepted") == "True" and o2 is not None,
             "clearing drag %s; finished %s" % (r4.get("accepted"), o2 is not None))
@@ -1124,7 +1147,7 @@ def sc_whole_season(S, plant=None):
     ok2 = False
     if rest:
         again = _drag(b, d["nid"], rest[0][0], cz - 6, rest[-1][0], cz - 6)
-        for _ in range(60):
+        for _ in range(480):  # 120,000 ticks: a hang guard (2 cells to depth 4 measured at 19,000)
             _advance(b, 250)
             if _state(b, d["nid"]).get("activeCmd") == "False":
                 break
