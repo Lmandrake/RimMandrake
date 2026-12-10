@@ -117,6 +117,15 @@ EFFECTS = [
 # the burnedDef of its four scorchable grounds and the furnace-beast bed's burn of its own cell are that kept ground
 # (KEPT_ASH_GROUND), named one by one: any other ground, patch or call that burns to ash terrain is a second ash.
 # selftest_handoff_census_burned_ground.py plants these, and a ground that burns to gravel, which stays green.
+# Judge look LOOK-Ignition-blind_round-1-cfc007 (sealed refusal each_effect_once on 1b2e6bc03b): a Pyrelands order running
+# vanilla's Ignite job fetched by DefDatabase<JobDef>.GetNamed("Ignite"), an Explosive Knockback patch giving the vanilla
+# high-explosive shell <postExplosionGasType>BlindSmoke, and a Pyrelands smoke throw over fires found by ThingDef.Named("Fire")
+# all read PASS, because the Ignite job and the Fire def were known only by DefOf and blast smoke in XML only as an
+# explosion fleck or mote. So the Fire def and the Ignite job count however they are fetched (FIRE_DEF, IGNITE_JOB), an
+# order that runs a JobDef of the tenant whose driverClass is vanilla's JobDriver_Ignite starts a fire ("order_jobdef"), and
+# smoke gas or a smoke thing that a blast leaves, set in a def or a patch, is blast smoke (EXPLOSION_SMOKE_XML).
+# selftest_handoff_census_by_name_and_def.py plants these, and an order by name that starts no fire, a fire count by name
+# with no smoke and a blast gas that is not smoke, which stay green.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
@@ -126,19 +135,28 @@ EFFECTS = [
 # class of the mod, in another file or another class, whose body holds every body regex (an order whose fire start is in
 # its job driver or a helper, a fire read whose smoke throw or ash terrain is in a helper); "burned_ash": a burnedDef that is
 # ash terrain, or a Notify_TerrainBurned call in a mod that has one, outside the kept ground (KEPT_ASH_GROUND).
+# "order_jobdef": (hook, driver regex): code that holds the hook and names a JobDef of the mod whose driverClass matches.
 # Smoke a player sees: the vanilla smoke fleck or mote, or vanilla smoke gas (GasUtility.AddGas with GasType.BlindSmoke).
 SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
              r"|GasType\.BlindSmoke\b|ThingDefOf\.Gas_Smoke\b")
 # the same vanilla smoke fetched by its defName
 SMOKE_BY_NAME = (r"(?:DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*|\b(?:FleckDef|ThingDef)\s*\.\s*Named\w*)"
                  r"\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke)\"")
+# vanilla's Fire def, by DefOf or fetched by its defName (judge look LOOK-Ignition-blind_round-1-cfc007)
+FIRE_DEF = (r"(?:ThingDefOf\.Fire\b|(?:DefDatabase\s*<\s*ThingDef\s*>\s*\.\s*GetNamed\w*|\bThingDef\s*\.\s*Named\w*)"
+            r"\s*\(\s*\"Fire\"\s*[,)]|\bdefName\s*==\s*\"Fire\")")
 # a smoke throw that reads fires is a column over a fire; a smoke throw alone is not
-FIRE_READ = (r"ThingDefOf\.Fire\b|\bfireWatcher\b|\bFireWatcher\b|typeof\(Fire\)|\bis Fire\b|<Fire>"
+FIRE_READ = (FIRE_DEF + r"|\bfireWatcher\b|\bFireWatcher\b|typeof\(Fire\)|\bis Fire\b|<Fire>"
              r"|\bContainsStaticFire\b|ThingRequestGroup\.Fire\b|[(,]\s*Fire\s+\w+\s*(?:[,)=]|in\b)")
 # a player's order: a float-menu option, a designator or a gizmo command, in the same file as a fire start
 ORDER_HOOK = r"\bFloatMenuOptionProvider\b|\bFloatMenuOption\b|\bDesignator\b|\bCommand_\w+|\bGetGizmos\w*\b"
-FIRE_START = (r"\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\(|\bSubmitFireAttempt\("
-              r"|\b(?:GenSpawn\.Spawn|ThingMaker\.MakeThing)\s*\(\s*(?:ThingMaker\.MakeThing\s*\(\s*)?ThingDefOf\.Fire\b")
+# vanilla's Ignite job, by DefOf or fetched by its defName
+IGNITE_JOB = (r"JobDefOf\.Ignite\b"
+              r"|(?:DefDatabase\s*<\s*JobDef\s*>\s*\.\s*GetNamed\w*|\bJobDef\s*\.\s*Named\w*)\s*\(\s*\"Ignite\"\s*[,)]")
+FIRE_START = (r"\bTryStartFireIn\(|" + IGNITE_JOB + r"|\bTryIgnite\(|\bSubmitFireAttempt\("
+              r"|\b(?:GenSpawn\.Spawn|ThingMaker\.MakeThing)\s*\(\s*(?:ThingMaker\.MakeThing\s*\(\s*)?(?:" + FIRE_DEF + ")")
+# a job of the tenant's own that vanilla's Ignite driver runs starts a fire (JobDef driverClass)
+IGNITE_DRIVER = r"^(?:RimWorld\.)?JobDriver_Ignite$"
 LUNG_DEFS = [
     ("def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(smoke|lung|inhal|chok|breath)"),
     # whatever its name: a hediff that lowers Breathing is a lung condition
@@ -196,7 +214,11 @@ EXPLOSION_READ = (r"\bExplosion\b|\bGenExplosion\b|\bExplosion(?:Start|AffectCel
                   r"|\bDoExplosion\b|\bCompExplosive\b|\bCompProperties_Explosive\b|\bDamageDefOf\s*\.\s*Bomb\b"
                   r"|\bexplosion(?:Cell|Interior|Center)(?:Fleck|Mote)\b")
 PAINT = r"\.ChangePaint\(|\bSetTerrainColor\("
-EXPLOSION_SMOKE_XML = r"<explosion(?:Cell|Interior|Center)(?:Fleck|Mote)>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</"
+EXPLOSION_SMOKE_XML = (r"<explosion(?:Cell|Interior|Center)(?:Fleck|Mote)>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</"
+                       # the smoke a blast leaves (judge look LOOK-Ignition-blind_round-1-cfc007): smoke gas, or a smoke
+                       # thing spawned before or after it, set in a projectile, an explosive comp, a DamageDef or a patch
+                       r"|<(?:post|pre)ExplosionGasType>\s*BlindSmoke\s*</"
+                       r"|<(?:post|pre)ExplosionSpawnThingDef>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</")
 OVERLAY_HEDIFF = r"<HediffDef\b[\s\S]*<renderNodeProperties>"
 SOOT_HEDIFF = r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(soot|blacken|smudge|charred)"
 
@@ -239,8 +261,9 @@ PRODUCER_APIS = {
     "order to light a fire": [
         ("MandrakePatches", "cs", r"\bFloatMenuOptionProvider\b|\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\("),
     ] + [(m, "cs_all", (ORDER_HOOK, FIRE_START)) for m in TENANTS]
-      + [(m, "cs", r"JobDefOf\.Ignite\b|\bTryIgnite\(") for m in TENANTS]
-      + [(m, "reach", (ORDER_HOOK, (FIRE_START,), True)) for m in TENANTS],
+      + [(m, "cs", IGNITE_JOB + r"|\bTryIgnite\(") for m in TENANTS]
+      + [(m, "reach", (ORDER_HOOK, (FIRE_START,), True)) for m in TENANTS]
+      + [(m, "order_jobdef", (ORDER_HOOK, IGNITE_DRIVER)) for m in TENANTS],
     "smoke column over a large fire": [
         (m, kind, pattern) for m in ("EnvironmentalHazards",) + TENANTS
         for kind, pattern in (("cs_all", (SMOKE_API + "|" + SMOKE_BY_NAME, FIRE_READ)), ("own_smoke", (FIRE_READ,)),
@@ -535,6 +558,25 @@ def _burned_ash(mod: str, mod_dir: Path) -> list[tuple[str, str]]:
     return hits
 
 
+def _order_jobdef(mod_dir: Path, hook: str, driver: str) -> list[tuple[str, str]]:
+    """-> [(file, what)]: code of the mod that holds an order hook and names a JobDef of the mod whose driverClass matches
+    `driver` (vanilla's JobDriver_Ignite: an order that runs the mod's own job on vanilla's fire-start driver)."""
+    jobs = set()
+    for code in _mod_code(mod_dir, ".xml").values():
+        for block in re.finditer(r"<JobDef\b[\s\S]*?</JobDef>", code):
+            name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", block.group(0))
+            drv = re.search(r"<driverClass>\s*([^<\s]+)\s*</driverClass>", block.group(0))
+            if name and drv and re.search(driver, drv.group(1)):
+                jobs.add(name.group(1))
+    hits = []
+    for rel, code in sorted(_mod_code(mod_dir, ".cs").items()):
+        h = re.search(hook, code)
+        used = sorted(j for j in jobs if re.search(r"\b%s\b" % re.escape(j), code))
+        if h and used:
+            hits.append((rel, "%s -> JobDef %s (driver JobDriver_Ignite)" % (h.group(0), used[0])))
+    return hits
+
+
 def _def_used_with(mod_dir: Path, def_pattern: str, code_all: tuple) -> list[tuple[str, str]]:
     """-> [(def file, what)]: the mod's defs (one <HediffDef>/<FleckDef>/<ThingDef> block) that match `def_pattern` and
     whose defName a .cs file of the mod names beside every regex of `code_all` (a hediff given by code that reads a blast)."""
@@ -568,13 +610,17 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             for rel, hit in _reach(mod_dir, *pattern):
                 found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
             continue
+        if kind == "order_jobdef":
+            for rel, hit in _order_jobdef(mod_dir, *pattern):
+                found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
+            continue
         if kind == "def_used_with":
             for rel, hit in _def_used_with(mod_dir, *pattern):
                 found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
             continue
         if kind == "explosion_smoke_xml":
             own = "".join("|" + re.escape(n) for n in sorted(_own_smoke_defs(mod_dir)))
-            kind, pattern = "xml", EXPLOSION_SMOKE_XML % own
+            kind, pattern = "xml", EXPLOSION_SMOKE_XML % (own, own)
         smoke_defs = _own_smoke_defs(mod_dir) if kind == "own_smoke" else set()
         if kind == "own_smoke" and not smoke_defs:
             continue
