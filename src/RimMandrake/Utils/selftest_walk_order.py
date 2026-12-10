@@ -38,7 +38,8 @@ class WalkOrder(unittest.TestCase):
             self.assertIn(station["question"], label["sub"].replace(W.SIGN_BREAK, " "))
             for issue in station.get("open", []):
                 self.assertIn(issue, label["open"])
-        self.assertTrue({49, 50, 51} <= {s["source_number"] for s in stations})
+        self.assertTrue({33, 49, 50, 51} <= {s["source_number"] for s in stations},
+                        "the unmeasured wall-lamp question still needs its walk bay")
         self.assertEqual(len({s["topic"] for s in stations}), len(cfg["groups"]))
 
     def test_signpost_survives_save(self):
@@ -80,10 +81,18 @@ class WalkOrder(unittest.TestCase):
         stations = {s["source_number"]: s for s in cfg["stations"]}
         for number, rect in [(49, F.F_RECT), (50, F.W_RECT), (51, F.J_RECT)]:
             self.assertEqual(list(rect), stations[number]["rect"])
+        self.assertEqual(F.RETRACT_MASTS, [(F.JX + 2, F.JZ + 9), (F.JX + 18, F.JZ + 9)])
         class Bridge:
             def __init__(self):
                 self.plots = []
+                self.commands = []
+                points = [(F.WX + 3, F.POND_Z), (F.WX + 10, F.POND_Z),
+                          (F.WX + 3, F.SEA_Z), (F.WX + 10, F.SEA_Z)] + F.J_MASTS + F.RETRACT_MASTS
+                self.anchors = [dict(x=x, z=z, id=i) for i, (x, z) in enumerate(points, 1)]
             def ap(self, command):
+                self.commands.append(command)
+                if command == "census":
+                    return dict(anchors=self.anchors)
                 return {}
             def call(self, tool, **kwargs):
                 if tool == "jawa/list_things":
@@ -98,6 +107,15 @@ class WalkOrder(unittest.TestCase):
         bridge = Bridge()
         F.stage(bridge)
         self.assertEqual(bridge.plots, [F.rect_s(tuple(stations[n]["rect"])) for n in (49, 50, 51)])
+        ids = [a["id"] for a in bridge.anchors if (a["x"], a["z"]) in F.RETRACT_MASTS]
+        self.assertIn("link:%d,%d" % tuple(ids), bridge.commands)
+        self.assertIn("cut:%d,%d" % tuple(ids), bridge.commands)
+        blind = Bridge()
+        blind.probe = lambda command: None
+        F.rows.clear()
+        F.stage(blind)
+        self.assertEqual(F.rows[0][1], "COULD NOT LOOK")
+        self.assertIn("why", F.rows[0][2], "a missing switch probe needs its plain cause")
         self.assertTrue(all(str(n) not in cfg["stations"][0]["name"] for n in ("01_", "03_")))
         # Every retained historical recipe moves by the same delta as its capture rectangle.
         import stations_030 as T
@@ -116,13 +134,15 @@ class WalkOrder(unittest.TestCase):
         review = SimpleNamespace(fresh_map=lambda: visits.append("fresh"), calm=lambda: None, notes=[],
                                  build=lambda recipes, style: built.extend(recipes))
         with patch.object(S.H, "Review", return_value=review), \
+             patch.object(S.L, "wall_lamp_looks", side_effect=lambda *a, **kw: visits.append(33)), \
              patch.object(T, "stage_ship", side_effect=lambda b: visits.append(39)), \
              patch.object(T, "stage_pump", side_effect=lambda b: visits.append(47)), \
              patch.object(T, "stage_fallen", side_effect=lambda b: visits.append(43)), \
              patch.object(R, "stage", side_effect=lambda b: (visits.append(48) or {"A": 1}, {})), \
              patch.object(F, "stage", side_effect=lambda b: visits.extend([49, 50, 51])):
             S.build(bridge, cfg)
-        self.assertEqual(visits, ["fresh", 39, 47, 43, 48, 49, 50, 51])
+        self.assertEqual(visits, ["fresh", 33, 39, 47, 43, 48, 49, 50, 51])
+        self.assertEqual(list(S.L.SITE), stations[33]["rect"])
         self.assertEqual([s["n"] for s in built], [3])
         self.assertEqual(list(S.H.rect_of(built[0])), stations[3]["rect"])
 

@@ -1012,7 +1012,7 @@ def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", swi
         ok, note = SG("L", sleep=lambda s: None, clock=lambda: 0.0, game="a", hold_state=hs)
         case("other game launch while b is held starts paused and pauses live guards",
              ok and seen.get("hold_exists") is True and seen.get("hold_games") == {"b"}
-             and w.guards[0]["paused"] and "guard OFF" in note and "ArchSmall" in note,
+             and w.guards[0]["paused"] and "guard OFF" in note and launch_behind._show("b") in note,
              {"ok": ok, "seen": seen, "live_paused": w.guards[0]["paused"], "note": note})
     except Exception as e:      # noqa: BLE001
         case("other game launch while b is held starts paused and pauses live guards", False, "raised %s: %s" % (type(e).__name__, e))

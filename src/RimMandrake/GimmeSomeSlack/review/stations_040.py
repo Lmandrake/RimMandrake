@@ -40,6 +40,7 @@ POND_Z, SEA_Z = WZ + 4, WZ + 14
 JX, JZ = 148, 106                                # station 51: masts on row JZ + 5
 J_RECT = (JX - 1, JZ, 26, 12)
 J_MASTS = [(JX + 2, JZ + 5), (JX + 12, JZ + 5), (JX + 22, JZ + 5)]
+RETRACT_MASTS = [(JX + 2, JZ + 9), (JX + 18, JZ + 9)]
 RECTS = {"49_shock_floor_zaps_crossers": F_RECT, "50_live_wire_electrifies_water": W_RECT, "51_wire_work_is_a_colonist_job": J_RECT}
 rows = []
 
@@ -47,7 +48,7 @@ rows = []
 def configure_walk(stations):
     """Use the walk planner's three bay rectangles; standalone live checks keep their original defaults."""
     global FX, FZ, F_RECT, LIVE_ROW, DEAD_ROW, WX, WZ, W_RECT, POND_Z, SEA_Z
-    global JX, JZ, J_RECT, J_MASTS, RECTS
+    global JX, JZ, J_RECT, J_MASTS, RETRACT_MASTS, RECTS
     by_source = {s["source_number"]: s for s in stations}
     F_RECT = tuple(by_source[49]["rect"])
     FX, FZ = F_RECT[0] + 1, F_RECT[1]
@@ -58,6 +59,7 @@ def configure_walk(stations):
     J_RECT = tuple(by_source[51]["rect"])
     JX, JZ = J_RECT[0] + 1, J_RECT[1]
     J_MASTS = [(JX + 2, JZ + 5), (JX + 12, JZ + 5), (JX + 22, JZ + 5)]
+    RETRACT_MASTS = [(JX + 2, JZ + 9), (JX + 18, JZ + 9)]
     RECTS = {by_source[n]["name"]: by_source[n]["rect"] for n in (49, 50, 51)}
 
 
@@ -108,7 +110,11 @@ def stage(B):
         B.call("jawa/map_commit")
         charge(B, F_RECT)
         B.ticks(4)
-        row("49 dead switch opened", "PASS" if (B.probe("flick:%d,%d=off" % (FX + 2, DEAD_ROW)) or {}).get("success") else "COULD NOT LOOK", {})
+        switch = B.probe("flick:%d,%d=off" % (FX + 2, DEAD_ROW))
+        if not isinstance(switch, dict):
+            row("49 dead switch opened", "COULD NOT LOOK", {"why": "the switch probe returned no record"})
+        else:
+            row("49 dead switch opened", "PASS" if switch.get("success") else "COULD NOT LOOK", switch)
     if plot_free(B, "50", W_RECT):
         clear(B, W_RECT)
         B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,16,3;WaterOceanShallow:%d,%d,18,3" % (WX + 5, POND_Z - 1, WX + 5, SEA_Z - 1))
@@ -138,10 +144,23 @@ def stage(B):
     if plot_free(B, "51", J_RECT):
         clear(B, J_RECT)
         B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (JX + 1, JZ + 5), faction="player", wipeExisting=False)
-        B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", J_MASTS), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", J_MASTS + RETRACT_MASTS), faction="player", wipeExisting=False)
         B.call("jawa/map_commit")
         charge(B, J_RECT)
         B.ticks(4)
+        anchors = VA.anchors_by_pos(B.ap("census"))
+        if all(p in anchors for p in RETRACT_MASTS):
+            a, b = (anchors[p]["id"] for p in RETRACT_MASTS)
+            B.ap("set:wireWorkIsJob=false")
+            try:
+                B.ap("link:%d,%d" % (a, b))
+                B.ticks(3)
+                B.ap("cut:%d,%d" % (a, b))
+                B.ticks(4)
+            finally:
+                B.ap("set:wireWorkIsJob=true")
+        else:
+            row("51 broken-wire pair", "COULD NOT LOOK", {"anchors": sorted(anchors)})
 
 
 def read_floor(B):
@@ -200,8 +219,8 @@ def signs(B):
                         look="Two cut overhead wires. The live half of the south one lies in a fresh-water pond, the north one in shallow sea. The water near each live tip crackles; inspect a water cell: 'Electrified: live wire at ...'. The sea carries it farther than the pond.",
                         do="Open the power switch beside the south battery: the pond stops crackling at once. Walk a colonist into the sea strip: shocked."),
            RM.sign_book(JX - 1, JZ + 10, "51", "Wire work is a colonist job",
-                        look="Three masts, no wire between them; a charged battery at the west one.",
-                        do="Select the west mast, Link wire to the middle one: a colonist walks over and strings it; the middle mast is powered only then. Unlink it: a job again, and power flows until the wire is down.")]
+                        look="South: three masts, no wire between them; a charged battery at the west one. North: a separate pair with a cut wire.",
+                        do="Link the south west mast to its middle: a colonist strings it before power flows. Unlink it: power stays until the job ends. Select a north mast and Retract broken wires: a colonist coils its broken wire.")]
     labels = [RM.label_line(FX - 1, FZ + 9, "49 SHOCK FLOOR"), RM.label_line(WX - 1, WZ + 19, "50 LIVE WIRE IN WATER"),
               RM.label_line(JX - 1, JZ + 11, "51 WIRE WORK IS A JOB")]
     print("signs", str(B.call("jawa/review_sign", action="place", ops="\n".join(ops)))[:200])

@@ -12,6 +12,7 @@ import stations_030 as T
 import station_048_rejoin as R
 import stations_040 as F
 import walk_stage as W
+import scene_rows as L
 
 FIELDS = {
     39: ("GX", "GZ", "G_RECT", "SHIP_POLE", "SHIP_PARTNER", "SHIP_CUT", "GROUND", "GROUND_CUT"),
@@ -27,6 +28,9 @@ def configure(cfg):
     F.configure_walk(cfg["stations"])
     for station in cfg["stations"]:
         n = station["source_number"]
+        if n == 33:
+            L.SITE = tuple(station["rect"])
+            L.SC0 = (L.SITE[0] + 2, L.SITE[1] + 2)
         if n not in FIELDS:
             continue
         dx = station["rect"][0] - station["source_rect"][0]
@@ -61,6 +65,15 @@ def build(bridge, cfg, *, fresh=True):
             dz = station["rect"][1] - station["source_rect"][1]
             recipe["origin"] = (recipe["origin"][0] + dx, recipe["origin"][1] + dz)
             review.build([recipe], "StarWarsJawa")
+    # The current visit still has an unmeasured wall-lamp look. Keep the existing four-look/four-facing scene.
+    lamp_rows = []
+    L.wall_lamp_looks(bridge, F.V, lamp_rows, [], phase="stage")
+    x, z = L.SC0
+    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0" % (x + 1, z + 6),
+                faction="player", wipeExisting=False)
+    bridge.call("jawa/map_commit")
+    T.charge(bridge, L.SITE)
+    bridge.ticks(200)
     bridge.ap("defaults")
     bridge.ap("set:wireWorkIsJob=false")
     bridge.ap("set:autoLink=false")

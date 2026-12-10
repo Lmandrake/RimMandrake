@@ -1,6 +1,6 @@
 {
  "mod": "GimmeSomeSlack",
- "why": "Lean 0.4.0 walk: three new shared bays and five open visual or behaviour questions replace the historical 51-station gallery. Source numbers identify recipes only; walking numbers come from walk_order.py.",
+ "why": "Lean 0.4.0 walk: three new shared bays and six open visual or behaviour questions replace the historical 51-station gallery. Source numbers identify recipes only; walking numbers come from walk_order.py.",
  "save": "GSS_040_GROUPED_WALK",
  "layout": {
   "origin": [
@@ -53,7 +53,7 @@
    "test_now": "Compare the blue cord and its live cut end."
   },
   {
-   "name": "launch_names_wires_that_snap",
+   "name": "industrial_pole_wire_ends",
    "source_number": 39,
    "source_rect": [
     63,
@@ -69,14 +69,40 @@
    ],
    "topic": "Appearance",
    "bars": [
-    "wires_lean_with_ignition_wind"
+    "overhead_spans"
    ],
    "open": [
     "Industrial pole art has painted cable stubs beside the live spans."
    ],
    "question": "Do overhead wires meet the pole without stray painted wires?",
    "look": "Do overhead wires meet the pole without stray painted wires?",
-   "test_now": "Inspect the Industrial insulators; use wind settings for the wire lean."
+   "test_now": "Inspect each Industrial insulator where the overhead wire leaves the pole."
+  },
+  {
+   "name": "wall_lamps_four_looks",
+   "source_number": 33,
+   "source_rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "topic": "Appearance",
+   "bars": [
+    "wall_lamp_takes_looks"
+   ],
+   "open": [
+    "The current visit wall-lamp look is UNMEASURED after a SITE fault."
+   ],
+   "question": "Does each wall lamp face away from its wall in every look?",
+   "look": "Four looks on a powered wall and a matrix of all four looks at all four facings.",
+   "test_now": "Inspect each facing in the matrix. Restyle the powered cord with All connected: only the lamps that follow the line change."
   },
   {
    "name": "cord_enters_pump_at_corner",
@@ -236,7 +262,7 @@
    "open": [],
    "question": "Does a colonist do the wire work before power changes?",
    "look": "Does a colonist do the wire work before power changes?",
-   "test_now": "Link west to middle, cancel and relink. Order it down; cancel and retry. Cut a span and order Retract broken wires."
+   "test_now": "Use the south three masts: link, cancel, relink, then unlink. Power follows the finished jobs. At the separate north pair, order Retract broken wires."
   }
  ]
 }
