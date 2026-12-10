@@ -3667,7 +3667,8 @@ def _q_designer(q, now, pcache, cpath):
     it is forgotten the same way. One still waiting on him, blocked or locked is not pending, nor is a concept no run
     has opened (role_launch.never_opened: it waits on a hand run-now, the sweep's rule), nor is a ready concept
     whose rejected last result is PARKED (designer_stage.rejection_parked, the rule role_launch.chain_sweep retries
-    by; RELAPSE_QUEUES_FIX_DIED_TWICE): the stall alarm counts exactly what the sweep should have moved. root: the concepts dir
+    by; RELAPSE_QUEUES_FIX_DIED_TWICE), nor one whose open waits on his word (designer_stage.owner_parked: a standing
+    park, or the loop past its ceiling): the stall alarm counts exactly what the sweep should have moved. root: the concepts dir
     (default designer_stage.concepts_root(), the Designer clone's design/concepts); repo: the clone whose OWNER shard
     is read (default designer_stage.REPO; the concept's own clone is read too); a missing root, a stage.json that does
     not parse, a ready concept with no readable time, or a waiting concept whose OWNER shard is unreadable is blind. A
@@ -3752,6 +3753,8 @@ def _q_designer(q, now, pcache, cpath):
             continue      # the sweep's own rule: a new concept waits on a hand run-now, not on a stalled chain
         if DS.rejection_parked(st, repo):
             continue      # the sweep's own rule: a retry cannot help; role_launch.parked_record says so
+        if DS.owner_parked(st, str(f.parent), repo):
+            continue      # the sweep's own rule: its open waits on his word (roles-20261210041937)
         if chain_capped(st, f.parent):
             continue      # held on the daily chain cap: role:<Role>:chain_cap already said so once (the same rule)
         hs = [h for h in (st.get("history") or []) if isinstance(h, dict)]

@@ -2720,6 +2720,20 @@ def lift_park(st, d, repo=REPO):
     return True
 
 
+def owner_parked(st, d, repo=REPO):
+    """-> why open_run would refuse `st` as PARKED on his word right now (a standing park, or the loop past its
+    ceiling with no word of his since the crossing), or None. Read-only: open_run's own rule (lift_park, then the park,
+    then loop_ceiling) run on a copy, so nothing is lifted or written. The Dispatcher's orphan sweep and ops_watch's
+    stall reader ask it (incident roles-20261210041937: Contagion stood ready past its ceiling, and the sweep asked a
+    refused run-now every few minutes until the daily chain cap rang)."""
+    s = json.loads(json.dumps(st))
+    lift_park(s, d, repo)
+    if isinstance(s.get("park"), dict):
+        return "PARKED (%s): %s" % (s["park"].get("kind"), s["park"].get("why"))
+    ceil = loop_ceiling(s)
+    return "PARKED (ceiling): %s" % ceil if ceil else None
+
+
 def _gap_lines(gaps, advisory=False):
     out = []
     for i, g in enumerate(gaps or []):

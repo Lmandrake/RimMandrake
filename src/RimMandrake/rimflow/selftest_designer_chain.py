@@ -341,6 +341,34 @@ def test_parked_record():
     check(opened == [C1] and not parked_alarms(acts), "a concept not rejected is swept as before, no parked record")
 
 
+def test_owner_parked_not_swept():
+    """roles-20261210041937: Contagion stood ready at stage 4 (last result done, no park written) past its loop ceiling,
+    so designer_stage refused every open "PARKED (ceiling) ... until his word"; the sweep, which read only a rejected
+    last result as parked, asked a refused run-now every few minutes until the daily chain cap rang, and would again
+    each day. The sweep now asks designer_stage.owner_parked (the open's own park and ceiling rule, read-only): a
+    concept parked on his word is not asked, and says so once in its parked record."""
+    old = T - 6 * 3600
+    ready = {"stage": 4, "status": "ready", "item": "RIMMANDRAKE_ADMIT_FIXTURE", "results": [{"outcome": "done"}]}
+    why = "PARKED (ceiling): the judge-and-rework loop has spent 8795304 tokens, past its ceiling of 8000000"
+    parked_alarms = lambda acts: [a for a in acts if ":parked:" in str(a.get("kind"))]  # noqa: E731
+    st, acts, opened = sweep_with(sweep_decide, [(C1, ready, old)], {"owner_parked": lambda st_, c: why})
+    said = parked_alarms(acts)
+    check(opened == [] and not any(a["do"] == "role_launch" for a in acts) and len(said) == 1
+          and why in said[0].get("why", "") and "role:Arbiter:stage_refused" not in [a.get("kind") for a in acts],
+          "a concept parked on his word is not asked, and its parked record names why: %r" % [
+              (a["do"], a.get("kind"), a.get("why", "")[:90]) for a in acts])
+    st, acts, opened = sweep_with(lambda r: sweep_decide(r, st["roles"], now=T + 120), [(C1, ready, old)],
+                                  {"owner_parked": lambda st_, c: why})
+    check(not parked_alarms(acts) and opened == [], "the next tick says nothing new and asks nothing")
+    st, acts, opened = sweep_with(sweep_decide, [(C1, ready, old)], {"owner_parked": lambda st_, c: None})
+    check(opened == [C1] and not parked_alarms(acts), "control: the same concept not parked is swept as before")
+
+    def boom(st_, c):
+        raise RuntimeError("owner shard unreadable")
+    st, acts, opened = sweep_with(sweep_decide, [(C1, ready, old)], {"owner_parked": boom})
+    check(opened == [C1], "a raise in the park read sweeps as before (the open itself still refuses a park)")
+
+
 def sweep_with(fn, rows, extra):
     """sweep_decide with extra obs (the parked rule pointed at a temp repo)."""
     real = SD.robs
@@ -487,7 +515,7 @@ def t_cap_quiet_while_role_off():
 
 def main():
     for t in (test_row, test_done_chains, test_no_chain_states, test_queue_behind_pending, test_daily_cap, test_cap_brakes_loops_not_forward_stages,
-              test_orphan_sweep, test_rejected_sweep, test_parked_record, t_idle_clone_levelled,
+              test_orphan_sweep, test_rejected_sweep, test_parked_record, test_owner_parked_not_swept, t_idle_clone_levelled,
               t_cap_quiet_while_role_off):
         t()
     print("selftest_designer_chain: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))

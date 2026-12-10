@@ -1653,7 +1653,8 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             level_idle_clone(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), act,
                              obs.get("clone_sync") or role_clones.sync, obs.get("concepts_behind") or concepts_behind)
             chain_sweep(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), now, act,
-                        obs.get("stage_concepts") or stage_concepts, obs.get("rejection_parked"))
+                        obs.get("stage_concepts") or stage_concepts, obs.get("rejection_parked"),
+                        obs.get("owner_parked"))
         if isinstance(rst.get(name), dict):
             chain_pop(rst[name], now)
         req = (rst.get(name) or {}).get("run_now") if isinstance(rst.get(name), dict) else None
@@ -3372,9 +3373,11 @@ def level_idle_clone(name, rs, cfg, act, sync=None, behind=None, catch_up=None):
     return ok
 
 
-def chain_sweep(name, rs, cfg, now, act, concepts, parked=None):
+def chain_sweep(name, rs, cfg, now, act, concepts, parked=None, owner_parked=None):
     """Ask a run for every orphaned pending concept (see CHAIN_SWEEP_GRACE_S). -> the requests asked. parked(st) ->
-    why a rejected concept is parked, or None (default designer_stage.rejection_parked against designer_stage.REPO)."""
+    why a rejected concept is parked, or None (default designer_stage.rejection_parked against designer_stage.REPO).
+    owner_parked(st, concept) -> why the open would refuse it as parked on his word, or None (default
+    designer_stage.owner_parked; incident roles-20261210041937)."""
     if cfg.get("chain_stages") is not True:
         return []
     try:
@@ -3406,6 +3409,17 @@ def chain_sweep(name, rs, cfg, now, act, concepts, parked=None):
             continue
         if owner_held(name, rs, concept, now, act):
             continue                    # held by the owner: not swept, not parked, no alarm (mod_owner_hold.py)
+        if owner_parked is None:
+            import designer_stage as DS
+            owner_parked = DS.owner_parked
+        try:
+            pw = owner_parked(st, concept)
+        except Exception:  # noqa: BLE001 - swept as before: the open itself still refuses a park, said by stage_refused
+            pw = None
+        if pw:                          # its open is refused until his word: asking a run only spends the chain cap
+            parked_record(name, rs, cfg, concept, st, None, pw, now, act)
+            still_parked.add(concept)
+            continue
         res = [r for r in st.get("results") or [] if isinstance(r, dict)]
         reasons = None
         if res and res[-1].get("outcome") == "rejected":
@@ -3443,8 +3457,10 @@ def parked_record(name, rs, cfg, concept, st, last, why, now, act):
     per distinct parking (DESIGNER_RECHAIN_FIX_REJECTS_WAIT_FOREVER). The stall reader skips a parked concept by the
     same rule and the stage_rejected alarm is one kind shared by every concept, rate-limited, so without this a
     concept could wait for good with no line anywhere saying so. The kind carries a hash of stage and masked reasons:
-    another concept's parking, or this one's for a new reason, is never swallowed by the repeat limit."""
-    sig = "%s|%s" % (st.get("stage"), " ; ".join(sorted(_RUN_RX.sub("#", str(w)) for w in last.get("why") or [])))
+    another concept's parking, or this one's for a new reason, is never swallowed by the repeat limit. last None: a
+    concept parked on his word (designer_stage.owner_parked), not on a rejection; its why is the reason."""
+    why_list = last.get("why") if last else [why]
+    sig = "%s|%s" % (st.get("stage"), " ; ".join(sorted(_RUN_RX.sub("#", str(w)) for w in why_list or [])))
     mark = "%s %s" % (day_of(now), hashlib.sha256(sig.encode("utf-8")).hexdigest()[:10])
     book = rs.setdefault("parked_said", {})
     if book.get(concept) == mark:
@@ -3453,9 +3469,9 @@ def parked_record(name, rs, cfg, concept, st, last, why, now, act):
     mod = os.path.basename(os.path.normpath(concept))
     act(do="alarm", kind="role:%s:parked:%s:%s" % (name, mod, mark.split()[1]),
         ticket=st.get("item") or cfg.get("ledger_item"), note=True, conductor_log=True,
-        why="%s: %s stage %s is PARKED, the orphan sweep will not re-chain it: %s. Rejected run %s at %s: %s" % (
-            name, mod, st.get("stage"), why, last.get("run"), last.get("at"),
-            "; ".join(str(w) for w in (last.get("why") or [])[:4])))
+        why="%s: %s stage %s is PARKED, the orphan sweep will not re-chain it: %s%s" % (
+            name, mod, st.get("stage"), why, ". Rejected run %s at %s: %s" % (
+                last.get("run"), last.get("at"), "; ".join(str(w) for w in (last.get("why") or [])[:4])) if last else ""))
 
 
 def chain_pop(rs, now):

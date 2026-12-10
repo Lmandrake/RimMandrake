@@ -272,6 +272,10 @@ def ceiling(base):
     r = refused(DS.open_run, d, "preview", repo=root, commit=False)
     check("ceiling: the launcher's preview is refused and writes nothing",
           r and r.startswith("PARKED (ceiling)") and "park" not in DS.load_state(d), r)
+    # roles-20261210041937: the sweep and the stall reader read the same refusal without opening (owner_parked)
+    op = DS.owner_parked(DS.load_state(d), d, root)
+    check("owner_parked: past the ceiling with no park written, it says what open refuses, and writes nothing",
+          op and op.startswith("PARKED (ceiling)") and "park" not in DS.load_state(d), op)
     r = refused(DS.open_run, d, "r1", repo=root)
     st2 = DS.load_state(d)
     check("ceiling: open_run parks the concept (waiting_owner, kind ceiling, page written) and refuses",
@@ -280,7 +284,13 @@ def ceiling(base):
     r = refused(DS.open_run, d, "r2", repo=root)
     check("ceiling: the next open is refused on the standing park", r and r.startswith("PARKED (ceiling)"), r)
     check("ceiling: the judge is parked too", CJ.plan(d, root)[0] == "parked", CJ.plan(d, root))
+    op = DS.owner_parked(DS.load_state(d), d, root)
+    check("owner_parked: the written park is said too", op and op.startswith("PARKED (ceiling)"), op)
     owner_line(root, ownerSaid="one more round, then stop")
+    before = json.dumps(DS.load_state(d), sort_keys=True)
+    op = DS.owner_parked(DS.load_state(d), d, root)
+    check("owner_parked: his word lifts it (None), and the read changes nothing on disk",
+          op is None and json.dumps(DS.load_state(d), sort_keys=True) == before, op)
     text, _ = DS.open_run(d, "r3", repo=root)
     st3 = DS.load_state(d)
     check("ceiling: his word lifts it and restarts the loop's count from then",
@@ -294,6 +304,7 @@ def ceiling(base):
     DS.write_json(DS.state_path(d2), st)
     check("advisory: 12.5M of stage runs with no judge loop is no ceiling", DS.loop_ceiling(st) is None
           and DS.loop_spend(st) is None, DS.loop_spend(st))
+    check("owner_parked: an advisory stage over budget is not parked", DS.owner_parked(st, d2, root) is None)
     text, _ = DS.open_run(d2, "b1", repo=os.path.join(base, "advisory"))
     check("advisory: the run still opens (over budget is advisory)", text and "park" not in DS.load_state(d2)
           and any(h["what"] == "over_budget" for h in DS.load_state(d2)["history"]))

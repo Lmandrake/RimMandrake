@@ -188,6 +188,25 @@ check("a waiting concept whose OWNER shard is unreadable is blind, never a calm 
 DS.owner_uncited = _orig
 shutil.rmtree(ROOT / "GSS")
 concept("FlowWorks", "ready", 120)
+# roles-20261210041937: Contagion stood ready at stage 4 past its loop ceiling with no word of his, so every open was
+# refused "PARKED (ceiling)"; the sweep no longer asks it (designer_stage.owner_parked), so it is no stall either.
+SHARD.write_text("")
+concept("Ceil", "ready", 400)
+_c = json.loads((ROOT / "Ceil" / "stage.json").read_text())
+_c.update(item=ITEM, budget={"cap": 4000000, "spent": 9000000, "charges": [
+    {"at": iso(NOW - 500 * 60), "ref": DS.JUDGE_REF + "1", "tokens": 1000000, "kind": "review"},
+    {"at": iso(NOW - 450 * 60), "ref": "rm-role-designer-9", "tokens": 8000000, "kind": "stage"}]})
+(ROOT / "Ceil" / "stage.json").write_text(json.dumps(_c))
+check("fixture: the concept is past its loop ceiling", bool(DS.loop_ceiling(_c)), DS.loop_spend(_c))
+check("a ready concept past its loop ceiling, no word of his: parked on him, not a stall (FlowWorks' ~120 wins)",
+      119.5 <= stalled()["v"] <= 120.5, stalled())
+with open(SHARD, "a") as _fh:
+    _fh.write(json.dumps({"seat": "OWNER", "event": "note", "id": ITEM, "ownerSaid": "one more round",
+                          "tsn": int((NOW - 420 * 60) * 1e9)}) + "\n")
+check("his word after the crossing lifts the ceiling: pending again (~400)", 399.5 <= stalled()["v"] <= 400.5,
+      stalled())
+shutil.rmtree(ROOT / "Ceil")
+SHARD.write_text("")
 QR_MISSING = {"queues": [dict(QR["queues"][0], root=str(_TMP / "nope"))]}
 _r = OW.c_queues(NOW, QR_MISSING, {})
 check("a missing concepts dir is blind", _r[KEY]["m"] == "UNMEASURED" and _r["queues.blind"]["v"] == 1, _r)
