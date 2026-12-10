@@ -33,7 +33,7 @@ namespace RimMandrake.UtilityCreatures
 				{
 					IntVec3 c = new IntVec3(next.X, 0, next.Z);
 					Plant tree = c.InBounds(map) ? c.GetPlant(map) : null;
-					if (tree == null || !tree.Spawned || tree.def.plant == null || !tree.def.plant.IsTree)
+					if (tree == null || !tree.Spawned || !RM_TreeRule.IsFellableTree(tree.def))
 					{
 						rec.MarkCellDone(next);
 						continue;
@@ -164,7 +164,7 @@ namespace RimMandrake.UtilityCreatures
 						return null;
 					}
 					Plant tree = targetCell.GetPlant(map);
-					if (tree == null || !tree.Spawned || tree.def.plant == null || !tree.def.plant.IsTree || !pawn.CanReserve(tree))
+					if (tree == null || !tree.Spawned || !RM_TreeRule.IsFellableTree(tree.def) || !pawn.CanReserve(tree))
 					{
 						return null;
 					}

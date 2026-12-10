@@ -236,6 +236,11 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 				Program.Assert(classified == c.Item4, "ClassifyInterruption(" + c.Item1 + ") got " + classified + " expected " + c.Item4);
 				Program.Assert(RM_CommandRecord.ClassifyInterruption("RM_DigPitAnimal", false, false, true) == RM_GiveUpReason.None,
 					"our own command job must not classify as interruption");
+				// Vanilla Pawn_JobTracker.EndCurrentJob starts a 1-tick Wait_MaintainPosture after every Succeeded job of a
+				// pawn that is not moving: it is the pause between two steps of the command, never a job that takes the
+				// animal (in-game visit 1: every command gave itself up after its first step, end reason OtherJob).
+				Program.Assert(RM_CommandRecord.ClassifyInterruption("Wait_MaintainPosture", false, false, false) == RM_GiveUpReason.None,
+					"vanilla's between-jobs Wait_MaintainPosture must not drop a command");
 
 				rec.Accept(RM_CommandKind.DigPit, area1, 4, 3000);
 				bool dropped = rec.Interrupt(classified, 3500, out string mote, out string inspect);

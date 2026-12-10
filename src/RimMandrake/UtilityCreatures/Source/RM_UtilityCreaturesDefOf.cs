@@ -25,4 +25,16 @@ namespace RimMandrake.UtilityCreatures
 			DefOfHelper.EnsureInitializedInCtor(typeof(RM_UtilityCreaturesDefOf));
 		}
 	}
+
+	/// <summary>
+	/// What the feller fells and replants: a tree, never a stump. RimWorld's chopped and smashed stumps carry
+	/// plant.IsTree with plant.isStump set; vanilla's chop-wood order skips them (Designator_PlantsHarvestWood).
+	/// </summary>
+	public static class RM_TreeRule
+	{
+		public static bool IsFellableTree(ThingDef def)
+		{
+			return def?.plant != null && def.plant.IsTree && !def.plant.isStump;
+		}
+	}
 }

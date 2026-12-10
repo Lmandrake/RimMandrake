@@ -170,7 +170,7 @@ namespace RimMandrake.UtilityCreatures
 					{
 						inHome = map.areaManager != null && map.areaManager.Home != null && map.areaManager.Home[c];
 						Plant plant = c.GetPlant(map);
-						hasTree = plant != null && plant.def.plant != null && plant.def.plant.IsTree;
+						hasTree = plant != null && RM_TreeRule.IsFellableTree(plant.def);
 
 						depth = ex != null ? ex.ExcavatedDepthAt(c) : 0;
 						TerrainDef terrain = map.terrainGrid.TopTerrainAt(c);
@@ -519,7 +519,7 @@ namespace RimMandrake.UtilityCreatures
 			for (int i = 0; i < felledMemory.RecentDefs.Count; i++)
 			{
 				ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(felledMemory.RecentDefs[i]);
-				if (td?.plant != null && td.plant.IsTree && !rememberedDefs.Contains(td))
+				if (RM_TreeRule.IsFellableTree(td) && !rememberedDefs.Contains(td))
 				{
 					rememberedDefs.Add(td);
 				}
@@ -538,7 +538,7 @@ namespace RimMandrake.UtilityCreatures
 				}
 				bool inHome = map.areaManager != null && map.areaManager.Home != null && map.areaManager.Home[c];
 				Plant plant = c.GetPlant(map);
-				bool hasTree = plant != null && plant.def.plant != null && plant.def.plant.IsTree;
+				bool hasTree = plant != null && RM_TreeRule.IsFellableTree(plant.def);
 
 				List<string> growable = null;
 				if (!hasTree && plant == null && c.GetEdifice(map) == null && rememberedDefs.Count > 0)

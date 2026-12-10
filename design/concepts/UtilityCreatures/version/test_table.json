@@ -22,7 +22,8 @@
   "C_NATURE_KERNEL": "T_NATURE_KERNEL",
   "C_SPEED": "T_SPEED_READING",
   "C_RATE": "T_RATE_READING",
-  "C_LOG": "T_LOG_CLEAN"
+  "C_LOG": "T_LOG_CLEAN",
+  "C_STUMPS_NOT_TREES": "T_STUMPS_NOT_TREES"
  },
  "checks_with_no_bar": {},
  "stage3_build_list": [
@@ -374,6 +375,24 @@
    "support_only": true,
    "observes": "the owner walks the mod: gameplay, fun, theme, UI (his act); plan.md marks 0.1.0 for an early look (two new animals with art of their own, the command button and its drag, the signs)",
    "command": "owner walk"
+  },
+  "T_STUMPS_NOT_TREES": {
+   "id": "T_STUMPS_NOT_TREES",
+   "kind": "offline",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py",
+   "observes": "Offline, every tree test of the mod's game-side source goes through RM_TreeRule.IsFellableTree, which requires plant.IsTree and excludes plant.isStump, as vanilla's chop-wood order does: the feller never fells a chopped or smashed stump, never remembers a stump as a kind it felled, and never plants one as a sapling (found live in Stage 6 visit 1, sc_left_to_nature).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py",
+    "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs",
+    "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs",
+    "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs",
+    "src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py",
+   "new": true,
+   "item": "RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE",
+   "check": "C_STUMPS_NOT_TREES"
   }
  },
  "bars": [
@@ -506,13 +525,16 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_command_yard"
+    "sc_command_yard",
+    "T_STUMPS_NOT_TREES"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "scope": "approved",
-   "offline_decides": [],
+   "offline_decides": [
+    "T_STUMPS_NOT_TREES"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_decider_runnable_today": true,
@@ -526,7 +548,8 @@
    "proves_at": "6",
    "decides": [
     "sc_left_to_nature",
-    "T_NATURE_KERNEL"
+    "T_NATURE_KERNEL",
+    "T_STUMPS_NOT_TREES"
    ],
    "supports": [
     "T_RATE_READING",
@@ -534,7 +557,8 @@
    ],
    "scope": "approved",
    "offline_decides": [
-    "T_NATURE_KERNEL"
+    "T_NATURE_KERNEL",
+    "T_STUMPS_NOT_TREES"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -658,14 +682,16 @@
    "proves_at": "6",
    "decides": [
     "sc_left_to_nature",
-    "T_NATURE_KERNEL"
+    "T_NATURE_KERNEL",
+    "T_STUMPS_NOT_TREES"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "scope": "approved",
    "offline_decides": [
-    "T_NATURE_KERNEL"
+    "T_NATURE_KERNEL",
+    "T_STUMPS_NOT_TREES"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -785,14 +811,17 @@
    "kind": "experience",
    "proves_at": "6",
    "decides": [
-    "sc_command_yard"
+    "sc_command_yard",
+    "T_STUMPS_NOT_TREES"
    ],
    "supports": [
     "T_SPEED_READING",
     "T_LOG_CLEAN",
     "sc_whole_season"
    ],
-   "offline_decides": [],
+   "offline_decides": [
+    "T_STUMPS_NOT_TREES"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_decider_runnable_today": true,
@@ -888,14 +917,16 @@
    "proves_at": "6",
    "decides": [
     "sc_left_to_nature",
-    "T_NATURE_KERNEL"
+    "T_NATURE_KERNEL",
+    "T_STUMPS_NOT_TREES"
    ],
    "supports": [
     "T_RATE_READING",
     "sc_whole_season"
    ],
    "offline_decides": [
-    "T_NATURE_KERNEL"
+    "T_NATURE_KERNEL",
+    "T_STUMPS_NOT_TREES"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,

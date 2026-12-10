@@ -500,7 +500,7 @@ namespace RimMandrake.UtilityCreatures
 				}
 				string defName = comp.ActiveSaplingDefName;
 				ThingDef treeDef = !string.IsNullOrEmpty(defName) ? DefDatabase<ThingDef>.GetNamedSilentFail(defName) : null;
-				if (treeDef?.plant == null || !treeDef.plant.IsTree)
+				if (!RM_TreeRule.IsFellableTree(treeDef))
 				{
 					return;
 				}

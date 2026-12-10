@@ -396,6 +396,12 @@ namespace RimMandrake.UtilityCreatures
 			}
 			if (!string.IsNullOrEmpty(newJobDefName))
 			{
+				// Vanilla Pawn_JobTracker.EndCurrentJob starts a 1-tick Wait_MaintainPosture after every Succeeded job of
+				// a pawn that is not moving: the pause between two steps of the command, not a job that takes the animal.
+				if (newJobDefName == "Wait_MaintainPosture")
+				{
+					return RM_GiveUpReason.None;
+				}
 				if (newJobDefName == "Ingest" || newJobDefName == "PredatorHunt")
 				{
 					return RM_GiveUpReason.Hunger;
