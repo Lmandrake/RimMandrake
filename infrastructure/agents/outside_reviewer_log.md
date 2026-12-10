@@ -7496,3 +7496,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_control_settings.py` (2319 lines) whole against `design/specs/2026-11-29-one-control-store/boundary.md` (34 promises) and the canonical/alias/mirror/restore implementation in `src/RimMandrake/rimflow/control_settings.py`. Verified all 34 promises are covered (`boundary_check.py`: `promises covered 34 of 34`, RC=0), all 34 tests pass (`34 settings promises passed`, RC=0), `time_budget_lint.py` passes (`RESULT: GREEN`, RC=0), and `selftest_tests_read_no_live_settings.py` passes (`PASS`, RC=0). Verified every test isolates its DB, state, and output paths inside `TemporaryDirectory` with `RM_UNDER_SELFTEST=1`, and that the canonical/mirror/restore tests cover canonical and alias writes, conflicting alias refusal, undo keeping physical mirrors aligned with `rev`/`act`, canonical-only journal materialization without fabricating absent alias rows or rewriting historical states, latest identical compatibility restoration metadata precedence, both empty and null before-map restoration forms, and all 8 rejection cases. No significant findings. Marked clean at `693f90e4619` (`RESULT: 0 left of 2393 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Wed Dec  9 18:26:24 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC dc96119d3`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2393 matched`: read 2194, flagged 199), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5 at `dc96119d3`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
