@@ -542,12 +542,18 @@ def wire_clicks(B, rows, case, origin):
     """Run the station 48 click regressions on cleared soil; restore the auto-link setting after teardown."""
     rect, cells = wire_click_cells(origin)
     prior = _aerial_setting(B, "autoLink")
-    if prior not in ("True", "False"):
-        V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"autoLink": prior})
+    # 0.4.0 (visit 1, 2026-12-10, SITE): with wireWorkIsJob on (the shipped default) a hand link or restore is Planned until
+    # a colonist strings it, and the scene read 'Planned' where it waited for 'Up' (wire_click_new / wire_click_restore).
+    # These rows read what the click targets and does; the colonist job is sc_wire_jobs_live's. Restored after.
+    prior_job = _aerial_setting(B, "wireWorkIsJob")
+    if prior not in ("True", "False") or prior_job not in ("True", "False"):
+        V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"autoLink": prior, "wireWorkIsJob": prior_job})
         return
     started = False
     try:
         B.ap("set:autoLink=False")
+        if os.environ.get("GSS_PLANT_CLICKS") != "jobs":   # the known-bad state: the old staging, wire work a colonist job
+            B.ap("set:wireWorkIsJob=False")
         if _aerial_setting(B, "autoLink") != "False":
             V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"why": "could not turn auto-link off"})
             return
@@ -562,8 +568,9 @@ def wire_clicks(B, rows, case, origin):
                 B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % rect, categories="Building")
         finally:
             B.ap("set:autoLink=%s" % prior)
-        if _aerial_setting(B, "autoLink") != prior:
-            V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"why": "could not restore auto-link"})
+            B.ap("set:wireWorkIsJob=%s" % prior_job)
+        if _aerial_setting(B, "autoLink") != prior or _aerial_setting(B, "wireWorkIsJob") != prior_job:
+            V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"why": "could not restore auto-link or wire jobs"})
 
 
 FALLEN_CURVE_ROWS = ["FW_staged", "FW_open_ground_no_kink", "FW_wall_kinks_forced_only", "FW_live_end_sparks_dead_does_not",
@@ -2655,6 +2662,9 @@ def ZB1_zap_bodies_and_messages(B, rows):
               ("ZB1_mechanoid_emp_stun", "Mech_Lifter", "empStuns", "EmpStun", "EMP-stunned", ("knockouts", "kills"), False),
               ("ZB1_large_animal_staggers", "Elephant", "staggers", "StaggerAndBurn", "staggered", ("knockouts", "kills"), False))
     for (rid, kind, counter, outcome, words, spared, weak), cell in zip(bodies, picks):
+        # wild animals wander onto the live wire and are downed in the same ticks (visit 1, 2026-12-10: a muffalo's 'downed'
+        # beside the weak heart's death stopped the clock): the whole map is cleared of wildlife and strangers before each body
+        V.VC.remove_intruders(B)
         sp = _spawn_one(B, kind, cell, "player")
         pawn = ((sp.get("pawns") or [{}])[0] or {}) if isinstance(sp, dict) else {}
         hed = None
