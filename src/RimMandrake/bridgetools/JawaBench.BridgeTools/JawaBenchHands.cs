@@ -569,7 +569,13 @@ namespace JawaBench.BridgeTools
                 return true;
             }
 
-            public string ReaderNames(object owner) { return owner is Thing ? "drawn (path, texture, graphicClass, rot), ambientTemp, inspectString, room (id, cellCount, temperature, outdoors, properRoom, usesOutdoorTemperature)" : ""; }
+            public string ReaderNames(object owner)
+            {
+                // a pawn draws through its renderer, so Drawn.Of has no reading for it: name drawn only for other things
+                const string rest = "ambientTemp, inspectString, room (id, cellCount, temperature, outdoors, properRoom, usesOutdoorTemperature)";
+                if (owner is Pawn) return rest;
+                return owner is Thing ? "drawn (path, texture, graphicClass, rot), " + rest : "";
+            }
 
             public int CellIndex(int x, int z, int length, out string why)
             {
