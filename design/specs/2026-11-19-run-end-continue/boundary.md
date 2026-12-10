@@ -170,6 +170,11 @@ The continuation's shared switch promise and test are on the [report-card bounda
   `DEAD_WAIT_S` wait, and `slow_chores` finishes it at the first tick that sees it dead, not at the next `CHORES_S`
   pass. Measured 2026-12-04: boot 4:30:50 AM PST, first tick 4:34:04 AM PST; the chore pass that would have finished
   the Ignition builder ran at 4:47:10 AM PST, 16 min 20 s after the boot.
+- **the-continuation-carries-the-machine-settings.** The kick's own unit (`kick_argv`) carries each machine setting
+  that its process holds (`detached_helper.MACHINE_ENV`, through `machine_setenv`), because the continuation's launch
+  passes the kick's environment to the continuation's unit. Evidence: on SteveDesktop, 2026-12-10, a resumed run
+  launched without `RM_TREECHECK_KEPT_ROOT` published from two new 5.7 GB check trees in `~/rm/treecheck-kept` on the
+  80 GB work disk, and `rm-pool-room` read SHORT (`LIVE_RESTORE_RM_POOL_ROOM`).
 
 ## LIMITS
 

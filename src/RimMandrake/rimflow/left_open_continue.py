@@ -1381,6 +1381,10 @@ def kick_argv(rec):
     for k in ("RM_DETACHED_POOL", "RM_CONDUCTOR_LOG", "RM_RUNS_ROOT", "PATH", "WSL_INTEROP"):
         if os.environ.get(k):
             env += ["--setenv", "%s=%s" % (k, os.environ[k])]
+    # the step launches the continuation, whose unit takes the machine's settings from this unit's environment: without
+    # them a resumed run on SteveDesktop made its check trees on the work disk, not in RM_TREECHECK_KEPT_ROOT (11.4 GB,
+    # 2026-12-10, LIVE_RESTORE_RM_POOL_ROOM)
+    env += DH.machine_setenv()
     return ["--user", "--quiet", "--collect", "--no-block",     # control.launch_unit names the unit
             "-p", "RuntimeMaxSec=10800", "-p", "WorkingDirectory=/", *env,  # budget: class=launch
             "--", *DH.stop_resolver(candidates(rec, me), ["run", "--unit", rec["unit"]])]

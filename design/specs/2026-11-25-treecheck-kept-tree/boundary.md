@@ -133,6 +133,11 @@ refused a fifth run at its disk floor.
 - **a-fresh-tree-goes-to-the-machine-kept-root.** With `RM_TREECHECK_KEPT_ROOT` serving the clone, a fresh tree (every
   kept tree held: a red re-run's base, a second user) is made in `<that root>/fresh`, not in the clone's git dir on the
   small volume, and is removed after. A leftover there older than `CHECKTREE_STALE_S` is removed as in the git dir.
+- **a-tree-left-in-the-default-root-is-removed.** With `RM_TREECHECK_KEPT_ROOT` serving the clone, every check tree in
+  the default `<RM_ROOT>/treecheck-kept` is a stray that a publish without the machine's settings made. Each call removes
+  each one that no publish holds, and says so; a held one stays. Evidence: SteveDesktop, 2026-12-10, a resumed run whose
+  unit lacked the settings left `rm-treecheck-kept-0` and `rm-treecheck-text` there (11.4 GB of the 80 GB work disk) and
+  `rm-pool-room` read SHORT (`LIVE_RESTORE_RM_POOL_ROOM`).
 
 ## LIMITS
 

@@ -666,6 +666,56 @@ def t_a_fresh_tree_goes_to_the_machine_kept_root():
           "under %s), exact: %s, removed after: %s" % (t, mroot, why, not os.path.exists(t)))
 
 
+def t_a_tree_left_in_the_default_root_is_removed():
+    """With the machine's kept trees in RM_TREECHECK_KEPT_ROOT, a check tree in the default <RM_ROOT>/treecheck-kept is a
+    stray: a publish without the machine's settings made it, and no publish with them reads it. The next publish removes
+    each one that no publish holds. SteveDesktop 2026-12-10: a resumed run whose unit lacked the settings left two
+    5.7 GB trees there on the 80 GB work disk, and the pool read SHORT (LIVE_RESTORE_RM_POOL_ROOM)."""
+    mroot = os.path.join(BASE, "machine-stray-kept")
+    os.makedirs(mroot, exist_ok=True)
+    saved = {k: os.environ.get(k) for k in (KROOT_ENV, KN_ENV, "RM_TREECHECK_KEPT_ROOT", "PUBLISH_RM_ROOT")}
+    fake_rm = os.path.join(BASE, "fake-rm-stray")
+    old = os.path.join(fake_rm, "treecheck-kept")
+    stray, held = os.path.join(old, P.CHECKTREE_PREFIX + "kept-0"), os.path.join(old, P.CHECKTREE_PREFIX + "text")
+    for t in (stray, held):
+        os.makedirs(os.path.join(t, "src"))
+        Path(t, "src", "f").write_text("a full checkout a publish without the machine's settings made\n")
+    was, was_m = P.RM_ROOT, getattr(P, "MACHINE_RM_ROOT", None)
+    h = None
+    try:
+        src, _a, b = repo("strayroot")
+        inside = os.path.join(fake_rm, "clone")
+        g(BASE, "clone", "-q", src, inside)
+        for k in (KROOT_ENV, "PUBLISH_RM_ROOT"):
+            os.environ.pop(k, None)
+        os.environ["RM_TREECHECK_KEPT_ROOT"], os.environ[KN_ENV] = mroot, "1"
+        P.RM_ROOT = P.MACHINE_RM_ROOT = fake_rm
+        flag = os.path.join(BASE, "stray-held.flag")
+        h = subprocess.Popen([sys.executable, "-c", HOLDER, held + ".lock", flag])
+        for _ in range(200):
+            if os.path.exists(flag):
+                break
+            time.sleep(0.05)
+        t, why, o = tree_at(inside, keep=lambda t: exact(inside, t, b))
+    finally:
+        if h is not None:
+            h.kill()
+            h.wait()
+        P.RM_ROOT = was
+        P.MACHINE_RM_ROOT = was_m
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    check(not os.path.exists(stray) and os.path.isdir(held) and why is None
+          and os.path.realpath(t).startswith(os.path.realpath(mroot) + os.sep),
+          "a-tree-left-in-the-default-root-is-removed: the unheld stray %s (want gone), the held one %s (want kept), "
+          "the checks ran in %s (want under %s), exact: %s; said %r"
+          % ("gone" if not os.path.exists(stray) else "STAYS", "kept" if os.path.isdir(held) else "GONE", t, mroot, why,
+             [ln for ln in o.splitlines() if "removed" in ln][:2]))
+
+
 def t_a_clone_keeps_no_kept_tree_of_its_own():
     top, a, b = repo("legacy")
     old = os.path.join(top, ".git", KEPT)
@@ -717,6 +767,10 @@ MUTANTS = [
     ("the old per-clone tree stays", "    dropped = _drop_clone_kept(gitdir) if", "    dropped = None if"),
     ("a temp repo writes the machine's trees", '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return None',
      '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return os.path.join(RM_ROOT, "treecheck-kept")'),
+    ("a tree left in the default root stays", "    _drop_extra_kept(old, keep_none=True)\n", "    pass\n"),
+    ("a held tree in the default root is removed",
+     "        try:\n            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n        except BlockingIOError:\n            os.close(fd)\n            continue\n",
+     "        pass\n"),
     ("one kept tree whatever the slots", "names = sorted((CHECKTREE_PREFIX + \"kept-%d\" % i for i in range(kept_n()))",
      "names = sorted((CHECKTREE_PREFIX + \"kept-%d\" % i for i in range(1))"),
     ("a check tree keeps a tree of its own", ".startswith(CHECKTREE_PREFIX) and kept_root(top) is None:", ".startswith(CHECKTREE_PREFIX) and False:"),
@@ -750,10 +804,13 @@ def mutants():
         d = tempfile.mkdtemp(prefix="tckept-mut-", dir=os.path.expanduser("~/.cache"))
         f = os.path.join(d, "publish.py")
         open(f, "w").write(mutated)
-        r = subprocess.run([sys.executable, os.path.abspath(__file__)], env=dict(os.environ, PUBLISH_UNDER_TEST=f),
+        r = subprocess.run([sys.executable, os.path.abspath(__file__)], env=dict(os.environ, PUBLISH_UNDER_TEST=f, PYTHONUNBUFFERED="1"),
                            capture_output=True, text=True)
         shutil.rmtree(d, True)
-        caught = r.returncode == 1 and "FAIL " in r.stdout
+        # a FAIL line and a non-zero exit: the plant "SIGTERM skips clean-up" fails its promise, then its os._exit ends
+        # the whole suite with 143 at a later in-process SIGTERM (unbuffered, or that exit loses the FAIL line), so an
+        # exit of 1 alone read it as got past
+        caught = r.returncode != 0 and "FAIL " in r.stdout
         bad += not caught
         print("%s plant %r -> exit %d, %d FAIL line(s)" % ("CAUGHT" if caught else "NOT CAUGHT", name, r.returncode,
                                                             r.stdout.count("\nFAIL ") + r.stdout.startswith("FAIL ")))
@@ -794,7 +851,8 @@ def main():
              t_a_killed_publish_leaves_no_random_tree, t_darwin_ends_only_its_own_check_groups,
              t_one_kept_tree_serves_every_clone_of_the_machine, t_a_clone_keeps_no_kept_tree_of_its_own,
              t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir,
-             t_the_machine_kept_root_serves_only_its_clones, t_a_fresh_tree_goes_to_the_machine_kept_root]
+             t_the_machine_kept_root_serves_only_its_clones, t_a_fresh_tree_goes_to_the_machine_kept_root,
+             t_a_tree_left_in_the_default_root_is_removed]
     for t in tests:
         try:
             t()

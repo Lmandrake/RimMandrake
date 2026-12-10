@@ -2722,6 +2722,7 @@ def _take_kept(top, gitdir):
         return None, None, "the machine's kept-tree folder %s cannot be made: %s" % (root, e)
     me = os.path.realpath(top)
     _drop_extra_kept(root)
+    _drop_default_root_kept(root)
     names = sorted((CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())),
                    key=lambda n: _kept_top_of(os.path.join(root, n)) != me)
     for n in names:
@@ -2731,9 +2732,21 @@ def _take_kept(top, gitdir):
     return None, None, "all %d of the machine's kept trees are in use" % len(names)
 
 
-def _drop_extra_kept(root):
+def _drop_default_root_kept(root):
+    """When the machine keeps its trees in MACHINE_KEPT_ROOT_ENV's folder (`root`), each check tree in the default
+    <RM_ROOT>/treecheck-kept is a stray: a publish that ran without the machine's settings made it, and no publish with
+    them reads it again, so it stays for good. Remove each one no publish holds. SteveDesktop 2026-12-10: a resumed run
+    whose unit lacked the settings left two 5.7 GB trees there on the 80 GB work disk, and the pool read SHORT
+    (LIVE_RESTORE_RM_POOL_ROOM)."""
+    old = os.path.join(RM_ROOT, "treecheck-kept")
+    if root != os.environ.get(MACHINE_KEPT_ROOT_ENV, "").strip() or os.path.realpath(old) == os.path.realpath(root):
+        return
+    _drop_extra_kept(old, keep_none=True)
+
+
+def _drop_extra_kept(root, keep_none=False):
     """Remove each kept tree under `root` that this machine's settings do not keep: a slot tree past kept_n(), and the
-    independent tree when this machine keeps only one tree (TEXT_IN_SLOT_ENV). A held tree stays (its flock is tried, never waited
+    independent tree when this machine keeps only one tree (TEXT_IN_SLOT_ENV); keep_none: every check tree there. A held tree stays (its flock is tried, never waited
     for). A publish that ran without the machine's settings makes such a tree, and a kept tree stays for good, so on
     SteveDesktop's 80 GB disk the owner's one check tree (card of 2026-11-29) became two again on 2026-11-30."""
     keep = {CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())}
@@ -2743,7 +2756,8 @@ def _drop_extra_kept(root):
     except OSError:
         return
     for n in names:
-        extra = (n.startswith(CHECKTREE_PREFIX + "kept-") and n not in keep) or \
+        extra = (keep_none and n.startswith(CHECKTREE_PREFIX)) or \
+            (n.startswith(CHECKTREE_PREFIX + "kept-") and n not in keep) or \
             (n == TEXT_LANE and text_in_slot()) or (is_text_lane_name(n) and n not in keep_text)
         p = os.path.join(root, n)
         if not extra or n.endswith(".lock") or not os.path.isdir(p):

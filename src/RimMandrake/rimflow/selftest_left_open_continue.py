@@ -446,6 +446,16 @@ def test_finish_kicks():
     scripts = argv[argv.index("-c") + 2:len(argv) - 1 - argv[::-1].index("--")]     # the resolver's own `--`
     check("I: the step never runs first from the run's own clone (its return deletes it)",
           scripts and not scripts[0].startswith(clone + "/"), str(scripts))
+    # The kick's unit launches the continuation, whose unit takes the machine's settings from the kick's environment
+    # (DH.machine_setenv). SteveDesktop 2026-12-10: a kick without them started a resumed run whose publishes made two
+    # 5.7 GB check trees in ~/rm/treecheck-kept on the 80 GB work disk, not in RM_TREECHECK_KEPT_ROOT, and the pool read
+    # SHORT (LIVE_RESTORE_RM_POOL_ROOM).
+    with patch.dict(os.environ, {"RM_TREECHECK_KEPT_ROOT": "/fake/kept", "RM_POOL_FLOOR_GB": "12"}):
+        argv = LOC.kick_argv({"unit": "rm-detached-bench-x-1", "state": STATE, "seat": "BENCH", "clone": clone})
+    head = argv[:argv.index("--")]
+    check("the-continuation-carries-the-machine-settings: the kick's unit carries them into the continuation's launch",
+          all(("--setenv", v) in zip(head, head[1:]) for v in ("RM_TREECHECK_KEPT_ROOT=/fake/kept", "RM_POOL_FLOOR_GB=12")),
+          str(head))
 
 
 def test_launch_records_opt_in():
