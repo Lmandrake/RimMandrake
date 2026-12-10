@@ -1860,8 +1860,8 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
         if cv is not None and job["manual"].get("revisit"):
             # a run that covers a slot IS that slot's run: its model, never a revisit's (job_model), read and launched alike
             job = dict(job, manual={k: v for k, v in job["manual"].items() if k != "revisit"})
-        r = codex_reading() if cfg.get("runner") == "codex" else reading(job_model(cfg, job)
-                                                                          if cfg.get("model") else None)
+        r = (obs.get("codex") or codex_reading)() if cfg.get("runner") == "codex" else reading(
+            job_model(cfg, job) if cfg.get("model") else None)
         if r["state"] != "MEASURED" and cfg.get("degraded_reading_ok") is True:
             # the role that reports the problem must not be refused by it (owner-authority brief 2026-11-01, Operations
             # slot 07:30 REFUSED 'accounts.system.runway is absent'): launch, say so

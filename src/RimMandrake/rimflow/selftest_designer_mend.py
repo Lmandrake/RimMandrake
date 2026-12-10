@@ -146,7 +146,14 @@ def t_a_cold_or_large_session_starts_fresh():
     w = World()
     shutil.rmtree(w.projects)
     fresh(w, "transcript", "no transcript")
-    fresh(World(), "codex", "a Codex launch", req={"runner": "codex"})
+    orig_codex = RL.codex_reading
+    def _no_live_codex():
+        raise AssertionError("selftest_designer_mend called live RL.codex_reading instead of obs['codex']")
+    RL.codex_reading = _no_live_codex
+    try:
+        fresh(World(), "codex", "a Codex launch", req={"runner": "codex"})
+    finally:
+        RL.codex_reading = orig_codex
     w = World(ages={"U5": 53 * 60})
     check(w.launch().get("resume") == S5, "54 min old at the launch still resumes")
     w.done()

@@ -491,7 +491,55 @@ def test_codex_run_ignores_claude_daily_token_cap():
         RL.codex_reading = orig
 
 
-TESTS = (test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
+def test_decide_roles_codex_observer_and_hold():
+    """decide_roles reads obs['codex'] when provided instead of the live Codex meter, holds when obs['codex'] reports
+    at_line, and falls back to RL.codex_reading when obs omits 'codex'."""
+    now = 1793200000
+    role = {"name": "Designer", "enabled": True, "instructions": "x.md", "seat": "DES", "clone": "/tmp/c",
+            "model": "opus", "ledger_item": "ITEM_1", "run_token_cap": 4000000, "daily_token_cap": 8000000,
+            "run_max_s": 1800}
+    ok_codex = {"state": "MEASURED", "account": None, "at": RL.iso(now),
+                "runway": 10.0, "week_left": 80.0, "runway_m": "MEASURED", "week_left_m": "MEASURED"}
+
+    def run_once(obs_extra):
+        st = {"roles": {"Designer": {
+            "runs": [],
+            "run_now": {"at": now - 10, "by": "BENCH", "why": "test codex obs", "mode": "run", "runner": "codex"}
+        }}}
+        acts = []
+        obs = {"ops": lambda: None, "account": lambda: "acc", "unit_state": lambda u: "inactive",
+               "result": lambda r: {}, "off": lambda p: None}
+        obs.update(obs_extra)
+        RL.decide_roles({"roles": [role]}, st, obs, now, lambda **kw: acts.append(kw))
+        return acts
+
+    orig = RL.codex_reading
+    called = []
+
+    def _trap():
+        called.append(True)
+        raise AssertionError("decide_roles called live RL.codex_reading while obs['codex'] was provided")
+
+    RL.codex_reading = _trap
+    try:
+        acts = run_once({"codex": lambda: ok_codex})
+        check(any(a.get("do") == "role_launch" for a in acts) and not called,
+              "obs['codex'] MEASURED launches without touching RL.codex_reading: %r" % acts)
+        held_codex = dict(ok_codex, at_line="Codex at its usage limit")
+        acts_held = run_once({"codex": lambda: held_codex})
+        check(not any(a.get("do") == "role_launch" for a in acts_held)
+              and any(a.get("kind") == "role:Designer:codex_stop" for a in acts_held) and not called,
+              "obs['codex'] at_line still holds the Codex launch: %r" % acts_held)
+        RL.codex_reading = lambda: (called.append("fallback"), ok_codex)[1]
+        acts_fb = run_once({})
+        check(any(a.get("do") == "role_launch" for a in acts_fb) and called == ["fallback"],
+              "missing obs['codex'] falls back to RL.codex_reading: %r" % acts_fb)
+    finally:
+        RL.codex_reading = orig
+
+
+TESTS = (test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+         test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
          test_validate_role)

@@ -958,9 +958,15 @@ def cli(u, model="claude-opus-5-5", **extra):
     return dict({"usage": u, "modelUsage": mu}, **extra)
 
 
-def robs(status=None, account="acct", unit="active", result=None, off=None):
+def codex_ok(now=0):
+    return {"state": "MEASURED", "account": None, "at": RL.iso(now),
+            "runway": 10.0, "week_left": 80.0, "runway_m": "MEASURED", "week_left_m": "MEASURED"}
+
+
+def robs(status=None, account="acct", unit="active", result=None, off=None, codex=None):
     return {"ops": lambda: status, "account": lambda: account, "unit_state": lambda u: unit,
-            "result": lambda run: result, "off": lambda p: off}
+            "result": lambda run: result, "off": lambda p: off,
+            "codex": (codex if callable(codex) else (lambda: codex)) if codex is not None else codex_ok}
 
 
 def rdecide(roles, st, ro, now, **kw):
