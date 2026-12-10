@@ -2643,6 +2643,28 @@ def _park_colonists(B, park=(AX0 + 60, AZ0 + 40)):
                   timeoutSeconds=120, unpause=True, stopOnArrival=True).get("waitEnded")
 
 
+def _floor_zaps(B):
+    """-> the shock floors' own zap count (shockfloor probe `zaps`, RM_FallenWireShock.shockFloorZaps), or None when the
+    probe gives none. The SF1 rows read this, never zapstats' `shocks` (every source: fallen wire, cord end, electrified
+    water): in the combined planted build an electrified-water zap turned SF1_unpowered_floor_harmless red, so the row
+    did not show PF_G_DEAD_FLOOR_ZAPS caught (repaired_check judge on be46e21b96, 2026-12-10)."""
+    z = (B.ap("shockfloor") or {}).get("zaps")
+    return z if isinstance(z, int) else None
+
+
+def _zaps_rose(a, b):
+    return isinstance(a, int) and isinstance(b, int) and b > a
+
+
+def _zaps_same(a, b):
+    return isinstance(a, int) and isinstance(b, int) and b == a
+
+
+def _counted_or(a, b, verdict):
+    """(status, class): UNMEASURED/HARNESS when the shock-floor counter could not be read on either side, else verdict."""
+    return verdict if isinstance(a, int) and isinstance(b, int) else ("UNMEASURED", "HARNESS")
+
+
 def SF1_shock_floor_live_and_dead(B, rows):
     """0.4.0 sc_shock_floor_live (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers). Kind A. Small list,
     NO raid: a shock floor patch laid cell by cell on a switched battery grid across the four looks, sparked when
@@ -2676,26 +2698,26 @@ def SF1_shock_floor_live_and_dead(B, rows):
     V.row(rows, "SF1_live_floor_sparks", "PASS" if (sf_live.get("defExists") and sf_live.get("liveCells", 0) >= 4) else "FAIL", "MOD",
           {"shockfloor": sf_live})
     # One animal walks across live floor -> zapped and battery drains (no raid staged)
-    z0 = B.ap("zapstats")
+    z0, f0 = B.ap("zapstats"), _floor_zaps(B)
     b0 = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=1).get("things") or []
     sp = _spawn_one(B, "Muffalo", sf_cells[0], "none")
     B.ticks(16)
-    z1 = B.ap("zapstats")
+    z1, f1 = B.ap("zapstats"), _floor_zaps(B)
     b1 = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=1).get("things") or []
-    zapped_live = z1.get("shocks", 0) > z0.get("shocks", 0)
-    V.row(rows, "SF1_live_floor_zaps_crosser", *_spawned_or(sp, "PASS" if zapped_live else "FAIL"),
-          {"before": z0, "after": z1, "spawn": sp, "batBefore": b0, "batAfter": b1})
+    zapped_live = _zaps_rose(f0, f1)
+    V.row(rows, "SF1_live_floor_zaps_crosser", *_counted_or(f0, f1, _spawned_or(sp, "PASS" if zapped_live else "FAIL")),
+          {"floorZapsBefore": f0, "floorZapsAfter": f1, "before": z0, "after": z1, "spawn": sp, "batBefore": b0, "batAfter": b1})
     # Open power switch (or disable shockFloorsEnabled) -> dead floor causes zero zaps
     B.ap("set:shockFloorsEnabled=false")
     B.ticks(8)
     sf_dead = B.ap("shockfloor")
-    z2 = B.ap("zapstats")
+    z2, f2 = B.ap("zapstats"), _floor_zaps(B)
     sp2 = _spawn_one(B, "Muffalo", sf_cells[2], "none")
     B.ticks(16)
-    z3 = B.ap("zapstats")
-    dead_ok = sf_dead.get("liveCells", -1) == 0 and z3.get("shocks", 0) == z2.get("shocks", 0)
-    V.row(rows, "SF1_dead_floor_harmless", *_spawned_or(sp2, "PASS" if dead_ok else "FAIL"),
-          {"shockfloor_dead": sf_dead, "before": z2, "after": z3, "spawn": sp2})
+    z3, f3 = B.ap("zapstats"), _floor_zaps(B)
+    dead_ok = sf_dead.get("liveCells", -1) == 0 and _zaps_same(f2, f3)
+    V.row(rows, "SF1_dead_floor_harmless", *_counted_or(f2, f3, _spawned_or(sp2, "PASS" if dead_ok else "FAIL")),
+          {"shockfloor_dead": sf_dead, "floorZapsBefore": f2, "floorZapsAfter": f3, "before": z2, "after": z3, "spawn": sp2})
     # Unpowered floor (shock floors enabled, the in-line switch opened: the floor's net has no battery) -> zero zaps.
     # SF1_dead_floor_harmless reaches a dead floor through the setting only, so a rule that ignored grid power was never
     # seen live (blind cycle 1 plant PF_G_DEAD_FLOOR_ZAPS; visit 1, 2026-12-10)
@@ -2703,16 +2725,16 @@ def SF1_shock_floor_live_and_dead(B, rows):
     fl = B.probe("flick:%d,%d=off" % sw_pos)
     B.ticks(8)
     V.VC.remove_intruders(B)
-    z4 = B.ap("zapstats")
+    z4, f4 = B.ap("zapstats"), _floor_zaps(B)
     sp3 = _spawn_one(B, "Muffalo", sf_cells[1], "none")
     B.ticks(16)
-    z5 = B.ap("zapstats")
+    z5, f5 = B.ap("zapstats"), _floor_zaps(B)
     B.probe("flick:%d,%d=on" % sw_pos)
     if not (isinstance(fl, dict) and fl.get("success") and fl.get("on") is False):
         V.row(rows, "SF1_unpowered_floor_harmless", "UNMEASURED", "HARNESS", {"flick": fl})
     else:
-        V.row(rows, "SF1_unpowered_floor_harmless", *_spawned_or(sp3, "PASS" if z5.get("shocks", 0) == z4.get("shocks", 0) else "FAIL"),
-              {"flick": fl, "before": z4, "after": z5, "spawn": sp3})
+        V.row(rows, "SF1_unpowered_floor_harmless", *_counted_or(f4, f5, _spawned_or(sp3, "PASS" if _zaps_same(f4, f5) else "FAIL")),
+              {"flick": fl, "floorZapsBefore": f4, "floorZapsAfter": f5, "before": z4, "after": z5, "spawn": sp3})
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "SF1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
