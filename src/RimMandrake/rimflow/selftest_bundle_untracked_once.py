@@ -8,7 +8,9 @@ captures then read as 4.8 GB, over BUNDLE_MAX (3 GB): rm-clone-return.service ke
 bundle_failed 2026-12-10T21:50Z and 22:51Z). real.patch already shares diff.patch's bytes by a hard link; the tar does
 the same now.
 
-Red on the planted fault: with the second tar restored, case 1 raises "over the bundle cap".
+Red on the planted fault: with the second tar restored, case 1 raises "over the bundle cap"; without cleanup on
+failure, case 3 reports a half bundle; without the non-empty guard on the hard link, case 4 fails with
+FileNotFoundError.
 Offline: temporary git repos only; never reads or writes live state.
 """
 import os
@@ -104,12 +106,34 @@ def main():
         RS.BUNDLE_MAX = 50 * 1000
         c = _clone(tmp, "big")
         _put(c, "design/evidence/big.png", 120 * 1000)
+        bundles_dir = os.path.join(tmp, "pool", "store", "orphans", "bundles")
+        before = set(os.listdir(bundles_dir)) if os.path.isdir(bundles_dir) else set()
         try:
             store.bundle_clone("ITEM_BIG", c)
             fails.append("3: work over the cap once was bundled")
         except RuntimeError as e:
             if "over the bundle cap" not in str(e):
                 fails.append("3: wrong refusal: %s" % e)
+        after = set(os.listdir(bundles_dir)) if os.path.isdir(bundles_dir) else set()
+        if after != before:
+            fails.append("3: refused bundle left half bundle(s) behind: %s" % sorted(after - before))
+
+        # 4. Tracked edit only, no untracked files (untracked == real_untracked == []): no tar created, no crash.
+        RS.BUNDLE_MAX = saved
+        c = _clone(tmp, "tracked")
+        with open(os.path.join(c, "README"), "a") as f:
+            f.write("edited\n")
+        try:
+            out = store.bundle_clone("ITEM_TRACKED", c)
+        except Exception as e:  # noqa: BLE001
+            fails.append("4: tracked-only clone failed to bundle: %r" % (e,))
+        else:
+            if not out:
+                fails.append("4: tracked-only edit returned no bundle")
+            else:
+                tars = [x for x in ("untracked.tar", "real_untracked.tar") if os.path.exists(os.path.join(out, x))]
+                if tars:
+                    fails.append("4: tracked-only clone wrote unexpected tar(s): %s" % tars)
     finally:
         RS.BUNDLE_MAX = saved
         shutil.rmtree(tmp, ignore_errors=True)
