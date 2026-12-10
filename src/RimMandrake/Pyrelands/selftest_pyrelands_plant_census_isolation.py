@@ -308,8 +308,12 @@ def test_controls_and_teardown_on_abort():
                        if settings_ab[f] is not want}
     check("plant_census teardown restores settings even when _wait aborts mid-day",
           not not_restored_ab, "unrestored after abort: %r" % (not_restored_ab,))
-    check("plant_census teardown extinguishes even when _wait aborts mid-day",
-          len(state_ab["extinguish_calls"]) >= 2, state_ab["extinguish_calls"])
+    abort_snap = state_ab["wait_snapshot"]
+    check("plant_census reached the injected mid-day abort", abort_snap is not None)
+    if abort_snap is not None:
+        check("plant_census teardown extinguishes even when _wait aborts mid-day",
+              len(state_ab["extinguish_calls"]) > len(abort_snap["extinguish_before"]),
+              state_ab["extinguish_calls"])
 
 
 def main():
