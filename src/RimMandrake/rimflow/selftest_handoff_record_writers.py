@@ -245,16 +245,19 @@ def t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census():
             [{"provider_stop": {"key": "p1", "mod": "Pyrelands", "provider": "gemini",
                                 "why": "build provider gemini has no room"}}],
             TS, {}, fx={"conductor_log": log_p})
+        marker = "HUNT OPENED (RAISE FIRST): RIMMANDRAKE_FAKE_HUNT:"
         shadow_write = HR.shadow_write
 
         def closed_ticket_handoff(record, **kwargs):
+            if LIVE:
+                with open(log_p, encoding="utf-8") as f:
+                    assert marker not in f.read(), "the live hunt alert appeared before its handoff record write"
             return shadow_write(record, state_of=lambda _: "done", **kwargs)
 
         with patch.object(HR, "shadow_write", side_effect=closed_ticket_handoff):
             assert HO.main(["RIMMANDRAKE_FAKE_HUNT", "--what", "flicker", "--why-it-matters", "visual",
                             "--next-step", "capture", "--cost", "10 min"]) == 0
         with open(log_p, encoding="utf-8") as f:
-            marker = "HUNT OPENED (RAISE FIRST): RIMMANDRAKE_FAKE_HUNT:"
             assert f.read().count(marker) == 1, "opening a hunt on a closed ticket must alert the Conductor once"
         RP.observe(TS, {}, fx={"seen": os.path.join(d, "peek_seen.json"),
                                "peek": lambda now, units: [{"unit": "rm-detached-peek",
