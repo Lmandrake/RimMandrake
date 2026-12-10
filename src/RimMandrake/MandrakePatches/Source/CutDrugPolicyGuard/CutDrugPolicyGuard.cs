@@ -6,13 +6,15 @@ using Verse;
 
 namespace RimMandrake.Patches
 {
-    // BEER_DIAGNOSE_NON_DRUG_3200_LOG_ERRORS: Cherry Picker (Owlchemist.CherryPicker) cuts a drug by setting
-    // ingestible.drugCategory = None and stripping it from every DrugPolicyDef, but it cannot reach the DrugPolicy
-    // objects inside a save. Our kill list cuts ThingDef/Beer, so a save made where Beer was still a drug (the
-    // RM_TestSite_calm_v2 fixture lists it in its policies) keeps an entry for a def that is no longer a drug.
-    // JobGiver_TakeDrugsForDrugPolicy then walks that entry every pawn think, and Pawn_DrugPolicyTracker logs
-    // "AllowedToTakeScheduledEver on non-drug Beer" each time (3200 in session ee0fbaa8, until the Verse.Log cap hid
-    // the rest). Vanilla's own PostLoadInit prunes only a null drug, so this prunes the non-drug entry beside it.
+    // BEER_DIAGNOSE_NON_DRUG_3200_LOG_ERRORS / RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES: Cherry Picker
+    // (Owlchemist.CherryPicker) cuts a drug by setting ingestible.drugCategory = None and stripping it from every
+    // DrugPolicyDef, and a mod update can remove <ingestible> and CompProperties_Drug from a former drug
+    // (RM_RimeNoduleEuphoric in 379b8cb7707), but neither can reach the DrugPolicy objects inside an existing save.
+    // Vanilla's PostLoadInit prunes only a null drug and then calls InitializeIfNeeded(false), which sorts entries by
+    // e.drug.GetCompProperties<CompProperties_Drug>().listOrder -- throwing a NullReferenceException before any
+    // Postfix can run when CompProperties_Drug is gone, and leaving the entry behind so Pawn_DrugPolicyTracker logs
+    // "AllowedToTakeScheduledEver on non-drug ..." or "... is not ingestible." every pawn think. Pruning in a Prefix
+    // at PostLoadInit removes non-drug and comp-less entries before InitializeIfNeeded runs.
     [StaticConstructorOnStartup]
     public static class CutDrugPolicyGuardStartup
     {
@@ -51,7 +53,7 @@ namespace RimMandrake.Patches
                     return;
                 }
                 new Harmony("mandrake.rm.patches.cutdrugpolicy").Patch(target,
-                    postfix: new HarmonyMethod(typeof(CutDrugPolicyGuard), nameof(Postfix)));
+                    prefix: new HarmonyMethod(typeof(CutDrugPolicyGuard), nameof(Prefix)));
             }
             catch (Exception e)
             {
@@ -59,7 +61,7 @@ namespace RimMandrake.Patches
             }
         }
 
-        public static void Postfix(DrugPolicy __instance)
+        public static void Prefix(DrugPolicy __instance)
         {
             if (Scribe.mode != LoadSaveMode.PostLoadInit)
                 return;
@@ -71,7 +73,7 @@ namespace RimMandrake.Patches
             for (int i = entries.Count - 1; i >= 0; i--)
             {
                 ThingDef drug = entries[i]?.drug;
-                if (drug == null || drug.IsDrug)
+                if (drug == null || (drug.IsDrug && drug.GetCompProperties<CompProperties_Drug>() != null))
                     continue;
                 entries.RemoveAt(i);
                 RemovedCount++;
