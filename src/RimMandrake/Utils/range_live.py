@@ -52,6 +52,8 @@ def input_hash(root, mod, spec):
             raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
     paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py'))
     paths.add(root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools' / 'JawaBenchRangeTools.cs')
+    if mod == 'Ignition':
+        paths.add(root / 'src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py')
     # Stable logical names, so two clones read the same fingerprint.
     import hashlib
     h = hashlib.sha256()
@@ -106,13 +108,15 @@ def read_gate(root, mod, plan=None):
 
 
 class LibraryDriver:
-    def __init__(self, session, spec):
+    def __init__(self, session, spec, rehearsal_speed="Normal"):
         self.s, self.spec = session, spec
+        self.rehearsal_speed = rehearsal_speed
         self.modules = {}
         self.loaded_defs = None
         self.log_seen = {}
         self.expected_pins = None
         self.active_scene = None
+        self.bays = {b['name']: b for b in R.layout(spec['scenes'])} if spec.get('scenes') else {}
 
     def call(self, tool, **args):
         out = self.s._look(tool, **args)
@@ -127,6 +131,24 @@ class LibraryDriver:
         self.log_seen = {row.get('type', '') + ':' + row.get('text', ''): row.get('repeats', 1)
                          for row in log['messages']}
 
+    def daylight(self):
+        """Set the disposable bare map to local noon before cast and pins exist."""
+        def hour():
+            out = self.call('jawa/cond_eval', tree=json.dumps({'cmp': [{'p': 'game.hour'}, '>=', 0]}))
+            values = out.get('values', [])
+            value = values[0].get('pv') if values else None
+            if out.get('status') != 'ok' or not isinstance(value, (int, float)):
+                raise R.RangeFault('local map hour unread: ' + str(out))
+            return value
+        before = hour()
+        if not 10 <= before < 14:
+            clock = self.call('jawa/time_clock')
+            ticks = int(clock['ticksGame']) + int(((12 - before) % 24) * 2500)
+            out = self.call('jawa/time_set_ticks', ticks=ticks, timeException=True,
+                            why='disposable quiet range daylight setup before staging; nothing simulated')
+            if out.get('ticksGameAfter') != ticks or not 10 <= hour() < 14:
+                raise R.RangeFault('local map hour did not read back daylight')
+
     def build(self, bays):
         self._baseline_errors()
         import stage_map
@@ -140,6 +162,7 @@ class LibraryDriver:
             def call(_self, tool, args, check=False): return self.call(tool, **args)
         stage_map.empty_map(Client(), width, height, lambda line: None)
         self.call('jawa/set_roof_batch', ops='none:0,0,%d,%d' % (width, height))
+        self.daylight()
         for bay in bays:
             cells = R.wall_cells(bay)
             # The staging read-back lists at most 50 rows. Every perimeter cell is verified.
@@ -195,7 +218,7 @@ class LibraryDriver:
             spec['except'] = 'weather'
         held = ps
         if (scene or {}).get('reads_needs'):
-            bay = next(b for b in R.layout(self.spec['scenes']) if b['name'] == scene['name'])
+            bay = self.bays[scene['name']]
             x, z, w, h = bay['rect']
             if any(not isinstance(p.get('x'), (int, float)) or not isinstance(p.get('z'), (int, float)) for p in ps):
                 raise R.RangeFault('cast position unread while releasing the active bay needs')
@@ -277,7 +300,17 @@ class LibraryDriver:
         self.s._aliases.update(staged['aliases'])
         if staged['aliases']:
             scene_names._bind(self.s, self.s._receipt('range.bind'), list(staged['aliases']))
-        return self.module(scene).read(self.s, staged['data'])
+        if self.rehearsal_speed == 'Normal':
+            return self.module(scene).read(self.s, staged['data'])
+        original = self.s.run
+        def rehearsal_run(*args, **kwargs):
+            kwargs['speed'] = self.rehearsal_speed
+            return original(*args, **kwargs)
+        self.s.run = rehearsal_run
+        try:
+            return self.module(scene).read(self.s, staged['data'])
+        finally:
+            self.s.run = original
 
     def close(self):
         try: self.call('jawa/range_environment', action='release')
@@ -291,8 +324,15 @@ def main(argv=None):
     ap.add_argument('--game')
     ap.add_argument('--why')
     ap.add_argument('--scene', help='visit only this scenario of the saved range')
+    ap.add_argument('--speed', choices=['Normal', 'Step'], default='Normal',
+                    help='rehearsal clock only; Step measures staging/readability and never a mod acceptance verdict')
     args = ap.parse_args(argv)
-    command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game %s' % (args.mod, args.game or '<free-game>')
+    verb = args.verb if args.verb in ('rehearse', 'visit', 'plant-fire') else 'rehearse'
+    command = 'python3 src/RimMandrake/Utils/range_live.py %s %s --game %s' % (verb, args.mod, args.game or '<free-game>')
+    if args.speed != 'Normal':
+        command += ' --speed ' + args.speed
+    if args.verb == 'visit' and args.scene:
+        command += ' --scene ' + args.scene
     try:
         if args.verb == 'check':
             out = read_gate(ROOT, args.mod)
@@ -309,6 +349,8 @@ def main(argv=None):
             return 0
         if not args.game:
             ap.error('--game names the free game')
+        if args.speed != 'Normal' and args.verb != 'rehearse':
+            ap.error('--speed Step is for rehearsal only')
         if args.verb == 'visit':
             import report_cards
             gate = report_cards.live_gate(str(ROOT), args.mod)
@@ -336,8 +378,9 @@ def main(argv=None):
                 raise R.RangeFault('the empty stage map could not be made')
         base = empty_save if fresh else previous['save']
         # Open without a destructive calm: a pre-existing fault remains observable.
-        with scene.open(args.game, needs={'mods': [args.mod], 'map': base}) as session:
-            driver = LibraryDriver(session, spec)
+        required = [args.mod] + sorted({name for row in spec['scenes'] for name in row.get('needs_mods', [])} - {args.mod})
+        with scene.open(args.game, needs={'mods': required, 'map': base}) as session:
+            driver = LibraryDriver(session, spec, rehearsal_speed=args.speed)
             # Invalidate the old complete record before any live action.
             if args.verb != 'visit':
                 R.atomic_record(path, dict(state='INCOMPLETE', command=command, fingerprint=current))
@@ -353,6 +396,8 @@ def main(argv=None):
                 else:
                     out = R.rehearse(driver, spec, current, previous)
                 out.update(game=args.game, command=command)
+                if args.verb == 'rehearse':
+                    out['rehearsal_speed'] = args.speed
                 R.atomic_record(path.with_name('visit.json') if args.verb == 'visit' else path, out)
                 print(json.dumps(out, indent=2))
                 return 0 if out['state'] in ('COMPLETE', 'SITE') and (args.verb == 'plant-fire' or out['state'] == 'COMPLETE') else 1

@@ -87,7 +87,7 @@ def contract():
                                ["stone[0]", "stone[6]"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, things={
         "wind": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 1)),
         "stone": dict(thing="Wall", stuff="BlocksGranite", at=[(STONE_X, FIRE_Z - 3 + i) for i in range(7)]),
@@ -100,6 +100,9 @@ def collect(s, rd):
         "wire": dict(thing="PowerConduit", at=(CELL[0] - 1, CELL[1])),   # the one free cell between stove and cell
         "hay": dict(thing="Hay", at=BLAST_HAY),
     }, cast={"watcher": dict(kind="Colonist", at=WATCHER)})
+
+
+def read_trial(s, rd):
     s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
     K.play(s, 60)
     # the stove's power, before anything is lit: in a freshly loaded game the net connected later than +60 and +120
@@ -154,6 +157,11 @@ def collect(s, rd):
     rd.map_field("blast.soot", "sootDepth", (BLAST[0] + 1, BLAST[1]))
     rd.map_field("blast.hay_lit", "blastLitTick", BLAST_HAY)
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def decide(readings):

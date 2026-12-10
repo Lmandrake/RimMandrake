@@ -109,7 +109,7 @@ def contract():
     return K.standard_contract("grass fire spreads downwind and stops at wet, bare and spent breaks", list(STUBS))
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 64, 64), terrain="Soil")}, things={
         "stub_a": dict(thing="Wall", at=STUBS["stub_a"], stuff="BlocksGranite"),
         "stub_b": dict(thing="Wall", at=STUBS["stub_b"], stuff="BlocksGranite"),
@@ -126,6 +126,9 @@ def collect(s, rd):
         "crew_w": dict(kind="Colonist", at=(30, 20)),
         "crew_b": dict(kind="Colonist", at=(30, 24)),
     })
+
+
+def read_trial(s, rd):
     s.act.job("crew_b", "CutPlant", target="cutme")
     K.play(s, 300)
     with s.act.batch() as b:
@@ -208,6 +211,11 @@ def collect(s, rd):
     rd.cells("turn.n2", "litTick", NORTH_P)
     rd.shot("shot.turn_after", (0, 38, 20, 26), "fire_edge_turn_after")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 # ---------------------------------------------------------------- the pure half

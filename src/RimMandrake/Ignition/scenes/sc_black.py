@@ -211,7 +211,7 @@ def contract():
                                ["stub_a", "stub_b"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     grass, things, cast = [], {}, {}
     for a in ARMS:
         grass += _cells(FIELD, a) + _cells(BLACK, a)
@@ -228,6 +228,9 @@ def collect(s, rd):
     })
     K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 40, 140), terrain="Soil")}, things=things,
             cast=cast)
+
+
+def read_trial(s, rd):
     for a in ARMS:                                    # each animal held until the field's fire ends the hold
         s.act.job("b_" + a, "Wait", cell=rd.at(_at(P, a)))
     K.play(s, T_BURN)
@@ -286,6 +289,11 @@ def collect(s, rd):
     rd.cells("hot.safe_later", "blackSafe", _cells(BLACK, "hot"))
     _regrown(s, rd, "hot.regrown_later", "hot")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 # ---------------------------------------------------------------- the pure half

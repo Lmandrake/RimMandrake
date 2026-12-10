@@ -105,9 +105,12 @@ def contract():
     return K.standard_contract("plumes drift, thin, travel and pass decks and doorways with their real hazard", ANCHORS, ticks=60)
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
+
+
+def read_trial(s, rd):
     s.act.job("lighter", "RM_IgnitionLightFire", cell=rd.at(GRASS))
     rd.read("camp.fuel", "camp", "comp<CompRefuelable>.fuel")
     for k in ("roof_open", "roof_shut"):
@@ -165,6 +168,11 @@ def collect(s, rd):
             rd.map_field("turned.lane_z", "cellWindZ", LANE)
         rd.shot("shot." + t, (0, 0, 40, 32), "plumes_" + t)
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _heading(dens, cells, origin):

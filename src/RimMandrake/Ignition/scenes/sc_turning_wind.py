@@ -50,7 +50,7 @@ def contract():
                                ["sock", "vane", "turbine", "spray", "fire"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, things={
         "fire": dict(thing="Campfire", at=FIRE),
         "sock": dict(thing="RM_Windsock", at=SOCK),
@@ -60,6 +60,9 @@ def collect(s, rd):
         "prevailing": dict(thing="RM_IgnitionFixture_PrevailingBearing", at=(2, 2)),
         "script": dict(thing="RM_IgnitionFixture_WindScript_Turn", at=(2, 4)),
     })
+
+
+def read_trial(s, rd):
     rd.read("staged.fire_fuel", "fire", "comp<CompRefuelable>.fuel")
     done = 0
     for phase, at in PHASES:
@@ -77,6 +80,11 @@ def collect(s, rd):
         rd.cells(phase + ".plume", "smokeHead", RING)
         rd.shot("shot." + phase, (0, 6, 30, 10), "turning_wind_" + phase)
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _plume_heading(dens):

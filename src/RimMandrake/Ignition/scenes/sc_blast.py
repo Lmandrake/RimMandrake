@@ -76,7 +76,7 @@ def contract():
                                ["door", "shed[0]", "room[0]"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, things={
         "wind": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 1)),
         "open_fuel": dict(thing="Hay", at=OPEN_FUEL),
@@ -92,6 +92,9 @@ def collect(s, rd):
     }, cast={"sooted": dict(kind="Colonist", at=SOOTED), "far": dict(kind="Colonist", at=FAR),
              "animal": dict(kind="Muffalo", at=ANIMAL)},
        terrain={"floor": dict(rect=FLOOR_RECT, terrain="Concrete")})
+
+
+def read_trial(s, rd):
     s.act.job("sooted", "Wait", cell=rd.at(SOOTED))
     s.act.job("far", "Wait", cell=rd.at(FAR))
     K.play(s, 60)
@@ -152,6 +155,11 @@ def collect(s, rd):
     rd.map_field("end.gas_fuel.soot", "sootDepth", GAS_FUEL)
     rd.shot("shot.end", (20, 0, 16, 26), "blast_end")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 # Rows no locked bar needs (live_plan.md, 2026-12-03; recorded on version/polish.md, "record:"): decided but not reported.

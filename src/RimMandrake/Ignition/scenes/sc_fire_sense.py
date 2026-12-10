@@ -36,7 +36,7 @@ def contract():
                                ["stepper", "walled", "hungry"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     things = {
         "wall": dict(thing="Wall", stuff="BlocksGranite", at=WALL),
         "meal": dict(thing="MealSurvivalPack", at=MEAL),
@@ -47,6 +47,9 @@ def collect(s, rd):
                   "walled": dict(kind="Colonist", at=WALLED),
                   "hungry": dict(kind="Colonist", at=HUNGRY)},
             terrain={"soil": dict(rect=(0, 0, 22, 18), terrain="Soil")})
+
+
+def read_trial(s, rd):
     # Place all three fires and HungryColonist in the same batch so hungry never gets fire-free ticks before home fire exists.
     with s.act.batch() as b:
         b.place("Fire", rd.at(STEPPER_FIRE))
@@ -64,6 +67,11 @@ def collect(s, rd):
     rd.read("S1.food", "hungry", "needs.food.CurLevelPercentage")
     rd.shot("shot.S1", (0, 0, 22, 18), "fire_sense_S1")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _dist(a, b):

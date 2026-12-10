@@ -224,9 +224,12 @@ def _compare(s, rd):
         s.act.job(p, "Goto", cell=rd.at((REFUGE_X, WALK[p][1])))
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
+
+
+def read_trial(s, rd):
     K.play(s, 30)
     for p in ("u", "m", "g", "cu"):
         rd.read(p + ".base_dose", p, _b("dose"))
@@ -335,6 +338,11 @@ def collect(s, rd):
     rd.read("diag.r.end_job", "r", "jobs.curJob.def.defName")
     rd.shot("shot.end", (0, 0, 31, 37), "breathing_end")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 SMOKE_COMPARED = ("u", "m", "g", "ou")   # the pawns of the matched smoke comparison

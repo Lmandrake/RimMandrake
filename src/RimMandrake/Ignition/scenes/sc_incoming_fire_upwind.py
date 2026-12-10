@@ -35,7 +35,7 @@ def contract():
                                ["wind"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     grass_a = [(x, z) for x in range(6, 15) for z in range(6, 15)]
     grass_b = [(x, z) for x in range(25, 29) for z in range(6, 15)]
     grass_c = [(x, z) for x in range(6, 15) for z in range(20, 29)]
@@ -47,6 +47,9 @@ def collect(s, rd):
     K.stage(s, rd, station=STATION, things=things,
             terrain={"soil": dict(rect=(0, 0, 32, 32), terrain="Soil"),
                      "bare_b": dict(rect=(20, 6, 5, 9), terrain="Gravel")})
+
+
+def read_trial(s, rd):
     rd.put("station.origin_x", K.ok(rd.origin[0]))
     rd.put("station.origin_z", K.ok(rd.origin[1]))
     K.play(s, 60)
@@ -72,6 +75,11 @@ def collect(s, rd):
     rd.cells("S2.C.south", "litTick", C_SOUTH)
     rd.shot("shot.S2", (0, 16, 20, 16), "incoming_fire_S2_north_wind")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def decide(readings):

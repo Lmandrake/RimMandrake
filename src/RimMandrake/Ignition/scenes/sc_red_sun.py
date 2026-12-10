@@ -53,7 +53,7 @@ def contract():
                                ["stub"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, terrain={
         "lit_water": dict(rect=(18, 3, 7, 7), terrain="WaterShallow"),
         "shaded_water": dict(rect=(3, 3, 7, 7), terrain="WaterShallow"),
@@ -63,6 +63,9 @@ def collect(s, rd):
         "trigger": dict(thing="RM_IgnitionFixture_SmokyWeatherHeld", at=(1, 1)),
         "stub": dict(thing="Wall", stuff="BlocksGranite", at=(1, 18)),
     })
+
+
+def read_trial(s, rd):
     done = 0
     for phase, at in PHASES:
         K.play(s, at - done)
@@ -76,6 +79,11 @@ def collect(s, rd):
         rd.cells(phase + ".smoke", "smokeOverhead", PALL_RING)   # the pall is aloft (the Overhead layer)
         rd.shot("shot." + phase, (0, 0, 30, 20), "red_sun_" + phase)
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _same_order(a, b):

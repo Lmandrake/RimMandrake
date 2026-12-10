@@ -64,6 +64,7 @@ SPILL_DEF = dict(grated="RM_IgnitionFixture_DeckSpill_Grated", solid="RM_Ignitio
                  sub="RM_IgnitionFixture_SpillSubmerged", inert="RM_IgnitionFixture_SpillInert")
 GRASS_A, GRASS_B = (TX, Z["grass"]), (TX, Z["grass"] + 1)
 FLOAT = (TX, Z["floating"])
+WATER_POSTS = {"w_grass": (TX - 4, Z["grass"]), "w_float": (TX + 4, Z["floating"])}
 SAMPLES = ("w1", "w2", "w3")
 STUB_A, STUB_B = (38, 1), (38, 78)
 
@@ -81,7 +82,7 @@ def contract():
                                ["stub_a", "stub_b"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     grass = [_aim(a) for a in ("direct", "unreach", "wet", "twin")] + [(IGN_X + 1, z) for z in IGN.values()]
     for a in RINGED:
         grass += _ring(_aim(a))
@@ -104,14 +105,17 @@ def collect(s, rd):
         cast["p_" + a] = dict(kind="Colonist", at=(TX - 4, Z[a]))
     for a in RAGS + ("floating",):
         cast["t_" + a] = dict(kind="Colonist", at=(TX - 6, Z[a]))
-    cast["w_float"] = dict(kind="Colonist", at=(TX + 4, Z["floating"]))
-    cast["w_grass"] = dict(kind="Colonist", at=(TX - 4, Z["grass"]))
+    for pawn, cell in reversed(WATER_POSTS.items()):
+        cast[pawn] = dict(kind="Colonist", at=cell)
     K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 40, 80), terrain="Soil")},
             things=things, cast=cast)
+
+
+def read_trial(s, rd):
     # the water carriers wait at their posts until their orders (repair 2026-12-03: an idle w_grass wandered 44 cells off
     # during phase 1 and was still walking back through all three water samples)
-    for w in ("w_grass", "w_float"):
-        s.act.job(w, "Wait", cell=rd.at(cast[w]["at"]))
+    for pawn, cell in WATER_POSTS.items():
+        s.act.job(pawn, "Wait", cell=rd.at(cell))
     K.play(s, 60)
     rd.map_field("staged.wind", "windStrength")
     # phase 1: every order on one tick; the job is read at once (the order shows immediately)
@@ -169,6 +173,11 @@ def collect(s, rd):
             rd.pos("diag.%s.%s.at" % (p, w), w)
     rd.shot("shot.water", (0, 66, 20, 14), "fire_orders_water")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 # ---------------------------------------------------------------- the pure half

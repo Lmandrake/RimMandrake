@@ -146,7 +146,7 @@ def _pooled_embers(s, rd, p):
     return played
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     grass = _rect_cells(BROAD) + _rect_cells(ROOF) + _rect_cells(SMALL)
     K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 56, 56), terrain="Soil")}, things={
         "stub_a": dict(thing="Wall", at=STUB_A, stuff="BlocksGranite"),
@@ -158,6 +158,9 @@ def collect(s, rd):
         "tracer": dict(thing="RM_IgnitionFixture_TarSmoke", at=TRACER),
         "script": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 3)),
     })
+
+
+def read_trial(s, rd):
     K.play(s, 300)
     rd.read("staged.roof", "map", "roofGrid.roofGrid[%d,%d].defName" % rd.at(LOFT_CELLS[1]))
     rd.map_field("staged.cool_smoke", "smokeHead", COOL)
@@ -179,6 +182,11 @@ def collect(s, rd):
     rd.cells("cool.burned", "burnedTick", LOFT_CELLS[:3])
     rd.shot("shot.cool", (0, 30, 30, 26), "fire_weather_cool")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 # ---------------------------------------------------------------- the pure half

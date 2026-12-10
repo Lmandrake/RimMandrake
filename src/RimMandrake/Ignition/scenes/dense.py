@@ -291,7 +291,7 @@ def _contract_of(members):
     return "; ".join(claims), anchors
 
 
-def collect_all(real, members, lock=None, real_run=None, margin=None, at_tick=None):
+def collect_all(real, members, lock=None, real_run=None, margin=None, at_tick=None, collect=None):
     """Run every member's collect on one session and clock. -> {scene: (Reader, MemberSession, error or None)}, clock."""
     tags = [tag_of(m) for m in members]
     clash = [(a, b) for a in tags for b in tags if a != b and b.startswith(a + "_")]
@@ -320,7 +320,10 @@ def collect_all(real, members, lock=None, real_run=None, margin=None, at_tick=No
 
         def body(m=m, ms=ms, tag=tag):
             try:
-                m.collect(ms, out[m.SCENE][0])
+                if collect is None:
+                    m.collect(ms, out[m.SCENE][0])
+                else:
+                    collect(m, ms, out[m.SCENE][0])
             except Exception as e:   # P3: one member's fault is its own
                 out[m.SCENE][2] = "%s: %s" % (type(e).__name__, e)
             finally:

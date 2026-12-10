@@ -363,11 +363,46 @@ class RangeTests(unittest.TestCase):
         extent = max(max(b['rect'][0] + b['rect'][2] + b['firebreak'],
                          b['rect'][1] + b['rect'][3] + b['firebreak']) for b in bays)
         self.assertLess(extent, sum(s['size'][0] for s in scenes))
+        obvious_grid_side = 3 * (80 + 4*R.FIREBREAK) + 2*R.FIREBREAK
+        self.assertLessEqual(extent, obvious_grid_side)
         for i, left in enumerate(bays):
             for right in bays[i+1:]:
                 ax, az, aw, ah = left['rect']; bx, bz, bw, bh = right['rect']
                 gap = left['firebreak'] + right['firebreak']
                 self.assertTrue(ax + aw + gap <= bx or bx + bw + gap <= ax or az + ah + gap <= bz or bz + bh + gap <= az)
+
+    def test_daylight_setup_reads_the_actual_map_hour(self):
+        import range_live
+        driver = range_live.LibraryDriver(None, {})
+        hours = iter([2.5, 12.0])
+        calls = []
+        def call(tool, **args):
+            calls.append((tool, args))
+            if tool == 'jawa/cond_eval':
+                return dict(status='ok', values=[dict(pv=next(hours), status='ok')])
+            if tool == 'jawa/time_clock':
+                return dict(ticksGame=100)
+            return dict(ticksGameAfter=args['ticks'])
+        driver.call = call
+        driver.daylight()
+        jump = next(args for tool, args in calls if tool == 'jawa/time_set_ticks')
+        self.assertEqual(jump['ticks'], 100 + int(9.5*2500))
+        self.assertTrue(jump['timeException'])
+        driver.call = lambda *a, **k: dict(status='error', values=[])
+        with self.assertRaisesRegex(R.RangeFault, 'hour'):
+            driver.daylight()
+
+    def test_rehearsal_step_clock_does_not_leak_into_visits(self):
+        import range_live
+        from types import SimpleNamespace
+        class Session:
+            _aliases = {}
+            def run(self, **args): return args.get('speed', 'Normal')
+        session = Session()
+        driver = range_live.LibraryDriver(session, {}, rehearsal_speed='Step')
+        driver.module = lambda row: SimpleNamespace(read=lambda s, state: s.run(until=1, limit=2))
+        self.assertEqual(driver.read({}, {'aliases': {}, 'data': {}}), 'Step')
+        self.assertEqual(session.run(), 'Normal')
 
     def test_report_cards_reads_rehearsal(self):
         import sys

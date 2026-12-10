@@ -166,9 +166,12 @@ def _hold(s, rd, done, until, x=CROSS_X):
     return done
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
+
+
+def read_trial(s, rd):
     for ln in LANES:
         rd.read(ln + ".id", "x_" + ln, "thingIDNumber")      # at staging: a crosser the turret kills later stays named
     done = _hold(s, rd, 0, 300, x=START_X)  # held on its start cell (on its line) while the smoke settles; no turret powered
@@ -209,6 +212,11 @@ def collect(s, rd):
     rd.map_field("shift.t2.moved_smoke", "smokeHead", (SMOKE_X, z - 3))
     rd.shot("shot.t2", (0, 0, 40, 71), "cover_t2")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def decide(readings):

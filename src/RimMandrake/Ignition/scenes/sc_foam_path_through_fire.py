@@ -35,7 +35,7 @@ def contract():
                                ["carrier"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     things = {
         "sprayer": dict(thing="RM_IgnitionFirefoamSprayer", at=SPRAYER),
         "goal_steel": dict(thing="Steel", at=GOAL),
@@ -45,6 +45,9 @@ def collect(s, rd):
     K.stage(s, rd, station=STATION, things=things,
             cast={"carrier": dict(kind="Colonist", at=START)},
             terrain={"soil": dict(rect=(0, 0, 20, 16), terrain="Soil")})
+
+
+def read_trial(s, rd):
     s.act.job("carrier", "Equip", target="sprayer")
     K.play(s, 300)
     rd.read("t0.gun", "carrier", "equipment.primary.def.defName")
@@ -65,6 +68,11 @@ def collect(s, rd):
     rd.read("S2.health", "carrier", "health.summaryHealth.SummaryHealthPercent")
     rd.shot("shot.S2", (0, 0, 20, 16), "foam_path_S2_returned")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def decide(readings):

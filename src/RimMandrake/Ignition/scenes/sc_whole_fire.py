@@ -112,7 +112,7 @@ def _above_zero(got):
     return got.get("state") == K.OK and isinstance(v, (int, float)) and v > 0
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     things = {k: dict(thing="Wall", at=c, stuff="BlocksGranite") for k, c in ANCHORS.items()}
     things.update({
         "grass": dict(thing="Plant_Grass", at=BANK + FAR),
@@ -132,6 +132,9 @@ def collect(s, rd):
                          "crewB": dict(kind="Colonist", at=CREW["B"])},
                    terrain={"soil": dict(rect=(0, 0, 40, 30), terrain="Soil"),
                             "break": dict(rect=(19, 4, 2, 15), terrain="Gravel")})
+
+
+def read_trial(s, rd):
     rd.read("t0.pay.id", "pay", "thingIDNumber")
     rd.read("t0.pay.count", "pay", "stackCount")
     s.act.job("lighter", "RM_IgnitionLightFire", cell=rd.at(IGNITE))
@@ -254,6 +257,11 @@ def collect(s, rd):
     rd.read("SW.pay.count", "pay", "stackCount")
     rd.shot("shot.SW", (30, 12, 10, 10), "whole_fire_reclaimed")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 # ---------------------------------------------------------------- the pure half

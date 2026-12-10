@@ -44,7 +44,7 @@ def _read_mark(s, rd, tag, cell):
         rd.put("S1.inspect_" + tag, got)
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     grass = []
     for cx, cz in PATCHES.values():
         for x in range(cx, cx + 6):
@@ -57,6 +57,9 @@ def collect(s, rd):
     }
     K.stage(s, rd, station=STATION, things=things,
             terrain={"soil": dict(rect=(0, 0, 34, 16), terrain="Soil")})
+
+
+def read_trial(s, rd):
     rd.map_field("t0.marks", "fireStartMarksPlaced")
     K.play(s, 30)
     with s.act.batch() as b:
@@ -69,6 +72,11 @@ def collect(s, rd):
         _read_mark(s, rd, tag, cell)
     rd.shot("shot.S1", (0, 0, 34, 16), "fire_start_mark_S1_three_causes")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def decide(readings):

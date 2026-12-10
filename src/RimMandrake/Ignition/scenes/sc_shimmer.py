@@ -64,7 +64,7 @@ def contract():
                                ["stove", "smelter", "idle_stove", "idle_smelter", "ring[0]"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, things={
         "hot_ground": dict(thing="RM_IgnitionFixture_HotGround", at=SUN_HOT),
         "canopy": dict(thing="RM_IgnitionFixture_ShadeCanopy", at=SHADE_HOT),
@@ -85,6 +85,9 @@ def collect(s, rd):
         "pulse": dict(thing="RM_IgnitionFixture_HeatPulse", at=PULSE),
         "tar": dict(thing="RM_IgnitionFixture_TarSmoke", at=TAR),
     }, cast={"watcher": dict(kind="Colonist", at=WATCHER)})
+
+
+def read_trial(s, rd):
     s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
     rd.read("staged.campfire_fuel", "campfire", "comp<CompRefuelable>.fuel")
     done = 0
@@ -108,6 +111,11 @@ def collect(s, rd):
     for app in APPLIANCES:
         rd.read("hot.%s.powered" % app, app, "comp<CompPowerTrader>.powerOnInt")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def decide(readings):

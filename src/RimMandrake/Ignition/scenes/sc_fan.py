@@ -111,8 +111,11 @@ def contract():
                                "sealed one", ANCHORS, ticks=60)
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, things=_things())
+
+
+def read_trial(s, rd):
     done = 0
     for t, at in TIMES:
         K.play(s, at - done)
@@ -136,6 +139,11 @@ def collect(s, rd):
             rd.map_field("t1.outside_z", "cellWindZ", (FIN_END + 1, 30))
         rd.shot("shot." + t, (0, 0, 24, 55), "fan_" + t)
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _sum(xs):

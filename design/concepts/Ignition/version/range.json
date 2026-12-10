@@ -1,0 +1,477 @@
+{
+  "mod": "Ignition",
+  "version": "0.2.0",
+  "null_ticks": 250,
+  "defs": [
+    "ColorDef/RM_IgnitionSoot_Charred",
+    "ColorDef/RM_IgnitionSoot_Smudged",
+    "HediffDef/RM_IgnitionSoot",
+    "JobDef/ClearSnow",
+    "JobDef/CutPlant",
+    "JobDef/Equip",
+    "JobDef/FleeAndCower",
+    "JobDef/Goto",
+    "JobDef/RM_IgnitionLightFire",
+    "JobDef/RM_SweepAsh",
+    "JobDef/RM_ThrowBurningRag",
+    "JobDef/RM_WetGround",
+    "JobDef/Wait",
+    "JobDef/Wear",
+    "NeedDef/Food",
+    "PawnKindDef/Colonist",
+    "PawnKindDef/Mech_Militor",
+    "PawnKindDef/Muffalo",
+    "PawnKindDef/Villager",
+    "RoofDef/RoofConstructed",
+    "TerrainDef/Concrete",
+    "TerrainDef/Gravel",
+    "TerrainDef/Soil",
+    "TerrainDef/WaterShallow",
+    "ThingDef/Apparel_VacsuitHelmet",
+    "ThingDef/BlocksGranite",
+    "ThingDef/Campfire",
+    "ThingDef/ComponentIndustrial",
+    "ThingDef/Door",
+    "ThingDef/ElectricSmelter",
+    "ThingDef/ElectricStove",
+    "ThingDef/Filth_FireFoam",
+    "ThingDef/Fire",
+    "ThingDef/FirefoamPopper",
+    "ThingDef/Granite",
+    "ThingDef/Hay",
+    "ThingDef/MealSurvivalPack",
+    "ThingDef/Plant_Bush",
+    "ThingDef/Plant_Grass",
+    "ThingDef/Plant_Potato",
+    "ThingDef/Plant_TreeOak",
+    "ThingDef/Plasteel",
+    "ThingDef/PowerConduit",
+    "ThingDef/RM_BurningRagProjectile",
+    "ThingDef/RM_Chimney",
+    "ThingDef/RM_FireStartMark",
+    "ThingDef/RM_GasFan",
+    "ThingDef/RM_IgnitionFirefoamSprayer",
+    "ThingDef/RM_IgnitionFixture_AshFall",
+    "ThingDef/RM_IgnitionFixture_AshPlumeWhole",
+    "ThingDef/RM_IgnitionFixture_AttachFire",
+    "ThingDef/RM_IgnitionFixture_BlastReplay",
+    "ThingDef/RM_IgnitionFixture_BurnQuery",
+    "ThingDef/RM_IgnitionFixture_CameraHere",
+    "ThingDef/RM_IgnitionFixture_CoolSmoke",
+    "ThingDef/RM_IgnitionFixture_DeckSpill_Grated",
+    "ThingDef/RM_IgnitionFixture_DeckSpill_Solid",
+    "ThingDef/RM_IgnitionFixture_Deck_Grated",
+    "ThingDef/RM_IgnitionFixture_Deck_Solid",
+    "ThingDef/RM_IgnitionFixture_DeclaredIgniter",
+    "ThingDef/RM_IgnitionFixture_DeclaredIgniterInert",
+    "ThingDef/RM_IgnitionFixture_ForbidDoorWestTwo",
+    "ThingDef/RM_IgnitionFixture_GasFlash",
+    "ThingDef/RM_IgnitionFixture_GasHold_BlindSmoke",
+    "ThingDef/RM_IgnitionFixture_GasHold_ToxGas",
+    "ThingDef/RM_IgnitionFixture_GasPuff_BlindSmoke",
+    "ThingDef/RM_IgnitionFixture_GasPuff_DeadlifeDust",
+    "ThingDef/RM_IgnitionFixture_GasPuff_RotStink",
+    "ThingDef/RM_IgnitionFixture_GasPuff_ToxGas",
+    "ThingDef/RM_IgnitionFixture_HarmlessBlast",
+    "ThingDef/RM_IgnitionFixture_HeatPulse",
+    "ThingDef/RM_IgnitionFixture_HotBlast",
+    "ThingDef/RM_IgnitionFixture_HotBlastRadiusSix",
+    "ThingDef/RM_IgnitionFixture_HotGround",
+    "ThingDef/RM_IgnitionFixture_HungryColonist",
+    "ThingDef/RM_IgnitionFixture_InertGasSpark",
+    "ThingDef/RM_IgnitionFixture_LightningFire",
+    "ThingDef/RM_IgnitionFixture_LiquidFlash",
+    "ThingDef/RM_IgnitionFixture_OutsideHome",
+    "ThingDef/RM_IgnitionFixture_PackItemsHere",
+    "ThingDef/RM_IgnitionFixture_PallScript",
+    "ThingDef/RM_IgnitionFixture_PrevailingBearing",
+    "ThingDef/RM_IgnitionFixture_PushConsumer",
+    "ThingDef/RM_IgnitionFixture_RainWhole",
+    "ThingDef/RM_IgnitionFixture_RoofEightByTwelve",
+    "ThingDef/RM_IgnitionFixture_RoofFiveSquare",
+    "ThingDef/RM_IgnitionFixture_RoofLaneWhole",
+    "ThingDef/RM_IgnitionFixture_RoofRoomWhole",
+    "ThingDef/RM_IgnitionFixture_SandCacheWhole",
+    "ThingDef/RM_IgnitionFixture_ShadeCanopy",
+    "ThingDef/RM_IgnitionFixture_ShotPreview",
+    "ThingDef/RM_IgnitionFixture_SmokeBank",
+    "ThingDef/RM_IgnitionFixture_SmokeBank_Overhead",
+    "ThingDef/RM_IgnitionFixture_SmokeBank_Shift",
+    "ThingDef/RM_IgnitionFixture_SmokeField",
+    "ThingDef/RM_IgnitionFixture_SmokyWeatherHeld",
+    "ThingDef/RM_IgnitionFixture_SoakCell",
+    "ThingDef/RM_IgnitionFixture_SoakTwoSquare",
+    "ThingDef/RM_IgnitionFixture_SpillFloating",
+    "ThingDef/RM_IgnitionFixture_SpillFuel",
+    "ThingDef/RM_IgnitionFixture_SpillFuelWet",
+    "ThingDef/RM_IgnitionFixture_SpillInert",
+    "ThingDef/RM_IgnitionFixture_SpillSubmerged",
+    "ThingDef/RM_IgnitionFixture_SprayReader",
+    "ThingDef/RM_IgnitionFixture_TarSmoke",
+    "ThingDef/RM_IgnitionFixture_UndeclaredIgniter",
+    "ThingDef/RM_IgnitionFixture_UnderDeckSmoke",
+    "ThingDef/RM_IgnitionFixture_VanillaBomb",
+    "ThingDef/RM_IgnitionFixture_WeatherBank",
+    "ThingDef/RM_IgnitionFixture_WindScript_Calm",
+    "ThingDef/RM_IgnitionFixture_WindScript_EdgeDay",
+    "ThingDef/RM_IgnitionFixture_WindScript_Gale",
+    "ThingDef/RM_IgnitionFixture_WindScript_Ramp",
+    "ThingDef/RM_IgnitionFixture_WindScript_Steady",
+    "ThingDef/RM_IgnitionFixture_WindScript_Turn",
+    "ThingDef/RM_IgnitionFixture_WindScript_TurnNorth",
+    "ThingDef/RM_Shovel",
+    "ThingDef/RM_SmokeGoggles",
+    "ThingDef/RM_SmokeHole",
+    "ThingDef/RM_WindVane",
+    "ThingDef/RM_Windsock",
+    "ThingDef/Steel",
+    "ThingDef/Turret_Sniper",
+    "ThingDef/VanometricPowerCell",
+    "ThingDef/Wall",
+    "ThingDef/WindTurbine",
+    "ThingDef/WoodLog",
+    "WeatherDef/Clear",
+    "WeatherDef/Rain"
+  ],
+  "scenes": [
+    {
+      "name": "dn_calm_air",
+      "bars": [
+        "cover",
+        "breathing",
+        "shelter",
+        "shimmer"
+      ],
+      "size": [
+        214,
+        92
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_steady_works",
+      "bars": [
+        "hot_wall",
+        "fan",
+        "fire_orders",
+        "blast",
+        "blast_show_smoke",
+        "blast_show_soot_on_things",
+        "blast_show_soot_on_pawns"
+      ],
+      "size": [
+        163,
+        126
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind",
+        "explosion",
+        "liquid"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_steady_front",
+      "bars": [
+        "black"
+      ],
+      "size": [
+        61,
+        161
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_fire_weather",
+      "bars": [
+        "fire_weather"
+      ],
+      "size": [
+        77,
+        77
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_turn_north",
+      "bars": [
+        "plumes",
+        "ash",
+        "whole_fire",
+        "incoming_fire_from_upwind"
+      ],
+      "size": [
+        173,
+        107
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind",
+        "weather"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py",
+      "needs_mods": [
+        "MovingDunes",
+        "FlowWorks"
+      ]
+    },
+    {
+      "name": "dn_turning_wind",
+      "bars": [
+        "turning_wind"
+      ],
+      "size": [
+        55,
+        43
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_fire_edge",
+      "bars": [
+        "fire_edge"
+      ],
+      "size": [
+        85,
+        85
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind",
+        "liquid"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_embers",
+      "bars": [
+        "embers"
+      ],
+      "size": [
+        85,
+        85
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_red_sun",
+      "bars": [
+        "red_sun"
+      ],
+      "size": [
+        51,
+        41
+      ],
+      "disturbs": [
+        "smoke"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_fire_rules",
+      "bars": [
+        "foam_path_through_fire",
+        "fire_sense",
+        "fire_start_mark"
+      ],
+      "size": [
+        145,
+        39
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind",
+        "explosion"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": true,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    },
+    {
+      "name": "dn_ash_storm",
+      "bars": [
+        "ash_storm"
+      ],
+      "size": [
+        47,
+        43
+      ],
+      "disturbs": [
+        "wind",
+        "weather"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py",
+      "needs_mods": [
+        "MovingDunes"
+      ]
+    },
+    {
+      "name": "dn_each_effect_once",
+      "bars": [
+        "each_effect_once"
+      ],
+      "size": [
+        45,
+        37
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "explosion"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py",
+      "needs_mods": [
+        "ExplosiveKnockback",
+        "Pyrelands"
+      ]
+    },
+    {
+      "name": "sc_settings",
+      "bars": [
+        "settings"
+      ],
+      "size": [
+        51,
+        43
+      ],
+      "disturbs": [
+        "fire",
+        "smoke",
+        "wind"
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false,
+      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+    }
+  ]
+}

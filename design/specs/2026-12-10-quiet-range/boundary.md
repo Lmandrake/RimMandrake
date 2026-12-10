@@ -101,3 +101,27 @@ mostly empty cells. Packed bays retain their firebreak gaps across rows.
 **test_legacy_clock_uses_the_open_scene_session** in the Utility Creatures
 adapter tests checks the legacy harness clock through the shared session runner.
 The legacy safe-advance tool refuses an open scene session.
+
+**test_rehearsal_step_clock_does_not_leak_into_visits** checks the optional
+`rehearse --speed Step` clock. Rehearsal asks whether the instrument produces
+readings, with no mod verdict. Step avoids real-time waiting where physics ticks
+decide readability. Frame-dependent readings can remain UNMEASURED.
+Null intervals and actual visits retain the Normal clock.
+
+**test_daylight_setup_reads_the_actual_map_hour** checks local daylight before staging.
+Missing clock observations stop setup. The disposable bare map alone gets a
+declared clock discontinuity; the rehearsal and null clocks still simulate ticks.
+Ignition fingerprints include the dynamically loaded Explosive Knockback handoff guard.
+
+## Ignition production adapter
+
+`src/RimMandrake/Ignition/scenes/range_scenes.py` stages all 13 live-plan scenarios
+and retains 27 separate bar readings. Existing member collectors expose stage and
+read phases. Active fixtures and fires start only in the read phase; other bays'
+actors wait at saved positions. Replay uses saved origins and the shared clock.
+`src/RimMandrake/Ignition/selftest_ignition_range.py` checks manifest coverage,
+station fit, deferred sources, saved cast activation, missing captures, invalid
+opportunities and replay without staging. The retired Explosive Knockback smoke
+counter needs a measured release DLL identity and the existing no-emitter guard;
+missing or mismatched identity and a planted emitter remain UNMEASURED. A real
+Ignition smoke absence remains FAIL.

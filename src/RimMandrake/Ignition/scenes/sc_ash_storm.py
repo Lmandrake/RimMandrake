@@ -53,7 +53,7 @@ def contract():
                                "and sweeping uncovers them", ["w%d" % i for i in range(len(WALLS))])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     things = {"w%d" % i: dict(thing="Wall", at=c, stuff="BlocksGranite") for i, c in enumerate(WALLS)}
     things.update({
         "fall": dict(thing="RM_IgnitionFixture_AshFall", at=(2, 20)),
@@ -65,6 +65,9 @@ def collect(s, rd):
         things["p" + k] = dict(thing=d, at=c)
     K.stage(s, rd, station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SWEEPER)},
             terrain={"soil": dict(rect=(0, 0, 26, 22), terrain="Soil")})
+
+
+def read_trial(s, rd):
     s.act.job("sweeper", "Wait", cell=rd.at(SWEEPER))
     for k in PAY:
         rd.read("t0.%s.id" % k, "p" + k, "thingIDNumber")
@@ -107,6 +110,11 @@ def collect(s, rd):
     rd.map_field("K2.B.depth", "ashDepth", PAY["B"][1])
     rd.shot("shot.K2", (6, 6, 16, 10), "ash_storm_K2_swept")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _tid(k):

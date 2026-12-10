@@ -85,7 +85,7 @@ def contract():
                                ["stone[%d]" % MID, "metal[%d]" % MID, "mild[1]"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     things = {
         "wind": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 1)),
         "mild": dict(thing="Wall", stuff="BlocksGranite", at=[(WALL_X, MILD_Z + i) for i in range(3)]),
@@ -105,6 +105,9 @@ def collect(s, rd):
         "near": dict(kind="Colonist", at=NEAR_PAWN), "foil": dict(kind="Colonist", at=FOIL),
         "lighter_stone": dict(kind="Colonist", at=LIGHTERS["stone"]), "lighter_metal": dict(kind="Colonist", at=LIGHTERS["metal"]),
     })
+
+
+def read_trial(s, rd):
     for who, at in (("near", NEAR_PAWN), ("foil", FOIL)):
         s.act.job(who, "Wait", cell=rd.at(at))
     K.play(s, 60)
@@ -140,6 +143,11 @@ def collect(s, rd):
     for run in RUNS:
         rd.read("cool.%s.hp" % run, "%s[%d]" % (run, MID), "HitPoints")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _sample(rd, ph):

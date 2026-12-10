@@ -10,20 +10,26 @@ T_HANDOFF_CENSUS_OFFLINE, the cheaper test: a producer whose code is gone from i
 
 Staged on soil with a concrete pad: a vanilla Bomb explosion (RM_IgnitionFixture_VanillaBomb: GenExplosion.DoExplosion,
 radius 3.9, damage 12 so the colonist lives to be read; measure_knockback.py's W) at B on the pad, in the camera's view
-(Explosive Knockback draws its smoke only in view; RM_IgnitionFixture_CameraHere puts the camera on B first); a granite wall beside B; a colonist PW held (forced
-Wait) between B and the wall. Read 2 ticks and 60 ticks after the blast:
-  one_blast_smoke    Explosive Knockback drew no smoke puffs for this blast (RM_KnockbackShow.smokeInWindow 0, or the type
-                     is gone) while Ignition's blast smoke stands at B (smokeMaterial Blast)
+(RM_IgnitionFixture_CameraHere puts the camera on B, so an older smoke draw that requires visibility can fire);
+a granite wall beside B; a colonist PW held (forced Wait) between B and the wall. Read 2 ticks and 60 ticks after the blast:
+  one_blast_smoke    Ignition's blast smoke stands at B (smokeMaterial Blast). The other provider's counter reads zero,
+                     its type is absent, or its retired counter is backed by the source guard on the loaded release.
   one_wall_soot      the wall's paint is one of Ignition's soot colours, never Explosive Knockback's RM_FE_Charred
   one_floor_soot     the pad cell beside B wears Ignition's soot (sootLevel), and Explosive Knockback's charring is not on it
   one_pawn_soot      the colonist carries Ignition's RM_IgnitionSoot and not Explosive Knockback's RM_KnockbackSoot
-Red today on every row (doubled_effects.md); green when Explosive Knockback 0.3.0 removes its blast smoke and soot.
+The 0.2.0 duplicate-effect observations are the negative controls (doubled_effects.md). Explosive Knockback 0.3.0
+keeps the show type for camera shake. If its smoke counter is gone, the reading retains the bridge diagnostic,
+the specific loaded DLL identity, and the existing no-smoke/no-soot checks of its committed source.
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_each_effect_once.py --game <free game>
 """
+from hashlib import sha256
+from importlib import util
 import os
+from pathlib import Path
 import re
 import sys
+from uuid import UUID
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as K  # noqa: E402
@@ -33,7 +39,11 @@ BAR, SCENE, FEATURE = "each_effect_once", "sc_each_effect_once", None
 STATION = dict(size=(24, 16), margin=4)
 NEEDS_MODS = ["ExplosiveKnockback"]   # src/RimMandrake/ExplosiveKnockback -> mandrake.rm.explosiveknockback (joint list)
 VANILLA_VERIFIED = {"Wall", "BlocksGranite", "Colonist", "Soil", "Concrete", "Wait"}   # RimSage 1.7 / sc_blast, 2026-12-06
-SHOW = "RimMandrake.ExplosiveKnockback.RM_KnockbackShow"   # Explosive Knockback 0.2.0's show (its static smoke window)
+SHOW = "RimMandrake.ExplosiveKnockback.RM_KnockbackShow"
+EK = Path(__file__).resolve().parents[2] / "ExplosiveKnockback"
+EK_REPO_PATH = "src/RimMandrake/ExplosiveKnockback"
+EK_ASSEMBLY = "RimMandrakeExplosiveKnockback"
+HANDOFF_GUARD = EK / "selftest_explosiveknockback_blast_show.py"
 EK_CHARRED = "RM_FE_Charred"                               # the one charred colour Explosive Knockback 0.2.0 paints
 IGN_SOOT = ("RM_IgnitionSoot_Charred", "RM_IgnitionSoot_Smudged")
 B = (8, 8)
@@ -48,18 +58,20 @@ def contract():
                                ["wall[0]"])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     K.stage(s, rd, station=STATION, things={"wall": dict(thing="Wall", stuff="BlocksGranite", at=WALL)},
             cast={"pw": dict(kind="Colonist", at=PW)},
             terrain={"soil": dict(rect=(0, 0, 24, 16), terrain="Soil"), "pad": dict(rect=PAD, terrain="Concrete")})
+
+
+def read_trial(s, rd):
     s.act.job("pw", "Wait", cell=rd.at(PW))
-    s.act.place("RM_IgnitionFixture_CameraHere", rd.at(B))   # Explosive Knockback draws smoke only for a blast in view
+    s.act.place("RM_IgnitionFixture_CameraHere", rd.at(B))
     K.play(s, 60)
     s.act.place("RM_IgnitionFixture_VanillaBomb", rd.at(B))
     K.play(s, 2)
     smoke = rd.read("t2.ek_smoke", "static:" + SHOW, "smokeInWindow")
-    if smoke["detail"] == "error: no type '%s' is loaded" % SHOW:
-        _record_absent(rd, "t2.ek_smoke", smoke)
+    observe_ek_smoke(rd, smoke)
     rd.map_field("t2.material", "smokeMaterial", B)
     K.play(s, 58)
     rd.read("t60.wall_paint", "wall[3]", "paintColorDef.defName")
@@ -72,6 +84,91 @@ def collect(s, rd):
             _record_absent(rd, k, hediff)
     rd.shot("shot.t60", (0, 0, 24, 16), "each_effect_once_blast")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
+
+
+def _load_handoff_guard():
+    # Use a private module instance so collecting gone()'s rows has no effect
+    # on the Explosive Knockback selftest or on the other trial readers.
+    spec = util.spec_from_file_location("ignition_ek_handoff_guard", HANDOFF_GUARD)
+    guard = util.module_from_spec(spec)
+    spec.loader.exec_module(guard)
+    return guard
+
+
+def _handoff_proof(session):
+    if getattr(session, "_release", None) is not True:
+        raise ValueError("the scene did not measure a RELEASE build")
+    build = getattr(session, "build", None) or {}
+    identity = build.get("dlls", {}).get(EK_ASSEMBLY) or {}
+    if identity.get("file_holds_loaded") is not True or not identity.get("mvid"):
+        raise ValueError(f"the loaded {EK_ASSEMBLY} DLL identity is unreadable: {identity}")
+    if UUID(identity["mvid"]).int == 0:
+        raise ValueError(f"the loaded {EK_ASSEMBLY} DLL has an empty MVID")
+    code, commit = session.W.git("rev-parse", "HEAD")
+    if code or not commit.strip():
+        raise ValueError(f"could not identify the source commit: {commit}")
+    code, status = session.W.git("status", "--porcelain", "--untracked-files=all", "--", EK_REPO_PATH)
+    if code or status.strip():
+        raise ValueError(f"Explosive Knockback guard inputs differ from HEAD or are unreadable: {status.strip()}")
+    dll = EK / "Assemblies" / (EK_ASSEMBLY + ".dll")
+    stamp = dll.with_suffix(".dll.srchash")
+    project, recorded_dll, *sources = stamp.read_text(encoding="utf-8").splitlines()
+    digest = sha256(dll.read_bytes()).hexdigest()
+    if recorded_dll != "# dll: " + digest or identity.get("sha256") != digest:
+        raise ValueError(f"loaded {EK_ASSEMBLY} DLL SHA-256 does not match its committed DLL and source stamp")
+    project_file = EK.parents[1] / project.removeprefix("# project: ")
+    if project_file.parent != EK / "Source" or not project_file.is_file() or not sources:
+        raise ValueError(f"unexpected Explosive Knockback build stamp header: {project}")
+    for entry in sources:
+        expected, name = entry.split(" ", 1)
+        if sha256((project_file.parent / name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"loaded {EK_ASSEMBLY} source stamp differs from {name}")
+
+    checks = {}
+    guard = _load_handoff_guard()
+
+    def record(ok, ident, claim, observed, limit, cases):
+        checks[ident] = {"pass": ok, "claim": claim, "observed": observed, "limit": limit, "cases": cases}
+
+    guard.line = record
+    guard.gone()
+    proof = {"commit": commit.strip(), "assembly": identity, "build_kind": "RELEASE",
+             "source_stamp_sha256": sha256(stamp.read_bytes()).hexdigest(),
+             "guard": f"{EK_REPO_PATH}/{HANDOFF_GUARD.name}",
+             "guard_sha256": sha256(HANDOFF_GUARD.read_bytes()).hexdigest(), "checks": checks}
+    return proof
+
+
+def observe_ek_smoke(rd, smoke):
+    key = "t2.ek_smoke"
+    if smoke["detail"] == f"error: no type '{SHOW}' is loaded":
+        _record_absent(rd, key, smoke)
+        return
+    missing = f"error: step 'smokeInWindow': no field 'smokeInWindow' on {SHOW};"
+    if smoke["state"] == K.OK or not smoke["detail"].startswith(missing):
+        return
+
+    rd.put("diag." + key, smoke)
+    try:
+        # Dense readers have a MemberSession. Build identity belongs to its real session.
+        session = getattr(rd.s, "real", rd.s)
+        proof = _handoff_proof(session)
+        rd.put("diag." + key + "_proof", K.ok(proof))
+        checks = proof["checks"]
+        required = {"G_CODE_GONE", "G_PLANTED_VANILLA_SMOKE", "G_DEFS_GONE", "G_ART_GONE"}
+        failures = [f"{name}: {row['observed']}" for name, row in checks.items() if not row["pass"]]
+        if failures or not required <= checks.keys():
+            raise ValueError(f"Explosive Knockback handoff guard incomplete or failed: {failures}; "
+                             f"missing checks {sorted(required - checks.keys())}")
+    except Exception as exc:
+        rd.put(key, K.unread(f"{smoke['detail']} | {type(exc).__name__}: {exc}"))
+    else:
+        rd.put(key, K.ok(None))
 
 
 def _record_absent(rd, key, got):

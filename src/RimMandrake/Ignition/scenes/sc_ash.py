@@ -101,7 +101,7 @@ def contract():
                                ["w%d" % i for i in range(len(WALLS))])
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     things = {"w%d" % i: dict(thing="Wall", at=c, stuff="BlocksGranite") for i, c in enumerate(WALLS)}
     things.update({
         "plume": dict(thing="RM_IgnitionFixture_AshPlumeWhole", at=SRC),
@@ -121,6 +121,9 @@ def collect(s, rd):
     things["pack"] = dict(thing="RM_IgnitionFixture_PackItemsHere", at=SWEEPER)
     K.stage(s, rd, station=STATION, things=things, cast={"sweeper": dict(kind="Colonist", at=SWEEPER)},
                    terrain={"soil": dict(rect=(0, 0, 24, 26), terrain="Soil")})
+
+
+def read_trial(s, rd):
     # repair 2026-12-04 (pass 4, dn_turn_north 20261204T024301): idle, the sweeper wandered (vanilla JobGiver_WanderColony) to
     # map (5, 8), 66 cells off the station, so A's sweep was still walking and working at the fixed +1200 K1 read (A's cell
     # 12.0 path cost, a Mote_ProgressBar on A and C); the next order cut it, so A was never recovered (once_A). He is held
@@ -227,6 +230,11 @@ def collect(s, rd):
     plants("K5")
     rd.shot("shot.K5", (0, 8, 16, 18), "ash_K5_after_rain")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def _tid(k):

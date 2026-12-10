@@ -122,9 +122,12 @@ def _hold(s, rd, done, until):
     return done
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     th, cast = _stage()
     K.stage(s, rd, station=STATION, things=th, cast=cast)
+
+
+def read_trial(s, rd):
     done = _hold(s, rd, 0, 120)
     for r in ROOMS:
         rd.read("%s.roof" % r, r + "_roof", S.comp("RM_CompAirFixture", "applied"))
@@ -158,6 +161,11 @@ def collect(s, rd):
             rd.map_field("J.t2.near_hazard", "hazardHead", _geo("J")["inside"])
         rd.shot("shot." + t, (0, 0, 40, 26), "shelter_" + t)
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 def decide(readings):

@@ -124,7 +124,7 @@ def _hearth(s, rd, p, drift, instants=None):
     return played
 
 
-def collect(s, rd):
+def stage_trial(s, rd):
     grass = _cells(FIELD) + _cells(DRY) + _cells(WET) + _cells(SMALL) + _cells(BIG) + _cells(QPATCH)
     soak = [(WET[0] + 2 * i, WET[1] - 1 + 2 * j) for j in range(4) for i in range(4)]   # Soak2x2 wets dx 0..1, dz 1..2
     K.stage(s, rd, station=STATION, terrain={"ground": dict(rect=(0, 0, 64, 64), terrain="Soil")}, things={
@@ -136,6 +136,9 @@ def collect(s, rd):
         "hearth": dict(thing="Campfire", at=HEARTH),
         "script": dict(thing="RM_IgnitionFixture_WindScript_Ramp", at=(1, 62)),
     }, cast={"beast": dict(kind="Muffalo", at=BEAST)})
+
+
+def read_trial(s, rd):
     done = 0
     for p, at in zip(CALM, (600, 1200, 1800 - (INSTANTS - 1) * STEP)):
         K.play(s, at - done)
@@ -224,6 +227,11 @@ def collect(s, rd):
     rd.cells("dry.spread", "spreadLitTick", _cells(DRY))
     rd.shot("shot.bank", (0, 0, 40, 30), "embers_bank_end")
     K.final_run(s, contract())
+
+
+def collect(s, rd):
+    stage_trial(s, rd)
+    read_trial(s, rd)
 
 
 # ---------------------------------------------------------------- the pure half

@@ -37,26 +37,45 @@ def validate(spec):
 
 
 def layout(scenes):
-    """Pack bays onto a compact square stage; quiet bays cluster before hazardous bays."""
+    """Pack fixed-orientation bays, with quiet bays together and complete hazard margins."""
     import math
-    ordered = sorted(scenes, key=lambda s: bool(set(s['disturbs']) & DANGEROUS))
     spans = []
-    for scene in ordered:
-        ring = FIREBREAK if set(scene['disturbs']) & DANGEROUS else 2
-        padding = ring * 2 if ring == FIREBREAK else ring
+    for index, scene in enumerate(scenes):
+        dangerous = bool(set(scene['disturbs']) & DANGEROUS)
+        ring = FIREBREAK if dangerous else 2
+        padding = ring * 2 if dangerous else ring
         w, h = scene['size']
-        spans.append((scene, ring, padding, w + 2*padding, h + 2*padding))
-    width = max(max(row[3] for row in spans), math.ceil(math.sqrt(sum(row[3]*row[4] for row in spans))))
-    out, x, z, row_height = [], FIREBREAK, FIREBREAK, 0
-    for scene, ring, padding, span_w, span_h in spans:
-        if x != FIREBREAK and x + span_w > FIREBREAK + width:
-            x, z, row_height = FIREBREAK, z + row_height, 0
-        w, h = scene['size']
-        out.append(dict(name=scene['name'], rect=[x+padding, z+padding, w, h], firebreak=ring,
-                        terrain='Granite_Rough', wall='BlocksGranite'))
-        x += span_w
-        row_height = max(row_height, span_h)
-    return out
+        spans.append((dangerous, -(w+2*padding)*(h+2*padding), index,
+                      scene, ring, padding, w+2*padding, h+2*padding))
+    spans.sort(key=lambda row: row[:3])
+
+    def pack(side):
+        placed, out = [], []
+        for _, _, _, scene, ring, padding, width, height in spans:
+            xs = {0} | {x+w for x, z, w, h in placed}
+            zs = {0} | {z+h for x, z, w, h in placed}
+            candidates = sorted(((x, z) for x in xs for z in zs), key=lambda at: (at[1], at[0]))
+            at = next(((x, z) for x, z in candidates if x+width <= side and z+height <= side and all(
+                x+width <= px or px+pw <= x or z+height <= pz or pz+ph <= z for px, pz, pw, ph in placed)), None)
+            if at is None:
+                return None
+            x, z = at
+            placed.append((x, z, width, height))
+            w, h = scene['size']
+            out.append(dict(name=scene['name'], rect=[FIREBREAK+x+padding, FIREBREAK+z+padding, w, h],
+                            firebreak=ring, terrain='Granite_Rough', wall='BlocksGranite'))
+        return out
+
+    low = max(max(row[6], row[7]) for row in spans)
+    low = max(low, math.ceil(math.sqrt(sum(row[6]*row[7] for row in spans))))
+    high = sum(max(row[6], row[7]) for row in spans)
+    while low < high:
+        middle = (low+high)//2
+        if pack(middle) is None:
+            low = middle+1
+        else:
+            high = middle
+    return pack(high)
 
 
 def wall_cells(bay):
