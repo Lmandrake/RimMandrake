@@ -1,1 +1,1 @@
-- `design/specs/2026-11-29-stage-host/boundary.md`: line 25 parenthetical example still says `28 on 14 cores` from when `machine_load_per_core` was 2 (now 1 in `list_dispatch.json`, line 14 on 14 cores).
+
