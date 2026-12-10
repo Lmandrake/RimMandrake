@@ -378,15 +378,21 @@ def _judge_look_moves_cases():
         waits(snap, reason)
     snap = snap_for(claude_arch=False, arch_load_open=True)
     waits(snap, "line")
+    with patch.object(R, "_route_mark_for", side_effect=lambda marks, name, prov, acct: (
+            {"cause": "%s route held down" % name} if name == ARCH else None)):
+        waits(snap_for(), "route held down")
+        waits(snap_for(arch_load_open=False), "route held down")
     # a pause beside a load line is the pause's stop: the look does not move
     snap = snap_for(arch_load_open=False)
     snap["machines"][ARCH]["claude_pause"] = "Claude start pause"
     waits(snap, "pause")
     # holds, pipe stops and a held game stop it before any machine is read
-    for holds, stops, reason in (({"GimmeSomeSlack": "owner hold"}, "", "owner hold"), ({}, "pipe stopped", "pipe stopped")):
+    for holds, stops, game_lock, reason in (({"GimmeSomeSlack": "owner hold"}, "", {}, "owner hold"),
+                                            ({}, "pipe stopped", {}, "pipe stopped"),
+                                            ({}, "", {"ArchSmall": "ArchSmall is held by rm-other"}, "held by rm-other")):
         try:
             JB.route_judge_look("GimmeSomeSlack", "live_game", model="opus", game="ArchSmall", binds=True,
-                                snapshot=snap_for(arch_load_open=False), holds=holds, stops=stops, game_lock={})
+                                snapshot=snap_for(arch_load_open=False), holds=holds, stops=stops, game_lock=game_lock)
         except JB.Refused as exc:
             assert reason in str(exc), str(exc)
         else:
@@ -401,12 +407,14 @@ def _judge_look_moves_cases():
     else:
         raise AssertionError("a live-game judge moved despite the held game")
     # an explicit machine pin and pipeline calibrations never move
-    try:
-        route(snap_for(arch_load_open=False), machine=ARCH)
-    except JB.RouteWait as exc:
-        assert "load line" in str(exc), str(exc)
-    else:
-        raise AssertionError("a pinned look moved")
+    for kw, label in (({"machine": ARCH}, "a pinned look"),
+                      ({"work": "pipeline", "game": None}, "a pipeline calibration")):
+        try:
+            route(snap_for(arch_load_open=False), **kw)
+        except JB.RouteWait as exc:
+            assert "load line" in str(exc), str(exc)
+        else:
+            raise AssertionError("%s moved" % label)
 
 
 def t_judge_route_is_blind_to_the_maker():
