@@ -2061,6 +2061,11 @@
 !/nsw_free_candidates/_record/view.py
 !/nsw_free_candidates/_record/write_keeps.py
 !/nsw_kept_candidates/**
+!/nsw_kept_candidates/_record/2026-12-10/gen4.sh
+!/nsw_kept_candidates/_record/2026-12-10/judge_verdict_redraw.md
+!/nsw_kept_candidates/_record/2026-12-10/judge_verdict_rescale.md
+!/nsw_kept_candidates/_record/2026-12-10/nsw.py
+!/nsw_kept_candidates/_record/2026-12-10/shift_east.py
 !/off_body_ports_20261023/**
 !/offline_stage_close/selftest_bridge_args.txt
 !/offline_stage_close/selftest_explosiveknockback_barrage_p99.txt

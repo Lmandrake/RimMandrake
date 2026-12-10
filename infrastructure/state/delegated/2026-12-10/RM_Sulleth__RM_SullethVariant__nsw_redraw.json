@@ -1,0 +1,19 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Sulleth__RM_SullethVariant__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "6eed6225569d5df8e04d24164f345b96f0852c3fa5c3cf5cb1f6f93da3bee31f",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge_verdict_redraw.md (2026-12-10): RM_SullethVariant: PASS. The candidate reads as the rear of the same grazing individual: a purple-mauve hide with ochre-yellow bands over the rump, the yellow-tipped tail seen on the east, four legs, and the lowered neck and head hanging between the forelegs as seen from behind. No eyes or face show (C1). Its size agrees with the south: bbox 72x146 against 68x146, top y51 against y51, area 7256 against 6725 (+8%, a rear view's broader haunches), widest row 64 against 59. The current north is 48x138 with area 4260. The feet row is y196 on the south, the east and the candidate. The picture is whole, with no alpha on the edges and 0 alpha below the feet. The current north carries a faint halo (24662 faint pixels, alpha up to 15, spread up to ~90 px around the body); the candidate removes it (417 faint pixels, all within 3 px of the body). The canvas suits D2: drawSize 1.8 x 128 = 230 <= 256. At 32 px/cell (58 px) the candidate reads as the same banded animal. Its edge is a little darker than its interior (ring/interior luminance 0.83); this is soft rim shading, not a drawn keyline."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}

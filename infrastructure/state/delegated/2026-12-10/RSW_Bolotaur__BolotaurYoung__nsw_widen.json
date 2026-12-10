@@ -1,0 +1,19 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Bolotaur__BolotaurYoung__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "5aa039affaaea0a6ddc42d4f50a350702f89d0f407ab1f17c963313dd063d248",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.0851 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 1 (judge_verdict_rescale.md, 2026-12-10): BolotaurYoung: PASS. Scale x1.086. Area 35460 -> 41845 against south 53088 (0.67 -> 0.79). Height 302 -> 328 against south 328 (0.92 -> 1.00). Widest row 235 -> 255 against south 268 (0.88 -> 0.95). The top row (50) and the bottom row (377) now equal the south's exactly. The remaining area gap is the south's splayed forelegs and its open chest. Ground row: bottom 377 = south 377 = east 377. The tail tip rests on the ground row, and the near hind feet sit at 349 (current: 351). That keeps the drawn perspective, with the tail running toward the camera. Whole: box x 129-383, y 50-377, 0 edge px. D4: 155 faint px below the feet (max alpha 126, the tail and claw rim); no shadow."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}

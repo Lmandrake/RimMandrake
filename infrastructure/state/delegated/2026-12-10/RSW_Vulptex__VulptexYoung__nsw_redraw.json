@@ -1,0 +1,29 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Vulptex__VulptexYoung__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "8eefd89d3ed807ff77302ed0474c875648d1ceb1343d04492947fbc1b8d95928",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge_verdict_redraw.md (2026-12-10): VulptexYoung: PASS (the set of the candidate east, the current south and the candidate north replaces the current files). The candidate north is the same crystal-faceted young fox seen from behind: ear backs, the faceted ruff, and the brush tail sweeping to the side opposite the south's (correct for a turned body). It shows no eyes or muzzle (C1), and its palette agrees (mean RGB 161/180/213 against the south's 166/181/210). Its size agrees with the south: bbox 147x212 against 145x225, area 18805 against 16866, widest row 126 against 121. The current north is 72x181 with area 9244. The candidate east is a pure translation: I verified that its alpha and colour equal the current east shifted down 21 px, with no resample. Every facing now stands on y232 (the south, the candidate east and the candidate north). Before, the feet stood at y232, y211 and y206. The shift dropped only 134 alpha-1 pixels. Its bottom canvas row has 21 alpha-1 pixels and its left edge 8, all of the invisible alpha-1 speckle that the current east already carries (max alpha 1, near-black). These are no halo and no crop of the creature. The canvas suits D2: drawSize 1.2 x 128 = 154 <= 256. One flaw stands outside this replacement. The east has always been drawn at a smaller head scale than the south: ear tip to feet is 175 px against the south's 224 (the candidate north gives 211), and the head and ears are about 0.65x the south's. The fox visibly shrinks when it turns to the side, also at 32 px/cell (playzo"
+      }
+    },
+    {
+      "picture_sha256": "becb77947d2c7048da18cf6e761ccf3a3e86801bd91278fcebbbf11ff696df6e",
+      "facing": "east",
+      "verdict": "KEEP",
+      "change": "the current east moved down 21 px (no resample) onto the south's feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge_verdict_redraw.md (2026-12-10): VulptexYoung: PASS (the set of the candidate east, the current south and the candidate north replaces the current files). The candidate north is the same crystal-faceted young fox seen from behind: ear backs, the faceted ruff, and the brush tail sweeping to the side opposite the south's (correct for a turned body). It shows no eyes or muzzle (C1), and its palette agrees (mean RGB 161/180/213 against the south's 166/181/210). Its size agrees with the south: bbox 147x212 against 145x225, area 18805 against 16866, widest row 126 against 121. The current north is 72x181 with area 9244. The candidate east is a pure translation: I verified that its alpha and colour equal the current east shifted down 21 px, with no resample. Every facing now stands on y232 (the south, the candidate east and the candidate north). Before, the feet stood at y232, y211 and y206. The shift dropped only 134 alpha-1 pixels. Its bottom canvas row has 21 alpha-1 pixels and its left edge 8, all of the invisible alpha-1 speckle that the current east already carries (max alpha 1, near-black). These are no halo and no crop of the creature. The canvas suits D2: drawSize 1.2 x 128 = 154 <= 256. One flaw stands outside this replacement. The east has always been drawn at a smaller head scale than the south: ear tip to feet is 175 px against the south's 224 (the candidate north gives 211), and the head and ears are about 0.65x the south's. The fox visibly shrinks when it turns to the side, also at 32 px/cell (playzo"
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}

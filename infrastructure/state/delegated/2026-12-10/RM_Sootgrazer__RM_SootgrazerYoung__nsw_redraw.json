@@ -1,0 +1,19 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Sootgrazer__RM_SootgrazerYoung__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "1b903aa53d779e057ff0119a9b80417de4a8647e55e65a1c76a20bc3a139f468",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge_verdict_redraw.md (2026-12-10): RM_SootgrazerYoung: PASS. The candidate north is a true rear view from the same low camera: rump, short striped tail, and the dorsal ridge bumps. The charcoal brindle stripes run over the back as on the south and east. There is no face (C1). Its size agrees with the south on the body: bbox 116x149 against 114x149, top y51 against y51, opaque area 13091 against 13011 (+0.6%), widest row 116 against 114. The current north it replaces is 79x131 with area 7875. The feet row is y199 on the south, the east and the candidate (the current north stood at y205, so the creature jumped 6 px when it turned). The picture is whole (no alpha on any canvas edge), and it has no shadow, ground or halo (0 alpha>0 pixels below the feet, 0 faint pixels more than 3 px from the body). It is sharp: interior gradient 11.6 against the south's 10.8. It has no keyline: edge-ring luminance is 0.98 of the interior. The mean colour is RGB 108/102/94 against the south's 103/98/91. At 32 px/cell (drawSize 0.8) it reads as the same animal at the same size as the south."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}

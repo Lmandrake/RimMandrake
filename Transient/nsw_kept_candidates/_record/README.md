@@ -14,3 +14,16 @@
 - `prereview_judges/`: the three naive pre-review judges' row verdicts behind the sheet's `.prereview.json`.
 - `gate2.json`, `groups.json`: the facing_scale_lint gate and the class of each open row when the sheet was built.
 - `*.py`: the run's scratch scripts that made these files.
+
+## 2026-12-10 (run 2 of the item)
+
+- He had not answered the sheet (its decisions file reads `prefill`). The gate read 177 open, 145 pictures N:S width:
+  126 kept, 19 not kept. 18 of the 19 were new since 2026-12-03: colour variants made by program from kept adults
+  (2026-12-05, 2026-12-08) and Young sets wired 2026-12-02.
+- `2026-12-10/`: `judge_verdict_rescale.md` (blind PASS of 4 not-kept Young norths widened by `facing_scale_lint.py fix`:
+  Gelagrub, Qormot, Groundrunner, Bolotaur), `judge_verdict_redraw.md` (the redraws), `nsw.py` and `gen4.sh` (the redraw
+  driver of the 2026-12-04 run, its work folder made an env var), `shift_east.py` (VulptexYoung's east moved down onto the
+  south's feet row). KEEP records: `infrastructure/state/delegated/2026-12-10/`.
+- Sheet inputs changed: row RSW_Convor added (Convor_f, kept by him 2026-12-06, prefill keep); the rows of kept adults whose
+  colour variant was made by program from them say his answer covers the variant. The served sheet must be rebuilt from
+  `build_sheet.sh`, and the new RSW_Convor row needs its pre-review verdict.

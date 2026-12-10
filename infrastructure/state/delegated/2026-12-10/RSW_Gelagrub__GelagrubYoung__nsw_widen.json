@@ -1,0 +1,19 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Gelagrub__GelagrubYoung__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "fa8c16b3ad401ae7b63bacd2b45bf0d876f8f959d10e3da9f7f8d8600e949f3d",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.1401 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 1 (judge_verdict_rescale.md, 2026-12-10): GelagrubYoung: PASS. Scale x1.14. Opaque area 38931 -> 50650 against south 52972 (0.735 -> 0.956). Height 249 -> 284 against south 264 (0.94 -> 1.08). Width 208 -> 237 against south 279 (0.75 -> 0.85). The north now carries the same mass as the south. It is a little taller and narrower: the segmented back recedes upward, and a uniform resample keeps the proportions as drawn. It does not look huge or small beside the south or the east. Ground row: bottom 381 = south 381 = east 381, and the side feet sit at 370 against 381 for the south's feet. Whole: the opaque box is x 137-373, y 98-381, with 0 px on the canvas edge. D4: no shadow; below the feet there are 598 faint px with max alpha 8."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}

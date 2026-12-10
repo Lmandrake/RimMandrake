@@ -1,0 +1,19 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RM_Fessu__RM_Fessu__nsw_redraw",
+  "question": "does the new rear read as the same individual as its south and east, from the same low camera, whole, sharp, on one feet row, at one size on turning",
+  "verdicts": [
+    {
+      "picture_sha256": "452101b6dae0291e9326afd74773645b00a96541965e0edb4bc3a537ff6487d5",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "rear view redrawn with an image model from [south, east], fitted to the south's height and feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge_verdict_redraw.md (2026-12-10): RM_Fessu: PASS. On height, the specific check: the candidate's alpha>=128 extent is y28-233 (206 rows) against the south's y21-239 (219 rows), so it is 94% of the south from tip to tip, with each end 6-7 px short. Those ends are the hair-thin fin spikes, though, not the body. Measured on the body itself (rows at least 50% of the widest row), the candidate spans y85-171 (87 rows) against the south's y82-163 (82 rows). At 30% of the widest row it spans y65-184 against y64-187. The opaque centroid is at y126.7 against y125.8. The widest row is 40 against 38, and the area 3571 against 3398. So the body agrees in size and holds still when the fish turns: it is registered on the rigid body, per C4. The current north (29 px wide, area 2901) is the narrow one that the task fixes. A swimmer has no feet, so its lowest point is a fin tip (y233 against y239). At the largest drawSize (0.45) that 6 px difference is 0.34 px at 32 px/cell and 1.4 px at 128 px/cell, which nobody can see. It does not make the fish \"look huge or small\" (C2). The candidate is the same edge-on crystal lattice in the same pale ice-blue palette (mean RGB 160/173/183 against the east's 157/172/184), with no face (C1). The picture is whole, with 0 faint pixels more than 3 px from the body (D4). It is sharp: interior gradient 36.4 against 33.3."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}

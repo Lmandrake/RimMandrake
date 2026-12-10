@@ -1,0 +1,19 @@
+{
+  "judge": "rm-judge (Opus), fresh, did not make the art; blind to the maker's reasoning",
+  "brief": "design/RimMandrake/art_judge_brief.md",
+  "subject": "RSW_Qormot__QormotYoung__nsw_widen",
+  "question": "do the facings read as one creature of one size on turning; is the resample sharp, whole, on its canvas, on one feet row",
+  "verdicts": [
+    {
+      "picture_sha256": "99003dd0d29393c3bce82672ed329393cb52ef35e90800c2e273a017e967a02a",
+      "facing": "north",
+      "verdict": "KEEP",
+      "change": "uniform resample x1.1224 about the feet, seated on the shared feet row",
+      "judge_verdict": {
+        "verdict": "PASS",
+        "text": "judge 1 (judge_verdict_rescale.md, 2026-12-10): QormotYoung: PASS. Scale x1.117. Area 6766 -> 8501 against south 10645 (0.64 -> 0.80). Height 128 -> 143 against south 152 (0.84 -> 0.94). Widest row 76 -> 85 against south 99 (0.77 -> 0.86). Under C4 I sized the rigid body, not the extremes. The back-of-skull mass measures about 55 px against about 52 px for the south's skull without its crest. The barrel at the belly row measures about 80 px against 90 px. The south's remaining extra width and height are its flared mane spines, its spiked crest and its splayed forefeet: extremes that C4 says not to register on. At the 64 and 128 px tiles the candidate no longer reads as the small facing; the current north does. Ground row: bottom 200 = south 200, east 201. Whole: box x 84-170, y 58-200, 0 edge px. D4: 61 faint px below the feet, all on the antialiased foot rim (max alpha 111); no shadow."
+      }
+    }
+  ],
+  "item": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT"
+}
