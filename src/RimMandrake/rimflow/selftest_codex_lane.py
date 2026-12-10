@@ -895,7 +895,7 @@ def _whole_job_fixture(tmp):
     with open(os.path.join(bin_dir, "systemctl"), "w") as f:
         f.write("#!/bin/sh\nexit 0\n")
     os.chmod(os.path.join(bin_dir, "systemctl"), 0o755)
-    env = {"RM_SCRATCH_ROOT": pool, "RM_RUNS_ROOT": os.path.join(tmp, "runs"),
+    env = {"RM_SCRATCH_ROOT": pool, "RM_RUNS_ROOT": os.path.join(tmp, "runs"), "SCRATCH_REAP_SCAN": tmp,
            "PATH": bin_dir + os.pathsep + os.environ["PATH"]}
     return job, clone, git, env
 
@@ -904,6 +904,15 @@ def t_a_whole_runs_clone_returns_with_its_work_saved():
     # SteveDesktop, 2026-12-03: five ended whole jobs kept 13.5 GB of cx- clones for the reaper's 24 h, and the pool
     # read SHORT (LIVE_RESTORE_RM_POOL_ROOM); one of them (cx-rimmandrake-build-kind-bundles) held no work at all
     from unittest.mock import patch
+    import scratch_reap
+    real_walk = scratch_reap.Borrows._walk
+
+    def fixture_walk(tops):
+        root = os.path.realpath(tmp)
+        assert all(os.path.commonpath((os.path.realpath(top), root)) == root for top in tops), \
+            "whole-job fixture must not scan live borrower roots: %r" % tops
+        return real_walk(tops)
+
     for case in ("clean", "work", "unsafe"):
         tmp = tempfile.mkdtemp(dir=_TMP)
         job, clone, git, env = _whole_job_fixture(tmp)
@@ -920,7 +929,7 @@ def t_a_whole_runs_clone_returns_with_its_work_saved():
         wfx = {"gate": lambda: 0, "clone": lambda *a, c=clone: c, "codex": lambda *a, **kw: {"result": "done"},
                "free": lambda *a: (_ for _ in ()).throw(AssertionError("a whole job's clone went with no save")),
                "note": lambda *a: None}
-        with patch.dict(os.environ, env):
+        with patch.dict(os.environ, env), patch.object(scratch_reap.Borrows, "_walk", side_effect=fixture_walk):
             res = CL.work(job, wfx)
         with open(os.path.join(job, "result.json"), encoding="utf-8") as f:
             saved = json.load(f)
