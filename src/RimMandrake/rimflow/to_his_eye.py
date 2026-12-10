@@ -31,7 +31,7 @@ def validate(g):
     if not isinstance(g, dict):
         return ['to_his_eye is missing or is not an object']
     errors = []
-    for key in ('check', 'granted_by', 'question', 'measured', 'leaning', 'reason'):
+    for key in ('check', 'mod_sha', 'granted_by', 'question', 'measured', 'leaning', 'reason'):
         if not text(g.get(key)):
             errors.append('%s is missing' % key)
     makers = g.get('built_by')

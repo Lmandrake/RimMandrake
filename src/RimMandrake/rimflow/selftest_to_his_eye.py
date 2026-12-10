@@ -97,6 +97,19 @@ def t_faults_never_defer():
     for change in [dict(program_readings=[]), dict(open_errors=['exception']), dict(cause_known=False),
                    dict(look_seconds=60), dict(question=''), dict(pictures=[])]:
         CASE.assertTrue(E.validate(dict(grant(), **change)), change)
+    for sha in [None, '   ']:
+        r = eye_row()
+        for record in [r, r['to_his_eye']]:
+            if sha is None:
+                del record['mod_sha']
+            else:
+                record['mod_sha'] = sha
+        path = Path(S.TMP) / 'bad_mod_sha.json'
+        path.write_text(json.dumps(r))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = E.main(['check', str(path)])
+        CASE.assertNotEqual(rc, 0, out.getvalue())
+        CASE.assertIn('mod_sha', out.getvalue())
     earlier = S.row('c1', 'UNMEASURED', outcome='UNRESOLVED')
     ex = S.M.read_ingame_exit(S.visit('eye_history', [earlier, eye_row(), S.row('c2'), S.row('c3')]), S.MOD, 1)
     CASE.assertEqual(ex['state'], 'not_met')
