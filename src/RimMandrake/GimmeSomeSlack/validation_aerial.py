@@ -2657,18 +2657,36 @@ def ZB1_zap_bodies_and_messages(B, rows):
         sp = _spawn_one(B, kind, cell, "player")
         pawn = ((sp.get("pawns") or [{}])[0] or {}) if isinstance(sp, dict) else {}
         hed = None
+        if not weak and pawn.get("id") and kind != "Mech_Lifter":
+            # a random colonist or animal can be generated with a chronic heart condition (an older pawn's artery
+            # blockage), which the mod rightly reads as a weak heart: the healthy body is healed first (visit 1, 2026-12-10:
+            # colonist Skissor, no hediff staged, died "weak heart gave out")
+            hed = B.call("jawa/pawn_health", pawn=pawn["id"], action="healAll", confirmDestructive=True)
+            if not (isinstance(hed, dict) and hed.get("success")):
+                V.row(rows, rid, "UNMEASURED", "HARNESS", {"spawn": sp, "heal": hed})
+                continue
         if weak and pawn.get("id"):
             hed = B.call("jawa/pawn_health", pawn=pawn["id"], action="add", hediff="HeartArteryBlockage", bodyPart="Heart")
             if not (isinstance(hed, dict) and hed.get("success")):
                 V.row(rows, rid, "UNMEASURED", "HARNESS", {"spawn": sp, "hediff": hed})
                 continue
+        got = (B.call("jawa/pawn_get", pawn=pawn.get("id")).get("pawns") or [{}])[0] if pawn.get("id") else {}
+        before_hediffs = [[h.get("def"), h.get("part")] for h in (got or {}).get("hediffs") or []]
         z0 = B.ap("zapstats")
-        B.ticks(6)
+        # the zap downs, hurts or (weak heart) kills THIS pawn by design: the clock governor resumes past a stop on it and
+        # on nobody else (clockgate.expected_disturbance; any other pawn hurt or dead still stops the run)
+        cg = V.VC._clockgate()
+        mine = cg._thing_number(pawn.get("id"))
+        with cg.expected_disturbance("ZB1 %s zapped by the wire" % kind,
+                                     lambda t, n=mine: n is not None and cg._thing_number(t.get("subjectId")) == n
+                                     and t.get("kind") in ("death", "downed", "hurt")):
+            B.ticks(6)
         z1 = B.ap("zapstats")
         st, d = zap_row(z0, z1, counter, outcome, words, pawn.get("name"), spared)
-        d.update(spawn={"id": pawn.get("id"), "name": pawn.get("name"), "at": list(cell)}, hediff=hed)
+        d.update(spawn={"id": pawn.get("id"), "name": pawn.get("name"), "at": list(cell), "age": (got or {}).get("ageBiologicalYears")},
+                 hediff=hed if weak else None, healed=(hed or {}).get("removed") if not weak else None, hediffsBefore=before_hediffs)
         V.row(rows, rid, *_spawned_or(sp, st), d)
-        if pawn.get("id") and not weak:
+        if pawn.get("id"):   # every scene pawn leaves (a live one would be zapped again; a corpse vanishes or stays inert)
             B.call("jawa/pawn_force_incapacitate", pawn=pawn["id"], action="vanish")
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]

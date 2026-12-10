@@ -480,7 +480,11 @@ def s12c_d5_multilink(B, rows):
     action, no cprocess between); the control links the SAME planned pairs one per call with a cprocess after each.
     Decided on stored styles: the joined run must read ONE look, and the same look as the control's."""
     cells = lambda sc: ";".join("%d,%d" % c for c in sc["anchors"])
+    # 0.4.0 (visit 1, 2026-12-10, SITE): "Auto-link selected" links by hand, and with wireWorkIsJob on (the shipped default) a
+    # hand link is Planned until a colonist strings it, so the runs never joined and the row read two run ids. The batched
+    # merge under test is the instant path; the job path is sc_wire_jobs_live's. Restored in the finally.
     B.ap("set:autoLink=False")          # build-time auto-link would string these masts (and S9's) before the action under test
+    B.ap("set:wireWorkIsJob=False")
     try:
         built = all([_d5_build(B, D5_MULTI), _d5_build(B, D5_CTRL)])   # both, always (a short-circuit hid the control)
         st0 = _cst(B)
@@ -492,9 +496,12 @@ def s12c_d5_multilink(B, rows):
         for a, b in plan.get("pairs") or []:
             ctrl.append(B.ap("link:%d,%d" % (a, b)).get("verdict"))
             _cst(B)
+        if os.environ.get("GSS_PLANT_S12") == "split":   # the known-bad state: one member of the joined run restyled alone
+            B.ap("crestyleone:%d,%d:Futuristic" % D5_MULTI["A"][0])
         st = _cst(B)
     finally:
         B.ap("set:autoLink=True")
+        B.ap("set:wireWorkIsJob=True")
     mem = _members(st)
     dl = st.get("defaultLook")
     cells_of = lambda sc: sc["A"] + sc["B"]
@@ -536,7 +543,11 @@ def s12e_batched_links(B, rows):
     if not prepare_site(B, E_RECT, rows, "S12e_site_ready"):
         V.row(rows, "S12e_batched_links_merge", "UNMEASURED", "SITE", "site not ready (terrain)")
         return
+    # 0.4.0 (visit 1, 2026-12-10, SITE): "Auto-link selected" links by hand, and with wireWorkIsJob on (the shipped default) a
+    # hand link is Planned until a colonist strings it, so the runs never joined and the row read two run ids. The batched
+    # merge under test is the instant path; the job path is sc_wire_jobs_live's. Restored in the finally.
     B.ap("set:autoLink=False")
+    B.ap("set:wireWorkIsJob=False")
     try:
         built = all([B.ap("place:RM_AerialMast:Industrial:%d,%d:god" % E_A).get("success"),
                      B.ap("cline:PowerConduit:Industrial:%d,%d:%d,%d:god" % (E_A[0] + 1, Z12E, E_C[0] - 1, Z12E)).get("success"),
@@ -546,9 +557,13 @@ def s12e_batched_links(B, rows):
         cells = ";".join("%d,%d" % c for c in (E_A, E_B, E_C))
         plan = B.ap("cmultilink:%s:plan" % cells)
         ml = B.ap("cmultilink:%s" % cells)
+        if os.environ.get("GSS_PLANT_S12") == "split":   # the known-bad state: the joined mast restyled alone, two looks on one run
+            _cst_e(B)
+            B.ap("crestyleone:%d,%d:Futuristic" % E_B)
         st = _cst_e(B)
     finally:
         B.ap("set:autoLink=True")
+        B.ap("set:wireWorkIsJob=True")
     dl = st.get("defaultLook")
     every = [E_A, E_C, E_B] + [(x, Z12E) for x in range(E_A[0] + 1, E_C[0])]
     before, after = _looks_of_run(_members(st0), every, st0.get("defaultLook")), _looks_of_run(_members(st), every, dl)
