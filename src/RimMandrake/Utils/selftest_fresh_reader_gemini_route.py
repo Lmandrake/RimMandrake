@@ -563,6 +563,60 @@ class GeminiPatchBack(unittest.TestCase):
         self.assertIn("does not apply", str(out))
         self.assertFalse([c for c in calls if c[0][0] == "./publish"])
 
+    def _patch_from_base_then_main_moves(self, main_text):
+        """A union-merged append-only flags file: the reader's patch is cut at the base (the sealed sha) and appends one
+        line plus the code fix; main then moves on and appends `main_text` to the same file. -> the reader's patch."""
+        (self.root / ".gitattributes").write_text("flags.jsonl merge=union\n")
+        (self.root / "flags.jsonl").write_text('{"n": 1}\n')
+        self.git("add", ".gitattributes", "flags.jsonl")
+        self.git("commit", "-qm", "flags", "--", ".gitattributes", "flags.jsonl")
+        base = self.git("rev-parse", "HEAD").strip()
+        (self.root / "flags.jsonl").write_text('{"n": 1}\n{"reader": 1}\n')
+        (self.root / "code.py").write_text("print('two')\n")
+        self.git("add", "flags.jsonl", "code.py")
+        reader_patch = self.git("diff", "--cached", "--binary", base)
+        self.git("reset", "-q", "--hard", base)
+        (self.root / "flags.jsonl").write_text(main_text)
+        self.git("commit", "-qm", "main moves", "--", "flags.jsonl")
+        return reader_patch
+
+    def test_a_patch_cut_at_the_sealed_sha_lands_on_a_main_whose_append_only_file_moved_on(self):
+        # LIVE 2026-12-09: the read of 201cbcdbd23c came back COULD NOT LOOK, "patch failed: ...flags/UNSEATED.jsonl:15",
+        # because main had appended 7 flags to that union file since the sealed sha.
+        reader_patch = self._patch_from_base_then_main_moves('{"n": 1}\n{"main": 1}\n')
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(), reader_patch))
+        self.assertEqual(out, "REPAIRED", out)
+        flags = (self.root / "flags.jsonl").read_text()
+        self.assertIn('{"main": 1}', flags, "main's append is kept")
+        self.assertIn('{"reader": 1}', flags, "the reader's append lands")
+        self.assertNotIn("<<<<<<<", flags)
+        self.assertEqual((self.root / "code.py").read_text(), "print('two')\n")
+        publish, _ = next(c for c in calls if c[0][0] == "./publish")
+        self.assertIn("flags.jsonl", publish)
+        self.assertIn("code.py", publish)
+
+    def test_a_three_way_conflict_is_could_not_look_and_leaves_the_clone_as_it_was(self):
+        reader_patch = self._patch_from_base_then_main_moves('{"n": 1}\n{"main": 1}\n')
+        self.git("rm", "-q", "--cached", ".gitattributes")       # no union: the two appends now conflict
+        (self.root / ".gitattributes").unlink()
+        self.git("commit", "-qm", "drop union", "--", ".gitattributes")
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(), reader_patch))
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertIn("does not apply", str(out))
+        self.assertFalse([c for c in calls if c[0][0] == "./publish"])
+        self.assertEqual(self.git("status", "--porcelain"), "", "a failed merge leaves no marker and nothing staged")
+        self.assertFalse(finished)
+
+    def test_a_refused_publish_after_a_three_way_landing_restores_the_clone(self):
+        reader_patch = self._patch_from_base_then_main_moves('{"n": 1}\n{"main": 1}\n')
+        (self.root / "notes.txt").write_text("caller scratch\n")
+        out, calls, finished = self.run_repair(self.remote_output(self.reply(), reader_patch),
+                                               publish_stdout="REFUSED: red", publish_rc=1)
+        self.assertIsInstance(out, B.CouldNotLook)
+        self.assertEqual(self.git("status", "--porcelain"), "?? notes.txt\n", "the clone is back at HEAD, caller files kept")
+        out2, _, _ = self.run_repair(self.remote_output(self.reply(), reader_patch))
+        self.assertEqual(out2, "REPAIRED", "a retry after the refused publish lands")
+
     def test_narration_around_the_contract_lines_of_a_repair_answer_is_dropped(self):
         import fresh_read_gemini as G
         sha = "d" * 40

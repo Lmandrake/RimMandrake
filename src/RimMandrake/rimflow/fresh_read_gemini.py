@@ -13,6 +13,7 @@ on stdin into a throwaway room. The repair edits a clone: where agy is local it 
 otherwise it works in a throwaway checkout of the sealed sha on the agy host and hands the repair back as a patch,
 which the caller applies and publishes under the reader's conversation id (`patch_back`).
 """
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -200,15 +201,53 @@ def patch_paths(patch, root, runner=subprocess.run):
     return list(dict.fromkeys(paths))
 
 
+def _git_run(runner, root, args, who):
+    return run_agy(runner, ["git", *args], who, cwd=str(root), capture_output=True, text=True,
+                   timeout=time_budget.CALL_S)
+
+
+def restore_paths(root, paths, runner=subprocess.run):
+    """Put `paths` back to HEAD in index and tree (a path HEAD lacks is removed): the undo of a 3-way landing, which a
+    reverse apply cannot undo. Only called on paths that were clean before the landing, so no caller work is lost."""
+    _git_run(runner, root, ["reset", "-q", "--", *paths], "git reset of the Gemini repair")
+    for rel in paths:
+        if _git_run(runner, root, ["cat-file", "-e", "HEAD:" + rel], "git cat-file").returncode == 0:
+            _git_run(runner, root, ["checkout", "-q", "--", rel], "git checkout of the Gemini repair")
+        else:
+            with contextlib.suppress(FileNotFoundError):
+                (Path(root) / rel).unlink()
+
+
+def apply_patch(root, patch, paths, runner=subprocess.run):
+    """Apply the reader's patch in the caller's clone. -> True when it went in by a 3-way merge. The patch is cut at the
+    sealed sha and main has moved on since (LIVE 2026-12-09: 7 flags appended to the union file UNSEATED.jsonl made the
+    plain apply fail), so a failed plain apply is tried again 3-way, which honours merge=union; that try runs only when
+    the patch's paths are clean here, so a conflict is undone by `restore_paths` without touching caller work."""
+    apply = run_agy(runner, ["git", "apply", "--binary", "--whitespace=nowarn", "-"], "git apply of the Gemini repair",
+                    cwd=str(root), input=patch, capture_output=True, text=True, timeout=time_budget.CALL_S)
+    if not apply.returncode:
+        return False
+    plain = (apply.stderr or "").strip()
+    dirty = _git_run(runner, root, ["status", "--porcelain", "--", *paths], "git status").stdout.strip()
+    if dirty:
+        raise CouldNotLook("the Gemini reader's patch does not apply in %s: %s (no 3-way try: the clone has edits on "
+                           "its paths: %s)" % (root, plain, dirty.replace("\n", "; ")))
+    merged = run_agy(runner, ["git", "apply", "--3way", "--binary", "--whitespace=nowarn", "-"],
+                     "git apply --3way of the Gemini repair", cwd=str(root), input=patch, capture_output=True,
+                     text=True, timeout=time_budget.CALL_S)
+    if merged.returncode:
+        restore_paths(root, paths, runner=runner)
+        raise CouldNotLook("the Gemini reader's patch does not apply in %s: %s; 3-way: %s"
+                           % (root, plain, (merged.stderr or "").strip()))
+    return True
+
+
 def land_patch(root, patch, session, msg, runner=subprocess.run):
     """Apply the reader's patch in the caller's clone and ./publish it as the reader. -> the published sha."""
     paths = patch_paths(patch, root, runner=runner)
     if not paths:
         raise CouldNotLook("the Gemini reader's patch changed no file")
-    apply = run_agy(runner, ["git", "apply", "--binary", "--whitespace=nowarn", "-"], "git apply of the Gemini repair",
-                    cwd=str(root), input=patch, capture_output=True, text=True, timeout=time_budget.CALL_S)
-    if apply.returncode:
-        raise CouldNotLook("the Gemini reader's patch does not apply in %s: %s" % (root, (apply.stderr or "").strip()))
+    three_way = apply_patch(root, patch, paths, runner=runner)
     env = dict(os.environ, RM_INLINE_READER_REPAIR="1", ANTIGRAVITY_CONVERSATION_ID=session)
     for var in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_WORK_BUNDLE", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID",
                 "CODEX_SESSION_ID", "CODEX_THREAD_ID"):
@@ -222,9 +261,12 @@ def land_patch(root, patch, session, msg, runner=subprocess.run):
                                % ((done.stderr or done.stdout or "")[-400:].strip()))  # cut-ok: error tail
     except BaseException:
         try:
-            runner(["git", "apply", "-R", "--binary", "--whitespace=nowarn", "-"], cwd=str(root), input=patch,
-                   capture_output=True, text=True, timeout=time_budget.CALL_S)
-        except (OSError, subprocess.TimeoutExpired):
+            if three_way:
+                restore_paths(root, paths, runner=runner)
+            else:
+                runner(["git", "apply", "-R", "--binary", "--whitespace=nowarn", "-"], cwd=str(root), input=patch,
+                       capture_output=True, text=True, timeout=time_budget.CALL_S)
+        except (OSError, subprocess.TimeoutExpired, CouldNotLook):
             pass
         raise
     return printed[-1]
