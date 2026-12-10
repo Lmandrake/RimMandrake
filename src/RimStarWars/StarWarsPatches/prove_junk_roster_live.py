@@ -10,8 +10,9 @@ A map with fewer than MIN_JUNK junk things decides nothing: that is UNMEASURED, 
 A2, the Fall Line: `jawa/static_call` FallLineOldJunk.Report must read junkDensityFactor=0, preventStepListed=True and
 noOldJunk=True. Also: no Player.log line names an AncientJunk_Roster patch failure.
 
-S1, the look (decides nothing; a judge looks): one capture at play zoom (about 32 px per cell, art_judge_brief.md B2) of
-the window of SHOT_W x SHOT_H cells that holds the most junk things on the map, measured px per cell and the defs in view.
+S1, the look (decides nothing; a judge looks): up to SHOTS captures at play zoom (about 32 px per cell, art_judge_brief.md
+B2), each of the SHOT_W x SHOT_H cell window that holds the most wrecks no earlier window holds, with the measured px per
+cell and the defs in view.
 A1's reading also carries the game version (jawa/running_mods) and the junk defs the map showed, for junk_live_seen.json.
 
     python.exe src/RimStarWars/StarWarsPatches/prove_junk_roster_live.py [A1|A2|S1]   (no argument: A1 and A2)
@@ -19,7 +20,7 @@ A1's reading also carries the game version (jawa/running_mods) and the junk defs
 
 Exit 0 = the clause holds, 1 = it does not, 2 = UNMEASURED (no bridge, no game, mod not loaded, too little junk).
 It writes Transient/junk_roster_live_<clause>.json, the reading, after the verdict is known; S1 also writes
-Transient/junk_roster_live_S1.png. S1 exits 0 when the capture is written, 2 when it could not be made.
+Transient/junk_roster_live_S1_<n>.png. S1 exits 0 when the capture is written, 2 when it could not be made.
 """
 import json
 import os
@@ -40,6 +41,7 @@ MIN_JUNK = 5
 # S1: a 30 x 18 cell window is about what a 1920 x 1080 screen shows at 32 px per cell (60 x 34 cells at full screen is
 # more than one cluster; the judge reads the wrecks, not the map).
 SHOT_W, SHOT_H, PLAY_PX = 30, 18, 32
+SHOTS = 3     # the three densest wreck windows that frame no thing twice: one cluster can sit under a canopy
 EXTRA = {}    # clause -> extra fields of its reading
 
 
@@ -85,6 +87,17 @@ def densest_window(points, w, h):
             if n > best:
                 best, corner = n, (x0, z0)
     return corner
+
+
+def look_windows(points, w, h, n):
+    """points [(x, z, def)] -> up to n window corners, densest first: each window is the densest of the points that no
+    earlier window holds, so no thing is framed twice. Pure."""
+    left, out = list(points), []
+    while left and len(out) < n:
+        x0, z0 = densest_window([(x, z) for x, z, _ in left], w, h)
+        out.append((x0, z0))
+        left = [p for p in left if not (x0 <= p[0] < x0 + w and z0 <= p[1] < z0 + h)]
+    return out
 
 
 def game_version(b):
@@ -201,23 +214,27 @@ def s1(b):
     pts = junk_points(b)
     if not pts:
         return "UNMEASURED", ["no junk thing with a cell: nothing to look at"]
-    x0, z0 = densest_window([(x, z) for x, z, _ in pts], SHOT_W, SHOT_H)
-    inside = sorted(d for x, z, d in pts if x0 <= x < x0 + SHOT_W and z0 <= z < z0 + SHOT_H)
+    wins = look_windows(pts, SHOT_W, SHOT_H, SHOTS)
     b.call("rimworld/set_time_speed", speed=0)
     # Calibrate: rootSize is half the visible height in cells, so px per cell scales as 1 / rootSize. One trial capture
-    # measures this screen, the second is taken at the rootSize that gives PLAY_PX.
+    # measures this screen; the looks are taken at the rootSize that gives PLAY_PX.
     root = 17.0
-    path, ppc = shot(b, x0, z0, root, "junk_roster_live_S1_trial")
+    path, ppc = shot(b, wins[0][0], wins[0][1], root, "junk_roster_live_S1_trial")
     if not path:
         return "UNMEASURED", ["trial capture: %s" % ppc]
     root = round(root * ppc / PLAY_PX, 2)
-    path, ppc = shot(b, x0, z0, root, "junk_roster_live_S1")
-    if not path:
-        return "UNMEASURED", ["capture: %s" % ppc]
-    EXTRA["S1"] = {"game_version": game_version(b), "picture": os.path.relpath(path, REPO), "window": [x0, z0, SHOT_W, SHOT_H],
-                   "root_size": root, "px_per_cell": round(ppc, 1), "junk_in_view": inside}
-    return "CAPTURED", ["window x %d z %d, %d x %d cells, rootSize %s, %.1f px per cell" % (x0, z0, SHOT_W, SHOT_H, root, ppc),
-                        "junk in view %d: %s" % (len(inside), ", ".join(sorted(set(inside))))]
+    looks, lines = [], []
+    for i, (x0, z0) in enumerate(wins, 1):
+        inside = sorted(d for x, z, d in pts if x0 <= x < x0 + SHOT_W and z0 <= z < z0 + SHOT_H)
+        path, ppc = shot(b, x0, z0, root, "junk_roster_live_S1_%d" % i)
+        if not path:
+            return "UNMEASURED", lines + ["capture %d: %s" % (i, ppc)]
+        looks.append({"picture": os.path.relpath(path, REPO), "window": [x0, z0, SHOT_W, SHOT_H], "px_per_cell": round(ppc, 1),
+                      "junk_in_view": inside})
+        lines.append("look %d: window x %d z %d, %d x %d cells, %.1f px per cell, junk in view %d: %s"
+                     % (i, x0, z0, SHOT_W, SHOT_H, ppc, len(inside), ", ".join(sorted(set(inside)))))
+    EXTRA["S1"] = {"game_version": game_version(b), "root_size": root, "looks": looks}
+    return "CAPTURED", ["rootSize %s" % root] + lines
 
 
 def a2(b):
@@ -257,6 +274,11 @@ def selftest():
     got_n = sum(1 for x, z in pts if win[0] <= x < win[0] + 12 and win[1] <= z < win[1] + 8)
     print("%s  the play-zoom window holds the densest cluster (got %s, %d things)" % ("ok  " if got_n == 5 else "FAIL", win, got_n))
     bad += got_n != 5
+    pts3 = [(10, 10, "a")] * 4 + [(100, 100, "b")] * 3 + [(200, 10, "c")] * 2 + [(300, 300, "d")]
+    wins = look_windows(pts3, 12, 8, 3)
+    got3 = [sorted({d for x, z, d in pts3 if w[0] <= x < w[0] + 12 and w[1] <= z < w[1] + 8}) for w in wins]
+    print("%s  three windows, densest first, none twice (got %s)" % ("ok  " if got3 == [["a"], ["b"], ["c"]] else "FAIL", got3))
+    bad += got3 != [["a"], ["b"], ["c"]]
     wd = sorted(wreck_defs())
     rows = [{"def": "Wall", "x": 10 + i, "z": 10} for i in range(12)] + [{"def": wd[0], "x": 100 + i, "z": 100} for i in range(3)]
     pts = look_points(rows)
