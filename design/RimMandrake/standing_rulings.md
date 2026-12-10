@@ -17,6 +17,10 @@
 - Write only state-independent prose inside `## north star` (for example, never write "binds nothing until validated").
 - When text inside a hashed `## north star` section is false, correct it and re-validate in the same sitting. Re-validate on the user's word or as the Conductor's recorded act (`design/RimMandrake/delegation_policy.md` §2). Never leave false text standing to protect a hash.
 - `modcheck/cli.py validate <Mod>` requires both `state:` and `validated-hash:` header lines (blank values are valid) and refuses any section that parses to zero bars. Omit `--owner-said` for a dry run that writes nothing.
+- The north-star `GREEN-MIN` and `GREEN-FULL` acceptance levels are retired for all mod work. The Maturation Pipeline report cards, each mod's `design/concepts/<Mod>/version/live_plan.md` and `maturation.py live-row` replace both levels. Write no new criterion at `GREEN-MIN` or `GREEN-FULL`.
+- Drop as stale an open mod ticket whose only owed criteria are `GREEN-MIN` or `GREEN-FULL`, and keep its `validation.py` on `main` for later report-card work. Leave a ticket of a mod on the user's hold, and a ticket with an owner block, until the hold or block lifts.
+- Keep a ticket that also owes other criteria open for those criteria; the retired level no longer blocks it. Keep a non-mod integration ticket that owes `GREEN-FULL` under its integration-phase or owner block.
+- Keep `GREEN-MIN` and `GREEN-FULL` readable in `src/RimMandrake/rimflow/model.py`, so that old ledger events replay.
 - Scope: mods validated through `modcheck/cli.py validate` (`## north star` sections).
 - Checked by: `src/RimMandrake/Utils/modcheck/cli.py`.
 - Root line: `CLAUDE.md` §Where the full text lives.
