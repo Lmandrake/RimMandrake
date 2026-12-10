@@ -1,0 +1,40 @@
+{
+  "sheet": "coldstorage_ladder_current_home_20261210_sheet_2026-12-10.html",
+  "looked_by": "seat:BENCH",
+  "when": "2026-12-10T12:28:42-0800",
+  "caught": "Refused all 13 original renders; repaired six redraw facings, crock rotation/tint, oversized shelf draw sizes, and building-row copy. Runtime picks and notes persist; no broken images. Only accepted sets remain.",
+  "criteria": [
+    "renders, and is recognisable as the named thing",
+    "every candidate in a question depicts the same object",
+    "coupled states are offered as sets",
+    "does not repeat a ruling he already made"
+  ],
+  "rows": {
+    "RSW_CoolingChamber": {
+      "fp": "86fed0d02d14f030",
+      "verdict": "OK",
+      "note": "Retains approved 3-facing texture set (south c15b81ea37dc, east 14c693d8a3b2, north 8f63b569afd1) and 2x2 walk-in geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current). Serving-clone rebuild checked against the same 13 approved source hashes; runtime save QA passed on a private copy."
+    },
+    "RSW_CoolingSupplyUnit": {
+      "fp": "45f491f8c5b3ea94",
+      "verdict": "OK",
+      "note": "Retains approved 3-facing texture set (south 58c287423000, east 1bd1954de26b, north 992477532e92) and 1x1 geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current). Serving-clone rebuild checked against the same 13 approved source hashes; runtime save QA passed on a private copy."
+    },
+    "RSW_CryoUnit": {
+      "fp": "34525aebd025a5bb",
+      "verdict": "OK",
+      "note": "Retains approved 3-facing texture set (south edc058d524b2, east b702f5dd33a2, north 5508625baaa5) and 1x2 / 2x1 geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current). Serving-clone rebuild checked against the same 13 approved source hashes; runtime save QA passed on a private copy."
+    },
+    "RSW_EvaporativeCrock": {
+      "fp": "90061f0ae541ba43",
+      "verdict": "FIXED",
+      "note": "Upgraded from FLAG to FIXED. Sheet preview (upright untinted terracotta, single facing sha 1ad0cdd7219f, 1x1 true scale at 512 ppc) now matches the live assembled capture (c_current/crops/RSW_EvaporativeCrock_single.png spawned rot=south|stuff=BlocksSandstone) after setting rotatable=false, drawRotated=false, and ignoreThingDrawColor=true while preserving Stony/25. All four prior sheet copy faults fixed (effect='building \u00b7 1 picture set(s)', slot='BUILDING' / 'the building placed on its footprint', canonTag='no canon-library entry for this subject \u2014 judge on its own', question.why='Selected own-art set from the completed independent texture review.'). Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' due to default ModsConfig during sheet generation, though live_defs.json and graphics.json confirm it loads live in the capture instance. Serving-clone rebuild checked against the same 13 approved source hashes; runtime save QA passed on a private copy."
+    },
+    "RSW_CoolingUnit_Wall": {
+      "fp": "7480c1b5598c52e1",
+      "verdict": "OK",
+      "note": "Retains approved 3-facing texture set (south 9c3c970d79c9, east 53eb727ade21, north fa64bf297e2c) and 1x1 inline wall geometry after relocation to RimStarWars/ColdStorage/Buildings; all local images resolve; all four previously caught copy faults (effect, BUILDING slot, canonTag, question.why) are fixed. Minor non-blocking note: column A header reads 'shipped, not loaded \u2014 ColdStorage' (confirmed loaded live in c_current). Serving-clone rebuild checked against the same 13 approved source hashes; runtime save QA passed on a private copy."
+    }
+  },
+  "dropped": []
+}

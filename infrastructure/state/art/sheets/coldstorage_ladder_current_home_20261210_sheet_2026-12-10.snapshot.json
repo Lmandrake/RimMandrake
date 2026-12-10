@@ -1,0 +1,121 @@
+{
+ "biome": "SUBJECTS_coldstorage_ladder_current_home_20261210",
+ "built": "2026-12-10T12:27:29-0800",
+ "census": "Transient/biome_ffar/coldstorage_ladder_current_home_20261210.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 15 mods \u2014 a test list): 312 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RSW_CoolingChamber": {
+   "columns": {
+    "A": {
+     "east": "14c693d8a3b2628d55c6a1bc96c9f5ab4b2e82da37bf6643a212c818def08902",
+     "north": "8f63b569afd1fa649abe6789eb00df151548961b12560d0d989a1ac04415dc27",
+     "south": "c15b81ea37dc0fe11668a20ecb32abd7d2bd392d0fdbbb43686a145b45ca33da"
+    }
+   },
+   "graphic_of": {
+    "A": "RimStarWars/ColdStorage/Buildings/RSW_CoolingChamber"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 ColdStorage"
+   },
+   "pools": [],
+   "res": "RimStarWars/ColdStorage/Buildings/RSW_CoolingChamber",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "coolingchamber"
+  },
+  "RSW_CoolingSupplyUnit": {
+   "columns": {
+    "A": {
+     "east": "1bd1954de26b8b667a07a5302b2a4f96abf464ad08056a862007bdfc6d3182b5",
+     "north": "992477532e92594b6c86ca103ea2c6d7e2414d4825c70e234c5f4b7e1d4b797f",
+     "south": "58c2874230005cf8642a52aa123b3c34bfa14a4c366f32e644d89ab409e7a5f4"
+    }
+   },
+   "graphic_of": {
+    "A": "RimStarWars/ColdStorage/Buildings/RSW_CoolingSupplyUnit"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 ColdStorage"
+   },
+   "pools": [],
+   "res": "RimStarWars/ColdStorage/Buildings/RSW_CoolingSupplyUnit",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "coolingsupplyunit"
+  },
+  "RSW_CoolingUnit_Wall": {
+   "columns": {
+    "A": {
+     "east": "53eb727ade21ad45f46b060f12e7440e103775220a8d86d20f0ea4217187ac28",
+     "north": "fa64bf297e2ccd2b32636c9a9eecd4344bc89bc9accb72aefda90be265e87b7f",
+     "south": "9c3c970d79c998438d661e3ef5d138a78267d1923eb878c7757301068a2f96ca"
+    }
+   },
+   "graphic_of": {
+    "A": "RimStarWars/ColdStorage/Buildings/RSW_CoolingUnit_Wall"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 ColdStorage"
+   },
+   "pools": [],
+   "res": "RimStarWars/ColdStorage/Buildings/RSW_CoolingUnit_Wall",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "coolingunit_wall"
+  },
+  "RSW_CryoUnit": {
+   "columns": {
+    "A": {
+     "east": "b702f5dd33a2080edc1567b21453c35166692249c4280969fd46237643206b71",
+     "north": "5508625baaa5f37df7738644098eadaa6928c4279e4398bc1c9e6763a44f9a35",
+     "south": "edc058d524b2dd339be1f91189d3f3815aae0f864d1c89c401d10cae9739bc40"
+    }
+   },
+   "graphic_of": {
+    "A": "RimStarWars/ColdStorage/Buildings/RSW_CryoUnit"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 ColdStorage"
+   },
+   "pools": [],
+   "res": "RimStarWars/ColdStorage/Buildings/RSW_CryoUnit",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "cryounit"
+  },
+  "RSW_EvaporativeCrock": {
+   "columns": {
+    "A": {
+     "single": "1ad0cdd7219fb70c8d29c68d086108dc1bb02defe45d09100fbc68d40a0c3182"
+    }
+   },
+   "graphic_of": {
+    "A": "RimStarWars/ColdStorage/Buildings/RSW_EvaporativeCrock"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 ColdStorage"
+   },
+   "pools": [],
+   "res": "RimStarWars/ColdStorage/Buildings/RSW_EvaporativeCrock",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "evaporativecrock"
+  }
+ },
+ "sheetId": "coldstorage_ladder_current_home_20261210_sheet_2026-12-10",
+ "snapshotId": "dc50cb5f31e02e6d"
+}

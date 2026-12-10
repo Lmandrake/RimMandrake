@@ -1,0 +1,252 @@
+{
+ "schema": 1,
+ "generated": "2026-12-10T12:22:43-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_coldstorage_ladder_current_home_20261210"
+ ],
+ "biomes": {
+  "SUBJECTS_coldstorage_ladder_current_home_20261210": {
+   "label": "Cold-storage ladder: own art",
+   "slug": "coldstorage_ladder_current_home_20261210",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "Cold-storage ladder: own art \u2014 game art",
+   "lead_html": "<p>Five cold-storage appliances, shown as complete facing sets at their measured game size beside a human. Use the note field for a change.</p>",
+   "rows": [
+    {
+     "key": "RSW_CoolingChamber",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "cooling chamber",
+     "defNames": [
+      "RSW_CoolingChamber"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/ColdStorage/Buildings/RSW_CoolingChamber",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_CoolingChamber"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_CoolingChamber found"
+     }
+    },
+    {
+     "key": "RSW_CoolingSupplyUnit",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "cooling supply unit",
+     "defNames": [
+      "RSW_CoolingSupplyUnit"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/ColdStorage/Buildings/RSW_CoolingSupplyUnit",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_CoolingSupplyUnit"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_CoolingSupplyUnit found"
+     }
+    },
+    {
+     "key": "RSW_CoolingUnit_Wall",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "wall cooling unit",
+     "defNames": [
+      "RSW_CoolingUnit_Wall"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/ColdStorage/Buildings/RSW_CoolingUnit_Wall",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_CoolingUnit_Wall"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_CoolingUnit_Wall found"
+     }
+    },
+    {
+     "key": "RSW_CryoUnit",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "cryo unit",
+     "defNames": [
+      "RSW_CryoUnit"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/ColdStorage/Buildings/RSW_CryoUnit",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_CryoUnit"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_CryoUnit found"
+     }
+    },
+    {
+     "key": "RSW_EvaporativeCrock",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "evaporative crock",
+     "defNames": [
+      "RSW_EvaporativeCrock"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimStarWars/ColdStorage/Buildings/RSW_EvaporativeCrock",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RSW_EvaporativeCrock"
+        ]
+       }
+      ],
+      "searched": "live def dump: RSW_EvaporativeCrock found"
+     }
+    }
+   ],
+   "question": {
+    "key": "pipeline_check",
+    "label": "Art review",
+    "explain": "One appliance per row. Each column contains the complete facing set. Add a note to request a change.",
+    "options": [
+     [
+      "keep",
+      "Use this own-art set"
+     ],
+     [
+      "should_regen",
+      "Redraw this appliance"
+     ],
+     [
+      "other",
+      "Something else (write a note)"
+     ]
+    ],
+    "rows": {
+     "RSW_CoolingChamber": {
+      "prefill": "keep",
+      "why": "Selected own-art set from the completed independent texture review."
+     },
+     "RSW_CoolingSupplyUnit": {
+      "prefill": "keep",
+      "why": "Selected own-art set from the completed independent texture review."
+     },
+     "RSW_CoolingUnit_Wall": {
+      "prefill": "keep",
+      "why": "Selected own-art set from the completed independent texture review."
+     },
+     "RSW_CryoUnit": {
+      "prefill": "keep",
+      "why": "Selected own-art set from the completed independent texture review."
+     },
+     "RSW_EvaporativeCrock": {
+      "prefill": "keep",
+      "why": "Selected own-art set from the completed independent texture review."
+     }
+    }
+   },
+   "hide_sets": [
+    "render ",
+    "history ",
+    "donor original",
+    "our deployed art"
+   ]
+  }
+ }
+}
