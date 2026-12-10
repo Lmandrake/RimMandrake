@@ -576,31 +576,6 @@
     "margins": []
    }
   },
-  "T_WIND_BURN_ROWS_OFFLINE": {
-   "id": "T_WIND_BURN_ROWS_OFFLINE",
-   "kind": "offline",
-   "stage": "4-5",
-   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
-   "observes": "sc_fire_walks_with_wind's rows driven by pyre_burn_sim.py's model of the shipped carry over the pace range and 40 seeds: the burn leans downwind at both bearings, the outer lanes stay unburnt, no lane and no strip holds more fires at once than one fire-life deep; a planted flood and a planted fire that ignores the wind are both red",
-   "reads": [
-    "src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
-    "src/RimMandrake/Pyrelands/wind_burn_live.py",
-    "src/RimMandrake/Pyrelands/pyre_burn_sim.py",
-    "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs"
-   ],
-   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
-   "runs_today": {
-    "ran": true,
-    "rc": 0,
-    "seconds": 14.88,
-    "last": "47 of 47 ok",
-    "at": "2026-12-09T21:06:37Z",
-    "result": "PASS",
-    "build": "b3547eaa6b9d19ff8a74",
-    "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
-    "margins": []
-   }
-  },
   "sc_burn_line_walks": {
    "id": "sc_burn_line_walks",
    "kind": "live_minimal",
@@ -628,36 +603,6 @@
     "chains": [
      "burn_line"
     ],
-    "by": "testq_blocks.py"
-   }
-  },
-  "sc_fire_walks_with_wind": {
-   "id": "sc_fire_walks_with_wind",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Pyrelands/wind_burn_live.py",
-   "entry": "main",
-   "observes": "at both bearings, east and the opposite (reversed) west, the burn runs further downwind than upwind of the lit line, so it turns when the wind turns; nothing burns in the outer lanes beside it, and the fires at once stay a line one fire-life deep (fire life over the carry interval), in the strip and in each lane, never a flood; black rain puts the line out",
-   "reads": [
-    "src/RimMandrake/Pyrelands/wind_burn_live.py",
-    "src/RimMandrake/Pyrelands/validation.py",
-    "design/concepts/Pyrelands/scenes.json"
-   ],
-   "command": "python.exe src/RimMandrake/Pyrelands/wind_burn_live.py",
-   "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
-   "why_full_list": null,
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_RESCUE_PYRELANDS_BLACK_RAIN_DOUSES_NEEDED_FIRE",
-   "command_note": "pyrelands tier, a Pyrelands map current, bridge held",
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in wind_burn_live.py"
-   },
-   "testq": {
-    "check": {
-     "tier": "pyrelands",
-     "build": "release"
-    },
     "by": "testq_blocks.py"
    }
   },
@@ -3198,7 +3143,6 @@
     "T_BURN_LANES",
     "T_BURN_ECOLOGY",
     "sc_burn_line_walks",
-    "sc_fire_walks_with_wind",
     "T_FRONT_ACROSS_WIND_OFFLINE"
    ],
    "held": [

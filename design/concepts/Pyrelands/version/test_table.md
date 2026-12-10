@@ -57,8 +57,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `inv_art_and_text` | record | 4-5 | RECORD_ART_SHEET, T_DEFS_OFFLINE | sc_three_skies, T_BARBSLINGER, T_TRACKS, T_REVIEW_MAP, T_FURNACE_ART_OFFLINE | all |
 | `inv_firehawk_hunt_rewards` | record | 6 | T_FH_LETTER, T_FH_CRESTFEATHER, firehawk_first_sighting_letter, firehawk_crestfeather_yield | T_FUZZ, LOOK_STAGE8 | all |
 | `ullai_cross_the_map_as_vanilla_herds` | tree | 6 | T_ULLAI_HERD_MIGRATES, sc_foreign_arrivals, T_CUT_STAYS_CUT | - | all |
-| `fire_walks_with_wind` | tree | 6 | sc_fire_walks_with_wind, T_WIND_BURN_ROWS_OFFLINE | T_BURN_ECOLOGY | all |
-| `fire_catches_and_runs` | record | 6 | T_FIRE_PACE_MODEL_OFFLINE, sc_fire_catches_and_runs | T_FUZZ, T_BURN_LANES, T_BURN_ECOLOGY, sc_burn_line_walks, sc_fire_walks_with_wind | all |
+| `fire_catches_and_runs` | record | 6 | T_FIRE_PACE_MODEL_OFFLINE, sc_fire_catches_and_runs | T_FUZZ, T_BURN_LANES, T_BURN_ECOLOGY, sc_burn_line_walks | all |
 | `roofed_grass_declines_visibly` | record | 6 | T_ROOF_WITHER_OFFLINE, sc_roofed_grass_declines | T_LINT | all |
 | `pyre_smoke_weather_chokes` | record | 6 | T_SMOKE_WEATHER_ACCEPT, sc_smoke_weather_chokes | T_DEFS_OFFLINE | all |
 | `mechanics_switch_plain_no_biome` | record | 4-5 | T_CONDITIONS_NOT_BIOME_OFFLINE, T_SETTINGS_SWEEP_OFFLINE, T_SETTINGS_SCREENS | T_SCENARIO_FIRE_DUTY, T_SCENARIO_FIRE_NO_FLEE, T_SCENARIO_BURROWER_FLEES, sc_fire_sense, sc_ashwallow, sc_burn_line_walks | all |
@@ -93,9 +92,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `T_CUT_STAYS_CUT` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_cut_stays_cut.py` | PASS 1.1s |
 | `T_ULLAI_HERD_MIGRATES` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py` | PASS 8.2s |
 | `T_ASH_PROBE_OFFLINE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_ash_probe.py` | PASS 1.6s |
-| `T_WIND_BURN_ROWS_OFFLINE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py` | PASS 18.2s |
 | `sc_burn_line_walks` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: burn_line | live: this run is offline only; entry exists in validation.py |
-| `sc_fire_walks_with_wind` | live_minimal | 6 | `src/RimMandrake/Pyrelands/wind_burn_live.py` :: main | live: this run is offline only; entry exists in wind_burn_live.py |
 | `sc_ash_watered` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: ash_fertility_watered | live: this run is offline only; entry exists in validation.py |
 | `sc_burn_compounds` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: fresh_burn_bonus | live: this run is offline only; entry exists in validation.py |
 | `sc_grass_regreens` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: embergrass_regrow | live: this run is offline only; entry exists in validation.py |

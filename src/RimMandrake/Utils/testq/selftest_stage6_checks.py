@@ -726,7 +726,15 @@ def t_the_wind_burn_scene_goes_to_the_lane():
     first lane run (J20261210T101143Z-90cb02) lit its strips on a quicktest map of RM_TheRot and read FAIL 6 of 11. The
     site is swept: the regenerated Pyrelands map held hostile insects (J20261210T113915Z-6ed184, site not usable)."""
     tid = "sc_fire_walks_with_wind"
-    spec = TABLES["Pyrelands"]["tt"]["tests"][tid]
+    # the entry as it stood in Pyrelands' table (0.3.0 removed it on 2026-12-10: its bar moved to Ignition); the route of an
+    # exit-code scene on a swept biome map is what this guards, so the spec is held here, not read from the live table
+    spec = TABLES["Pyrelands"]["tt"]["tests"].get(tid) or {
+        "id": tid, "kind": "live_minimal", "stage": "6", "file": "src/RimMandrake/Pyrelands/wind_burn_live.py", "entry": "main",
+        "reads": ["src/RimMandrake/Pyrelands/wind_burn_live.py", "src/RimMandrake/Pyrelands/validation.py",
+                  "design/concepts/Pyrelands/scenes.json"],
+        "command": "python.exe src/RimMandrake/Pyrelands/wind_burn_live.py", "entry_exists": True,
+        "command_note": "pyrelands tier, a Pyrelands map current, bridge held",
+        "testq": {"check": {"tier": "pyrelands", "build": "release"}, "by": "testq_blocks.py"}}
     r, why = SC.route("Pyrelands", tid, spec)
     check(isinstance(r, dict) and r.get("read") == "exit012" and r.get("tier") == "pyrelands"
           and r.get("steps") == ["python.exe -u src/RimMandrake/Pyrelands/wind_burn_live.py"]
