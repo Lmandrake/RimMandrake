@@ -12,12 +12,15 @@ Promises, on a temporary source folder and a temporary target folder (no Drive, 
 6 an unset config variable fails by its name (exit 2), never a fallback path
 7 the PowerShell route: Windows-path dispatch, target reading with names, unreachable handling, and copy success/failure (fake powershell + wslpath)
 """
+import contextlib
+import io
 import os
 import shlex
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -142,6 +145,35 @@ with tempfile.TemporaryDirectory() as td:
     rc, out = run({**ps_env, "RM_STATUS_MIRROR_POWERSHELL": str(fake_fail)}, cwd=str(td))
     check(rc == 1 and "copy failed" in out and "disk full" in out,
           "7e powershell copy failure exits 1 and reports error")
+
+    real_run = subprocess.run
+    def wslpath_timeout(argv, **kw):
+        if argv and argv[0] == "wslpath":
+            raise subprocess.TimeoutExpired(argv, kw.get("timeout", 30))
+        return real_run(argv, **kw)
+    buf = io.StringIO()
+    with patch.dict(os.environ, {**ps_env, "RM_STATUS_MIRROR_POWERSHELL": str(fake_ok)}, clear=False), \
+            patch.object(SM.subprocess, "run", side_effect=wslpath_timeout), \
+            contextlib.redirect_stdout(buf):
+        try:
+            rc = SM.main()
+            threw = None
+        except Exception as e:
+            rc, threw = None, e
+    out = buf.getvalue()
+    check(threw is None and rc == 1 and "copy failed" in out and "wslpath" in out,
+          "7f wslpath timeout exits 1 with copy failed instead of unhandled TimeoutExpired")
+
+    badbin = td / "badbin"
+    badbin.mkdir()
+    bad_wslpath = badbin / "wslpath"
+    bad_wslpath.write_text("#!/bin/sh\necho 'wslpath: bad path' >&2; exit 1\n")
+    bad_wslpath.chmod(0o755)
+    put_log.unlink(missing_ok=True)
+    rc, out = run({**ps_env, "PATH": f"{badbin}:{os.environ.get('PATH', '')}",
+                   "RM_STATUS_MIRROR_POWERSHELL": str(fake_ok)}, cwd=str(td))
+    check(rc == 1 and "copy failed" in out and "wslpath" in out and "bad path" in out and not put_log.exists(),
+          "7g wslpath non-zero exit fails cleanly with exit 1 without invoking Copy-Item")
 
 print("FAILED: %d" % len(FAILS) if FAILS else "ALL PASS")
 sys.exit(1 if FAILS else 0)

@@ -104,8 +104,15 @@ class PowershellTarget:
     def put(self, pairs):
         parts = ["$ErrorActionPreference='Stop'", "$t=%s" % _q(self.folder)]
         for name, src in pairs:
-            w = subprocess.run(["wslpath", "-w", src], capture_output=True, text=True,
-                               timeout=30).stdout.strip()  # budget: danger=a hung wslpath holds the one-minute mirror unit
+            try:
+                wr = subprocess.run(["wslpath", "-w", src], capture_output=True, text=True,
+                                    timeout=30, stdin=subprocess.DEVNULL)  # budget: danger=a hung wslpath holds the one-minute mirror unit
+            except subprocess.TimeoutExpired as e:
+                raise OSError("wslpath timed out: %s" % e)
+            w = (wr.stdout or "").strip()
+            if wr.returncode != 0 or not w:
+                detail = " ".join((wr.stderr or wr.stdout or "").split())
+                raise OSError("wslpath failed (exit %s): %s" % (wr.returncode, detail or src))
             parts.append("Copy-Item -LiteralPath %s -Destination (Join-Path $t %s) -Force" % (_q(w), _q(name)))
         r = self._run("; ".join(parts))
         if r.returncode != 0:

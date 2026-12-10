@@ -120,6 +120,21 @@ class CodexRunnerTests(unittest.TestCase):
         self.assertIn("usage limit", str(c.exception))
         self.assertIn("usage limit", RL.codex_stop({"runner": "codex"}, r) or "")
 
+    def test_probe_non_allowance_exit_is_refusal_not_hold(self):
+        """Only gpt_consult exit 21 (ALLOWANCE) is AtLine; any other non-zero exit from codex_probe is a plain
+        Refused ('probe failed') and reads UNMEASURED, never holding the Codex lane as at-limit."""
+        said = subprocess.CompletedProcess([], 1, "", "auth error")
+        with patch.object(AR.subprocess, "run", return_value=said), \
+                patch.object(AR, "_read_meter", side_effect=self.stale):
+            with self.assertRaises(AR.Refused) as c:
+                AR.quota_gate()
+            r = RL.codex_reading()
+        self.assertNotIsInstance(c.exception, AR.AtLine)
+        self.assertIn("probe failed", str(c.exception))
+        self.assertIn("auth error", str(c.exception))
+        self.assertEqual(r["state"], "UNMEASURED")
+        self.assertIsNone(RL.codex_stop({"runner": "codex"}, r))
+
     def test_stale_probe_timeout_refuses_naming_probe(self):
         reader, _ = self.seq(self.stale())
         def slow():
