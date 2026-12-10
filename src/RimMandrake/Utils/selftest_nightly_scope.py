@@ -290,7 +290,8 @@ G = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=f
 os.makedirs(O)
 subprocess.run(G + ["init", "-q", "-b", "main", O], check=True)
 put(O, "a.txt", "one\n")
-subprocess.run(G + ["-C", O, "add", "a.txt"], check=True)
+put(O, ".gitignore", "generated.py\n")
+subprocess.run(G + ["-C", O, "add", "a.txt", ".gitignore"], check=True)
 subprocess.run(G + ["-C", O, "commit", "-q", "-m", "one"], check=True)
 CL = os.path.join(TMP, "nightly_clone")
 check("7 the clean clone is made from origin", NS.refresh_clone(CL, O) is None
@@ -299,9 +300,12 @@ put(O, "a.txt", "two\n")
 subprocess.run(G + ["-C", O, "commit", "-q", "-am", "two"], check=True)
 put(CL, "a.txt", "local edit\n")
 put(CL, "stray.txt", "left by a test\n")
+put(CL, "generated.py", "# stale module left by a test\n")
 check("7 a refresh lands on origin/main exactly: local edits and strays gone",
       NS.refresh_clone(CL, O) is None and open(os.path.join(CL, "a.txt")).read() == "two\n"
       and not os.path.exists(os.path.join(CL, "stray.txt")))
+check("7 refresh removes ignored generated modules before the next sweep",
+      not os.path.exists(os.path.join(CL, "generated.py")))
 seen = {}
 rc = NS.run(C, clone=CL, origin=O, out=buf,
             runner=lambda argv, **kw: (seen.update(argv=argv, **kw), subprocess.CompletedProcess(argv, 0))[1])

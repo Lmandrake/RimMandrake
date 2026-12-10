@@ -119,7 +119,7 @@ def refresh_clone(clone, origin):
         if r.returncode:
             return "git clone: %s" % r.stderr.strip()
     for a in (("fetch", "-q", "origin", "main"), ("checkout", "-q", "-f", "-B", "main", "origin/main"),
-              ("clean", "-q", "-fd")):
+              ("clean", "-q", "-fdx")):
         r = _git(clone, *a)
         if r.returncode:
             return "git %s: %s" % (a[0], r.stderr.strip())
