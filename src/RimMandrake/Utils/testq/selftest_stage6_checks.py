@@ -692,6 +692,17 @@ def t_a_passed_guard_stands_on_the_one_relation():
     check(r.returncode == 0, "a-passed-guard-stands-on-the-one-relation (selftest_guard_relation.py): %s" % r.stdout[-200:])
 
 
+def t_the_wind_burn_scene_goes_to_the_lane():
+    """OPS_INGAME_VISIT_NO_PROGRESS_FYQL: Pyrelands' sc_fire_walks_with_wind (wind_burn_live.py) was the one check of its 42
+    with no route, so its visit waited hours for an Arch Claude driver. It is read by its exit code (exit012): a crash,
+    a site too small for its strips included, is UNMEASURED, never a FAIL."""
+    spec = TABLES["Pyrelands"]["tt"]["tests"]["sc_fire_walks_with_wind"]
+    r, why = SC.route("Pyrelands", "sc_fire_walks_with_wind", spec)
+    check(isinstance(r, dict) and r.get("read") == "exit012" and r.get("tier") == "pyrelands"
+          and r.get("steps") == ["python.exe -u src/RimMandrake/Pyrelands/wind_burn_live.py"],
+          "the-wind-burn-scene-goes-to-the-lane: one exit-code run on the pyrelands tier (read %s, why %s)" % (r, why))
+
+
 def main():
     if "--mutants" in sys.argv:
         return mutants()
@@ -702,7 +713,7 @@ def main():
               t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time, t_a_visit_row_is_written_once,
               t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,
-              t_a_passed_guard_stands_on_the_one_relation):
+              t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane):
         t()
     shutil.rmtree(TMP, ignore_errors=True)
     print("selftest_stage6_checks: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))

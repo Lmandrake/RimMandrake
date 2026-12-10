@@ -623,13 +623,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition.",
    "testq": {
     "chains": [
      "burn_line"
     ],
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition."
+   }
   },
   "sc_fire_walks_with_wind": {
    "id": "sc_fire_walks_with_wind",
@@ -652,6 +652,13 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in wind_burn_live.py"
+   },
+   "testq": {
+    "check": {
+     "tier": "pyrelands",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_ash_watered": {
@@ -704,13 +711,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "changed_in_0_3_0": "0.3.0: runs on joint list reading Ignition's burn record.",
    "testq": {
     "chains": [
      "fresh_burn_bonus"
     ],
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "0.3.0: runs on joint list reading Ignition's burn record."
+   }
   },
   "sc_grass_regreens": {
    "id": "sc_grass_regreens",
@@ -818,13 +825,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition's ash and charred paint.",
    "testq": {
     "chains": [
      "ruins"
     ],
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition's ash and charred paint."
+   }
   },
   "sc_firehawk": {
    "id": "sc_firehawk",
@@ -959,14 +966,14 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "cheaper_why": "The five clauses are one forced-weather sequence on one pad at noon: each sky (cinderfall, ash fall, black rain) is forced once and read once, and the lightning count and the black-rain wash are read under the same forced skies. Five scenes would load the site five times and force each sky again to read the same pad; one scene of about 11 minutes (visit 1, 2026-11-29, ArchSmall: 659 s) is the cheaper test of the same bar.",
+   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition's ash and black rain washout.",
    "testq": {
     "chains": [
      "cinderfall"
     ],
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "The five clauses are one forced-weather sequence on one pad at noon: each sky (cinderfall, ash fall, black rain) is forced once and read once, and the lightning count and the black-rain wash are read under the same forced skies. Five scenes would load the site five times and force each sky again to read the same pad; one scene of about 11 minutes (visit 1, 2026-11-29, ArchSmall: 659 s) is the cheaper test of the same bar.",
-   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition's ash and black rain washout."
+   }
   },
   "sc_no_rain": {
    "id": "sc_no_rain",
@@ -1166,13 +1173,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition's ash layer.",
    "testq": {
     "chains": [
      "fire_tick_effects"
     ],
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition's ash layer."
+   }
   },
   "sc_flamefang_venom": {
    "id": "sc_flamefang_venom",
@@ -1427,13 +1434,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "cheaper_why": "The claim is that an unrefrigerated stack of the yield rots away on its own clock at the biome's heat: CompRottable's progress at the room's live ~55 C is the game's, and the yield's daysToRotStart is 4, so a scene that sees the stack spoil plays past 4 game days; a shorter advance reads only part of the rot and an offline read of the def does not show the live temperature's effect. It decides no bar (record.json cites it); it is not rerun while a row of this build stands (visit 1, 2026-11-29: PASS on ArchBig, 582 s).",
    "testq": {
     "chains": [
      "scorchfruit_spoils"
     ],
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "The claim is that an unrefrigerated stack of the yield rots away on its own clock at the biome's heat: CompRottable's progress at the room's live ~55 C is the game's, and the yield's daysToRotStart is 4, so a scene that sees the stack spoil plays past 4 game days; a shorter advance reads only part of the rot and an offline read of the def does not show the live temperature's effect. It decides no bar (record.json cites it); it is not rerun while a row of this build stands (visit 1, 2026-11-29: PASS on ArchBig, 582 s)."
+   }
   },
   "P_furnace_room": {
    "id": "P_furnace_room",
@@ -1820,13 +1827,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition; old Pyrelands-only fire rows are void.",
    "testq": {
     "chains": [
      "fire_catches_and_runs"
     ],
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition; old Pyrelands-only fire rows are void."
+   }
   },
   "T_ROOF_WITHER_OFFLINE": {
    "id": "T_ROOF_WITHER_OFFLINE",
@@ -1960,13 +1967,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "changed_in_0_3_0": "0.3.0: runs on the joint list with Ignition; the chain was rewritten to Ignition's harm (SELFTEST_FIX_PYRELANDS_SMOKE_WEATHER_LIVE_RIXS): RM_SmokeInhalation beside RM_EyeSting, the closed clean room shelter, the sealed mask, Ignition's wind fixture; visible smoke banks are the judge's look at the captures; an open doorway letting the banks in is decided by Ignition's sc_plumes (bank_reaches_doorway), not here.",
    "testq": {
     "chains": [
      "smoke_weather_chokes"
     ],
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "0.3.0: runs on the joint list with Ignition; the chain was rewritten to Ignition's harm (SELFTEST_FIX_PYRELANDS_SMOKE_WEATHER_LIVE_RIXS): RM_SmokeInhalation beside RM_EyeSting, the closed clean room shelter, the sealed mask, Ignition's wind fixture; visible smoke banks are the judge's look at the captures; an open doorway letting the banks in is decided by Ignition's sc_plumes (bank_reaches_doorway), not here."
+   }
   },
   "T_CONDITIONS_NOT_BIOME_OFFLINE": {
    "id": "T_CONDITIONS_NOT_BIOME_OFFLINE",
@@ -2083,13 +2090,13 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
+   "changed_in_0_3_0": "0.3.0: runs on joint list checking ordinary ash readability and HIS-3 very-deep-ash hiding.",
    "testq": {
     "chains": [
      "grass_seen_under_ash"
     ],
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "0.3.0: runs on joint list checking ordinary ash readability and HIS-3 very-deep-ash hiding."
+   }
   },
   "T_GRASS_HIDE_DEPTH_OFFLINE": {
    "id": "T_GRASS_HIDE_DEPTH_OFFLINE",

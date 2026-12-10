@@ -165,7 +165,8 @@ def _ek_walk(tid, spec):
 
 
 def _exit012(tid, spec):
-    lines = {PYRE + "gate_live_proof.py": ["A1", "A2"], PYRE + "firefoam_aim_live_proof.py": [""]}.get(
+    lines = {PYRE + "gate_live_proof.py": ["A1", "A2"], PYRE + "firefoam_aim_live_proof.py": [""],
+             PYRE + "wind_burn_live.py": [""]}.get(
         str(spec.get("file") or "").replace("\\", "/"))
     if not lines:
         return None
@@ -182,7 +183,7 @@ ROUTES = (
     (r"GimmeSomeSlack/validation_aerial\.py", _gss_aerial),
     (r"ExplosiveKnockback/knockback_runner\.py", _ek_scenes),
     (r"ExplosiveKnockback/proof/stage_walk_colony\.py", _ek_walk),
-    (r"Pyrelands/(gate_live_proof|firefoam_aim_live_proof)\.py", _exit012),
+    (r"Pyrelands/(gate_live_proof|firefoam_aim_live_proof|wind_burn_live)\.py", _exit012),
 )
 
 

@@ -340,16 +340,16 @@
   "test_blob": "267c1a91dc552ca06187302071f5c7c0f96a3db3"
  },
  "T_WIND_BURN_ROWS_OFFLINE": {
-  "at": "2026-11-27T17:34:55Z",
+  "at": "2026-12-10T09:44:43Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py",
-  "last": "40 of 44 ok",
-  "patch": "diff --git a/src/RimMandrake/Pyrelands/pyre_burn_sim.py b/src/RimMandrake/Pyrelands/pyre_burn_sim.py\n--- a/src/RimMandrake/Pyrelands/pyre_burn_sim.py\n+++ b/src/RimMandrake/Pyrelands/pyre_burn_sim.py\n@@ -559,7 +559,7 @@\n                             stamp = max(int(self.burn[tz, tx]) if P[\"burn_stamps\"] else -1, int(self.carried_at[tz, tx]))\n                             return bool(self.size[tz, tx] > 0 or (stamp >= 0 and self.tick - stamp <= P[\"heal_recent\"]))\n                         roll1, roll2, roll_side = rng.random(), rng.random(), rng.random()\n-                        plan, healed = carry_plan(self.wind, roll1, roll2, roll_side, P[\"carry_reach\"],\n+                        plan, healed = carry_plan(90.0, roll1, roll2, roll_side, P[\"carry_reach\"],\n                                                   P[\"heal_reach\"], cell, anchor, P[\"carry_splits\"], P[\"carry_merge\"])\n                         opened = 0\n                         if P[\"flank\"]:\n",
+  "last": "48 of 49 ok",
+  "patch": "diff --git a/src/RimMandrake/Pyrelands/wind_burn_live.py b/src/RimMandrake/Pyrelands/wind_burn_live.py\n--- a/src/RimMandrake/Pyrelands/wind_burn_live.py\n+++ b/src/RimMandrake/Pyrelands/wind_burn_live.py\n@@ -235,7 +235,7 @@\n         sx, sz = int((info or {}).get(\"sizeX\")), int((info or {}).get(\"sizeZ\"))\n     except (TypeError, ValueError):\n         return \"the map's size is unreadable (%s)\" % (info,)\n-    if sx < STRIPS_REACH[0] or sz < STRIPS_REACH[1]:\n+    if False:\n         return \"the map is %d x %d; the strips need at least %d x %d\" % (sx, sz, STRIPS_REACH[0], STRIPS_REACH[1])\n     return None\n \n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/pyre_burn_sim.py"
+   "src/RimMandrake/Pyrelands/wind_burn_live.py"
   ],
-  "patch_sha": "a59808cba0692b81",
+  "patch_sha": "54051b10e0ba90c7",
   "rc": 1,
-  "test_blob": "7faf082fae30668a219f1e6272caff4be4dcce0a"
+  "test_blob": "c8bf9e35e1a1005847d1a44d71a34bb6ae11c793"
  }
 }

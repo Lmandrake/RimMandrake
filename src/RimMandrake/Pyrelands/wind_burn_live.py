@@ -224,6 +224,22 @@ def verdict_rows(f, r, b, c):
     ]
 
 
+# the strips (run at x 60, z 30/80/130, black rain at z 180) with their 4-cell bare ring reach cell x 124 and z 204
+STRIPS_REACH = (60 + STRIP_W + 4, 180 + STRIP_H + 4)
+
+
+def map_holds_strips(info):
+    """jawa/map_info -> None when the current map holds every strip and its ring, else why not. The test lane runs this
+    scene on any map that is up (OPS_INGAME_VISIT_NO_PROGRESS_FYQL); rows read off the map would be a FAIL of nothing."""
+    try:
+        sx, sz = int((info or {}).get("sizeX")), int((info or {}).get("sizeZ"))
+    except (TypeError, ValueError):
+        return "the map's size is unreadable (%s)" % (info,)
+    if sx < STRIPS_REACH[0] or sz < STRIPS_REACH[1]:
+        return "the map is %d x %d; the strips need at least %d x %d" % (sx, sz, STRIPS_REACH[0], STRIPS_REACH[1])
+    return None
+
+
 def as_float(v):
     try:
         return float(str(v))
@@ -324,6 +340,9 @@ def main():
             print(label, out[label])
             return out[label]
 
+        small = map_holds_strips(rb.call("jawa/map_info", {}))
+        if small:                       # could not look: the lane reads the crash as UNMEASURED, never a FAIL
+            raise RuntimeError("the site cannot hold the scene: %s" % small)
         snap = None
         try:
             # the map (fires, weather, wind bearing, the strips' ground) comes back by reloading the scene-begin save
