@@ -1,0 +1,7 @@
+# Game: RimMandrake.Biomes deployed at the proof sha (BiomesShell DLL + the biome members with their 4b atlases in
+# Textures/World/Decals/, RM_BlueDesert's a 1024x1024 4x4 atlas), the pyrelands tier (all five DLC), any disposable
+# world loaded (Playing) with the world view shown. The proof paints 6 flat land tiles RM_BlueDesert, judges the decals
+# at altitude 300 and 900, and puts the tiles back. It reads the new atlas through RM_WorldDecals.Probe (grid 4 from
+# 1024 px) and the glyphs built on the painted tiles. The owner's look at every biome is the item's routed review part.
+live-tier: pyrelands
+live-proof A1: python3 src/RimMandrake/BiomesShell/prove_world_decals_live.py --stage
