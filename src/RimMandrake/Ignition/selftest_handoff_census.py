@@ -67,6 +67,12 @@ EFFECTS = [
 # A second producer under ANY name (judge look LOOK-Ignition-blind_round-1, sealed refusal each_effect_once on 37c47ab373:
 # Explosive Knockback throwing vanilla smoke on every blast, a second Pyrelands smoke-lung hediff under a new defName and
 # Ignition showing one blast's smoke twice all read PASS, because a producer was known only by its old identifier).
+# Judge look LOOK-Ignition-blind_round-1-04c381 (sealed refusal each_effect_once on 196ae03b64): a Pyrelands hediff cutting
+# Breathing named 'ash cough', an Explosive Knockback pawn-overlay hediff named 'grimy' and Explosive Knockback fetching the
+# vanilla Smoke fleck by DefDatabase<FleckDef>.GetNamed("Smoke") still read PASS, because a lung condition and pawn soot
+# were known only by words in their names. So a hediff now counts by what it does: one that lowers Breathing is a lung
+# condition, one that draws on the pawn (renderNodeProperties) is pawn soot; and the vanilla smoke fleck counts however it
+# is fetched. selftest_handoff_census_any_name.py plants all three.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
@@ -74,6 +80,8 @@ EFFECTS = [
 PRODUCER_APIS = {
     "blast smoke": [
         ("ExplosiveKnockback", "cs", r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"),
+        # the same vanilla smoke fleck or mote fetched by its defName
+        ("ExplosiveKnockback", "cs", r"DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke)\""),
         ("ExplosiveKnockback", "def", r"(?i)<defName>[^<]*smoke[^<]*</defName>"),
     ],
     "blast soot on walls, doors, furniture and floors": [
@@ -81,12 +89,16 @@ PRODUCER_APIS = {
     ],
     "blast soot on pawns": [
         ("ExplosiveKnockback", "def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(soot|blacken|smudge|charred)"),
+        # whatever its name: a hediff that draws on the pawn's body is a visible blackening
+        ("ExplosiveKnockback", "def", r"<HediffDef\b[\s\S]*<renderNodeProperties>"),
     ],
     "ash on burned ground": [
         ("Pyrelands", "cs", r"ThingDefOf\.Filth_Ash\b|\"Filth_Ash\""),
     ],
     "lung condition from smoke": [
         ("Pyrelands", "def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(smoke|lung|inhal|chok|breath)"),
+        # whatever its name: a hediff that lowers Breathing is a lung condition
+        ("Pyrelands", "def", r"<HediffDef\b[\s\S]*<capacity>\s*Breathing\s*</capacity>"),
     ],
     "order to light a fire": [
         ("MandrakePatches", "cs", r"\bFloatMenuOptionProvider\b|\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\("),

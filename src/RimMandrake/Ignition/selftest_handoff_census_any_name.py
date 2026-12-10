@@ -6,7 +6,12 @@ once, one ash on burned ground, one lung condition on a colonist in smoke, one o
 over a large fire." Judge look LOOK-Ignition-blind_round-1 (sealed refusal each_effect_once, 37c47ab373): the census
 (selftest_handoff_census.py) knew a second producer only by its old identifier, so Explosive Knockback throwing vanilla
 smoke on every blast, a second Pyrelands smoke-lung hediff under a new defName, and Ignition showing one blast's smoke
-twice all read "HANDOFF_CENSUS: PASS".
+twice all read "HANDOFF_CENSUS: PASS". Judge look LOOK-Ignition-blind_round-1-04c381 (sealed refusal each_effect_once,
+196ae03b64): the census still matched those producers by name, so three more read PASS: a Pyrelands hediff that cuts
+Breathing under a name with no smoke word ('ash cough'), an Explosive Knockback hediff that draws a pawn overlay under a
+name with no soot word ('grimy'), and Explosive Knockback fetching the vanilla Smoke fleck by name
+(DefDatabase<FleckDef>.GetNamed("Smoke")). The last three plants (PYRE_ASH_COUGH, EK_GRIME_OVERLAY, EK_SMOKE_BY_NAME) are
+those three.
 
 This test copies the .cs and .xml files of the five mods the census reads to a scratch folder (the tree is never edited),
 plants one second producer per effect under a new name, and runs the census on the copy (--mods). Green: the unplanted
@@ -66,6 +71,23 @@ PLANTS = [
     ("IGN_SMOKE_TWICE", "blast smoke", "Ignition/Source/Game/Blast.cs",
      "            ShowBlastSmoke(n);\n            return true;",
      "            ShowBlastSmoke(n);\n            ShowBlastSmoke(n);\n            return true;"),
+    ("PYRE_ASH_COUGH", "lung condition from smoke", "Pyrelands/Defs/HediffDefs/RM_PyrelandsAshCough.xml",
+     None,
+     "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<Defs>\n  <HediffDef>\n    <defName>RM_FE_AshCough</defName>\n"
+     "    <label>ash cough</label>\n    <hediffClass>HediffWithComps</hediffClass>\n    <stages>\n      <li>\n"
+     "        <capMods>\n          <li><capacity>Breathing</capacity><offset>-0.15</offset></li>\n        </capMods>\n"
+     "      </li>\n    </stages>\n  </HediffDef>\n</Defs>\n"),
+    ("EK_GRIME_OVERLAY", "blast soot on pawns", "ExplosiveKnockback/Defs/HediffDefs/RM_Knockback_Grime.xml",
+     None,
+     "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<Defs>\n  <HediffDef>\n    <defName>RM_KnockbackGrime</defName>\n"
+     "    <label>grimy</label>\n    <hediffClass>HediffWithComps</hediffClass>\n    <isBad>false</isBad>\n"
+     "    <renderNodeProperties>\n      <li Class=\"PawnRenderNodeProperties_Overlay\">\n"
+     "        <overlayLayer>Body</overlayLayer>\n      </li>\n    </renderNodeProperties>\n  </HediffDef>\n</Defs>\n"),
+    ("EK_SMOKE_BY_NAME", "blast smoke", "ExplosiveKnockback/Source/RM_KnockbackShow.cs",
+     "            bool current = map == Find.CurrentMap;\n",
+     "            bool current = map == Find.CurrentMap;\n"
+     "            FleckDef puff = DefDatabase<FleckDef>.GetNamed(\"Smoke\");\n"
+     "            for (int i = 0; i < 6; i++) map.flecks.CreateFleck(FleckMaker.GetDataStatic(pos, map, puff, 2.5f));\n"),
 ]
 
 
