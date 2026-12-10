@@ -381,7 +381,10 @@ def t_blind_roles_get_none():
                                      skip_launch_checks=skip_launch_checks, env=env, resume=(resume_session, projects),
                                      extra=extra)
 
-        with patch.dict(os.environ, RM_DISPATCHER_STATE=state), patch.object(LOC, "CONDUCTOR_PROJECTS", projects), \
+        journal = os.path.join(d, "route_journal.jsonl")
+        with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state, "RM_ROUTE_JOURNAL": journal,
+                                     "RM_PICKED_ACCOUNT": ""}), \
+                patch.object(LOC, "CONDUCTOR_PROJECTS", projects), \
                 patch.object(DH, "read_item", return_value={"notes": [progress]}), patch.object(DH, "launch", launch), \
                 patch.object(DH, "clone_holders", return_value=[]), patch.object(DH, "launch_argv", return_value=[]), \
                 patch.object(control, "launch_unit", return_value=subprocess.CompletedProcess([], 0)):
