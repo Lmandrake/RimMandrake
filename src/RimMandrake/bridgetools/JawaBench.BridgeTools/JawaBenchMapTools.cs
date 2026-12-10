@@ -2481,12 +2481,14 @@ namespace JawaBench.BridgeTools
                     catch (Exception ex) { bridgeCheckError = ex.GetType().Name + ": " + ex.Message; return false; }
                 };
 
+                bool bridgeMode = M == "bridge";
                 foreach (var pair in new[] { new { c = A, which = "from" }, new { c = B, which = "to" } })
                 {
                     if (GenConstruct.CanBuildOnTerrain(td, pair.c, map, Rot4.North)) continue;
                     var terr = pair.c.GetTerrain(map);
                     bridgeCheckError = null;
                     bool br = isBridgeable(pair.c);
+                    if (bridgeMode && br) continue;
                     return Fail("The " + pair.which.ToUpperInvariant() + " cell itself cannot hold '" + td.defName +
                         "'. Terrain there is '" + (terr != null ? terr.defName : "?") + "'" +
                         (td.terrainAffordanceNeeded != null ? ", which does not provide the '" + td.terrainAffordanceNeeded.defName + "' affordance it needs" : "") +
@@ -2502,7 +2504,6 @@ namespace JawaBench.BridgeTools
                 // overloads differ and the compiler will not coerce between them.
                 // In bridge mode a Bridgeable cell counts as passable, because we can make
                 // it placeable before laying anything.
-                bool bridgeMode = (mode ?? "").Trim().Equals("bridge", StringComparison.OrdinalIgnoreCase);
                 Predicate<IntVec3> placeable = c =>
                     c.InBounds(map) && (GenConstruct.CanBuildOnTerrain(td, c, map, Rot4.North)
                                         || (bridgeMode && isBridgeable(c)));
