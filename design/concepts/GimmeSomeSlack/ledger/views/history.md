@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":33211,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":1643,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=d5b719fcdc254ee51f342f38f9bfbc4c30588e8ba2d119b0af7aa371b191ab66 -->
-# GimmeSomeSlack — mod ledger history (767 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":33904,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":1643,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=d840daa6a8d477831bc995325dd000982dc83f95072d4fbb046ba0800c77ded8 -->
+# GimmeSomeSlack — mod ledger history (769 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -768,3 +768,5 @@
 - 2026-12-10T09:33:08Z HOLDER.run-1796893471#2 lease.renew lease v0.4.0: 
 - 2026-12-10T09:53:10Z HOLDER.run-1796893471#3 lease.renew lease v0.4.0: 
 - 2026-12-10T10:02:17Z HOLDER.run-1796893471#4 session.checkpoint session v0.4.0: 
+- 2026-12-10T10:14:22Z DISPATCH#94 run.end run v0.4.0: 
+- 2026-12-10T10:14:24Z DISPATCH#95 session.id session v0.4.0: 
