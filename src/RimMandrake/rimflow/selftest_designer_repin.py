@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -93,7 +94,11 @@ def owner_lines():
 def fixture_base():
     """The run's own TMPDIR (run_selftests gives each test one and removes it), else ~/.seat-tmp: ext4, never /tmp, and
     never rm/scratch, where the stranded-clone sweep reads a left-over repo as a helper's unlanded work."""
-    base = os.environ.get("TMPDIR") or os.path.expanduser("~/.seat-tmp/selftest")
+    fallback = os.path.expanduser("~/.seat-tmp/selftest")
+    base = os.path.realpath(os.environ.get("TMPDIR") or fallback)
+    swept = os.path.realpath(os.path.expanduser("~/rm/scratch"))
+    if os.path.commonpath((base, swept)) == swept:
+        base = fallback
     os.makedirs(base, exist_ok=True)
     return base
 
@@ -653,7 +658,13 @@ def anchor_edge_checks():
 def fixture_place_checks():
     """0 a run that is killed leaves its fixtures behind (no `finally`). Under rm/scratch the stranded-clone sweep reads
     such a repo as a helper's unlanded work and raises CLONE_POOL_BREACH (incident work_belt-20261210091356, 2026-12-10)."""
-    swept = os.path.realpath(os.path.expanduser("~/rm/scratch")) + os.sep
+    swept = os.path.realpath(os.path.expanduser("~/rm/scratch"))
+    fallback = os.path.realpath(os.path.expanduser("~/.seat-tmp/selftest"))
+    for tmp in (swept, os.path.join(swept, "selftest-run")):
+        with patch.dict(os.environ, {"TMPDIR": tmp}), patch.object(os, "makedirs"):
+            base = os.path.realpath(fixture_base())
+        check("0 a TMPDIR in rm/scratch uses the seat temp fallback", base == fallback, (tmp, base))
+    swept += os.sep
     for name, make in (("replay", fixture), ("edge", lambda: tiny([b"a\n"]))):
         root = make()[0]
         try:
