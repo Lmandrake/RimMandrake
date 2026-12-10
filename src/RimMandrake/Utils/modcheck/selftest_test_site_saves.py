@@ -187,6 +187,17 @@ check("6 occupied snapshots use explicit non-destructive controls", r_preserve["
       seen_controls[-1] == ("modal_broker",))
 check("6 load ignores the save's mod header (fixture save, tier list differs)",
       getattr(f, "load_args", {}).get("ignoreModCompatibility") is True, getattr(f, "load_args", None))
+def refuse_weather_lock(tool, **kwargs):
+    if tool == "jawa/weather_set" and kwargs.get("lockWeather"):
+        return {"success": False, "message": "weather lock refused"}
+    return f(tool, **kwargs)
+
+
+for read_back in (True, False):
+    refused = T.load_site(refuse_weather_lock, "calm", check=read_back, sleep=lambda s: None)
+    check("6 load refuses an unverified sky (check=%s)" % read_back,
+          not refused["verified"] and any("weather lock refused" in problem for problem in refused["problems"]),
+          refused)
 try:
     T.load_site(f, "pyrelands")
     check("6 pyrelands has no save of its own here", False)

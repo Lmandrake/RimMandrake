@@ -744,6 +744,27 @@ def test_gate_c():
     check("gate C without --restore-tier is UNMEASURED (refuses)", by["C.tier_restored"].status == P.UNMEASURED)
 
 
+def test_bridge_release_readback():
+    class FakeBridgeEnv:
+        def run_wsl(self, argv, timeout):
+            if argv[-1] == "release":
+                return 1, "release refused"
+            return self.who
+
+    env = FakeBridgeEnv()
+    for rc, output in ((1, "Traceback: lock unreadable"), (0, "unexpected output"),
+                       (0, "(no driver lock is readable here: the ledger's history follows, not a reading of the game)\n"
+                           "bridge FREE — take it")):
+        env.who = (rc, output)
+        row = P.c_bridge_released(env)
+        check("gate C unreadable ownership (rc %s) is UNMEASURED" % rc,
+              row.status == P.UNMEASURED, row.observed)
+    for holder, want in ((P.bridge_holder.identity(P.SEAT), P.FAIL), ("OTHER_SEAT", P.PASS)):
+        env.who = (0, "bridge held by %s since now" % holder)
+        row = P.c_bridge_released(env)
+        check("gate C ownership verified for holder %s" % holder, row.status == want, row.observed)
+
+
 def test_site_pure():
     rows = world_rows()
     nbrs = {t: hex_nbrs(t) for t in rows}
@@ -2343,7 +2364,7 @@ def test_census_probe_spot_takes_one_of_many_2026_12_10():
 
 def main():
     for t in (test_tier, test_manifests_match_suite, test_defaults_match_source, test_gate_a, test_gate_b,
-              test_gate_c, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
+              test_gate_c, test_bridge_release_readback, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
               test_suite_reads_no_genstep_as_a_thing, test_suite_wait_names_colony_and_reasserts_site,
               test_harness_fixes_2026_10_12, test_probe_skips_rock_and_food_and_clock, test_fixture_tag, test_tick_rate_probe_math, test_plan_offline, test_main_work_root_deferred, test_menu_guard_refuses_foreign_client,
               test_ash_control_and_herd_drive_2026_10_14, test_herd_window_from_measured_pace_2026_11_15,

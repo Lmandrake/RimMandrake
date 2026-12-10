@@ -504,6 +504,8 @@ def load_site(call, site, budget_s=420, sleep=time.sleep, check=True, name=None,
     rec["quietMap"] = QS.site_profile_receipt(S, "test_site_saves_load_%s" % site, controls=controls)
     mi = call("jawa/map_info") or {}
     rec["sky"] = TG.calm_sky(S, (int(mi.get("sizeX", 250)), int(mi.get("sizeZ", 250))))
+    if rec["sky"].get("verified") is not True:
+        rec["problems"].append("sky: %s" % rec["sky"].get("error"))
     call("jawa/incident_queue_clear")
     if check:
         rec["check"] = check_map(call, site)

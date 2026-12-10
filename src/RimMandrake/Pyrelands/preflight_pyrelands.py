@@ -304,11 +304,15 @@ def c_bridge_released(env):
         rimflow = ["env", *bridge_holder.rimflow_env(SEAT), "python3", "src/RimMandrake/rimflow/cli.py", "bridge"]
         env.run_wsl(rimflow + ["release"], timeout=120)
         rc, txt = env.run_wsl(rimflow + ["who"], timeout=120)
-        if rc is None:
-            raise Unmeasured("rimflow bridge who did not run: %s" % txt)
-        held = re.search(r"bridge held by (\w+)", txt or "")
+        output = (txt or "").strip()
+        if rc != 0 or "no driver lock is readable here" in output:
+            raise Unmeasured("rimflow bridge who did not read the lock (rc %s): %s" % (rc, output[:160]))
+        held = re.search(r"^bridge held by (\S+) since ", output, re.MULTILINE)
+        free = re.search(r"^bridge (?:is )?free(?:$| — )", output, re.IGNORECASE | re.MULTILINE)
+        if not held and not free:
+            raise Unmeasured("bridge who output not understood: %s" % output[:160])
         mine = bridge_holder.identity(SEAT)
-        return (FAIL if held and held.group(1) == mine else PASS), (txt or "").strip()[:160], "not held by %s" % mine
+        return (FAIL if held and held.group(1) == mine else PASS), output[:160], "not held by %s" % mine
     return _row("C.bridge_released", "bridge released", f)
 
 
