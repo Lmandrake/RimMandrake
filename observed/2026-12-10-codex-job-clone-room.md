@@ -8,7 +8,7 @@ substitution and a test of a live user arriving during preservation.
 ## Clone ownership and shape
 
 `cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795` belongs to active unit
-`rm-codex-job-9565ed28f4e84452a7dfacf408c99746.service`. The clone was not removed or reshaped.
+`rm-codex-job-9565ed28f4e84452a7dfacf408c99746.service`. The clone stayed in place. The continuation below records its later safe return to slim shape.
 The creation record in `/home/mandrake/.local/state/rm-objstore/uses.jsonl` records `mode=slim`,
 1,878,896,640 worktree bytes and 213,643,264 private Git bytes. The job later ran
 `python3 src/RimMandrake/Utils/deploy_custom_mods.py --instance Steve2 --mod Ignition`.
@@ -55,3 +55,17 @@ The sealed read completed and `fresh_reader.py holds` passed for all four reques
 At 14:17:09 PST the disk reading was 20,028,190,720 available bytes, with four of six lane
 units running. The full-slot observation remained open. The ticket has a note with the
 repeatable observation command and remains open.
+
+## Continuation on Archmagi, 2026-12-10T15:14:34.776752-08:00
+
+Deployment only needs full media during its command. Commit `4c67736eade8fbf5aaf77f479f6d6fec4edbb2f0` restores a clone that began slim after plan, apply, pull, refusal or exception. Its test failed in ten checks before the change and passes after it; full inputs stay full, pruning sees the source media, and edited/imported/untracked media survive. Eight affected selftests passed. The sealed independent reader also landed `c1be069f140f269aa04d381165ee1ad8a6c34798`, repairing composed gate inventories and full-read hashes; the resulting three-file regression run passes.
+
+The still-running quiet-map clone was bundled through `run_store.Effects.bundle_clone` into `/mnt/d/ClaudeWork/backups/leftovers/2026-12-10/codex-live-clone-ff17dcfcef7243e8b3ea39086ab437cb/store/orphans/bundles/20261210T231118Z-cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795`. Git's existing sparse shape operation then removed only clean tracked media. SHA-256 checks before and after shaping matched for every pending path; the clone remains in place with the same pending text and captures. This operation changes checkout shape and does not delete the live clone.
+
+The returned-job recovery store had grown to 6,112,283,867 file bytes in 1442 files. Every regular file was copied and checked with SHA-256 before and after archival, including a second reading of the source. The old bundle path remains usable through a directory symlink. The archive is `/mnt/d/ClaudeWork/backups/leftovers/2026-12-10/codex-job-recovery-ff17dcfcef7243e8b3ea39086ab437cb/bundles`; the manifest is beside that folder. Clones and the Git object store remain on the NVMe.
+
+The existing bundle writer emits an empty `carry` marker beside `commits.bundle`, but `orphan_bundles.py` called it an unknown member. Commit `5ab579402cbe75569b8b39476334734393ab12d0` recognizes only an empty regular nonsymlink marker with a bundle; all landed-content checks still run. The new test failed first. Unlanded work, missing bundles, nonempty markers and unknown members stay preserved.
+
+At 2026-12-10T15:13:28.743429-08:00, `df -B1 /home/mandrake/rm` returned 26,943,188,992 available bytes on SteveDesktop. The control store still names 6 lane slots; 3 actual lane units were running. The Codex admission reading returned `why=null`. The full-slot observation remains outstanding; no dummy runs were started to fill the slots.
+
+The continuation evidence and repeatable SSH observation command are in the external job folder `/home/mandrake/rm/runs/conductor_jobs/ff17dcfcef7243e8b3ea39086ab437cb`.
