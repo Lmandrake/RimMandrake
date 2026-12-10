@@ -7,6 +7,7 @@ The incident (2026-11-22): SteveDesktop sat BRAKED, then on filler, from 21:14Z 
 fixtures are temp dirs: a testq queue, a dispatch reading, stage records, an owner hold file. Nothing live is read.
 Every check prints its reading; the end prints how many cases were read and the worst (largest) reading against 30 min."""
 import json
+import subprocess
 import os
 import sys
 import tempfile
@@ -491,7 +492,32 @@ def t_an_early_row_the_visit_owes_again_still_goes_to_the_lane():
           % {k: got.get(k) for k in ("checks", "scripts", "ran_in_visit", "error")})
 
 
+def replay_code_at(sha):
+    """The guard's instance (`--code-at <sha>`, rimflow guard OPS_INGAME_VISIT_NO_PROGRESS_FYQL): the early-row case against
+    maturation_dispatch.py as it was at SHA, the rest of the tree as it is. Red at c0203d391d (before b5bd940973)."""
+    import importlib.util
+    rel = "src/RimMandrake/rimflow/maturation_dispatch.py"
+    r = subprocess.run(["git", "-C", str(HERE.parents[2]), "show", "%s:%s" % (sha, rel)], capture_output=True, text=True)
+    if r.returncode != 0:
+        check(False, "replay: git show %s:%s failed: %s" % (sha, rel, r.stderr.strip()[:200]))
+        return
+    d = tempfile.mkdtemp(prefix="md_at_")
+    path = os.path.join(d, "maturation_dispatch.py")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(r.stdout)
+    spec = importlib.util.spec_from_file_location("maturation_dispatch", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["maturation_dispatch"] = mod
+    spec.loader.exec_module(mod)
+    print("     replay: maturation_dispatch.py at %s" % sha)
+    t_an_early_row_the_visit_owes_again_still_goes_to_the_lane()
+
+
 def main():
+    if "--code-at" in sys.argv:
+        replay_code_at(sys.argv[sys.argv.index("--code-at") + 1])
+        print("selftest_steve_idle_takeable: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
+        return 1 if FAILS else 0
     for t in (t_an_owner_pause_is_quiet, t_the_dispatch_reading_names_each_waiting_check, t_a_builder_run_holding_a_game_holds_back_the_lane, t_idle_or_filler_with_takeable_waiting_alarms,
               t_nothing_takeable_is_quiet, t_commissioned_or_takeable_work_is_busy, t_could_not_look_is_unmeasured,
               t_the_rule_alarms_to_the_conductor_log, t_an_early_row_the_visit_owes_again_still_goes_to_the_lane):
