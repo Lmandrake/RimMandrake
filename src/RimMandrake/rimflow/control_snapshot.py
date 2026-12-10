@@ -94,13 +94,13 @@ def use_snapshot():
     return is_stevedesktop() and not C.test_process()
 
 
-def _holds(decl, row):
-    """-> True when this code's declaration accepts the stored value of `row`."""
+def _refusal(decl, row):
+    """-> None when this code's declaration accepts the stored value of `row`, else why it refuses it."""
     try:
         decl.value_type.checked(json.loads(row["value"]))
-    except (ValueError, TypeError, OverflowError):
-        return False
-    return True
+    except (ValueError, TypeError, OverflowError) as exc:
+        return "%s: %s" % (decl.name, exc)
+    return None
 
 
 def build(p=None, *, now=None):
@@ -115,7 +115,7 @@ def build(p=None, *, now=None):
                 rows = {r["name"]: r for r in conn.execute("SELECT name, value, rev, act FROM settings")}
                 for name, decl in sorted(S.DECLARATIONS.items()):
                     source = S.SETTING_ALIASES.get(name, (name, 1))[0]
-                    if source in rows and _holds(S.DECLARATIONS.get(source, decl), rows[source]):
+                    if source in rows and _refusal(S.DECLARATIONS.get(source, decl), rows[source]) is None:
                         settings_map[name] = S._stored(decl, conn)
                 # This sender runs the tip-check pointer's code, which can be older than the code that declared or
                 # widened a row: such a row goes as stored, and each reader's own declaration validates it
