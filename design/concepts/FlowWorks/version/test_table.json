@@ -1305,9 +1305,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "all checks passed",
-    "at": "2026-12-09T20:59:20Z",
+    "at": "2026-12-10T03:09:26Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_review1022_excavation.py",
     "margins": []
    }
@@ -1353,9 +1353,9 @@
     "rc": 0,
     "seconds": 0.05,
     "last": "RESULT GREEN",
-    "at": "2026-12-09T20:59:20Z",
+    "at": "2026-12-10T03:09:26Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_flat_shadow.py",
     "margins": []
    }
@@ -1404,11 +1404,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 109.4,
+    "seconds": 338.37,
     "last": "PASS [gaps]: kernel == PulseOracle on 3000/3000 scenes",
-    "at": "2026-12-09T21:01:09Z",
+    "at": "2026-12-10T03:15:04Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Source/SelfTest/selftest_flowworks_kernel_oracle.py",
     "margins": []
    }
@@ -1426,11 +1426,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.61,
+    "seconds": 2.58,
     "last": "0 failure(s)",
-    "at": "2026-12-09T21:01:11Z",
+    "at": "2026-12-10T03:15:07Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_one_water_number.py",
     "margins": []
    }
@@ -1450,9 +1450,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "selftest_flowworks_flood_hour_cadence: PASS (240 hours, 1 fire each; old = every 3rd)",
-    "at": "2026-12-09T21:01:11Z",
+    "at": "2026-12-10T03:15:07Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_flood_hour_cadence.py",
     "margins": []
    }
@@ -1504,9 +1504,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "pond outlet fractional room: PASS (5 source pins, sweep rooms 0..2000, planted fails 3)",
-    "at": "2026-12-09T21:01:11Z",
+    "at": "2026-12-10T03:15:07Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pond_outlet_fractional.py",
     "margins": []
    }
@@ -1524,11 +1524,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.08,
+    "seconds": 0.09,
     "last": "PASS",
-    "at": "2026-12-09T21:01:11Z",
+    "at": "2026-12-10T03:15:07Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_pump_draw_conserves.py",
     "margins": []
    }
@@ -1571,11 +1571,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.01,
+    "seconds": 0.02,
     "last": "PASS",
-    "at": "2026-12-09T21:01:11Z",
+    "at": "2026-12-10T03:15:07Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_sheet_drown_message.py",
     "margins": []
    }
@@ -1621,11 +1621,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "PASS covered 25 terrains (24 fill + deep sand), got 25",
-    "at": "2026-12-09T21:01:11Z",
+    "at": "2026-12-10T03:15:07Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_liquid_defs_hazards.py",
     "margins": []
    }
@@ -1643,11 +1643,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.6,
+    "seconds": 1.11,
     "last": "PASS 139 Water-tagged terrains all name a liquid or are fresh by design",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:08Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_water_terrains_name_liquid.py",
     "margins": []
    }
@@ -1667,9 +1667,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "ALL PASS",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:08Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_lava_row.py",
     "margins": []
    }
@@ -1687,11 +1687,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "PASS selftest_flowworks_hot_wet_terrain",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:08Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_hot_wet_terrain.py",
     "margins": []
    }
@@ -1735,9 +1735,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "12/12 passed",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:08Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_fuel_moat.py",
     "margins": []
    }
@@ -1803,11 +1803,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.17,
+    "seconds": 0.2,
     "last": "PASS",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:09Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py",
     "margins": []
    }
@@ -1825,11 +1825,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "RESULT GREEN",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:09Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_floor_ground.py",
     "margins": []
    }
@@ -1849,9 +1849,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "ALL PASS",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:09Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_review1022_superdeep.py",
     "margins": []
    }
@@ -1923,11 +1923,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.05,
+    "seconds": 0.06,
     "last": "ok  cover breaks on every fall: Spring destroys the whole deck before 1 descent call(s); the detector skips covered cells (and so does a jump's at-once fall); other drops require an open pit at the falling cell; intact cover = ground; 4 mutants red",
-    "at": "2026-12-09T21:01:12Z",
+    "at": "2026-12-10T03:15:09Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_cover_breaks.py",
     "margins": []
    }
@@ -1945,11 +1945,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.31,
+    "seconds": 2.67,
     "last": "ALL OK",
-    "at": "2026-12-09T21:01:15Z",
+    "at": "2026-12-10T03:15:11Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_spike_float32_parity.py",
     "margins": []
    }
@@ -2005,9 +2005,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS selftest_flowworks_drafted_move_pit (4 checks, 10 mutants red)",
-    "at": "2026-12-09T21:01:15Z",
+    "at": "2026-12-10T03:15:11Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_drafted_move_pit.py",
     "margins": []
    }
@@ -2025,11 +2025,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.34,
+    "seconds": 0.32,
     "last": "selftest_flowworks_pit_travel_tags: races=633 lore_hits=48 floats=7 jumps=7 left_out=28 mutants=5 -> PASS",
-    "at": "2026-12-09T21:01:15Z",
+    "at": "2026-12-10T03:15:12Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_travel_tags.py",
     "margins": []
    }
@@ -2099,11 +2099,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.18,
+    "seconds": 0.19,
     "last": "0 failure(s)",
-    "at": "2026-12-09T21:01:15Z",
+    "at": "2026-12-10T03:15:12Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_gate_lift.py",
     "margins": []
    }
@@ -2150,9 +2150,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS drawbridge leaf pose",
-    "at": "2026-12-09T21:01:15Z",
+    "at": "2026-12-10T03:15:12Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_pose.py",
     "margins": []
    }
@@ -2170,11 +2170,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.94,
+    "seconds": 1.01,
     "last": "suspension linked decks: 26 atlases checked, 0 failure(s)",
-    "at": "2026-12-09T21:01:16Z",
+    "at": "2026-12-10T03:15:13Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_suspension_linked.py",
     "margins": []
    }
@@ -2245,11 +2245,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 59.47,
+    "seconds": 72.05,
     "last": "PASS: 3/3 shore cases ok",
-    "at": "2026-12-09T21:02:16Z",
+    "at": "2026-12-10T03:16:25Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_swim_shore_reach.py",
     "margins": []
    }
@@ -2311,9 +2311,9 @@
     "rc": 0,
     "seconds": 0.28,
     "last": "hose offline: 6/6 rows PASS",
-    "at": "2026-12-09T21:02:16Z",
+    "at": "2026-12-10T03:16:25Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_offline.py",
     "margins": []
    }
@@ -2331,11 +2331,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.61,
+    "seconds": 1.65,
     "last": "selftest_hose_ports.py: 0 failure(s)",
-    "at": "2026-12-09T21:02:17Z",
+    "at": "2026-12-10T03:16:27Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_ports.py",
     "margins": []
    }
@@ -2353,11 +2353,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.58,
+    "seconds": 0.61,
     "last": "PASS: 0 failed",
-    "at": "2026-12-09T21:02:18Z",
+    "at": "2026-12-10T03:16:28Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_lay_settle.py",
     "margins": []
    }
@@ -2375,11 +2375,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.32,
+    "seconds": 2.38,
     "last": "selftest_hose_fittings.py: 0 failure(s)",
-    "at": "2026-12-09T21:02:20Z",
+    "at": "2026-12-10T03:16:30Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_fittings.py",
     "margins": []
    }
@@ -2436,11 +2436,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.14,
+    "seconds": 0.12,
     "last": "selftest_pump_station_ports.py: 0 failure(s)",
-    "at": "2026-12-09T21:02:21Z",
+    "at": "2026-12-10T03:16:30Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_pump_station_ports.py",
     "margins": []
    }
@@ -2460,9 +2460,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "GREEN: tank drink re-checks MayDrink mid-job and at the sip; salt break keeps BreakOnly",
-    "at": "2026-12-09T21:02:21Z",
+    "at": "2026-12-10T03:16:30Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_tank_drink_recheck.py",
     "margins": []
    }
@@ -2480,11 +2480,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.98,
+    "seconds": 1.01,
     "last": "0 failure(s)",
-    "at": "2026-12-09T21:02:22Z",
+    "at": "2026-12-10T03:16:31Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_pipe_seat.py",
     "margins": []
    }
@@ -2554,11 +2554,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.08,
+    "seconds": 0.09,
     "last": "selftest_water_not_food: PASS",
-    "at": "2026-12-09T21:02:22Z",
+    "at": "2026-12-10T03:16:31Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_water_not_food.py",
     "margins": []
    }
@@ -2576,11 +2576,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.83,
-    "last": "PASS source + 8 mutants red; behaviour 31 cases on the production text + 25 mutants red; 36 biomes, 41 water rows, 0 blocked; report /home/mandrake/rm/bench/src/RimMandrake/FlowWorks/Tools/native_water_audit.md",
-    "at": "2026-12-09T21:02:25Z",
+    "seconds": 3.99,
+    "last": "PASS source + 8 mutants red; behaviour 31 cases on the production text + 25 mutants red; 36 biomes, 41 water rows, 0 blocked; report /home/mandrake/rm/runs/clones/RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det/src/RimMandrake/FlowWorks/Tools/native_water_audit.md",
+    "at": "2026-12-10T03:16:35Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_natives_drink_own_water.py",
     "margins": []
    }
@@ -2677,9 +2677,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-09T21:02:25Z",
+    "at": "2026-12-10T03:16:35Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_rivers.py",
     "margins": []
    }
@@ -2697,11 +2697,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.17,
+    "seconds": 0.19,
     "last": "PASS: 0 failed",
-    "at": "2026-12-09T21:02:26Z",
+    "at": "2026-12-10T03:16:36Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_river_colors.py",
     "margins": []
    }
@@ -2719,11 +2719,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 33.82,
+    "seconds": 39.03,
     "last": "ALL OK",
-    "at": "2026-12-09T21:03:00Z",
+    "at": "2026-12-10T03:17:15Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_weir_installed.py",
     "margins": []
    }
@@ -2841,9 +2841,9 @@
     "rc": 0,
     "seconds": 0.16,
     "last": "RESULT GREEN",
-    "at": "2026-12-09T21:03:00Z",
+    "at": "2026-12-10T03:17:15Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_underliquid_parity.py",
     "margins": []
    }
@@ -2863,9 +2863,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "ok  liquid look tune: 31 fields round-trip (dump == generator == class), 3 bridge tools bound, tar base Solid + ripple, no overlay",
-    "at": "2026-12-09T21:03:00Z",
+    "at": "2026-12-10T03:17:15Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_liquid_look_tune.py",
     "margins": []
    }
@@ -2885,9 +2885,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "ALL PASS",
-    "at": "2026-12-09T21:03:00Z",
+    "at": "2026-12-10T03:17:15Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_tank_shadow.py",
     "margins": []
    }
@@ -2930,11 +2930,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 9.55,
+    "seconds": 10.05,
     "last": "ALL OK",
-    "at": "2026-12-09T21:03:09Z",
+    "at": "2026-12-10T03:17:25Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py",
     "margins": []
    }
@@ -2954,9 +2954,9 @@
     "rc": 0,
     "seconds": 0.09,
     "last": "ALL PASS",
-    "at": "2026-12-09T21:03:09Z",
+    "at": "2026-12-10T03:17:25Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_liquid_looks.py",
     "margins": []
    }
@@ -2976,9 +2976,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "pipe pole art: 5 texPaths, 0 failing",
-    "at": "2026-12-09T21:03:09Z",
+    "at": "2026-12-10T03:17:25Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pipe_pole_art.py",
     "margins": []
    }
@@ -3019,11 +3019,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.98,
+    "seconds": 1.15,
     "last": "PASS selftest_flowworks_geyser_tub (17 checks, 30 mutants red)",
-    "at": "2026-12-09T21:03:10Z",
+    "at": "2026-12-10T03:17:26Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_geyser_tub.py",
     "margins": []
    }
@@ -3066,11 +3066,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.11,
     "last": "settings registry: PASS -- 459 rows, 281 toggles",
-    "at": "2026-12-09T21:03:10Z",
+    "at": "2026-12-10T03:17:26Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_settings_registry.py",
     "margins": []
    }
@@ -3088,11 +3088,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.38,
+    "seconds": 1.34,
     "last": "settings search: PASS",
-    "at": "2026-12-09T21:03:12Z",
+    "at": "2026-12-10T03:17:28Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_settings_search.py",
     "margins": []
    }
@@ -3110,11 +3110,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 33.06,
+    "seconds": 33.07,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-09T21:03:45Z",
+    "at": "2026-12-10T03:18:01Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
     "margins": []
    }
@@ -4277,11 +4277,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.51,
+    "seconds": 2.45,
     "last": "selftest_fw_modern_fit.py: 0 failure(s)",
-    "at": "2026-12-09T21:03:49Z",
+    "at": "2026-12-10T03:18:03Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_modern_fit.py",
     "margins": []
    }
@@ -4300,9 +4300,9 @@
     "rc": 0,
     "seconds": 0.27,
     "last": "G3: holds on 4 looks",
-    "at": "2026-12-09T21:03:49Z",
+    "at": "2026-12-10T03:18:03Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_pipe_atlas_cell_geometry.py",
     "margins": []
    }
@@ -4319,11 +4319,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.11,
+    "seconds": 1.05,
     "last": "PT19: holds",
-    "at": "2026-12-09T21:03:50Z",
+    "at": "2026-12-10T03:18:05Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_player_truths_art.py",
     "margins": []
    }
@@ -4340,11 +4340,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 34.34,
+    "seconds": 34.27,
     "last": "ALL OK",
-    "at": "2026-12-09T21:04:24Z",
+    "at": "2026-12-10T03:18:39Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_weir_looks.py",
     "margins": []
    }
@@ -4363,9 +4363,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "RESULT PASS",
-    "at": "2026-12-09T21:04:24Z",
+    "at": "2026-12-10T03:18:39Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_weir_material.py",
     "margins": []
    }
@@ -4382,11 +4382,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.39,
+    "seconds": 1.4,
     "last": "ALL OK",
-    "at": "2026-12-09T21:04:26Z",
+    "at": "2026-12-10T03:18:40Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_weir_spill_animated.py",
     "margins": []
    }
@@ -4403,11 +4403,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.19,
+    "seconds": 4.31,
     "last": "ALL OK",
-    "at": "2026-12-09T21:04:30Z",
+    "at": "2026-12-10T03:18:45Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/art_source/ModernBridge/selftest_modern_bridge_art.py",
     "margins": []
    }
@@ -4424,11 +4424,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 11.55,
+    "seconds": 11.2,
     "last": "all ok",
-    "at": "2026-12-09T21:04:42Z",
+    "at": "2026-12-10T03:18:56Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/art_source/SuspensionRedesign/selftest_suspension_redesign.py",
     "margins": []
    }
@@ -4447,9 +4447,9 @@
     "rc": 0,
     "seconds": 0.18,
     "last": "PASS: 42 checks across the 13 trips, all conserve volume",
-    "at": "2026-12-09T21:04:42Z",
+    "at": "2026-12-10T03:18:56Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_conservation_roundtrip.py",
     "margins": []
    }
@@ -4466,11 +4466,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 58.13,
+    "seconds": 57.1,
     "last": "PASS: fault controls, abort cleanup and selected C# pit-room cases",
-    "at": "2026-12-09T21:05:40Z",
+    "at": "2026-12-10T03:19:53Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_hole_prison.py",
     "margins": []
    }
@@ -4489,9 +4489,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "ALL OK",
-    "at": "2026-12-09T21:05:40Z",
+    "at": "2026-12-10T03:19:53Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_jawa_shallows_proof.py",
     "margins": []
    }
@@ -4508,11 +4508,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.49,
+    "seconds": 4.96,
     "last": "0 failure(s)",
-    "at": "2026-12-09T21:05:44Z",
+    "at": "2026-12-10T03:19:58Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_level_water.py",
     "margins": []
    }
@@ -4529,11 +4529,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.06,
     "last": "PASS  selftest_pond_capacity_rule: 0 failed",
-    "at": "2026-12-09T21:05:45Z",
+    "at": "2026-12-10T03:19:58Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_pond_capacity_rule.py",
     "margins": []
    }
@@ -4550,11 +4550,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "PASS",
-    "at": "2026-12-09T21:05:45Z",
+    "at": "2026-12-10T03:19:58Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_belt_fixes_h.py",
     "margins": []
    }
@@ -4571,11 +4571,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.39,
+    "seconds": 1.5,
     "last": "57/57 call sites asserted and proven able to fail (12 old-rule splices)",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_call_sites.py",
     "margins": []
    }
@@ -4592,11 +4592,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.21,
+    "seconds": 0.24,
     "last": "ok: drawbridge art resolves for 2 materials x 5 looks (incl. none), each steel look to its own picture; 1 fall back past the first candidate; 0 owed",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_art.py",
     "margins": []
    }
@@ -4615,9 +4615,9 @@
     "rc": 0,
     "seconds": 0.01,
     "last": "PASS",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_frozen_handover.py",
     "margins": []
    }
@@ -4634,11 +4634,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.05,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_gpt_b.py",
     "margins": []
    }
@@ -4655,11 +4655,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.05,
     "last": "19/19 passed",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_gpt_batch_a.py",
     "margins": []
    }
@@ -4676,11 +4676,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.15,
+    "seconds": 0.16,
     "last": "33/33 passed",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_gpt_c.py",
     "margins": []
    }
@@ -4699,9 +4699,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "ok  looks round: 75 canal terrains named by depth, 5 new fluids wired, tar/acid/propane/bubbles/see-through",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_looks_round.py",
     "margins": []
    }
@@ -4720,9 +4720,9 @@
     "rc": 0,
     "seconds": 0.01,
     "last": "all passed",
-    "at": "2026-12-09T21:05:46Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_review1022_liquidnet.py",
     "margins": []
    }
@@ -4741,9 +4741,9 @@
     "rc": 0,
     "seconds": 0.01,
     "last": "PASS",
-    "at": "2026-12-09T21:05:47Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_review1022_sheet.py",
     "margins": []
    }
@@ -4762,9 +4762,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "PASS salt-break PotableReachable asks all 6 drink sources with the Potable filter; 3 undo splices and 7 behaviour mutants go red",
-    "at": "2026-12-09T21:05:47Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_salt_break_potable.py",
     "margins": []
    }
@@ -4783,9 +4783,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS spreading fuel/poison soak never irrigates (6 checks)",
-    "at": "2026-12-09T21:05:47Z",
+    "at": "2026-12-10T03:20:00Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_spreading_fuel_irrigation.py",
     "margins": []
    }
@@ -4802,11 +4802,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 26.55,
+    "seconds": 27.07,
     "last": "suspension art: 111/111 texture files pass",
-    "at": "2026-12-09T21:06:13Z",
+    "at": "2026-12-10T03:20:27Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_suspension_art.py",
     "margins": []
    }
@@ -4825,9 +4825,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS",
-    "at": "2026-12-09T21:06:13Z",
+    "at": "2026-12-10T03:20:27Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_swale.py",
     "margins": []
    }
@@ -4871,9 +4871,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "ok    heavy truss labels (3 defs)",
-    "at": "2026-12-09T21:06:13Z",
+    "at": "2026-12-10T03:20:27Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_heavy_truss_labels.py",
     "margins": []
    }
@@ -4892,9 +4892,9 @@
     "rc": 0,
     "seconds": 0.05,
     "last": "hose pipe saddle: 22/22 rows PASS",
-    "at": "2026-12-09T21:06:13Z",
+    "at": "2026-12-10T03:20:28Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_pipe_saddle.py",
     "margins": []
    }
@@ -4911,11 +4911,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.74,
+    "seconds": 0.82,
     "last": "hose port gates: PASS (0 failing)",
-    "at": "2026-12-09T21:06:14Z",
+    "at": "2026-12-10T03:20:28Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_port.py",
     "margins": []
    }
@@ -4932,11 +4932,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.17,
+    "seconds": 0.18,
     "last": "PASS 5/5",
-    "at": "2026-12-09T21:06:14Z",
+    "at": "2026-12-10T03:20:29Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_pipe_girth_half.py",
     "margins": []
    }
@@ -4955,9 +4955,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "selftest_pump_station_ports_compiled.py: 0 failure(s)",
-    "at": "2026-12-09T21:06:14Z",
+    "at": "2026-12-10T03:20:29Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_pump_station_ports_compiled.py",
     "margins": []
    }
@@ -4974,11 +4974,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.31,
+    "seconds": 0.44,
     "last": "selftest_tank_art_edges.py: 0 failure(s)",
-    "at": "2026-12-09T21:06:15Z",
+    "at": "2026-12-10T03:20:29Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_tank_art_edges.py",
     "margins": []
    }
@@ -4995,11 +4995,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.1,
+    "seconds": 0.11,
     "last": "13/13 pins hold; 16/16 mutants killed",
-    "at": "2026-12-09T21:06:15Z",
+    "at": "2026-12-10T03:20:29Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_thermostat_subnotch.py",
     "margins": []
    }
@@ -5016,11 +5016,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.34,
+    "seconds": 0.35,
     "last": "wrecked_links: 26 wrecked defs judged, 5 owe pipes, 25 owe conduit, 0 problems",
-    "at": "2026-12-09T21:06:15Z",
+    "at": "2026-12-10T03:20:29Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    }
@@ -6746,11 +6746,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.12,
+    "seconds": 0.15,
     "last": "selftest_fw_join_girth.py: 0 failure(s)",
-    "at": "2026-12-09T21:06:15Z",
+    "at": "2026-12-10T03:20:30Z",
     "result": "PASS",
-    "build": "1b439f5f72c4feb7d8dc",
+    "build": "4de678289279ab9cb05c",
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_join_girth.py",
     "margins": []
    }
