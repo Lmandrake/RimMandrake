@@ -588,11 +588,22 @@
    "stage": 3,
    "what": "abort",
    "why": "run rm-role-designercodex-1796883352 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T08:46:34Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796892301, stage 3, budget 2159776"
+  },
+  {
+   "at": "2026-12-10T08:56:35Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796892301: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_FEVERWOOD_DESIGNER_ON_CODEX_DRAFT_IN_HAND",
  "mod": "FeverWood",
- "pending_decision": "root validation. designer_lock.md step 1 requires stage 2 because the validation-walk north star remains DRAFT with an empty validated hash and the frozen tree has root_state DRAFT and root_hash null. The delegated concept-root approval supplies the approved root wording. North-star validation requires the owner authority specified by the Lock packet. After root validation, stage 3 must stamp the new root hash and address all ten coverage gaps, then repeat the exam and coverage review for the changed artifacts.",
  "recovery": [],
  "results": [
   {
@@ -796,6 +807,36 @@
    "outcome": "invalidated",
    "stage": 3,
    "why": "inputs changed since stage 3 was accepted: sheet, tree, scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T08:56:34Z",
+   "inputs": {
+    "exam": "2cb1850019cef3606230d04cc32c003a34ad30fb402c46a765837a0bde298f4a",
+    "floor": "787d2e4623ce778b3df1cd96048d895b0adb4d89e0384bcff1169a42f0e76c2c",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "854d4197f2c1aa01564219e21751ab07bf20065d78e431ccca70382672ee785c",
+    "scenes": "98f89bf74a3e134593ff36a92959f3cd0d01903fe1d5b0369434d465335e9845",
+    "sheet": "2bde3839aa647be9a72c9d2fa9add96c5a0b51a3d835d869d23a0d51c70e9288",
+    "tree": "08b29515e3274732ae974ad9f3a6545f1b3113de3b092ff92a8f869f4c3a82f1"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "85fe45fdcea4cd8f8fc78d35b3f44b82b84f21f4",
+    "floor": "85fe45fdcea4cd8f8fc78d35b3f44b82b84f21f4",
+    "root": "85fe45fdcea4cd8f8fc78d35b3f44b82b84f21f4",
+    "scenes": "85fe45fdcea4cd8f8fc78d35b3f44b82b84f21f4",
+    "sheet": "85fe45fdcea4cd8f8fc78d35b3f44b82b84f21f4",
+    "tree": "85fe45fdcea4cd8f8fc78d35b3f44b82b84f21f4"
+   },
+   "run": "rm-role-designercodex-1796892301",
+   "stage": 3,
+   "summary": "Rewrote the approved FeverWood colony contract in the current six-part format and stamped the validated north star and current floor. The sheet, 22 player bars, observation check, 51 planned scenes and seven showcases agree. Repaired archived source citations and mapped all ten prior coverage gaps to current evidence and controls, including the split campaign reagent and establishment scenes. Gate A, showcase and floor checks pass. The revised artifacts await the fresh exam and coverage review. Live proof remains unmeasured under the owner build hold."
   }
  ],
  "runner": "codex",
@@ -900,10 +941,18 @@
     "input_tokens": 2908757,
     "output_tokens": 12104
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796892301",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 3647179,
+    "output_tokens": 24152
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 3,
+ "stage": 4,
  "status": "ready"
 }

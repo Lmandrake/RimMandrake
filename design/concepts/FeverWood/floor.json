@@ -8,7 +8,7 @@
       ],
       "result": "UNMEASURED",
       "evidence_mode": "measured",
-      "establishes": "Future paired reference measurements on the recorded owner test machine, list and scene; no numbers measured in this run. Numeric lines remain advisory until Conductor calibration."
+      "establishes": "Plan paired reference measurements on the recorded owner test machine, list and scene. Numeric readings stay advisory. A measured failure can call for calibration."
     },
     "long_stall": {
       "status": "applicable",
@@ -17,7 +17,7 @@
       ],
       "result": "UNMEASURED",
       "evidence_mode": "measured",
-      "establishes": "Future paired reference measurements on the recorded owner test machine, list and scene; no numbers measured in this run. Numeric lines remain advisory until Conductor calibration."
+      "establishes": "Plan paired reference measurements on the recorded owner test machine, list and scene. Numeric readings stay advisory. A measured failure can call for calibration."
     },
     "latency": {
       "status": "applicable",
@@ -26,7 +26,7 @@
       ],
       "result": "UNMEASURED",
       "evidence_mode": "measured",
-      "establishes": "Future paired reference measurements on the recorded owner test machine, list and scene; no numbers measured in this run. Numeric lines remain advisory until Conductor calibration."
+      "establishes": "Plan paired reference measurements on the recorded owner test machine, list and scene. Numeric readings stay advisory. A measured failure can call for calibration."
     },
     "memory": {
       "status": "applicable",
@@ -44,7 +44,7 @@
       ],
       "result": "UNMEASURED",
       "evidence_mode": "measured",
-      "establishes": "Future paired reference measurements on the recorded owner test machine, list and scene; no numbers measured in this run. Numeric lines remain advisory until Conductor calibration."
+      "establishes": "Plan paired reference measurements on the recorded owner test machine, list and scene. Numeric readings stay advisory. A measured failure can call for calibration."
     },
     "save_size": {
       "status": "applicable",
@@ -62,7 +62,7 @@
         "floor_checkout"
       ],
       "result": "UNMEASURED",
-      "evidence": "Load real prior saves with absent/default fields and current checkpoints; document removal effects and limitations. Executing removal/external-compat tests is extended work only when asked."
+      "evidence": "Load real prior saves with absent/default fields and current checkpoints. Removal would leave saves referencing the composed biome, terrain, races, structures and products and would drop live water and captive state. Treat removal from an active save as unsupported. Execute a removal or external-compatibility test only on request."
     },
     "load_order": {
       "status": "applicable",

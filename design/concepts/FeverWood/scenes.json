@@ -26,7 +26,10 @@
       "implementation_status": "missing_complete_entry_point",
       "result": "UNMEASURED",
       "requirement": [
-        "observation"
+        "branch_home",
+        "shore_rescue",
+        "pool_memory",
+        "ordinary_walk"
       ]
     },
     {
@@ -673,14 +676,15 @@
         "Runner records scene-begin before mutation with baseline save hash, loaded mod/assembly identities, current map, tick, settings of every owning mod, weather and external files; recovery is executable after process interruption.",
         "Disposable authored FeverWood site, never an unverified ready save: assert biome RM_FeverWood and each actual terrain/profile, pool, room, actor and job needed by this scene; missing prerequisites or reads are UNMEASURED, never a pass.",
         "Record production settings and any accelerated deterministic seam separately. Clock acceleration must preserve callbacks and event ordering; no result from a forced transition proves its normal trigger or its natural frequency.",
-        "needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise)"
+        "needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise)",
+        "Assert the campaign salvage and treatment patch is loaded, the qualifying output RUT_FeverWoodRadioactiveSalvage is registered, and the eligible RM_WastesWreckHull or RM_WastesWreckTank inherits RM_WreckWeathering_Irradiated. Forecast the worker handling exposure for the chosen wreck and worker."
       ],
       "action": "With the salvage output roll seeded, one worker deconstructs one irradiated wreck and hauls the output; then one designated treatment uses it. In a second arm offer ordinary Uranium.",
       "expect": "The wreck's hazard reaches the worker; the qualified output comes from the wreck and the treatment accepts it; ordinary Uranium is refused on the campaign list.",
       "control": {
-        "case": "A clean wreck of the same family with the same seed.",
-        "expect": "No radioactive output.",
-        "rules_out": "Output from any wreck."
+        "case": "Repeat with a clean wreck of the same family and seed. In a separate campaign list arm omit the qualification/output patch and replay salvage and a treatment attempt with ordinary Uranium.",
+        "expect": "The clean wreck gives no radioactive treatment output. Acquisition without the patch is UNMEASURED for the qualified output. The treatment attempt rejects ordinary Uranium and spends nothing.",
+        "rules_out": "The outcome is supplied by any wreck, a fixture-provided charge or the free recipe."
       },
       "restore": "Restore the baseline save and exact prior settings of FeverWood, EnvironmentalHazards, CreatureBehaviors and other touched owners, including prior non-default values; restore current-map selection, weather, conditions, RNG if changed and external files/configs. Verify terrain, things, pawns/jobs/factions, resources, deadlines, queues and logs against the recorded baseline, then scene-end. On interruption recover from the durable journal before another run; owner_review requires scene-hold with the exact save and expiry instead of pretending restoration occurred.",
       "hold": "immediate",
@@ -827,9 +831,9 @@
       "action": "Let the armed escapee walk into pool A. Read the saved deadline and the adult; set the deadline 60 ticks ahead and run past it. Each settings_controls arm is run by settings_and_heat, not here.",
       "expect": "Arrival saves A and an absolute deadline and does not wake the adult; at the due tick the untreated young matures once and enables only its own adult.",
       "control": {
-        "case": "A wild-born young and a peacefully returned young visit the same pool.",
-        "expect": "No deadline is written.",
-        "rules_out": "A deadline written for any young."
+        "case": "From separate restored starts a wild-born, a faction-gained tank escapee and a peacefully returned young reach the same pool.",
+        "expect": "None writes an establishment deadline or clears the adult defeat.",
+        "rules_out": "Water arrival alone arms establishment, including a young whose escape flag was disarmed or whose return earned a gift."
       },
       "restore": "Restore the baseline save and exact prior settings of FeverWood, EnvironmentalHazards, CreatureBehaviors and other touched owners, including prior non-default values; restore current-map selection, weather, conditions, RNG if changed and external files/configs. Verify terrain, things, pawns/jobs/factions, resources, deadlines, queues and logs against the recorded baseline, then scene-end. On interruption recover from the durable journal before another run; owner_review requires scene-hold with the exact save and expiry instead of pretending restoration occurred.",
       "hold": "immediate",
@@ -892,14 +896,15 @@
         "Record production settings and any accelerated deterministic seam separately. Clock acceleration must preserve callbacks and event ordering; no result from a forced transition proves its normal trigger or its natural frequency.",
         "Adult permanently defeated, disconnected pool identities A/B, an actual tank-armed escapee and its arrival tick; saved several-day interval explicitly exposed as a provisional engineering value.",
         "needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise)",
-        "pool A holds an establishing young with its deadline 2,500 ticks ahead (asserted)"
+        "pool A holds an establishing young with its deadline 2,500 ticks ahead (asserted)",
+        "Run the free recipe arm and the campaign arm from their own matched start. In the campaign arm acquire the qualified output by the campaign_reagent_lane handoff and assert its actual def and treatment eligibility before designating a pool."
       ],
       "action": "In four restored arms: the right poison at A; the right poison at B; the wrong reagent at A; none. Run each past the deadline.",
       "expect": "Only the right poison at A prevents the return.",
       "control": {
-        "case": "The none arm is the control.",
-        "expect": "The young matures.",
-        "rules_out": "A young that never matures."
+        "case": "Replay the no-treatment arm. In a separate campaign list arm omit the qualification patch and offer ordinary Uranium to the establishing pool.",
+        "expect": "The untreated young matures. The campaign arm refuses that job without consuming the material or moving the deadline.",
+        "rules_out": "The young stage never completes or any accepted adult-recipe input can stop it."
       },
       "restore": "Restore the baseline save and exact prior settings of FeverWood, EnvironmentalHazards, CreatureBehaviors and other touched owners, including prior non-default values; restore current-map selection, weather, conditions, RNG if changed and external files/configs. Verify terrain, things, pawns/jobs/factions, resources, deadlines, queues and logs against the recorded baseline, then scene-end. On interruption recover from the durable journal before another run; owner_review requires scene-hold with the exact save and expiry instead of pretending restoration occurred.",
       "hold": "immediate",
@@ -2056,6 +2061,7 @@
         "limb_ladder",
         "eye_encounter",
         "normal_suppression",
+        "suppression_refusals",
         "adult_authority",
         "observation_control",
         "water_rescue_reload"

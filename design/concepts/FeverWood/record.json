@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "stage": 4,
-  "run": "rm-role-designercodex-1794849018",
+  "stage": 3,
+  "run": "rm-role-designercodex-1796892301",
   "grounded_at": "2026-11-16T02:22:44.174396+00:00",
   "source_revision": "95d37b04a86c8477e4c5280eaba0988bce259ac5",
   "scope": [
@@ -50,19 +50,31 @@
       "speaker": "agent",
       "text": "The frozen definition and its September amendment describe terrain-based crown access, marsh building refusal, the nectar fear contract, living bait, ordinary limb encounters and plot-reserved whole-body emergence. Their legacy card summaries are documentary evidence. This record stores them as agent readings and reserves direct owner attribution for verified OWNER events.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/the_fever_wood.md:127",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:525"
-      ]
+        "design/concepts/FeverWood/rewrite_choices.md"
+      ],
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/the_fever_wood.md:127",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:525"
+        ]
+      }
     },
     {
       "id": "documented_exclusions",
       "speaker": "agent",
       "text": "The September amendment dismisses crown-versus-floor density mechanics. The kit parks moving lanes for a later encroachment engine. October cuts retire theft/raidback and hive parasitism. Existing dormant creature content retains inventory coverage.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:737",
-        "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "design/RimMandrake/fluff_cuts_2026-10-23.md:29"
-      ]
+      ],
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:737",
+          "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md"
+        ]
+      }
     }
   ],
   "decisions": [
@@ -116,36 +128,54 @@
       "text": "Retain the existing working-crown ambient sound. It does not discharge individual calls from living birds, which thin with the actual population. The water warning hushes both, using the shared silence authority. Do not synthesize a chorus-level number or let an independent bird recording stand in for living calls. The October card contains no explicit owner reversal of the September population-dependent promise.",
       "source": [
         "CONDUCTOR:1794806166917699063",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:611",
-        "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:444"
+        "design/concepts/FeverWood/rewrite_choices.md"
       ],
-      "authority_limit": "September quoted words and October card histories are documentary evidence, not newly recovered OWNER events. Sound separation and audibility remain unmeasured."
+      "authority_limit": "September quoted words and October card histories are documentary evidence, not newly recovered OWNER events. Sound separation and audibility remain unmeasured.",
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:611",
+          "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:444"
+        ]
+      }
     },
     {
       "id": "stage2_water_state_contract",
       "speaker": "agent",
       "text": "One aquifer does not imply every consequence has the same scope. Preserve map-wide adult eye victory and the existing map-wide adult suppression service. Porter anger and the November escaped-young intervention attach to their particular pool. Shared Tenant strikes must respect applicable adult defeat/chemical quiet and pool provocation. BestiaryEnabled retains its explicit narrow scope over limbs and the drive-off ladder; it is not a master switch for shared water hazards. Reload must preserve active consequences and obligations.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:160",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:176",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "OWNER:1794374372850231423",
         "src/RimMandrake/FeverWood/Source/RM_FeverWoodMod.cs:31",
-        "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:549",
-        "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md:60"
-      ]
+        "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:549"
+      ],
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:160",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:176",
+          "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md:60"
+        ]
+      }
     },
     {
       "id": "stage2_terrain_edges",
       "speaker": "agent",
       "text": "The branch home uses ordinary walk-on/off terrain, without climb points, lifts or asymmetric access rules. Routes must affect actual work. Marsh refusal and stilts remain. Preserve documented weight-scaled sink-mud with self/assisted escape and slow visible borer galleries; these are missing delivery, not fresh approval questions. No directed borer-control promise is added. Broken lootable mirror-side hives remain distinct from live reactive inland dungeons. Dynamic branch-lane movement stays later; the dismissed density split stays discharged.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:220",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:525",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:737",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:750",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:772",
-        "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md:214"
-      ]
+        "design/concepts/FeverWood/rewrite_choices.md"
+      ],
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:220",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:525",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:737",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:750",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:772",
+          "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md:214"
+        ]
+      }
     },
     {
       "id": "stage2_material_rule",
@@ -276,6 +306,29 @@
         "design/concepts/FeverWood/exam_runs/rm-role-designercodex-1794849018/input_audit.json",
         "design/concepts/FeverWood/exam_runs/rm-role-designercodex-1794849018/score.json"
       ]
+    },
+    {
+      "id": "stage3_current_floor_and_bar_format",
+      "speaker": "agent",
+      "source": [
+        "design/validation_walks/RimMandrake/FeverWood.md:75",
+        "infrastructure/state/delegated/2026-11-16/FeverWood_north_star_bars.json",
+        "src/RimMandrake/rimflow/concept_floor.json",
+        "src/RimMandrake/rimflow/roles/designer_write.md",
+        "design/concepts/FeverWood/scenes.json",
+        "design/concepts/FeverWood/rewrite_choices.md"
+      ],
+      "text": "Verified the validated north-star hash and carried the existing colony contract into six-part bars. The former observation leaf is a regression check used by dependent scene evidence. All former player commitments, the live-walk sequence, filed scene work and proof controls are still represented. The current floor describes numeric rows as advisory and requires calibration only after a measured failure. Historical citations to deleted primary texts were verified from their pre-archive Git blobs and are paired with the current choices page. The supplied external draft contributed no new claim. The last stage-3 rejection was a transport disconnect. This checkpoint is for a fresh exam and coverage review."
+    },
+    {
+      "id": "owner_kurreth_cut_card",
+      "speaker": "owner",
+      "source": [
+        "OWNER:1792759868007714900",
+        "OWNER:1792759869745084282",
+        "design/RimMandrake/fluff_cuts_2026-10-23.md:29"
+      ],
+      "text": "The two card-backed drops carry the cut of kurreth live theft and column raid-back. The retired routes check covers both; the separate optional skellick theft remains in native life."
     }
   ],
   "asks": [
@@ -329,9 +382,7 @@
       "recommended_answer": "Living birds supply their own calls; the built crown ambience remains alongside, and the water warning hushes both.",
       "evidence_against": [],
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:611",
-        "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:296",
-        "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:520",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Defs/ThingDefs_Races/RM_FeverWoodBirds.xml:19",
         "src/RimMandrake/FeverWood/Defs/SoundDefs/RM_FeverWoodSoundscape.xml:5"
       ],
@@ -345,7 +396,15 @@
       },
       "resolution": "Never sent. Retain built crown ambience alongside individual living-bird calls; water-warning hush covers both. Individual calls and their hush remain delivery gaps, not accepted implementation.",
       "answer_source": "CONDUCTOR:1794806166917699063",
-      "history_check": "askcheck returned HISTORY_NOT_CHECKED because no tree exists. Read current record and original stage-1 log excerpt; no sent ask or waiver on this decision exists."
+      "history_check": "askcheck returned HISTORY_NOT_CHECKED because no tree exists. Read current record and original stage-1 log excerpt; no sent ask or waiver on this decision exists.",
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:611",
+          "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:296",
+          "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:520"
+        ]
+      }
     },
     {
       "id": "a_north_star_validation",
@@ -866,7 +925,7 @@
         "src/RimMandrake/FeverWood/Source/RM_JobDriver_FoulPool.cs:51",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:549",
         "src/RimMandrake/FeverWood/Defs/ThingDefs_Items/RM_RadioactiveSuppressant.xml",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:494",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/Wastes/Defs/ThingDefs_Buildings/RM_WastesWrecks.xml:14",
         "src/RimMandrake/Wreckage/Defs/RM_WreckWeatheringDefs/RM_WreckWeatherings.xml:90",
         "src/RimMandrake/Wreckage/Source/RM_CompSalvageLoot.cs:79",
@@ -904,6 +963,12 @@
           }
         ],
         "status": "planned_unexecuted"
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:494"
+        ]
       }
     },
     {
@@ -1471,8 +1536,7 @@
         "src/RimMandrake/FeverWood/Source/RM_CompSapSuckerRefusal.cs:50",
         "src/RimMandrake/FeverWood/Source/RM_Patch_SapSuckerMishandle.cs:24",
         "src/RimMandrake/FeverWood/Defs/ThingDefs_Races/RM_SapSuckerGuild.xml",
-        "design/Jawa/worldbuilding/biomes/fever_wood_fauna_roster_2026-09-23.md:44",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:695"
+        "design/concepts/FeverWood/rewrite_choices.md"
       ],
       "impl": "present",
       "proof": "stale",
@@ -1500,6 +1564,13 @@
           }
         ],
         "status": "planned_unexecuted"
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_fauna_roster_2026-09-23.md:44",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:695"
+        ]
       }
     },
     {
@@ -1583,7 +1654,7 @@
       "id": "fw_borer_galleries",
       "text": "Slow visible extension of galleries through inhabited living wood is documented, while current brathek behavior is limited to eating trees. Its rate and steerability remain documentary open parameters.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:750",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Source/RM_BrathekBoring.cs:7"
       ],
       "impl": "absent",
@@ -1609,6 +1680,12 @@
           }
         ],
         "status": "planned_unexecuted"
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:750"
+        ]
       }
     },
     {
@@ -2028,8 +2105,7 @@
       "id": "fw_sink_mud",
       "text": "The documented weight-scaled sink-mud, self-release and assisted escape mechanism is absent from the inspected implementation. Ground-refusal only paints marsh terrain. The shared water rescue cannot itself establish mud trapping.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:220",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:525",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/EnvironmentalHazards/Source/RM_GenStep_GroundRefusal.cs:55"
       ],
       "impl": "absent",
@@ -2055,13 +2131,20 @@
           }
         ],
         "status": "planned_unexecuted"
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:220",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:525"
+        ]
       }
     },
     {
       "id": "fw_abandoned_hives",
       "text": "The September amendment specifies lootable broken hives beside mirrors, separate from inland reactive hives. The local hive generator fills living chambers. A distinct broken-hive profile or staging route remains unlocated.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:772",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Source/RM_GenStep_AntHiveDungeon.cs:118"
       ],
       "impl": "unknown",
@@ -2084,6 +2167,12 @@
           }
         ],
         "status": "planned_unexecuted"
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:772"
+        ]
       }
     },
     {
@@ -2184,8 +2273,7 @@
         "OWNER:1794374372850231423",
         "src/RimMandrake/FeverWood/Source/RM_JobDriver_FoulPool.cs:79",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:549",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:494",
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:494",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/Wastes/Defs/ThingDefs_Buildings/RM_WastesWrecks.xml:14",
         "src/RimMandrake/Wreckage/Defs/RM_WreckWeatheringDefs/RM_WreckWeatherings.xml:90",
         "src/RimMandrake/Wreckage/Source/RM_CompSalvageLoot.cs:79",
@@ -2228,6 +2316,13 @@
           "src/RimMandrake/FeverWood/Defs/ThingDefs_Items/RM_RadioactiveSuppressant.xml:5",
           "src/RimMandrake/FeverWood/Source/RM_WorkGiver_FoulPool.cs:57"
         ]
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:494",
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:494"
+        ]
       }
     },
     {
@@ -2238,7 +2333,7 @@
         "src/RimMandrake/EnvironmentalHazards/Source/RM_MapComponent_TheTenant.cs:204",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:478",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:589",
-        "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Source/RM_FeverWoodMod.cs:31"
       ],
       "status": "design_resolved",
@@ -2260,6 +2355,12 @@
         ],
         "status": "intent_resolved_delivery_and_proof_unmeasured",
         "note": "Planning accounts for this gap; no source implementation or current gameplay proof changed in stage 3."
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md"
+        ]
       }
     },
     {
@@ -2267,7 +2368,7 @@
       "speaker": "agent",
       "text": "The documented porter consequence is increased hostility and loss of treasure at that pool. Current anger is one saved boolean that suppresses porter selection across the map, with no increase to hostility in this method.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:160",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:403",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:531"
       ],
@@ -2289,6 +2390,12 @@
         ],
         "status": "intent_resolved_delivery_and_proof_unmeasured",
         "note": "Planning accounts for this gap; no source implementation or current gameplay proof changed in stage 3."
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:160"
+        ]
       }
     },
     {
@@ -2353,8 +2460,7 @@
       "speaker": "agent",
       "text": "September explicitly records individual animal calls and forbids a map-wide chorus track. October's build-first card includes crown ambient sound. Current source implements biome ambience and hushes biome sustainers. Individual-call delivery and silence have no local implementation. Stage 1-2 should resolve how the later ambience decision relates to the earlier animal-call contract from the existing documents and a live look.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:611",
-        "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:520",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Defs/ThingDefs_Races/RM_FeverWoodBirds.xml:19",
         "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_SilenceCue.cs:163"
       ],
@@ -2376,6 +2482,13 @@
         ],
         "status": "intent_resolved_delivery_and_proof_unmeasured",
         "note": "Planning accounts for this gap; no source implementation or current gameplay proof changed in stage 3."
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:611",
+          "design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:520"
+        ]
       }
     },
     {
@@ -2469,7 +2582,7 @@
       "speaker": "agent",
       "text": "The documented lure spares the colony by drawing raiders to living bait. Current raiders get an initial goto with an assault-colony lord taking over. An opposed-edge fallback can also choose any edge. Sustained bait targeting, travel and front separation require an observational interaction check.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:288",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TwoFrontLure.cs:225",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TwoFrontLure.cs:238"
       ],
@@ -2491,6 +2604,12 @@
         ],
         "status": "intent_resolved_delivery_and_proof_unmeasured",
         "note": "Planning accounts for this gap; no source implementation or current gameplay proof changed in stage 3."
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:288"
+        ]
       }
     },
     {
@@ -2498,7 +2617,7 @@
       "speaker": "agent",
       "text": "Plennith has no soil-making comp, cistrel no drinking resource, corvath no fed-pool gate and skimmel no trapping mechanism in the inspected XML or src special-name callers. Their ecological roles remain descriptions. Existing bough-soil terrain and ordinary flora spawning must remain recorded as built.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_flora_roster_2026-09-23.md:100",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/FeverWood/Defs/ThingDefs_Plants/RM_FeverWoodFlora.xml:134",
         "src/RimMandrake/FeverWood/Defs/ThingDefs_Plants/RM_FeverWoodFlora.xml:231",
         "src/RimMandrake/FeverWood/Defs/ThingDefs_Plants/RM_FeverWoodFlora.xml:473",
@@ -2523,6 +2642,12 @@
         ],
         "status": "intent_resolved_delivery_and_proof_unmeasured",
         "note": "Planning accounts for this gap; no source implementation or current gameplay proof changed in stage 3."
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_flora_roster_2026-09-23.md:100"
+        ]
       }
     },
     {
@@ -2566,7 +2691,7 @@
         "src/RimMandrake/EnvironmentalHazards/Source/RM_TenantTruceExtension.cs:5",
         "src/RimMandrake/EnvironmentalHazards/Source/RM_MapComponent_TheTenant.cs:221",
         "src/RimMandrake/FeverWood/Source/RM_CompTentacleLimb.cs:252",
-        "design/Jawa/worldbuilding/biomes/the_fever_wood.md:131"
+        "design/concepts/FeverWood/rewrite_choices.md"
       ],
       "status": "design_resolved",
       "core": true,
@@ -2586,6 +2711,12 @@
         ],
         "status": "intent_resolved_delivery_and_proof_unmeasured",
         "note": "Planning accounts for this gap; no source implementation or current gameplay proof changed in stage 3."
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/the_fever_wood.md:131"
+        ]
       }
     },
     {
@@ -2593,7 +2724,7 @@
       "speaker": "agent",
       "text": "The September amendment makes reach scale with pool size. Shared exposure currently checks only the current cell and eight neighbors. Limb ranges are fixed comp properties. Cluster size gates set-piece eligibility but does not establish scaled reach.",
       "source": [
-        "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:220",
+        "design/concepts/FeverWood/rewrite_choices.md",
         "src/RimMandrake/EnvironmentalHazards/Source/RM_MapComponent_TheTenant.cs:251",
         "src/RimMandrake/FeverWood/Source/RM_CompTentacleLimb.cs:193",
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:214"
@@ -2616,6 +2747,12 @@
         ],
         "status": "intent_resolved_delivery_and_proof_unmeasured",
         "note": "Planning accounts for this gap; no source implementation or current gameplay proof changed in stage 3."
+      },
+      "archived_sources": {
+        "revision": "376875535a7^",
+        "citations": [
+          "design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md:220"
+        ]
       }
     },
     {
@@ -2988,6 +3125,16 @@
         "src/RimMandrake/FeverWood/Source/RM_MapComponent_TentacleWatch.cs:584",
         "design/concepts/FeverWood/scenes.json"
       ]
+    },
+    {
+      "id": "draft_current_native_thirst_correction",
+      "source": [
+        "src/RimMandrake/FlowWorks/Defs/Thirst/RM_Thirst_Need.xml:10",
+        "src/RimMandrake/FlowWorks/Patches/LiquidTypes/RM_DrinkableTerrain_ForeignTerrains.xml:204",
+        "src/RimMandrake/FlowWorks/Source/Thirst/RM_ThirstJobs.cs:112",
+        "src/RimMandrake/EnvironmentalHazards/Source/RM_MapComponent_TheTenant.cs:221"
+      ],
+      "finding": "The supplied draft left native drinking unmeasured and its integration unlocated. Source now read directly defines RM_Thirst, the native-water terrain patch and ordinary animal terrain drinking. That supports source presence. Live drinking and the separate native seizure exemption still require their planned controls."
     }
   ],
   "neighbors": [
@@ -4286,5 +4433,103 @@
       "added": "fw_native_drinking",
       "prior_impl_proof_scope_unchanged": true
     }
-  }
+  },
+  "stage3_current_write": {
+    "run": "rm-role-designercodex-1796892301",
+    "source": [
+      "design/validation_walks/RimMandrake/FeverWood.md:75",
+      "infrastructure/state/delegated/2026-11-16/FeverWood_north_star_bars.json",
+      "src/RimMandrake/rimflow/concept_floor.json",
+      "src/RimMandrake/rimflow/roles/designer_write.md",
+      "design/concepts/FeverWood/scenes.json",
+      "design/concepts/FeverWood/rewrite_choices.md"
+    ],
+    "north_star_to_bars": {
+      "feverwood_branch_home": [
+        "branch_home",
+        "mud_escape",
+        "living_wood",
+        "living_hive",
+        "broken_hives",
+        "crown_livelihood",
+        "native_life",
+        "supported_checkout",
+        "retired_absence",
+        "ordinary_walk"
+      ],
+      "feverwood_water_memory": [
+        "pool_reach",
+        "shore_rescue",
+        "pool_memory",
+        "crown_warning",
+        "mirror_intel",
+        "driveoff_ladder",
+        "adult_quiet",
+        "captive_economy",
+        "delayed_establishment",
+        "return_bargain",
+        "bait_wager",
+        "oil_opportunity",
+        "supported_checkout",
+        "retired_absence",
+        "ordinary_walk"
+      ]
+    },
+    "observation_check": "observation",
+    "historic_rejection": "rm-role-designercodex-1794810374: Codex transport disconnected before completion."
+  },
+  "owner_elsewhere_reviewed": [
+    {
+      "source": "OWNER:1792619043151273869",
+      "not_design_input": "The Titan passage roster-hole item proposes its own future roster decision. It grants no giant species or passer selection to this colony contract."
+    },
+    {
+      "source": "OWNER:1793237496081431214",
+      "not_design_input": "Foundry cutover reassignment for the Titan roster item."
+    },
+    {
+      "source": "OWNER:1793681940253604972",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682129387835462",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682132493984685",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682132495063704",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682132573374157",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682132600999209",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682133143371019",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682133261948996",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682133461443837",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682165751589199",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    },
+    {
+      "source": "OWNER:1793682681997986392",
+      "not_design_input": "Reassignment on retirement of the Foundry seat. It changes item ownership."
+    }
+  ]
 }

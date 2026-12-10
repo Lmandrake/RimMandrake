@@ -3,43 +3,43 @@
   "claims": [
     {
       "gap": "g1",
-      "evidence": "scenes.json showcases now adds living_wood_and_mud and oil_and_salvage, and combines provision/native scenes as crown_ecology in greedy order. Existing showcase groups explicitly perform observation calls, water-state reload, settings-off actions and campaign remaps before claiming their units. coverage_rest and showcase_candidate_audit leave only two played units, two static checks and the scoped-out race. record.json coverage_plan retains each independent scene. plan.md records counts, overlap reasons and stop audit."
+      "evidence": "scenes.json showcases and showcase_candidate_audit retain seven greedy groups including living_wood_and_mud and oil_and_salvage. Water judgment uses real observation_control, water_rescue_reload, adult_authority and suppression_refusals. Prisoner and gift runs campaign_display with asserted runtime remaps. The five cheaper coverage_rest routes are accounted for in plan.md."
     },
     {
       "gap": "g2",
-      "evidence": "scenes.json generated_terrain is a new script acceptance scene with real ordered pass-boundary terrain diffs, all eligible Soil/SoilRich conversion, per-pass ground allowlist and bole-anchoring checks, ScatterPools registration and cluster membership, and independent generation-off maps. FEVERWOOD_BRANCH_MUD_AND_LIVING_WOOD now files scene_generated_terrain and its recovery. branch_home and all three inventory coverage plans cite it."
+      "evidence": "generated_terrain reads the production pass deltas, allowlisted ground, living-bole anchoring, Soil/SoilRich conversion and actual cluster registration, with the same-seed refusal-off heavy building control. The branch_home bar includes the generated-map scene."
     },
     {
       "gap": "g3",
-      "evidence": "scenes.json porter_and_agitation now executes the real mirror-break incident, captures actual selected seed, checks agitation and effective strike chance at A against disconnected B and withheld/expiry controls. mirror_snapshot compares live warning rings from Tenant.MapComponentDraw against a deliberately older dated list, with separate live/list expiry and display-off controls. Water item and coverage plans include both."
+      "evidence": "porter_and_agitation fires the real incident and compares selected pool strike state with its disconnected control. mirror_snapshot reads the live Tenant overlay and an older independent list separately through disagreement, display-off and expiry."
     },
     {
       "gap": "g4",
-      "evidence": "record.json gap_suppression_locality.campaign_lane and fw_suppression trace RM_WastesWreckHull/RM_WastesWreckTank -> RM_WreckWeathering_Irradiated -> RM_CompSalvageLoot with actual handling ToxicBuildup. A proposed missing RUT_FeverWoodRadioactiveSalvage output/qualification is explicitly filed in the existing water/captive items. normal_suppression and young_establishment require normal acquisition, exact campaign item/patch and absent-patch, clean-wreck, wrong-material/free-Uranium controls. plan.md cites primary source for the lane and its absent output."
+      "evidence": "The located irradiated wreck hazard and the proposed RUT_FeverWoodRadioactiveSalvage eligibility are sourced in record.gap_suppression_locality and plan.md. The current small scenes place the positive and controls in campaign_reagent_lane and young_poison_choice, with normal_suppression deciding the free adult recipe and young_establishment deciding the arrival clock. The campaign acquisition handoff asserts actual output and eligibility, with absent patch, clean wreck, wrong pool/material and plain campaign Uranium controls. The existing filed items own those entry points."
     },
     {
       "gap": "g5",
-      "evidence": "scenes.json nectar_and_guild now requires failed training and local fear separately to yield vaulm RM_Hediff_SapSealed, drommath RM_Hediff_Swollen and ollareth alarm, in wild/tamed arms, with successful-training/no-handling/no-fear controls. record.json fw_guild names the missing hooks and filed ecology item. The tree scenario/oracle, sheet and item now state the same outcomes and label failed training as the concrete agent-authored handling case."
+      "evidence": "nectar_and_guild exercises fear and failed training independently, with vaulm seal, drommath swelling and ollareth alarm, real successful/no-trigger controls and the existing ecology item for missing hooks. The crown_livelihood bar now names the same triggers and outcomes."
     },
     {
       "gap": "g6",
-      "evidence": "scenes.json borer_gallery asserts boughway terrain and colony-built wall/building identity/full HP at the active frontier while living wood advances over the same interval. living_wood experience/scenario/oracle/false_pass, sheet and branch item preserve that boundary."
+      "evidence": "borer_gallery requires active visible gallery advance while neighbouring boughway, colony wall and a building keep terrain, identity and HP. The living_wood bar and its reject picture preserve that boundary."
     },
     {
       "gap": "g7",
-      "evidence": "record.json fw_native_drinking names mandrake.rm.flowworks, RM_Thirst/Need_RM_Thirst, RM_DrinkFromTerrain, terrain nativeWater patch and declared free/full/campaign provider contexts, with impl present and source evidence. native_water asserts the real provider/need/think-tree/terrain and uses absent-FlowWorks or absent animal need as UNMEASURED controls. Existing item covers its missing complete acceptance function. Unsupported duplicate-provider composition is a prerequisite failure."
+      "evidence": "record.fw_native_drinking identifies the FlowWorks need, job and terrain patch with the observed source locations. native_water asserts the real loaded provider and RM_Thirst before action, with absent need UNMEASURED and independent native seizure controls."
     },
     {
       "gap": "g8",
-      "evidence": "scenes.json settings_contract lists each existing relevant owning-mod toggle and every proposed_missing feature gate with off_expect, normal scene and filed item. Each affected scene carries literal settings_controls/off assertions. settings_and_heat enumerates all rows and all-off/re-enable/non-default persistence. New mud/gallery/reach/establishment/calls/ruins/ecology and missing shared/guild controls are filed in existing items. Explicit no_toggle_reasons cite service/invariant/content boundaries."
+      "evidence": "settings_contract.rows carries owning mod, setting, action and off expectation with a filed item where delivery is missing. settings_and_heat checks each declared row and all-off, re-enable and saved settings. The scene-specific off branches and their no-toggle reasons stay in scenes.json."
     },
     {
       "gap": "g9",
-      "evidence": "scenes.json campaign_display now tests actual Wildsteam settlement/bulk-caravan stock, faction/chance/price eligibility, buy/sell tally changes and exact boughtLine/soldLine/returnedLine emitted at real trade/return events. No-hook free list, unrelated faction/trade, failed stock roll, disabled brood and incomplete arrival are negative controls. record.json fw_display_campaign and captive item state the outcomes."
+      "evidence": "campaign_display measures actual campaign eligible cask stock, bought and sold tally deltas and the exact boughtLine, soldLine and returnedLine at the real events, with free-list/absent-hook and unrelated or incomplete event controls."
     },
     {
       "gap": "g10",
-      "evidence": "sheet.md leaf:branch_home now names two-way colonist/raider crown access, leaf:shore_rescue names wild versus player/tamed deadline outcomes, leaf:oil_opportunity names water wake under adult quiet and leaf:retired_absence names stale arrival/creature theft/heat/dormancy text alignment. Fresh sheet-only prediction of these outcomes is explicitly carried to the required stage-4 exam."
+      "evidence": "The regenerated sheet predicts two-way colonist and raider crown access, wild loss versus rescuable player/tamed casualties, eligible ignition wake preserving adult quiet and aligned arrival/dormancy/retirement text. These lines match the current six-part bars. The fresh examiner and independent readers will check that wording."
     }
   ]
 }

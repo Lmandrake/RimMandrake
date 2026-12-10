@@ -9,7 +9,7 @@
  "coverage": null,
  "floor": {
   "ref": "concept_floor.json",
-  "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",
+  "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",
   "off": []
  },
  "exam_waived": null,
@@ -23,562 +23,1050 @@
  ],
  "leaves": [
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "Paired world/save/grid/job reads distinguish every required map/pool/pawn field; repeated snapshots at a fixed tick are identical with no world mutation. Deliberately constant, fixture-echo, wrong-map and stale adapters are rejected. Interrupt after a mutation and verify exact journal-based restoration before a new scene can begin.",
-   "tier_reason": "Read purity, state discrimination and recovery need real map/save adapters on a disposable running test map; no aesthetic or natural-incidence judgment is claimed.",
-   "cannot_show": null,
-   "wall_expect_h": null,
-   "id": "observation",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home",
-    "feverwood_water_memory"
-   ],
-   "leaf_kind": "instrument",
-   "clause_kind": "change",
-   "experience": "The tester can distinguish actual pool identity, effective water danger, rescue deadlines, queued obligations, pawn jobs and physical route changes without the readout changing them.",
-   "scenario": "Paired independent states for each observed field; compare before/after reads, fresh map versus loaded mid-action map, and a deliberately stale or constant adapter. Include supported-list, assembly/source and recovery identities.",
-   "false_pass": [
-    "A readout repeats the requested fixture state while the game disagrees."
-   ],
-   "red": "The proof adapter reports quiet water and no debt for every map, letting broken builds pass.",
-   "tier_proposed": "quicktest",
-   "owner_part": "no"
-  },
-  {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Trace actual harvest/haul job paths and resource transfers between asserted crown destinations. Real branch interruption changes routes or completion; terrain-cost control distinguishes branch utility from fixture walls. Same heavy blueprint is refused on marsh and completed on actual stilts, and ordinary hostile/friendly on/off access both work. Generation deltas must show actual production output and expected refusal-off buildable soil; authored terrain alone cannot accept map generation.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "branch_home",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home"
+   "says": "Crown routes shape ordinary harvest and hauling, and both colonists and raiders can walk on and off the branches where marsh and completed stilts give different building choices.",
+   "meant": {
+    "intent": "The player at play zoom sees ordinary workers harvest and haul between inhabited crown destinations along actual bough routes. marsh refuses heavy construction and a built stilt platform supplies the alternative. Walking onto or off the crown works for colonists and raiders without ascent gates.",
+    "source": "delegated: CONDUCTOR:1794804413045937607 and OWNER:1794374372850231423",
+    "figurative": []
+   },
+   "accept": [
+    "A harvester follows a generated bough route to bring supplies home while the same heavy blueprint succeeds on completed stilts and fails on marsh.",
+    "A ground causeway gives a raider a viable detour when a branch is blocked, and a colonist can take the same connection in reverse."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom sees ordinary workers harvest and haul between inhabited crown destinations along actual bough routes; marsh refuses heavy construction and a built stilt platform supplies the alternative. Walking onto or off the crown works for colonists and raiders without ascent gates.",
-   "scenario": "Authored FeverWood site using the real local terrain passes: two crown work destinations, connected boles, marsh shortcut, registered pool and alternate branch lane. Repeat with a route interrupted; compare build orders on marsh and completed stilts. Before furnishing, generated_terrain checks real ordered pass outputs, soil-to-marsh conversion, bole anchoring, allowlisted painting and per-cell pool registration/cluster membership, with generation-off paired maps.",
-   "false_pass": [
-    "Branch textures cover a normal freely buildable plain.",
-    "Pawns are teleported between destinations or follow a forced corridor unrelated to FeverWood terrain."
+   "reject": [
+    "Painted branches look like roads while workers use the ordinary plain and take the same route after a branch closes.",
+    "The crown serves everyday work but a hostile can walk up only at a special ascent marker and cannot leave by the same route."
    ],
-   "red": "The colony finishes ordinary jobs without using the claimed routes and can build its heavy base on untreated marsh.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: routine branch trips, a shore interruption and the resulting route choice"
+   "lazy": "Painted branches look like roads while workers use the ordinary plain and take the same route after a branch closes.",
+   "range": {
+    "varies": "Generated branches, ground causeways, fertile bough-soil, heavy construction on firm terrain and finished stilts, both travel directions and the blocked-route control.",
+    "left_out": "Moving branches, lifts, ascent gates, bridging mirrors and separate crown density mechanics."
+   },
+   "sees": {
+    "instrument": "Use generated_terrain, branch_work, foundations. Trace actual harvest/haul job paths and resource transfers between asserted crown destinations. Real branch interruption changes routes or completion. Terrain-cost control distinguishes branch utility from fixture walls. Same heavy blueprint is refused on marsh and completed on actual stilts, and ordinary hostile/friendly on/off access both work. Generation deltas must show actual production output and expected refusal-off buildable soil. Authored terrain alone cannot accept map generation.",
+    "start": "Authored FeverWood site using the real local terrain passes: two crown work destinations, connected boles, marsh shortcut, registered pool and alternate branch lane. Repeat with a route interrupted. Compare build orders on marsh and completed stilts. Before furnishing, generated_terrain checks real ordered pass outputs, soil-to-marsh conversion, bole anchoring, allowlisted painting and per-cell pool registration/cluster membership, with generation-off paired maps.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. Painted branches look like roads while workers use the ordinary plain and take the same route after a branch closes.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "generated terrain",
+    "travel and routes"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Crown routes shape ordinary harvest and hauling, and both colonists and raiders can walk on and off the branches where marsh and completed stilts give different building choices."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Observe real trap state, attempted/failed movement, total weight and exposure opportunities, self-release and actual assisted job completion. Matched high/low weight cohorts show the production risk difference; firm-ground controls do not trap. Health remains unchanged in isolated mud, while held exposure to actual water/enemies retains its risk.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "mud_escape",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home"
+   "says": "A traveller on skimmel-covered sink-mud can stick according to carried weight and can work free or be pulled clear by a companion without injury from the mud.",
+   "meant": {
+    "intent": "The player at play zoom can learn the skimmel-covered sink-mud tell and see heavier travellers more liable to become stuck. stuck pawns take no mud damage and can free themselves or be pulled free by a companion. Water or enemies supply the danger of waiting.",
+    "source": "delegated: stage2_terrain_edges and the archived deep-and-mud §3/§6h carried in rewrite_choices.md:271-275",
+    "figurative": []
+   },
+   "accept": [
+    "A laden hauler becomes held more readily than a light traveller on the same mud and eventually frees herself.",
+    "A companion pulls a stuck pawn clear away from the shore and the rescued pawn retains their original health."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom can learn the skimmel-covered sink-mud tell and see heavier travellers more liable to become stuck; stuck pawns take no mud damage and can free themselves or be pulled free by a companion. Water or enemies supply the danger of waiting.",
-   "scenario": "Matched low/high total-weight travellers, mud far from water and mud within established pool reach; fixed terrain and exposure. Observe self-release, assisted escape and a heavy raider crossing; compare firm terrain and no helper.",
-   "false_pass": [
-    "Slow marsh path cost is called trapping, or an ordinary water-downing deadline stands in for harmless immobilisation."
+   "reject": [
+    "Marsh merely slows a hauler and a movement penalty is presented as a trap.",
+    "Heavier pawns stick and can escape, but each stuck interval wounds them even on isolated mud."
    ],
-   "red": "Mud merely slows every pawn equally and offers no self or assisted escape.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: learnable mud tell, visible stuck state and companion extraction"
+   "lazy": "Marsh merely slows a hauler and a movement penalty is presented as a trap.",
+   "range": {
+    "varies": "Matched weights, skimmel tell, firm-ground control, self-release, ordinary assisted release and independent threats while waiting.",
+    "left_out": "Damage caused by the mud itself or a substitute water-drowning clock."
+   },
+   "sees": {
+    "instrument": "Use sink_mud. Observe real trap state, attempted/failed movement, total weight and exposure opportunities, self-release and actual assisted job completion. Matched high/low weight cohorts show the production risk difference. Firm-ground controls do not trap. Health remains unchanged in isolated mud, while held exposure to actual water/enemies retains its risk.",
+    "start": "Matched low/high total-weight travellers, mud far from water and mud within established pool reach. Fixed terrain and exposure. Observe self-release, assisted escape and a heavy raider crossing. Compare firm terrain and no helper.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. Marsh merely slows a hauler and a movement penalty is presented as a trap.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "generated terrain",
+    "travel and routes",
+    "rescue"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A traveller on skimmel-covered sink-mud can stick according to carried weight and can work free or be pulled clear by a companion without injury from the mud."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Mine through real jobs; compare eligible unsealed cuts, toxin-sealed cuts and nonliving controls across actual saved regrowth clocks. Successive cell/structure and pawn-route snapshots show a living borer advancing a gallery frontier; no-borer control has no such advance. A tree disappearing is insufficient. Positive gallery advance must coexist with unchanged boughway terrain and unchanged player-built wall/building HP.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "living_wood",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home"
+   "says": "Miners can cut into living trunks, seal their regrowth, and use visible borer galleries while adjacent boughways and colony-built structures stay intact.",
+   "meant": {
+    "intent": "The player at play zoom sees inhabited living trunks retain their mineable heartwood, core and sealable regrowth, while living borers slowly open visible galleries that can change a living-trunk wall or route. A borer eating a tree alone does not count as a gallery. Adjacent boughway, colony-built walls and ordinary buildings retain terrain and full HP as the living-wood frontier advances.",
+    "source": "delegated: stage2_terrain_edges, rewrite_choices.md:309 and the existing living-regrowth profile",
+    "figurative": []
+   },
+   "accept": [
+    "An unsealed cut grows back while a toxin-sealed cut remains open and the living core persists.",
+    "A living borer opens a usable side route inside inhabited wood while the neighbouring constructed wall, building and boughway retain their original state."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom sees inhabited living trunks retain their mineable heartwood, core and sealable regrowth, while living borers slowly open visible galleries that can change a living-trunk wall or route. A borer eating a tree alone does not count as a gallery. Adjacent boughway, colony-built walls and ordinary buildings retain terrain and full HP as the living-wood frontier advances.",
-   "scenario": "Excavate one inhabited trunk, compare exposed and toxin-sealed cuts over saved regrowth timers; observe a borer at an intact living-wood gallery frontier in a time sequence with no-borer control. Compare the existing tree-diet setting separately. Place those protected cells at the same frontier and compare their identity/HP/terrain over the identical interval. Gallery and tree-diet settings have independent off arms.",
-   "false_pass": [
-    "Prepainted caves or a disappearing tree are presented as advancing inhabited galleries.",
-    "A generic borer damages colony buildings and boughways while also advancing a living-wood gallery."
+   "reject": [
+    "A tree disappears in a feeding job and a prepainted cave is presented as the resulting gallery.",
+    "The gallery opens visibly and routes through the trunk, but the borer also damages the adjacent finished wall and changes the boughway terrain."
    ],
-   "red": "A trunk never changes after excavation and the borer cannot extend a visible gallery through living wood.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "A tree disappears in a feeding job and a prepainted cave is presented as the resulting gallery.",
+   "range": {
+    "varies": "Mined, unsealed, sealed and nonliving cuts. Living frontier with no-borer control and adjacent wall, building and boughway readouts.",
+    "left_out": "Directed borer control, new building damage or guaranteed digging speed."
+   },
+   "sees": {
+    "instrument": "Use living_trunk, borer_gallery. Mine through real jobs. Compare eligible unsealed cuts, toxin-sealed cuts and nonliving controls across actual saved regrowth clocks. Successive cell/structure and pawn-route snapshots show a living borer advancing a gallery frontier. No-borer control has no such advance. A tree disappearing is insufficient. Positive gallery advance must coexist with unchanged boughway terrain and unchanged player-built wall/building HP.",
+    "start": "Excavate one inhabited trunk, compare exposed and toxin-sealed cuts over saved regrowth timers. Observe a borer at an intact living-wood gallery frontier in a time sequence with no-borer control. Compare the existing tree-diet setting separately. Place those protected cells at the same frontier and compare their identity/HP/terrain over the identical interval. Gallery and tree-diet settings have independent off arms.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A tree disappears in a feeding job and a prepainted cave is presented as the resulting gallery.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "generated terrain",
+    "travel and routes",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Miners can cut into living trunks, seal their regrowth, and use visible borer galleries while adjacent boughways and colony-built structures stay intact."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Read actual registered connected-cluster sizes and effective ranges for shared exposure and separate snare/lash callers. Equal middle-distance targets are eligible at the great pool and ineligible at the small pool; near positive and far negative controls work. Swapping sizes follows the pool and unregistered terrain rejects registered-pool danger.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "pool_reach",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "Travellers at the same shore distance can be reached by a large mirror pool while staying outside the danger of a smaller pool.",
+   "meant": {
+    "intent": "The player at play zoom can read pool size as danger: at a discriminating shore distance a great registered pool can reach a traveller whom a small disconnected pool cannot. Cluster eligibility alone is not the reach effect.",
+    "source": "delegated: CONDUCTOR:1794838259873987749 and the documented reach in rewrite_choices.md:271",
+    "figurative": []
+   },
+   "accept": [
+    "Shared shore exposure can seize a traveller at the larger pool while the smaller pool leaves a matched traveller out of reach.",
+    "Even without an eye encounter, exchanging pool sizes moves the snare or lash eligibility boundary with the water."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom can read pool size as danger: at a discriminating shore distance a great registered pool can reach a traveller whom a small disconnected pool cannot. Cluster eligibility alone is not the reach effect.",
-   "scenario": "Independently registered small/large disconnected water clusters and equal-distance exposure lanes. Stage exposure and snare/lash range seams separately; include a position beyond both ranges, an unregistered-water control and cluster merge/split identity checks.",
-   "false_pass": [
-    "A large cluster only enables the eye set-piece while every actual strike still uses one-cell adjacency or a fixed limb radius."
+   "reject": [
+    "A great pool qualifies for an eye but actual shore strikes still require adjacency everywhere.",
+    "The larger pool appears to reach a matched traveller only because a fixture spawned a long-range limb there and used the same fixed reach for all pools of that limb type."
    ],
-   "red": "Small and great pools have the same exposure and limb reach at every distance.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "A great pool qualifies for an eye but actual shore strikes still require adjacency everywhere.",
+   "range": {
+    "varies": "Independent connected pools, matched near, discriminating and far positions and both ordinary Tenant and limb callers.",
+    "left_out": "Visual ruler as evidence of eligibility, unregistered water and eye eligibility as the only reach change."
+   },
+   "sees": {
+    "instrument": "Use pool_size_reach. Read actual registered connected-cluster sizes and effective ranges for shared exposure and separate snare/lash callers. Equal middle-distance targets are eligible at the great pool and ineligible at the small pool. Near positive and far negative controls work. Swapping sizes follows the pool and unregistered terrain rejects registered-pool danger.",
+    "start": "Independently registered small/large disconnected water clusters and equal-distance exposure lanes. Stage exposure and snare/lash range seams separately. Include a position beyond both ranges, an unregistered-water control and cluster merge/split identity checks.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A great pool qualifies for an eye but actual shore strikes still require adjacency everywhere.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "rescue"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Travellers at the same shore distance can be reached by a large mirror pool while staying outside the danger of a smaller pool."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Actual exposure/snare event precedes nonlethal downing and creation of a specific absolute deadline; ordinary near-helper carrying occurs before it and removes that entry. Replay identical strike start with far/no helper, record travel and expiry. No-help expiry actually loses the victim; a debug-downed pawn without a deadline cannot pass.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "shore_rescue",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "A real shore seizure takes wild victims and gives player or tamed victims a readable rescue deadline that a nearby companion can beat by carrying them clear.",
+   "meant": {
+    "intent": "The player at play zoom sees a real shore strike or snare start a timed rescue obligation. a nearby companion has a fair chance to carry the victim clear, while a helper across the holding may arrive too late. Wild losses and player or tamed victims follow their distinct outcomes.",
+    "source": "OWNER:1794374372850231423",
+    "figurative": []
+   },
+   "accept": [
+    "A companion already near a snared colonist carries them before the deadline and the active obligation ends.",
+    "A tamed pawn can be saved by an ordinary carry after a shared shore strike, while a matched wild victim is lost and an unrescued deadline expires."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom sees a real shore strike or snare start a timed rescue obligation; a nearby companion has a fair chance to carry the victim clear, while a helper across the holding may arrive too late. Wild losses and player or tamed victims follow their distinct outcomes.",
-   "scenario": "Same asserted worker, job, shore, movement capability and danger state in near-helper, distant-helper and no-helper arms. Exercise real shared exposure and snare callers independently; record strike, downing, deadline, carrying and expiry rather than downing a pawn by fixture.",
-   "false_pass": [
-    "The scene downs a pawn by debug utility and proves only vanilla carrying."
+   "reject": [
+    "The helper carries a debug-downed victim that the water never seized.",
+    "The player sees a deadline and nearby help can rescue, but an across-map helper can always rescue because the timer waits for their arrival."
    ],
-   "red": "The actual water strike kills immediately or carrying never clears its active deadline.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: the same shore work and rescue with nearby and distant companions"
+   "lazy": "The helper carries a debug-downed victim that the water never seized.",
+   "range": {
+    "varies": "Actual Tenant or snare trigger, matched near, distant and absent helpers, wild versus player/tamed, expiry and mid-rescue reload.",
+    "left_out": "Guaranteed rescue from anywhere and routine vanishing with no readable sign."
+   },
+   "sees": {
+    "instrument": "Use real_shore_rescue. Actual exposure/snare event precedes nonlethal downing and creation of a specific absolute deadline. Ordinary near-helper carrying occurs before it and removes that entry. Replay identical strike start with far/no helper, record travel and expiry. No-help expiry actually loses the victim. A debug-downed pawn without a deadline cannot pass.",
+    "start": "Same asserted worker, job, shore, movement capability and danger state in near-helper, distant-helper and no-helper arms. Exercise real shared exposure and snare callers independently. Record strike, downing, deadline, carrying and expiry rather than downing a pawn by fixture.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. The helper carries a debug-downed victim that the water never seized.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "effective adult danger",
+    "rescue",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A real shore seizure takes wild victims and gives player or tamed victims a readable rescue deadline that a nearby companion can beat by carrying them clear."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Normal unmolested porter places goods then withdraws. Real porter damage at A saves A grievance, excludes A porter service and changes actual effective hostile strike probability/selection; disconnected B stays at baseline. Reload preserves identity and temporary agitation expiry separately from permanent local grievance.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "pool_memory",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "Attacking a treasure-bearing porter makes its pool more hostile and ends its gifts, and the consequences at that pool remain readable after reload.",
+   "meant": {
+    "intent": "The player at play zoom sees water consequences retain their proper place: attacking a treasure-delivering porter stops treasure and worsens danger at its pool while another disconnected pool remains unchanged. Actual provocation affects shared strikes, and reload preserves the grievance and agitation.",
+    "source": "delegated: CONDUCTOR:1794804413045937607 and the documented porter consequence in rewrite_choices.md:260-261",
+    "figurative": [
+     {
+      "word": "more hostile",
+      "stands_for": "a real increase in effective strike danger at the affected pool",
+      "accept": "The unrelated pool stays at baseline while shared strikes become more likely at the provoked water."
+     }
+    ]
+   },
+   "accept": [
+    "A spared porter places goods and withdraws. Attacking a porter changes subsequent gift and real strike eligibility at its pool.",
+    "A connected pocket shares the grievance after reload while a disconnected pool keeps offering its ordinary chances. Transient incident agitation can expire separately."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom sees water consequences retain their proper place: attacking a treasure-delivering porter stops treasure and worsens danger at its pool while another disconnected pool remains unchanged. Actual provocation affects shared strikes, and reload preserves the grievance and agitation.",
-   "scenario": "Two differently agitated disconnected pools A and B; observe an unmolested porter deposit and withdrawal, then attack a porter at A through ordinary damage. Compare both pools and a no-attack baseline at matched exposure opportunity; reload before expiry.",
-   "false_pass": [
-    "One saved anger flag stops every porter on the map, or agitation only colours an overlay without affecting danger."
+   "reject": [
+    "Reload preserves a single anger bit which stops porters at the attacked pool and at every other pool.",
+    "The attacked pool is marked hostile and stops giving treasure, but the mark changes no actual shore strike decision."
    ],
-   "red": "Attacking one porter removes all treasure service but changes no local hostility.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "Reload preserves a single anger bit which stops porters at the attacked pool and at every other pool.",
+   "range": {
+    "varies": "Unmolested/damaged porter at matched pools, separately induced real mirror-break, overlay and effective chance, expiry, saved grievance.",
+    "left_out": "Map-wide porter grievance or random event absence as the only danger reading."
+   },
+   "sees": {
+    "instrument": "Use porter_and_agitation. Normal unmolested porter places goods then withdraws. Real porter damage at A saves A grievance, excludes A porter service and changes actual effective hostile strike probability/selection. Disconnected B stays at baseline. Reload preserves identity and temporary agitation expiry separately from permanent local grievance.",
+    "start": "Two differently agitated disconnected pools A and B. Observe an unmolested porter deposit and withdrawal, then attack a porter at A through ordinary damage. Compare both pools and a no-attack baseline at matched exposure opportunity. Reload before expiry.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. Reload preserves a single anger bit which stops porters at the attacked pool and at every other pool.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "warning and intelligence",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Attacking a treasure-bearing porter makes its pool more hostile and ends its gifts, and the consequences at that pool remain readable after reload."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Audio capture and source-ID sound events distinguish ambient bed from individual living bird calls at fixed listener/volume. Removing birds removes those sources without removing the bed. Sentinel and real mirror-break hush suppress both, and withdrawing either overlapping reason never resumes either source class while the other is active.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "crown_warning",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "The crown’s working sounds and individual living-bird calls fall quiet while the water warning holds, then return when the last hush ends.",
+   "meant": {
+    "intent": "The player listening at a fixed play-zoom crown position hears working-crown ambience alongside calls made by living birds. fewer nearby birds remove their own calls. Water hush silences both, and neither resumes until all applicable hush reasons have ended.",
+    "source": "delegated: stage2_chorus_contract, CONDUCTOR:1794806166917699063 and rewrite_choices.md:324-326",
+    "figurative": []
+   },
+   "accept": [
+    "At a fixed listener position removing a living caller reduces its calls while the working ambience continues until a real sentinel hushes both.",
+    "The sentinel retreats during mirror-break hush. Neither source returns until that remaining reason expires."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player listening at a fixed play-zoom crown position hears working-crown ambience alongside calls made by living birds; fewer nearby birds remove their own calls. Water hush silences both, and neither resumes until all applicable hush reasons have ended.",
-   "scenario": "Same listener, volume and time window with live flock, reduced flock and no flock; sentinel up/down, mirror-break timed hush and overlapping reasons in both expiry orders. Capture audio and per-source sound events, not only a boolean.",
-   "false_pass": [
-    "A permanent bird recording keeps playing after the birds leave, or a hush flag changes without an audible hush."
+   "reject": [
+    "A population-independent chorus track is silenced with the ambient bed and called individual bird sound.",
+    "The last birds leave and their calls stop, but lifting one water warning resumes the remaining ambience while another warning still holds."
    ],
-   "red": "The crown sound ignores living bird population and resumes while a second water hush still holds it.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: listen to flock, absent-flock and overlapping-hush comparisons"
+   "lazy": "A population-independent chorus track is silenced with the ambient bed and called individual bird sound.",
+   "range": {
+    "varies": "Actual sound sources with constant listener/volume, bird population, live sentinel, actual mirror-break and overlapping reasons.",
+    "left_out": "Synthetic chorus meter and a state flag with no audible outcome."
+   },
+   "sees": {
+    "instrument": "Use crown_audio. Audio capture and source-ID sound events distinguish ambient bed from individual living bird calls at fixed listener/volume. Removing birds removes those sources without removing the bed. Sentinel and real mirror-break hush suppress both, and withdrawing either overlapping reason never resumes either source class while the other is active.",
+    "start": "Same listener, volume and time window with live flock, reduced flock and no flock. Sentinel up/down, mirror-break timed hush and overlapping reasons in both expiry orders. Capture audio and per-source sound events, not only a boolean.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A population-independent chorus track is silenced with the ambient bed and called individual bird sound.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "warning and intelligence",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "The crown’s working sounds and individual living-bird calls fall quiet while the water warning holds, then return when the last hush ends."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Record normal acquisition/resource cost and item-use completion, independent A/B agitation before/after, snapshot timestamp/content and expiry. Snapshot on reading distinguishes A/B, remains unchanged as real water changes, survives reload and expires; actual danger values are byte-for-byte unchanged by reading. Reader position cannot copy one value into both pools.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "mirror_intel",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "A player can obtain and read a dated mirror list that distinguishes agitated pools without changing their danger.",
+   "meant": {
+    "intent": "The player obtains and normally reads a mirror list, then sees a dated snapshot distinguishing independently agitated pools. Reading does not change danger. later water activity can disagree with the ageing list until its information expires.",
+    "source": "delegated: stage2_water_state_contract and the mirror-list account in rewrite_choices.md:445",
+    "figurative": []
+   },
+   "accept": [
+    "A normally obtained list reports the recorded A/B difference and reading it leaves real agitation unchanged.",
+    "A later mirror-break changes the live warning rings while the older list still reports its dated snapshot and eventually expires."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player obtains and normally reads a mirror list, then sees a dated snapshot distinguishing independently agitated pools. Reading does not change danger; later water activity can disagree with the ageing list until its information expires.",
-   "scenario": "Actual acquisition lane in the supported free and campaign contexts; two pools with different real agitation and reader away from both. Buy or obtain, use through the normal item job, change pool state, reload and let intel expire.",
-   "false_pass": [
-    "A debug-spawned list copies the reader cell into the actual water state and labels that a snapshot."
+   "reject": [
+    "A spawned list reads the user’s tile and writes that same value into the other pool before reporting it.",
+    "The date stays visible and the two pools have different entries, but the old list silently updates with every current agitation change."
    ],
-   "red": "Reading the list manufactures agitation and no player can obtain it through a supported supply lane.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "A spawned list reads the user’s tile and writes that same value into the other pool before reporting it.",
+   "range": {
+    "varies": "Supported acquisition, actual use, reader location, separate snapshots and live expiry, display-off and reload.",
+    "left_out": "Fixture acquisition as evidence of supply or warning graphics that change danger."
+   },
+   "sees": {
+    "instrument": "Use mirror_snapshot. Record normal acquisition/resource cost and item-use completion, independent A/B agitation before/after, snapshot timestamp/content and expiry. Snapshot on reading distinguishes A/B, remains unchanged as real water changes, survives reload and expires. Actual danger values are byte-for-byte unchanged by reading. Reader position cannot copy one value into both pools.",
+    "start": "Actual acquisition lane in the supported free and campaign contexts. Two pools with different real agitation and reader away from both. Buy or obtain, use through the normal item job, change pool state, reload and let intel expire.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A spawned list reads the user’s tile and writes that same value into the other pool before reporting it.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "warning and intelligence",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A player can obtain and read a dated mirror list that distinguishes agitated pools without changing their danger."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Trace ordinary production selection, cap/linger and all five ordinary roles, then the qualifying large-cluster multi-limb/eye eligibility path. Engine damage callbacks establish ordinary retreat versus severe sever, exact all-source flesh quantities and day-scale respite, moderate eye map-wide drive-off and durable severe/fatal map victory. Small/disabled eligibility and no/late damage controls reject shortcuts.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "driveoff_ladder",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "A colony can drive back or sever ordinary limbs and earn wider lasting relief by facing the eye of a qualifying great pool.",
+   "meant": {
+    "intent": "The player at play zoom meets ordinary feeler, snare, lash, porter and sentinel limbs, then a rare eligible large-pool eye encounter. Damage buys the documented escalating relief: retreat, severe sever with harvest and a day respite, moderate eye drive-off across the map, or severe eye victory lasting on that map.",
+    "source": "delegated: documented drive-off ladder in rewrite_choices.md:265-269 and CONDUCTOR:1794806166917699063",
+    "figurative": []
+   },
+   "accept": [
+    "An ordinary limb retreats when hurt and a severed limb yields flesh and a longer respite through the production damage path.",
+    "Accumulated pressure brings the eye with several limbs at a great pool. Stronger damage wins lasting map-wide defeat while lesser damage drives it off temporarily."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom meets ordinary feeler, snare, lash, porter and sentinel limbs, then a rare eligible large-pool eye encounter. Damage buys the documented escalating relief: retreat, severe sever with harvest and a day respite, moderate eye drive-off across the map, or severe eye victory lasting on that map.",
-   "scenario": "Ordinary weighted-roll and cap/linger checks, small-pool exclusion and qualifying pressure-driven multi-limb eye encounter. Apply ordinary, severe and fatal damage through engine callbacks in separate restored arms; count all flesh products and actual reset clocks. Whole-body emergence remains absent from ambient play.",
-   "false_pass": [
-    "A lone debug eye and a presence-only flesh assertion stand in for the large-pool ladder and its exact fatal output."
+   "reject": [
+    "A debug-spawned eye can be killed but ordinary choices can never reach its encounter.",
+    "Severing produces flesh and relief, but fatal damage drops the intended product again through a second callback or a defeated eye leaves shared strikes active."
    ],
-   "red": "The eye is unreachable in normal eligibility or fatal damage skips the promised map-wide consequence.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: ordinary encounters followed by the multi-limb eye target and resulting relief"
+   "lazy": "A debug-spawned eye can be killed but ordinary choices can never reach its encounter.",
+   "range": {
+    "varies": "All ordinary roles, cap and linger, great-pool eligibility, stock damage callbacks, fatal and severe yield counts, moderate and lasting relief.",
+    "left_out": "Ambient whole-body emergence and a fixed combat-tuning threshold in the bar."
+   },
+   "sees": {
+    "instrument": "Use limb_ladder, eye_encounter. Trace ordinary production selection, cap/linger and all five ordinary roles, then the qualifying large-cluster multi-limb/eye eligibility path. Engine damage callbacks establish ordinary retreat versus severe sever, exact all-source flesh quantities and day-scale respite, moderate eye map-wide drive-off and durable severe/fatal map victory. Small/disabled eligibility and no/late damage controls reject shortcuts.",
+    "start": "Ordinary weighted-roll and cap/linger checks, small-pool exclusion and qualifying pressure-driven multi-limb eye encounter. Apply ordinary, severe and fatal damage through engine callbacks in separate restored arms. Count all flesh products and actual reset clocks. Whole-body emergence remains absent from ambient play.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A debug-spawned eye can be killed but ordinary choices can never reach its encounter.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A colony can drive back or sever ordinary limbs and earn wider lasting relief by facing the eye of a qualifying great pool."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "At actual active, moderate relief, permanent victory and chemical-quiet states query and exercise both shared strikes and limb callers at A/B. Each applicable quiet reason rejects its threat while active unsuppressed controls can strike; expiry restores only temporary relief. Normal suppression designation/work spends exact valid charges; off/cancelled transit returns them and changes no quiet clock. Bestiary-off does not impersonate shared-hazard off.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "adult_quiet",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "Completing chemical treatment or earning adult victory quiets the applicable limb and shore threats across the map, while an interrupted treatment returns its unused charge.",
+   "meant": {
+    "intent": "The player sees the adult water threat agree with its own defeat and chemical quiet across both limbs and shared shore strikes. A normal designated suppression job spends the right charges, while cancellation or disabling in transit spends none. Adult relief keeps its existing map-wide scope. it is distinct from poisoning one establishing young pool.",
+    "source": "delegated: stage2_water_state_contract and the existing adult service in RM_MapComponent_TentacleWatch.cs:549",
+    "figurative": []
+   },
+   "accept": [
+    "A normally designated chemical treatment spends its charge once and quiets adult threats across the map until its timer expires.",
+    "After a worker turns back with the charge when treatment is disabled in transit, the existing quiet state stays as it was and the player can reuse the charge."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player sees the adult water threat agree with its own defeat and chemical quiet across both limbs and shared shore strikes. A normal designated suppression job spends the right charges, while cancellation or disabling in transit spends none. Adult relief keeps its existing map-wide scope; it is distinct from poisoning one establishing young pool.",
-   "scenario": "Adult active, limb respite, moderate eye drive-off, severe defeat and chemical-suppression arms at two pools; settings for withdrawal on/off, cancellation and disable during hauling. Attempt ordinary exposure, snare and real oil ignition after each; bestiary-off alone is not a shared-hazard off switch. Campaign acquisition uses the filed dangerous irradiated-wreck output lane, with missing-patch and unqualified ordinary-Uranium controls.",
-   "false_pass": [
-    "The watch suppresses limbs but an independent Tenant still takes colonists, or every poison job is made local by accident."
+   "reject": [
+    "The limb watcher stops while a separately scanning Tenant still takes colonists from the supposedly quiet shore.",
+    "The completed charge quiets the targeted pool and the charge is returned on cancel, but distant adult activity defeats its existing map-wide treatment."
    ],
-   "red": "A defeated adult continues to strike through the shared Tenant and the disabled haul consumes treatment.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "The limb watcher stops while a separately scanning Tenant still takes colonists from the supposedly quiet shore.",
+   "range": {
+    "varies": "Adult active, temporary relief, permanent defeat, free recipe, campaign qualification, off/cancelled/missing and wrong charge controls.",
+    "left_out": "Local young intervention as a replacement for the map-wide adult contract or bestiary-off as a master hazard switch."
+   },
+   "sees": {
+    "instrument": "Use normal_suppression, suppression_refusals, campaign_reagent_lane, adult_authority. At actual active, moderate relief, permanent victory and chemical-quiet states query and exercise both shared strikes and limb callers at A/B. Each applicable quiet reason rejects its threat while active unsuppressed controls can strike. Expiry restores only temporary relief. Normal suppression designation/work spends exact valid charges. Off/cancelled transit returns them and changes no quiet clock. Bestiary-off does not impersonate shared-hazard off.",
+    "start": "Adult active, limb respite, moderate eye drive-off, severe defeat and chemical-suppression arms at two pools. Settings for withdrawal on/off, cancellation and disable during hauling. Attempt ordinary exposure, snare and real oil ignition after each. Bestiary-off alone is not a shared-hazard off switch. Campaign acquisition uses the filed dangerous irradiated-wreck output lane, with missing-patch and unqualified ordinary-Uranium controls.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. The limb watcher stops while a separately scanning Tenant still takes colonists from the supposedly quiet shore.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Completing chemical treatment or earning adult victory quiets the applicable limb and shore threats across the map, while an interrupted treatment returns its unused charge."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Record actual meat delivery/consumption, product clocks, placed flesh/chemical/cream stacks and taught-warning transition. Failed placement produces no teaching and is retried. Engine tick/damage/KillFinalize/Deconstruct routes yield one correctly armed or peaceful occupant with preserved identity semantics, including legacy missing clocks; empty/repeat/disabled controls create no free occupant or goods.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "captive_economy",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "A keeper can feed a live tank for placed goods and a lesson, and can see its occupant escape or be released when the tank’s care or structure changes.",
+   "meant": {
+    "intent": "The player at play zoom feeds an occupied tank and receives placed flesh, spleen chemicals and cream through its real clocks. only placed production teaches. Neglect or damaging destruction produces the proper escaped occupant, while deconstruction releases it quietly rather than deleting it.",
+    "source": "delegated: settled captive delivery in record.fw_tank and RM_CompCapturedSpecimen.cs:130,475",
+    "figurative": []
+   },
+   "accept": [
+    "A fed tank places flesh, spleen chemicals and cream through its production clock and teaches after the first successful placement.",
+    "Demolition through damage leaves a breach-injured escapee, while completed deconstruction releases the captive quietly."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom feeds an occupied tank and receives placed flesh, spleen chemicals and cream through its real clocks; only placed production teaches. Neglect or damaging destruction produces the proper escaped occupant, while deconstruction releases it quietly rather than deleting it.",
-   "scenario": "Ordinary meat delivery, production and no-space retry; fed versus neglected tank, damage below escape threshold versus breach, fatal hit and deconstruction, feature-off and legacy product-clock arms. Count input, placed products and occupant identities.",
-   "false_pass": [
-    "A helper spawns products or an escapee without using production placement or engine destruction callbacks."
+   "reject": [
+    "Products come from a helper that spawns stacks and teaches while placement fails.",
+    "The tank gives real goods and neglect can cause escape, but a fatal damage callback silently deletes the captive."
    ],
-   "red": "The tank teaches on failed placement or a fatal hit silently deletes its captive.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "Products come from a helper that spawns stacks and teaches while placement fails.",
+   "range": {
+    "varies": "Occupied, fed, empty, disabled, placement blocked, neglect, damage, kill, deconstruction and legacy missing product clocks.",
+    "left_out": "Goods or occupants duplicated by repeated callbacks."
+   },
+   "sees": {
+    "instrument": "Use tank_upkeep, tank_exit_routes. Record actual meat delivery/consumption, product clocks, placed flesh/chemical/cream stacks and taught-warning transition. Failed placement produces no teaching and is retried. Engine tick/damage/KillFinalize/Deconstruct routes yield one correctly armed or peaceful occupant with preserved identity semantics, including legacy missing clocks. Empty/repeat/disabled controls create no free occupant or goods.",
+    "start": "Ordinary meat delivery, production and no-space retry. Fed versus neglected tank, damage below escape threshold versus breach, fatal hit and deconstruction, feature-off and legacy product-clock arms. Count input, placed products and occupant identities.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. Products come from a helper that spawns stacks and teaches while placement fails.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "captive identity",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A keeper can feed a live tank for placed goods and a lesson, and can see its occupant escape or be released when the tank’s care or structure changes."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Actual armed escape arrival saves a particular pool A and an absolute several-day maturity deadline without clearing prior adult defeat. Correct poison completed at A prevents that maturity; identical poison at B, wrong material and absent material do not. Reload preserves schedule; untreated maturity enables the adult once. Wild-born, faction-gained-before-arrival and peaceful-return controls cannot establish.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "delayed_establishment",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "A tank escapee spends days establishing in the pool it reaches, and only completing treatment with the right poison at that pool can stop its maturity.",
+   "meant": {
+    "intent": "The player at play zoom sees an armed tank escapee enter a particular registered pool and establish there for several days before the adult returns. During that interval only the right poison at that pool prevents maturity. treating another pool or holding no reagent does not. Arrival alone does not erase a prior adult victory.",
+    "source": "OWNER:1794374372850231423",
+    "figurative": []
+   },
+   "accept": [
+    "An escapee enters A while adult victory holds. The player treats A with the right charge before its saved establishment deadline and the young never matures.",
+    "A worker treats the wrong pool or arrives without eligible poison. The saved clock in A continues across reload and uninterrupted maturity wakes the adult once."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom sees an armed tank escapee enter a particular registered pool and establish there for several days before the adult returns. During that interval only the right poison at that pool prevents maturity; treating another pool or holding no reagent does not. Arrival alone does not erase a prior adult victory.",
-   "scenario": "Armed escape arrival at A, with wild-born and deliberate-return controls; its deadline set ahead. arrival_keeps_adult_defeat: the adult is defeated before the entry and is read again after it. Treatment choice, wrong pool, wrong reagent and none from one checkpoint. Campaign reagent acquisition is campaign_reagent_lane's.",
-   "false_pass": [
-    "Water arrival immediately clears adult defeat, or an unsaved timer resets after every load."
+   "reject": [
+    "Water arrival clears adult defeat immediately and a later letter calls that an establishment period.",
+    "The correct charge prevents maturity at A when used on A, but the same charge at distant B also cancels the saved young."
    ],
-   "red": "An escaped young revives the adult immediately and cannot be stopped at its own pool over the approved interval.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: the establishing pool, available intervention and saved countdown before maturity"
+   "lazy": "Water arrival clears adult defeat immediately and a later letter calls that an establishment period.",
+   "range": {
+    "varies": "Several in-game days from actual armed escape arrival, correct/wrong pool and material, absent reagent, free and campaign acquisition, reloaded deadlines and wild/tamed/peaceful controls.",
+    "left_out": "Immediate adult reinstatement or a peaceful return which installs a new adult."
+   },
+   "sees": {
+    "instrument": "Use campaign_reagent_lane, young_establishment, arrival_keeps_adult_defeat, young_poison_choice. Actual armed escape arrival saves a particular pool A and an absolute several-day maturity deadline without clearing prior adult defeat. Correct poison completed at A prevents that maturity. Identical poison at B, wrong material and absent material do not. Reload preserves schedule. Untreated maturity enables the adult once. Wild-born, faction-gained-before-arrival and peaceful-return controls cannot establish.",
+    "start": "Armed escape arrival at A, with wild-born and deliberate-return controls. Its deadline set ahead. Arrival_keeps_adult_defeat: the adult is defeated before the entry and is read again after it. Treatment choice, wrong pool, wrong reagent and none from one checkpoint. Campaign reagent acquisition is campaign_reagent_lane's.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. Water arrival clears adult defeat immediately and a later letter calls that an establishment period.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "captive identity",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A tank escapee spends days establishing in the pool it reaches, and only completing treatment with the right poison at that pool can stop its maturity."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Actual home/caravan/settlement scans count held young once and production effective MTB/weights reflect that tally. Normal tank/cask/display release creates the correct peaceful young, reaches a reachable preferred pool and queues owed rolls. Disable/placement block/reload preserve debt until exact once-only placement; display goodwill and keeper/freed state change once and survive revisit.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "return_bargain",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "Keeping young raises the water threat’s pressure, while deliberately returning one earns a gift that remains owed until it can be delivered.",
+   "meant": {
+    "intent": "The player sees kept young increase pressure through the actual world tally, while deliberately returning a tank or cask young sends it to reachable water and earns its owed gift once. Disabled processing, blocked placement and reload delay an obligation without deleting or duplicating it. Freeing the campaign display young also pays its goodwill cost and enhanced return.",
+    "source": "delegated: documented brood bargain in rewrite_choices.md:282 and actual tally/return hooks in RM_BroodRansom.cs and RM_CompEscapedCaptive.cs",
+    "figurative": [
+     {
+      "word": "pressure",
+      "stands_for": "a production change to encounter timing and limb selection caused by the held-young tally",
+      "accept": "A legitimate carried cask changes actual encounter weights and the water returns to its prior eligibility when the count falls."
+     }
+    ]
+   },
+   "accept": [
+    "The production tally follows actual home tanks, cask stacks, caravans and keepers, and an ordinary tank or cask release finds reachable preferred water.",
+    "The campaign display release costs goodwill and earns its configured gift. A blocked site or disabled processing delays the gift across reload, and placement later pays the obligation once."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player sees kept young increase pressure through the actual world tally, while deliberately returning a tank or cask young sends it to reachable water and earns its owed gift once. Disabled processing, blocked placement and reload delay an obligation without deleting or duplicating it. Freeing the campaign display young also pays its goodwill cost and enhanced return.",
-   "scenario": "Home tank/cask, player caravan and settlement keeper deltas; normal tank/cask release, reachable preferred pool versus unreachable nearer water. Disable before gift due, block placement, reload, enable and clear it. Separate campaign display release, breach, repeat-use and settlement revisit arms.",
-   "false_pass": [
-    "The queue length is nonzero but no gift can arrive, or release and escape use the same route."
+   "reject": [
+    "A queue length changes but no reachable placement can deliver an owed gift.",
+    "Release reaches its pool and earns the promised gift, but arrival revives the defeated adult or revisiting the display settlement allows the gift cost to be charged again."
    ],
-   "red": "A reload forgives owed gifts or a repeated display release pays rewards twice.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "A queue length changes but no reachable placement can deliver an owed gift.",
+   "range": {
+    "varies": "Pressure modifiers, tank/cask/display release, actual campaign buy/sell/return and scripts, owed gifts through disable/block/reload, unqualified/failure arms.",
+    "left_out": "Wild arrival as a peaceful bargain and duplicated payment or story lines."
+   },
+   "sees": {
+    "instrument": "Use brood_tally, peaceful_return, campaign_display. Actual home/caravan/settlement scans count held young once and production effective MTB/weights reflect that tally. Normal tank/cask/display release creates the correct peaceful young, reaches a reachable preferred pool and queues owed rolls. Disable/placement block/reload preserve debt until exact once-only placement. Display goodwill and keeper/freed state change once and survive revisit.",
+    "start": "Home tank/cask, player caravan and settlement keeper deltas. Normal tank/cask release, reachable preferred pool versus unreachable nearer water. Disable before gift due, block placement, reload, enable and clear it. Separate campaign display release, breach, repeat-use and settlement revisit arms.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A queue length changes but no reachable placement can deliver an owed gift.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "captive identity",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Keeping young raises the water threat’s pressure, while deliberately returning one earns a gift that remains owed until it can be delivered."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Trace normal designation to nonlethal work, haul, live restraint and value. The scheduler gives a later, single, separated second front and refuses a blocked edge (offline). One pawn of a first faction targets the bait. Corpse, invalid and disabled bait is refused and post-trigger release respects its configured lock.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "bait_wager",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "Players can stake living bait through ordinary work and draw raiders toward it, with a possible later front approaching from a separate edge.",
+   "meant": {
+    "intent": "The player at play zoom designates living bait, has it nonlethally subdued, hauled and staked through normal work, and watches either first faction converge on it. A possible second front comes later from a separated reachable approach. a lone front remains dangerous and triggered release can lock. Bait is not merely an initial goto before an unrelated assault.",
+    "source": "delegated: recorded lure intent in rewrite_choices.md and the two-front rules in RM_MapComponent_TwoFrontLure.cs",
+    "figurative": []
+   },
+   "accept": [
+    "A worker uses the normal designation and nonlethal haul route. Either eligible first faction keeps heading for the live bait.",
+    "A lone front stays dangerous. When the production scheduler owes another, it later takes a separate reachable approach and the triggered release obeys its lock."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom designates living bait, has it nonlethally subdued, hauled and staked through normal work, and watches either first faction converge on it. A possible second front comes later from a separated reachable approach; a lone front remains dangerous and triggered release can lock. Bait is not merely an initial goto before an unrelated assault.",
-   "scenario": "Eligible and invalid bait, normal designation and work, release before and after the trigger. The schedule of a second front is read offline; one pawn of the first faction shows the pull of the bait. Two factions at the bait are his walk.",
-   "false_pass": [
-    "Fixture-only downing, simultaneous fronts or a Kurreth-only hostile filter hides the alternate first wave."
+   "reject": [
+    "A fixture downs its bait, starts both fronts together and discards rolls where Webwork arrives first.",
+    "The raider visibly starts toward the living stake but immediately changes to an unrelated assault while the bait remains available."
    ],
-   "red": "Raiders ignore available bait after their first job or the second front enters beside the first.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: normal staking, first-front approach and the later or absent second front"
+   "lazy": "A fixture downs its bait, starts both fronts together and discards rolls where Webwork arrives first.",
+   "range": {
+    "varies": "Valid and invalid living bait, configured lock, first faction alternatives, true-front path and blocked edge, delayed cancellation and saved scheduling.",
+    "left_out": "Fixed Kurreth-first, a guaranteed second raid or a kept raid solely to observe pathing."
+   },
+   "sees": {
+    "instrument": "Use normal_bait, two_front_journey. Trace normal designation to nonlethal work, haul, live restraint and value. The scheduler gives a later, single, separated second front and refuses a blocked edge (offline). One pawn of a first faction targets the bait. Corpse, invalid and disabled bait is refused and post-trigger release respects its configured lock.",
+    "start": "Eligible and invalid bait, normal designation and work, release before and after the trigger. The schedule of a second front is read offline. One pawn of the first faction shows the pull of the bait. Two factions at the bait are his walk.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A fixture downs its bait, starts both fronts together and discards rolls where Webwork arrives first.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "travel and routes",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Players can stake living bait through ordinary work and draw raiders toward it, with a possible later front approaching from a separate edge."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Physical room/wall/roof inspection agrees with actual entrance-to-queen travel and retreat. Real alarm hop/rally and correct tag seal a meaningful retreat corridor while preserving pawns/loose contents, then temporary resin expires. Generated farm stock returns and actual nectar is fear-gated; deep guards retain choke homes and food falls after the last eligible feeder disappears. Painted/no-alarm/wrong-tag/disabled controls reject substitutions.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "living_hive",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home"
+   "says": "Inside a living inland hive, the player meets farmed nectar, fed guards and a real alarm that can close the way back.",
+   "meant": {
+    "intent": "The player at play zoom enters a physically enclosed inland hive, reaches its deeper rooms and queen, and finds a working thornbug farm and fed choke guards. Intrusion spreads the real alarm and can seal a retreat route with temporary resin without deleting occupants or loose loot. A painted layout and a line of ants on a pad do not substitute.",
+    "source": "delegated: existing hive delivery and stage2_terrain_edges in record.json",
+    "figurative": []
+   },
+   "accept": [
+    "A worker walks through actual enclosed rooms to the queen, and a shallow farmed thornbug settles and yields nectar when calm.",
+    "When the deeper alarm reaches guards, a temporary plug changes the route to the entrance while loose goods and occupants stay in play. Guards grow hungry when their eligible feeders disappear."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom enters a physically enclosed inland hive, reaches its deeper rooms and queen, and finds a working thornbug farm and fed choke guards. Intrusion spreads the real alarm and can seal a retreat route with temporary resin without deleting occupants or loose loot. A painted layout and a line of ants on a pad do not substitute.",
-   "scenario": "Real generator geometry, entrance/queen reachability and narrow corridors; farm herd return/nectar, guard food with/without wild feeder, hop/rally alarm and intrusion sealing with pawn/loot at candidate plug cells. Compare no alarm, wrong tag and sealing-off, then wait for plug expiry.",
-   "false_pass": [
-    "Readout says enclosed while pawns walk around the walls, or resin appears where it cannot change retreat."
+   "reject": [
+    "A painted hive has labelled rooms, but a pawn can already walk around the supposed walls.",
+    "A real alarm raises resin in an irrelevant corridor while the actual retreat route stays open and this is counted as sealing the way back."
    ],
-   "red": "The generated hive has no navigable rooms or its alarm never changes the intruder retreat route.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: enter and retreat through a generated hive, seeing the alarm change the route"
+   "lazy": "A painted hive has labelled rooms, but a pawn can already walk around the supposed walls.",
+   "range": {
+    "varies": "Generated geometry, food and farm jobs, correct alarm tag and recoil, expiry, wrong/no alarm, absent feeder and live versus painting-only settings.",
+    "left_out": "Fixture corridors as evidence of generated use or resin deleting contents."
+   },
+   "sees": {
+    "instrument": "Use hive_geometry, hive_reaction, hive_farm_guard. Physical room/wall/roof inspection agrees with actual entrance-to-queen travel and retreat. Real alarm hop/rally and correct tag seal a meaningful retreat corridor while preserving pawns/loose contents, then temporary resin expires. Generated farm stock returns and actual nectar is fear-gated. Deep guards retain choke homes and food falls after the last eligible feeder disappears. Painted/no-alarm/wrong-tag/disabled controls reject substitutions.",
+    "start": "Real generator geometry, entrance/queen reachability and narrow corridors. Farm herd return/nectar, guard food with/without wild feeder, hop/rally alarm and intrusion sealing with pawn/loot at candidate plug cells. Compare no alarm, wrong tag and sealing-off, then wait for plug expiry.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A painted hive has labelled rooms, but a pawn can already walk around the supposed walls.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "generated terrain",
+    "travel and routes",
+    "crown ecology"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Inside a living inland hive, the player meets farmed nectar, fed guards and a real alarm that can close the way back."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Actual distinct mirror-side profile places broken uninhabited lootable structure; normal looting and reload leave it a ruin. Separately generated inland profile still has living defenders and real alarm. Unsuitable-location and live-profile controls reject an all-hives-empty implementation or a fixture-killed hive.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "broken_hives",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home"
+   "says": "Players can loot broken hives by the mirrors while separate inland hives remain alive and reactive.",
+   "meant": {
+    "intent": "The player at play zoom finds lootable broken abandoned hives beside mirrors as an exception, while inland live hives retain their inhabitants and reactions. An emptied copy of every live hive does not count.",
+    "source": "delegated: stage2_terrain_edges and the broken-hive distinction in rewrite_choices.md:374,498",
+    "figurative": []
+   },
+   "accept": [
+    "The mirror-side profile creates a visibly broken ruin that yields loot through ordinary work.",
+    "After reload the robbed ruin stays empty while an inland hive on the authored map still answers an intruder with a real alarm."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom finds lootable broken abandoned hives beside mirrors as an exception, while inland live hives retain their inhabitants and reactions. An emptied copy of every live hive does not count.",
-   "scenario": "Paired authored near-mirror ruin and inland live-hive placements through their actual profiles; approach, loot and revisit the ruin, then enter the live hive. Independently assert placement eligibility, broken structure, salvage and absence/presence of defenders.",
-   "false_pass": [
-    "The fixture kills the inhabitants of a normal hive and calls the result a generated ruin."
+   "reject": [
+    "The fixture kills the inhabitants of an intact hive and calls it a generated ruin.",
+    "The mirror ruin can be looted, but every inland hive also spawns empty from the shared ruin profile."
    ],
-   "red": "Every near-water hive is still a living dungeon or the ruin profile removes the inland reactive hives.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "The fixture kills the inhabitants of an intact hive and calls it a generated ruin.",
+   "range": {
+    "varies": "Mirror-side broken profile, actual loot, unsuitable placement and separate inland reaction.",
+    "left_out": "Universal emptied hives and claims about whole-world placement."
+   },
+   "sees": {
+    "instrument": "Use mirror_side_ruin. Actual distinct mirror-side profile places broken uninhabited lootable structure. Normal looting and reload leave it a ruin. Separately generated inland profile still has living defenders and real alarm. Unsuitable-location and live-profile controls reject an all-hives-empty implementation or a fixture-killed hive.",
+    "start": "Paired authored near-mirror ruin and inland live-hive placements through their actual profiles. Approach, loot and revisit the ruin, then enter the live hive. Independently assert placement eligibility, broken structure, salvage and absence/presence of defenders.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. The fixture kills the inhabitants of an intact hive and calls it a generated ruin.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "generated terrain",
+    "registered pools",
+    "crown ecology"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Players can loot broken hives by the mirrors while separate inland hives remain alive and reactive."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Normal gather jobs succeed only at full/calm thornbugs, are refused under actual local fear and recover over saved calm state. Vaulm/drommath/ollareth actual interaction triggers yield deterministic cooldown-limited seal/swelling/alarm. Each existing product comes from a normal harvest; matched present/absent role cases establish soil creation, potable drinking, fed-pool indication and mud cover. Three stripped plants yield no replacement material. Failed training and general fear must each independently cause vaulm sealing, drommath swelling and ollareth alarm, with calm/success controls. Missing hooks belong to the filed ecology item.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "crown_livelihood",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home"
+   "says": "Crown work yields real plant goods and calm nectar, and damage, failed taming or training and local fear bring the vaulm’s seal, the drommath’s swelling or the ollareth’s alarm even after taming.",
+   "meant": {
+    "intent": "The player at play zoom can work the crown ecology: safe thornbugs yield nectar, fear stops ordinary gathering until calm returns, and vaulm, drommath and ollareth give their distinct deterministic refusals. Crown food, medicine, sap, cloth, clay and oil use their existing harvest jobs. the documented soil-maker, safe-water cup, fed-pool indicator and mud-cover roles have functional effects.",
+    "source": "delegated: documented nectar and flora roles in rewrite_choices.md, stage2_material_rule and OWNER:1792259531032237213",
+    "figurative": []
+   },
+   "accept": [
+    "Calm thornbugs yield nectar through gathering, refuse under actual local fear and later become gatherable again.",
+    "A frightened tamed vaulm seals, a mishandled drommath swells and an ollareth sounds its alarm. Ordinary harvests and the named plant roles work through their own actions."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom can work the crown ecology: safe thornbugs yield nectar, fear stops ordinary gathering until calm returns, and vaulm, drommath and ollareth give their distinct deterministic refusals. Crown food, medicine, sap, cloth, clay and oil use their existing harvest jobs; the documented soil-maker, safe-water cup, fed-pool indicator and mud-cover roles have functional effects.",
-   "scenario": "Finite guild cases: calm/full, local fear, removed fear/recovery, damage and failed tame, failed training and general fear as separate positive triggers, each compared with successful handling or calm/no threat. Finite plant roles: plennith fertility change, cistrel drinking, corvath only at fed pools, skimmel over trapping mud, and each actual harvest product with matched no-role or no-fear control. Ammeth, sodderel and varnoth remain harvest-free.",
-   "false_pass": [
-    "Descriptions promise resources while a debug stack supplies them, or a fear boolean changes but vanilla gather still succeeds."
+   "reject": [
+    "A fear flag changes but the ordinary gather job still takes nectar and a debug stack supplies the plant’s advertised product.",
+    "Failed taming triggers each visible refusal, but the same animals ignore independently induced fear and failed training."
    ],
-   "red": "Ordinary gathering bypasses fear and the plants cannot perform the ecological roles their descriptions promise.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "no"
+   "lazy": "A fear flag changes but the ordinary gather job still takes nectar and a debug stack supplies the plant’s advertised product.",
+   "range": {
+    "varies": "Local fear, damage, failed taming and training, successful handling, tamed and wild states, actual products and soil, cup, pool-indicator and mud-cover roles.",
+    "left_out": "Additional material for deliberately harvest-free trees or a new response to the ollareth alarm."
+   },
+   "sees": {
+    "instrument": "Use nectar_and_guild, flora_roles. Normal gather jobs succeed only at full/calm thornbugs, are refused under actual local fear and recover over saved calm state. Vaulm/drommath/ollareth actual interaction triggers yield deterministic cooldown-limited seal/swelling/alarm. Each existing product comes from a normal harvest. Matched present/absent role cases establish soil creation, potable drinking, fed-pool indication and mud cover. Three stripped plants yield no replacement material. Failed training and general fear must each independently cause vaulm sealing, drommath swelling and ollareth alarm, with calm/success controls. Missing hooks belong to the filed ecology item.",
+    "start": "Finite guild cases: calm/full, local fear, removed fear/recovery, damage and failed tame, failed training and general fear as separate positive triggers, each compared with successful handling or calm/no threat. Finite plant roles: plennith fertility change, cistrel drinking, corvath only at fed pools, skimmel over trapping mud, and each actual harvest product with matched no-role or no-fear control. Ammeth, sodderel and varnoth remain harvest-free.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A fear flag changes but the ordinary gather job still takes nectar and a debug stack supplies the plant’s advertised product.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "crown ecology",
+    "registered pools",
+    "saved obligations"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Crown work yields real plant goods and calm nectar, and damage, failed taming or training and local fear bring the vaulm’s seal, the drommath’s swelling or the ollareth’s alarm even after taming."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "For every actual supported native kind, normal thirst jobs change need/resource state beside or in home water while active non-native controls retain real danger; separately observe Tenant and snare target exemption. Trace silloch positions/jobs against continuously fleeing prey and original ambush site; it cannot pursue across the map. Observe actual shearing/theft owner effects and require recorded owner attendance before any live bird flight proof. Assert the provider and terrain nativeWater extension before normal thirst jobs, with absent-need controls.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "native_life",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home"
+   "says": "Natives avoid seizure at their home water and drink it when FlowWorks thirst is active, while silloch ambushes, murrelith shearing and optional skellick theft retain their own roles.",
+   "meant": {
+    "intent": "The player at play zoom sees the retained native roster function in its own environment: natives can drink home water and are exempt from inappropriate Tenant and snare targeting, silloch ambushes without becoming a roaming pursuit predator, and murrelith plumage and the optional skellick theft use their owning systems.",
+    "source": "OWNER:1793542983826647230 and the flight standing ruling",
+    "figurative": []
+   },
+   "accept": [
+    "A thirsty native actually drinks at a mirror pool and the active Tenant and snare still recognize a matched eligible outsider.",
+    "A native silloch breaks off a fleeing animal near its original ambush site while the nearby murrelith’s ordinary shearing gives plumage."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The player at play zoom sees the retained native roster function in its own environment: natives can drink home water and are exempt from inappropriate Tenant and snare targeting, silloch ambushes without becoming a roaming pursuit predator, and murrelith plumage and the optional skellick theft use their owning systems.",
-   "scenario": "Actual composed native PawnKind roster in supported thirst context, low thirst beside/in registered water versus non-native victim; native snare target beside non-native. Stationary versus continuously fleeing silloch prey with tame hostile/nonhostile controls. Separate shearing, optional theft and owner-attended retained-bird movement checks. The provider is FlowWorks RM_Thirst/Need_RM_Thirst with thirstEnabled and animalsGetThirst on, through RM_DrinkFromTerrain. No FlowWorks or absent animal need is explicitly UNMEASURED for drinking.",
-   "false_pass": [
-    "All water danger is disabled, a native thirst bar is filled by fixture, or a leash follows the moving predator forever."
+   "reject": [
+    "A fixture fills the native thirst bar and disables all water danger for both native and outsider.",
+    "Natives drink the mirror water, but the snare still seizes them or the ambusher renews its leash every time it moves."
    ],
-   "red": "Native animals dehydrate at home water or the supposed ambusher follows escaping prey across the map.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: native ecological behavior and any live bird flight check; flight waits for his attendance"
+   "lazy": "A fixture fills the native thirst bar and disables all water danger for both native and outsider.",
+   "range": {
+    "varies": "Loaded FlowWorks and RM_Thirst, each supported kind, independent native targeting and thirst, absent need as UNMEASURED, shearing and RimProperty theft. Flight state uses Pawn_FlightTracker and any live flight test requires the user.",
+    "left_out": "Assumed need in a list without its provider or automated live flight testing."
+   },
+   "sees": {
+    "instrument": "Use native_water, native_ambush_diet, birds_and_optional_theft. For every actual supported native kind, normal thirst jobs change need/resource state beside or in home water while active non-native controls retain real danger. Separately observe Tenant and snare target exemption. Trace silloch positions/jobs against continuously fleeing prey and original ambush site. It cannot pursue across the map. Observe actual shearing/theft owner effects and require recorded owner attendance before any live bird flight proof. Assert the provider and terrain nativeWater extension before normal thirst jobs, with absent-need controls.",
+    "start": "Actual composed native PawnKind roster in supported thirst context, low thirst beside/in registered water versus non-native victim. Native snare target beside non-native. Stationary versus continuously fleeing silloch prey with tame hostile/nonhostile controls. Separate shearing, optional theft and owner-attended retained-bird movement checks. The provider is FlowWorks RM_Thirst/Need_RM_Thirst with thirstEnabled and animalsGetThirst on, through RM_DrinkFromTerrain. No FlowWorks or absent animal need is explicitly UNMEASURED for drinking.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A fixture fills the native thirst bar and disables all water danger for both native and outsider.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "crown ecology",
+    "warning and intelligence"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "Natives avoid seizure at their home water and drink it when FlowWorks thirst is active, while silloch ambushes, murrelith shearing and optional skellick theft retain their own roles."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Normal worker harvest places the multiplier-adjusted RM_SeepOil only under the actual condition. Independently real shot launch/impact, explosive impact, fire, burning pawn and lightning trigger connected eligible ground flash and condition/weather completion. Raised/roofed/trunk/water/disconnected/condition-off controls reject ground flash, and active/quiet-water arms distinguish legitimate wake from adult authority bypass.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "oil_opportunity",
-   "by": "concept",
-   "root": [
-    "feverwood_water_memory"
+   "says": "A player can harvest more seepril oil during oil-boil, then see a real ignition flash connected ground haze and wake eligible water while a quiet or defeated adult stays quiet.",
+   "meant": {
+    "intent": "The player at play zoom can take the oil-boil opportunity with a real seepril harvest, then sees a real spark flash connected exposed ground haze, clear the condition and weather, and wake eligible water. Raised routes, roofs, water and disconnected haze retain their exclusions. adult quiet is respected.",
+    "source": "delegated: oil-boil harvest and ignition contract in record.fw_oil and record.stage2_water_state_contract",
+    "figurative": [
+     {
+      "word": "wake",
+      "stands_for": "a production encounter raised by ignition at eligible registered water",
+      "accept": "The ignition triggers eligible pool activity while the same action beside quiet water leaves it quiet."
+     }
+    ]
+   },
+   "accept": [
+    "Ordinary harvest produces the extra oil in the real condition, then a projectile hook flashes exposed connected haze and clears the condition.",
+    "A spark near active registered water wakes it while a comparable quiet or defeated adult stays quiet. Roofed and raised cells remain outside the ground flash."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The player at play zoom can take the oil-boil opportunity with a real seepril harvest, then sees a real spark flash connected exposed ground haze, clear the condition and weather, and wake eligible water. Raised routes, roofs, water and disconnected haze retain their exclusions; adult quiet is respected.",
-   "scenario": "Matched mature seepril with condition off/on; separate real shot launch, shot impact, explosive impact, ground fire, burning pawn and lightning arms. Compare exposed and raised/roofed/trunk/water cells and disconnected islands. Read weather/condition completion and active versus quiet water.",
-   "false_pass": [
-    "YieldNow and TrySpark proof helpers work while normal harvest and projectile hooks do not."
+   "reject": [
+    "A proof helper spawns oil and invokes the spark directly while normal harvest and ignition fail.",
+    "A live flash clears its haze and wakes the pool, but wakes defeated water too or crosses into disconnected haze."
    ],
-   "red": "A real spark does not flash haze or a flash wakes a permanently defeated adult.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: ordinary harvest followed by visible ground flash from a normal spark"
+   "lazy": "A proof helper spawns oil and invokes the spark directly while normal harvest and ignition fail.",
+   "range": {
+    "varies": "Normal harvest, shot launch/impact, explosive impact, fire, burning pawn and lightning, active and quiet water, excluded geometry and weather transition.",
+    "left_out": "Hazard under ineligible geometry, bypass of adult victory or a trigger existing only in its proof helper."
+   },
+   "sees": {
+    "instrument": "Use oil_harvest, oil_ignition. Normal worker harvest places the multiplier-adjusted RM_SeepOil only under the actual condition. Independently real shot launch/impact, explosive impact, fire, burning pawn and lightning trigger connected eligible ground flash and condition/weather completion. Raised/roofed/trunk/water/disconnected/condition-off controls reject ground flash, and active/quiet-water arms distinguish legitimate wake from adult authority bypass.",
+    "start": "Matched mature seepril with condition off/on. Separate real shot launch, shot impact, explosive impact, ground fire, burning pawn and lightning arms. Compare exposed and raised/roofed/trunk/water cells and disconnected islands. Read weather/condition completion and active versus quiet water.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. A proof helper spawns oil and invokes the spark directly while normal harvest and ignition fail.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "crown ecology"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A player can harvest more seepril oil during oil-boil, then see a real ignition flash connected ground haze and wake eligible water while a quiet or defeated adult stays quiet."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Independently compare runtime assembly/compose identities with source/local hashes, real supported-list effects and absent/present optional patches. Actual salvage and scanner targets yield products/readings. Observe each real settings toggle and all-off on actual actions/obligations after non-default save/load. Identical geometry/air yields no FeverWood-specific direct-sun/ambient heat effect, and forbidden fields plus their stale checker are absent.",
-   "tier_reason": "Supported full and campaign composition, actual settings UI, optional service effects and pending actions require real loaded lists and gameplay state; minimal source checks cannot establish those effects.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "supported_checkout",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home",
-    "feverwood_water_memory"
+   "says": "On supported mod lists players can use the settings, salvage wrecks and read the optional scanner, with sun and shade following the same geometry as elsewhere.",
+   "meant": {
+    "intent": "The tester can load the actual composed FeverWood package on the canonical supported lists, use its wreck salvage and optional scanner payloads, and operate its real settings screen. Geometry alone controls direct sun, ambient heat uses ordinary air temperature, all feature toggles keep their stated scope, and all-off degrades gracefully.",
+    "source": "standing rulings: Mod Settings and Direct Sun, OWNER:1792410159136516913",
+    "figurative": []
+   },
+   "accept": [
+    "A player salvages an actual wreck and an installed Acoustic Scanner reads the registered payloads in its optional list.",
+    "With matching geometry and ordinary ambient air, a player gets the shared sun result and can turn off a feature through its owning option while unrelated features still work."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "change",
-   "experience": "The tester can load the actual composed FeverWood package on the canonical supported lists, use its wreck salvage and optional scanner payloads, and operate its real settings screen. Geometry alone controls direct sun, ambient heat uses ordinary air temperature, all feature toggles keep their stated scope, and all-off degrades gracefully.",
-   "scenario": "Source and runtime identities on minimal, canonical supported full and campaign lists with all assumed DLC; source-only optional patch absence/presence and runtime effects where supported. Non-default settings save/reload, every owning-mod major toggle, all-off and re-enable during pending work. Same roof/geometry and air temperature comparisons; no natural-placement work. Enumerate owning-mod fields and exact off behavior from scenes.json settings_contract, including delivered new-feature switches, never only the fields a runner happens to discover.",
-   "false_pass": [
-    "Local DLL hash matches a manifest but the loaded assembly is different, or settings serialize without changing behavior."
+   "reject": [
+    "Matching local hashes are accepted when the installed game has loaded a different assembly.",
+    "The settings screen shows the new value and the player can salvage, but a disabled production feature continues spending resources and the stale heat field still affects play."
    ],
-   "red": "Checkout accepts forbidden per-biome heat fields and toggles that consume resources while disabled.",
-   "tier_proposed": "live_full",
-   "owner_part": "no"
+   "lazy": "Matching local hashes are accepted when the installed game has loaded a different assembly.",
+   "range": {
+    "varies": "Supported free/full/campaign list identities, all DLC, optional absent/present hooks, per-feature/all-off/re-enabled settings and saved non-defaults, authored geometry comparison.",
+    "left_out": "External compatibility and removal runs unless requested, or a separate biome heat model."
+   },
+   "sees": {
+    "instrument": "Use package_and_tiers, wrecks_and_scanner, settings_and_heat, floor_checkout. Independently compare runtime assembly/compose identities with source/local hashes, real supported-list effects and absent/present optional patches. Actual salvage and scanner targets yield products/readings. Observe each real settings toggle and all-off on actual actions/obligations after non-default save/load. Identical geometry/air yields no FeverWood-specific direct-sun/ambient heat effect, and forbidden fields plus their stale checker are absent.",
+    "start": "Source and runtime identities on minimal, canonical supported full and campaign lists with all assumed DLC. Source-only optional patch absence/presence and runtime effects where supported. Non-default settings save/reload, every owning-mod major toggle, all-off and re-enable during pending work. Same roof/geometry and air temperature comparisons. No natural-placement work. Enumerate owning-mod fields and exact off behavior from scenes.json settings_contract, including delivered new-feature switches, never only the fields a runner happens to discover.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. Matching local hashes are accepted when the installed game has loaded a different assembly.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "settings and composition",
+    "generated terrain",
+    "effective adult danger"
+   ],
+   "live_only": true,
+   "live_only_why": "Supported full and campaign composition, actual settings UI, optional service effects and pending actions require real loaded lists and gameplay state. minimal source checks cannot establish those effects.",
+   "experience": "On supported mod lists players can use the settings, salvage wrecks and read the optional scanner, with sun and shade following the same geometry as elsewhere."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": null,
-   "oracle_proposed": "Resolve actual composed class/def/IncidentDef/ThinkTree/lord/generator reachability and retained glomvar asset references. No cut theft/raid-back/parasite/rite or ambient whole-body route remains, and text agrees. Temporary copies with a forbidden reference or stealing/parasite hook reintroduced are detected, with real source untouched.",
-   "tier_reason": null,
-   "cannot_show": "No retired theft, column quest, feeding parasite or rite is reachable; no new density/ascent system or ambient whole-body emergence is introduced.",
-   "wall_expect_h": null,
    "id": "retired_absence",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home",
-    "feverwood_water_memory"
+   "says": "Arrival and creature descriptions match the current biome, with geometry-only sun and dormant glomvar, while cut kurreth theft, raid-back, hive parasitism, rites and ambient whole-body emergence stay absent.",
+   "meant": {
+    "intent": "The tester finds no retired Kurreth theft, column raid-back or hive parasite behavior in ambient routes. Retained glomvar definitions and art references still load, and stale arrival and creature text no longer promise the removed mechanics or forbidden biome heat.",
+    "source": "OWNER:1790968079652964812, OWNER:1792759868007714900 and OWNER:1792759869745084282",
+    "figurative": []
+   },
+   "accept": [
+    "A living hive keeps its defenders and dormant glomvar art still resolves without a feeding parasite or a raid-back quest.",
+    "The current arrival letter says what the player meets and the ordinary eye can appear without any ambient route to a whole-body emergence."
    ],
-   "leaf_kind": "experience",
-   "clause_kind": "preserve",
-   "experience": "The tester finds no retired Kurreth theft, column raid-back or hive parasite behavior in ambient routes. Retained glomvar definitions and art references still load, and stale arrival and creature text no longer promise the removed mechanics or forbidden biome heat.",
-   "scenario": "Source/composed-def reachability and current generator/lord wiring, with retained glomvar load and a deliberately reintroduced forbidden reference as rejection control. Verify no rite, no density split, no ascent gates and no ambient whole-body route.",
-   "false_pass": [
-    "Removing a retired class leaves its quest or descriptive promise reachable."
+   "reject": [
+    "The cut theft class disappears but ordinary play can still start the old raid-back quest.",
+    "The cut encounters stay absent, yet the arrival letter still advertises theft or a different biome sun rule and the dormant creature still advertises active parasitism."
    ],
-   "red": "A normal lure raid steals colonists or a hive spawns the cut feeding parasite.",
-   "tier_proposed": "offline",
-   "owner_part": "no"
+   "lazy": "The cut theft class disappears but ordinary play can still start the old raid-back quest.",
+   "range": {
+    "varies": "Composed def, lord, quest, incident, text and retained glomvar asset checks. Explicit retirement covers kurreth theft, with optional skellick theft kept separate.",
+    "left_out": "Campaign plot staging and a return of dismissed density/ascent systems."
+   },
+   "sees": {
+    "instrument": "Use retired_routes. Resolve actual composed class/def/IncidentDef/ThinkTree/lord/generator reachability and retained glomvar asset references. No cut theft/raid-back/parasite/rite or ambient whole-body route remains, and text agrees. Temporary copies with a forbidden reference or stealing/parasite hook reintroduced are detected, with real source untouched.",
+    "start": "Source/composed-def reachability and current generator/lord wiring, with retained glomvar load and a deliberately reintroduced forbidden reference as rejection control. Verify no rite, no density split, no ascent gates and no ambient whole-body route.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. The cut theft class disappears but ordinary play can still start the old raid-back quest.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "settings and composition",
+    "crown ecology"
+   ],
+   "live_only": false,
+   "experience": "Arrival and creature descriptions match the current biome, with geometry-only sun and dormant glomvar, while cut kurreth theft, raid-back, hive parasitism, rites and ambient whole-body emergence stay absent."
   },
   {
-   "bundle": null,
-   "scenario_informed_by": [],
-   "needs_instrument": "observation",
-   "oracle_proposed": "Each saved identity and absolute due tick after the reload is the saved one; each obligation ends once; both orders end alike. Idle-only reload and a copied save that misses an obligation cannot pass.",
-   "tier_reason": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game; pure kernels establish only their own arithmetic.",
-   "cannot_show": null,
-   "wall_expect_h": null,
    "id": "ordinary_walk",
-   "by": "concept",
-   "root": [
-    "feverwood_branch_home",
-    "feverwood_water_memory"
+   "says": "A colony keeps its crown work and interrupted water obligations through a reload, and changing the order of shore work and peaceful return preserves the correct outcomes.",
+   "meant": {
+    "intent": "The player repeats ordinary branch work after a save made mid-consequence and reload. the save retains the active rescue and pool memory rather than forgiving them. In a second order the player returns a young before taking shore work, and outstanding gifts and delayed lure or maturation work still finish once.",
+    "source": "delegated: CONDUCTOR:1794804413045937607, CONDUCTOR:1794838259873987749 and the validated north star",
+    "figurative": []
+   },
+   "accept": [
+    "A worker makes an ordinary branch trip. A live shore seizure interrupts it and the rescued pawn’s original deadline survives the mid-way reload until the carry clears it.",
+    "With the same authored checkpoint and the main actions in a second order, the worker hauls the goods and the returned young earns its once-only gift. Other saved obligations keep their actual owners and due times."
    ],
-   "leaf_kind": "walk",
-   "clause_kind": "preserve",
-   "experience": "The player repeats ordinary branch work after a save made mid-consequence and reload; the save retains the active rescue and pool memory rather than forgiving them. In a second order the player returns a young before taking shore work, and outstanding gifts and delayed lure or maturation work still finish once.",
-   "scenario": "ordinary_reload_walk: one real seizure, saved and reloaded. reload_owed_obligations: one save with six obligations, each read before and after. return_before_or_after_shore: from one reloaded checkpoint, repeat the branch haul in a second order, before the return.",
-   "false_pass": [
-    "Reload only an idle map or recreate all expected state from fixture inputs after loading."
+   "reject": [
+    "An idle map reloads successfully and the fixture recreates the missing unfinished state after load.",
+    "Both actions look correct in isolation, but doing the shore work first silently discards the owed gift or reload clears the live rescue deadline."
    ],
-   "red": "Reload cancels a rescue deadline, resets maturity or duplicates an owed gift.",
-   "tier_proposed": "live_minimal",
-   "owner_part": "yes: repeat branch work and rescue after reload, then reverse shore work and peaceful return"
+   "lazy": "An idle map reloads successfully and the fixture recreates the missing unfinished state after load.",
+   "range": {
+    "varies": "Complete supported configuration with every current mechanic on, using the small production checkpoints and feature scenes. Mid-way reload and second order of the main actions.",
+    "left_out": "A season-long acceptance run or staging an actual second raid solely for a saved scheduler assertion."
+   },
+   "sees": {
+    "instrument": "Use ordinary_reload_walk, reload_owed_obligations, return_before_or_after_shore. Each saved identity and absolute due tick after the reload is the saved one. Each obligation ends once. Both orders end alike. Idle-only reload and a copied save that misses an obligation cannot pass.",
+    "start": "Use the complete supported FeverWood configuration with every current mechanic on. Run the planned small checkpoints for mid-way reload and a second order of the main actions, with the feature scenes retaining their independent starts and controls. Ordinary_reload_walk: one real seizure, saved and reloaded. Reload_owed_obligations: one save with six obligations, each read before and after. Return_before_or_after_shore: from one reloaded checkpoint, repeat the branch haul in a second order, before the return.",
+    "on": "Assert the supported composed source and the required owning feature settings before the normal mechanism runs. Use the separate off and absence arms in the named scenes.",
+    "control": "Use the named scenes from matched starts. Require the expected rejection, absence or independent state difference. An idle map reloads successfully and the fixture recreates the missing unfinished state after load.",
+    "reset": "Use the proof harness baseline and restore changed settings. Close the recovery entry after restoring."
+   },
+   "touches": [
+    "generated terrain",
+    "travel and routes",
+    "effective adult danger",
+    "rescue",
+    "captive identity",
+    "saved obligations",
+    "settings and composition"
+   ],
+   "live_only": true,
+   "live_only_why": "Actual terrain, jobs, damage, sound, pawn state and save callbacks must agree in the running game. pure kernels establish only their own arithmetic.",
+   "experience": "A colony keeps its crown work and interrupted water obligations through a reload, and changing the order of shore work and peaceful return preserves the correct outcomes."
   }
- ]
+ ],
+ "checks": [
+  {
+   "id": "observation",
+   "what": "Run observation_control before dependent live readings. Compare actual independently changed map, pool, pawn, job and obligation state with fixed-tick repeated reads. Reject fixture echoes, constant output, stale or wrong-map state and mutating reads. Rehearse interrupted recovery as harness housekeeping."
+  },
+  {
+   "id": "save_compat",
+   "what": "Load genuine prior saves with unset fields. Compare active rescue, pool, maturity, product, hush, lure and gift obligations with original absolute due state. Document effects of removing FeverWood."
+  },
+  {
+   "id": "composed_identity",
+   "what": "Compare source, local and loaded assembly plus package identities, resolved defs and optional patch boundaries in package_and_tiers and retired_routes."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "generated terrain",
+   "members": [
+    "branch_home",
+    "mud_escape",
+    "living_wood",
+    "living_hive",
+    "broken_hives",
+    "supported_checkout",
+    "ordinary_walk",
+    "land_sources"
+   ],
+   "holds_together": "argued",
+   "why": "Pass-boundary deltas bind generated cells to their real writers. Later work, ruins and galleries then use those terrain cells and affordances without replacing them in the fixture."
+  },
+  {
+   "thing": "travel and routes",
+   "members": [
+    "branch_home",
+    "mud_escape",
+    "living_wood",
+    "bait_wager",
+    "living_hive",
+    "ordinary_walk",
+    "land_sources"
+   ],
+   "holds_together": "argued",
+   "why": "Ordinary movement uses the same ground. Mud can hold a pawn, bait can change a raider duty and temporary hive plugs can close a route without requiring special crown ascent."
+  },
+  {
+   "thing": "rescue",
+   "members": [
+    "mud_escape",
+    "pool_reach",
+    "shore_rescue",
+    "ordinary_walk",
+    "consequence_reads"
+   ],
+   "holds_together": "argued",
+   "why": "A seizure starts a specific victim’s deadline. Ordinary carrying is the clearing action. Mud assistance frees a held pawn through its own mechanism and leaves the water clock independent."
+  },
+  {
+   "thing": "saved obligations",
+   "members": [
+    "living_wood",
+    "shore_rescue",
+    "pool_memory",
+    "crown_warning",
+    "mirror_intel",
+    "driveoff_ladder",
+    "adult_quiet",
+    "captive_economy",
+    "delayed_establishment",
+    "return_bargain",
+    "bait_wager",
+    "crown_livelihood",
+    "ordinary_walk",
+    "captive_transitions",
+    "consequence_reads"
+   ],
+   "holds_together": "argued",
+   "why": "Absolute due times, scope and owner identity survive loading together. Completion clears its own obligation once, while pending effects use the owning feature’s documented off behavior."
+  },
+  {
+   "thing": "registered pools",
+   "members": [
+    "pool_reach",
+    "pool_memory",
+    "mirror_intel",
+    "driveoff_ladder",
+    "adult_quiet",
+    "delayed_establishment",
+    "return_bargain",
+    "broken_hives",
+    "crown_livelihood",
+    "native_life",
+    "oil_opportunity",
+    "water_sources"
+   ],
+   "holds_together": "argued",
+   "why": "Registration and connectivity identify each pool. Pool state and warning snapshots read those identities, while the shared adult can have map-wide relief."
+  },
+  {
+   "thing": "effective adult danger",
+   "members": [
+    "pool_reach",
+    "shore_rescue",
+    "pool_memory",
+    "driveoff_ladder",
+    "adult_quiet",
+    "delayed_establishment",
+    "return_bargain",
+    "native_life",
+    "oil_opportunity",
+    "supported_checkout",
+    "ordinary_walk",
+    "water_sources",
+    "consequence_reads"
+   ],
+   "holds_together": "argued",
+   "why": "Both limb and Tenant decisions read applicable quiet. Local provocation and verified ignition cannot override earned adult relief. A maturing armed young can change adult state once."
+  },
+  {
+   "thing": "warning and intelligence",
+   "members": [
+    "pool_memory",
+    "crown_warning",
+    "mirror_intel",
+    "native_life",
+    "water_sources"
+   ],
+   "holds_together": "argued",
+   "why": "Living calls and the working sound share hush reasons. Live rings read current danger and the list reads its dated snapshot, so a later incident may legitimately make them differ."
+  },
+  {
+   "thing": "captive identity",
+   "members": [
+    "captive_economy",
+    "delayed_establishment",
+    "return_bargain",
+    "ordinary_walk",
+    "captive_transitions"
+   ],
+   "holds_together": "argued",
+   "why": "Tank production, hostile escape and voluntary return have distinct transitions. Only the armed escape establishes, and gift delivery belongs to the deliberate return."
+  },
+  {
+   "thing": "crown ecology",
+   "members": [
+    "living_hive",
+    "broken_hives",
+    "crown_livelihood",
+    "native_life",
+    "oil_opportunity",
+    "retired_absence",
+    "shared_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Actual jobs and local eligibility decide the product or response. Generated hive farm, native drinking and optional ownership integrations use the same real job systems and retain separate controls."
+  },
+  {
+   "thing": "settings and composition",
+   "members": [
+    "supported_checkout",
+    "retired_absence",
+    "ordinary_walk",
+    "shared_settings"
+   ],
+   "holds_together": "argued",
+   "why": "Run the whole sequence with current mechanics on. Independent off arms and authored compositions check correct ownership and optional package boundaries without conflating them with the full run."
+  }
+ ],
+ "rules": [
+  {
+   "id": "land_sources",
+   "rule": "Use the existing local map passes and ordinary pathing, affordance and construction. Borer galleries require active living wood and preserve constructed structures.",
+   "touches": [
+    "generated terrain",
+    "travel and routes"
+   ]
+  },
+  {
+   "id": "water_sources",
+   "rule": "Reuse the registered-water topology and Tenant/Watch services. Distinguish local grievance and establishing young from applicable map-wide adult quiet. Feed live and snapshot displays from separate authoritative readings.",
+   "touches": [
+    "registered pools",
+    "effective adult danger",
+    "warning and intelligence"
+   ]
+  },
+  {
+   "id": "captive_transitions",
+   "rule": "Use existing production, destruction and release routes. Persist identities and absolute due state for obligations, retaining idempotent completion across reload.",
+   "touches": [
+    "captive identity",
+    "saved obligations"
+   ]
+  },
+  {
+   "id": "shared_settings",
+   "rule": "Each owning mod controls its own feature and reports the actual off behavior in settings_contract. Preserve ordinary jobs and physical inputs, use the shared Direct Sun geometry and keep optional integrations in their owning packages.",
+   "touches": [
+    "settings and composition",
+    "crown ecology"
+   ]
+  },
+  {
+   "id": "consequence_reads",
+   "rule": "Demonstrate actual production and keep independent readouts for pool, job, pawn and saved state. Use the harness baseline for restoration.",
+   "touches": [
+    "rescue",
+    "saved obligations",
+    "effective adult danger"
+   ]
+  }
+ ],
+ "whole": "ordinary_walk"
 }
