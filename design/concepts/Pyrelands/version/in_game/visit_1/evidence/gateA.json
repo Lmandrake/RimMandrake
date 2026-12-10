@@ -1,0 +1,123 @@
+{
+ "extra": {
+  "def_fingerprint": "417df172fdb5e40242b10206e41f3ababbf632875a28fdf7b16a89ec6236618f",
+  "settings_snapshot": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/gateA_snapshot",
+  "storyteller_before": null
+ },
+ "gate": "A",
+ "ok": false,
+ "refused_rows": [
+  "3.8.12"
+ ],
+ "rows": [
+  {
+   "expected": "BENCH",
+   "id": "3.8.1",
+   "name": "bridge lock held by this seat",
+   "observed": "BENCH",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "game launched AFTER the newest deploy",
+   "id": "3.8.2",
+   "name": "game started after the newest deploy (plan 3.2.5)",
+   "observed": "Player.log created 2026-12-10 04:39:51; newest deploy 2026-12-10 04:28:07 (RM_Abyss.png)",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "20 ids in tier order, all 5 DLCs",
+   "id": "3.8.3",
+   "name": "running mod set == tier manifest",
+   "observed": "20 running; equals manifest",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "0 changes (plan only)",
+   "id": "3.2.1",
+   "name": "deploy current: compose biomes + UtinniPatches",
+   "observed": "--compose biomes rc=0 drift=0; --mod UtinniPatches rc=0 drift=0",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "source == repo stamp == deployed stamp, DLL bytes equal",
+   "id": "3.8.4",
+   "name": ".srchash agrees across source, repo and deployed",
+   "observed": "3 DLLs agree",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "each assembly loaded once, by its owning mod, from the deployed bytes",
+   "id": "3.2.3",
+   "name": "loaded assemblies are the deployed ones",
+   "observed": "FireEcologyHook mvid=1b8181c4-b338-46f2-8ef1-64bb77ce1223; RimMandrake.Biomes mvid=92326687-04f6-48d2-826b-7f686c1daaa7; RimMandrake.Utinni.UtinniPatches mvid=7c27b566-4293-4844-ba97-eb86c1e2c586",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "all 29 defs found",
+   "id": "3.8.5",
+   "name": "defs as loaded + def fingerprint",
+   "observed": "found 29/29 notFound [] fingerprint 417df172fdb5e402",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "shipped defaults (plan 3.3)",
+   "id": "3.3",
+   "name": "Mod Settings at shipped defaults",
+   "observed": "all 39 at shipped defaults; no settings file (defaults: ON)",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "no CommonalityOfAnimal / roster xref / Pyrelands exception",
+   "id": "3.8.7",
+   "name": "log since load is clean",
+   "observed": "0 refusing line(s); 0 allowed burnedDef lines",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "< 10.0",
+   "id": "3.8.12",
+   "name": "loadavg < 10",
+   "observed": 12.01,
+   "ok": false,
+   "required": true,
+   "status": "FAIL"
+  },
+  {
+   "expected": "0 open dialogs",
+   "id": "3.8.dialogs",
+   "name": "no unexpected dialogs",
+   "observed": "closed 0 benign, 0 open",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  },
+  {
+   "expected": "snapshot written",
+   "id": "3.8.snapshot",
+   "name": "Mod_* settings snapshot",
+   "observed": "100 Mod_*.xml snapshotted to design/concepts/Pyrelands/version/in_game/visit_1/evidence/gateA_snapshot",
+   "ok": true,
+   "required": true,
+   "status": "PASS"
+  }
+ ],
+ "utc": "2026-12-10T12:47:12Z"
+}

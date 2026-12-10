@@ -1,0 +1,19 @@
+F_wind_east {'asked': 90, 'wind_set': 90, 'probe': 'wind=90.0;carries=True', 'carries_wanted': True, 'pace': 200, 'window_ticks': 5000, 'fires_before': 0, 'lit': 9, 'peak_fires': 597, 'down_cells': 30, 'up_cells': 9, 'fires_in_outer_lanes': 194, 'lane_depth': 35}
+R_wind_west {'asked': 270, 'wind_set': 270, 'probe': 'wind=270.0;carries=True', 'carries_wanted': True, 'pace': 200, 'window_ticks': 5000, 'fires_before': 0, 'lit': 9, 'peak_fires': 597, 'down_cells': 30, 'up_cells': 9, 'fires_in_outer_lanes': 193, 'lane_depth': 35}
+B_wind_off_control {'asked': 90, 'wind_set': 90, 'probe': 'wind=90.0;carries=False', 'carries_wanted': False, 'pace': 200, 'window_ticks': 10000, 'fires_before': 0, 'lit': 9, 'peak_fires': 104, 'down_cells': 11, 'up_cells': 11, 'fires_in_outer_lanes': 41, 'lane_depth': None}
+ok   start the wind reads back as set, carries as its switch: F asked 90 set 90 probe wind=90.0;carries=True; R asked 270 set 270 probe wind=270.0;carries=True; B asked 90 set 90 probe wind=90.0;carries=False
+ok   start the Fire pace reads back as the shipped default, the window as that pace's: F pace 200 window 5000; R pace 200 window 5000; B pace 200 window 10000 (default 200; window 5000 with the wind, 10000 without)
+ok   start every strip holds no fire before it is lit: [0, 0, 0, 0]
+ok   F wind east: the burn runs further downwind than upwind: down 30 up 9
+ok   R wind reversed: the burn turns and runs west: down 30 up 9
+FAIL F,R at each of the 20 samples no more fires than a line one fire-life deep: F 597 of limit 60 (15 lanes x 4 deep at pace 200; 66.3 x the 9 lit); R 597 of limit 60 (15 lanes x 4 deep at pace 200; 66.3 x the 9 lit)
+FAIL F,R at each of the 20 samples no lane holds more fires than one fire-life deep: F 35 of limit 4 (fire life 2250 / carry 600 ticks at pace 200, + 1); R 35 of limit 4 (fire life 2250 / carry 600 ticks at pace 200, + 1)
+FAIL F,R at each of the 20 samples no fire in the outer 3 lanes each side: F 194 R 193 (limit 0)
+ok   B CONTROL even spread reaches the outer lanes: 41 (must be above 0)
+ok   B CONTROL runs both ways, leaning less than the wind runs: down 11 up 11, wind lean 21
+ok   C black rain puts the line out: lit 9, [9, 0, 0, 0, 0, 0, 0, 0, 0]
+FAIL (8 of 11 rows)
+[bridge split] 129.7 s wall: load 0.4 / ticks 64.9 / reads 38.9 / other 13.5 / outside calls 12.0 s
+[bridge split] WARN 2426 calls of jawa/list_things (38.7 s): batch them
+[bridge split] WARN 76 calls of jawa/static_call (0.5 s): batch them
+[bridge split] WARN 73 calls of jawa/safe_advance (64.9 s): batch them
