@@ -30,23 +30,37 @@ Set "decalGoneAlt|700"` then `jawa/world_commit`; `RM_WorldDecals.Info` reports 
 
 One row per biome in `design/Jawa/worldbuilding/world_decal_rows.json`:
 
-- `mod`: the mod folder that ships it (`RimMandrake/<Biome>`);
-- `sheet`: the biome sheet the palette and glyphs were read from (path first, then the line it rests on);
+- `face_key`: the biome's key in `biome_worldfaces.py`'s table `F` (one row per land key);
+- `mod`: the mod folder that ships it (`RimMandrake/<Biome>`; Umbra's is `RimUtinni/UtinniPatches`);
+- `sheet`: the biome sheet the colours were read from (path first, then the line and the colour words it rests on);
+- `forms`: the dominant land and life forms the glyphs draw, each with the file and line it was read from;
 - `grid`: 1, 2 or 4;
-- `palette.body`: `[dark, mid, light]` hex, the light ramp of the glyph; `palette.shadow`: hex of the baked shadow.
-  **Palette source = the biome's sheet** (its §Artistic theme), never invented;
-- `glyphs`: names from the generator's bank (`rock dune shrub tuft crater spire crystal crack frond puff`), cycled over
-  the cells. A new shape is a new function in the bank, nothing else.
+- `face.ramp`: `[dark, mid, light]` hex of the look C face (`biome_worldfaces.py` draws a near-flat field from it);
+  `face.tint`: `[hex, amount]` for a second colour the sheet names (Long Shade's blue shadow, the Wastes' ash). A row
+  with no `face` keeps the owner's own face (Abyss, The Rot, Rust Cathedral);
+- `palette.body`: `[dark, mid, light]` hex, the light ramp of the glyph; `palette.shadow`: hex of the baked shadow;
+  `palette.accent` (optional): the colour of the parts a shape draws as accent (a vent's sulphur lip, an ember edge).
+  **Palette source = the biome's sheet**, never invented;
+- `glyphs`: names from the generator's bank, cycled over the cells. `shape@variant` draws `shape` with the palette in
+  `glyph_palette["shape@variant"]` (one atlas can hold gold grass and a black burn line). A new shape is a new function
+  in the bank, nothing else. The bank: `rock dune shrub tuft crater spire crystal crack frond puff mound pustules burn
+  leaner tree twisted web mushroom stone gear blob wreck mesa lantern pool bone shard reeds vent`.
 
 The redo, per biome:
 
     python3 src/RimMandrake/Utils/art/world_decal_atlas.py gen --biome RM_X        # writes to agent scratch, checks the contract
-    (art-eval and a prereviewed sheet, as for any art)
+    python3 src/RimMandrake/Utils/art/biome_worldfaces.py gen                        # the faces, with their bounds and neighbours
+    python3 src/RimMandrake/Utils/art/world_glyphs_review.py --biome X               # 1:1 renders at three zooms, for the judge
+    (a fresh judge prereviews the renders before any sheet reaches the owner)
     python3 src/RimMandrake/Utils/art/world_decal_atlas.py install --biome RM_X    # art-ledger install into the row's mod
+    python3 src/RimMandrake/Utils/art/biome_worldfaces.py install --only X           # the face, both twins
 
-`check PNG...` runs the contract check on any atlas (square, cell size, RGBA, clean margins, no empty or solid cell).
+`check PNG...` runs the contract check on any atlas: square, cell size, RGBA, clean margins, no empty or solid cell,
+never white (no cell more than 2% pure white, and no cell near-white: median L* 70 or more with 30% of its pixels pale
+and colourless, the line the 4b judge drew). `coverage` says whether every land biome has its row and a clean installed
+atlas. The outcome checks of 4b are `src/RimMandrake/Utils/art/check_world_glyphs.py faces|atlases`.
 The offline proof is `src/RimMandrake/Utils/selftest_world_decals.py` (source, a Python mirror of the C# arithmetic
-over 200,000 tiles, and the generator's light and shadow).
+over 200,000 tiles, and the generator's light, shadow, accent and never-white rule).
 
 ## Unmeasured (the first live look sets these)
 
@@ -58,6 +72,7 @@ over 200,000 tiles, and the generator's light and shadow).
 
 ## Atlases shipped
 
-| biome | atlas | status |
-|---|---|---|
-| RM_BlueDesert | `src/RimMandrake/BlueDesert/Textures/World/Decals/RM_BlueDesert.png` (2x2: frond, puff, shrub, dune) | **test atlas** for 4a; real art is `WORLD_GLYPHS_SKETCH_EVERY_BIOME_FIRST_STAB` |
+Every land biome of `biome_worldfaces.py`'s table has one: 25 atlases, 2x2, the first stab of world look 4b
+(`WORLD_GLYPHS_SKETCH_EVERY_BIOME_FIRST_STAB`, 2026-12-10), throwaway-grade until the Baroque redo. Each sits at
+`src/<row mod>/Textures/World/Decals/<BiomeDef defName>.png`; the row says what each cell draws and why.
+`python3 src/RimMandrake/Utils/art/world_decal_atlas.py coverage` lists them.

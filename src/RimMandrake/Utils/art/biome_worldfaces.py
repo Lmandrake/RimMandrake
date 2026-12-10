@@ -11,7 +11,8 @@ Neighbour contrast: CIELAB distance between the mean colours of biomes that touc
 
 usage:
   python3 biome_worldfaces.py gen   [--out DIR]   write faces + sheet + 3x3 tiles + stats.json to DIR
-  python3 biome_worldfaces.py check [--src]       stats on DIR (default) or on the installed files in src/
+  python3 biome_worldfaces.py check [--src]       stats on DIR (default) or on the installed files in src/; with --src
+                                                every look C face must equal what the generator draws from its row
   python3 biome_worldfaces.py install [--dry-run] art-ledger install of every face (art.py install)
 DIR defaults to <agent storage>/rimmandrake/scratch/biomeart.
 Since 2026-10-24 the Grey Sea, Twilight Sea and Chill faces (both twins) come from world_water_variants.py (owner picks,
@@ -374,9 +375,72 @@ def make_swirl(key):
 
 CUSTOM = {"abyss": style_abyss, "rot": style_rot, "machinery": style_machinery}
 
+# ---------- look C (owner 2026-10-24, WORLDMAP_FACES_DECIDE_SEPTEMBER_WAS_PRETTIER): "a clean background with icons drawn
+# from the dominant land and life forms of the region. Colors drawn from actual biome colors". The face is a near-flat
+# field in the biome's colour; the icons are the decal atlases (world_decal_atlas.py). The colour comes from the biome's
+# row in world_decal_rows.json ("face": its sheet's dark, mid, light), so the Baroque redo edits a row, not this file.
+# The owner's three looks stand (WORLD_FACES_REDRAW_ABYSS_ROT_RUST): those keys keep their custom style.
+ROWS = os.path.join(REPO, "design/Jawa/worldbuilding/world_decal_rows.json")
+KEEP_OVERRIDE = {"Abyss", "TheRot", "RustCathedral"}
+LAND = [k for k, v in F.items() if v[2] != "water" and not k.startswith("Seabed")]
+
+
+def lookc_rows():
+    if not os.path.exists(ROWS):
+        return {}
+    rows = json.load(open(ROWS, encoding="utf-8"))
+    return {r["face_key"]: r for n, r in rows.items()
+            if not n.startswith("_") and isinstance(r, dict) and r.get("face_key") and r.get("face")}
+
+
+LOOKC = lookc_rows()
+# Look C bounds (replace the calm bounds for these faces). Each guards a seen harm: sd and blk above these read as
+# blotches that repeat across hexes at mid and far zoom (the "minced meat" relief look, world_faces_own_art_2026-10-23.md
+# §4); sd under 1.5 is a dead flat fill with no ground in it; value 40-215 keeps the face inside what the WorldTerrain
+# shader lights without blowing out or going black (Abyss, darker, keeps its own override); saturation 60 as the calm
+# spec. Measured on the first look C set: see the item's PROGRESS note.
+LOOK_C = {"sd": (1.5, 6.0), "blk": 4.0, "val": (40, 215), "sat": 60}
+LOOKC_WHY = ("world look 4b first stab (WORLD_GLYPHS_SKETCH_EVERY_BIOME_FIRST_STAB): the look C face drawn from the biome's "
+             "row in world_decal_rows.json; throwaway-grade until the Baroque redo")
+DRIFT_MAX = 1.0   # mean |installed - generated| per channel: above this the installed face is not the row's face
+
+
+CLEAN_SD = 4.5     # look C is near-flat: a wide ramp (Contagion's dark red to pale pink) is swung less, so its swells
+                   # stay as soft as a narrow ramp's instead of turning into blotches that repeat across hexes
+
+
+def style_clean(face, s):
+    """Near-flat field through the row's dark -> mid -> light ramp: broad soft swells (2-6 per face) and a whisper of
+    ground grain, centred just above mid so the field reads light; an optional tint patch from the sheet. The swing is
+    cut until the face's sd is at most CLEAN_SD."""
+    d, m, l = (H(c) for c in face["ramp"])
+    big = z(0.5 * band(1.5, 4, s) + 0.5 * warped(4, 10, s + 1, 8))
+    var = 0.08 * big + 0.03 * z(gblur(band(20, 60, s + 2), 1.5))
+
+    def paint(k):
+        t = np.clip(0.56 + k * var, 0, 1)[..., None]
+        img = np.where(t < 0.5, d * (1 - t / 0.5) + m * (t / 0.5), m * (1 - (t - 0.5) / 0.5) + l * ((t - 0.5) / 0.5))
+        if face.get("tint"):
+            col, amt = face["tint"]
+            a = amt * np.clip((k * big - 0.5) / 1.0, 0, 1)
+            a = a * a * (3 - 2 * a)
+            img = img * (1 - a[..., None]) + H(col)[None, None, :] * a[..., None]
+        return img
+
+    img = paint(1.0)
+    if img.reshape(-1, 3).std(0).mean() > CLEAN_SD:
+        lo, hi = 0.0, 1.0
+        for _ in range(24):
+            k = (lo + hi) / 2
+            lo, hi = (k, hi) if paint(k).reshape(-1, 3).std(0).mean() < CLEAN_SD else (lo, k)
+        img = paint(lo)
+    return img
+
 
 def make(key):
     base, sec, style, tsd, s, _p, _f = F[key]
+    if key in LOOKC and key not in KEEP_OVERRIDE:
+        return np.clip(np.rint(style_clean(LOOKC[key]["face"], s * 1000 + 13)), 0, 255).astype(np.uint8)
     if style in CUSTOM:
         img = CUSTOM[style](base, sec, s * 1000)
         mean = img.reshape(-1, 3).mean(0); dev = img - mean
@@ -418,7 +482,7 @@ def stats(a):
 
 
 def verdict(key, st, shape):
-    bad = []; o = OVERRIDE.get(key, {})
+    bad = []; o = OVERRIDE.get(key) or (LOOK_C if key in LOOKC else {})
     if shape != (N, N, 3): bad.append(f"shape {shape}")
     sdlo, sdhi = o.get("sd", (3, 9))
     if not sdlo <= st["sd"] <= sdhi: bad.append(f"sd {st['sd']}")
@@ -473,7 +537,16 @@ def check_dir(d, from_src=False):
             p = os.path.join(d, "tex", k + ".png")
         im = Image.open(p); a = np.asarray(im.convert("RGB")) if im.mode == "RGB" else None
         if a is None: res[k] = {"bad": [f"mode {im.mode}"]}; fails += 1; continue
-        st = stats(a); st["bad"] = verdict(k, st, a.shape); fails += bool(st["bad"]); res[k] = st
+        st = stats(a); st["bad"] = verdict(k, st, a.shape); res[k] = st
+        if k in LAND and k not in KEEP_OVERRIDE and k not in LOOKC:
+            st["bad"].append("no look C row (world_decal_rows.json: a row with face_key %s and a face)" % k)
+        if from_src and k in LOOKC and k not in KEEP_OVERRIDE and a.shape == (N, N, 3):
+            drift = float(np.abs(a.astype(float) - make(k).astype(float)).mean())
+            st["drift"] = round(drift, 2)
+            if drift > DRIFT_MAX:
+                st["bad"].append(f"installed face is not the row's look C face (mean |diff| {drift:.1f} > {DRIFT_MAX}): "
+                                 f"run gen, then install --only {k}")
+        fails += bool(st["bad"])
         if from_src:   # every twin file must be byte-identical to the first
             ref = open(p, "rb").read()
             for mod, name in v[6][1:]:
@@ -546,8 +619,11 @@ def install(dry, only=None):
         os.makedirs(os.path.dirname(stage), exist_ok=True); open(stage, "wb").write(open(src, "rb").read())
         for mod, name in v[6]:
             rel = f"World/Biomes/{name}.png"
+            # a look C face is the agents' first stab, not a picture he chose: it cites his ruling, never --owner-said
+            auth = (["--per-ruling", "WORLDMAP_FACES_DECIDE_SEPTEMBER_WAS_PRETTIER", "--why", LOOKC_WHY]
+                    if k in LOOKC and k not in KEEP_OVERRIDE else ["--owner-said", OWNER])
             cmd = [sys.executable, os.path.join(REPO, "src/RimMandrake/Utils/art/art.py"), "install", mod, rel,
-                   "--file", os.path.relpath(stage, REPO), "--owner-said", OWNER] + (["--dry-run"] if dry else [])
+                   "--file", os.path.relpath(stage, REPO)] + auth + (["--dry-run"] if dry else [])
             x = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO)
             o = (x.stdout + x.stderr).strip().splitlines(); bad += x.returncode != 0
             print(x.returncode, mod, rel, (o[-1] if o else "")[:110])

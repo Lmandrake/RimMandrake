@@ -1,11 +1,1086 @@
 {
-  "_doc": "One row per biome for src/RimMandrake/Utils/art/world_decal_atlas.py. Contract: design/Jawa/worldbuilding/world_decal_atlas_contract.md. palette.body = [dark, mid, light] and palette.shadow come from the biome's own sheet (cited in 'sheet'); glyphs are names from the generator's GLYPHS bank, cycled over the cells. Real rows are WORLD_GLYPHS_SKETCH_EVERY_BIOME_FIRST_STAB's; RM_BlueDesert is the 4a TEST atlas.",
-  "RM_BlueDesert": {
-    "mod": "RimMandrake/BlueDesert",
-    "sheet": "design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) §9 (scattering-blue at distance, glass-clear and grey underfoot; fractal ferns, dandelion-heads, fuzzballs; drifts)",
-    "grid": 2,
-    "palette": {"body": ["#4a5866", "#9fb4c6", "#e6eef5"], "shadow": "#1c2633"},
-    "glyphs": ["frond", "puff", "shrub", "dune"],
-    "why": "4a test atlas for the biome decal pipeline (WORLD_DECALS_BUILD_ATLAS_PIPELINE_ONCE); throwaway, real art is WORLD_GLYPHS_SKETCH_EVERY_BIOME_FIRST_STAB"
+ "_doc": "One row per land biome (world look 4b, WORLD_GLYPHS_SKETCH_EVERY_BIOME_FIRST_STAB) for src/RimMandrake/Utils/art/world_decal_atlas.py and the look C faces of biome_worldfaces.py. Contract: design/Jawa/worldbuilding/world_decal_atlas_contract.md. face_key = the biome's key in biome_worldfaces.F. face.ramp = [dark, mid, light] of the near-flat look C face (absent: the owner's override face stands), face.tint = [hex, amount] for a second colour named on the sheet. palette.body = [dark, mid, light], palette.shadow, palette.accent (optional) colour the glyphs; glyph_palette overrides them for one glyph name, and a name 'shape@variant' draws 'shape' with the variant's palette. sheet and forms cite where the colours and the forms were read. Throwaway-grade: redone after the Baroque Biomes by editing rows.",
+ "RM_Stillsand": {
+  "face_key": "Stillsand",
+  "mod": "RimMandrake/Stillsand",
+  "sheet": "design/concepts/Stillsand/design.md (line 36): A corrugated ochre plain that goes on past every horizon, under a star that has not moved'; :95 'the colour of old bone under a white sky'; :84 'the sky goes brown-gold and dim'; src/RimMandrake/Stillsand/Defs/BiomeDefs/RM_Stillsand_Biome.xml:52 'A corrugated ochre plain under a star that has not moved",
+  "forms": [
+   "corrugated ochre dune plain, every dune running the same way (design/concepts/Stillsand/design.md:36-39)",
+   "small clear glass light-pipe nubs flush with the sand, one every few paces (design.md:108)",
+   "ribcage the size of a sandcrawler standing out of a dune, throwing hard black stripes (design.md:104)",
+   "wind-carved rock island / outcrop with a cave (design.md:98-100)",
+   "oommok giant, mirror-plated, carrying its own moving shade (design.md:150)",
+   "straight sand track/trough ending at a darker patch of sand (design.md:106)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#8a6c46",
+    "#c2a06c",
+    "#d8bf90"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#5e4528",
+    "#9c7a4a",
+    "#cfae78"
+   ],
+   "shadow": "#2a1c0e",
+   "accent": "#a8bcbc"
+  },
+  "glyphs": [
+   "dune",
+   "bone",
+   "rock",
+   "crystal@glass"
+  ],
+  "why": "corrugated ochre dunes, the sandcrawler-sized ribcage, the wind-carved rock island, the glass light-pipe nubs",
+  "glyph_palette": {
+   "crystal@glass": {
+    "body": [
+     "#4e6466",
+     "#82999a",
+     "#a8bcbc"
+    ]
+   }
   }
+ },
+ "RM_LongShade": {
+  "face_key": "LongShade",
+  "mod": "RimMandrake/LongShade",
+  "sheet": "design/concepts/LongShade/design.md (line 105): a sky the colour of a banked fire onto amber ground striped with long blue shadows'; src/RimMandrake/LongShade/Defs/BiomeDefs/RM_LongShade.xml:285-286 skyColor (1,0.80,0.62), shadowColor (0.52,0.48,0.72)",
+  "forms": [
+   "scattered rock and scarp throwing shadows four times their height, stripes all one way (design/concepts/LongShade/design.md:42-43)",
+   "long blue shadow stripes / islands of shade between lit gaps (design.md:42-44,105)",
+   "pavecrust: thin crust of grey lichen edged in amber and rust, cracked like old paving over hardpan (src/RimMandrake/LongShade/Defs/ThingDefs_Plants/RM_LongShade_FillPlants.xml, description)",
+   "shadespire: rare hard banded column 3-4 m tall hung with husk-like fruits (same file)",
+   "dewfringe: low sparse fringe of pale filaments tracing the edge of each shaded patch (src/RimMandrake/LongShade/Defs/ThingDefs_Plants/RM_Dewfringe.xml)",
+   "surra grass: wiry tufted grass on thin soil in shade (RM_LongShade_TierMovedPlants.xml); leachmoss highest plant weight 1.5 (BiomeDef)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#6a4a28",
+    "#9e7440",
+    "#b88c52"
+   ],
+   "tint": [
+    "#4a5a78",
+    0.22
+   ]
+  },
+  "palette": {
+   "body": [
+    "#4a3622",
+    "#8a6a42",
+    "#c09a62"
+   ],
+   "shadow": "#1e2a44",
+   "accent": "#b06a30"
+  },
+  "glyphs": [
+   "rock",
+   "spire",
+   "tuft",
+   "crack"
+  ],
+  "why": "rock and scarp with long BLUE shadows (the shadow colour), the banded shadespire, surra grass, pavecrust cracks"
+ },
+ "RM_LeaningScrub": {
+  "face_key": "LeaningScrub",
+  "mod": "RimMandrake/LeaningScrub",
+  "sheet": "design/concepts/LeaningScrub/design.md (line 45): Knee-high silver-green fuzz at eerily even spacing, running unbroken to every horizon'; design.md:61 'near-black islands of thorn'; design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md:28 'silver-green fuzz banding grey darkward and waxy gold sunward'; design.md:125 'the last ten minutes of a sunset that never ends",
+  "forms": [
+   "knee-high silver-green fuzz carpet at even spacing, all leaning one way (design/concepts/LeaningScrub/design.md:45)",
+   "near-black venomvine thorn islands, the only thing person-tall (design.md:61,131)",
+   "the lean: every plant pointing the way the wind blows, moving fuzz (design.md:125-131)",
+   "grey bleached dead cane / sleeper venomvine stands that look like firewood (design.md:193,228)",
+   "cruststar, pillowmoss, tanglefuzz, whipfuzz low ground cover (design.md:36; BiomeDef src/RimMandrake/LeaningScrub/Defs/BiomeDefs/RM_LeaningScrub_Biome.xml wildPlants)",
+   "sweetline: fuzz colour changes along the gradient from the stormwall (rewrite_choices.md:141, design.md:510)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#3a3d30",
+    "#8a916c",
+    "#b6b28a"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#4c5240",
+    "#8f9670",
+    "#c0b888"
+   ],
+   "shadow": "#1c1e16",
+   "accent": "#c4a24e"
+  },
+  "glyphs": [
+   "leaner",
+   "twisted@venomvine",
+   "leaner",
+   "reeds@cane"
+  ],
+  "glyph_palette": {
+   "twisted@venomvine": {
+    "body": [
+     "#16170f",
+     "#2a2c22",
+     "#4a4c3c"
+    ],
+    "accent": "#3a3c2e"
+   },
+   "reeds@cane": {
+    "body": [
+     "#6a6a62",
+     "#9a9a90",
+     "#bdbcb2"
+    ],
+    "accent": "#8a8a80"
+   }
+  },
+  "why": "the silver-green fuzz all leaning one way, near-black venomvine islands, bleached grey dead cane"
+ },
+ "RM_Wastes": {
+  "face_key": "Wasteland",
+  "mod": "RimMandrake/Wastes",
+  "sheet": "design/concepts/Wastes/design.md (line 53): warm basins (blinding salt-white under a low sun)'; :167 'a white floor so bright the crew's hoods go down'; :30 'A just-lost sunset, flickering with wrathful lightning'; :101 'vivid odd luminescent coloration'; :230 'A felt-grey mat",
+  "forms": [
+   "warm basins: blinding salt-white floors where dying rivers evaporate to salt and brine (design/concepts/Wastes/design.md:33,53,167)",
+   "dark scour / ash flats where the sky's soot falls, lit by a just-lost sunset horizon with lightning (design.md:30,33,53,169)",
+   "one enormous silhouette on a flat horizon: rib-vault, dead hull, throat mound (design.md:168)",
+   "radmoss / dosimeter lawn: vivid luminescent green moss marking the deadliest ground (design.md:101,174,257)",
+   "cinderfelt: felt-grey mat on fresh ash fall (design.md:230)",
+   "brine water/beds, warty scumgrass and wartshrub (BiomeDef src/RimMandrake/Wastes/Defs/BiomeDefs/RM_Wastes_Biome.xml wildPlants; design.md:359)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#6e6a60",
+    "#b0aa9a",
+    "#cdc8b8"
+   ],
+   "tint": [
+    "#4a4642",
+    0.35
+   ]
+  },
+  "palette": {
+   "body": [
+    "#4a4640",
+    "#8a857a",
+    "#c4bead"
+   ],
+   "shadow": "#1e1c1a",
+   "accent": "#7cb848"
+  },
+  "glyphs": [
+   "bone",
+   "rock",
+   "pustules",
+   "crack"
+  ],
+  "why": "salt-white basins against dark ash (the tint), the rib-vault silhouette, radmoss green clumps, salt-crust cracks"
+ },
+ "RM_SleepingIce": {
+  "face_key": "SleepingIce",
+  "mod": "RimMandrake/SleepingIce",
+  "sheet": "design/concepts/SleepingIce/design.md (line 32): Dirty white ice on the highest ground of the night, under the aurora, with something moving inside it'; :35 'white because it is full of everything the sky ever dropped'; BiomeDef src/RimMandrake/SleepingIce/Defs/BiomeDefs/RM_SleepingIce.xml description 'Dirty white ice",
+  "forms": [
+   "dirty white quartzite-hard ice plain that rings and fractures in slabs (design/concepts/SleepingIce/design.md:35-36)",
+   "hessarund: a low ridge with a seam along its spine that is one living animal, chalky rose-tinted crust (design.md:102,121)",
+   "hoarfrost crystal gardens and feathered blades (design.md:96)",
+   "frost-locked hull sections and cylinders, white with rime (design.md:102,111-114)",
+   "zhissa: pale six-eyed goat crossing the plain (design.md:123)",
+   "aurora overhead, stars, no wind, no snow falling (design.md:95)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#8a9098",
+    "#b4b9c0",
+    "#cdd0d4"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#5a6270",
+    "#9aa2ae",
+    "#c8ccd2"
+   ],
+   "shadow": "#20242e",
+   "accent": "#c8a8a8"
+  },
+  "glyphs": [
+   "shard",
+   "crystal",
+   "wreck",
+   "dune"
+  ],
+  "why": "dirty white ice slabs, hoarfrost crystal gardens, frost-locked hull sections, the hessarund ridge (rose crust accent)"
+ },
+ "RUT_Umbra": {
+  "face_key": "Umbra",
+  "mod": "RimUtinni/UtinniPatches",
+  "sheet": "src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Umbra.xml (line 43): black ice that would be utterly dark if the sky ever rested ... sweeping green and violet across the ice'; design/concepts/TerminalBiomes/TheChill_design.md:154 'Black ice under a sky that never rests",
+  "forms": [
+   "black ice / packed snow and packed ice ground (src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Umbra.xml:43 and terrainsByFertility RM_PackedSnow/RM_PackedIce)",
+   "strongest aurora on the planet overhead, green and violet curtains (RUT_Umbra.xml:43)",
+   "small low pools of clear still liquid propane, about 4% of the ground (RUT_Umbra.xml terrainPatchMakers comment)",
+   "crystal plants that regrow overnight (RUT_Umbra.xml:43)",
+   "fast animals running in blue flame (RUT_Umbra.xml:43)",
+   "black mirror of the propane lake beside the beach (design/concepts/TerminalBiomes/TheChill_design.md:58)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#22262e",
+    "#3c4350",
+    "#525a68"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#3a3450",
+    "#6a6090",
+    "#9a90c0"
+   ],
+   "shadow": "#0a0c10",
+   "accent": "#5ab08a"
+  },
+  "glyphs": [
+   "crystal",
+   "pool",
+   "shard",
+   "crystal"
+  ],
+  "why": "black ice, crystal plants lit violet, still propane pools holding the green aurora"
+ },
+ "RM_Abyss": {
+  "face_key": "Abyss",
+  "mod": "RimMandrake/Abyss",
+  "sheet": "design/concepts/Abyss/design.md (line 53): A country of obsidian-black stone twisted into shapes no wind carved, drowned in a darkness'; :145 'blue glow against yellow, a carpet of glowing grass'; design/concepts/Abyss/rewrite_choices.md:494 owner 'far darker still with eerie swirling within it",
+  "forms": [
+   "obsidian-black etched highland, 'obsidian teeth in a fog that light cannot cross' (design/concepts/Abyss/design.md:10,144)",
+   "darkness that fills the air, pools and parts into pockets of clear air (src/RimMandrake/Abyss/Defs/BiomeDefs/RM_Abyss.xml description; design.md:53)",
+   "carpet of glowing grass, blue glow against yellow (design.md:145; BiomeDef RM_GlowingGrass weight 1.0)",
+   "glow globes / giant glow globe and glowberry bushes as living lamps (BiomeDef wildPlants; design.md:158-159,481)",
+   "wickwood lamp tree (design.md:159,481)",
+   "dark sand with gill-fan carpet that opens in gusts (design.md:144,148)"
+  ],
+  "grid": 2,
+  "palette": {
+   "body": [
+    "#14141c",
+    "#2c2e3c",
+    "#4a4e64"
+   ],
+   "shadow": "#000000",
+   "accent": "#5a8ad8"
+  },
+  "glyphs": [
+   "spire",
+   "lantern",
+   "tuft@glow",
+   "spire"
+  ],
+  "glyph_palette": {
+   "tuft@glow": {
+    "body": [
+     "#2a3a5a",
+     "#4a6a9a",
+     "#6a8ac0"
+    ]
+   }
+  },
+  "why": "obsidian teeth, glow globes and wickwood lamps (blue glow), glowing grass; the face keeps the owner's near-black swirls"
+ },
+ "RM_BlueDesert": {
+  "face_key": "BlueDesert",
+  "mod": "RimMandrake/BlueDesert",
+  "sheet": "design/concepts/BlueDesert/design.md (line 36): From orbit it is the bluest thing on the planet; underfoot it is colorless.'; :92 'a blue plain that turns colourless as it gets close'; :93-94 'small glassy things ... a scarlet cushion of beads, a violet rosette",
+  "forms": [
+   "plateau of the oldest ice, ice-grain 'sand' and blowing ice 'snow', scoured bare (design/concepts/BlueDesert/design.md:38-39)",
+   "knee-high glassy plants: floss, ferns, lattice globes (design.md:93-94; BiomeDef RM_Palefloss weight 1.0, RM_Glassfern, RM_Chimeglobe)",
+   "scarlet cushion of beads and violet rosette giving the only natural light (design.md:94)",
+   "the ablation line giving up shapes under the ice (design.md:39,370)",
+   "ossivel standing at the line in dozens, the choir (design.md:160)",
+   "a hill-sized vhaulk crossing the map; ice-sand drift (design.md:162,350)"
+  ],
+  "grid": 4,
+  "face": {
+   "ramp": [
+    "#4e6684",
+    "#7e98b6",
+    "#9cb2cc"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#3e5272",
+    "#6a86a8",
+    "#8ea8c6"
+   ],
+   "shadow": "#1c2633",
+   "accent": "#9a4450"
+  },
+  "glyphs": [
+   "frond",
+   "puff",
+   "dune",
+   "frond",
+   "puff",
+   "dune",
+   "frond",
+   "puff",
+   "dune",
+   "frond",
+   "puff",
+   "dune",
+   "frond",
+   "pustules",
+   "puff",
+   "dune"
+  ],
+  "why": "blue from orbit; glassy ferns, floss and lattice globes, the scarlet bead cushions, ice-sand drifts; the scarlet cushion is 1 cell in 16 and muted, so it does not speckle red at mid zoom (judge round 2)"
+ },
+ "RM_FloodedCanyon": {
+  "face_key": "CrackedLands",
+  "mod": "RimMandrake/CrackedLands",
+  "sheet": "design/concepts/CrackedLands/design.md (line 104-105): white flats, and cut into them a maze of blue shadow ... slot-canyon shadow against white-hot flats; the green only ever in the blue shade'; :44 'red at the peaks, brown at the flats",
+  "forms": [
+   "clay/cracked pans split into polygons (design/concepts/CrackedLands/design.md:41,107)",
+   "slot canyons with blue shadow, mesas, hoodoos (design.md:41,104-105)",
+   "old stain lines on the cut canyon walls with cut ledges and steps (design.md:109-110)",
+   "thin line of living colour at the foot of walls in shade (design.md:108-109)",
+   "sevvuq: yellow brain-folded globes at the tidemark (design.md:111)",
+   "twisting thorngrass / thornweed / cracked thornwood (BiomeDef src/RimMandrake/CrackedLands/Defs/BiomeDefs/RM_CrackedLands_Biome.xml wildPlants)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#9a7258",
+    "#c4a488",
+    "#d4b89c"
+   ],
+   "tint": [
+    "#5a6a8a",
+    0.25
+   ]
+  },
+  "palette": {
+   "body": [
+    "#6a4a34",
+    "#a07a5a",
+    "#c8a688"
+   ],
+   "shadow": "#2a3450",
+   "accent": "#7a3e28"
+  },
+  "glyphs": [
+   "crack",
+   "mesa",
+   "spire",
+   "tuft"
+  ],
+  "why": "white flats cut by blue canyon shadow (the tint and shadow), cracked pans, mesas with flood stain lines, hoodoos, thorngrass"
+ },
+ "RM_Cauldron": {
+  "face_key": "Cauldron",
+  "mod": "RimMandrake/Cauldron",
+  "sheet": "design/concepts/Cauldron/design.md (line 42): A low, wet-black forest standing in permanent dusk over ground that breathes'; :96 'The soil is black and slate, ringed with mineral stain. The trunks are bone-pale and streaked with grey metal tears'; :135 'sulphur-yellow tsevrix'; :97 'Nothing is green",
+  "forms": [
+   "low wet-black forest of weeping trunks, bone-pale with grey metal tears (design/concepts/Cauldron/design.md:42,96)",
+   "gas vents puffing visibly like breathing, with visible flammable cloud (design.md:96,128)",
+   "trunks weeping metallic sweat hardened to scabs and crystal fans (src/RimMandrake/Cauldron/Defs/BiomeDefs/RM_Cauldron.xml description)",
+   "sulphur-yellow tsevrix: 'a spill of wet lanterns that give no light' (design.md:135)",
+   "mineral pools (design.md:96-97)",
+   "vexxiss: 'a hill of slag that moves' (design.md:151)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#1f2122",
+    "#45494a",
+    "#696f6f"
+   ],
+   "tint": [
+    "#4d5878",
+    0.12
+   ]
+  },
+  "palette": {
+   "body": [
+    "#2a2c2e",
+    "#5e6264",
+    "#a8a49a"
+   ],
+   "shadow": "#0a0b0c",
+   "accent": "#c4ac3e"
+  },
+  "glyphs": [
+   "mound",
+   "twisted@trunk",
+   "pool",
+   "crystal"
+  ],
+  "glyph_palette": {
+   "twisted@trunk": {
+    "body": [
+     "#4a4844",
+     "#8a867c",
+     "#b8b2a4"
+    ],
+    "accent": "#6a6e72"
+   }
+  },
+  "why": "breathing gas vents with sulphur, bone-pale weeping trunks with metal tears, mineral pools, crystal fans"
+ },
+ "RM_RustCathedral": {
+  "face_key": "RustCathedral",
+  "mod": "RimMandrake/RustCathedral",
+  "sheet": "design/concepts/RustCathedral/design.md (lines 44-60): no colour words for the ground; deck plate, rust dust in drifts, the circuit-board maze; also design/Jawa/worldbuilding/biomes/the_rust_cathedral.md (line 44). The face is the owner's harsh rusty machinery (WORLD_FACES_REDRAW_ABYSS_ROT_RUST)",
+  "forms": [
+   "dead-flat plateau of deck plate at the foot of the eternal noon (design/concepts/RustCathedral/design.md:49)",
+   "circuit-board maze of mathematical walls, structures and designs (design.md:49-50; the_rust_cathedral.md:44-46)",
+   "rust dust banked in drifts against the walls (design.md:50-51)",
+   "heat shimmer as the standing weather (design.md:51; BiomeDef src/RimMandrake/RustCathedral/Defs/BiomeDefs/RM_RustCathedral_Biome.xml description)",
+   "sacred buildings among the mineable plain plate (design.md:62,143)",
+   "mechanoids on patrol and desiccated animals that strayed in (the_rust_cathedral.md:48-52)"
+  ],
+  "grid": 2,
+  "palette": {
+   "body": [
+    "#3a2a24",
+    "#7a5a48",
+    "#b08870"
+   ],
+   "shadow": "#1a0c06",
+   "accent": "#c06a34"
+  },
+  "glyphs": [
+   "gear",
+   "mesa",
+   "dune",
+   "spire"
+  ],
+  "why": "deck-plate machinery, the maze walls and sacred buildings, rust dust drifts; the face keeps the owner's harsh machinery"
+ },
+ "RM_Greentide": {
+  "face_key": "Greentide",
+  "mod": "RimMandrake/Greentide",
+  "sheet": "design/concepts/Greentide/design.md (line 33): A green ribbon of total war, steaming, growing while you watch'; :36-37 'a hot fog rolls low over black mud'; :95 'a wall of leaf taller than the crew'; BiomeDef RM_Greentide_Biome.xml description 'There is no dry season and no truce -- only the green",
+  "forms": [
+   "gallery jungle ribbon a few tiles wide hugging the rivers (design/concepts/Greentide/design.md:35-36)",
+   "low steam-fog over black mud (design.md:36-37)",
+   "jungle crowns standing clear above the fog, 'virtually no squares uncovered by lush foliage' (design.md:90,88)",
+   "wall of tall broad understory leaf taller than a colonist (design.md:95-96)",
+   "deep mud between the roots, some of it hungry (design.md:90-91; BiomeDef description)",
+   "tall boles and trees, 22+ invented species, Greatbole rare (BiomeDef wildPlants; design/Jawa/worldbuilding/biomes/greentide_tree_roster_2026-09-22.md:1)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#24321e",
+    "#4a6a3a",
+    "#5e8048"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#244a1c",
+    "#4e9a3e",
+    "#80c464"
+   ],
+   "shadow": "#0c120a"
+  },
+  "glyphs": [
+   "tree",
+   "frond",
+   "tree",
+   "shrub"
+  ],
+  "why": "jungle crowns over the fog, the broad understory leaf, the canopy that covers every square"
+ },
+ "RM_WeepingStones": {
+  "face_key": "WeepingStones",
+  "mod": "RimMandrake/WeepingStones",
+  "sheet": "design/concepts/WeepingStones/design.md (line 35-38): bright, dry, wind-scoured ridge and shoulder ... thin black streaks of wet running down white rock, moss and mat-growth ... a true pool with a green ring'; :115 'verdigris where metal meets moss",
+  "forms": [
+   "high pale wind-scoured ridge and shoulder stone (design/concepts/WeepingStones/design.md:35-36)",
+   "thin black streaks of wet running down white rock on cold shaded faces (design.md:36-37)",
+   "moss and mat-growth crowding the seep lines (design.md:37)",
+   "true pool with a green ring and a crowd at the water, the oasis (design.md:37-38)",
+   "blade-shaped plants and thin upright surfaces held into the airflow, combs and crests (design.md:39-40; BiomeDef RM_Dewblade weight 1.0, Plant_Reeds 1.0)",
+   "ancient condenser machines indistinguishable from the animals at a distance (design.md:40-41)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#7e8478",
+    "#a8aea0",
+    "#bec4b6"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#4e4a42",
+    "#7e796e",
+    "#a8a294"
+   ],
+   "shadow": "#2a2a24",
+   "accent": "#2a2c26"
+  },
+  "glyphs": [
+   "stone",
+   "stone",
+   "pool@oasis",
+   "tuft@blade"
+  ],
+  "glyph_palette": {
+   "pool@oasis": {
+    "accent": "#3e6a4a"
+   },
+   "tuft@blade": {
+    "body": [
+     "#3e5034",
+     "#62784e",
+     "#8a9a6a"
+    ]
+   }
+  },
+  "why": "pale scoured stone with black wet streaks, the green-ringed oasis pool, blade plants held into the wind"
+ },
+ "RM_Pyrelands": {
+  "face_key": "Pyrelands",
+  "mod": "RimMandrake/Pyrelands",
+  "sheet": "design/Jawa/worldbuilding/biomes/the_pyrelands.md (line 200): Gold grass, black bands, and a horizon that is always smoking somewhere.'; :205 'Palette: grass-gold, ash-black in migrating bands, regrowth's shocking week-old green.'; :201-203 'the burn-line's orange wall",
+  "forms": [
+   "gold dry savanna grass to the horizon (design/Jawa/worldbuilding/biomes/the_pyrelands.md:43)",
+   "the standing burn: a migrating fire line with an orange wall trailing black land (the_pyrelands.md:43-46,201)",
+   "ash: drifting, grey storms, banking into drifts, deep over everything (src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml description)",
+   "black bands of burned ground greening again in days (the_pyrelands.md:45,205)",
+   "ember grass and quickgrass, the engineered forage (BiomeDef wildPlants RM_FE_Plant_EmberGrass 9.0, RM_FE_Plant_Quickgrass 3.8)",
+   "dry thunderstorms / lightning at the storm base, BlackRain curtain (the_pyrelands.md:46,202-204)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#3b2f25",
+    "#a8834a",
+    "#d0ac6c"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#4a3820",
+    "#9a7a44",
+    "#e0c27e"
+   ],
+   "shadow": "#2a1e12",
+   "accent": "#c2602a"
+  },
+  "glyphs": [
+   "tuft",
+   "burn",
+   "tuft",
+   "burn"
+  ],
+  "glyph_palette": {
+   "burn": {
+    "body": [
+     "#1e1a16",
+     "#2e2822",
+     "#4a3e32"
+    ]
+   }
+  },
+  "why": "gold savanna grass, the migrating burn line: black land with an orange wall"
+ },
+ "RM_Contagion": {
+  "face_key": "Contagion",
+  "mod": "RimMandrake/Contagion",
+  "sheet": "design/concepts/Contagion/design.md (line 42): A red valley on a scalded mountain, roofed by a thunderstorm'; :97 'The ship drops through a thunderstorm into red light'; :106 'a sky that is plainly a sick red storm'; :33 'red pools on the map'; :98 'Nothing outside the hatch is the colour or the shape of a plant",
+  "forms": [
+   "red valley on a scalded mountain under a permanent thunderstorm lid (design/concepts/Contagion/design.md:42,97)",
+   "red pools of creeping 'somebody that never happened' along the low ground (design.md:99-100,124)",
+   "eyebark: bark with eyes in it; half-made trees mid-way to something else (design.md:98; BiomeDef src/RimMandrake/Contagion/Defs/BiomeDefs/RM_Contagion.xml wildPlants RM_Eyebark 1.0, RM_HalfmadeTree)",
+   "meatvine flexing like an unfinished limb; a carpet of small grinding teeth (toothmoss) (design.md:98-99)",
+   "translucent gawpsacks drifting at canopy height stuffed with open eyes (design.md:101-102,117)",
+   "warm wet fog never still (design.md:97)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#4a1d22",
+    "#954848",
+    "#c79c98"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#3a1418",
+    "#7a3a3e",
+    "#b07a78"
+   ],
+   "shadow": "#140608",
+   "accent": "#6878a6"
+  },
+  "glyphs": [
+   "pustules",
+   "twisted",
+   "pool@red",
+   "blob@sack"
+  ],
+  "glyph_palette": {
+   "pool@red": {
+    "accent": "#7a1a1e"
+   },
+   "blob@sack": {
+    "body": [
+     "#6a4a4c",
+     "#a08484",
+     "#c8b0ac"
+    ],
+    "accent": "#8a90b0"
+   }
+  },
+  "why": "grown-flesh pustules with blue aberrations, half-made eyebark trees, the red pools, drifting gawpsacks"
+ },
+ "RM_Webwork": {
+  "face_key": "Webwork",
+  "mod": "RimMandrake/Webwork",
+  "sheet": "design/concepts/Webwork/design.md (line 39): A green and white hellscape, silent, owned, and growing.'; :42 'a dim green gloom threaded with white silk'; :100 'from above, a sealed floor of dark green",
+  "forms": [
+   "sealed dark-green canopy, a ceiling from below and a floor from above (design/concepts/Webwork/design.md:42,100)",
+   "white silk threaded through the whole ecosystem, laid across open ground, ramps and doors (design.md:42,128)",
+   "dense nightmare plant thicket that drank its river, 'the water is inside' (design.md:41; BiomeDef src/RimMandrake/Webwork/Defs/BiomeDefs/RM_Webwork_Biome.xml description)",
+   "nests: where the missing went, with the mother beside the clutch (design.md:220)",
+   "sunlit clearings keeping the owners out (design.md:59,64)",
+   "the ollathrix owners, blind, hunting by feel (design.md:157)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#162a20",
+    "#2e4c3a",
+    "#3e604a"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#14220f",
+    "#2e4a28",
+    "#4a6c40"
+   ],
+   "shadow": "#080c06"
+  },
+  "glyphs": [
+   "web",
+   "tree",
+   "web",
+   "tree"
+  ],
+  "glyph_palette": {
+   "web": {
+    "body": [
+     "#3a4a38",
+     "#62725c",
+     "#86967c"
+    ]
+   }
+  },
+  "why": "the sealed dark-green canopy and the white silk over everything"
+ },
+ "RM_GelatinousSlime": {
+  "face_key": "Slime",
+  "mod": "RimMandrake/GelatinousSlime",
+  "sheet": "design/concepts/GelatinousSlime/design.md (line 102): A wet, shining plain under low amber light. Translucent greens and ambers, membrane pinks in the rich ground.'; :84 'permanent low amber'; :72 owner 'a titanic green slime'; :104 'a hill of green glass",
+  "forms": [
+   "wet shining slime plain, a country-sized living body with no rock or soil (design/concepts/GelatinousSlime/design.md:102; BiomeDef src/RimMandrake/GelatinousSlime/Defs/BiomeDefs/GelatinousSlime.xml description)",
+   "hill of green glass with shapes inside it: shell, jawbone, tool haft (design.md:104-105)",
+   "knee-high domed things in loose herds (design.md:103)",
+   "bladder with fronds drifting overhead (design.md:103); amber bladder dwommo (design.md:140)",
+   "slime-grass (weight 10.0), bellows, thumbstalk (BiomeDef wildPlants; design.md:146)",
+   "readerbloom: a pale disc on a stalk where the flow beneath is dense (design.md:146)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#4e5a2c",
+    "#80904a",
+    "#9eaa5e"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#3a4a1e",
+    "#6a8a34",
+    "#a4c060"
+   ],
+   "shadow": "#141a08",
+   "accent": "#c88a3a"
+  },
+  "glyphs": [
+   "blob",
+   "lantern",
+   "blob",
+   "rock@glass"
+  ],
+  "glyph_palette": {
+   "rock@glass": {
+    "body": [
+     "#2e4a2a",
+     "#4e7a46",
+     "#7aa86a"
+    ]
+   }
+  },
+  "why": "the wet shining plain's domed things, readerbloom discs on stalks, hills of green glass"
+ },
+ "RM_Miasma": {
+  "face_key": "Miasma",
+  "mod": "RimMandrake/Miasma",
+  "sheet": "design/concepts/Miasma/design.md (line 91): The ship comes down through green-gold murk onto ... roots, mud and salt crust'; :203 'the green-gold breath'; :95 'dead and white for years'; src/RimMandrake/Miasma/Defs/BiomeDefs/RM_Miasma.xml description 'a green-gold haze of its own breath ... rainbow-hued plants",
+  "forms": [
+   "salt-crusted stilt-rooted mangal forest in brackish channels (design/concepts/Miasma/design.md:39)",
+   "roots, mud and salt crust, the only ground (design.md:91)",
+   "ilbareen: freshwater tree standing dead and white where brine reached it, 'a flagpole, and a graveyard of them' (design.md:93-95)",
+   "brelloch: squat armoured salt-tolerant tree (design.md:95-96)",
+   "rainbow blooms, harmless and beautiful (design.md:47,335)",
+   "humming gold swarm cloud (design.md:203)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#4a4626",
+    "#7a7440",
+    "#948c52"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#2e2c18",
+    "#5a5630",
+    "#8a8450"
+   ],
+   "shadow": "#121008",
+   "accent": "#6a7a3a"
+  },
+  "glyphs": [
+   "twisted",
+   "twisted@dead",
+   "pool",
+   "pustules@bloom"
+  ],
+  "glyph_palette": {
+   "twisted@dead": {
+    "body": [
+     "#666660",
+     "#8c8a80",
+     "#aeaca2"
+    ],
+    "accent": "#9a988e"
+   },
+   "pustules@bloom": {
+    "accent": "#b04a9a"
+   }
+  },
+  "why": "stilt-rooted mangal in green-gold murk, dead white ilbareen trees, brackish channels, rainbow blooms"
+ },
+ "RM_Warscar": {
+  "face_key": "Warscar",
+  "mod": "RimMandrake/Scarlands",
+  "sheet": "design/concepts/Warscar/design.md (line 42-47): Black varnish crusts every crater lip. Nothing is green ... The pools are the only colour on the map ... \"The color isn't life, it's reaction and acid.\"'; :140 'Grey ground runs to a grey sky in long stepped terraces of slag",
+  "forms": [
+   "crater fields with black-varnished lips (design/concepts/Warscar/design.md:42-44)",
+   "long stepped terraces / hills of slag on shattered megastructure floors (design.md:42,140)",
+   "line of old fortification facing outward: bunkers, embankments, ruined turret rings, burnt shield emplacements (design.md:43-44)",
+   "glower: black radiogenic crust (design.md:96-98,183; BiomeDef src/RimMandrake/Scarlands/Defs/BiomeDefs/RM_Warscar.xml RM_Glower weight 1.2)",
+   "acid / reaction pools, the only colour on the map (design.md:46-47)",
+   "wreck-lichen, scorched stars (design.md:96; BiomeDef RM_ScorchedStars)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#4a4644",
+    "#6e6a68",
+    "#84807c"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#1e1c1c",
+    "#4a4644",
+    "#7a7470"
+   ],
+   "shadow": "#0a0a0a",
+   "accent": "#a6b03a"
+  },
+  "glyphs": [
+   "crater",
+   "wreck",
+   "pool",
+   "mesa"
+  ],
+  "why": "craters with black-varnished lips, ruined fortifications, acid pools (the only colour), slag terraces"
+ },
+ "RM_TheForge": {
+  "face_key": "Forge",
+  "mod": "RimMandrake/TheForge",
+  "sheet": "design/concepts/TheForge/design.md (line 30): Red seams and open lava below, ash skirts around, tall dark towers above'; :87 'a dark bank between red seams'; :50 'glowing cracks form on the rock covering'; src/RimMandrake/TheForge/Defs/BiomeDefs/RM_TheForge_Biome.xml description 'tall, dark foundry towers",
+  "forms": [
+   "tall dark foundry towers, the only vertical skyline, streaming vent-steam like banners (src/RimMandrake/TheForge/Defs/BiomeDefs/RM_TheForge_Biome.xml description; design/concepts/TheForge/design.md:28)",
+   "red seams and open lava flows below (design.md:30)",
+   "ash skirts around the mountain (design.md:30; ash nodules that uncurl, :122,150)",
+   "vast placid gas-grazer herds floating in vapor columns (design.md:30-31)",
+   "basalt shingle and pumice chunk crust that forms over lava vents after the rain and cracks glowing (design.md:46-50)",
+   "steam plumes and scalding rain (design.md:30,46-48,73)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#2a2424",
+    "#4e4444",
+    "#665a58"
+   ],
+   "tint": [
+    "#7a3a26",
+    0.18
+   ]
+  },
+  "palette": {
+   "body": [
+    "#1a1616",
+    "#3a3232",
+    "#5e5450"
+   ],
+   "shadow": "#080606",
+   "accent": "#d85a24"
+  },
+  "glyphs": [
+   "spire",
+   "vent",
+   "mound",
+   "vent"
+  ],
+  "why": "tall dark foundry towers, red seams and lava under basalt crust, vents"
+ },
+ "RM_FeverWood": {
+  "face_key": "FeverWood",
+  "mod": "RimMandrake/FeverWood",
+  "sheet": "design/concepts/FeverWood/design.md (line 43-45): Trunks wider than houses rooted the backswamp still, and their limbs grew together into roads of living wood above shallow, perfectly black pools that never ripple.'; :50 'Below: the black mirrors, unrippled.'; :107 'The ship comes down through the green ceiling.",
+  "forms": [
+   "great solid trunks much more than one tile wide, rooted in the backswamp (BiomeDef RM_FeverWood.xml description; design.md:43)",
+   "arches and branches grown into roads of living wood above the pools (RM_FeverWood.xml description; design.md:44)",
+   "shallow, perfectly black, unrippled surface pools over deep mud (design.md:44,50)",
+   "umbrella-crowned lumbrel trees with pale gold teardrop fruit (src/RimMandrake/FeverWood/Defs/ThingDefs_Plants/RM_LumbrelTree.xml description)",
+   "rope-braided corrisk trees with sparse hanging blade-leaves (src/RimMandrake/FeverWood/Defs/ThingDefs_Plants/RM_CorriskTree.xml description)",
+   "thornbugs, thorn-shaped insects clamped flush to bark (src/RimMandrake/FeverWood/Defs/ThingDefs_Races/RM_SapSuckerGuild.xml; design.md:155)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#2a2a14",
+    "#545430",
+    "#686a3c"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#1a2812",
+    "#3a5226",
+    "#6a7a44"
+   ],
+   "shadow": "#080a04",
+   "accent": "#c4a444"
+  },
+  "glyphs": [
+   "tree",
+   "twisted",
+   "pool@black",
+   "tree"
+  ],
+  "glyph_palette": {
+   "pool@black": {
+    "body": [
+     "#2a2c20",
+     "#4a4e38",
+     "#6a6e52"
+    ],
+    "accent": "#101210"
+   }
+  },
+  "why": "umbrella-crowned lumbrels, rope-braided corrisk with gold fruit, the black unrippled pools"
+ },
+ "RM_TheSump": {
+  "face_key": "Sump",
+  "mod": "RimMandrake/TheSump",
+  "sheet": "design/concepts/TheSump/design.md (line 34-36): Flat black pools and cooled glassy sheets under permanent dusk, ringed with low waxy plants'; :31 'Black glass under a sun that never rises, holding a million years of the unlucky, perfectly.",
+  "forms": [
+   "flat black tar pools filling the lowest basin (design.md:34-35; BiomeDef src/RimMandrake/TheSump/Defs/BiomeDefs/RM_TheSump_Biome.xml description)",
+   "cooled glassy sheets of tar, the glass reaches (design.md:35; src/RimMandrake/TheSump/Defs/ThingDefs_Plants/RM_SumpFlora.xml RM_Mirrelin)",
+   "low waxy plants ringing the pools: skelver rosettes in arcs along pool edges (RM_SumpFlora.xml RM_Skelver)",
+   "waist-high brindeth brooms of dark wiry twigs in the outermost ring (RM_SumpFlora.xml RM_Brindeth)",
+   "velloch rainbow-on-black sheen on still pools (RM_SumpFlora.xml RM_Velloch)",
+   "mice running the tar; Junker lamp-gardens and stations at the edge (BiomeDef description; design.md:49,84)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#262624",
+    "#46443e",
+    "#58554c"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#2a2c26",
+    "#5a6050",
+    "#8a9078"
+   ],
+   "shadow": "#0a0a08",
+   "accent": "#121214"
+  },
+  "glyphs": [
+   "pool",
+   "shrub",
+   "reeds@broom",
+   "pool"
+  ],
+  "glyph_palette": {
+   "reeds@broom": {
+    "body": [
+     "#1e1a16",
+     "#3a332a",
+     "#5a5044"
+    ],
+    "accent": "#3a332a"
+   }
+  },
+  "why": "flat black tar pools, grey-green skelver rosettes, dark wiry brindeth brooms"
+ },
+ "RM_TheRot": {
+  "face_key": "TheRot",
+  "mod": "RimMandrake/TheRot",
+  "sheet": "design/concepts/TheRot/design.md (line 34-35): A pale fungal continent on the night shoulder of the stormwall — bone-white and lilac towers under a black sky, a glow-moss floor'; :100-101 'towers of pale fungus on every side ... A milk-white pond",
+  "forms": [
+   "bone-white and lilac fungal towers, room to walk between stems (design.md:34,100; BiomeDef src/RimMandrake/TheRot/Defs/BiomeDefs/RM_TheRot_Biome.xml description)",
+   "glow-moss floor, warm to lie on (design.md:34-35; RM_TheRot_Biome.xml description)",
+   "milky ponds the standing fungi weep into, with masts and gills growing in them (RM_TheRot_Biome.xml description; design.md:14,118)",
+   "mushroom bridges crossing the milk ponds (design.md:118; old_text_carried_2026-11-28.md:31)",
+   "rows of pale caps beside the path, one unfolding into a mantis (design.md:166)",
+   "colossal purple giant agarilux with glowing protrusions (src/RimMandrake/TheRot/Defs/ThingDefs_Plants/RM_TheRot_DonorPorts.xml RM_GiantAgarilux)"
+  ],
+  "grid": 2,
+  "palette": {
+   "body": [
+    "#6a6070",
+    "#b0a8a8",
+    "#d8d0c8"
+   ],
+   "shadow": "#1a1020",
+   "accent": "#9a6ac0"
+  },
+  "glyphs": [
+   "mushroom",
+   "mushroom",
+   "pool@milk",
+   "mushroom"
+  ],
+  "glyph_palette": {
+   "pool@milk": {
+    "body": [
+     "#5a5060",
+     "#8a8090",
+     "#b0a8b4"
+    ],
+    "accent": "#a89cb0"
+   }
+  },
+  "why": "bone-white and lilac fungal towers, milky ponds; the face keeps the owner's wild-colour swirls"
+ },
+ "RM_LanternDeeps": {
+  "face_key": "LanternDeeps",
+  "mod": "RimMandrake/LanternDeeps",
+  "sheet": "design/concepts/LanternDeeps/design.md (line 35-37): lit from inside by lanternstone, the blue crystal that carries light, and pastured by glowing fungus'; :33 'A blue lantern burning under the mountain'; :103 'a geode open to the aurora, glowing from below.",
+  "forms": [
+   "voids grown by slow cold crystallisation under the thickest crust, enclosed and humming (BiomeDef src/RimMandrake/LanternDeeps/Defs/Biomes/RM_LanternDeeps.xml description; design.md:35-36)",
+   "lanternstone, the blue light-carrying crystal (RM_LanternDeeps.xml description; design.md:36-37)",
+   "glow-fungi pastured beneath it, e.g. zivvit tapers glowing at the tip (RM_LanternDeeps.xml description; src/RimMandrake/LanternDeeps/Defs/ThingDefs_Plants/RM_DeepFlora.xml RM_ZivvitTaper)",
+   "carpeting mycelium floor (RM_DeepFlora.xml RM_DeepMycelium, wildPlants weight 5.0)",
+   "crystal-capped thrakk mushroom trees (RM_DeepFlora.xml RM_ThrakkCap)",
+   "standing Lanterns, living mineral-crystal colonies, and dead miners' suits / droids walking toward them (design.md:33,130,141)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#20263a",
+    "#3c4660",
+    "#4e5a72"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#1e3458",
+    "#3a6aa8",
+    "#6aa0d8"
+   ],
+   "shadow": "#06080e",
+   "accent": "#d8a848"
+  },
+  "glyphs": [
+   "crystal",
+   "lantern",
+   "mushroom@thrakk",
+   "crystal"
+  ],
+  "glyph_palette": {
+   "mushroom@thrakk": {
+    "body": [
+     "#3a3442",
+     "#6a6070",
+     "#9a8ea0"
+    ],
+    "accent": "#5a9ad8"
+   }
+  },
+  "why": "blue lanternstone crystal, glow-fungus tapers, crystal-capped thrakk trees"
+ },
+ "RM_ChillCrater": {
+  "face_key": "ChillCrater",
+  "mod": "RimMandrake/TerminalBiomes",
+  "sheet": "src/RimMandrake/TerminalBiomes/Defs/BiomeDefs/RM_ChillCrater.xml (description): 'A basin of black glass where a lake of liquid fuel was'; terrain colour (34,37,48) in RM_ChillCraterTerrains.xml line 16; long pale seams (line 14)",
+  "forms": [
+   "a basin of black glass where the fuel lake was (RM_ChillCrater.xml description)",
+   "one cracked pane of refrozen melt, fused and faintly translucent (RM_ChillCrater.xml description; RM_ChillCraterTerrains.xml:14)",
+   "long pale seams cracking the glass (RM_ChillCraterTerrains.xml:14)",
+   "the ripped-open ancient war lab at the crater, shielding intact (design/Jawa/worldbuilding/biomes/the_propane_lakes.md:219-220; design/concepts/TerminalBiomes/TheChill_design.md:556)"
+  ],
+  "grid": 2,
+  "face": {
+   "ramp": [
+    "#1c1e26",
+    "#2e323e",
+    "#3c4150"
+   ]
+  },
+  "palette": {
+   "body": [
+    "#3e4554",
+    "#666f80",
+    "#8a94a6"
+   ],
+   "shadow": "#06070a",
+   "accent": "#7e94ac"
+  },
+  "glyphs": [
+   "crack",
+   "shard",
+   "crack",
+   "wreck"
+  ],
+  "why": "the black glass basin cracked in long pale seams, the refrozen pane, the ripped-open war lab"
+ }
 }

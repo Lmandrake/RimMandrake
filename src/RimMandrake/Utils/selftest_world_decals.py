@@ -312,8 +312,16 @@ def check_generator():
             e = W.check_atlas(p)
             if e:
                 errs.append("%s: generated atlas fails the contract: %s" % (name, "; ".join(e)))
-            im = np.asarray(Image.open(p))
-            # lit from the upper left: in every cell the opaque pixels' upper-left half is brighter than the lower-right
+            # the side light is judged with the accent colours off: an accent shares the body's light, but a dark accent
+            # placed at a glyph's top (mushroom caps, seed heads) darkens its upper-left half without the light being wrong
+            plain = dict(row, palette={k: v for k, v in row["palette"].items() if k != "accent"},
+                         glyph_palette={g: {k: v for k, v in gp.items() if k != "accent"}
+                                        for g, gp in row.get("glyph_palette", {}).items()})
+            W.atlas(plain, name).save(p + ".plain.png")
+            im = np.asarray(Image.open(p + ".plain.png"))
+            # lit from the upper left: in every cell the body's edges that face the upper left (the pixel 3 px toward the
+            # light is outside the glyph) are brighter than its edges that face the lower right. (A split of the body into
+            # halves by its centroid misread tall thin glyphs with a heavy top, e.g. a stalk with a bulb.)
             side = row["grid"]
             for k in range(side * side):
                 c = im[(k // side) * W.CELL:(k // side + 1) * W.CELL, (k % side) * W.CELL:(k % side + 1) * W.CELL].astype(float)
@@ -323,9 +331,9 @@ def check_generator():
                 if body.sum() < 50:
                     errs.append("%s cell %d: no opaque body" % (name, k)); continue
                 cy, cx = yy[body].mean(), xx[body].mean()
-                ul = body & ((xx - cx) + (yy - cy) < 0)
-                lr = body & ((xx - cx) + (yy - cy) > 0)
-                if not lum[ul].mean() > lum[lr].mean():
+                ul = body & (np.roll(a, (3, 3), axis=(0, 1)) < 128)      # a[y-3, x-3] is outside: faces the light
+                lr = body & (np.roll(a, (-3, -3), axis=(0, 1)) < 128)    # a[y+3, x+3] is outside: faces away
+                if ul.sum() < 10 or lr.sum() < 10 or not lum[ul & ~lr].mean() > lum[lr & ~ul].mean():
                     errs.append("%s cell %d: not lit from the upper left" % (name, k))
                 near = a > 128                       # the glyph and its antialiased rim, grown by 3 px
                 for _ in range(3):
@@ -336,11 +344,29 @@ def check_generator():
         # planted bad atlases must be refused
         bad = {"rect": Image.new("RGBA", (512, 256), (0, 0, 0, 0)), "rgb": Image.new("RGB", (512, 512)),
                "bleed": Image.new("RGBA", (512, 512), (255, 255, 255, 255)), "empty": Image.new("RGBA", (512, 512), (0, 0, 0, 0))}
+        from PIL import ImageDraw
+        white = Image.new("RGBA", (512, 512), (0, 0, 0, 0)); wd = ImageDraw.Draw(white)
+        for k in range(4):                                   # a clean glyph per cell, but white ("never white")
+            x, y = (k % 2) * 256 + 128, (k // 2) * 256 + 128
+            wd.ellipse((x - 60, y - 60, x + 60, y + 60), fill=(250, 250, 250, 255))
+        bad["white"] = white
         for n, im in bad.items():
             p = os.path.join(tmp, "bad_%s.png" % n)
             im.save(p)
             if not W.check_atlas(p):
                 errs.append("contract check accepted a bad atlas (%s)" % n)
+        # the accent and the per-glyph palette reach the pixels: a mound with a pure-red accent shows red that the plain
+        # mound lacks, and "mound@v" draws the mound shape in the variant's body colours
+        base = {"grid": 2, "glyphs": ["mound"], "palette": {"body": ["#303030", "#606060", "#909090"], "shadow": "#101010"}}
+        plain = np.asarray(W.atlas(base, "plant"))
+        acc = np.asarray(W.atlas(dict(base, palette=dict(base["palette"], accent="#ff0000")), "plant"))
+        red = lambda im: ((im[..., 0] > 150) & (im[..., 1] < 80) & (im[..., 3] > 200)).sum()
+        if not (red(acc) > 200 and red(plain) == 0):
+            errs.append("accent colour does not reach the glyph (red px %d with accent, %d without)" % (red(acc), red(plain)))
+        var = np.asarray(W.atlas(dict(base, glyphs=["mound@v"], glyph_palette={"mound@v": {"body": ["#003000", "#006000", "#009000"]}}), "plant"))
+        green = lambda im: ((im[..., 1] > 60) & (im[..., 0] < 30) & (im[..., 3] > 200)).sum()
+        if not green(var) > 1000:
+            errs.append("glyph_palette variant 'mound@v' is not drawn in its own colours (%d green px)" % green(var))
     return errs
 
 

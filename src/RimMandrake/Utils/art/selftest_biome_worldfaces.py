@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Selftest for biome_worldfaces.py: the noise wraps, and every installed world face in src/ meets the
-planet-scale spec (512 RGB, seamless, sd 3-9, blk <= 2.5, value/saturation band, water cool and dark),
-RUT twins are byte-identical to their RM face, and biomes that touch on the dev-world record differ by
-dE >= NEIGHBOUR_MIN_DE."""
+"""Selftest for biome_worldfaces.py: the noise wraps, and every installed world face in src/ meets its bounds
+(512 RGB, seamless; the land faces with a row in world_decal_rows.json by the look C bounds LOOK_C and equal to what
+the generator draws from that row; Abyss, The Rot and Rust Cathedral by the owner's overrides; water and sea floors by
+the calm spec: sd 3-9, blk <= 2.5, value/saturation band, water cool and dark), RUT twins are byte-identical to their
+RM face, and biomes that touch on the dev-world record differ by dE >= NEIGHBOUR_MIN_DE."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

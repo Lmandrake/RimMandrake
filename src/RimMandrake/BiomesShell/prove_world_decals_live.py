@@ -5,7 +5,8 @@ decal MATERIAL colour back, not only the remembered fade value.
 Needs: RimMandrake.Biomes (BiomesShell + BlueDesert members) deployed at the proof sha, a world loaded (Playing) with
 the world view shown, the bridge up with jawa/static_call. Reads only (RM_WorldDecals.Probe and .Info, both reviewed
 READ_ONLY_STATIC_CALLS). PASS when:
-  1. the shipped test atlas is found and read as the contract says (RM_BlueDesert 512x512, grid=2);
+  1. the shipped atlas of the staged biome is found and read as the contract says (RM_BlueDesert: square, grid = width /
+     256, grid 1, 2 or 4; the 4b atlas is 1024x1024 grid=4);
   2. the planet was built with decals on ("decals: N glyphs on M flat tiles ..."; N may be 0: a biome of ours on 0
      tiles is expected, owner 2026-09-20) and enabled=True;
   3. the fade alpha in force (alpha=) equals the C# rule for the camera altitude in force (full <= decalFullAlt, gone
@@ -44,7 +45,16 @@ STAGE_BIOME = "RM_BlueDesert"
 STAGE_TILES = 6
 STAGE_ALTS = (300.0, 900.0)   # close (full, <= decalFullAlt 380) and far (gone, >= decalGoneAlt 620)
 SCAN = 2000                   # tiles read to find flat dry land; the low ids of any planet hold some
-PROBE_OK = "atlas RM_BlueDesert 512x512 grid=2"
+PROBE_RE = re.compile(r"atlas RM_BlueDesert (\d+)x(\d+) grid=(\d+)")
+
+
+def probe_ok(probe):
+    """The atlas was found and read as the contract says: square, cells of 256 px, grid side 1, 2 or 4."""
+    m = PROBE_RE.search(probe)
+    if not m:
+        return False
+    w, h, g = (int(x) for x in m.groups())
+    return w == h and w % 256 == 0 and g == w // 256 and g in (1, 2, 4)
 BUILT = re.compile(r"decals: (\d+) glyphs on (\d+) flat tiles of (\d+) biomes with an atlas \((\d+) land biomes without one\)")
 
 
@@ -65,8 +75,8 @@ def judge(probe, info, staged=False):
     """-> (exit code, verdict line) for one Probe result and one Info result (both the raw bridge JSON or string).
     staged: the run painted atlas tiles, so a build with 0 glyphs or no atlas biome is a FAIL, not UNMEASURED."""
     errs, unmeasured = [], []
-    if PROBE_OK not in probe:
-        errs.append("test atlas not found or not read as a 2x2 atlas (probe: %s)" % probe[:120])
+    if not probe_ok(probe):
+        errs.append("atlas not found or not read as the contract says (probe: %s)" % probe[:120])
     m = BUILT.search(info)
     if not m:
         errs.append("planet not built with decals (lastInfo: %s)" % info[:120])
@@ -156,6 +166,8 @@ CASES = [   # (name, probe, info, wanted exit)
     ("decals off", P, _info(B1, 1, 300, 1, enabled=False), 1),
     ("atlas missing", "atlas RM_BlueDesert none", _info(B1, 1, 300, 1), 1),
     ("atlas misread", "atlas RM_BlueDesert 512x512 grid=4", _info(B1, 1, 300, 1), 1),
+    ("4b atlas, 1024 px read as 4x4", "atlas RM_BlueDesert 1024x1024 grid=4", _info(B1, 1, 300, 1), 0),
+    ("1024 px misread as 2x2", "atlas RM_BlueDesert 1024x1024 grid=2", _info(B1, 1, 300, 1), 1),
     # what cannot be read is never a PASS
     ("0 glyphs, no atlas biome on the planet (expected today)", P, _info(B0, 1, 300, -1), 2),
     ("0 glyphs, fade not yet run (map view)", P, _info(B0, -1, 0, -1), 2),
