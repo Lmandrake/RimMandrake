@@ -203,6 +203,23 @@ def t_a_stage_three_build_is_never_started_by_the_lane():
         assert not _lane_record(iid), (binds, _lane_record(iid))
 
 
+def t_a_stage_three_build_with_no_provider_order_is_never_started_by_the_lane():
+    """RIMMANDRAKE_STOP_SELFTEST_FILING_FIXTURE_MOD_TICKET_IN_LIVE_LEDGER: a Stage 3 build that carries no provider order (a
+    fixture mod's ticket, 2026-12-10; a build whose order was lost) was not "ordered", so it ran the lane's gates to the kind
+    bundle's hold and read bundle_hold for 30 min (NEEDS CONDUCTOR). A Stage 3 build is maturation_dispatch's whatever its
+    order: the lane reads it ordered, bound or not, and starts nothing."""
+    iid = CL.MATURATION_BUILD_PREFIX + "BETA_ONE_BARS_LEFT"
+    plan = {"rows": [_row(iid, "Claude", "the host has a free Claude slot and its live plan account has room")]}
+    items = {iid: _item()}
+    for binds in (True, False):
+        t = _Tick(binds=binds, plan=plan)
+        rd = _tick(items, t, apply=True)
+        d, why = _decision(rd, iid)
+        assert d == "ordered" and "Stage 3" in why, (binds, d, why)
+        assert t.claude == [] and t.packets == [] and t.remote == [], (binds, t.claude, t.packets, t.remote)
+        assert not _lane_record(iid), (binds, _lane_record(iid))
+
+
 def t_a_ticket_with_no_route_waits_with_the_routers_reason():
     """Step page, test 2: a plan row with no route starts nothing, and the wait shows the router's reason."""
     reason = "Archmagi: a ticket ordered to Gemini with a check is the Work Desktop worker's own pick"
@@ -532,6 +549,7 @@ def main():
              t_a_gemini_route_uses_the_plans_work_desktop,
              t_a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send,
              t_a_stage_three_build_is_never_started_by_the_lane,
+             t_a_stage_three_build_with_no_provider_order_is_never_started_by_the_lane,
              t_a_ticket_with_no_route_waits_with_the_routers_reason,
              t_a_ticket_the_plan_has_not_seen_waits_for_the_next_plan,
              t_a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane,

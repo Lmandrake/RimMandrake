@@ -694,6 +694,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
             continue
         if iid in (facts.get("bundle_recovery_items") or ()):
             continue
+        if str(iid).startswith(MATURATION_BUILD_PREFIX) and not recs.get(iid):
+            continue        # a Stage 3 build is maturation_dispatch's: the lane starts none (STAGE3_WHY), ordered or not
         if facts.get("router_routes") is not None:
             continue        # router.binds: the plan gives each ready ticket its route (list_dispatch.router_check)
         # The provider order otherwise masks the ticket's own park in the Claude starter's reading.

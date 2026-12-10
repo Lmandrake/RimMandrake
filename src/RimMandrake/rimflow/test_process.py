@@ -17,6 +17,12 @@ read the live load went red only when the machine was busy (census.md table 5 of
 design/specs/2026-11-29-one-control-store/); under the flag it is red at its first run. Item
 RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR; test selftest_live_read_guard.py.
 
+A fourth mark: RM_CONTROL_MODS naming mods. Only a test sets it (control.known_mods: "names them for a test"), and
+selftest_maturation_idle_clock.py sets it at import (Alpha,Beta,Gamma). A process that holds it is a test, however it was
+started (a `python3 -c`, an import of a selftest module), so its children carry it too. On 2026-12-10 06:53:50Z such a
+process filed RIMMANDRAKE_AUTOBUILD_BETA_ONE_BARS_LEFT in the live ledger, for a mod that does not exist.
+Test: selftest_selftest_files_nothing_live.py.
+
 A parent whose /proc entry cannot be read ends the walk as "not a test": the walk guards against a leak and must never
 stop real work on a reading it could not make.
 """
@@ -51,6 +57,8 @@ def _test_program(argv):
 
 def under_test():
     if os.environ.get(MARK):
+        return True
+    if os.environ.get("RM_CONTROL_MODS"):       # fixture mods: only a test names them
         return True
     b = os.path.basename(sys.argv[0] if sys.argv else "")
     if b.startswith("selftest") or b == "run_selftests.py":

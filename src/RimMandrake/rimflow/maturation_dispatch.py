@@ -5577,11 +5577,27 @@ def write_game_item_prose(item, title, why, needs, items_dir=None):
     return path
 
 
+def _refuse_test_filing():
+    """-> the refusal text when this process is a test that brought no ledger of its own, else None. A test that wants the
+    effect binds RIMFLOW_LEDGER (test_process.py: a test brings its own target). Without it, file_and_publish would spawn in
+    this checkout's ledger and publish_filed would push its RUNNER shard: on 2026-12-10 a fixture mod's Stage 3 ticket
+    (RIMMANDRAKE_AUTOBUILD_BETA_ONE_BARS_LEFT) sat in the Workshop lane that way. Page:
+    design/specs/2026-11-18-pipeline-control-surface/boundary.md."""
+    import test_process
+    if os.environ.get("RIMFLOW_LEDGER") or not test_process.under_test():
+        return None
+    return ("a test process may not file or publish in this checkout's ledger: bind a ledger of the test's own "
+            "(RIMFLOW_LEDGER) or pass fx['file'] and fx['publish']; nothing filed")
+
+
 def file_and_publish(item, title, why, needs="offline", spec=None, provider=None):
     """Spawn the build item as RUNNER under this item (the way ops_watch files its alarms: DISPATCHER only notes) and
     publish the RUNNER shard, under the dispatch clone's ingest lock; detached_helper refuses an item not filed on
     origin/main. A game-up item gets its items/<ID>.md (write_game_item_prose), published in the shard's commit
     (ingest.repair_prose_paths). -> (ok, text)."""
+    refused = _refuse_test_filing()
+    if refused:
+        return False, refused
     import dispatcher as D
     lk = D.git_lock()
     if lk is None:
@@ -5604,6 +5620,9 @@ def publish_filed(item):
     """Publish the RUNNER shard again for an item filed on an earlier tick whose publish or launch failed on a
     transient fault (a git index.lock): under the same ingest lock as file_and_publish. -> (ok, text); the launch that
     follows tells the truth if the item is still not on origin/main."""
+    refused = _refuse_test_filing()
+    if refused:
+        return False, refused.replace("nothing filed", "nothing published")
     import dispatcher as D
     lk = D.git_lock()
     if lk is None:

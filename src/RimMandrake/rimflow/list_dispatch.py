@@ -2137,7 +2137,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if claimed:
             put("claimed", "%s and no lane run is on it" % claimed)
             continue
-        if routes_all is not None and iid in router_held and not str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
+        if str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
+            # A Stage 3 build is maturation_dispatch's, ordered or not: one with no provider order (a fixture mod's ticket,
+            # a build that outlived its stage) never reaches the lane's gates, where it read bundle_hold for 30 min and
+            # would have started a Claude Work run (RIMMANDRAKE_STOP_SELFTEST_FILING_FIXTURE_MOD_TICKET_IN_LIVE_LEDGER)
+            put("ordered", lane_hold(iid, it))
+            continue
+        if routes_all is not None and iid in router_held:
             hwhy = router_held[iid]
             put("gemini_waits" if hwhy == CL.DESKTOP_TAKE_WHY else "router_waits", hwhy)
             continue
