@@ -14,8 +14,16 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1796930198.2696083,
+ "last_act_at": 1796931359.8499978,
  "mod_switches": {
+  "Cauldron": {
+   "act": "ct_000919",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "control": true,
+   "date": "2026-12-10",
+   "mod": "Cauldron",
+   "said": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
+  },
   "ColdStorage": {
    "act": "ct_000910",
    "at_pacific": "2026-12-10 10:27:42 AM PST",
@@ -23,6 +31,30 @@
    "date": "2026-12-10",
    "mod": "ColdStorage",
    "said": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+  },
+  "Contagion": {
+   "act": "ct_000920",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "control": true,
+   "date": "2026-12-10",
+   "mod": "Contagion",
+   "said": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
+  },
+  "FeverWood": {
+   "act": "ct_000921",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "control": true,
+   "date": "2026-12-10",
+   "mod": "FeverWood",
+   "said": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
+  },
+  "GelatinousSlime": {
+   "act": "ct_000922",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "control": true,
+   "date": "2026-12-10",
+   "mod": "GelatinousSlime",
+   "said": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -40,6 +72,14 @@
    "date": "2026-11-18",
    "mod": "PyrelandsMechanics",
    "said": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
+  },
+  "Stillsand": {
+   "act": "ct_000923",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "control": true,
+   "date": "2026-12-10",
+   "mod": "Stillsand",
+   "said": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
   }
  },
  "owner_holds": {
@@ -50,10 +90,10 @@
    "store": true
   }
  },
- "rev": 918,
+ "rev": 923,
  "schema": 1,
- "sent_at": 1796930659.8007708,
- "sent_at_utc": "2026-12-10T19:24:19Z",
+ "sent_at": 1796931559.8403986,
+ "sent_at_utc": "2026-12-10T19:39:19Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -740,6 +780,16 @@
  "source_host": "Archmagi",
  "switches": [
   {
+   "act": "ct_000919",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "date": "2026-12-10",
+   "layer": "control",
+   "said": "Also, if you feel it would be helpful to switch off some mods to reduce machine load I support your decision to do so. It is preferably to build pipelines and routers that can handle all of this themselves, but if we're not there yet and need to simply reduce the number of active mods to help, that is acceptable.",
+   "scope": "mod:Cauldron",
+   "until": null,
+   "why": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
+  },
+  {
    "act": "ct_000910",
    "at_pacific": "2026-12-10 10:27:42 AM PST",
    "date": "2026-12-10",
@@ -748,6 +798,36 @@
    "scope": "mod:ColdStorage",
    "until": null,
    "why": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+  },
+  {
+   "act": "ct_000920",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "date": "2026-12-10",
+   "layer": "control",
+   "said": "Also, if you feel it would be helpful to switch off some mods to reduce machine load I support your decision to do so. It is preferably to build pipelines and routers that can handle all of this themselves, but if we're not there yet and need to simply reduce the number of active mods to help, that is acceptable.",
+   "scope": "mod:Contagion",
+   "until": null,
+   "why": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
+  },
+  {
+   "act": "ct_000921",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "date": "2026-12-10",
+   "layer": "control",
+   "said": "Also, if you feel it would be helpful to switch off some mods to reduce machine load I support your decision to do so. It is preferably to build pipelines and routers that can handle all of this themselves, but if we're not there yet and need to simply reduce the number of active mods to help, that is acceptable.",
+   "scope": "mod:FeverWood",
+   "until": null,
+   "why": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
+  },
+  {
+   "act": "ct_000922",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "date": "2026-12-10",
+   "layer": "control",
+   "said": "Also, if you feel it would be helpful to switch off some mods to reduce machine load I support your decision to do so. It is preferably to build pipelines and routers that can handle all of this themselves, but if we're not there yet and need to simply reduce the number of active mods to help, that is acceptable.",
+   "scope": "mod:GelatinousSlime",
+   "until": null,
+   "why": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
   },
   {
    "act": "ct_000665",
@@ -778,6 +858,16 @@
    "scope": "mod:PyrelandsMechanics",
    "until": null,
    "why": "his hold: We are not ready to do faction work yet. The tribes sleep until we start faction work much later."
+  },
+  {
+   "act": "ct_000923",
+   "at_pacific": "2026-12-10 11:35:59 AM PST",
+   "date": "2026-12-10",
+   "layer": "control",
+   "said": "Also, if you feel it would be helpful to switch off some mods to reduce machine load I support your decision to do so. It is preferably to build pipelines and routers that can handle all of this themselves, but if we're not there yet and need to simply reduce the number of active mods to help, that is acceptable.",
+   "scope": "mod:Stillsand",
+   "until": null,
+   "why": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
   }
  ]
 }
