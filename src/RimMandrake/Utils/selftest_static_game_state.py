@@ -60,6 +60,8 @@ REVIEWED = {
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs::_known": "rebuilt by Watch on every arm and on the re-arm after a load; Spawned reads it only while armed and on map MapId; in the seconds between a load and the re-arm a reused id can miss one arrival line in the breach log (diagnostic, never behaviour)",
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchPatchSwitch.cs::PatchCounted": "keys are method handles (process-wide, Harmony patches outlive a game); no game reference",
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSceneTick.cs::RunMap": "read only by Gone(), after SameGame() checks RunGame == Current.Game, and then compared by Find.Maps.Contains; overwritten by every Take",
+    # JawaBench, reviewed 2026-12-10 (RIMMANDRAKE_FIX_TIP_CHECK_RED_C9AEBEF8)
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs::rangeGame": "the Game guard itself: RangeActive pins only while ReferenceEquals(rangeGame, Current.Game), so a reload's new Game reads unpinned; set by arm, nulled by release (until then it holds the old Game in memory, test range only)",
     # FlowWorks, reviewed 2026-10-31 (SELFTEST_SWEEP_FIX_FOUR_REDS_REMAIN)
     "src/RimMandrake/FlowWorks/Source/Hose/HosePorts.cs::sideIds": "scratch list of ints, cleared at its only use (line 190) on the main thread; no game reference",
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_WallReach.cs::kindMap": "set by KindFn immediately before each read and nulled by KindFnDone; never read without a fresh KindFn",
