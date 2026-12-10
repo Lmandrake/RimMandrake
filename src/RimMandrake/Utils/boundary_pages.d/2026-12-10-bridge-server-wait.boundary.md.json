@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-10-bridge-server-wait/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_rimbridge_server_wait.py"
+}

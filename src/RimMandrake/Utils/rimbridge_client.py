@@ -894,6 +894,37 @@ READ_ONLY_STATIC_CALLS = frozenset((
 ))
 
 
+# Tools that block on their OWN wall budget before they answer: tool -> (parameter, its C# default, seconds per unit,
+# the most the server waits whatever it is passed (None: no cap)). The call's socket timeout is raised to cover that wait
+# plus connect, since a cut call leaves an UNKNOWN-outcome marker that refuses every later mutation: jawa/order_pawn
+# timeoutSeconds=50 on the 30 s client lost testq J20261210T214537Z-095b45's whole sheet (HARNESS_REPAIR_CAUSE_DE655A6A).
+# selftest_rimbridge_server_wait.py reads every C# [Tool] taking int timeoutSeconds/timeoutMs against this table.
+# jawa/safe_advance is not here: its start wait has its own rule in _call_one.
+SERVER_WAITS = {
+    "jawa/order_pawn": ("timeoutSeconds", 30, 1.0, 300),        # 1..300, else Fail at once
+    "jawa/pawn_flight": ("timeoutSeconds", 60, 1.0, 300),
+    "jawa/pawn_use_ability": ("timeoutSeconds", 30, 1.0, 300),
+    "jawa/pawn_use_verb": ("timeoutSeconds", 30, 1.0, 300),
+    "jawa/prioritized_work": ("timeoutSeconds", 15, 1.0, 300),
+    "jawa/ordered_job": ("timeoutSeconds", 15, 1.0, 300),
+    "jawa/do_bill_now": ("timeoutSeconds", 15, 1.0, 300),
+    "jawa/artboard_capture": ("timeoutMs", 15000, 0.001, 120000),   # clamped 1000..120000 server-side
+    "jawa/run_scenes": ("timeoutMs", 600000, 0.001, None),
+}
+
+
+def server_wait_s(tool, params):
+    """-> the seconds `tool` may wait on its own wall budget before it answers, or None for a tool that does not."""
+    spec = SERVER_WAITS.get(tool)
+    if spec is None:
+        return None
+    name, default, unit, hi = spec
+    v = (params or {}).get(name, default)
+    if type(v) is not int or v <= 0:
+        v = default
+    return (v if hi is None else min(v, hi)) * unit
+
+
 def read_only_static(params):
     """-> None when this jawa/static_call is a reviewed read (READ_ONLY_STATIC_CALLS), else why it is not."""
     p = params if isinstance(params, dict) else {}
@@ -1556,6 +1587,9 @@ class RimBridge:
         if (tool == "jawa/safe_advance" and (params or {}).get("action", "start") == "start"
                 and type(server_ms) is int and server_ms > 0 and call_timeout is not None):
             call_timeout = max(call_timeout, server_ms / 1000 + self.connect_timeout)
+        wait = server_wait_s(tool, params)
+        if wait is not None and call_timeout is not None:
+            call_timeout = max(call_timeout, wait + self.connect_timeout)
         if mutating:
             crossed = _driver_crossing(self.host)
             if crossed and not os.environ.get(CROSS_ENV):
@@ -1580,6 +1614,10 @@ class RimBridge:
                 call_timeout = room
                 if tool == "jawa/safe_advance" and type(server_ms) is int and server_ms > 0:
                     params = dict(params, timeoutMs=min(server_ms, max(1, int((room - self.connect_timeout) * 1000))))
+                if wait is not None and wait > room - self.connect_timeout:
+                    # the game must give up before the clamped call does, or the cut leaves the UNKNOWN marker
+                    name, _default, unit, _hi = SERVER_WAITS[tool]
+                    params = dict(params or {}, **{name: max(1, int((room - self.connect_timeout) / unit))})
             # RIMMANDRAKE_SCOPE_BRIDGE_MARKER_TO_ITS_GAME_A_STOPS_B: the danger is a retry applying an unknown call twice
             # on ITS game. A call to another game cannot do that, so a marker recorded at another endpoint is left for
             # its own game and refuses nothing here (game a's dead FlowWorks call stopped every game-b mutation,
@@ -1801,6 +1839,10 @@ class RimBridge:
         if (tool in RUN_TOOLS or tool == "jawa/safe_advance") and action == "status":
             return True
         if tool == "jawa/session" and action == "state":
+            return True
+        # pawn_need's 'list' (its default) only reads the needs (JawaBenchPawnTools); refused as a mutation after an
+        # UNKNOWN call, Pyrelands' vitals read raised out of a chain and lost a whole testq sheet (HARNESS_REPAIR_CAUSE_DE655A6A)
+        if tool == "jawa/pawn_need" and str(action or "list").strip().lower() == "list":
             return True
         return leaf.startswith(READ_ONLY_PREFIXES) or tool in READ_ONLY_TOOLS
 
