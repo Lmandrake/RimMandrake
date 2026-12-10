@@ -787,5 +787,43 @@
   "unrepaired": "the repair (8494cfe127: _isolate holds the suite's fire set off for the chain; the fire switches' Burn reached the fixture about tick 802,000 and slowed a 2,500-tick advance past the bridge's 60 s, stall_probe.json) reads every row PASS on the real build here (wait-out: severity 0.21, 0.56, 0.37, gone by day 3), but its planted reading is not yet shown: the planted short-day wait-out (PYRE_PLANT_VENOM_WAITOUT_SHORT, venom 0.30 still present at the tenth read, which must FAIL) was overridden by the harness's off-site count (1 colonist 'off the site map', venom_rep4_plant; also venom_rep3_plant, venom_rep, venom_w) -- _offsite counts all-maps colonists minus the current map's, and a carried or despawned patient likely reads off-site. Not counted until a planted FAIL and a real PASS are seen in one sitting",
   "owner": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO",
   "note": "real-build reading of the repaired scene: all five components PASS"
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_c2",
+  "site": "fixture",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them the venom's (8494cfe127)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "ArchSmall, continuation 2. venom_wait_out read RESTART '1 colonist(s) live OFF the site map' (so did the planted venom_c2_plant): an offsite probe (Transient-only) read jawa/colonists_every_map listing dead colonists' corpses on the site map, which the current-map list leaves out; an earlier row's patient (not this row's subject) had died. Scene repaired in c335543060 (the wait-out vanishes the earlier rows' patients and fixtures and removes player corpses first)."
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_c3",
+  "site": "fixture",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them the venom's (8494cfe127)"
+  ],
+  "repair": {
+   "class": "SITE",
+   "commit": "c335543060",
+   "planted": {
+    "plant": "PYRE_PLANT_VENOM_WAITOUT_SHORT=1 (each wait-out day cut to 2,500 ticks, so the venom is still present at the tenth read)",
+    "command": "PYRE_PLANT_VENOM_WAITOUT_SHORT=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains flamefang_venom",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_venom_c3_plant.json"
+   }
+  },
+  "note": "ArchSmall, continuation 2, same sitting as the planted run: planted venom_c3_plant venom_wait_out FAIL (venom 0.126 -> 0.258 still present at the tenth read); real venom_c3 every row PASS (wait-out severity 0.20, 0.55, 0.17, gone by day 3). Repairs: 8494cfe127 (_isolate, the fixture's Burn stall) and c335543060 (earlier patients off the map before the wait-out)."
  }
 ]

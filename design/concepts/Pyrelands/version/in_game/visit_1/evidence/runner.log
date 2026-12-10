@@ -185,3 +185,11 @@ START repairs4 2026-12-10 12:44:53
 DONE PYRE_PLANT_VENOM_WAITOUT_SHORT=1:flamefang_venom@venom_rep4_plant reload_rc=0 rc=1 89s 12:46:22
 DONE roofed_grass_declines@rgd_rep4 reload_rc=0 rc=1 289s 12:51:11
 END repairs4 2026-12-10 12:51:11
+START c2venom 2026-12-10 14:07:08
+DONE PYRE_PLANT_VENOM_WAITOUT_SHORT=1:flamefang_venom@venom_c2_plant reload_rc=0 rc=1 89s 14:08:37
+DONE flamefang_venom@venom_c2 reload_rc=0 rc=1 220s 14:12:17
+END c2venom 2026-12-10 14:12:17
+START c2venom2 2026-12-10 14:16:56
+DONE PYRE_PLANT_VENOM_WAITOUT_SHORT=1:flamefang_venom@venom_c3_plant reload_rc=0 rc=1 80s 14:18:16
+DONE flamefang_venom@venom_c3 reload_rc=0 rc=1 186s 14:21:22
+END c2venom2 2026-12-10 14:21:22
