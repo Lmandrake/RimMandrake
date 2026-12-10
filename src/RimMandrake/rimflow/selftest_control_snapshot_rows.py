@@ -25,6 +25,7 @@ import control_settings as S  # noqa: E402
 import control_snapshot as SNAP  # noqa: E402
 
 NAME = "ticket_lane.codex_lane.max_live"     # a declared int row that the seeded store holds
+OTHER = "ticket_lane.codex_lane.max_live_reviews"
 
 
 def check(ok, msg, got=None):
@@ -47,6 +48,7 @@ def stored(p, name):
 def t_a_row_the_sender_does_not_declare_is_sent():
     p = store("undeclared")
     want = stored(p, NAME)
+    other_want = stored(p, OTHER)
     older = {k: v for k, v in S.DECLARATIONS.items() if k != NAME}
     with patch.dict(S.DECLARATIONS, older, clear=True):
         doc = SNAP.build(p=p)
@@ -54,11 +56,16 @@ def t_a_row_the_sender_does_not_declare_is_sent():
     check(got == want, "a row whose declaration the sender's code lacks reaches the copy as stored", got)
     check(SNAP.snapshot_settings([NAME], doc=doc) == {NAME: want},
           "a reader that declares it reads it from that copy", SNAP.snapshot_settings([NAME], doc=doc))
+    with patch.dict(S.DECLARATIONS, older, clear=True):
+        got_other = SNAP.snapshot_settings([OTHER], doc=doc)
+    check(got_other == {OTHER: other_want},
+          "a reader whose code lacks that declaration still reads another declared setting", got_other)
 
 
 def t_a_row_the_senders_older_declaration_refuses_is_sent_and_stops_nothing():
     p = store("refused")
     want = stored(p, NAME)
+    other_want = stored(p, OTHER)
     d = S.DECLARATIONS[NAME]
     narrow = dataclasses.replace(d, value_type=dataclasses.replace(d.value_type, bounds=(want + 1, want + 2)))
     with patch.dict(S.DECLARATIONS, {NAME: narrow}):
@@ -78,6 +85,10 @@ def t_a_row_the_senders_older_declaration_refuses_is_sent_and_stops_nothing():
             check(False, "a reader whose declaration refuses the value stops on that one setting")
         except S.SettingUnreadable:
             check(True, "a reader whose declaration refuses the value stops on that one setting")
+        with patch.dict(S.DECLARATIONS, {NAME: narrow}):
+            got_other = SNAP.snapshot_settings([OTHER], doc=doc)
+        check(got_other == {OTHER: other_want},
+              "a reader whose declaration refuses one setting still reads another declared setting", got_other)
 
 
 def t_a_declared_row_is_still_validated_and_derived():
@@ -125,8 +136,10 @@ def t_pipe_settings_on_steve_shows_the_copy_its_readers_read():
                 check("Archmagi" in str(e) and stored(local, NAME) != want + 1,
                       "a settings write on SteveDesktop is refused and names Archmagi", str(e))
         with patch.object(SNAP, "use_snapshot", return_value=False):
-            check("%s = %s" % (NAME, json.dumps(want)) not in "\n".join(S.settings(NAME)),
-                  "Archmagi (no copy) still reads its own store")
+            local_shown = "\n".join(S.settings(NAME))
+            check("%s = %s" % (NAME, json.dumps(stored(local, NAME))) in local_shown
+                  and "%s = %s" % (NAME, json.dumps(want)) not in local_shown,
+                  "Archmagi (no copy) still reads its own store", local_shown)
             S.set_values({NAME: want + 1}, "selftest: a write on Archmagi")
             check(stored(local, NAME) == want + 1, "Archmagi (no copy) still writes its own store", stored(local, NAME))
     finally:
