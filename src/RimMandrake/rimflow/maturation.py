@@ -6964,7 +6964,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         twins = WT.save_why(native_to_here(sv))
         if twins:
             why.append(twins)
-    if DRIVER_SAYS_FALSE in why and (sound or owed) and not out.get("unsound_fix_reviews"):
+    if DRIVER_SAYS_FALSE in why and (sound or owed or out.get("fix_chain_ended")) and not out.get("unsound_fix_reviews"):
         # A driver's false caused by fix paperwork does not hold walk preparation. Real failed checks and unsound
         # reviews retain their own reasons above. Pending reads hold the pass tag (lean visits, Part F).
         why.remove(DRIVER_SAYS_FALSE)

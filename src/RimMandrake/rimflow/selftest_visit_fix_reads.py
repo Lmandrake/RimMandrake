@@ -166,6 +166,17 @@ class VisitReads(unittest.TestCase):
         self.assertEqual(tagged['untagged']['step'], 'paperwork', tagged)
         self.assertEqual(tagged['untagged']['why'], MB.summary(stale, F.MOD))
 
+    def test_a_driver_false_for_an_ended_read_chain_is_paperwork(self):
+        import selftest_blind_readers_fix as B
+        root = F.visit('visit_ended_read_false', F.mod_fixed(),
+                       reviews=[B.fixed(F.READER, F.MOD_FIX['commit'], B.S1), B.fixed(B.R2, B.S1, B.S2)])
+        summary = Path(root) / 'design/concepts' / F.MOD / 'version/in_game/visit_1/SUMMARY.md'
+        summary.write_text(summary.read_text().replace('exit_met: true', 'exit_met: false'))
+        ex = M.read_ingame_exit(root, F.MOD, 1)
+        self.assertTrue(ex.get('fix_chain_ended'))
+        self.assertEqual(ex['state'], 'met', ex['why'])
+        self.assertTrue(ex['paperwork_why'])
+
     def test_completed_read_clears_debt(self):
         import visit_fix_reads as V
         root = F.visit('visit_read', F.mod_fixed())
@@ -311,6 +322,7 @@ def t_paperwork_holds_tag_not_visit():
     VisitReads('test_recorded_utility_exit_and_tag').debug()
     VisitReads('test_non_source_fix_owes_no_read').debug()
     VisitReads('test_stale_census_holds_tag_after_sound_read').debug()
+    VisitReads('test_a_driver_false_for_an_ended_read_chain_is_paperwork').debug()
 
 
 def t_completed_read_clears_debt():

@@ -11,6 +11,7 @@
     "src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py",
     "design/specs/2026-12-10-visit-fix-reads/boundary.md",
     "design/concepts/UtilityCreatures/version/in_game/visit_1/rows.jsonl",
-    "src/RimMandrake/rimflow/control.py"
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/selftest_blind_readers_fix.py"
   ]
 }
