@@ -131,15 +131,21 @@ def empty_map(c, sx, sz, say):
         if isinstance(p, dict) and p.get("id"):
             must(call(c, "jawa/pawn_force_incapacitate", pawn=p["id"], action="vanish"), "vanish %s" % p["id"])
             gone += 1
-    cl = must(call(c, "jawa/clear_area", rect="0,0,%d,%d" % (sx, sz), dryRun=False), "clear_area")
-    # clearOverlays: floodwater/thin ice (tempGrid) and Substructure (foundation) read before the top grid, so a bare paint
-    # left them showing (ArchSmall 2026-11-25, tile 113515: 619 of 10000 cells did not read back; the same cause as
-    # HOSE_SITE_FIX_TERRAIN_WONT_READ_BACK in validation_core._prepare_site)
-    te = must(call(c, "jawa/set_terrain_batch", ops="%s:0,0,%d,%d" % (TERRAIN, sx, sz), clearOverlays=True), "set_terrain_batch")
+    # A 464-square range clear exceeded the bridge's 60-second main-thread await.
+    # Use the already measured 100-square stage operation, covering each cell once.
+    destroyed, rows, terrain_ok = 0, 0, True
+    for z in range(0, sz, 100):
+        for x in range(0, sx, 100):
+            rect = '%d,%d,%d,%d' % (x, z, min(100, sx-x), min(100, sz-z))
+            cl = must(call(c, 'jawa/clear_area', rect=rect, dryRun=False), 'clear_area '+rect)
+            te = must(call(c, 'jawa/set_terrain_batch', ops=TERRAIN+':'+rect, clearOverlays=True), 'set_terrain_batch '+rect)
+            destroyed += cl.get('destroyedCount', 0)
+            rows += (te.get('readBack') or {}).get('rows', 0)
+            terrain_ok = terrain_ok and (te.get('readBack') or {}).get('ok') is True
     fog = call(c, "jawa/set_fog", action="unfogAll")
     left = pawns_on(c)
     say("emptied: %d pawn(s) vanished, %s thing(s) cleared, terrain %s on %s cell(s) (read-back ok=%s), fog %s, %d pawn(s) left, %.1f s"
-        % (gone, cl.get("destroyedCount"), TERRAIN, (te.get("readBack") or {}).get("rows"), (te.get("readBack") or {}).get("ok"),
+        % (gone, destroyed, TERRAIN, rows, terrain_ok,
            "lifted" if fog.get("success") is not False else "NOT lifted: %s" % str(fog), len(left), time.time() - t0))
     return left
 
@@ -179,7 +185,9 @@ def pick_tile(c, home):
 
 
 def generate_settlement(c, tile, size, say):
-    args = dict(tile=tile, suggestedMapParent='Settlement', sizeX=size, sizeZ=size, faction='Player')
+    # budget: danger=a generation that never returns holds the game; evidence=464-square generation took 150 s on Steve1, 2026-12-10; longest=150 s
+    args = dict(tile=tile, suggestedMapParent='Settlement', sizeX=size, sizeZ=size, faction='Player',
+                _rimBridgeTimeoutMs=600000)
     result = call(c, 'jawa/world_tile_map_generate', **args)
     detail = str(result.get('error') or result.get('message') or '')
     if result.get('success') is False and 'The operation did not finish within' in detail:

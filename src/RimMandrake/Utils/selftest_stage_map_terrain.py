@@ -148,10 +148,40 @@ def check_generation_rejects_wrong_size_and_failed_finalize():
     return None
 
 
+def check_large_empty_map_uses_complete_disjoint_chunks():
+    c = Fake()
+    stage_map.empty_map(c, 214, 164, lambda s: None)
+    paints = [a for t,a in c.calls if t=='jawa/set_terrain_batch']
+    clears = [a for t,a in c.calls if t=='jawa/clear_area']
+    covered = set()
+    for a in paints:
+        x,z,w,h=map(int,a['ops'].split(':')[1].split(','))
+        if w*h>10000:return 'one call still exceeds the measured 100x100 operation'
+        cells={(i,j) for i in range(x,x+w) for j in range(z,z+h)}
+        if covered & cells:return 'chunks overlap'
+        covered |= cells
+    if covered != {(x,z) for x in range(214) for z in range(164)}:return 'chunks leave holes'
+    if len(clears) != len(paints) or len(paints)<2:return 'clears are not partitioned with the paint'
+    return None
+
+
+def check_slow_generation_gets_the_sdk_operation_window():
+    class Slow:
+        def call(self, tool, args, check=False):
+            if args.get('_rimBridgeTimeoutMs',60000)<150000:
+                return dict(success=False,error='The operation did not finish within 60000 ms.')
+            return dict(success=True,mapSize=dict(x=464,z=464))
+    try:stage_map.generate_settlement(Slow(),90,464,lambda s: None)
+    except stage_map.Stop as e:return 'measured 150-second generation still loses its result: '+str(e)
+    return None
+
+
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
+        ("large empty maps have complete disjoint chunks", check_large_empty_map_uses_complete_disjoint_chunks),
         ("late generation finalizes only a confirmed map", check_generation_timeout_recovers_only_a_confirmed_map),
+        ("slow generation keeps its result", check_slow_generation_gets_the_sdk_operation_window),
         ("wrong size and failed finalize refuse", check_generation_rejects_wrong_size_and_failed_finalize),
         ("outer unquotes shlex-quoted game_instance env lines", check_outer_unquotes_env),
         ("pick_tile clamps at 0 and searches above home when needed", check_pick_tile_near_zero),

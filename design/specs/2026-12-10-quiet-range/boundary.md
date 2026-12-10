@@ -130,3 +130,13 @@ Ignition smoke absence remains FAIL.
 checks a late map generation: the caller reads the exact tile before invoking the
 idempotent finalizer. An absent tile stops setup. Map size is checked before any
 emptying, and failed finalization never becomes a saved stage.
+
+`check_large_empty_map_uses_complete_disjoint_chunks` checks the stage clear and
+terrain paint on large ranges. The 464-square clear exceeded the bridge await;
+each chunk uses the measured 100-square operation, without holes or overlaps.
+
+The stage generator supplies the SDK's `_rimBridgeTimeoutMs=600000` argument:
+the 464-square range needed 150 seconds, beyond the SDK's one-minute default.
+The live range make validates the longer operation. The hang guard still bounds
+a generation that never returns. The SDK mechanism is defined in
+[RimBridgeServer's annotated tool provider](https://github.com/pardeike/RimBridgeServer/blob/main/Source/AnnotatedExtensionCapabilityProvider.cs).
