@@ -384,9 +384,20 @@ def t_current_synchronous_offer_survives_ledger_prune():
         check.assertIsNone(waiting['provider'])
         check.assertIn('load',waiting['why'].lower())
 
+
+def t_unread_freeze_state_names_system_failure():
+    """An unread freeze record is a system failure, never proof that a failed review spent a trial."""
+    with patch.object(W,'read',side_effect=ValueError('corrupt fixture state')):
+        cause=W.freeze_cause('review',ended_at=1100,path='unused')
+    check.assertIsInstance(cause,str)
+    check.assertIn('system failure',cause)
+    check.assertIn('could not be read',cause)
+    check.assertIn('corrupt fixture state',cause)
+
 def main():
     t_dec10_judge_precedes_later_reviews()
     t_facts_decide_class()
+    t_unread_freeze_state_names_system_failure()
     t_unread_is_c()
     t_fresh_read_inherits_fix()
     t_one_order_all_lanes()
@@ -405,7 +416,7 @@ def main():
     t_keeper_asks_the_router()
     t_designer_and_coverage_ask()
     t_review_with_a_close_gate_is_not_e()
-    print('PASS: '+str(20))
+    print('PASS: '+str(21))
     return 0
 
 

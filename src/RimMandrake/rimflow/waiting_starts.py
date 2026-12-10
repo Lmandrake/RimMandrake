@@ -356,8 +356,8 @@ def freeze_cause(unit, *, ended_at=None, path=None):
         if lost:
             return lost
         at = _freeze_at(s, unit, ended_at)
-    except (OSError, ValueError):
-        return None
+    except (OSError, ValueError) as exc:
+        return 'system failure: the review-freeze state could not be read: ' + str(exc)
     return 'system failure during review freeze at ' + str(at) if at is not None else None
 
 

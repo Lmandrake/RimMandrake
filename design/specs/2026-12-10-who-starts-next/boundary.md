@@ -11,6 +11,8 @@ Tests: `src/RimMandrake/rimflow/selftest_waiting_starts.py`.
 
 ## PROMISES
 
+- **unread_freeze_state_names_system_failure.** An unread freeze record names the read failure as a system failure;
+  the missing attribution never charges a review trial as though the store proved no freeze occurred.
 - **current_synchronous_offer_survives_ledger_prune.** A current start request receives a route or an explicit wait
   even when its generated ID is absent from the open ledger. Stale waits for closed tickets are still removed.
   Evidence: `fresh_reader.py read` crashed in `work_router.route_start` when admission removed the fresh read's
