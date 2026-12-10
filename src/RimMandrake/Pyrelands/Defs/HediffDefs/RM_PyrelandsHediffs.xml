@@ -46,12 +46,12 @@
         </statOffsets>
       </li>
     </stages>
-    <!-- under the dome the fire's smoke reaches neither lungs nor eyes (bar ashwallow_dives_unharmed): declared to Ignition,
+    <!-- under the dome the fire's smoke reaches neither lungs nor eyes (bar ashwallow_dives_unharmed; sealed, so 1.0: 0.95 left RM_EyeSting 0.19 and a cough in thick smoke): declared to Ignition,
          which owns the one lung and eye harm and reads this health condition's protection -->
     <modExtensions>
       <li Class="RimMandrake.Ignition.RM_SmokeProtectionExtension" MayRequire="mandrake.rm.ignition">
-        <breathProtection>0.95</breathProtection>
-        <eyeProtection>0.95</eyeProtection>
+        <breathProtection>1.0</breathProtection>
+        <eyeProtection>1.0</eyeProtection>
       </li>
     </modExtensions>
   </HediffDef>
