@@ -1,0 +1,49 @@
+{
+  "run": "rm-role-designercodex-1796893446",
+  "author": "rm-role-designercodex-1796890768",
+  "frozen_at": "2026-12-10T09:07:34.993459+00:00",
+  "inputs": {
+    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "scenes": "6f1764bcdee684aab35be122260755519979951319d40be30def6e2cd1faefcb",
+    "floor": "874ebcc724b5e49e375d37339c77afb3d4e786d164e44b0a43331c51c79f5279",
+    "exam": "d103f013e7263a969a34565fcab9c62f7a8990e69d3e29d8588842a34c4c42da",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "file_sha256": {
+    "sheet.md": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "tree.json": "f874373a063af29c61811c23de072339de56a1a0fb0800904549ed9e2833f383"
+  },
+  "independence": {
+    "maker": "Codex",
+    "helpers": "Independent fresh Claude Opus processes; safe mode, empty tools and strict empty MCP configuration.",
+    "non_inputs": "Frozen scenarios and assessment outputs are held-out validation. Reader prompts contain only the source sheet, source tree and ID/text scenario projection. Control gets the program-made sheet/tree instead. No expected verdicts, previous exams, record, log or design notes.",
+    "scope": "Written contract comprehension and discrimination."
+  },
+  "roles": {
+    "examiner": [
+      "sheet.md",
+      "tree.json"
+    ],
+    "challenger": [
+      "sheet.md",
+      "tree.json"
+    ],
+    "reader_1": [
+      "sheet.md",
+      "tree.json",
+      "scenarios.reader.json"
+    ],
+    "reader_2": [
+      "sheet.md",
+      "tree.json",
+      "scenarios.reader.json"
+    ],
+    "control": [
+      "exam_control/sheet.md",
+      "exam_control/tree.json",
+      "scenarios.reader.json"
+    ]
+  }
+}

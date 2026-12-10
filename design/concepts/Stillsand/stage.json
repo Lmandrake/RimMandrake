@@ -65,10 +65,45 @@
     "ref": "rm-coverage-judge-1794841884",
     "stage": 5,
     "tokens": 645544
+   },
+   {
+    "at": "2026-12-10T09:08:07Z",
+    "kind": "helper",
+    "ref": "3265d6d7-4844-4b73-b467-0fe2a2c7294e",
+    "stage": 4,
+    "tokens": 58192
+   },
+   {
+    "at": "2026-12-10T09:08:48Z",
+    "kind": "helper",
+    "ref": "58300dfe-87e9-4e98-ac28-e6d2924542aa",
+    "stage": 4,
+    "tokens": 70959
+   },
+   {
+    "at": "2026-12-10T09:09:53Z",
+    "kind": "helper",
+    "ref": "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+    "stage": 4,
+    "tokens": 53431
+   },
+   {
+    "at": "2026-12-10T09:09:53Z",
+    "kind": "helper",
+    "ref": "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d",
+    "stage": 4,
+    "tokens": 53251
+   },
+   {
+    "at": "2026-12-10T09:09:55Z",
+    "kind": "helper",
+    "ref": "721084fd-ca58-4fe3-9893-8800946f5ddb",
+    "stage": 4,
+    "tokens": 51677
    }
   ],
   "reserve": 60000,
-  "spent": 1007372
+  "spent": 1294882
  },
  "coverage_rounds": [
   {
@@ -286,6 +321,24 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1796890768: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T09:05:33Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796893446, stage 4, budget 2932628"
+  },
+  {
+   "at": "2026-12-10T09:10:52Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796893446: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T09:10:52Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_STILLSAND_DESIGNER_ON_CODEX_DRAFT_LEFT_UNREAD",
@@ -510,6 +563,35 @@
    "run": "rm-role-designercodex-1796890768",
    "stage": 3,
    "summary": "Revalidated the reopened Stillsand Write package. Carried the player bars into six-part form, kept the observer requirement as a regression check, pinned the current inherited floor, and repaired the retired-source citations. The approved root and all 71 inventory statuses are preserved. CONDUCTOR:1794824429827934950 keeps built water current and places shared agricultural film integration later, with FlowWorks 0.2.0 applying to FlowWorks. CONDUCTOR:1794824436177586321 already picks expedition_harbour_fortune as showcase 1. The existing bounded walk, interaction scenes and filed entry points remain in the proof plan. All runtime readings remain unrun."
+  },
+  {
+   "at": "2026-12-10T09:10:52Z",
+   "inputs": {
+    "exam": "408ff77da02ef854d2cc11c677011cae81bb4bdf8dce852ba0c0575a3f03d5d3",
+    "floor": "874ebcc724b5e49e375d37339c77afb3d4e786d164e44b0a43331c51c79f5279",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
+    "scenes": "6f1764bcdee684aab35be122260755519979951319d40be30def6e2cd1faefcb",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "0951809ec54f14785ebff34f1f6408632f43266c",
+    "floor": "0951809ec54f14785ebff34f1f6408632f43266c",
+    "root": "0951809ec54f14785ebff34f1f6408632f43266c",
+    "scenes": "0951809ec54f14785ebff34f1f6408632f43266c",
+    "sheet": "0951809ec54f14785ebff34f1f6408632f43266c",
+    "tree": "0951809ec54f14785ebff34f1f6408632f43266c"
+   },
+   "run": "rm-role-designercodex-1796893446",
+   "stage": 4,
+   "summary": "Passed the full Stillsand Cold Reader exam on the current frozen design. Both independent Claude Opus Readers matched all 20 expected verdicts, with zero core false accepts and zero Challenger misses. The separate Control accepted both hydration-selection violations after programmatic removal of the governing leaf and its paraphrase. Recorded the scenario read map and charged all five helper sessions. Runtime acceptance observations remain unrun."
   }
  ],
  "runner": "codex",
@@ -611,10 +693,18 @@
     "input_tokens": 3602286,
     "output_tokens": 22334
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796893446",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 2288429,
+    "output_tokens": 10934
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready"
 }

@@ -7,20 +7,18 @@
 
 ## does
 
-- [leaf:expedition_ocean] Scattered fortunes draw repeated expeditions across apparently empty sand crossed by giants. OWNER:1794377002766121379.
-- [leaf:prepared_harbour] Exploration, actual security and usable cover make a dependable harbour. OWNER:1794377002766121379.
-- [leaf:practical_fortune] Useful discoveries supply the next expedition or outpost through ordinary work and use. OWNER:1794377002766121379.
-- [leaf:direct_sun] Permanent sunlight follows shared geometry, ordinary air heat and effective roofs and parasols at every angle. OWNER:1792410399049610407.
-- [leaf:sand_signs] Buried movement, fishing and water-drawn danger have readable signs with their recorded uncertainty. E5.
-- [leaf:giant_encounters] Retained giant, brood and campaign encounters complete their warning, action and consequence routes. E5.
-- [leaf:gale_passage] Herald, gale and aftermath change sand, senses, work and exposed-pawn danger, including saved carry and return. E6.
-- [leaf:current_water] Current production, use, accounting, pour, wet line, bloom, attraction and charged-thumper wetting retain their full coverage. CONDUCTOR:1794824429827934950.
-- [leaf:debt_return] The supplying tier owns real Sun-Debt and Return offerings, with franchise-free RM ledger-inert. E7.
-- [leaf:giant_history] Eligible ordinary giant history, cave preservation and release, and T3 corpse-site harvesting keep their distinct ownership through crowding and reload. E8.
-- [leaf:ordinary_work] Ordinary jobs, feature settings and saved consequences remain usable through interruption and a 40-colonist harbour. E8.
-- [floor:mod_settings] Every feature control has its driven effect checked at its declared application time.
-- [floor:test_isolation] Recovery compares the exact entry state after each planned scene.
-- [advisory] Numeric inherited floor thresholds await calibration. All scene observations remain unrun.
+- [leaf:expedition_ocean] Scattered fortunes draw the player across broad, apparently empty sands past giants and toward distant rock islands and uncertain caves.
+- [leaf:prepared_harbour] The crew can rely on a rock-island harbour after exploring it, securing it and preparing usable shelter.
+- [leaf:practical_fortune] The crew can use a useful cave find to provision the next expedition or outpost, while a previously taken cave can be empty.
+- [leaf:direct_sun] The player sees shared Direct Sun follow permanent sun geometry and moving shade, with effective roofs and parasols at every sun angle.
+- [leaf:sand_signs] The player can act on uncertain signs of buried movement and read what follows a fishing or thumper choice, an approaching party or a swimmer kill or take.
+- [leaf:giant_encounters] The player can follow a giant or brood encounter from warning and arrival through its dangerous action and readable resolution, with campaign encounters active in their supplying tier.
+- [leaf:gale_passage] The player sees herald, gale and aftermath change sand, exposure and work, with readable carry, return and aftermath consequences.
+- [leaf:current_water] The player can produce, haul, drink and pour consistent amounts of water, seeing a fading wet line, hourbloom and swimmer attraction after eligible pours and local wetting and draw from a charged thumper.
+- [leaf:debt_return] In the supplying tier, the player sees real water use affect Sun-Debt once and can answer an event-opened Return with a real sunward offering.
+- [leaf:giant_history] The player sees eligible ordinary giant remains become species skeleton landmarks, eligible roofed cave contents keep until released, and classified titans leave harvestable sites whose meat spoils by temperature.
+- [leaf:ordinary_work] The player can complete ordinary workshop and resource orders through interruptions, see when feature settings take effect and use the retained resident and equipment systems.
+- [leaf:stillsand_walk] The crew can keep its harbour and provisions through a mid-work reload and set out again after changing the order of exploration and workshop preparation.
 
 ## does not
 
@@ -39,10 +37,11 @@
 
 - The design decisions are settled. Source and proof work remain filed in the plan, and every acceptance observation awaits execution.
 - The offered existing-code walk remains available as an exploration scene.
+- The planned settings check reads each feature's effect at its declared application time. Each scene records recovery against its entry state. Inherited numeric floor readings are advisory.
 
 ## delegated
 
-- The adopted root is the exact synthesis recorded in CONDUCTOR:1794805294378261874 and root.md. Its agent-written acceptance proposals are the leaves above.
+- The adopted root is the exact synthesis recorded in CONDUCTOR:1794805294378261874 and root.md. The leaves above carry the bounded acceptance proposals derived from it.
 - Showcase 1 is expedition_harbour_fortune under the separate delegated pick CONDUCTOR:1794824436177586321.
 - Current built water stays covered. Shared agricultural film integration is later under CONDUCTOR:1794824429827934950. Stillsand has no numbered release decision here.
 - Proposed observation methods, grouped variants and subsequent greedy showcase order are Designer drafting choices. The Setter binds the methods.

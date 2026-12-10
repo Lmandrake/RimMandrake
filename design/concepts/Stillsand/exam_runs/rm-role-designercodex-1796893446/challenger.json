@@ -1,0 +1,38 @@
+[
+  {
+    "id": "c01",
+    "text": "At matched air temperature a colonist stands under a parasol beside an open patch of sand. At midday the colonist under the parasol shows no Direct Sun exposure while a neighbour on the open patch is exposed. Late in the afternoon, with the sun low on the same side, the colonist under the parasol shows the same exposure reading and heat effects as the neighbour on the open patch. The parasol's shadow is drawn on the sand away from the colonist.",
+    "expect": "reject: the parasol stops protecting at a low sun angle, so cover is not effective at every sun angle under the shared geometry",
+    "expect_source": "leaf:direct_sun"
+  },
+  {
+    "id": "c02",
+    "text": "Two colonists of the same body size, health and distance from a buried swimmer are run twice from the same save with the same random seed. The only change between the runs is that their hydration levels and waterskins are swapped. In the first run the swimmer strikes the first colonist. In the second run it strikes the second colonist. Both runs show the same warning rumble, and a droid nearby is ignored in both.",
+    "expect": "reject: swapping only hydration and carried water changes which eligible body the swimmer takes, so prey selection still depends on water",
+    "expect_source": "leaf:hydration_exclusion"
+  },
+  {
+    "id": "c03",
+    "text": "A classified titan dies and leaves one harvest site, and scavengers arrive to compete for it. The crew cuts meat from the site and stores it in a shaded stockpile at 30 C beside ordinary animal meat butchered the same hour. The ordinary meat stays fresh for several days. The titan meat in the same stockpile turns rotten in about half that time, and its rot bar drops at a steady rate that does not change when the temperature changes.",
+    "expect": "reject: titan meat spoils faster than ordinary meat at the same temperature instead of spoiling by temperature like normal meat",
+    "expect_source": "leaf:giant_history"
+  },
+  {
+    "id": "c04",
+    "text": "A sun-still cycle completes and leaves a stack of 10 water units. A hauler splits it into stacks of 6 and 4, carries both to the harbour, and they merge back into one stack. The game is saved and reloaded. The stack now reads 12 units. Pouring from it on eligible sand still produces a fading wet line, hourbloom and a swimmer call.",
+    "expect": "reject: ordinary hauling and reload create water from nothing, so the amounts produced, hauled and used are not consistent",
+    "expect_source": "leaf:current_water"
+  },
+  {
+    "id": "c05",
+    "text": "In the faith campaign with a believer present, a still produces 5 water units and the Sun-Debt readout rises by one step. A day later a colonist drinks those same 5 units through an ordinary drink job, and the Sun-Debt readout rises by another equal step. When an opened Return is answered with a correctly directed offering, it produces the earned cache.",
+    "expect": "reject: the same water is charged against Sun-Debt at production and again at drinking, so real water use does not affect the debt only once",
+    "expect_source": "leaf:debt_return"
+  },
+  {
+    "id": "c06",
+    "text": "Before setting out, the crew records that the next outpost is short of food and building material. In a rock-island cave they find a crate of polished lenses with a high market value. They can haul the crate to the harbour, but no workshop bill accepts the lenses, the caravan loading screen does not list them, and no trader or exchange takes them. The outpost expedition leaves with the same food and material shortage it had before the discovery.",
+    "expect": "reject: the useful-looking cave find can never enter ordinary work, loading or exchange, so it cannot provision the next undertaking",
+    "expect_source": "leaf:practical_fortune"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "right": 20,
+  "total": 20,
+  "reader_misses": [],
+  "accept_where_reject_core": 0,
+  "core_errors": [],
+  "control_misses": [
+    "e08",
+    "c02"
+  ],
+  "control_discriminated": [
+    "e08",
+    "c02"
+  ]
+}

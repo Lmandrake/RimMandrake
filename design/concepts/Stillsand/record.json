@@ -2516,6 +2516,19 @@
         "design/concepts/Stillsand/plan.md",
         "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:86"
       ]
+    },
+    {
+      "id": "d_stage4_exam_reopened_write",
+      "speaker": "agent",
+      "text": "Pass the Cold Reader exam on the reopened Write package. The old exam had no read map, so five fresh Claude Opus processes ran the full exam. The pair matched the frozen verdicts on all 20 scenarios, including 12 core reject cases. Both Readers rejected e08 and c02, which the Control accepted after programmatic removal of hydration_exclusion and its remaining paraphrase. The read map covers all 20 scenarios and 13 leaves. The exam establishes comprehension of the written contract. Runtime acceptance observations remain unrun.",
+      "source": [
+        "design/concepts/Stillsand/exam.json",
+        "design/concepts/Stillsand/exam_reads.json",
+        "design/concepts/Stillsand/exam_control/copy.json",
+        "design/concepts/Stillsand/exam_runs/rm-role-designercodex-1796893446/retake_plan.json",
+        "design/concepts/Stillsand/exam_runs/rm-role-designercodex-1796893446/protocol.json",
+        "design/concepts/Stillsand/exam_runs/rm-role-designercodex-1796893446/score.json"
+      ]
     }
   ],
   "asks": [

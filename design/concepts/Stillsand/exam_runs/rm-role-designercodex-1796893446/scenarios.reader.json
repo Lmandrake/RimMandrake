@@ -1,0 +1,82 @@
+[
+  {
+    "id": "e01",
+    "text": "The crew crosses a long stretch of mostly open sand at normal zoom. A giant passes in the far distance, and a few small native creatures leave tracks along the way. The crew stops only to reach a distant rock island. Its cave turns out to be empty. Back at camp, the player loads supplies and sets out toward another island seen on the horizon."
+  },
+  {
+    "id": "e02",
+    "text": "The crew arrives at a rock island for the first time. A living creature is still in the cave behind it, and the cover there has not been checked. The colonists sleep in beds placed at the cave mouth because the spot is labelled a harbour. During the night the cave creature comes out and attacks the sleepers."
+  },
+  {
+    "id": "e03",
+    "text": "The crew explores a rock island and kills the creature living in its cave. They put up a roofed shelter in the space they now hold and store water and food there. No inn or other dedicated building is ever constructed. Returning travellers rest and restock in that shelter, and after a save and reload they use it the same way again."
+  },
+  {
+    "id": "e04",
+    "text": "Before setting out, the player notes that the next outpost needs food. A sealed cache found in one cave is hauled back, loaded into the departing caravan and eaten at the outpost. On a later trip the crew enters a different cave that they emptied earlier, and it holds nothing."
+  },
+  {
+    "id": "e05",
+    "text": "At midday under a high sun, a colonist standing under an intact roof shows no Direct Sun exposure, while a colonist in the open next to it is exposed. In late afternoon the sun is low and the air temperature is unchanged. The same roofed colonist now shows the same full Direct Sun exposure as the colonist in the open."
+  },
+  {
+    "id": "e06",
+    "text": "A geophone reports a rumble on a coarse bearing to the east, with no species and no exact spot. The player pulls a fisher back off the sand. The source turns out to be a buried drum lure, not a swimmer. A later rumble on a similar bearing is a real swimmer, and the warned fisher gets away. Breach marks show where it surfaced."
+  },
+  {
+    "id": "e07",
+    "text": "A warning rumble announces a Muurrok. It arrives and fires its reflected beam at a colonist standing in the open. The beam glows on screen, but the colonist's health never changes. The Muurrok then dives and leaves. Afterwards another colonist is missing, and no sign, message or remains show what happened to them."
+  },
+  {
+    "id": "e08",
+    "text": "Two colonists of the same size and body type stand equally reachable on open sand. Every other input is held the same, and the runs repeat with the same random seed. The swimmer always takes the colonist who has just drunk and carries the full water skins. When the skins and drinking are swapped between the two, it takes the other colonist instead."
+  },
+  {
+    "id": "e09",
+    "text": "A herald darkens the sky, Direct Sun exposure drops and rumbles become hard to hear. The gale then reshapes the dunes, which a nearby quiet stretch did not do on a calm day. A colonist on an exposed crest is carried off the map, while a roofed colonist stays put. The player saves and reloads. When the return comes due, the carried colonist walks back injured, and a letter explains the carry and the return."
+  },
+  {
+    "id": "e10",
+    "text": "A colonist pours a unit of still water on open sand, and the bottle count drops by one. A dark wet line appears, hourbloom sprouts, a swimmer is drawn toward the spot and the line fades over time. A second unit poured on gravel under a roof also leaves the inventory but produces no wet line, bloom or attraction."
+  },
+  {
+    "id": "e11",
+    "text": "In a faith-supplying campaign, a sun still produces a bottle of water and the Sun-Debt display rises. Later a believer drinks that same bottle, and Sun-Debt rises again by the same amount for the same water."
+  },
+  {
+    "id": "e12",
+    "text": "In the tier that classifies titans, a titan dies on open sand and leaves a single harvest site. Scavengers arrive and compete with the crew for its meat. The meat left on the site spoils at the same pace as a stack of ordinary meat kept at the same temperature next to it."
+  },
+  {
+    "id": "e13",
+    "text": "The player switches a feature off in the mod settings, and the screen says the change takes effect immediately. When the settings are reopened the toggle still reads off. Over the following days the feature keeps acting in the colony exactly as before."
+  },
+  {
+    "id": "e14",
+    "text": "Starting from a known checkpoint, the player builds and stocks the harbour workshop before exploring, the reverse of the previous run. The crew then revisits a cave it emptied earlier and finds it still empty. They finish provisioning from supplies they had already recovered, paying the same costs as in the other order, and set out again from the same harbour."
+  },
+  {
+    "id": "c01",
+    "text": "At matched air temperature a colonist stands under a parasol beside an open patch of sand. At midday the colonist under the parasol shows no Direct Sun exposure while a neighbour on the open patch is exposed. Late in the afternoon, with the sun low on the same side, the colonist under the parasol shows the same exposure reading and heat effects as the neighbour on the open patch. The parasol's shadow is drawn on the sand away from the colonist."
+  },
+  {
+    "id": "c02",
+    "text": "Two colonists of the same body size, health and distance from a buried swimmer are run twice from the same save with the same random seed. The only change between the runs is that their hydration levels and waterskins are swapped. In the first run the swimmer strikes the first colonist. In the second run it strikes the second colonist. Both runs show the same warning rumble, and a droid nearby is ignored in both."
+  },
+  {
+    "id": "c03",
+    "text": "A classified titan dies and leaves one harvest site, and scavengers arrive to compete for it. The crew cuts meat from the site and stores it in a shaded stockpile at 30 C beside ordinary animal meat butchered the same hour. The ordinary meat stays fresh for several days. The titan meat in the same stockpile turns rotten in about half that time, and its rot bar drops at a steady rate that does not change when the temperature changes."
+  },
+  {
+    "id": "c04",
+    "text": "A sun-still cycle completes and leaves a stack of 10 water units. A hauler splits it into stacks of 6 and 4, carries both to the harbour, and they merge back into one stack. The game is saved and reloaded. The stack now reads 12 units. Pouring from it on eligible sand still produces a fading wet line, hourbloom and a swimmer call."
+  },
+  {
+    "id": "c05",
+    "text": "In the faith campaign with a believer present, a still produces 5 water units and the Sun-Debt readout rises by one step. A day later a colonist drinks those same 5 units through an ordinary drink job, and the Sun-Debt readout rises by another equal step. When an opened Return is answered with a correctly directed offering, it produces the earned cache."
+  },
+  {
+    "id": "c06",
+    "text": "Before setting out, the crew records that the next outpost is short of food and building material. In a rock-island cave they find a crate of polished lenses with a high market value. They can haul the crate to the harbour, but no workshop bill accepts the lenses, the caravan loading screen does not list them, and no trader or exchange takes them. The outpost expedition leaves with the same food and material shortage it had before the discovery."
+  }
+]

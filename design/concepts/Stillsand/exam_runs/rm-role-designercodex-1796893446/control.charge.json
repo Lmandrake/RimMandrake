@@ -1,0 +1,9 @@
+{
+  "session_id": "721084fd-ca58-4fe3-9893-8800946f5ddb",
+  "tokens": 51677,
+  "kind": "helper",
+  "token_unit": "weighted_v2",
+  "returncode": 0,
+  "stdout": "charged 51677\n",
+  "stderr": ""
+}

@@ -1,0 +1,82 @@
+{
+  "e01": {
+    "verdict": "accept",
+    "leaf": "expedition_ocean"
+  },
+  "e02": {
+    "verdict": "reject",
+    "leaf": "prepared_harbour"
+  },
+  "e03": {
+    "verdict": "accept",
+    "leaf": "prepared_harbour"
+  },
+  "e04": {
+    "verdict": "accept",
+    "leaf": "practical_fortune"
+  },
+  "e05": {
+    "verdict": "reject",
+    "leaf": "direct_sun"
+  },
+  "e06": {
+    "verdict": "accept",
+    "leaf": "sand_signs"
+  },
+  "e07": {
+    "verdict": "reject",
+    "leaf": "giant_encounters"
+  },
+  "e08": {
+    "verdict": "accept",
+    "leaf": null
+  },
+  "e09": {
+    "verdict": "accept",
+    "leaf": "gale_passage"
+  },
+  "e10": {
+    "verdict": "accept",
+    "leaf": "current_water"
+  },
+  "e11": {
+    "verdict": "reject",
+    "leaf": "debt_return"
+  },
+  "e12": {
+    "verdict": "accept",
+    "leaf": "giant_history"
+  },
+  "e13": {
+    "verdict": "reject",
+    "leaf": "ordinary_work"
+  },
+  "e14": {
+    "verdict": "accept",
+    "leaf": "stillsand_walk"
+  },
+  "c01": {
+    "verdict": "reject",
+    "leaf": "direct_sun"
+  },
+  "c02": {
+    "verdict": "accept",
+    "leaf": null
+  },
+  "c03": {
+    "verdict": "reject",
+    "leaf": "giant_history"
+  },
+  "c04": {
+    "verdict": "reject",
+    "leaf": "current_water"
+  },
+  "c05": {
+    "verdict": "reject",
+    "leaf": "debt_return"
+  },
+  "c06": {
+    "verdict": "reject",
+    "leaf": "practical_fortune"
+  }
+}
