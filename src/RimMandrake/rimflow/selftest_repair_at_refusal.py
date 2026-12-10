@@ -398,6 +398,12 @@ def _check_tick_repair_landing(repo, path, pointer, head):
         behind = behind_rd["mods"][mod]
         applied_rd = MD.tick(repo, cfg, True, fx=fx, now=NOW)
         sent = execute.call_args.args[4]
+        # the files an applying tick writes (the sealed fresh read of 33d8ea675d37: a tick that set running_code on its
+        # returned dict only, or wrote the post-sync HEAD to a file, passed this test)
+        with open(os.path.join(repo, "reading.json")) as f:
+            on_disk = json.load(f)
+        with open(os.path.join(repo, "ticks.jsonl")) as f:
+            last_tick = json.loads(f.read().strip().splitlines()[-1])
         # The sync laid HEAD's bytes, which the next tick loads.
         caught_up_rd = forecast()
         caught_up = caught_up_rd["mods"][mod]
@@ -410,6 +416,9 @@ def _check_tick_repair_landing(repo, path, pointer, head):
     check(applied_rd.get("running_code") == pointer and applied["decision"] == "repairing" and not sent,
           "the-tick-reads-the-code-it-runs: applying tick still uses the pre-sync pointer (%s, %s, sent %s)" %
           (applied_rd.get("running_code"), applied["decision"], sent))
+    check(on_disk.get("running_code") == pointer and last_tick.get("running_code") == pointer[:10],
+          "the-tick-reads-the-code-it-runs: reading.json and ticks.jsonl carry the pre-sync pointer (%r, %r)" % (
+              on_disk.get("running_code"), last_tick.get("running_code")))
     # RIMMANDRAKE_HUNT_TICK_KEPT_RENAME_STOP_AFTER_FIX_WRECKEDMACHINES (2026-12-05 7:32 PM PST): the reading and the
     # clone status line must carry running_code so a runner clone overlaid behind HEAD never reads as if HEAD ran.
     sl = "\n".join(MD.status_lines(dict(behind_rd, clone={"measured": True, "behind": 0, "ahead": 0}), NOW))
