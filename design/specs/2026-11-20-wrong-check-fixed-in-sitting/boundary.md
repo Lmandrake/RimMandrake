@@ -61,9 +61,9 @@ that selftest also plants a fault in each part of the reader and sees its test g
 - **not-counted-needs-owner.** A needed check (its bar has no other decider) that is repaired and not shown both ways,
   or said `unrepaired`, reads `not_counted` only with an `owner`; its bar reads undecided. Without an owner it reads
   `unhandled`.
-- **mod-fixed-in-sitting-counts.** A MOD FAIL followed by a PASS whose `mod_fix` shows red then green counts as PASS
-  when a reader that did not make the fix wrote a `sound` review of it; with no review, an `unsound` one, or a review by
-  the fixer's own unit, the visit reads not_met and names the owed reader. A `mod_fix` with no red reads `mod`.
+- **mod-fixed-in-sitting-counts.** A MOD FAIL followed by a PASS whose `mod_fix` shows red then green counts as PASS.
+  A missing independent review holds the version pass tag and stays visible in `fix_readers_owed`; walk preparation
+  continues. An `unsound` review still makes the visit read not_met. A `mod_fix` with no red reads `mod`.
 - **one-build-is-the-last-rows.** Earlier rows on the build before a fix in the sitting do not make the visit read two
   builds. Last rows on two builds are not refused for that: the build match judges each row from its own commit (his
   ruling of 2026-11-21, RIMMANDRAKE_RERUN_ONLY_CHECKS_THE_CHANGE_TOUCHES_NOT_ALL_203).

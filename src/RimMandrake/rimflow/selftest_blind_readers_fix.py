@@ -101,10 +101,10 @@ def t_the_visit_exit_reads_the_chain():
     owed = W.ingame(W.mod_fixed(), reviews=[fixed(W.READER, fx, S1)], name="vf_owed")
     good = W.ingame(W.mod_fixed(), reviews=[fixed(W.READER, fx, S1), said(R2, S1)], name="vf_good")
     ended = W.ingame(W.mod_fixed(), reviews=[fixed(W.READER, fx, S1), fixed(R2, S1, S2)], name="vf_ended")
-    return (owed["state"] == "not_met" and owed.get("fix_readers_owed") and good["state"] == "met"
-            and ended["state"] == "not_met" and ended.get("fix_chain_ended") == [fx]
+    return (owed["state"] == "met" and owed.get("fix_readers_owed") and good["state"] == "met"
+            and ended["state"] == "met" and ended.get("fix_chain_ended") == [fx]
             and not ended.get("fix_readers_owed")
-            and any(M.FIX_CHAIN_ENDED in w for w in ended["why"])), (owed["why"], good["why"], ended["why"])
+            and any(M.FIX_CHAIN_ENDED in w for w in ended["paperwork_why"])), (owed["paperwork_why"], good["why"], ended["paperwork_why"])
 
 
 def t_a_visit_readers_fix_follows_the_mod_into_the_next_visit():
@@ -128,13 +128,13 @@ def t_a_visit_readers_fix_follows_the_mod_into_the_next_visit():
     good = M.read_ingame_exit(root, W.MOD, 2)
     W.put(root, v2 + "fix_reviews.jsonl", W.lines([fixed(R2, S1, S2)]))
     ended = M.read_ingame_exit(root, W.MOD, 2)
-    return (owed["state"] == "not_met" and [o["fix"] for o in owed.get("fix_readers_owed") or []] == [fx]
-            and any(S1 in w for w in owed["why"]) and own["state"] == "not_met"
+    return (owed["state"] == "met" and [o["fix"] for o in owed.get("fix_readers_owed") or []] == [fx]
+            and any(S1 in w for w in owed["paperwork_why"]) and own["state"] == "met"
             and prior_sound["state"] == "met" and fx in (prior_sound.get("fix_readers_sound") or [])
             and good["state"] == "met" and fx in (good.get("fix_readers_sound") or [])
-            and ended["state"] == "not_met" and ended.get("fix_chain_ended") == [fx]
+            and ended["state"] == "met" and ended.get("fix_chain_ended") == [fx]
             and not ended.get("fix_readers_owed")), (
-        owed["why"], prior_sound["why"], own["why"], good["why"], ended["why"])
+        owed["paperwork_why"], prior_sound["why"], own["why"], good["why"], ended["paperwork_why"])
 
 
 def t_the_tick_sends_an_ended_chain_to_the_conductor():

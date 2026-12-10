@@ -52,8 +52,9 @@ judge and can see the problem... friggin fix it! You're about to fail the mod an
 - **the-blind-exit-reads-the-chain.** A blind cycle's FIXED mod Problem read `fixed` by its reader reads not_met with
   `fix_reader_owed` and `reader_fixes`; with a validator's `sound` it reads met; with a second fix it reads not_met
   with `fix_chain_ended`, no `fix_reader_owed`, and a reason that carries `FIX_CHAIN_ENDED`.
-- **the-visit-exit-reads-the-chain.** The same for a visit's mod fix made in the sitting: `fix_readers_owed`, met
-  after a validator's `sound`, and `fix_chain_ended` after a second fix.
+- **the-visit-exit-reads-the-chain.** A visit keeps `fix_readers_owed` until its validator reads `sound`, and
+  `fix_chain_ended` after a second fix. These reads hold the version pass tag, while Stage 6 and walk preparation
+  continue when the gameplay checks pass (lean live visits, Part F).
 - **a-visit-readers-fix-follows-the-mod-into-the-next-visit.** A reader's `fixed` row in an earlier visit's
   `fix_reviews.jsonl` (the steward fixed a mod fix, then sent the mod to a new visit, whose rows carry no MOD line that
   names it) keeps its validator owed in each later visit's exit: `fix_readers_owed` names the first fix, read on the
@@ -84,8 +85,9 @@ judge and can see the problem... friggin fix it! You're about to fail the mod an
 ## The rule that ends the chain
 
 A reader's fix gets one validator. When that validator also fixes, the chain ends: no third blind read of the same fix.
-For a mod fix, the exit reads `fix_chain_ended` and the tick launches nothing on it until the Conductor writes a row
-with reader `CONDUCTOR` on the last fix. For a coverage look, judging stops (the concept is held on
+For a blind-cycle mod fix, the exit reads `fix_chain_ended` and the tick launches nothing on it until the Conductor
+writes a row with reader `CONDUCTOR` on the last fix. For a visit fix, the same record holds the pass tag; walk
+preparation continues. For a coverage look, judging stops (the concept is held on
 `REFUSAL_NOTHING_COULD_EVER_PASS`, the Conductor is told) until `coverage_judge.py release` grants one look.
 
 ## What runs again after a reader's fix

@@ -134,6 +134,10 @@ def paperwork(root, mod):
             fix = row.get('mod_fix')
             if isinstance(fix, dict) and fix.get('commit'):
                 fixes[fix['commit']] = fix.get('unit') or row.get('unit')
+    visits = M.visit_numbers(root, mod)
+    if visits:
+        for sha in M.landed_at_walk(root, mod, M.load(root, mod) or {}, max(visits)):
+            fixes.setdefault(sha, 'the run that landed %s' % sha)
     for sha, maker in fixes.items():
         state = M.review_state(reviews, sha, maker)
         if state['state'] != 'sound':

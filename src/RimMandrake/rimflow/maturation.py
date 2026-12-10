@@ -6664,6 +6664,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                 out["paperwork_why"].append(rwhy)
             else:
                 owed.append({"check": None, "fix": c, "why": rwhy})
+                if rs["state"] == "unsound":
+                    out.setdefault("unsound_fix_reviews", []).append(c)
                 (why if rs["state"] == "unsound" else out["paperwork_why"]).append("the mod change %s landed while the mod stood at his walk and owes one fresh reader (%s): a run "
                            "that did not make it reads only that commit, once, and writes %s/%s" % (
                                c, rwhy, rel(mod, base), FIX_REVIEWS))
@@ -6720,6 +6722,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                 out["paperwork_why"].append("in-game check %s: %s" % (t, rwhy))
             else:
                 owed.append({"check": t, "fix": mf.get("commit"), "why": rwhy})
+                if rs["state"] == "unsound":
+                    out.setdefault("unsound_fix_reviews", []).append(mf.get("commit"))
                 (why if rs["state"] == "unsound" else out["paperwork_why"]).append("in-game check %s: the mod fix %s made in the sitting owes one fresh reader (%s): a run that "
                            "did not make the fix reads only that fix, once, and writes %s/%s" % (
                                t, mf.get("commit"), rwhy, rel(mod, base), FIX_REVIEWS))
@@ -6815,6 +6819,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                     out["paperwork_why"].append(rs["why"])
                 else:
                     owed.append({"check": None, "fix": key, "why": rs["why"]})
+                    if rs["state"] == "unsound":
+                        out.setdefault("unsound_fix_reviews", []).append(key)
                     (why if rs["state"] == "unsound" else out["paperwork_why"]).append("the mod fix %s was fixed by its reader in visit %d and owes one fresh validator (%s): a "
                                "run that made neither fix reads only that commit, once, and writes %s/%s" % (
                                    key, k, rs["why"], rel(mod, base), FIX_REVIEWS))
@@ -6925,7 +6931,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         twins = WT.save_why(native_to_here(sv))
         if twins:
             why.append(twins)
-    if DRIVER_SAYS_FALSE in why and (sound or owed):
+    if DRIVER_SAYS_FALSE in why and (sound or owed) and not out.get("unsound_fix_reviews"):
         # A driver's false caused by fix paperwork does not hold walk preparation. Real failed checks and unsound
         # reviews retain their own reasons above. Pending reads hold the pass tag (lean visits, Part F).
         why.remove(DRIVER_SAYS_FALSE)

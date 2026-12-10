@@ -117,11 +117,12 @@ def t_a_cited_old_item_holds():
     return f.get("owed") == "fix" and blocks(f) == [old], (f.get("owed"), blocks(f))
 
 
-def t_an_owed_fresh_read_holds_the_counted_pass():
-    """A mod fix of the last visit that no fresh reader has read holds the next visit; its read lets the visit run."""
+def t_an_owed_fresh_read_holds_only_the_pass_tag():
+    """A pending read stays in the open set but permits the next visit; the pass tag checks the read."""
     owed = facts(tree(visits=2, rows1=S.mod_fixed()))
     read = facts(tree(visits=2, rows1=S.mod_fixed(), reviews=S.review()))
-    ok = (owed.get("owed") == "fix" and any(r.startswith("def5678abc") for r in blocks(owed))
+    ok = (owed.get("owed") == "run" and blocks(owed) == []
+          and any(i.get("source") == "fresh_read" and not i.get("blocks") for i in owed["open_set"]["items"])
           and read.get("owed") == "run" and blocks(read) == [])
     return ok, (owed.get("owed"), blocks(owed), read.get("owed"), blocks(read))
 
@@ -339,7 +340,7 @@ def main():
         t_a_ready_or_skipped_look_holds_nothing,
         t_an_open_fix_ticket_holds_the_counted_pass,
         t_a_cited_old_item_holds,
-        t_an_owed_fresh_read_holds_the_counted_pass,
+        t_an_owed_fresh_read_holds_only_the_pass_tag,
         t_an_unreadable_source_holds,
         t_a_later_early_row_counts_for_the_newest_visit,
         t_a_met_exit_waits_on_the_open_set,

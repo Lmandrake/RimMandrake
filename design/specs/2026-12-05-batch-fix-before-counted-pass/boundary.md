@@ -38,7 +38,7 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
 - **a-ready-or-skipped-look-holds-nothing.** A ready save or a skip adds no blocking item.
 - **an-open-fix-ticket-holds-the-counted-pass.** An open fix item of the mod's own visit holds the pass.
 - **a-cited-old-item-holds.** An open item that a visit's row cites holds, whatever its name.
-- **an-owed-fresh-read-holds-the-counted-pass.** A fix whose fresh read is owed holds the pass.
+- **an-owed-fresh-read-holds-only-the-pass-tag.** A fix whose fresh read is owed stays visible in the open set but holds only the version pass tag. The next visit runs (lean live visits, Part F).
 - **an-unreadable-source-holds.** A source that cannot be read holds the pass and is named.
 - **a-later-early-row-counts-for-the-newest-visit.** A row run early for a later visit counts for the newest visit,
   across versions and games.

@@ -318,7 +318,7 @@ def t_a_fix_that_landed_at_the_walk_owes_a_reader():
 
     def reads():
         ex = M.read_ingame_exit(tr.root, MOD, 2)
-        return sorted(o["fix"] for o in ex["fix_readers_owed"]), [w for w in ex["why"] if "walk" in w and "reader" in w]
+        return sorted(o["fix"] for o in ex["fix_readers_owed"]), [w for w in ex.get("paperwork_why", []) if "walk" in w and "reader" in w]
     got, why = reads()
     out.append(got == sorted([cs, xml]) and cs[:10] in " ".join(why))
     tr.put(tr.c("version/in_game/visit_2/fix_reviews.jsonl"), "".join(json.dumps({
