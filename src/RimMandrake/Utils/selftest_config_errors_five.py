@@ -23,7 +23,7 @@ COCOA_NATIVE = (1.0, 0.0)   # Data/Core/Defs/ResearchProjectDefs/ResearchProject
 RETAG = "src/RimUtinni/ResearchRetag/Patches/RUT_ResearchTabAssign.xml"
 BESKAR = "src/RimStarWars/Armoury/Patches/RSW_BeskarNeverReforged.xml"
 DISHES = "src/RimStarWars/Cuisine/Defs/RSW_PreservedDishes.xml"
-COLD_DLL = "src/RimMandrake/ColdStorage/Assemblies/RimMandrakeColdStorage.dll"
+COLD_DLL = "src/RimStarWars/ColdStorage/Assemblies/RimMandrakeColdStorage.dll"
 
 
 def src_xml():

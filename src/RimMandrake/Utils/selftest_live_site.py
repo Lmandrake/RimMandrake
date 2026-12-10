@@ -252,7 +252,7 @@ def retired_case(recorded, full, argv=("--save", "S"), **kw):
 
 
 HERE_MODS = ["ludeon.rimworld", "7f.alienworlds"]
-rc, text = retired_case(HERE_MODS + R3_RETIRED, HERE_MODS + ["mandrake.rm.coldstorage"])
+rc, text = retired_case(HERE_MODS + R3_RETIRED, HERE_MODS + ["mandrake.rsw.coldstorage"])
 check("RETIRED: only retired mods missing -> retried with ignoreModCompatibility, READY, and it says so",
       rc == L.READY and len(FakeRB.loads) == 2 and FakeRB.loads[0].get("ignoreModCompatibility") is None
       and FakeRB.loads[1].get("ignoreModCompatibility") is True and "11 retired" in text and "mlie.advancedbiomes" in text)

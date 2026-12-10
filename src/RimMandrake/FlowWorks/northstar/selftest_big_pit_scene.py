@@ -12,10 +12,10 @@ import big_pit_scene as S  # noqa: E402
 # Core sizes read from the 1.6 Defs XML; the three RM sizes the harness reads live are taken as 2x2 here (worst plausible)
 SIZES = {"SculptureGrand": (2, 2), "DoubleBed": (2, 2), "RM_GlowTank": (2, 2), "RM_HoseReel": (2, 2), "Table2x2c": (2, 2),
          "TableButcher": (3, 1), "HandTailoringBench": (3, 1), "SculptureLarge": (1, 1), "Bed": (1, 2), "Shelf": (2, 1),
-         "Dresser": (2, 1), "RM_ResinSealingJarShelf": (2, 1), "Bedroll": (1, 2), "Battery": (1, 2), "PlantPot": (1, 1),
+         "Dresser": (2, 1), "RSW_ResinSealingJarShelf": (2, 1), "Bedroll": (1, 2), "Battery": (1, 2), "PlantPot": (1, 1),
          "SculptureSmall": (1, 1), "DiningChair": (1, 1), "Stool": (1, 1), "Armchair": (1, 1), "EndTable": (1, 1),
-         "StandingLamp": (1, 1), "TorchLamp": (1, 1), "Cooler": (1, 1), "RM_BrineCrock": (1, 1), "RM_EvaporativeCrock": (1, 1),
-         "RM_AncientStasisLocker_Refurbished": (2, 2)}
+         "StandingLamp": (1, 1), "TorchLamp": (1, 1), "Cooler": (1, 1), "RSW_BrineCrock": (1, 1), "RSW_EvaporativeCrock": (1, 1),
+         "RSW_AncientStasisLocker_Refurbished": (2, 2)}
 # the first series: (def, centre i, centre j); the north row j=14 and the east column i=15 sat on the wall
 OLD_FURN = [("SculptureGrand", 1, 14), ("DoubleBed", 5, 14), ("RM_GlowTank", 9, 14), ("RM_HoseReel", 13, 14),
             ("DiningChair", 15, 1), ("Stool", 15, 3), ("Armchair", 15, 5), ("EndTable", 15, 7), ("Cooler", 15, 13),

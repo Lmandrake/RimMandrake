@@ -159,7 +159,7 @@ THING_SYMBOLS = [
 ITEM_MAX_STACK = {"RUT_Symbol_StasisHeldProvisions": 4}
 
 # Symbols whose thing comes from an optional mod: MayRequire (comma list = all of them) on the SymbolDef.
-_RSW_STASIS_MODS = "mandrake.rsw.cuisine,mandrake.rm.coldstorage"
+_RSW_STASIS_MODS = "mandrake.rsw.cuisine,mandrake.rsw.coldstorage"
 MAY_REQUIRE = {
     "RUT_Symbol_RakataStasisVault_Wrecked": _RSW_STASIS_MODS,
     "RUT_Symbol_RakataStasisCasket_Wrecked": _RSW_STASIS_MODS,

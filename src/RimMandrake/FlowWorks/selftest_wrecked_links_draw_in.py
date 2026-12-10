@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+SRC = os.path.dirname(ROOT)
 PIPE_TAG, CONDUIT_TAG = "RM_RuinDrawsPipes", "RM_RuinDrawsConduit"
 # RM_LiquidNet.RoleOfKind's Machine classes and comps
 LIQUID_CLASSES = ("Building_LiquidPump",)
@@ -20,10 +21,10 @@ LIQUID_COMPS = ("CompProperties_LiquidPipeAdapter", "CompProperties_LiquidConver
 TIERS = ("_Kludged", "_Refurbished", "_Repaired", "_Original")
 
 
-def load_defs(root=ROOT):
+def load_defs(root=SRC):
     """defName or Name -> element, over every mod's Defs and Patches; a parse failure is a test failure, never a skip."""
     defs = {}
-    for path in glob.glob(os.path.join(root, "*", "**", "*.xml"), recursive=True):
+    for path in glob.glob(os.path.join(root, "*", "*", "**", "*.xml"), recursive=True):
         if os.sep + "Defs" + os.sep not in path and os.sep + "Patches" + os.sep not in path:
             continue
         if not re.search(r"ThingDef", open(path, encoding="utf-8", errors="replace").read()):
@@ -128,7 +129,7 @@ def main():
                                  ("RM_DetoxWorks_Wrecked", True, True), ("RM_TarRefinery_Wrecked", True, True),
                                  ("RM_WM_Distillation_Wrecked", True, True), ("RM_WM_AutomatedSmelter_Wrecked", False, True),
                                  ("RM_WM_PsychicEmanator_Wrecked", False, True), ("RM_WM_PowerCell_Wrecked", False, True),
-                                 ("RM_AncientStasisLocker_Wrecked", False, False)):
+                                 ("RSW_AncientStasisLocker_Wrecked", False, False)):
         if by.get(name) != (name, pipes, conduit):
             bad.append("census misread %s: %s" % (name, by.get(name)))
     # can-fail: strip the pump's tags from a copy; add a power comp to a copy

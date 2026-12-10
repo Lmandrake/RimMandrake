@@ -58,9 +58,9 @@ DECLS: dict[str, dict] = {
                ("src/RimMandrake/Utils/mockups/messy_conduit", None, True)],
         files=["src/RimMandrake/Utils/winbuild.py", "src/RimMandrake/Utils/selftest_winstage.py"], dotnet=True,
         names_only={"MessyConduit"}),       # the legacy-name migration text, not a folder the test reads
-    "src/RimMandrake/ColdStorage/selftest_coldstorage.py": dict(
-        csproj="src/RimMandrake/ColdStorage/Source/SelfTest/RimMandrakeColdStorage.SelfTest.csproj",
-        trees=[("src/RimMandrake/ColdStorage", None, True),
+    "src/RimStarWars/ColdStorage/selftest_coldstorage.py": dict(
+        csproj="src/RimStarWars/ColdStorage/Source/SelfTest/RimMandrakeColdStorage.SelfTest.csproj",
+        trees=[("src/RimStarWars/ColdStorage", None, True),
                ("src/RimMandrake/TheSump", (".xml", ".cs", ".csproj"), True),
                ("src/RimMandrake/WreckedMachines", (".xml", ".cs", ".csproj"), True),
                ("src/RimStarWars/Cuisine", (".xml", ".cs", ".csproj"), True),

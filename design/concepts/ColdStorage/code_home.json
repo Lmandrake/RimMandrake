@@ -1,16 +1,9 @@
 {
  "mod": "ColdStorage",
- "why": "Cold Storage is the RimMandrake engine in its own folder plus content that still ships in Star Wars Cuisine's package (mandrake.rsw.cuisine): the cooling ladder (RSW_CoolingUnits.xml) and the carbonite freezing press (RSW_CarbonFreezing.xml). His card of 2026-12-10 (OWNER:1796923983310841817) moves the powered units into Cold Storage's own folder and puts canon carbonite storage in 0.1.0; until the build moves those files, this file claims them where they ship, so the build, census and fresh-read checks read them as Cold Storage's (design/specs/2026-12-03-mod-built-check/boundary.md). The mod changes tier (record.json d_tier_rimstarwars): the build moves the whole mod, these two files included, to src/RimStarWars/ColdStorage as mandrake.rsw.coldstorage. Cuisine's other cold-storage content (Rakatan stasis skin, preserved dishes, the VCE ration-sealer reskin) is not listed: it is Cuisine's, read here as a neighbour.",
+ "why": "Cold Storage ships as one RimStarWars-tier package (mandrake.rsw.coldstorage) in src/RimStarWars/ColdStorage, holding the engine, the cooling ladder (Defs/RSW_CoolingUnits.xml) and the carbonite freezing press (Defs/RSW_CarbonFreezing.xml) per d_tier_rimstarwars and RIMMANDRAKE_MOVE_COLDSTORAGE_INTO_STAR_WARS_TIER. Cuisine's other cold-storage content (Rakatan stasis skin, preserved dishes, the VCE ration-sealer reskin) is not listed: it is Cuisine's, read as a neighbour.",
  "homes": [
   {
-   "folder": "src/RimMandrake/ColdStorage"
-  },
-  {
-   "folder": "src/RimStarWars/Cuisine",
-   "only": [
-    "src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml",
-    "src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml"
-   ]
+   "folder": "src/RimStarWars/ColdStorage"
   }
  ]
 }

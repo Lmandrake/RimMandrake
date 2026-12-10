@@ -23,7 +23,7 @@ EXPLOSIVE_CLASSES = {"Projectile_Explosive", "Projectile_DoomsdayRocket"}
 # Vanilla parents whose thingClass is Projectile_Explosive (Data/Core/Defs, BaseGrenadeProjectile etc.).
 VANILLA_EXPLOSIVE_PARENTS = {"BaseGrenadeProjectile", "BaseIncendiaryProjectile"}
 # The defs this item fixed: the walk must find each of them, or it proves nothing.
-MUST_SEE = ["RM_AncientStasisLocker_Kludged", "RSW_RakatanStasisVault_Original", "RM_AmberAgedFruit",
+MUST_SEE = ["RSW_AncientStasisLocker_Kludged", "RSW_RakatanStasisVault_Original", "RSW_AmberAgedFruit",
             "guy762_bowcaster_ceremonial", "guy762_hvyrepeater_massdriver", "guy762_lgtrepeater_onderon", "RM_TalusClasp"]
 
 

@@ -3,7 +3,7 @@
   Rakatan stasis chambers (design/RimStarWars/cold_storage_line_2026-10-26.md §4.2 layer 2,
   COLD_STORAGE_STASIS_BUILD_RAKATAN_CHAMBERS): the casket (1x2) and the vault (3x3), skins of Cold Storage's ancient
   stasis locker. They sit in Cuisine until a layer-2 Rakatan mod exists, then move there. Every def carries
-  MayRequire="mandrake.rm.coldstorage": without the engine the whole line stays out.
+  MayRequire="mandrake.rsw.coldstorage": without the engine the whole line stays out.
 
   One def per Wrecked Machines grade (line RSW_RakatanStasisCasket / RSW_RakatanStasisVault, replaceTags). Stasis
   strength follows the grade (owner ruling 2026-10-26): Kludged 0.2, Refurbished 0.75, Original full; rot on held goods
@@ -26,7 +26,7 @@
 -->
 <Defs>
 
-  <ResearchProjectDef MayRequire="mandrake.rm.coldstorage">
+  <ResearchProjectDef MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasis</defName>
     <label>Rakatan stasis</label>
     <description>The Rakata kept their war stores in fields that stop time for what they hold. Restore enough of a stasis chamber's emitters to build refurbished chambers from ancient components.\n\nStudying a wrecked Rakatan chamber (Research Reinvented's Analyse) is the fast route.</description>
@@ -44,7 +44,7 @@
   </ResearchProjectDef>
 
   <!-- ================= CASKET ((1,2)) ================= -->
-  <ThingDef Name="RSW_RakatanStasisCasketBase" ParentName="RM_ColdStorageUnitBase" Abstract="True" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef Name="RSW_RakatanStasisCasketBase" ParentName="RSW_ColdStorageUnitBase" Abstract="True" MayRequire="mandrake.rsw.coldstorage">
     <graphicData>
       <texPath>Things/Building/Rakatan/RSW_RakatanStasisCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -69,7 +69,7 @@
     <minifiedDef>MinifiedThing</minifiedDef>
   </ThingDef>
 
-  <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisCasket_Wrecked</defName>
     <label>wrecked Rakatan stasis casket</label>
     <description>A Rakatan stasis casket from the frozen vaults of Belsavis: a coffin-sized chamber that wraps what it holds in a field older than the Republic. Its field went dark long ago, its seals are cracked and whatever it held is dust. The field emitters are not ruined past saving.\n\nStudy it to learn Rakatan stasis, or build a better grade over it.</description>
@@ -98,6 +98,11 @@
     <replaceTags>
       <li>RSW_RakatanStasisCasket</li>
     </replaceTags>
+    <building>
+      <buildingTags>
+        <li>RM_RuinDrawsConduit</li>
+      </buildingTags>
+    </building>
     <tradeability>Sellable</tradeability>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
@@ -105,7 +110,7 @@
     </thingCategories>
   </ThingDef>
 
-  <ThingDef ParentName="RSW_RakatanStasisCasketBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_RakatanStasisCasketBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisCasket_Kludged</defName>
     <label>kludged Rakatan stasis casket</label>
     <description>A Rakatan stasis casket from the frozen vaults of Belsavis: a coffin-sized chamber that wraps what it holds in a field older than the Republic. Coaxed back to a fifth of its field with ordinary parts, it slows spoiling a little, now and then flickers out for an hour, and drinks five times the power a whole field would.</description>
@@ -129,9 +134,9 @@
         <basePowerConsumption>400</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="RimMandrake.ColdStorage.CompProperties_StorageClimate">
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_StorageClimate">
         <mode>Stasis</mode>
-        <method>RM_ColdMethod_Stasis</method>
+        <method>RSW_ColdMethod_Stasis</method>
         <stasisRotFactor>0.8</stasisRotFactor>
         <scalePowerByStrength>true</scalePowerByStrength>
         <stasisFlickerMtbHours>24</stasisFlickerMtbHours>
@@ -139,7 +144,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RSW_RakatanStasisCasketBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_RakatanStasisCasketBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisCasket_Refurbished</defName>
     <label>refurbished Rakatan stasis casket</label>
     <description>A Rakatan stasis casket from the frozen vaults of Belsavis: a coffin-sized chamber that wraps what it holds in a field older than the Republic. Rebuilt around ancient components, its field stops three-quarters of spoiling and deterioration, rarely flickers, and draws a third more power than a whole field.</description>
@@ -166,9 +171,9 @@
         <basePowerConsumption>400</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="RimMandrake.ColdStorage.CompProperties_StorageClimate">
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_StorageClimate">
         <mode>Stasis</mode>
-        <method>RM_ColdMethod_Stasis</method>
+        <method>RSW_ColdMethod_Stasis</method>
         <stasisRotFactor>0.25</stasisRotFactor>
         <scalePowerByStrength>true</scalePowerByStrength>
         <stasisFlickerMtbHours>240</stasisFlickerMtbHours>
@@ -176,7 +181,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RSW_RakatanStasisCasketBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_RakatanStasisCasketBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisCasket_Original</defName>
     <label>Rakatan stasis casket</label>
     <description>A Rakatan stasis casket from the frozen vaults of Belsavis: a coffin-sized chamber that wraps what it holds in a field older than the Republic. Restored to its full field: nothing inside it spoils or deteriorates, and it draws only its base power. The machine the Rakata built.</description>
@@ -201,9 +206,9 @@
         <basePowerConsumption>400</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="RimMandrake.ColdStorage.CompProperties_StorageClimate">
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_StorageClimate">
         <mode>Stasis</mode>
-        <method>RM_ColdMethod_Stasis</method>
+        <method>RSW_ColdMethod_Stasis</method>
         <stasisRotFactor>0</stasisRotFactor>
         <scalePowerByStrength>true</scalePowerByStrength>
       </li>
@@ -211,7 +216,7 @@
   </ThingDef>
 
   <!-- ================= VAULT ((3,3)) ================= -->
-  <ThingDef Name="RSW_RakatanStasisVaultBase" ParentName="RM_ColdStorageUnitBase" Abstract="True" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef Name="RSW_RakatanStasisVaultBase" ParentName="RSW_ColdStorageUnitBase" Abstract="True" MayRequire="mandrake.rsw.coldstorage">
     <graphicData>
       <texPath>Things/Building/Rakatan/RSW_RakatanStasisVault</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -236,7 +241,7 @@
     <minifiedDef>MinifiedThing</minifiedDef>
   </ThingDef>
 
-  <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisVault_Wrecked</defName>
     <label>wrecked Rakatan stasis vault</label>
     <description>A Rakatan stasis vault from the frozen vaults of Belsavis: a walk-up cargo chamber whose field once kept a war fleet's stores from the ages. Its field went dark long ago, its seals are cracked and whatever it held is dust. The field emitters are not ruined past saving.\n\nStudy it to learn Rakatan stasis, or build a better grade over it.</description>
@@ -265,6 +270,11 @@
     <replaceTags>
       <li>RSW_RakatanStasisVault</li>
     </replaceTags>
+    <building>
+      <buildingTags>
+        <li>RM_RuinDrawsConduit</li>
+      </buildingTags>
+    </building>
     <tradeability>Sellable</tradeability>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
@@ -272,7 +282,7 @@
     </thingCategories>
   </ThingDef>
 
-  <ThingDef ParentName="RSW_RakatanStasisVaultBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_RakatanStasisVaultBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisVault_Kludged</defName>
     <label>kludged Rakatan stasis vault</label>
     <description>A Rakatan stasis vault from the frozen vaults of Belsavis: a walk-up cargo chamber whose field once kept a war fleet's stores from the ages. Coaxed back to a fifth of its field with ordinary parts, it slows spoiling a little, now and then flickers out for an hour, and drinks five times the power a whole field would.</description>
@@ -296,9 +306,9 @@
         <basePowerConsumption>400</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="RimMandrake.ColdStorage.CompProperties_StorageClimate">
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_StorageClimate">
         <mode>Stasis</mode>
-        <method>RM_ColdMethod_Stasis</method>
+        <method>RSW_ColdMethod_Stasis</method>
         <stasisRotFactor>0.8</stasisRotFactor>
         <scalePowerByStrength>true</scalePowerByStrength>
         <stasisFlickerMtbHours>24</stasisFlickerMtbHours>
@@ -306,7 +316,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RSW_RakatanStasisVaultBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_RakatanStasisVaultBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisVault_Refurbished</defName>
     <label>refurbished Rakatan stasis vault</label>
     <description>A Rakatan stasis vault from the frozen vaults of Belsavis: a walk-up cargo chamber whose field once kept a war fleet's stores from the ages. Rebuilt around ancient components, its field stops three-quarters of spoiling and deterioration, rarely flickers, and draws a third more power than a whole field.</description>
@@ -333,9 +343,9 @@
         <basePowerConsumption>400</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="RimMandrake.ColdStorage.CompProperties_StorageClimate">
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_StorageClimate">
         <mode>Stasis</mode>
-        <method>RM_ColdMethod_Stasis</method>
+        <method>RSW_ColdMethod_Stasis</method>
         <stasisRotFactor>0.25</stasisRotFactor>
         <scalePowerByStrength>true</scalePowerByStrength>
         <stasisFlickerMtbHours>240</stasisFlickerMtbHours>
@@ -343,7 +353,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RSW_RakatanStasisVaultBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_RakatanStasisVaultBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_RakatanStasisVault_Original</defName>
     <label>Rakatan stasis vault</label>
     <description>A Rakatan stasis vault from the frozen vaults of Belsavis: a walk-up cargo chamber whose field once kept a war fleet's stores from the ages. Restored to its full field: nothing inside it spoils or deteriorates, and it draws only its base power. The machine the Rakata built.</description>
@@ -368,9 +378,9 @@
         <basePowerConsumption>400</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="RimMandrake.ColdStorage.CompProperties_StorageClimate">
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_StorageClimate">
         <mode>Stasis</mode>
-        <method>RM_ColdMethod_Stasis</method>
+        <method>RSW_ColdMethod_Stasis</method>
         <stasisRotFactor>0</stasisRotFactor>
         <scalePowerByStrength>true</scalePowerByStrength>
       </li>
@@ -380,7 +390,7 @@
   <!-- Loot route: a colonist studies a wrecked or kludged chamber where it stands (Research Reinvented's Analyse, the
        same loop Wrecked Machines uses for its wrecks) and the study credits RSW_RakatanStasis. -->
   <PeteTimesSix.ResearchReinvented.Defs.SpecialResearchOpportunityDef
-      ParentName="SpecialResearchOpportunityBase" MayRequire="petetimessix.researchreinvented,mandrake.rm.coldstorage">
+      ParentName="SpecialResearchOpportunityBase" MayRequire="petetimessix.researchreinvented,mandrake.rsw.coldstorage">
     <defName>RSW_AnalyseRakatanStasisChamber</defName>
     <opportunityType>Analyse</opportunityType>
     <project>RSW_RakatanStasis</project>

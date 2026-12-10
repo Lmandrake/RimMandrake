@@ -8,7 +8,7 @@
        per-pawn stable taste roll (half love it). Placeholder textures; art is owed. -->
 
   <!-- Carbonite 'n' cream pie: blast-chilled cream and something sweet, a luxury. -->
-  <ThingDef ParentName="MealLavishBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="MealLavishBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_CarboniteNCreamPie</defName>
     <label>carbonite 'n' cream pie</label>
     <description>A cold, glossy pie of blast-chilled cream over sweet fruit, set grey and hard on top like a carbonite slab. A spacer's luxury: rich, sweet, and worth a great deal.</description>
@@ -30,7 +30,7 @@
     </comps>
   </ThingDef>
 
-  <ThoughtDef MayRequire="mandrake.rm.coldstorage">
+  <ThoughtDef MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_AteCarboniteNCreamPie</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -44,7 +44,7 @@
   </ThoughtDef>
 
   <!-- Lavish-meal bill (vanilla CookMealLavishBase: Cooking 8, nutrition-valued ingredients). -->
-  <RecipeDef Name="RSW_CookCarbonitePieBase" ParentName="CookMealLavishBase" Abstract="True" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef Name="RSW_CookCarbonitePieBase" ParentName="CookMealLavishBase" Abstract="True" MayRequire="mandrake.rsw.coldstorage">
     <workAmount>900</workAmount>
     <products>
       <RSW_CarboniteNCreamPie>1</RSW_CarboniteNCreamPie>
@@ -55,7 +55,7 @@
     </recipeUsers>
   </RecipeDef>
 
-  <RecipeDef ParentName="RSW_CookCarbonitePieBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_CookCarbonitePieBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_CookCarboniteNCreamPie</defName>
     <label>bake carbonite 'n' cream pie</label>
     <description>Set blast-chilled cream over sweet fruit into a carbonite 'n' cream pie.</description>
@@ -75,9 +75,9 @@
           <thingDefs>
             <li>RawBerries</li>
             <li>InsectJelly</li>
-            <li>RM_AmberAgedSweet</li>
-            <li>RM_AmberAgedFruit</li>
-            <li>RM_SandDriedFruit</li>
+            <li>RSW_AmberAgedSweet</li>
+            <li>RSW_AmberAgedFruit</li>
+            <li>RSW_SandDriedFruit</li>
           </thingDefs>
         </filter>
         <count>0.25</count>
@@ -88,15 +88,15 @@
         <li>RSW_BlastChilledCream</li>
         <li>RawBerries</li>
         <li>InsectJelly</li>
-        <li>RM_AmberAgedSweet</li>
-        <li>RM_AmberAgedFruit</li>
-        <li>RM_SandDriedFruit</li>
+        <li>RSW_AmberAgedSweet</li>
+        <li>RSW_AmberAgedFruit</li>
+        <li>RSW_SandDriedFruit</li>
       </thingDefs>
     </fixedIngredientFilter>
   </RecipeDef>
 
   <!-- Fresh variant: only while "preservation-required recipes" is off (settingInverted). -->
-  <RecipeDef ParentName="RSW_CookCarbonitePieBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_CookCarbonitePieBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_CookCarboniteNCreamPieFresh</defName>
     <label>bake carbonite 'n' cream pie (fresh milk)</label>
     <description>Whip fresh milk over sweet fruit into a carbonite 'n' cream pie. Shown while preservation-required recipes are off in Mod Settings.</description>
@@ -116,9 +116,9 @@
           <thingDefs>
             <li>RawBerries</li>
             <li>InsectJelly</li>
-            <li>RM_AmberAgedSweet</li>
-            <li>RM_AmberAgedFruit</li>
-            <li>RM_SandDriedFruit</li>
+            <li>RSW_AmberAgedSweet</li>
+            <li>RSW_AmberAgedFruit</li>
+            <li>RSW_SandDriedFruit</li>
           </thingDefs>
         </filter>
         <count>0.25</count>
@@ -129,13 +129,13 @@
         <li>Milk</li>
         <li>RawBerries</li>
         <li>InsectJelly</li>
-        <li>RM_AmberAgedSweet</li>
-        <li>RM_AmberAgedFruit</li>
-        <li>RM_SandDriedFruit</li>
+        <li>RSW_AmberAgedSweet</li>
+        <li>RSW_AmberAgedFruit</li>
+        <li>RSW_SandDriedFruit</li>
       </thingDefs>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>External</gate>
         <settingField>RimMandrake.StarWars.Cuisine.RSW_CuisineSettings:preservationRequired</settingField>
         <settingInverted>true</settingInverted>
@@ -144,7 +144,7 @@
   </RecipeDef>
 
   <!-- Pickled mynock: a party dish. -->
-  <ThingDef ParentName="RM_PreservedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_PreservedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_PickledMynock</defName>
     <label>pickled mynock</label>
     <description>Strips of mynock meat kept in sharp brine. Chewy, sour and oddly moreish: spacers pass a jar round at any gathering, and everyone pretends not to like it.</description>
@@ -167,8 +167,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_Brine</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_Brine</method>
         <rotFactor>0.05</rotFactor>
         <flavours>
           <li>pickled</li>
@@ -178,7 +178,7 @@
     </modExtensions>
   </ThingDef>
 
-  <ThoughtDef MayRequire="mandrake.rm.coldstorage">
+  <ThoughtDef MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_AtePickledMynock</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -191,7 +191,7 @@
     </stages>
   </ThoughtDef>
 
-  <RecipeDef ParentName="RM_SealRecipeBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_SealRecipeBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_PickleMynock</defName>
     <label>pickle mynock</label>
     <description>Pickle mynock meat in brine.</description>
@@ -234,11 +234,11 @@
       <RSW_PickledMynock>10</RSW_PickledMynock>
     </products>
     <recipeUsers>
-      <li>RM_BrineCrock</li>
+      <li>RSW_BrineCrock</li>
     </recipeUsers>
-    <researchPrerequisite>RM_ResinWork</researchPrerequisite>
+    <researchPrerequisite>RSW_ResinWork</researchPrerequisite>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>Brine</gate>
         <hideIfIngredientEmpty>true</hideIfIngredientEmpty>
       </li>
@@ -246,7 +246,7 @@
   </RecipeDef>
 
   <!-- Coodler roe: brined, then chilled at -5 C or colder for five days before it is ready. -->
-  <ThingDef ParentName="RM_PreservedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_PreservedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_BrinedCoodlerRoe</defName>
     <label>brined coodler roe</label>
     <description>Coodler roe fresh from the brine crock. It must rest chilled, at -5 °C or colder, for five days before it is ready to eat; warm days pause it.</description>
@@ -259,7 +259,7 @@
       <ingestEffect>EatMeat</ingestEffect>
     </ingestible>
     <comps>
-      <li Class="RimMandrake.ColdStorage.CompProperties_ColdAging">
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_ColdAging">
         <agesInto>RSW_PickledCoodlerRoe</agesInto>
         <agingDays>5</agingDays>
         <maxTemperature>-5</maxTemperature>
@@ -269,8 +269,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_Brine</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_Brine</method>
         <rotFactor>0.05</rotFactor>
         <flavours>
           <li>pickled</li>
@@ -280,7 +280,7 @@
     </modExtensions>
   </ThingDef>
 
-  <ThingDef ParentName="RM_AgedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_AgedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_PickledCoodlerRoe</defName>
     <label>pickled coodler roe</label>
     <description>Brined coodler roe, rested in the cold until it pops sharp and bright on the tongue. People either love it or cannot bear it, and they never change their minds.</description>
@@ -294,7 +294,7 @@
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
       <outcomeDoers>
-        <li Class="RimMandrake.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
+        <li Class="RimMandrake.StarWars.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
           <liked>RSW_AtePickledCoodlerRoe</liked>
           <strange>RSW_HatedPickledCoodlerRoe</strange>
           <strangeChance>0.5</strangeChance>
@@ -307,8 +307,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_Brine</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_Brine</method>
         <rotFactor>0.05</rotFactor>
         <flavours>
           <li>pickled</li>
@@ -318,7 +318,7 @@
     </modExtensions>
   </ThingDef>
 
-  <ThoughtDef MayRequire="mandrake.rm.coldstorage">
+  <ThoughtDef MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_AtePickledCoodlerRoe</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -331,7 +331,7 @@
     </stages>
   </ThoughtDef>
 
-  <ThoughtDef MayRequire="mandrake.rm.coldstorage">
+  <ThoughtDef MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_HatedPickledCoodlerRoe</defName>
     <durationDays>1</durationDays>
     <stackLimit>1</stackLimit>
@@ -344,7 +344,7 @@
     </stages>
   </ThoughtDef>
 
-  <RecipeDef ParentName="RM_SealRecipeBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_SealRecipeBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_BrineCoodlerRoe</defName>
     <label>brine coodler roe</label>
     <description>Brine coodler roe. Rest the result chilled for five days.</description>
@@ -387,11 +387,11 @@
       <RSW_BrinedCoodlerRoe>10</RSW_BrinedCoodlerRoe>
     </products>
     <recipeUsers>
-      <li>RM_BrineCrock</li>
+      <li>RSW_BrineCrock</li>
     </recipeUsers>
-    <researchPrerequisite>RM_ResinWork</researchPrerequisite>
+    <researchPrerequisite>RSW_ResinWork</researchPrerequisite>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>Brine</gate>
         <hideIfIngredientEmpty>true</hideIfIngredientEmpty>
       </li>
@@ -399,7 +399,7 @@
   </RecipeDef>
 
   <!-- Nerf jerky: sand-dried jerky, named for its meat. -->
-  <ThingDef ParentName="RM_PreservedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_PreservedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_NerfJerky</defName>
     <label>nerf jerky</label>
     <description>Strips of nerf meat dried in hot sand. The trail food of half the Outer Rim: light, tough, salty and slow to spoil.</description>
@@ -419,8 +419,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_SandDry</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_SandDry</method>
         <rotFactor>0.1</rotFactor>
         <flavours>
           <li>dry</li>
@@ -430,7 +430,7 @@
     </modExtensions>
   </ThingDef>
 
-  <RecipeDef ParentName="RM_SealRecipeBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_SealRecipeBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RSW_SandDryNerf</defName>
     <label>sand-dry nerf jerky</label>
     <description>Sand-dry nerf meat into nerf jerky.</description>
@@ -454,10 +454,10 @@
       <RSW_NerfJerky>10</RSW_NerfJerky>
     </products>
     <recipeUsers>
-      <li>RM_SandDryingBox</li>
+      <li>RSW_SandDryingBox</li>
     </recipeUsers>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>SandDry</gate>
         <hideIfIngredientEmpty>true</hideIfIngredientEmpty>
       </li>

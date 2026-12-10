@@ -6,18 +6,18 @@
 
   <!-- Taozin brine is the canon pickling brine: every brine-crock bill takes it. -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/RecipeDef[defName="RM_PickleMeat"]</xpath>
+    <xpath>Defs/RecipeDef[defName="RSW_PickleMeat"]</xpath>
     <match Class="PatchOperationAdd">
-      <xpath>Defs/RecipeDef[defName="RM_PickleMeat" or defName="RM_PickleFish" or defName="RM_PickleRoe" or defName="RM_PickleVeg" or defName="RM_PickleEgg"]/ingredients/li[2]/filter/thingDefs</xpath>
+      <xpath>Defs/RecipeDef[defName="RSW_PickleMeat" or defName="RSW_PickleFish" or defName="RSW_PickleRoe" or defName="RSW_PickleVeg" or defName="RSW_PickleEgg"]/ingredients/li[2]/filter/thingDefs</xpath>
       <value>
         <li>RSW_TaozinBrine</li>
       </value>
     </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/RecipeDef[defName="RM_PickleMeat"]</xpath>
+    <xpath>Defs/RecipeDef[defName="RSW_PickleMeat"]</xpath>
     <match Class="PatchOperationAdd">
-      <xpath>Defs/RecipeDef[defName="RM_PickleMeat" or defName="RM_PickleFish" or defName="RM_PickleRoe" or defName="RM_PickleVeg" or defName="RM_PickleEgg"]/fixedIngredientFilter/thingDefs</xpath>
+      <xpath>Defs/RecipeDef[defName="RSW_PickleMeat" or defName="RSW_PickleFish" or defName="RSW_PickleRoe" or defName="RSW_PickleVeg" or defName="RSW_PickleEgg"]/fixedIngredientFilter/thingDefs</xpath>
       <value>
         <li>RSW_TaozinBrine</li>
       </value>
@@ -28,17 +28,17 @@
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="RSW_EggRoeUnfertilized"]</xpath>
     <match Class="PatchOperationConditional">
-      <xpath>Defs/RecipeDef[defName="RM_PickleRoe"]</xpath>
+      <xpath>Defs/RecipeDef[defName="RSW_PickleRoe"]</xpath>
       <match Class="PatchOperationSequence">
         <operations>
           <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RM_PickleRoe"]/ingredients/li[1]/filter/thingDefs</xpath>
+            <xpath>Defs/RecipeDef[defName="RSW_PickleRoe"]/ingredients/li[1]/filter/thingDefs</xpath>
             <value>
               <li>RSW_EggRoeUnfertilized</li>
             </value>
           </li>
           <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RM_PickleRoe"]/fixedIngredientFilter/thingDefs</xpath>
+            <xpath>Defs/RecipeDef[defName="RSW_PickleRoe"]/fixedIngredientFilter/thingDefs</xpath>
             <value>
               <li>RSW_EggRoeUnfertilized</li>
             </value>
@@ -52,17 +52,17 @@
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="RSW_EggRoeUnfertilized"]</xpath>
     <match Class="PatchOperationConditional">
-      <xpath>Defs/RecipeDef[defName="RM_WrapFrostCureRoe"]</xpath>
+      <xpath>Defs/RecipeDef[defName="RSW_WrapFrostCureRoe"]</xpath>
       <match Class="PatchOperationSequence">
         <operations>
           <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RM_WrapFrostCureRoe"]/ingredients/li[1]/filter/thingDefs</xpath>
+            <xpath>Defs/RecipeDef[defName="RSW_WrapFrostCureRoe"]/ingredients/li[1]/filter/thingDefs</xpath>
             <value>
               <li>RSW_EggRoeUnfertilized</li>
             </value>
           </li>
           <li Class="PatchOperationAdd">
-            <xpath>Defs/RecipeDef[defName="RM_WrapFrostCureRoe"]/fixedIngredientFilter/thingDefs</xpath>
+            <xpath>Defs/RecipeDef[defName="RSW_WrapFrostCureRoe"]/fixedIngredientFilter/thingDefs</xpath>
             <value>
               <li>RSW_EggRoeUnfertilized</li>
             </value>
@@ -74,12 +74,12 @@
 
   <!-- The shipped Grey-salt rations are salt-crusted food: tag them so recipes can require the method (§4.4, §5). -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/RimMandrake.ColdStorage.ColdStorageMethodDef[defName="RM_ColdMethod_SaltCrust"]</xpath>
+    <xpath>Defs/RimMandrake.StarWars.ColdStorage.ColdStorageMethodDef[defName="RSW_ColdMethod_SaltCrust"]</xpath>
     <match Class="PatchOperationAddModExtension">
       <xpath>Defs/ThingDef[defName="RSW_SaltCuredRation_Amber" or defName="RSW_SaltCuredRation_Pink" or defName="RSW_SaltCuredRation_Violet" or defName="RSW_SaltCuredRation_White"]</xpath>
       <value>
-        <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-          <method>RM_ColdMethod_SaltCrust</method>
+        <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+          <method>RSW_ColdMethod_SaltCrust</method>
           <flavours>
             <li>salty</li>
             <li>crystal</li>

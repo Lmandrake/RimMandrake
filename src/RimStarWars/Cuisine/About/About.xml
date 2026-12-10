@@ -21,8 +21,8 @@ This mod is the intended eventual home for the rest of high_cuisine_deep_design.
          ruling is "no hard dependency in either direction", so a cook with no
          Grey Sea simply never sees those four recipes. -->
     <li>mandrake.rm.biomes</li>
-    <!-- COLD_STORAGE_COOLERS_BUILD_RSW_LADDER: the cooling-unit ladder (Defs/RSW_CoolingUnits.xml) runs on the
-         Cold Storage engine, every def MayRequire'd on it: no hard dependency. -->
-    <li>mandrake.rm.coldstorage</li>
+    <!-- Cold Storage integration (RSW_RakatanStasis.xml, RSW_PreservedDishes.xml, Patches/RSW_ColdStorageSeals.xml):
+         every def MayRequire'd on RimStarWars: Cold Storage, no hard dependency. -->
+    <li>mandrake.rsw.coldstorage</li>
   </loadAfter>
 </ModMetaData>

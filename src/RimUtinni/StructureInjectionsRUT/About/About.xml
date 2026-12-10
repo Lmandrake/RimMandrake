@@ -54,5 +54,6 @@ Absorbed RimUtinni: Vault Dungeons (mandrake.rut.injections).</description>
     <li>mandrake.rm.rustcathedral</li>
     <li>mandrake.rm.biomes</li>
     <li>mandrake.rm.flowworks</li>
+    <li>mandrake.rsw.coldstorage</li>
   </loadAfter>
 </ModMetaData>

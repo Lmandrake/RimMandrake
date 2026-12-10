@@ -8,11 +8,11 @@ single textures, a facing PNG for Graphic_Multi, or a PNG in the texPath/ folder
 Graphic_StackCount. Reskin patches can inherit the layout from external defs. A slim clone without media gives
 the same answer.
 
-  python3 art_owed_check.py coldstorage   every texPath in src/RimMandrake/ColdStorage/Defs (buildings and item icons)
-  python3 art_owed_check.py cooling       every texPath in src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml
+  python3 art_owed_check.py coldstorage   every texPath in src/RimStarWars/ColdStorage/Defs (buildings and item icons)
+  python3 art_owed_check.py cooling       every texPath in src/RimStarWars/ColdStorage/Defs/RSW_CoolingUnits.xml
   python3 art_owed_check.py reskin        a Cuisine patch gives VCE_CanningMachine and the 5 VCE_Canned* tins our texPath
   python3 art_owed_check.py motes         at least 3 mote or fleck defs in ColdStorage or Cuisine draw our art
-  python3 art_owed_check.py carbon        every texPath in src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml, and the
+  python3 art_owed_check.py carbon        every texPath in src/RimStarWars/ColdStorage/Defs/RSW_CarbonFreezing.xml, and the
                                           press's freeze recipes show a carbon-steam fleck of our art while they work
                                           (item COLD_STORAGE_CARBONFREEZE_REDRAW_INTERIM_ART)
 
@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-CS_DEFS = ROOT / "src/RimMandrake/ColdStorage/Defs"
+CS_DEFS = ROOT / "src/RimStarWars/ColdStorage/Defs"
 CUISINE = ROOT / "src/RimStarWars/Cuisine"
 TINS = ("VCE_CanningMachine", "VCE_CannedMeat", "VCE_CannedFish", "VCE_CannedFruit", "VCE_CannedProduce", "VCE_CannedAP")
 
@@ -138,7 +138,7 @@ def check_motes(rels):
 def check_carbon(rels):
     """Every texPath of the carbon-freezing line draws our art, and each concrete freeze recipe (mode Encase) names an
     effectWorking EffecterDef of the same file whose flecks all draw our art (the carbon steam of spec section 7)."""
-    f = CUISINE / "Defs/RSW_CarbonFreezing.xml"
+    f = CS_DEFS / "RSW_CarbonFreezing.xml"
     ok = check_defs([f], rels)
     root = parse(f)
     packs = [d for d in root.findall("ThingDef") if d.get("ParentName") == "RSW_CarbonitePackBase"]
@@ -179,7 +179,7 @@ def main(argv):
         if scope == "coldstorage":
             ok = check_defs(xml_files(CS_DEFS), rels)
         elif scope == "cooling":
-            ok = check_defs([CUISINE / "Defs/RSW_CoolingUnits.xml"], rels)
+            ok = check_defs([CS_DEFS / "RSW_CoolingUnits.xml"], rels)
         elif scope == "reskin":
             ok = check_reskin(rels)
         elif scope == "carbon":

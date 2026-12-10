@@ -44,12 +44,12 @@ SPARE_AT, SPARE_SIDE = (64, 7), 6
 FURN = [("SculptureGrand", "Core"), ("DoubleBed", "Core"), ("RM_GlowTank", "RimMandrake LuminousPigment"),
         ("RM_HoseReel", "RimMandrake FlowWorks"), ("Table2x2c", "Core"), ("TableButcher", "Core"),
         ("HandTailoringBench", "Core"), ("SculptureLarge", "Core"), ("Bed", "Core"), ("Shelf", "Core"),
-        ("Dresser", "Core"), ("RM_ResinSealingJarShelf", "RimMandrake ColdStorage"), ("Bedroll", "Core"),
+        ("Dresser", "Core"), ("RSW_ResinSealingJarShelf", "RimStarWars ColdStorage"), ("Bedroll", "Core"),
         ("Battery", "Core"), ("PlantPot", "Core"), ("SculptureSmall", "Core"), ("DiningChair", "Core"),
         ("Stool", "Core"), ("Armchair", "Core"), ("EndTable", "Core"), ("StandingLamp", "Core"),
-        ("TorchLamp", "Core"), ("Cooler", "Core"), ("RM_BrineCrock", "RimMandrake ColdStorage"),
-        ("RM_EvaporativeCrock", "RimMandrake ColdStorage"),
-        ("RM_AncientStasisLocker_Refurbished", "RimMandrake ColdStorage")]
+        ("TorchLamp", "Core"), ("Cooler", "Core"), ("RSW_BrineCrock", "RimStarWars ColdStorage"),
+        ("RSW_EvaporativeCrock", "RimStarWars ColdStorage"),
+        ("RSW_AncientStasisLocker_Refurbished", "RimStarWars ColdStorage")]
 # floor items: (def, stack, source)
 ITEMS = [("WoodLog", 75, "Core"), ("Plasteel", 10, "Core"), ("Gold", 50, "Core"), ("ComponentIndustrial", 3, "Core"),
          ("Cloth", 60, "Core"), ("Hay", 40, "Core"), ("Silver", 500, "Core"), ("Steel", 1, "Core"),
@@ -60,9 +60,9 @@ ITEMS = [("WoodLog", 75, "Core"), ("Plasteel", 10, "Core"), ("Gold", 50, "Core")
          ("MeleeWeapon_LongSword", 1, "Core"), ("Apparel_Parka", 1, "Core"), ("Apparel_CowboyHat", 1, "Core"),
          ("Apparel_FlakVest", 1, "Core"), ("ChunkGranite", 1, "Core"), ("ChunkSlagSteel", 1, "Core"),
          ("Shell_HighExplosive", 5, "Core"), ("Shell_EMP", 1, "Core"), ("Jade", 10, "Core"), ("Novel", 1, "Core"),
-         ("RM_ResinSealedMeat", 10, "RimMandrake ColdStorage"), ("RM_ResinSealedFruit", 10, "RimMandrake ColdStorage"),
-         ("RM_AmberAgedMeat", 4, "RimMandrake ColdStorage")]
-MINI = [("Armchair", "Core"), ("EndTable", "Core"), ("RM_BrineCrock", "RimMandrake ColdStorage")]
+         ("RSW_ResinSealedMeat", 10, "RimStarWars ColdStorage"), ("RSW_ResinSealedFruit", 10, "RimStarWars ColdStorage"),
+         ("RSW_AmberAgedMeat", 4, "RimStarWars ColdStorage")]
+MINI = [("Armchair", "Core"), ("EndTable", "Core"), ("RSW_BrineCrock", "RimStarWars ColdStorage")]
 CORPSES = [("Muffalo", "Core (animal corpse)"), ("Villager", "Core (human corpse)")]
 # stuff to use per category the def allows; first match wins (a stuff is chosen FROM the def's own stuffCategories, so it is legal)
 STUFF_BY_CATEGORY = [("Metallic", "Steel"), ("Woody", "WoodLog"), ("Stony", "BlocksGranite"), ("Fabric", "Cloth"),

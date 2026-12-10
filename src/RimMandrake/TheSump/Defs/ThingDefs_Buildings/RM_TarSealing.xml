@@ -8,7 +8,7 @@
        INTERIM ART: the jar shelf's tool-cabinet texture for the vat and bitumen/chocolate textures for the goods until
        the queued art lands. -->
 
-  <ThingDef ParentName="RM_SealStationBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_SealStationBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealingVat</defName>
     <label>tar-sealing vat</label>
     <description>A vat of bitumen kept hot over a firebox. Jars of meat, fish, eggs or produce are dipped and plugged with tar; the seal keeps them until it is broken, and in about thirty days the food turns to smoky, mineral pitch-aged food that good cooks prize. Hot tar is dangerous: an unskilled cook ruins some of what they seal.</description>
@@ -52,14 +52,14 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>External</gate>
         <settingField>RimMandrake.TheSump.RM_TheSumpSettings:tarSealEnabled</settingField>
       </li>
     </modExtensions>
   </ThingDef>
 
-  <ThingDef ParentName="RM_SealedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_SealedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealedMeat</defName>
     <label>tar-sealed meat</label>
     <description>A jar of meat plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged meat. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
@@ -71,8 +71,8 @@
       <ingestEffect>EatMeat</ingestEffect>
     </ingestible>
     <comps>
-      <li Class="RimMandrake.ColdStorage.CompProperties_Sealed">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_Sealed">
+        <method>RSW_ColdMethod_TarSeal</method>
         <agesInto>RM_PitchAgedMeat</agesInto>
         <agingDays>30</agingDays>
         <failureChance>0.03</failureChance>
@@ -84,7 +84,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RM_AgedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_AgedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_PitchAgedMeat</defName>
     <label>pitch-aged meat</label>
     <description>Tar-sealed meat left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
@@ -101,9 +101,9 @@
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
       <outcomeDoers>
-        <li Class="RimMandrake.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
-          <liked>RM_AtePreservedDelicacy</liked>
-          <strange>RM_AteStrangePreserved</strange>
+        <li Class="RimMandrake.StarWars.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
+          <liked>RSW_AtePreservedDelicacy</liked>
+          <strange>RSW_AteStrangePreserved</strange>
           <strangeChance>0.15</strangeChance>
         </li>
       </outcomeDoers>
@@ -114,8 +114,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_TarSeal</method>
         <flavours>
           <li>pitch</li>
           <li>smoky</li>
@@ -125,7 +125,7 @@
     </modExtensions>
   </ThingDef>
 
-  <ThingDef ParentName="RM_SealedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_SealedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealedFish</defName>
     <label>tar-sealed fish</label>
     <description>A jar of fish plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged fish. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
@@ -137,8 +137,8 @@
       <ingestEffect>EatMeat</ingestEffect>
     </ingestible>
     <comps>
-      <li Class="RimMandrake.ColdStorage.CompProperties_Sealed">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_Sealed">
+        <method>RSW_ColdMethod_TarSeal</method>
         <agesInto>RM_PitchAgedFish</agesInto>
         <agingDays>30</agingDays>
         <failureChance>0.03</failureChance>
@@ -150,7 +150,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RM_AgedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_AgedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_PitchAgedFish</defName>
     <label>pitch-aged fish</label>
     <description>Tar-sealed fish left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
@@ -167,9 +167,9 @@
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
       <outcomeDoers>
-        <li Class="RimMandrake.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
-          <liked>RM_AtePreservedDelicacy</liked>
-          <strange>RM_AteStrangePreserved</strange>
+        <li Class="RimMandrake.StarWars.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
+          <liked>RSW_AtePreservedDelicacy</liked>
+          <strange>RSW_AteStrangePreserved</strange>
           <strangeChance>0.15</strangeChance>
         </li>
       </outcomeDoers>
@@ -180,8 +180,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_TarSeal</method>
         <flavours>
           <li>pitch</li>
           <li>smoky</li>
@@ -191,7 +191,7 @@
     </modExtensions>
   </ThingDef>
 
-  <ThingDef ParentName="RM_SealedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_SealedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealedEgg</defName>
     <label>tar-sealed eggs</label>
     <description>A jar of eggs plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged eggs. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
@@ -203,8 +203,8 @@
       <ingestEffect>EatMeat</ingestEffect>
     </ingestible>
     <comps>
-      <li Class="RimMandrake.ColdStorage.CompProperties_Sealed">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_Sealed">
+        <method>RSW_ColdMethod_TarSeal</method>
         <agesInto>RM_PitchAgedEgg</agesInto>
         <agingDays>30</agingDays>
         <failureChance>0.03</failureChance>
@@ -216,7 +216,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RM_AgedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_AgedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_PitchAgedEgg</defName>
     <label>pitch-aged eggs</label>
     <description>Tar-sealed eggs left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
@@ -233,9 +233,9 @@
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
       <outcomeDoers>
-        <li Class="RimMandrake.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
-          <liked>RM_AtePreservedDelicacy</liked>
-          <strange>RM_AteStrangePreserved</strange>
+        <li Class="RimMandrake.StarWars.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
+          <liked>RSW_AtePreservedDelicacy</liked>
+          <strange>RSW_AteStrangePreserved</strange>
           <strangeChance>0.15</strangeChance>
         </li>
       </outcomeDoers>
@@ -246,8 +246,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_TarSeal</method>
         <flavours>
           <li>pitch</li>
           <li>smoky</li>
@@ -257,7 +257,7 @@
     </modExtensions>
   </ThingDef>
 
-  <ThingDef ParentName="RM_SealedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_SealedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealedProduce</defName>
     <label>tar-sealed produce</label>
     <description>A jar of produce plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged produce. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
@@ -269,8 +269,8 @@
       <ingestEffect>EatVegetarian</ingestEffect>
     </ingestible>
     <comps>
-      <li Class="RimMandrake.ColdStorage.CompProperties_Sealed">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.CompProperties_Sealed">
+        <method>RSW_ColdMethod_TarSeal</method>
         <agesInto>RM_PitchAgedProduce</agesInto>
         <agingDays>30</agingDays>
         <failureChance>0.03</failureChance>
@@ -282,7 +282,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RM_AgedFoodBase" MayRequire="mandrake.rm.coldstorage">
+  <ThingDef ParentName="RSW_AgedFoodBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_PitchAgedProduce</defName>
     <label>pitch-aged produce</label>
     <description>Tar-sealed produce left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
@@ -299,9 +299,9 @@
     <ingestible>
       <ingestEffect>EatVegetarian</ingestEffect>
       <outcomeDoers>
-        <li Class="RimMandrake.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
-          <liked>RM_AtePreservedDelicacy</liked>
-          <strange>RM_AteStrangePreserved</strange>
+        <li Class="RimMandrake.StarWars.ColdStorage.IngestionOutcomeDoer_PreservedTaste">
+          <liked>RSW_AtePreservedDelicacy</liked>
+          <strange>RSW_AteStrangePreserved</strange>
           <strangeChance>0.15</strangeChance>
         </li>
       </outcomeDoers>
@@ -312,8 +312,8 @@
       </li>
     </comps>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStoragePreservedExtension">
-        <method>RM_ColdMethod_TarSeal</method>
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStoragePreservedExtension">
+        <method>RSW_ColdMethod_TarSeal</method>
         <flavours>
           <li>pitch</li>
           <li>smoky</li>
@@ -323,7 +323,7 @@
     </modExtensions>
   </ThingDef>
 
-  <RecipeDef ParentName="RM_SealRecipeBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_SealRecipeBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealMeat</defName>
     <label>tar-seal meat</label>
     <description>Tar-seal meat.</description>
@@ -336,7 +336,7 @@
           </categories>
           <disallowedCategories>
             <li MayRequire="Ludeon.RimWorld.Odyssey">Fish</li>
-            <li>RM_AgedFoods</li>
+            <li>RSW_AgedFoods</li>
           </disallowedCategories>
         </filter>
         <count>0.5</count>
@@ -359,7 +359,7 @@
       </categories>
       <disallowedCategories>
         <li MayRequire="Ludeon.RimWorld.Odyssey">Fish</li>
-        <li>RM_AgedFoods</li>
+        <li>RSW_AgedFoods</li>
       </disallowedCategories>
     </fixedIngredientFilter>
     <products>
@@ -370,11 +370,11 @@
     </recipeUsers>
     <researchPrerequisite>RM_TarRendering</researchPrerequisite>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>External</gate>
         <settingField>RimMandrake.TheSump.RM_TheSumpSettings:tarSealEnabled</settingField>
       </li>
-      <li Class="RimMandrake.ColdStorage.ColdStorageProductHazardExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageProductHazardExtension">
         <skill>Cooking</skill>
         <belowLevel>8</belowLevel>
         <chance>0.1</chance>
@@ -384,7 +384,7 @@
     </modExtensions>
   </RecipeDef>
 
-  <RecipeDef ParentName="RM_SealRecipeBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_SealRecipeBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealFish</defName>
     <label>tar-seal fish</label>
     <description>Tar-seal fish.</description>
@@ -399,7 +399,7 @@
             <li MayRequire="Ludeon.RimWorld.Odyssey">Fish</li>
           </categories>
           <disallowedCategories>
-            <li>RM_AgedFoods</li>
+            <li>RSW_AgedFoods</li>
           </disallowedCategories>
         </filter>
         <count>0.5</count>
@@ -422,7 +422,7 @@
         <li MayRequire="Ludeon.RimWorld.Odyssey">Fish</li>
       </categories>
       <disallowedCategories>
-        <li>RM_AgedFoods</li>
+        <li>RSW_AgedFoods</li>
       </disallowedCategories>
     </fixedIngredientFilter>
     <products>
@@ -433,11 +433,11 @@
     </recipeUsers>
     <researchPrerequisite>RM_TarRendering</researchPrerequisite>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>External</gate>
         <settingField>RimMandrake.TheSump.RM_TheSumpSettings:tarSealEnabled</settingField>
       </li>
-      <li Class="RimMandrake.ColdStorage.ColdStorageProductHazardExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageProductHazardExtension">
         <skill>Cooking</skill>
         <belowLevel>8</belowLevel>
         <chance>0.1</chance>
@@ -447,7 +447,7 @@
     </modExtensions>
   </RecipeDef>
 
-  <RecipeDef ParentName="RM_SealRecipeBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_SealRecipeBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealEgg</defName>
     <label>tar-seal eggs</label>
     <description>Tar-seal eggs.</description>
@@ -459,7 +459,7 @@
             <li>EggsUnfertilized</li>
           </categories>
           <disallowedCategories>
-            <li>RM_AgedFoods</li>
+            <li>RSW_AgedFoods</li>
           </disallowedCategories>
         </filter>
         <count>0.5</count>
@@ -481,7 +481,7 @@
         <li>EggsUnfertilized</li>
       </categories>
       <disallowedCategories>
-        <li>RM_AgedFoods</li>
+        <li>RSW_AgedFoods</li>
       </disallowedCategories>
     </fixedIngredientFilter>
     <products>
@@ -492,11 +492,11 @@
     </recipeUsers>
     <researchPrerequisite>RM_TarRendering</researchPrerequisite>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>External</gate>
         <settingField>RimMandrake.TheSump.RM_TheSumpSettings:tarSealEnabled</settingField>
       </li>
-      <li Class="RimMandrake.ColdStorage.ColdStorageProductHazardExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageProductHazardExtension">
         <skill>Cooking</skill>
         <belowLevel>8</belowLevel>
         <chance>0.1</chance>
@@ -506,7 +506,7 @@
     </modExtensions>
   </RecipeDef>
 
-  <RecipeDef ParentName="RM_SealRecipeBase" MayRequire="mandrake.rm.coldstorage">
+  <RecipeDef ParentName="RSW_SealRecipeBase" MayRequire="mandrake.rsw.coldstorage">
     <defName>RM_TarSealProduce</defName>
     <label>tar-seal produce</label>
     <description>Tar-seal produce.</description>
@@ -518,7 +518,7 @@
             <li>PlantFoodRaw</li>
           </categories>
           <disallowedCategories>
-            <li>RM_AgedFoods</li>
+            <li>RSW_AgedFoods</li>
           </disallowedCategories>
         </filter>
         <count>0.5</count>
@@ -540,7 +540,7 @@
         <li>PlantFoodRaw</li>
       </categories>
       <disallowedCategories>
-        <li>RM_AgedFoods</li>
+        <li>RSW_AgedFoods</li>
       </disallowedCategories>
     </fixedIngredientFilter>
     <products>
@@ -551,11 +551,11 @@
     </recipeUsers>
     <researchPrerequisite>RM_TarRendering</researchPrerequisite>
     <modExtensions>
-      <li Class="RimMandrake.ColdStorage.ColdStorageGateExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageGateExtension">
         <gate>External</gate>
         <settingField>RimMandrake.TheSump.RM_TheSumpSettings:tarSealEnabled</settingField>
       </li>
-      <li Class="RimMandrake.ColdStorage.ColdStorageProductHazardExtension">
+      <li Class="RimMandrake.StarWars.ColdStorage.ColdStorageProductHazardExtension">
         <skill>Cooking</skill>
         <belowLevel>8</belowLevel>
         <chance>0.1</chance>

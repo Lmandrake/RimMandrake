@@ -12,7 +12,7 @@
     </mods>
     <match Class="PatchOperationFindMod">
       <mods>
-        <li>RimMandrake: Cold Storage</li>
+        <li>RimStarWars: Cold Storage</li>
       </mods>
       <match Class="PatchOperationSequence">
         <operations>

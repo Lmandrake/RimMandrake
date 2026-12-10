@@ -8,7 +8,7 @@
   "toolchain": [
     {"name": "git", "cmd": "git --version && git rev-parse HEAD", "why": "the default git_history grant: history-dependent proofs run in the box"},
     {"name": "python_cv2", "cmd": "python3 -c 'import cv2, numpy; print(cv2.__version__, numpy.__version__)'", "why": "art and image proofs import cv2/numpy"},
-    {"name": "windows_build", "cmd": "/mnt/c/Windows/System32/cmd.exe /c ver && test -w /mnt/d/ClaudeWork/rimmandrake/build && python3 src/RimMandrake/Utils/winbuild.py src/RimMandrake/ColdStorage/Source/ColdStorage.csproj --dry-run", "why": "the Windows build stage: walls.marker.write_through binds it read-write as drvfs and WSL interop starts dotnet.exe, so winbuild.py builds the candidate's C# from the box's tree"}
+    {"name": "windows_build", "cmd": "/mnt/c/Windows/System32/cmd.exe /c ver && test -w /mnt/d/ClaudeWork/rimmandrake/build && python3 src/RimMandrake/Utils/winbuild.py src/RimStarWars/ColdStorage/Source/ColdStorage.csproj --dry-run", "why": "the Windows build stage: walls.marker.write_through binds it read-write as drvfs and WSL interop starts dotnet.exe, so winbuild.py builds the candidate's C# from the box's tree"}
   ],
   "reach_served": ["git_history", "windows_build"],
   "_reach_served": "relentless_reach.needs no longer counts these as out of the box's reach: plain git history verbs over the candidate's ancestry (not fetch/pull/branch/for-each-ref/reflog, which need refs or a remote) and winbuild.py. Other .exe, powershell and wslpath stay needs."

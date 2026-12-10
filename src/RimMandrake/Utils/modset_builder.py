@@ -819,7 +819,7 @@ TIERS["evening_20261113"] = {
     # VEF core: Baroque Biomes' donor ports name VEF classes (see biomes_sprint); coldstorage: the keeper saves
     # UNDER_LIQUID_LAW_*_20261112* were written with it
     "want": list(TIERS["ratchet_pilot"]["want"]) + ["mandrake.rm.explosiveknockback", "mandrake.rm.kineticarms",
-                                                     "oskarpotocki.vanillafactionsexpanded.core", "mandrake.rm.coldstorage"],
+                                                     "oskarpotocki.vanillafactionsexpanded.core", "mandrake.rsw.coldstorage"],
     "forbid": list(TIERS["ratchet_pilot"]["forbid"]) + ["sarg.alphabiomes"],
     "forbid_substr": list(TIERS["ratchet_pilot"]["forbid_substr"]),
     "dlc": True,

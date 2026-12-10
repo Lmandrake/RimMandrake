@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimStarWars: Cold Storage</name>
+  <author>Mandrake</author>
+  <packageId>mandrake.rsw.coldstorage</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>Cold storage for the RimStarWars tier: one shared climate and preservation component together with the Star Wars cooling-unit ladder, stasis lockers, seals line and carbon-freezing press.
+
+Chill units hold their own temperature, and items on or in them read it, so vanilla rot follows the unit (powered, fuelled or passive; drifting back to the room when the power fails). Stasis units stop rot and deterioration while the field holds. Sealed goods never rot until opened, and may age into something else, with a chance of ruin. Carbon-frozen packs hold the exact food items that went in until thawed. Preserved goods (sand-dried, pickled) rot at a fixed fraction of the normal rate.
+
+Every behaviour has a switch in Mod Settings; with everything off, units are plain shelves and food rots as in vanilla. Optional support for LWM's Deep Storage (deep units) and Replace Stuff (replacing one unit with another keeps its setpoint).</description>
+
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>LWM.DeepStorage</li>
+    <li>Memegoddess.ReplaceStuff</li>
+    <li>mandrake.rm.wreckedmachines</li>
+    <!-- the evaporative crock's water (FlowWorks bottles, MayRequire'd) -->
+    <li>mandrake.rm.flowworks</li>
+  </loadAfter>
+
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+</ModMetaData>
