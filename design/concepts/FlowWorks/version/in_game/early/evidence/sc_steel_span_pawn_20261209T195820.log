@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_steel_span_pawn_20261209T195820.json 
+[bridge split] 16.7 s wall: load 0.3 / ticks 0.7 / reads 1.5 / other 3.5 / outside calls 10.8 s

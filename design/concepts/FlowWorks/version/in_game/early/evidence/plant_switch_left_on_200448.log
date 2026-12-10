@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\early\evidence\plant_switch_left_on_200448.json AssertionError("rows not all PASS: [('SWO_all_off_no_work', 'FAIL'), ('SWO_defaults_restored', 'PASS'), ('SWO_no_new_error_line', 'PASS')]")
+[bridge split] 19.8 s wall: load 0.3 / ticks 4.3 / reads 1.2 / other 2.0 / outside calls 12.1 s

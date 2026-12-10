@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_lake_endless_20261209T202105.json 
+[bridge split] 23.6 s wall: load 0.6 / ticks 0.0 / reads 4.3 / other 2.2 / outside calls 16.5 s

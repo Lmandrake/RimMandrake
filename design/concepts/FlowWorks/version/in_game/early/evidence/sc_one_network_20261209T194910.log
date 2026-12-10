@@ -1,0 +1,4 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_one_network_20261209T194910.json 
+[bridge split] 33.3 s wall: load 0.3 / ticks 13.7 / reads 1.2 / other 4.0 / outside calls 14.1 s
+[bridge split] WARN 234 calls of jawa/mod_settings_fields (2.0 s): batch them
+[bridge split] WARN 100 calls of jawa/safe_advance (13.7 s): batch them

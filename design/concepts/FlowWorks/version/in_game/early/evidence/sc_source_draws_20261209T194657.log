@@ -1,0 +1,4 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_source_draws_20261209T194657.json 
+[bridge split] 23.8 s wall: load 0.4 / ticks 0.0 / reads 1.2 / other 4.5 / outside calls 17.7 s
+[bridge split] WARN 260 calls of jawa/flowworks_excavation_drive (1.6 s): batch them
+[bridge split] WARN 206 calls of jawa/static_call (1.2 s): batch them

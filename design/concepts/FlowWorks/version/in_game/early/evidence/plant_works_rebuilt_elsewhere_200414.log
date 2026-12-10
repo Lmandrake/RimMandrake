@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\early\evidence\plant_works_rebuilt_elsewhere_200414.json AssertionError("rows not all PASS: [('WRT_footprints_approved', 'FAIL'), ('WRT_labels_refurbished', 'PASS'), ('WRT_ports_per_rotation', 'PASS'), ('WRT_no_new_error_line', 'PASS')]")
+[bridge split] 15.4 s wall: load 0.3 / ticks 0.4 / reads 1.1 / other 2.2 / outside calls 11.4 s

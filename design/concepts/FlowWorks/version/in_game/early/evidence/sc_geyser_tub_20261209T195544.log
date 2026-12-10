@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_geyser_tub_20261209T195544.json 
+[bridge split] 17.7 s wall: load 0.3 / ticks 2.3 / reads 1.1 / other 2.1 / outside calls 11.9 s

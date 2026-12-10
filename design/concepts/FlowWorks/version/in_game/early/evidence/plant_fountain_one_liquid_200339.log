@@ -1,0 +1,5 @@
+FAIL design\concepts\FlowWorks\version\in_game\early\evidence\plant_fountain_one_liquid_200339.json AssertionError("rows not all PASS: [('FLQ_distinct_liquid_motion', 'FAIL'), ('FLQ_freeze_and_painted_fallback', 'PASS'), ('FLQ_no_new_error_line', 'PASS')]")
+[bridge split] 34.2 s wall: load 0.3 / ticks 14.4 / reads 1.6 / other 4.8 / outside calls 13.2 s
+[bridge split] WARN 126 calls of jawa/mod_settings_fields (0.8 s): batch them
+[bridge split] WARN 96 calls of rimbridge/list_logs (0.0 s): batch them
+[bridge split] WARN 79 calls of jawa/safe_advance (14.4 s): batch them

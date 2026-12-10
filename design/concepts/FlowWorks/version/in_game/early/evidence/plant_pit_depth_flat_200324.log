@@ -1,0 +1,3 @@
+FAIL design\concepts\FlowWorks\version\in_game\early\evidence\plant_pit_depth_flat_200324.json AssertionError("rows not all PASS: [('PDL_depth_monotonic', 'FAIL'), ('PDL_nested_equal_walls', 'PASS'), ('PDL_uniform_edge_line', 'PASS'), ('PDL_pawns_beside_and_trapped', 'PASS'), ('PDL_no_new_error_line', 'PASS')]")
+[bridge split] 15.1 s wall: load 0.3 / ticks 0.2 / reads 1.7 / other 2.7 / outside calls 10.2 s
+[bridge split] WARN 85 calls of jawa/flowworks_excavation_drive (0.6 s): batch them

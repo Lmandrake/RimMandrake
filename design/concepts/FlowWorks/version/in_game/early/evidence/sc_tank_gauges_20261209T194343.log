@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_tank_gauges_20261209T194343.json 
+[bridge split] 11.6 s wall: load 0.3 / ticks 0.3 / reads 0.6 / other 0.8 / outside calls 9.7 s

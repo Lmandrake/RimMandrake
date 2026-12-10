@@ -1,0 +1,5 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_fountain_liquids_20261209T195707.json 
+[bridge split] 33.4 s wall: load 0.3 / ticks 14.0 / reads 1.8 / other 5.7 / outside calls 11.6 s
+[bridge split] WARN 126 calls of jawa/mod_settings_fields (0.9 s): batch them
+[bridge split] WARN 96 calls of rimbridge/list_logs (0.0 s): batch them
+[bridge split] WARN 79 calls of jawa/safe_advance (14.0 s): batch them

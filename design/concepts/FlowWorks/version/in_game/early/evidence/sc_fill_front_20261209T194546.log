@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_fill_front_20261209T194546.json 
+[bridge split] 16.6 s wall: load 0.5 / ticks 0.0 / reads 1.6 / other 2.5 / outside calls 12.0 s

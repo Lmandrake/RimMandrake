@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\early\evidence\sc_two_liquids_one_network_20261209T194256.json 
+[bridge split] 11.0 s wall: load 0.3 / ticks 0.2 / reads 1.1 / other 0.8 / outside calls 8.6 s
