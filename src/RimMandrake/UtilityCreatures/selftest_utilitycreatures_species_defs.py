@@ -200,6 +200,29 @@ def main():
             cases += 1
             if len(hits) > 1:
                 bad.append(f"{dn} appears in {len(hits)} biome wildAnimals patches (one biome per animal): {hits}")
+    else:
+        biome_hits = {dn: [] for dn in SPECIES}
+
+    # 5. two_beasts / inv_two_new_species: each species lives wild in exactly ONE home biome, and that home is one of
+    #    our own BiomeDefs (biome_rulings.md: never point our own content at a donor def). In-game visit 1 of Stage 6
+    #    read no home at all for either species.
+    import re as _re
+    own_biomes = set()
+    for path in glob.glob(os.path.join(HERE, "..", "*", "Defs", "**", "*.xml"), recursive=True):
+        try:
+            for bd in ET.parse(path).getroot().iter("BiomeDef"):
+                if bd.findtext("defName"):
+                    own_biomes.add(bd.findtext("defName").strip())
+        except ET.ParseError:
+            continue
+    for dn, hits in biome_hits.items():
+        cases += 1
+        if len(hits) != 1:
+            bad.append(f"{dn} has {len(hits)} home biomes in wildAnimals patches; exactly one is owed: {hits}")
+            continue
+        m = _re.search(r'BiomeDef\[defName="([^"]+)"\]', hits[0][1])
+        if not m or m.group(1) not in own_biomes:
+            bad.append(f"{dn}'s home {hits[0][1]} is not one of our own BiomeDefs")
 
     print(f"METRICS[species_defs]: cases_read={cases} worst_faults={len(bad)} limit=0")
     for line in bad:
