@@ -19,6 +19,7 @@ import tempfile
 from unittest.mock import patch
 
 os.environ["RM_UNDER_SELFTEST"] = "1"
+os.environ.pop("RM_PICKED_ACCOUNT", None)  # a launching run's own pick refused these launches (see run_selftests.LAUNCH_PICK_VARS)
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.abspath(os.path.join(HERE, "..", "Utils"))
 for _p in (HERE, UTILS):
