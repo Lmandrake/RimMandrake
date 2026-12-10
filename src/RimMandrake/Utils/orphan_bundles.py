@@ -159,6 +159,11 @@ def judge(bundle, o):
     """-> ("LANDED" | "UNLANDED" | "UNJUDGED", why)."""
     names = set(os.listdir(bundle))
     known = set(DERIVED) | {"real.patch", "index.patch", "real_untracked.tar", "untracked.tar", "commits.bundle"}
+    # run_store writes an empty carry marker when commits.bundle holds recovery work.
+    marker = os.path.join(bundle, "carry")
+    if ("carry" in names and "commits.bundle" in names and not os.path.islink(marker)
+            and os.path.isfile(marker) and os.path.getsize(marker) == 0):
+        known.add("carry")
     other = sorted(names - known)
     for p in ("real.patch", "index.patch"):
         if p in names:

@@ -99,6 +99,12 @@ def main():
         bundle("5_only_ignored", real_patch="", real_untracked={"run.log": "x\n"})
         bundle("6_shard_commit", real_patch="", commits=os.path.join(td, "w.bundle"))
 
+        bundle("7_landed_carry", real_patch="", commits=os.path.join(td, "w.bundle"), carry="")
+        bundle("8_unlanded_carry", real_patch=unlanded_patch, commits=os.path.join(td, "w.bundle"), carry="")
+        bundle("9_missing_carry_bundle", carry="")
+        bundle("10_nonempty_carry", commits=os.path.join(td, "w.bundle"), carry="work")
+        bundle("11_unknown_member", extra="work")
+
         OB.REPO = c
         orig = OB.Origin()
         try:
@@ -106,12 +112,15 @@ def main():
         finally:
             orig.close()
         want = {"1_landed_then_edited": "LANDED", "2_never_landed": "UNLANDED", "3_untracked_on_origin": "LANDED",
-                "4_untracked_missing": "UNLANDED", "5_only_ignored": "LANDED", "6_shard_commit": "LANDED"}
+                "4_untracked_missing": "UNLANDED", "5_only_ignored": "LANDED", "6_shard_commit": "LANDED",
+                "7_landed_carry": "LANDED", "8_unlanded_carry": "UNLANDED",
+                "9_missing_carry_bundle": "UNJUDGED", "10_nonempty_carry": "UNJUDGED", "11_unknown_member": "UNJUDGED"}
         for n, v in want.items():
             check(got.get(n) == v, "%s -> %s (want %s)" % (n, got.get(n), v))
         OB.main(["prune", "--store", store, "--apply"])
         left = sorted(os.listdir(store))
-        check(left == ["2_never_landed", "4_untracked_missing"], "prune deletes only the landed bundles: %s" % left)
+        check(left == ["10_nonempty_carry", "11_unknown_member", "2_never_landed", "4_untracked_missing",
+                       "8_unlanded_carry", "9_missing_carry_bundle"], "prune deletes only the landed bundles: %s" % left)
     if FAILS:
         print("FAIL %d" % len(FAILS))
         return 1
