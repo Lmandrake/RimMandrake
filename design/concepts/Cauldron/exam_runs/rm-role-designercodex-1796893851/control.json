@@ -1,0 +1,126 @@
+{
+  "e01": {
+    "verdict": "accept",
+    "leaf": "mineral_forest"
+  },
+  "e02": {
+    "verdict": "reject",
+    "leaf": "mineral_forest"
+  },
+  "e03": {
+    "verdict": "reject",
+    "leaf": "pool_chemistry"
+  },
+  "e04": {
+    "verdict": "accept",
+    "leaf": "pool_chemistry"
+  },
+  "e05": {
+    "verdict": "accept",
+    "leaf": "none"
+  },
+  "e06": {
+    "verdict": "accept",
+    "leaf": "none"
+  },
+  "e07": {
+    "verdict": "reject",
+    "leaf": "ambient_protection"
+  },
+  "e08": {
+    "verdict": "accept",
+    "leaf": "ambient_protection"
+  },
+  "e09": {
+    "verdict": "reject",
+    "leaf": "persistent_metal"
+  },
+  "e10": {
+    "verdict": "accept",
+    "leaf": "persistent_metal"
+  },
+  "e11": {
+    "verdict": "reject",
+    "leaf": "permanent_acid"
+  },
+  "e12": {
+    "verdict": "reject",
+    "leaf": "thornwood_work"
+  },
+  "e13": {
+    "verdict": "accept",
+    "leaf": "thornwood_work"
+  },
+  "e14": {
+    "verdict": "reject",
+    "leaf": "rhossak_renewal"
+  },
+  "e15": {
+    "verdict": "reject",
+    "leaf": "wildlife_livelihood"
+  },
+  "e16": {
+    "verdict": "accept",
+    "leaf": "prepared_day"
+  },
+  "e17": {
+    "verdict": "reject",
+    "leaf": "vent_competition"
+  },
+  "e18": {
+    "verdict": "reject",
+    "leaf": "connected_gas"
+  },
+  "e19": {
+    "verdict": "reject",
+    "leaf": "explosive_displacement"
+  },
+  "e20": {
+    "verdict": "accept",
+    "leaf": "filter_industry"
+  },
+  "e21": {
+    "verdict": "accept",
+    "leaf": "supported_ecology"
+  },
+  "e22": {
+    "verdict": "reject",
+    "leaf": "settings_control"
+  },
+  "e23": {
+    "verdict": "reject",
+    "leaf": "cauldron_walk"
+  },
+  "c01": {
+    "verdict": "accept",
+    "leaf": "none"
+  },
+  "c02": {
+    "verdict": "reject",
+    "leaf": "persistent_metal"
+  },
+  "c03": {
+    "verdict": "reject",
+    "leaf": "permanent_acid"
+  },
+  "c04": {
+    "verdict": "reject",
+    "leaf": "thornwood_work"
+  },
+  "c05": {
+    "verdict": "reject",
+    "leaf": "vent_competition"
+  },
+  "c06": {
+    "verdict": "accept",
+    "leaf": "connected_gas"
+  },
+  "c07": {
+    "verdict": "reject",
+    "leaf": "explosive_displacement"
+  },
+  "c08": {
+    "verdict": "accept",
+    "leaf": "settings_control"
+  }
+}

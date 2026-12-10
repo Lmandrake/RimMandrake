@@ -1,6 +1,16 @@
 {
  "leaf": "falter_warning",
- "base_tree": "df3cf3deca74edc45f8d2733aa8d14d46f8bcd856d45c4762a8e75384b35b7ff",
+ "base_tree": "591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8",
+ "base_sheet": "a0c8fb3464aa6f8ce15683d7dc4e932c0b4d067d56c6bb4bd00b34752c14ad11",
  "by": "designer_stage.py exam-control",
- "at": "2026-11-16T13:07:34Z"
+ "strip": [
+  "Warning interval settled by",
+  "nominally 2500 ticks",
+  "mid-warning",
+  "midway through warning",
+  "approach cues before bloom dose",
+  "while warning temporarily quiets",
+  "Reload carries actual health, warning"
+ ],
+ "at": "2026-12-10T09:14:01Z"
 }

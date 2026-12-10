@@ -275,6 +275,16 @@
         "src/RimMandrake/rimflow/concept_floor.json",
         "design/specs/2026-11-21-guiding-principles/conversion_list.md"
       ]
+    },
+    {
+      "id": "d_stage4_exam_2026_12_10",
+      "speaker": "agent",
+      "text": "The retake planner called for a full exam because the earlier exam had no read map. Both independent Claude Opus Readers matched all 31 expected verdicts across 17 leaves, with zero accepts of core rejection cases and no Challenger misses. The program-generated control with the falter warning removed accepted e05 and c01, which both Readers rejected. The five helpers ran in fresh sessions and their usage was charged. The read map now covers all 31 cases. Runtime acceptance and first-touch certification remain pending.",
+      "source": [
+        "design/concepts/Cauldron/exam.json",
+        "design/concepts/Cauldron/exam_reads.json",
+        "design/concepts/Cauldron/exam_runs/rm-role-designercodex-1796893851/independence_audit.json"
+      ]
     }
   ],
   "asks": [

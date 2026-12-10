@@ -163,10 +163,45 @@
     "ref": "rm-coverage-criterion-cauldron-1794843525-reader",
     "stage": 5,
     "tokens": 159489
+   },
+   {
+    "at": "2026-12-10T09:15:06Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796893851:challenger:814a8093-186a-46d3-870b-fe5629fc67bb",
+    "stage": 4,
+    "tokens": 76201
+   },
+   {
+    "at": "2026-12-10T09:15:17Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796893851:examiner:89f2ff0c-26b2-4e4d-8afe-bb26873f5411",
+    "stage": 4,
+    "tokens": 86785
+   },
+   {
+    "at": "2026-12-10T09:15:41Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796893851:reader_one:a07cc13a-fdde-43de-914b-aa4343014bfa",
+    "stage": 4,
+    "tokens": 72215
+   },
+   {
+    "at": "2026-12-10T09:15:42Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796893851:reader_two:305338aa-d3a8-4449-8c3c-93048036632d",
+    "stage": 4,
+    "tokens": 72080
+   },
+   {
+    "at": "2026-12-10T09:15:46Z",
+    "kind": "helper",
+    "ref": "rm-role-designercodex-1796893851:control:c359a12d-f6a7-4bc0-a5cc-44426d7bf58b",
+    "stage": 4,
+    "tokens": 68684
    }
   ],
   "reserve": 60000,
-  "spent": 3532368
+  "spent": 3908333
  },
  "coverage_rounds": [
   {
@@ -624,6 +659,24 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1796891658: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T09:11:45Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796893851, stage 4, budget 407632"
+  },
+  {
+   "at": "2026-12-10T09:17:02Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796893851: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T09:17:02Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 31 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CAULDRON_DESIGNER_ON_CODEX_RANKED_SECOND",
@@ -860,6 +913,35 @@
    "run": "rm-role-designercodex-1796891658",
    "stage": 3,
    "summary": "Verified all eight blocking repairs from rm-coverage-judge-1794844087 and refreshed their claims in coverage_fixes.json. Restored planned owner review for prepared work and the short second-order walkthrough, completing seven owner-review holds. Carried the settled promises into seventeen six-part player bars, kept observer recovery as a regression check, pinned the current inherited floor and repaired a retired citation. Thirty-nine scenes and five showcases cover all sixty-seven mandatory inventory capabilities. The six advisory findings and existing owner rulings are preserved. Gate A and the scene, showcase and floor validators pass. Runtime evidence is unrun. The launcher advances to the independent exam on the current tree and sheet."
+  },
+  {
+   "at": "2026-12-10T09:17:01Z",
+   "inputs": {
+    "exam": "b8f8d5901d56907324f974530c0ebe620a9800c1ab93f512685aa50bc7fe1324",
+    "floor": "66359ed7392ca235e47204d7acf0624a637bf1e395cfa787ab7a9801777e82a9",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "0d9b9f345bd9417cf140faf8a80a8902aa5bd8b2c4f2f09dd31ba86fe3bde7f3",
+    "scenes": "126096f1894968539dada1ee97b7f906190f6cc2437884cfd413c6ebc56f79af",
+    "sheet": "a0c8fb3464aa6f8ce15683d7dc4e932c0b4d067d56c6bb4bd00b34752c14ad11",
+    "tree": "591884862d10d9d1bc89f3eeeeced3473cfd9a045818ebfaeae8bae3a1f22de8"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "5120cbd4eba30546ef7a8044884956bf00b2d9cf",
+    "floor": "5120cbd4eba30546ef7a8044884956bf00b2d9cf",
+    "root": "5120cbd4eba30546ef7a8044884956bf00b2d9cf",
+    "scenes": "5120cbd4eba30546ef7a8044884956bf00b2d9cf",
+    "sheet": "5120cbd4eba30546ef7a8044884956bf00b2d9cf",
+    "tree": "5120cbd4eba30546ef7a8044884956bf00b2d9cf"
+   },
+   "run": "rm-role-designercodex-1796893851",
+   "stage": 4,
+   "summary": "The Cauldron passed the full independent Claude Opus Cold Reader exam. Both Readers matched all 31 verdicts across 17 leaves. There were zero core false accepts and no Challenger misses. The program-generated control with the falter warning removed missed e05 and c01. All five helpers were charged and the scenario read map was recorded. Runtime acceptance and first-touch certification remain pending."
   }
  ],
  "runner": "codex",
@@ -966,10 +1048,18 @@
     "input_tokens": 2851682,
     "output_tokens": 18735
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796893851",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 1870392,
+    "output_tokens": 9536
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready"
 }

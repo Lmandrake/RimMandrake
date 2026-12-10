@@ -1,0 +1,30 @@
+{
+  "cwd": "/home/mandrake/rm/roles/DesignerCodex",
+  "args": [
+    "src/RimMandrake/Utils/claude_bounded.sh",
+    "-p",
+    "--model",
+    "opus",
+    "--effort",
+    "high",
+    "--output-format",
+    "json",
+    "--name",
+    "Designer exam helper: Control for Cauldron",
+    "--dangerously-skip-permissions",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--setting-sources",
+    "",
+    "--settings",
+    "{\"autoMemoryEnabled\":false,\"disableAllHooks\":true,\"claudeMdExcludes\":[\"**\"]}",
+    "--system-prompt",
+    "Use only the input and task in the supplied prompt. Return the requested JSON without extra prose.",
+    "--"
+  ],
+  "prompt": "control.brief.txt",
+  "brief_sha256": "af8094df2937ffea6eff42f87710cffdc9d5a50ea32c9ff20140aa66d9b60870",
+  "stdin": "/dev/null"
+}

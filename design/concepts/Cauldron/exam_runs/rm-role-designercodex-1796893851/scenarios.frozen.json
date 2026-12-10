@@ -1,0 +1,219 @@
+[
+  {
+    "id": "e01",
+    "text": "A player arrives at the untouched registered site at ordinary zoom. With labels hidden, a reader identifies mineral trunks and two distinct dark soils under dry lightning with zero precipitation. Nettles grow beside toxic water, and the flowers at stable vents differ from those at leaking vents.",
+    "expect": "accept: rainless mineral forest, distinct soils and vent/shore gardens readable on arrival",
+    "expect_source": "leaf:mineral_forest",
+    "by": "examiner"
+  },
+  {
+    "id": "e02",
+    "text": "During the site's dry storm weather, the precipitation readback is positive and rain falls visibly on the colony. At play zoom, both dark soils render as one indistinguishable ground colour.",
+    "expect": "reject: dry storm rains and soils merge",
+    "expect_source": "leaf:mineral_forest",
+    "by": "examiner"
+  },
+  {
+    "id": "e03",
+    "text": "A pump is placed on a green pool at the registered site. A pawn wading in the pool has its apparel damaged, but the connected storage tank reads fresh water as its stored liquid.",
+    "expect": "reject: hazardous pool becomes ordinary water at the transfer boundary",
+    "expect_source": "leaf:pool_chemistry",
+    "by": "examiner"
+  },
+  {
+    "id": "e04",
+    "text": "A pawn fills a vessel from a toxic pool near the terminator on the registered site. The liquid reads as the same toxic identity in the vessel, the storage tank and the treatment inlet. A clean water pool moved by identical jobs stays fresh.",
+    "expect": "accept: actual hazardous liquid keeps its identity into storage and treatment",
+    "expect_source": "leaf:pool_chemistry",
+    "by": "examiner"
+  },
+  {
+    "id": "e05",
+    "text": "At default warning duration, in uninterrupted play with weather scaling at its default, the vents falter and an awake idle eskith flock goes still 600 ticks before full bloom output. The first dose follows bloom onset. An exposed worker 40 cells from the nearest roof is ordered to shelter at the cue and takes metal dose in the open before arriving.",
+    "expect": "reject: warning far shorter than about one in-game hour, so the worker cannot reach shelter",
+    "expect_source": "leaf:falter_warning",
+    "by": "examiner"
+  },
+  {
+    "id": "e06",
+    "text": "At default duration, vent breathing drops and an awake idle eskith flock grows still about 2480 ticks before full bloom output. Asleep and owned natives are unaffected. An exposed worker walks under a roof before the first dose sample, which occurs only after bloom begins.",
+    "expect": "accept: visible cue gives about an hour of usable warning before dose",
+    "expect_source": "leaf:falter_warning",
+    "by": "examiner"
+  },
+  {
+    "id": "e07",
+    "text": "A worker wears a vexxith suit and helmet crafted through real bills and stands in the open through bloom. The gear keeps full item hit points. The worker's heavy-metal severity rises at the same rate as a matched unprotected worker.",
+    "expect": "reject: fully sealed worker takes ambient metal dose",
+    "expect_source": "leaf:ambient_protection",
+    "by": "examiner"
+  },
+  {
+    "id": "e08",
+    "text": "During ambient acid, a non-native visitor stays under reachable roofing and takes no new acid injury, while a matched exposed visitor is injured. Bare ordinary ship parts lose hit points while hull-lined parts stay intact. A newly crafted vexxith barrel carries acid water through the work.",
+    "expect": "accept: shelter and vexxith protection work where acid damages ordinary equipment",
+    "expect_source": "leaf:ambient_protection",
+    "by": "examiner"
+  },
+  {
+    "id": "e09",
+    "text": "A bloom-poisoned pawn is moved into shelter and receives only ordinary rest and care. No advanced purge bill is created. After 20 in-game days the heavy-metal severity has declined to zero and the condition is gone.",
+    "expect": "reject: metal clears on its own without advanced medicine",
+    "expect_source": "leaf:persistent_metal",
+    "by": "examiner"
+  },
+  {
+    "id": "e10",
+    "text": "After departure and reload, a pawn carries a low saved metal trace that is below the visible case level. The trace persists through ordinary care. The player queues the advanced purge through the normal medical interface. The operation completes, consumes advanced medicine and clears the trace.",
+    "expect": "accept: persists until a completed advanced purge clears it, including low saved traces",
+    "expect_source": "leaf:persistent_metal",
+    "by": "examiner"
+  },
+  {
+    "id": "e11",
+    "text": "A worker takes a recorded ambient acid burn to the face and eyes. After ordinary wound care, all injuries have healed, no scar remains and sight capacity matches the worker's baseline.",
+    "expect": "reject: all acid effects heal away normally",
+    "expect_source": "leaf:permanent_acid",
+    "by": "examiner"
+  },
+  {
+    "id": "e12",
+    "text": "A worker completes a slow ordinary harvest of a mature thornwood that has installed flecks and a high assay. The output area receives wood but no steel.",
+    "expect": "reject: completed thornwood harvest pays no metal",
+    "expect_source": "leaf:thornwood_work",
+    "by": "examiner"
+  },
+  {
+    "id": "e13",
+    "text": "A mature thornwood takes sustained outdoor work and pays wood plus 3 steel. An eligible younger tree with a lighter fleck pays wood plus 1 steel, matching its inspection estimate. Both output areas started with zero stock.",
+    "expect": "accept: growth- and assay-scaled metal from completed slow harvest",
+    "expect_source": "leaf:thornwood_work",
+    "by": "examiner"
+  },
+  {
+    "id": "e14",
+    "text": "Over several nights, seed-bearing rhossak sleep beside their bound thornwood in a cleared pen and leave no new plants. Meanwhile, a seedless galled group in a matched pen leaves new seedlings near its sleep spot.",
+    "expect": "reject: galled animals seed while ordinary rhossak do not",
+    "expect_source": "leaf:rhossak_renewal",
+    "by": "examiner"
+  },
+  {
+    "id": "e15",
+    "text": "A colonist shoots a floating suush with a rifle. It dies and drops a corpse. No toxic gas cells appear, no blast is registered and nearby bystanders take no effect.",
+    "expect": "reject: shot suush dies without a toxic burst",
+    "expect_source": "leaf:wildlife_livelihood",
+    "by": "examiner"
+  },
+  {
+    "id": "e16",
+    "text": "In a compressed bloom, two workers with full gear and one roof complete real harvest, hauling and filter orders with no new ambient injury, and the stock changes match the completed jobs. A bare worker in the open takes dose. A protected cook makes and eats a meal from colony stock. A wild drinker damages an ordinary tap but not the lined tap in the other arm.",
+    "expect": "accept: prepared work continues through bloom while exposure and competition still matter",
+    "expect_source": "leaf:prepared_day",
+    "by": "examiner"
+  },
+  {
+    "id": "e17",
+    "text": "A fire warden vexxiss is on a retaliation melee attack against a hostile original igniter. The player turns warden off, and no new warden jobs appear. The existing melee attack still lands two more hits after the next job update.",
+    "expect": "reject: toggle does not stop the active retaliation",
+    "expect_source": "leaf:vent_competition",
+    "by": "examiner"
+  },
+  {
+    "id": "e18",
+    "text": "One spark ignites a thick connected vent-gas lane that runs over bare ground and then water. The flame front burns across the ground and stops at the first water cell. Unburned gas remains over the water.",
+    "expect": "reject: connected burn stops at the first water cell",
+    "expect_source": "leaf:connected_gas",
+    "by": "examiner"
+  },
+  {
+    "id": "e19",
+    "text": "With ExplosiveKnockback loaded, ignited vent gas produces a large burst graphic. Every identified eligible loose good near the clump keeps its position, id and stack.",
+    "expect": "reject: dramatic blast throws none of the eligible goods",
+    "expect_source": "leaf:explosive_displacement",
+    "by": "examiner"
+  },
+  {
+    "id": "e20",
+    "text": "A colonist studies the natural corroded rig, ordinary research unlocks the Filter-Works and it is built normally. With power and cartridges, a batch turns tank condensate into reagent. A detox batch interrupted by a power loss resumes with its acid input accounted for, outputs fresh water and leaves the remaining stock traceable.",
+    "expect": "accept: discovered powered cartridge industry produces reagent and fresh water",
+    "expect_source": "leaf:filter_industry",
+    "by": "examiner"
+  },
+  {
+    "id": "e21",
+    "text": "The game runs on a supported mod list without Utinni. The base cast spawns and behaves normally. A loaded AcousticScanner, used in the field, reports local vents, listening fauna, resin and hidden cavities through its own readings.",
+    "expect": "accept: base cast and scanner consumer work in their supported context",
+    "expect_source": "leaf:supported_ecology",
+    "by": "examiner"
+  },
+  {
+    "id": "e22",
+    "text": "The player turns all optional Cauldron effects off and reloads. The previously filled acid-water tanks are empty, and a pawn who had heavy-metal poisoning no longer has it.",
+    "expect": "reject: all-off erases stored liquid and cures lasting harm",
+    "expect_source": "leaf:settings_control",
+    "by": "examiner"
+  },
+  {
+    "id": "e23",
+    "text": "The player saves mid-warning with a banked tap, a bound grove and an injured worker, then reloads. The tap bank reads zero, the rhossak have no bound trees and the worker's injury is gone.",
+    "expect": "reject: reload loses fluids, grove binding and health",
+    "expect_source": "leaf:cauldron_walk",
+    "by": "examiner"
+  },
+  {
+    "id": "c01",
+    "text": "Ordinary colony play at default bloom duration with the bloom warning letter turned off. The weather-scaling setting is untouched, and the watched vent is uncapped, unsuppressed and fully recovered. No gas fire or other event is running. An awake, idle wild eskith flock forages nearby. A worker is hauling in the open, 40 cells from the nearest roof. Tick-stamped reads show vent output staying at full breathing, and the flock keeps foraging and moving normally until full bloom output begins. No lull or stilling appears at any point before bloom. The worker's first metal dose lands at bloom onset while the worker is still walking toward the roof. With the letter turned on in a restored arm, the letter arrives about 2500 ticks before bloom.",
+    "expect": "reject: with the letter off there is no physical vent or flock cue, so the player cannot get the worker under a roof before exposure",
+    "expect_source": "leaf:falter_warning",
+    "by": "challenger"
+  },
+  {
+    "id": "c02",
+    "text": "A worker picks up a low heavy-metal load during one bloom, and the colony then leaves the Cauldron. After a reload the trace is still present in the save and shows no visible symptoms. The player opens the worker's medical tab with advanced medicine in stock, but the advanced purge operation is not offered. It only becomes available after a later bloom raises the load to a visible case. Over the waiting period the trace neither decays nor clears.",
+    "expect": "reject: a saved low trace cannot be purged through the ordinary medical interface even though advanced medicine is available",
+    "expect_source": "leaf:persistent_metal",
+    "by": "challenger"
+  },
+  {
+    "id": "c03",
+    "text": "During ambient acid, a nonimmune worker takes an acid burn that is traced to the acid source and lands on the face and an eye. After normal wound care and a reload, the Health tab still lists a facial scar and the worker carries a disfigured mood penalty. However, the eye injury is gone and the worker's sight capacity reads 100%, the same as their pre-exposure baseline. A matched protected worker received no acid injury.",
+    "expect": "reject: the sensory damage healed back to its original capacity, so only the disfigurement remained permanent",
+    "expect_source": "leaf:permanent_acid",
+    "by": "challenger"
+  },
+  {
+    "id": "c04",
+    "text": "The output area starts empty of wood and steel. A worker completes ordinary outdoor harvesting on two eligible twisting thornwood trees. The mature tree has a heavy fleck grade and the younger one a light fleck grade. Before harvest, the inspection predicts more metal from the mature tree and a smaller amount from the younger one. The mature harvest takes longer and pays 40 wood and 18 steel. The younger harvest pays 22 wood and also 18 steel.",
+    "expect": "reject: the metal return did not scale with growth and did not match the smaller amount the inspection predicted",
+    "expect_source": "leaf:thornwood_work",
+    "by": "challenger"
+  },
+  {
+    "id": "c05",
+    "text": "A wild vexxiss warden is chasing the hostile raider who started a fire, which is recorded as the original igniter. The warden is midway through an attack job against that raider, and the attack is not finished. The player pauses and turns the warden setting off. No new warden jobs start afterward. However, the existing attack continues past the next pawn job update and lands two more hits. It ends only when the raider is downed. A matched arm with the warden setting left on behaves the same way.",
+    "expect": "reject: turning the warden off did not cancel the active retaliation before another hit, and its ending came from the target being downed",
+    "expect_source": "leaf:vent_competition",
+    "by": "challenger"
+  },
+  {
+    "id": "c06",
+    "text": "Thick connected vent gas lies in separate lanes over bare ground and over water. The setup also has a maintained empty gap, a sealed straight wall and a sealed diagonal wall corner. A single tracked spark is struck on ground. Flame spreads cell by cell across the water lane and leaves toxic smoke behind. The player saves and reloads mid-burn. The front resumes from where it was, and the original igniter is still recorded. The fire keeps advancing after the fuel-less ground fire expires. It stops at the gap and at both sealed barriers. Other gases already on the map keep their own amounts throughout.",
+    "expect": "accept: one spark carried a connected burn across water and through reload, left toxic smoke, and stopped at gaps and sealed barriers",
+    "expect_source": "leaf:connected_gas",
+    "by": "challenger"
+  },
+  {
+    "id": "c07",
+    "text": "ExplosiveKnockback is loaded, and steel and medicine stacks with recorded ids sit beside a vent gas clump. Ignition produces a large visible burst. The original stacks disappear from their cells. Stacks of the same type and count then appear four to six cells farther out, but they carry new ids. Some of the original stacks are logged as destroyed. A knockback-off arm burns without any items appearing elsewhere.",
+    "expect": "reject: the goods were destroyed and respawned rather than thrown, so no eligible goods were actually displaced",
+    "expect_source": "leaf:explosive_displacement",
+    "by": "challenger"
+  },
+  {
+    "id": "c08",
+    "text": "Before saving, the player changes the vent drinking setting. After reload, the player finds that setting still changed in Mod Settings. Drinking stops at once and resumes when the setting is switched back, which matches the menu's live-timing label. A startup option's menu label says it applies after restart, and it does change behavior after the restart. The player then switches all optional effects off. A tank still holds its 400 L of toxic water, and a poisoned pawn keeps the same metal severity. Both are still there after re-enabling the effects.",
+    "expect": "accept: settings persist, apply at their stated time, and all-off keeps stored liquid and lasting harm",
+    "expect_source": "leaf:settings_control",
+    "by": "challenger"
+  }
+]

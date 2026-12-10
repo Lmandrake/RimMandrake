@@ -1,0 +1,6 @@
+{
+  "run": "rm-role-designercodex-1796893851",
+  "stage": 4,
+  "outcome": "done",
+  "summary": "The Cauldron passed the full independent Claude Opus Cold Reader exam. Both Readers matched all 31 verdicts across 17 leaves. There were zero core false accepts and no Challenger misses. The program-generated control with the falter warning removed missed e05 and c01. All five helpers were charged and the scenario read map was recorded. Runtime acceptance and first-touch certification remain pending."
+}

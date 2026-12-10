@@ -1,0 +1,1129 @@
+Read the supplied Cauldron design and assess concrete hypothetical play. Evaluate the promise each situation exercises, assuming unrelated behavior is satisfactory. A refusal requires a broken stated promise, a check that would let its broken implementation pass, or faulty proof of that promise. Surface polish is advisory and adds no refusal. Stop after completing the requested set. Return only the requested JSON. Use only the enclosed input and make no tool calls. Never background any command you run; never end your turn to wait.
+For each situation, give accept if the described outcome fits the supplied design and reject if it breaks a relevant binding requirement or fails an explicitly identified acceptance check. If no supplied requirement rules the outcome out, accept. Consider only what is described, and assume unrelated behavior is satisfactory. Base your classification on the supplied design, including the player promise, examples and acceptance details as applicable. A scenario describes hypothetical play or evidence, so assess what it says, not the build's current proof status. Return a single JSON object keyed by case id with entries {"verdict":"accept or reject","leaf":"ID of a leaf relied upon or none if no leaf applies"}. Do not declare your role. Classify every case once.
+
+<sheet.md>
+# Cauldron
+
+## his words
+
+- 2026-11-11, OWNER:1794373071501926623: "1:2 heavy metal poisoning requires advanced medicine to purge, never on its own. Acid disfigures and harms sensory organs permanently. 2:1 absolutely it should be dramatic and should blow back items like an explosion (see mod that throws things away with explosions, our own mod design... let's do Designer on that next) 3:1"
+
+## does
+
+- [leaf:mineral_forest] On arrival the player sees a rainless mineral forest with distinguishable dark soils, readable dry weather and gardens shaped by vents and dangerous shores.
+- [leaf:pool_chemistry] The player can recognize dangerous site pools and carry or pump their actual hazardous liquid into storage and treatment.
+- [leaf:ambient_protection] The player can shelter or seal workers against ambient bloom and acid and can use normally built or crafted vexxith doors, containers, gear and ship protection where acid would damage ordinary equipment.
+- [leaf:persistent_metal] The player sees heavy-metal poisoning persist after leaving exposure until a completed advanced medical purge clears it.
+- [leaf:permanent_acid] The player can see acid leave permanent disfigurement and sensory-organ damage after ordinary healing.
+- [leaf:thornwood_work] The player can choose thornwood by growth, assay and installed flecks and earn wood and growth-scaled metal from slow completed harvesting.
+- [leaf:rhossak_renewal] The player can see rhossak bind to thornwood and renew the grove through rest and gathering, while bound seedless galled animals provide edible galls.
+- [leaf:wildlife_livelihood] The player can obtain useful food and material from mineral flora and fauna through ordinary work and encounter the distinct dangers of handling them.
+- [leaf:vent_competition] The player can manage wild vexxiss drinking and prying at vents, read their tracks, water poisoning and fire response, and obtain vexxith through tame shearing, with separate controls that stop active drinking or retaliation.
+- [leaf:connected_gas] From one spark the player sees connected vent gas burn across ground and water and leave toxic smoke, with clear gaps and sealed barriers stopping the flame.
+- [leaf:explosive_displacement] The player sees ignited vent gas burst dramatically and throw nearby goods through ExplosiveKnockback.
+- [leaf:filter_industry] The player studies the corroded rig and researches powered, cartridge-fed Filter-Works that turn tapped condensate into useful reagent and dangerous water into fresh water.
+- [leaf:supported_ecology] In their supported contexts the player encounters the neighbouring and Utinni cast, floating suush, Oomo meditation and lore, scanner readings, stalled terminator growth and the Scarlands aerosol response.
+- [leaf:settings_control] The player can find and use persistent feature settings, see when changes apply and toggle optional effects without losing saved stock or curing lasting harm.
+- [leaf:prepared_day] With shelter, gear and real supplies, the player can keep ordinary food, forestry, hauling and water work going through bloom while exposure and wild vent competition still require choices.
+- [leaf:cauldron_walk] The player can reload midway through Cauldron work, repeat the core work and change its order while keeping saved health, fluids, vents, grove binding and discovery.
+
+## does not
+
+- [floor:worldgen] Add world creation or new placement requirements; the inherited worker receives only an isolated legacy check.
+- [floor:multiplayer] Promise multiplayer support.
+- [floor:flight] Review visible aerial motion unattended.
+
+## waived
+
+- None.
+
+## open
+
+- The separate age-based trunk scab and crystal-fan coat is absent and unopened. Its retained exploration and independent build item do not accept or reject the mineral forest or thornwood work; installed assay flecks remain required.
+- No core design question remains. Construction and unrun proof gaps remain in the plan and named scenes; settled requirements have not been declared implemented.
+
+## delegated
+
+- Adopted root: record d_stage1_root, CONDUCTOR:1794804951784038130, evidence-for-ask. The exact text is in root.md.
+- Flagship prepared_livelihood: record d_flagship_prepared_livelihood, CONDUCTOR:1794817206876916259, evidence-for-ask.
+- Agent-derived acceptance scenes, supporting coverage and construction order implement the settled direction. No new owner words, waiver, signature or first-touch certification is supplied.
+
+## pruning
+
+- mineral_forest: Reject on this alone because the adopted root depends on the forest, rainless sky and dangerous chemistry being apparent during play. Sources: CONDUCTOR:1794804951784038130; OWNER:1792370870264139349; OWNER:1792525010750756319.
+- pool_chemistry: Reject on this alone because the adopted root depends on the forest, rainless sky and dangerous chemistry being apparent during play. Sources: OWNER:1793251119194850898.
+- ambient_protection: Reject on this alone because dependable preparation and useful protective material are part of the adopted root and the successful-day answer. Sources: CONDUCTOR:1794804951784038130; record d_stage2_protection_routes.
+- persistent_metal: Reject on this alone because the owner explicitly requires advanced medicine and rules out self-clearance. Sources: OWNER:1794373071501926623.
+- permanent_acid: Reject on this alone because permanent disfigurement and sensory harm are explicit owner words. Sources: OWNER:1794373071501926623.
+- thornwood_work: Reject on this alone because the root makes exposed forestry one of the reasons to stay in the Cauldron. Sources: CONDUCTOR:1794804951784038130; record edge_forestry.
+- rhossak_renewal: Reject on this alone because binding is the owner mechanic and renewing rhossak are named in the root. Existing sprouting, rooting and galls remain in the inventory. Sources: OWNER:1792460018243907000.
+- wildlife_livelihood: Reject on this alone because wildlife danger, food, protective supply and vent competition are core parts of the root and the settlement answer. Sources: CONDUCTOR:1794804951784038130; record edge_wildlife.
+- vent_competition: Reject on this alone because wildlife danger, food, protective supply and vent competition are core parts of the root and the settlement answer. Sources: CONDUCTOR:1794804951784038130; record edge_wildlife.
+- connected_gas: Reject on this alone because connected over-water burning and explosive item displacement are explicit owner rulings. Sources: OWNER:1794373071501926623; OWNER:1792114302644040420.
+- explosive_displacement: Reject on this alone because connected over-water burning and explosive item displacement are explicit owner rulings. Sources: OWNER:1794373071501926623; OWNER:1794468874358971350.
+- filter_industry: Reject on this alone because filter-Works is owner-kept and dependable useful production is the successful-settlement answer. Sources: OWNER:1792111463695647001; CONDUCTOR:1794804951784038130.
+- settings_control: Reject on this alone because working feature control is a standing shipping requirement and manageable daily work belongs to the root. Sources: record edge_settings; inherited mod_settings floor.
+- prepared_day: Reject on this alone because working feature control is a standing shipping requirement and manageable daily work belongs to the root. Sources: OWNER:1794373071501926623; CONDUCTOR:1794804951784038130.
+- cauldron_walk: Reject if saved work cannot be resumed or repeated because dependable livelihood must survive ordinary saving and reordered play. Sources: CONDUCTOR:1794804951784038130; designer_write.md walk requirement.
+- supported_ecology: Preserve existing supported cast, shrine and service consumers because their in-play roles support the adopted living mineral forest; provider absence does not waive a loaded-provider test. Sources: record inventory shared_cast, campaign_cast, oomo_shrine, suush_flight, scanner_payload, growth_stalled, aerosol_neighbour; record d_stage2_scope_pruning.
+</sheet.md>
+
+<tree.json>
+{
+ "schema_version": 1,
+ "subject": "Cauldron",
+ "kind": "mod",
+ "authored_by": "concept",
+ "root_ref": "design/concepts/Cauldron/root.md#north-star",
+ "root_state": "VALIDATED",
+ "root_hash": "3e92b600dcb4f4889a522c7239974de04e8631165c198631fa72724a299cfa21",
+ "floor": {
+  "ref": "concept_floor.json",
+  "hash": "3053b1eea852cb0c02d2e76f2fe505856aaea0c17498cbeaa151d468cf8ea137",
+  "off": []
+ },
+ "exam_waived": null,
+ "waived": [],
+ "advisory": [
+  "All scene observations are proposed and unrun; source presence and historical scoped passes are not current acceptance.",
+  "Inherited numeric floor lines stay advisory. A measured failure determines whether calibration is owed.",
+  "The adopted root and flagship have separate authenticated Evidence-for-Ask delegations. No waiver or owner first-touch certification is asserted.",
+  "The additive trunk coat remains an absent, unopened independent design/build dependency. trunk_coat_check is exploration and never accepts or rejects a core leaf. Supported cast and integration scenes preserve current ownership and guards."
+ ],
+ "leaves": [
+  {
+   "id": "mineral_forest",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "On arrival the player sees a rainless mineral forest with distinguishable dark soils, readable dry weather and gardens shaped by vents and dangerous shores.",
+   "meant": {
+    "intent": "Make the intact place recognizable on arrival and make vent and shore chemistry visible in what grows.",
+    "source": "delegated: CONDUCTOR:1794804951784038130 with OWNER:1792370870264139349 and OWNER:1792525010750756319",
+    "figurative": []
+   },
+   "accept": [
+    "At ordinary zoom mineral bodies and two dark soil types are readable beneath dry lightning, with nettles beside toxic water and different flowers at stable and leaking vents.",
+    "A sheltered arrival in vapour still reads as the mineral forest before lightning starts, and a later visit finds the remembered blowout ring near its source."
+   ],
+   "reject": [
+    "A cleared hand-painted display pad is called a natural site",
+    "Labels identify species while their silhouettes and chemistry remain generic",
+    "The natural forest reads as ordinary vegetation in generic fog, the soils merge or a supposed dry storm rains."
+   ],
+   "lazy": "A cleared hand-painted display pad is called a natural site",
+   "range": {
+    "varies": "arrival_identity and weather_gardens observe an untouched registered site before any pad clearing; compare the five declared weather groups, both soils and current plant/animal roster at play zoom and selected close views. Capture dew and fleck transitions independently of camera remeshing. mapgen_vents_gardens separately checks safe arrival among natural separated vents, mixed vent states and remembered blowout, shore gardens, state-keyed rings, protected vegetation and idempotent vent generation on a disposable local fixture; it creates no world.",
+    "left_out": "The absent age-based trunk coat and variants added later."
+   },
+   "sees": {
+    "instrument": "Fresh in-game views and a reader description before labels, paired with resolved terrain/weather identities, precipitation values, roster and light-growth readbacks. Appearance remains a visual judgement. Owner review uses the arrival_identity keeper and replay checkpoint.",
+    "start": "arrival_identity. Read the registered saved-site terrain, pools, vents, flora and fauna before any clearing. Both soil defs and current native/patch rosters resolve.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Show a labelled reject image of an ordinary forest under grey fog at matched zoom; temporarily hide labels in both views. Expected: The reader identifies the reject as failing mineral identity; labels alone cannot rescue it. This distinguishes A prepared exhibit or renamed ordinary vegetation standing in for the natural biome.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "weather",
+    "local ecology",
+    "vent state",
+    "liquid identity"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "owner_part": "yes: inspect the forest at play zoom, the soils and rainless sky",
+   "experience": "On arrival the player sees a rainless mineral forest with distinguishable dark soils, readable dry weather and gardens shaped by vents and dangerous shores."
+  },
+  {
+   "id": "pool_chemistry",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can recognize dangerous site pools and carry or pump their actual hazardous liquid into storage and treatment.",
+   "meant": {
+    "intent": "Give actual pools dangerous liquids whose identity survives ordinary handling.",
+    "source": "OWNER:1793251119194850898",
+    "figurative": []
+   },
+   "accept": [
+    "A pawn fills from a toxic pool and the fluid retains its identity from terrain to the treatment inlet.",
+    "A pump transfers acid water without a hand-filled bottle, and contact and the stored liquid agree with the source."
+   ],
+   "reject": [
+    "A green pool damages apparel but its pump outputs fresh water",
+    "Scratch terrain painted toxic is presented as proof of the painted campaign location",
+    "A hazardous site pool becomes ordinary water at a transfer boundary or the intended toxic pools cannot be found."
+   ],
+   "lazy": "A green pool damages apparel but its pump outputs fresh water",
+   "range": {
+    "varies": "pool_identity follows an actual registered-site pool and a vexxiss-converted pool through terrain-to-liquid-to-fluid identity, normal fill, pumping, contact and input to water_works. A clean-water control follows the same route. Authored location delivery remains distinguished from arranged fixtures.",
+    "left_out": "Arranged pools as proof of campaign placement."
+   },
+   "sees": {
+    "instrument": "Record site tile/location and selected cells, terrain, LiquidDef, LiquidBody/Fluid identity, component/stack contents and attributable health or item effects. Measure liters and toxicity before and after transfer.",
+    "start": "pool_identity. Locate the intended toxic pools near the terminator on the painted/delivered world using the registered site and location evidence. Read selected terrain, LiquidDef, fluid/body identity and components. A scratch fixture is labelled separately.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "A clean named water terrain is transferred by identical jobs; a protected-material contact lane receives the same dangerous liquid. Expected: Clean transfer remains fresh; protected-item contrast follows actual immunity; the dangerous input is never certified using a clean-output fixture. This distinguishes Terrain colour, compatibility apparel damage or hand-filled tanks standing in for actual pool binding.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "liquid identity",
+    "material protection",
+    "industry"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player can recognize dangerous site pools and carry or pump their actual hazardous liquid into storage and treatment."
+  },
+  {
+   "id": "ambient_protection",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can shelter or seal workers against ambient bloom and acid and can use normally built or crafted vexxith doors, containers, gear and ship protection where acid would damage ordinary equipment.",
+   "meant": {
+    "intent": "Shelter and a functioning seal should protect bodies, while worked vexxith should earn its value in ordinary protective uses.",
+    "source": "delegated: CONDUCTOR:1794804951784038130 and record d_stage2_protection_routes with ITEM:VEXXITH_USES_1",
+    "figurative": []
+   },
+   "accept": [
+    "A worker in a crafted complete set keeps starting health while a matched exposed eligible body takes dose, and a newly crafted container carries its liquid through the acid work.",
+    "A visitor shelters under reachable roofing through ambient acid while exposed ordinary ship parts wear and the protected parts stay sound."
+   ],
+   "reject": [
+    "Acid-proof clothing keeps item hit points while its wearer accumulates metal",
+    "No exposure sample occurs and all equipment passes",
+    "A fully sealed worker takes ambient metal dose or acid injury, or roof protection works for only one claimed ambient route."
+   ],
+   "lazy": "Acid-proof clothing keeps item hit points while its wearer accumulates metal",
+   "range": {
+    "varies": "ambient_routes independently exercises bloom and ambient acid with exposed, roofed, full vexxith set, suit-only and helmet-only workers, native/non-native controls and actual exposure opportunities. material_routes separately tests immunity of things, containers, gates, lined machines and ship lining. Read full worn stats and near/far, capped/uncapped vent dose. material_routes normally constructs and opens the plate-only door, crafts the dedicated bottle/bucket/barrel and suit/helmet through real bills, then uses their outputs. ambient_routes includes exposed and protected player, visitor and hostile non-player bodies; faction alone grants no ambient-acid exemption.",
+    "left_out": "Treating direct contact or combat as covered by ambient sealing, or pinning insulation and wear figures as experience bars."
+   },
+   "sees": {
+    "instrument": "Worn sealing/resistance stats, body health and item HP independently; positive exposed dose/damage in each arm; material AcidBurn and guarded BloomAcid controls; never infer wearer protection from item survival. Owner review uses the ambient_routes keeper and replay checkpoint. Compare matched exposed ship parts under real ambient wear, protected with hull lining or vexxith against ordinary bare parts. Run normal door placement, passage and container and gear bills in material_routes.",
+    "start": "ambient_routes. Healthy matched ordinary bodies with actual worn stats: exposed, roofed, full suit/helmet, suit-only and helmet-only, plus native/non-native pairs. All relevant exposure timers are due and read, no health immunity harness. For the independent ambient-acid arm include a healthy non-native non-player visitor, a hostile non-player subject and a player colonist with matched exposed bodies, plus roofed/sealed counterparts. Record factions, opt-in Cauldron context and due acid sampling; faction alone supplies no immunity. The full-set acquisition branch uses material_routes' normally crafted suit and helmet.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Independently disable bloom exposure, acid air and local-dose scaling; retain an exposed positive control for each enabled route. Exposed visitor/hostile counterparts with acid air off, then roofed or fully sealed with acid air on. Expected: Disabled route adds no new effect; unrelated effects remain readable. An untriggered timer or item-only survival is UNMEASURED for wearer protection. No new ambient acid injury in the disabled, roofed or functioning-full-seal counterparts; faction is not the explanation for protection. This distinguishes No exposure opportunity, different resistance stats or acid-proof item HP mistaken for bodily protection.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "weather",
+    "vent state",
+    "exposure",
+    "material protection",
+    "liquid identity",
+    "saved continuation"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "owner_part": "yes: inspect exposed, roofed and sealed workers",
+   "experience": "The player can shelter or seal workers against ambient bloom and acid and can use normally built or crafted vexxith doors, containers, gear and ship protection where acid would damage ordinary equipment."
+  },
+  {
+   "id": "persistent_metal",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player sees heavy-metal poisoning persist after leaving exposure until a completed advanced medical purge clears it.",
+   "meant": {
+    "intent": "Make metal burden persist until advanced treatment succeeds, including saved low traces.",
+    "source": "OWNER:1794373071501926623",
+    "figurative": []
+   },
+   "accept": [
+    "A sick pawn remains poisoned through shelter and ordinary treatment, then recovers after the advanced operation uses its medicine.",
+    "A saved trace remains eligible for the same procedure after departure and reload even before it becomes a visible case."
+   ],
+   "reject": [
+    "A very slow natural decay is labelled permanent",
+    "Debug hediff removal is shown as a medical purge",
+    "The bill only accepts visible load and strands saved low traces",
+    "Metal clears on its own after exposure, or the ordinary medical interface cannot purge a low saved trace with advanced medicine."
+   ],
+   "lazy": "A very slow natural decay is labelled permanent",
+   "range": {
+    "varies": "metal_purge creates load through actual bloom, then compares shelter and ordinary care, departure/reload, existing low saved trace, an unavailable-ingredient bill, interrupted/failed operation and completed advanced treatment. Exact advanced medicine grade, ingredient counts and work/skill values are recorded construction tuning before acceptance.",
+    "left_out": "Tuning treatment quantities, skill and work values."
+   },
+   "sees": {
+    "instrument": "Read per-pawn hediff severity before/after positive time and care, location and reload; observe real bill/job and ingredient deltas and successful removal. No debug removal or protected health actors in the treatment scene.",
+    "start": "metal_purge. At least one actual bloom-exposed ordinary worker and independent low-severity trace on a compatible prior save are recorded; ordinary and advanced medical supplies separately counted.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Matched no-advanced-medicine/ordinary-care subject and noncompleted treatment, plus unexposed healthy worker. Expected: Ordinary time/care cannot purge; unavailable bill cannot complete; healthy control does not gain load from staging. This distinguishes Reduced natural decay, debug removal, visible-only treatment or off-map hediff reset called lasting poisoning.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "exposure",
+    "saved continuation",
+    "work and supply"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player sees heavy-metal poisoning persist after leaving exposure until a completed advanced medical purge clears it."
+  },
+  {
+   "id": "permanent_acid",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can see acid leave permanent disfigurement and sensory-organ damage after ordinary healing.",
+   "meant": {
+    "intent": "Let a real acid injury have a permanent personal cost after ordinary healing.",
+    "source": "OWNER:1794373071501926623",
+    "figurative": []
+   },
+   "accept": [
+    "A recorded acid burn leaves a lasting facial scar and an attributable sensory injury remains after normal wound care.",
+    "A reloaded survivor shows persistent sensory loss from the acid even after transient wounds have cleared."
+   ],
+   "reject": [
+    "A cosmetic scar label leaves all health and senses unchanged",
+    "A debug-added permanent injury is attributed to the ambient acid",
+    "Temporary limb pain is offered as sensory loss",
+    "All acid effects heal away normally, or a supposed permanent sensory injury restores the original capacity."
+   ],
+   "lazy": "A cosmetic scar label leaves all health and senses unchanged",
+   "range": {
+    "varies": "acid_injuries obtains independent acid-caused disfiguring and sensory cases from the implemented ambient/contact source, records actual affected parts and injury causation, then observes ordinary wound healing and reload. Protected exposure and otherwise matched ordinary-healing controls distinguish permanence. Exceptional healing and part replacement retain their existing rules.",
+    "left_out": "Changing exceptional healing or part-replacement rules."
+   },
+   "sees": {
+    "instrument": "Record actual DamageInfo cause, part, GetsPermanent or enduring part loss, Health UI, disfigurement and capacity baseline/delta after ordinary healing and reload; a finite batch demonstrates possibility without inventing an owner rate.",
+    "start": "acid_injuries. Matched nonimmune workers have baseline body parts, capacities and disfigurement; protected control receives the same actual acid opportunity. Damage tracing is active.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Protected acid exposure and a matched ordinarily healable nonacid injury through the same recovery window. Expected: Protected arm avoids its protected route; ordinary wound recovers while established acid consequence remains; no pre-existing scar is counted. This distinguishes Cosmetic labels, temporary pain or harness-added permanent injuries certify the bodily consequence.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "exposure",
+    "saved continuation",
+    "work and supply"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player can see acid leave permanent disfigurement and sensory-organ damage after ordinary healing."
+  },
+  {
+   "id": "thornwood_work",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can choose thornwood by growth, assay and installed flecks and earn wood and growth-scaled metal from slow completed harvesting.",
+   "meant": {
+    "intent": "Make the assay a trustworthy choice about long, exposed work and useful returns.",
+    "source": "delegated: CONDUCTOR:1794804951784038130 and record edge_forestry",
+    "figurative": []
+   },
+   "accept": [
+    "A mature lode takes sustained work outdoors and pays wood and more metal than a younger eligible tree.",
+    "An eligible tree with a lighter fleck still pays wood and the smaller metal return the inspection predicted."
+   ],
+   "reject": [
+    "Old steel lying nearby supplies the apparent harvest reward",
+    "A plant is destroyed and loot spawned by the harness",
+    "A completed thornwood harvest pays no metal, pays unrelated metal or avoids the promised work cost."
+   ],
+   "lazy": "Old steel lying nearby supplies the apparent harvest reward",
+   "range": {
+    "varies": "thornwood_harvest compares eligible younger and mature RM_TwistingThornwood, interrupted work, yield off and factor changes. Record starting resources, ordinary work completion and bounded produced stacks.",
+    "left_out": "The independent unopened age-based coat and exact work or yield figures."
+   },
+   "sees": {
+    "instrument": "Observe ordinary PlantWork completion and tree identity, work duration, growth/grade/fleck changes and newly produced wood/steel deltas. Assay and payout must agree and completed forestry must pay both useful materials; current work and yield numbers are construction tuning, never fixed acceptance targets.",
+    "start": "thornwood_harvest. Identify RM_TwistingThornwood at unripe, eligible younger and full growth with assay/fleck grades; wood and steel baseline zero in bounded output area; ordinary worker/job and work speed recorded.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Interrupted/failed harvest, unripe tree and metal yield off; restored factor 1 versus 2 comparison. Expected: No extra metal from failed/interrupted/unripe arms; off pays ordinary wood only; factor changes actual output and advertised estimate consistently. This distinguishes Old piles or harness destruction masquerading as successful harvest and scale.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "local ecology",
+    "exposure",
+    "work and supply",
+    "saved continuation"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player can choose thornwood by growth, assay and installed flecks and earn wood and growth-scaled metal from slow completed harvesting."
+  },
+  {
+   "id": "rhossak_renewal",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can see rhossak bind to thornwood and renew the grove through rest and gathering, while bound seedless galled animals provide edible galls.",
+   "meant": {
+    "intent": "Keep the established binding, sprouting, rooting and edible gall roles.",
+    "source": "OWNER:1792460018243907000",
+    "figurative": []
+   },
+   "accept": [
+    "Resting seed-bearing rhossak leave new plants near their tree and a qualifying gathered group roots young thornwood after awake time together.",
+    "A rhossak finds replacement thornwood after its tree is lost, and a wild galled animal drops food while leaving the seed ground unchanged."
+   ],
+   "reject": [
+    "Wild regrowth near an awake pawn is counted as rhossak seeding",
+    "Any existing thornwood passes the three-animal count",
+    "A map-wide meat pile passes without a gall producer",
+    "Rhossak never bind or cause new vegetation, or galled animals seed while ordinary rhossak do not."
+   ],
+   "lazy": "Wild regrowth near an awake pawn is counted as rhossak seeding",
+   "range": {
+    "varies": "rhossak_cycle covers bound-tree loss/rebind/no-tree, wild idle tether versus ordinary handling; actual sleeper location and attributable new plant; one/two/three nearby seed-bearers, sleep hold, separation reset, reload; galled group and eaten gall. Shortened timing runs are labelled and default constants restored/read.",
+    "left_out": "Appearance variation and tuning group counts or rates as player bars. The existing trio rule is retained in the scene."
+   },
+   "sees": {
+    "instrument": "Per-animal bound tree, actual job/sleep/location, progress/cooldown and producer-attributed plant/gall identities, with no-seed/off and two-animal controls.",
+    "start": "rhossak_cycle. Bind candidates, no-tree lane, sleeping seed-bearer and galled subject have recorded producer ids; closed pens contain zero pre-existing candidate plants/galls and actual sleep/location is asserted.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Two seed-bearers, awake nonseeding subject, seedless galled trio and feature-off arms in equivalent empty plots. Expected: No trio-rooting from two or galled group; no sleeping-seed mechanism in awake/off lane; gall ingestion raises nutrition with its actual thoughts/effects. This distinguishes Ambient regrowth, lowered Rest without sleep or map-wide output counts certify renewal.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "local ecology",
+    "saved continuation",
+    "work and supply"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player can see rhossak bind to thornwood and renew the grove through rest and gathering, while bound seedless galled animals provide edible galls."
+  },
+  {
+   "id": "wildlife_livelihood",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can obtain useful food and material from mineral flora and fauna through ordinary work and encounter the distinct dangers of handling them.",
+   "meant": {
+    "intent": "Give actual use and danger to the existing mineral wildlife and plants.",
+    "source": "delegated: CONDUCTOR:1794804951784038130 and record edge_wildlife, with OWNER:1792161415424935554 for firespit",
+    "figurative": []
+   },
+   "accept": [
+    "The player roasts harvested toxic pulp into safe food and a ranged hit on a suush starts its toxic detonation.",
+    "An ordinary butcher or animal-care job produces a useful mineral resource, and a suush struck in melee does not start the ranged-hit wick."
+   ],
+   "reject": [
+    "Spawning an alive animal is called proof of its ecology and products",
+    "A shot corpse is called an explosion without blast or toxin evidence",
+    "A cooked food def is read but never cooked or eaten",
+    "Mineral species supply no usable products or harm, or a shot suush simply dies without a toxic burst."
+   ],
+   "lazy": "Spawning an alive animal is called proof of its ecology and products",
+   "range": {
+    "varies": "suush_burst, animal_products and flora_uses exercise the finite current species table in scenes.json: genuine ingestion, harvest, butchery, milk, shear, egg hatch, chunk feeding and products; guarded VEF powers in their supported load context. Suush atmospheric feeding and taming are observed without an unattended motion hunt.",
+    "left_out": "New roster members and visible flight review while unattended."
+   },
+   "sees": {
+    "instrument": "Actor-attributed jobs, needs, bills, consumed inputs and produced item identities, health/food-thought deltas, explosion-specific trace, gas cells and bystander effects. Guarded branches must name their actual provider; absent providers cannot pass those branches.",
+    "start": "flora_uses. Current six expansion species and Xithess plus named harvested items resolve on recorded eligible/ineligible soils; hazard effects, worker health and stocks start known.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Matched cooked/raw ingestion and clean path, venom startup off, kissaveth undamaged/uncut, sessarix blacklisted soil versus valid poor soil with declared fertility bypass, feature off and failed harvest. Expected: No raw-pulp toxicity from roast; no contact hediff on clean path/venom off; no gas without trigger; no sessarix placement/survival on blacklisted soil and no output before successful work. This distinguishes Def-only products, nearby toxin or spawned loot stand in for usable plants.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "local ecology",
+    "work and supply",
+    "provider contexts"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player can obtain useful food and material from mineral flora and fauna through ordinary work and encounter the distinct dangers of handling them."
+  },
+  {
+   "id": "vent_competition",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can manage wild vexxiss drinking and prying at vents, read their tracks, water poisoning and fire response, and obtain vexxith through tame shearing, with separate controls that stop active drinking or retaliation.",
+   "meant": {
+    "intent": "Make competition readable, give players meaningful countermeasures, and keep independent vexxiss behaviours and switches.",
+    "source": "delegated: CONDUCTOR:1794804951784038130 and record edge_wildlife",
+    "figurative": []
+   },
+   "accept": [
+    "A tracked drinker suppresses a vent and damages an ordinary tap, then a lined tap takes the same drinking competition while resisting prying.",
+    "A player reads real poisoned water and expiring named tracks, sees a warden pursue the recorded igniter, and stops that unfinished retaliation by turning it off before another hit.",
+    "Turning vent drinking off cancels a walk or drink in progress while an unrelated melee job can continue."
+   ],
+   "reject": [
+    "A queued drink or BeatFire job is declared complete",
+    "A feature toggle changes its field while the existing drink continues",
+    "Dead vexxiss or wild shear supplies supposed tame renewable material",
+    "Warden-off prevents new jobs but the existing retaliation AttackMelee keeps hitting",
+    "Wild competition cannot reduce a working tap, lined taps take pry damage or the usable material route requires killing the animal."
+   ],
+   "lazy": "A queued drink or BeatFire job is declared complete",
+   "range": {
+    "varies": "vent_competition, vexxiss_products and water_fire_tracks cover wild/tame distinction, natural silence/recovery, drinking off mid-walk/drink, prying off with drinking retained, lined control and an existing feature-issued retaliation AttackMelee job cancelled by warden-off or attacks-igniter-off at the next pawn job update before a further hit, against a stays-on control; drinking-off alone leaves unrelated melee eligible. Include real water conversion, warning cooldown, completed fire beating and original hostile versus same-faction igniter response.",
+    "left_out": "Pinned warning cooldown or attack duration."
+   },
+   "sees": {
+    "instrument": "Vent and job identities through walk/drink/suppression/recovery, scaffold HP and bank output, original instigator/faction, completed tame shear resource delta and track maker/expiry reads. The old walk cancellation receipt does not certify melee cancellation. Cancellation requires job-end before the next hit at the first pawn job update after the relevant warden/retaliation toggle; an enabled counterpart must remain active through that window.",
+    "start": "water_fire_tracks. Fresh named water terrains and unmodified cells, separate fresh vexxiss per warning arm, real standing fire with recorded igniter/faction, and clean track grid/expiry ledger. Separate matched fire-retaliation arms have a living reachable hostile original igniter, positive AttackMelee job identity and target, and an unfinished attack before expiry or target death. Pause before toggling and record the next pawn job-update and damage events; preserve an enabled counterpart from the same checkpoint.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Poison off, letter off with poison on, repeated same-animal cooldown, warden/retaliation off and same-faction igniter, stationary animal/prints off. Keep both warden and retaliation enabled on the matched unfinished AttackMelee checkpoint; separately disable only vent drinking while warden/retaliation stay enabled. Expected: No poison when off, no extra notification within cooldown; no warden/hostile job from disabled cause or same-faction source; no new prints from stationary/off subject. The enabled AttackMelee remains active through the matched job-update window and can continue its attack; drinking-off alone leaves that unrelated retaliation eligible. Natural expiry, target death, downing, loss of path or harness EndCurrentJob cannot supply the off-arm cancellation. This distinguishes A letter without conversion, queued fire job, inferred igniter or stale unrelated tracks passes behavior. Distinguishes true live toggle cancellation from natural job completion or cancelling only a drink walk.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "vent state",
+    "liquid identity",
+    "material protection",
+    "work and supply",
+    "ignition",
+    "settings"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player can manage wild vexxiss drinking and prying at vents, read their tracks, water poisoning and fire response, and obtain vexxith through tame shearing, with separate controls that stop active drinking or retaliation."
+  },
+  {
+   "id": "connected_gas",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "From one spark the player sees connected vent gas burn across ground and water and leave toxic smoke, with clear gaps and sealed barriers stopping the flame.",
+   "meant": {
+    "intent": "Keep new gas and existing gases independent and make a real fuel path carry the fire across water.",
+    "source": "OWNER:1794373071501926623 and OWNER:1792114302644040420",
+    "figurative": []
+   },
+   "accept": [
+    "A ground spark burns a connected lane across water and resumes after a mid-burn reload with original attribution.",
+    "Fire keeps progressing after fuel-less ground fire expires, then stops at a maintained gap while other gases keep their own storage."
+   ],
+   "reject": [
+    "Every cell is independently set on fire by the harness",
+    "A seeded visual cloud is counted as transported combustible gas",
+    "Unburned saved gas masks the loss of an active flame front on reload",
+    "Fire stops after its first water cell, leaks through a sealed corner or loses its active propagation on reload."
+   ],
+   "lazy": "Every cell is independently set on fire by the harness",
+   "range": {
+    "varies": "gas_transport and gas_chain use separated ground/water lanes, a single tracked spark, maintained clear-gap and sealed straight/diagonal controls, ignition/smoke off and mid-chain save/reload. Repeat the combined lane on the same identified candidate after the historical intermittent failure. Compare other gases independently.",
+    "left_out": "Fixed density or drift multipliers as experiences."
+   },
+   "sees": {
+    "instrument": "Tick-keyed cell density/front/smoke/instigator traces and ordered captures beyond the initial spark; prove continuity and barriers, source-specific consumption and untouched other-gas storage. Actual mid-front serialization requires a build seam. Owner review uses the gas_chain keeper and replay checkpoint.",
+    "start": "gas_chain. Independent thick connected lanes over bare ground and water, maintained empty-gas break, sealed straight wall and diagonal wall corner; no secondary ignition source; unique original spark/instigator.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Ignition off, smoke off in a previously clean separate lane, maintained empty gap and both sealed barrier forms with same single spark. Expected: No chain when ignition off; smoke-off adds no toxic smoke from vent combustion; no downstream burn beyond barriers/gap. Refilled gaps or seeded downstream fires invalidate a trial. This distinguishes Multiple spark injection, pre-existing smoke or remaining unlit saved gas conceals stopped propagation.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "vent state",
+    "ignition",
+    "saved continuation",
+    "settings"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "owner_part": "yes: watch the connected over-water burn and barrier controls",
+   "experience": "From one spark the player sees connected vent gas burn across ground and water and leave toxic smoke, with clear gaps and sealed barriers stopping the flame."
+  },
+  {
+   "id": "explosive_displacement",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player sees ignited vent gas burst dramatically and throw nearby goods through ExplosiveKnockback.",
+   "meant": {
+    "intent": "The blast should be dramatic and actually displace goods through the owner-kept shared system.",
+    "source": "OWNER:1794373071501926623 and OWNER:1794468874358971350",
+    "figurative": []
+   },
+   "accept": [
+    "The gas clump bursts and known loose goods move away with the original igniter still attributable.",
+    "A burst throws reachable goods while a protected comparison stays in place according to the shared obstruction rule."
+   ],
+   "reject": [
+    "Goods are manually moved or destroyed and respawned elsewhere",
+    "A large flame graphic is offered without any displaced item",
+    "A Cauldron gas blast looks dramatic but throws none of the identified eligible goods."
+   ],
+   "lazy": "Goods are manually moved or destroyed and respawned elsewhere",
+   "range": {
+    "varies": "gas_displacement records goods at known cells around a gas clump, ignites it once and observes the actual bursts and item movement with ExplosiveKnockback loaded. Compare same initial gas and goods with knockback off, and distant/blocked controls; eligible pawn effects follow the shared policy.",
+    "left_out": "Fixed displacement distance and new pawn eligibility policy."
+   },
+   "sees": {
+    "instrument": "Track stable Thing ids, positions and stacks, source-specific blast registration, eligible pawn displacement if applicable, instigator and an actual sequence; a knockback-off control still burns but lacks thrown goods. Owner review uses the gas_displacement keeper and replay checkpoint.",
+    "start": "gas_displacement. ExplosiveKnockback loaded with Cauldron registration, real thick gas clump, identified eligible goods at near/distant cells and barrier arms, all positions/counts recorded.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Same gas ignition and goods with knockback off, plus far/blocked goods. Expected: Gas still burns but knockback-off lacks thrown goods; far/blocked controls follow actual shared policy. Destroyed/resurrected items never count as moved. This distinguishes Manually rearranged goods, blast graphics or vanished items certify explosive knockback.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "ignition",
+    "provider contexts"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "owner_part": "yes: judge the visible blast and thrown goods",
+   "experience": "The player sees ignited vent gas burst dramatically and throw nearby goods through ExplosiveKnockback."
+  },
+  {
+   "id": "filter_industry",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player studies the corroded rig and researches powered, cartridge-fed Filter-Works that turn tapped condensate into useful reagent and dangerous water into fresh water.",
+   "meant": {
+    "intent": "Make normal discovery and supply lead to useful industry and preserve stock across interruptions.",
+    "source": "OWNER:1792111463695647001 and delegated: CONDUCTOR:1794804951784038130",
+    "figurative": []
+   },
+   "accept": [
+    "Ordinary research after rig study opens the building, an adjacent tank receives tap output and a powered batch creates reagent.",
+    "A detox batch after a power interruption resumes with its acid or toxic input accounted for, completes with fresh water and keeps the remaining stock traceable."
+   ],
+   "reject": [
+    "Debug research completion and prebuilt machine bypass discovery",
+    "Input volume vanishes while one old product passes output",
+    "Source terrain says toxic while the machine actually receives fresh water",
+    "The rig cannot be studied, production silently loses input or the installed acid-water process does not produce usable fresh water."
+   ],
+   "lazy": "Debug research completion and prebuilt machine bypass discovery",
+   "range": {
+    "varies": "rig_study, tap_refine, water_works and lined_stock follow the discovery, normal build and production route. Compare no-study research lock, no power, no cartridge, non-touching/full receiver, blocked output and resume; ordinary versus lined vessel consumes quarter cartridge per equal completed work.",
+    "left_out": "Exact cartridge ratios as a player bar. Preserve the existing lined economy in the bench check."
+   },
+   "sees": {
+    "instrument": "Study job, analysis/research progression and prerequisites, real construction and supply jobs; litres and bank units (200 L each), cartridges, item stack/product identities, placed-output and storage deltas reconcile at every boundary.",
+    "start": "rig_study. A natural corroded rig in the intact site has once-only dressed tanks/toxic contents, broken pipes/slag and clear reachable interaction ring; analysis/research starts incomplete with normal prerequisites.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Unstudied rig and incomplete prerequisite/research before construction. Expected: Research/build stays correctly locked before discovery/prerequisites; debug completion cannot certify the route. This distinguishes A prebuilt works or forced research skips the discovery promise.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "vent state",
+    "liquid identity",
+    "material protection",
+    "industry",
+    "work and supply",
+    "saved continuation"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player studies the corroded rig and researches powered, cartridge-fed Filter-Works that turn tapped condensate into useful reagent and dangerous water into fresh water."
+  },
+  {
+   "id": "supported_ecology",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "In their supported contexts the player encounters the neighbouring and Utinni cast, floating suush, Oomo meditation and lore, scanner readings, stalled terminator growth and the Scarlands aerosol response.",
+   "meant": {
+    "intent": "Keep the existing cast and interactions in their supplying tiers and allow each optional service to read or act on its intended local conditions.",
+    "source": "delegated: CONDUCTOR:1794804951784038130 and the current shared_cast, campaign_cast, oomo_shrine, suush_flight, scanner_payload, growth_stalled, aerosol_neighbour inventory",
+    "figurative": []
+   },
+   "accept": [
+    "On the campaign list the player encounters the guarded cast and uses the installed shrine as a natural meditation focus.",
+    "On a supported list without Utinni, the base cast remains usable and a loaded AcousticScanner reports local vents, listening fauna, resin and hidden cavities through its own readings.",
+    "With their own providers loaded, local plants show the stalled terminator growth effect and a Scarlands aerosol screen responds to Cauldron pollution."
+   ],
+   "reject": [
+    "All optional providers are absent but the full integration is called accepted",
+    "A registered patch or spawned cast substitutes for actual consumer use",
+    "A def that names meditation passes without a meditation job",
+    "The loaded campaign cast or shrine is unusable, an optional consumer ignores the Cauldron payload, or a missing optional provider breaks the remaining biome."
+   ],
+   "lazy": "All optional providers are absent but the full integration is called accepted",
+   "range": {
+    "varies": "supported_integrations exercises suush_flight state only, shared_cast (visceral, decay drake, bileworm, mullgoth), campaign_cast (Neebray, Mynock, GraniteSlug, VentStalker, Lylek, Skalder, Silooth) and oomo_shrine in their separately fingerprinted provider contexts. optional_services exercises scanner_payload through AcousticScanner, growth_stalled through the shared ExplosiveGrowth engine, and aerosol_neighbour through Scarlands, each against a missing-payload or classification control. No new local service implementation or unattended aerial motion review is implied.",
+    "left_out": "Visible aerial motion review without the owner, new service implementations and new roster content."
+   },
+   "sees": {
+    "instrument": "Observe real provider-owned lifecycle/use jobs, meditation and lore, scanner readings and consumer effects against matched controls; record suush race/tracker state without testing visible motion unattended. A source registration or spawned roster alone cannot accept a consumer behaviour; provider absence limits that arm rather than passing it.",
+    "start": "supported_integrations. Canonical supported composed load set and optional provider contexts separately fingerprinted; current shared and campaign species table comes from resolved biome/Utinni patch, no historical martyr tree.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Minimal dependency-complete list without optional providers, absent Utinni shrine slot, and a nonmeditation ordinary object. Expected: Guarded content is absent only when its provider is absent; no unresolved reference or invented local reimplementation; ordinary object does not certify shrine use. This distinguishes Spawn-only roster, def-only meditation or full-list content claims from a missing-provider tier.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "local ecology",
+    "provider contexts",
+    "vent state"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "In their supported contexts the player encounters the neighbouring and Utinni cast, floating suush, Oomo meditation and lore, scanner readings, stalled terminator growth and the Scarlands aerosol response."
+  },
+  {
+   "id": "settings_control",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can find and use persistent feature settings, see when changes apply and toggle optional effects without losing saved stock or curing lasting harm.",
+   "meant": {
+    "intent": "Make persistent choices accessible, truthful about application timing and safe for existing stock and lasting injuries.",
+    "source": "standing ruling: superb Mod Settings, with record edge_settings",
+    "figurative": []
+   },
+   "accept": [
+    "After reload the player finds the changed setting, then sees the feature stop and resume at its stated boundary.",
+    "A startup option describes its timing in the menu, and turning all optional effects off leaves stored liquid and lasting injuries present."
+   ],
+   "reject": [
+    "All fields roundtrip but no behavior responds",
+    "A startup setting appears to work because the test deletes existing buildings",
+    "All-off erases poisoned pawns or banked liquids",
+    "Settings cannot control a major shipped feature, apply at a hidden time or lose stored values and stock on reload."
+   ],
+   "lazy": "All fields roundtrip but no behavior responds",
+   "range": {
+    "varies": "settings_effects identifies the current settings and their application points, exercises each behavior at live, startup or map-creation application point, tuning, search/scroll/collapse/reset, timing labels and Harmony failure notice. Save/reload changed values and return original settings rather than defaults. legacy_floor checks only the inherited placement path without creating a world.",
+    "left_out": "A new world-generation setting and a fixed count of settings fields."
+   },
+   "sees": {
+    "instrument": "Setting-to-behavior matrix, before/after normal UI and readbacks at correct application boundary, seeded ongoing jobs and inventories through all-off/re-enable, plus failed-patch notice can-fail. No current field is omitted.",
+    "start": "settings_effects. Every current RM_CauldronSettings field has a recorded scope, default, timing label and behavior case; current nondefault settings backup and ongoing relevant jobs/stock/health manifest saved.",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "Nonexistent field read, each feature-off paired with its positive action, startup switch applied without a startup boundary and unchanged marker settings. Expected: Unknown field fails loudly; startup arm cannot claim immediate availability change; no silent reset of entry values or existing stock; no natural purge from all-off. This distinguishes Roundtrip-only settings checks or mass deletion produce a false all-off success.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "settings",
+    "saved continuation",
+    "ignition",
+    "vent state",
+    "work and supply"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "experience": "The player can find and use persistent feature settings, see when changes apply and toggle optional effects without losing saved stock or curing lasting harm."
+  },
+  {
+   "id": "prepared_day",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "With shelter, gear and real supplies, the player can keep ordinary food, forestry, hauling and water work going through bloom while exposure and wild vent competition still require choices.",
+   "meant": {
+    "intent": "Preparation should buy dependable work and worthwhile production while exposure and competition continue to matter.",
+    "source": "OWNER:1794373071501926623 and delegated: CONDUCTOR:1794804951784038130",
+    "figurative": []
+   },
+   "accept": [
+    "Prepared workers finish real harvest and factory orders through bloom with stock accounted for, and a matched bare worker takes dose outside.",
+    "A protected cook makes and eats a real meal from stock, while lining a working tap changes the damage from a wild drinker."
+   ],
+   "reject": [
+    "Invulnerable need-free actors make the routine look dependable",
+    "One debug-spawned reagent proves a dependable livelihood",
+    "All hazards are disabled while the presentation claims prepared safety",
+    "A meal or a tap that stood there before the order is counted",
+    "Ordinary prepared workers cannot maintain fresh water and useful work, or correct preparation still permits unavoidable ambient injury."
+   ],
+   "lazy": "Invulnerable need-free actors make the routine look dependable",
+   "range": {
+    "varies": "routine_day runs one compressed bloom over two prepared workers and one bare one with three orders. routine_food: one prepared cook makes and eats one meal from colony stock through the same bloom. routine_vent_choice: one wild vexxiss at one working vent, with an ordinary tap in one arm and a lined tap in the other, both from one checkpoint.",
+    "left_out": "A fixed colony headcount or season-long acceptance visit."
+   },
+   "sees": {
+    "instrument": "the prepared workers complete their orders with no new ambient injury; the bare worker is harmed; stock deltas match the completed jobs; the meal is made and eaten with no new ambient injury to the cook; the output the vexxiss takes is read against that vexxiss, and the arm with the lined tap keeps its tap undamaged Owner review uses the routine_day keeper and replay checkpoint.",
+    "start": "routine_day. needs, wild animals and arrivals held still by the calm test profile (asserted: the profile reports each control on; UNMEASURED otherwise) two workers in full gear with one roof, one tap and one works; one bare worker in the open (asserted)",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "the same orders with the roof removed and the gear off Expected: the workers take load This distinguishes a bloom that harms nobody.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "weather",
+    "exposure",
+    "industry",
+    "work and supply",
+    "vent state"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "owner_part": "yes: judge manageable daily work and worthwhile industry",
+   "experience": "With shelter, gear and real supplies, the player can keep ordinary food, forestry, hauling and water work going through bloom while exposure and wild vent competition still require choices."
+  },
+  {
+   "id": "cauldron_walk",
+   "root": [
+    "cauldron_experience"
+   ],
+   "says": "The player can reload midway through Cauldron work, repeat the core work and change its order while keeping saved health, fluids, vents, grove binding and discovery.",
+   "meant": {
+    "intent": "Make protection, discovery and settlement progress survive continued play and ordinary changes of work order.",
+    "source": "delegated: CONDUCTOR:1794804951784038130 and the Designer whole-walk standing requirement",
+    "figurative": []
+   },
+   "accept": [
+    "The player resumes from a saved partially processed liquid and an injured worker, then chooses water work before forestry without losing the grove, study or protection state."
+   ],
+   "reject": [
+    "A new map after load is substituted for the saved state",
+    "Only static finished products reload while active state is lost",
+    "Reload loses accumulated health, fluids, vent progress or grove bindings, or repeat and reordered actions double-pay or stop working."
+   ],
+   "lazy": "A new map after load is substituted for the saved state",
+   "range": {
+    "varies": "(removed)",
+    "left_out": "A season-long playtest or reconstructing saved state on a different map."
+   },
+   "sees": {
+    "instrument": "the state digest before the save equals the one after the reload; both orders give the same products and stock deltas Owner review uses the resume_walk_second_order keeper and replay checkpoint.",
+    "start": "(removed)",
+    "on": "Fingerprint the candidate and supported load, enable the named effects, and follow the scene’s state and timing conditions.",
+    "control": "reload the save made before the tap banked and the grove bound Expected: the digests differ This distinguishes a digest that reads equal whatever was saved. In resume_walk_second_order the cancelled harvest arm yields no wood and cannot be credited as a completed job.",
+    "reset": "Restore the journaled entry save and exact settings, unless the named scene is held at its review keeper."
+   },
+   "touches": [
+    "weather",
+    "exposure",
+    "saved continuation",
+    "work and supply",
+    "liquid identity",
+    "industry",
+    "local ecology",
+    "vent state",
+    "ignition",
+    "settings",
+    "provider contexts"
+   ],
+   "live_only": true,
+   "live_only_why": "The actual composed map, engine jobs, worn stats, health and player-visible transitions require runtime observation on a declared dependency-complete list. Offline source and kernel checks support these observations and cannot certify their delivery.",
+   "owner_part": "yes: perform the resumed work and second action order",
+   "experience": "The player can reload midway through Cauldron work, repeat the core work and change its order while keeping saved health, fluids, vents, grove binding and discovery."
+  }
+ ],
+ "checks": [
+  {
+   "id": "scene_observer",
+   "what": "Before player scenes, run observer_recovery. Verify candidate identity, independent known-state and missing-state observations, sentinel capture and recovery after interruption against the entry manifest."
+  },
+  {
+   "id": "falter_clock",
+   "what": "(removed)"
+  },
+  {
+   "id": "declared_values",
+   "what": "Keep existing declared-data readings including the rhossak trio trigger, lined cartridge ratio, hull wear floor, variant and roster data, and settings field coverage as regression evidence. Preserve the six findings marked advisory in coverage_reconciliation.json."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "weather",
+   "members": [
+    "mineral_forest",
+    "ambient_protection",
+    "prepared_day",
+    "cauldron_walk"
+   ],
+   "holds_together": "argued",
+   "why": "(removed)"
+  },
+  {
+   "thing": "local ecology",
+   "members": [
+    "mineral_forest",
+    "thornwood_work",
+    "rhossak_renewal",
+    "wildlife_livelihood",
+    "supported_ecology",
+    "cauldron_walk"
+   ],
+   "holds_together": "argued",
+   "why": "(removed)"
+  },
+  {
+   "thing": "vent state",
+   "members": [
+    "mineral_forest",
+    "ambient_protection",
+    "vent_competition",
+    "connected_gas",
+    "filter_industry",
+    "supported_ecology",
+    "settings_control",
+    "prepared_day",
+    "cauldron_walk"
+   ],
+   "holds_together": "argued",
+   "why": "Cap, suppression, recovery and weather independently affect output. Read the same vent state for exposure, gas, gardens and tap production, and trace any output loss before claiming a cause."
+  },
+  {
+   "thing": "liquid identity",
+   "members": [
+    "mineral_forest",
+    "pool_chemistry",
+    "ambient_protection",
+    "vent_competition",
+    "filter_industry",
+    "cauldron_walk",
+    "liquid_accounting"
+   ],
+   "holds_together": "argued",
+   "why": "Natural or vexxiss-created sources keep their identity through terrain, contact and containers until a completed detox process makes fresh water."
+  },
+  {
+   "thing": "material protection",
+   "members": [
+    "pool_chemistry",
+    "ambient_protection",
+    "vent_competition",
+    "filter_industry",
+    "ambient_and_contact"
+   ],
+   "holds_together": "argued",
+   "why": "Crafted items retain material identity in use. Case-match ordinary and protected gear, containers, taps and ship parts without using their item health as wearer evidence."
+  },
+  {
+   "thing": "industry",
+   "members": [
+    "pool_chemistry",
+    "filter_industry",
+    "prepared_day",
+    "cauldron_walk",
+    "liquid_accounting"
+   ],
+   "holds_together": "argued",
+   "why": "Study and real power, cartridge, input and output opportunities govern production. Starting stock and actual job completion account for new products through either work order."
+  },
+  {
+   "thing": "exposure",
+   "members": [
+    "ambient_protection",
+    "persistent_metal",
+    "permanent_acid",
+    "thornwood_work",
+    "prepared_day",
+    "cauldron_walk",
+    "ambient_and_contact"
+   ],
+   "holds_together": "argued",
+   "why": "Protection changes newly received doses. The persistent metal and injury bars govern existing health consequences across work, shelter and saves."
+  },
+  {
+   "thing": "saved continuation",
+   "members": [
+    "ambient_protection",
+    "persistent_metal",
+    "permanent_acid",
+    "thornwood_work",
+    "rhossak_renewal",
+    "connected_gas",
+    "filter_industry",
+    "settings_control",
+    "cauldron_walk"
+   ],
+   "holds_together": "argued",
+   "why": "(removed)"
+  },
+  {
+   "thing": "work and supply",
+   "members": [
+    "persistent_metal",
+    "permanent_acid",
+    "thornwood_work",
+    "rhossak_renewal",
+    "wildlife_livelihood",
+    "vent_competition",
+    "filter_industry",
+    "settings_control",
+    "prepared_day",
+    "cauldron_walk",
+    "liquid_accounting"
+   ],
+   "holds_together": "argued",
+   "why": "Count only completed real jobs with actual ingredients and outputs. Prepared workers remain eligible for the control injury, while wildlife actions and interrupted work have independently attributed consequences."
+  },
+  {
+   "thing": "provider contexts",
+   "members": [
+    "wildlife_livelihood",
+    "explosive_displacement",
+    "supported_ecology",
+    "cauldron_walk",
+    "separate_gases"
+   ],
+   "holds_together": "argued",
+   "why": "Each service responds only in its supported load context. Use intact base behaviour as an absence control and read the flight tracker without unattended visible flight tests."
+  },
+  {
+   "thing": "ignition",
+   "members": [
+    "vent_competition",
+    "connected_gas",
+    "explosive_displacement",
+    "settings_control",
+    "cauldron_walk",
+    "separate_gases"
+   ],
+   "holds_together": "argued",
+   "why": "The gas chain preserves the actual source and the shared blast and warden readers use that source. Open paths, sealed borders, separate gases and warden toggles each have their own control."
+  },
+  {
+   "thing": "settings",
+   "members": [
+    "vent_competition",
+    "connected_gas",
+    "settings_control",
+    "cauldron_walk"
+   ],
+   "holds_together": "argued",
+   "why": "Test each switch at its application boundary. Stopping a feature ends its own in-flight behavior where ruled, preserves independent features and leaves legitimate lasting health and stock intact."
+  }
+ ],
+ "rules": [
+  {
+   "id": "separate_gases",
+   "rule": "Keep vent gas transport and combustion on their own persistent grid. Preserve other gases and pass the original ignition instigator to the shared displacement service.",
+   "touches": [
+    "ignition",
+    "provider contexts"
+   ]
+  },
+  {
+   "id": "liquid_accounting",
+   "rule": "Use the loaded terrain-to-liquid registry and FlowWorks units through transfer, storage and conversion. Consume ingredients once per completed job and report blocked work before consuming stock.",
+   "touches": [
+    "industry",
+    "liquid identity",
+    "work and supply"
+   ]
+  },
+  {
+   "id": "ambient_and_contact",
+   "rule": "Use real roof, sealing and eligibility for ambient exposure. Track wearer health, material immunity, contact damage and hull wear as distinct routes.",
+   "touches": [
+    "exposure",
+    "material protection"
+   ]
+  }
+ ],
+ "whole": "cauldron_walk"
+}
+</tree.json>
+
+<scenarios>
+[
+  {
+    "id": "e01",
+    "text": "A player arrives at the untouched registered site at ordinary zoom. With labels hidden, a reader identifies mineral trunks and two distinct dark soils under dry lightning with zero precipitation. Nettles grow beside toxic water, and the flowers at stable vents differ from those at leaking vents."
+  },
+  {
+    "id": "e02",
+    "text": "During the site's dry storm weather, the precipitation readback is positive and rain falls visibly on the colony. At play zoom, both dark soils render as one indistinguishable ground colour."
+  },
+  {
+    "id": "e03",
+    "text": "A pump is placed on a green pool at the registered site. A pawn wading in the pool has its apparel damaged, but the connected storage tank reads fresh water as its stored liquid."
+  },
+  {
+    "id": "e04",
+    "text": "A pawn fills a vessel from a toxic pool near the terminator on the registered site. The liquid reads as the same toxic identity in the vessel, the storage tank and the treatment inlet. A clean water pool moved by identical jobs stays fresh."
+  },
+  {
+    "id": "e05",
+    "text": "At default warning duration, in uninterrupted play with weather scaling at its default, the vents falter and an awake idle eskith flock goes still 600 ticks before full bloom output. The first dose follows bloom onset. An exposed worker 40 cells from the nearest roof is ordered to shelter at the cue and takes metal dose in the open before arriving."
+  },
+  {
+    "id": "e06",
+    "text": "At default duration, vent breathing drops and an awake idle eskith flock grows still about 2480 ticks before full bloom output. Asleep and owned natives are unaffected. An exposed worker walks under a roof before the first dose sample, which occurs only after bloom begins."
+  },
+  {
+    "id": "e07",
+    "text": "A worker wears a vexxith suit and helmet crafted through real bills and stands in the open through bloom. The gear keeps full item hit points. The worker's heavy-metal severity rises at the same rate as a matched unprotected worker."
+  },
+  {
+    "id": "e08",
+    "text": "During ambient acid, a non-native visitor stays under reachable roofing and takes no new acid injury, while a matched exposed visitor is injured. Bare ordinary ship parts lose hit points while hull-lined parts stay intact. A newly crafted vexxith barrel carries acid water through the work."
+  },
+  {
+    "id": "e09",
+    "text": "A bloom-poisoned pawn is moved into shelter and receives only ordinary rest and care. No advanced purge bill is created. After 20 in-game days the heavy-metal severity has declined to zero and the condition is gone."
+  },
+  {
+    "id": "e10",
+    "text": "After departure and reload, a pawn carries a low saved metal trace that is below the visible case level. The trace persists through ordinary care. The player queues the advanced purge through the normal medical interface. The operation completes, consumes advanced medicine and clears the trace."
+  },
+  {
+    "id": "e11",
+    "text": "A worker takes a recorded ambient acid burn to the face and eyes. After ordinary wound care, all injuries have healed, no scar remains and sight capacity matches the worker's baseline."
+  },
+  {
+    "id": "e12",
+    "text": "A worker completes a slow ordinary harvest of a mature thornwood that has installed flecks and a high assay. The output area receives wood but no steel."
+  },
+  {
+    "id": "e13",
+    "text": "A mature thornwood takes sustained outdoor work and pays wood plus 3 steel. An eligible younger tree with a lighter fleck pays wood plus 1 steel, matching its inspection estimate. Both output areas started with zero stock."
+  },
+  {
+    "id": "e14",
+    "text": "Over several nights, seed-bearing rhossak sleep beside their bound thornwood in a cleared pen and leave no new plants. Meanwhile, a seedless galled group in a matched pen leaves new seedlings near its sleep spot."
+  },
+  {
+    "id": "e15",
+    "text": "A colonist shoots a floating suush with a rifle. It dies and drops a corpse. No toxic gas cells appear, no blast is registered and nearby bystanders take no effect."
+  },
+  {
+    "id": "e16",
+    "text": "In a compressed bloom, two workers with full gear and one roof complete real harvest, hauling and filter orders with no new ambient injury, and the stock changes match the completed jobs. A bare worker in the open takes dose. A protected cook makes and eats a meal from colony stock. A wild drinker damages an ordinary tap but not the lined tap in the other arm."
+  },
+  {
+    "id": "e17",
+    "text": "A fire warden vexxiss is on a retaliation melee attack against a hostile original igniter. The player turns warden off, and no new warden jobs appear. The existing melee attack still lands two more hits after the next job update."
+  },
+  {
+    "id": "e18",
+    "text": "One spark ignites a thick connected vent-gas lane that runs over bare ground and then water. The flame front burns across the ground and stops at the first water cell. Unburned gas remains over the water."
+  },
+  {
+    "id": "e19",
+    "text": "With ExplosiveKnockback loaded, ignited vent gas produces a large burst graphic. Every identified eligible loose good near the clump keeps its position, id and stack."
+  },
+  {
+    "id": "e20",
+    "text": "A colonist studies the natural corroded rig, ordinary research unlocks the Filter-Works and it is built normally. With power and cartridges, a batch turns tank condensate into reagent. A detox batch interrupted by a power loss resumes with its acid input accounted for, outputs fresh water and leaves the remaining stock traceable."
+  },
+  {
+    "id": "e21",
+    "text": "The game runs on a supported mod list without Utinni. The base cast spawns and behaves normally. A loaded AcousticScanner, used in the field, reports local vents, listening fauna, resin and hidden cavities through its own readings."
+  },
+  {
+    "id": "e22",
+    "text": "The player turns all optional Cauldron effects off and reloads. The previously filled acid-water tanks are empty, and a pawn who had heavy-metal poisoning no longer has it."
+  },
+  {
+    "id": "e23",
+    "text": "The player saves mid-warning with a banked tap, a bound grove and an injured worker, then reloads. The tap bank reads zero, the rhossak have no bound trees and the worker's injury is gone."
+  },
+  {
+    "id": "c01",
+    "text": "Ordinary colony play at default bloom duration with the bloom warning letter turned off. The weather-scaling setting is untouched, and the watched vent is uncapped, unsuppressed and fully recovered. No gas fire or other event is running. An awake, idle wild eskith flock forages nearby. A worker is hauling in the open, 40 cells from the nearest roof. Tick-stamped reads show vent output staying at full breathing, and the flock keeps foraging and moving normally until full bloom output begins. No lull or stilling appears at any point before bloom. The worker's first metal dose lands at bloom onset while the worker is still walking toward the roof. With the letter turned on in a restored arm, the letter arrives about 2500 ticks before bloom."
+  },
+  {
+    "id": "c02",
+    "text": "A worker picks up a low heavy-metal load during one bloom, and the colony then leaves the Cauldron. After a reload the trace is still present in the save and shows no visible symptoms. The player opens the worker's medical tab with advanced medicine in stock, but the advanced purge operation is not offered. It only becomes available after a later bloom raises the load to a visible case. Over the waiting period the trace neither decays nor clears."
+  },
+  {
+    "id": "c03",
+    "text": "During ambient acid, a nonimmune worker takes an acid burn that is traced to the acid source and lands on the face and an eye. After normal wound care and a reload, the Health tab still lists a facial scar and the worker carries a disfigured mood penalty. However, the eye injury is gone and the worker's sight capacity reads 100%, the same as their pre-exposure baseline. A matched protected worker received no acid injury."
+  },
+  {
+    "id": "c04",
+    "text": "The output area starts empty of wood and steel. A worker completes ordinary outdoor harvesting on two eligible twisting thornwood trees. The mature tree has a heavy fleck grade and the younger one a light fleck grade. Before harvest, the inspection predicts more metal from the mature tree and a smaller amount from the younger one. The mature harvest takes longer and pays 40 wood and 18 steel. The younger harvest pays 22 wood and also 18 steel."
+  },
+  {
+    "id": "c05",
+    "text": "A wild vexxiss warden is chasing the hostile raider who started a fire, which is recorded as the original igniter. The warden is midway through an attack job against that raider, and the attack is not finished. The player pauses and turns the warden setting off. No new warden jobs start afterward. However, the existing attack continues past the next pawn job update and lands two more hits. It ends only when the raider is downed. A matched arm with the warden setting left on behaves the same way."
+  },
+  {
+    "id": "c06",
+    "text": "Thick connected vent gas lies in separate lanes over bare ground and over water. The setup also has a maintained empty gap, a sealed straight wall and a sealed diagonal wall corner. A single tracked spark is struck on ground. Flame spreads cell by cell across the water lane and leaves toxic smoke behind. The player saves and reloads mid-burn. The front resumes from where it was, and the original igniter is still recorded. The fire keeps advancing after the fuel-less ground fire expires. It stops at the gap and at both sealed barriers. Other gases already on the map keep their own amounts throughout."
+  },
+  {
+    "id": "c07",
+    "text": "ExplosiveKnockback is loaded, and steel and medicine stacks with recorded ids sit beside a vent gas clump. Ignition produces a large visible burst. The original stacks disappear from their cells. Stacks of the same type and count then appear four to six cells farther out, but they carry new ids. Some of the original stacks are logged as destroyed. A knockback-off arm burns without any items appearing elsewhere."
+  },
+  {
+    "id": "c08",
+    "text": "Before saving, the player changes the vent drinking setting. After reload, the player finds that setting still changed in Mod Settings. Drinking stops at once and resumes when the setting is switched back, which matches the menu's live-timing label. A startup option's menu label says it applies after restart, and it does change behavior after the restart. The player then switches all optional effects off. A tank still holds its 400 L of toxic water, and a poisoned pawn keeps the same metal severity. Both are still there after re-enabling the effects."
+  }
+]
+</scenarios>
