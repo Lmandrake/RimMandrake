@@ -89,7 +89,9 @@ def t_a_failed_carry_is_a_stop_that_names_its_step_never_a_judge_answer():
           "ssh failure on the carry in: rc 255, no stdout, the reason named (%r)" % err)
     fx = FakeSsh(fail="jsonl")
     rc, out, err = JR.run(ARCH, room, store, ["claude", "-p", "--session-id", SID], "p", runner=fx, projects=tempfile.mkdtemp())
-    check(rc == 0 and "no transcript of session" in err, "no transcript back: the answer stays, the missing transcript is named")
+    check(rc == JR.CARRY_FAILED and not out and "no transcript of session" in err,
+          "a missing transcript withholds the successful answer because local blindness checks need it")
+    check(fx.calls[-1][0][-1].endswith("rm -rf " + room), "the remote room is cleared after transcript retrieval fails")
     rc, _, err = JR.run("Nowhere", room, store, ["claude", "--session-id", SID], "p", runner=FakeSsh())
     check(rc == JR.CARRY_FAILED and "unknown machine" in err, "an unknown machine is refused")
     rc, _, err = JR.run(STEVE, tempfile.mkdtemp(), store, ["claude", "--session-id", SID], "p", runner=FakeSsh())

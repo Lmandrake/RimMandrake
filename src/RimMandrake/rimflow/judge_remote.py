@@ -84,6 +84,7 @@ def run(machine, room, store, argv, prompt, *, kind="", runner=subprocess.run, p
     except (OSError, subprocess.SubprocessError) as exc:
         return CARRY_FAILED, "", "judge_remote: the judge could not start on %s: %s: %s" % (machine, type(exc).__name__, exc)
     # 3. carry the transcript back, then clear the remote room
+    transcript_error = None
     try:
         got = runner(_ssh(machine, 'cat "$(ls -t "$HOME"/.claude/projects/*/%s.jsonl 2>/dev/null | head -1)"' % q(sid)),
                      capture_output=True, timeout=CARRY_S)
@@ -94,13 +95,17 @@ def run(machine, room, store, argv, prompt, *, kind="", runner=subprocess.run, p
             with open(dest, "wb") as fh:
                 fh.write(got.stdout)
         else:
-            stderr += "\njudge_remote: no transcript of session %s on %s" % (sid, machine)
+            transcript_error = "judge_remote: no transcript of session %s on %s" % (sid, machine)
     except (OSError, subprocess.SubprocessError) as exc:
-        stderr += "\njudge_remote: the transcript could not be carried back: %s: %s" % (type(exc).__name__, exc)
+        transcript_error = "judge_remote: the transcript could not be carried back: %s: %s" % (type(exc).__name__, exc)
     try:
         runner(_ssh(machine, "rm -rf %s" % q(room)), capture_output=True, timeout=CARRY_S)
     except (OSError, subprocess.SubprocessError):
         pass     # a leftover room under the look store on that machine is scratch, never a stop
+    if transcript_error:
+        stderr = "\n".join(filter(None, (stderr, transcript_error)))
+        if rc == 0:
+            return CARRY_FAILED, "", stderr
     return rc, stdout, stderr
 
 

@@ -391,6 +391,15 @@ def _judge_look_moves_cases():
             assert reason in str(exc), str(exc)
         else:
             raise AssertionError("look started despite " + reason)
+    lock_reason = "ArchSmall is held by rm-other-unit"
+    try:
+        JB.route_judge_look("GimmeSomeSlack", "live_game", model="opus", game="ArchSmall", binds=True,
+                            snapshot=snap_for(arch_load_open=False), holds={}, stops="",
+                            game_lock={"ArchSmall": lock_reason})
+    except JB.Refused as exc:
+        assert lock_reason in str(exc), str(exc)
+    else:
+        raise AssertionError("a live-game judge moved despite the held game")
     # an explicit machine pin and pipeline calibrations never move
     try:
         route(snap_for(arch_load_open=False), machine=ARCH)
