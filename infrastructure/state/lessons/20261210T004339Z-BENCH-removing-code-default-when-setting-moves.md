@@ -1,0 +1,2 @@
+Removing a code default when a setting moves to the control store: grep every caller that passes {} or a partial cfg (test fixtures under .claude/hooks too) and every raw json.load of the source file; the legacy-readers census missed maturation_autonomy.designer_chain reading chain_max_per_day from the raw dispatcher_schedule.json, and ops_watch's chain_capped passed {} to RL.chain_capped.
+item: RIMMANDRAKE_MOVE_ROLE_CAPS_INTO_STORE_ONE_HOME
