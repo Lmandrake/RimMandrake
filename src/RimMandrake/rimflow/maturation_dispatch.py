@@ -7554,6 +7554,13 @@ def clone_line(c):
     return "clone: level with origin/main%s" % (" (ahead %d, not yet pushed)" % c["ahead"] if c.get("ahead") else "")
 
 
+def stale_clone_line(c, clone_sync=None):
+    """-> the tick's Needs Conductor / journal stale_clone line, naming `clone_sync` (e.g. a verified_pointer
+    import mismatch or other seat_sync refusal) as its cause when present."""
+    cause = "; cause: %s" % clone_sync if clone_sync else ""
+    return "stale_clone: nothing launched; %s%s (OPS_DISPATCH_CLONE_BEHIND_UNSTICK)" % (clone_line(c), cause)
+
+
 def running_code_part(rd):
     """-> suffix naming the commit whose code the tick loaded (e.g. a verified-pointer overlay under a newer HEAD),
     or empty when no running_code reading is present on rd."""
@@ -8648,10 +8655,11 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
              else seen)
     stale = bool(clone and clone.get("measured") and (clone.get("behind_min") or 0) > CLONE_STALE_MIN)
     if stale:
+        cause = "; cause: %s" % clone_sync if clone_sync else ""
         for r in rows:
             if r["mod"] in launches:
-                r.update(decision="stale_clone", why="this clone is %s; nothing launches on its reading" % clone_line(
-                    clone)[len("clone: "):])
+                r.update(decision="stale_clone", why="this clone is %s%s; nothing launches on its reading" % (
+                    clone_line(clone)[len("clone: "):], cause))
         launches = []
     if not apply:
         for r in rows:
@@ -8721,8 +8729,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         rd["clone"] = clone
         rd["clone_sync"] = clone_sync
         if stale:
-            rd.setdefault("needs_conductor", []).append(
-                "stale_clone: nothing launched; %s (OPS_DISPATCH_CLONE_BEHIND_UNSTICK)" % clone_line(clone))
+            rd.setdefault("needs_conductor", []).append(stale_clone_line(clone, clone_sync))
         if stale:       # both are idempotent: the first level tick writes what these held back
             rd["spend_rows"] = rd["ledger_runs"] = "held: the clone reads an old tree (stale_clone)"
         else:

@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""selftest_verified_pointer_overlay.py -- new files since the verified pointer are held out of the overlay,
+`verified_pointer show` names overlaid paths, and the tick's `stale_clone` line names the sync refusal cause.
+
+Ticket: RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE.
+"""
+import contextlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RIMFLOW = os.path.abspath(os.path.join(HERE, "..", "rimflow"))
+for _p in (HERE, RIMFLOW):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import seat_sync  # noqa: E402
+import time_budget as TB  # noqa: E402
+import verified_pointer as VP  # noqa: E402
+
+FAILS = []
+
+
+def ok(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg)
+    if not cond:
+        FAILS.append(msg)
+
+
+def git(repo, *a):
+    r = subprocess.run(
+        ["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a],
+        capture_output=True, text=True, check=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL,
+    )
+    return r.stdout.strip()
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def quiet(fn, *a, **kw):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+        res = fn(*a, **kw)
+    return res, buf.getvalue()
+
+
+def make_fixture(tmp):
+    origin = os.path.join(tmp, "origin.git")
+    work = os.path.join(tmp, "work")
+    runner = os.path.join(tmp, "runner")
+    rm_root = os.path.join(tmp, "rm_root")
+    os.makedirs(rm_root, exist_ok=True)
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origin],
+                   check=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
+    subprocess.run(["git", "clone", "-q", origin, work],
+                   check=True, capture_output=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
+    git(work, "checkout", "-q", "-B", "main")
+    write(os.path.join(work, "README.md"), "fixture\n")
+    git(work, "add", "-A")
+    git(work, "commit", "-qm", "init")
+    git(work, "push", "-q", "origin", "main")
+    subprocess.run(["git", "clone", "-q", origin, runner],
+                   check=True, capture_output=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
+    git(runner, "config", VP.MARK_KEY, "true")
+
+    def land(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A")
+        git(work, "commit", "-qm", msg)
+        git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    return origin, work, runner, rm_root, land
+
+
+def t_new_file_held_out_of_overlay():
+    """Acceptance test: an overlay with a new file that imports a new attribute of an overlaid file syncs with no
+    refusal and the new file absent; advancing the pointer restores it; a hand caller importing a removed module still
+    refuses."""
+    tmp = tempfile.mkdtemp(prefix="vp_new_file_")
+    try:
+        _, _, runner, rm_root, land = make_fixture(tmp)
+        ops_dir = os.path.join(rm_root, "ops_watch")
+        os.makedirs(ops_dir, exist_ok=True)
+        beside_rel = "src/RimMandrake/rimflow/fresh_read_beside.py"
+        gemini_rel = "src/RimMandrake/rimflow/fresh_read_gemini.py"
+        reader_rel = "src/RimMandrake/rimflow/fresh_reader.py"
+
+        v1 = land({
+            beside_rel: "def read_fix():\n    return 'v1'\n",
+            reader_rel: "import fresh_read_beside as beside\n\ndef go():\n    return beside.read_fix()\n",
+        }, "v1 pointer")
+        VP.write(v1, rm_root)
+
+        env = {"PUBLISH_RM_ROOT": rm_root, "RM_OPS_WATCH_DIR": ops_dir,
+               "RM_DISPATCHER_STATE": os.path.join(rm_root, "state"), "RM_UNDER_SELFTEST": "1"}
+        with mock.patch.dict(os.environ, env):
+            rc0, out0 = quiet(seat_sync.main, ["--repo", runner])
+            ok(rc0 == 0, "new_file_held_out_of_overlay: runner syncs to v1: %s" % out0[-200:])
+
+            # v2 adds fresh_read_gemini.py importing three new attributes of fresh_read_beside.py.
+            v2 = land({
+                beside_rel: ("def read_fix():\n    return 'v2'\n\n"
+                             "def finish_repair():\n    return 'ok'\n\n"
+                             "def repair_findings():\n    return []\n\n"
+                             "def repair_prompt():\n    return ''\n"),
+                gemini_rel: ("from fresh_read_beside import finish_repair, repair_findings, repair_prompt\n\n"
+                             "def run():\n    return (finish_repair(), repair_findings(), repair_prompt())\n"),
+            }, "v2 adds fresh_read_gemini importing new fresh_read_beside attributes")
+
+            rc2, out2 = quiet(seat_sync.main, ["--repo", runner])
+            ok(rc2 == 0 and "REFUSED" not in out2,
+               "new_file_held_out_of_overlay: sync passes with no refusal: rc=%s out=%s" % (rc2, out2[-300:]))
+            ok(git(runner, "rev-parse", "HEAD") == v2,
+               "new_file_held_out_of_overlay: runner HEAD advances to v2")
+            ok(not os.path.lexists(os.path.join(runner, gemini_rel)),
+               "new_file_held_out_of_overlay: new file is absent on disk while pointer is before its commit")
+            ok("finish_repair" not in read(os.path.join(runner, beside_rel)),
+               "new_file_held_out_of_overlay: overlaid file holds pointer bytes")
+            ok(gemini_rel in VP.laid_paths(runner) and beside_rel in VP.laid_paths(runner),
+               "new_file_held_out_of_overlay: both paths are tracked in laid_paths: %s" % sorted(VP.laid_paths(runner)))
+
+            # Stays green: a hand-edited caller importing the absent new file is still refused.
+            quiet(VP.give_back, runner)
+            ov = VP.plan_overlay(seat_sync.Git(runner), v2, v2, rm_root)
+            write(os.path.join(runner, reader_rel), "import fresh_read_gemini\n")
+            refused = None
+            try:
+                quiet(ov.apply)
+            except VP.OverlayRefused as exc:
+                refused = exc
+            ok(refused is not None and reader_rel in str(refused) and gemini_rel in str(refused),
+               "new_file_held_out_of_overlay: hand caller importing held-out module still refuses: %r" % (refused,))
+            git(runner, "checkout", "-q", "--", reader_rel)
+            quiet(VP.lay, runner, rm_root)
+
+            # Advancing pointer past v2 restores the new file and updates the overlaid file cleanly.
+            VP.write(v2, rm_root)
+            rc3, out3 = quiet(seat_sync.main, ["--repo", runner])
+            ok(rc3 == 0 and os.path.isfile(os.path.join(runner, gemini_rel))
+               and "finish_repair" in read(os.path.join(runner, beside_rel)),
+               "new_file_held_out_of_overlay: pointer advance restores new file and updates overlaid file: %s" % out3[-200:])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_verified_pointer_show_names_overlaid_paths():
+    """verified_pointer show prints the names of overlaid paths for each runner clone, marks held-absent paths,
+    prints none when zero paths are overlaid, and prints COULD NOT LOOK when an overlay record is unreadable."""
+    tmp = tempfile.mkdtemp(prefix="vp_show_")
+    try:
+        _, _, runner, rm_root, land = make_fixture(tmp)
+        ops_dir = os.path.join(rm_root, "ops_watch")
+        os.makedirs(ops_dir, exist_ok=True)
+        beside_rel = "src/RimMandrake/rimflow/fresh_read_beside.py"
+        gemini_rel = "src/RimMandrake/rimflow/fresh_read_gemini.py"
+
+        v1 = land({beside_rel: "def read_fix():\n    return 'v1'\n"}, "v1")
+        VP.write(v1, rm_root)
+        env = {"PUBLISH_RM_ROOT": rm_root, "RM_OPS_WATCH_DIR": ops_dir,
+               "RM_DISPATCHER_STATE": os.path.join(rm_root, "state"), "RM_UNDER_SELFTEST": "1"}
+        with mock.patch.dict(os.environ, env):
+            quiet(seat_sync.main, ["--repo", runner])
+            v2 = land({
+                beside_rel: "def read_fix():\n    return 'v2'\n\ndef finish_repair():\n    return 'ok'\n",
+                gemini_rel: "from fresh_read_beside import finish_repair\n",
+            }, "v2")
+            rc2, _ = quiet(seat_sync.main, ["--repo", runner])
+            ok(rc2 == 0, "show fixture synced to v2")
+
+            rc_show, out_show = quiet(VP.main, ["show"])
+            ok(rc_show == 0 and beside_rel in out_show and gemini_rel in out_show,
+               "verified_pointer show names both overlaid paths: %s" % out_show)
+            ok("held absent" in out_show,
+               "verified_pointer show marks newly-added held-out path as held absent: %s" % out_show)
+
+            # Corrupt overlay record -> COULD NOT LOOK, never none.
+            ov_path = VP._overlay_path(runner)
+            saved_ov = read(ov_path)
+            write(ov_path, "{corrupt json\n")
+            rc_bad, out_bad = quiet(VP.main, ["show"])
+            ok(rc_bad == 0 and "COULD NOT LOOK" in out_bad,
+               "verified_pointer show prints COULD NOT LOOK on unreadable overlay record: %s" % out_bad)
+            write(ov_path, saved_ov)
+
+            # Advance pointer -> 0 overlaid paths -> show says overlaid (<runner>): none.
+            VP.write(v2, rm_root)
+            quiet(seat_sync.main, ["--repo", runner])
+            rc_clean, out_clean = quiet(VP.main, ["show"])
+            ok(rc_clean == 0 and f"overlaid ({os.path.realpath(runner)}): none" in out_clean
+               and beside_rel not in out_clean and gemini_rel not in out_clean,
+               "verified_pointer show prints none when no paths are overlaid: %s" % out_clean)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_stale_clone_names_sync_cause():
+    """The tick's stale_clone line (in needs_conductor and the mod row why) names the import mismatch / sync refusal
+    as its cause, and stays clean when clone_sync is absent."""
+    import maturation_dispatch as MD
+    clone = {"measured": True, "behind": 5, "ahead": 0, "behind_min": 36.2, "level_pac": "2:50 PM"}
+    mismatch = (
+        "sync: REFUSED: overlay files do not import together (1 mismatch(es)): "
+        "src/RimMandrake/rimflow/fresh_read_gemini.py -> src/RimMandrake/rimflow/fresh_read_beside.py: "
+        "cannot import name 'finish_repair'"
+    )
+    fn = getattr(MD, "stale_clone_line", None)
+    ok(callable(fn), "maturation_dispatch.stale_clone_line exists")
+    if callable(fn):
+        line = fn(clone, mismatch)
+        ok(line.startswith("stale_clone:") and "overlay files do not import together" in line
+           and "fresh_read_gemini.py" in line and "fresh_read_beside.py" in line,
+           "stale_clone_line names the import mismatch as its cause: %s" % line)
+        plain = fn(clone, None)
+        ok(plain.startswith("stale_clone:") and "cause:" not in plain,
+           "stale_clone_line omits cause clause when clone_sync is absent: %s" % plain)
+
+    # Full tick() check: both needs_conductor's stale_clone line and FlowWorks's stale_clone why carry the mismatch.
+    tmp = tempfile.mkdtemp(prefix="vp_stale_tick_")
+    try:
+        import control as C
+        sd = os.path.join(tmp, "state")
+        clog = os.path.join(tmp, "conductor.log")
+        cdb = os.path.join(tmp, "control.db")
+        os.makedirs(sd, exist_ok=True)
+        C.init(cdb)
+        clock = 1796858000.0
+        with open(os.path.join(sd, "state.json"), "w", encoding="utf-8") as fh:
+            json.dump({"clone": {"behind_since": clock - 600}}, fh)
+        cfg = {
+            "enabled": True, "advancing": ["FlowWorks"], "max_live": 2,
+            "idle_alarm_min": 60, "settle_s": 180, "stalled_min": 10,
+            "cap_tokens": 15000000, "stage_ceiling_tokens": 30000000,
+            "blind_cap_tokens": 20000000, "ingame_cap_tokens": 30000000,
+            "steward_cap_tokens": 8000000, "fix_cap_tokens": 10000000,
+            "blind_auto_cycles_per_visit": 3, "ingame_auto_runs_per_visit": 1,
+            "steward_max_per_version": 12, "build_batch_bars": 6, "launch_tries": 3,
+            "model": "sonnet", "seat": "BENCH",
+        }
+        fx = {
+            "autonomy": False,
+            "convergence": lambda r, rd: rd,
+            "conductor_log": clog,
+            "rescue": {"conductor_log": clog},
+            "shortfall": {"conductor_log": clog},
+            "account": lambda: (True, "test KEEP"),
+            "known": lambda: set(),
+            "clone": lambda: (5, 0),
+            "clone_head": lambda: "a" * 40,
+            "sync_clone": lambda: mismatch,
+            "holds": lambda r: {},
+            "pause": lambda n: {},
+            "facts": lambda: {"FlowWorks": {"stage": "3", "klass": "build", "live_units": [],
+                                            "last_end": None, "stage_runs": {}, "run_tokens": {}}},
+            "record_spend": lambda r, f: "ok",
+            "ledger_runs": lambda r, s, f, n: "ok",
+        }
+        env = {
+            "RM_MATURATION_DISPATCH_DIR": sd,
+            "RM_CONDUCTOR_LOG": clog,
+            "RM_CONTROL_DB": cdb,
+            "RM_OPS_WATCH_DIR": os.path.join(tmp, "ops_watch"),
+            "RM_UNDER_SELFTEST": "1",
+        }
+        with mock.patch.dict(os.environ, env), \
+                mock.patch.object(MD, "decide", lambda *a, **kw: (
+                    [{"mod": "FlowWorks", "klass": "build", "stage": "3", "decision": "launch", "why": "ready"}],
+                    ["FlowWorks"],
+                )):
+            rd = MD.tick(tmp, cfg, True, fx=fx, now=clock, page=False)
+        nc = [x for x in rd.get("needs_conductor") or [] if x.startswith("stale_clone")]
+        ok(len(nc) == 1 and "overlay files do not import together" in nc[0]
+           and "fresh_read_gemini.py" in nc[0],
+           "tick needs_conductor stale_clone line names the import mismatch: %r" % (nc,))
+        fw = (rd.get("mods") or {}).get("FlowWorks") or {}
+        ok(fw.get("decision") == "stale_clone" and "overlay files do not import together" in (fw.get("why") or ""),
+           "tick mod row stale_clone why names the import mismatch: %r" % (fw,))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main():
+    t_new_file_held_out_of_overlay()
+    t_verified_pointer_show_names_overlaid_paths()
+    t_stale_clone_names_sync_cause()
+    print("%d failed" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

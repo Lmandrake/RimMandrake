@@ -1,7 +1,7 @@
 # BOUNDARY: the tick keeps its own clone level, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py`, the functions `sync_clone`, `seat_sync`, `restore_deleted`,
-`restore_stale` (with `history_blobs`),
+`restore_stale` (with `history_blobs`), `stale_clone_line`,
 `unlanded_ledger_mods`, and the not-a-prefix retry in `land_ledger`. Tests:
 `src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py` (real git against a local bare origin, with the real
 `land.sh` and `seat_sync.py`). Item: `RIMMANDRAKE_UNSTICK_TICK_CLONE_TWO_LINES_BLOCK_EVERY_PULL`.
@@ -85,5 +85,11 @@ shard, and the clone moved only when some other landing from it happened to run.
   missing file is put back) and `probe_result.could_not_look` with the cause when git fails (for example, a held
   `index.lock` or an unreadable git directory). `sync_clone` prints that `could_not_look` in its reading instead of
   reading the fault as zero missing files.
+- **stale-clone-names-sync-cause.** When the tick holds launches because the clone is stale (`stale_clone`), both the
+  Needs Conductor / journal `stale_clone` line (`stale_clone_line`) and each held mod's `stale_clone` `why` name the
+  tick's `clone_sync` refusal (for example an overlay import mismatch) as the cause. When `clone_sync` is absent, no
+  empty cause clause is added. Incident: on 2026-12-09 the dispatch clone stood behind for over 36 minutes on an
+  overlay import mismatch while the `stale_clone` line named only the behind count
+  (`RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE`).
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

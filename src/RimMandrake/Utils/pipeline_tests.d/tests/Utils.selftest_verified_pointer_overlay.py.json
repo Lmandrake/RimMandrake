@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Utils/verified_pointer.py",
+    "src/RimMandrake/Utils/seat_sync.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py"
+  ],
+  "_why": "RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE: new file held out of overlay, verified_pointer show names overlaid paths, and stale_clone names sync cause"
+}

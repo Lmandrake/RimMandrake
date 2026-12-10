@@ -150,6 +150,13 @@ A check holds a place inside a budget by its record: real catches per second of 
   `Overlay.check_or_refuse`. Incident: on 2026-12-09 `b153d2b1d47` added `fresh_read_gemini.py` calling three new
   functions in `fresh_read_beside.py`. The old overlay left the unverified file beside the pointer's `fresh_read_beside.py`
   and refused every `/home/mandrake/rm/dispatch` sync on Archmagi and SteveDesktop (`OPS_STEVE_RUNNER_SYNC_RESTORE_AAED`).
+- **runner_show_names_overlaid_paths.** `verified_pointer.py show [clone]` reads each runner clone's
+  `rm-verified-overlay.json` (`describe_overlay`) and prints every overlaid path by name, marking newly-added files
+  held out of the working tree as `(held absent)` and paths whose working bytes differ as `(working tree differs)`.
+  A runner clone with zero overlaid paths prints `overlaid (<clone>): none`; an unreadable overlay record or missing
+  clone prints `COULD NOT LOOK` with its cause, never `none`. Incident: on 2026-12-09 at 3:05 PM PST two overlaid files
+  read as plain dirt in `git status` and were restored to `HEAD` by mistake because `verified_pointer show` printed
+  only the count (`RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE`).
 - **runner_code_ref_reads_overlay_pointer.** `verified_pointer.running_code_ref(repo)` returns a `probe_result.Answer`:
   `value(pointer)` when a runner clone (`rm.runsVerified=true`) holds overlaid code (or an unupdated overlay `head`)
   behind `HEAD`, `value("HEAD")` when the clone is not a runner clone, has no overlay, has `HEAD` at or behind

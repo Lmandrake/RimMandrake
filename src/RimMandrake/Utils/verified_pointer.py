@@ -11,7 +11,7 @@ that the timers and the launchers run from) keeps the newest data (ledger, state
 Sync leaves held files in place while Git moves the branch and data. Afterwards it replaces files whose verified
 bytes or mode changed.
 
-    verified_pointer.py show                  the pointer, the tip check's last reading, the runners, and whether it guards
+    verified_pointer.py show [clone]          the pointer, the tip check's last reading, the runners, overlaid paths by name, and whether it guards
     verified_pointer.py mark <clone>          make <clone> a runner clone (git config rm.runsVerified true), then sync it
     verified_pointer.py unmark <clone>        give the overlay back and stop
     verified_pointer.py sync <clone>          run seat_sync.py with the overlay (what the units run)
@@ -262,6 +262,32 @@ def laid_paths(repo):
     except (OSError, RuntimeError, subprocess.SubprocessError):
         return set()
     return {p for p, entries in _owned_entries(doc).items() if _matches(_file_entry(repo, p), entries)}
+
+
+def describe_overlay(repo):
+    """-> (info, None) or (None, cause) for `verified_pointer.py show`.
+    info = {"pointer": str | None, "head": str | None, "paths": [(rel_path, status_tag), ...]}.
+    Never collapses an unreadable overlay record or missing git repo into an empty list."""
+    try:
+        ov_path = _overlay_path(repo)
+    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+        return None, str(e)
+    doc, why = _read_json(ov_path)
+    if why == "none yet":
+        return {"pointer": None, "head": None, "paths": []}, None
+    if why:
+        return None, why
+    owned = _owned_entries(doc)
+    paths = []
+    for rel in sorted(owned):
+        entries = owned[rel]
+        now = _file_entry(repo, rel)
+        if _matches(now, entries):
+            tag = "(held absent)" if now is None else ""
+        else:
+            tag = "(working tree differs)"
+        paths.append((rel, tag))
+    return {"pointer": doc.get("pointer"), "head": doc.get("head"), "paths": paths}, None
 
 
 def running_code_ref(repo):
@@ -1161,7 +1187,8 @@ def sync(repo, root=None, say=print, runner=subprocess.run):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("show")
+    p_show = sub.add_parser("show")
+    p_show.add_argument("clone", nargs="?", default=None)
     for name in ("mark", "unmark", "sync", "lay", "give-back"):
         p = sub.add_parser(name)
         p.add_argument("clone")
@@ -1171,7 +1198,21 @@ def main(argv=None):
         p, why = read(root)
         print("pointer: %s" % (json.dumps(p) if p else why))
         print("tip check reading: %s" % json.dumps(_read_json(os.path.join(root, READING_REL))[0]))
-        print("runners: %s" % json.dumps(_read_json(os.path.join(root, RUNNERS_REL))[0]))
+        runners, run_why = _read_json(os.path.join(root, RUNNERS_REL))
+        print("runners: %s" % (json.dumps(runners) if not run_why or run_why == "none yet"
+                               else "COULD NOT LOOK: %s" % run_why))
+        targets = [os.path.realpath(a.clone)] if a.clone else sorted(runners)
+        for repo in targets:
+            info, err = describe_overlay(repo)
+            if err:
+                print("overlaid (%s): COULD NOT LOOK: %s" % (repo, err))
+            elif not info["paths"]:
+                print("overlaid (%s): none" % repo)
+            else:
+                print("overlaid (%s, pointer %s, head %s): %d path(s):" % (
+                    repo, (info["pointer"] or "?")[:12], (info["head"] or "?")[:12], len(info["paths"])))
+                for rel, tag in info["paths"]:
+                    print("  %s%s" % (rel, " " + tag if tag else ""))
         g, gwhy = guarding(root)
         print("guards: %s (%s)" % ("YES" if g else "NO", gwhy))
         return 0

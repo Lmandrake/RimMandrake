@@ -675,6 +675,28 @@ def t_restore_deleted_names_a_git_fault():
         fx.close()
 
 
+def t_stale_clone_names_sync_cause():
+    """RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE: when a tick holds launches on stale_clone,
+    its Needs Conductor / journal stale_clone line and mod row why name the sync refusal (for example an overlay
+    import mismatch) as the cause; when clone_sync is absent, no empty cause clause is printed."""
+    clone = {"measured": True, "behind": 5, "ahead": 0, "behind_min": 36.0, "level_pac": "2:50 PM"}
+    mismatch = (
+        "sync: REFUSED: overlay files do not import together (1 mismatch(es)): "
+        "src/RimMandrake/rimflow/fresh_read_gemini.py -> src/RimMandrake/rimflow/fresh_read_beside.py: "
+        "cannot import name 'finish_repair'"
+    )
+    fn = getattr(MD, "stale_clone_line", None)
+    ok(callable(fn), "stale_clone_names_sync_cause: maturation_dispatch.stale_clone_line exists")
+    if callable(fn):
+        line = fn(clone, mismatch)
+        ok(line.startswith("stale_clone:") and "overlay files do not import together" in line
+           and "fresh_read_gemini.py" in line and "fresh_read_beside.py" in line,
+           "stale_clone_names_sync_cause: stale_clone_line names the import mismatch (%s)" % line)
+        plain = fn(clone, None)
+        ok(plain.startswith("stale_clone:") and "cause:" not in plain,
+           "stale_clone_names_sync_cause: no cause clause when clone_sync is absent (%s)" % plain)
+
+
 def main(argv):
     global MD
     if "--at" in argv:
@@ -694,6 +716,7 @@ def main(argv):
         t_restore_stale_leaves_unrecorded_pointer_code()
         t_restore_deleted_leaves_the_verified_overlay()
         t_restore_deleted_names_a_git_fault()
+        t_stale_clone_names_sync_cause()
     finally:
         for k, v in saved.items():
             if v is not None:

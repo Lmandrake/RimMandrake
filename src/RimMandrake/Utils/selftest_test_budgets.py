@@ -1250,6 +1250,57 @@ def t_runner_clone_hides_unverified_added_code():
         ok(git(runner, "status", "--porcelain") == "", "clone clean after pointer catches up: %r" % git(runner, "status", "--porcelain"))
 
 
+def t_runner_show_names_overlaid_paths():
+    """RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE: `verified_pointer.py show` prints the overlaid
+    paths of each runner clone by name (marking newly-added held-out paths as held absent), prints `none` when no
+    paths are overlaid, and prints `COULD NOT LOOK` when an overlay record is unreadable."""
+    fresh_root()
+    _, work, runner, _ = runner_fixture()
+    git(runner, "config", VP.MARK_KEY, "true")
+    import seat_sync
+
+    def land(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    beside_rel = "src/RimMandrake/rimflow/fresh_read_beside.py"
+    gemini_rel = "src/RimMandrake/rimflow/fresh_read_gemini.py"
+    v1 = land({beside_rel: "def read_fix():\n    return 'v1'\n"}, "v1 show fixture")
+    VP.write(v1, ROOT)
+    quiet(seat_sync.main, ["--repo", runner])
+    v2 = land({
+        beside_rel: "def read_fix():\n    return 'v2'\n\ndef finish_repair():\n    return 'ok'\n",
+        gemini_rel: "from fresh_read_beside import finish_repair\n",
+    }, "v2 show fixture")
+    rc2, out2 = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc2 == 0, "show fixture syncs to v2: %s" % out2[-200:])
+
+    rc_show, out_show = quiet(VP.main, ["show"])
+    ok(rc_show == 0 and beside_rel in out_show and gemini_rel in out_show and "held absent" in out_show,
+       "verified_pointer show names overlaid paths and marks held-absent path: %s" % out_show)
+
+    rc_arg, out_arg = quiet(VP.main, ["show", runner])
+    ok(rc_arg == 0 and beside_rel in out_arg and gemini_rel in out_arg,
+       "verified_pointer show <clone> names overlaid paths for the given clone: %s" % out_arg)
+
+    ov_path = VP._overlay_path(runner)
+    saved_ov = read(ov_path)
+    write(ov_path, "{corrupt json\n")
+    rc_bad, out_bad = quiet(VP.main, ["show"])
+    ok(rc_bad == 0 and "COULD NOT LOOK" in out_bad,
+       "verified_pointer show prints COULD NOT LOOK on unreadable overlay record: %s" % out_bad)
+    write(ov_path, saved_ov)
+
+    VP.write(v2, ROOT)
+    quiet(seat_sync.main, ["--repo", runner])
+    rc_clean, out_clean = quiet(VP.main, ["show"])
+    ok(rc_clean == 0 and ("overlaid (%s): none" % os.path.realpath(runner)) in out_clean
+       and beside_rel not in out_clean and gemini_rel not in out_clean,
+       "verified_pointer show prints none when zero paths are overlaid: %s" % out_clean)
+
+
 def t_runner_overlay_refuses_incompatible_imports():
     """RIMMANDRAKE_VERIFIED_POINTER_PY_OVERLAY_REFUSE_TO_LAY_AN: verified_pointer refuses to lay an overlay whose
     Python files do not import together (e.g. dropping a function its caller uses), leaves the tree untouched, and
@@ -2053,7 +2104,7 @@ def main():
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
-             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
+             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_displaced_move_keeps_overlay_recorded,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
