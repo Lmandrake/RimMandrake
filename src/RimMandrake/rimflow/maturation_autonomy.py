@@ -305,12 +305,11 @@ def designer_hold(mod):
         import doorbell
         with open(os.path.join(doorbell.state_dir(), "state.json"), encoding="utf-8") as f:
             roles = json.load(f)["roles"]
+        import role_launch as RL      # the one rule (RL.codex_held), shared with ops_watch's designer stall reader
         for name in DESIGNER_ROLES:
-            rs = roles.get(name) or {}
-            stop = rs.get("codex_stop")
-            asked = [rs.get("run_now")] + list(rs.get("run_now_queue") or [])
-            if stop and any(os.path.basename(str((a or {}).get("concept") or "")) == mod for a in asked):
-                return "Codex room for its queued %s run (%s)" % (name, stop[1])
+            why = RL.codex_held(roles.get(name) or {}, mod)
+            if why:
+                return "Codex room for its queued %s run (%s)" % (name, why)
     except (OSError, ImportError, ValueError, KeyError, TypeError, AttributeError, IndexError):
         return None
     return None

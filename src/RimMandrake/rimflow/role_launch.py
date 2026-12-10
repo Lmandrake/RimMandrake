@@ -469,6 +469,22 @@ def codex_stop(cfg, r):
     return "%s; held until the plan's line or the reading lets it run" % r["at_line"]
 
 
+def codex_held(rs, mod):
+    """Pure. -> the standing codex_stop why when this role state's Codex hold keeps a run-now asked for concept `mod`
+    (a folder name; the pending request or one queued behind it), else None. The one rule for "this concept waits on
+    the Codex leave line, not on a forgotten chain": maturation_autonomy.designer_hold and ops_watch's designer stall
+    reader (queues-20261210073517) both read it."""
+    stop = (rs or {}).get("codex_stop")
+    if not stop:
+        return None
+    asked = [rs.get("run_now")] + list(rs.get("run_now_queue") or [])
+    want = os.path.basename(os.path.normpath(str(mod)))
+    if any(isinstance(a, dict) and os.path.basename(os.path.normpath(str(a.get("concept") or ""))) == want
+           for a in asked):
+        return stop[1] if isinstance(stop, (list, tuple)) and len(stop) > 1 else str(stop)
+    return None
+
+
 def parse_slot(s):
     """Pure. "HH:MM" (every day) | "Wed 09:00" | "Mon,Thu 10:00" -> (frozenset of tm_wday or None, "HH:MM").
     Raises ValueError on anything else: a slot the launcher cannot read is an alarm, never a guess."""

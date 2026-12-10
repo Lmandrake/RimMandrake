@@ -3674,7 +3674,8 @@ def _q_designer(q, now, pcache, cpath):
     not parse, a ready concept with no readable time, or a waiting concept whose OWNER shard is unreadable is blind. A
     ready concept the launcher holds on the per-concept daily chain cap (role_launch.chain_capped; the dispatcher's
     state.json, RIMMANDRAKE_SKIP_CHAIN_CAPPED_CONCEPTS_IN_DESIGNER_STALL) is not pending either; an unreadable
-    dispatcher state is blind."""
+    dispatcher state is blind. Nor is a codex-lane concept whose asked DesignerCodex run the launcher holds at Codex's
+    leave line (role_launch.codex_held; queues-20261210073517)."""
     rf = str(HERE.parent / "rimflow")
     if rf not in sys.path:
         sys.path.insert(0, rf)
@@ -3715,6 +3716,16 @@ def _q_designer(q, now, pcache, cpath):
         key = next((k[len(day) + 1:] for k in (rs.get("chain_day") or {})
                     if k.startswith(day + " ") and os.path.basename(os.path.normpath(k[len(day) + 1:])) == want), None)
         return key is not None and RL.chain_capped(rs, cfg, key, st_.get("stage"), now)
+
+    def codex_held(st_, folder):
+        """A codex-lane concept whose asked DesignerCodex run-now the launcher holds at Codex's leave line
+        (role_launch.codex_held, the one rule; role:DesignerCodex:codex_stop said so once): it waits on a real stop,
+        not on a forgotten chain (queues-20261210073517). Reads the same dispatcher state (unreadable: blind)."""
+        if st_.get("runner") != "codex":
+            return False
+        if not dstate:
+            chain_capped(st_, folder)       # loads dstate (and raises on an unreadable state)
+        return bool(RL.codex_held(dstate[0]["roles"].get("DesignerCodex") or {}, folder))
     import mod_owner_hold as OH
     holds = OH.load()       # a concept the owner holds is not pending (mod_owner_hold.py); an unreadable file is blind
     for f in sorted(root.glob("*/stage.json")):
@@ -3757,6 +3768,8 @@ def _q_designer(q, now, pcache, cpath):
             continue      # the sweep's own rule: its open waits on his word (roles-20261210041937)
         if chain_capped(st, f.parent):
             continue      # held on the daily chain cap: role:<Role>:chain_cap already said so once (the same rule)
+        if codex_held(st, f.parent):
+            continue      # held at Codex's leave line: role:DesignerCodex:codex_stop already said so once (the same rule)
         hs = [h for h in (st.get("history") or []) if isinstance(h, dict)]
         last = _iso_epoch(hs[-1].get("at")) if hs else None
         if last is None and run_at is None:

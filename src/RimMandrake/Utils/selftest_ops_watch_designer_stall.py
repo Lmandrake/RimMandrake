@@ -315,6 +315,32 @@ setrunner("Capped", "codex")
 check("a codex-lane concept capped in DesignerCodex is held", stalled()["v"] == 0.0, stalled())
 concept("Capped2", "ready", 90)
 check("a second ready concept with no cap record keeps ringing", 89.5 <= stalled()["v"] <= 90.5, stalled())
+# queues-20261210073517: GelatinousSlime (codex lane) sat ready 65 min while its asked DesignerCodex run was HELD at
+# Codex's leave line (role_launch.codex_stop, a real stop that role:DesignerCodex:codex_stop already said once); the
+# stall read it as forgotten. A concept the Codex hold names (its pending or queued run-now) is not pending.
+shutil.rmtree(ROOT / "Capped")
+setrunner("Capped2", "codex")
+_hold = ["k1", "Codex at its usage limit; held until the plan's line or the reading lets it run"]
+
+
+def setcodex(stop, asked, queued=()):
+    STATE.write_text(json.dumps({"roles": {"DesignerCodex": {
+        "codex_stop": stop, "run_now": {"concept": str(ROOT / asked)} if asked else None,
+        "run_now_queue": [{"concept": str(ROOT / q)} for q in queued]}}}))
+
+
+setcodex(_hold, "Capped2")
+check("a codex-lane concept whose asked run-now the Codex hold keeps is not a stall", stalled()["v"] == 0.0
+      and read()["queues.designer.pending"]["v"] == 0, read())
+setcodex(_hold, "Other", ["Capped2"])
+check("held too when it is the queued request behind another", stalled()["v"] == 0.0, stalled())
+setcodex(None, "Capped2")
+check("no Codex hold standing: the same ask still rings ~90", 89.5 <= stalled()["v"] <= 90.5, stalled())
+setcodex(_hold, "Other")
+check("a Codex hold on another concept does not hide this one: ~90", 89.5 <= stalled()["v"] <= 90.5, stalled())
+setrunner("Capped2", "claude")
+setcodex(_hold, "Capped2")
+check("a claude-lane concept is not hidden by the Codex role's hold: ~90", 89.5 <= stalled()["v"] <= 90.5, stalled())
 STATE.write_text("{not json")
 _r = read()
 check("an unreadable dispatcher state is blind, never a calm 0", _r[KEY]["m"] == "UNMEASURED"
