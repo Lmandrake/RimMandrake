@@ -614,13 +614,13 @@ def t_a_stop_by_attempt_id_reaches_the_hosts_unit():
             DH.write_record(marker)
             ran = []
 
-            def host(stop_said, stop_rc=0, lookup=None, lookup_rc=0):
+            def host(stop_said, stop_rc=0, lookup=None, lookup_rc=0, stop_err=""):
                 def runner(argv, **kw):
                     ran.append(argv[-1])
                     if "keys=" in argv[-1]:     # the attempt lookup
                         return subprocess.CompletedProcess(argv, lookup_rc, json.dumps(lookup) if lookup_rc == 0 else "",
                                                            "ssh lost" if lookup_rc else "")
-                    return subprocess.CompletedProcess(argv, stop_rc, stop_said, "")
+                    return subprocess.CompletedProcess(argv, stop_rc, stop_said, stop_err)
                 return runner
             found = {"unit": UNIT, "attempt": "k01", "account": "a", "status": "running"}
             code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host(
@@ -642,6 +642,11 @@ def t_a_stop_by_attempt_id_reaches_the_hosts_unit():
             code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host("", lookup_rc=255))
             text = "\n".join(lines)
             assert code != control.OK and "COULD NOT LOOK" in text and "WAS NOT RUNNING" not in text, (code, text)
+            del ran[:]
+            code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host(
+                "", stop_rc=255, lookup=found, stop_err="ssh: connect to host stevedesktop-wsl port 22: timed out"))
+            text = "\n".join(lines)
+            assert code != control.OK and "COULD NOT LOOK" in text and "NOT DONE" not in text, (code, text)
             code, lines = control.remote_stop("rm-attempt-k01", "kill", "w", runner=host(
                 "SURVIVED: pids [1]", stop_rc=1, lookup=found))
             assert code != control.OK and "NOT DONE" in "\n".join(lines), lines
@@ -667,7 +672,8 @@ def t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it():
                                    deadline=None, owner_said=None, per_ruling=None, idem=None)
             code, lines = control.cmd_stop(o)
             text = "\n".join(lines)
-            assert any("./pipe stop %s" % UNIT in c for c in ran), (ran, text)
+            assert code == control.OK, (code, text)
+            assert any("./pipe stop %s" % UNIT in c and "--kill" in c and "RM_STOP_HERE=1" in c for c in ran), (ran, text)
             assert "dead in 40 ms" in text and "THIS machine" in text, text
             assert [l for l in lines if l.startswith("on ") and "dead in 40 ms" in l], lines
             del ran[:]
@@ -675,6 +681,24 @@ def t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it():
             o.target = "rm-detached-bench-held-1"
             control.cmd_stop(o)
             assert not ran, "a unit this machine holds a record of sent a host stop: %r" % ran
+            del ran[:]
+            o.target = "rm-detached-bench-killed-here-1"
+            killed_here = lambda units, **kw: [{"unit": u, "dead": True, "ms": 5, "survivors": [], "said": "dead in 5 ms"}
+                                               for u in units]
+            with patch.object(control, "kill_units", side_effect=killed_here):
+                code, lines = control.cmd_stop(o)
+            assert code == control.OK and not ran, ("a unit killed locally sent a host stop", code, ran, lines)
+            del ran[:]
+            o.target = UNIT
+            with patch.dict(os.environ, {"RM_STOP_HERE": "1"}):
+                code, lines = control.cmd_stop(o)
+            assert code == control.OK and not ran, ("RM_STOP_HERE=1 sent a host stop", code, ran, lines)
+            del ran[:]
+            control.HOST_RUNNER = lambda argv, **kw: (ran.append(argv[-1]), subprocess.CompletedProcess(
+                argv, 255, "", "ssh: connect to host stevedesktop-wsl port 22: timed out"))[1]
+            code, lines = control.cmd_stop(o)
+            text = "\n".join(lines)
+            assert ran and code != control.OK and "COULD NOT LOOK" in text, (code, ran, text)
         finally:
             control.HOST_RUNNER = real
             os.environ.pop("RM_CONTROL_DB", None)

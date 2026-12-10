@@ -172,6 +172,20 @@ def case_half_with_untracked_file(w):
           "half-made clone with an untracked file: kept in retired-trees (%s)" % line[:120])
 
 
+def case_half_with_unreadable_git(w):
+    # .git exists so git is consulted, but git cannot read it (exits 128, empty stdout): unreadable git counts as work
+    d = w.dest("F2_BADGIT")
+    os.makedirs(os.path.join(d, ".git"))
+    with open(os.path.join(d, ".git", "HEAD"), "w") as fh:
+        fh.write("corrupt\n")
+    got, line = w.take("F2_BADGIT")
+    kept = w.aside(w.retired, "F2_BADGIT")
+    beside = w.aside(os.path.join(w.pool, "clones"), "F2_BADGIT.det.")
+    check(got == d and w.usable(got) and kept and not beside and
+          os.path.isdir(os.path.join(w.retired, kept[0], ".git")),
+          "half-made clone with unreadable .git: counts as work and kept in retired-trees (%s)" % line[:120])
+
+
 def t_a_directory_with_no_git_is_moved_aside_and_replaced(w):
     d = w.dest("G_NOGIT")
     os.makedirs(os.path.join(d, "sub"))
@@ -292,17 +306,50 @@ def t_a_half_made_clone_is_never_copied_to_another_disk(w):
 def t_a_launch_says_what_it_does_before_a_slow_step(w):
     import contextlib
     import io
-    err = io.StringIO()
-    with contextlib.redirect_stderr(err):
-        got, line = w.take("M_QUIET")       # a fresh clone: the slow step is the checkout
-    check(got and "M_QUIET" in err.getvalue() and len(err.getvalue().strip().splitlines()) >= 1,
-          "a fresh clone: one line on stderr names it before the checkout (%r)" % err.getvalue()[:120])
+    orig_runner = w.runner
+
+    def take_recording(item):
+        err = io.StringIO()
+        seen = {}
+
+        def spy(argv, **kw):
+            if "scratch_clone.py" in " ".join(argv) and "checkout" not in seen:
+                seen["checkout"] = err.getvalue()
+            elif argv[:1] == ["./sync"] and "sync" not in seen:
+                seen["sync"] = err.getvalue()
+            elif argv[:2] == ["git", "status"] and "aside" not in seen:
+                seen["aside"] = err.getvalue()
+            return orig_runner(argv, **kw)
+
+        w.runner = spy
+        try:
+            with contextlib.redirect_stderr(err):
+                got, line = w.take(item)
+        finally:
+            w.runner = orig_runner
+        return got, line, err.getvalue(), seen
+
+    got, _line, _all, seen = take_recording("M_QUIET")       # a fresh clone: the slow step is the checkout
+    before_checkout = seen.get("checkout", "")
+    check(got and "M_QUIET" in before_checkout and len(before_checkout.strip().splitlines()) >= 1,
+          "a fresh clone: one line on stderr names it before the checkout (%r)" % before_checkout[:120])
+
+    w.whole_clone("O_QUIET_SYNC")                             # a reused clone: the slow step is ./sync
+    got, _line, _all, seen = take_recording("O_QUIET_SYNC")
+    before_sync = seen.get("sync", "")
+    check(got and "O_QUIET_SYNC" in before_sync and "sync" in before_sync.lower() and
+          len(before_sync.strip().splitlines()) >= 1,
+          "a reused clone: one line on stderr names it before ./sync (%r)" % before_sync[:120])
+
     d = w.dest("N_QUIET2")
     git(w.pool, "clone", "-q", "--no-checkout", w.origin, d)
-    err = io.StringIO()
-    with contextlib.redirect_stderr(err):
-        w.take("N_QUIET2")
-    check("half-made" in err.getvalue(), "a half-made clone: a line on stderr before it is set aside (%r)" % err.getvalue()[:120])
+    got, _line, _all, seen = take_recording("N_QUIET2")
+    before_aside = seen.get("aside", "")
+    before_checkout = seen.get("checkout", "")
+    check(got and "half-made" in before_aside,
+          "a half-made clone: a line on stderr before it is set aside (%r)" % before_aside[:120])
+    check("N_QUIET2" in before_checkout and len(before_checkout.strip().splitlines()) >= 2,
+          "a half-made clone: a line on stderr before its fresh checkout (%r)" % before_checkout[:120])
     w.whole_clone("O_QUIET_REUSE")
     err = io.StringIO()
     with contextlib.redirect_stderr(err):

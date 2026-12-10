@@ -4329,8 +4329,12 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False, 
         r = runner(argv, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)  # budget: class=call
         rc, said = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
     except Exception as e:  # noqa: BLE001 - could not look: the unit is not known stopped
-        rc, said = 99, "%s: %s" % (type(e).__name__, e)
+        rc, said = None, "%s: %s" % (type(e).__name__, e)
     tail = said[-400:] or "(the host said nothing)"  # cut-ok: terminal display
+    if rc is None or rc == SSH_UNREACHED:
+        cause = " ".join(said.split())[:200] or ("rc %s" % rc)  # cut-ok: terminal display
+        return FAILED, ["unit:%s stop on %s: COULD NOT LOOK (%s): %s is not known stopped; pipe stop %s again when the "
+                        "host answers" % (t, host, cause, rec["unit"], t), tail]
     if rc != 0:
         return FAILED, ["unit:%s stop on %s: NOT DONE (rc %s)" % (t, host, rc), tail]
     if mode == "kill" and "nothing was running" in said and "dead in" not in said and "killed" not in said:
