@@ -98,6 +98,7 @@ def t_dirty_view_never_blocks_the_move(a, b):
     out = ing._publish(1, shard_rel=SHARD, message="ledger: RUNNER 1")
     assert out.endswith("pushed") and "did not move" not in out, out
     assert head(a) == origin(a), "the branch did not move: %s" % out
+    assert ev(2) in SP.show(a, SHARD, ref="HEAD"), "the RUNNER append was lost: %s" % out
 
 
 def t_peer_fetch_between_replay_and_lint_does_not_refuse(a, b):
