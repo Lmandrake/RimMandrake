@@ -433,6 +433,22 @@ namespace RimMandrake.ExplosiveGrowth
 
         public int DebugForceCharge(float value) => ledger.DebugForceCharge(value);
 
+        /// <summary>For a proof: one whole pass of the shipped path now. Pass, then one sweep that steps every charge at once
+        /// (StepPlants spreads that sweep over the ticks). No reprint, no tell sounds. The proofs call this method directly:
+        /// a lookup by name went stale when Pass lost its second parameter, and ProofStalled read pass=MISSING live on
+        /// 2026-12-10 (EXPLOSIVE_PLANT_GROWTH_1 A3).</summary>
+        public void DebugRunFullPass()
+        {
+            int now = Find.TickManager.TicksGame;
+            lastPassTick = now;
+            Pass(now);
+            if (!plantsRun) return;
+            ledger.BeginSweep(RM_ExplosiveGrowthKernel.PassDelta(now, lastSweepTick), false);
+            lastSweepTick = now;
+            ledger.StepSweep(sink, now, Mathf.Max(1, ledger.SweepCount), RM_ExplosiveGrowthKernel.MaxPopsPerTick,
+                RM_ExplosiveGrowthKernel.ChargeTicks(ExplosiveGrowthSettings.chargeHours), false);
+        }
+
         // ── the pass ─────────────────────────────────────────────────────
 
         /// <summary>EGROWTH_DISABLE_FIX_BLOATED_PLANTS_STAY: runs every frame, paused or not, so it sees every path that flips

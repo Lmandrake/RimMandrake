@@ -370,9 +370,7 @@ namespace RimMandrake.ExplosiveGrowth
                         comp.MoistureFactorFor(p, prof), comp.CyclesHere(p, prof), armed));
                     arms.Add((key, p));
                 }
-                var pass = HarmonyLib.AccessTools.Method(typeof(RM_MapComponent_ExplosiveGrowth), "Pass", new[] { typeof(int), typeof(int) });
-                if (pass == null) { parts.Add("pass=MISSING"); return string.Join(" ", parts); }
-                pass.Invoke(comp, new object[] { Find.TickManager.TicksGame, 250 });
+                comp.DebugRunFullPass();
                 foreach (var (key, p) in arms)
                 {
                     bool kept = comp.TryGetCharge(p, out RM_ChargeRecord rec);
