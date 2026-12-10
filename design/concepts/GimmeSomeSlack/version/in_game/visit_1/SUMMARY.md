@@ -140,9 +140,24 @@ Status: IN PROGRESS (skeleton written 2026-12-10 before the first live call).
   walk stations hold no FlowWorks item"), false since 0.3.0's pump station (bar cord_enters_pipe_device_at_corner). Its tier is
   now joint__gimmesomeslack_walk__flowworks_list, the list walk_list_030.json named (removed: one record). The walk save above
   stands on that list.
-- Still owed (capacity only): the live judge looks of sc_wall_lamp_looks and sc_fallen_wire_curve_look, and a passed
-  repaired_check look for each builder-repaired check (repair commits 1b379d5703, 0be66767af, be46e21b96, 55676d8252,
-  07f640de44); every try stopped on Archmagi's load line / no free Claude slot.
+- Repaired checks, 08:00-09:10 PST: every builder-repaired check now holds a sealed passed repaired_check look
+  (judge_looks/verdicts.jsonl): sc_electrified_liquid_live @ 1b379d5703, sc_fallen_wire_curve_look @ 0be66767af,
+  sc_ignition_wind_sway_live @ 07f640de44, sc_lone_pole_broken_wires + sc_severed_pole_clicks @ 55676d8252,
+  sc_wire_jobs_live @ be46e21b96, sc_shock_floor_live @ e9f19c834b. Getting there took three pipeline repairs, each test
+  first: judge_beside read repaired rows only from early_rows.jsonl (93d7c76c07); a reading's logs outside the judge's room
+  voided the look (5734cb683e); a live look refused any mod whose DEPLOY_HOLD.txt keeps committed files out of the game
+  (f0f4fd7106). Fresh read of the changed files (Codex, sealed): no fault in the code, four test gaps, repaired by the
+  reader (ea7ab6f6a9).
+- sc_shock_floor_live: the repaired_check judge refused be46e21b96. In the six-plant red build an electrified-water zap,
+  not the dead floor, turned SF1_unpowered_floor_harmless red. Planted alone, PF_G_DEAD_FLOOR_ZAPS zaps nobody: it leaves the
+  unpowered floor in the live set (liveCells, sparks) while the zap path refuses. Repaired (HARNESS, no mod change):
+  SF1 counts the shock floors' own zaps (f294df3295), and the unpowered row needs liveCells 0 (e9f19c834b). Planted alone:
+  FAIL (liveCells 4); real build: PASS, rc 0 (evidence/sf1_*).
+- Judges' polish lines are in version/polish.md. Two were wrong records, fixed (5734cb683e): test_table.json's commands for
+  sc_electrified_liquid_live and sc_ignition_wind_sway_live had lost their flags.
+- Still owed: the live judge looks of sc_fallen_wire_curve_look (staged on ArchSmall; judge_beside refused at every try
+  from 08:56 PST, Archmagi load 18.1 over its line 17.5) and sc_wall_lamp_looks; the fresh reader of mod fix faba43d998
+  (fix_reviews.jsonl: the steward's read, by the brief).
 
 ## Exit
 
