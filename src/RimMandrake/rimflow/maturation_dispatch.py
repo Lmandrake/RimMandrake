@@ -7686,8 +7686,10 @@ def clone_head(root):
     clone_reading as head=None, which never restarts the clock."""
     import probe_result as PR
     try:
+        import time_budget as TB
+
         def git(*a):
-            return subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=30)
+            return subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=TB.CALL_S)
         ref = git("rev-parse", "-q", "--verify", "refs/remotes/origin/main")
         r = git("merge-base", "HEAD", "origin/main") if ref.returncode == 0 else git("rev-parse", "HEAD")
     except (OSError, subprocess.SubprocessError) as e:
