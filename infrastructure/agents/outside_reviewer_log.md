@@ -7998,3 +7998,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_mod_model_pin.py` (728 lines, 17 `t_` tests all invoked in `main()`) whole alongside `design/specs/2026-11-19-mod-model-pin/boundary.md` (97 lines, 17 promises) and `src/RimMandrake/rimflow/mod_model.py` (176 lines). Verified all 17 promises are covered and pass with fake launchers and isolated temp control store/holds/dispatch dir (`selftest_mod_model_pin.py`: `17 tests, 0 failed check(s)`, RC=0 standalone, under `RM_UNDER_SELFTEST=1`, and under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`; `boundary_check.py`: `promises covered 17 of 17`, RC=0; `time_budget_lint.py`: `RESULT: GREEN`, RC=0; `code_review_status.py check src/RimMandrake/rimflow/mod_model.py`: `CLEAN`, RC=0). Noted two minor polish items on `design/specs/2026-11-19-mod-model-pin/polish.md` (leaked `mod_model_pin_world_` temp dir in `main()`; stale test-name citation and missing 2026-12-01 fresh-judge-beside-game wording in `boundary.md`). No significant findings. Marked clean at `98778ad5b2a` (`RESULT: 4 left of 2397 matched`).
 - landed: main (1 clean record, polish.md note, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE coverage-signoff-and-slots (1 file)   Thu Dec 10 03:05:09 PST 2026
+- files: design/specs/2026-11-19-coverage-signoff-and-slots/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-19-coverage-signoff-and-slots/boundary.md` (52 lines, 9 promises) whole alongside `src/RimMandrake/rimflow/coverage_judge.py` (`since_signoff`, `counting_window`, `stop_reason`, `_caps`, `_slots`, `delta_plan`), `src/RimMandrake/rimflow/pipeline_control.py` (`_cov_since`, `m_granted_look`, `_cov_count`), and `src/RimMandrake/rimflow/selftest_coverage_signoff.py` (205 lines, 9 `t_` tests all invoked in `main()`). Verified all 9 promises, ACCEPTS, DOES NOT SURVIVE, and the cross-link to `design/specs/2026-12-10-designer-loop-brakes/boundary.md` match the code and tests: `selftest_coverage_signoff.py` (`PASS (0 failure(s))`, RC=0 standalone, under `RM_UNDER_SELFTEST=1`, and under `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 RM_PICKED_ACCOUNT=system`), `boundary_check.py` (`promises covered 9 of 9`, RC=0), and `code_review_status.py check src/RimMandrake/rimflow/coverage_judge.py` (`CLEAN` across all 8 boundary pages, RC=0). No significant findings. Marked clean at `924b0557a1b` (`RESULT: 3 left of 2397 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
