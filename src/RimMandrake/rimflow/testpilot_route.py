@@ -262,13 +262,14 @@ PROGRESS_LINE = ("After each experiment, write your progress record on the item:
 
 
 def brief(verdict, host, detached=False, agent=False):
-    """The ready-to-paste brief for an rm-testpilot subagent on `host`; detached: the brief of a run that is the sitting
+    """The ready-to-use brief of an rm-testpilot sitting on `host` (the Conductor launches it detached); detached: the brief of a run that is the sitting
     itself (agent: launched as `--agent rm-testpilot`), and host None: the sitting picks the first free host when it
     starts."""
     i = verdict["id"]
     lines = [(SIT_AGENT if agent else SIT) if detached else
-             "Spawn subagent_type rm-testpilot with model \"fable\" (Fable 5.2, owner 2026-11-16) and this brief. One "
-             "sitting, one item.",
+             "Launch a detached run on this brief: `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat BENCH "
+             "--item %s --agent rm-testpilot --model fable --effort high --budget-usd <n> --brief-file <F>` (Fable 5.2, "
+             "owner 2026-11-16; the Conductor window starts no subagent). One sitting, one item." % verdict["id"],
              "",
              "Item %s. Routed by the Test Pilot rule: %s." % (i, verdict["why"])]
     if host is None:

@@ -137,7 +137,7 @@
 
 - The windows are **the Conductor** (`CONDUCTOR.md`) and the helpers it launches (`rm-*` types in `Agent_Policy.md` §Helpers in this repo, and detached runs). Take every model choice from `Agent_Policy.md`.
 - A helper writes ledger events for its own item and the files named in its brief; any small known fix outside its brief is named in its close (`Agent_Policy.md` §The escalation clause every cheap-worker prompt carries).
-- Prepare window reboot at a real wave boundary (all subagents reported, everything committed and pushed, nothing mid-edit).
+- Prepare window reboot at a real wave boundary (every subagent and detached run reported or left on its own record, everything committed and pushed, nothing mid-edit).
 - Write handoffs with `RIMFLOW_SEAT=<SEAT> python3 src/RimMandrake/Utils/handoff.py` (`RIMFLOW_SEAT` is required on any machine without a seat profile), fill every marked section (`handoff.py` lands `conversations/` itself), and pass `--check` (refuses uncommitted records).
 - After `--check` passes, say **HANDOFF READY** as your last line and start nothing new. Only a seat's handoff ritual licenses that phrase (`handoff.py` refuses to say it; a subagent report ending `HANDOFF READY` is only its own artifact).
 - On a seat with a restart, `HANDOFF READY` fires `.claude/hooks/handoff_restart.py`, and the Dispatcherᴸ relaunches after helpers finish. The Conductor restarts via `HANDOFF READY` or the quiet backstop (`seat_restart.seats.BENCH` in `src/RimMandrake/rimflow/dispatcher_schedule.json`); the user's goodbye closes the Conductor window. Say `HANDOFF READY` once (`handoff.py` reports `ALREADY HANDED OFF` until real work arrives).

@@ -84,7 +84,8 @@ def t_pilot_brief_names_fable_and_holds_before_surprise():
     v = {"id": "X_ITEM", "kind": "streak", "why": "3 non-pass runs in a row"}
     for host in TR.HOSTS:
         b = TR.brief(v, host)
-        assert 'model "fable"' in b.splitlines()[0], "%s: the spawn line must name the fable tier" % host
+        assert "--model fable" in b.splitlines()[0], "%s: the launch line must name the fable tier" % host
+        assert "Spawn subagent_type" not in b, "%s: the Conductor window starts no subagent" % host
         assert b.index(TR.HOLDS) < b.index(TR.POSITIVE_STEPS) < b.index(TR.SURPRISE), "%s: holds lead the brief" % host
         for want in ("Hunt parameter regimes and regions, not examples.", "You may not end with open cases.",
                      "game_instance.py status", "FIRST exception", "Never judge a mechanic on a site that switches it off"):

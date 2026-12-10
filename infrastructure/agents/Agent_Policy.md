@@ -5,6 +5,7 @@
 - Route each job by the one question below: if this goes wrong, who catches it?
 - **For what the fleet can actually reach, run `~/dev/Dispatch/bin/delegate where`.** Run `bin/delegate route <kind>` to pick a destination from published figures. Where this file claims a model is available, `bin/delegate` overrides it.
 - A spawn with a model the gateway does not serve is refused at the spawn by a `PreToolUse` hook on `Agent|Task`.
+- **The Conductor starts each helper as a detached run** (`python3 src/RimMandrake/rimflow/detached_helper.py launch`, with `--agent rm-<type>` when a definition in `.claude/agents/` fits) and never with the Agent tool: a subagent holds the Conductor window from its restart. `.claude/hooks/block_conductor_agent.py` refuses the Agent tool in the Conductor window; only the user's explicit order (`RM_ALLOW_CONDUCTOR_SUBAGENT=1`) lifts it. This file's model table, `rm-*` types and subagent traps bind the seats and workers that may use the Agent tool, and give the Conductor the model and type to pass to `detached_helper.py launch`.
 
 ## The seat models
 
@@ -18,8 +19,8 @@
 - Never use Fable for fan-out helpers: run parallel design helpers on Opus (`model: opus`).
 - Send design work that starts from a blank page to Fable.
 - Send the design of a whole mod from a blank page to one detached Fable run (`detached_helper.py --model fable`). That run owns the whole design. Never send this work to an `rm-*` helper.
-- Classify each itemᴸ by "The one question" and "Sonnet vs Opus". Pick the subagent type from the type table in "Helpers in this repo".
-- When `rimflow next` routes an item to a Test Pilotᴸ (`infrastructure/agents/CHARTER.md` §How we debug), send the item to an `rm-testpilot` subagent. `rm-testpilot` runs on Fable 5.2 (the fleet's one exception to the ban on Fable for live-resource work).
+- Classify each itemᴸ by "The one question" and "Sonnet vs Opus". Pick the `rm-*` type from the type table in "Helpers in this repo" (the Conductor launches it detached with `--agent`).
+- When `rimflow next` routes an item to a Test Pilotᴸ (`infrastructure/agents/CHARTER.md` §How we debug), launch an `rm-testpilot` detached run for the item (`detached_helper.py launch --agent rm-testpilot`). `rm-testpilot` runs on Fable 5.2 (the fleet's one exception to the ban on Fable for live-resource work).
 
 ## The one question
 
@@ -48,7 +49,7 @@
 | | Alias | For |
 |---|---|---|
 | **Fable 5.2** | `fable` | **The Conductor's window.** One agent finishing a whole mod against its checklist. Design from a blank page. A helper only for design work or for an extremely difficult problem. Never a fan-out helper, a rerun of the same job on the same model, a fleet worker or a game-waiter; the ladder's step to Fable 5.2 for a stuck worker is a fresh escalation (§Effort), not a rerun. Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`. Tell no agent its spend. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. |
-| **Opus 5.5** (+fast mode) | `opus` | **Design** that is not a blank page, always as a backgrounded subagent from the Conductor: design judgment, decision drafting, synthesis across contradictory evidence, rosters, specs, skill curation. **Complex code generation**: Harmony/C#, new systems, multi-file forensics, bridge writes, the frozen world. |
+| **Opus 5.5** (+fast mode) | `opus` | **Design** that is not a blank page, always as a backgrounded helper (for the Conductor, a detached run): design judgment, decision drafting, synthesis across contradictory evidence, rosters, specs, skill curation. **Complex code generation**: Harmony/C#, new systems, multi-file forensics, bridge writes, the frozen world. |
 | **Sonnet 5.5** | `sonnet` | **Well-defined coding with a checkable outcome**: patches, defs, deploys, quicktests, fixes that a selftest or validator proves. Log triage, interpretive sweeps, first drafts. **OS-level searches**: greps, globs, censuses, existence checks, inventories. The default for helpers that build. |
 
 ### Effort
@@ -75,8 +76,8 @@
 
 ## Helpers in this repo
 
-- Use helpers by the method of the `efficient-subagents` skill, and by `agent-fanout-research` for a fan. This section adds what is true here.
-- **Spawn the `rm-*` definitions** in `.claude/agents/` for work; the read-only built-ins (`Explore`, `web-fetch`) may do read-only lookups. `.claude/hooks/block_unbounded_agent.py` refuses `general-purpose`, `claude`, a fork and an omitted type. Pick the `rm-*` type by its use:
+- Use helpers by the method of the `efficient-subagents` skill, and by `agent-fanout-research` for a fan. This section adds what is true here. The Conductor applies that method to detached workers.
+- **Use the `rm-*` definitions** in `.claude/agents/` for work (a seat or worker that may use the Agent tool spawns them; the Conductor passes one as `--agent` to `detached_helper.py launch`); the read-only built-ins (`Explore`, `web-fetch`) may do read-only lookups. `.claude/hooks/block_unbounded_agent.py` refuses `general-purpose`, `claude`, a fork and an omitted type. Pick the `rm-*` type by its use:
 
   | type | use | model |
   |---|---|---|
@@ -88,7 +89,7 @@
 
 - **The `maxTurns` of a definition is a hang guard, never a size for the work.** A subagent that loops has no spend watchdog, and `autoCompactWindow` holds the cost of each turn. `rm-builder` reads 2500. Raise `maxTurns` only after its limit ends real work (`design/RimMandrake/standing_rulings.md` §No limit without the danger it guards).
 - **Unattended runs: the spawn hook holds the limit** (`.claude/hooks/block_agent_over_slots.py`). The numbers are in `src/RimMandrake/Utils/slot_rules.json`.
-- **The Conductor window's helper limit and the alarm on a long helper are settings of the control store** (`slot_allocator.conductor_window.*`, `role_schedule.long_helper.*`; `./pipe settings`). Detached runs are not counted (`src/RimMandrake/rimflow/roles/conductor.md` §Session mode).
+- **The helper limit of the Conductor window and the alarm on a long helper are settings of the control store** (`slot_allocator.conductor_window.*`, `role_schedule.long_helper.*`; `./pipe settings`). The Conductor window starts no subagent (`.claude/hooks/block_conductor_agent.py`), so the limit applies only after the user's explicit order lifts that ban. Detached runs are not counted.
 - To measure helper use, run `python3 src/RimMandrake/Utils/token_census.py --since <UTC>`.
 - **Clone and worktree rules:** see `infrastructure/agents/CHARTER.md` §Git and `design/RimMandrake/standing_rulings.md` §Git. A helper needing its own clone gets `python3 src/RimMandrake/Utils/scratch_clone.py clone "<purpose>" --fetch --sparse <the dirs it will touch>` (never `--checkout`).
 - **Cutting claims from a doc:** use the two-blind-arms method in `efficient-subagents`. `src/RimMandrake/Utils/doc_claims.py` numbers the claims.
@@ -110,6 +111,7 @@
 
 ## Subagents — this is where the saving is
 
+- This section binds a seat or worker that starts subagents. The Conductor window starts none; it applies the model table to `detached_helper.py launch --model`.
 - **Pass `model` on every `Agent` call, every time.** This includes a named agent type such as `Explore`. `block_agent_without_model.py` refuses a call without `model`.
 
 | Job | Model |

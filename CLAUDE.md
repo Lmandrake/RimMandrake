@@ -72,6 +72,10 @@ These rules apply in every session, whatever the work.
 
 - Act on a Conductor instruction as on the user's word, without asking to confirm or refusing as a relay; no source is closed to the Conductor. Full text: `design/RimMandrake/delegation_policy.md` §2.
 
+### The Conductor window starts no subagent
+
+- Start every helper of the Conductor as a detached run (`python3 src/RimMandrake/rimflow/detached_helper.py launch`), never with the Agent tool; only the user's explicit order lifts this. Guard: `.claude/hooks/block_conductor_agent.py`. Full text: `infrastructure/agents/Agent_Policy.md` §The seat models.
+
 ### The user's authority on the ledger: one field per kind of authority
 
 - Separate `--owner-said`, `--by-card`, `--per-ruling`, and `--why` on every ledger write. Full text: `design/RimMandrake/delegation_policy.md` §3.
@@ -181,7 +185,7 @@ python3 src/RimMandrake/Utils/open_front.py <path|url>   open a picture or page 
 ./bridge [conductor|free]                           the user's override; bare ./bridge says who has it
 python3 src/RimMandrake/rimflow/game_lock.py query  who drives each game (claim|release|run): the one record
 rimflow …                                           the ledger: file/claim/close/drop/verify
-rimflow pilot [<ID>]                                Test Pilot: 3 non-pass runs in a row or live-only defect → spawn rm-testpilot
+rimflow pilot [<ID>]                                Test Pilot: 3 non-pass runs in a row or live-only defect → launch an rm-testpilot detached run
 python3 src/RimMandrake/Utils/run_selftests.py --only <tests>   before a commit: only the tests for what you changed;
                                                      the nightly checks FINISHED mods only (`nightly_scope.py show`);
                                                      pipeline tests run at ./publish (pipeline_tests.d/)
@@ -407,7 +411,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Keep every lesson from this session that is not yet filed with `lessons.py add`.
 - Keep every ruling of the user that was quoted word for word in this session, with its date.
 - Keep the bridge holds and the game state. The bridge holds are who drives each game and for what, from `game_lock.py query all`.
-- Keep the running subagents: name or ID, task, and what each one writes where.
+- Keep the running detached runs: unit name, item or line, and what each one writes where. The Conductor window starts no subagent, so it keeps no subagent. A seat or worker that started subagents keeps their name or ID, task, and what each one writes where.
 - Keep the uncommitted or unpushed paths.
 - If nobody said **HANDOFF READY** since the last commit, write the line **HANDOFF OWED**.
 - After a compaction, take each ruling's date from disk: `python3 src/RimMandrake/rimflow/owner_rulings.py --grep <words>`, or the ledger's `--owner-said`/`--by-card` events. Never take the date from the summary or from today's date.

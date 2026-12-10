@@ -212,6 +212,17 @@
         "hooks": [
           {
             "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block_conductor_agent.py\" 2>/dev/null || true",
+            "timeout": 10,
+            "statusMessage": "Checking the Conductor window starts no subagent"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/block_agent_over_slots.py\" 2>/dev/null || true",
             "timeout": 20,
             "statusMessage": "Checking this seat's helper slots against the allocator"

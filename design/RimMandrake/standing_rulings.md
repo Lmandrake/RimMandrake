@@ -294,7 +294,7 @@
 - **One account plan (`./acct plan`):** the account order, leave lines, schedules, temporary rules, and end-of-account parameters live in the account plan file and nowhere else (`design/specs/2026-11-24-account-plan-one-file/boundary.md`; `./acct set numbers.K=V` changes a number). Always obey `./acct plan`; the active account stays live until its own line, and the order decides only which account comes next.
 - For changing the fixed account order or a shared account's leave line as a Conductor mindful act (requiring `lost:` and `undo:`), follow `design/RimMandrake/delegation_policy.md` §2. Capacity purchases remain one of the user's six acts.
 - **Soft line and account end (`design/specs/2026-11-24-account-end/boundary.md`, `design/specs/2026-11-20-account-drain/boundary.md`):**
-  - At the soft line (`line + 2%`), land commits with `./publish` and start no new subagent inside an interactive window; detached runs still start until the plan's drain flag is true.
+  - At the soft line (`line + 2%`), land commits with `./publish` and start no new helper inside an interactive window (the Conductor window starts no subagent at any time, `infrastructure/agents/Agent_Policy.md` §The seat models); detached runs still start until the plan's drain flag is true.
   - At the warning line (`warn_pct` / `warn_fast_pct`, scaled by burn rate and safe values when stale), live runs receive a save warning carrying percent left, burn rate, and estimated save time; they save state, publish finished work, and keep working while new work may still start.
   - At the account's line (`1%` for full-burn accounts, the lowest line the whole-percent meter can read), live runs receive an emergency save-and-prepare-for-termination order, get a brief burn-sized pause (<10% chance of reaching 0%), and then the plan initiates the switch automatically without manually killing runs.
   - An account with preserved space well above 0% (such as a shared account above its leave line) needs no emergency kill. If the draining account is the last available account, wait for a reset.
@@ -363,7 +363,7 @@
 
 ## No limit without the danger it guards; parallel work is the default
 
-- Attack any decision that limits progress, productivity, or parallel construction and make it defend its requirement. Maximize parallel subagent work up to the spare-capacity limit (~10 concurrent helpers, §Spare capacity) while work stays reliable and fairly checked; any architectural comparison that omits parallel work cannot decide the best design.
+- Attack any decision that limits progress, productivity, or parallel construction and make it defend its requirement. Maximize parallel helper work (for the Conductor, detached workers) up to the spare-capacity limit (~10 concurrent helpers, §Spare capacity) while work stays reliable and fairly checked; any architectural comparison that omits parallel work cannot decide the best design.
 - **Scope of the guard test:** every cap, pause, wait, timeout, wall time, retry or attempt bound, rate or per-tick count, concurrency count, grant expiry, and text cut in our code, configs, role files, and briefs. Gameplay limits inside a mod are judged by that mod's design.
 - **Two required facts beside every limit** (in the comment beside the number, under `LIMITS` on the boundary page, or in the brief):
   - the **danger** guarded (what goes wrong without the limit);

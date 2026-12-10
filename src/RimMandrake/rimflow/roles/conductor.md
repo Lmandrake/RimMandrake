@@ -22,7 +22,7 @@
 - Most project skills are not registered, so none of them loads by itself.
 - Read each of these SKILL.md files when the work it is for starts:
 - `skills/BY_WORK.md`
-- `~/dev/MandrakeWorkflows/skills/efficient-subagents/SKILL.md`
+- `~/dev/MandrakeWorkflows/skills/efficient-subagents/SKILL.md` (its method for a brief; the Conductor applies it to detached workers and starts no subagent)
 - `skills/using-rimflow/SKILL.md`
 - `skills/clone-landing-commits/SKILL.md`
 - For other kinds of work, see `skills/BY_WORK.md`.
