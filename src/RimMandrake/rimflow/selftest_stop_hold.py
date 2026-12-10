@@ -231,6 +231,7 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
     import gemini_lane as GL
     import run_codex_job as RCJ
     import run_gemini_job as RGJ
+    import scratch_reap
 
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -241,9 +242,17 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
             "RM_DISPATCHER_STATE": str(state),
             "RM_REFUSAL_DIR": str(refusal_dir),
             "RM_STOP_HOLD_ROUTE_DOWN": str(route_book),
+            "SCRATCH_REAP_SCAN": str(base),
         }
 
-        with patch.dict(os.environ, env_patch):
+        real_walk = scratch_reap.Borrows._walk
+
+        def fixture_walk(tops):
+            assert all(Path(top).resolve().is_relative_to(base) for top in tops), \
+                "fixture clone return must not scan live roots: %r" % tops
+            return real_walk(tops)
+
+        with patch.dict(os.environ, env_patch), patch.object(scratch_reap.Borrows, "_walk", side_effect=fixture_walk):
             # 1. Healthy installed hooks pass canary for all three harnesses without polluting real state
             for harness in SH.HARNESSES:
                 ws = base / f"healthy_{harness}"

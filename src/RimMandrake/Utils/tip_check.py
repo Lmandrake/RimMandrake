@@ -793,9 +793,9 @@ def _revert_is_green(top, revert, tip, tests, tip_rows, allowed, say):
 
 
 def _read_fix_first(top, state, tip, newest, say):
-    """A new red holds the pointer on a pinned pass, and a later commit of tip..newest selects the red check (the door's
-    own selection). The red check runs alone on the newest tip first. -> the held reds that read green there."""
-    held = sorted(state.get("new_reds") or {})
+    """A new red or a deadline-cut check holds a pinned pass, and a later commit selects it (the door's own selection).
+    Read that check alone on the newest tip first. -> the held checks that read green there."""
+    held = sorted(set(state.get("new_reds") or {}) | set(state.get("deadline_cut") or ()))
     green = set()
     if not held or not tip or tip == newest:
         return green
@@ -895,8 +895,8 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     fresh = set()
-    if tip != newest and pointer and state.get("new_reds"):
-        # tip_check_reads_a_landed_fix_first: a later commit touches a held red; it is read on the newest tip first
+    if tip != newest and pointer and (state.get("new_reds") or state.get("deadline_cut")):
+        # tip_check_reads_a_landed_fix_first: a later commit touches a held red or cut check; read the newest tip first
         try:
             fresh = _read_fix_first(top, state, tip, newest, say)
         except (P.Refuse, OSError) as e:

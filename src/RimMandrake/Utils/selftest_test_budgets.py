@@ -1246,6 +1246,29 @@ def t_tip_check_reads_a_landed_fix_first():
     ok(VP.sha(ROOT) == fix, "the pointer moves to the newest tip: %s, want %s (was %s)"
        % ((VP.sha(ROOT) or "")[:12], fix[:12], first[:12]))
 
+    # A check cut at the deadline can have a landed repair too; retrying its old version alone must not hide it.
+    fresh_root()
+    clone = _two_check_fixture()
+    base = VP.sha(ROOT)
+    pinned = land_files(clone, {"a.txt": "still good", "b.txt": "b2"}, "the unfinished pass")
+    write(os.path.join(ROOT, "tip-check", "state.json"), json.dumps({
+        "base": base, "tip": pinned, "finished": False, "done": ["check_b.py"], "green_at": ["check_b.py"],
+        "new_reds": {}, "deadline_cut": ["check_a.py"]}))
+    fixed = land_files(clone, {"check_a.py": "print('fixed check')"}, "repair the cut check")
+    real_run = TC._run
+    old_reads = []
+
+    def cut_old_version(tree, checks, *args, **kwargs):
+        if git(tree, "rev-parse", "HEAD") == pinned:
+            old_reads.append(pinned)
+            return {}, {"check_a.py"}, [{"test": "check_a.py", "s": 1.0, "rc": None}]
+        return real_run(tree, checks, *args, **kwargs)
+
+    with mock.patch.object(TC, "_run", side_effect=cut_old_version):
+        r4, out4 = run_tip(clone, [])
+    ok(not old_reads and r4.get("fix_read_first") == ["check_a.py"] and VP.sha(ROOT) == fixed,
+       "a cut check's landed fix is read first, with untouched greens carried: %s %s" % (r4, out4[-400:]))
+
 
 # ---- tip_check_ejects_a_break (design 0.2.0, part 1): the seven cases of the design's offline simulation ----------
 
