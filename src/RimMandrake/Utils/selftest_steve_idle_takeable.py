@@ -382,6 +382,10 @@ def t_commissioned_or_takeable_work_is_busy():
     dispatch(today())
     running(job("J-fillp", "Pyrelands", ["pc03"], by="BENCH.filler"))
     cases.append(("filler runs a waiting chain", read("filler runs a waiting chain")))
+    reset()
+    dispatch(one())
+    pending(job("J-fillq", "Pyrelands", ["pc0"], by="BENCH.filler"))
+    cases.append(("ready filler waits on a waiting chain", read("ready filler waits on a waiting chain")))
     # Steve2 (testq.STEVE2, the lane's second game) runs the visit's job: that is the lane's work too (live 2026-11-23:
     # the four FlowWorks visit jobs ran on stevedesktop.b while this read the lane as waiting)
     reset()

@@ -179,6 +179,27 @@ def t_hold_lift_restarts_refusal_strikes(base):
           [r["judge"] for r in kept] == ["j-bad", "j-new"], kept)
 
 
+def t_hold_lift_restarts_judge_spend(base):
+    import coverage_judge as CJ
+    import designer_stage as DS
+    d = concept(os.path.join(base, "spend"), "Spent")
+    st = DS.load_state(d)
+    limit = CJ.CS.setting("coverage.spend_tokens")
+    st["coverage_rounds"] = [
+        {"judge": "rm-coverage-judge-1", "at": OLD, "verdict": "not_covered", "tokens": limit}]
+    why = CJ.stop_reason(st, d) or ""
+    check("hold-lift-restarts-judge-spend: one pre-lift round at the spend cap stops judging",
+          why.startswith("judge spend "), why)
+    lift_hold("Spent", LIFT)
+    why = CJ.stop_reason(st, d)
+    check("hold-lift-restarts-judge-spend: pre-lift spend leaves room for a new round", why is None, why)
+    st["coverage_rounds"].append(
+        {"judge": "rm-coverage-judge-2", "at": NEW, "verdict": "not_covered", "tokens": limit})
+    why = CJ.stop_reason(st, d) or ""
+    check("hold-lift-restarts-judge-spend: post-lift spend at the cap stops judging again",
+          why.startswith("judge spend %d tokens since the hold lift" % limit), why)
+
+
 def owner_event(root, **kw):
     import concept_tree as CT
     t = time.time()
@@ -286,9 +307,12 @@ def main():
     with tempfile.TemporaryDirectory() as base:
         os.environ["RM_CONTROL_DB"] = os.path.join(base, "control.sqlite")
         import control as C
+        import control_settings as CS
         C.init(os.environ["RM_CONTROL_DB"])
+        CS.seed_fixture_store(os.environ["RM_CONTROL_DB"], steps=["steering-judges"])
         for t in (t_placeholder_charges_are_not_loop_spend, t_hold_lift_restarts_the_loop,
-                  t_hold_lift_restarts_refusal_strikes, t_conductor_release_is_not_owner_input,
+                  t_hold_lift_restarts_refusal_strikes, t_hold_lift_restarts_judge_spend,
+                  t_conductor_release_is_not_owner_input,
                   t_run_budget_has_no_cliff, t_judge_stopped_run_leaves_no_rejection):
             try:
                 t(base)
