@@ -431,6 +431,24 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designercodex-1796897593: stage 3 done"
+  },
+  {
+   "at": "2026-12-10T10:40:14Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796899149, stage 4, budget 1701256"
+  },
+  {
+   "at": "2026-12-10T10:42:47Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796899149: stage 4 done"
+  },
+  {
+   "at": "2026-12-10T10:42:47Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_STILLSAND_DESIGNER_ON_CODEX_DRAFT_LEFT_UNREAD",
@@ -661,6 +679,35 @@
    "run": "rm-role-designercodex-1796897593",
    "stage": 3,
    "summary": "Updated the named Stillsand scene contracts and scheduled floor measurements for the twelve open coverage gaps. Saved repair claims against rm-coverage-judge-1796895574 and preserved its crest-plate oven check for the fresh judge. The existing scene build item covers the planned entry points and controls. Filed STILLSAND_ALIGN_GAANOK_INSPECT_TEXT_WITH_PREDATOR_AI with its rejecting legacy-text control. All runtime observations are unrun."
+  },
+  {
+   "at": "2026-12-10T10:42:47Z",
+   "inputs": {
+    "exam": "4da3b7d7843a09dbda5495fd6bf865440287b0b00403d9643c44820e24488f83",
+    "floor": "dfad7cee3761e30fbdb886a6ea0149b6cfa0f08ca5d372777ef749a0cc084eb8",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "5ffcd8aa1a581b45d26cf2c9f00e61aec0d773462aa3caef53c0f4b93cbaf0aa",
+    "scenes": "31a4b7de639e8de5b64b1ef17da1e39a3cad6a58609ef74c2b09ff89544e09fb",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "79e8d5cdac93d85d188b5e14eaaa6e0de2d93f68",
+    "floor": "79e8d5cdac93d85d188b5e14eaaa6e0de2d93f68",
+    "root": "79e8d5cdac93d85d188b5e14eaaa6e0de2d93f68",
+    "scenes": "79e8d5cdac93d85d188b5e14eaaa6e0de2d93f68",
+    "sheet": "79e8d5cdac93d85d188b5e14eaaa6e0de2d93f68",
+    "tree": "79e8d5cdac93d85d188b5e14eaaa6e0de2d93f68"
+   },
+   "run": "rm-role-designercodex-1796899149",
+   "stage": 4,
+   "summary": "The Stillsand Cold Reader exam passes after the coverage repairs. The read map showed that all 20 scenarios could carry their independent verdicts forward. The score is 20 of 20 with zero core false accepts, and the prior control still qualifies. Recorded the read map against the current exam inputs. Runtime acceptance observations remain unrun."
   }
  ],
  "runner": "codex",
@@ -783,10 +830,18 @@
     "input_tokens": 5480466,
     "output_tokens": 19336
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796899149",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 609085,
+    "output_tokens": 2928
+   }
   }
  ],
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready"
 }

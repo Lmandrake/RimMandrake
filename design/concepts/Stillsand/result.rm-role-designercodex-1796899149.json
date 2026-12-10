@@ -1,0 +1,6 @@
+{
+  "run": "rm-role-designercodex-1796899149",
+  "stage": 4,
+  "outcome": "done",
+  "summary": "The Stillsand Cold Reader exam passes after the coverage repairs. The read map showed that all 20 scenarios could carry their independent verdicts forward. The score is 20 of 20 with zero core false accepts, and the prior control still qualifies. Recorded the read map against the current exam inputs. Runtime acceptance observations remain unrun."
+}

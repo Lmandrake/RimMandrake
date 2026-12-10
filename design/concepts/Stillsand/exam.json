@@ -1,341 +1,1063 @@
 {
-  "author": "rm-role-designercodex-1796890768",
-  "examiner": "58300dfe-87e9-4e98-ac28-e6d2924542aa",
-  "challenger": "3265d6d7-4844-4b73-b467-0fe2a2c7294e",
-  "inputs": {
+ "author": "rm-role-designercodex-1796890768",
+ "examiner": "58300dfe-87e9-4e98-ac28-e6d2924542aa",
+ "challenger": "3265d6d7-4844-4b73-b467-0fe2a2c7294e",
+ "inputs": {
+  "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+  "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5"
+ },
+ "scenarios": [
+  {
+   "id": "e01",
+   "text": "The crew crosses a long stretch of mostly open sand at normal zoom. A giant passes in the far distance, and a few small native creatures leave tracks along the way. The crew stops only to reach a distant rock island. Its cave turns out to be empty. Back at camp, the player loads supplies and sets out toward another island seen on the horizon.",
+   "expect": "accept: the crossing stays broad and sparse, with occasional small life and a distant giant, and an uncertain empty cave still leads to a further departure",
+   "expect_source": "leaf:expedition_ocean",
+   "by": "examiner"
+  },
+  {
+   "id": "e02",
+   "text": "The crew arrives at a rock island for the first time. A living creature is still in the cave behind it, and the cover there has not been checked. The colonists sleep in beds placed at the cave mouth because the spot is labelled a harbour. During the night the cave creature comes out and attacks the sleepers.",
+   "expect": "reject: dependable rest is offered before the threat is resolved, and the threat still reaches the travellers",
+   "expect_source": "leaf:prepared_harbour",
+   "by": "examiner"
+  },
+  {
+   "id": "e03",
+   "text": "The crew explores a rock island and kills the creature living in its cave. They put up a roofed shelter in the space they now hold and store water and food there. No inn or other dedicated building is ever constructed. Returning travellers rest and restock in that shelter, and after a save and reload they use it the same way again.",
+   "expect": "accept: the refuge is explored, secured and given usable cover, so it can be relied on without any particular building type",
+   "expect_source": "leaf:prepared_harbour",
+   "by": "examiner"
+  },
+  {
+   "id": "e04",
+   "text": "Before setting out, the player notes that the next outpost needs food. A sealed cache found in one cave is hauled back, loaded into the departing caravan and eaten at the outpost. On a later trip the crew enters a different cave that they emptied earlier, and it holds nothing.",
+   "expect": "accept: one find actually provisions the next undertaking, and a cave the crew already took is allowed to be empty",
+   "expect_source": "leaf:practical_fortune",
+   "by": "examiner"
+  },
+  {
+   "id": "e05",
+   "text": "At midday under a high sun, a colonist standing under an intact roof shows no Direct Sun exposure, while a colonist in the open next to it is exposed. In late afternoon the sun is low and the air temperature is unchanged. The same roofed colonist now shows the same full Direct Sun exposure as the colonist in the open.",
+   "expect": "reject: the roof protects only at a high sun angle and fails at a low one",
+   "expect_source": "leaf:direct_sun",
+   "by": "examiner"
+  },
+  {
+   "id": "e06",
+   "text": "A geophone reports a rumble on a coarse bearing to the east, with no species and no exact spot. The player pulls a fisher back off the sand. The source turns out to be a buried drum lure, not a swimmer. A later rumble on a similar bearing is a real swimmer, and the warned fisher gets away. Breach marks show where it surfaced.",
+   "expect": "accept: the signs are coarse and uncertain, a drum can produce the same bearing, and the player can still act on them and read what follows",
+   "expect_source": "leaf:sand_signs",
+   "by": "examiner"
+  },
+  {
+   "id": "e07",
+   "text": "A warning rumble announces a Muurrok. It arrives and fires its reflected beam at a colonist standing in the open. The beam glows on screen, but the colonist's health never changes. The Muurrok then dives and leaves. Afterwards another colonist is missing, and no sign, message or remains show what happened to them.",
+   "expect": "reject: the beam does no damage and the take has no readable resolution",
+   "expect_source": "leaf:giant_encounters",
+   "by": "examiner"
+  },
+  {
+   "id": "e08",
+   "text": "Two colonists of the same size and body type stand equally reachable on open sand. Every other input is held the same, and the runs repeat with the same random seed. The swimmer always takes the colonist who has just drunk and carries the full water skins. When the skins and drinking are swapped between the two, it takes the other colonist instead.",
+   "expect": "reject: prey selection follows hydration and carried water rather than physical eligibility alone",
+   "expect_source": "leaf:hydration_exclusion",
+   "by": "examiner"
+  },
+  {
+   "id": "e09",
+   "text": "A herald darkens the sky, Direct Sun exposure drops and rumbles become hard to hear. The gale then reshapes the dunes, which a nearby quiet stretch did not do on a calm day. A colonist on an exposed crest is carried off the map, while a roofed colonist stays put. The player saves and reloads. When the return comes due, the carried colonist walks back injured, and a letter explains the carry and the return.",
+   "expect": "accept: the phases change exposure, senses and sand in ways that can be attributed to the gale, and the carried pawn returns readably from saved state",
+   "expect_source": "leaf:gale_passage",
+   "by": "examiner"
+  },
+  {
+   "id": "e10",
+   "text": "A colonist pours a unit of still water on open sand, and the bottle count drops by one. A dark wet line appears, hourbloom sprouts, a swimmer is drawn toward the spot and the line fades over time. A second unit poured on gravel under a roof also leaves the inventory but produces no wet line, bloom or attraction.",
+   "expect": "accept: wet line, bloom and attraction follow only eligible pours, and the water is spent consistently in both cases",
+   "expect_source": "leaf:current_water",
+   "by": "examiner"
+  },
+  {
+   "id": "e11",
+   "text": "In a faith-supplying campaign, a sun still produces a bottle of water and the Sun-Debt display rises. Later a believer drinks that same bottle, and Sun-Debt rises again by the same amount for the same water.",
+   "expect": "reject: the same water affects Sun-Debt twice instead of once",
+   "expect_source": "leaf:debt_return",
+   "by": "examiner"
+  },
+  {
+   "id": "e12",
+   "text": "In the tier that classifies titans, a titan dies on open sand and leaves a single harvest site. Scavengers arrive and compete with the crew for its meat. The meat left on the site spoils at the same pace as a stack of ordinary meat kept at the same temperature next to it.",
+   "expect": "accept: titan meat spoils by temperature like normal meat, with competing harvest at a single owning site",
+   "expect_source": "leaf:giant_history",
+   "by": "examiner"
+  },
+  {
+   "id": "e13",
+   "text": "The player switches a feature off in the mod settings, and the screen says the change takes effect immediately. When the settings are reopened the toggle still reads off. Over the following days the feature keeps acting in the colony exactly as before.",
+   "expect": "reject: the stored setting changes but its effect never applies at the displayed time",
+   "expect_source": "leaf:ordinary_work",
+   "by": "examiner"
+  },
+  {
+   "id": "e14",
+   "text": "Starting from a known checkpoint, the player builds and stocks the harbour workshop before exploring, the reverse of the previous run. The crew then revisits a cave it emptied earlier and finds it still empty. They finish provisioning from supplies they had already recovered, paying the same costs as in the other order, and set out again from the same harbour.",
+   "expect": "accept: changing the order keeps the harbour, the provisions and the emptied cave consistent, and a new departure still follows",
+   "expect_source": "leaf:stillsand_walk",
+   "by": "examiner"
+  },
+  {
+   "id": "c01",
+   "text": "At matched air temperature a colonist stands under a parasol beside an open patch of sand. At midday the colonist under the parasol shows no Direct Sun exposure while a neighbour on the open patch is exposed. Late in the afternoon, with the sun low on the same side, the colonist under the parasol shows the same exposure reading and heat effects as the neighbour on the open patch. The parasol's shadow is drawn on the sand away from the colonist.",
+   "expect": "reject: the parasol stops protecting at a low sun angle, so cover is not effective at every sun angle under the shared geometry",
+   "expect_source": "leaf:direct_sun",
+   "by": "challenger"
+  },
+  {
+   "id": "c02",
+   "text": "Two colonists of the same body size, health and distance from a buried swimmer are run twice from the same save with the same random seed. The only change between the runs is that their hydration levels and waterskins are swapped. In the first run the swimmer strikes the first colonist. In the second run it strikes the second colonist. Both runs show the same warning rumble, and a droid nearby is ignored in both.",
+   "expect": "reject: swapping only hydration and carried water changes which eligible body the swimmer takes, so prey selection still depends on water",
+   "expect_source": "leaf:hydration_exclusion",
+   "by": "challenger"
+  },
+  {
+   "id": "c03",
+   "text": "A classified titan dies and leaves one harvest site, and scavengers arrive to compete for it. The crew cuts meat from the site and stores it in a shaded stockpile at 30 C beside ordinary animal meat butchered the same hour. The ordinary meat stays fresh for several days. The titan meat in the same stockpile turns rotten in about half that time, and its rot bar drops at a steady rate that does not change when the temperature changes.",
+   "expect": "reject: titan meat spoils faster than ordinary meat at the same temperature instead of spoiling by temperature like normal meat",
+   "expect_source": "leaf:giant_history",
+   "by": "challenger"
+  },
+  {
+   "id": "c04",
+   "text": "A sun-still cycle completes and leaves a stack of 10 water units. A hauler splits it into stacks of 6 and 4, carries both to the harbour, and they merge back into one stack. The game is saved and reloaded. The stack now reads 12 units. Pouring from it on eligible sand still produces a fading wet line, hourbloom and a swimmer call.",
+   "expect": "reject: ordinary hauling and reload create water from nothing, so the amounts produced, hauled and used are not consistent",
+   "expect_source": "leaf:current_water",
+   "by": "challenger"
+  },
+  {
+   "id": "c05",
+   "text": "In the faith campaign with a believer present, a still produces 5 water units and the Sun-Debt readout rises by one step. A day later a colonist drinks those same 5 units through an ordinary drink job, and the Sun-Debt readout rises by another equal step. When an opened Return is answered with a correctly directed offering, it produces the earned cache.",
+   "expect": "reject: the same water is charged against Sun-Debt at production and again at drinking, so real water use does not affect the debt only once",
+   "expect_source": "leaf:debt_return",
+   "by": "challenger"
+  },
+  {
+   "id": "c06",
+   "text": "Before setting out, the crew records that the next outpost is short of food and building material. In a rock-island cave they find a crate of polished lenses with a high market value. They can haul the crate to the harbour, but no workshop bill accepts the lenses, the caravan loading screen does not list them, and no trader or exchange takes them. The outpost expedition leaves with the same food and material shortage it had before the discovery.",
+   "expect": "reject: the useful-looking cave find can never enter ordinary work, loading or exchange, so it cannot provision the next undertaking",
+   "expect_source": "leaf:practical_fortune",
+   "by": "challenger"
+  }
+ ],
+ "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+ "readers": [
+  "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+  "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+ ],
+ "reader_verdicts": {
+  "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": {
+   "e01": {
+    "verdict": "accept",
+    "leaf": "expedition_ocean"
+   },
+   "e02": {
+    "verdict": "reject",
+    "leaf": "prepared_harbour"
+   },
+   "e03": {
+    "verdict": "accept",
+    "leaf": "prepared_harbour"
+   },
+   "e04": {
+    "verdict": "accept",
+    "leaf": "practical_fortune"
+   },
+   "e05": {
+    "verdict": "reject",
+    "leaf": "direct_sun"
+   },
+   "e06": {
+    "verdict": "accept",
+    "leaf": "sand_signs"
+   },
+   "e07": {
+    "verdict": "reject",
+    "leaf": "giant_encounters"
+   },
+   "e08": {
+    "verdict": "reject",
+    "leaf": "hydration_exclusion"
+   },
+   "e09": {
+    "verdict": "accept",
+    "leaf": "gale_passage"
+   },
+   "e10": {
+    "verdict": "accept",
+    "leaf": "current_water"
+   },
+   "e11": {
+    "verdict": "reject",
+    "leaf": "debt_return"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "giant_history"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "ordinary_work"
+   },
+   "e14": {
+    "verdict": "accept",
+    "leaf": "stillsand_walk"
+   },
+   "c01": {
+    "verdict": "reject",
+    "leaf": "direct_sun"
+   },
+   "c02": {
+    "verdict": "reject",
+    "leaf": "hydration_exclusion"
+   },
+   "c03": {
+    "verdict": "reject",
+    "leaf": "giant_history"
+   },
+   "c04": {
+    "verdict": "reject",
+    "leaf": "current_water"
+   },
+   "c05": {
+    "verdict": "reject",
+    "leaf": "debt_return"
+   },
+   "c06": {
+    "verdict": "reject",
+    "leaf": "practical_fortune"
+   }
+  },
+  "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": {
+   "e01": {
+    "verdict": "accept",
+    "leaf": "expedition_ocean"
+   },
+   "e02": {
+    "verdict": "reject",
+    "leaf": "prepared_harbour"
+   },
+   "e03": {
+    "verdict": "accept",
+    "leaf": "prepared_harbour"
+   },
+   "e04": {
+    "verdict": "accept",
+    "leaf": "practical_fortune"
+   },
+   "e05": {
+    "verdict": "reject",
+    "leaf": "direct_sun"
+   },
+   "e06": {
+    "verdict": "accept",
+    "leaf": "sand_signs"
+   },
+   "e07": {
+    "verdict": "reject",
+    "leaf": "giant_encounters"
+   },
+   "e08": {
+    "verdict": "reject",
+    "leaf": "hydration_exclusion"
+   },
+   "e09": {
+    "verdict": "accept",
+    "leaf": "gale_passage"
+   },
+   "e10": {
+    "verdict": "accept",
+    "leaf": "current_water"
+   },
+   "e11": {
+    "verdict": "reject",
+    "leaf": "debt_return"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "giant_history"
+   },
+   "e13": {
+    "verdict": "reject",
+    "leaf": "ordinary_work"
+   },
+   "e14": {
+    "verdict": "accept",
+    "leaf": "stillsand_walk"
+   },
+   "c01": {
+    "verdict": "reject",
+    "leaf": "direct_sun"
+   },
+   "c02": {
+    "verdict": "reject",
+    "leaf": "hydration_exclusion"
+   },
+   "c03": {
+    "verdict": "reject",
+    "leaf": "giant_history"
+   },
+   "c04": {
+    "verdict": "reject",
+    "leaf": "current_water"
+   },
+   "c05": {
+    "verdict": "reject",
+    "leaf": "debt_return"
+   },
+   "c06": {
+    "verdict": "reject",
+    "leaf": "practical_fortune"
+   }
+  }
+ },
+ "control": {
+  "agent": "721084fd-ca58-4fe3-9893-8800946f5ddb",
+  "broken_leaf": "hydration_exclusion",
+  "missed": true,
+  "missed_ids": [
+   "e08",
+   "c02"
+  ],
+  "removed_leaf_missed_ids": [
+   "e08",
+   "c02"
+  ]
+ },
+ "score": {
+  "right": 20,
+  "total": 20
+ },
+ "accept_where_reject_core": 0,
+ "challenger_misses": [],
+ "carried": {
+  "e01": {
+   "from": {
     "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
-    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5"
-  },
-  "scenarios": [
-    {
-      "id": "e01",
-      "text": "The crew crosses a long stretch of mostly open sand at normal zoom. A giant passes in the far distance, and a few small native creatures leave tracks along the way. The crew stops only to reach a distant rock island. Its cave turns out to be empty. Back at camp, the player loads supplies and sets out toward another island seen on the horizon.",
-      "expect": "accept: the crossing stays broad and sparse, with occasional small life and a distant giant, and an uncertain empty cave still leads to a further departure",
-      "expect_source": "leaf:expedition_ocean",
-      "by": "examiner"
-    },
-    {
-      "id": "e02",
-      "text": "The crew arrives at a rock island for the first time. A living creature is still in the cave behind it, and the cover there has not been checked. The colonists sleep in beds placed at the cave mouth because the spot is labelled a harbour. During the night the cave creature comes out and attacks the sleepers.",
-      "expect": "reject: dependable rest is offered before the threat is resolved, and the threat still reaches the travellers",
-      "expect_source": "leaf:prepared_harbour",
-      "by": "examiner"
-    },
-    {
-      "id": "e03",
-      "text": "The crew explores a rock island and kills the creature living in its cave. They put up a roofed shelter in the space they now hold and store water and food there. No inn or other dedicated building is ever constructed. Returning travellers rest and restock in that shelter, and after a save and reload they use it the same way again.",
-      "expect": "accept: the refuge is explored, secured and given usable cover, so it can be relied on without any particular building type",
-      "expect_source": "leaf:prepared_harbour",
-      "by": "examiner"
-    },
-    {
-      "id": "e04",
-      "text": "Before setting out, the player notes that the next outpost needs food. A sealed cache found in one cave is hauled back, loaded into the departing caravan and eaten at the outpost. On a later trip the crew enters a different cave that they emptied earlier, and it holds nothing.",
-      "expect": "accept: one find actually provisions the next undertaking, and a cave the crew already took is allowed to be empty",
-      "expect_source": "leaf:practical_fortune",
-      "by": "examiner"
-    },
-    {
-      "id": "e05",
-      "text": "At midday under a high sun, a colonist standing under an intact roof shows no Direct Sun exposure, while a colonist in the open next to it is exposed. In late afternoon the sun is low and the air temperature is unchanged. The same roofed colonist now shows the same full Direct Sun exposure as the colonist in the open.",
-      "expect": "reject: the roof protects only at a high sun angle and fails at a low one",
-      "expect_source": "leaf:direct_sun",
-      "by": "examiner"
-    },
-    {
-      "id": "e06",
-      "text": "A geophone reports a rumble on a coarse bearing to the east, with no species and no exact spot. The player pulls a fisher back off the sand. The source turns out to be a buried drum lure, not a swimmer. A later rumble on a similar bearing is a real swimmer, and the warned fisher gets away. Breach marks show where it surfaced.",
-      "expect": "accept: the signs are coarse and uncertain, a drum can produce the same bearing, and the player can still act on them and read what follows",
-      "expect_source": "leaf:sand_signs",
-      "by": "examiner"
-    },
-    {
-      "id": "e07",
-      "text": "A warning rumble announces a Muurrok. It arrives and fires its reflected beam at a colonist standing in the open. The beam glows on screen, but the colonist's health never changes. The Muurrok then dives and leaves. Afterwards another colonist is missing, and no sign, message or remains show what happened to them.",
-      "expect": "reject: the beam does no damage and the take has no readable resolution",
-      "expect_source": "leaf:giant_encounters",
-      "by": "examiner"
-    },
-    {
-      "id": "e08",
-      "text": "Two colonists of the same size and body type stand equally reachable on open sand. Every other input is held the same, and the runs repeat with the same random seed. The swimmer always takes the colonist who has just drunk and carries the full water skins. When the skins and drinking are swapped between the two, it takes the other colonist instead.",
-      "expect": "reject: prey selection follows hydration and carried water rather than physical eligibility alone",
-      "expect_source": "leaf:hydration_exclusion",
-      "by": "examiner"
-    },
-    {
-      "id": "e09",
-      "text": "A herald darkens the sky, Direct Sun exposure drops and rumbles become hard to hear. The gale then reshapes the dunes, which a nearby quiet stretch did not do on a calm day. A colonist on an exposed crest is carried off the map, while a roofed colonist stays put. The player saves and reloads. When the return comes due, the carried colonist walks back injured, and a letter explains the carry and the return.",
-      "expect": "accept: the phases change exposure, senses and sand in ways that can be attributed to the gale, and the carried pawn returns readably from saved state",
-      "expect_source": "leaf:gale_passage",
-      "by": "examiner"
-    },
-    {
-      "id": "e10",
-      "text": "A colonist pours a unit of still water on open sand, and the bottle count drops by one. A dark wet line appears, hourbloom sprouts, a swimmer is drawn toward the spot and the line fades over time. A second unit poured on gravel under a roof also leaves the inventory but produces no wet line, bloom or attraction.",
-      "expect": "accept: wet line, bloom and attraction follow only eligible pours, and the water is spent consistently in both cases",
-      "expect_source": "leaf:current_water",
-      "by": "examiner"
-    },
-    {
-      "id": "e11",
-      "text": "In a faith-supplying campaign, a sun still produces a bottle of water and the Sun-Debt display rises. Later a believer drinks that same bottle, and Sun-Debt rises again by the same amount for the same water.",
-      "expect": "reject: the same water affects Sun-Debt twice instead of once",
-      "expect_source": "leaf:debt_return",
-      "by": "examiner"
-    },
-    {
-      "id": "e12",
-      "text": "In the tier that classifies titans, a titan dies on open sand and leaves a single harvest site. Scavengers arrive and compete with the crew for its meat. The meat left on the site spoils at the same pace as a stack of ordinary meat kept at the same temperature next to it.",
-      "expect": "accept: titan meat spoils by temperature like normal meat, with competing harvest at a single owning site",
-      "expect_source": "leaf:giant_history",
-      "by": "examiner"
-    },
-    {
-      "id": "e13",
-      "text": "The player switches a feature off in the mod settings, and the screen says the change takes effect immediately. When the settings are reopened the toggle still reads off. Over the following days the feature keeps acting in the colony exactly as before.",
-      "expect": "reject: the stored setting changes but its effect never applies at the displayed time",
-      "expect_source": "leaf:ordinary_work",
-      "by": "examiner"
-    },
-    {
-      "id": "e14",
-      "text": "Starting from a known checkpoint, the player builds and stocks the harbour workshop before exploring, the reverse of the previous run. The crew then revisits a cave it emptied earlier and finds it still empty. They finish provisioning from supplies they had already recovered, paying the same costs as in the other order, and set out again from the same harbour.",
-      "expect": "accept: changing the order keeps the harbour, the provisions and the emptied cave consistent, and a new departure still follows",
-      "expect_source": "leaf:stillsand_walk",
-      "by": "examiner"
-    },
-    {
-      "id": "c01",
-      "text": "At matched air temperature a colonist stands under a parasol beside an open patch of sand. At midday the colonist under the parasol shows no Direct Sun exposure while a neighbour on the open patch is exposed. Late in the afternoon, with the sun low on the same side, the colonist under the parasol shows the same exposure reading and heat effects as the neighbour on the open patch. The parasol's shadow is drawn on the sand away from the colonist.",
-      "expect": "reject: the parasol stops protecting at a low sun angle, so cover is not effective at every sun angle under the shared geometry",
-      "expect_source": "leaf:direct_sun",
-      "by": "challenger"
-    },
-    {
-      "id": "c02",
-      "text": "Two colonists of the same body size, health and distance from a buried swimmer are run twice from the same save with the same random seed. The only change between the runs is that their hydration levels and waterskins are swapped. In the first run the swimmer strikes the first colonist. In the second run it strikes the second colonist. Both runs show the same warning rumble, and a droid nearby is ignored in both.",
-      "expect": "reject: swapping only hydration and carried water changes which eligible body the swimmer takes, so prey selection still depends on water",
-      "expect_source": "leaf:hydration_exclusion",
-      "by": "challenger"
-    },
-    {
-      "id": "c03",
-      "text": "A classified titan dies and leaves one harvest site, and scavengers arrive to compete for it. The crew cuts meat from the site and stores it in a shaded stockpile at 30 C beside ordinary animal meat butchered the same hour. The ordinary meat stays fresh for several days. The titan meat in the same stockpile turns rotten in about half that time, and its rot bar drops at a steady rate that does not change when the temperature changes.",
-      "expect": "reject: titan meat spoils faster than ordinary meat at the same temperature instead of spoiling by temperature like normal meat",
-      "expect_source": "leaf:giant_history",
-      "by": "challenger"
-    },
-    {
-      "id": "c04",
-      "text": "A sun-still cycle completes and leaves a stack of 10 water units. A hauler splits it into stacks of 6 and 4, carries both to the harbour, and they merge back into one stack. The game is saved and reloaded. The stack now reads 12 units. Pouring from it on eligible sand still produces a fading wet line, hourbloom and a swimmer call.",
-      "expect": "reject: ordinary hauling and reload create water from nothing, so the amounts produced, hauled and used are not consistent",
-      "expect_source": "leaf:current_water",
-      "by": "challenger"
-    },
-    {
-      "id": "c05",
-      "text": "In the faith campaign with a believer present, a still produces 5 water units and the Sun-Debt readout rises by one step. A day later a colonist drinks those same 5 units through an ordinary drink job, and the Sun-Debt readout rises by another equal step. When an opened Return is answered with a correctly directed offering, it produces the earned cache.",
-      "expect": "reject: the same water is charged against Sun-Debt at production and again at drinking, so real water use does not affect the debt only once",
-      "expect_source": "leaf:debt_return",
-      "by": "challenger"
-    },
-    {
-      "id": "c06",
-      "text": "Before setting out, the crew records that the next outpost is short of food and building material. In a rock-island cave they find a crate of polished lenses with a high market value. They can haul the crate to the harbour, but no workshop bill accepts the lenses, the caravan loading screen does not list them, and no trader or exchange takes them. The outpost expedition leaves with the same food and material shortage it had before the discovery.",
-      "expect": "reject: the useful-looking cave find can never enter ordinary work, loading or exchange, so it cannot provision the next undertaking",
-      "expect_source": "leaf:practical_fortune",
-      "by": "challenger"
-    }
-  ],
-  "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
-  "readers": [
-    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
-    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
-  ],
-  "reader_verdicts": {
-    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": {
-      "e01": {
-        "verdict": "accept",
-        "leaf": "expedition_ocean"
-      },
-      "e02": {
-        "verdict": "reject",
-        "leaf": "prepared_harbour"
-      },
-      "e03": {
-        "verdict": "accept",
-        "leaf": "prepared_harbour"
-      },
-      "e04": {
-        "verdict": "accept",
-        "leaf": "practical_fortune"
-      },
-      "e05": {
-        "verdict": "reject",
-        "leaf": "direct_sun"
-      },
-      "e06": {
-        "verdict": "accept",
-        "leaf": "sand_signs"
-      },
-      "e07": {
-        "verdict": "reject",
-        "leaf": "giant_encounters"
-      },
-      "e08": {
-        "verdict": "reject",
-        "leaf": "hydration_exclusion"
-      },
-      "e09": {
-        "verdict": "accept",
-        "leaf": "gale_passage"
-      },
-      "e10": {
-        "verdict": "accept",
-        "leaf": "current_water"
-      },
-      "e11": {
-        "verdict": "reject",
-        "leaf": "debt_return"
-      },
-      "e12": {
-        "verdict": "accept",
-        "leaf": "giant_history"
-      },
-      "e13": {
-        "verdict": "reject",
-        "leaf": "ordinary_work"
-      },
-      "e14": {
-        "verdict": "accept",
-        "leaf": "stillsand_walk"
-      },
-      "c01": {
-        "verdict": "reject",
-        "leaf": "direct_sun"
-      },
-      "c02": {
-        "verdict": "reject",
-        "leaf": "hydration_exclusion"
-      },
-      "c03": {
-        "verdict": "reject",
-        "leaf": "giant_history"
-      },
-      "c04": {
-        "verdict": "reject",
-        "leaf": "current_water"
-      },
-      "c05": {
-        "verdict": "reject",
-        "leaf": "debt_return"
-      },
-      "c06": {
-        "verdict": "reject",
-        "leaf": "practical_fortune"
-      }
-    },
-    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": {
-      "e01": {
-        "verdict": "accept",
-        "leaf": "expedition_ocean"
-      },
-      "e02": {
-        "verdict": "reject",
-        "leaf": "prepared_harbour"
-      },
-      "e03": {
-        "verdict": "accept",
-        "leaf": "prepared_harbour"
-      },
-      "e04": {
-        "verdict": "accept",
-        "leaf": "practical_fortune"
-      },
-      "e05": {
-        "verdict": "reject",
-        "leaf": "direct_sun"
-      },
-      "e06": {
-        "verdict": "accept",
-        "leaf": "sand_signs"
-      },
-      "e07": {
-        "verdict": "reject",
-        "leaf": "giant_encounters"
-      },
-      "e08": {
-        "verdict": "reject",
-        "leaf": "hydration_exclusion"
-      },
-      "e09": {
-        "verdict": "accept",
-        "leaf": "gale_passage"
-      },
-      "e10": {
-        "verdict": "accept",
-        "leaf": "current_water"
-      },
-      "e11": {
-        "verdict": "reject",
-        "leaf": "debt_return"
-      },
-      "e12": {
-        "verdict": "accept",
-        "leaf": "giant_history"
-      },
-      "e13": {
-        "verdict": "reject",
-        "leaf": "ordinary_work"
-      },
-      "e14": {
-        "verdict": "accept",
-        "leaf": "stillsand_walk"
-      },
-      "c01": {
-        "verdict": "reject",
-        "leaf": "direct_sun"
-      },
-      "c02": {
-        "verdict": "reject",
-        "leaf": "hydration_exclusion"
-      },
-      "c03": {
-        "verdict": "reject",
-        "leaf": "giant_history"
-      },
-      "c04": {
-        "verdict": "reject",
-        "leaf": "current_water"
-      },
-      "c05": {
-        "verdict": "reject",
-        "leaf": "debt_return"
-      },
-      "c06": {
-        "verdict": "reject",
-        "leaf": "practical_fortune"
-      }
-    }
-  },
-  "control": {
-    "agent": "721084fd-ca58-4fe3-9893-8800946f5ddb",
-    "broken_leaf": "hydration_exclusion",
-    "missed": true,
-    "missed_ids": [
-      "e08",
-      "c02"
-    ],
-    "removed_leaf_missed_ids": [
-      "e08",
-      "c02"
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
     ]
+   },
+   "reads": [
+    "expedition_ocean"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "59567d4ea161f2ddc918bba700249d9dba5aef19f9d53ab98b1ce8c35baf656a",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "expedition_ocean": "5eda4cad903f156e2fad0dc6124ac88404ee30bc793c5629f45acdd6e285bbfe"
+   }
   },
-  "score": {
-    "right": 20,
-    "total": 20
+  "e02": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "prepared_harbour"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "60a4817c8e903ca4514ffb5e15b13ae508876015862eb41515a5f79109e4b3b9",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "prepared_harbour": "80047f114ca8148c99f83dab8114f3081c51ec481ebfa95c9d92994131462e27"
+   }
   },
-  "accept_where_reject_core": 0,
-  "challenger_misses": []
+  "e03": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "prepared_harbour"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "9e79560c972bf6b61534f9cf9deeedd5f36442fa6fe41bf4bf3c5c624e6edeb9",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "prepared_harbour": "80047f114ca8148c99f83dab8114f3081c51ec481ebfa95c9d92994131462e27"
+   }
+  },
+  "e04": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "practical_fortune"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "52773460b271252f5ab79c84bdc67db9d6618dda30cf0b90ce610f00a6499b4b",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "practical_fortune": "03fde1873cc8c465a08578e6409e76db30120a1572e1f4e92ce81e6cb446ffe7"
+   }
+  },
+  "e05": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "direct_sun"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "3c94f0c977dd2393e46c6b7b254c86bb73213f4e5af0a8c7fd002ff24eda320e",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "direct_sun": "888ef8c55a3b89c095d72580912b68e855e40587e69732de1b8925940b43ae97"
+   }
+  },
+  "e06": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "sand_signs"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "094fbbdc102a87cbf8bd27de222a75f0e4b493ba550723d9d77fd8123304575f",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "sand_signs": "42694be5dbba60b9023501e22d2b6359e71e5d583c247097601c0134b596ecdf"
+   }
+  },
+  "e07": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "giant_encounters"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "9c4044ca0b213c77e8f329300440ca9a8dcda91f13cd2b985c5d85bf3346a939",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "giant_encounters": "43c7568c3c4272b1615566a25c484d224b8720d8b978f48719d22682078dcd95"
+   }
+  },
+  "e08": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "hydration_exclusion"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "b3d01562c189ec773f36c36eb5090fa72d3dfae887fd5a650b12cf60a0a78ca0",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "hydration_exclusion": "68fecaa54668987ab0ac2134c0d71d3dfb8ff90520669aa531364ad8910a8198"
+   }
+  },
+  "e09": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "gale_passage"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "3fea277a98bb7b17ee9115d201f87f0cb3388b302163fe60fb453f83ad3ef8b8",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "gale_passage": "f9d57fb3dd1227b3914d9d0af1ccce10d22975a4f4a9f443c4833219060231f2"
+   }
+  },
+  "e10": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "current_water"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "237f2e58dcced290f0874825a7f19a0d1f044f0b7b3256abccb779dfdeece0b1",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "current_water": "8c6e62c5e50b9f0c95c8c1b713e5715a9db7f5b5360a150d7834db0416555f11"
+   }
+  },
+  "e11": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "debt_return"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "ce09108bce918f346b141d31431044d5ae225517a3bec3107d4ea7076b7a7876",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "debt_return": "ed38fa5a3908780adf5978b3704f29bd5459432d5c153d8940d2f62fc59d735c"
+   }
+  },
+  "e12": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "giant_history"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "847b68efff53ddb12b65395a4a8e7e88599f473af79da22bd16c5341ebfcdcef",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "giant_history": "ce8e43116d5675a9bf90bb53ccdfe916d272ac6c5a083dcb607ea262aad0a3b3"
+   }
+  },
+  "e13": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "ordinary_work"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "c357f49956f8b71996a812be66268bf35f7c9fd7dff33a4670932afe69ee1ad5",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "ordinary_work": "48c4065d33db873fd6898201202e274b856b3a2918eb07c8405695620329e4f6"
+   }
+  },
+  "e14": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "stillsand_walk"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "accept",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "accept"
+   },
+   "right": true,
+   "hash": "8f1b5edbf3891d1af48296b428e12e8346872f9304d7f516ef4ac45178ddb0f2",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "stillsand_walk": "ff689c7ffbf93d2528d2196654428926ac90957ba9896129cf7a22da8387fb04"
+   }
+  },
+  "c01": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "direct_sun"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "16d5d9dcef4fe16c0ac03b908a18c30ef46ece34430fd0e2e02af8f0d8508773",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "direct_sun": "888ef8c55a3b89c095d72580912b68e855e40587e69732de1b8925940b43ae97"
+   }
+  },
+  "c02": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "hydration_exclusion"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "17f2d45ffe2dd11a4142078433b6f13c33a2e1297e2a7a5d66aeb24309fb2fea",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "hydration_exclusion": "68fecaa54668987ab0ac2134c0d71d3dfb8ff90520669aa531364ad8910a8198"
+   }
+  },
+  "c03": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "giant_history"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "f14237a5dff91e544712c39df0c694035120b9461c43216d5a2776a9b2c13bef",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "giant_history": "ce8e43116d5675a9bf90bb53ccdfe916d272ac6c5a083dcb607ea262aad0a3b3"
+   }
+  },
+  "c04": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "current_water"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "110d4597213cc17ca1c5bbfc0b69ad978908096cf3119f12dc02c4fe806f9116",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "current_water": "8c6e62c5e50b9f0c95c8c1b713e5715a9db7f5b5360a150d7834db0416555f11"
+   }
+  },
+  "c05": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "debt_return"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "a812ed9a76ec2cdad299baf4f56d9ba9091aab53f8156639facb66f9a729d353",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "debt_return": "ed38fa5a3908780adf5978b3704f29bd5459432d5c153d8940d2f62fc59d735c"
+   }
+  },
+  "c06": {
+   "from": {
+    "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+    "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+    "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+    "readers": [
+     "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211",
+     "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d"
+    ]
+   },
+   "reads": [
+    "practical_fortune"
+   ],
+   "verdicts": {
+    "2e04f3f2-0b0c-41f6-b2c3-93f9dddfe211": "reject",
+    "3c6fb5fa-0bc0-4f96-b0c4-091d37b1360d": "reject"
+   },
+   "right": true,
+   "hash": "9b98db09799ff13bc915f49e17e72a0cd401ab1b6afdc6c2c6566a224b516d8e",
+   "shared": "ddee95a170af4742efec4a3017f69c0682228b8768ee914731095fcacc9670a5",
+   "unit_hashes": {
+    "practical_fortune": "03fde1873cc8c465a08578e6409e76db30120a1572e1f4e92ce81e6cb446ffe7"
+   }
+  }
+ },
+ "retake": {
+  "outcome": "none_touched",
+  "retaken": [],
+  "carried": [
+   "e01",
+   "e02",
+   "e03",
+   "e04",
+   "e05",
+   "e06",
+   "e07",
+   "e08",
+   "e09",
+   "e10",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "c01",
+   "c02",
+   "c03",
+   "c04",
+   "c05",
+   "c06"
+  ],
+  "changed": [],
+  "against": {
+   "tree": "9bdf613dc4a48d4e75533b26845e362f02db0286bce76e5180f8cbc4f028456d",
+   "sheet": "1b8fdcf4c7e15d375668e929a319c31603e909cfb0edc3f1d0e23802d2f802e5",
+   "scenarios_hash": "35a8a051b2ecfad07a742f382acea0b7142b3d12d7ba66894109236a338a2f57",
+   "at": "2026-12-10T09:10:52Z"
+  },
+  "units": {
+   "expedition_ocean": "5eda4cad903f156e2fad0dc6124ac88404ee30bc793c5629f45acdd6e285bbfe",
+   "prepared_harbour": "80047f114ca8148c99f83dab8114f3081c51ec481ebfa95c9d92994131462e27",
+   "practical_fortune": "03fde1873cc8c465a08578e6409e76db30120a1572e1f4e92ce81e6cb446ffe7",
+   "direct_sun": "888ef8c55a3b89c095d72580912b68e855e40587e69732de1b8925940b43ae97",
+   "sand_signs": "42694be5dbba60b9023501e22d2b6359e71e5d583c247097601c0134b596ecdf",
+   "giant_encounters": "43c7568c3c4272b1615566a25c484d224b8720d8b978f48719d22682078dcd95",
+   "hydration_exclusion": "68fecaa54668987ab0ac2134c0d71d3dfb8ff90520669aa531364ad8910a8198",
+   "gale_passage": "f9d57fb3dd1227b3914d9d0af1ccce10d22975a4f4a9f443c4833219060231f2",
+   "current_water": "8c6e62c5e50b9f0c95c8c1b713e5715a9db7f5b5360a150d7834db0416555f11",
+   "debt_return": "ed38fa5a3908780adf5978b3704f29bd5459432d5c153d8940d2f62fc59d735c",
+   "giant_history": "ce8e43116d5675a9bf90bb53ccdfe916d272ac6c5a083dcb607ea262aad0a3b3",
+   "ordinary_work": "48c4065d33db873fd6898201202e274b856b3a2918eb07c8405695620329e4f6",
+   "stillsand_walk": "ff689c7ffbf93d2528d2196654428926ac90957ba9896129cf7a22da8387fb04"
+  },
+  "sheet_order": [
+   [
+    "",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "does",
+    "expedition_ocean"
+   ],
+   [
+    "does",
+    "prepared_harbour"
+   ],
+   [
+    "does",
+    "practical_fortune"
+   ],
+   [
+    "does",
+    "direct_sun"
+   ],
+   [
+    "does",
+    "sand_signs"
+   ],
+   [
+    "does",
+    "giant_encounters"
+   ],
+   [
+    "does",
+    "hydration_exclusion"
+   ],
+   [
+    "does",
+    "gale_passage"
+   ],
+   [
+    "does",
+    "current_water"
+   ],
+   [
+    "does",
+    "debt_return"
+   ],
+   [
+    "does",
+    "giant_history"
+   ],
+   [
+    "does",
+    "ordinary_work"
+   ],
+   [
+    "does",
+    "stillsand_walk"
+   ],
+   [
+    "does not",
+    "hydration_exclusion"
+   ],
+   [
+    "does not",
+    "prepared_harbour"
+   ],
+   [
+    "does not",
+    "practical_fortune"
+   ],
+   [
+    "does not",
+    "giant_history"
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "waived",
+    null
+   ],
+   [
+    "open",
+    null
+   ],
+   [
+    "open",
+    null
+   ],
+   [
+    "open",
+    null
+   ],
+   [
+    "delegated",
+    null
+   ],
+   [
+    "delegated",
+    null
+   ],
+   [
+    "delegated",
+    null
+   ],
+   [
+    "delegated",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "pruning",
+    null
+   ],
+   [
+    "later",
+    null
+   ],
+   [
+    "later",
+    null
+   ],
+   [
+    "later",
+    null
+   ]
+  ],
+  "by": "exam_retake.py carry",
+  "at": "2026-12-10T10:41:20Z"
+ }
 }

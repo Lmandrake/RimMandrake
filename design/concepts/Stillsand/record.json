@@ -2540,6 +2540,16 @@
         "design/concepts/Stillsand/plan.md",
         "infrastructure/state/items/STILLSAND_ALIGN_GAANOK_INSPECT_TEXT_WITH_PREDATOR_AI.md"
       ]
+    },
+    {
+      "id": "d_stage4_exam_after_coverage_repairs",
+      "speaker": "agent",
+      "text": "Carry the passed Cold Reader exam after the coverage repairs. The retake planner found no changes to any unit read by the 20 frozen scenarios. The program verified and carried all 20 verdict pairs and the existing control. The score is 20 of 20, with zero core false accepts and no Challenger misses. The read map is recorded against the current inputs. Runtime acceptance observations remain unrun.",
+      "source": [
+        "design/concepts/Stillsand/exam.json",
+        "design/concepts/Stillsand/exam_reads.json",
+        "design/concepts/Stillsand/exam_retake_plan.json"
+      ]
     }
   ],
   "asks": [
