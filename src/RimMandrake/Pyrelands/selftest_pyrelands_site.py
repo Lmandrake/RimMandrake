@@ -902,6 +902,123 @@ def test_burn_line_shelter_sealed_2026_12_10():
           body.index("_r6_shelter(t)") < body.index("method=\"RearmOpeningFront\""))
 
 
+def test_r6_shelter_walk_fits_client_timeout_2026_12_10():
+    """HARNESS (HARNESS_REPAIR_CAUSE_DE655A6A, testq J20261210T214537Z-095b45.a1, Pyrelands burn_line): _r6_shelter
+    called jawa/order_pawn with waitTicks=2500, timeoutSeconds=50 while rimbridge_client.RimBridge defaults to a 30.0 s
+    read limit. When the walk ran past 30 s the client cut the socket, marking jawa/order_pawn INDETERMINATE so every
+    later mutating call raised IndeterminateError and modcheck exited 1 with no sheet. Every jawa/order_pawn call must
+    stay under the bridge client's default timeout and walk cross-map pawns in bounded rounds."""
+    sys.path.insert(0, UTILS)
+    import rimbridge_client as rb
+    rb_timeout = rb.RimBridge("127.0.0.1", 5175, "").timeout
+    spec = importlib.util.spec_from_file_location("pyre_validation_shelter_walk", os.path.join(HERE, "validation.py"))
+    v = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v)
+
+    def run_shelter(start_pos, step_per_call):
+        pos = dict(start_pos)
+        calls = []
+
+        class _T(object):
+            upstream_failed = False
+            _why = None
+
+            def __init__(self):
+                outer = self
+
+                class _Sess(object):
+                    def call(self, tool, **kw):
+                        if tool == "jawa/safe_advance":
+                            return {"success": False}
+                        return outer.bridge_call(tool, **kw)
+
+                self.session = _Sess()
+
+            def wait_ticks(self, n):
+                calls.append(("wait_ticks", {"ticks": n}))
+                return {"success": True}
+
+            def _record(self, *a):
+                pass
+
+            def bridge_call(self, tool, **kw):
+                calls.append((tool, dict(kw)))
+                if tool == "jawa/list_pawns":
+                    rect = kw.get("rect")
+                    if rect:
+                        rx, rz, rw, rh = [int(a) for a in rect.split(",")]
+                        rows = [{"id": pid, "intelligence": "Humanlike", "dead": False, "x": px, "z": pz}
+                                for pid, (px, pz) in sorted(pos.items())
+                                if rx <= px < rx + rw and rz <= pz < rz + rh]
+                    else:
+                        rows = [{"id": pid, "intelligence": "Humanlike", "dead": False, "x": px, "z": pz}
+                                for pid, (px, pz) in sorted(pos.items())]
+                    return {"success": True, "pawns": rows}
+                if tool == "jawa/order_pawn":
+                    t_s = kw.get("timeoutSeconds", 30)
+                    if t_s >= rb_timeout:
+                        raise RuntimeError("RimBridgeTransportError: timed out: deadline exceeded: bridge request "
+                                           "after %.1f s (server timeoutSeconds=%r)" % (rb_timeout, t_s))
+                    tx, tz = kw["x"], kw["z"]
+                    for pid in [p.strip() for p in str(kw["pawnId"]).split(",") if p.strip()]:
+                        px, pz = pos[pid]
+                        px += max(-step_per_call, min(step_per_call, tx - px))
+                        pz += max(-step_per_call, min(step_per_call, tz - pz))
+                        pos[pid] = (px, pz)
+                    return {"success": True}
+                if tool == "jawa/map_info":
+                    return {"success": True, "mapBiome": P.BIOME, "mapId": 1, "sizeX": 250, "sizeZ": 250}
+                if tool == "jawa/export_things":
+                    return {"success": True, "things": []}
+                if tool == "jawa/get_terrain_batch":
+                    rx, rz, rw, rh = [int(a) for a in kw["rects"].split(",")]
+                    return {"success": True, "cellsRead": rw * rh, "cellsRequested": rw * rh,
+                            "ops": "%s:%s" % (v.SOIL, kw["rects"])}
+                if tool == "rimworld/get_cells_info":
+                    return {"success": True, "cells": []}
+                if tool == "jawa/build_batch":
+                    return {"success": True, "survived": len(kw["ops"].split(";"))}
+                return {"success": True}
+
+        t = _T()
+        err = None
+        rec = None
+        try:
+            rec = v._r6_shelter(t)
+        except Exception as ex:  # noqa: BLE001
+            err = ex
+        return rec, err, calls
+
+    # Cross-map multi-round walk: 3 colonists ~200 cells west of R6_SHELTER, 55 cells/round -> 4 rounds.
+    far = {"Human1": (20, 160), "Human2": (30, 140), "Human3": (10, 180)}
+    rec, err, calls = run_shelter(far, step_per_call=55)
+    order_calls = [kw for tool, kw in calls if tool == "jawa/order_pawn"]
+    check("shelter walk: cross-map walk finishes without hitting the %.0f s client limit" % rb_timeout,
+          err is None and rec is not None and rec["inside"] == sorted(far), (repr(err), rec))
+    check("shelter walk: every order_pawn call fits strictly under rimbridge_client %.0f s timeout" % rb_timeout,
+          bool(order_calls) and all(kw.get("timeoutSeconds", 30) < rb_timeout for kw in order_calls),
+          order_calls)
+    check("shelter walk: every order_pawn call passes unpause=True and stopOnArrival=True",
+          bool(order_calls) and all(kw.get("unpause") is True and kw.get("stopOnArrival") is True for kw in order_calls),
+          order_calls)
+
+    # Fast arrival: already nearby pawns finish on the first order_pawn call (no wasted rounds).
+    near = {"Human1": (v.PAD_SLEEP[0] - 8, v.PAD_SLEEP[1])}
+    rec_n, err_n, calls_n = run_shelter(near, step_per_call=55)
+    near_orders = [kw for tool, kw in calls_n if tool == "jawa/order_pawn"]
+    check("shelter walk: nearby pawn stops after 1 order_pawn call",
+          err_n is None and len(near_orders) == 1 and rec_n and rec_n["inside"] == ["Human1"],
+          (repr(err_n), len(near_orders), rec_n))
+
+    # Stays green (negative case): a stuck pawn still raises UNMEASURED after bounded retries.
+    rec_s, err_s, calls_s = run_shelter({"Human1": (10, 10)}, step_per_call=0)
+    stuck_orders = [kw for tool, kw in calls_s if tool == "jawa/order_pawn"]
+    check("shelter walk: a pawn that never enters still marks UNMEASURED after bounded tries",
+          isinstance(err_s, v._Unmeasured) and "not inside the shelter" in str(err_s)
+          and len(stuck_orders) == v.R6_SHELTER_WALK_TRIES,
+          (repr(err_s), len(stuck_orders)))
+
+
 def test_site_build():
     rec, err, g, env, tmp, censused = run_site()
     try:
@@ -2397,7 +2514,7 @@ def test_census_probe_spot_takes_one_of_many_2026_12_10():
 
 def main():
     for t in (test_tier, test_manifests_match_suite, test_defaults_match_source, test_gate_a, test_gate_b,
-              test_gate_c, test_bridge_release_readback, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_burn_line_shelter_sealed_2026_12_10, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
+              test_gate_c, test_bridge_release_readback, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_burn_line_shelter_sealed_2026_12_10, test_r6_shelter_walk_fits_client_timeout_2026_12_10, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
               test_suite_reads_no_genstep_as_a_thing, test_suite_wait_names_colony_and_reasserts_site,
               test_harness_fixes_2026_10_12, test_probe_skips_rock_and_food_and_clock, test_fixture_tag, test_tick_rate_probe_math, test_plan_offline, test_main_work_root_deferred, test_menu_guard_refuses_foreign_client,
               test_ash_control_and_herd_drive_2026_10_14, test_herd_window_from_measured_pace_2026_11_15,

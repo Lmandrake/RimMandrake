@@ -6247,7 +6247,9 @@ R6_ASH_EPS = 1e-3
 # firebreak, stocked with survival meals, on PAD_SLEEP: a fire pad, so the room and its break are outside the share's ground.
 R6_SHELTER = (PAD_SLEEP[0] - 6, PAD_SLEEP[1] - 6, 13, 13)   # walls on the edge: an 11 x 11 roofed floor inside
 R6_SHELTER_MEALS = 60            # MealSurvivalPack: two colonists for two arms of R6_SHARE_DAYS, twice over
-R6_SHELTER_WALK_TRIES = 3        # order_pawn walks (2,500 ticks each) before an absent pawn makes the row UNMEASURED
+R6_SHELTER_WALK_CALL_S = 20      # HARNESS_REPAIR_CAUSE_DE655A6A: one order_pawn wait, under rimbridge_client's 30 s read limit
+R6_SHELTER_WALK_TICKS = 1000     # ~16.7 s at Normal speed (60 TPS): returns inside R6_SHELTER_WALK_CALL_S instead of cutting the socket
+R6_SHELTER_WALK_TRIES = 8        # bounded short walks (~8,000 ticks / 160 s) before an absent pawn makes the row UNMEASURED
 PLANT_SHARE_FLOOD_ENV = "PYRE_PLANT_SHARE_FLOOD"   # planted state: the wind-on arm also runs with movingFireEnabled off
 
 
@@ -6277,8 +6279,9 @@ def _r6_shelter(t):
         out = [i for i in ids if i not in inside]
         if not out:
             break
-        t.bridge_call("jawa/order_pawn", pawnId=",".join(out), x=cx, z=cz, waitTicks=2500, timeoutSeconds=50,
-                      stopOnArrival=True)
+        t.bridge_call("jawa/order_pawn", pawnId=",".join(out), x=cx, z=cz,
+                      waitTicks=R6_SHELTER_WALK_TICKS, timeoutSeconds=R6_SHELTER_WALK_CALL_S,
+                      unpause=True, stopOnArrival=True)
         got = t.bridge_call("jawa/list_pawns", rect=_rs(inner), limit=100) or {}
         inside = set(str(p.get("id")) for p in got.get("pawns") or [])
     for pid in people:
