@@ -35,8 +35,15 @@ class BuildingSubjects(unittest.TestCase):
 
  def test_non_roster_building_states_no_canon_entry(self):
   biome = "SUBJECTS_coolers"
+  texture = "Own/Cooler"
+  slots = S.derive("Cooler", {"category": "Building", "graphicData": {"texPath": texture}}, {}, [])
+  sha = "a" * 64
+  index = A.L.Index(events=[
+       {"type": "variant", "kind": "repo", "res": texture, "sha": sha},
+       {"type": "live", "mod": "Fixture", "rel": f"{texture}.png", "sha": sha},
+  ])
   row = {"key": "Cooler", "kind": "building", "label": "Cooler",
-         "defNames": ["Cooler"], "canon": {"entry": None}, "art": {"resources": []}}
+         "defNames": ["Cooler"], "canon": {"entry": None}, "art": {"resources": [{"res": texture, "role": "body"}]}}
   with TemporaryDirectory() as temp:
    directory = Path(temp)
    census = directory / "census.json"
@@ -44,7 +51,9 @@ class BuildingSubjects(unittest.TestCase):
    with (
        patch.object(A, "BIOME_OUT", directory),
        patch.object(A.L, "ledger_dir", return_value=directory),
-       patch.object(A.L, "Index", return_value=A.L.Index(events=[])),
+       patch.object(A.L, "Index", return_value=index),
+       patch.object(A.L, "ensure_stored", return_value=False),
+       patch.object(A, "_def_slots", side_effect=lambda name: slots if name == "Cooler" else []),
        patch.object(A.L, "scan_def_slots", return_value={}),
        patch.object(A, "game_extra_texpaths", return_value={}),
        patch.object(A, "canon_base", return_value=({}, "")),
@@ -56,6 +65,10 @@ class BuildingSubjects(unittest.TestCase):
    html = gate.call_args.args[0]
    items = json.loads(re.search(r'<script id="ITEMS" type="application/json">(.*?)</script>', html, re.S).group(1))
    cooler = next(item for item in items if item["id"] == "Cooler")
+   graphic = next(graphic for graphic in cooler["graphics"] if graphic["res"] == texture)
+   slot = graphic["slot"]
+   self.assertEqual(("building", "BUILDING"), (slot["kind"], slot["label"]))
+   self.assertIn("footprint", slot["desc"])
    self.assertIn("no canon-library entry", cooler.get("canonTag") or "")
    self.assertNotIn("not yet checked", cooler["canonTag"])
    self.assertTrue(A.SG.check_canon({"census_rows": [row], "html": html}, items).ok)
