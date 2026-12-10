@@ -775,6 +775,8 @@ def audit_run(run, dirs=None):
             continue
         old = {c.get("name"): c for c in rec.get("components") or []}
         for c in ch.get("components") or []:
+            if c.get("execution") == "not_run":
+                continue
             v = str(c.get("verdict") or "")
             o = str((old.get(c.get("name")) or {}).get("verdict") or "")
             if v.startswith("FAIL") and c.get("validity") != "invalid":

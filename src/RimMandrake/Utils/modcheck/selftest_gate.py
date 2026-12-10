@@ -190,6 +190,10 @@ def t_closure_once(m):
     ok(calls.count("helper_x.py") == 1, "two chains use helper_x: its closure is walked once", calls)
     ok(got["a"]["code_files"] == got["b"]["code_files"] == 1,
        "both chains still carry the module in their code", (got["a"]["code_files"], got["b"]["code_files"]))
+    m.edit("helper_x.py", "return 1", "return 2")
+    edited = m.keys()
+    ok(all(edited[n] != got[n]["key"] for n in ("a", "b")),
+       "editing the shared helper changes both consuming chains' keys")
     m.close()
 
 
@@ -321,6 +325,15 @@ def t_audit_drift(m):
                                      "components": [_comp("r1", "UNMEASURED"), _comp("r2")]}]}, dirs=[m.hist])
     ok(au["misses"] == ["a/r1: UNMEASURED now, PASS in record"] and au["drift"] == ["a/r2: UNMEASURED -> PASS"],
        "audit_run: PASS lost is a miss, UNMEASURED->PASS is drift", au)
+    prefix_path = os.path.join(m.hist, "GateT_prefix_record.json")
+    with open(prefix_path, "w", encoding="utf-8") as fh:
+        json.dump({"summary": {"chains": [{"name": "a", "components": [_comp("r1"), _comp("r2")]}]}}, fh)
+    prefix = {"chains": [{"name": "a", "gate": {"action": gate.WOULD, "record": {"file": os.path.basename(prefix_path)}},
+                          "components": [_comp("r1"), _comp("r2", "NOT_RUN", execution="not_run")]}]}
+    au = gate.audit_run(prefix, dirs=[m.hist])
+    ok(au["would_skip"] == 1 and not au["misses"] and not au["drift"],
+       "audit_run: a prefix leaving a recorded PASS unrun reports no miss or drift", au)
+
     # the report's rates come from SHADOW runs only; a targeted/on run is informational, and no shadow run says so
     sh = {"summary": {"gate": {"mode": "shadow"}, "chains": [
         {"name": "a", "components": [_comp("r1", "FAIL")], "gate": {"action": gate.WOULD, "record": rec}},
