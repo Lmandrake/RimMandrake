@@ -112,3 +112,43 @@ DONE flamefang_venom@venom_r3 reload_rc=0 rc=1 377s 09:30:11
 DONE firehawk_first_sighting_letter@letter_r3 reload_rc=0 rc=1 33s 09:30:44
 DONE burrowers@burrow_r3 reload_rc=0 rc=1 23s 09:31:07
 END b10 2026-12-10 09:31:07
+START ashfix 2026-12-10 10:10:15
+DONE burrowers@burrow_fix reload_rc=0 rc=1 30s 10:10:45
+END ashfix 2026-12-10 10:10:45
+START ashfix 2026-12-10 10:10:51
+DONE heat_dome@dome_fix reload_rc=0 rc=1 22s 10:11:13
+END ashfix 2026-12-10 10:11:13
+START ashred 2026-12-10 10:11:59
+DONE burrowers@burrow_red reload_rc=0 rc=1 22s 10:12:21
+END ashred 2026-12-10 10:12:21
+START ashgreen 2026-12-10 10:19:46
+DONE burrowers@burrow_green reload_rc=0 rc=1 29s 10:20:15
+DONE heat_dome@dome_green reload_rc=0 rc=1 23s 10:20:38
+END ashgreen 2026-12-10 10:20:38
+START ashgreen2 2026-12-10 10:28:11
+DONE burrowers@burrow_green2 reload_rc=0 rc=1 33s 10:28:44
+DONE heat_dome@dome_green2 reload_rc=0 rc=1 23s 10:29:07
+END ashgreen2 2026-12-10 10:29:07
+START scorch3 2026-12-10 10:33:03
+DONE plant_census,scorchfruit_fire_born@scorch_r3 reload_rc=0 rc=1 131s 10:35:14
+END scorch3 2026-12-10 10:35:14
+START scorchfix 2026-12-10 10:46:11
+DONE plant_census,scorchfruit_fire_born@scorch_fix reload_rc=0 rc=1 141s 10:48:32
+DONE fire_tick_effects@fte_fix reload_rc=0 rc=1 46s 10:49:18
+END scorchfix 2026-12-10 10:49:18
+START fte2 2026-12-10 10:49:56
+DONE fire_tick_effects@fte_t reload_rc=0 rc=1 59s 10:50:55
+END fte2 2026-12-10 10:50:55
+START sfdiag 2026-12-10 10:52:29
+DONE PYRE_SF_SPAWN_DIAG=1:fire_tick_effects@fte_diag reload_rc=0 rc=1 59s 10:53:28
+END sfdiag 2026-12-10 10:53:28
+START sfdiag2 2026-12-10 10:53:49
+DONE PYRE_SF_SPAWN_DIAG=1:fire_tick_effects@fte_diag2 reload_rc=0 rc=1 63s 10:54:52
+END sfdiag2 2026-12-10 10:54:52
+START nonfuel 2026-12-10 11:08:16
+DONE fire_tick_effects@fte_green reload_rc=0 rc=1 67s 11:09:23
+DONE plant_census,scorchfruit_fire_born@scorch_green reload_rc=0 rc=1 123s 11:11:26
+END nonfuel 2026-12-10 11:11:26
+START nonfuel2 2026-12-10 11:11:51
+DONE plant_census,scorchfruit_fire_born@scorch_green2 reload_rc=0 rc=1 114s 11:13:45
+END nonfuel2 2026-12-10 11:13:45
