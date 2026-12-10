@@ -1,6 +1,6 @@
 """stations_030.py -- the stations of Gimme Some Slack 0.3.0's walk (7 new bars, 2 changed), staged on the walk map that is
 up, read once and captured (RIMMANDRAKE_STAGE_SLACK_ZERO_THREE_WALK_NOW_SITTING_TRIAL). python.exe, the game's bridge held,
-a list with Gimme Some Slack AND FlowWorks (the pump station needs FlowWorks: walk_list_030.json).
+a list with Gimme Some Slack AND FlowWorks (the pump station needs FlowWorks: design/concepts/GimmeSomeSlack/version/small_list.json, tier joint__gimmesomeslack_walk__flowworks_list).
 
     python.exe src\\RimMandrake\\GimmeSomeSlack\\review\\stations_030.py <out dir> [--no-stage | --stage-only]
 

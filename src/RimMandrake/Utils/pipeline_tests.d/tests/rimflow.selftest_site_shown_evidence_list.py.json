@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_site_shown_evidence_list.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation.py"
+  ],
+  "seconds": 1,
+  "_why": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR: GimmeSomeSlack 0.4.0 visit 1's exit reader refused 11 checks 'site_checked true with nothing to show it' because their evidence strings named several files joined by '; ' or a glob, every file on disk (2026-12-10)"
+}

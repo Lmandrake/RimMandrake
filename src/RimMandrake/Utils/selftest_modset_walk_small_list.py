@@ -74,7 +74,19 @@ ok(MB.CHERRY in pids, "Cherry Picker on the walk list")
 ok(not missing and not refusals, "nothing missing or refused (%s, %s)" % (missing, refusals))
 
 small = json.load(open(SMALL, encoding="utf-8")) if os.path.exists(SMALL) else {}
-ok(small.get("tier") == TIER, "small_list.json names tier %s" % TIER)
+
+
+def names_walk_tier(tier):
+    """small_list.json's tier is the walk tier, or a joint tier built on it: since 0.3.0 the walk's pump station needs
+    FlowWorks (bar cord_enters_pipe_device_at_corner), so the walk list is joint__gimmesomeslack_walk__flowworks_list."""
+    return tier == TIER or TIER in (MB.joint_parts(tier) or [])
+
+
+ok(names_walk_tier(small.get("tier")), "small_list.json names tier %s, or a joint tier built on it (%s)" % (
+    TIER, small.get("tier")))
+ok(not names_walk_tier("flowworks_list") and not names_walk_tier("joint__flowworks_list__ignition")
+   and names_walk_tier("joint__gimmesomeslack_walk__flowworks_list"),
+   "planted: a tier without the GSS walk tier is refused; the joint walk tier is taken")
 listed = {p.lower() for p in small.get("requires", []) + small.get("patch_targets", [])}
 for d in about_deps():
     ok(d in listed, "small_list.json names About.xml dependency %s" % d)

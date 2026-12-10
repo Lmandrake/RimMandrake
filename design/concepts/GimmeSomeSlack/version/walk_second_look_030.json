@@ -1,6 +1,6 @@
 {
  "mod": "GimmeSomeSlack",
- "why": "The owner's second look at 0.3.0. Use --rebuild and --spec walk_list_030.json. Reuse the first walk for the FlowWorks pumps at 47, then stage and capture 48 while paused.",
+ "why": "The owner's second look at 0.3.0. Use --rebuild (the small list names the joint GSS + FlowWorks list). Reuse the first walk for the FlowWorks pumps at 47, then stage and capture 48 while paused.",
  "save": "GSS_030_WALK_REBUILT_20261201_074844",
  "rebuild": {
   "save_as": "GSS_030_SECOND_LOOK",

@@ -5789,14 +5789,21 @@ def _known_game(g):
 
 
 def _site_shown(root, r):
-    """site_checked is backed by a non-empty `site` reading or an `evidence` file on disk (repo-relative or native)."""
+    """site_checked is backed by a non-empty `site` reading or an `evidence` file on disk (repo-relative or native).
+    An evidence string may name several paths joined by ';', and a path may be a glob: any one file on disk shows it
+    (selftest_site_shown_evidence_list.py)."""
     if isinstance(r.get("site"), dict) and r["site"]:
         return True
     ev = r.get("evidence")
     for e in ev if isinstance(ev, list) else [ev]:
-        if isinstance(e, str) and e.strip():
-            p = native_to_here(e.strip())
-            if os.path.isfile(p if os.path.isabs(p) else os.path.join(root, p)):
+        if not isinstance(e, str):
+            continue
+        for part in e.split(";"):
+            if not part.strip():
+                continue
+            p = native_to_here(part.strip())
+            p = p if os.path.isabs(p) else os.path.join(root, p)
+            if os.path.isfile(p) or any(os.path.isfile(g) for g in glob.glob(p)):
                 return True
     return False
 

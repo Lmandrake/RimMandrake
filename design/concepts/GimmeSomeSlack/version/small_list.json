@@ -1,7 +1,7 @@
 {
   "mod": "GimmeSomeSlack",
   "packageId": "mandrake.rm.gimmesomeslack",
-  "tier": "gimmesomeslack_walk",
+  "tier": "joint__gimmesomeslack_walk__flowworks_list",
   "ruling": "owner 2026-11-24 ('go'), ledger RIMMANDRAKE_PROPOSE_FULL_LIST_WALK_NOT_PER_MOD_ARCHBIG_IS_THE_LINE: development, tests, walk saves and his walks use a small list of the mods a mod really needs; all five expansions; the advanced-zoom mod for a sitting. Never the full list.",
   "requires": [
     "ludeon.rimworld",
@@ -19,10 +19,10 @@
     "brrainz.rimbridgeserver": "the bridge that stages the walk map and its sign books and labels (JawaBench companion); not a mod Gimme Some Slack needs"
   },
   "not_on_the_list": {
-    "mandrake.rm.flowworks": "optional (reflection only: CordUnderLiquid, pipe-pole spans); the 0.2.0 walk stations hold no FlowWorks item",
     "mandrake.rm.patches": "in the test tier gimmesomeslack; Gimme Some Slack neither requires nor patches through it"
   },
   "character_editor": "void.charactereditor",
   "cherry_picker": "owlchemist.cherrypicker",
-  "cherry_picker_why": "every mod list loads Cherry Picker with the SHIP cut list (owner 2026-12-03: one def list; this replaces the walk small list without it of 2026-11-24)"
+  "cherry_picker_why": "every mod list loads Cherry Picker with the SHIP cut list (owner 2026-12-03: one def list; this replaces the walk small list without it of 2026-11-24)",
+  "tier_why": "Since 0.3.0 the walk holds FlowWorks items: station 39-47's pump (bar cord_enters_pipe_device_at_corner) needs FlowWorks, so the walk list is Gimme Some Slack's own walk tier joined with FlowWorks' list. The 0.3.0 and 0.4.0 walk saves were staged on this list; walk_list_030.json said so beside this file until 2026-12-10, and the exit reader reads this file."
 }
