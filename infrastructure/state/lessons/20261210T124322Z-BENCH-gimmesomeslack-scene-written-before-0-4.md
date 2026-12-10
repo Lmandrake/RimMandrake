@@ -1,0 +1,2 @@
+A GimmeSomeSlack scene written before 0.4.0 that links, restores or unlinks by hand reads Planned/Unlinking instead of Up/Removed, because wireWorkIsJob (default on) makes the hand act a colonist job; S12c, S12e and both wire-click scenes failed this way on visit 1 (2026-12-10). Stage such scenes with set:wireWorkIsJob=False around the act and restore it; the job path belongs to sc_wire_jobs_live.
+item: RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR
