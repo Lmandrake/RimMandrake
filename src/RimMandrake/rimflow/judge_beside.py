@@ -832,6 +832,11 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
         "maker_session": makers,
         "pins": pins,
     }
+    if not machine and not is_pipeline:
+        # The look's evidence (captures, the room, the deployed payload, the game lock, the seal) stays on this host or the
+        # game's; the judge process alone may start on the other host when this one is over its load line.
+        gh = WR.game_host(WR.canonical_game(game)) if game else None
+        req["judge_prefer"] = gh or _local_machine()
     if work:
         req["work"] = work
     if model:
@@ -3269,16 +3274,25 @@ def repaired_look_rows(root, mod, commit):
     return selected
 
 
-def _judge_process(argv, cwd, env, prompt, runner, *, limit=None):
+def _judge_process(argv, cwd, env, prompt, runner, *, limit=None, remote=None):
+    """Run one judge process. `remote` (a router machine name) starts it on that machine through judge_remote.py: the room
+    goes there, the transcript comes back, and everything else the look reads stays here."""
     import detached_helper as DH
 
+    if remote and "--resume" in argv:
+        raise CouldNotLook("a prepared judge session is on this machine and cannot start on %s" % remote)
     # The judged room stays outside the repo. Project settings, MCPs and memory may name earlier work.
     argv = [*argv, "--setting-sources", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
     if "--session-id" not in argv and ("--resume" not in argv or "--fork-session" in argv):
         argv += ["--session-id", str(uuid.uuid4())]
     if "--resume" in argv and not DH.carry_session(argv[argv.index("--resume") + 1], cwd):
         raise CouldNotLook("the session transcript could not be copied into the judge room")
-    argv[0] = DH.claude_bin()
+    if remote:
+        argv[0] = "claude"      # the other machine's own claude, on its login PATH
+        argv = [sys.executable, os.path.join(HERE, "judge_remote.py"), "--machine", remote, "--room", cwd,
+                "--store", look_store(), "--kind", (env or {}).get("RM_JUDGE_KIND", ""), "--", *argv]
+    else:
+        argv[0] = DH.claude_bin()
     env = dict(env, CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
     reply = runner(argv, cwd=cwd, env=env, input=prompt, capture_output=True, text=True,
                    timeout=limit or time_budget.CALL_S)  # budget: class=call
@@ -3327,6 +3341,12 @@ LANE2_SUFFIX = ("\nRerun the scoped offline deciders and plant faults to show th
                 "instead of editing the judged code. Work inside this room.")
 
 
+def _remote_machine(routed):
+    """-> the router machine the judge process starts on when that is not this host, else None."""
+    machine = routed.get("machine") if routed.get("bound") else None
+    return machine if machine and machine != _local_machine() else None
+
+
 def prepare(root, mod, kind, commit, model, runner, *, game=None, work=None, router_fx=None):
     rfx = dict(router_fx or {})
     routed = route_judge_look(
@@ -3338,6 +3358,8 @@ def prepare(root, mod, kind, commit, model, runner, *, game=None, work=None, rou
     )
     if routed.get("bound"):
         model = routed.get("model") or model
+    if _remote_machine(routed):
+        return None     # the look will start its judge on the other machine, cold: a session prepared here would go unused
     store = os.path.join(look_store(), mod, kind)
     os.makedirs(store, mode=0o700, exist_ok=True)
     path = os.path.join(store, "prepared.json")
@@ -3373,7 +3395,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
 
     rfx = dict(router_fx or {})
     routed = route_judge_look(
-        mod, kind, model=model, game=game, machine=rfx.get("machine"),
+        mod, kind, model=model, game=game,
+        machine=rfx.get("machine") or (_local_machine() if cycle else None),    # a cycle look runs tests in its room: here
         maker_session=maker_session,
         work=work if work is not None else rfx.get("work"),
         binds=rfx.get("router_binds")() if callable(rfx.get("router_binds")) else rfx.get("binds"),
@@ -3384,6 +3407,9 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
         model = routed.get("model") or model
         if prep and prep.get("session_id") in (routed.get("excluded_sessions") or ()):
             prep = None
+    remote = _remote_machine(routed)
+    if remote:
+        prep = None     # a prepared fork lives in this machine's transcripts: the judge there starts cold
     options = dict(look_options or {})
     table, scope, bars = look_inputs(root, mod, kind, commit,
                                      current_build=options.get("deployed_build"),
@@ -3456,7 +3482,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
         if "--resume" not in argv:
             argv[argv.index("--model") + 1] = RL.launch_model(model)
         result = _judge_process(argv, launch["cwd"], launch["env"], prompt, runner,
-                                limit=time_budget.LAUNCH_S if cycle else None)
+                                limit=time_budget.LAUNCH_S if cycle else None, remote=remote)
         answer = _json_answer(result)
         if isinstance(answer, dict):
             answer.setdefault("item", packet["look_id"])
@@ -4031,7 +4057,8 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
         result = first
         first = None
         if result is None:
-            ready, reason = verify_fork_target(prep, work_markers=["design/concepts/" + mod, commit], repo_root=root)
+            ready, reason = (verify_fork_target(prep, work_markers=["design/concepts/" + mod, commit], repo_root=root)
+                             if prep else (True, ""))      # no prepared session: the look moved to the other machine, cold
             if not ready:
                 raise CouldNotLook("the prepared session cannot fork for validation: " + reason)
             result = inspect(commit, prep, room, packet["scope"])
@@ -4729,7 +4756,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
             prep = prepare(root, a.mod, a.kind, commit, a.model, runner, game=getattr(a, "game", None))
             if a.cmd == "prepare":
-                print("PREPARED %s %s" % (a.mod, a.kind))
+                print("PREPARED %s %s" % (a.mod, a.kind) if prep else "NOT PREPARED %s %s: its judge starts on the other machine, cold"
+                      % (a.mod, a.kind))
                 return 0
             verdict = look(root, a.mod, a.kind, commit, a.model, runner, prep=prep)
             print(json.dumps(verdict, sort_keys=True))

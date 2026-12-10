@@ -1051,6 +1051,11 @@ def _look_builder_units(offer, snapshot, machine):
             and r.get("provider") == "Claude" and r.get("status") in ACTIVE and not r.get("ended")]
 
 
+def _load_wait_text(name, host):
+    """-> the wait text of a machine over its load line (the one wording `_claude_wait_reason` and the judge move read)."""
+    return f"{name}: {host.get('load_why') or 'machine over its load line'}"
+
+
 def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
     """-> why Claude host `name` cannot take `offer` now, naming the account or load line, else None when open."""
     if host.get("claude_pause"):
@@ -1062,7 +1067,7 @@ def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
     if offer.get("host_no", {}).get(name):
         return f"{name}: {offer['host_no'][name]}"
     if host.get("load_open") is False:
-        return f"{name}: {host.get('load_why') or 'machine over its load line'}"
+        return _load_wait_text(name, host)
     if builder_units and host.get("load_open") is not True:
         return f"{name}: machine load reading is unreadable"
     closed = (quota.get("session") or {}).get("closed_until")
@@ -1219,7 +1224,12 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         route["excluded_sessions"] = list(maker_sessions)
     effective_machine_pin = pin_machine
     pin_conflict = None
-    if pin_game:
+    # A judge look prefers one machine (its evidence is there) and moves to the other only for a load line: the game's
+    # host is then that preference, not a pin (selftest_step_three.py::t_a_judge_look_moves_off_a_loaded_machine).
+    judge_prefer = MR.canonical_machine(offer["judge_prefer"]) if offer.get("judge_prefer") and not pin_machine else None
+    if judge_prefer:
+        effective_machine_pin = judge_prefer
+    elif pin_game:
         gh = game_host(pin_game)
         if pin_machine and gh and pin_machine != gh:
             pin_conflict = f"pinned game {pin_game} runs on {gh}, not pinned machine {pin_machine}"
@@ -1488,6 +1498,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         else:
             unordered_agy = base_unordered_agy and _sonnet_class_or_unset(offer_model)
             claude_destinations = (effective_machine_pin,) if effective_machine_pin else ((STEVE, ARCH) if offline else (ARCH,))
+            if judge_prefer and judge_prefer in (STEVE, ARCH):
+                claude_destinations = (judge_prefer, STEVE if judge_prefer == ARCH else ARCH)
             near_switch = None
             if (base_unordered_agy and not offer.get("read_only") and not offer.get("short")
                     and not pin_session and not offer.get("picture")
@@ -1539,8 +1551,19 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                     why = f"route {ck} is already in routes_tried ({', '.join(cs['tried_list'])}); never starting a tried route again"
                 claude_mark_waits = []
                 claude_detail_waits = []
+                moved_from = None
                 for name in destinations:
                     host = machines.get(name) or {}
+                    if judge_prefer and name != judge_prefer:
+                        # the other machine is read only when the preferred machine stands closed for its load line alone
+                        pref_host = machines.get(judge_prefer) or {}
+                        if not claude_detail_waits or claude_detail_waits[0] != _load_wait_text(judge_prefer, pref_host):
+                            break
+                        moved_from = judge_prefer
+                        if host.get("load_open") is not True:      # a look is never moved onto a load it could not read
+                            claude_detail_waits.append(_load_wait_text(name, host) if host.get("load_open") is False
+                                                       else f"{name}: machine load reading is unreadable")
+                            continue
                     account = host.get("live_account")
                     cmark = _route_mark_for(marks, name, "Claude", account)
                     if cmark:
@@ -1559,6 +1582,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                             why = "the host has a free Claude slot and its live plan account has room"
                         if builders:
                             why = f"look rides on live builder {', '.join(builders)} slot under the machine load line; account {account} has room"
+                        if moved_from:
+                            why = f"{claude_detail_waits[0]}; the look runs on {name}: {why}"
                         break
                     claude_detail_waits.append(cwait)
                 pause_waits = [f"{n}: {(machines.get(n) or {})['claude_pause']}" for n in destinations

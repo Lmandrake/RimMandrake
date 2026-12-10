@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""judge_remote.py: start one judge process on the other machine, with the judge's room carried there.
+
+Boundary page: design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md, promise
+`a_judge_look_moves_off_a_loaded_machine`. judge_beside.py reads the live evidence, the loaded and deployed build, the room,
+the game lock and the seal on its own machine; only the judge process (`claude -p`, Read tools, one prompt on stdin) may start
+elsewhere, when the router read its own machine over the load line and the other machine open.
+
+    judge_remote.py --machine <Archmagi|SteveDesktop> --room <dir> --store <dir> [--kind <look kind>] -- claude <args>
+        stdin: the judge prompt. stdout: the judge's own JSON answer. exit: the judge's exit code (255: the carry failed).
+
+The room is copied to the same path on the other machine (both keep the look store under D:\\ClaudeWork), the judge runs
+there in that room with its own live Claude account, and its transcript is copied back to the folder where a local judge's
+transcript lives (detached_helper.project_dir of the room), so the blindness checks read it as they read a local one.
+The remote room is removed afterwards, and only when it lies under the look store.
+"""
+import argparse
+import os
+import shlex
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import machine_route as MR  # noqa: E402
+
+CARRY_FAILED = 255
+# danger: an ssh that connects and then goes silent holds the look (and the game beside it): ServerAlive probes find a
+# dead connection in 30 s x 4. The judge itself is bounded by its caller's timeout, not here.
+SSH_OPTS = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=%d" % MR.CONNECT_S, "-o", "ServerAliveInterval=30",
+            "-o", "ServerAliveCountMax=4")
+LOGIN = "export PATH=$HOME/.local/bin:$PATH; "     # claude is on PATH only in a login shell
+# danger: a room carried in or a transcript carried out that never ends. Rooms and transcripts measure under 100 MB, and
+# a transfer of that size takes under a minute on Tailscale; 600 s is ten times that.
+CARRY_S = 600
+
+
+def _ssh(machine, cmd):
+    return ["ssh", *SSH_OPTS, MR.PROBE_TARGET[machine], LOGIN + cmd]
+
+
+def _under(path, store):
+    path, store = os.path.realpath(path), os.path.realpath(store)
+    return path.startswith(store + os.sep)
+
+
+def _session_id(argv):
+    return argv[argv.index("--session-id") + 1] if "--session-id" in argv and argv.index("--session-id") + 1 < len(argv) else None
+
+
+def run(machine, room, store, argv, prompt, *, kind="", runner=subprocess.run, projects=None):
+    """-> (returncode, stdout, stderr). argv is the full `claude ...` command (argv[0] is the remote's own claude)."""
+    if machine not in MR.PROBE_TARGET:
+        return CARRY_FAILED, "", "judge_remote: unknown machine %r" % (machine,)
+    if not _under(room, store):
+        return CARRY_FAILED, "", "judge_remote: the room %s is not under the look store %s" % (room, store)
+    sid = _session_id(argv)
+    if not sid or "/" in sid:
+        return CARRY_FAILED, "", "judge_remote: the judge command carries no readable --session-id"
+    room = os.path.realpath(room)
+    q = shlex.quote
+    # 1. carry the room over
+    try:
+        packed = runner(["tar", "-C", room, "-cf", "-", "."], capture_output=True, timeout=CARRY_S)
+        if packed.returncode:
+            return CARRY_FAILED, "", "judge_remote: the room could not be packed: %s" % (packed.stderr or b"").decode("utf-8", "replace")[:300]
+        up = runner(_ssh(machine, "rm -rf %s && mkdir -p %s && tar -x -C %s" % (q(room), q(room), q(room))),
+                    input=packed.stdout, capture_output=True, timeout=CARRY_S)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return CARRY_FAILED, "", "judge_remote: the room could not be carried to %s: %s: %s" % (machine, type(exc).__name__, exc)
+    if up.returncode:
+        return CARRY_FAILED, "", "judge_remote: the room could not be carried to %s: %s" % (machine, (up.stderr or b"").decode("utf-8", "replace")[:300])
+    # 2. the judge, in its room on that machine, with the same few variables a local judge gets
+    env = "RM_JUDGE_ROOM=%s RM_JUDGE_KIND=%s CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1" % (q(room), q(kind))
+    cmd = "cd %s && %s %s" % (q(room), env, " ".join(q(a) for a in argv))
+    try:
+        reply = runner(_ssh(machine, cmd), input=prompt.encode("utf-8") if isinstance(prompt, str) else prompt,
+                       capture_output=True)
+        stdout = reply.stdout.decode("utf-8", "replace") if isinstance(reply.stdout, bytes) else (reply.stdout or "")
+        stderr = reply.stderr.decode("utf-8", "replace") if isinstance(reply.stderr, bytes) else (reply.stderr or "")
+        rc = reply.returncode
+    except (OSError, subprocess.SubprocessError) as exc:
+        return CARRY_FAILED, "", "judge_remote: the judge could not start on %s: %s: %s" % (machine, type(exc).__name__, exc)
+    # 3. carry the transcript back, then clear the remote room
+    try:
+        got = runner(_ssh(machine, 'cat "$(ls -t "$HOME"/.claude/projects/*/%s.jsonl 2>/dev/null | head -1)"' % q(sid)),
+                     capture_output=True, timeout=CARRY_S)
+        if got.returncode == 0 and got.stdout:
+            import detached_helper as DH
+            dest = os.path.join(DH.project_dir(room, projects), sid + ".jsonl")
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with open(dest, "wb") as fh:
+                fh.write(got.stdout)
+        else:
+            stderr += "\njudge_remote: no transcript of session %s on %s" % (sid, machine)
+    except (OSError, subprocess.SubprocessError) as exc:
+        stderr += "\njudge_remote: the transcript could not be carried back: %s: %s" % (type(exc).__name__, exc)
+    try:
+        runner(_ssh(machine, "rm -rf %s" % q(room)), capture_output=True, timeout=CARRY_S)
+    except (OSError, subprocess.SubprocessError):
+        pass     # a leftover room under the look store on that machine is scratch, never a stop
+    return rc, stdout, stderr
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--machine", required=True)
+    ap.add_argument("--room", required=True)
+    ap.add_argument("--store", required=True)
+    ap.add_argument("--kind", default="")
+    ap.add_argument("cmd", nargs=argparse.REMAINDER)
+    a = ap.parse_args(argv)
+    cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
+    rc, out, err = run(a.machine, a.room, a.store, cmd, sys.stdin.read(), kind=a.kind)
+    sys.stdout.write(out)
+    if err:
+        sys.stderr.write(err)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

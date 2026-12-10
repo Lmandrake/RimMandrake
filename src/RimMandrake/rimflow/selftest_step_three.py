@@ -197,6 +197,11 @@ def t_resume_keeps_the_route():
 
 def t_a_beside_look_uses_the_builders_slot():
     """The staged-game judge starts with every run slot held; safety and ordinary slot gates still decide."""
+    with patch.object(JB, "_local_machine", return_value=ARCH):        # the host the look runs on, whatever this host is
+        _beside_look_cases()
+
+
+def _beside_look_cases():
     record = dict(unit="rm-builder", item="RIMMANDRAKE_BUILD_GIMMESOMESLACK_VERSION", status="running",
                   observed="live", machine=ARCH, provider="Claude", at=NOW - 60,
                   env={"RM_CONTROL_MOD": "GimmeSomeSlack", "RM_CONTROL_STAGE": "offline_build"})
@@ -251,6 +256,8 @@ def t_a_beside_look_uses_the_builders_slot():
                                  ("free_slots", None, "unreadable")):
         snap = snap_for()
         snap["machines"][ARCH][field] = value
+        if field == "load_open":
+            snap["machines"][STEVE][field] = value      # a closed load line moves the look when the other machine is open
         waits(snap, reason)
     snap = snap_for()
     snap["accounts"]["steven"]["left"] = 20.0
@@ -294,6 +301,103 @@ def t_a_beside_look_uses_the_builders_slot():
                                 {"RM_CONTROL_MOD": "GimmeSomeSlack", "RM_GAME_INSTANCE": "ArchSmall"},
                                 model_stated=True, router_fx=dict(fx, router_binds=True))
     assert not hand["ok"] and "no free Claude slots" in hand["why"], hand
+
+
+def t_a_judge_look_moves_off_a_loaded_machine():
+    """A look over its machine's load line starts on the other open machine; every other stop still stops it."""
+    with patch.object(JB, "_local_machine", return_value=ARCH):        # the host the look runs on, whatever this host is
+        _judge_look_moves_cases()
+
+
+def _judge_look_moves_cases():
+    def snap_for(**kw):
+        snap = _snapshot(**kw)
+        snap["machines"][ARCH]["free_slots"] = 0          # a live builder holds Archmagi's slot
+        snap["runs"] = R.run_rows([dict(unit="rm-builder", item="RIMMANDRAKE_BUILD_GIMMESOMESLACK_VERSION",
+                                        status="running", observed="live", machine=ARCH, provider="Claude",
+                                        at=NOW - 60, env={"RM_CONTROL_MOD": "GimmeSomeSlack",
+                                                          "RM_CONTROL_STAGE": "in_game"})], {}, NOW, {})
+        return snap
+
+    def route(snap, kind="live_game", game="ArchSmall", **kw):
+        return JB.route_judge_look("GimmeSomeSlack", kind, model="opus", game=game, binds=True, snapshot=snap,
+                                   holds={}, stops="", game_lock={}, **kw)
+
+    def waits(snap, reason, **kw):
+        try:
+            route(snap, **kw)
+        except JB.RouteWait as exc:
+            assert reason in str(exc), (reason, str(exc))
+            return str(exc)
+        raise AssertionError("look started despite " + reason)
+
+    # red before the change: Archmagi over its line, SteveDesktop open -> the look starts on SteveDesktop
+    moved = route(snap_for(arch_load_open=False))
+    assert (moved["provider"], moved["machine"], moved["account"], moved["game"]) == ("Claude", STEVE, "lukas", "ArchSmall"), moved
+    assert "load line" in moved["why"] and ARCH in moved["why"], moved
+    # every other look kind moves the same way
+    for kind in ("code_fix", "repaired_check", "art", "walk_brief", "blind_round"):
+        got = route(snap_for(arch_load_open=False), kind=kind, game=None)
+        assert got["machine"] == STEVE and got["provider"] == "Claude", (kind, got)
+    # green: the preferred machine under its line keeps the look, with SteveDesktop open too
+    kept = route(snap_for())
+    assert kept["machine"] == ARCH and "builder" in kept["why"].lower(), kept
+    kept = route(snap_for(), kind="code_fix", game=None)
+    assert kept["machine"] == ARCH, kept
+    # the game's machine is the preferred one: a game on SteveDesktop moves to Archmagi when SteveDesktop is loaded
+    snap = snap_for(steve_load_open=False)
+    snap["machines"][ARCH]["free_slots"] = 4
+    got = route(snap, game="Steve1")
+    assert got["machine"] == ARCH, got
+    # every machine over its line -> the look waits and names both load readings
+    both = waits(snap_for(arch_load_open=False, steve_load_open=False), "load line")
+    assert "Archmagi over its load line" in both and "SteveDesktop over its load line" in both, both
+    # the other machine's own stops still stop the moved look
+    snap = snap_for(arch_load_open=False)
+    snap["machines"][STEVE]["claude_pause"] = "Claude start pause"
+    waits(snap, "pause")
+    snap = snap_for(arch_load_open=False, claude_steve=False)
+    waits(snap, "line")
+    snap = snap_for(arch_load_open=False)
+    snap["machines"][STEVE]["free_slots"] = 0
+    waits(snap, "no free Claude slots")
+    snap = snap_for(arch_load_open=False)
+    snap["machines"][STEVE]["load_open"] = None
+    waits(snap, "load")
+    snap = snap_for(arch_load_open=False)
+    snap["machines"][STEVE]["slots_stale"] = True
+    waits(snap, "stale")
+    with patch.object(R, "_route_mark_for", side_effect=lambda marks, name, prov, acct: (
+            {"cause": "%s route held down" % name} if name == STEVE else None)):
+        waits(snap_for(arch_load_open=False), "route held down")
+    # a stop of the preferred machine that is not its load line never moves the look
+    for field, value, reason in (("claude_pause", "Claude start pause", "pause"), ("gate", False, "gate closed"),
+                                 ("slots_stale", True, "stale")):
+        snap = snap_for()
+        snap["machines"][ARCH][field] = value
+        waits(snap, reason)
+    snap = snap_for(claude_arch=False, arch_load_open=True)
+    waits(snap, "line")
+    # a pause beside a load line is the pause's stop: the look does not move
+    snap = snap_for(arch_load_open=False)
+    snap["machines"][ARCH]["claude_pause"] = "Claude start pause"
+    waits(snap, "pause")
+    # holds, pipe stops and a held game stop it before any machine is read
+    for holds, stops, reason in (({"GimmeSomeSlack": "owner hold"}, "", "owner hold"), ({}, "pipe stopped", "pipe stopped")):
+        try:
+            JB.route_judge_look("GimmeSomeSlack", "live_game", model="opus", game="ArchSmall", binds=True,
+                                snapshot=snap_for(arch_load_open=False), holds=holds, stops=stops, game_lock={})
+        except JB.Refused as exc:
+            assert reason in str(exc), str(exc)
+        else:
+            raise AssertionError("look started despite " + reason)
+    # an explicit machine pin and pipeline calibrations never move
+    try:
+        route(snap_for(arch_load_open=False), machine=ARCH)
+    except JB.RouteWait as exc:
+        assert "load line" in str(exc), str(exc)
+    else:
+        raise AssertionError("a pinned look moved")
 
 
 def t_judge_route_is_blind_to_the_maker():
@@ -608,6 +712,7 @@ def main():
         t_resume_keeps_the_route,
         t_judge_route_is_blind_to_the_maker,
         t_a_beside_look_uses_the_builders_slot,
+        t_a_judge_look_moves_off_a_loaded_machine,
         t_stated_model_of_a_hand_launch_is_kept,
         t_pin_is_never_moved,
         t_mod_run_climb_is_effort_only,

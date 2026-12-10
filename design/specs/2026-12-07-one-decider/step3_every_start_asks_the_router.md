@@ -7,10 +7,11 @@ Code: `src/RimMandrake/rimflow/work_router.py` (`route_start`, `_route_offer`, `
 `router_binds_on`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`router_binds_on`, `version_route_for`,
 `climb_mod_version_run`, `decide`, `decide_blind`, `decide_ingame`, `execute`, `launch_stage`, `launch_card_look`),
 `src/RimMandrake/rimflow/judge_beside.py` (`route_judge_look`, `judge_launch_spec`, `look`),
+`src/RimMandrake/rimflow/judge_remote.py` (`run`, `main`),
 `src/RimMandrake/rimflow/fresh_reader.py` (`route_fresh_read`, `read_published`),
 `src/RimMandrake/rimflow/fast_add.py` (`route_fast_add`, `launch_argv`, `open_fast_add`),
 `src/RimMandrake/rimflow/detached_helper.py` (`route_hand_launch`, `main`, `_journal_detached_start`).
-Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflow/selftest_accept_step_three.py`.
+Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflow/selftest_judge_remote.py`, `src/RimMandrake/rimflow/selftest_accept_step_three.py`.
 
 ## ACCEPTS
 
@@ -55,6 +56,21 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
   `selftest_step_three.py::t_a_beside_look_uses_the_builders_slot` exercises the judge's actual router door with
   projected run records, including the zero-slot admission and each remaining stop. This prevents a builder holding
   a staged game forever while waiting for a judge that incorrectly needs another run slot.
+- **a_judge_look_moves_off_a_loaded_machine.** A mod judge look (every look kind but a blind cycle look and a pipeline
+  calibration) prefers the machine that holds its evidence: the game's machine for a look at a game, else the machine
+  that runs `judge_beside.py`. When the router's reading of that machine is over its load line, and only then, the
+  look runs on the other machine when that machine is open on its own account, gate, pause, slots, marks and load
+  line. Any other stop of the preferred machine (account line, gate, Claude pause, route mark, stale reading) stops
+  the look as before and never moves it; an owner hold, a `./pipe` stop and a held game stop it before any machine is
+  read. When both machines are over their load line the look waits and the wait names each load reading. The load
+  line of each machine is unchanged. A look that starts on the other machine reads the live evidence, the loaded
+  and deployed build, the room and the game lock on the preferred machine first, then `judge_remote.py` copies the
+  room to the other machine, starts the judge there, and copies the judge's transcript back; the blindness checks,
+  the verdict and its seal stay on the preferred machine, so `judge_beside.py show` and `maturation.py next` read it
+  where they always did. The judge gets the same room, packet and cold start as a local judge; a prepared fork stays
+  local, so a look that moves starts cold. `selftest_step_three.py::t_a_judge_look_moves_off_a_loaded_machine` and
+  `selftest_judge_remote.py` exercise the router door, the remote start with a fake ssh, and a sealed verdict.
+  This prevents a builder from holding a staged game for hours on a wait for one light judge process.
 - **mod_version_run_asks_the_router_once.** With `router.binds` on, starting a mod version run asks the router once and
   stores the route for `(mod, version)`. Subsequent report cards and stages of that same version run reuse the stored
   route and never call the router again.
