@@ -56,7 +56,9 @@ namespace RimMandrake.Ignition
             if (f != null && f.parent == null && !f.Destroyed) f.Destroy();
             Plant p = c.GetPlant(map);
             bool bornOfThisFire = p != null && fireSpawned >= 0 && p.spawnedTick > fireSpawned;
-            if (p != null && !p.Destroyed && !p.def.plant.IsTree && !bornOfThisFire) p.Destroy(DestroyMode.Vanish);
+            // nor is a plant that is no fuel at all (FuelAt's own test: a fireproof, fire-born pod)
+            bool notFuel = p != null && p.def.BaseFlammability <= 0f;
+            if (p != null && !p.Destroyed && !p.def.plant.IsTree && !bornOfThisFire && !notFuel) p.Destroy(DestroyMode.Vanish);
             FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
         }
 

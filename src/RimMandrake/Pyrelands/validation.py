@@ -1983,7 +1983,22 @@ def fire_tick_effects(t):
 
     with _comp(t, "ash_dusting", toggle="ashDustingEnabled"):
         _fire(t, rect)
-        _wait(t, 2600)
+        early = []
+        for k in range(5):
+            _wait(t, 500)
+            if _live(t):
+                early.append((500 * (k + 1), _count(t, "RM_FE_Plant_ScorchFruit", _rs(rect)), _count(t, "Fire", _rs(rect))))
+                if os.environ.get("PYRE_SF_SPAWN_DIAG") and k in (2, 3):
+                    # which is younger on a pod's cell, the pod or the cell's fire (Ignition spares a plant born after its fire)
+                    r = t.bridge_call("jawa/read_paths", rect=_rs(rect), path="spawnedTick")
+                    born = dict((str(v.get("of")).replace("thing:", ""), v.get("v")) for v in (r or {}).get("values", []))
+                    fires = dict(((x.get("x"), x.get("z")), x.get("id")) for x in _things(t, "Fire", _rs(rect), limit=700))
+                    pods = [x for x in _things(t, "RM_FE_Plant_ScorchFruit", _rs(rect), limit=60)]
+                    _note(t, "pod (id, cell, pod spawnedTick, the cell's Fire, its spawnedTick) at +%d" % (500 * (k + 1)),
+                          [(x.get("id"), (x.get("x"), x.get("z")), born.get(x.get("id")), fires.get((x.get("x"), x.get("z"))),
+                            born.get(fires.get((x.get("x"), x.get("z"))))) for x in pods])
+        _wait(t, 100)
+        _note(t, "burn timeline (tick, pods in rect, fires in rect)", early)
         n = _ash(t, _rs(rect)).get("ashed", 0)
         if _live(t) and n < 1:
             _fail("expected >=1 ashed cell (sand depth >= 0.03) in %s after 2600 ticks of fire, got %d"
@@ -1991,7 +2006,14 @@ def fire_tick_effects(t):
         t.screenshot(rect=rect)
 
     with _comp(t, "scorch_fruit_seed", toggle="scorchFruitEnabled"):
-        _wait(t, 9000)
+        # (tick after ash_dusting, pods in the rect, pods on the map, fires in the rect, fires on the map)
+        timeline = []
+        for k in range(18):
+            _wait(t, 500)
+            if _live(t):
+                timeline.append((500 * (k + 1), _count(t, "RM_FE_Plant_ScorchFruit", _rs(rect)),
+                                 _count(t, "RM_FE_Plant_ScorchFruit"), _count(t, "Fire", _rs(rect)), _count(t, "Fire")))
+        _note(t, "burn timeline after ash_dusting (tick, pods in rect, pods on map, fires in rect, fires on map)", timeline)
         n = _count(t, "RM_FE_Plant_ScorchFruit", _rs(rect))
         whole = _count(t, "RM_FE_Plant_ScorchFruit")
         _note(t, "ScorchFruit in the rect / whole map (cap 40)", {"rect": n, "map": whole})
