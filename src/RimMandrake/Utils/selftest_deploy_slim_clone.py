@@ -192,6 +192,50 @@ def t_a_source_outside_the_clone_never_widens_it():
 
 
 
+def t_a_compose_only_run_leaves_the_caller_shape_alone():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp, "caller")
+        src = root / "src"
+        src.mkdir(parents=True)
+        staged = Path(tmp, "staged", "Composed")
+        staged.mkdir(parents=True)
+        with patch.object(S, "is_slim", side_effect=AssertionError("compose inspected caller shape")), \
+                patch.object(S, "shape", side_effect=AssertionError("compose changed caller shape")), \
+                patch.object(D, "mod_dirs", return_value={}), patch.object(D, "load_holds", return_value=[]), \
+                patch.object(D.biomes_compose, "folded_ids", return_value=[]), \
+                patch.object(D.biomes_compose, "build", return_value=("Composed", str(staged), [])), \
+                patch.object(D, "_run", return_value=0):
+            rc = main_in(str(root), str(src), ["--compose", "biomes"])
+        check("compose-only plan never inspects or changes the caller shape", rc == 0, str(rc))
+        # Ordinary --with sources still need full media, followed by restoration of the original slim shape.
+        staged.mkdir(parents=True)
+        shape = {"slim": True}
+        widened = []
+
+        def widen(caller):
+            widened.append(caller)
+            shape["slim"] = False
+
+        def restore(caller, slim):
+            shape["slim"] = slim
+            return caller
+
+        def read_media(*args):
+            assert not shape["slim"], "ordinary source media were read while slim"
+            return 0
+
+        with patch.object(S, "is_slim", side_effect=lambda caller: shape["slim"]), \
+                patch.object(S, "shape", side_effect=restore), patch.object(D, "widen_slim_clone", side_effect=widen), \
+                patch.object(D, "mod_dirs", return_value={"Extra": str(src / "Extra")}), \
+                patch.object(D, "load_holds", return_value=[]), \
+                patch.object(D.biomes_compose, "folded_ids", return_value=[]), \
+                patch.object(D.biomes_compose, "build", return_value=("Composed", str(staged), [])), \
+                patch.object(D, "_run", side_effect=read_media):
+            rc = main_in(str(root), str(src), ["--compose", "biomes", "--with", "Extra"])
+        check("compose with ordinary sources widens and restores the caller", rc == 0 and
+              widened == [str(root)] and shape["slim"], str((rc, widened, shape)))
+
+
 def t_a_deploy_command_returns_its_clone_slim():
     """Real plans/deploys need media while running, but must not leave 4 GB in every job clone."""
     cases = ([], ["--apply"], ["--pull", "ModA"], ["--mod", "Unknown"], ["--apply", "--prune"])
@@ -251,7 +295,7 @@ def t_a_deploy_command_returns_its_clone_slim():
 def main():
     for t in (t_a_slim_clone_is_made_full_before_the_plan, t_a_run_that_stops_before_the_plan_never_widens,
               t_a_gate_plan_never_widens, t_composed_gate_skips_media, t_a_source_outside_the_clone_never_widens_it,
-              t_a_deploy_command_returns_its_clone_slim):
+              t_a_deploy_command_returns_its_clone_slim, t_a_compose_only_run_leaves_the_caller_shape_alone):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a test that cannot run is a FAIL

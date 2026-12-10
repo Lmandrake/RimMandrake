@@ -664,16 +664,17 @@ def widen_slim_clone(root):
 def main():
     """Use complete media during deployment, then return the job's disk space."""
     import scratch_clone
-    was_slim = scratch_clone.is_slim(ROOT)
+    shape_state = {}
     try:
-        return _main()
+        return _main(shape_state)
     finally:
-        if was_slim and not scratch_clone.is_slim(ROOT):
+        root = shape_state.get("root")
+        if shape_state.get("was_slim") and not scratch_clone.is_slim(root):
             print("deploy_custom_mods.py: %s restored to %s after the command" % (
-                ROOT, scratch_clone.shape(ROOT, slim=True)))
+                root, scratch_clone.shape(root, slim=True)))
 
 
-def _main():
+def _main(shape_state=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true",
@@ -740,7 +741,12 @@ def _main():
     # 5.8 GB); a --gate plan reads no media. Page design/specs/2026-12-02-deploy-slim-clone/boundary.md.
     own = os.path.realpath(SRC_ROOT) == os.path.realpath(ROOT) or \
         os.path.realpath(SRC_ROOT).startswith(os.path.realpath(ROOT) + os.sep)
-    slim_note = widen_slim_clone(ROOT) if own and not args.gate else None     # --gate reads *.dll alone
+    slim_note = None
+    if own and not args.gate and (not args.compose or args.with_mods):
+        if shape_state is not None:
+            import scratch_clone
+            shape_state.update(root=ROOT, was_slim=scratch_clone.is_slim(ROOT))
+        slim_note = widen_slim_clone(ROOT)
     if slim_note:
         print(slim_note)
     known_mods = mod_dirs()
