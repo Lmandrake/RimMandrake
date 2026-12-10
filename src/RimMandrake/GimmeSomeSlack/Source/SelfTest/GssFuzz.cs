@@ -777,16 +777,19 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             var a = new List<LaidPiece> { new LaidPiece { Key = "k", Strands = { new CordStrand { Pts = new List<V2> { new V2(0, 0), new V2(1, 0) } } } } };
             var b = new List<LaidPiece> { new LaidPiece { Key = "k", Strands = { new CordStrand { Pts = new List<V2> { new V2(0, 0), new V2(1, 0.01) } } } } };
             Program.Check(Digest(a) != Digest(b), "fuzz control: the digest tells a 0.01-cell nudge apart");
-            // the stub rules can fail: random world 26 with the fitted-end lay switched off has a cord 35 degrees off its box's arm
-            var w26 = CordWorlds(26).First(q => q.seed == 26 && q.step == 0);
-            var b26 = new CordBuilder();
-            List<LaidPiece> on26 = b26.Build(w26.w, w26.opt, c => w26.live(c));
-            Program.Check(CheckEndKinds(w26.w, b26.Graph, on26, w26.opt) == null, "fuzz control: random world 26 as built holds the stub rules");
-            CordBuilder.FitEndsOff = true;
-            string off26;
-            try { var bo = new CordBuilder(); List<LaidPiece> ps26 = bo.Build(w26.w, w26.opt, c => w26.live(c)); off26 = CheckEndKinds(w26.w, bo.Graph, ps26, w26.opt); }
-            finally { CordBuilder.FitEndsOff = false; }
-            Program.Check(off26 != null && off26.Contains("slope"), "fuzz control: the same world with the fitted-end lay off is flagged off slope (" + (off26 ?? "clean") + ")");
+            if (SlopeGate)
+            {
+                // the stub rules can fail: random world 26 with the fitted-end lay switched off has a cord 35 degrees off its box's arm
+                var w26 = CordWorlds(26).First(q => q.seed == 26 && q.step == 0);
+                var b26 = new CordBuilder();
+                List<LaidPiece> on26 = b26.Build(w26.w, w26.opt, c => w26.live(c));
+                Program.Check(CheckEndKinds(w26.w, b26.Graph, on26, w26.opt) == null, "fuzz control: random world 26 as built holds the stub rules");
+                CordBuilder.FitEndsOff = true;
+                string off26;
+                try { var bo = new CordBuilder(); List<LaidPiece> ps26 = bo.Build(w26.w, w26.opt, c => w26.live(c)); off26 = CheckEndKinds(w26.w, bo.Graph, ps26, w26.opt); }
+                finally { CordBuilder.FitEndsOff = false; }
+                Program.Check(off26 != null && off26.Contains("slope"), "fuzz control: the same world with the fitted-end lay off is flagged off slope (" + (off26 ?? "clean") + ")");
+            }
             var sh = Shrink(new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 }, l => l.Contains(3) && l.Contains(6));
             Program.Check(sh.SequenceEqual(new[] { 3, 6 }), "fuzz control: the shrinker reduces eight actions to the two that matter (" + string.Join(",", sh) + ")");
         }

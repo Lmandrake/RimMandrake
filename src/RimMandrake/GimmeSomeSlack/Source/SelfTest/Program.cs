@@ -106,7 +106,19 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (args.Contains("--scale-bench")) { CordScaleBench.Run(args); return 0; }
             if (args.Contains("--fuzz-only")) { GssFuzz.Run(args); Console.WriteLine($"{checks - fails}/{checks} checks passed (fuzz only)"); return fails == 0 ? 0 : 1; }
             int pk = Array.IndexOf(args, "--pollkey-only");   // the poll watches every cell a cord key reads (PollKeyChecks.cs): --pollkey-only [SEEDS]
-            if (pk >= 0) { PollKeyChecks.Run(Check, Path.Combine(AppContext.BaseDirectory, "matrix_det_scenes.json"), pk + 1 < args.Length && int.TryParse(args[pk + 1], out int pks) ? pks : 300); Console.WriteLine($"{checks - fails}/{checks} checks passed (poll key only)"); return fails == 0 ? 0 : 1; }
+            if (pk >= 0)
+            {
+                int seeds = 300;
+                if (pk + 1 < args.Length && !args[pk + 1].StartsWith("--", StringComparison.Ordinal)
+                    && (!int.TryParse(args[pk + 1], out seeds) || seeds <= 0))
+                {
+                    Console.WriteLine("FAIL --pollkey-only seed count must be a positive integer");
+                    return 1;
+                }
+                PollKeyChecks.Run(Check, Path.Combine(AppContext.BaseDirectory, "matrix_det_scenes.json"), seeds);
+                Console.WriteLine($"{checks - fails}/{checks} checks passed (poll key only)");
+                return fails == 0 ? 0 : 1;
+            }
             int fd = Array.IndexOf(args, "--fallen-dump");
             if (fd >= 0) { AerialSelfTest.DumpFallen(args[fd + 1]); return 0; }
             bool probe = args.Contains("--probe");

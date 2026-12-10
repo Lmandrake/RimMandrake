@@ -67,7 +67,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 var freshByEdge = fresh.Where(p => p.EndA != null).GroupBy(EdgeOf).ToDictionary(g => g.Key, g => g.First().Key.Split('~')[0]);
                 foreach (LaidPiece p in before.Where(q => q.EndA != null))
                     if (freshByEdge.TryGetValue(EdgeOf(p), out string fk) && fk != p.Key.Split('~')[0] && !Watched(p).Any(c => from.Contains(c) != to.Contains(c))
-                        && NoGraphChange(p.Key, fk))
+                        && NoGraphChange(p.Key.Split('~')[0], fk))
                     {
                         r.Unwatched++;
                         if (r.Bad.Count < 40) r.Bad.Add(id + ": key changed, nothing it watches flipped: " + EdgeOf(p));
@@ -141,18 +141,33 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         public static void Run(Action<bool, string> check, string detPath, int seeds)
         {
             // the board that failed live: B12 holds F51_T12_S3 alone; its run that ends inside the wall must be watched
-            Read f51 = new Read();
+            Read f51 = new Read(), wall = new Read();
             if (File.Exists(detPath))
             {
                 using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(detPath));
                 JsonElement s = doc.RootElement.GetProperty("scenes").EnumerateArray().First(x => x.GetProperty("id").GetString() == "F51_T12_S3");
                 var stages = s.GetProperty("stages").EnumerateArray().ToList();
                 CordWorld w = DeterminismChecks.StageWorld(s.GetProperty("w").GetInt32(), s.GetProperty("h").GetInt32(), stages[stages.Count - 1], out HashSet<Cell> live);
-                One("F51_T12_S3 charge", w, DeterminismChecks.Options(s.GetProperty("settings")), new HashSet<Cell>(), live, f51);
+                BuildOptions opt = DeterminismChecks.Options(s.GetProperty("settings"));
+                One("F51_T12_S3 charge", w, opt, new HashSet<Cell>(), live, f51);
+                // Flip only the wall terminal so a watched loose end on the same net cannot mask an omitted watch.
+                var dead = new HashSet<Cell>();
+                var builder = new CordBuilder();
+                List<LaidPiece> before = builder.Build(w, opt, dead.Contains);
+                foreach (Cell wallCell in builder.Graph.Nodes.Values.Where(n => n.WallTerminal).Select(n => n.Cell).Distinct())
+                {
+                    var isolated = new HashSet<Cell> { wallCell };
+                    var changed = DeterminismChecks.Compare(before, new CordBuilder().Build(w, opt, isolated.Contains));
+                    if (changed.missing > 0)
+                        One("F51_T12_S3 isolated wall terminal " + wallCell, w, opt, dead, isolated, wall);
+                }
             }
             check(f51.Worlds == 1 && f51.StaleWorlds == 0 && f51.Unwatched == 0 && f51.ControlStale == 0,
                   $"poll key F51_T12_S3 (live D2 board B12): the battery charged after the build, the poll-driven cords == a fresh build " +
                   $"({f51.Worlds} read, {f51.StaleWorlds} stale, {f51.Unwatched} keys changed unwatched) [{string.Join("; ", f51.Bad.Take(2))}]");
+            check(wall.Worlds > 0 && wall.StaleWorlds == 0 && wall.Unwatched == 0 && wall.ControlStale == 0,
+                  $"poll key isolated wall terminal: {wall.Worlds} read, {wall.StaleWorlds} stale, {wall.Unwatched} keys changed unwatched " +
+                  $"[{string.Join("; ", wall.Bad.Take(2))}]");
             Read r = Sweep(detPath, seeds, Console.WriteLine);
             check(r.Worlds > 0 && r.StaleWorlds == 0 && r.Unwatched == 0,
                   $"poll key: every cell a cord's key reads live/dead from is watched by the poll: {r.Worlds} flips over matrix + {seeds} random seeds x 3, " +

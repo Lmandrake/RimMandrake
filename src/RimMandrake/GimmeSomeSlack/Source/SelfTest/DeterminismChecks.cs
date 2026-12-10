@@ -80,12 +80,24 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         {
             // every piece by Key (cords, nodes, coils, tangles), both directions: a surplus incremental-only piece
             // (a stale cord kept after a topology change) counts as missing from the fresh build, GPT FE_cs_selftests_4.1
-            var cur = incr.ToDictionary(p => p.Key, p => p.GeometryHash());
-            var freshKeys = new HashSet<string>(fresh.Select(p => p.Key));
+            var cur = new Dictionary<string, ulong>();
+            var freshKeys = new HashSet<string>();
             int same = 0, diff = 0, missing = 0;
             var keys = new List<string>();
+            foreach (LaidPiece p in incr)
+                if (!cur.TryAdd(p.Key, p.GeometryHash()))
+                {
+                    diff++;
+                    keys.Add("duplicate incremental key " + p.Key);
+                }
             foreach (LaidPiece p in fresh)
             {
+                if (!freshKeys.Add(p.Key))
+                {
+                    diff++;
+                    keys.Add("duplicate fresh key " + p.Key);
+                    continue;
+                }
                 string tag = p.EndA != null ? p.EndA + "|" + p.EndB : p.Key;
                 if (!cur.TryGetValue(p.Key, out ulong h)) { missing++; keys.Add("missing " + tag); }
                 else if (h == p.GeometryHash()) same++;
@@ -141,6 +153,15 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 var sc = Compare(stale, one);
                 check(sc.missing == 1 && sc.diff == 0, $"determinism control: a surplus incremental-only piece reads as a difference ({sc.missing} missing, {sc.diff} different)");
             }
+            var piece = new LaidPiece { Key = "duplicate-control" };
+            var single = new List<LaidPiece> { piece };
+            var duplicate = new List<LaidPiece> { piece, piece };
+            var freshDuplicate = Compare(single, duplicate);
+            check(freshDuplicate.diff + freshDuplicate.missing > 0,
+                  "determinism control: duplicate fresh piece key is rejected");
+            var incrementalDuplicate = Compare(duplicate, single);
+            check(incrementalDuplicate.diff + incrementalDuplicate.missing > 0,
+                  "determinism control: duplicate incremental piece key is rejected");
             check(scenes == 64 && ring == 4, $"determinism: replayed {scenes} floor scenes ({ring} ring), want 64 (4 ring)");
             Console.WriteLine($"determinism: {scenes - bad}/{scenes} floor scenes fresh == incremental");
         }
