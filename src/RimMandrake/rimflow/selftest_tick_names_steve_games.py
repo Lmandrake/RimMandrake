@@ -194,8 +194,19 @@ def t_the_brief_says_why_the_feed_sends_nothing():
         off = M.ingame_brief_text(W["root"], "Pyrelands")[0]
     finally:
         os.remove(stop)
+    sw = os.path.join(W["root"], "host_work_switch.json")
+    with open(sw, "w") as f:
+        json.dump({"switches": [{"host": "SteveDesktop", "mode": "pipeline", "date": "2026-11-24", "said": "x"}],
+                   "lifted": []}, f)
+    os.environ["RM_HOST_SWITCH_FILE"] = sw
+    try:
+        switched = M.ingame_brief_text(W["root"], "Pyrelands")[0]
+    finally:
+        os.environ.pop("RM_HOST_SWITCH_FILE", None)
     return ("queue those with `testq.py submit`" in free and "queue those with `testq.py submit`" not in off
-            and stop in off and "takes any mod's token-free checks" not in off)
+            and stop in off and "takes any mod's token-free checks" not in off
+            and "the host work switch puts SteveDesktop on pipeline work only, so testq refuses" in switched
+            and "queue those with `testq.py submit`" not in switched and "run them all here" in switched)
 
 
 def t_could_not_read_the_checks_is_unmeasured():

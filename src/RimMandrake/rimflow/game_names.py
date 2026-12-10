@@ -62,11 +62,13 @@ def name_key(text):
 
 
 def key(text):
-    """-> the bridge key ('archmagi.b') for a new name (any case) or an old key. None or '' -> None (the caller's
-    default). An unknown name raises GameNameError naming it."""
+    """-> the bridge key ('archmagi.b') for a name or old key, optionally prefixed with 'game:' (any case).
+    None or '' -> None (the caller's default). An unknown name raises GameNameError naming it."""
     if text is None or not str(text).strip():
         return None
     t = str(text).strip()
+    if t.lower().startswith("game:"):
+        t = t[5:].strip()
     for n, k, _m, _l in GAMES:
         if t.lower() == n.lower():
             return k

@@ -180,10 +180,13 @@ def t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_l
     hk = {"ArchBig": "archmagi", "ArchSmall": "archmagi.b", "Steve1": "stevedesktop", "Steve2": "stevedesktop.b"}
     M = _model()
     for n, k in hk.items():
-        for f in (n, n.lower(), n.upper(), k):
+        for f in (n, n.lower(), n.upper(), n[0].lower() + n[1:].upper(), k):
             got = raises(M.bridge_host_key, f) or M.bridge_host_key(f)
             check(got == k, "--host %s is %s" % (f, k), got)
         check(GN.show_key(k) == n, "the bridge key %s reads %s" % (k, n), GN.show_key(k))
+    for f in ("game:Steve2", "GaMe:stevedesktop.b"):
+        got = raises(GN.key, f) or GN.key(f)
+        check(got == "stevedesktop.b", "game_names.key takes %r as Steve2" % f, got)
     with host("stevedesktop"):
         got = (raises(GL.check_game, "Steve2") or GL.check_game("Steve2"),
                raises(GI.check_name, "steve1") or GI.check_name("steve1"))
