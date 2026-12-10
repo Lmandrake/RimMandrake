@@ -144,7 +144,7 @@ _SINCE_PROTECT = [0]
 _SINCE_READY = [0]
 READY = []  # commanded animals whose needs the advance keeps full during a command section (emptied for a needs test)
 CAST_NIDS = set()
-STOP_ON = "colony_loss,colonist_hostile,hostile_arrival,threat_structure,modal_stuck,clock_discontinuity"
+STOP_ON = "death,colony_loss,colonist_hostile,hostile_arrival,threat_structure,modal_stuck,clock_discontinuity"
 STOPS_PASSED = []
 
 
@@ -924,9 +924,11 @@ def sc_left_to_nature(S, plant=None):
     S.notes["pens"] = pens
     S.shot("staged", cx - 18, cz - 16, cx + 16, cz + 18)
 
-    S.held.append("colonists' food and rest and the penned animals' food topped up each 5,000 ticks "
+    S.held.append("colonists' food and rest and every cast animal's food and thirst topped up each 5,000 ticks "
                   "(long clock advance; this scene is not about needs)")
-    penned_sids = [cast[k]["sid"] for k in ("tiled_digger", "tiled_feller", "wild_digger", "wild_feller")]
+    # Every cast animal is fed: the walled yard and the pens hold no grass, and the loose pair starved to death in a
+    # six-day advance (visit 1).
+    penned_sids = [v["sid"] for v in cast.values()]
 
     def seen(sg):
         lab_d, lab_f = " by " + str(ld["name"]), " by " + str(lf["name"])
