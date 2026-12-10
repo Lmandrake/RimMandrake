@@ -10,6 +10,7 @@ per species) once any species sitting adds a home-biome roster patch.
 import glob
 import math
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -188,15 +189,19 @@ def main():
                 bad.append(f"Patch XML parse error {os.path.relpath(path, HERE)}: {e}")
                 continue
             for op in root.iter("Operation"):
-                xp = (op.findtext("xpath") or "")
+                xp = (op.findtext("xpath") or "").strip()
                 if "wildAnimals" not in xp:
                     continue
                 val = op.find("value")
                 if val is None:
                     continue
+                selector = re.fullmatch(r'Defs/BiomeDef\[defName="([^"]+)"\]/wildAnimals', xp)
                 for child in val:
                     if child.tag in biome_hits:
-                        biome_hits[child.tag].append((os.path.relpath(path, HERE), xp))
+                        if not selector:
+                            bad.append(f"{child.tag} has unsupported wildAnimals selector {xp!r}")
+                            continue
+                        biome_hits[child.tag].append((os.path.relpath(path, HERE), selector.group(1)))
                         try:
                             weight = float(child.text or "")
                         except ValueError:
@@ -213,7 +218,6 @@ def main():
     # 5. two_beasts / inv_two_new_species: each species lives wild in exactly ONE home biome, and that home is one of
     #    our own BiomeDefs (biome_rulings.md: never point our own content at a donor def). In-game visit 1 of Stage 6
     #    read no home at all for either species.
-    import re as _re
     own_biomes = {}
     for path in glob.glob(os.path.join(HERE, "..", "*", "Defs", "**", "*.xml"), recursive=True):
         try:
@@ -227,21 +231,21 @@ def main():
         if len(hits) != 1:
             bad.append(f"{dn} has {len(hits)} home biomes in wildAnimals patches; exactly one is owed: {hits}")
             continue
-        m = _re.search(r'BiomeDef\[defName="([^"]+)"\]', hits[0][1])
-        if not m or m.group(1) not in own_biomes:
-            bad.append(f"{dn}'s home {hits[0][1]} is not one of our own BiomeDefs")
+        _, home_name = hits[0]
+        if home_name not in own_biomes:
+            bad.append(f"{dn}'s home {home_name} is not one of our own BiomeDefs")
             continue
         # The patch is success=Always, so a home biome with no <wildAnimals> node takes the add silently and the
         # species never spawns wild; a home with no positive animalDensity spawns no wild animal at all.
-        home = own_biomes[m.group(1)]
+        home = own_biomes[home_name]
         if home.find("wildAnimals") is None:
-            bad.append(f"{dn}'s home {m.group(1)} has no <wildAnimals> node; the Always patch would add nothing")
+            bad.append(f"{dn}'s home {home_name} has no <wildAnimals> node; the Always patch would add nothing")
         try:
             density = float((home.findtext("animalDensity") or "").strip())
         except ValueError:
             density = 0.0
         if not math.isfinite(density) or density <= 0:
-            bad.append(f"{dn}'s home {m.group(1)} has no positive animalDensity; no wild animal spawns there")
+            bad.append(f"{dn}'s home {home_name} has no positive animalDensity; no wild animal spawns there")
 
     print(f"METRICS[species_defs]: cases_read={cases} worst_faults={len(bad)} limit=0")
     for line in bad:
