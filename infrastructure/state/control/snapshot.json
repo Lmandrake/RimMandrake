@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1796928778.7376928,
+ "last_act_at": 1796930198.2696083,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000910",
@@ -50,10 +50,10 @@
    "store": true
   }
  },
- "rev": 913,
+ "rev": 918,
  "schema": 1,
- "sent_at": 1796928859.341742,
- "sent_at_utc": "2026-12-10T18:54:19Z",
+ "sent_at": 1796930659.8007708,
+ "sent_at_utc": "2026-12-10T19:24:19Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -555,12 +555,12 @@
     "provider": "gemini"
    }
   ],
-  "router.review_freeze_wait_s": null,
+  "router.review_freeze_wait_s": 300.0,
   "router.route_marks": true,
-  "router.start_share_c": null,
-  "router.start_share_d": null,
-  "router.start_share_e": null,
-  "router.waiting_starts": false,
+  "router.start_share_c": 0.88,
+  "router.start_share_d": 0.79,
+  "router.start_share_e": 0.58,
+  "router.waiting_starts": true,
   "seat_windows.conductor.effort": "medium",
   "seat_windows.conductor.model": "claude-fable-5-2",
   "seat_windows.messenger.effort": "low",
