@@ -407,6 +407,11 @@ def record_start(*, job, kind="unknown", machine=None, harness=None, provider=No
         lines = [raw for raw, _obj in rows]
         lines.append(json.dumps(entry, ensure_ascii=False, allow_nan=False))
         _write_atomic(p, lines)
+    try:
+        import waiting_starts as WS
+        WS.started(job, unit, machine)
+    except (OSError, ValueError) as exc:
+        print("waiting-start receipt: " + str(exc), file=sys.stderr)
     return entry
 
 
@@ -422,6 +427,16 @@ def record_end(*, unit=None, job=None, outcome=None, cause="", landed_sha=None, 
     sha_norm = normalize_sha(landed_sha)
     usage_norm = normalize_usage(usage)
     cause_s = _clean_text(cause, "")
+    try:
+        import waiting_starts as WS
+        if WS.policy().get("enabled"):
+            frozen = WS.freeze_cause(unit_s or "")
+            success = outcome in (OUTCOME_LANDED_FIRST, OUTCOME_LANDED_CLIMB)
+            if frozen and not success:
+                outcome, cause_s = OUTCOME_KILLED_SYSTEM, frozen
+            WS.journal_end(unit_s, success)
+    except (OSError, ValueError) as exc:
+        print("waiting-start end receipt: " + str(exc), file=sys.stderr)
 
     with _locked(p):
         rows = _read_raw_lines(p)

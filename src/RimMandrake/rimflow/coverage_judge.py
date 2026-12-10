@@ -1325,6 +1325,9 @@ def judge_tail(name, schema, may_fix=False):
 def llm_reader(d, repo, unit, charge=True, runner=None):
     """The default second reader: one fresh Opus call that did not judge. -> reader(items) -> [grade] or None."""
     def reader(items):
+        route = waiting_route(d)
+        if route is not None and not route.get('provider'):
+            return None
         argv = [CLAUDE, "-p", reader_prompt(items)] + judge_tail("COVERAGE SECOND READER %s" % unit, READER_SCHEMA)
         def bill(res):
             # measuring and charging are apart: a call that ran and cannot be measured is charged unmeasured
@@ -1846,6 +1849,17 @@ def plan(d, repo=None):
     return "judge", why
 
 
+def waiting_route(d):
+    """A coverage judge holds only a design; it shares the router's class-D order and start line."""
+    import waiting_starts as WS
+    if not WS.policy().get('enabled'): return None
+    import work_router as WR
+    import machine_route as MR
+    return WR.route_start(dict(item='coverage:'+os.path.basename(os.path.normpath(d)),kind='judge',
+        mod=os.path.basename(os.path.normpath(d)),work='design',stage='coverage',needs='offline',
+        model=MODEL,keep_model=True,blind_judge=True,pins={'machine':MR.this_machine()}),binds=True)
+
+
 def run(d, repo=None, runner=default_runner, timeout=TIMEOUT_S, now=None, charge=True, reader="auto"):
     """-> (verdict record or None, message). Signs only on a well-formed `covered` verdict over unchanged inputs.
     `reader` grades the refusals' criteria (second_read): "auto" is the fresh Opus reader when the judge is the real
@@ -1991,6 +2005,9 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
             rec["claims_refused"] = dp["refused"]
 
     calls = []      # each judge call's end, in order: "dead" (a system cause) or "answered"
+    route = waiting_route(d)
+    if route is not None and not route.get('provider'):
+        return {'stopped': route.get('why'), 'system_wait': True}, 'work router: '+str(route.get('why'))
     totals = {}     # session id -> the total its last answer reported: a --resume result is the whole session so far
 
     def ask(call, wall, gaps_only=False):

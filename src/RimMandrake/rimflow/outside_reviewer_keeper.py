@@ -417,6 +417,22 @@ def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None
         _write_json_atomic(sdir / "healthy.json", rec)
         return OK_RC, rec
 
+    # Every actual reviewer start joins the same router queue. Off preserves the keeper's earlier behaviour.
+    import waiting_starts as WS
+    p = fx.get("waiting_policy") if "waiting_policy" in fx else WS.policy()
+    if p.get("enabled"):
+        import work_router as WR
+        req = dict(item="outside-reviewer:Archmagi", kind="review", family=FAMILY, independent_review=True,
+                   needs="offline", provider_order="gemini", model=model, keep_model=True,
+                   pins={"machine":"Archmagi"}, work="pipeline")
+        route = fx["route"](req) if "route" in fx else WR.route_start(req, binds=True)
+        if not route.get("provider"):
+            rec.update(status="waiting", action="wait", why=route.get("why") or "waiting for the work router",
+                       alarm=False, healthy=True)
+            _write_json_atomic(sdir / "reading.json", rec)
+            return OK_RC, rec
+        rec["router_request"] = req
+
     # action == "start"
     had_failed = bool(rec.get("failed_units"))
     if had_failed:
@@ -458,6 +474,8 @@ def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None
         _write_json_atomic(sdir / "reading.json", rec)
         return ERROR_RC if alarm_err else ALARM_RC, rec
 
+    if rec.get("router_request"):
+        WS.started("outside-reviewer:Archmagi", unit, "Archmagi")
     rec["status"] = "started"
     if had_failed:
         # Raise one alarm for the stopped/failed previous unit; withhold healthy.json until a healthy run is seen.
@@ -555,6 +573,7 @@ def run_reviewer(unit, state_dir_override=None, state_dir=None, model=DEFAULT_MO
         clone = clone_fn(unit)
         env = dict(os.environ)
         env["RIMFLOW_SEAT"] = "OUTSIDE_REVIEWER"
+        env["RM_ROLE_UNIT"] = unit
         env["PATH"] = os.pathsep.join((os.path.expanduser("~/.local/bin"), env.get("PATH", os.defpath)))
         argv = [
             exe or agy_bin(),
@@ -601,6 +620,12 @@ def run_reviewer(unit, state_dir_override=None, state_dir=None, model=DEFAULT_MO
         "error": error,
         "clone_return": clone_return,
     }
+    import waiting_starts as WS
+    cause = WS.freeze_cause(unit)
+    if rc != 0 and cause:
+        record.update(system_failure=True, cause=cause)
+    if WS.policy().get("enabled"):
+        WS.ended(unit)
     _write_json_atomic(sdir / "last_run.json", record)
     return rc, record
 

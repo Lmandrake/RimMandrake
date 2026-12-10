@@ -846,7 +846,9 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         # Step 1 & Step 5 direct readers: store-backed configs equal pre-move files on every migrated key.
         store_cfg = LD.load_cfg()
         for d in PRODUCTION_DECLARATIONS.values():
-            if d.source == "src/RimMandrake/rimflow/list_dispatch.json":
+            # The new waiting-start controls have no historical lane-file counterpart; their off/null migration
+            # and enabled behaviour are exercised by selftest_waiting_starts.t_lower_lines_are_stored.
+            if d.source == "src/RimMandrake/rimflow/list_dispatch.json" and d.step != "router-waiting-starts":
                 assert S._source_value(store_cfg, d.key) == S._source_value(old_cfg, d.key), d.name
         assert LD._pause_setting() == LD._file_pause_setting(fixture_file)
         assert LD._game_pause_setting() == {
@@ -1078,7 +1080,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
-                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
+                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "router-waiting-starts",
                      "mod-auto-max-live", "seat-window-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
@@ -1225,7 +1227,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
-                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
+                     "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "router-waiting-starts",
                      "mod-auto-max-live", "seat-window-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):

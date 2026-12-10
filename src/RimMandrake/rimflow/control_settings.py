@@ -49,6 +49,7 @@ STEPS = {
     "mod-build-provider": 2,
     "mod-steward-provider": 2,
     "local-generation-park": 2,
+    "router-waiting-starts": 2,
     "router-binds": 2,
     "router-route-marks": 2,
     "router-reservations": 2,
@@ -844,6 +845,26 @@ DECLARATIONS = registry((
                 "first, also with no test, or wait (codex_lane.claude_keeps names the cases Claude keeps).",
                 "claude-for-mod-builds", _LANE, ("claude_for_mod_builds_only",)),
     # Its own step, for the same reason as gemini-first. Ships off; the Conductor switches it on.
+    Declaration("router.waiting_starts", ValueType("bool"), 2,
+                "Lane timers let independent reviews overtake a judge holding a live game.",
+                "Dec 10 2026: GimmeSomeSlack judge refused from 06:38 while later reviews started.",
+                "router-waiting-starts", _LANE, ("waiting_starts",)),
+    Declaration("router.start_share_c", ValueType("float", bounds=(0.0, 1.0), nullable=True), 2,
+                "Lower work fills the machine before a live holder's judge can start.",
+                "Dec 9/10 recorded replay: design/specs/2026-12-10-who-starts-next/dec9-dec10.json; Conductor sets the share.",
+                "router-waiting-starts", _LANE, ("start_share_c",)),
+    Declaration("router.start_share_d", ValueType("float", bounds=(0.0, 1.0), nullable=True), 2,
+                "Lower work fills the machine before a live holder's judge can start.",
+                "Dec 9/10 recorded replay: design/specs/2026-12-10-who-starts-next/dec9-dec10.json; Conductor sets the share.",
+                "router-waiting-starts", _LANE, ("start_share_d",)),
+    Declaration("router.start_share_e", ValueType("float", bounds=(0.0, 1.0), nullable=True), 2,
+                "Lower work fills the machine before a live holder's judge can start.",
+                "Dec 9/10 recorded replay: design/specs/2026-12-10-who-starts-next/dec9-dec10.json; Conductor sets the share.",
+                "router-waiting-starts", _LANE, ("start_share_e",)),
+    Declaration("router.review_freeze_wait_s", ValueType("float", bounds=(0.0, 86400.0), nullable=True), 2,
+                "Freezing for brief load swings churns review sessions; long waits keep a game idle.",
+                "Dec 9/10 replay compares load-wait durations; Conductor sets the wait before enablement.",
+                "router-waiting-starts", _LANE, ("review_freeze_wait_s",)),
     Declaration("router.binds", ValueType("bool"), 2,
                 "Five programs and the Conductor each place work by their own rule, so a ticket starts on a route that "
                 "the router's plan did not choose, or two lanes take one ticket.",
@@ -1989,6 +2010,15 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
     if imported:
         changes = {name: value for name, value in changes.items() if name not in SETTING_ALIASES}
     changes = _validate(changes, decls=decls)
+    if not imported and any(k.startswith("router.start_share_") or k in
+                            ("router.waiting_starts", "router.review_freeze_wait_s") for k in changes):
+        import waiting_starts as WS
+        vals = {k: changes[k] if k in changes else setting(k, conn=conn) for k in WS.KEYS}
+        if vals["router.waiting_starts"]:
+            try:
+                WS.validate(dict(zip(("enabled", "c_share", "d_share", "e_share", "freeze_wait_s"), vals.values())))
+            except ValueError as exc:
+                raise C.Refused(str(exc)) from exc
     before = {} if imported else {name: setting(name, conn=conn) for name in changes}
     if check_rules:
         _check_rules(conn, changes)
@@ -2127,6 +2157,11 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # The router binds the ticket lanes (step 1 of the one decider): ships off; `./pipe set router.binds true --why "..."`
     # turns it on, and `./pipe set router.binds false --why "..."` gives every lane its own rule back.
     (_LANE, ("router_binds",)): False,
+    (_LANE, ("waiting_starts",)): False,
+    (_LANE, ("start_share_c",)): None,
+    (_LANE, ("start_share_d",)): None,
+    (_LANE, ("start_share_e",)): None,
+    (_LANE, ("review_freeze_wait_s",)): None,
     # Route-down marks and one-alarm protection (RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM): ships on;
     # `./pipe set router.route_marks false --why "..."` gives every lane its previous behaviour back.
     (_LANE, ("router_route_marks",)): True,

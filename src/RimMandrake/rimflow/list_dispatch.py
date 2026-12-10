@@ -718,7 +718,7 @@ def _router_plan_run(bundles=None):
     """The live plan: `work_router.py plan` in its own process, so that a crash or a hang of the router is one fault of
     this pass, never of the lane. When `bundles` is given, passes the grouped bundles on stdin so the router evaluates
     each bundle once."""
-    argv = [sys.executable, os.path.join(HERE, "work_router.py"), "plan"]
+    argv = [sys.executable, os.path.join(HERE, "work_router.py"), "plan", "--admit"]
     kw = {"stdin": subprocess.DEVNULL}
     if bundles is not None:
         argv += ["--bundles", "-"]

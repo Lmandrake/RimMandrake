@@ -1,25 +1,93 @@
 {
   "_doc": "list_dispatch.py's settings: the Workshop Pipeline's Waiting, Ready and Work stages (item RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST; plan design/specs/2026-11-22-coordination-every-agent-must-use/plan.md step 2; page design/specs/2026-11-23-list-dispatch/boundary.md). One detached helper per open list item whose outcome check fails; the check runs again before every attempt; at most two Work runs per item.",
   "kind_bundles": {
-    "N_INSTALL": {"store_setting": "ticket_lane.kind_bundles.N_INSTALL", "danger": "The sixth install costs more in carry than a fresh run.", "correcting_reading": "Measure messages and context growth per ticket in the first three INSTALL bundles. Recompute F / (0.05 x messages x growth)."},
-    "N_MECH": {"store_setting": "ticket_lane.kind_bundles.N_MECH", "danger": "The fourth move costs more in carry than a fresh run. The third is near even.", "correcting_reading": "Measure messages and context growth per ticket in the first three MECH bundles."},
-    "heavy": {"store_setting": "ticket_lane.kind_bundles.heavy", "danger": "A second redraw costs about 0.5M to 0.9M more in carry than a fresh run.", "correcting_reading": "No sample is owed. Reconsider if measured growth per redraw drops below 40k tokens."},
-    "hold_hours": {"store_setting": "ticket_lane.kind_bundles.hold_hours", "danger": "A hold delays a ready ticket without filling a bundle.", "correcting_reading": "Read arrivals during the first week. Try one hour only if a second ticket of the kind often arrives within the hour."},
-    "N_T2": {"store_setting": "ticket_lane.kind_bundles.N_T2", "danger": "One long context. A six-member analog cost 18.13M weighted tokens and peaked at 440k context.", "correcting_reading": "Measure weighted tokens per Tweak in the first three T2 runs."},
-    "N_T3": {"store_setting": "ticket_lane.kind_bundles.N_T3", "danger": "One long context with separate reading for each mod.", "correcting_reading": "Measure weighted tokens per Tweak and context growth from each mod's reading in the first three T3 runs."}
+    "N_INSTALL": {
+      "store_setting": "ticket_lane.kind_bundles.N_INSTALL",
+      "danger": "The sixth install costs more in carry than a fresh run.",
+      "correcting_reading": "Measure messages and context growth per ticket in the first three INSTALL bundles. Recompute F / (0.05 x messages x growth)."
+    },
+    "N_MECH": {
+      "store_setting": "ticket_lane.kind_bundles.N_MECH",
+      "danger": "The fourth move costs more in carry than a fresh run. The third is near even.",
+      "correcting_reading": "Measure messages and context growth per ticket in the first three MECH bundles."
+    },
+    "heavy": {
+      "store_setting": "ticket_lane.kind_bundles.heavy",
+      "danger": "A second redraw costs about 0.5M to 0.9M more in carry than a fresh run.",
+      "correcting_reading": "No sample is owed. Reconsider if measured growth per redraw drops below 40k tokens."
+    },
+    "hold_hours": {
+      "store_setting": "ticket_lane.kind_bundles.hold_hours",
+      "danger": "A hold delays a ready ticket without filling a bundle.",
+      "correcting_reading": "Read arrivals during the first week. Try one hour only if a second ticket of the kind often arrives within the hour."
+    },
+    "N_T2": {
+      "store_setting": "ticket_lane.kind_bundles.N_T2",
+      "danger": "One long context. A six-member analog cost 18.13M weighted tokens and peaked at 440k context.",
+      "correcting_reading": "Measure weighted tokens per Tweak in the first three T2 runs."
+    },
+    "N_T3": {
+      "store_setting": "ticket_lane.kind_bundles.N_T3",
+      "danger": "One long context with separate reading for each mod.",
+      "correcting_reading": "Measure weighted tokens per Tweak and context growth from each mod's reading in the first three T3 runs."
+    }
   },
   "enabled": true,
   "_code_review_pause_doc": "His order of 2026-11-27 12:03 PM PST: 'Let's please pause the clean/dirty code review items for now. We need the pipeline working before we invest in hardening.' While `on` is true the lane starts no run on a code review ticket (list_dispatch.review_reading): its id matches an id_pattern (the fresh reader of a fix, the blind review of new machinery, the Codex review load), or, whatever its name, its title or check is a review filer's, it names roles/code_review.md, or its kind is review and its title says a fresh read or a code review; each reads `off`, 'code review is paused'. A run still files such a ticket (it waits), a live run is not stopped, and `on` false makes the waiting tickets ready again. The danger it guards: hardening work spent on code that a broken pipeline still must run. Turn on or off: `python3 src/RimMandrake/rimflow/list_dispatch.py pause on|off`, then ./publish this file.",
-  "code_review_pause": {"on": true, "reason": "his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until the system account resets on Wed 2026-12-02 12:00 PM PST, so that the account lasts; held tickets are kept, none is dropped; lift it with pause off after the reset", "id_patterns": ["^RIMMANDRAKE_READ_FIX_[0-9A-F]+(_[0-9A-F]{6})?_WITH_FRESH_EYES$", "^RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_", "^RIMMANDRAKE_REVIEW_NEW_SCRIPTS_THROUGH_CODEX_"], "since": "2026-11-29T06:22:00-08:00", "until": "until the system account resets, Wed Dec 2 12:00 PM PST"},
+  "code_review_pause": {
+    "on": true,
+    "reason": "his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until the system account resets on Wed 2026-12-02 12:00 PM PST, so that the account lasts; held tickets are kept, none is dropped; lift it with pause off after the reset",
+    "id_patterns": [
+      "^RIMMANDRAKE_READ_FIX_[0-9A-F]+(_[0-9A-F]{6})?_WITH_FRESH_EYES$",
+      "^RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_",
+      "^RIMMANDRAKE_REVIEW_NEW_SCRIPTS_THROUGH_CODEX_"
+    ],
+    "since": "2026-11-29T06:22:00-08:00",
+    "until": "until the system account resets, Wed Dec 2 12:00 PM PST"
+  },
   "_game_work_pause_doc": "His order of 2026-11-27 about 9:47 AM PST: 'Please gracefully throttle down game development to a single advancing mod. Refocus on pipeline ticket cleanup.' While `on` is true the lane starts no run for a ticket of game work (no Shape run, Work launch, work bundle, onboarding run, Codex lane run or Shape name): its home is game:<anything>, or mod_work reads it as one mod's work or it names a mod's files, and that mod is not in advancing_mods. A pipeline: or machine: home, an Ops alarm item (OPS_*), a live promise item and the work of an advancing mod are never held. Each held row reads `off`, 'game work is paused'. A live run is not stopped; the Maturation Pipeline's own runs are not the lane's. The danger it guards: game work spent while his order holds the account room for pipeline ticket cleanup (2026-11-27 7:22 PM PST the lane built a drawn tree shadow, home game:direct-sun, item RIMMANDRAKE_SWITCH_OFF_LANE_GAME_TICKETS_CROWN_SHADOW_RAN). It ends when he lifts that order; only the owner or the Conductor window switches it: `python3 src/RimMandrake/rimflow/list_dispatch.py pause game on|off|status [--why ...]`, then ./publish this file.",
-  "game_work_pause": {"on": true, "reason": "the owner's orders of 2026-11-27 and of 6:12 AM PST 2026-11-29 ('let's return to one mod at a time'), then his orders of 3:27 PM PST 2026-11-29 ('Re enable whatever is needed to get pyrelands walk to me.') and of about 4:05 PM PST 2026-11-29 ('Launch all new art needed for FlowWorks at this time. I am ok working on the next FlowWorks version design.'): Pyrelands advances to his walk, FlowWorks takes its art and its next-version design; every other mod's game work waits; it ends when he lifts that order", "advancing_mods": ["Pyrelands", "FlowWorks"], "since": "2026-11-27T09:47:00-08:00"},
+  "game_work_pause": {
+    "on": true,
+    "reason": "the owner's orders of 2026-11-27 and of 6:12 AM PST 2026-11-29 ('let's return to one mod at a time'), then his orders of 3:27 PM PST 2026-11-29 ('Re enable whatever is needed to get pyrelands walk to me.') and of about 4:05 PM PST 2026-11-29 ('Launch all new art needed for FlowWorks at this time. I am ok working on the next FlowWorks version design.'): Pyrelands advances to his walk, FlowWorks takes its art and its next-version design; every other mod's game work waits; it ends when he lifts that order",
+    "advancing_mods": [
+      "Pyrelands",
+      "FlowWorks"
+    ],
+    "since": "2026-11-27T09:47:00-08:00"
+  },
   "seat": "BENCH",
   "max_live": 2,
-  "_max_live_doc": "Starvation: list work and mod work each keep their own slots, so a burst of one does not drop the other (plan.md §Shares; 25 list debts sat untouched over a day while mods ran). These slots are the lane's at any load. Live detached runs on lane items, hand launches included; mod and nightly-test runs are not counted, and the mod tick does not count the lane's (2026-11-24 it did: lane runs on FlowWorks held the Gimme Some Slack walk brief at slots_full from 7:24 to 8:02 AM PST).",
-  "hosts": {"SteveDesktop": {"max_live": 2, "min_left_pct": 5}},
+  "_max_live_doc": "Starvation: list work and mod work each keep their own slots, so a burst of one does not drop the other (plan.md \u00a7Shares; 25 list debts sat untouched over a day while mods ran). These slots are the lane's at any load. Live detached runs on lane items, hand launches included; mod and nightly-test runs are not counted, and the mod tick does not count the lane's (2026-11-24 it did: lane runs on FlowWorks held the Gimme Some Slack walk brief at slots_full from 7:24 to 8:02 AM PST).",
+  "hosts": {
+    "SteveDesktop": {
+      "max_live": 2,
+      "min_left_pct": 5
+    }
+  },
   "_hosts_max_live_until_reset_doc": "SteveDesktop max_live is 2, not 6, until the system account resets on Wed 2026-12-02 12:00 PM PST; then set it back to 6. Danger: the system account ends before its reset and the fleet stops (no other account can take over). Evidence, MEASURED 6:13 AM PST 2026-11-29 by ops_watch: the fleet used 2.93 % of the week an hour with about 15 runs live, system had 82 % left and 77.8 h to its reset, so its runway read 0.36; lasting to the reset needs under 1.0 % an hour. His order of 6:12 AM PST 2026-11-29: 'I need to make the tokens last until Wednesday.' (item RIMMANDRAKE_RETURN_TO_ONE_MOD_SO_TOKENS_LAST_UNTIL_WEDNESDAY).",
   "_hosts_doc": "Starved games: SteveDesktop (18 cores, 62 GB for WSL) also runs the two test-lane games Steve1 and Steve2, so at most max_live lane runs live there; a ready ticket goes to the host first while it has room, its work switch allows the ticket and the ticket needs only offline work; Archmagi takes the rest (run_host.py; 2026-11-25 SteveDesktop sat idle all evening while every lane run started on Archmagi, RIMMANDRAKE_SEND_PIPELINE_TICKETS_TO_STEVEDESKTOP_FIRST_IT_SAT_IDLE). Disk: no run is placed past the helper clones its disk still holds (rm-pool-room.timer's more_clones). Spent account: only while the host's live account has more than min_left_pct of the week left (owner by card 2026-11-24: 'Use Steve down to 5% left').",
-  "narrowed": [{"setting": "hosts.SteveDesktop.max_live", "now": 2, "usual": 6, "reach": "machine", "what": "SteveDesktop takes at most 2 lane runs at once (usually 6)", "since": "2026-11-29T06:34:43-08:00", "until": "until the system account resets, Wed Dec 2 12:00 PM PST", "said": "I need to make the tokens last until Wednesday."}, {"setting": "onboard_classes.game", "now": "off", "usual": "on", "reach": "stage", "what": "Old game tickets are not onboarded by the ticket lane", "since": "2026-11-26T19:35:00-08:00", "until": "until the pipeline repairs end or the accounts reset (Wed Dec 2)", "why": "the owner's card answer of 2026-11-26 (RIMMANDRAKE_THROTTLE_GAME_WORK_WHEN_REPAIRS_END_ROOM_SHORT): the week's account room ends before the resets, so pipeline repairs go first."}],
+  "narrowed": [
+    {
+      "setting": "hosts.SteveDesktop.max_live",
+      "now": 2,
+      "usual": 6,
+      "reach": "machine",
+      "what": "SteveDesktop takes at most 2 lane runs at once (usually 6)",
+      "since": "2026-11-29T06:34:43-08:00",
+      "until": "until the system account resets, Wed Dec 2 12:00 PM PST",
+      "said": "I need to make the tokens last until Wednesday."
+    },
+    {
+      "setting": "onboard_classes.game",
+      "now": "off",
+      "usual": "on",
+      "reach": "stage",
+      "what": "Old game tickets are not onboarded by the ticket lane",
+      "since": "2026-11-26T19:35:00-08:00",
+      "until": "until the pipeline repairs end or the accounts reset (Wed Dec 2)",
+      "why": "the owner's card answer of 2026-11-26 (RIMMANDRAKE_THROTTLE_GAME_WORK_WHEN_REPAIRS_END_ROOM_SHORT): the week's account room ends before the resets, so pipeline repairs go first."
+    }
+  ],
   "_narrowed_doc": "A setting that a dated act lowered, for the \"Restricted now\" section of MATURATION_NOW (maturation_restricted.read_lane_settings; design/specs/2026-11-29-restricted-now-section/boundary.md). Each row: setting (a dotted path in this file), now (its lowered value), usual, reach (machine|stage|pipeline), what (plain words), since, until, said (his words) or why. The section shows a row while the setting reads `now`; when the setting is set back, the row prints nothing and may be deleted. Data, read by nothing that decides.",
   "load_line": 14,
   "_load_line_doc": "Machine load: at load average 50 on 14 cores with ten runs live, timing tests read false reds (2026-11-23 3:46 AM PST, maturation_dispatch.json _max_live_doc); on 2026-11-29 at load 37 to 50 on 14 cores rm on D: returned ENOMEM and failed rm-family-clean.service at 4:02 AM PST, and a copy to D: ran out of memory and ended a vv matrix rerun at 5:00 AM PST. Lowered 28 -> 14 (1 per core, the same as machine_load_per_core times the cores) by the owner's order of 6:25 AM PST 2026-11-29: \"Why is archmagi's limit so high?! Stop dispatching new work please until it reduces. [...] Load limit.\" (item RIMMANDRAKE_LOWER_MACHINE_LOAD_LINE_TO_ONE_PER_CORE_TESTS_PIN_TWO). Past max_live the lane launches only while the larger of the 1 and 5 minute load averages, plus load_per_run for each launch of this tick and each recent lane launch, is under this line.",
@@ -36,11 +104,11 @@
   "max_runs_per_item": 2,
   "_max_runs_per_item_doc": "A chain that feeds itself: the retired Relentless churned items through rerun after rerun (2026-11-05); the owner's condition of 2026-11-14 is no automatic loops. A second run only on the first run's named next act.",
   "max_chain_depth": 2,
-  "_max_chain_depth_doc": "A chain that feeds itself through new items: a lane run that files an item that the lane then works. An item whose caused_by ancestors already hold this many lane runs is not launched (plan.md §Shares).",
+  "_max_chain_depth_doc": "A chain that feeds itself through new items: a lane run that files an item that the lane then works. An item whose caused_by ancestors already hold this many lane runs is not launched (plan.md \u00a7Shares).",
   "chain_take": true,
   "_chain_take_doc": "On (boundary design/specs/2026-11-23-list-dispatch/boundary.md a-ticket-at-the-chain-stop-gets-one-take-run; item RIMMANDRAKE_TAKE_CHAIN_STOP_TICKETS_BY_RUN_FOUR_WAITED_DAYS): a ticket at max_chain_depth that no take run has judged gets ONE Opus chain take run on Archmagi, which drops or reshapes a real loop and clears a ticket that is no loop. The limit stays: after that run the ticket reads chain_stop until a clear, and a child of a judged chain gets no take run. Measured 2026-11-22 to 29 (design/specs/2026-11-29-dispatcher-grill/one_page.md section 2.2): four tickets waited 26 to 52 h at chain_stop for a hand. false or absent: chain_stop waits for a hand, as before.",
   "max_never_started": 2,
-  "_max_never_started_doc": "A launch that cannot start, sent again unchanged on every tick (CLAUDE.md §A fault of form: a program never sends the same refused input again unchanged). Never-started launches in a row before the item reads stopped.",
+  "_max_never_started_doc": "A launch that cannot start, sent again unchanged on every tick (CLAUDE.md \u00a7A fault of form: a program never sends the same refused input again unchanged). Never-started launches in a row before the item reads stopped.",
   "blind_repair_passes": 3,
   "_blind_repair_passes_doc": "One item's check that cannot look (no live run, not a live check that waits for a game): it reads blind on this many applied ticks in a row less one, and on this tick it goes through every launch gate as a Work run (opus) whose brief says to repair the check or its runner (item RELAPSE_MATURATION_FIX_DIED_TWICE). Not a limit that ends work: a wait before a launch. The danger of a smaller number: a repair run spent on a check that clears by itself when a file or a ledger event lands minutes later (measured in Archmagi ops_watch series maturation.jsonl, 2026-11-26 and 27: of six blind episodes, the three that cleared by themselves read 1 or 2 passes; the three that did not reached 3 to 11). The danger of a larger one: ready work held, and the alarm OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK (more than 3 passes) rings an Operations read for one item's check, as in those six episodes. Keep it at or under the alarm's line.",
   "max_adopt_check_s": 120,
@@ -53,9 +121,17 @@
   "_sonnet_if_doc": "Ladder (infrastructure/agents/Agent_Policy.md): sonnet for well-defined coding a test proves; the item's check is that test when it runs a selftest or an acceptance script. Every other check (a path check on prose, a study) gets opus.",
   "shape_from": "2026-11-23T14:00:00Z",
   "_shape_from_doc": "A flood of Shape runs on old items: 1,457 open items carried no outcome check on 2026-11-23 (measured), and the plan does no hand migration of old items. An item filed before this moment enters Shape only when someone names it (`rimflow shape <ID> --enter`); one filed at or after it enters at the first tick after its filing (no wait by time since 2026-11-29; a ticket of kind owed never enters). Empty: no item enters by itself.",
-  "onboard_classes": {"pipeline": "on", "machine": "on", "mod": "on", "game": "off"},
+  "onboard_classes": {
+    "pipeline": "on",
+    "machine": "on",
+    "mod": "on",
+    "game": "off"
+  },
   "_onboard_classes_doc": "Which classes of home the onboarding route starts by program (item RIMMANDRAKE_ONBOARD_OLD_TICKETS_BY_HOME_SHAPED_SINGLY_TODAY; boundary design/specs/2026-11-24-work-bundles/boundary.md, Onboarding old tickets by home). Data, not a limit: the same code path reads every class. pipeline and machine: on, the lane starts one onboarding run per home (117 of 119 old pipeline and machine tickets were never named on 2026-11-25, so the lane launched nothing). mod: on means each mod's own bundle (the Maturation Pipeline's road back, work_bundle.mod_members) takes its old tickets, under that mod's own gates (the owner's hold, its readiness list READY, a live bundle); the lane never starts a mod home. game: on means the lane starts one onboarding run per game-needs home. game is off from 2026-11-26 7:35 PM PST by the owner's card answer (ledger item RIMMANDRAKE_THROTTLE_GAME_WORK_WHEN_REPAIRS_END_ROOM_SHORT): the week's account room ends before the resets, so pipeline repairs go first and old game tickets are not onboarded for now. He had lifted his hold of 2026-11-23 on the old game-needs tickets at 7:24 AM PST the same day. Set game to on again when the pipeline repairs end or the accounts reset (Wed 2026-12-02), on the Conductor's reading of ./acct forecast. A ticket with no home of its own is never started (list_home.py no-home).",
-  "archmagi_only_homes": {"game:art-canon": "the art queue (artpiped and its state dir), art_eval and the observed inventory it reads, and the image skills are on Archmagi only", "machine:Archmagi": "its tickets are about Archmagi itself"},
+  "archmagi_only_homes": {
+    "game:art-canon": "the art queue (artpiped and its state dir), art_eval and the observed inventory it reads, and the image skills are on Archmagi only",
+    "machine:Archmagi": "its tickets are about Archmagi itself"
+  },
   "_archmagi_only_homes_doc": "Homes whose onboarding run takes Archmagi's room, never a host's (list_dispatch.onboard_step room(home)). Data: home -> the tools that only Archmagi has. Measured 2026-11-26: WB-game-art-canon-20261126-155225 ran on SteveDesktop, where fauna_spec.py, the art queue and the image skills are absent, so its four art-production tickets could not be worked there.",
   "block_idle_days": 3,
   "_block_idle_days_doc": "The age line (P-5 of the retired Producer, revived by the Conductor 2026-11-25; design/RimMandrake/retired_v3_role_duties_2026-11-23.md). Not a limit on work: the idle time after which a block whose needs window has opened since is due for Shape. The danger it guards: a block whose reason is gone sits unseen. Measured 2026-11-24: 30 items blocked past 3 days, 18 of them with a window that had opened since (up to 21.6 days idle), and no program looked at one. 3 days is the retired review's owner-facing default for a block (blocked means something is wrong).",
@@ -69,11 +145,40 @@
   "router_binds": false,
   "router_route_marks": true,
   "router_reservations": [
-    {"job": "graphics", "provider": "codex", "evidence": "Owner ruling 2026-12-07: only Codex makes graphics (design/specs/2026-12-07-one-decider/design.md §2).", "date": "2026-12-07"},
-    {"job": "audio", "provider": "gemini", "evidence": "Owner ruling 2026-12-07: a job that listens to audio goes to Gemini (design/specs/2026-12-07-one-decider/design.md §2).", "date": "2026-12-07"}
+    {
+      "job": "graphics",
+      "provider": "codex",
+      "evidence": "Owner ruling 2026-12-07: only Codex makes graphics (design/specs/2026-12-07-one-decider/design.md \u00a72).",
+      "date": "2026-12-07"
+    },
+    {
+      "job": "audio",
+      "provider": "gemini",
+      "evidence": "Owner ruling 2026-12-07: a job that listens to audio goes to Gemini (design/specs/2026-12-07-one-decider/design.md \u00a72).",
+      "date": "2026-12-07"
+    }
   ],
   "_claude_for_mod_builds_only_doc": "Test fixture: off, so that a test which names no fake of this switch keeps today's Claude routes. The live first row ships on (control_settings._OPTIONAL_SOURCE_DEFAULTS); codex_lane.MOD_BUILDS_ONLY.",
-  "codex_lane": {"enabled": true, "max_live": 6, "max_live_reviews": 6, "max_voids_per_item": 2, "gemini_first": true, "whole_first": false, "gemini": false, "climb": true},
-  "claude_pause": {"on": false, "reason": "", "since": "", "until": ""},
-  "_codex_lane_doc": "The Codex lane (codex_lane.py; page design/specs/2026-11-27-codex-lane/boundary.md; item RIMMANDRAKE_BUILD_CODEX_LANE_WHEN_CLAUDE_ROOM_IS_SHORT, promised to him on the account-room card of 2026-11-26). Whenever Codex has room (his order by card of 2026-12-01: 'For CODEX, BURN BABY BURN!'; the Claude room is said on the rows and decides nothing), each tick sends the test-proven tickets of list_home.py offer (a check that fails now and runs a selftest or an _accept.py; never one mod's work) to Codex, each in its own scratch clone; only a result whose check holds there goes to one Sonnet lander. His share of the Codex week is the plan's Codex leave line (codex_advice.gate; his words of 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'); a line that cannot be read sends nothing. max_live (6): Codex build units at once; danger = each holds a scratch clone of the shared pool of 16 and a check run on the machine (the pool and load gates refused launches on 2026-11-23 and 2026-11-24); 6 leaves 10 clones of the pool to other writers, and the machine load line (machine_load_per_core) still holds every unit and lander. max_live_reviews (6): Codex review units at once (new-machinery review tickets; one gpt_consult each, no clone); danger = Codex calls and their Python on the machine at once, held by the same load line. Why 6 and 6, item RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: his order by card of 2026-12-01 ('Max priority!'); Burn Mode read 13.8 points an hour to use the Codex week before its reset (./acct status, 9:35 AM PST 2026-12-01), measured Codex build jobs ran 2 to 15 min and moved the week reading by about 1 point each (job spend.json, 2026-11-30/12-01), so the lane needs about a dozen jobs live; at 2 it could not. Ends no work: the rest wait for a later tick and are not given to Claude meanwhile. One Codex try per ticket, by its life cycle (failed is final): danger = a chain that feeds itself (the retired loop of 2026-11-05, as max_runs_per_item); ends no work: the Claude lane takes the ticket. max_voids_per_item: danger = a launch sent again every tick into the same system failure (CLAUDE.md, a program never sends the same refused input again unchanged; as max_never_started); ends no work: the Claude lane takes the ticket. enabled: false stops the lane in one line; every ticket then stays with the Claude lane."
+  "codex_lane": {
+    "enabled": true,
+    "max_live": 6,
+    "max_live_reviews": 6,
+    "max_voids_per_item": 2,
+    "gemini_first": true,
+    "whole_first": false,
+    "gemini": false,
+    "climb": true
+  },
+  "claude_pause": {
+    "on": false,
+    "reason": "",
+    "since": "",
+    "until": ""
+  },
+  "_codex_lane_doc": "The Codex lane (codex_lane.py; page design/specs/2026-11-27-codex-lane/boundary.md; item RIMMANDRAKE_BUILD_CODEX_LANE_WHEN_CLAUDE_ROOM_IS_SHORT, promised to him on the account-room card of 2026-11-26). Whenever Codex has room (his order by card of 2026-12-01: 'For CODEX, BURN BABY BURN!'; the Claude room is said on the rows and decides nothing), each tick sends the test-proven tickets of list_home.py offer (a check that fails now and runs a selftest or an _accept.py; never one mod's work) to Codex, each in its own scratch clone; only a result whose check holds there goes to one Sonnet lander. His share of the Codex week is the plan's Codex leave line (codex_advice.gate; his words of 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'); a line that cannot be read sends nothing. max_live (6): Codex build units at once; danger = each holds a scratch clone of the shared pool of 16 and a check run on the machine (the pool and load gates refused launches on 2026-11-23 and 2026-11-24); 6 leaves 10 clones of the pool to other writers, and the machine load line (machine_load_per_core) still holds every unit and lander. max_live_reviews (6): Codex review units at once (new-machinery review tickets; one gpt_consult each, no clone); danger = Codex calls and their Python on the machine at once, held by the same load line. Why 6 and 6, item RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: his order by card of 2026-12-01 ('Max priority!'); Burn Mode read 13.8 points an hour to use the Codex week before its reset (./acct status, 9:35 AM PST 2026-12-01), measured Codex build jobs ran 2 to 15 min and moved the week reading by about 1 point each (job spend.json, 2026-11-30/12-01), so the lane needs about a dozen jobs live; at 2 it could not. Ends no work: the rest wait for a later tick and are not given to Claude meanwhile. One Codex try per ticket, by its life cycle (failed is final): danger = a chain that feeds itself (the retired loop of 2026-11-05, as max_runs_per_item); ends no work: the Claude lane takes the ticket. max_voids_per_item: danger = a launch sent again every tick into the same system failure (CLAUDE.md, a program never sends the same refused input again unchanged; as max_never_started); ends no work: the Claude lane takes the ticket. enabled: false stops the lane in one line; every ticket then stays with the Claude lane.",
+  "waiting_starts": false,
+  "start_share_c": null,
+  "start_share_d": null,
+  "start_share_e": null,
+  "review_freeze_wait_s": null
 }

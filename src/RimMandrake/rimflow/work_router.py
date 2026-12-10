@@ -33,6 +33,7 @@ import order_signals
 import outside_review_lander as OR
 import probe_result as PR
 import role_launch as RL
+import waiting_starts as WS
 
 CNL = "COULD NOT LOOK"
 UNMEASURED = "UNMEASURED"
@@ -541,7 +542,9 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
                     machines[ARCH]["gemini_why"] = full
                 else:
                     wait = wait or full
-    machines[WORK_DESKTOP] = dict(load=room.get("load"), load_open=not wait, gemini_why=wait,
+    import machine_line as ML
+    desktop_line, _, _ = ML.line_of(room.get("cores"), cfg or {})
+    machines[WORK_DESKTOP] = dict(load=room.get("load"), load_line=desktop_line, load_open=not wait, gemini_why=wait,
                                   gemini_account=None if wait else "agy")
     if not under_test():
         steve = read_value(errors, f"{STEVE} Gemini room", read_room, STEVE, "gemini")
@@ -651,7 +654,8 @@ def offer_rows(items, status, state, cfg, now, errors):
                            or (route_info or {}).get("who") == "judge")
         mwd = MW.reading(it, mods, model.ITEMS)
         sys_name = WB.system_of(it, lambda _x, m=mwd: m, items)
-        offer = dict(item=iid, codex_only=order, provider_order=getattr(it, "provider", None),
+        offer = dict(item=iid, mod=mwd.get("mod"), kind="review" if NMR.is_review(it) else
+                     "repair" if facts.get("verdict") == "fails" else "build", codex_only=order, provider_order=getattr(it, "provider", None),
                      model=view.get("model"), blind_judge=blind_judge, art=CL.graphics(facts),
                      audio=_is_audio_job(facts), effect=it.effect,
                      has_check=bool(it.effect), home=(it.home or {}).get("home"),
@@ -961,6 +965,7 @@ def merge_bundle_offer(system, members, *, lead=None):
         item=lead_id,
         system=system,
         members=[m["item"] for m in members],
+        member_offers=[dict(m) for m in members],
         needs=strictest_needs(m.get("needs") for m in members),
         provider_order=provider_order,
         codex_only=codex_only,
@@ -1190,6 +1195,22 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     import effort as EF
     from gemini_lane import POOL, WORK_DESKTOP, is_claude_model, pool_of, usable_model
 
+    if (snapshot.get("waiting_policy") or {}).get("enabled"):
+        guarded = {}
+        for name, host in snapshot["machines"].items():
+            h = dict(host)
+            if not number(h.get("load")) or not number(h.get("load_line")):
+                why = "COULD NOT LOOK: machine load or machine line"
+                h.update(load_open=False, gemini_load_open=False, load_why=why, gemini_why=why)
+            if number(h.get("load")) and number(h.get("load_line")) and h["load"] >= h["load_line"]:
+                h.update(load_open=False, gemini_load_open=False,
+                         load_why=h.get("load_why") or "machine load line",
+                         gemini_why=h.get("gemini_why") or "machine load line")
+            if h.get("disk_open") is False:
+                h.update(load_open=False, gemini_load_open=False,
+                         load_why=h.get("disk_why") or "disk floor", gemini_why=h.get("disk_why") or "disk floor")
+            guarded[name] = h
+        snapshot = dict(snapshot, machines=guarded)
     machines, accounts = snapshot["machines"], snapshot["accounts"]
     codex = accounts.get("codex") or {}
     codex_slots = (snapshot["lanes"].get("Codex") or {}).get("slots")
@@ -1623,14 +1644,14 @@ def _passed_by_order(got, order):
     return bool(order) and isinstance(got, dict) and bool(got.get("control")) and not got.get("unreadable")
 
 
-def _check_start_hold(mod, holds=None, order=None):
+def _check_start_hold(mod, holds=None, order=None, design=False):
     """-> refusal text when `mod` carries an owner hold (or holds cannot be read), else None. A `pipe off <Mod>` row
     under an ordered fix is left to the stop check (item RIMMANDRAKE_FIX_ROUTER_REFUSES_ORDERED_READ_ON_OFF_MOD)."""
     if not mod:
         return None
     if holds is not None:
         got = holds(mod) if callable(holds) else (holds.get(mod) if isinstance(holds, dict) else holds)
-        if not got or _passed_by_order(got, order):
+        if not got or _passed_by_order(got, order) or (design and isinstance(got, dict) and got.get("design_allowed")):
             return None
         if isinstance(got, dict):
             return f"{mod} is held: {got.get('why') or got.get('reason') or got.get('said') or got}"
@@ -1640,7 +1661,7 @@ def _check_start_hold(mod, holds=None, order=None):
         got = H.held(mod)
     except H.Unreadable as exc:
         return f"{CNL}: owner holds for {mod}: {exc}"
-    if not got or _passed_by_order(got, order):
+    if not got or _passed_by_order(got, order) or (design and H.design_allowed(got)):
         return None
     return f"{mod} is held: {H.status(got)}"
 
@@ -1648,7 +1669,7 @@ def _check_start_hold(mod, holds=None, order=None):
 def _check_start_stop(request, pin_game=None, stops=None):
     """-> refusal text when `./pipe` stops block `request` (or control store is unreadable), else None."""
     kind = str(request.get("kind") or "start")
-    family = {"mod_stage": "detached", "judge": "card_look", "fresh_reader": "role",
+    family = request.get("family") or {"mod_stage": "detached", "judge": "card_look", "fresh_reader": "role",
               "fast_add": "detached", "hand_launch": "detached"}.get(kind, "detached")
     spec = {
         "family": family,
@@ -1742,8 +1763,10 @@ def route_start(request, *, snapshot=None, marks=None, reservations=None, binds=
 
     # Owner holds, ./pipe stops and game locks bind BEFORE routing.
     order = _order_of(req.get("ordered_fix"))
-    hold_why = None if req.get("work") in ("art", "design", "pipeline") else _check_start_hold(
-        req.get("mod"), holds=holds, order=order)
+    rank_on = ((snapshot.get("waiting_policy") if snapshot is not None else WS.policy()) or {}).get("enabled")
+    skip_hold = req.get("work") in ("art", "pipeline") or (req.get("work") == "design" and not rank_on)
+    hold_why = None if skip_hold else _check_start_hold(
+        req.get("mod"), holds=holds, order=order, design=req.get("work") == "design")
     if hold_why:
         offer["owner_hold"] = hold_why
     else:
@@ -1755,13 +1778,22 @@ def route_start(request, *, snapshot=None, marks=None, reservations=None, binds=
             if gl_why:
                 offer["game_lock_wait"] = f"pinned game {pin_game} waits: {gl_why}"
 
-    if offer.get("owner_hold") or offer.get("pipe_stop") or offer.get("game_lock_wait"):
+    if (offer.get("owner_hold") or offer.get("pipe_stop") or offer.get("game_lock_wait")) and not (
+            (snapshot.get("waiting_policy") if snapshot is not None else WS.policy()) or {}).get("enabled"):
         empty_snap = snapshot or {"machines": {}, "accounts": {}, "lanes": {}, "route_marks": [], "reservations": []}
         res = _route_offer(offer, empty_snap, marks=marks or [], reservations=reservations or [])
         return dict(res, bound=True)
 
     snap = snapshot if snapshot is not None else collect()
-    res = _route_offer(offer, snap, marks=marks, reservations=reservations)
+    p = snap.get("waiting_policy") or WS.policy()
+    route = lambda o, ss: _route_offer(o, ss, marks=marks, reservations=reservations)
+    if p.get("enabled"):
+        try:
+            res = WS.admit([offer], snap, route, p)[0]
+        except (OSError, ValueError) as exc:
+            res = dict(item=item, provider=None, machine=None, why=f"{CNL}: waiting starts: {exc}")
+    else:
+        res = route(offer, snap)
     return dict(res, bound=True)
 
 
@@ -1821,7 +1853,7 @@ def _bundle_specs_to_offers(bundles, snapshot_offers, reservations=None):
     return out
 
 
-def plan(snapshot, *, group_bundles=False):
+def plan(snapshot, *, group_bundles=False, apply_starts=False):
     """One independent recommendation per ready offer (or per work bundle when bundles are given), based on one
     observed snapshot."""
     # Offers are independent what-ifs. Shadow has no reservations to carry from one row to the next.
@@ -1842,7 +1874,11 @@ def plan(snapshot, *, group_bundles=False):
                 offers.append(merge_bundle_offer(offer.get("system"), offer["member_offers"], lead=offer.get("item")))
             else:
                 offers.append(offer)
-    return [_route_offer(offer, snap_eval, marks) for offer in offers]
+    p = snapshot.get("waiting_policy") or {"enabled": False}
+    route = lambda o, ss: _route_offer(o, ss, marks)
+    if apply_starts:
+        return WS.admit(offers, snap_eval, route, p)
+    return WS.plan(offers, snap_eval, route, p)
 
 
 def codex_block(meter, host, slots, offline):
@@ -2110,11 +2146,35 @@ def collect():
     gf_on, gf_why = CL.gemini_first_on()
     if gf_why.startswith(CNL):
         errors["Gemini-first switch"] = gf_why
+    waiting_policy = WS.policy()
+    waiting = []
+    readiness_blocks = None
+    stages_left = {}
+    if waiting_policy.get("enabled"):
+        try:
+            waiting = list(WS.read()["waiting"].values())
+        except (OSError, ValueError, KeyError) as exc:
+            errors["Waiting starts"] = f"{CNL}: {exc}"
+        try:
+            import work_bundle as WB
+            texts = LD.readiness_texts()
+            readiness_blocks = {mod: list(WB.readiness_blocks({mod: text})) for mod, text in texts.items()}
+            import maturation as MAT
+            for mod in texts:
+                rec = object_file(Path(LD.REPO) / "design" / "concepts" / mod / "version" / "stage_record.json")
+                stage = rec.get("stage")
+                names = list(MAT.WORDS)
+                if stage in names:
+                    stages_left[mod] = len(names) - names.index(stage)
+        except Exception as exc:
+            errors["Waiting dependencies"] = f"{CNL}: {exc}"
     return dict(schema=1, at=now, accounts=accounts, machines=machines,
                 policy={"revision": policy.get("rev") if policy else None, "note": plan_note}, burn_mode=burn,
                 lanes={"Claude": cl_state, "Codex": read_value(errors, "Codex lane", codex_lane, state, cfg),
                        "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
                 offers=offers, runs=runs, waits=waits, errors=errors,
+                waiting_policy=waiting_policy, waiting=waiting, readiness_blocks=readiness_blocks, stages_left=stages_left,
+                open_items=[i for i,it in (items or {}).items() if it.state not in ("done","dropped","superseded")],
                 whole_jobs=whole_job_rows(state, records), route_marks=route_marks or [],
                 reservations=reservations if reservations is not None else default_reservations(),
                 gemini_first=gf_on, planned_claude_switch=planned_switch)
@@ -2344,6 +2404,9 @@ REPLAY_FIXTURE = Path(__file__).resolve().parents[3] / "design/specs/2026-12-01-
 
 def replay(fixture):
     """Compare recorded starts with today's shared starter check and count measured reset room."""
+    if fixture.get("schema") == "waiting-starts/1":
+        import waiting_replay
+        return waiting_replay.replay(fixture, fixture.get("proposal"))
     import start_check
     from whole_jobs import room_refusal
 
@@ -2477,6 +2540,7 @@ def main(argv=None):
     for command in ("snapshot", "page"):
         subs.add_parser(command)
     plan_p = subs.add_parser("plan")
+    plan_p.add_argument("--admit", action="store_true", help="apply the shared waiting queue before a lane starts work")
     plan_p.add_argument("--bundles", help="JSON file (or '-' for stdin) of grouped work bundles to route once each")
     subs.add_parser("agreement", help="the plan log against the launches of today (runs the snapshot read)")
     subs.add_parser("replay").add_argument("fixture", nargs="?", type=Path)
@@ -2571,7 +2635,7 @@ def main(argv=None):
                 raise ValueError("--bundles must be a JSON list or an object with a 'bundles' list")
             snapshot = dict(snapshot, bundles=bundles)
         result = snapshot if args.command == "snapshot" else dict(schema=snapshot["schema"], at=snapshot["at"],
-                                                                 rows=plan(snapshot), errors=snapshot["errors"])
+                                                                 rows=plan(snapshot, apply_starts=getattr(args, "admit", False)), errors=snapshot["errors"])
         print(json.dumps(result, indent=2, allow_nan=False))
     return 0
 

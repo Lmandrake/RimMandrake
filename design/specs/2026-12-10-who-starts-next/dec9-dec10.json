@@ -1,0 +1,5048 @@
+{
+  "schema": "waiting-starts/1",
+  "window": [
+    "2026-12-09T16:20:00-08:00",
+    "2026-12-10T10:00:00-08:00"
+  ],
+  "judge": "judge:GimmeSomeSlack:live_game",
+  "requests": [
+    {
+      "item": "rm-gemini-job-8298308b9e3a49729573e4f833fa3869",
+      "job": "RIMMANDRAKE_GIVE_OLD_BLOCKED_ITEMS_A_LIFT_EVENT_OR_DROP",
+      "at": 1796862117.0,
+      "observed_start": 1796862117.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796863676.0
+    },
+    {
+      "item": "rm-gemini-job-8684cbaa33154305aabe9a06eb2733e0",
+      "job": "RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE",
+      "at": 1796862117.0,
+      "observed_start": 1796862117.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796863668.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796864046",
+      "at": 1796864046,
+      "observed_start": 1796864046,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796864046.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796864280.444281,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796864046)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796864946",
+      "at": 1796864946,
+      "observed_start": 1796864946,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796864946.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796865187.22338,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796864946)"
+    },
+    {
+      "item": "rm-gemini-job-287647b98acb48df8170d57ee990c697",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_2657A036",
+      "at": 1796865119.0,
+      "observed_start": 1796865119.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796866810.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796865846",
+      "at": 1796865846,
+      "observed_start": 1796865846,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796865846.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796866292.645527,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796865846)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796866746",
+      "at": 1796866746,
+      "observed_start": 1796866746,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796866746.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796866991.057519,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796866746)"
+    },
+    {
+      "item": "rm-gemini-job-75cfca302a0044778818c83c3178f6e4",
+      "job": "OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH",
+      "at": 1796866920.0,
+      "observed_start": 1796866920.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796870649.0
+    },
+    {
+      "item": "rm-gemini-job-8f63be6adc584efdbacf0724cfa67d8b",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_F308608F",
+      "at": 1796867520.0,
+      "observed_start": 1796867520.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796869345.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796867646",
+      "at": 1796867646,
+      "observed_start": 1796867646,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796867646.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796868146.876289,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796867646)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796868547",
+      "at": 1796868547,
+      "observed_start": 1796868547,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796868547.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796869007.461526,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796868547)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796869447",
+      "at": 1796869447,
+      "observed_start": 1796869447,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796869447.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796869660.630973,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796869447)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-fix-tip-check-red-03052ef8-1796869756",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_03052EF8",
+      "at": 1796869775.0,
+      "observed_start": 1796869775.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796870347",
+      "at": 1796870347,
+      "observed_start": 1796870347,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796870347.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796870563.29071,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796870347)"
+    },
+    {
+      "item": "rm-gemini-job-4c90a0724b0944a19f539ad378826fd4",
+      "job": "OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH",
+      "at": 1796871121.0,
+      "observed_start": 1796871121.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796872522.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796871247",
+      "at": 1796871247,
+      "observed_start": 1796871247,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796871247.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796871443.062876,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796871247)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949",
+      "job": "RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BARS_LEFT_RUN_TWO",
+      "at": 1796871949.0,
+      "observed_start": 1796871949.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796897690.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796872148",
+      "at": 1796872148,
+      "observed_start": 1796872148,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796872148.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796872676.029064,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796872148)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-rescue-stuck-verified-pointe-1796872182",
+      "job": "RIMMANDRAKE_RESCUE_STUCK_VERIFIED_POINTER_BEFORE_PIPELINE_FLAILS",
+      "at": 1796872206.0,
+      "observed_start": 1796872206.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796873048",
+      "at": 1796873048,
+      "observed_start": 1796873048,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796873048.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796873603.733479,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796873048)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-unify-known-fix-rule-text-no-1796873389",
+      "job": "RIMMANDRAKE_UNIFY_KNOWN_FIX_RULE_TEXT_NO_TICKET_ALL_ROLES",
+      "at": 1796873411.0,
+      "observed_start": 1796873411.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-mirror-status-pages-to-drive-1796873530",
+      "job": "RIMMANDRAKE_MIRROR_STATUS_PAGES_TO_DRIVE_FOR_HIS_LAPTOP",
+      "at": 1796873563.0,
+      "observed_start": 1796873563.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-ops-maturation-mod-paused-fyeb-tquy-1796873618",
+      "job": "OPS_MATURATION_MOD_PAUSED_FYEB_TQUY",
+      "at": 1796873661.0,
+      "observed_start": 1796873661.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796873948",
+      "at": 1796873948,
+      "observed_start": 1796873948,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796873948.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796874393.544588,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796873948)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-give-stevedesktop-workers-th-1796874583",
+      "job": "RIMMANDRAKE_GIVE_STEVEDESKTOP_WORKERS_THE_ROUTE_TO_ARCHMAGI",
+      "at": 1796874625.0,
+      "observed_start": 1796874625.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796874848",
+      "at": 1796874848,
+      "observed_start": 1796874848,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796874848.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796875386.314832,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796874848)"
+    },
+    {
+      "item": "rm-gemini-job-90763ec0ceb541139388c34d6d00bb18",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_B55B68BB",
+      "at": 1796875323.0,
+      "observed_start": 1796875323.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796876691.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796875749",
+      "at": 1796875749,
+      "observed_start": 1796875749,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796875749.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796875952.515234,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796875749)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-settle-five-leftover-rule-li-1796875781",
+      "job": "RIMMANDRAKE_SETTLE_FIVE_LEFTOVER_RULE_LINES_DETACHED_ONLY",
+      "at": 1796875781.0,
+      "observed_start": 1796875781.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796876118.0
+    },
+    {
+      "item": "rm-gemini-job-e184176ff1a34957bc22ecf621d97013",
+      "job": "LIVE_RESTORE_RM_STATUS_MIRROR",
+      "at": 1796875923.0,
+      "observed_start": 1796875923.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-prove-obs-report-on-a-kept-g-1796876331",
+      "job": "RIMMANDRAKE_PROVE_OBS_REPORT_ON_A_KEPT_GSS_RESULT",
+      "at": 1796876331.0,
+      "observed_start": 1796876331.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796877988.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796876649",
+      "at": 1796876649,
+      "observed_start": 1796876649,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796876649.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796877100.338597,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796876649)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-route-tip-check-rescue-launc-1796876722",
+      "job": "RIMMANDRAKE_ROUTE_TIP_CHECK_RESCUE_LAUNCH_THROUGH_CONTROL",
+      "at": 1796876743.0,
+      "observed_start": 1796876743.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796876867",
+      "job": "RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_GATE",
+      "at": 1796876900.0,
+      "observed_start": 1796876900.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-remove-conductor-subagent-di-1796876936",
+      "job": "RIMMANDRAKE_REMOVE_CONDUCTOR_SUBAGENT_DIRECTIVES_ADD_HOOK_GUARD",
+      "at": 1796876965.0,
+      "observed_start": 1796876965.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-job-d9815dd724fb4095862b3f3d8df1adb9",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_B55B68BB",
+      "at": 1796877126.0,
+      "observed_start": 1796877126.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796878445.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796877549",
+      "at": 1796877549,
+      "observed_start": 1796877549,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796877549.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796878139.012592,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796877549)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796878449",
+      "at": 1796878449,
+      "observed_start": 1796878449,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796878449.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796879051.278924,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796878449)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-restart-ignition-and-knockba-1796878818",
+      "job": "RIMMANDRAKE_RESTART_IGNITION_AND_KNOCKBACK_LOOKS_STOPPED_AT_FIRST_CYCLE",
+      "at": 1796878851.0,
+      "observed_start": 1796878851.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-job-bd110bfbcafc4bc4bd9a7ed80cced5f3",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_0D3C22E7",
+      "at": 1796878927.0,
+      "observed_start": 1796878927.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796879691.0
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-stop-second-run-taking-a-gam-1796878914",
+      "job": "RIMMANDRAKE_STOP_SECOND_RUN_TAKING_A_GAME_MID_PASS_AND_FALSE_LONG_CHECK",
+      "at": 1796878945.0,
+      "observed_start": 1796878945.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-ops-maturation-mod-paused-fyeb-tquy-1796879153",
+      "job": "OPS_MATURATION_MOD_PAUSED_FYEB_TQUY",
+      "at": 1796879224.0,
+      "observed_start": 1796879224.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796879350",
+      "at": 1796879350,
+      "observed_start": 1796879350,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796879350.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796880664.10458,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796879350)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-open-archmagi-route-by-wsl-t-1796879736",
+      "job": "RIMMANDRAKE_OPEN_ARCHMAGI_ROUTE_BY_WSL_TAILSCALE_DOOR",
+      "at": 1796879757.0,
+      "observed_start": 1796879757.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-judge-wreck-roster-on-fresh-1796880223",
+      "job": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+      "at": 1796880265.0,
+      "observed_start": 1796880265.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-renew-system-signin-before-d-1796880515",
+      "job": "RIMMANDRAKE_RENEW_SYSTEM_SIGNIN_BEFORE_DEADLINE_KILLS_ARCHMAGI",
+      "at": 1796880515.0,
+      "observed_start": 1796880515.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796881654.0
+    },
+    {
+      "item": "rm-gemini-job-5633de1db319402aadd218de406dd688",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_12ADF068",
+      "at": 1796880728.0,
+      "observed_start": 1796880728.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796881777.0
+    },
+    {
+      "item": "rm-detached-bench-propane-lake-mechanics-first-script-1-1796880815",
+      "job": "PROPANE_LAKE_MECHANICS_FIRST_SCRIPT_1",
+      "at": 1796880815.0,
+      "observed_start": 1796880815.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796881664.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796881150",
+      "at": 1796881150,
+      "observed_start": 1796881150,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796881150.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796881432.580187,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796881150)"
+    },
+    {
+      "item": "rm-gemini-job-f7c1a04d66e243ef92936e326e33b53f",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_68DCA36B",
+      "at": 1796881328.0,
+      "observed_start": 1796881328.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796882913.0
+    },
+    {
+      "item": "rm-detached-bench-ops-ingame-visit-drive-dpof-1796881433",
+      "job": "OPS_INGAME_VISIT_DRIVE_DPOF",
+      "at": 1796881460.0,
+      "observed_start": 1796881460.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-prove-donor-mutator-ports-lo-1796881472",
+      "job": "RIMMANDRAKE_PROVE_DONOR_MUTATOR_PORTS_LOAD_IN_RUNNING_GAME",
+      "at": 1796881472.0,
+      "observed_start": 1796881472.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796883530.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796882051",
+      "at": 1796882051,
+      "observed_start": 1796882051,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796882051.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796883394.45677,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796882051)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drop-stale-green-only-ticket-1796882161",
+      "job": "RIMMANDRAKE_DROP_STALE_GREEN_ONLY_TICKETS_UNDER_RETIRED_LEVELS_RULING",
+      "at": 1796882193.0,
+      "observed_start": 1796882193.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-job-775082b99211488e9b7bbc057f8a5e6b",
+      "job": "RIMMANDRAKE_READ_DONOR_PORTS_CHECK_FIX_WHEN_HAZARDS_ADVANCE",
+      "at": 1796883729.0,
+      "observed_start": 1796883729.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796884258.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796883851",
+      "at": 1796883851,
+      "observed_start": 1796883851,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796883851.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796884063.18593,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796883851)"
+    },
+    {
+      "item": "rm-detached-bench-explosive-plant-growth-1-1796884413",
+      "job": "EXPLOSIVE_PLANT_GROWTH_1",
+      "at": 1796884413.0,
+      "observed_start": 1796884413.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796886943.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796884751",
+      "at": 1796884751,
+      "observed_start": 1796884751,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796884751.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796884988.379779,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796884751)"
+    },
+    {
+      "item": "rm-gemini-job-b432c798ec8c46daa264184a30ea9c36",
+      "job": "OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH",
+      "at": 1796884930.0,
+      "observed_start": 1796884930.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796887176.0
+    },
+    {
+      "item": "rm-detached-bench-scald-mechanics-1-1796885015",
+      "job": "SCALD_MECHANICS_1",
+      "at": 1796885015.0,
+      "observed_start": 1796885015.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796888832.0
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-fix-remote-stop-says-nothing-1796885190",
+      "job": "RIMMANDRAKE_FIX_REMOTE_STOP_SAYS_NOTHING_RAN_AND_HALF_CLONE_BLOCKS_RELAUNCH",
+      "at": 1796885216.0,
+      "observed_start": 1796885216.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796885651",
+      "at": 1796885651,
+      "observed_start": 1796885651,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796885651.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796886943.877654,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796885651)"
+    },
+    {
+      "item": "rm-detached-bench-ops-rimworld-version-off-restore-wzoj-1796886311",
+      "job": "OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ",
+      "at": 1796886338.0,
+      "observed_start": 1796886338.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-build-pointer-ejects-break-f-1796886577",
+      "job": "RIMMANDRAKE_BUILD_POINTER_EJECTS_BREAK_FOUR_PARTS_HIS_YES",
+      "at": 1796886608.0,
+      "observed_start": 1796886608.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-count-whole-claude-pool-in-m-1796886720",
+      "job": "RIMMANDRAKE_COUNT_WHOLE_CLAUDE_POOL_IN_MOD_RUN_SUPPLY_168_POINTS_EXPIRE",
+      "at": 1796886764.0,
+      "observed_start": 1796886764.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796887451",
+      "at": 1796887451,
+      "observed_start": 1796887451,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796887451.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796889036.493055,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796887451)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-prove-work-desktop-whole-job-1796887465",
+      "job": "RIMMANDRAKE_PROVE_WORK_DESKTOP_WHOLE_JOB_PICKUP_LIVE",
+      "at": 1796887509.0,
+      "observed_start": 1796887509.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-hide-dead-stop-orders-from-s-1796887474",
+      "job": "RIMMANDRAKE_HIDE_DEAD_STOP_ORDERS_FROM_STATE_READINGS_EIGHTY_LINES",
+      "at": 1796887512.0,
+      "observed_start": 1796887512.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-when-pyrelands-is-on-again-i-1796887545",
+      "job": "RIMMANDRAKE_WHEN_PYRELANDS_IS_ON_AGAIN_IT_IS_OFF_BY",
+      "at": 1796887571.0,
+      "observed_start": 1796887571.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-job-4bd790ddec9b492fb401961250894a60",
+      "job": "OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH",
+      "at": 1796887933.0,
+      "observed_start": 1796887933.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796888046.0
+    },
+    {
+      "item": "rm-gemini-job-55e80dedd84a40f3ba27c9bb04b250ff",
+      "job": "OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH",
+      "at": 1796888533.0,
+      "observed_start": 1796888533.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796890753.0
+    },
+    {
+      "item": "rm-gemini-job-c53424d80f8b4038b510f79aa6b51085",
+      "job": "OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW",
+      "at": 1796888533.0,
+      "observed_start": 1796888533.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796890618.0
+    },
+    {
+      "item": "rm-codex-job-9b417a889e28415e933507cc14df555c",
+      "job": "RIMMANDRAKE_READ_PARKED_RESTAMP_PAUSE_FIX_AFTER_CODEX_RESET",
+      "at": 1796889133.0,
+      "observed_start": 1796889133.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-codex-job-ece6196eb86e492ba9f9cb38a6fdf670",
+      "job": "RIMMANDRAKE_REDRAW_FORD_STONES_TILEABLE_CROSSFADE_GHOSTS_STONES",
+      "at": 1796889133.0,
+      "observed_start": 1796889133.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796889252",
+      "at": 1796889252,
+      "observed_start": 1796889252,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796889252.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796889903.525104,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796889252)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-stop-selftest-filing-fixture-1796889513",
+      "job": "RIMMANDRAKE_STOP_SELFTEST_FILING_FIXTURE_MOD_TICKET_IN_LIVE_LEDGER",
+      "at": 1796889545.0,
+      "observed_start": 1796889545.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-widen-back-views-drawn-narro-1796889953",
+      "job": "RIMMANDRAKE_WIDEN_BACK_VIEWS_DRAWN_NARROWER_THAN_FRONT",
+      "at": 1796890007.0,
+      "observed_start": 1796890007.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-verify-work-desktop-opus-sev-1796890043",
+      "job": "RIMMANDRAKE_VERIFY_WORK_DESKTOP_OPUS_SEVEN_JOBS_LANDED_IN_PIPELINE",
+      "at": 1796890090.0,
+      "observed_start": 1796890090.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796890152",
+      "at": 1796890152,
+      "observed_start": 1796890152,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796890152.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796891665.651007,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796890152)"
+    },
+    {
+      "item": "rm-codex-job-7ae8703a42474c4d8b3fe65182b75ff0",
+      "job": "RIMMANDRAKE_REDRAW_FORD_STONES_TILEABLE_CROSSFADE_GHOSTS_STONES",
+      "at": 1796891533.0,
+      "observed_start": 1796891533.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796893259.0
+    },
+    {
+      "item": "rm-codex-job-bf78d15006a9400681ae7b91b749e59c",
+      "job": "RIMMANDRAKE_READ_PARKED_RESTAMP_PAUSE_FIX_AFTER_CODEX_RESET",
+      "at": 1796891533.0,
+      "observed_start": 1796891533.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796892040.0
+    },
+    {
+      "item": "rm-gemini-job-5ac3e5dfa09c4f5c844f22608d3f85d3",
+      "job": "RIMMANDRAKE_READ_DONOR_PORTS_CHECK_FIX_WHEN_HAZARDS_ADVANCE",
+      "at": 1796891533.0,
+      "observed_start": 1796891533.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796892159.0
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-utilitycreatures-in-ga-1796891664",
+      "job": "RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE",
+      "at": 1796891664.0,
+      "observed_start": 1796891664.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796905564.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796891952",
+      "at": 1796891952,
+      "observed_start": 1796891952,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796891952.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796892230.808572,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796891952)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796892852",
+      "at": 1796892852,
+      "observed_start": 1796892852,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796892852.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796893163.335769,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796892852)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-repair-two-excepts-that-hide-1796893297",
+      "job": "RIMMANDRAKE_REPAIR_TWO_EXCEPTS_THAT_HIDE_COULD_NOT_LOOK",
+      "at": 1796893334.0,
+      "observed_start": 1796893334.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796893647",
+      "job": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR",
+      "at": 1796893647.0,
+      "observed_start": 1796893647.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796897513.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796893752",
+      "at": 1796893752,
+      "observed_start": 1796893752,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796893752.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796894078.437814,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796893752)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796894653",
+      "at": 1796894653,
+      "observed_start": 1796894653,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796894653.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796894933.691499,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796894653)"
+    },
+    {
+      "item": "rm-detached-bench-settings-kit-build-grey-switches-at-last-1796894726",
+      "job": "SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST",
+      "at": 1796894756.0,
+      "observed_start": 1796894756.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796895553",
+      "at": 1796895553,
+      "observed_start": 1796895553,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796895553.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796895804.540242,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796895553)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796896453",
+      "at": 1796896453,
+      "observed_start": 1796896453,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796896453.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796896770.837867,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796896453)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-repair-designer-loop-brakes-1796896765",
+      "job": "RIMMANDRAKE_REPAIR_DESIGNER_LOOP_BRAKES_TRIPPED_BY_OLD_COUNTS",
+      "at": 1796896790.0,
+      "observed_start": 1796896790.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796897353",
+      "at": 1796897353,
+      "observed_start": 1796897353,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796897353.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796897789.961439,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796897353)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796897629",
+      "job": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR",
+      "at": 1796897629.0,
+      "observed_start": 1796897629.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796906867.0
+    },
+    {
+      "item": "rm-detached-bench-ops-seat-clone-dirt-restore-vtlf-1796897678",
+      "job": "OPS_SEAT_CLONE_DIRT_RESTORE_VTLF",
+      "at": 1796897703.0,
+      "observed_start": 1796897703.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-hunt-cord-builder-fresh-diff-1796897973",
+      "job": "RIMMANDRAKE_HUNT_CORD_BUILDER_FRESH_DIFFERS_ONE_EDGE_OFFLINE",
+      "at": 1796898016.0,
+      "observed_start": 1796898016.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796898254",
+      "at": 1796898254,
+      "observed_start": 1796898254,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796898254.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796898578.076339,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796898254)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796898400",
+      "job": "RIMMANDRAKE_HUNT_MOAT_COLONIST_STOPS_ON_LEAF_ANCHOR_NEVER_SWIMS",
+      "at": 1796898461.0,
+      "observed_start": 1796898461.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-settle-overmeasure-against-b-1796898625",
+      "job": "RIMMANDRAKE_SETTLE_OVERMEASURE_AGAINST_BUILD_MATCH_FLOWWORKS_VISIT_TWO",
+      "at": 1796898674.0,
+      "observed_start": 1796898674.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796899154",
+      "at": 1796899154,
+      "observed_start": 1796899154,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796899154.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796899436.864142,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796899154)"
+    },
+    {
+      "item": "rm-gemini-job-dca5189d689b4442b167b304aef26f8f",
+      "job": "RIMMANDRAKE_BUILD_CAULDRON_AGAINST_LOCKED_CONCEPT",
+      "at": 1796899335.0,
+      "observed_start": 1796899335.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796900125.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796900054",
+      "at": 1796900054,
+      "observed_start": 1796900054,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796900054.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796901544.574035,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796900054)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796901854",
+      "at": 1796901854,
+      "observed_start": 1796901854,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796901854.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796902763.098399,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796901854)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-repair-judge-look-stopped-by-1796902740",
+      "job": "RIMMANDRAKE_REPAIR_JUDGE_LOOK_STOPPED_BY_REPEATED_CLAUSE_RECORD",
+      "at": 1796902758.0,
+      "observed_start": 1796902758.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-diagnose-contagion-designer-1796902852",
+      "job": "RIMMANDRAKE_DIAGNOSE_CONTAGION_DESIGNER_CIRCLES_STAGE_THREE_FOUR",
+      "at": 1796902872.0,
+      "observed_start": 1796902872.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-repin-stage-three-when-stage-1796903390",
+      "job": "RIMMANDRAKE_REPIN_STAGE_THREE_WHEN_STAGE_FOUR_REPAIRS_THE_TREE",
+      "at": 1796903417.0,
+      "observed_start": 1796903417.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796903655",
+      "at": 1796903655,
+      "observed_start": 1796903655,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796903655.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796904666.810323,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796903655)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-confirm-directsun-offline-bu-1796904242",
+      "job": "RIMMANDRAKE_CONFIRM_DIRECTSUN_OFFLINE_BUILD_HAND_STEPS",
+      "at": 1796904277.0,
+      "observed_start": 1796904277.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-repair-ignition-form-refusal-1796905118",
+      "job": "RIMMANDRAKE_REPAIR_IGNITION_FORM_REFUSAL_AT_THE_RUN_SEVEN",
+      "at": 1796905144.0,
+      "observed_start": 1796905144.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796905455",
+      "at": 1796905455,
+      "observed_start": 1796905455,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796905455.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796905724.231816,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796905455)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958",
+      "job": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO",
+      "at": 1796905958.0,
+      "observed_start": 1796905958.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796925046.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796906355",
+      "at": 1796906355,
+      "observed_start": 1796906355,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796906355.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796906614.633977,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796906355)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "job": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR",
+      "at": 1796906900.0,
+      "observed_start": 1796906900.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796916016.0
+    },
+    {
+      "item": "rm-codex-job-876c35bdac2843b180b37a6396f64ad1",
+      "job": "RIMMANDRAKE_PREREVIEW_REBUILT_NARROW_VIEW_SHEET_ALL_ROWS_RESET",
+      "at": 1796907093.0,
+      "observed_start": 1796907093.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796907255",
+      "at": 1796907255,
+      "observed_start": 1796907255,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796907255.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796907502.484115,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796907255)"
+    },
+    {
+      "item": "rm-codex-job-7d30dbd0ab3a471ba8c1350191aa89b5",
+      "job": "RIMMANDRAKE_REPAIR_WRECKEDMACHINES_BARS_THAT_CONTRADICT_OTHERS",
+      "at": 1796907519.0,
+      "observed_start": 1796907519.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796908358.0
+    },
+    {
+      "item": "rm-codex-job-e18483df61494f20980aa5ae958c810e",
+      "job": "RIMMANDRAKE_PREREVIEW_REBUILT_NARROW_VIEW_SHEET_ALL_ROWS_RESET",
+      "at": 1796907739.0,
+      "observed_start": 1796907739.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796908880.0
+    },
+    {
+      "item": "rm-gemini-job-9bd404bf43cb43cfbd3e2e24cbc3562f",
+      "job": "RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE",
+      "at": 1796907739.0,
+      "observed_start": 1796907739.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796908186.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796908155",
+      "at": 1796908155,
+      "observed_start": 1796908155,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796908155.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796908426.127467,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796908155)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796908205",
+      "job": "RIMMANDRAKE_HUNT_MOAT_COLONIST_STOPS_ON_LEAF_ANCHOR_NEVER_SWIMS",
+      "at": 1796908241.0,
+      "observed_start": 1796908241.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796909056",
+      "at": 1796909056,
+      "observed_start": 1796909056,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796909056.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796909701.763892,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796909056)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796909956",
+      "at": 1796909956,
+      "observed_start": 1796909956,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796909956.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796910893.458436,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796909956)"
+    },
+    {
+      "item": "rm-gemini-job-6aeb54ce637640b996e7f5d96c862102",
+      "job": "HARNESS_REPAIR_CAUSE_CD195767",
+      "at": 1796911340.0,
+      "observed_start": 1796911340.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796914367.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796911756",
+      "at": 1796911756,
+      "observed_start": 1796911756,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796911756.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796911978.868925,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796911756)"
+    },
+    {
+      "item": "rm-gemini-job-4750868999b74e409ebeda2e1496e876",
+      "job": "RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES",
+      "at": 1796912541.0,
+      "observed_start": 1796912541.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796914235.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796912656",
+      "at": 1796912656,
+      "observed_start": 1796912656,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796912656.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796912936.310132,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796912656)"
+    },
+    {
+      "item": "judge:GimmeSomeSlack:live_game",
+      "at": 1796913505.0,
+      "kind": "judge",
+      "mod": "GimmeSomeSlack",
+      "needs": "offline",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "impact": {
+        "live_holders": [
+          "GimmeSomeSlack staged ArchSmall builder"
+        ]
+      },
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:21",
+      "first_refusal": "pinned machine Archmagi is closed: Archmagi: load average 17.9 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796913556",
+      "at": 1796913556,
+      "observed_start": 1796913556,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796913556.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796913858.95602,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796913556)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796914456",
+      "at": 1796914456,
+      "observed_start": 1796914456,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796914456.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796914765.375584,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796914456)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796915356",
+      "at": 1796915356,
+      "observed_start": 1796915356,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796915356.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796915649.409161,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796915356)"
+    },
+    {
+      "item": "rm-gemini-job-5e0683bb42a24c67b619bc41fe108676",
+      "job": "RIMMANDRAKE_FIX_TIP_CHECK_RED_DAF43402",
+      "at": 1796915542.0,
+      "observed_start": 1796915542.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796923172.0
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "job": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR",
+      "at": 1796916067.0,
+      "observed_start": 1796916067.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796923028.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796916256",
+      "at": 1796916256,
+      "observed_start": 1796916256,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796916256.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796916645.010959,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796916256)"
+    },
+    {
+      "item": "rm-codex-job-49de3669a7d9420dbdefd10ba6b0b2fb",
+      "job": "RIMMANDRAKE_REPAIR_THE_JUDGE_LOOK_LAUNCH_SO_A_LOOK_BESIDE",
+      "at": 1796916743.0,
+      "observed_start": 1796916743.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796917717.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796917156",
+      "at": 1796917156,
+      "observed_start": 1796917156,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796917156.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796917403.829042,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796917156)"
+    },
+    {
+      "item": "rm-detached-bench-live-restore-rm-pool-room-1796917472",
+      "job": "LIVE_RESTORE_RM_POOL_ROOM",
+      "at": 1796917506.0,
+      "observed_start": 1796917506.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796918057",
+      "at": 1796918057,
+      "observed_start": 1796918057,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796918057.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796919025.382965,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796918057)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796919857",
+      "at": 1796919857,
+      "observed_start": 1796919857,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796919857.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796920114.358904,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796919857)"
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796920757",
+      "at": 1796920757,
+      "observed_start": 1796920757,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796920757.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796921669.966755,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796920757)"
+    },
+    {
+      "item": "rm-gemini-job-54d277c827d4463da5c18112073f3b93",
+      "job": "STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_FCVNSD",
+      "at": 1796922145.0,
+      "observed_start": 1796922145.0,
+      "kind": "unknown",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": 1796924175.0
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796922558",
+      "at": 1796922558,
+      "observed_start": 1796922558,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796922558.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796922991.024404,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796922558)"
+    },
+    {
+      "item": "rm-codex-job-74fcf35fb0f84e78939ada9a9ab88136",
+      "job": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+      "at": 1796922745.0,
+      "observed_start": 1796922745.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796923109",
+      "job": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR",
+      "at": 1796923109.0,
+      "observed_start": 1796923109.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-let-a-judge-look-start-on-an-1796923094",
+      "job": "RIMMANDRAKE_LET_A_JUDGE_LOOK_START_ON_ANY_MACHINE_UNDER",
+      "at": 1796923113.0,
+      "observed_start": 1796923113.0,
+      "kind": "unknown",
+      "machine": "SteveDesktop",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796923458",
+      "at": 1796923458,
+      "observed_start": 1796923458,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796923458.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796924702.915292,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796923458)"
+    },
+    {
+      "item": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796925080",
+      "job": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO",
+      "at": 1796925080.0,
+      "observed_start": 1796925080.0,
+      "kind": "build",
+      "machine": "Archmagi",
+      "provider": "claude",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    },
+    {
+      "item": "rm-gemini-outside-reviewer-1796925258",
+      "at": 1796925258,
+      "observed_start": 1796925258,
+      "kind": "review",
+      "machine": "Archmagi",
+      "provider": "gemini",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_reviewer_keep/runs/rm-gemini-outside-reviewer-1796925258.log",
+      "impact": {
+        "independent": true
+      },
+      "historical_scope": "mixed reviewer loop; treating scans as independent is an explicit replay assumption",
+      "ended_at": 1796925552.949987,
+      "end_source": "Archmagi:journalctl --user (ExecStopPost ENDED receipt for rm-gemini-outside-reviewer-1796925258)"
+    },
+    {
+      "item": "rm-codex-job-8460059595614812b4ad6ad8903e327f",
+      "job": "RIMMANDRAKE_RANK_WAITING_STARTS_BY_WHAT_EACH_HOLDS_UP",
+      "at": 1796925479.0,
+      "observed_start": 1796925479.0,
+      "kind": "build",
+      "machine": "SteveDesktop",
+      "provider": "codex",
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/dispatcher/route_journal.jsonl",
+      "impact": {
+        "unread": [
+          "dependency facts absent from historical route journal"
+        ]
+      },
+      "ended_at": null
+    }
+  ],
+  "loads": [
+    {
+      "at": 1796862374.772994,
+      "machine": "Archmagi",
+      "load": 13.82,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.82,
+        "load1": 13.7138671875,
+        "load15": 12.55419921875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796862374.772994,
+      "machine": "SteveDesktop",
+      "load": 13.67,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 11.61,
+        "load1": 13.67,
+        "load15": 9.81,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796863041.6555314,
+      "machine": "Archmagi",
+      "load": 15.64,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.64,
+        "load1": 11.431640625,
+        "load15": 14.5654296875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796863041.6555314,
+      "machine": "SteveDesktop",
+      "load": 10.68,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 10.68,
+        "load1": 9.87,
+        "load15": 10.51,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796863701.830223,
+      "machine": "Archmagi",
+      "load": 10.59,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 10.59,
+        "load1": 7.826171875,
+        "load15": 12.40380859375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796863701.830223,
+      "machine": "SteveDesktop",
+      "load": 5.27,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.27,
+        "load1": 2.91,
+        "load15": 7.77,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796864348.5141122,
+      "machine": "Archmagi",
+      "load": 8.00048828125,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.85,
+        "load1": 8.00048828125,
+        "load15": 9.3681640625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796864348.5141122,
+      "machine": "SteveDesktop",
+      "load": 1.96,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 1.96,
+        "load1": 1.16,
+        "load15": 4.73,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796864992.7051864,
+      "machine": "Archmagi",
+      "load": 6.94,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.94,
+        "load1": 6.48583984375,
+        "load15": 8.25439453125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796864992.7051864,
+      "machine": "SteveDesktop",
+      "load": 2.28,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.0,
+        "load1": 2.28,
+        "load15": 3.27,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796865645.5066466,
+      "machine": "Archmagi",
+      "load": 14.14453125,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.51,
+        "load1": 14.14453125,
+        "load15": 8.537109375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796865645.5066466,
+      "machine": "SteveDesktop",
+      "load": 4.39,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.39,
+        "load1": 4.39,
+        "load15": 2.74,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796866295.765836,
+      "machine": "Archmagi",
+      "load": 7.63,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.63,
+        "load1": 6.11279296875,
+        "load15": 8.24072265625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796866295.765836,
+      "machine": "SteveDesktop",
+      "load": 5.87,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.9,
+        "load1": 5.87,
+        "load15": 3.28,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796866945.5963159,
+      "machine": "Archmagi",
+      "load": 7.89013671875,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.43,
+        "load1": 7.89013671875,
+        "load15": 7.892578125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796866945.5963159,
+      "machine": "SteveDesktop",
+      "load": 4.57,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.57,
+        "load1": 1.99,
+        "load15": 4.26,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796867599.0433214,
+      "machine": "Archmagi",
+      "load": 12.66748046875,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 11.45,
+        "load1": 12.66748046875,
+        "load15": 9.47998046875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796867599.0433214,
+      "machine": "SteveDesktop",
+      "load": 2.01,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.01,
+        "load1": 1.52,
+        "load15": 2.98,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796868252.2534509,
+      "machine": "Archmagi",
+      "load": 8.99,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 8.99,
+        "load1": 5.95361328125,
+        "load15": 9.72705078125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796868252.2534509,
+      "machine": "SteveDesktop",
+      "load": 5.0,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.99,
+        "load1": 5.0,
+        "load15": 3.44,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796868905.0214722,
+      "machine": "Archmagi",
+      "load": 8.3,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 8.3,
+        "load1": 6.36181640625,
+        "load15": 9.19921875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796868905.0214722,
+      "machine": "SteveDesktop",
+      "load": 3.28,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.28,
+        "load1": 2.95,
+        "load15": 3.43,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796869559.1799693,
+      "machine": "Archmagi",
+      "load": 7.93,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.93,
+        "load1": 6.52685546875,
+        "load15": 8.6435546875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796869559.1799693,
+      "machine": "SteveDesktop",
+      "load": 3.59,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.38,
+        "load1": 3.59,
+        "load15": 3.36,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796870206.508206,
+      "machine": "Archmagi",
+      "load": 5.87,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.87,
+        "load1": 4.80419921875,
+        "load15": 7.3017578125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796870206.508206,
+      "machine": "SteveDesktop",
+      "load": 1.82,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 1.82,
+        "load1": 0.35,
+        "load15": 2.69,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796870853.6680377,
+      "machine": "Archmagi",
+      "load": 6.15,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.15,
+        "load1": 5.80517578125,
+        "load15": 6.87548828125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796870853.6680377,
+      "machine": "SteveDesktop",
+      "load": 5.37,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.37,
+        "load1": 3.97,
+        "load15": 4.16,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796871500.7701962,
+      "machine": "Archmagi",
+      "load": 5.94,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.94,
+        "load1": 4.580078125,
+        "load15": 6.5048828125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796871500.7701962,
+      "machine": "SteveDesktop",
+      "load": 4.29,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.29,
+        "load1": 1.75,
+        "load15": 4.62,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796872151.859423,
+      "machine": "Archmagi",
+      "load": 17.28564453125,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 8.85,
+        "load1": 17.28564453125,
+        "load15": 7.12109375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796872151.859423,
+      "machine": "SteveDesktop",
+      "load": 3.26,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.26,
+        "load1": 2.43,
+        "load15": 3.75,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796872812.028701,
+      "machine": "Archmagi",
+      "load": 8.83,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 8.83,
+        "load1": 5.58349609375,
+        "load15": 8.87109375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796872812.028701,
+      "machine": "SteveDesktop",
+      "load": 4.81,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.73,
+        "load1": 4.81,
+        "load15": 4.11,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796873466.0154274,
+      "machine": "Archmagi",
+      "load": 8.63,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 8.63,
+        "load1": 8.12060546875,
+        "load15": 8.8564453125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796873466.0154274,
+      "machine": "SteveDesktop",
+      "load": 6.96,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.96,
+        "load1": 6.78,
+        "load15": 5.7,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796874125.5666971,
+      "machine": "Archmagi",
+      "load": 12.96337890625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 10.01,
+        "load1": 12.96337890625,
+        "load15": 9.17041015625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796874125.5666971,
+      "machine": "SteveDesktop",
+      "load": 23.56,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 20.71,
+        "load1": 23.56,
+        "load15": 13.58,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796874789.0229144,
+      "machine": "Archmagi",
+      "load": 10.0615234375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.73,
+        "load1": 10.0615234375,
+        "load15": 9.556640625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796874789.0229144,
+      "machine": "SteveDesktop",
+      "load": 14.81,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.81,
+        "load1": 9.95,
+        "load15": 15.14,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796875442.05271,
+      "machine": "Archmagi",
+      "load": 9.32,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.32,
+        "load1": 9.07421875,
+        "load15": 9.35107421875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796875442.05271,
+      "machine": "SteveDesktop",
+      "load": 15.27,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.37,
+        "load1": 15.27,
+        "load15": 14.38,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796876100.3023753,
+      "machine": "Archmagi",
+      "load": 13.17431640625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 12.84,
+        "load1": 13.17431640625,
+        "load15": 10.7919921875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796876100.3023753,
+      "machine": "SteveDesktop",
+      "load": 11.56,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 11.56,
+        "load1": 10.21,
+        "load15": 12.95,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796876780.1123853,
+      "machine": "Archmagi",
+      "load": 17.78,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.78,
+        "load1": 16.44775390625,
+        "load15": 14.8525390625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796876780.1123853,
+      "machine": "SteveDesktop",
+      "load": 12.09,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 11.38,
+        "load1": 12.09,
+        "load15": 11.91,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796877448.800398,
+      "machine": "Archmagi",
+      "load": 10.84,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 10.84,
+        "load1": 7.994140625,
+        "load15": 13.15673828125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796877448.800398,
+      "machine": "SteveDesktop",
+      "load": 24.78,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 18.28,
+        "load1": 24.78,
+        "load15": 14.78,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796878146.1632013,
+      "machine": "Archmagi",
+      "load": 19.62646484375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 18.69,
+        "load1": 19.62646484375,
+        "load15": 15.78173828125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796878146.1632013,
+      "machine": "SteveDesktop",
+      "load": 14.21,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.21,
+        "load1": 10.54,
+        "load15": 15.12,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796878834.432139,
+      "machine": "Archmagi",
+      "load": 17.04931640625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.98,
+        "load1": 17.04931640625,
+        "load15": 14.47314453125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796878834.432139,
+      "machine": "SteveDesktop",
+      "load": 7.55,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.55,
+        "load1": 5.66,
+        "load15": 11.04,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796879490.2907622,
+      "machine": "Archmagi",
+      "load": 20.50439453125,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.11,
+        "load1": 20.50439453125,
+        "load15": 13.51611328125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796879490.2907622,
+      "machine": "SteveDesktop",
+      "load": 7.59,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.59,
+        "load1": 6.05,
+        "load15": 9.36,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796880161.6270165,
+      "machine": "Archmagi",
+      "load": 12.47,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 12.47,
+        "load1": 9.3125,
+        "load15": 13.38525390625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796880161.6270165,
+      "machine": "SteveDesktop",
+      "load": 16.56,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.74,
+        "load1": 16.56,
+        "load15": 9.15,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796880824.044416,
+      "machine": "Archmagi",
+      "load": 14.12,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.12,
+        "load1": 12.69580078125,
+        "load15": 13.85205078125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796880824.044416,
+      "machine": "SteveDesktop",
+      "load": 4.47,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.47,
+        "load1": 2.44,
+        "load15": 7.07,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796881485.6627634,
+      "machine": "Archmagi",
+      "load": 16.69287109375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.22,
+        "load1": 16.69287109375,
+        "load15": 12.92578125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796881485.6627634,
+      "machine": "SteveDesktop",
+      "load": 3.06,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.67,
+        "load1": 3.06,
+        "load15": 4.69,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796882160.8797379,
+      "machine": "Archmagi",
+      "load": 13.59,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.59,
+        "load1": 9.49365234375,
+        "load15": 14.1982421875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796882160.8797379,
+      "machine": "SteveDesktop",
+      "load": 4.56,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.27,
+        "load1": 4.56,
+        "load15": 3.85,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796882834.1747777,
+      "machine": "Archmagi",
+      "load": 14.41,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.41,
+        "load1": 11.9873046875,
+        "load15": 14.32177734375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796882834.1747777,
+      "machine": "SteveDesktop",
+      "load": 4.37,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.25,
+        "load1": 4.37,
+        "load15": 4.01,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796883511.1906936,
+      "machine": "Archmagi",
+      "load": 15.34,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.34,
+        "load1": 14.53515625,
+        "load15": 14.5869140625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796883511.1906936,
+      "machine": "SteveDesktop",
+      "load": 5.3,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.3,
+        "load1": 4.88,
+        "load15": 4.69,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796884168.287201,
+      "machine": "Archmagi",
+      "load": 11.82,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 11.82,
+        "load1": 9.83642578125,
+        "load15": 12.70361328125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796884168.287201,
+      "machine": "SteveDesktop",
+      "load": 3.03,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.03,
+        "load1": 2.97,
+        "load15": 3.62,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796884836.7698946,
+      "machine": "Archmagi",
+      "load": 18.80810546875,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.05,
+        "load1": 18.80810546875,
+        "load15": 12.25634765625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796884836.7698946,
+      "machine": "SteveDesktop",
+      "load": 3.84,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.54,
+        "load1": 3.84,
+        "load15": 3.63,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796885511.0497952,
+      "machine": "Archmagi",
+      "load": 17.255859375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 16.29,
+        "load1": 17.255859375,
+        "load15": 14.025390625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796885511.0497952,
+      "machine": "SteveDesktop",
+      "load": 4.9,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.93,
+        "load1": 4.9,
+        "load15": 3.74,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796886187.631071,
+      "machine": "Archmagi",
+      "load": 21.12744140625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.59,
+        "load1": 21.12744140625,
+        "load15": 15.49072265625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796886187.631071,
+      "machine": "SteveDesktop",
+      "load": 2.45,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.45,
+        "load1": 2.06,
+        "load15": 3.06,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796886887.0847104,
+      "machine": "Archmagi",
+      "load": 23.69677734375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 21.23,
+        "load1": 23.69677734375,
+        "load15": 18.83837890625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796886887.0847104,
+      "machine": "SteveDesktop",
+      "load": 3.89,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.89,
+        "load1": 3.46,
+        "load15": 3.6,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796887575.1955779,
+      "machine": "Archmagi",
+      "load": 14.34,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.34,
+        "load1": 12.38427734375,
+        "load15": 16.541015625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796887575.1955779,
+      "machine": "SteveDesktop",
+      "load": 6.0,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.54,
+        "load1": 6.0,
+        "load15": 4.67,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796888251.752407,
+      "machine": "Archmagi",
+      "load": 15.990234375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.54,
+        "load1": 15.990234375,
+        "load15": 16.01220703125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796888251.752407,
+      "machine": "SteveDesktop",
+      "load": 5.63,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.3,
+        "load1": 5.63,
+        "load15": 4.99,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796888937.412198,
+      "machine": "Archmagi",
+      "load": 16.66259765625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 16.42,
+        "load1": 16.66259765625,
+        "load15": 16.525390625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796888937.412198,
+      "machine": "SteveDesktop",
+      "load": 9.06,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.06,
+        "load1": 6.59,
+        "load15": 7.61,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796889627.133433,
+      "machine": "Archmagi",
+      "load": 17.75732421875,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 16.47,
+        "load1": 17.75732421875,
+        "load15": 16.3642578125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796889627.133433,
+      "machine": "SteveDesktop",
+      "load": 5.13,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.13,
+        "load1": 4.89,
+        "load15": 5.93,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796890333.0031288,
+      "machine": "Archmagi",
+      "load": 22.28369140625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 20.62,
+        "load1": 22.28369140625,
+        "load15": 19.04296875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796890333.0031288,
+      "machine": "SteveDesktop",
+      "load": 26.04,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 21.16,
+        "load1": 26.04,
+        "load15": 14.26,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796891016.4225848,
+      "machine": "Archmagi",
+      "load": 19.40087890625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.35,
+        "load1": 19.40087890625,
+        "load15": 17.97119140625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796891016.4225848,
+      "machine": "SteveDesktop",
+      "load": 9.64,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.64,
+        "load1": 8.65,
+        "load15": 11.77,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796891697.8441484,
+      "machine": "Archmagi",
+      "load": 13.85,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.85,
+        "load1": 13.6171875,
+        "load15": 16.1767578125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796891697.8441484,
+      "machine": "SteveDesktop",
+      "load": 6.89,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.89,
+        "load1": 6.23,
+        "load15": 9.18,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796892461.1779532,
+      "machine": "Archmagi",
+      "load": 15.49,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.49,
+        "load1": 13.24072265625,
+        "load15": 16.75244140625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796892461.1779532,
+      "machine": "SteveDesktop",
+      "load": 5.26,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.26,
+        "load1": 3.33,
+        "load15": 7.05,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796893277.94236,
+      "machine": "Archmagi",
+      "load": 15.78,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.78,
+        "load1": 13.8046875,
+        "load15": 16.181640625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796893277.94236,
+      "machine": "SteveDesktop",
+      "load": 4.49,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.13,
+        "load1": 4.49,
+        "load15": 5.3,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796893954.7228913,
+      "machine": "Archmagi",
+      "load": 21.83544921875,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.44,
+        "load1": 21.83544921875,
+        "load15": 16.18701171875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796893954.7228913,
+      "machine": "SteveDesktop",
+      "load": 9.0,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.33,
+        "load1": 9.0,
+        "load15": 6.3,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796894630.5154715,
+      "machine": "Archmagi",
+      "load": 12.62,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 12.62,
+        "load1": 10.3203125,
+        "load15": 14.73779296875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796894630.5154715,
+      "machine": "SteveDesktop",
+      "load": 9.14,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 8.27,
+        "load1": 9.14,
+        "load15": 7.36,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796895307.4382648,
+      "machine": "Archmagi",
+      "load": 14.74853515625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.21,
+        "load1": 14.74853515625,
+        "load15": 14.41455078125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796895307.4382648,
+      "machine": "SteveDesktop",
+      "load": 6.01,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.01,
+        "load1": 4.8,
+        "load15": 6.75,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796895985.913051,
+      "machine": "Archmagi",
+      "load": 21.56005859375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 16.87,
+        "load1": 21.56005859375,
+        "load15": 14.96533203125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796895985.913051,
+      "machine": "SteveDesktop",
+      "load": 7.48,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.48,
+        "load1": 5.94,
+        "load15": 7.63,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796896662.5559587,
+      "machine": "Archmagi",
+      "load": 15.08642578125,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.97,
+        "load1": 15.08642578125,
+        "load15": 14.42724609375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796896662.5559587,
+      "machine": "SteveDesktop",
+      "load": 4.34,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.34,
+        "load1": 4.21,
+        "load15": 5.8,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796897346.5660198,
+      "machine": "Archmagi",
+      "load": 15.57,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.57,
+        "load1": 13.9130859375,
+        "load15": 15.46728515625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796897346.5660198,
+      "machine": "SteveDesktop",
+      "load": 4.17,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.17,
+        "load1": 3.81,
+        "load15": 4.94,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796898031.666029,
+      "machine": "Archmagi",
+      "load": 14.59,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.59,
+        "load1": 11.05615234375,
+        "load15": 15.33349609375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796898031.666029,
+      "machine": "SteveDesktop",
+      "load": 7.1,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.69,
+        "load1": 7.1,
+        "load15": 5.16,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796898721.146639,
+      "machine": "Archmagi",
+      "load": 20.93505859375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.31,
+        "load1": 20.93505859375,
+        "load15": 15.98095703125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796898721.146639,
+      "machine": "SteveDesktop",
+      "load": 17.26,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 12.83,
+        "load1": 17.26,
+        "load15": 8.79,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796899407.0362535,
+      "machine": "Archmagi",
+      "load": 15.01,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.01,
+        "load1": 14.73095703125,
+        "load15": 15.43701171875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796899407.0362535,
+      "machine": "SteveDesktop",
+      "load": 9.22,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.22,
+        "load1": 6.62,
+        "load15": 9.49,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796900084.897599,
+      "machine": "Archmagi",
+      "load": 11.96,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 11.96,
+        "load1": 11.4580078125,
+        "load15": 13.70263671875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796900084.897599,
+      "machine": "SteveDesktop",
+      "load": 4.44,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.44,
+        "load1": 3.17,
+        "load15": 6.66,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796900825.1558633,
+      "machine": "Archmagi",
+      "load": 32.31,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 32.31,
+        "load1": 29.0595703125,
+        "load15": 23.94140625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796900825.1558633,
+      "machine": "SteveDesktop",
+      "load": 7.36,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.01,
+        "load1": 7.36,
+        "load15": 4.77,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796901639.3497415,
+      "machine": "Archmagi",
+      "load": 26.44384765625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 24.37,
+        "load1": 26.44384765625,
+        "load15": 24.53857421875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796901639.3497415,
+      "machine": "SteveDesktop",
+      "load": 4.03,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.03,
+        "load1": 3.43,
+        "load15": 4.33,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796902394.2060022,
+      "machine": "Archmagi",
+      "load": 19.85,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 19.85,
+        "load1": 17.2158203125,
+        "load15": 22.57958984375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796902394.2060022,
+      "machine": "SteveDesktop",
+      "load": 6.62,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.62,
+        "load1": 5.35,
+        "load15": 5.77,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796903120.2788248,
+      "machine": "Archmagi",
+      "load": 22.82,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 22.82,
+        "load1": 14.09765625,
+        "load15": 24.1171875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796903120.2788248,
+      "machine": "SteveDesktop",
+      "load": 4.55,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.25,
+        "load1": 4.55,
+        "load15": 4.73,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796903802.9685798,
+      "machine": "Archmagi",
+      "load": 18.4,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 18.4,
+        "load1": 18.38623046875,
+        "load15": 20.3544921875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796903802.9685798,
+      "machine": "SteveDesktop",
+      "load": 8.33,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.63,
+        "load1": 8.33,
+        "load15": 5.14,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796904485.8334591,
+      "machine": "Archmagi",
+      "load": 14.58,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.58,
+        "load1": 11.173828125,
+        "load15": 17.82177734375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796904485.8334591,
+      "machine": "SteveDesktop",
+      "load": 5.48,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.31,
+        "load1": 5.48,
+        "load15": 5.26,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796905171.796177,
+      "machine": "Archmagi",
+      "load": 13.95,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.95,
+        "load1": 9.0693359375,
+        "load15": 16.51025390625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796905171.796177,
+      "machine": "SteveDesktop",
+      "load": 4.83,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.83,
+        "load1": 3.92,
+        "load15": 5.16,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796905846.5781448,
+      "machine": "Archmagi",
+      "load": 13.59,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.59,
+        "load1": 12.666015625,
+        "load15": 14.9248046875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796905846.5781448,
+      "machine": "SteveDesktop",
+      "load": 6.11,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.13,
+        "load1": 6.11,
+        "load15": 5.09,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796906514.678487,
+      "machine": "Archmagi",
+      "load": 18.7646484375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.15,
+        "load1": 18.7646484375,
+        "load15": 14.0966796875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796906514.678487,
+      "machine": "SteveDesktop",
+      "load": 4.5,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.65,
+        "load1": 4.5,
+        "load15": 4.1,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796907200.7348306,
+      "machine": "Archmagi",
+      "load": 18.6025390625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.74,
+        "load1": 18.6025390625,
+        "load15": 14.939453125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796907200.7348306,
+      "machine": "SteveDesktop",
+      "load": 6.93,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.36,
+        "load1": 6.93,
+        "load15": 4.64,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796907871.7640796,
+      "machine": "Archmagi",
+      "load": 12.0,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 12.0,
+        "load1": 9.27001953125,
+        "load15": 13.94287109375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796907871.7640796,
+      "machine": "SteveDesktop",
+      "load": 9.85,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.2,
+        "load1": 9.85,
+        "load15": 5.84,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796908550.7913795,
+      "machine": "Archmagi",
+      "load": 16.24,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 16.24,
+        "load1": 14.73876953125,
+        "load15": 14.88232421875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796908550.7913795,
+      "machine": "SteveDesktop",
+      "load": 5.7,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.96,
+        "load1": 5.7,
+        "load15": 5.13,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796909214.358894,
+      "machine": "Archmagi",
+      "load": 9.62,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.62,
+        "load1": 9.45703125,
+        "load15": 12.0947265625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796909214.358894,
+      "machine": "SteveDesktop",
+      "load": 7.71,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.63,
+        "load1": 7.71,
+        "load15": 5.73,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796909899.9090455,
+      "machine": "Archmagi",
+      "load": 9.84,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.84,
+        "load1": 9.78125,
+        "load15": 11.556640625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796909899.9090455,
+      "machine": "SteveDesktop",
+      "load": 5.54,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.54,
+        "load1": 5.36,
+        "load15": 5.62,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796910574.9333704,
+      "machine": "Archmagi",
+      "load": 11.34,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 11.34,
+        "load1": 9.453125,
+        "load15": 11.6201171875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796910574.9333704,
+      "machine": "SteveDesktop",
+      "load": 5.67,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.67,
+        "load1": 5.59,
+        "load15": 5.67,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796911239.344197,
+      "machine": "Archmagi",
+      "load": 9.59,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 9.59,
+        "load1": 7.904296875,
+        "load15": 11.0234375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796911239.344197,
+      "machine": "SteveDesktop",
+      "load": 5.07,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.07,
+        "load1": 4.76,
+        "load15": 5.27,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796911913.7605245,
+      "machine": "Archmagi",
+      "load": 12.82,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 12.82,
+        "load1": 11.408203125,
+        "load15": 12.64892578125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796911913.7605245,
+      "machine": "SteveDesktop",
+      "load": 7.54,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 6.71,
+        "load1": 7.54,
+        "load15": 5.88,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796912601.0274065,
+      "machine": "Archmagi",
+      "load": 19.0966796875,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.76,
+        "load1": 19.0966796875,
+        "load15": 14.376953125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796912601.0274065,
+      "machine": "SteveDesktop",
+      "load": 5.02,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.02,
+        "load1": 3.35,
+        "load15": 5.41,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796913316.1147873,
+      "machine": "Archmagi",
+      "load": 24.28,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 24.28,
+        "load1": 21.54443359375,
+        "load15": 19.28369140625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796913316.1147873,
+      "machine": "SteveDesktop",
+      "load": 2.13,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.13,
+        "load1": 1.88,
+        "load15": 3.57,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796913505.0,
+      "machine": "Archmagi",
+      "load": 17.9,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:21",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796913797.0,
+      "machine": "Archmagi",
+      "load": 19.7,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:23",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796913936.0,
+      "machine": "Archmagi",
+      "load": 21.5,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:24",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796914011.73543,
+      "machine": "Archmagi",
+      "load": 17.73,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.73,
+        "load1": 15.49853515625,
+        "load15": 17.60009765625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796914011.73543,
+      "machine": "SteveDesktop",
+      "load": 2.83,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.83,
+        "load1": 1.9,
+        "load15": 3.45,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796914074.0,
+      "machine": "Archmagi",
+      "load": 18.1,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:25",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796914211.0,
+      "machine": "Archmagi",
+      "load": 25.4,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:26",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796914346.0,
+      "machine": "Archmagi",
+      "load": 17.8,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:27",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796914698.0846713,
+      "machine": "Archmagi",
+      "load": 15.6,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.6,
+        "load1": 13.4482421875,
+        "load15": 16.90625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796914698.0846713,
+      "machine": "SteveDesktop",
+      "load": 3.2,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.14,
+        "load1": 3.2,
+        "load15": 3.42,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796915390.7161033,
+      "machine": "Archmagi",
+      "load": 12.69,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 12.69,
+        "load1": 10.41455078125,
+        "load15": 14.537109375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796915390.7161033,
+      "machine": "SteveDesktop",
+      "load": 3.31,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.29,
+        "load1": 3.31,
+        "load15": 2.61,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796916072.357991,
+      "machine": "Archmagi",
+      "load": 18.01318359375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.93,
+        "load1": 18.01318359375,
+        "load15": 13.99658203125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796916072.357991,
+      "machine": "SteveDesktop",
+      "load": 2.92,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.41,
+        "load1": 2.92,
+        "load15": 2.48,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796916765.9099324,
+      "machine": "Archmagi",
+      "load": 15.37,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.37,
+        "load1": 14.6552734375,
+        "load15": 15.34912109375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796916765.9099324,
+      "machine": "SteveDesktop",
+      "load": 2.41,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 2.41,
+        "load1": 0.8,
+        "load15": 2.73,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796917487.5410247,
+      "machine": "Archmagi",
+      "load": 16.09,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 16.09,
+        "load1": 12.93994140625,
+        "load15": 16.5185546875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796917487.5410247,
+      "machine": "SteveDesktop",
+      "load": 9.49,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.09,
+        "load1": 9.49,
+        "load15": 3.63,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796918177.0986779,
+      "machine": "Archmagi",
+      "load": 15.54,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.54,
+        "load1": 13.45361328125,
+        "load15": 15.58642578125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796918177.0986779,
+      "machine": "SteveDesktop",
+      "load": 4.89,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.89,
+        "load1": 3.58,
+        "load15": 4.53,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796918879.3676906,
+      "machine": "Archmagi",
+      "load": 17.22,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.22,
+        "load1": 16.15234375,
+        "load15": 16.64111328125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796918879.3676906,
+      "machine": "SteveDesktop",
+      "load": 3.31,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.31,
+        "load1": 2.79,
+        "load15": 4.07,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796919571.556927,
+      "machine": "Archmagi",
+      "load": 14.3,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 14.3,
+        "load1": 10.38232421875,
+        "load15": 16.1669921875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796919571.556927,
+      "machine": "SteveDesktop",
+      "load": 6.68,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.98,
+        "load1": 6.68,
+        "load15": 4.9,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796920259.9137719,
+      "machine": "Archmagi",
+      "load": 16.76,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 16.76,
+        "load1": 15.73291015625,
+        "load15": 16.45166015625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796920259.9137719,
+      "machine": "SteveDesktop",
+      "load": 7.57,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.57,
+        "load1": 4.56,
+        "load15": 6.9,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796920939.5794134,
+      "machine": "Archmagi",
+      "load": 15.984375,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 13.79,
+        "load1": 15.984375,
+        "load15": 14.8427734375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796920939.5794134,
+      "machine": "SteveDesktop",
+      "load": 3.93,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.93,
+        "load1": 3.42,
+        "load15": 5.2,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796921649.8672297,
+      "machine": "Archmagi",
+      "load": 15.61,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.61,
+        "load1": 14.15966796875,
+        "load15": 16.05810546875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796921649.8672297,
+      "machine": "SteveDesktop",
+      "load": 1.67,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 1.67,
+        "load1": 1.3,
+        "load15": 3.32,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796921781.0,
+      "machine": "Archmagi",
+      "load": 18.1,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:40",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796921885.0,
+      "machine": "Archmagi",
+      "load": 23.8,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:41",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796922042.0,
+      "machine": "Archmagi",
+      "load": 21.9,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:42",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796922189.0,
+      "machine": "Archmagi",
+      "load": 18.1,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:43",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796922350.0,
+      "machine": "Archmagi",
+      "load": 22.1,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:45",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796922353.1251285,
+      "machine": "Archmagi",
+      "load": 21.97119140625,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 18.51,
+        "load1": 21.97119140625,
+        "load15": 17.80615234375,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796922353.1251285,
+      "machine": "SteveDesktop",
+      "load": 6.01,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 4.7,
+        "load1": 6.01,
+        "load15": 3.94,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796922504.0,
+      "machine": "Archmagi",
+      "load": 21.2,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:46",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796922670.0,
+      "machine": "Archmagi",
+      "load": 20.3,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:47",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796923076.7948995,
+      "machine": "Archmagi",
+      "load": 24.49,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 24.49,
+        "load1": 23.74609375,
+        "load15": 21.44091796875,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796923076.7948995,
+      "machine": "SteveDesktop",
+      "load": 6.23,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 5.61,
+        "load1": 6.23,
+        "load15": 4.85,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796923807.3225422,
+      "machine": "Archmagi",
+      "load": 19.22,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 19.22,
+        "load1": 17.109375,
+        "load15": 20.869140625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796923807.3225422,
+      "machine": "SteveDesktop",
+      "load": 8.3,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 8.3,
+        "load1": 4.79,
+        "load15": 7.3,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796924522.0,
+      "machine": "Archmagi",
+      "load": 17.6,
+      "line": 17.5,
+      "source": "Archmagi:/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl:48",
+      "reading": "judge refusal"
+    },
+    {
+      "at": 1796924524.1133966,
+      "machine": "Archmagi",
+      "load": 21.69580078125,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 17.75,
+        "load1": 21.69580078125,
+        "load15": 19.3828125,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796924524.1133966,
+      "machine": "SteveDesktop",
+      "load": 7.08,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 7.08,
+        "load1": 6.13,
+        "load15": 7.27,
+        "cores": 18
+      }
+    },
+    {
+      "at": 1796925217.376088,
+      "machine": "Archmagi",
+      "load": 17.30078125,
+      "line": 17.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 15.28,
+        "load1": 17.30078125,
+        "load15": 17.1259765625,
+        "cores": 14
+      }
+    },
+    {
+      "at": 1796925217.376088,
+      "machine": "SteveDesktop",
+      "load": 3.36,
+      "line": 22.5,
+      "source": "Archmagi:/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/disk.jsonl",
+      "reading": {
+        "load5": 3.36,
+        "load1": 2.45,
+        "load15": 4.99,
+        "cores": 18
+      }
+    }
+  ],
+  "gaps": [
+    "Start time is the latest known request time for journalled starts; earlier denied requests are not journalled.",
+    "Review loop records have unit start seconds in filenames; scans are modelled independent, although the loop can also take close-gating fresh reads.",
+    "Recorded loads are exogenous. Counterfactual CPU consumption, completion times, account samples at each request and freeze load relief are not measured.",
+    "Each load sample offers one admission opportunity per machine; the replay compares order, not throughput.",
+    "Observed review durations can be shifted to modeled starts for cgroup-effect diagnostics; the diagnostic does not change recorded loads or predict provider survival."
+  ],
+  "judge_refusals": [
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 21,
+      "at": "2026-12-10T14:38:25Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 17.9 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 22,
+      "at": "2026-12-10T14:40:52Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 23,
+      "at": "2026-12-10T14:43:17Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 19.7 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 24,
+      "at": "2026-12-10T14:45:36Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 21.5 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 25,
+      "at": "2026-12-10T14:47:54Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 18.1 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 26,
+      "at": "2026-12-10T14:50:11Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 25.4 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 27,
+      "at": "2026-12-10T14:52:26Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 17.8 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 28,
+      "at": "2026-12-10T14:54:41Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 29,
+      "at": "2026-12-10T14:57:03Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 30,
+      "at": "2026-12-10T14:59:14Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 31,
+      "at": "2026-12-10T15:42:41Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 40,
+      "at": "2026-12-10T16:56:21Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 18.1 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 41,
+      "at": "2026-12-10T16:58:05Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 23.8 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 42,
+      "at": "2026-12-10T17:00:42Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 21.9 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 43,
+      "at": "2026-12-10T17:03:09Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 18.1 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 45,
+      "at": "2026-12-10T17:05:50Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 22.1 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 46,
+      "at": "2026-12-10T17:08:24Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 21.2 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 47,
+      "at": "2026-12-10T17:11:10Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 20.3 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "look_kind": "live_game"
+    },
+    {
+      "source": "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det/design/concepts/GimmeSomeSlack/version/judge_looks/verdicts.jsonl",
+      "line": 48,
+      "at": "2026-12-10T17:42:02Z",
+      "why": "pinned machine Archmagi is closed: Archmagi: load average 17.6 on 14 cores is at or over the machine's line of 17.5 (1.25 per core)",
+      "unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796923109",
+      "look_kind": "live_game"
+    }
+  ],
+  "proposal": {
+    "enabled": true,
+    "c_share": 0.88,
+    "d_share": 0.79,
+    "e_share": 0.58,
+    "freeze_wait_s": 300
+  },
+  "proposal_basis": {
+    "method": "C/D/E at the upper/median/lower quartile of load-to-line in machine-open Archmagi disk samples, rounded down to a hundredth",
+    "open_samples": 66,
+    "quartiles": [
+      0.5824938616071428,
+      0.7905714285714285,
+      0.8892857142857142
+    ],
+    "freeze_wait_basis": "Five minutes spans two of the recorded judge retry intervals (median near 140 seconds); tests reject freezing on the first short load refusal. Freeze relief and provider survival remain unmeasured.",
+    "judge_retry_median_s": 146.0
+  }
+}

@@ -4155,6 +4155,21 @@ def prepare_clone(role, runner=subprocess.run, level=None):
     return {"refused": None, "lv": lv}
 
 
+def waiting_route(role):
+    """A scheduled role's new process joins the same order as hand launches and ticket lanes."""
+    import waiting_starts as WS
+    if not WS.policy().get('enabled'): return None
+    import work_router as WR
+    import machine_route as MR
+    design=str(role.get('name') or '').lower().startswith('designer')
+    mod=role.get('mod') or (os.path.basename(os.path.normpath(role['concept'])) if role.get('concept') else None)
+    return WR.route_start(dict(item='role:'+str(role.get('name'))+':'+str(mod or ''),
+        kind='design' if design else 'build', family='role', role=role.get('name'),
+        work='design' if design else 'pipeline', mod=mod,
+        stage='designer' if design else None, needs='offline', model=role.get('model'), keep_model=True,
+        provider_order=role.get('runner','claude'), pins={'machine':MR.this_machine()}),binds=True)
+
+
 def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
     """-> (ok, out, run-record fields). Starts the transient unit and returns at once. ok False only when
     systemd-run itself said no; a raise (a timeout) leaves the caller's run record in place, since the unit may be up.
@@ -4162,6 +4177,9 @@ def launch(role, unit, msg, root, claude, runner=subprocess.run, level=None):
     A role clone is levelled first (role_clones.level; a test's fake runner gets none unless it passes `level`): a
     stranded ledger-only commit is landed and the launch goes on; any other is refused `STRANDED:` with its fix line,
     before a unit or a run record exists (RIMMANDRAKE_LAND_STRANDED_ROLE_COMMIT_OPERATIONS_DEAD_FOUR_HOURS)."""
+    route = waiting_route(role)
+    if route is not None and not route.get("provider"):
+        return False, "REFUSED by control: work router: " + str(route.get("why")), {}
     out, err = run_paths(root, unit)
     prep = role.get("_prepared") or prepare_clone(role, runner=runner, level=level)
     if prep.get("refused"):

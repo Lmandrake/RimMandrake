@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Behaviour checks for the who-starts-next boundary; all clocks, loads, stores and effects are offline."""
+import json
+import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import copy
+from datetime import datetime,timezone
+import os
+import waiting_starts as W
+import work_router as R
+
+P=dict(enabled=True,c_share=.8,d_share=.6,e_share=.4,freeze_wait_s=300)
+
+
+def offer(item='review', cls='E', kind=None, **kw):
+    impacts={'A':{'live_holders':['builder']},'B':{'blocked_mods':['FlowWorks','GimmeSomeSlack']},
+             'C':{'mod_stage':'FlowWorks'},'D':{'design_only':True},'E':{'independent':True}}
+    return dict(item=item,kind=kind or {'A':'judge','B':'repair','C':'build','D':'design','E':'review'}[cls],
+                impact=impacts[cls],needs='offline',provider_order='claude',pins={'machine':'Archmagi'},**kw)
+
+
+def snap(at=1000,load=1,offers=()):
+    d=Replay.snapshot(at,dict(machine='Archmagi',load=load,line=17.5),list(offers),P)
+    d.update(readiness_blocks={},stages_left={})
+    return d
+
+
+def route(o,s): return R._route_offer(o,s,marks=[],reservations=[])
+import waiting_replay as Replay
+
+
+check=unittest.TestCase()
+
+def t_dec10_judge_precedes_later_reviews():
+    """dec10_judge_precedes_later_reviews: a staged game's judge wins before each later independent review."""
+    fixture=json.loads(Replay.FIXTURE.read_text())
+    result=Replay.replay(fixture,fixture['proposal'])
+    check.assertTrue(result['acceptance'],result)
+
+def t_facts_decide_class():
+    """facts_decide_class: dependency evidence outranks provider, lane and the job's title."""
+    for cls in 'ABCDE':
+        for provider in ('claude','codex','gemini'):
+            o=offer(cls,cls);o['provider_order']=provider
+            check.assertEqual(W.rank(o,snap())['rank'],cls)
+    live=snap();live['runs']=[dict(unit='driver',mod='GimmeSomeSlack',builder=True)]
+    j=dict(item='look',kind='judge',mod='GimmeSomeSlack')
+    check.assertEqual(W.rank(W.project(j,live),live)['rank'],'A')
+    live['readiness_blocks']={'FlowWorks':['repair'],'GimmeSomeSlack':['repair']}
+    b=W.project(dict(item='repair',kind='repair'),live)
+    check.assertEqual(W.rank(b,live)['rank'],'B')
+    check.assertEqual(len(b['impact']['blocked_mods']),2)
+    d=W.project(dict(j,work='design',stage='coverage'),live)
+    check.assertEqual(W.rank(d,live)['rank'],'D')
+    r=W.project(dict(item='scan',kind='review',is_review=True),live)
+    check.assertEqual(W.rank(r,live)['rank'],'E')
+
+def t_unread_is_c():
+    """unread_is_c: partial facts do not silently grant independent-review priority or freeze eligibility."""
+    for cls in 'ABCDE':
+        o=offer(cls,cls);o['impact']['unread']=['readiness page refused']
+        r=W.rank(o,snap());check.assertEqual(r['rank'],'C');check.assertIn('readiness page refused',r['rank_why'])
+    check.assertEqual(W.rank({'item':'read','read_only':True},snap())['rank'],'C')
+    s=snap();s['readiness_blocks']=None
+    check.assertEqual(W.rank(W.project(dict(item='scan',is_review=True),s),s)['rank'],'C')
+
+def t_fresh_read_inherits_fix():
+    """fresh_read_inherits_fix: a close-gating read carries its fix's dependencies, never an independent scan label."""
+    for cls in 'ABCDE':
+        r=dict(item='close',kind='fresh_reader',fix_kind='repair',fix_impact=offer(cls,cls)['impact'])
+        got=W.rank(r,snap());check.assertEqual(got['rank'],cls);check.assertEqual(got['rank_kind'],'repair')
+    live=snap();live['runs']=[dict(unit='driver',mod='FlowWorks',builder=True)]
+    r=W.project(dict(item='close',kind='fresh_reader',mod='FlowWorks'),live)
+    check.assertEqual(W.rank(r,live)['rank'],'A')
+
+def t_one_order_all_lanes():
+    """one_order_all_lanes: rank, kind, remaining stages and first wait win across lane timer arrival orders."""
+    jobs=[offer('review','E'),offer('design','D'),offer('build','C'),offer('repair','B'),offer('judge','A')]
+    s=snap(offers=jobs)
+    check.assertEqual([r['item'] for r in R.plan(s)],['judge','repair','build','design','review'])
+    jobs=[offer('old','C','build',first_at=0),offer('near','C','build',first_at=9),offer('judge','C','judge',first_at=99)]
+    jobs[0]['impact']['stages_left']=5;jobs[1]['impact']['stages_left']=1
+    check.assertEqual([r['item'] for r in R.plan(snap(offers=jobs))],['judge','near','old'])
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json';loaded=snap(load=25)
+        W.admit([offer('look','A')],loaded,route,P,path=path,effect=lambda *a:(True,''))
+        loaded=snap(at=1200,load=25)
+        W.admit([offer('look','A')],loaded,route,P,path=path,effect=lambda *a:(True,''))
+        row=W.read(path)['waiting']['look'];check.assertEqual(row['first_at'],1000);check.assertEqual(row['load_since'],1000)
+        loaded=snap(at=1400,load=10)
+        got=W.admit([offer('later','E')],loaded,route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNone(got['provider']);check.assertIn('look',got['why'])
+    # A judge behind an account leave line reserves no room on a different open provider.
+    j=offer('j','A');j['provider_order']='codex'
+    s=snap(offers=[offer('e','E'),j]);s['accounts']['codex']['left']=0
+    check.assertIsNotNone(next(r for r in R.plan(s) if r['item']=='e')['provider'])
+
+def t_lower_lines_are_stored():
+    """lower_lines_are_stored: the unset proposed numbers cannot enable the rule; changing a stored share changes admission."""
+    import control_settings as CS
+    import control as C
+    with TemporaryDirectory() as t:
+        db=str(Path(t)/'control.db');C.init(db);CS.seed_fixture_store(db,steps=['router-waiting-starts'])
+        check.assertFalse(CS.setting('router.waiting_starts',p=db))
+        check.assertIsNone(CS.setting('router.start_share_c',p=db))
+        with check.assertRaises(C.Refused): CS.set_values({'router.waiting_starts':True},'test unset values',p=db)
+        vals=dict(zip(W.KEYS,(True,.8,.6,.4,300)))
+        CS.set_values(vals,'offline measured proposal',p=db)
+        check.assertEqual(CS.setting('router.start_share_d',p=db),.6)
+        with check.assertRaises(C.Refused): CS.set_values({'router.start_share_e':.9},'invalid order',p=db)
+    for cls in 'CDE':
+        o=offer(cls,cls); share=P[cls.lower()+'_share']
+        check.assertIsNotNone(R.plan(snap(load=17.5*share-.01,offers=[o]))[0]['provider'])
+        check.assertIsNone(R.plan(snap(load=17.5*share,offers=[o]))[0]['provider'])
+    s=snap(load=12,offers=[offer('b','C')]);check.assertIsNotNone(R.plan(s)[0]['provider'])
+    s['waiting_policy']=dict(P,c_share=.65);check.assertIsNone(R.plan(s)[0]['provider'])
+
+def t_all_existing_stops_bind():
+    """all_existing_stops_bind: ranking never passes machine/account lines, disk floor, holds, stops, pins or lane caps."""
+    for cls in 'ABCDE':
+        for provider in ('claude','codex','gemini'):
+            req=offer('job',cls);req['provider_order']=provider
+            for brake in ('load','unread_load','account','disk','slot','hold','stop','pin'):
+                with check.subTest(cls=cls,provider=provider,brake=brake):
+                    s=snap();host=s['machines']['Archmagi'];holds={};stops={}
+                    if brake=='load': host.update(load=17.5,load_open=False,gemini_why='machine load')
+                    if brake=='unread_load': host['load']=None
+                    if brake=='account':
+                        for a in s['accounts'].values(): a['left']=a['line']
+                    if brake=='disk': host.update(disk_open=False,disk_why='disk floor')
+                    if brake=='slot':
+                        host.update(free_slots=0,gemini_why='Gemini slots full');s['lanes']['Codex']['slots']={'build':0,'review':0}
+                    r=dict(req,mod='FlowWorks',**({'work':'design'} if cls=='D' else {}))
+                    if brake=='hold': holds={'FlowWorks':'user hold'}
+                    if brake=='stop': stops='pipe stop'
+                    if brake=='pin': r['pins']={'machine':'absent'}
+                    with TemporaryDirectory() as t, patch.dict(os.environ,{'RM_WAITING_STARTS_STATE':str(Path(t)/'wait.json')}):
+                        got=R.route_start(r,snapshot=s,binds=True,holds=holds,stops=stops,game_lock={})
+                    check.assertIsNone(got.get('provider'),got)
+
+def t_freeze_only_e():
+    """freeze_only_e: freeze class E on the loaded machine, including Gemini/Codex cgroups, after the stored wait only."""
+    s=W.empty();s['waiting']['judge']=dict(offer('judge','A'),**W.rank(offer('judge','A'),{}),load_wait_machines=['Archmagi'],load_since=1000)
+    for cls in 'ABCDE':
+        s['running'][cls]=dict(W.rank(offer(cls,cls),{}),machine='Archmagi')
+    s['running']['other']=dict(s['running']['E'],machine='SteveDesktop')
+    # A close-gating fresh read of an E fix is never frozen as a review.
+    s['running']['reader']=dict(s['running']['E'],rank_kind='repair')
+    calls=[];effect=lambda *a:(calls.append(a) or True,'ok')
+    W.maintain(s,snap(at=1300,load=25),P,effect);check.assertEqual(calls,[])
+    W.maintain(s,snap(at=1301,load=25),P,effect)
+    check.assertEqual(calls,[('freeze','E','Archmagi')])
+    # A real operation is exactly systemctl --user freeze UNIT, including remote routing when needed.
+    from types import SimpleNamespace
+    with patch('machine_route.this_machine',return_value='Archmagi'),patch.object(W.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout='',stderr='')) as run:
+        W.systemctl('freeze','rm-gemini-review.service','Archmagi');check.assertEqual(run.call_args.args[0],['systemctl','--user','freeze','rm-gemini-review.service'])
+        W.systemctl('thaw','rm-codex-review.service','Archmagi');check.assertEqual(run.call_args.args[0],['systemctl','--user','thaw','rm-codex-review.service'])
+
+def t_thaw_when_room_returns():
+    """thaw_when_room_returns: only an owned freeze thaws below E's line with no waiting A/B; failed operations retry."""
+    s=W.empty();s['running']['review']=dict(machine='Archmagi',rank='E',rank_kind='review');s['frozen']['review']={'at':1000}
+    s['waiting']['judge']=dict(offer('judge','A'),rank='A')
+    calls=[];effect=lambda *a:(calls.append(a) or True,'ok')
+    W.maintain(s,snap(load=1),P,effect);check.assertEqual(calls,[])
+    s['waiting'].clear();W.maintain(s,snap(load=7),P,effect);check.assertEqual(calls,[])
+    W.maintain(s,snap(load=6),P,lambda *a:(False,'busy'));check.assertIn('review',s['frozen'])
+    W.maintain(s,snap(load=6),P,effect);check.assertEqual(calls,[('thaw','review','Archmagi')]);check.assertFalse(s['frozen'])
+
+def t_freeze_end_is_system_failure():
+    """freeze_end_is_system_failure: a timed-out Gemini/Codex frozen review gets a new attempt without a retry or trial."""
+    import route_journal as RJ
+    import failure_class as FC
+    import run_void as RV
+    for provider in ('gemini','codex'):
+        with TemporaryDirectory() as t:
+            p=Path(t)/'waiting.json';s=W.empty();s['frozen']['rm-review']={'at':1000};W.save(s,p)
+            rec=dict(unit='rm-review',state='sent',attempt='old',request={'provider':provider},voids=2,whole=True)
+            cst={'items':{'job':rec}};files=[]
+            with patch.object(RJ,'safe_record_end') as journal:
+                check.assertTrue(W.restart_frozen(cst,'job',rec,dict(outcome='hang guard'),{},1200,path=p,files=lambda *a:files.append(a)))
+            new=cst['items']['job'];check.assertNotIn('attempt',new);check.assertEqual(new['voids'],2);check.assertEqual(new['state'],'queued')
+            check.assertEqual(journal.call_args.kwargs['outcome'],RJ.OUTCOME_KILLED_SYSTEM)
+            with patch.object(W,'freeze_cause',return_value='system failure during review freeze'):
+                reading=FC.of_run(dict(unit='rm-review',status='finished',result='exit-code/1'))
+                check.assertFalse(reading.counts)
+            check.assertFalse(W.read(p)['frozen']);check.assertTrue(files)
+            # A provider timeout reported after thaw still belongs to the freeze, not to the job's work.
+            state=W.empty();state['exposed']={'rm-review':{'at':1000}};W.save(state,p)
+            check.assertIn('review freeze',W.freeze_cause('rm-review',path=p))
+            W.journal_end('rm-review',False,path=p)
+            check.assertIn('review freeze',W.freeze_cause('rm-review',path=p))
+
+def t_oldest_design_and_review_shown():
+    """oldest_design_and_review_shown: status includes each oldest wait's age and reason with no age promotion."""
+    s=W.empty()
+    for item,cls,at in [('old-design','D',100),('new-design','D',500),('old-review','E',0)]:
+        s['waiting'][item]=dict(offer(item,cls),rank=cls,first_at=at,why='machine load > start line')
+    line=W.status_line(now=1000,state=s)
+    check.assertIn('old-design, 15.0 min',line);check.assertIn('old-review, 16.7 min',line);check.assertIn('machine load > start line',line)
+    import maturation_now as MN
+    # Exercise the actual Markdown and HTML page integration using the existing page fixture.
+    with TemporaryDirectory() as t:
+        data=MN.gather(t,live=False);data['waiting_starts_line']=line
+        md,html=MN.build(data,datetime.fromtimestamp(1000,timezone.utc))
+        check.assertIn('old-design',md);check.assertIn('old-review',html);check.assertIn('machine load',html)
+    with patch.object(W,'read',side_effect=PermissionError('queue refused')):
+        check.assertIn('COULD NOT LOOK: queue refused',W.status_line())
+
+def t_switch_off_is_unchanged():
+    """switch_off_is_unchanged: the off planner keeps lane order and old load admission; pure plans cause no freezes."""
+    jobs=[offer('e','E'),offer('a','A')];s=snap(load=10,offers=jobs);s['waiting_policy']={'enabled':False}
+    with patch.object(W,'systemctl',side_effect=AssertionError('effect from pure plan')):
+        rows=R.plan(s)
+    check.assertEqual([r['item'] for r in rows],['e','a']);check.assertTrue(all(r['provider'] for r in rows))
+    check.assertTrue(all('rank' not in r for r in rows))
+    with TemporaryDirectory() as t:
+        p=Path(t)/'wait.json';state=W.empty();state['running']['review']=dict(machine='Archmagi',rank='E',rank_kind='review');state['frozen']['review']={'at':0};W.save(state,p)
+        calls=[];W.admit([],s,route,dict(enabled=False),path=p,effect=lambda *a:(calls.append(a) or True,'ok'))
+        check.assertEqual(calls,[('thaw','review','Archmagi')])
+
+def t_keeper_asks_the_router():
+    """one_order_all_lanes: the previously independent Gemini keeper now waits at the same router door."""
+    import outside_reviewer_keeper as K
+    from types import SimpleNamespace
+    def runner(args,**kw):
+        return SimpleNamespace(returncode=0,stdout='',stderr='')
+    with TemporaryDirectory() as t,patch.object(K,'plan',return_value=dict(at=1000,action='start',unit='rm-review',why='idle',healthy=True)):
+        launch=[]
+        rc,rec=K.tick(apply=True,state_dir=t,fx=dict(waiting_policy=P,runner=runner,route=lambda req:dict(provider=None,why='class A judge waiting'),launch=lambda *a:launch.append(a)),now=1000)
+        check.assertEqual(launch,[]);check.assertEqual(rec['status'],'waiting');check.assertEqual(rc,0)
+
+def t_designer_and_coverage_ask():
+    import role_launch as RL
+    import coverage_judge as CJ
+    with patch.object(W,'policy',return_value=P),patch.object(R,'route_start',return_value={'provider':None,'why':'waiting class A'}) as start:
+        role=dict(name='Designer',concept='design/concepts/Cauldron',model='opus')
+        check.assertIsNone(RL.waiting_route(role)['provider'])
+        req=start.call_args.args[0];check.assertEqual((req['kind'],req['work']),('design','design'))
+        check.assertIsNone(CJ.waiting_route('design/concepts/Cauldron')['provider'])
+        req=start.call_args.args[0];check.assertEqual((req['kind'],req['stage']),('judge','coverage'))
+        check.assertEqual(W.rank(W.project(req,snap()),snap())['rank'],'D')
+    with patch.object(CJ,'waiting_route',return_value={'provider':None,'why':'class A waits'}),patch.object(CJ,'default_runner',side_effect=AssertionError('started despite wait')):
+        reader=CJ.llm_reader('design/concepts/Cauldron','.', 'coverage-unit',charge=False)
+        check.assertIsNone(reader([]))
+    bundle=R.merge_bundle_offer('pipeline',[offer('e','E'),offer('a','A')])
+    check.assertEqual(W.rank(W.project(bundle,snap()),snap())['rank'],'A')
+
+
+def main():
+    t_dec10_judge_precedes_later_reviews()
+    t_facts_decide_class()
+    t_unread_is_c()
+    t_fresh_read_inherits_fix()
+    t_one_order_all_lanes()
+    t_lower_lines_are_stored()
+    t_all_existing_stops_bind()
+    t_freeze_only_e()
+    t_thaw_when_room_returns()
+    t_freeze_end_is_system_failure()
+    t_oldest_design_and_review_shown()
+    t_switch_off_is_unchanged()
+    t_keeper_asks_the_router()
+    t_designer_and_coverage_ask()
+    print('PASS: '+str(14))
+    return 0
+
+
+if __name__=='__main__': raise SystemExit(main())

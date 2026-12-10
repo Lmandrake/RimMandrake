@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-10-who-starts-next/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_waiting_starts.py"
+}

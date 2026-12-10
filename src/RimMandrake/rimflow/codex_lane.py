@@ -1540,6 +1540,9 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
                             clear_fn=fx.get("clear_alarm_fn"))
     result = rec.get("remote_result") if rec.get("host") else result_of(rec["job"])
     end = (rec.get("remote_end") or {}) if rec.get("host") else (fx.get("whole_unit_end") or unit_end)(rec["unit"])
+    import waiting_starts as WS
+    if WS.restart_frozen(cst, iid, rec, result, end, now, files=change_file_block):
+        return
     settle_and_climb(cst, iid, result, end, now, fx)
 
 

@@ -1558,10 +1558,15 @@ def dispatch_pipeline(now, errors):
 
 
 def gather(root, live=True):
+    import waiting_starts
     if live:
         with maturation_read_cache.reading():
-            return _gather(root, live)
-    return _gather(root, live)
+            data = _gather(root, live)
+        data["waiting_starts_line"] = waiting_starts.status_line()
+    else:
+        data = _gather(root, live)
+        data["waiting_starts_line"] = "Oldest waiting design and review: UNMEASURED (--no-live)"
+    return data
 
 
 def _page_build_provider():
@@ -2731,6 +2736,8 @@ def build(d, now):
     measured = "**Measured from disk %s.** Made by a program, no model, no tokens." % pac(now)
     title = "Maturation now"
     nm, tr = d.get("nonmod"), d.get("trend")
+    import waiting_starts
+    waiting_line = d.get("waiting_starts_line") or waiting_starts.status_line(now)
     note = unread_note(d)
     tail = "Everything behind these numbers: `%s\\%s.html`." % (NATIVE_OUT, DETAIL)
     sw = switch_line()
@@ -2741,6 +2748,7 @@ def build(d, now):
         parts_md += ["## " + MT.TITLE, "", MT.block(tr), ""]
     if nm:
         parts_md += ["## " + MNM.PANEL_TITLE, "", MNM.panel(nm), ""]
+    parts_md += [waiting_line, ""]
     parts_md += bundles_md(d)
     parts_md += offs_md(d)
     parts_md += monitor_md(d)
@@ -2754,6 +2762,7 @@ def build(d, now):
         body += ["<h2>%s</h2>" % esc(MT.TITLE), MT.block(tr)]
     if nm:
         body += ["<h2>%s</h2>" % esc(MNM.PANEL_TITLE), MNM.panel(nm)]
+    body.append("<p class='m'>" + esc(waiting_line) + "</p>")
     body.append(bundles_html(d))
     if offs_md(d):      # the "Switched off" block, as plain lines
         body.append("<h2>%s</h2>%s" % (esc(offs_md(d)[0][3:]), "".join("<div>%s</div>" % esc(x[2:]) for x in offs_md(d)[2:] if x)))

@@ -1,0 +1,22 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_waiting_starts.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/waiting_starts.py",
+    "src/RimMandrake/rimflow/waiting_replay.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/route_journal.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/run_void.py",
+    "src/RimMandrake/rimflow/role_launch.py",
+    "src/RimMandrake/rimflow/coverage_judge.py",
+    "src/RimMandrake/rimflow/outside_reviewer_keeper.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/failure_class.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "design/specs/2026-12-10-who-starts-next/boundary.md",
+    "design/specs/2026-12-10-who-starts-next/dec9-dec10.json",
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json"
+  ]
+}

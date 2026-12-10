@@ -1,0 +1,1440 @@
+{
+  "before": {
+    "schema": "waiting-starts/1",
+    "window": [
+      "2026-12-09T16:20:00-08:00",
+      "2026-12-10T10:00:00-08:00"
+    ],
+    "judge": "judge:GimmeSomeSlack:live_game",
+    "judge_start": null,
+    "judge_wait_s": null,
+    "acceptance": false,
+    "reviews_overtaking": [
+      "rm-gemini-outside-reviewer-1796913556",
+      "rm-gemini-outside-reviewer-1796914456",
+      "rm-gemini-outside-reviewer-1796915356",
+      "rm-gemini-outside-reviewer-1796916256",
+      "rm-gemini-outside-reviewer-1796917156",
+      "rm-gemini-outside-reviewer-1796918057",
+      "rm-gemini-outside-reviewer-1796919857",
+      "rm-gemini-outside-reviewer-1796920757",
+      "rm-gemini-outside-reviewer-1796922558"
+    ],
+    "reviews_postponed": 11,
+    "started": {
+      "rm-gemini-job-8298308b9e3a49729573e4f833fa3869": {
+        "at": 1796862374.772994,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-8684cbaa33154305aabe9a06eb2733e0": {
+        "at": 1796863041.6555314,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796864046": {
+        "at": 1796864348.5141122,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796864946": {
+        "at": 1796864992.7051864,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-287647b98acb48df8170d57ee990c697": {
+        "at": 1796865645.5066466,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796865846": {
+        "at": 1796866295.765836,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796866746": {
+        "at": 1796866945.5963159,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-75cfca302a0044778818c83c3178f6e4": {
+        "at": 1796867599.0433214,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796867646": {
+        "at": 1796868252.2534509,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796868547": {
+        "at": 1796868905.0214722,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796869447": {
+        "at": 1796869559.1799693,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-8f63be6adc584efdbacf0724cfa67d8b": {
+        "at": 1796870206.508206,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-fix-tip-check-red-03052ef8-1796869756": {
+        "at": 1796870206.508206,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796870347": {
+        "at": 1796870853.6680377,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796871247": {
+        "at": 1796871500.7701962,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796872148": {
+        "at": 1796872151.859423,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-4c90a0724b0944a19f539ad378826fd4": {
+        "at": 1796872812.028701,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-rescue-stuck-verified-pointe-1796872182": {
+        "at": 1796872812.028701,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796873048": {
+        "at": 1796873466.0154274,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-unify-known-fix-rule-text-no-1796873389": {
+        "at": 1796873466.0154274,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796873948": {
+        "at": 1796874125.5666971,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949": {
+        "at": 1796874789.0229144,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-mirror-status-pages-to-drive-1796873530": {
+        "at": 1796874789.0229144,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796874848": {
+        "at": 1796875442.05271,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-ops-maturation-mod-paused-fyeb-tquy-1796873618": {
+        "at": 1796875442.05271,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796875749": {
+        "at": 1796876100.3023753,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-give-stevedesktop-workers-th-1796874583": {
+        "at": 1796876100.3023753,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-route-tip-check-rescue-launc-1796876722": {
+        "at": 1796876780.1123853,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796876649": {
+        "at": 1796877448.800398,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796876867": {
+        "at": 1796878146.1632013,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796877549": {
+        "at": 1796878834.432139,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-remove-conductor-subagent-di-1796876936": {
+        "at": 1796878834.432139,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-restart-ignition-and-knockba-1796878818": {
+        "at": 1796879490.2907622,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796878449": {
+        "at": 1796880161.6270165,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-stop-second-run-taking-a-gam-1796878914": {
+        "at": 1796880161.6270165,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796879350": {
+        "at": 1796880824.044416,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-ops-maturation-mod-paused-fyeb-tquy-1796879153": {
+        "at": 1796880824.044416,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796881150": {
+        "at": 1796881485.6627634,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-open-archmagi-route-by-wsl-t-1796879736": {
+        "at": 1796881485.6627634,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796882051": {
+        "at": 1796882160.8797379,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-judge-wreck-roster-on-fresh-1796880223": {
+        "at": 1796882160.8797379,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-90763ec0ceb541139388c34d6d00bb18": {
+        "at": 1796882834.1747777,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-ops-ingame-visit-drive-dpof-1796881433": {
+        "at": 1796882834.1747777,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-settle-five-leftover-rule-li-1796875781": {
+        "at": 1796883511.1906936,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-drop-stale-green-only-ticket-1796882161": {
+        "at": 1796883511.1906936,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796883851": {
+        "at": 1796884168.287201,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796884751": {
+        "at": 1796885511.0497952,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-fix-remote-stop-says-nothing-1796885190": {
+        "at": 1796885511.0497952,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-ops-rimworld-version-off-restore-wzoj-1796886311": {
+        "at": 1796886887.0847104,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796885651": {
+        "at": 1796887575.1955779,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-build-pointer-ejects-break-f-1796886577": {
+        "at": 1796887575.1955779,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796887451": {
+        "at": 1796888251.752407,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-count-whole-claude-pool-in-m-1796886720": {
+        "at": 1796888251.752407,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-e184176ff1a34957bc22ecf621d97013": {
+        "at": 1796888937.412198,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-prove-work-desktop-whole-job-1796887465": {
+        "at": 1796888937.412198,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-hide-dead-stop-orders-from-s-1796887474": {
+        "at": 1796889627.133433,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-when-pyrelands-is-on-again-i-1796887545": {
+        "at": 1796891016.4225848,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796889252": {
+        "at": 1796891697.8441484,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-stop-selftest-filing-fixture-1796889513": {
+        "at": 1796891697.8441484,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796890152": {
+        "at": 1796892461.1779532,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-widen-back-views-drawn-narro-1796889953": {
+        "at": 1796892461.1779532,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796891952": {
+        "at": 1796893277.94236,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-verify-work-desktop-opus-sev-1796890043": {
+        "at": 1796893277.94236,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-two-excepts-that-hide-1796893297": {
+        "at": 1796893954.7228913,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796892852": {
+        "at": 1796894630.5154715,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796893752": {
+        "at": 1796895307.4382648,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-settings-kit-build-grey-switches-at-last-1796894726": {
+        "at": 1796895307.4382648,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796894653": {
+        "at": 1796896662.5559587,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796895553": {
+        "at": 1796897346.5660198,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-designer-loop-brakes-1796896765": {
+        "at": 1796897346.5660198,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796896453": {
+        "at": 1796898031.666029,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-ops-seat-clone-dirt-restore-vtlf-1796897678": {
+        "at": 1796898031.666029,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-hunt-cord-builder-fresh-diff-1796897973": {
+        "at": 1796898721.146639,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796897353": {
+        "at": 1796899407.0362535,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796898400": {
+        "at": 1796899407.0362535,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796898254": {
+        "at": 1796900084.897599,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-settle-overmeasure-against-b-1796898625": {
+        "at": 1796900084.897599,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-judge-look-stopped-by-1796902740": {
+        "at": 1796903120.2788248,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-diagnose-contagion-designer-1796902852": {
+        "at": 1796903802.9685798,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796899154": {
+        "at": 1796904485.8334591,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-repin-stage-three-when-stage-1796903390": {
+        "at": 1796904485.8334591,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796900054": {
+        "at": 1796905171.796177,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-confirm-directsun-offline-bu-1796904242": {
+        "at": 1796905171.796177,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796901854": {
+        "at": 1796905846.5781448,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-ignition-form-refusal-1796905118": {
+        "at": 1796905846.5781448,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796903655": {
+        "at": 1796907871.7640796,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-codex-job-7d30dbd0ab3a471ba8c1350191aa89b5": {
+        "at": 1796907871.7640796,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "ordered to Codex"
+      },
+      "rm-gemini-outside-reviewer-1796905455": {
+        "at": 1796908550.7913795,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796908205": {
+        "at": 1796908550.7913795,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796906355": {
+        "at": 1796909214.358894,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796907255": {
+        "at": 1796909899.9090455,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796908155": {
+        "at": 1796910574.9333704,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796909056": {
+        "at": 1796911239.344197,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796909956": {
+        "at": 1796911913.7605245,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796911756": {
+        "at": 1796914698.0846713,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796912656": {
+        "at": 1796915390.7161033,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796913556": {
+        "at": 1796916765.9099324,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-codex-job-49de3669a7d9420dbdefd10ba6b0b2fb": {
+        "at": 1796916765.9099324,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "ordered to Codex"
+      },
+      "rm-gemini-outside-reviewer-1796914456": {
+        "at": 1796917487.5410247,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796915356": {
+        "at": 1796918177.0986779,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-live-restore-rm-pool-room-1796917472": {
+        "at": 1796918177.0986779,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796916256": {
+        "at": 1796918879.3676906,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796917156": {
+        "at": 1796919571.556927,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796918057": {
+        "at": 1796920259.9137719,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796919857": {
+        "at": 1796920939.5794134,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796920757": {
+        "at": 1796921649.8672297,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-codex-job-74fcf35fb0f84e78939ada9a9ab88136": {
+        "at": 1796923076.7948995,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "ordered to Codex"
+      },
+      "rm-detached-bench-rimmandrake-let-a-judge-look-start-on-an-1796923094": {
+        "at": 1796923807.3225422,
+        "rank": null,
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796922558": {
+        "at": 1796925217.376088,
+        "rank": null,
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      }
+    },
+    "waiting": [
+      "rm-detached-bench-rimmandrake-prove-obs-report-on-a-kept-g-1796876331",
+      "rm-gemini-job-d9815dd724fb4095862b3f3d8df1adb9",
+      "rm-gemini-job-bd110bfbcafc4bc4bd9a7ed80cced5f3",
+      "rm-detached-bench-rimmandrake-renew-system-signin-before-d-1796880515",
+      "rm-gemini-job-5633de1db319402aadd218de406dd688",
+      "rm-detached-bench-propane-lake-mechanics-first-script-1-1796880815",
+      "rm-gemini-job-f7c1a04d66e243ef92936e326e33b53f",
+      "rm-detached-bench-rimmandrake-prove-donor-mutator-ports-lo-1796881472",
+      "rm-gemini-job-775082b99211488e9b7bbc057f8a5e6b",
+      "rm-detached-bench-explosive-plant-growth-1-1796884413",
+      "rm-gemini-job-b432c798ec8c46daa264184a30ea9c36",
+      "rm-detached-bench-scald-mechanics-1-1796885015",
+      "rm-gemini-job-4bd790ddec9b492fb401961250894a60",
+      "rm-gemini-job-55e80dedd84a40f3ba27c9bb04b250ff",
+      "rm-gemini-job-c53424d80f8b4038b510f79aa6b51085",
+      "rm-codex-job-9b417a889e28415e933507cc14df555c",
+      "rm-codex-job-ece6196eb86e492ba9f9cb38a6fdf670",
+      "rm-codex-job-7ae8703a42474c4d8b3fe65182b75ff0",
+      "rm-codex-job-bf78d15006a9400681ae7b91b749e59c",
+      "rm-gemini-job-5ac3e5dfa09c4f5c844f22608d3f85d3",
+      "rm-detached-bench-rimmandrake-drive-utilitycreatures-in-ga-1796891664",
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796893647",
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796897629",
+      "rm-gemini-job-dca5189d689b4442b167b304aef26f8f",
+      "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958",
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+      "rm-codex-job-876c35bdac2843b180b37a6396f64ad1",
+      "rm-codex-job-e18483df61494f20980aa5ae958c810e",
+      "rm-gemini-job-9bd404bf43cb43cfbd3e2e24cbc3562f",
+      "rm-gemini-job-6aeb54ce637640b996e7f5d96c862102",
+      "rm-gemini-job-4750868999b74e409ebeda2e1496e876",
+      "judge:GimmeSomeSlack:live_game",
+      "rm-gemini-job-5e0683bb42a24c67b619bc41fe108676",
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "rm-gemini-job-54d277c827d4463da5c18112073f3b93",
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796923109",
+      "rm-gemini-outside-reviewer-1796923458",
+      "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796925080"
+    ],
+    "gaps": [
+      "Start time is the latest known request time for journalled starts; earlier denied requests are not journalled.",
+      "Review loop records have unit start seconds in filenames; scans are modelled independent, although the loop can also take close-gating fresh reads.",
+      "Recorded loads are exogenous. Counterfactual CPU consumption, completion times, account samples at each request and freeze load relief are not measured.",
+      "Each load sample offers one admission opportunity per machine; the replay compares order, not throughput.",
+      "Observed review durations can be shifted to modeled starts for cgroup-effect diagnostics; the diagnostic does not change recorded loads or predict provider survival."
+    ],
+    "policy": {
+      "enabled": false
+    },
+    "freeze_diagnostic": null
+  },
+  "after": {
+    "schema": "waiting-starts/1",
+    "window": [
+      "2026-12-09T16:20:00-08:00",
+      "2026-12-10T10:00:00-08:00"
+    ],
+    "judge": "judge:GimmeSomeSlack:live_game",
+    "judge_start": 1796914698.0846713,
+    "judge_wait_s": 1193.0846712589264,
+    "acceptance": true,
+    "reviews_overtaking": [],
+    "reviews_postponed": 11,
+    "started": {
+      "rm-gemini-job-8298308b9e3a49729573e4f833fa3869": {
+        "at": 1796862374.772994,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-8684cbaa33154305aabe9a06eb2733e0": {
+        "at": 1796863701.830223,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796864046": {
+        "at": 1796864348.5141122,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796864946": {
+        "at": 1796864992.7051864,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-287647b98acb48df8170d57ee990c697": {
+        "at": 1796865645.5066466,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796865846": {
+        "at": 1796866295.765836,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-75cfca302a0044778818c83c3178f6e4": {
+        "at": 1796866945.5963159,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-8f63be6adc584efdbacf0724cfa67d8b": {
+        "at": 1796867599.0433214,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796866746": {
+        "at": 1796868252.2534509,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796867646": {
+        "at": 1796868905.0214722,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796868547": {
+        "at": 1796869559.1799693,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-outside-reviewer-1796869447": {
+        "at": 1796870206.508206,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-fix-tip-check-red-03052ef8-1796869756": {
+        "at": 1796870206.508206,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796870347": {
+        "at": 1796870853.6680377,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-gemini-job-4c90a0724b0944a19f539ad378826fd4": {
+        "at": 1796871500.7701962,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949": {
+        "at": 1796872812.028701,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-rescue-stuck-verified-pointe-1796872182": {
+        "at": 1796872812.028701,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796871247": {
+        "at": 1796873466.0154274,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-unify-known-fix-rule-text-no-1796873389": {
+        "at": 1796873466.0154274,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-outside-reviewer-1796872148": {
+        "at": 1796874789.0229144,
+        "rank": "E",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-mirror-status-pages-to-drive-1796873530": {
+        "at": 1796874789.0229144,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-90763ec0ceb541139388c34d6d00bb18": {
+        "at": 1796875442.05271,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-ops-maturation-mod-paused-fyeb-tquy-1796873618": {
+        "at": 1796875442.05271,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-settle-five-leftover-rule-li-1796875781": {
+        "at": 1796876100.3023753,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-give-stevedesktop-workers-th-1796874583": {
+        "at": 1796876100.3023753,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-route-tip-check-rescue-launc-1796876722": {
+        "at": 1796876780.1123853,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-e184176ff1a34957bc22ecf621d97013": {
+        "at": 1796877448.800398,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796876867": {
+        "at": 1796878146.1632013,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-remove-conductor-subagent-di-1796876936": {
+        "at": 1796878834.432139,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-restart-ignition-and-knockba-1796878818": {
+        "at": 1796879490.2907622,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-prove-obs-report-on-a-kept-g-1796876331": {
+        "at": 1796880161.6270165,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-stop-second-run-taking-a-gam-1796878914": {
+        "at": 1796880161.6270165,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-d9815dd724fb4095862b3f3d8df1adb9": {
+        "at": 1796880824.044416,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-ops-maturation-mod-paused-fyeb-tquy-1796879153": {
+        "at": 1796880824.044416,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-open-archmagi-route-by-wsl-t-1796879736": {
+        "at": 1796881485.6627634,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-bd110bfbcafc4bc4bd9a7ed80cced5f3": {
+        "at": 1796882160.8797379,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-judge-wreck-roster-on-fresh-1796880223": {
+        "at": 1796882160.8797379,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-renew-system-signin-before-d-1796880515": {
+        "at": 1796882834.1747777,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-ops-ingame-visit-drive-dpof-1796881433": {
+        "at": 1796882834.1747777,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-5633de1db319402aadd218de406dd688": {
+        "at": 1796883511.1906936,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-drop-stale-green-only-ticket-1796882161": {
+        "at": 1796883511.1906936,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-propane-lake-mechanics-first-script-1-1796880815": {
+        "at": 1796884168.287201,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-fix-remote-stop-says-nothing-1796885190": {
+        "at": 1796885511.0497952,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-ops-rimworld-version-off-restore-wzoj-1796886311": {
+        "at": 1796886887.0847104,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-f7c1a04d66e243ef92936e326e33b53f": {
+        "at": 1796887575.1955779,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-build-pointer-ejects-break-f-1796886577": {
+        "at": 1796887575.1955779,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-count-whole-claude-pool-in-m-1796886720": {
+        "at": 1796888251.752407,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-prove-work-desktop-whole-job-1796887465": {
+        "at": 1796888937.412198,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-hide-dead-stop-orders-from-s-1796887474": {
+        "at": 1796889627.133433,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-when-pyrelands-is-on-again-i-1796887545": {
+        "at": 1796891016.4225848,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-prove-donor-mutator-ports-lo-1796881472": {
+        "at": 1796891697.8441484,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-stop-selftest-filing-fixture-1796889513": {
+        "at": 1796891697.8441484,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-widen-back-views-drawn-narro-1796889953": {
+        "at": 1796892461.1779532,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-verify-work-desktop-opus-sev-1796890043": {
+        "at": 1796893277.94236,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-two-excepts-that-hide-1796893297": {
+        "at": 1796893954.7228913,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-775082b99211488e9b7bbc057f8a5e6b": {
+        "at": 1796894630.5154715,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-explosive-plant-growth-1-1796884413": {
+        "at": 1796895307.4382648,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-settings-kit-build-grey-switches-at-last-1796894726": {
+        "at": 1796895307.4382648,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-b432c798ec8c46daa264184a30ea9c36": {
+        "at": 1796896662.5559587,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-designer-loop-brakes-1796896765": {
+        "at": 1796897346.5660198,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-scald-mechanics-1-1796885015": {
+        "at": 1796898031.666029,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-ops-seat-clone-dirt-restore-vtlf-1796897678": {
+        "at": 1796898031.666029,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-hunt-cord-builder-fresh-diff-1796897973": {
+        "at": 1796898721.146639,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-4bd790ddec9b492fb401961250894a60": {
+        "at": 1796899407.0362535,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796898400": {
+        "at": 1796899407.0362535,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-55e80dedd84a40f3ba27c9bb04b250ff": {
+        "at": 1796900084.897599,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-settle-overmeasure-against-b-1796898625": {
+        "at": 1796900084.897599,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-repair-judge-look-stopped-by-1796902740": {
+        "at": 1796903120.2788248,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-diagnose-contagion-designer-1796902852": {
+        "at": 1796903802.9685798,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-c53424d80f8b4038b510f79aa6b51085": {
+        "at": 1796904485.8334591,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-repin-stage-three-when-stage-1796903390": {
+        "at": 1796904485.8334591,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-codex-job-9b417a889e28415e933507cc14df555c": {
+        "at": 1796905171.796177,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Codex"
+      },
+      "rm-detached-bench-rimmandrake-confirm-directsun-offline-bu-1796904242": {
+        "at": 1796905171.796177,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-codex-job-ece6196eb86e492ba9f9cb38a6fdf670": {
+        "at": 1796905846.5781448,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Codex"
+      },
+      "rm-detached-bench-rimmandrake-repair-ignition-form-refusal-1796905118": {
+        "at": 1796905846.5781448,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-codex-job-7ae8703a42474c4d8b3fe65182b75ff0": {
+        "at": 1796907871.7640796,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Codex"
+      },
+      "rm-codex-job-7d30dbd0ab3a471ba8c1350191aa89b5": {
+        "at": 1796907871.7640796,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "ordered to Codex"
+      },
+      "rm-detached-bench-rimmandrake-hunt-moat-colonist-stops-on-1796908205": {
+        "at": 1796908550.7913795,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-codex-job-bf78d15006a9400681ae7b91b749e59c": {
+        "at": 1796909214.358894,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Codex"
+      },
+      "rm-gemini-job-5ac3e5dfa09c4f5c844f22608d3f85d3": {
+        "at": 1796909899.9090455,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-drive-utilitycreatures-in-ga-1796891664": {
+        "at": 1796910574.9333704,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796893647": {
+        "at": 1796911239.344197,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796897629": {
+        "at": 1796911913.7605245,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "judge:GimmeSomeSlack:live_game": {
+        "at": 1796914698.0846713,
+        "rank": "A",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-gemini-job-dca5189d689b4442b167b304aef26f8f": {
+        "at": 1796915390.7161033,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "ordered to Gemini and this machine has room"
+      },
+      "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958": {
+        "at": 1796916765.9099324,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-codex-job-49de3669a7d9420dbdefd10ba6b0b2fb": {
+        "at": 1796916765.9099324,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "ordered to Codex"
+      },
+      "rm-detached-bench-live-restore-rm-pool-room-1796917472": {
+        "at": 1796918177.0986779,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900": {
+        "at": 1796919571.556927,
+        "rank": "C",
+        "machine": "Archmagi",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      },
+      "rm-codex-job-74fcf35fb0f84e78939ada9a9ab88136": {
+        "at": 1796923076.7948995,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "ordered to Codex"
+      },
+      "rm-detached-bench-rimmandrake-let-a-judge-look-start-on-an-1796923094": {
+        "at": 1796923807.3225422,
+        "rank": "C",
+        "machine": "SteveDesktop",
+        "why": "the host has a free Claude slot and its live plan account has room"
+      }
+    },
+    "waiting": [
+      "rm-gemini-outside-reviewer-1796873048",
+      "rm-gemini-outside-reviewer-1796873948",
+      "rm-gemini-outside-reviewer-1796874848",
+      "rm-gemini-outside-reviewer-1796875749",
+      "rm-gemini-outside-reviewer-1796876649",
+      "rm-gemini-outside-reviewer-1796877549",
+      "rm-gemini-outside-reviewer-1796878449",
+      "rm-gemini-outside-reviewer-1796879350",
+      "rm-gemini-outside-reviewer-1796881150",
+      "rm-gemini-outside-reviewer-1796882051",
+      "rm-gemini-outside-reviewer-1796883851",
+      "rm-gemini-outside-reviewer-1796884751",
+      "rm-gemini-outside-reviewer-1796885651",
+      "rm-gemini-outside-reviewer-1796887451",
+      "rm-gemini-outside-reviewer-1796889252",
+      "rm-gemini-outside-reviewer-1796890152",
+      "rm-gemini-outside-reviewer-1796891952",
+      "rm-gemini-outside-reviewer-1796892852",
+      "rm-gemini-outside-reviewer-1796893752",
+      "rm-gemini-outside-reviewer-1796894653",
+      "rm-gemini-outside-reviewer-1796895553",
+      "rm-gemini-outside-reviewer-1796896453",
+      "rm-gemini-outside-reviewer-1796897353",
+      "rm-gemini-outside-reviewer-1796898254",
+      "rm-gemini-outside-reviewer-1796899154",
+      "rm-gemini-outside-reviewer-1796900054",
+      "rm-gemini-outside-reviewer-1796901854",
+      "rm-gemini-outside-reviewer-1796903655",
+      "rm-gemini-outside-reviewer-1796905455",
+      "rm-gemini-outside-reviewer-1796906355",
+      "rm-codex-job-876c35bdac2843b180b37a6396f64ad1",
+      "rm-gemini-outside-reviewer-1796907255",
+      "rm-codex-job-e18483df61494f20980aa5ae958c810e",
+      "rm-gemini-job-9bd404bf43cb43cfbd3e2e24cbc3562f",
+      "rm-gemini-outside-reviewer-1796908155",
+      "rm-gemini-outside-reviewer-1796909056",
+      "rm-gemini-outside-reviewer-1796909956",
+      "rm-gemini-job-6aeb54ce637640b996e7f5d96c862102",
+      "rm-gemini-outside-reviewer-1796911756",
+      "rm-gemini-job-4750868999b74e409ebeda2e1496e876",
+      "rm-gemini-outside-reviewer-1796912656",
+      "rm-gemini-outside-reviewer-1796913556",
+      "rm-gemini-outside-reviewer-1796914456",
+      "rm-gemini-outside-reviewer-1796915356",
+      "rm-gemini-job-5e0683bb42a24c67b619bc41fe108676",
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+      "rm-gemini-outside-reviewer-1796916256",
+      "rm-gemini-outside-reviewer-1796917156",
+      "rm-gemini-outside-reviewer-1796918057",
+      "rm-gemini-outside-reviewer-1796919857",
+      "rm-gemini-outside-reviewer-1796920757",
+      "rm-gemini-job-54d277c827d4463da5c18112073f3b93",
+      "rm-gemini-outside-reviewer-1796922558",
+      "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796923109",
+      "rm-gemini-outside-reviewer-1796923458",
+      "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796925080"
+    ],
+    "gaps": [
+      "Start time is the latest known request time for journalled starts; earlier denied requests are not journalled.",
+      "Review loop records have unit start seconds in filenames; scans are modelled independent, although the loop can also take close-gating fresh reads.",
+      "Recorded loads are exogenous. Counterfactual CPU consumption, completion times, account samples at each request and freeze load relief are not measured.",
+      "Each load sample offers one admission opportunity per machine; the replay compares order, not throughput.",
+      "Observed review durations can be shifted to modeled starts for cgroup-effect diagnostics; the diagnostic does not change recorded loads or predict provider survival."
+    ],
+    "policy": {
+      "enabled": true,
+      "c_share": 0.88,
+      "d_share": 0.79,
+      "e_share": 0.58,
+      "freeze_wait_s": 300
+    },
+    "freeze_diagnostic": {
+      "label": "historical schedule, no predicted load relief or provider survival",
+      "events": [
+        {
+          "at": 1796914456,
+          "verb": "freeze",
+          "unit": "rm-gemini-outside-reviewer-1796914456",
+          "machine": "Archmagi",
+          "ok": true,
+          "why": "offline recorded-schedule diagnostic"
+        },
+        {
+          "at": 1796922558,
+          "verb": "freeze",
+          "unit": "rm-gemini-outside-reviewer-1796922558",
+          "machine": "Archmagi",
+          "ok": true,
+          "why": "offline recorded-schedule diagnostic"
+        },
+        {
+          "at": 1796923458,
+          "verb": "freeze",
+          "unit": "rm-gemini-outside-reviewer-1796923458",
+          "machine": "Archmagi",
+          "ok": true,
+          "why": "offline recorded-schedule diagnostic"
+        },
+        {
+          "at": 1796925258,
+          "verb": "freeze",
+          "unit": "rm-gemini-outside-reviewer-1796925258",
+          "machine": "Archmagi",
+          "ok": true,
+          "why": "offline recorded-schedule diagnostic"
+        }
+      ]
+    }
+  },
+  "freeze_wait_comparison": [
+    {
+      "wait_s": 60,
+      "freeze_count": 4,
+      "first_freeze": 1796914456
+    },
+    {
+      "wait_s": 146,
+      "freeze_count": 4,
+      "first_freeze": 1796914456
+    },
+    {
+      "wait_s": 300,
+      "freeze_count": 4,
+      "first_freeze": 1796914456
+    },
+    {
+      "wait_s": 600,
+      "freeze_count": 4,
+      "first_freeze": 1796914456
+    },
+    {
+      "wait_s": 900,
+      "freeze_count": 2,
+      "first_freeze": 1796923458
+    }
+  ],
+  "proposal_basis": {
+    "method": "C/D/E at the upper/median/lower quartile of load-to-line in machine-open Archmagi disk samples, rounded down to a hundredth",
+    "open_samples": 66,
+    "quartiles": [
+      0.5824938616071428,
+      0.7905714285714285,
+      0.8892857142857142
+    ],
+    "freeze_wait_basis": "Five minutes spans two of the recorded judge retry intervals (median near 140 seconds); tests reject freezing on the first short load refusal. Freeze relief and provider survival remain unmeasured.",
+    "judge_retry_median_s": 146.0
+  }
+}
