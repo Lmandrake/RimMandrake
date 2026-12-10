@@ -585,9 +585,10 @@ def t_chain_runs_read_the_store():
     rs = {"chain_day": {key: 8}, "chain_stages_day": {key: ["3"] * 8}}     # stage 3 again: a return, not forward
     with open(os.path.join(os.environ["RM_DISPATCHER_STATE"], "state.json"), "w") as fh:
         json.dump({"roles": {"Designer": dict(rs)}}, fh)      # the Dispatcher's books, as pipe's measure reads them
-    honours("role_launch.chain_capped", lambda: RL.chain_capped(dict(rs), {}, concept, "3", now), "Fx", 1, 9,
+    cfg = {"chain_max_per_day": 8}      # the Designer row's store cap (step role-caps)
+    honours("role_launch.chain_capped", lambda: RL.chain_capped(dict(rs), cfg, concept, "3", now), "Fx", 1, 9,
             "chain_runs_day")
-    check(RL.chain_cap({}, os.path.join("x", "Gx"), 8) == (8, RL.CHAIN_MAX_PER_DAY),
+    check(RL.chain_cap(cfg, os.path.join("x", "Gx"), 8) == (8, 8),
           "a concept's chain account is its folder's name, its own")
 
 

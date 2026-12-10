@@ -208,7 +208,7 @@ class CodexRunnerTests(unittest.TestCase):
             self.assertEqual(calls, ["injected"])
             self.assertEqual(json.loads((Path(d)/"spend").read_text())["usage"], "UNMEASURED")
             self.assertEqual(res["runner"], "codex")
-            cfg = {"chain_stages":True, "ledger_item":"fixture"}
+            cfg = {"chain_stages":True, "ledger_item":"fixture", "chain_max_per_day":8}
             rows = lambda: [("concept", {"status":"ready", "stage":1, "runner":"codex"}, 0)]
             requested = RL.chain_sweep("Designer", {}, cfg, 10000, lambda **kw: None, rows)
             self.assertEqual(requested[0]["runner"], "codex")
@@ -296,7 +296,7 @@ class CodexRunnerTests(unittest.TestCase):
         # an opened concept (its `open` row): a never-opened one is not swept at all (never_opened, ad38a70a3d)
         rows = lambda: [("/c/M", {"status": "ready", "stage": 0, "runner": "codex", "history": [{"what": "open"}]}, 0),
                         ("/c/G", {"status": "ready", "stage": 1}, 0)]
-        base = {"chain_stages": True, "ledger_item": "fixture"}
+        base = {"chain_stages": True, "ledger_item": "fixture", "chain_max_per_day": 8}
         codex = RL.chain_sweep("DesignerCodex", {}, dict(base, runner="codex", sweeps_runner="codex"), 10000,
                                lambda **kw: None, rows)
         self.assertEqual([(q["concept"], q["runner"]) for q in codex], [("/c/M", "codex")])

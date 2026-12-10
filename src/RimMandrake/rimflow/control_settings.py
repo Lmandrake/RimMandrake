@@ -42,6 +42,7 @@ STEPS = {
     "caps-and-limits": 2,
     "slot-allocator": 3,
     "role-schedule": 3,
+    "role-caps": 3,
     "account-plan": 3,
     "gemini-first": 2,
     "claude-for-mod-builds": 2,
@@ -349,6 +350,18 @@ RULES = {
         _seat_window_models_ok,
     ),
 }
+_SCHED = "src/RimMandrake/rimflow/dispatcher_schedule.json"
+_TOKENS = ValueType("int", bounds=(1, 200_000_000))
+_LOCAL_TIMES = ValueType("list", bounds=(1, 24), item=ValueType("str", bounds=(5, 5)))
+
+
+def _role_cap(key, item, danger, evidence):
+    """A role-caps declaration: a map of role name to the role row's `key` (dispatcher_schedule.json roles[*].key)."""
+    return Declaration("role_schedule.roles." + key,
+                       ValueType("map", bounds=(1, 32), key_type=ValueType("str", bounds=(1, 64)), item=item), 3,
+                       danger, evidence, "role-caps", _SCHED, ("roles", "*", key))
+
+
 DECLARATIONS = registry((
     Declaration("mod_pipeline.blind_cycles_per_version", ValueType("int", bounds=(1, 100)), 2,
                 "A per-visit retry change must not silently raise the total blind rounds allowed for a version.",
@@ -1493,6 +1506,84 @@ DECLARATIONS = registry((
                 "Switching onto a lent account for tiny remaining draw disrupts sessions for negligible gain.",
                 "Require at least 10% allowed lent draw before recommending a lent account.",
                 "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("account_pick", "lent_min_draw_pct")),
+    # Step role-caps (group 3): each role's quotas, token caps, run lengths, run times and alarm-run limits of
+    # dispatcher_schedule.json (item RIMMANDRAKE_MOVE_ROLE_CAPS_INTO_STORE_ONE_HOME). Each value is a map of role name to
+    # value; dispatcher.load_schedule overlays it on the role rows, which stay in git as definitions. A role that has no
+    # entry in a map has no such key. golive.roles stays in git: it bounds which roles a store write may switch on.
+    _role_cap("run_budget_usd", ValueType("int", bounds=(1, 1000)),
+              "A run past its spend stop runs on unwatched; a stop too low ends useful runs early.",
+              "Per-run spend stop that spend_watchdog.py enforces from outside the run (owner 2026-11-16: no role is "
+              "told its budget); Conductor 120, Operations 60, Designer 80, DesignerCodex 80 as shipped."),
+    _role_cap("quick_token_cap", _TOKENS,
+              "A quick check over its cap raises a false overbudget alarm, or a real overrun goes unseen.",
+              "Advisory cap (owner 2026-11-02, TOKEN_LIMITS_TAME_BARK_NO_BITE); 1.58x the first measured role run "
+              "(285,538 weighted), in weighted_v2 tokens."),
+    _role_cap("run_token_cap", _TOKENS,
+              "A run over its cap raises a false overbudget alarm, or a real overrun goes unseen.",
+              "Advisory cap (owner 2026-11-02); Operations 16 runs 2026-10-29..11-02 measured 247k-440k weighted_v1."),
+    _role_cap("economy_token_cap", _TOKENS,
+              "The morning economy pass over its cap raises a false overbudget alarm.",
+              "Advisory cap of the Operations run that adds the economy pass (dispatcher_schedule.json _caps_why)."),
+    _role_cap("incident_token_cap", _TOKENS,
+              "An incident run over its cap raises a false overbudget alarm, or a real overrun goes unseen.",
+              "Advisory cap of an incident run (operations_metronome_strategy_2026-11-02.md section 5): 0.7x the first "
+              "measured Operations alarm run."),
+    _role_cap("daily_token_cap", _TOKENS,
+              "A day over the expected spend goes unseen, or the overspend_day alarm rings on a normal day.",
+              "The EXPECTED day, advisory (owner 2026-11-02, ledger e7069d65ba): passing it raises "
+              "role:<name>:overspend_day; nothing is refused."),
+    _role_cap("caps_advisory", ValueType("bool"),
+              "False puts a role back on strict budget gates: an Operations run refused for spend leaves alarms unwatched.",
+              "Owner 2026-11-02: \"a token limit for operations must be advisory only. We can't have the system crash "
+              "because we couldn't afford to watch.\""),
+    _role_cap("run_max_s", ValueType("int", bounds=(60, 172800)),
+              "A hung claude or codex run holds its role slot with no end; a bound too short cuts a working run.",
+              "2 of 126 Operations runs were cut at 1800 s while they worked (2026-11-21, 2026-11-22); longest Conductor "
+              "run 887 s, Designer 464 s (control.db, 14 days to 2026-11-24)."),
+    _role_cap("slot_late_s", ValueType("int", bounds=(60, 43200)),
+              "A slot launched too late runs at the wrong time of day; too short drops a slot after a busy tick.",
+              "3600 s for every role; role_launch.validate_role refuses a window that crosses local midnight."),
+    _role_cap("pre_launch_max_s", ValueType("int", bounds=(60, 86400)),
+              "The pre-launch steps eat the role's run_max_s and the run is cut, or a hung pre-step holds the slot.",
+              "6000 s for the Designer roles: the coverage judge pre-step's own 1500 s bound plus slack "
+              "(ARBITER_MEASURE_PRELAUNCH_EVIDENCE_TIME)."),
+    _role_cap("runs_local", _LOCAL_TIMES,
+              "Wrong run times leave the fleet unwatched for a half day, or double the role's daily spend.",
+              "Operations runs at 07:30 and 19:30 local (v3.2, twice a day plus alarms)."),
+    _role_cap("quick_checks_local", _LOCAL_TIMES,
+              "Wrong quick-check times leave the Conductor's digest unread for a half day.",
+              "Conductor quick checks at 08:00 and 20:00 local, after the Operations runs (after_role)."),
+    _role_cap("economy_pass_local", ValueType("str", bounds=(5, 5)),
+              "The economy pass runs on the wrong slot or on none, and the account economy goes unread for a day.",
+              "07:30: the morning Operations slot adds the economy pass."),
+    _role_cap("alarm_runs", ValueType("bool"),
+              "Off: an alarm waits for the next scheduled run, up to 12 hours.",
+              "Operations runs on alarms between its two slots (v3.2)."),
+    _role_cap("alarm_runs_per_day", ValueType("int", bounds=(0, 48)),
+              "Too many alarm runs a day spend without new readings; too few leave alarms waiting for a slot.",
+              "2 a day (OPS_ROLE_DIAGNOSE_STARVED_AT_FOUR_RUNS, 2026-11-02); advisory caps do not refuse incident runs."),
+    _role_cap("alarm_runs_per_alarm_per_day", ValueType("int", bounds=(0, 48)),
+              "A flapping alarm earns a run on each ring and spends without a new reading.",
+              "1 run per alarm key a day; an alarm that gets worse is a new key (ALARM_WORSE_SEP)."),
+    _role_cap("alarm_run_gap_s", ValueType("int", bounds=(60, 86400)),
+              "Alarm runs back to back read the same state twice; a gap too long leaves a new alarm waiting.",
+              "3600 s between two alarm runs of a role (role_launch review W, W1)."),
+    _role_cap("chain_stages", ValueType("bool"),
+              "Off: every finished Designer stage waits for a hand-pressed run-now.",
+              "Before chaining, finished stages sat ready until queues.designer.stalled_min alarmed "
+              "(OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV: 3 concepts, 60+ min)."),
+    _role_cap("chain_max_per_day", ValueType("int", bounds=(1, 48)),
+              "A stage loop chains runs without end and spends unwatched.",
+              "8 chained launches per concept a day: stages 0-5 plus two returns; a loop past it alarms."),
+    Declaration("role_schedule.alarm_worse",
+                ValueType("list", bounds=(0, 32),
+                          item=ValueType("map", keys=("match", "factor"),
+                                         fields=(("match", ValueType("str", bounds=(1, 120))),
+                                                 ("factor", ValueType("float", bounds=(1.0, 100.0)))),
+                                         required=("match", "factor"))), 3,
+                "A repeated alarm is told again while nothing got worse, or one that doubled stays silent.",
+                "Factor 2 for long_helper, idle_full_queue, seat_declined and dead alarms (dispatcher.alarm_worse).",
+                "role-caps", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("alarm_worse",)),
     # Step 8 (account-plan, group 3, last): the account plan previously stored in ~/.local/state/rimmandrake/account_plan/plan.json.
     # Note: floor_pct (>= 1.0), last_account_floor_pct (>= 2.0) and account_end.emergency_pct (>= 1.0) keep code-defined
     # machine-safety brake floors (the Conductor, 2026-11-30); the store's value may only be stricter.

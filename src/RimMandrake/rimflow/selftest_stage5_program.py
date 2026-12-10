@@ -148,7 +148,7 @@ def test_pre_steps(root):
         check(rc == want_rc and len(called) == want_calls,
               "stage5-judge, plan %s %r: exit %d with %d judge call(s) (rc %r, calls %d)" % (
                   what, why[:20], want_rc, want_calls, rc, len(called)))
-    role = {"name": "Designer", "clone": "/c", "model": "opus", "seat": "BENCH"}
+    role = {"name": "Designer", "clone": "/c", "model": "opus", "seat": "BENCH", "run_max_s": 1800}
     with tempfile.TemporaryDirectory() as td:
         mark = os.path.join(td, "claude-ran")
         for rc, want_rc, want_ran in ((RL.PRE_DONE_EXIT, 0, False), (0, 0, True), (1, 1, False), (3, 3, False)):

@@ -138,7 +138,7 @@ def test_unit_state_and_scope_of():
 
 # ---------------------------------------------------------------- launch
 def test_launch_result():
-    role = {"name": "r", "seat": "SEAT", "clone": "/tmp/clone", "model": "sonnet"}
+    role = {"name": "r", "seat": "SEAT", "clone": "/tmp/clone", "model": "sonnet", "run_max_s": 1800}
     import tempfile
     root = tempfile.mkdtemp(prefix="selftest_role_launch_")
     kw = {}
@@ -171,7 +171,12 @@ def test_launch_argv_shape():
     check(a[i + 1].endswith("claude_bounded.sh") and a[i + 2:i + 4] == ["-p", "MSG\n\n" + FF.BRIEF_LINE]
           and a[a.index("--model") + 1] == "opus" and a[-3:] == ["--output-format", "json", "--dangerously-skip-permissions"],
           "claude_bounded argv %r" % a[i:])
-    check(RL.scope_bound_s(role) == 1600 and RL.scope_bound_s(None) == 1800 + 600 and RL.scope_bound_s({}) == 2400, "scope bound")
+    check(RL.scope_bound_s(role) == 1600, "scope bound")
+    try:        # the role's run_max_s has one home, the control store (step role-caps): no code default stands in
+        RL.scope_bound_s({})
+        check(False, "a role row without run_max_s has no scope bound: it is refused by name")
+    except ValueError as e:
+        check("run_max_s" in str(e), "a role row without run_max_s is refused by name: %s" % e)
     role["pre_launch"] = [["a", "b c"], ["d"]]
     a = RL.launch_argv(role, "U", "MSG", "/o", "/e", "/bin/claude")
     j = a.index("/bin/sh")
@@ -467,7 +472,7 @@ def test_codex_run_ignores_claude_daily_token_cap():
         for advisory in (False, True):
             role = {"name": "Designer", "enabled": True, "instructions": "x.md", "seat": "DES", "clone": "/tmp/c",
                     "model": "opus", "ledger_item": "ITEM_1", "run_token_cap": 4000000, "daily_token_cap": 8000000,
-                    "caps_advisory": advisory}
+                    "caps_advisory": advisory, "run_max_s": 1800}
             st = {"roles": {"Designer": {
                 "runs": [{"unit": "u1", "day": day, "at": now - 600, "state": "done", "tokens": 5000000,
                           "token_unit": "weighted_v2", "budget": 4000000}],

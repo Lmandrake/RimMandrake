@@ -257,6 +257,8 @@ def load_schedule(path=None):
     if path is None or os.path.realpath(str(raw_path)) == _DEFAULT_SCHEDULE_REAL:
         import control_settings as CS
         sch = CS.overlay_step("role-schedule", sch, source=_SCHED_SOURCE)
+        # each role's caps, run lengths, run times and alarm-run limits (step role-caps): the role rows stay in git
+        sch = CS.overlay_step("role-caps", sch, source=_SCHED_SOURCE)
         names = [name for name in CS.DECLARATIONS if name.startswith("role_schedule.seat_restart.bench.backstop_quiet_")]
         for name, value in CS.read_snapshot(names).items():
             sch["seat_restart"]["seats"]["BENCH"][name.rsplit(".", 1)[1]] = value

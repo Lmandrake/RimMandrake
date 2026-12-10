@@ -301,17 +301,20 @@ def designer_chain(mod, now, raw=False):
     cannot be read. role_launch.chain_ask asks no run-now past the cap, so a ready concept at it sits. raw=True: the
     Dispatcher's own count and cap, before the store (`pipe show`'s measure), or None."""
     try:
+        import control as C
+        import dispatcher as D
         import doorbell
         import role_launch as RL
         with open(os.path.join(doorbell.state_dir(), "state.json"), encoding="utf-8") as f:
             allrs = json.load(f).get("roles") or {}
-        with open(settings_path(os.path.join(HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
-            sched = json.load(f)
-    except (OSError, ValueError, ImportError, AttributeError):
+        # the role's chain_max_per_day is a store row (step role-caps), overlaid by the Dispatcher's own reader
+        sched = D.load_schedule()
+    except (OSError, ValueError, ImportError, AttributeError, C.Unreadable, C.Refused, D.ScheduleInvalid):
         return None
-    roles = sched.get("roles", sched) if isinstance(sched, dict) else sched
-    cap = next((r.get("chain_max_per_day") for r in roles or [] if isinstance(r, dict) and r.get("name") == "Designer"),
-               None)
+    cap = next((r.get("chain_max_per_day") for r in sched.get("roles") or []
+                if isinstance(r, dict) and r.get("name") == "Designer"), None)
+    if not isinstance(cap, int) or isinstance(cap, bool):
+        return None         # no cap read: could not look, never a code default
     lanes = [allrs.get(n) or {} for n in DESIGNER_ROLES]
     rs = {"chain_day": {}, "chain_cap_said": []}
     for lane in lanes:
@@ -319,7 +322,6 @@ def designer_chain(mod, now, raw=False):
             if isinstance(v, int):
                 rs["chain_day"][k] = rs["chain_day"].get(k, 0) + v
         rs["chain_cap_said"] += list(lane.get("chain_cap_said") or [])
-    cap = cap if isinstance(cap, int) and not isinstance(cap, bool) else RL.CHAIN_MAX_PER_DAY
     day = RL.day_of(now)
     n = sum(v for k, v in (rs.get("chain_day") or {}).items() if isinstance(v, int) and str(k).startswith(day + " ")
             and os.path.basename(os.path.normpath(str(k).split(" ", 1)[1])) == mod)

@@ -72,7 +72,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # 4. the launcher arms the hook for a Claude stage run only
 import role_launch as RL  # noqa: E402
-role = {"name": "designer", "seat": "DESIGNER", "clone": str(REPO), "model": "opus", "stage_machine": "designer_stage"}
+role = {"name": "designer", "seat": "DESIGNER", "clone": str(REPO), "model": "opus", "stage_machine": "designer_stage",
+        "run_max_s": 1800}
 
 
 def argv_of(a, **extra):

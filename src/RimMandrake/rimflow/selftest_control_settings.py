@@ -1078,7 +1078,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
-                     "mod-auto-max-live", "seat-window-models", "lane-flags",
+                     "mod-auto-max-live", "seat-window-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)
@@ -1225,7 +1225,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations",
-                     "mod-auto-max-live", "seat-window-models", "lane-flags",
+                     "mod-auto-max-live", "seat-window-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)
@@ -1477,9 +1477,12 @@ def t_the_role_schedule_reads_the_store(tmp):
         refused(S.SettingMissing, lambda: MD.account_gate(dstate={"account_pick": {"key": "KEEP"}}), "role_schedule.")
         S.migrate("role-schedule", root=stage, p=db)
         S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
+        # Step role-caps: the role caps are store rows too; with them missing the schedule stops cleanly.
+        refused(S.SettingMissing, lambda: D.load_schedule(), "role_schedule.roles.")
+        S.migrate("role-caps", root=stage, p=db)
         store_sch = D.load_schedule()
         for d in PRODUCTION_DECLARATIONS.values():
-            if d.step == "role-schedule":
+            if d.step in ("role-schedule", "role-caps"):
                 assert S._source_value(store_sch, d.key) == S._source_value(old_sch, d.key), d.name
         # Role definitions stay in git while on/off toggles bind live from the store across all readers.
         assert {r["name"] for r in store_sch["roles"]} == {r["name"] for r in old_sch["roles"]}
@@ -1500,7 +1503,67 @@ def t_the_role_schedule_reads_the_store(tmp):
         assert updated["tick_s"] == 90
         assert {r["name"]: r["enabled"] for r in updated["roles"]}["Conductor"] is False
         assert DC.excused("role=Conductor max_age=3d") is True
-        assert (ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").is_file()
+        _role_caps_have_one_home(tmp, db, old_sch)
+
+
+def _role_caps_have_one_home(tmp, db, old_sch):
+    """Step role-caps (item RIMMANDRAKE_MOVE_ROLE_CAPS_INTO_STORE_ONE_HOME): the shipped dispatcher_schedule.json holds
+    no role cap and no pre-store copy; read through the store, it gives every role the same row as the old file, so
+    the launcher decides the same; a store write binds at the next read; the undo writes the store's caps back into
+    the file's role rows; role_launch has no code default for a cap."""
+    import dispatcher as D
+    import role_launch as RL
+    shipped = ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json"
+    assert not (ROOT / "src/RimMandrake/rimflow/dispatcher_schedule.json.pre-store").exists()
+    raw = json.loads(shipped.read_text(encoding="utf-8"))
+    caps = [d for d in PRODUCTION_DECLARATIONS.values() if d.step == "role-caps"]
+    assert caps
+    for d in caps:
+        refused(KeyError, lambda d=d: S._source_value(raw, d.key), d.key[-1])
+    with patch.object(D, "settings_path", lambda path: str(shipped)):
+        live = D.load_schedule()
+
+    def rows(sch):      # enabled is step role-schedule's, and this test switched the Conductor off above
+        return {r["name"]: {k: v for k, v in r.items() if not k.startswith("_") and k != "enabled"}
+                for r in sch["roles"]}
+    live_rows, old_rows = rows(live), rows(old_sch)
+    diff = {(n, k): (live_rows.get(n, {}).get(k), old_rows[n].get(k)) for n in old_rows
+            for k in set(old_rows[n]) | set(live_rows.get(n, {})) if live_rows.get(n, {}).get(k) != old_rows[n].get(k)}
+    assert live_rows.keys() == old_rows.keys() and not diff, str(diff)[:2000]
+    assert live["alarm_worse"] == old_sch["alarm_worse"]
+    t0 = 1800000000.0
+    for name, row in rows(live).items():
+        cfg = dict(RL.ROLE_DEFAULTS, **row)
+        RL.validate_role(cfg)
+        old_cfg = dict(RL.ROLE_DEFAULTS, **rows(old_sch)[name])
+        assert RL.max_s_of({}, cfg) == RL.max_s_of({}, old_cfg), name
+        for day in range(2):
+            assert RL.slots(cfg, t0 + day * 86400) == RL.slots(old_cfg, t0 + day * 86400), name
+    S.set_values({"role_schedule.roles.run_max_s": dict(S.setting("role_schedule.roles.run_max_s", p=db),
+                                                        Operations=12345)}, "test live role-caps bind", p=db)
+    with patch.object(D, "settings_path", lambda path: str(shipped)):
+        ops = {r["name"]: r for r in D.load_schedule()["roles"]}["Operations"]
+    assert ops["run_max_s"] == 12345 and RL.max_s_of({}, dict(RL.ROLE_DEFAULTS, **ops)) == 12345
+    # the undo (unmigrate role-caps): the store's current caps go back into the role rows of the old file form
+    undo = tmp / "role_caps_undo"
+    (undo / "src/RimMandrake/rimflow").mkdir(parents=True)
+    (undo / "src/RimMandrake/rimflow/dispatcher_schedule.json").write_text(shipped.read_text(encoding="utf-8"),
+                                                                         encoding="utf-8")
+    with patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
+        S.unmigrate("role-caps", root=str(undo), p=db)
+    back = json.loads((undo / "src/RimMandrake/rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
+    want = rows(old_sch)
+    want["Operations"]["run_max_s"] = 12345
+    got = rows(back)
+    assert got == want, str({n: (got.get(n), want[n]) for n in want if got.get(n) != want[n]})[:2000]
+    # no code default stands in for a store-owned cap: a row without one is refused by name
+    assert "run_max_s" not in RL.ROLE_DEFAULTS
+    assert not hasattr(RL, "ALARM_RUN_GAP_S") and not hasattr(RL, "CHAIN_MAX_PER_DAY")
+    refused(ValueError, lambda: RL.max_s_of({}, {}), "run_max_s")
+    bad = dict(RL.ROLE_DEFAULTS, **rows(old_sch)["Operations"])
+    bad.pop("alarm_run_gap_s")
+    refused(ValueError, lambda: RL.validate_role(bad), "alarm_run_gap_s")
+    refused(KeyError, lambda: RL.chain_cap({}, "design/concepts/Fx", 0), "chain_max_per_day")
 
 
 def _acct_cmd(*argv, env=None):
@@ -1846,6 +1909,7 @@ def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
         os.environ.pop("RM_SLOT_RULES", None)
         S.migrate("slot-allocator", root=stage, p=db)
         S.migrate("role-schedule", root=stage, p=db)
+        S.migrate("role-caps", root=stage, p=db)
         S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         file_replay = _run_slot_replay(old_rules, t0)
         store_replay = _run_slot_replay(SA.load_rules(), t0)
@@ -1941,6 +2005,7 @@ def t_each_group_3_step_has_a_tested_undo(tmp):
         assert file_decisions == store_decisions, (file_decisions, store_decisions)
         # Step 7: role-schedule undo (verify mutated settings change decisions before undo!)
         S.migrate("role-schedule", root=stage, p=db)
+        S.migrate("role-caps", root=stage, p=db)
         S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         baseline_disp = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
         S.set_values({

@@ -3701,14 +3701,19 @@ def _q_designer(q, now, pcache, cpath):
                 d = json.load(fh)
             if not isinstance(d, dict) or not isinstance(d.get("roles"), dict):
                 raise ValueError("dispatcher state has no roles object: %s" % state_file)
-            dstate.append(d)
+            import dispatcher as D      # the role rows with their store caps (chain_max_per_day: step role-caps)
+            rows = {r.get("name"): r for r in D.load_schedule().get("roles") or [] if isinstance(r, dict)}
+            dstate.extend((d, rows))
         role = "DesignerCodex" if st_.get("runner") == "codex" else "Designer"
         rs = dstate[0]["roles"].get(role) or {}
+        cfg = dstate[1].get(role)
+        if not isinstance(cfg, dict):
+            raise ValueError("the schedule has no %s role row: its chain cap cannot be read" % role)
         day = RL.day_of(now)
         want = os.path.basename(os.path.normpath(str(folder)))
         key = next((k[len(day) + 1:] for k in (rs.get("chain_day") or {})
                     if k.startswith(day + " ") and os.path.basename(os.path.normpath(k[len(day) + 1:])) == want), None)
-        return key is not None and RL.chain_capped(rs, {}, key, st_.get("stage"), now)
+        return key is not None and RL.chain_capped(rs, cfg, key, st_.get("stage"), now)
     import mod_owner_hold as OH
     holds = OH.load()       # a concept the owner holds is not pending (mod_owner_hold.py); an unreadable file is blind
     for f in sorted(root.glob("*/stage.json")):

@@ -928,7 +928,7 @@ def conductor(**kw):
     r = {"name": "Conductor", "enabled": True, "instructions": "src/RimMandrake/rimflow/roles/conductor.md",
          "seat": "BENCH", "clone": os.path.join(TMP, "clone"), "model": "sonnet", "ledger_item": "ROLES_ITEM_X",
          "off_file": os.path.join(TMP, "CONDUCTOR_OFF"), "quick_checks_local": ["08:00", "20:00"],
-         "quick_token_cap": 30000, "daily_token_cap": 200000}
+         "quick_token_cap": 30000, "daily_token_cap": 200000, "run_max_s": 1800}
     r.update(kw)
     return r
 
@@ -938,7 +938,8 @@ def operations(**kw):
          "seat": "BENCH", "clone": os.path.join(TMP, "clone"), "model": "sonnet", "ledger_item": "ROLES_ITEM_X",
          "off_file": os.path.join(TMP, "OPERATIONS_OFF"), "runs_local": ["07:30", "19:30"],
          "economy_pass_local": "07:30", "run_token_cap": 60000, "economy_token_cap": 150000,
-         "daily_token_cap": 300000, "alarm_runs": True}
+         "daily_token_cap": 300000, "alarm_runs": True, "alarm_run_gap_s": 3600, "run_max_s": 1800,
+         "chain_max_per_day": 8}
     r.update(kw)
     return r
 
@@ -1331,7 +1332,7 @@ def test_review_q():
 
     def running(**kw):
         r = {"unit": "uq", "at": t0, "day": RL.day_of(t0), "budget": 1000, "mode": "run", "item": "ROLES_ITEM_X",
-             "state": "running", "scope": "s.scope", "seat": "BENCH"}
+             "state": "running", "scope": "s.scope", "seat": "BENCH", "run_max_s": 1800}     # every launch records it
         r.update(kw)
         return {"Operations": {"done": {}, "runs": [r]}}
     # 1: PAUSE / blind agents / disabled role still supervise (and time-limit) a launched run
@@ -1785,7 +1786,7 @@ def arbiter(**kw):
     r = {"name": "Arbiter", "enabled": True, "instructions": "src/RimMandrake/rimflow/roles/designer.md",
          "seat": "BENCH", "clone": os.path.join(TMP, "clone"), "model": "opus", "ledger_item": "ROLES_ITEM_X",
          "off_file": os.path.join(TMP, "ARBITER_OFF"), "runs_local": ["11:00", "17:00"],
-         "run_token_cap": 100000, "daily_token_cap": 250000}
+         "run_token_cap": 100000, "daily_token_cap": 250000, "run_max_s": 1800, "chain_max_per_day": 8}
     r.update(kw)
     return r
 
@@ -1794,7 +1795,7 @@ def daily(**kw):
     r = {"name": "Daily", "enabled": True, "instructions": "src/RimMandrake/rimflow/roles/operations.md",
          "seat": "BENCH", "clone": os.path.join(TMP, "clone"), "model": "opus", "ledger_item": "ROLES_ITEM_X",
          "off_file": os.path.join(TMP, "DAILY_OFF"), "runs_local": ["09:00"],
-         "run_token_cap": 100000, "daily_token_cap": 250000}
+         "run_token_cap": 100000, "daily_token_cap": 250000, "run_max_s": 1800}
     r.update(kw)
     return r
 
@@ -1878,8 +1879,8 @@ def test_role_review_night_r3():
     order = [r["name"] for r in RL.decide_order([{"name": "X", "after_role": "Y"}, {"name": "Y", "after_role": "X"},
                                                  {"name": "Z"}])]
     check(sorted(order) == ["X", "Y", "Z"], "after_role cycle: every role still decided %r" % order)
-    check(RL.scope_bound_s({"pre_launch_max_s": 1200}) == 1800 + 1200 + RL.SCOPE_GRACE_S,
-          "unit bound: default run_max_s + pre_launch_max_s, as decide counts it")
+    check(RL.scope_bound_s({"run_max_s": 1800, "pre_launch_max_s": 1200}) == 1800 + 1200 + RL.SCOPE_GRACE_S,
+          "unit bound: the role's run_max_s + pre_launch_max_s, as decide counts it")
 
 
 def test_role_read_ledger():

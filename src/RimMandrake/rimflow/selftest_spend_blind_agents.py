@@ -77,7 +77,7 @@ foot = DH.FOOTER.format(clone="/c", item="X", seat="BENCH", bound_text="no wall-
 check(not SPEND_RX.search(foot), "A detached footer states no spend or cap (%r)" % (SPEND_RX.search(foot) or [""])[0])
 
 role = {"name": "Operations", "clone": "/tmp/clone", "model": "opus", "run_budget_usd": 6, "seat": "BENCH",
-        "instructions": "roles/operations.md", "token_aware": True}
+        "instructions": "roles/operations.md", "token_aware": True, "run_max_s": 1800}
 ra = RL.launch_argv(dict(role), "rm-role-operations-1", "msg", "/tmp/o", "/tmp/e", "/usr/bin/claude", session="s-1")
 flat = [str(x) for x in ra]
 check(FLAG not in flat, "A role argv carries no %s" % FLAG)

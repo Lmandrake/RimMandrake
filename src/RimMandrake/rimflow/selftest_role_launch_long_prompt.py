@@ -38,7 +38,7 @@ def long_msg():
 
 
 def role(clone, **kw):
-    return dict(RL.ROLE_DEFAULTS, name="Designer", seat="BENCH", model="opus", clone=clone, **kw)
+    return dict(dict(RL.ROLE_DEFAULTS, name="Designer", seat="BENCH", model="opus", clone=clone, run_max_s=1800), **kw)
 
 
 def longest(argv):

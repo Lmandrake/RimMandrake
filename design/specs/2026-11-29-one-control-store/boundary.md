@@ -210,7 +210,8 @@ Group 3 (his answer to decision 2: all three groups):
   `src/RimMandrake/Utils/slot_rules.json` through `setting()`.
 - **the-role-schedule-reads-the-store.** `src/RimMandrake/rimflow/dispatcher.py` and the other readers of
   `src/RimMandrake/rimflow/dispatcher_schedule.json` read its settings through `setting()`. The role rows (what a role is)
-  are definitions and stay in git.
+  are definitions and stay in git; each role's caps, run lengths, run times and alarm-run limits are store rows (step
+  `role-caps`), and `role_launch.py` keeps no code default for them.
 - **the-account-plan-reads-and-writes-the-store.** `src/RimMandrake/Utils/account_plan.py` reads and writes its plan
   (account order, lines, steps, holds, pins, requests, numbers) in the store, not in
   `~/.local/state/rimmandrake/account_plan/plan.json`. Each `./acct` write is one act.
@@ -306,6 +307,10 @@ Group 3 (his answer to decision 2: all three groups):
 6. `slot-allocator` (group 3): the settings of `slot_rules.json`.
 7. `role-schedule` (group 3): the settings of `dispatcher_schedule.json`.
 8. `account-plan` (group 3, last): the plan of `plan.json`.
+9. `role-caps` (group 3, after the eight): each role's quotas, token caps, run lengths, run times and alarm-run limits
+   of `dispatcher_schedule.json`, and its `alarm_worse` rows (`role_schedule.roles.<key>`, a map of role name to value;
+   item RIMMANDRAKE_MOVE_ROLE_CAPS_INTO_STORE_ONE_HOME). `golive.roles` stays in git: it bounds which roles a store
+   write may switch on. The store rows were imported on Archmagi before the commit that removed the keys from the file.
 
 Group 3 moves last, because a fault in the account plan stops the fleet. Each step of group 3 lands alone, after its
 replay is equal, with its undo tested.

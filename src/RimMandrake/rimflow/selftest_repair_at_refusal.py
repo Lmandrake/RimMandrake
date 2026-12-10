@@ -105,7 +105,7 @@ def t_every_brief_carries_the_repair_line():
     import detached_helper as DH
     import role_launch as RL
     foot = DH.FOOTER.format(clone="/c", item="SOME_ITEM_X", seat="BENCH", bound_text="no wall-time bound")
-    role = {"clone": "/nonexistent/clone", "model": "opus", "name": "designer", "seat": "BENCH"}
+    role = {"clone": "/nonexistent/clone", "model": "opus", "name": "designer", "seat": "BENCH", "run_max_s": 1800}
     try:
         argv = RL.launch_argv(role, "rm-role-x", "do the work", "/tmp/o", "/tmp/e", "/usr/bin/claude")
         msg = argv[argv.index("-p", argv.index("--")) + 1] if "-p" in argv[argv.index("--"):] else ""

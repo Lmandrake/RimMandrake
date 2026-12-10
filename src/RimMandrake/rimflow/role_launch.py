@@ -16,7 +16,7 @@ finished done and none is going (after_ready); it is decided after that role in 
 also runs once per OPEN ops_watch alarm crossing, and once per worsening of one (<key>@worse<n>) (`alarm_runs`): `alarms_seen` is pruned to the alarms open now, so
 one that clears runs again when it re-crosses (review W, W1); alarms already open when the role is first enabled run
 once too (no baseline). One alarm run covers every open alarm not yet run, and alarm runs are at least
-`alarm_run_gap_s` (ALARM_RUN_GAP_S) apart; alarms are read only from a MEASURED reading whose alarms dict is readable
+`alarm_run_gap_s` apart; alarms are read only from a MEASURED reading whose alarms dict is readable
 (a blind tick prunes nothing and runs no alarm). An OPEN alarm whose reading is already back under the line
 (clear_seen >= 1) buys no alarm run until it re-breaches (recovering_keys). A run of a mode in `model_by_mode` gets
 that model (Operations' alarm runs: sonnet), the message of an alarm run carries its alarm rows and
@@ -138,7 +138,9 @@ LAUNCH_KEYS = ("instructions", "seat", "clone", "model", "ledger_item")
 # reasons."): caps_advisory and degraded_reading_ok default true, so no budget, daily cap or blind runway reading
 # refuses, holds or shrinks a run; overspend_day / overbudget / role:<name>:ops raise the attention line instead. A role
 # that sets either key false is back on the strict gates (kept, and tested, for when he lifts this).
-ROLE_DEFAULTS = {"slot_late_s": 3600, "run_max_s": 1800, "caps_advisory": True, "degraded_reading_ok": True}
+# A role's run_max_s, alarm_run_gap_s and chain_max_per_day have one home, the control store (step role-caps,
+# role_schedule.roles.<key>): no default here, so a role row without one is refused by validate_role.
+ROLE_DEFAULTS = {"slot_late_s": 3600, "caps_advisory": True, "degraded_reading_ok": True}
 ALARM_WORSE_SEP = "@worse"             # an alarm re-raised for getting worse is a new key, so it earns a new run: <key>@worse<n>
 # extra claude flags a schedule entry may add (`launch_args`): only ones that narrow what a run loads. A role run
 # that uses no MCP tool drops every MCP server's tools and instructions (OPS_ROLE_SHRINK_RUN_COST: 56,333 -> 48,098
@@ -201,7 +203,6 @@ def inline_instructions(role, scope, root=None):
         return None, "%s: %s" % (type(e).__name__, e)
 MODELS_OK = ("opus", "sonnet")         # model_by_mode: Sonnet is the floor (Agent_Policy; Haiku banned 2026-10-31)
 ALARM_KEY_PREFIX = "alarm:"            # an Operations-only alarm (no ledger item) in alarms_seen: "alarm:<aid>" (V2)
-ALARM_RUN_GAP_S = 3600                 # at least this long between two alarm runs of a role (review W, W1)
 # budget: danger=a dead ops reading read as current; ends no work: the launch gate says that the reading is old
 OPS_STALE_S = 45 * 60
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")      # time.localtime().tm_wday order
@@ -425,6 +426,10 @@ def validate_role(role):
         # 0 would stop every run at once (review V, V3)
         if not (_num(role.get(k)) and role[k] > 0):
             raise ValueError("%s %r is not a number > 0" % (k, role.get(k)))
+    # alarm runs on need their gap, a store row (step role-caps): no code default stands in for it. (The chain cap is
+    # read only through the store's consumable, chain_cap, which fails by name on a row without one.)
+    if role.get("alarm_runs") and not (_num(role.get("alarm_run_gap_s")) and role["alarm_run_gap_s"] >= 0):
+        raise ValueError("alarm_runs is on but alarm_run_gap_s %r is not a number >= 0" % (role.get("alarm_run_gap_s"),))
     # decide_roles reads only TODAY's slots: a late window past local midnight would drop the slot silently after
     # midnight (neither launched nor journaled missed). Refuse it loudly (review night).
     for t in role.get("quick_checks_local") or role.get("runs_local") or []:
@@ -1046,17 +1051,18 @@ def decide_order(roles):
 
 
 def max_s_of(run, cfg):
-    """A run's wall-time bound: its recorded run_max_s, else the role's run_max_s + pre_launch_max_s, else the
-    default, whichever is first a positive number (a None or 0 from an older schedule never reaches a comparison:
-    review V, V3). pre_launch_max_s (ARBITER_MEASURE_PRELAUNCH_EVIDENCE_TIME) is the pre-steps' own budget: the
-    bound counts from launch, so without it the pre-steps would eat the role's run_max_s."""
+    """A run's wall-time bound: its recorded run_max_s, else the role's run_max_s + pre_launch_max_s, whichever is
+    first a positive number (a None or 0 from an older schedule never reaches a comparison: review V, V3); neither
+    raises ValueError, never a default (the role's run_max_s has one home, the control store's step role-caps).
+    pre_launch_max_s (ARBITER_MEASURE_PRELAUNCH_EVIDENCE_TIME) is the pre-steps' own budget: the bound counts from
+    launch, so without it the pre-steps would eat the role's run_max_s."""
     role_max = cfg.get("run_max_s")
     if _num(role_max) and role_max > 0 and _num(cfg.get("pre_launch_max_s")):
         role_max += cfg["pre_launch_max_s"]
-    for v in (run.get("run_max_s"), role_max, ROLE_DEFAULTS["run_max_s"]):
+    for v in (run.get("run_max_s"), role_max):
         if _num(v) and v > 0:
             return v
-    return ROLE_DEFAULTS["run_max_s"]
+    raise ValueError("no run_max_s: neither the run record nor the role row names one (control store step role-caps)")
 
 
 def _supervise_one(name, rs, cfg, obs, now, act, busy):
@@ -1787,7 +1793,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                     act(do="role_hold", role=name, why="%s alarm run for %s waits: the daily alarm-run limit is used "
                         "(alarm_runs_per_alarm_per_day %s, alarm_runs_per_day %s); the scheduled running checks read "
                         "it" % (name, ", ".join(capped), per_key, per_day))
-                gap = int(cfg.get("alarm_run_gap_s", ALARM_RUN_GAP_S))
+                gap = int(cfg["alarm_run_gap_s"])
                 last = rs.get("alarm_last_run")
                 if fresh and last is not None and now - last < gap:
                     if rs.get("alarm_gap_hold") != fresh:          # journal each waiting set once
@@ -3036,7 +3042,6 @@ def stage_land(concept, unit):
 # stands, and a retry loop would spend unwatched). run_now is one slot per role: a chain that finds it taken waits in
 # rs["run_now_queue"] (one entry per concept) and takes the slot once it frees. Before this, every finished stage sat
 # ready until queues.designer.stalled_min alarmed (OPS_DESIGNER_UNSTICK_READY_AND_WAITING_GZKV: 3 concepts, 60+ min).
-CHAIN_MAX_PER_DAY = 8        # chained launches per concept per day: stages 0-5 plus two returns; a loop past it alarms
 
 
 def stage_status(concept):
@@ -3046,7 +3051,7 @@ def stage_status(concept):
 
 
 def chain_next(name, rs, cfg, run, now, act, status):
-    """After an accepted stage close: queue the concept's next run (see CHAIN_MAX_PER_DAY). -> the queued request or
+    """After an accepted stage close: queue the concept's next run (see the role's chain_max_per_day). -> the queued request or
     None. status(concept) -> its stage.json; an unreadable one is said and chains nothing."""
     if cfg.get("chain_stages") is not True or not run.get("concept"):
         return None
@@ -3151,7 +3156,7 @@ def chain_cap(cfg, concept, n):
     count and cap: chain_ask's owner_held read refuses on that store first, so nothing is chained on it."""
     import pipeline_control as PC
     mod = os.path.basename(os.path.normpath(str(concept)))
-    cap = cfg.get("chain_max_per_day", CHAIN_MAX_PER_DAY)
+    cap = cfg["chain_max_per_day"]
     try:
         return PC.used(mod, "chain_runs_day", n), PC.limit(mod, "chain_runs_day", cap)
     except PC.Unreadable:

@@ -246,9 +246,9 @@ def read_role_registry(root=None):
 def role_works(registry, ids, now):
     """-> {item: [units]}: the Dispatcher role runs the registry shows running that work one of `ids`: an id among the
     run's `seen` (each alarm key its launch covered, role_launch) or its `item`. A run older than its run_max_s plus
-    ROLE_STALE_GRACE_S holds nothing (the Dispatcher stops a run at that age). Pure."""
-    import role_launch as RL
-    default_max = RL.ROLE_DEFAULTS["run_max_s"]     # a record that names no run_max_s
+    ROLE_STALE_GRACE_S holds nothing (the Dispatcher stops a run at that age); a record that names no run_max_s holds,
+    as one whose start cannot be read does (no code default stands in for the role's bound: control store role-caps).
+    Pure."""
     ids = set(ids)
     out = {}
     for rs in ((registry or {}).get("roles") or {}).values():
@@ -256,9 +256,9 @@ def role_works(registry, ids, now):
             if not isinstance(r, dict) or r.get("state") != "running" or not isinstance(r.get("unit"), str):
                 continue
             try:
-                age, most = now - float(r.get("at")), float(r.get("run_max_s") or default_max)
+                age, most = now - float(r.get("at")), float(r.get("run_max_s") or "inf")
             except (TypeError, ValueError):
-                age, most = 0.0, float(default_max)      # when it began cannot be read: it holds
+                age, most = 0.0, float("inf")      # when it began cannot be read: it holds
             if age > most + ROLE_STALE_GRACE_S:
                 continue
             seen = r.get("seen") if isinstance(r.get("seen"), list) else []
