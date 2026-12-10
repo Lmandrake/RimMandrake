@@ -2795,7 +2795,7 @@ SHARE_SKIP_RULE = (
     "- **Another game may run part of this visit.** The test lane, and a share run that the Dispatch step starts on a "
     "free game beside you, append rows to this visit's `rows.jsonl`. Before each check, read `rows.jsonl` again: skip a "
     "check that already has a PASS or FAIL row of this visit from another game or run, unless a change you made in the "
-    "sitting touches it (`build_match.py check` names those). Read `rows.jsonl` once more before you write the exit "
+    "sitting touches it (`rerun_relation.py --mod <Mod>` names those). Read `rows.jsonl` once more before you write the exit "
     "block, so the block counts every row recorded by then; the exit reading reads the rows themselves.")
 
 
@@ -2947,7 +2947,7 @@ FIX_IN_SITTING_RULE = "\n".join([
     "fixes below as one batch, test first, redeploy once, and run again only the checks that the batch touches.",
     "- **A mod fault with a known fix is fixed in the sitting**, whatever showed it (a failed check, a log line, a config "
     "error, a strange thing): first a test that is red on the parent build and green on the fix, then the fix, then run "
-    "again the checks that the fix touches (`build_match.py check --mod <Mod>` names them). A fault of the mod of this "
+    "again the checks that the fix touches (`rerun_relation.py --mod <Mod>` names them). A fault of the mod of this "
     "run is never filed as `other-mod`: the filing gate refuses it.",
     "- **A behaviour that no check sees gets its check in the sitting.** Write the check, show that it FAILS on a planted "
     "fault (or on a state known bad) and PASSES on the real build, with both readings beside its row, and add it to the "

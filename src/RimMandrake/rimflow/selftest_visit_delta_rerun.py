@@ -75,6 +75,13 @@ def t_sitting_brief_uses_source_relation():
     ASSERT.assertIn("rerun_relation.py --mod Mod", fix)
     ASSERT.assertNotIn("build_match.py check", first + fix)
     ASSERT.assertIn("build_match.py check --mod Mod", brief)
+    # Shared duties are rendered later in the same brief. They must not send a
+    # repair or a concurrently supplied row back through the walk exit reader.
+    duties = brief.split("**What you find, you fix in this sitting:", 1)[1].split(
+        "## The fresh judge beside the game", 1)[0]
+    ASSERT.assertNotIn("build_match.py check", duties)
+    ASSERT.assertIn("rerun_relation.py --mod <Mod>", duties)
+    ASSERT.assertEqual(duties.count("rerun_relation.py --mod <Mod>"), 2)
 
 def t_gss_poll_fix_reruns_only_related_checks():
     tt, err = M.read_json(B.REPO, "GimmeSomeSlack", "version/test_table.json")

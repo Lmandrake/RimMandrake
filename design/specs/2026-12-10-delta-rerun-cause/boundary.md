@@ -19,6 +19,7 @@ No game, deployment, new setting, or alternative cover policy is needed.
 - **sitting-brief-uses-source-relation.** After an in-sitting fix, the driver reads `rerun_relation.py --mod <Mod>`
   against each check's newest row. The walk build check remains the exit reader. Shared commands use their existing
   selectors; a command group does not create an obligation to run unrelated one-off checks.
+  The shared fix duties and the rule for skipping another game's rows use the source relation too.
 - **gss-poll-fix-reruns-only-related-checks.** With each check standing on `faba43d998~1`, the relation to
   `faba43d998` names 159 checks and keeps 75 untouched. An unreadable walk adds no check to those 159 reruns.
 

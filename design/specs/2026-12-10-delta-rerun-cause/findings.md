@@ -67,6 +67,13 @@ the real faba43d998 relation through `build_match.compare`: 159 reruns, 75 waiti
 The CLI test checks that WAIT never passes the gate. The unchanged readable-walk case still rejects a different game
 build or mod list. `selftest_build_match.py` also passes all 101 checks.
 
+A follow-up read found two shared paragraphs that still sent an in-sitting fix to the walk reader:
+`FIX_IN_SITTING_RULE` and `SHARE_SKIP_RULE` in `maturation.py`. Both paragraphs appear later in the rendered driver
+brief than the repaired instructions. The regression now reads those rendered duties too; it fails on the remaining
+`build_match.py check` commands before their replacement with `rerun_relation.py --mod <Mod>`, then passes. The shared
+fix rule also supplies the steward brief. The earlier regression read only the first-visit and MOD repair paragraphs,
+so it did not catch these contradictory commands.
+
 ## The alleged second full GimmeSomeSlack rerun
 
 The committed record does not show a second full 234-check execution. The phrase “233 of 234 count on the walk build”
