@@ -175,6 +175,21 @@ def t_a_finished_run_started_on_demand_counts_as_a_firing(tmp):
                                                        fired=PAGE_FIRED))
     check(got is None, "a-finished-run-started-on-demand-counts-as-a-firing: a page build begun 60 s ago, ended "
                        "success, holds the 22820 s old timer (got %r)" % got)
+    for sub in ("start", "running"):
+        svc = dict(running(start=PAGE_NOW - 60, timeout="30s", sub=sub), Result="success")
+        got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(svc, timer="rm-maturation-page.timer", fired=PAGE_FIRED))
+        check(bool(got) and "22820 s old" in got and "timeout" in got,
+              "a-finished-run-started-on-demand-counts-as-a-firing: in-flight SubState=%r with prior Result=success "
+              "is not a finished on-demand run (got %r)" % (sub, got))
+    got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(finished(PAGE_FIRED), timer="rm-maturation-page.timer",
+                                                       fired=PAGE_FIRED))
+    check(bool(got) and "last firing of rm-maturation-page.timer" in got,
+          "a-finished-run-started-on-demand-counts-as-a-firing: a run begun at the firing is not an on-demand run "
+          "(got %r)" % got)
+    got = L.check(PAGE_LINE, now=PAGE_NOW, runner=sysd(finished(PAGE_NOW - 22000), timer="rm-maturation-page.timer",
+                                                       fired=PAGE_NOW - 60))
+    check(got is None, "a-finished-run-started-on-demand-counts-as-a-firing: an older finished run begun before "
+                       "the firing does not replace a fresh firing (got %r)" % got)
 
 
 def t_a_failed_run_on_demand_proves_nothing(tmp):
