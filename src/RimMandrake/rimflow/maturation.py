@@ -3878,12 +3878,27 @@ def game_repair(root, mod, game, kind, purpose, seat="BENCH", game_ops=None, com
 
 def game_brief(game, full_list=None):
     """The brief's section naming the run's game: game_instance.brief (RIMMANDRAKE_LAUNCH_BOTH_GAMES_STEAM_REFUSES_A_BESIDE_B);
-    full_list: the visit's full-list checks, which a run on a named game records UNMEASURED."""
+    full_list: the visit's full-list checks, which a run on a named game records UNMEASURED. Another machine's game
+    ('stevedesktop.b') is briefed as that machine's (its letter there), with the game-repair its driver runs first."""
     utils = os.path.join(os.path.dirname(HERE), "Utils")
     if utils not in sys.path:
         sys.path.insert(0, utils)
     import game_instance
-    return game_instance.brief(game, full_list)
+    far = _far_game(game)
+    if not far:
+        return game_instance.brief(game, full_list)
+    return game_instance.brief(far[1], full_list, mach=far[0])
+
+
+def far_repair_text(mod, game, visit):
+    """The brief's line for a driver on another machine's game: the deploy and the companion are read and repaired
+    there, by the driver, before its first scene (the tick's deploy unit reads only this machine's games)."""
+    name = _gn(game)
+    return ("- **Before your first scene**, on this machine (%s is a game of it, not of the machine that launched you): "
+            "`python3 src/RimMandrake/rimflow/maturation.py game-repair %s --game %s --kind visit --purpose \"%s in-game "
+            "acceptance visit %s\"`. It reads, deploys and reads again %s's copy of each repo mod of the small list and "
+            "its companion. Its last line is the verdict: on `\"state\": \"ok\"` go on; on any other, record each check "
+            "of the visit UNMEASURED with that line as its cause, and end." % (name, mod, name, mod, visit, name))
 
 
 def live_twins(mod, stage, item, status=None):
@@ -4001,10 +4016,14 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
     stage is no twin; a twin with the same item still refuses
     (design/specs/2026-11-28-visit-share-free-game/boundary.md). host: the run starts there (detached_helper.py launch
     --host; stage_host placed it), and a blind judge's sealed section is written there (put_file, run_host.put_file)
-    and named by its path on the host; an in-game visit never goes to a host (design/specs/2026-11-29-stage-host)."""
+    and named by its path on the host; an in-game visit goes to a host only to drive that host's game (game: its key,
+    'stevedesktop.b'; RIMMANDRAKE_LET_MODEL_DRIVERS_HOLD_STEVEDESKTOP_GAMES), else never (design/specs/2026-11-29-stage-host)."""
     if game:
         env = dict(env or {}, RM_GAME_INSTANCE=game)
     game = (env or {}).get("RM_GAME_INSTANCE") or "a"
+    far = _far_game(game)
+    if far:     # another machine's game: the run starts there and drives its game by its letter there
+        env = dict(env, RM_GAME_INSTANCE=far[1])
     if not isinstance(budget_usd, (int, float)) or isinstance(budget_usd, bool) or budget_usd <= 0:
         return 2, "REFUSED: a spend cap is required (--budget-usd > 0); there is no default", None
     if not item:
@@ -4047,6 +4066,8 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
         if not go:
             return 2, "%s the bridge of %s is not takeable for %s's in-game visit %s: %s" % (
                 WAIT_MARK, _gn(game), mod, f.get("visit"), why), None
+        if far:
+            repaired = repaired or {"state": "ok", "far": True}     # its driver repairs it there (far_repair_text)
         if repaired is not None:
             if repaired.get("state") != "ok":
                 why = str(repaired.get("text") or UNM)
@@ -4058,6 +4079,8 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
             if why:
                 return 2, why, None
         text = text.rstrip("\n") + "\n\n" + game_brief(game, f.get("full_list"))
+        if far:
+            text = text.rstrip("\n") + "\n" + far_repair_text(mod, game, f.get("visit")) + "\n"
     elif f.get("stage") != "offline_build":
         return 2, ("REFUSED: %s stands at %s; only an offline build, a blind challenge or an in-game acceptance "
                    "launches from here" % (mod, f.get("stage"))), None
@@ -4098,7 +4121,12 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
     if session:
         text = (judge_resumed_text(f, session) if f.get("stage") == "blind_challenge" else
                 resumed_text(mod, session)) + "\n" + text
-    if host and f.get("stage") == "in_game":
+    if far and f.get("stage") == "in_game":
+        if host and host.strip().lower() != far[0]:
+            return 2, "REFUSED: an in-game visit on %s starts on its machine %s, never on %s" % (
+                _gn(game), far[0], host), None
+        host = far[0]
+    elif host and f.get("stage") == "in_game":
         return 2, "REFUSED: an in-game visit drives a game of this machine; it never starts on %s" % host, None
     path = os.path.join(brief_dir(), "%s-%d.md" % (mod, int(now_ts())))
     place, kept = None, []
@@ -8255,13 +8283,16 @@ def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=No
     not takeable; a flyer's flight never is. Only his OWNER lock, whose rule needs his interactions measured, and a
     machine with no lock readable here, ask `rimflow bridge idle` (the delegated take's own verdict, read-only).
     MATURATION_BRIDGE_IDLE names a stand-in command (the selftests'); a reading that fails is not takeable.
-    lock: a game_lock.query stand-in (the selftests')."""
+    lock: a game_lock.query stand-in (the selftests'). A game of another machine (Steve1, Steve2 read on Archmagi) is
+    read from its lock on that machine, over its door (remote_idle)."""
     cmd = os.environ.get("MATURATION_BRIDGE_IDLE")
     if not cmd:
         import game_lock as GL
         g = game or "a"
         if GL.flight_purpose(purpose):
             return False, "NOT TAKEABLE  refused: flyer flight is never delegated (needs a human present)"
+        if _far_game(g):
+            return remote_idle(g, runner=runner)
         path = GL.lock_path(g)
         if path or lock:
             r = (lock or GL.query)(g, pipe=False, path=path)
@@ -8289,6 +8320,45 @@ def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=No
         if held:
             return False, "NOT TAKEABLE  %s: %s" % (_gn(game or "a"), held)
     return go, line or "no reading (rc %s)" % r.returncode
+
+
+def _far_game(game):
+    """-> (machine, letter) when `game` is another machine's game ('stevedesktop.b' on Archmagi), else None."""
+    import game_names
+    return game_names.elsewhere(game)
+
+
+# budget: danger=a hung ssh holds the Dispatch tick; ends no work: a game whose lock is not read in time reads NOT TAKEABLE
+# and the visit waits one tick. Evidence: a lock query reads in about 50 ms on SteveDesktop (measured 2026-12-10).
+REMOTE_LOCK_TIMEOUT_S = 120
+
+
+def remote_idle(game, runner=subprocess.run):
+    """-> (takeable, text) for another machine's game, read from its lock THERE: `game_lock.py query <name> --json` in
+    the machine's seat clone, over its WSL door (run_host). That query reads his `pipe off game:` hold there too. FREE is
+    takeable; HELD, his hold and a reading that fails are not (could not look is never free)."""
+    import run_host
+    far = _far_game(game)
+    name = _gn(game)
+    target = run_host.door(far[0]) if far else None
+    if not target:
+        return False, "NOT TAKEABLE  %s: no door to its machine %s (run_host.HOSTS)" % (name, far and far[0])
+    argv = run_host._ssh(target, "cd %s && python3 src/RimMandrake/rimflow/game_lock.py query %s --json" % (
+        run_host.BENCH, name))
+    try:
+        r = runner(argv, capture_output=True, text=True, timeout=REMOTE_LOCK_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, "NOT TAKEABLE  %s: its lock could not be read over %s: %s" % (name, target, e)
+    lines = [x for x in (r.stdout or "").splitlines() if x.strip().startswith("{")]
+    try:
+        q = json.loads(lines[-1])
+    except (IndexError, ValueError):
+        return False, "NOT TAKEABLE  %s: its lock could not be read over %s (rc %s): %s" % (
+            name, target, r.returncode, ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:200])
+    line = q.get("line") or "%s: %s" % (name, q.get("state"))
+    if q.get("state") == "FREE" and not q.get("pipe_hold"):
+        return True, "TAKEABLE  " + line
+    return False, "NOT TAKEABLE  " + line
 
 
 def _check_lines(tt, ids, root):
@@ -8443,7 +8513,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
          "advance it yourself." % (ver, mod, n), "",
          "## Where it runs", "",
          "The spec (§4 Stage 6, \"Which game runs what\"; his card of 2026-11-14, 18a): either game may give a bar's "
-         "scripted verdict; exploring and screenshots run on Archmagi. SteveDesktop's queue runs what a stage-6 entry's "
+         "scripted verdict; exploring and screenshots run on the game you drive. SteveDesktop's queue runs what a stage-6 entry's "
          "`testq` block names (modcheck chains, or the check's own script: `testq.py submit --checks`), unless the host "
          "work switch puts SteveDesktop on pipeline work only or testq's fill.stop stops the feed "
          "(`src/RimMandrake/Utils/testq/pipeline_admit.py` also refuses a mod on his hold): %s." % (
@@ -8452,8 +8522,8 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
              if f.get("testq") and off else
              "%d of %d of this mod's checks carry one (%s); queue those with `testq.py submit` if SteveDesktop is "
              "free, and run the rest here" % (len(f.get("testq") or []), len(checks), ", ".join(f["testq"]))
-             if f.get("testq") else "none of this mod's %d checks carries one, so this visit runs them on Archmagi "
-             "through the bridge" % len(checks)), "",
+             if f.get("testq") else "none of this mod's %d checks carries one, so this visit runs them all on your "
+             "game, through its bridge" % len(checks)), "",
          "## The bridge and the game (rules; each one binds)", ""]
     L += bridge_rules(purpose, mod, seat)
     L += ["", "## The checks to run: %d of the %d stage-6 in-game checks of `design/concepts/%s/version/test_table.json`"

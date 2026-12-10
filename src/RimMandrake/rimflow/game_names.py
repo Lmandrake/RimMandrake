@@ -102,6 +102,34 @@ def letter(text, mach=None):
     return inst or "a"
 
 
+def elsewhere(text, mach=None):
+    """-> (machine, letter) when `text` names a game of another machine than `mach` (default: this one): 'Steve2' or
+    'stevedesktop.b' -> ('stevedesktop', 'b') on Archmagi. None for this machine's game, for a bare letter (a letter is
+    always this machine's) and for a name that is no game (its own reader refuses it by name)."""
+    t = str(text or "").strip()
+    if t.lower().startswith("game:"):
+        t = t[5:].strip()
+    if not t or re.fullmatch("[a-zA-Z]", t):
+        return None
+    try:
+        k = key(t)
+    except GameNameError:
+        return None
+    if k is None:
+        return None
+    m, _dot, inst = k.partition(".")
+    return None if m == machine(mach) else (m, inst or "a")
+
+
+def game_id(text, mach=None):
+    """-> the id a reader keeps for a game: its letter on this machine ('b'), else the bridge key of another machine's
+    game ('stevedesktop', 'stevedesktop.b'). Raises GameNameError for a name that is no game."""
+    far = elsewhere(text, mach)
+    if far:
+        return far[0] if far[1] == "a" else "%s.%s" % far
+    return letter(text, mach)
+
+
 def show_key(k):
     """-> the name of bridge key `k` ('archmagi.b' -> 'ArchSmall'); None -> ArchBig (the default host). A key the
     owner has not named (a third game) reads as itself, never as another game's name."""

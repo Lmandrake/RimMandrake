@@ -44,5 +44,9 @@ This page covers only these parts of the files named; the rest of each file has 
 - **an-unknown-name-is-refused-by-name-never-a-default-game.** An unknown name is refused by each input with the name
   in the refusal; a game of another machine (Steve1 on Archmagi) is refused as that machine's, never mapped to a game
   here.
+- **another-machines-game-is-its-key-never-a-letter-here.** `game_names.elsewhere` reads a name or key of another
+  machine's game as (machine, letter), and `game_names.game_id` keeps it by its bridge key (`stevedesktop.b` for Steve2
+  on Archmagi), while this machine's game stays its letter; a letter is always this machine's. A reader that keeps
+  games of two machines (the tick's visit drivers, `maturation_dispatch.host_games`) never mistakes Steve2 for ArchSmall.
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

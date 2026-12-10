@@ -8,6 +8,11 @@
     "b"
   ],
   "_game_instances_doc": "The games an in-game run may be given on this machine, in order (game_instance.py; item RIMMANDRAKE_LAUNCH_BOTH_GAMES_STEAM_REFUSES_A_BESIDE_B). The owner, 2026-11-16 9:23 PM PST: \"don't forget we have two Rimworld games, so I don't want to hear any 'waiting for game'\". A game is free when no live in-game run drives it (RM_GAME_INSTANCE in its run record, else a) and its own `rimflow bridge idle` says takeable; the run gets the first free one as RM_GAME_INSTANCE and in its brief. One live driver per game; [\"a\"] restores the old one-driver rule.",
+  "host_games": [
+    "stevedesktop",
+    "stevedesktop.b"
+  ],
+  "_host_games_doc": "The games of another machine a waiting in-game visit's model driver may hold, after this machine's own (maturation_dispatch.host_games): the driver starts on that machine (detached_helper.py launch --host) with RM_GAME_INSTANCE naming its game there, reads that game's lock there (game_lock.py query over its door), and runs game-repair there before its first scene. The host work switch (pipeline work only) keeps every visit driver off its machine. Item RIMMANDRAKE_LET_MODEL_DRIVERS_HOLD_STEVEDESKTOP_GAMES; the owner, 2026-12-10: \"Yes to lifting the driver rule for SteveDesktop\". Rows from these games count at the walk only when their game build and mod hash match the walk's (build_match.py: the walk build is read on Archmagi, WALK_HOST). [] restores the Archmagi-only rule.",
   "steward_model": "opus",
   "stage_hosts_not_for": {},
   "_stage_hosts_not_for_doc": "Mod -> why a host cannot work it (a tool or file that only Archmagi has). Such a mod's runs always start on Archmagi."

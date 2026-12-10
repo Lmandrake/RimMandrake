@@ -100,17 +100,25 @@ def facts_for(c, extra=None):
     return out
 
 
-def tick(cfg=None, extra=None):
+def tick(cfg=None, extra=None, fx=None):
     cfg = cfg or W["two"]
     shutil.rmtree(W["sd"], ignore_errors=True)
     open(W["log"], "w").close()
-    return MD.tick(W["root"], cfg, True, fx=dict(W["fx"], facts=lambda: facts_for(cfg, extra)), now=SM.INGAME_CLOCK,
-                   page=False)
+    return MD.tick(W["root"], cfg, True, fx=dict(W["fx"], facts=lambda: facts_for(cfg, extra), **(fx or {})),
+                   now=SM.INGAME_CLOCK, page=False)
+
+
+def arch_held():
+    """ArchBig and ArchSmall held; Steve1 and Steve2 free."""
+    W["held"].clear()
+    W["held"].update(a="driver lock held by BENCH for: a test pilot", b="driver lock held by BENCH for: visit 7")
 
 
 def both_held():
-    W["held"].clear()
-    W["held"].update(a="driver lock held by BENCH for: a test pilot", b="driver lock held by BENCH for: visit 7")
+    """Every game of the four held, so no game is free (the shipped settings give a visit's driver all four)."""
+    arch_held()
+    W["held"].update({"stevedesktop": "driver lock held by RUNNER for: a lane job",
+                      "stevedesktop.b": "driver lock held by RUNNER for: a lane job"})
 
 
 def why_of(rd):
@@ -124,8 +132,10 @@ def t_the_wait_names_steve_and_why_it_takes_none():
     d, why = why_of(tick())
     ok_held = (d == "bridge_held" and not launches() and "no game is free" in why and STEVE in why
                and "takes none" in why and "testq_blocks.py derive Pyrelands" in why)
-    W["held"].clear()        # every Arch game driven by a live run: the driver_busy line says the same
-    d2, why2 = why_of(tick(dict(W["two"], game_instances=["a"]), {"ingame_live_other": ["rm-detached-x"]}))
+    W["held"].clear()        # every game driven by a live run: the driver_busy line says the same
+    d2, why2 = why_of(tick(dict(W["two"], game_instances=["a"]), {
+        "ingame_live_other": ["rm-detached-x", "rm-detached-y", "rm-detached-z"],
+        "ingame_games": {"rm-detached-x": "a", "rm-detached-y": "stevedesktop", "rm-detached-z": "stevedesktop.b"}}))
     return ok_held and d2 == "driver_busy" and STEVE in why2 and "takes none" in why2
 
 
@@ -137,7 +147,7 @@ def t_the_wait_names_what_the_feed_sends():
     set_blocks(W["root"], "Pyrelands", owed[:2])
     d, why = why_of(tick())
     return (d == "bridge_held" and STEVE in why and "the visit feed sends the lane 2 of its %d checks" % len(owed) in why
-            and "the other %d need a Claude driver" % (len(owed) - 2) in why and "takes none" not in why)
+            and "the other %d need a model driver on ArchBig, ArchSmall, Steve1 or Steve2" % (len(owed) - 2) in why and "takes none" not in why)
 
 
 def t_the_wait_says_why_the_feed_sends_nothing():
@@ -157,7 +167,7 @@ def t_the_wait_says_why_the_feed_sends_nothing():
     finally:
         os.remove(stop)
     ok_stop = (d == "bridge_held" and STEVE in why and "the visit feed sends the lane" not in why and "takes none" in why
-               and stop in why and "all %d need a Claude driver" % len(owed) in why)
+               and stop in why and "all %d need a model driver" % len(owed) in why)
     sw = os.path.join(W["root"], "host_work_switch.json")
     with open(sw, "w") as f:
         json.dump({"switches": [{"host": "SteveDesktop", "mode": "pipeline", "date": "2026-11-24", "said": "x"}],
@@ -213,6 +223,7 @@ def setup():
                       MATURATION_BRIDGE_IDLE=idle, FAKE_IDLE="NOT", FAKE_IDLE_LOG=ilog, TESTQ_QUEUE=tq,
                       **{M.COMPANION_ENV: os.path.join(root, "no_companion_here.dll")})
     os.environ.pop("FAKE_DH_FAIL", None)
+    os.environ["RM_HOST"] = "archmagi"      # the Dispatch tick runs on Archmagi: Steve1 and Steve2 are another machine's
     MD.DH.read_record = lambda unit, root=None: None
     W.update(root=root, log=log, sd=sd, held={}, tq=tq,
              two=dict(SD.load_cfg(), advancing=["Pyrelands"], ingame_enabled=True, max_live=5, game_instances=["a", "b"]),
@@ -222,12 +233,24 @@ def setup():
     W["owed"] = facts_for(W["two"])["Pyrelands"].get("to_run")
 
 
-def main(mutant=None):
-    keys = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK",
+ENV_KEYS = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK",
             "RM_MATURATION_DISPATCH_DIR", "FAKE_DH_FAIL", "MATURATION_BRIDGE_IDLE", "FAKE_IDLE", "FAKE_IDLE_LOG",
-            "TESTQ_QUEUE", "RM_HOST_SWITCH_FILE",
-            M.COMPANION_ENV)
-    env_was = {k: os.environ.get(k) for k in keys}
+            "TESTQ_QUEUE", "RM_HOST_SWITCH_FILE", "RM_HOST", M.COMPANION_ENV)
+
+
+def restore(env_was, rec_was):
+    MD.DH.read_record = rec_was
+    for k, v in env_was.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+    if W.get("root"):
+        shutil.rmtree(W["root"], ignore_errors=True)
+
+
+def main(mutant=None):
+    env_was = {k: os.environ.get(k) for k in ENV_KEYS}
     rec_was = MD.DH.read_record
     real = MD.__dict__.get("steve_takes")
     if mutant:
@@ -243,7 +266,7 @@ def main(mutant=None):
             "they take none, and names the command that says why")
         chk(t_the_wait_names_what_the_feed_sends,
             "the-wait-names-what-the-feed-sends: two owed checks carry a testq block: the line says the visit feed "
-            "sends those 2 to SteveDesktop and the rest need a Claude driver on ArchBig or ArchSmall")
+            "sends those 2 to SteveDesktop and the rest need a model driver on any of the four games")
         chk(t_the_wait_says_why_the_feed_sends_nothing,
             "the-wait-says-why-the-feed-sends-nothing: two owed checks carry a testq block, but testq's fill.stop "
             "stops the visit feed, or the host work switch puts SteveDesktop on pipeline work only: the line says "
@@ -256,16 +279,9 @@ def main(mutant=None):
             "could-not-read-the-checks-is-unmeasured: a visit whose owed checks or testq blocks could not be read "
             "says UNMEASURED about SteveDesktop, never 'takes none'")
     finally:
-        MD.DH.read_record = rec_was
         if mutant:
             MD.steve_takes = real
-        for k, v in env_was.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
-        if W.get("root"):
-            shutil.rmtree(W["root"], ignore_errors=True)
+        restore(env_was, rec_was)
     print("%s selftest_tick_names_steve_games%s: %d failed" % ("FAIL" if FAILS else "PASS",
                                                                " (mutant %s)" % mutant if mutant else "", len(FAILS)))
     return 1 if FAILS else 0

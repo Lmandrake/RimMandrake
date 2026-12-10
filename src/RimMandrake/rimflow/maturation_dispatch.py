@@ -347,19 +347,14 @@ def steward_provider(cfg, mod=None):
 
 
 def _pin_game_letter(name):
-    """-> game letter ('a', 'b', ...) for a pinned game name/letter/key on this machine, or None if unknown."""
+    """-> the game id of a pinned game name, letter or key: its letter on this machine ('a', 'b'), else the bridge key
+    of another machine's game ('stevedesktop.b' for Steve2: never this machine's game b), or None if unknown."""
     if name is None or not str(name).strip():
         return None
-    t = str(name).strip()
-    if t.lower().startswith("game:"):
-        t = t[5:].strip()
-    if len(t) == 1 and t.isalpha():
-        return t.lower()
-    low = t.lower()
-    for gname, gkey, _mach, gletter in _GN.GAMES:
-        if low in (gname.lower(), gkey.lower()):
-            return gletter
-    return None
+    try:
+        return _GN.game_id(name)
+    except _GN.GameNameError:
+        return None
 
 
 def router_binds_on(fx=None):
@@ -1131,10 +1126,18 @@ def _takes(fn, name):
 
 def run_game(r):
     """The game a run drives: its own `game`, else RM_GAME_INSTANCE in its unit's record (the env it was launched
-    with), else a: a hand launch with no game named drives today's game."""
-    g = r.get("game") or (((DH.read_record(r.get("unit")) if r.get("unit") else None) or {}).get("env") or {}).get(
-        "RM_GAME_INSTANCE")
-    return (g or "a").strip().lower()
+    with), else a: a hand launch with no game named drives today's game. A run started on another machine (its record's
+    `host`, run_host.py) drives that machine's game: its key, 'stevedesktop.b' for Steve2, never this machine's b."""
+    g, host = r.get("game"), r.get("host")
+    if not g or not host:
+        rec = (DH.read_record(r.get("unit")) if r.get("unit") else None) or {}
+        g = g or (rec.get("env") or {}).get("RM_GAME_INSTANCE")
+        host = host or rec.get("host")
+    g = (g or "a").strip().lower()
+    m = str(host or "").strip().lower()
+    if len(g) == 1 and m in _GN.MACHINES and m != _GN.machine():
+        return m if g == "a" else "%s.%s" % (m, g)
+    return g
 
 
 def driver_games(facts):
@@ -1148,6 +1151,8 @@ def driver_games(facts):
 def game_hold(game):
     """-> why game `game` is held by `pipe off game:<g>` (control.game_held), or None. A store that cannot be read holds
     the game: could not look is never "not held"."""
+    if _GN.elsewhere(game):
+        return None     # its `pipe off game:` lives in its own machine's store: its lock reading there carries it
     import control as C
     try:
         return C.game_held(game)
@@ -1171,17 +1176,50 @@ def full_list_only(f):
 STEVE_GAMES = "SteveDesktop (Steve1, Steve2)"
 
 
+def host_games(cfg):
+    """-> the game ids of cfg host_games that are another machine's ('stevedesktop', 'stevedesktop.b' on Archmagi): the
+    games a waiting visit's driver may hold beside this machine's, started on their machine (detached_helper.py launch
+    --host). A name that is no game is left out; this machine's own games come from game_instances.
+    Item RIMMANDRAKE_LET_MODEL_DRIVERS_HOLD_STEVEDESKTOP_GAMES (the owner, 2026-12-10: "Yes to lifting the driver rule
+    for SteveDesktop")."""
+    out = []
+    for x in cfg.get("host_games") or []:
+        try:
+            g = _GN.game_id(x)
+        except _GN.GameNameError:
+            continue
+        if _GN.elsewhere(g) and g not in out:
+            out.append(g)
+    return out
+
+
+def host_switch_refusal(game):
+    """-> why another machine's game takes no mod's visit driver now (the host work switch puts its machine on pipeline
+    work only: his switch, host_work_switch.py), or None. A switch file that cannot be read reads switched."""
+    far = _GN.elsewhere(game)
+    if not far:
+        return None
+    import run_host
+    import host_work_switch as HWS
+    name = run_host.NAMES.get(far[0], far[0])
+    if HWS.switched(name):
+        return ("the host work switch puts %s on pipeline work only, so no mod's visit driver goes there "
+                "(python3 src/RimMandrake/rimflow/host_work_switch.py show)" % name)
+    return None
+
+
 def steve_feed_off():
     """-> why the visit feed sends SteveDesktop no mod check now, or None (maturation.steve_mod_off, the one reading)."""
     return M.steve_mod_off()
 
 
-def steve_takes(f, mod):
+def steve_takes(f, mod, drivers="ArchBig or ArchSmall"):
     """-> the clause a visit's wait for ArchBig or ArchSmall adds about SteveDesktop's two games: what of the owed checks
     the visit feed sends to the lane (a check goes there only with a testq block, testq/visit_feed.py), or that it takes
     none and the command that says why per check. Checks that could not be read read UNMEASURED, never "none". Page
     design/specs/2026-11-23-tick-names-steve-games/boundary.md (RIMMANDRAKE_SEND_MOD_VISITS_TO_STEVEDESKTOP_TICK_SEES_
-    TWO_OF_FOUR_GAMES: the line named two of four games, 2026-11-23)."""
+    TWO_OF_FOUR_GAMES: the line named two of four games, 2026-11-23). drivers: the games a model driver of the visit may
+    hold now, as words."""
     owed = f.get("to_run") if isinstance(f.get("to_run"), list) else f.get("checks")
     if not isinstance(owed, list) or not owed or not isinstance(f.get("testq"), list):
         return "%s: UNMEASURED, the visit's owed checks or their testq blocks could not be read" % STEVE_GAMES
@@ -1189,19 +1227,29 @@ def steve_takes(f, mod):
     lane = [k for k in owed if k in tq]
     off = steve_feed_off() if lane else None
     if off:     # the feed sends none of them now: never "sends" (2026-11-25: it said 53 of 65; all 53 ran on ArchBig)
-        return ("%s: takes none of its %d checks now: %s; all %d need a Claude driver on ArchBig or ArchSmall (%d carry a "
-                "testq block and go to the lane once that is lifted)" % (STEVE_GAMES, len(owed), off, len(owed), len(lane)))
+        return ("%s: takes none of its %d checks now: %s; all %d need a model driver on %s (%d carry a "
+                "testq block and go to the lane once that is lifted)" % (STEVE_GAMES, len(owed), off, len(owed), drivers,
+                                                                         len(lane)))
     if lane:
         return ("%s: the visit feed sends the lane %d of its %d checks (those with a testq block); the other %d need a "
-                "Claude driver on ArchBig or ArchSmall" % (STEVE_GAMES, len(lane), len(owed), len(owed) - len(lane)))
-    return ("%s: takes none of its %d checks, since none carries a testq block (why, per check: python3 "
-            "src/RimMandrake/Utils/testq/testq_blocks.py derive %s)" % (STEVE_GAMES, len(owed), mod))
+                "model driver on %s" % (STEVE_GAMES, len(lane), len(owed), len(owed) - len(lane), drivers))
+    return ("%s: the visit feed takes none of its %d checks, since none carries a testq block (why, per check: python3 "
+            "src/RimMandrake/Utils/testq/testq_blocks.py derive %s); all need a model driver on %s" % (
+                STEVE_GAMES, len(owed), mod, drivers))
+
+
+def drivers_text(games):
+    """-> the games a visit's model driver may hold, as words: 'ArchBig, ArchSmall, Steve1 or Steve2'."""
+    names = [_GN.show(g) for g in games] or ["no game"]
+    return names[0] if len(names) == 1 else "%s or %s" % (", ".join(names[:-1]), names[-1])
 
 
 def lock_says(game, query=None):
     """-> "; the lock now: <its line>" for game `game`, read from its lock at this moment (game_lock.py), or "" when no
     lock is readable here (a test tree, another machine). The tick's words about a game come from the lock."""
     import game_lock as GL
+    if _GN.elsewhere(game):
+        return ""       # its lock is read on its own machine (maturation.bridge_idle), never here
     try:
         path = GL.lock_path(game)
         if not path and query is None:
@@ -5403,10 +5451,14 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         return False
     held = {(games_of or {}).get(u, "a"): u for u in drivers}
     games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
+    if bridge is None or M.takes_game(bridge):      # a waiting visit's driver may hold another machine's game too
+        games = list(games) + [g for g in host_games(cfg) if g not in games]
+    switched = {g: w for g, w in ((g, host_switch_refusal(g)) for g in games) if w}
     if reserve_refused(cfg, f, row, put, cap, "in_game", s.get("ingame_auto"), s, releases,
                        killed=retry["unit"] if resume else None):
         # a free game sits idle behind the spent ceiling: one RAISE FIRST line to the Conductor (raise_ceilings)
-        free, _ = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n), held)
+        free, _ = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n), held,
+                            only=switched)
         if free:
             ceiling_free_game(cfg, row, "in_game", cap, free, list(f.get("to_run") or []) or ["visit %s" % n],
                               releases)
@@ -5414,9 +5466,11 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     if not account[0]:
         put("account_hold", account[1])
         return False
-    if all(g in held for g in games):
+    drv = drivers_text([g for g in games if g not in switched])
+    if all(g in held or g in switched for g in games):
         put("driver_busy", "an in-game run is live on every game (%s): one live-game driver per game across all mods; %s"
-            % (", ".join("%s: %s" % (_GN.show(g), held[g]) for g in games), steve_takes(f, mod)))
+            % ("; ".join("%s: %s" % (_GN.show(g), held.get(g) or switched.get(g)) for g in games),
+               steve_takes(f, mod, drv)))
         return False
     if no_slot(cfg, live_total, put):
         return False
@@ -5429,8 +5483,8 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             put("bridge_held", "unknown pinned game %r (games: %s)" % (pin_game, _GN.known()))
             return False
         games = [pin_letter]
-    only = {g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
-        n, ", ".join(full), _GN.show(g), _GN.show("a")) for g in games if g != "a"} if full else None
+    only = dict(switched, **({g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
+        n, ", ".join(full), _GN.show(g), _GN.show("a")) for g in games if g != "a"} if full else {})) or None
     if binds_on:
         vreq = {
             "item": "mod:%s:%s" % (mod, f.get("version") or "current"),
@@ -5463,10 +5517,11 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         pin_note = ("WAITS FOR pinned game %s: " % _GN.show(pin_game)) if pin_game else ""
         put("bridge_held", "%s%sno game is free: %s; %s" % (
             pin_note, "WAITS FOR %s, full list (%s): " % (_GN.show("a"), ", ".join(full)) if full else "",
-            "; ".join(whys), steve_takes(f, mod)))
+            "; ".join(whys), steve_takes(f, mod, drv)))
         return False
     row.update(cap=cap, visit_id=vid, game=game)
-    if cfg.get("_deploy_unit"):
+    if cfg.get("_deploy_unit") and not _GN.elsewhere(game):
+        # another machine's game is read and deployed by its driver there (maturation.launch_mod's brief: game-repair)
         # the visit plays a copy that was read and deployed in its own unit, never in the tick
         if ended and gd.get("game") == game:
             row["game_repaired"] = ended
@@ -7258,6 +7313,16 @@ def placed_kw(cfg, mod, kw, row, fx, do_launch, game=None):
     resumes a session stays here. The row says where and why (host, host_why). A launcher that takes no `host` gets none."""
     import stage_host as SH
     session = kw.get("session") or (kw.get("judge_resume") or {}).get("session")
+    far = _GN.elsewhere(game or kw.get("game"))
+    if far:
+        # it drives a game of another machine (host_games): it starts on that machine, whose bridge it takes
+        import run_host
+        row["host_why"] = "it drives %s, a game of %s" % (_GN.show(game or kw.get("game")),
+                                                          run_host.NAMES.get(far[0], far[0]))
+        if _takes(do_launch, "host"):
+            row["host"] = far[0]
+            return dict(kw, host=far[0])
+        return kw
     route = row.get("router_route") if isinstance(row.get("router_route"), dict) else {}
     keep = (SH.stays(game or kw.get("game"), session, live=bool(kw.get("share"))) or not cfg.get("stage_hosts", True)
             or (cfg.get("stage_hosts_not_for") or {}).get(mod))   # these keep it here: stage_host.where says why

@@ -204,6 +204,23 @@ def t_an_unknown_name_is_refused_by_name_never_a_default_game():
           "on Archmagi Steve1 is refused as SteveDesktop's game, never mapped to ArchBig", e)
 
 
+def t_another_machines_game_is_its_key_never_a_letter_here():
+    """game_names.elsewhere and game_id (RIMMANDRAKE_LET_MODEL_DRIVERS_HOLD_STEVEDESKTOP_GAMES): a reader that keeps
+    games of two machines keeps another machine's game by its bridge key, never by a letter that names a game here."""
+    with host("archmagi"):
+        check(GN.elsewhere("Steve2") == ("stevedesktop", "b") and GN.elsewhere("stevedesktop") == ("stevedesktop", "a"),
+              "on Archmagi Steve1 and Steve2 are SteveDesktop's games a and b", str(GN.elsewhere("Steve2")))
+        check(GN.elsewhere("b") is None and GN.elsewhere("ArchSmall") is None and GN.elsewhere("ArchMedium") is None,
+              "a letter, this machine's game and an unknown name are not another machine's", "")
+        check(GN.game_id("Steve2") == "stevedesktop.b" and GN.game_id("Steve1") == "stevedesktop"
+              and GN.game_id("ArchSmall") == "b" and GN.show(GN.game_id("Steve2")) == "Steve2",
+              "game_id keeps Steve2 as stevedesktop.b and ArchSmall as b; Steve2's id reads Steve2",
+              "%s %s" % (GN.game_id("Steve2"), GN.game_id("ArchSmall")))
+    with host("stevedesktop"):
+        check(GN.game_id("stevedesktop.b") == "b" and GN.game_id("ArchSmall") == "archmagi.b",
+              "on SteveDesktop Steve2 is its letter b and ArchSmall is archmagi.b", GN.game_id("ArchSmall"))
+
+
 def run_all(tests):
     del FAILS[:]
     for t in tests:
@@ -218,7 +235,8 @@ def main():
     global QUIET
     tests = (t_every_reader_prints_the_games_name_never_a_bare_letter,
              t_every_input_takes_a_name_in_any_case_and_the_old_keys_and_both_reach_one_lock,
-             t_an_unknown_name_is_refused_by_name_never_a_default_game)
+             t_an_unknown_name_is_refused_by_name_never_a_default_game,
+             t_another_machines_game_is_its_key_never_a_letter_here)
     real = run_all(tests)
     print("real map: %d FAIL" % len(real))
     good = GN.GAMES

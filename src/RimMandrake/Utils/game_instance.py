@@ -1236,12 +1236,19 @@ def leftovers(busy=(), refusal=None, holder=None):
             and not refusal(g["instance"], "is %s an idle leftover" % _n(g["instance"]))]
 
 
-def brief(name, full_list=None):
+def brief(name, full_list=None, mach=None):
     """A run brief's section naming the game it drives (maturation.game_brief, the Dispatch step's in-game runs).
     full_list: the visit's full-list checks; on a named game they cannot run (his full list on the second game beside
-    the first does not fit in memory), so the brief says to record each UNMEASURED with that cause."""
-    name = check_name(name)
-    me, first, second = _n(name), _n(DEFAULT), _n("b")
+    the first does not fit in memory), so the brief says to record each UNMEASURED with that cause. mach: the machine
+    whose game letter `name` is, when the run starts on another machine than this one (a driver of Steve2 launched from
+    Archmagi: 'b' on 'stevedesktop')."""
+    if mach:
+        if not re.fullmatch("[a-zA-Z]", str(name or "").strip()):
+            raise InstanceError("bad game instance %r: with a machine named, name the game by its letter there" % name)
+        name = str(name).strip().lower()
+    else:
+        name = check_name(name)
+    me, first, second = (game_names.show(x, mach) for x in (name, DEFAULT, "b"))
     extra = []
     if name != DEFAULT and full_list:
         # RIMMANDRAKE_ALIGN_SECOND_GAME_FULL_LIST_ROW_WITH_EXIT_READER (Pyrelands visit 6, 2026-11-23): the row this

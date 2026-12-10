@@ -32,8 +32,10 @@ Otherwise the run starts on Archmagi, as before. Archmagi keeps the run while it
 are on Archmagi only (lessons of 2026-11-12: no VFE Factory and no DefDump captures on SteveDesktop).
 
 The runs that may go: a Stage 3 builder, a blind judge, a steward, and a fixer whose items need no game. The runs that
-stay: an in-game visit, a share of a visit, a deploy, a road-back holder, a fixer whose items need the game, a Test
-Pilot sitting, and any run that resumes a session (its transcript is on Archmagi).
+stay: an in-game visit on an Archmagi game, a share of a visit, a deploy, a road-back holder, a fixer whose items need
+the game, a Test Pilot sitting, and any run that resumes a session (its transcript is on Archmagi). A visit's driver
+given a SteveDesktop game (Steve1, Steve2) starts on SteveDesktop by its game, whatever the load (`placed_kw`;
+`design/specs/2026-11-23-tick-names-steve-games/boundary.md` 0.2.0).
 
 `maturation_dispatch.json` `stage_hosts` false turns the rule off. `stage_hosts_not_for` maps a mod that a host cannot
 work to its reason.

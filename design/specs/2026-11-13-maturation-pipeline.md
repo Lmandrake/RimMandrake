@@ -342,7 +342,7 @@ The fastest methods:
 | work | game | mark |
 |---|---|---|
 | The scripted verdict on each locked in-game bar | Either game: Dispatch takes whichever is free | HIS, by card 2026-11-14 (18a) |
-| Exploring beyond the bars; screenshots looking for strange things | ArchBig or ArchSmall | PROPOSAL: an agent must look, and the looking tools run there |
+| Exploring beyond the bars; screenshots looking for strange things | The game the visit's model driver holds: ArchBig, ArchSmall, Steve1 or Steve2 (a driver on Steve1 or Steve2 runs on SteveDesktop and looks there) | HIS, 2026-12-10 ("Yes to lifting the driver rule for SteveDesktop"; item RIMMANDRAKE_LET_MODEL_DRIVERS_HOLD_STEVEDESKTOP_GAMES) |
 | The labelled savegame and his live walk (Stage 8) | ArchBig or ArchSmall, on the mod's small list (a joint walk of several mods: the union of their small lists): the game whose Saves folder holds the savegame | HIS, 2026-11-24 ("go"); HIS, 2026-11-28 (one walk may cover several mods) |
 | Re-running a passed version's bars when something it depends on changes | Either game, through the queue (§6, "After a version passes") | HIS, by card 2026-11-14 (18b): built only after one version has passed |
 
