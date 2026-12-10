@@ -45,31 +45,38 @@ mod ships its own copy at its own texPath root). That third copy is not yet in t
 | Modern | 42fd8952fe2955b06fabd9866f43246e24f74f9cc5ce4cc941642f59f6bd163d | KEEP |
 | Futuristic | 9b6e9ea89bf6b0663cc9f210958188508eb05f65b428fb8e65d42f8fd0182537 | KEEP |
 
-## Fridge (cold-storage) pictures: CANDIDATES, never judged
+## Fridge (cold-storage) pictures: originals refused on 2026-12-10
 
-13 artpipe renders of 2026-10-26 (list `infrastructure/artpipe/art_lists/coldstorage_ladder_2026-10-26.csv`, item
-COLD_STORAGE_COOLERS_BUILD_RSW_LADDER). Registry events: queued, generated, validated (pass) only; no judge verdict
-anywhere; imported to the art store 2026-11-04 (art ledger, kind artpipe). The artpipe `_artsrc` copies are pruned. The
-judging is item COLD_STORAGE_LADDER_ART_JUDGE_SHEET (proposed). None of them is in one of the four looks: each is one
-picture per facing, look UNMEASURED. They were drawn for the defs below, which today borrow a vanilla texture.
+The 13 original artpipe renders of 2026-10-26 are preserved at the SHA values below. On 2026-12-10 an independent
+Gemini 4 Neon inspection refused every original for texture defects, including camera and facing errors. The
+formal record is `infrastructure/state/delegated/2026-12-10/ColdStorageLadder.json`. The machine evaluation runner
+holds all five subjects as HOLD_INPUT until real assembled captures exist
+(`infrastructure/state/art_eval/runs/coldstorage_ladder_20261210_input/decisions.jsonl`). No original was accepted or
+left installed. The five defs still use their vanilla stand-ins. Corrected redraw instructions are in
+`infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json`; each finished redraw needs evaluation
+before install. This work belongs to ColdStorage, as `record.json` decision `d_fridge_not_now` states.
 
 | def (mod) | facing | size | art-store sha | borrows today | verdict |
 |---|---|---|---|---|---|
-| RM_EvaporativeCrock (ColdStorage, RM) | single | 512x512 | df418b34029fa83a19c034b0d4e66812ecdfbc655a7ab19e868423db1ab62076 | PlantPot | not judged |
-| RSW_CoolingChamber (Cuisine, RSW) | east | 1024x1024 | 873f938ec28ccf8ba7c4f6f1f31b8c36e4c40c447a14fcea84e85588d4581804 | ShelfSmall | not judged |
-| RSW_CoolingChamber | north | 1024x1024 | ab65c42c7c717ea6c83adffb609576618bdfd2904e347e6abdf680da3e49ac50 | ShelfSmall | not judged |
-| RSW_CoolingChamber | south | 1024x1024 | 37903105cd038059bc42c09f6375b4f084bcaa0c3094b30d5bed4e2e73533fdb | ShelfSmall | not judged |
-| RSW_CoolingSupplyUnit (Cuisine, RSW) | east | 512x512 | c4fa4e72ac60f91d04a67c36673a1a893bcbb1d7efc10eefa3c7f0699b3d754e | ShelfSmall | not judged |
-| RSW_CoolingSupplyUnit | north | 512x512 | a43a740b7e01417e94d9b0700cb9e603a1692e48006fffbeca5a2bc0452f13d5 | ShelfSmall | not judged |
-| RSW_CoolingSupplyUnit | south | 512x512 | 100915e25cb31bda297e5afa8a9280c5ad1e1bc7db54f6cb3326225ffa964b34 | ShelfSmall | not judged |
-| RSW_CoolingUnit_Wall (Cuisine, RSW) | east | 512x512 | 0339ace43579ce3511a638278970acfcc5cb003e2a23dc6d382f0d7f8159fcc4 | TempControl/Cooler | not judged |
-| RSW_CoolingUnit_Wall | north | 512x512 | 2bddebca978e4f8be61cd8b344b6bf69f3d540bd9e4ff46a8f4d097056e31ad1 | TempControl/Cooler | not judged |
-| RSW_CoolingUnit_Wall | south | 512x512 | b68da10c7e746edb9691308f76b070e9c0dbb8ef6d7951e25ea6f02d653848ad | TempControl/Cooler | not judged |
-| RSW_CryoUnit (Cuisine, RSW) | east | 512x1024 | 117344db03c18ac05b240df63346aebe2fcdae738bf13d99887f8f8eed1429d9 | ShipCryptosleepCasket | not judged |
-| RSW_CryoUnit | north | 512x1024 | 0b733ce41a4bd3793b5725fa0487c2b94ca1cac9d59d686456ac77ea148f63e4 | ShipCryptosleepCasket | not judged |
-| RSW_CryoUnit | south | 512x1024 | 9fc77b721e9715b73db6d334082e7d7790d2d21a7c0069c1b3a15c244fce4655 | ShipCryptosleepCasket | not judged |
+| RM_EvaporativeCrock (ColdStorage, RM) | single | 512x512 | df418b34029fa83a19c034b0d4e66812ecdfbc655a7ab19e868423db1ab62076 | PlantPot | REDO |
+| RSW_CoolingChamber (Cuisine, RSW) | east | 1024x1024 | 873f938ec28ccf8ba7c4f6f1f31b8c36e4c40c447a14fcea84e85588d4581804 | ShelfSmall | REDO |
+| RSW_CoolingChamber | north | 1024x1024 | ab65c42c7c717ea6c83adffb609576618bdfd2904e347e6abdf680da3e49ac50 | ShelfSmall | REDO |
+| RSW_CoolingChamber | south | 1024x1024 | 37903105cd038059bc42c09f6375b4f084bcaa0c3094b30d5bed4e2e73533fdb | ShelfSmall | REDO |
+| RSW_CoolingSupplyUnit (Cuisine, RSW) | east | 512x512 | c4fa4e72ac60f91d04a67c36673a1a893bcbb1d7efc10eefa3c7f0699b3d754e | ShelfSmall | REDO |
+| RSW_CoolingSupplyUnit | north | 512x512 | a43a740b7e01417e94d9b0700cb9e603a1692e48006fffbeca5a2bc0452f13d5 | ShelfSmall | REDO |
+| RSW_CoolingSupplyUnit | south | 512x512 | 100915e25cb31bda297e5afa8a9280c5ad1e1bc7db54f6cb3326225ffa964b34 | ShelfSmall | REDO |
+| RSW_CoolingUnit_Wall (Cuisine, RSW) | east | 512x512 | 0339ace43579ce3511a638278970acfcc5cb003e2a23dc6d382f0d7f8159fcc4 | TempControl/Cooler | REDO |
+| RSW_CoolingUnit_Wall | north | 512x512 | 2bddebca978e4f8be61cd8b344b6bf69f3d540bd9e4ff46a8f4d097056e31ad1 | TempControl/Cooler | REDO |
+| RSW_CoolingUnit_Wall | south | 512x512 | b68da10c7e746edb9691308f76b070e9c0dbb8ef6d7951e25ea6f02d653848ad | TempControl/Cooler | REDO |
+| RSW_CryoUnit (Cuisine, RSW) | east | 512x1024 | 117344db03c18ac05b240df63346aebe2fcdae738bf13d99887f8f8eed1429d9 | ShipCryptosleepCasket | REDO |
+| RSW_CryoUnit | north | 512x1024 | 0b733ce41a4bd3793b5725fa0487c2b94ca1cac9d59d686456ac77ea148f63e4 | ShipCryptosleepCasket | REDO |
+| RSW_CryoUnit | south | 512x1024 | 9fc77b721e9715b73db6d334082e7d7790d2d21a7c0069c1b3a15c244fce4655 | ShipCryptosleepCasket | REDO |
 
-Their resolution against the 128 px per cell rule: UNMEASURED (each def's drawSize not read for this inventory).
+The 2026-11-27 def dump and deployed XML agree on the current draw sizes: crock 1x1, supply unit 2x2, wall unit 1x1,
+chamber 4x4, cryo unit 1x2. Their footprints are respectively 1x1, 1x1, 1x1, 2x2 and 1x2. The supply unit and chamber
+still carry the oversized shelf draw sizes; the accepted-art installation must fit the new pictures to their footprints.
+The cryo east redraw uses a landscape canvas, with portrait canvases for north and south. Original input canvas sizes
+in the table remain the sizes actually recovered, including the refused portrait cryo east.
 
 ## Not Machine Looks
 

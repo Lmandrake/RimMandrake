@@ -1,0 +1,484 @@
+{
+  "judge_model": "Gemini 4 Neon",
+  "brief": "design/RimMandrake/art_judge_brief.md@483209f1c13cefab124ea879bd14b9f252d62246",
+  "subject": "ColdStorageLadder",
+  "inspection_scope": "Offline source-texture inspection only. All five machine cards remain HOLD_INPUT until real assembled captures exist. No art was accepted.",
+  "verdicts": [
+    {
+      "picture": "df418b34029fa83a19c034b0d4e66812ecdfbc655a7ab19e868423db1ab62076",
+      "facing": "single",
+      "subject": "RM_EvaporativeCrock",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x512 RGBA sprite of an unglazed terracotta double pot (zeer pot) filled with dark wet granular sand between the outer and inner rims, vertical darker wet streaks down the clay walls, and a folded damp beige woven cloth with dark wet blotches draped over the upper-right half of the inner mouth. No drawn black outline surrounds the silhouette (edge median luminance 84.2 vs body 83.0). Rendering looks photorealistic / 3D-rendered (hyper-detailed sand grains, studio fabric weave, wet specular highlights) rather than painterly vanilla RimWorld. Camera angle is steep near-overhead (~55-60 degrees): the outer pot rim measures ~416 px wide by ~340 px tall (minor/major ellipse ratio ~0.82), looking deeply down into the circular cavity. Directly beneath the lower curve of the pot is a visible painted soft grey ground/contact shadow (328 pixels at alpha 10-55, max alpha 55 below the solid base).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Outer circular rim reads as a steep ~0.82 minor/major ellipse (~55-60 deg elevation) rather than the ~0.56 +/- 0.04 ellipse of RimWorld's ~35-degree building camera."
+        },
+        {
+          "clause": "D4",
+          "quote": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter\n  that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop\n  on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the\n  prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds\n  (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`)\n  - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+          "seen": "Soft grey cast/contact shadow is baked into the alpha channel beneath the pot base (940 faint pixels below the solid bottom edge, 328 pixels with alpha 10-55); RM_EvaporativeCrock has no D4 shadow exception."
+        }
+      ]
+    },
+    {
+      "picture": "873f938ec28ccf8ba7c4f6f1f31b8c36e4c40c447a14fcea84e85588d4581804",
+      "facing": "east",
+      "subject": "RSW_CoolingChamber",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 1024x1024 RGBA straight-overhead 90-degree top-down plan view of a square 2x2 insulated off-white enamel chamber with four riveted roof panels, frost along panel seams, a heavy sealed door with handle and green/amber LED pair protruding from the right (east) edge, and a plain dark bumper strip along the bottom edge. Crucially, the entire roof-mounted chiller assembly (circular fan grille facing straight upward, left and right grey coolant pipes, chiller status LEDs, and downward cast shadow on the upper panels) sits horizontally along the top (north) edge in the exact same unrotated position and orientation as the south facing (37903105...). A continuous dark drawn keyline outlines the silhouette, panels, pipes, and door (edge median luminance 72.8 vs body 189.7; 42.7% of outer edge pixels < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "The heavy door rotated 90 degrees to the east (right) edge, but the roof-mounted chiller, fan, and pipes stayed unrotated along the north (top) edge identical to south (37903105...), instead of rotating 90 degrees to the west (left) edge opposite the door; the door also protrudes asymmetrically past the right square perimeter."
+        },
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure ~90-degree overhead plan view: the roof fan shroud is a flat 1:1 circle facing straight up rather than a ~0.56 ellipse, and the boxy chamber shows no ~30-39% vertical south wall band."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Continuous dark ink keyline traces the outer silhouette, pipes, fan shroud, door, and riveted roof panels."
+        }
+      ]
+    },
+    {
+      "picture": "ab65c42c7c717ea6c83adffb609576618bdfd2904e347e6abdf680da3e49ac50",
+      "facing": "north",
+      "subject": "RSW_CoolingChamber",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 1024x1024 RGBA straight-overhead 90-degree top-down plan view of the 2x2 cooling chamber rotated 180 degrees from south: the roof-mounted chiller, circular fan grille (1:1 circle facing straight up), and coolant pipes sit at the bottom (south) edge, while the heavy door and handle sit at the top (north) edge. Two separate pairs of green/amber indicator LEDs appear on the top edge (left and right of the north door), whereas south and east have only one LED pair beside the door. On the upper two white roof panels immediately below the north door, a soft grey rectangular cast shadow remains painted in the exact shape of the chiller's shadow from the south facing even though the chiller moved to the bottom edge. A continuous dark drawn keyline outlines the entire silhouette and internal hardware (edge median luminance 54.7 vs body 204.2; 57.7% of outer edge pixels < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure ~90-degree overhead plan view rotated 180 degrees: circular fan grille faces straight up (~1:1 aspect) and the chamber lacks the ~35-degree building camera's south-facing rear wall band."
+        },
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "North adds a second green/amber LED pair (two pairs flanking the door vs one pair on south/east) and retains a phantom chiller cast shadow on the upper roof panels after the chiller moved to the bottom."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Continuous dark ink outline traces the outer perimeter, corner guards, pipes, fan box, and roof panels."
+        }
+      ]
+    },
+    {
+      "picture": "37903105cd038059bc42c09f6375b4f084bcaa0c3094b30d5bed4e2e73533fdb",
+      "facing": "south",
+      "subject": "RSW_CoolingChamber",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 1024x1024 RGBA straight-overhead 90-degree top-down plan view of the 2x2 cooling chamber: four riveted off-white enamel roof panels frosted at the seams, a roof-mounted chiller with a flat circular fan grille (~1:1 aspect) and pipes along the north (top) edge casting a soft shadow downward onto the top panels, and a narrow dark-grey bumper/handle strip (~12% of total height) with one green/amber LED pair at the bottom (south) edge. Because the camera is nearly straight overhead, the walk-in door reads as a shallow drawer lip rather than a vertical walk-in chamber doorway. A continuous dark drawn keyline outlines the silhouette, panels, pipes, and chiller (edge median luminance 51.9 vs body 192.1; 59.6% of outer edge pixels < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Straight ~90-degree overhead plan view: the roof chiller's round fan is a flat circle (~1:1) rather than a ~0.56 ellipse, and the south front face is compressed to a ~12% narrow lip instead of the ~30-39% vertical front wall band expected for a walk-in boxy structure."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Continuous dark drawn keyline traces the entire outer contour, pipes, fan shroud, and roof panels."
+        }
+      ]
+    },
+    {
+      "picture": "c4fa4e72ac60f91d04a67c36673a1a893bcbb1d7efc10eefa3c7f0699b3d754e",
+      "facing": "east",
+      "subject": "RSW_CoolingSupplyUnit",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x512 RGBA straight-overhead 90-degree top-down plan view of a rounded rectangular off-white/grey enamel chest cooler oriented horizontally (solid bbox 359x291 px, aspect ratio 1.23:1, noticeably wider than tall compared to south's square 346x347 px). A beveled top lid with frost along its right seam sits between two dark latches on the top and bottom edges, with a vertical louvered vent grille and glowing cyan-blue indicator light along the right (east) edge. A heavy dark drawn outline traces the entire silhouette, lid bevel, latches, and vent housing (edge median luminance 63.8 vs body 186.4; 46.2% of outer edge pixels < 60). Minor faint alpha specks (32 px at alpha 10-57) sit beneath the bottom edge.",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure 90-degree straight-overhead top-down view showing only the flat top face with no ~35-degree elevation or vertical south side wall band."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Heavy continuous dark drawn keyline around the entire outer perimeter, lid bevel, latches, and vent grille."
+        },
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "East is drawn as a 1.23:1 horizontal rectangle (359x291 px) whereas south (100915e2...) is a 1.00:1 square (346x347 px), and north (a43a740b...) duplicates this east-facing orientation at a larger size (399x328 px)."
+        }
+      ]
+    },
+    {
+      "picture": "a43a740b7e01417e94d9b0700cb9e603a1692e48006fffbeca5a2bc0452f13d5",
+      "facing": "north",
+      "subject": "RSW_CoolingSupplyUnit",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x512 RGBA straight-overhead 90-degree top-down plan view of the rounded enamel food-cooling box with the louvered vent grille, glowing blue status light, and lid frost positioned on the RIGHT (EAST) edge and the latches on the top and bottom edges \u2014 facing EAST instead of NORTH, functionally duplicating RSW_CoolingSupplyUnit east (c4fa4e72...). Its solid silhouette measures 399x328 px (~11% wider and ~13% taller than east's 359x291 px, and rectangular 1.22:1 vs south's square 346x347 px). A heavy continuous dark outline/keyline borders the entire silhouette and internal components (edge median luminance 41.1 vs body 189.9; 66.2% of outer edge pixels < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "North is drawn in the east-facing orientation (vent grille and blue status light on the right side, latches top and bottom), functionally duplicating east (c4fa4e72...) instead of facing north."
+        },
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "Solid silhouette is 399x328 px (77.9% width), noticeably larger than east (359x291 px, 70.1% width) and differently proportioned from square south (346x347 px)."
+        },
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure 90-degree straight-overhead view with no ~35-degree building camera elevation or vertical rear wall band."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Heavy continuous dark drawn keyline around the entire outer contour, lid, latches, and vent grille."
+        }
+      ]
+    },
+    {
+      "picture": "100915e25cb31bda297e5afa8a9280c5ad1e1bc7db54f6cb3326225ffa964b34",
+      "facing": "south",
+      "subject": "RSW_CoolingSupplyUnit",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x512 RGBA straight-overhead 90-degree top-down plan view of a rounded square off-white enamel cooler chest (solid bbox 346x347 px, 67.6% of canvas width/height) with two latches on the left and right sides, light frost along the bottom lid seam, and a recessed louvered vent grille plus small cyan-blue indicator light along the bottom edge. There is no ~35-degree orthographic vertical front wall band; the whole object reads as a flat top-down lid icon. A heavy black outline/keyline borders the entire silhouette and every bevel, latch, and louver (edge median luminance 25.9 vs body 193.9; 74.6% of outer edge pixels < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure 90-degree straight-overhead top-down plan view with no ~35-degree camera angle and no vertical front face band."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Heavy continuous near-black outline traces the entire outer contour and interior seams (edge median luminance 25.9 vs body 193.9)."
+        }
+      ]
+    },
+    {
+      "picture": "0339ace43579ce3511a638278970acfcc5cb003e2a23dc6d382f0d7f8159fcc4",
+      "facing": "east",
+      "subject": "RSW_CoolingUnit_Wall",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x512 RGBA flat orthographic view of a standalone beveled square metal/enamel block (solid bbox 415x401 px, 81.1% x 78.3% of the 512x512 tile, with ~48-58 px transparent margins and chamfered corners on all four sides). The left ~40% is a full-height vertical housing with horizontal louver vents, a vertical glowing blue light, and three small slots; the right ~60% is a vertically oriented recessed frosted hatch hinged on the right edge, with icicles hanging downward from the upper lip of the recess. The chassis layout differs fundamentally from both south (b68da10c..., which has a small top-left vent next to a large blank panel) and north (2bddebca..., which has a symmetric centered bottom vent). Heavy dark ink outlines trace the perimeter and every frame/bevel (edge median luminance 72.6 vs body 153.4; 40.6% < 60), and faint alpha specks (120 px at alpha 10-39) appear below the bottom edge.",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "East uses a full-height side vent housing with no blank panel, disagreeing with both south (small top-left vent beside a wide blank panel) and north (symmetric centered bottom vent)."
+        },
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Flat straight-overhead / front-elevation hybrid (overhead recessed floor hatch combined with gravity-downward icicles) instead of RimWorld's ~35-degree wall-section camera (lit wall-top band + ~30-39% south wall face)."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Dark drawn ink keylines border the outer contour, corner guards, hatch seal, and louver frame."
+        }
+      ]
+    },
+    {
+      "picture": "2bddebca978e4f8be61cd8b344b6bf69f3d540bd9e4ff46a8f4d097056e31ad1",
+      "facing": "north",
+      "subject": "RSW_CoolingUnit_Wall",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x512 RGBA straight-overhead 90-degree view of a bilaterally symmetric standalone chamfered square block (solid bbox 436x434 px, 85.2% x 84.8% of canvas with ~38 px transparent margins on all four sides). The upper ~60% is a large top-facing recessed frosted hatch with hinges along its top edge; the lower ~35% has a centered dark vertical-louver vent housing topped by a horizontal glowing blue indicator light on the left and three vertical slots on the right. This symmetric layout does not match south (b68da10c..., asymmetric top-left vent + blank right panel) or east (0339ace4..., full-height side vent). Moreover, a north-opening wall cooler seen from RimWorld's south-looking camera should show the wall top and rear/exhaust south face rather than an open top hatch. Dark drawn outlines trace the outer contour and panels (edge median luminance 79.6 vs body 154.1; 40.8% < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "Bilaterally symmetric centered-vent layout with horizontal blue light contradicts south's asymmetric top-left vent + blank right panel + vertical blue light and east's full-height side vent."
+        },
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Straight 90-degree overhead plan view lacking the ~35-degree wall-section camera (lit wall top + ~30-39% vertical south rear/exhaust wall face)."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Dark drawn keylines outline the outer contour, bevels, vent housing, and recessed hatch."
+        }
+      ]
+    },
+    {
+      "picture": "b68da10c7e746edb9691308f76b070e9c0dbb8ef6d7951e25ea6f02d653848ad",
+      "facing": "south",
+      "subject": "RSW_CoolingUnit_Wall",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x512 RGBA flat orthographic view of a standalone beveled square crate/block (solid bbox 418x414 px, 81.6% x 80.9% of canvas, with ~47 px transparent margins and chamfered dark corners on all four sides). The top half shows a dark horizontal-louver vent grille on the left, a vertical glowing blue light and three slots in the center-left, and a blank scuffed enamel panel on the right; the bottom half shows a wide recessed horizontal frosted hatch with bottom hinges and small icicles hanging downward from its upper lip. The perspective mixes a flat overhead roof panel (top half) with a vertical wall hatch having downward icicles (bottom half), while floating detached inside its 1x1 cell instead of reading as a continuous wall section. Heavy dark outlines trace the entire silhouette and every panel seam (edge median luminance 37.5 vs body 169.0; 72.1% of outer edge pixels < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Ambiguous overhead/front elevation hybrid (flat top panels above a deep recessed hatch with hanging icicles) instead of RimWorld's measured wall perspective (lit wall-top band ~61-70% over a vertical south wall face ~30-39% holding the recessed refrigerator door)."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Heavy continuous dark outline around the outer silhouette and internal panels (edge median luminance 37.5 vs body 169.0; 72.1% < 60)."
+        }
+      ]
+    },
+    {
+      "picture": "117344db03c18ac05b240df63346aebe2fcdae738bf13d99887f8f8eed1429d9",
+      "facing": "east",
+      "subject": "RSW_CryoUnit",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x1024 RGBA PORTRAIT (1:2 vertical) straight-overhead 90-degree top-down view of an elongated rounded-end off-white cryogenic cargo capsule running vertically (north-south) with a central frosted glass viewport (four pale blue glow bars), two horizontal dark strap latches, and a control panel (glowing blue bars and downward triangle) plus two cylindrical coolant canisters and pipes along the RIGHT side. Critically, for a 1x2 RimWorld Graphic_Multi building (drawSize=(1,2)), the east facing must be a HORIZONTAL landscape 2:1 sprite (1024x512) running east-west; mapping this 512x1024 vertical sprite onto the rotated 2x1 east/west mesh will deform it 4:1 sideways. Furthermore, it is visually almost identical to RSW_CryoUnit north (0b733ce4...): same vertical capsule, same right-side control panel, same canisters and latches. Heavy dark ink outlines trace the entire silhouette and hardware (edge median luminance 52.6 vs body 131.5; 58.1% < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "Virtually identical to RSW_CryoUnit north (0b733ce4...): both are vertical north-south capsules with the control panel and coolant canisters on the right side."
+        },
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure 90-degree straight-overhead top-down plan view with symmetric rounded ends and zero ~35-degree building camera elevation or vertical south side face."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Heavy continuous dark drawn keyline traces the capsule silhouette, latches, coolant canisters, and pipes."
+        }
+      ]
+    },
+    {
+      "picture": "0b733ce41a4bd3793b5725fa0487c2b94ca1cac9d59d686456ac77ea148f63e4",
+      "facing": "north",
+      "subject": "RSW_CryoUnit",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x1024 RGBA straight-overhead 90-degree top-down plan view of the vertical 1x2 cryogenic cargo capsule with frosted central viewport (four pale blue interior light bars), two heavy horizontal strap latches, and the control panel (glowing blue bars and downward triangle) plus two cylindrical coolant canisters and pipes along the right side. Virtually duplicated by RSW_CryoUnit east (117344db...), while south (9fc77b72...) is a horizontal left-right mirror whose control-panel triangle still points downward rather than rotating 180 degrees. Top and bottom rounded ends are completely symmetric overhead with zero ~35-degree building camera elevation or vertical south end wall. Heavy dark ink outlines trace the entire perimeter and details (edge median luminance 49.0 vs body 124.4; 65.9% < 60). Minor faint alpha fringe (61 px at alpha 10-127) sits below the bottom solid edge.",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure 90-degree straight-overhead top-down plan view: symmetric rounded top and bottom caps with no ~35-degree building camera perspective or vertical south end face."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Heavy continuous dark outline traces the outer contour, latches, viewport frame, canisters, and pipes (65.9% of outer edge pixels < 60 luminance)."
+        },
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "Duplicated by east (117344db...) in the same vertical orientation, and north/south are horizontal mirrors (control-panel triangle points down in both) rather than true 180-degree rotations under a fixed south-looking camera."
+        }
+      ]
+    },
+    {
+      "picture": "9fc77b721e9715b73db6d334082e7d7790d2d21a7c0069c1b3a15c244fce4655",
+      "facing": "south",
+      "subject": "RSW_CryoUnit",
+      "verdict": "REDO",
+      "pipeline_gate": "HOLD_INPUT",
+      "seen": "A 512x1024 RGBA straight-overhead 90-degree top-down plan view of the vertical 1x2 cryogenic cargo capsule, horizontally mirrored relative to north (0b733ce4...): the control panel (with glowing blue bars and a downward-pointing blue triangle), coolant canisters, and pipes sit along the LEFT side, while the central frosted viewport and two strap latches match north. Top and bottom caps are completely symmetric straight-overhead shapes with zero ~35-degree camera foreshortening or vertical south front face. Heavy dark ink outlines trace the entire outer silhouette and internal components (edge median luminance 37.9 vs body 126.8; 80.6% of outer edge pixels < 60).",
+      "redo_brief": "Use the corrected camera and facing instructions in infrastructure/artpipe/art_lists/coldstorage_ladder_redraw_2026-12-10.json; then supply real assembled and scale panels for evaluation.",
+      "violations": [
+        {
+          "clause": "C3",
+          "quote": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+          "seen": "Pure 90-degree straight-overhead top-down plan view with symmetric ends and no ~35-degree building camera elevation or vertical south front end face."
+        },
+        {
+          "clause": "B1a",
+          "quote": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+          "seen": "Heavy continuous dark drawn keyline traces the entire outer contour and hardware (edge median luminance 37.9 vs body 126.8; 80.6% < 60)."
+        },
+        {
+          "clause": "C2",
+          "quote": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+          "seen": "South is a horizontal mirror of north (the blue triangle on the control panel still points down in both facings instead of inverting 180 degrees) and east (117344db...) fails to rotate horizontal."
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "item": "COLD_STORAGE_LADDER_ART_JUDGE_SHEET",
+    "family": "art_judge_brief",
+    "sha": "483209f1c13cefab124ea879bd14b9f252d62246",
+    "given": {
+      "inputs": [
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RM_EvaporativeCrock_single.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_east.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_south.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_east.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_south.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_east.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_south.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_east.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_north.png",
+        "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_south.png"
+      ],
+      "criteria": {
+        "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+        "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors\n  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than\n  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at\n  190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce\n  incorrectly sized creatures\")",
+        "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an\n  ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+        "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter\n  that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop\n  on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the\n  prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds\n  (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`)\n  - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+        "D2": "- D2. The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14,\n  2026-10-04"
+      }
+    },
+    "passed": [
+      {
+        "clause": "D2",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RM_EvaporativeCrock_single.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_south.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "C3",
+        "criterion_hash": "4b3894b84346523d",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RM_EvaporativeCrock_single.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_south.png"
+        ],
+        "observed": "RM_EvaporativeCrock single: Outer circular rim reads as a steep ~0.82 minor/major ellipse (~55-60 deg elevation) rather than the ~0.56 +/- 0.04 ellipse of RimWorld's ~35-degree building camera.\nRSW_CoolingChamber east: Pure ~90-degree overhead plan view: the roof fan shroud is a flat 1:1 circle facing straight up rather than a ~0.56 ellipse, and the boxy chamber shows no ~30-39% vertical south wall band.\nRSW_CoolingChamber north: Pure ~90-degree overhead plan view rotated 180 degrees: circular fan grille faces straight up (~1:1 aspect) and the chamber lacks the ~35-degree building camera's south-facing rear wall band.\nRSW_CoolingChamber south: Straight ~90-degree overhead plan view: the roof chiller's round fan is a flat circle (~1:1) rather than a ~0.56 ellipse, and the south front face is compressed to a ~12% narrow lip instead of the ~30-39% vertical front wall band expected for a walk-in boxy structure.\nRSW_CoolingSupplyUnit east: Pure 90-degree straight-overhead top-down view showing only the flat top face with no ~35-degree elevation or vertical south side wall band.\nRSW_CoolingSupplyUnit north: Pure 90-degree straight-overhead view with no ~35-degree building camera elevation or vertical rear wall band.\nRSW_CoolingSupplyUnit south: Pure 90-degree straight-overhead top-down plan view with no ~35-degree camera angle and no vertical front face band.\nRSW_CoolingUnit_Wall east: Flat straight-overhead / front-elevation hybrid (overhead recessed floor hatch combined with gravity-downward icicles) instead of RimWorld's ~35-degree wall-section camera (lit wall-top band + ~30-39% south wall face).\nRSW_CoolingUnit_Wall north: Straight 90-degree overhead plan view lacking the ~35-degree wall-section camera (lit wall top + ~30-39% vertical south rear/exhaust wall face).\nRSW_CoolingUnit_Wall south: Ambiguous overhead/front elevation hybrid (flat top panels above a deep recessed hatch with hanging icicles) instead of RimWorld's measured wall perspective (lit wall-top band ~61-70% over a vertical south wall face ~30-39% holding the recessed refrigerator door).\nRSW_CryoUnit east: Pure 90-degree straight-overhead top-down plan view with symmetric rounded ends and zero ~35-degree building camera elevation or vertical south side face.\nRSW_CryoUnit north: Pure 90-degree straight-overhead top-down plan view: symmetric rounded top and bottom caps with no ~35-degree building camera perspective or vertical south end face.\nRSW_CryoUnit south: Pure 90-degree straight-overhead top-down plan view with symmetric ends and no ~35-degree building camera elevation or vertical south front end face.",
+        "would_pass": "RM_EvaporativeCrock single: Redraw RM_EvaporativeCrock in lineless painterly vanilla-RimWorld brushwork (not photorealistic 3D) from the ~35-degree orthographic building camera so the outer terracotta rim forms a ~0.56-ratio ellipse showing a clear upright lower clay wall, with completely clean transparent alpha and zero painted ground/contact shadow beneath the base. Also clarify in ColdStorage_Units.xml whether stony stuffCategories tinting should be removed or the base texture neutralized so stone tint multiplication does not muddy the terracotta.\nRSW_CoolingChamber east: Redraw RSW_CoolingChamber east from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline) with the roof chiller, foreshortened ~0.56-ellipse fan grille, and coolant pipes properly rotated 90 degrees onto the west (left) side opposite the east door, showing a consistent ~30-39% vertical south wall face along the bottom edge and keeping the door flush within the 2x2 footprint.\nRSW_CoolingChamber north: Redraw RSW_CoolingChamber north from the ~35-degree orthographic building camera in lineless painterly style with the south-facing rear wall band visible along the bottom edge, the roof chiller's circular fan foreshortened to a ~0.56 ellipse on the south roof edge, consistent single-pair LEDs matching south/east, and no phantom shadow painted onto the upper roof panels.\nRSW_CoolingChamber south: Redraw RSW_CoolingChamber south from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline), showing a lit roof with a foreshortened ~0.56-ellipse chiller fan and a clear ~30-39%-height vertical south wall face housing a recognizable walk-in sealed door.\nRSW_CoolingSupplyUnit east: Redraw RSW_CoolingSupplyUnit east in lineless painterly style (no black keyline) from RimWorld's ~35-degree orthographic building camera with consistent proportions matching south/north (lit top lid plus vertical south side band, with the vent grille and blue light facing east) and clean transparent alpha.\nRSW_CoolingSupplyUnit north: Redraw RSW_CoolingSupplyUnit north as a true north-facing (rear) view from RimWorld's ~35-degree orthographic building camera in lineless painterly style, matching south and east in exact footprint dimensions, with the back housing/rear wall facing south toward the camera and the front vent/indicator oriented away toward the north edge.\nRSW_CoolingSupplyUnit south: Redraw RSW_CoolingSupplyUnit south in lineless painterly vanilla-RimWorld style (no black keyline) from RimWorld's ~35-degree orthographic building camera, showing a lit top lid and a distinct vertical south front face (~30-39% height) carrying the vent grille and blue status light, filling its 1x1 footprint consistently across all facings.\nRSW_CoolingUnit_Wall east: Redraw RSW_CoolingUnit_Wall east (together with south and north from one unified chassis design) in lineless painterly RimWorld wall-section perspective (~35-degree camera with lit wall top and ~30-39% vertical south face), extending edge-to-edge vertically across the full 1x1 tile so it seamlessly joins north/south wall segments while showing the frosted refrigerated hatch opening onto the east room, with clean transparent alpha only where wall edges recess.\nRSW_CoolingUnit_Wall north: Redraw RSW_CoolingUnit_Wall north in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge to join east/west wall tiles, showing the wall top (with subtle north-edge hatch seam/frost) and the vertical south rear/exhaust face consistent with the south and east facings.\nRSW_CoolingUnit_Wall south: Redraw RSW_CoolingUnit_Wall south in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge so it joins adjacent east/west walls seamlessly, with a lit wall top band (~60-65% height) and a recessed frosted refrigerated hatch, blue indicator, and vent integrated into the vertical south wall face (~35-40% height).\nRSW_CryoUnit east: Redraw RSW_CryoUnit east on a landscape 1024x512 (2:1) canvas oriented horizontally (east-west) in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the long capsule body from the south-elevated side with its lit top viewport and vertical south flank/hardware band, matching the north and south facings in proportions and hardware placement.\nRSW_CryoUnit north: Redraw RSW_CryoUnit north on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top viewport and the capsule's vertical rear/south end face at the bottom edge, rotating asymmetrically 180 degrees from south rather than horizontally mirroring, with clean transparent alpha.\nRSW_CryoUnit south: Redraw RSW_CryoUnit south on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top frosted viewport plus a clear vertical south front end face (latch/display end) at the bottom edge, paired with a true 180-degree rotated north facing and landscape 1024x512 east facing.",
+        "smallest_fix": {
+          "what": "Redraw RM_EvaporativeCrock in lineless painterly vanilla-RimWorld brushwork (not photorealistic 3D) from the ~35-degree orthographic building camera so the outer terracotta rim forms a ~0.56-ratio ellipse showing a clear upright lower clay wall, with completely clean transparent alpha and zero painted ground/contact shadow beneath the base. Also clarify in ColdStorage_Units.xml whether stony stuffCategories tinting should be removed or the base texture neutralized so stone tint multiplication does not muddy the terracotta.\nRedraw RSW_CoolingChamber east from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline) with the roof chiller, foreshortened ~0.56-ellipse fan grille, and coolant pipes properly rotated 90 degrees onto the west (left) side opposite the east door, showing a consistent ~30-39% vertical south wall face along the bottom edge and keeping the door flush within the 2x2 footprint.\nRedraw RSW_CoolingChamber north from the ~35-degree orthographic building camera in lineless painterly style with the south-facing rear wall band visible along the bottom edge, the roof chiller's circular fan foreshortened to a ~0.56 ellipse on the south roof edge, consistent single-pair LEDs matching south/east, and no phantom shadow painted onto the upper roof panels.\nRedraw RSW_CoolingChamber south from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline), showing a lit roof with a foreshortened ~0.56-ellipse chiller fan and a clear ~30-39%-height vertical south wall face housing a recognizable walk-in sealed door.\nRedraw RSW_CoolingSupplyUnit east in lineless painterly style (no black keyline) from RimWorld's ~35-degree orthographic building camera with consistent proportions matching south/north (lit top lid plus vertical south side band, with the vent grille and blue light facing east) and clean transparent alpha.\nRedraw RSW_CoolingSupplyUnit north as a true north-facing (rear) view from RimWorld's ~35-degree orthographic building camera in lineless painterly style, matching south and east in exact footprint dimensions, with the back housing/rear wall facing south toward the camera and the front vent/indicator oriented away toward the north edge.\nRedraw RSW_CoolingSupplyUnit south in lineless painterly vanilla-RimWorld style (no black keyline) from RimWorld's ~35-degree orthographic building camera, showing a lit top lid and a distinct vertical south front face (~30-39% height) carrying the vent grille and blue status light, filling its 1x1 footprint consistently across all facings.\nRedraw RSW_CoolingUnit_Wall east (together with south and north from one unified chassis design) in lineless painterly RimWorld wall-section perspective (~35-degree camera with lit wall top and ~30-39% vertical south face), extending edge-to-edge vertically across the full 1x1 tile so it seamlessly joins north/south wall segments while showing the frosted refrigerated hatch opening onto the east room, with clean transparent alpha only where wall edges recess.\nRedraw RSW_CoolingUnit_Wall north in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge to join east/west wall tiles, showing the wall top (with subtle north-edge hatch seam/frost) and the vertical south rear/exhaust face consistent with the south and east facings.\nRedraw RSW_CoolingUnit_Wall south in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge so it joins adjacent east/west walls seamlessly, with a lit wall top band (~60-65% height) and a recessed frosted refrigerated hatch, blue indicator, and vent integrated into the vertical south wall face (~35-40% height).\nRedraw RSW_CryoUnit east on a landscape 1024x512 (2:1) canvas oriented horizontally (east-west) in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the long capsule body from the south-elevated side with its lit top viewport and vertical south flank/hardware band, matching the north and south facings in proportions and hardware placement.\nRedraw RSW_CryoUnit north on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top viewport and the capsule's vertical rear/south end face at the bottom edge, rotating asymmetrically 180 degrees from south rather than horizontally mirroring, with clean transparent alpha.\nRedraw RSW_CryoUnit south on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top frosted viewport plus a clear vertical south front end face (latch/display end) at the bottom edge, paired with a true 180-degree rotated north facing and landscape 1024x512 east facing.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The building camera, facing continuity, lineless silhouettes and clean alpha are visible properties that a redrawn sprite can satisfy.",
+        "new_since": "unfixed:C3"
+      },
+      {
+        "clause": "D4",
+        "criterion_hash": "e7b60dd584d1a624",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RM_EvaporativeCrock_single.png"
+        ],
+        "observed": "RM_EvaporativeCrock single: Soft grey cast/contact shadow is baked into the alpha channel beneath the pot base (940 faint pixels below the solid bottom edge, 328 pixels with alpha 10-55); RM_EvaporativeCrock has no D4 shadow exception.",
+        "would_pass": "RM_EvaporativeCrock single: Redraw RM_EvaporativeCrock in lineless painterly vanilla-RimWorld brushwork (not photorealistic 3D) from the ~35-degree orthographic building camera so the outer terracotta rim forms a ~0.56-ratio ellipse showing a clear upright lower clay wall, with completely clean transparent alpha and zero painted ground/contact shadow beneath the base. Also clarify in ColdStorage_Units.xml whether stony stuffCategories tinting should be removed or the base texture neutralized so stone tint multiplication does not muddy the terracotta.",
+        "smallest_fix": {
+          "what": "Redraw RM_EvaporativeCrock in lineless painterly vanilla-RimWorld brushwork (not photorealistic 3D) from the ~35-degree orthographic building camera so the outer terracotta rim forms a ~0.56-ratio ellipse showing a clear upright lower clay wall, with completely clean transparent alpha and zero painted ground/contact shadow beneath the base. Also clarify in ColdStorage_Units.xml whether stony stuffCategories tinting should be removed or the base texture neutralized so stone tint multiplication does not muddy the terracotta.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The building camera, facing continuity, lineless silhouettes and clean alpha are visible properties that a redrawn sprite can satisfy.",
+        "new_since": "unfixed:D4"
+      },
+      {
+        "clause": "C2",
+        "criterion_hash": "0c1311ff289aa024",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_south.png"
+        ],
+        "observed": "RSW_CoolingChamber east: The heavy door rotated 90 degrees to the east (right) edge, but the roof-mounted chiller, fan, and pipes stayed unrotated along the north (top) edge identical to south (37903105...), instead of rotating 90 degrees to the west (left) edge opposite the door; the door also protrudes asymmetrically past the right square perimeter.\nRSW_CoolingChamber north: North adds a second green/amber LED pair (two pairs flanking the door vs one pair on south/east) and retains a phantom chiller cast shadow on the upper roof panels after the chiller moved to the bottom.\nRSW_CoolingSupplyUnit east: East is drawn as a 1.23:1 horizontal rectangle (359x291 px) whereas south (100915e2...) is a 1.00:1 square (346x347 px), and north (a43a740b...) duplicates this east-facing orientation at a larger size (399x328 px).\nRSW_CoolingSupplyUnit north: North is drawn in the east-facing orientation (vent grille and blue status light on the right side, latches top and bottom), functionally duplicating east (c4fa4e72...) instead of facing north.\nRSW_CoolingSupplyUnit north: Solid silhouette is 399x328 px (77.9% width), noticeably larger than east (359x291 px, 70.1% width) and differently proportioned from square south (346x347 px).\nRSW_CoolingUnit_Wall east: East uses a full-height side vent housing with no blank panel, disagreeing with both south (small top-left vent beside a wide blank panel) and north (symmetric centered bottom vent).\nRSW_CoolingUnit_Wall north: Bilaterally symmetric centered-vent layout with horizontal blue light contradicts south's asymmetric top-left vent + blank right panel + vertical blue light and east's full-height side vent.\nRSW_CryoUnit east: Virtually identical to RSW_CryoUnit north (0b733ce4...): both are vertical north-south capsules with the control panel and coolant canisters on the right side.\nRSW_CryoUnit north: Duplicated by east (117344db...) in the same vertical orientation, and north/south are horizontal mirrors (control-panel triangle points down in both) rather than true 180-degree rotations under a fixed south-looking camera.\nRSW_CryoUnit south: South is a horizontal mirror of north (the blue triangle on the control panel still points down in both facings instead of inverting 180 degrees) and east (117344db...) fails to rotate horizontal.",
+        "would_pass": "RSW_CoolingChamber east: Redraw RSW_CoolingChamber east from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline) with the roof chiller, foreshortened ~0.56-ellipse fan grille, and coolant pipes properly rotated 90 degrees onto the west (left) side opposite the east door, showing a consistent ~30-39% vertical south wall face along the bottom edge and keeping the door flush within the 2x2 footprint.\nRSW_CoolingChamber north: Redraw RSW_CoolingChamber north from the ~35-degree orthographic building camera in lineless painterly style with the south-facing rear wall band visible along the bottom edge, the roof chiller's circular fan foreshortened to a ~0.56 ellipse on the south roof edge, consistent single-pair LEDs matching south/east, and no phantom shadow painted onto the upper roof panels.\nRSW_CoolingSupplyUnit east: Redraw RSW_CoolingSupplyUnit east in lineless painterly style (no black keyline) from RimWorld's ~35-degree orthographic building camera with consistent proportions matching south/north (lit top lid plus vertical south side band, with the vent grille and blue light facing east) and clean transparent alpha.\nRSW_CoolingSupplyUnit north: Redraw RSW_CoolingSupplyUnit north as a true north-facing (rear) view from RimWorld's ~35-degree orthographic building camera in lineless painterly style, matching south and east in exact footprint dimensions, with the back housing/rear wall facing south toward the camera and the front vent/indicator oriented away toward the north edge.\nRSW_CoolingSupplyUnit north: Redraw RSW_CoolingSupplyUnit north as a true north-facing (rear) view from RimWorld's ~35-degree orthographic building camera in lineless painterly style, matching south and east in exact footprint dimensions, with the back housing/rear wall facing south toward the camera and the front vent/indicator oriented away toward the north edge.\nRSW_CoolingUnit_Wall east: Redraw RSW_CoolingUnit_Wall east (together with south and north from one unified chassis design) in lineless painterly RimWorld wall-section perspective (~35-degree camera with lit wall top and ~30-39% vertical south face), extending edge-to-edge vertically across the full 1x1 tile so it seamlessly joins north/south wall segments while showing the frosted refrigerated hatch opening onto the east room, with clean transparent alpha only where wall edges recess.\nRSW_CoolingUnit_Wall north: Redraw RSW_CoolingUnit_Wall north in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge to join east/west wall tiles, showing the wall top (with subtle north-edge hatch seam/frost) and the vertical south rear/exhaust face consistent with the south and east facings.\nRSW_CryoUnit east: Redraw RSW_CryoUnit east on a landscape 1024x512 (2:1) canvas oriented horizontally (east-west) in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the long capsule body from the south-elevated side with its lit top viewport and vertical south flank/hardware band, matching the north and south facings in proportions and hardware placement.\nRSW_CryoUnit north: Redraw RSW_CryoUnit north on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top viewport and the capsule's vertical rear/south end face at the bottom edge, rotating asymmetrically 180 degrees from south rather than horizontally mirroring, with clean transparent alpha.\nRSW_CryoUnit south: Redraw RSW_CryoUnit south on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top frosted viewport plus a clear vertical south front end face (latch/display end) at the bottom edge, paired with a true 180-degree rotated north facing and landscape 1024x512 east facing.",
+        "smallest_fix": {
+          "what": "Redraw RSW_CoolingChamber east from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline) with the roof chiller, foreshortened ~0.56-ellipse fan grille, and coolant pipes properly rotated 90 degrees onto the west (left) side opposite the east door, showing a consistent ~30-39% vertical south wall face along the bottom edge and keeping the door flush within the 2x2 footprint.\nRedraw RSW_CoolingChamber north from the ~35-degree orthographic building camera in lineless painterly style with the south-facing rear wall band visible along the bottom edge, the roof chiller's circular fan foreshortened to a ~0.56 ellipse on the south roof edge, consistent single-pair LEDs matching south/east, and no phantom shadow painted onto the upper roof panels.\nRedraw RSW_CoolingSupplyUnit east in lineless painterly style (no black keyline) from RimWorld's ~35-degree orthographic building camera with consistent proportions matching south/north (lit top lid plus vertical south side band, with the vent grille and blue light facing east) and clean transparent alpha.\nRedraw RSW_CoolingSupplyUnit north as a true north-facing (rear) view from RimWorld's ~35-degree orthographic building camera in lineless painterly style, matching south and east in exact footprint dimensions, with the back housing/rear wall facing south toward the camera and the front vent/indicator oriented away toward the north edge.\nRedraw RSW_CoolingUnit_Wall east (together with south and north from one unified chassis design) in lineless painterly RimWorld wall-section perspective (~35-degree camera with lit wall top and ~30-39% vertical south face), extending edge-to-edge vertically across the full 1x1 tile so it seamlessly joins north/south wall segments while showing the frosted refrigerated hatch opening onto the east room, with clean transparent alpha only where wall edges recess.\nRedraw RSW_CoolingUnit_Wall north in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge to join east/west wall tiles, showing the wall top (with subtle north-edge hatch seam/frost) and the vertical south rear/exhaust face consistent with the south and east facings.\nRedraw RSW_CryoUnit east on a landscape 1024x512 (2:1) canvas oriented horizontally (east-west) in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the long capsule body from the south-elevated side with its lit top viewport and vertical south flank/hardware band, matching the north and south facings in proportions and hardware placement.\nRedraw RSW_CryoUnit north on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top viewport and the capsule's vertical rear/south end face at the bottom edge, rotating asymmetrically 180 degrees from south rather than horizontally mirroring, with clean transparent alpha.\nRedraw RSW_CryoUnit south on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top frosted viewport plus a clear vertical south front end face (latch/display end) at the bottom edge, paired with a true 180-degree rotated north facing and landscape 1024x512 east facing.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The building camera, facing continuity, lineless silhouettes and clean alpha are visible properties that a redrawn sprite can satisfy.",
+        "new_since": "unfixed:C2"
+      },
+      {
+        "clause": "B1a",
+        "criterion_hash": "3f6cd788ced4d03b",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingChamber_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingSupplyUnit_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CoolingUnit_Wall_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/74fcf35fb0f84e78939ada9a9ab88136/inputs/RSW_CryoUnit_south.png"
+        ],
+        "observed": "RSW_CoolingChamber east: Continuous dark ink keyline traces the outer silhouette, pipes, fan shroud, door, and riveted roof panels.\nRSW_CoolingChamber north: Continuous dark ink outline traces the outer perimeter, corner guards, pipes, fan box, and roof panels.\nRSW_CoolingChamber south: Continuous dark drawn keyline traces the entire outer contour, pipes, fan shroud, and roof panels.\nRSW_CoolingSupplyUnit east: Heavy continuous dark drawn keyline around the entire outer perimeter, lid bevel, latches, and vent grille.\nRSW_CoolingSupplyUnit north: Heavy continuous dark drawn keyline around the entire outer contour, lid, latches, and vent grille.\nRSW_CoolingSupplyUnit south: Heavy continuous near-black outline traces the entire outer contour and interior seams (edge median luminance 25.9 vs body 193.9).\nRSW_CoolingUnit_Wall east: Dark drawn ink keylines border the outer contour, corner guards, hatch seal, and louver frame.\nRSW_CoolingUnit_Wall north: Dark drawn keylines outline the outer contour, bevels, vent housing, and recessed hatch.\nRSW_CoolingUnit_Wall south: Heavy continuous dark outline around the outer silhouette and internal panels (edge median luminance 37.5 vs body 169.0; 72.1% < 60).\nRSW_CryoUnit east: Heavy continuous dark drawn keyline traces the capsule silhouette, latches, coolant canisters, and pipes.\nRSW_CryoUnit north: Heavy continuous dark outline traces the outer contour, latches, viewport frame, canisters, and pipes (65.9% of outer edge pixels < 60 luminance).\nRSW_CryoUnit south: Heavy continuous dark drawn keyline traces the entire outer contour and hardware (edge median luminance 37.9 vs body 126.8; 80.6% < 60).",
+        "would_pass": "RSW_CoolingChamber east: Redraw RSW_CoolingChamber east from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline) with the roof chiller, foreshortened ~0.56-ellipse fan grille, and coolant pipes properly rotated 90 degrees onto the west (left) side opposite the east door, showing a consistent ~30-39% vertical south wall face along the bottom edge and keeping the door flush within the 2x2 footprint.\nRSW_CoolingChamber north: Redraw RSW_CoolingChamber north from the ~35-degree orthographic building camera in lineless painterly style with the south-facing rear wall band visible along the bottom edge, the roof chiller's circular fan foreshortened to a ~0.56 ellipse on the south roof edge, consistent single-pair LEDs matching south/east, and no phantom shadow painted onto the upper roof panels.\nRSW_CoolingChamber south: Redraw RSW_CoolingChamber south from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline), showing a lit roof with a foreshortened ~0.56-ellipse chiller fan and a clear ~30-39%-height vertical south wall face housing a recognizable walk-in sealed door.\nRSW_CoolingSupplyUnit east: Redraw RSW_CoolingSupplyUnit east in lineless painterly style (no black keyline) from RimWorld's ~35-degree orthographic building camera with consistent proportions matching south/north (lit top lid plus vertical south side band, with the vent grille and blue light facing east) and clean transparent alpha.\nRSW_CoolingSupplyUnit north: Redraw RSW_CoolingSupplyUnit north as a true north-facing (rear) view from RimWorld's ~35-degree orthographic building camera in lineless painterly style, matching south and east in exact footprint dimensions, with the back housing/rear wall facing south toward the camera and the front vent/indicator oriented away toward the north edge.\nRSW_CoolingSupplyUnit south: Redraw RSW_CoolingSupplyUnit south in lineless painterly vanilla-RimWorld style (no black keyline) from RimWorld's ~35-degree orthographic building camera, showing a lit top lid and a distinct vertical south front face (~30-39% height) carrying the vent grille and blue status light, filling its 1x1 footprint consistently across all facings.\nRSW_CoolingUnit_Wall east: Redraw RSW_CoolingUnit_Wall east (together with south and north from one unified chassis design) in lineless painterly RimWorld wall-section perspective (~35-degree camera with lit wall top and ~30-39% vertical south face), extending edge-to-edge vertically across the full 1x1 tile so it seamlessly joins north/south wall segments while showing the frosted refrigerated hatch opening onto the east room, with clean transparent alpha only where wall edges recess.\nRSW_CoolingUnit_Wall north: Redraw RSW_CoolingUnit_Wall north in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge to join east/west wall tiles, showing the wall top (with subtle north-edge hatch seam/frost) and the vertical south rear/exhaust face consistent with the south and east facings.\nRSW_CoolingUnit_Wall south: Redraw RSW_CoolingUnit_Wall south in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge so it joins adjacent east/west walls seamlessly, with a lit wall top band (~60-65% height) and a recessed frosted refrigerated hatch, blue indicator, and vent integrated into the vertical south wall face (~35-40% height).\nRSW_CryoUnit east: Redraw RSW_CryoUnit east on a landscape 1024x512 (2:1) canvas oriented horizontally (east-west) in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the long capsule body from the south-elevated side with its lit top viewport and vertical south flank/hardware band, matching the north and south facings in proportions and hardware placement.\nRSW_CryoUnit north: Redraw RSW_CryoUnit north on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top viewport and the capsule's vertical rear/south end face at the bottom edge, rotating asymmetrically 180 degrees from south rather than horizontally mirroring, with clean transparent alpha.\nRSW_CryoUnit south: Redraw RSW_CryoUnit south on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top frosted viewport plus a clear vertical south front end face (latch/display end) at the bottom edge, paired with a true 180-degree rotated north facing and landscape 1024x512 east facing.",
+        "smallest_fix": {
+          "what": "Redraw RSW_CoolingChamber east from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline) with the roof chiller, foreshortened ~0.56-ellipse fan grille, and coolant pipes properly rotated 90 degrees onto the west (left) side opposite the east door, showing a consistent ~30-39% vertical south wall face along the bottom edge and keeping the door flush within the 2x2 footprint.\nRedraw RSW_CoolingChamber north from the ~35-degree orthographic building camera in lineless painterly style with the south-facing rear wall band visible along the bottom edge, the roof chiller's circular fan foreshortened to a ~0.56 ellipse on the south roof edge, consistent single-pair LEDs matching south/east, and no phantom shadow painted onto the upper roof panels.\nRedraw RSW_CoolingChamber south from RimWorld's ~35-degree orthographic building camera in lineless painterly style (no dark keyline), showing a lit roof with a foreshortened ~0.56-ellipse chiller fan and a clear ~30-39%-height vertical south wall face housing a recognizable walk-in sealed door.\nRedraw RSW_CoolingSupplyUnit east in lineless painterly style (no black keyline) from RimWorld's ~35-degree orthographic building camera with consistent proportions matching south/north (lit top lid plus vertical south side band, with the vent grille and blue light facing east) and clean transparent alpha.\nRedraw RSW_CoolingSupplyUnit north as a true north-facing (rear) view from RimWorld's ~35-degree orthographic building camera in lineless painterly style, matching south and east in exact footprint dimensions, with the back housing/rear wall facing south toward the camera and the front vent/indicator oriented away toward the north edge.\nRedraw RSW_CoolingSupplyUnit south in lineless painterly vanilla-RimWorld style (no black keyline) from RimWorld's ~35-degree orthographic building camera, showing a lit top lid and a distinct vertical south front face (~30-39% height) carrying the vent grille and blue status light, filling its 1x1 footprint consistently across all facings.\nRedraw RSW_CoolingUnit_Wall east (together with south and north from one unified chassis design) in lineless painterly RimWorld wall-section perspective (~35-degree camera with lit wall top and ~30-39% vertical south face), extending edge-to-edge vertically across the full 1x1 tile so it seamlessly joins north/south wall segments while showing the frosted refrigerated hatch opening onto the east room, with clean transparent alpha only where wall edges recess.\nRedraw RSW_CoolingUnit_Wall north in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge to join east/west wall tiles, showing the wall top (with subtle north-edge hatch seam/frost) and the vertical south rear/exhaust face consistent with the south and east facings.\nRedraw RSW_CoolingUnit_Wall south in lineless painterly RimWorld wall-section perspective (~35-degree camera), extending full tile width edge-to-edge so it joins adjacent east/west walls seamlessly, with a lit wall top band (~60-65% height) and a recessed frosted refrigerated hatch, blue indicator, and vent integrated into the vertical south wall face (~35-40% height).\nRedraw RSW_CryoUnit east on a landscape 1024x512 (2:1) canvas oriented horizontally (east-west) in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the long capsule body from the south-elevated side with its lit top viewport and vertical south flank/hardware band, matching the north and south facings in proportions and hardware placement.\nRedraw RSW_CryoUnit north on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top viewport and the capsule's vertical rear/south end face at the bottom edge, rotating asymmetrically 180 degrees from south rather than horizontally mirroring, with clean transparent alpha.\nRedraw RSW_CryoUnit south on a 512x1024 (1:2) canvas in lineless painterly style from RimWorld's ~35-degree orthographic building camera, showing the lit top frosted viewport plus a clear vertical south front end face (latch/display end) at the bottom edge, paired with a true 180-degree rotated north facing and landscape 1024x512 east facing.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The building camera, facing continuity, lineless silhouettes and clean alpha are visible properties that a redrawn sprite can satisfy.",
+        "new_since": "unfixed:B1a"
+      }
+    ]
+  },
+  "raw_review_sha256": "2b2b82da4aa89369ce6b7a97d3afdb164c9b55eb6db1f2e4724880d5d52cd194",
+  "submission_note": "The first submission counted one refusal. A form recheck reuses the same image hashes and clause hashes; unfixed clauses identify the cached original observations, not a second art inspection."
+}
