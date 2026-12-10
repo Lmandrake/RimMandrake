@@ -299,6 +299,9 @@ NOT_STARTERS = {
                                                    "or game visit",
     "rimflow/seat_restart.py": "it restarts a seat window that was already running, on the seat's own handoff or a "
                                "person's order",
+    "rimflow/visit_fix_reads.py::launch_helper": "it starts the ledger-filing helper for an existing visit's fix reads; "
+                                               "the helper files items only, and the normal work router starts their "
+                                               "readers through its own gates: no run, test job or game visit",
     "rimflow/work_bundle.py::bundle_command": "a person's command (work_bundle.py bundle)",
 }
 
