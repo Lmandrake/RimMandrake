@@ -761,24 +761,55 @@ def t_the_cert_rerun_writes_the_derived_testq_blocks():
 
 
 def t_a_router_wait_on_the_card_look_is_a_wait():
-    """The router found no host with room for the blind look (WreckedMachines, 2026-12-09): a wait that ends by itself,
-    never a form repair. A router answer that never ends by itself (an unknown model) stays a fault of form."""
+    """The router found no host with room for the blind look (WreckedMachines, 2026-12-09): self-ending router causes
+    (capacity, hold, ./pipe stop, held game) raise RouteWait and return WAIT_MARK (a wait, no repair). Router answers
+    that never end by themselves (ROUTER_FAULT) raise non-RouteWait Refused and stay a fault of form."""
     import judge_beside as JB
     from unittest import mock
-    cap = "wait for a Claude host with room on its plan account"
-    bad = "unknown model 'nosuch' (not in effort.py); valid names: opus, sonnet"
-    got = {}
+    waits = (
+        ("capacity", "wait for a Claude host with room on its plan account"),
+        ("hold", "FakeFlow is held: owner hold on biome mods"),
+        ("pipe stop", "pipe off FakeFlow"),
+        ("held game", "pinned game ArchBig is held by rm-driver-x"),
+    )
+    faults = (
+        ("refused", "refused: stated model 'gpt-5' belongs to codex, not ordered provider claude"),
+        ("unknown model", "unknown model 'nosuch' (not in effort.py); valid names: opus, sonnet"),
+        ("blind boundary", "blind boundary: judge route cannot reuse a maker session"),
+        ("pin conflict", "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop"),
+        ("unreadable order", "COULD NOT LOOK: the ticket's order is unreadable"),
+    )
+
+    def route_exc(why):
+        try:
+            JB.route_judge_look("FakeFlow", "blind_round", model="opus", binds=True,
+                                router_fn=lambda req, w=why: {"provider": None, "why": w})
+        except JB.Refused as exc:
+            return exc
+        return None
+
+    wait_bad, fault_bad = [], []
     with mock.patch.object(MD.RC, "git_head", lambda root: "a" * 40), \
             mock.patch.object(JB, "built_or_refuse", lambda *a, **k: None):
-        for name, why in (("capacity", cap), ("unknown model", bad)):
+        for name, why in waits:
+            exc = route_exc(why)
             fx = {"router_binds": lambda: True, "router_route": lambda req, w=why: {"provider": None, "why": w}}
-            got[name] = MD.launch_card_look("/nonexistent", "FakeFlow", "opus", 1, 1000, NOW, router_fx=fx)
-    rc_c, text_c, unit_c = got["capacity"]
-    rc_b, text_b, unit_b = got["unknown model"]
-    check(rc_c == 2 and unit_c is None and AUT.wait_refusal(text_c) and FF.fault_class(text_c) == "wait"
-          and cap in text_c and rc_b == 2 and unit_b is None and FF.fault_class(text_b) == "form" and bad in text_b,
-          "a-router-wait-on-the-card-look-is-a-wait: capacity %r -> %s; unknown model -> %s" % (
-              text_c, FF.fault_class(text_c), FF.fault_class(text_b)))
+            rc, text, unit = MD.launch_card_look("/nonexistent", "FakeFlow", "opus", 1, 1000, NOW, router_fx=fx)
+            if not (isinstance(exc, JB.RouteWait) and rc == 2 and unit is None and text.startswith(MD.M.WAIT_MARK)
+                    and AUT.wait_refusal(text) and FF.fault_class(text) == "wait" and why in text):
+                wait_bad.append((name, type(exc).__name__, rc, unit, FF.fault_class(text), text))
+        for name, why in faults:
+            exc = route_exc(why)
+            fx = {"router_binds": lambda: True, "router_route": lambda req, w=why: {"provider": None, "why": w}}
+            rc, text, unit = MD.launch_card_look("/nonexistent", "FakeFlow", "opus", 1, 1000, NOW, router_fx=fx)
+            if not (isinstance(exc, JB.Refused) and not isinstance(exc, JB.RouteWait) and rc == 2 and unit is None
+                    and not text.startswith(MD.M.WAIT_MARK) and not AUT.wait_refusal(text)
+                    and FF.fault_class(text) == "form" and why in text):
+                fault_bad.append((name, type(exc).__name__, rc, unit, FF.fault_class(text), text))
+    check(not wait_bad, "a-router-wait-on-the-card-look-is-a-wait: self-ending causes raise RouteWait and return "
+          "WAIT_MARK (%s)" % (wait_bad or "all 4 ok"))
+    check(not fault_bad, "a-router-wait-on-the-card-look-is-a-wait: ROUTER_FAULT causes raise non-RouteWait Refused "
+          "and stay form (%s)" % (fault_bad or "all 5 ok"))
 
 
 def main():
