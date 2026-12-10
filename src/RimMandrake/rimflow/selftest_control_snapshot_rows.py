@@ -90,10 +90,54 @@ def t_a_declared_row_is_still_validated_and_derived():
               "an alias is still derived from its source row", alias)
 
 
+def t_pipe_settings_on_steve_shows_the_copy_its_readers_read():
+    """`./pipe settings` on SteveDesktop shows Archmagi's copy, the one its readers read, never the local control.db:
+    measured 2026-12-09, the local db at revision 45 read `ticket_lane.claude_pause.on: MISSING` while the copy at
+    revision 878 carried it and every reader read it (a confident wrong answer for a helper that reads a limit)."""
+    archmagi = store("archmagi")
+    other = stored(archmagi, NAME) + 7               # a value the local db does not hold
+    with C.txn(archmagi) as conn:
+        conn.execute("UPDATE settings SET value=? WHERE name=?", (json.dumps(other), NAME))
+    want = stored(archmagi, NAME)
+    doc = SNAP.build(p=archmagi)
+    doc["settings"].pop("ticket_lane.codex_lane.max_live_reviews", None)
+    copy = os.path.join(TMP, "snapshot.json")
+    SNAP.write_local(doc, copy)
+    local = store("steve_local")                      # SteveDesktop's own db: its settings rows are nobody's reading
+    os.environ["RM_CONTROL_DB"] = local
+    try:
+        with patch.object(SNAP, "use_snapshot", return_value=True), patch.object(SNAP, "snapshot_path",
+                                                                                   return_value=copy):
+            shown = "\n".join(S.settings(NAME))
+            check("%s = %s" % (NAME, json.dumps(want)) in shown and "revision %d" % doc["rev"] in shown,
+                  "pipe settings shows the copy's value and revision", shown)
+            check("copy" in shown.split("\n")[0], "its first line says it reads Archmagi's copy", shown)
+            gone = "\n".join(S.settings("ticket_lane.codex_lane.max_live_reviews"))
+            check("MISSING" in gone, "a row the copy lacks reads MISSING from the copy", gone)
+            alias = next(iter(S.SETTING_ALIASES), None)
+            if alias is not None:
+                check(S.SETTING_ALIASES[alias][0] in "\n".join(S.settings(alias)), "an alias names its source row")
+            try:
+                S.set_values({NAME: want + 1}, "selftest: a write on SteveDesktop")
+                check(False, "a settings write on SteveDesktop is refused: no reader there reads the local db",
+                      stored(local, NAME))
+            except C.Refused as e:
+                check("Archmagi" in str(e) and stored(local, NAME) != want + 1,
+                      "a settings write on SteveDesktop is refused and names Archmagi", str(e))
+        with patch.object(SNAP, "use_snapshot", return_value=False):
+            check("%s = %s" % (NAME, json.dumps(want)) not in "\n".join(S.settings(NAME)),
+                  "Archmagi (no copy) still reads its own store")
+            S.set_values({NAME: want + 1}, "selftest: a write on Archmagi")
+            check(stored(local, NAME) == want + 1, "Archmagi (no copy) still writes its own store", stored(local, NAME))
+    finally:
+        os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "unused.db")
+
+
 def main():
     for t in (t_a_row_the_sender_does_not_declare_is_sent,
               t_a_row_the_senders_older_declaration_refuses_is_sent_and_stops_nothing,
-              t_a_declared_row_is_still_validated_and_derived):
+              t_a_declared_row_is_still_validated_and_derived,
+              t_pipe_settings_on_steve_shows_the_copy_its_readers_read):
         print("== %s" % t.__name__)
         try:
             t()

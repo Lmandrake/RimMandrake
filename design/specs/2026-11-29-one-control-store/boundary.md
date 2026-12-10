@@ -132,7 +132,10 @@ Deterministic Python (his requirement):
   declared setting whose key is still in a file in git, each reader that reads such a key from a file, and each step
   that declares no setting. Exit 0 when there is none; 1 when there is one, each named; 2 when it cannot look.
 - **one-command-shows-every-value.** `./pipe settings [name]` prints every setting of every group with its value, who set
-  it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it.
+  it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it. On SteveDesktop
+  it prints the copy that the readers there read (revision, send time, values; who and why are read on Archmagi), and
+  `./pipe set` there is refused with the route to Archmagi, because a row in the local store changes nothing that a
+  reader reads (`src/RimMandrake/rimflow/selftest_control_snapshot_rows.py::t_pipe_settings_on_steve_shows_the_copy_its_readers_read`).
 - **every-act-reaches-the-digest-with-its-undo.** The daily digest (`src/RimMandrake/rimflow/delegated_digest.py`) has
   one line for each act of the store since the last digest: the scope, Pacific time, before, after, who, and the
   `./pipe undo <act>` command for kinds that support it. The lines go to the owner's file

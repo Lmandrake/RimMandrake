@@ -2019,11 +2019,15 @@ def set_values(values, why, *, expected_rev=None, owner_said=None, by_card=None,
     if isinstance(values, dict) and "owner_holds.mods" in values:
         raise C.Refused("owner_holds.mods lives in the store's owner layer; use "
                         "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift|allow-design")
+    import control_snapshot as SNAP
+    if p is None and SNAP.use_snapshot():
+        # SteveDesktop's readers read Archmagi's copy only: a row written to the local db would change nothing they read
+        raise C.Refused("this machine reads Archmagi's copy of the store, so a write here changes nothing: set it on "
+                        "Archmagi (ssh archmagi-wsl, then ./pipe set ... in ~/rm/dispatch)")
     changes = _validate(values)
     with C.txn(p) as conn:
         _check_revision(conn, expected_rev)
         act = _write(conn, changes, why, owner_said=owner_said, by_card=by_card, per_ruling=per_ruling, idem=idem)
-    import control_snapshot as SNAP
     SNAP.notify_act(p)
     return act
 
@@ -2263,8 +2267,13 @@ def _import_owner_in_txn(conn, holds_list, act):
 
 
 def settings(name=None, p=None):
-    """Show declared settings and their act provenance from a single SQLite snapshot."""
+    """Show declared settings and their act provenance from a single SQLite snapshot. On SteveDesktop (no `p`) they
+    come from Archmagi's pushed copy, the one its readers read (copy_settings)."""
     decls = [_declaration(name)] if name is not None else sorted(DECLARATIONS.values(), key=lambda d: (d.group, d.name))
+    if p is None:
+        import control_snapshot as SNAP
+        if SNAP.use_snapshot():
+            return copy_settings(decls, SNAP)
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as conn:
             conn.execute("BEGIN")
@@ -2313,6 +2322,31 @@ def settings(name=None, p=None):
     except sqlite3.Error as exc:
         raise C.Unreadable(C._err(exc)) from exc
 
+
+def copy_settings(decls, SNAP):
+    """-> `pipe settings` lines read from SteveDesktop's copy of Archmagi's store, the copy every reader there reads.
+    SteveDesktop's own control.db keeps settings rows that nobody reads; showing them answered with a stale revision
+    and MISSING rows (measured 2026-12-09: local revision 45 against the copy's 878). The copy carries values, not
+    acts: who set a row and why is read on Archmagi. A stale or missing copy raises SettingUnreadable, as for readers."""
+    doc = SNAP.read_copy()
+    lines = ["settings from Archmagi's copy at revision %d, sent %s: the copy this machine's readers read (who and why: "
+             "./pipe settings on Archmagi)" % (doc["rev"], doc.get("sent_at_utc") or doc["sent_at"])]
+    for d in decls:
+        if d.name in SETTING_ALIASES:
+            source, factor = SETTING_ALIASES[d.name]
+            lines.append(f"{d.name} -> {source} (unit factor {factor}); read pipe settings {source}")
+            continue
+        if d.name not in doc["settings"]:
+            lines.append(str(_missing(d)))
+            continue
+        try:
+            val = SNAP.snapshot_advancing(doc=doc) if d.name == "mod_pipeline.advancing" else \
+                d.value_type.checked(doc["settings"][d.name])
+        except (ValueError, TypeError, OverflowError) as exc:
+            lines.append(f"{d.name}: UNREADABLE in the copy: {exc}")
+            continue
+        lines.append(f"{d.name} = {_json(val)} | copy r{doc['rev']}")
+    return lines
 
 def _set_nested(target, key, value):
     cur = target

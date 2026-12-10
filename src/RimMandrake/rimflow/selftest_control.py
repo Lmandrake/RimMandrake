@@ -477,6 +477,28 @@ def t_crash():
           res.stderr)
 
 
+def t_a_unit_a_test_launches_carries_the_test_mark():
+    """A unit a test launches is a test too: its start check and end receipt run under systemd, outside the test's
+    process tree, so they carry RM_UNDER_SELFTEST. Without it, on SteveDesktop the start check read Archmagi's live
+    copy of the switches for the test's store and refused the probes on the live mod:Graffiti OFF (act ct_000781):
+    t_crash, t_stop and the trap fixture failed there and passed on Archmagi (2026-12-09)."""
+    fresh()
+    seen = []
+
+    def runner(argv, **kw):
+        seen.append(list(argv))
+        return subprocess.CompletedProcess(argv, 0, "", "")
+    C.launch_unit(["--user", "--", "/bin/true"], spec("rm-probe-mark-test"), runner=runner)
+    check(bool(seen) and "RM_UNDER_SELFTEST=1" in seen[-1] and seen[-1][seen[-1].index("RM_UNDER_SELFTEST=1") - 1]
+          == "--setenv" and seen[-1].index("RM_UNDER_SELFTEST=1") < seen[-1].index("--"),
+          "a unit launched from a test process is marked a test (--setenv RM_UNDER_SELFTEST=1 before --)", seen[-1:])
+    seen.clear()
+    with patch.object(C, "test_process", return_value=False):
+        C.launch_unit(["--user", "--", "/bin/true"], spec("rm-probe-mark-live"), runner=runner)
+    check(bool(seen) and not any("RM_UNDER_SELFTEST" in w for w in seen[-1]),
+          "a live launcher's unit carries no test mark", seen[-1:])
+
+
 def t_dead_holders_do_not_keep_a_reservation_or_an_admission():
     fresh()
     with C.txn(DB) as conn:
@@ -3623,7 +3645,7 @@ def main():
         print("selftest_control: waiting for %s: another clone's run holds it" % lock.name, flush=True)
         fcntl.flock(lock, fcntl.LOCK_EX)
     only = [a for a in sys.argv[1:] if a.startswith("t_")]
-    for t in (t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_clones, t_void_stage, t_owner_import, t_stop,
+    for t in (t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_a_unit_a_test_launches_carries_the_test_mark, t_clones, t_void_stage, t_owner_import, t_stop,
               t_dead_holders_do_not_keep_a_reservation_or_an_admission,
               t_stop_review_fixes, t_kill_bookkeeping, t_coverage_look, t_sites,
               t_hooks_in_run_clone, t_review_claims_eight, t_review_claims_round_two, t_review_claims_round_three,

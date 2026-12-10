@@ -2902,7 +2902,11 @@ def launch_unit(args, spec, runner=None, p=None, clone=None, **kw):
     rid = adm["run"]
     permit_sync(p=p)    # admitted means `all` is on: a timed all-off that lapsed by itself left no permit behind
     j = args.index("--")
-    full = ["systemd-run"] + args[:j] + ["--unit", spec["unit"],
+    # a unit a test launches is a test: its start check and end receipt run under systemd, outside the test's process
+    # tree, and unmarked they read this machine's live state (SteveDesktop: Archmagi's copy of the switches) for the
+    # test's store (selftest_control t_a_unit_a_test_launches_carries_the_test_mark)
+    mark = ["--setenv", "RM_UNDER_SELFTEST=1"] if test_process() else []
+    full = ["systemd-run"] + args[:j] + mark + ["--unit", spec["unit"],
                                          "-p", "ExecCondition=" + hook_cmd("condition", rid, p, clone),
                                          "-p", "ExecStopPost=-" + hook_cmd("ended", rid, p, clone)] + args[j:]
     try:
