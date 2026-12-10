@@ -554,6 +554,9 @@ class RealWorld(object):
     def read_trace(self, folder, writer, run):
         """-> the records of one run in seq order, or [] (looked, none yet). An unreadable folder raises Fault."""
         out = []
+        if folder and os.name != "nt":
+            import game_paths
+            folder = game_paths.win_to_wsl(folder)
         if not folder or not os.path.isdir(folder):
             raise Fault("COULD_NOT_LOOK", detail="the game's record folder could not be read: %r" % folder)
         for p in sorted(glob.glob(os.path.join(folder, "tps_*_%s_*.jsonl" % writer))):

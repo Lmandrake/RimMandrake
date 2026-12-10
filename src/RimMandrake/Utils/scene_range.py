@@ -49,6 +49,13 @@ def layout(scenes):
     return out
 
 
+def wall_cells(bay):
+    """Closed stone perimeter, with corner cells listed once."""
+    x, z, w, h = bay['rect']
+    return sorted({(cx, edge) for cx in range(x, x+w) for edge in (z, z+h-1)} |
+                  {(edge, cz) for cz in range(z, z+h) for edge in (x, x+w-1)})
+
+
 def interferers(declared, snapshot):
     found = []
     for name in declared:
@@ -82,6 +89,9 @@ def null_reading(before, after):
     new = set(after.get('things', [])) - set(before.get('things', []))
     if new:
         found.append('new thing: ' + ', '.join(sorted(new)))
+    removed = set(before.get('things', [])) - set(after.get('things', []))
+    if removed:
+        found.append('thing removed: ' + ', '.join(sorted(removed)))
     return dict(state='SITE' if found else 'PASS', interferers=found, before=before, after=after)
 
 

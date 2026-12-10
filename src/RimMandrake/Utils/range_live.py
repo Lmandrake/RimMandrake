@@ -114,7 +114,15 @@ class LibraryDriver:
             raise R.RangeFault('%s: %s' % (tool, out))
         return out
 
+    def _baseline_errors(self):
+        log = self.call('jawa/drain_log', errorsOnly=True, limit=1000)
+        if not isinstance(log.get('messages'), list):
+            raise R.RangeFault('baseline error census unread')
+        self.log_seen = {row.get('type', '') + ':' + row.get('text', ''): row.get('repeats', 1)
+                         for row in log['messages']}
+
     def build(self, bays):
+        self._baseline_errors()
         import stage_map
         info = self.call('jawa/map_info')
         width, height = int(info['sizeX']), int(info['sizeZ'])
@@ -127,12 +135,16 @@ class LibraryDriver:
         stage_map.empty_map(Client(), width, height, lambda line: None)
         self.call('jawa/set_roof_batch', ops='none:0,0,%d,%d' % (width, height))
         for bay in bays:
-            x, z, w, h = bay['rect']
-            ops = ['Wall:%d,%d,%d,1' % (x, z, w),
-                   'Wall:%d,%d,%d,1' % (x, z+h-1, w),
-                   'Wall:%d,%d,1,%d' % (x, z+1, h-2),
-                   'Wall:%d,%d,1,%d' % (x+w-1, z+1, h-2)]
-            self.call('jawa/build_batch', ops=';'.join(ops), stuff=bay['wall'], faction='none')
+            cells = R.wall_cells(bay)
+            # The staging read-back lists at most 50 rows. Every perimeter cell is verified.
+            for offset in range(0, len(cells), 50):
+                part = cells[offset:offset+50]
+                out = self.call('jawa/build_batch', ops=';'.join('Wall:%d,%d' % cell for cell in part),
+                                stuff=bay['wall'], faction='none', wipeExisting=False)
+                back = out.get('readBack', {})
+                made = {(row.get('x'), row.get('z')) for row in back.get('made', [])}
+                if back.get('ok') is not True or back.get('rows') != len(part) or made != set(part):
+                    raise R.RangeFault('bay wall did not read back closed: ' + bay['name'])
         self.call('jawa/map_commit')
         self.loaded_defs = self.defs()
 
@@ -147,6 +159,7 @@ class LibraryDriver:
         return R.fingerprint([], values)
 
     def load(self, save):
+        self._baseline_errors()
         import scene
         expected = self.loaded_defs
         if self.s._insession:
@@ -199,7 +212,7 @@ class LibraryDriver:
         for row in log['messages']:
             key = row.get('type', '') + ':' + row.get('text', '')
             count = row.get('repeats', 1)
-            if count > self.log_seen.get(key, 0): errors.append(key)
+            if row.get('type') in ('Error', 'Exception') and count > self.log_seen.get(key, 0): errors.append(key)
             self.log_seen[key] = count
         current_weather = weather.get('currentWeather') or weather.get('weather')
         if isinstance(current_weather, dict):
@@ -213,13 +226,17 @@ class LibraryDriver:
                     downed=[p['id'] for p in pawns['pawns'] if p.get('downed')], errors=errors, weather=current_weather)
 
     def advance(self, ticks):
-        out = self.call('jawa/safe_advance', ticks=ticks, timeoutMs=120000)
-        if out.get('state') != 'done':
+        out = self.s.run(until=ticks, limit=ticks + 60, speed='Normal')
+        if out.why != 'hit' or out.tick - out.tick_from != ticks:
             raise R.RangeFault('SITE: null interval stopped: ' + str(out))
 
     def save(self, save):
         self.call('rimworld/pause_game', pause=True)
         self.call('rimworld/save_game', saveName=save)
+        import scene_stations
+        info = self.call('jawa/map_info')
+        stage = scene_stations.Stage(save, 'settlement', (int(info['sizeX']), int(info['sizeZ'])))
+        self.s.W.stage_made(save, stage.to_json())
         digest, why = self.s._fixture_sha(save)
         if not digest:
             raise R.RangeFault('saved range not readable: ' + str(why))

@@ -551,7 +551,11 @@ class Session(object):
         try:
             if not getattr(self, "_saves", None):
                 self._has_save(name)
-            for p in (os.path.join(self._saves or "", name + ".rws"), os.path.join(self._saves or "", name)):
+            folder = self._saves or ""
+            if folder and os.name != "nt":
+                import game_paths
+                folder = game_paths.win_to_wsl(folder)
+            for p in (os.path.join(folder, name + ".rws"), os.path.join(folder, name)):
                 if self._saves and os.path.isfile(p):
                     with _file(p, "rb") as f:
                         return hashlib.sha256(f.read()).hexdigest(), None

@@ -77,3 +77,11 @@ Tests: `src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py`.
 **test_visit_uses_saved_stages_only** in the range selftest checks the visit path.
 `range_live.py visit <Mod> --game <game> [--scene <scenario>]` reads the saved bays
 only after live-gate opens. A stale range returns the rehearsal command.
+
+Live integration regressions in the range selftest:
+**test_snapshot_reads_recorded_weather_shape**,
+**test_null_clock_uses_the_open_sessions_runner**,
+**test_wsl_reads_the_games_trace_folder**, **test_wsl_hashes_the_saved_range_file**,
+**test_null_log_excludes_startup_but_names_new_errors**, and
+**test_wall_plan_closes_every_bay_cell**.
+The null comparison also reports a thing removed during the interval.

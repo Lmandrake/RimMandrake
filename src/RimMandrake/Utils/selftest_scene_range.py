@@ -38,7 +38,8 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(R.null_reading(census(), census())['state'], 'PASS')
         for key, name, value in [('fires', 'fire', ['Fire1']), ('hostiles', 'hostile', ['Raider1']),
                                  ('downed', 'downed', ['Pawn1']), ('errors', 'error', ['exception']),
-                                 ('weather', 'weather', 'Rain'), ('things', 'new thing', ['wall1', 'sapling'])]:
+                                 ('weather', 'weather', 'Rain'), ('things', 'new thing', ['wall1', 'sapling']),
+                                 ('things', 'thing removed', [])]:
             after = dict(census(), **{key: value})
             self.assertIn(name, ' '.join(R.null_reading(census(), after)['interferers']))
         planted = dict(census(), fires=['opening_front'])
@@ -140,6 +141,71 @@ class RangeTests(unittest.TestCase):
                     'jawa/drain_log': {'success': True, 'messages': []},
                 }[tool]
         self.assertEqual(range_live.LibraryDriver(Session(), {}).snapshot()['weather'], 'Clear')
+
+    def test_null_clock_uses_the_open_sessions_runner(self):
+        import range_live
+        from types import SimpleNamespace
+        class Session:
+            def run(self, **kwargs):
+                self.ran = kwargs
+                return SimpleNamespace(why='hit', tick_from=100, tick=220)
+            def _look(self, tool, **args):
+                raise AssertionError('raw advance bypassed the open session: ' + tool)
+        session = Session()
+        range_live.LibraryDriver(session, {}).advance(120)
+        self.assertEqual(session.ran['until'], 120)
+
+    def test_wsl_reads_the_games_trace_folder(self):
+        from unittest.mock import patch
+        import json
+        import scene_world
+        with tempfile.TemporaryDirectory() as tmp:
+            trace = Path(tmp) / 'tps_day_writer_part.jsonl'
+            trace.write_text(json.dumps({'kind': 'scene', 'run': 'run1', 'seq': 2}, separators=(',', ':')) + '\n')
+            with patch('game_paths.win_to_wsl', return_value=tmp):
+                rows = scene_world.RealWorld().read_trace(r'C:\Game\JawaBench\tps', 'writer', 'run1')
+            self.assertEqual([row['seq'] for row in rows], [2])
+
+    def test_wsl_hashes_the_saved_range_file(self):
+        from unittest.mock import patch
+        import hashlib
+        import scene
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, 'range.rws').write_bytes(b'<save/>')
+            session = object.__new__(scene.Session)
+            session._saves = r'C:\Game\Saves'
+            with patch('game_paths.win_to_wsl', return_value=tmp):
+                digest, why = session._fixture_sha('range')
+            self.assertEqual(digest, hashlib.sha256(b'<save/>').hexdigest(), why)
+
+    def test_null_log_excludes_startup_but_names_new_errors(self):
+        import range_live
+        class Session:
+            messages = [{'type': 'Error', 'text': 'startup config', 'repeats': 1},
+                        {'type': 'Warning', 'text': 'harmless warning', 'repeats': 1}]
+            def _look(self, tool, **args):
+                return {
+                    'jawa/list_things': {'success': True, 'isCompleteList': True, 'things': []},
+                    'jawa/list_pawns': {'success': True, 'pawns': []},
+                    'jawa/weather_get': {'success': True, 'readErrors': [], 'weather': {'current': 'Clear'}},
+                    'jawa/drain_log': {'success': True, 'messages': self.messages},
+                }[tool]
+        session = Session()
+        driver = range_live.LibraryDriver(session, {})
+        driver._baseline_errors()
+        before = driver.snapshot()
+        self.assertEqual(before['errors'], [])
+        session.messages.append({'type': 'Exception', 'text': 'new scene exception', 'repeats': 1})
+        after = driver.snapshot()
+        self.assertIn('new scene exception', ' '.join(after['errors']))
+
+    def test_wall_plan_closes_every_bay_cell(self):
+        bay = R.layout(spec()['scenes'])[0]
+        x, z, w, h = bay['rect']
+        cells = R.wall_cells(bay)
+        self.assertEqual(len(cells), 2 * w + 2 * h - 4)
+        self.assertEqual(set(cells), {(cx, cz) for cx in range(x, x+w) for cz in range(z, z+h)
+                                     if cx in (x, x+w-1) or cz in (z, z+h-1)})
 
     def test_report_cards_reads_rehearsal(self):
         import sys
