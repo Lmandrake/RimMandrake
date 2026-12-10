@@ -41,9 +41,14 @@ class RangeTests(unittest.TestCase):
                                  ('weather', 'weather', 'Rain'), ('things', 'new thing', ['wall1', 'sapling']),
                                  ('things', 'thing removed', [])]:
             after = dict(census(), **{key: value})
-            self.assertIn(name, ' '.join(R.null_reading(census(), after)['interferers']))
+            with self.subTest(interferer=name):
+                reading = R.null_reading(census(), after)
+                self.assertIn(name, ' '.join(reading['interferers']))
+                self.assertNotEqual(reading['state'], 'PASS')
         planted = dict(census(), fires=['opening_front'])
-        self.assertIn('fire', ' '.join(R.null_reading(planted, planted)['interferers']))
+        reading = R.null_reading(planted, planted)
+        self.assertIn('fire', ' '.join(reading['interferers']))
+        self.assertNotEqual(reading['state'], 'PASS')
         self.assertNotEqual(R.null_reading({}, {})['state'], 'PASS')
 
     def test_fire_bays_are_separated(self):
@@ -89,6 +94,20 @@ class RangeTests(unittest.TestCase):
         game = Game()
         R.prepare(game, spec(), {'fingerprint': 'same', 'save': 'range', 'saved': {'confirmed': True}}, 'same')
         self.assertIn(('advance', 120), game.calls)
+
+    def test_fire_started_during_null_prevents_staging(self):
+        class FireDuringNullGame(Game):
+            def advance(self, ticks):
+                super().advance(ticks)
+                self.state['fires'] = ['interval_fire']
+
+        specification = spec()
+        # The range-wide null check must catch fire even for a scene that only checks hostiles.
+        specification['scenes'][0]['interferers'] = ['hostile']
+        game = FireDuringNullGame()
+        out = R.rehearse(game, specification, 'hash')
+        self.assertEqual(out['state'], 'SITE')
+        self.assertFalse(any(c[0] == 'stage' for c in game.calls))
 
     def test_gate_requires_current_saved_rehearsals(self):
         out = R.rehearse(Game(), spec(), 'hash')
