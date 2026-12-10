@@ -1,0 +1,265 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "judge": "rm-judge fresh, did not make the work",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "date": "2026-12-09",
+ "game_version": "1.7.5028 rev893",
+ "job": "J20261210T062754Z-20cd40",
+ "question": "On a map made fresh on the RimWorld 1.7 build, at play zoom (32 px/cell), do the map-scatter wrecks read as Star Wars scavenger junk? Name each wreck that does not. Owner (2026-09-12): \"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused\" (owner, 2026-09-12)",
+ "overall": {
+  "verdict": "REFUSED",
+  "why": "The RSW_Junk-reskinned drive wheels and scrap fragments (AncientGiantWheel, AncientWheel), the Rot biome wrecks (RM_RotWreckFrame, RM_RotWreckHull) and the vanilla ShipChunk read as Star Wars scavenger junk at play zoom. The fallen assault walker set (AncientExostriderHead, AncientExostriderRemains, AncientExostriderLeg, AncientExostriderCannon) keeps vanilla Biotech art (roster skin 'vanilla') and reads as RimWorld's camouflage-painted war mech, not Star Wars wreckage: a flaw against the owner's promise. Scope limit: the three windows frame 9 of the map's junk defs. The census also holds AncientRustedCarFrame=1, AncientRustedJeep=1 and AncientWarspiderRemains=1 (the defs nearest the owner's 'tanks, trucks, cars'), which no picture shows; this verdict says nothing about them."
+ },
+ "looks": [
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live4/junk_roster_live_S1_1.png",
+   "sha256": "6abaf38cbe810f0ef69d45e20257326362bd8d239769af96914ec979e159cdbf",
+   "window_cells": [
+    29,
+    168,
+    30,
+    18
+   ],
+   "wrecks": [
+    {
+     "def": "RM_RotWreckFrame",
+     "count_in_view": 2,
+     "verdict": "READS_STAR_WARS",
+     "why": "top right (px ~830-900, py 0-190): two rusted open lattice frames, read as stripped hull ribs of a wrecked craft; clear shape, warm rust value apart from the ground; no Earth-vehicle cue."
+    },
+    {
+     "def": "RM_RotWreckHull",
+     "count_in_view": 1,
+     "verdict": "READS_STAR_WARS",
+     "why": "top right (px ~740-800, py 0-65): a crumpled torn hull plate, pale metal under rust crust; reads as salvage scrap."
+    },
+    {
+     "def": "ShipChunk",
+     "count_in_view": 1,
+     "verdict": "READS_STAR_WARS",
+     "why": "bottom right corner (px ~895-960, py 480-545): dark framed section with orange struts and an olive panel; reads as a torn-off starship section, fitting Star Wars wreckage (vanilla art, text-exempt by roster)."
+    },
+    {
+     "def": "AncientExostriderRemains",
+     "count_in_view": 1,
+     "verdict": "NOT_STAR_WARS",
+     "why": "bottom right centre (px ~670-770, py 450-510): the walker midsection. vanilla Biotech exostrider art (roster kind fallen_assault_walker, skin 'vanilla'): olive-khaki military camouflage blotches, rounded insect-like carapace, crab-claw limbs, a glowing red mechanoid eye on the midsection, and the drawn black keyline of vanilla art, beside the painterly no-outline RSW_Junk pieces on the same map. At play zoom it reads as RimWorld's own camo war mech (Earth-military paint, the cue the owner wanted gone), not as a fallen Star Wars walker. The re-text ('fallen walker ...') is not visible at play zoom.",
+     "quote": "\"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused\" (owner, 2026-09-12)",
+     "supporting": "art_judge_brief E1: 'Donor art (other mods, and vanilla Core/DLC) is never a final KEEP.'",
+     "observed": "khaki camo carapace with red mechanoid eye and black keyline, vanilla Biotech art",
+     "would_pass": "at 32 px/cell the piece reads as a broken Star Wars walker part (blocky grey or sand-weathered armour plate, straight jointed leg with a flat foot, boxy command head with a viewport slit), painted in the house painterly no-outline register of the RSW_Junk set, with no camouflage paint and no mechanoid eye",
+     "smallest_fix": {
+      "what": "Paint an RSW_Junk texture for AncientExostriderRemains: a fused, sand-scoured Imperial walker hull section in the painterly no-outline register, no camo, no red eye.",
+      "attainable": "yes",
+      "cost": "rerun (new RSW_Junk texture folder plus a texPath PatchOperationReplace in AncientJunk_StarWarsReskin.xml, as for the AncientWarwalker* defs)"
+     },
+     "criterion_verdict": "sound",
+     "criterion_why": "the owner asked for old military vehicle junk to read as Star Wars wreckage; these pieces are on every Biotech starting map and are seen at play zoom, so the promise is broken where a player looks"
+    },
+    {
+     "def": "AncientExostriderHead",
+     "count_in_view": 1,
+     "verdict": "NOT_STAR_WARS",
+     "why": "right of the midsection (px ~770-830, py 455-520): rounded camo-banded dome head. vanilla Biotech exostrider art (roster kind fallen_assault_walker, skin 'vanilla'): olive-khaki military camouflage blotches, rounded insect-like carapace, crab-claw limbs, a glowing red mechanoid eye on the midsection, and the drawn black keyline of vanilla art, beside the painterly no-outline RSW_Junk pieces on the same map. At play zoom it reads as RimWorld's own camo war mech (Earth-military paint, the cue the owner wanted gone), not as a fallen Star Wars walker. The re-text ('fallen walker ...') is not visible at play zoom.",
+     "quote": "\"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused\" (owner, 2026-09-12)",
+     "supporting": "art_judge_brief E1: 'Donor art (other mods, and vanilla Core/DLC) is never a final KEEP.'",
+     "observed": "rounded olive-khaki dome with a dark camouflage band, vanilla Biotech art",
+     "would_pass": "at 32 px/cell the piece reads as a broken Star Wars walker part (blocky grey or sand-weathered armour plate, straight jointed leg with a flat foot, boxy command head with a viewport slit), painted in the house painterly no-outline register of the RSW_Junk set, with no camouflage paint and no mechanoid eye",
+     "smallest_fix": {
+      "what": "Paint an RSW_Junk texture for AncientExostriderHead: a boxy walker command head lying on its side, viewport slit, weathered grey or sand-scoured plate.",
+      "attainable": "yes",
+      "cost": "rerun (new RSW_Junk texture folder plus a texPath PatchOperationReplace in AncientJunk_StarWarsReskin.xml, as for the AncientWarwalker* defs)"
+     },
+     "criterion_verdict": "sound",
+     "criterion_why": "the owner asked for old military vehicle junk to read as Star Wars wreckage; these pieces are on every Biotech starting map and are seen at play zoom, so the promise is broken where a player looks"
+    },
+    {
+     "def": "AncientExostriderLeg",
+     "count_in_view": 3,
+     "verdict": "NOT_STAR_WARS",
+     "why": "three legs around the midsection (px ~580-670 py 450-505; px ~740-770 py 515-577): khaki camo crab-claw limbs with ball joints. vanilla Biotech exostrider art (roster kind fallen_assault_walker, skin 'vanilla'): olive-khaki military camouflage blotches, rounded insect-like carapace, crab-claw limbs, a glowing red mechanoid eye on the midsection, and the drawn black keyline of vanilla art, beside the painterly no-outline RSW_Junk pieces on the same map. At play zoom it reads as RimWorld's own camo war mech (Earth-military paint, the cue the owner wanted gone), not as a fallen Star Wars walker. The re-text ('fallen walker ...') is not visible at play zoom.",
+     "quote": "\"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused\" (owner, 2026-09-12)",
+     "supporting": "art_judge_brief E1: 'Donor art (other mods, and vanilla Core/DLC) is never a final KEEP.'",
+     "observed": "curved crab-claw limbs in khaki camo with black keyline, vanilla Biotech art",
+     "would_pass": "at 32 px/cell the piece reads as a broken Star Wars walker part (blocky grey or sand-weathered armour plate, straight jointed leg with a flat foot, boxy command head with a viewport slit), painted in the house painterly no-outline register of the RSW_Junk set, with no camouflage paint and no mechanoid eye",
+     "smallest_fix": {
+      "what": "Paint an RSW_Junk texture for AncientExostriderLeg: a straight jointed walker leg with a flat round foot, snapped at the knee, painterly no-outline.",
+      "attainable": "yes",
+      "cost": "rerun (new RSW_Junk texture folder plus a texPath PatchOperationReplace in AncientJunk_StarWarsReskin.xml, as for the AncientWarwalker* defs)"
+     },
+     "criterion_verdict": "sound",
+     "criterion_why": "the owner asked for old military vehicle junk to read as Star Wars wreckage; these pieces are on every Biotech starting map and are seen at play zoom, so the promise is broken where a player looks"
+    },
+    {
+     "def": "AncientExostriderCannon",
+     "count_in_view": 1,
+     "verdict": "NOT_STAR_WARS",
+     "why": "above the midsection (px ~645-730, py 390-440): rust-orange barrel with a ribbed grey tube and khaki camo end pieces. Alone it is the weakest of the four (a rusted barrel is neutral), but its camo end pieces and keyline tie it to the vanilla camo mech set. vanilla Biotech exostrider art (roster kind fallen_assault_walker, skin 'vanilla'): olive-khaki military camouflage blotches, rounded insect-like carapace, crab-claw limbs, a glowing red mechanoid eye on the midsection, and the drawn black keyline of vanilla art, beside the painterly no-outline RSW_Junk pieces on the same map. At play zoom it reads as RimWorld's own camo war mech (Earth-military paint, the cue the owner wanted gone), not as a fallen Star Wars walker. The re-text ('fallen walker ...') is not visible at play zoom.",
+     "quote": "\"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused\" (owner, 2026-09-12)",
+     "supporting": "art_judge_brief E1: 'Donor art (other mods, and vanilla Core/DLC) is never a final KEEP.'",
+     "observed": "rust barrel with khaki camo end pieces and black keyline, vanilla Biotech art",
+     "would_pass": "at 32 px/cell the piece reads as a broken Star Wars walker part (blocky grey or sand-weathered armour plate, straight jointed leg with a flat foot, boxy command head with a viewport slit), painted in the house painterly no-outline register of the RSW_Junk set, with no camouflage paint and no mechanoid eye",
+     "smallest_fix": {
+      "what": "Paint an RSW_Junk texture for AncientExostriderCannon: a fused heavy blaster barrel with cooling fins, sand-weathered, no camo, no outline.",
+      "attainable": "yes",
+      "cost": "rerun (new RSW_Junk texture folder plus a texPath PatchOperationReplace in AncientJunk_StarWarsReskin.xml, as for the AncientWarwalker* defs)"
+     },
+     "criterion_verdict": "sound",
+     "criterion_why": "the owner asked for old military vehicle junk to read as Star Wars wreckage; these pieces are on every Biotech starting map and are seen at play zoom, so the promise is broken where a player looks"
+    }
+   ],
+   "notes": [
+    "The dark brown angular lumps (px ~420-570, py 130-310 and py 480-577) are not in the window's junk list; read as rock chunks, not judged.",
+    "Bare ground and the brown soil patch are the pre-capture plant clearing and the fungal biome; not judged.",
+    "Style mismatch on the same map: the exostrider set carries vanilla black keylines, the RSW_Junk and Rot pieces do not (brief B1a); recorded as supporting evidence, not as the refusal ground."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live4/junk_roster_live_S1_2.png",
+   "sha256": "11201e897e67e9ce00bce13629a1001884e3ee327cc7285a0b702e2985ffeab1",
+   "window_cells": [
+    181,
+    199,
+    30,
+    18
+   ],
+   "wrecks": [
+    {
+     "def": "AncientGiantWheel",
+     "count_in_view": 5,
+     "verdict": "READS_STAR_WARS",
+     "why": "five variants (px ~190,63; 608,160; 385,255; 35,415; 608,478): a twin-wheel droid axle, two flanged single wheels (wheel-bike or droid drive), a rust-orange tread section (sandcrawler-like), and a curled segmented ball like a rolled droideka. Sand-tan metal, painterly, no rubber tyre or Earth-vehicle cue; each reads at play zoom as a bold round shape apart from the ground."
+    },
+    {
+     "def": "AncientWheel",
+     "count_in_view": 3,
+     "verdict": "READS_STAR_WARS",
+     "why": "three ~1-cell fragments (px ~687,47; 240,368; 592,560): a round petalled hatch or droid head, a small boxy droid part, a battered hatch. Small, but each is a clear tan metal part apart from the ground; reads as droid scrap, matching its 'scrap fragment' text. The bottom one is the least legible (low, dark)."
+    }
+   ],
+   "notes": [
+    "Dark brown lumps (px ~490-550 py 480-577; px ~740-860 py 320-410) are not in the window's junk list; read as rock chunks, not judged.",
+    "The hole and dark soil at top right are terrain, not junk."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live4/junk_roster_live_S1_3.png",
+   "sha256": "5ec5785495aa0e76fe0edc40646dca02adcc7ce75db7d8b8145639ac42fd143f",
+   "window_cells": [
+    22,
+    18,
+    30,
+    18
+   ],
+   "wrecks": [
+    {
+     "def": "RM_RotWreckFrame",
+     "count_in_view": 1,
+     "verdict": "READS_STAR_WARS",
+     "why": "left (px ~40-95, py 320-380): rusted lattice rib frame, same as look 1; reads as a stripped hull rib."
+    },
+    {
+     "def": "RM_RotWreckHull",
+     "count_in_view": 2,
+     "verdict": "READS_STAR_WARS",
+     "why": "left (px ~0-60 py 228-290; px ~130-190 py 322-382): crumpled hull plates, pale metal under orange rot crust. They read as corroded wreckage; the upper one, with more orange crust, is the nearest to reading as an organic lump, but the grey plate keeps it metal."
+    }
+   ],
+   "notes": [
+    "Three dark lumps at centre (px ~290-350, py 290-350) are not in the window's junk list; rock chunks, not judged."
+   ]
+  }
+ ],
+ "named_wrecks_that_do_not_read": [
+  "AncientExostriderRemains",
+  "AncientExostriderHead",
+  "AncientExostriderLeg",
+  "AncientExostriderCannon"
+ ],
+ "proposals": [
+  "polish: capture play-zoom windows that frame AncientRustedCarFrame, AncientRustedJeep and AncientWarspiderRemains (present on this map, 1 each, in no window); they are the defs nearest the owner's 'tanks, trucks, cars' and remain unjudged.",
+  "polish: RM_RotWreckHull could carry one straight panel edge or rivet line so the rot crust never reads as an organic lump.",
+  "polish: the smallest AncientWheel variant (low dark hatch) is the least legible fragment at 32 px/cell; a lighter top face would help."
+ ],
+ "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+ "evidence_readings": {
+  "S1": {
+   "clause": "S1",
+   "verdict": "CAPTURED",
+   "lines": [
+    "rootSize 11.72; plants cleared per window (window + 8 cells): [562, 494, 516]",
+    "look 1: window x 29 z 168, 30 x 18 cells, 32.0 px per cell, junk in view 10: AncientExostriderCannon, AncientExostriderHead, AncientExostriderLeg, AncientExostriderRemains, RM_RotWreckFrame, RM_RotWreckHull, ShipChunk",
+    "look 2: window x 181 z 199, 30 x 18 cells, 32.0 px per cell, junk in view 8: AncientGiantWheel, AncientWheel",
+    "look 3: window x 22 z 18, 30 x 18 cells, 32.0 px per cell, junk in view 3: RM_RotWreckFrame, RM_RotWreckHull"
+   ],
+   "game_version": "1.7.5028 rev893",
+   "root_size": 11.72,
+   "plants_cleared": [
+    562,
+    494,
+    516
+   ],
+   "looks": [
+    {
+     "picture": "Transient\\junk_roster_live_S1_1.png",
+     "window": [
+      29,
+      168,
+      30,
+      18
+     ],
+     "px_per_cell": 32.0,
+     "junk_in_view": [
+      "AncientExostriderCannon",
+      "AncientExostriderHead",
+      "AncientExostriderLeg",
+      "AncientExostriderLeg",
+      "AncientExostriderLeg",
+      "AncientExostriderRemains",
+      "RM_RotWreckFrame",
+      "RM_RotWreckFrame",
+      "RM_RotWreckHull",
+      "ShipChunk"
+     ]
+    },
+    {
+     "picture": "Transient\\junk_roster_live_S1_2.png",
+     "window": [
+      181,
+      199,
+      30,
+      18
+     ],
+     "px_per_cell": 32.0,
+     "junk_in_view": [
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientGiantWheel",
+      "AncientWheel",
+      "AncientWheel",
+      "AncientWheel"
+     ]
+    },
+    {
+     "picture": "Transient\\junk_roster_live_S1_3.png",
+     "window": [
+      22,
+      18,
+      30,
+      18
+     ],
+     "px_per_cell": 32.0,
+     "junk_in_view": [
+      "RM_RotWreckFrame",
+      "RM_RotWreckHull",
+      "RM_RotWreckHull"
+     ]
+    }
+   ]
+  },
+  "A1_verdict": "PASS"
+ },
+ "evidence_pictures": "Steve1 runner clone Transient/junk_roster_live_S1_{1,2,3}.png (copies /mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live4/)"
+}

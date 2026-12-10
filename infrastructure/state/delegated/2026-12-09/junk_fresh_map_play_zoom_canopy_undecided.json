@@ -1,0 +1,88 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "judge": "rm-judge fresh, did not make the work",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "date": "2026-12-09",
+ "game_version": "1.7.5028 rev893",
+ "job": "J20261210T061314Z-f72a38",
+ "question": "On a map made fresh on the RimWorld 1.7 build, at play zoom (32 px/cell), do the map-scatter wrecks read as Star Wars scavenger junk? Name each wreck that does not. Owner 2026-09-12: \"we really need to reskin all the old junk around the map that looks like tanks, trucks, cars, etc. to be more Star Wars wreckage focused\".",
+ "overall": {
+  "verdict": "PASS",
+  "why": "Every wreck that could be seen in the three play-zoom windows reads as Star Wars scavenger junk, and none reads as an Earth tank, truck or car. Seen: AncientLargeRustedEngineBlock, as twin podracer-style engine nacelles (picture 3), and 3 RM_RotWreckFrame, as slime-glazed girder cages (picture 2). The PASS covers only these 2 defs. Five defs in the windows could not be judged, because giant-mushroom canopy and the window edges hid them: AncientExostriderRemains, AncientExostriderHead, AncientExostriderLeg (x3), AncientExostriderCannon and AncientRustedCarFrame. The fallen walker matters most among them, because the roster keeps it on its vanilla skin (kind fallen_assault_walker, skin \"vanilla\"), so only a look at it can say whether its art reads as an assault walker. The other 22 defs in the census (A1) were not framed."
+ },
+ "looks": [
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live3/junk_roster_live_S1_1.png",
+   "sha256": "e4eab2f582e65f7ec507e33b8c999712e027d895acb47a9d01bd3cc631ca270c",
+   "wrecks": [
+    {
+     "def": "AncientExostriderRemains",
+     "verdict": "UNDECIDED",
+     "why": "Occluded. A giant mushroom's canopy and trunk cover px ~680-960, py ~240-500. Only scattered fragments show around its roots at the east window edge (px ~800-960, py ~380-520), and they cannot be told apart by def without thing positions. Its midsection is not identifiable."
+    },
+    {
+     "def": "AncientExostriderHead",
+     "verdict": "UNDECIDED",
+     "why": "Not identifiable. No head shape is visible anywhere in the window; it is under the canopy or cut by the window edge."
+    },
+    {
+     "def": "AncientExostriderLeg",
+     "verdict": "UNDECIDED",
+     "why": "3 in view per S1, none whole. Fragments of olive-khaki armour plate with grey ball joints show at the trunk's foot and the east edge (px ~840-960, py ~440-510). A leg silhouette cannot be read from them."
+    },
+    {
+     "def": "AncientExostriderCannon",
+     "verdict": "UNDECIDED",
+     "why": "Not identifiable. One khaki-and-brown angular piece with tube ends peeks out behind the trunk (px ~855-890, py ~395-430), too small to call it a cannon or not."
+    }
+   ],
+   "notes": [
+    "The walker is laid by Biotech's AncientExostriderRemains step and kept on its vanilla skin (junk_roster.json kind fallen_assault_walker, skin \"vanilla\"); only its label and description are re-texted (AncientJunk_RosterText.xml: 'fallen walker midsection/head/leg/cannon'). The visible fragments carry vanilla's dark keyline and olive mech plating.",
+    "Other things in the window that are not junk: an L-shaped ancient wall stub (px ~65-125, py ~225-285) and a fence run along the bottom edge. Neither is a wreck.",
+    "The canopy hiding the walker is a fact of this map, not a flaw of the wreck art."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live3/junk_roster_live_S1_2.png",
+   "sha256": "c2911e16ec6d9b95a589697431fbb445ede77f5edbb7451b35c41c68ea1106d1",
+   "wrecks": [
+    {
+     "def": "RM_RotWreckFrame",
+     "verdict": "READS_STAR_WARS",
+     "why": "3 seen: px ~0-60/py ~390-440, ~130-190/~455-505 and ~0-60/~530-570. Each is a ~2-cell open cage of crossed girders, clearly apart from the ground, with no vehicle body or wheels. It reads as a stripped wreck frame of the kind that lies in Jakku or Tatooine junk fields, matching its roster promise (biome_wrecks: frames reworked by their biome; label 'digested frame'). Caveat: at 32 px/cell, under this biome's warm light, the grey steel and the purple-yellow slime of the source art (RM_RotWreckFrame_A/B.png) merge into one rust-brown. The struts can read as old timber rather than metal. That is polish, not a refusal (see proposals)."
+    }
+   ],
+   "notes": [
+    "The two RM_RotWreckFrame variants in view (A-like cage and B-like wedge) both read as frames. The one at px ~130-190 is partly behind a mushroom stalk, but enough shows."
+   ]
+  },
+  {
+   "picture": "/mnt/d/ClaudeWork/scratch/judge_wreck_roster_r2/live3/junk_roster_live_S1_3.png",
+   "sha256": "e0b3992d89c78054d2ddb90828ae9146bc589eacbc6e2879494f191773753662",
+   "wrecks": [
+    {
+     "def": "AncientLargeRustedEngineBlock",
+     "verdict": "READS_STAR_WARS",
+     "why": "Seen whole at px ~95-160, py ~228-252 (~2 x 1 cells). It is RSW_Junk variant 05, two ribbed cylindrical engine nacelles linked by a strut, which reads at once as a podracer's twin engines. Rust-orange, apart from the ground, and nothing like an Earth engine block."
+    },
+    {
+     "def": "AncientRustedCarFrame",
+     "verdict": "UNDECIDED",
+     "why": "Occluded or cut by the window. The only candidate is a dark ring-and-strut sliver at the west edge (px ~0-30, py ~40-60) under the orange drip-cap mushroom. It may be a ring nacelle of RSW_Junk variant 08 or 03, but too little shows to judge the speeder frame. The large fungal mass at the lower right (px ~520-960, py ~200-576) may also cover it."
+    }
+   ],
+   "notes": [
+    "The dark angular chips near the mushroom trunks (e.g. px ~290-380, py ~5-60; px ~610-640, py ~195-250) are rubble chunks, not junk defs."
+   ]
+  }
+ ],
+ "named_wrecks_that_do_not_read": [],
+ "proposals": [
+  "Coverage (owed, not a refusal): re-capture the fallen walker (AncientExostrider* x4 defs) and AncientRustedCarFrame on this map at 32 px/cell, with the canopy over them cleared. Clearing plants is harness housekeeping: save before, reload after. The walker kept its vanilla Biotech skin, so it is the def most at risk of not reading as Star Wars, and it is the one this evidence could not see.",
+  "Capture selection: S1 picks the 'densest' windows by junk count, which does not guarantee that the junk is visible. Proposal: rank windows by visible junk pixels, or frame each junk def's own rect, so a def is not counted as 'in view' when a canopy hides it.",
+  "Polish, RM_RotWreckFrame: at play zoom under warm fungal light, the steel struts and slime merge into one rust-brown and can read as timber. Keeping more cool grey on the girder faces would keep 'metal frame' legible at 32 px/cell.",
+  "Coverage: the census (A1) also holds RM_RotWreckHull=4, AncientMiniWarwalkerRemains=1 and ShipChunk=3, which no window framed. A follow-up look could include them."
+ ],
+ "item": "RIMMANDRAKE_JUDGE_WRECK_ROSTER_ON_FRESH_MAP_PLAY_ZOOM",
+ "superseded_by": "junk_fresh_map_play_zoom_refused_walker.json: this look had canopy over the walker and the car frame (UNDECIDED); S1 then cleared plants and a new fresh judge looked"
+}
