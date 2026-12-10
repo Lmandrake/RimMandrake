@@ -553,11 +553,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.32,
+    "seconds": 3.75,
     "last": "PASS  G0_clean_copy  want=green got=[]",
-    "at": "2026-12-06T23:00:02Z",
+    "at": "2026-12-10T04:43:44Z",
     "result": "PASS",
-    "build": "cf3b3882707db74e738b",
+    "build": "c15e0a6c1352fcae8f70",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_hose.py",
     "margins": []
    },
@@ -1001,11 +1001,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.43,
+    "seconds": 0.58,
     "last": "{\"fault\": null, \"row\": {\"id\": \"M15f_restring_joined_run_one_look\", \"status\": \"PASS\", \"class\": \"MOD\", \"detail\": {\"schema\": 1, \"jobDef\": \"RM_RestringSpan\", \"readings\": [{\"cmd\": \"colonists\", \"reply\": {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}]}}, {\"cmd\": \"cstyles\", \"reply\": {\"success\": true, \"cmd\": \"cstyles\", \"defaultKey\": \"Scrapper\", \"members\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"look\": \"Scrapper\", \"rawStyle\": \"Style_Scrapper\", \"colour\": null, \"run\": 2}, {\"id\": 3, \"x\": 116, \"z\": 185, \"look\": \"Scrapper\", \"rawStyle\": \"Style_Scrapper\", \"colour\": null, \"run\": 3}]}}, {\"cmd\": \"cut:2,3\", \"reply\": {\"success\": true, \"cmd\": \"cut:2,3\", \"done\": true}}, {\"cmd\": \"cprocess\", \"reply\": {\"success\": true, \"cmd\": \"cprocess\"}}, {\"cmd\": \"census\", \"reply\": {\"success\": true, \"cmd\": \"census\", \"anchors\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"net\": 11, \"links\": [{\"other\": 3, \"state\": \"Cut\"}]}, {\"id\": 3, \"x\": 116, \"z\": 185, \"net\": 22, \"links\": [{\"other\": 2, \"state\": \"Cut\"}]}]}}, {\"cmd\": \"crestyle:104,185:Modern_Orange\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:104,185:Modern_Orange\"}}, {\"cmd\": \"crestyle:116,185:Industrial\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:116,185:Industrial\"}}, {\"cmd\": \"cstyles\", \"reply\": {\"success\": true, \"cmd\": \"cstyles\", \"defaultKey\": \"Scrapper\", \"members\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"look\": \"Modern\", \"rawStyle\": \"Style_Modern\", \"colour\": null, \"run\": 2}, {\"id\": 3, \"x\": 116, \"z\": 185, \"look\": \"Industrial\", \"rawStyle\": \"Style_Industrial\", \"colour\": null, \"run\": 3}]}}, {\"cmd\": \"restringorder:2\", \"reply\": {\"success\": true, \"cmd\": \"restringorder:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0}}, {\"cmd\": \"pawn:7=undraft\", \"reply\": {\"success\": true, \"cmd\": \"pawn:7=undraft\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": false, \"downed\": false, \"job\": null}}}, {\"cmd\": \"restringjob:2\", \"reply\": {\"success\": true, \"cmd\": \"restringjob:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0, \"by\": \"Human7\"}}, {\"cmd\": \"colonists\", \"reply\": {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": false, \"downed\": false, \"job\": \"RM_RestringSpan\"}]}}, {\"cmd\": \"restringstate:2\", \"reply\": {\"success\": true, \"cmd\": \"restringstate:2\", \"cut\": 0, \"designated\": false, \"jobsDone\": 1, \"spansRestrung\": 1}}, {\"cmd\": \"cprocess\", \"reply\": {\"success\": true, \"cmd\": \"cprocess\"}}, {\"cmd\": \"census\", \"reply\": {\"success\": true, \"cmd\": \"census\", \"anchors\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"net\": 11, \"links\": [{\"other\": 3, \"state\": \"Up\"}]}, {\"id\": 3, \"x\": 116, \"z\": 185, \"net\": 11, \"links\": [{\"other\": 2, \"state\": \"Up\"}]}]}}, {\"cmd\": \"cstyles\", \"reply\": {\"success\": true, \"cmd\": \"cstyles\", \"defaultKey\": \"Scrapper\", \"members\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"look\": \"Industrial\", \"rawStyle\": \"Style_Industrial\", \"colour\": null, \"run\": 2}, {\"id\": 3, \"x\": 116, \"z\": 185, \"look\": \"Industrial\", \"rawStyle\": \"Style_Industrial\", \"colour\": null, \"run\": 2}]}}, {\"cmd\": \"crestyle:104,185:Scrapper\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:104,185:Scrapper\"}}, {\"cmd\": \"crestyle:116,185:Scrapper\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:116,185:Scrapper\"}}, {\"cmd\": \"cprocess\", \"reply\": {\"success\": true, \"cmd\": \"cprocess\"}}], \"cleanup\": [{\"colonists\": [{\"success\": true, \"cmd\": \"pawn:7=draft\", \"pawn\": {\"id\": 7, \"pos\": [110, 185], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"pawn:7=tp:80,180\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}]}]}], \"parkBeforeCut\": [{\"success\": true, \"cmd\": \"pawn:7=draft\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"pawn:7=tp:80,180\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}]}], \"splitNets\": [11, 22], \"before\": [[\"Modern\", null, \"Style_Modern\"], [\"Industrial\", null, \"Style_Industrial\"]], \"splitRuns\": [2, 3], \"order\": {\"success\": true, \"cmd\": \"restringorder:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0}, \"job\": {\"success\": true, \"cmd\": \"restringjob:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0, \"by\": \"Human7\"}, \"worker\": {\"success\": true, \"pawns\": [{\"thingId\": \"Human7\", \"thingIdNumber\": 7}]}, \"completion\": {\"success\": true, \"cmd\": \"restringstate:2\", \"cut\": 0, \"designated\": false, \"jobsDone\": 1, \"spansRestrung\": 1}, \"joinedNets\": [11, 11], \"after\": [[\"Industrial\", null, \"Style_Industrial\"], [\"Industrial\", null, \"Style_Industrial\"]], \"joinedRuns\": [2, 2]}}, \"calls\": [\"colonists\", \"pawn:7=draft\", \"pawn:7=tp:80,180\", \"colonists\", \"cstyles\", \"cut:2,3\", [\"ticks\", 2], \"cprocess\", \"census\", \"crestyle:104,185:Modern_Orange\", \"crestyle:116,185:Industrial\", \"cstyles\", \"restringorder:2\", \"pawn:7=undraft\", \"restringjob:2\", [\"jawa/pawn_get\", {\"pawn\": \"Human7\"}], \"colonists\", [\"ticks\", 250], \"restringstate:2\", [\"ticks\", 3], \"cprocess\", \"census\", \"cstyles\", \"pawn:7=draft\", \"pawn:7=tp:80,180\", \"colonists\", \"crestyle:104,185:Scrapper\", \"crestyle:116,185:Scrapper\", \"cprocess\"]}",
-    "at": "2026-12-06T23:00:13Z",
+    "at": "2026-12-10T04:43:45Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_restring_proof.py",
     "margins": []
    }
@@ -1024,11 +1024,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.68,
+    "seconds": 0.86,
     "last": "M22b_kinetic_sway_off_does_nothing FAIL      {'schema': 1, 'setting': 'kineticSway', 'enabled': False, 'damageSelector': 'RM_Repulse_Palm', 'damageDef': 'RM_Repulse_Palm', 'readings': [{'cmd': 'set:kineticSway=False', 'reply': {'success': True, 'cmd': 'set:kineticSway=False', '_probeSerial': 5, 'value': 'False'}}, {'cmd': 'census', 'reply': {'success': True, 'cmd': 'census', '_probeSerial': 6, 'kineticSways': 8, 'explosionCuts': 4, 'settings': {'kineticSway': 'False', 'dripLoops': 'True', 'cutWiresOnOwnerChange': 'True', 'keepWiresOnGravship': 'True'}, 'anchors': [{'id': 4, 'x': 92, 'z': 135, 'net': 11, 'links': [{'other': 5, 'state': 'Up', 'hp': 30.0}]}, {'id': 5, 'x': 104, 'z': 135, 'net': 11, 'links': [{'other': 4, 'state': 'Up', 'hp': 30.0}]}]}}, {'cmd': 'explode:98,135,2.5,50,RM_Repulse_Palm', 'reply': {'success': True, 'cmd': 'explode:98,135,2.5,50,RM_Repulse_Palm', '_probeSerial': 7, 'cuts': 0, 'sways': 0, 'damageDef': 'RM_Repulse_Palm', 'synthetic': False, 'kinetic': True, 'harmsHealth': True, 'spansReached': 1}}, {'cmd': 'census', 'reply': {'success': True, 'cmd': 'census', '_probeSerial': 8, 'kineticSways': 9, 'explosionCuts': 4, 'settings': {'kineticSway': 'False', 'dripLoops': 'True', 'cutWiresOnOwnerChange': 'True', 'keepWiresOnGravship': 'True'}, 'anchors': [{'id': 4, 'x': 92, 'z': 135, 'net': 11, 'links': [{'other': 5, 'state': 'Up', 'hp': 30.0}]}, {'id': 5, 'x': 104, 'z': 135, 'net': 11, 'links': [{'other': 4, 'state': 'Up', 'hp': 30.0}]}]}}], 'anchors': [4, 5], 'censusSwayDelta': 1, 'censusCutDelta': 0, 'spanStillUp': True, 'synthetic': False, 'kinetic': True, 'harmsHealth': True, 'spansReached': 1, 'settingBefore': 'False', 'settingAfter': 'False', 'hpBefore': [30.0, 30.0], 'hpAfter': [30.0, 30.0], 'error': 'ValueError: wrong kineticSways delta'}",
-    "at": "2026-12-06T23:00:14Z",
+    "at": "2026-12-10T04:43:46Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_kinetic_sway.py",
     "margins": []
    }
@@ -1047,11 +1047,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.96,
+    "seconds": 1.13,
     "last": "PASS: 0 failed",
-    "at": "2026-12-06T23:00:15Z",
+    "at": "2026-12-10T04:43:47Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_aerial_probe_batch.py",
     "margins": []
    }
@@ -1070,11 +1070,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.04,
+    "seconds": 3.48,
     "last": "failures=0",
-    "at": "2026-12-06T23:00:18Z",
+    "at": "2026-12-10T04:43:50Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_explode_parse.py",
     "margins": []
    }
@@ -1093,11 +1093,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.05,
+    "seconds": 0.04,
     "last": "GREEN: 5 cases",
-    "at": "2026-12-06T23:00:18Z",
+    "at": "2026-12-10T04:43:50Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_two_alike_short.py",
     "margins": []
    }
@@ -1118,9 +1118,9 @@
     "rc": 0,
     "seconds": 0.08,
     "last": "43/43 passed",
-    "at": "2026-12-06T23:00:18Z",
+    "at": "2026-12-10T04:43:50Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_playtest_runner.py",
     "margins": []
    }
@@ -1139,11 +1139,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.42,
+    "seconds": 0.45,
     "last": "gss proof drivers: all ok",
-    "at": "2026-12-06T23:00:19Z",
+    "at": "2026-12-10T04:43:51Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_proof_drivers.py",
     "margins": []
    }
@@ -1162,11 +1162,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.69,
+    "seconds": 0.76,
     "last": "PT_A3_goodwill_day           UNMEASURED UNFINISHED: phase 'day' stopped before its row; rerun the same command with the same --out",
-    "at": "2026-12-06T23:00:19Z",
+    "at": "2026-12-10T04:43:52Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_review_leftovers.py",
     "margins": []
    }
@@ -1187,9 +1187,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "selftest_gss_weakclose_guards: PASS",
-    "at": "2026-12-06T23:00:19Z",
+    "at": "2026-12-10T04:43:52Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_weakclose_guards.py",
     "margins": []
    }
@@ -1208,11 +1208,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.12,
+    "seconds": 0.16,
     "last": "41/41 checks passed",
-    "at": "2026-12-06T23:00:19Z",
+    "at": "2026-12-10T04:43:52Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_human_review.py",
     "margins": []
    }
@@ -1231,11 +1231,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 21.7,
+    "seconds": 17.38,
     "last": "ALL PASS",
-    "at": "2026-12-06T23:00:41Z",
+    "at": "2026-12-10T04:44:09Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_proof_all.py",
     "margins": []
    }
@@ -9087,11 +9087,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.05,
+    "seconds": 0.02,
     "last": "PASS  M2_old_checkpawns_gate reads red",
-    "at": "2026-12-06T23:16:04Z",
+    "at": "2026-12-10T04:44:09Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_dropped_cords_ignore_aerial_master.py",
     "margins": []
    }
@@ -9140,9 +9140,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS",
-    "at": "2026-12-06T23:16:10Z",
+    "at": "2026-12-10T04:44:09Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_flip_fresh.py",
     "margins": []
    }
@@ -9167,11 +9167,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.56,
+    "seconds": 0.4,
     "last": "gss small scenes: 86/86 passed",
-    "at": "2026-12-06T22:08:14Z",
+    "at": "2026-12-10T04:44:10Z",
     "result": "PASS",
-    "build": "2f6ad7a21b6d0e4c1a17",
+    "build": "dde5e98add004cbc4eeb",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_small_scenes.py",
     "margins": []
    }
@@ -9202,11 +9202,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.46,
+    "seconds": 0.35,
     "last": "PASS  wire-click fixture: 0 problem(s)",
-    "at": "2026-12-06T22:08:15Z",
+    "at": "2026-12-10T04:44:10Z",
     "result": "PASS",
-    "build": "338c582d40bb9e6814c7",
+    "build": "7de0e5c4cf0ebdb0ee62",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py",
     "margins": []
    }
@@ -9337,11 +9337,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 135.29,
+    "seconds": 94.71,
     "last": "8/8 live end sweep checks pass",
-    "at": "2026-12-06T23:18:36Z",
+    "at": "2026-12-10T04:45:45Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_live_end_sweep.py",
     "margins": []
    }
@@ -9400,11 +9400,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.08,
+    "seconds": 0.07,
     "last": "OK",
-    "at": "2026-12-06T23:18:36Z",
+    "at": "2026-12-10T04:45:45Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_no_ground_wind.py",
     "margins": []
    }
@@ -9617,11 +9617,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 11.46,
+    "seconds": 7.1,
     "last": "365/365 checks passed (aerial only)",
-    "at": "2026-12-06T23:26:26Z",
+    "at": "2026-12-10T04:45:52Z",
     "result": "PASS",
-    "build": "e4675a838c00309678b7",
+    "build": "d1e4175b1c1a471dbd18",
     "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9764,11 +9764,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.11,
+    "seconds": 0.04,
     "last": "PASS",
-    "at": "2026-12-06T23:33:49Z",
+    "at": "2026-12-10T04:45:52Z",
     "result": "PASS",
-    "build": "75c261bca3cc6688fa7f",
+    "build": "9ee9950a0733bbbe6992",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_texpath.py",
     "margins": []
    }
