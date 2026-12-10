@@ -7897,3 +7897,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_lane_sweep.py` (241 lines, 9 `t_` tests all invoked in `main()`) whole against `design/specs/2026-11-27-lane-bundle-sweep/boundary.md` (136 lines, 9 promises) and `src/RimMandrake/rimflow/lane_sweep.py` (650 lines). Verified all 9 promises hold and pass, including the unwritable-`MEMORY_DIR` fallback case (`read_only_access` + `read_only_mkdtemp` raising `PermissionError` if `dir == mem`) in `t_sweep_keeps_its_stores_in_memory`. Ran `selftest_lane_sweep.py` (`ALL PASS`, 16.02 s elapsed / 15.30 s CPU, RC=0 standalone and under `RM_UNDER_SELFTEST=1`), `boundary_check.py` (`promises covered 9 of 9`, RC=0), and `time_budget_lint.py` (`RESULT: GREEN`, RC=0). No significant findings. Marked clean at `1d35e56cef8` (`RESULT: 0 left of 2395 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Thu Dec 10 00:41:35 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 5bc746bad -> dcfce50cc`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2395 matched`: read 2195, flagged 200), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No job left across Kinds 1 through 5 at `dcfce50cc`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
