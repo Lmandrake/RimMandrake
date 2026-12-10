@@ -44,7 +44,7 @@ def t_a_waiting_visit_drives_a_free_steve_game():
     T.set_blocks(T.W["root"], "Pyrelands", [])
     W["launched"] = []
     row, kw = launched_row(T.tick(fx={"launch": capture_launch}))
-    with open(os.path.join(HERE, "maturation_dispatch.json"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, "fixtures", "settings", "rimflow", "maturation_dispatch.json"), encoding="utf-8") as f:
         shipped = json.load(f).get("host_games") or []
     ok = (row.get("decision") == "launched" and kw.get("game") == "stevedesktop" and kw.get("host") == "stevedesktop"
           and "stevedesktop" in shipped and "stevedesktop.b" in shipped)
