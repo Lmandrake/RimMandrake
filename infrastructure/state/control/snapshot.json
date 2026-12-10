@@ -14,16 +14,8 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1796907858.4054022,
+ "last_act_at": 1796922561.3926752,
  "mod_switches": {
-  "ColdStorage": {
-   "act": "ct_000664",
-   "at_pacific": "2026-12-05 06:45:46 PM PST",
-   "control": true,
-   "date": "2026-12-05",
-   "mod": "ColdStorage",
-   "said": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
-  },
   "MachineLooks": {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
@@ -50,10 +42,10 @@
    "store": true
   }
  },
- "rev": 907,
+ "rev": 908,
  "schema": 1,
- "sent_at": 1796908155.8517911,
- "sent_at_utc": "2026-12-10T13:09:15Z",
+ "sent_at": 1796923458.869546,
+ "sent_at_utc": "2026-12-10T17:24:18Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -734,16 +726,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000664",
-   "at_pacific": "2026-12-05 06:45:46 PM PST",
-   "date": "2026-12-06",
-   "layer": "control",
-   "said": "And the ColdStorage should likely be part of a larger RimMandrake mod, it's too small to be a mod alone. Something for later it seems.",
-   "scope": "mod:ColdStorage",
-   "until": null,
-   "why": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
-  },
   {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
