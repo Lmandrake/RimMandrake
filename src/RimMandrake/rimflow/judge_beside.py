@@ -3169,19 +3169,53 @@ def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=No
     return tt, owed, bars
 
 
-def repaired_look_rows(root, mod, commit):
-    """Read the two recorded readings for a repaired builder check from the published early rows."""
+def _repair_readings(row):
+    """-> (red, green) of a builder-repaired row, or None. Two forms: a builder's `repair` {red: {cmd, rc != 0},
+    green: {cmd, rc 0}}, or the visit brief's {planted: {command, verdict FAIL}} with the row's own PASS as the green
+    (selftest_repaired_look_reads_visit_rows.py)."""
     import maturation as M
 
-    path = "design/concepts/%s/%s" % (mod, M.EARLY_FILE)
-    raw = git_show_bytes(root, "origin/main", path)
-    if _is_blind(raw):
-        raise CouldNotLook(raw.cause)
+    repair = row.get("repair")
+    if not isinstance(repair, dict):
+        return None
+    red, green = M._rcs(repair.get("red")), M._rcs(repair.get("green"))
+    if (any(type(rc) is int and rc != 0 for rc in red) and green and all(type(rc) is int and rc == 0 for rc in green)
+            and M._side_cmds(repair, "red") and M._side_cmds(repair, "green")):
+        return repair["red"], repair["green"]
+    planted = repair.get("planted")
+    if (isinstance(planted, dict) and str(planted.get("verdict") or "").upper() == "FAIL"
+            and str(planted.get("command") or "").strip() and str(row.get("verdict") or "").upper() == "PASS"
+            and str(row.get("command") or "").strip()):
+        return (dict(planted), {"command": row["command"], "verdict": "PASS", "evidence": row.get("evidence")})
+    return None
+
+
+def repaired_look_rows(root, mod, commit):
+    """Read the two recorded readings for a repaired builder check from the published early rows and the published
+    rows of each in-game visit (version/in_game/visit_<N>/rows.jsonl): the exit reader owes the look for both."""
+    import maturation as M
+
+    base = "design/concepts/%s/" % mod
+    paths = [base + M.EARLY_FILE]
+    tree = git_ls_tree(root, "origin/main", base + M.INGAME_DIR)
+    if _is_blind(tree):
+        raise CouldNotLook(tree.cause)
+    visits = sorted((p for _m, p in tree if re.fullmatch(re.escape(base + M.INGAME_DIR) + r"/visit_(\d+)/rows\.jsonl", p)),
+                    key=lambda p: int(re.search(r"visit_(\d+)/", p).group(1)))
+    present = {p for _m, p in tree}
     last = {}
-    for line in raw.splitlines():
-        row = json.loads(line)
-        if isinstance(row, dict) and isinstance(row.get("test"), str):
-            last[row["test"]] = row
+    for path in paths + visits:
+        if path not in present:
+            continue
+        raw = git_show_bytes(root, "origin/main", path)
+        if _is_blind(raw):
+            raise CouldNotLook(raw.cause)
+        for line in raw.splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if isinstance(row, dict) and isinstance(row.get("test"), str):
+                last[row["test"]] = row
     selected = {}
     for check, row in last.items():
         if not (row.get("builder_repaired") or row.get("repaired_by") == "builder"):
@@ -3189,15 +3223,10 @@ def repaired_look_rows(root, mod, commit):
         build = row.get("repair_commit") or row.get("mod_sha")
         if not isinstance(build, str) or not re.fullmatch(r"[0-9a-f]{7,40}", build) or not commit.startswith(build):
             continue
-        repair = row.get("repair")
-        if not isinstance(repair, dict):
-            raise CouldNotLook("%s has no repair reading" % check)
-        red, green = M._rcs(repair.get("red")), M._rcs(repair.get("green"))
-        if not (any(type(rc) is int and rc != 0 for rc in red) and green
-                and all(type(rc) is int and rc == 0 for rc in green) and M._side_cmds(repair, "red")
-                and M._side_cmds(repair, "green")):
+        readings = _repair_readings(row)
+        if readings is None:
             raise CouldNotLook("%s has no runnable red and green repair readings" % check)
-        selected[check] = {"red": repair["red"], "green": repair["green"]}
+        selected[check] = {"red": readings[0], "green": readings[1]}
     if not selected:
         raise Refused("no builder-repaired check has readings on the named commit")
     return selected

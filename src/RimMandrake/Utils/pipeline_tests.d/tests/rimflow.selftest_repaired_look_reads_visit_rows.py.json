@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_repaired_look_reads_visit_rows.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/maturation.py"
+  ],
+  "seconds": 3,
+  "_why": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR: the Stage 6 exit reader owed a repaired_check look for seven builder-repaired GimmeSomeSlack 0.4.0 visit 1 rows, and judge_beside read only early_rows.jsonl (absent), so no look could start and the exit could never be met (2026-12-10)"
+}
