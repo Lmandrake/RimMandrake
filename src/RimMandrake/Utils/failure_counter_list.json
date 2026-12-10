@@ -109,6 +109,10 @@
    "n": 1,
    "why": "asks scene.open again only after a refusal in its lock phase, which changed nothing (the WSL lock child of a Windows driver died with exit -1, 2026-11-24): a machine fault, so no run of the work is spent; the third such refusal is recorded as a COULD_NOT_LOOK sample, never as a mod or arm result. Danger of no bound: a lock that never answers loops for ever"
   },
+  "src/RimMandrake/Utils/seat_sync.py::_run_lock_retry::for attempt in range(tries)": {
+   "n": 1,
+   "why": "retries transient .git/index.lock and git fetch ref-update races against concurrent processes in the same clone; charges no work trial, and a persistent lock still refuses cleanly after rollback"
+  },
   "src/RimMandrake/Utils/testq/archmagi_switch.py::decide::(inp.get('arch_invalid_streak') or 0) >= LATCH_STREAK": {
    "n": 1,
    "why": "machine brake: INVALID runs latch the Archmagi lane itself; no chain is charged"

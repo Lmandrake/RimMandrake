@@ -70,8 +70,8 @@ GIT_TIMEOUT_S = float(os.environ.get("SEAT_SYNC_GIT_TIMEOUT", "300"))   # one gi
 # and reset --mixed hit index.lock, leaving 5 files staged under unmoved HEAD; 23:43:33 PST: concurrent fetch lost ref
 # update). 12 tries (~3.25 s) outlasts a peer git status/commit (~0.1-1 s) without stalling on a stale lock.
 LOCK_RETRY_TRIES = 12
-LOCK_RETRY_STEP_S = 0.05
-LOCK_RETRY_CAP_S = 0.5
+LOCK_RETRY_STEP_S = 0.05   # budget: ends no work: backoff step between transient git lock retries
+LOCK_RETRY_CAP_S = 0.5     # budget: danger=uncapped backoff stalls rm-seat-sync.lock on a stale lock; ends no work: pause cap between transient git lock retries
 FETCH_RETRY_TRIES = 5
 
 
