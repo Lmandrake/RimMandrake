@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_deploy_reads_holds.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/Utils/deploy_custom_mods.py"
+  ],
+  "seconds": 3,
+  "_why": "RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR: four committed GimmeSomeSlack northstar/ proof JSONs that DEPLOY_HOLD.txt keeps out of the game made every live judge look refuse 'the deployed payload has a different file list' (ArchSmall, 2026-12-10)"
+}

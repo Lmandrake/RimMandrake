@@ -4404,12 +4404,21 @@ def deployed_commit(root, mod, commit, folder, started):
             raise CouldNotLook("the deployed folder could not be found")
         prefix = "src/RimMandrake/%s/" % mod
         parts = [("", folder, _payload_blobs(root, commit, prefix, [prefix], D.shippable), lambda rel: True)]
+    # the deploy keeps every file a DEPLOY_HOLD.txt pattern names out of the game copy (and leaves an old copy as it is):
+    # those files are no part of the payload on either side (selftest_judge_deploy_reads_holds.py; GimmeSomeSlack's
+    # held northstar/ proof JSONs refused every live look, 2026-12-10)
+    holds = D.load_holds()
+
+    def unheld(top, rel):
+        return D.hold_for(holds, "%s/%s" % (os.path.basename(os.path.normpath(top)), rel)) is None
+    parts = [(label, top, {rel: b for rel, b in expected.items() if unheld(top, rel)}, keep)
+             for label, top, expected, keep in parts]
     if not any(expected for _l, _f, expected, _k in parts):
         raise CouldNotLook("the commit has no deployed payload for %s" % mod)
     digest = hashlib.sha256()
     try:
         for label, top, expected, keep in parts:
-            files = [(rel, path) for rel, path in BM._files(top) if D.shippable(rel) and keep(rel)]
+            files = [(rel, path) for rel, path in BM._files(top) if D.shippable(rel) and keep(rel) and unheld(top, rel)]
             if set(expected) != {rel for rel, _ in files}:
                 raise Refused("the deployed payload%s has a different file list from %s; deploy and load that commit"
                               % (" of " + label.rstrip("/") if label else "", commit))
