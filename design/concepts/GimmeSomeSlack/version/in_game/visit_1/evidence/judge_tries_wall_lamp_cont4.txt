@@ -1,0 +1,4 @@
+try 1 10:09:05 load 12.54 14.00 15.92
+   -> STOPPED
+try 2 10:10:34 load 12.07 13.68 15.64
+   -> COULD NOT LOOK
