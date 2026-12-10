@@ -25,7 +25,8 @@
   "C_LOG": "T_LOG_CLEAN",
   "C_STUMPS_NOT_TREES": "T_STUMPS_NOT_TREES",
   "C_COMMAND_LEAVES_PEN": "T_COMMAND_LEAVES_PEN",
-  "C_COMMAND_THINK_ORDER": "T_COMMAND_THINK_ORDER"
+  "C_COMMAND_THINK_ORDER": "T_COMMAND_THINK_ORDER",
+  "C_NATURE_URGE_WAITS": "T_NATURE_URGE_WAITS"
  },
  "checks_with_no_bar": {},
  "stage3_build_list": [
@@ -426,6 +427,25 @@
    "new": true,
    "item": "RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_ACCEPTANCE_VISIT_ONE",
    "check": "C_COMMAND_THINK_ORDER"
+  },
+  "T_NATURE_URGE_WAITS": {
+   "id": "T_NATURE_URGE_WAITS",
+   "kind": "offline",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
+   "observes": "Offline, a utility creature's urge to act on its own nature is rolled at the C_RATE cadence and kept until the animal is awake with a target in reach (RM_NatureKernel.StepUrge/ResolveUrge, driven by CompUtilityCreature.TryEvaluateNature and saved with the animal): over 2,000 two-day windows, a loose feller with trees in reach a third of the time acts at least once in >= 97% of windows (a sixth: >= 90%), the rate and time share stay C_RATE's, an animal with no target never acts, and a switched-off nature keeps no urge (found by the live judge look LOOK-UtilityCreatures-live_game-1-70c4e4, walk_nature: a loose feller beside eight trees felled none in two days, its rolls lost while it slept or stood out of reach).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
+    "src/RimMandrake/UtilityCreatures/Source/SelfTest/NatureUrgeChecks.cs",
+    "src/RimMandrake/UtilityCreatures/Source/SelfTest/Program.cs",
+    "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs",
+    "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_UtilityTypes.cs",
+    "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
+   "new": true,
+   "item": "LOOK-UtilityCreatures-live_game-1-70c4e4",
+   "check": "C_NATURE_URGE_WAITS"
   }
  },
  "bars": [
@@ -954,7 +974,8 @@
    ],
    "supports": [
     "T_RATE_READING",
-    "sc_whole_season"
+    "sc_whole_season",
+    "T_NATURE_URGE_WAITS"
    ],
    "offline_decides": [
     "T_NATURE_KERNEL"
@@ -973,7 +994,8 @@
    "decides": [
     "sc_left_to_nature",
     "T_NATURE_KERNEL",
-    "T_STUMPS_NOT_TREES"
+    "T_STUMPS_NOT_TREES",
+    "T_NATURE_URGE_WAITS"
    ],
    "supports": [
     "T_RATE_READING",
@@ -981,7 +1003,8 @@
    ],
    "offline_decides": [
     "T_NATURE_KERNEL",
-    "T_STUMPS_NOT_TREES"
+    "T_STUMPS_NOT_TREES",
+    "T_NATURE_URGE_WAITS"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -999,7 +1022,8 @@
     "T_NATURE_KERNEL"
    ],
    "supports": [
-    "sc_whole_season"
+    "sc_whole_season",
+    "T_NATURE_URGE_WAITS"
    ],
    "offline_decides": [
     "T_NATURE_KERNEL"

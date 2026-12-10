@@ -40,6 +40,17 @@ namespace RimMandrake.UtilityCreatures
 		public IReadOnlyList<string> GrowableTreeDefsHere;
 	}
 
+	/// <summary>
+	/// The standing urge of a utility creature to act on its own nature (RM_NatureKernel.StepUrge): rolled at the
+	/// C_RATE cadence and kept until the animal is able and has a target in reach. Saved with the animal.
+	/// </summary>
+	public struct RM_NatureUrge
+	{
+		public bool Wanting;
+		/// <summary>Able rare ticks left before a standing urge looks for a target again.</summary>
+		public int RecheckIn;
+	}
+
 	public struct RM_NatureDecision
 	{
 		public RM_NatureActKind Act;
@@ -119,7 +130,8 @@ namespace RimMandrake.UtilityCreatures
 		/// on its own work stays under a tenth"):
 		/// 1 RimWorld day = 60,000 ticks = 240 rare ticks (250 ticks each).
 		/// BaseMtbDays = 0.35 (~2.86 acts/day). At ~450 ticks per own act, time share = 2.86 * 450 / 60000 = 2.1% (&lt; 10%).
-		/// Over 2 game days, P(>= 1 act) = 1 - exp(-2 / 0.35) = 99.67%.
+		/// Over 2 game days, P(>= 1 urge) = 1 - exp(-2 / 0.35) = 99.67%; the urge is kept until the animal is able and has a
+		/// target in reach (StepUrge), so an animal that comes near a target in the window acts.
 		/// </summary>
 		public const double BaseMtbDays = 0.35;
 		public const int RareTickInterval = 250;
@@ -149,6 +161,58 @@ namespace RimMandrake.UtilityCreatures
 			double chance = RareTickChance(natureEnabled, frequencyMultiplier);
 			if (chance <= 0.0) return false;
 			return roll01 >= 0.0 && roll01 < chance;
+		}
+
+		/// <summary>Rare ticks a standing urge waits between two looks for a target (1,000 ticks).</summary>
+		public const int UrgeRecheckRareTicks = 4;
+
+		/// <summary>
+		/// One rare tick of the urge to act (feller_nature, digger_nature, C_RATE). The urge is rolled at the C_RATE
+		/// cadence whether or not the animal is awake or near a target, and it is kept until the animal is able and
+		/// finds a target in reach: a roll is never lost on a tick when the animal sleeps or has wandered away from
+		/// the trees (judge look LOOK-UtilityCreatures-live_game-1-70c4e4: a loose feller beside eight trees felled
+		/// none in two days). A standing urge looks again every UrgeRecheckRareTicks able rare ticks. Never more acts
+		/// than urges, so the time share stays the C_RATE share. Returns true when the animal should look for a
+		/// target now; the caller then reports the look with ResolveUrge.
+		/// </summary>
+		public static bool StepUrge(ref RM_NatureUrge urge, bool natureEnabled, float frequencyMultiplier, bool ableToAct, double roll01)
+		{
+			if (!natureEnabled)
+			{
+				urge = default;
+				return false;
+			}
+			if (!urge.Wanting)
+			{
+				if (!ShouldActThisRareTick(natureEnabled, frequencyMultiplier, roll01))
+				{
+					return false;
+				}
+				urge.Wanting = true;
+				urge.RecheckIn = 0;
+			}
+			if (!ableToAct)
+			{
+				return false;
+			}
+			if (urge.RecheckIn > 0)
+			{
+				urge.RecheckIn--;
+				return false;
+			}
+			return true;
+		}
+
+		/// <summary>After a look: an act ends the urge; no target in reach keeps it for a later look.</summary>
+		public static void ResolveUrge(ref RM_NatureUrge urge, bool acted)
+		{
+			if (acted)
+			{
+				urge = default;
+				return;
+			}
+			urge.Wanting = true;
+			urge.RecheckIn = UrgeRecheckRareTicks - 1;
 		}
 
 		/// <summary>

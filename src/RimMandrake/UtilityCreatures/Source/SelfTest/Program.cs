@@ -35,6 +35,7 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 				{ "gizmo", GizmoRuleChecks.Run },
 				{ "nature", NatureKernelChecks.Run },
 				{ "settings", SettingsKernelChecks.Run },
+				{ "urge", NatureUrgeChecks.Run },
 			};
 
 			if (only == "all")

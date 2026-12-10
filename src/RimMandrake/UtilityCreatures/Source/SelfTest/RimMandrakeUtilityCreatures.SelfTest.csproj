@@ -30,6 +30,7 @@
     <Compile Include="GizmoRuleChecks.cs" />
     <Compile Include="NatureKernelChecks.cs" />
     <Compile Include="SettingsKernelChecks.cs" />
+    <Compile Include="NatureUrgeChecks.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 

@@ -46,6 +46,7 @@ namespace RimMandrake.UtilityCreatures
 
 		private RM_NatureDecision pendingNatureAct;
 		private bool hasPendingNatureAct;
+		private RM_NatureUrge natureUrge;
 		private string activeSaplingDefName;
 
 		private string serializedCommand;
@@ -351,9 +352,8 @@ namespace RimMandrake.UtilityCreatures
 			{
 				return default;
 			}
-			bool busy = HasActiveCommand || hasPendingNatureAct || p.Downed || !p.Awake() || p.InMentalState
-				|| IsRunningUtilityJob(p);
-			if (busy)
+			// Own work under way (a command, a pending act or its job): no new urge.
+			if (HasActiveCommand || hasPendingNatureAct || IsRunningUtilityJob(p))
 			{
 				return default;
 			}
@@ -362,11 +362,17 @@ namespace RimMandrake.UtilityCreatures
 			bool enabled = Role == RM_UtilitySpeciesRole.Digger ? snap.DiggerNatureEnabled : snap.FellerNatureEnabled;
 			float freq = Role == RM_UtilitySpeciesRole.Digger ? snap.DiggerNatureFrequency : snap.FellerNatureFrequency;
 
-			if (!enabled)
+			// The urge to act is rolled at the C_RATE cadence and kept until the animal is able and has a target in
+			// reach: asleep, downed or out of its wits it waits, and a look that finds no target keeps it for a later
+			// look (a loose feller that wandered from the trees lost every roll: judge look
+			// LOOK-UtilityCreatures-live_game-1-70c4e4).
+			bool able = !p.Downed && p.Awake() && !p.InMentalState;
+			if (forceRoll && enabled)
 			{
-				return default;
+				natureUrge.Wanting = true;
+				natureUrge.RecheckIn = 0;
 			}
-			if (!forceRoll && !RM_NatureKernel.ShouldActThisRareTick(enabled, freq, Rand.Value))
+			if (!RM_NatureKernel.StepUrge(ref natureUrge, enabled, freq, able, Rand.Value))
 			{
 				return default;
 			}
@@ -375,7 +381,9 @@ namespace RimMandrake.UtilityCreatures
 				? EvaluateDiggerNature(p, snap)
 				: (Role == RM_UtilitySpeciesRole.Feller ? EvaluateFellerNature(p, snap) : default);
 
-			if (dec.Act != RM_NatureActKind.None)
+			bool found = dec.Act != RM_NatureActKind.None;
+			RM_NatureKernel.ResolveUrge(ref natureUrge, found);
+			if (found)
 			{
 				pendingNatureAct = dec;
 				hasPendingNatureAct = true;
@@ -634,6 +642,8 @@ namespace RimMandrake.UtilityCreatures
 			Scribe_Values.Look(ref lastNatureActTick, "rmUtilityLastNatureTick", -1);
 			Scribe_Values.Look(ref natureActCount, "rmUtilityNatureActCount", 0);
 			Scribe_Values.Look(ref natureWorkTicks, "rmUtilityNatureWorkTicks", 0);
+			Scribe_Values.Look(ref natureUrge.Wanting, "rmUtilityNatureUrge", false);
+			Scribe_Values.Look(ref natureUrge.RecheckIn, "rmUtilityNatureUrgeRecheck", 0);
 			if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
 			{
 				commandRecord = RM_CommandRecord.DeserializeState(serializedCommand);
