@@ -270,9 +270,10 @@ def main(argv=None, *, root=ROOT, env=None):
             raise ValueError('no visit exists')
         n, directory = visits[-1]
         runs = BM.check_runs(str(root), a.mod, n).get(a.check, [])
-        reading = LK.reading({}, runs + [(n, row)])
+        table = json.loads((Path(root) / 'design/concepts' / a.mod / 'version/test_table.json').read_text())
+        reading = LK.reading(table.get('tests', {}).get(a.check), runs + [(n, row)])
         if reading and (reading.get('count') in LK.HOLDS or reading.get('mod')):
-            raise ValueError('check history contains unresolved readings or a mod failure: ' + '; '.join(reading['why']))
+            raise ValueError('check history has an automated result still owed: ' + '; '.join(reading['why']))
         with (directory / 'rows.jsonl').open('a') as f:
             f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + '\n')
         print('RECORDED TO HIS EYE %s %s: %s; publish %s' % (a.mod, a.check, g['question'], directory / 'rows.jsonl'))

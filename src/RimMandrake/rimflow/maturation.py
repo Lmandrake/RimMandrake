@@ -6621,7 +6621,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         cnt = line_class(r, earlier.get(t)) if r is not None else "no_row"
         if k is not None and r is not None and k["count"] in LK.HOLDS and cnt != "mod":
             cnt = k["count"]
-        if r is not None and LK.outcome(r)[0] == LK.TO_HIS_EYE and cnt not in ("mod", "unresolved", "refused", "tag") and not earlier.get(t):
+        if r is not None and LK.outcome(r)[0] == LK.TO_HIS_EYE and cnt != "mod" and cnt not in LK.HOLDS and not earlier.get(t):
             cnt = "to_his_eye"
         hw_item = None
         if r is not None and _is_his_walk_marked(r) and not earlier.get(t):

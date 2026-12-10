@@ -1482,8 +1482,11 @@ def validate_eye_verdict(verdict, given):
 def eye_context(root, mod, table, scope):
     """Only recorded program facts enter this part of a judge's packet; no builder's conclusions."""
     import build_match as BM
+    import live_kinds as LK
     try:
         rows = BM.carried_rows(root, mod)
+        import maturation as M
+        runs = BM.check_runs(root, mod, max(M.visit_numbers(root, mod) + [0]))
     except (OSError, ValueError):
         return {}
     tests = (table or {}).get("tests") or {}
@@ -1491,6 +1494,10 @@ def eye_context(root, mod, table, scope):
     out = {}
     for check, row in rows.items():
         decides = [b["id"] for b in bars if check in b.get("decides", []) and b.get("id") in scope]
+        reading = LK.reading(tests.get(check), runs.get(check))
+        if reading and (reading.get("count") in LK.HOLDS or reading.get("mod")
+                        or (LK.kind(tests.get(check)) == "B" and not reading.get("passes"))):
+            continue
         if decides and row.get("program_readings"):
             out[check] = {k: row.get(k) for k in ("mod_sha", "built_by", "program_readings", "open_errors", "cause_known",
                                                "forbidden", "outcome", "verdict")}

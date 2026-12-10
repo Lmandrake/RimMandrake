@@ -1,4 +1,4 @@
-# BOUNDARY: the Stage 6 exit reads the three test kinds and the seven outcomes (live_kinds.py, hunt_open.py, shortfall.py), Design Version 0.2.0
+# BOUNDARY: the Stage 6 exit reads the three test kinds and the eight outcomes (live_kinds.py, hunt_open.py, shortfall.py), Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/live_kinds.py` (the reading), its use in `maturation.py` (`ingame_tests`,
 `read_ingame_exit`, `ingame_to_run`, `ingame_facts`, the driver's brief), `build_match.py` (`carried_rows`),
@@ -19,7 +19,8 @@ with fewer than X successes. The **Conductor's call** answers whether the mod's 
 ## ACCEPTS (the only inputs this is built for)
 
 - **an-old-row.** A row of `rows.jsonl` with no `outcome` and no `forbidden`. It is read by its `verdict` and `class`.
-- **an-outcome-row.** A row with `outcome` (one of the seven, any letter case, `_` or `-` for a space), and as needed
+- **a-human-look-grant.** An independent TO HIS EYE grant follows `design/specs/2026-12-10-to-his-eye/boundary.md`. The grant spends no random opportunity or budgeted run; the recorded measurements still decide a kind B threshold.
+- **an-outcome-row.** A row with `outcome` (one of the eight, any letter case, `_` or `-` for a space), and as needed
   `spoiled_by` (what spoiled the run, and the record that shows it) and `forbidden` (a list of the forbidden effects
   that were seen; `[]` for none). One row per run.
 - **a-tagged-scene.** `tests.<id>` of the test table with `test_kind` (A, B or C; absent is A), `tag_evidence`, `budget`
@@ -52,7 +53,7 @@ with fewer than X successes. The **Conductor's call** answers whether the mod's 
 - **old-rows-read-as-today.** For a check with no tag whose rows are all old rows, the reading (state, why, rows, lines,
   bars, carried, to_run) equals the reading of the code before this change, for each verdict and each class.
 - **absent-tag-is-kind-a.** A check with no `test_kind` reads as kind A; an unknown `test_kind` is refused by name.
-- **unknown-outcome-refused.** An `outcome` that is none of the seven reads `refused`, not_met, and names the word and the
+- **unknown-outcome-refused.** An `outcome` that is none of the eight reads `refused`, not_met, and names the word and the
   seven. A `forbidden` that is neither a list nor a text reads the same way.
 - **success-needs-a-pass.** `outcome` SUCCESS beside a verdict that is not PASS reads `refused`: the row contradicts
   itself.

@@ -215,6 +215,25 @@ def t_wall_lamp_record_replay():
     CASE.assertEqual(ex['state'], 'met', ex['why'])
     CASE.assertEqual(ex['rows']['sc_wall_lamp_looks'], E.WORD)
 
+def t_eye_never_adds_random_opportunity():
+    spec = dict(test_kind='B', tag_evidence='jobs may interrupt despite frozen needs and locked doors',
+                budget=2, x_of_y=[2, 2], x_of_y_mark='needed')
+    good = dict(source(), verdict='PASS', outcome='SUCCESS')
+    reading = LK.reading(spec, [(1, good), (1, eye_row())])
+    CASE.assertFalse(reading['passes'], 'a grant repeats no measured opportunity')
+    reading = LK.reading(spec, [(1, good), (1, good), (1, eye_row())])
+    CASE.assertTrue(reading['passes'])
+    CASE.assertEqual(reading['use']['outcome'], 'TO HIS EYE')
+    import to_his_eye as E
+    table = copy.deepcopy(S.TT6); table['tests']['c1'].update(spec)
+    root = S.visit('eye_random_grant', [good, S.row('c2'), S.row('c3')], tt=table)
+    p = Path(root) / 'details.json'; p.write_text(json.dumps(details()))
+    with patch.object(E, 'stop_check'), contextlib.redirect_stdout(io.StringIO()) as out:
+        rc = E.main(['grant', S.MOD, 'c1', '--details', str(p)], root=root,
+                    env={'AGENT_SEAT': 'BENCH', 'CODEX_SESSION_ID': 'independent-conductor'})
+    CASE.assertNotEqual(rc, 0, 'an unmet measurable threshold refuses the grant')
+
+
 def t_stays_green():
     ex = S.ingame(S.ALL_PASS, name='eye_green')
     CASE.assertEqual(ex['state'], 'met', ex['why'])
@@ -225,11 +244,11 @@ def t_stays_green():
 def main():
     tests = (t_independent_grant, t_faults_never_defer, t_stage_six_keeps_build_checks,
              t_walk_keeps_question, t_now_counts_version, t_judge_seals_eye, t_answers_kept,
-             t_sealed_grant_command, t_wall_lamp_record_replay, t_stays_green)
+             t_sealed_grant_command, t_wall_lamp_record_replay, t_eye_never_adds_random_opportunity, t_stays_green)
     for test in tests:
         test()
         print('PASS ' + test.__name__)
-    print('PASS selftest_to_his_eye: 10 tests')
+    print('PASS selftest_to_his_eye: 11 tests')
     return 0
 
 

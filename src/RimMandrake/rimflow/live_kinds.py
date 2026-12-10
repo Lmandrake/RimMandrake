@@ -13,7 +13,7 @@ TO_HIS_EYE = "TO HIS EYE"
 OUTCOMES = (SUCCESS, TO_HIS_EYE, MOD_FAILURE, RANDOM_MISS, ENVIRONMENT, APPARATUS, UNRESOLVED, NO_LOOK)
 REFUSED = "REFUSED"         # not an outcome: the row's words cannot be read, and the exit names them
 SPOILING = (ENVIRONMENT, APPARATUS, NO_LOOK)
-NO_BUDGET = (APPARATUS, NO_LOOK)    # our own fault or no reading spends no trial (standing_rulings, No trial is spent)
+NO_BUDGET = (APPARATUS, NO_LOOK, TO_HIS_EYE)    # our own fault or no reading spends no trial (standing_rulings, No trial is spent)
 WRONG = ("HARNESS", "SITE")
 NOTHING = ("NONE", "NO", "N/A", "NOTHING")      # a `forbidden` entry that says nothing was seen
 WHY_WORDS = 6               # the word floor of `classed.why`; its danger and evidence: the page, LIMITS
@@ -231,7 +231,7 @@ def _as_outcome(r, spec):
     """A row's outcome, an old row's read from its verdict and class (kind B only)."""
     w = outcome(r, spec)[0]
     if w is not None:
-        return SUCCESS if w == TO_HIS_EYE else w
+        return w
     v, c = norm(r.get("verdict")), norm(r.get("class"))
     return SUCCESS if v == "PASS" else MOD_FAILURE if c == "MOD" and v == "FAIL" else NO_LOOK
 
@@ -258,6 +258,8 @@ def reading(spec, runs):
            "passes": (norm(d.get("verdict")) == "PASS" and outcome(d, spec)[0] in (None, SUCCESS)) or outcome(d, spec)[0] == TO_HIS_EYE}
     if pool is not None:
         _kind_b(spec, pool, out)
+        if outcome(d, spec)[0] == TO_HIS_EYE and out["passes"]:
+            out["use"] = d  # the grant is no new random opportunity; the human question still stands
     elif spoiled(d):
         w = outcome(d, spec)[0]
         out.update(count="spoiled", rows="SPOILED", passes=False)

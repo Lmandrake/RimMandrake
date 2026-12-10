@@ -1,8 +1,9 @@
 # TO HIS EYE
 
 Design: `design/specs/2026-12-10-lean-live-visits/design.md`, Part D.
-Code: `src/RimMandrake/rimflow/to_his_eye.py`, with integrations in `live_kinds.py`,
-`judge_beside.py`, `maturation.py`, `now.py` and `src/RimMandrake/Utils/walk_stage.py`.
+Code: `src/RimMandrake/rimflow/to_his_eye.py`, with integrations in `src/RimMandrake/rimflow/live_kinds.py`,
+`src/RimMandrake/rimflow/judge_beside.py`, `src/RimMandrake/rimflow/maturation.py`,
+`src/RimMandrake/rimflow/now.py` and `src/RimMandrake/Utils/walk_stage.py`.
 Tests: `src/RimMandrake/rimflow/selftest_to_his_eye.py`.
 
 ## ACCEPTS
@@ -44,7 +45,7 @@ the independent judge or Conductor decides and records the reason.
   before a grant; TO HIS EYE never erases earlier unresolved or mod-failure rows.
 - **stage-six-keeps-build-checks.** an eligible TO HIS EYE check does not hold Stage 6 or
   rerun only for the human look. Build, list, site, unresolved history and fix-review checks
-  still bind. The outcome is distinct from PASS and does not pass the version.
+  still bind. A grant adds no random opportunity or budgeted run to a kind B scene. The outcome is distinct from PASS and does not pass the version.
 - **walk-keeps-question.** station labels and the walk brief show TO HIS EYE, question,
   measurements and leaning. The brief shows each version's count and accumulated runs/hours.
 - **now-counts-version.** `./now` shows the number of standing TO HIS EYE checks per mod
