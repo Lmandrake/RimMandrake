@@ -331,10 +331,17 @@
     "ref": "run rm-role-designer-1796900107",
     "stage": 4,
     "tokens": 1483915
+   },
+   {
+    "at": "2026-12-10T11:13:41Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796900796",
+    "stage": 3,
+    "tokens": 238076
    }
   ],
   "reserve": 60000,
-  "spent": 15843160
+  "spent": 16081236
  },
  "coverage_releases": [
   {
@@ -979,6 +986,30 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-10T11:07:34Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: tree; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T11:07:34Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "15843160 of 4000000 spent; run rm-role-designer-1796900796 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-10T11:07:35Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1796900796, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-12-10T11:13:43Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1796900796: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_CONTAGION_AS_NEXT_BIOME",
@@ -1257,77 +1288,50 @@
    "summary": "Stage 2 reopened only because the Conductor's ceiling-release act (OWNER-shard event 1796893606763344883, per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS, no words of his) landed on the concept item. Taken in as decision d_ceiling_release_2026_12_10 (CONDUCTOR:1796893606763344883): spend and pacing only, no design change. No ask is sent (all answered or struck); every core contradiction (c_dive, c_canopy, c_local, c_sundash) stays resolved. The tree, sheet, scenes and floor are unchanged since stage 3 was accepted tonight (rm-role-designer-1796876059), so stage 3 should close on a lint-and-validate pass with no rework. Pipeline defect observed: a Conductor release note filed on the item reopens stage 2 and erases the accepted stage 3 result, against the release's own words 'stage 4 once'; filed as a lesson."
   },
   {
-   "at": "2026-12-10T09:16:48Z",
+   "at": "2026-12-10T11:07:34Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: tree; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T11:13:42Z",
    "inputs": {
-    "exam": "5980bdb1c7dbfbbd4ab8a4da9ebaeb77f8e2f65d017a6e2763dc921ce3ec4221",
+    "exam": "84dac58b913a427c2ab7e9404849b3f58789ddd27ac6017709e6363b2ffb0f2c",
     "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
     "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
-    "scenes": "0c8a42acbfb3d96b4af9d7b6195cd172f6a5bb0ddeadff74be572c10134a5f42",
+    "scenes": "86c81e9ee279042e805398447c28d365b2f8ef805d3f096997a3da7b1debdd10",
     "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "tree": "f7de2ecb28de24b17e1730490da2a21f26da1441d960173a64d30697eb2b9579"
+    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606"
    },
    "manifest": {
-    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
     "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
     "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
    },
    "outcome": "done",
    "owner_uncited": [],
    "pinned_at": {
-    "exam": "d71b4347f81b5081407c005941dbaed33f30ff00",
-    "floor": "d71b4347f81b5081407c005941dbaed33f30ff00",
-    "root": "d71b4347f81b5081407c005941dbaed33f30ff00",
-    "scenes": "d71b4347f81b5081407c005941dbaed33f30ff00",
-    "sheet": "d71b4347f81b5081407c005941dbaed33f30ff00",
-    "tree": "d71b4347f81b5081407c005941dbaed33f30ff00"
+    "exam": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
+    "floor": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
+    "root": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
+    "scenes": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
+    "sheet": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac",
+    "tree": "99ad82dbfed1ffdc3869e6682d8ec6cbbd5cd7ac"
    },
    "quick_look": {
     "offer": false,
-    "why": "No question goes to him in this run and no design changed; the live walk is already offered through the scenes."
+    "why": "No question goes to him: this run aligns two scene start lines with a bar the exam already repaired; nothing a look would settle."
    },
-   "run": "rm-role-designer-1796894036",
+   "run": "rm-role-designer-1796900796",
    "stage": 3,
-   "summary": "Stage 3 re-closed with no rework. Stage 2 reopened only for the Conductor's ceiling-release act (CONDUCTOR:1796893606763344883, recorded as d_ceiling_release_2026_12_10: spend and pacing only, no design input), so the tree, sheet, scenes, floor and plan accepted at stage 3 tonight (run rm-role-designer-1796876059, commit 85a6792c76) are unchanged and still valid: concept_tree.py lint (Gate A) PASS; designer_stage.py showcases accepted (4 showcases: burn_dash 10 new, living_map 36, genome_bench 7, unfinished_harvest 4 at overlap 0.20 with its staging reason). The earlier rejected stage 3 run (rm-role-designer-1794861312, 2026-11-16, no result.json) is superseded by the accepted 2026-12-10 rework. Scope unchanged: the Coalescence, Grown Limbs and Helix trade stay Design Version 0.2.0 and switched off; the Repulsor, Dive and Bodyprints stay in 0.1.0."
-  },
-  {
-   "at": "2026-12-10T11:06:42Z",
-   "inputs": {
-    "exam": "84dac58b913a427c2ab7e9404849b3f58789ddd27ac6017709e6363b2ffb0f2c",
-    "floor": "14197c616ad93a950cfc3b16b42cc3f215447a6548bcc469b17c107ea16f1020",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "a1386331d57d10d6c0bdfa2fa6383cd5589c9a8dd667c4377e60066bd01a9b6e",
-    "scenes": "0c8a42acbfb3d96b4af9d7b6195cd172f6a5bb0ddeadff74be572c10134a5f42",
-    "sheet": "3b48a22891ecdd0e3d758692c922d35e60b1ef1fc2257c53e2252f08965b54a1",
-    "tree": "add9393075db8e2c67547f9bbe464c66b14b3826d68f0b3ec2cbbf66001a0606"
-   },
-   "manifest": {
-    "designer.md": "5529dec7859f1201c27f85ae5dab881c06b3ebcae36785b47ad2c37991dd2643",
-    "designer_exam.md": "25dbd8675c764d426ebf55d6c35eeca2040ba3e2a6f07a1a3dedec9c70ec5907"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
-    "floor": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
-    "root": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
-    "scenes": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
-    "sheet": "5d6a3d6eae9da967eb8688ed9093cec68055be54",
-    "tree": "5d6a3d6eae9da967eb8688ed9093cec68055be54"
-   },
-   "quick_look": {
-    "offer": false,
-    "why": "No question goes to him in this run; the exam needs no look at the running mod, and the live walk is already offered through the scenes."
-   },
-   "run": "rm-role-designer-1796900107",
-   "stage": 4,
-   "summary": "Stage 4 Cold Reader exam passed, 20/20, accept_where_reject_core 0, no Challenger miss. Whole retake (exam_retake plan WHOLE: no read map after the 2026-12-10 six-part-bar rewrite). Fresh Examiner wrote 14 scenarios (7 reject), fresh Challenger 6 (all reject on core leaves). Attempt 1 failed: one Reader accepted e3 (near workers already working inside the refuge at the first tell), which core leaf shelter_in_lead rejects. Repaired in this run by designer_exam.md step 7: shelter_in_lead's reject/lazy line now names workers already under the roof standing or working indoors, and its sees.instrument requires all four on open ground at the first tell; lint (Gate A) PASS; no other leaf, the sheet, scenes or floor changed. Three fresh Readers retook the same frozen scenarios against the repaired tree: 20/20; the control Reader on the program's copy without touched_reads_early (strip: 'the early state precedes any mutation') missed e10 and c6, both sourced on that leaf. Because the tree changed, the next open reopens stage 3 on the tree input; Gate A already passes on it and scenes, floor and showcases are unchanged."
+   "summary": "Stage 3 reopened only on the tree input: stage 4 (run rm-role-designer-1796900107, dcdc7c3cb3) repaired core leaf shelter_in_lead under designer_exam.md step 7 (reject and lazy line name near workers already indoors; sees.instrument needs all four pawns on open ground at the first tell). The repaired tree passes Gate A lint unchanged. The two scenes that stage that bar (sc_shelter_in_lead, sc_burn_dash) now assert the same start the instrument reads: all four colonists on open ground at the first tell, by a shade-grid read, so the scene cannot hand a judge the indoors picture the bar rejects. No bar, sheet line, floor line or showcase changed; showcase set accepted (burn_dash 10, living_map 36, genome_bench 7, unfinished_harvest 4 new). The scenes edit reopens nothing past stage 3; the stage 4 exam read the tree and sheet, which are unchanged by this run."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "11f8ddf168f37f378f3ed2eb3a3deda533f69de76d7432413045f45270ee576a"
 }
