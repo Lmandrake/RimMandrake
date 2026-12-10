@@ -1,0 +1,3 @@
+judge_beside.py look prints verdict STOPPED both when the router made it wait (loop.cause 'wait') and when its judge loop ended after a sealed REFUSE and a fixer found nothing to repair (loop.cause 'real_stop'). A retry script that retries on verdict STOPPED alone starts a second judge on unchanged evidence after a refusal: retry only on loop.cause == 'wait' (GSS visit 1, 2026-12-10: LOOK-...-ea744b REFUSED, then the retry's LOOK-...-c2df10 PASSED on the same staging, and the row had to go to the Conductor as UNRESOLVED).
+item: RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR
+home: skills/live-debugging-proof-harness
