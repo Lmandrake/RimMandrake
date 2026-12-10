@@ -3939,7 +3939,8 @@ def planned_stop(rd, mod):
 
 def ingame_visit_owed(now, rd, last, rules):
     """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver. A visit under a
-    planned stop (`planned_stop`) waits by plan: it reads like a held one."""
+    planned stop (`planned_stop`) waits by plan: it reads like a held one. A visit the tick holds at slots_full is driven
+    by the tick: with nothing else waiting it reads 0 `queued`."""
     unit = "min of visit with bridge checks owed"
     at = epoch(rd.get("at"))
     if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
@@ -3995,12 +3996,20 @@ def ingame_visit_owed(now, rd, last, rules):
     purposes = [g.get("purpose") or "" for g in locks if g["state"] == "HELD" or g.get("owner_hold")]
     waiting = {mod: v for mod, v in waiting.items() if not any(
         re.search(r"(?<![A-Za-z0-9])%s(?![A-Za-z0-9])" % re.escape(mod), purpose, re.I) for purpose in purposes)}
+    queued = []
     for mod, (_, visit, _) in list(waiting.items()):
         row = _obj(_obj(rd.get("mods")).get(mod))
         live = row.get("live")
         if row.get("stage") != "in_game" or not isinstance(live, list):
             return U("%s: dispatch could not read the in-game running units" % mod, unit)
         if row.get("visit") not in (None, visit):
+            continue
+        if row.get("decision") == "slots_full":
+            # the tick holds it for a Claude run slot under the live-run cap and launches it when one frees: the tick is
+            # its driver. A visit starved there is ingame_visit_stuck's (GimmeSomeSlack, Pyrelands and UtilityCreatures
+            # sat at slots_full on Archmagi's load 2026-12-09, and this alarm reopened OPS_INGAME_VISIT_DRIVE_DPOF again)
+            del waiting[mod]
+            queued.append(mod)
             continue
         if row.get("decision") == "launched" and _obj(row.get("launch")).get("rule") == "decide_ingame":
             live = live + [row.get("unit")]
@@ -4018,7 +4027,7 @@ def ingame_visit_owed(now, rd, last, rules):
             elif "unknown" in lives.values() or any(not isinstance(name, str) or not name for name in live):
                 return U("%s: could not read the life of an in-game run (%s)" % (mod, live), unit)
     if not waiting:
-        return M(0, unit, state="busy")
+        return M(0, unit, state="queued" if queued else "busy", **({"queued": ",".join(sorted(queued))} if queued else {}))
     prior = {}
     last_at = epoch(last.get("t"))
     if last_at is not None and 0 <= now - last_at <= compose_max_age_s(rules)[0]:

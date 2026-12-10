@@ -34,6 +34,14 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   klass `planned`) or `pipe off` (klass `held`). Any other stop, an owner card included, still waits. A paused mod
   leaves another mod's wait as it was. Why: FlowWorks visit 15 owed 9 bridge checks from 7:07 to 11:18 AM PST
   2026-11-29 under his PIPELINE PAUSED (all), and the alarm rang at 239 min on a stop that was his order.
+- **slot-queue-is-driven.** A visit whose dispatch row reads decision `slots_full` for that visit has a driver: the
+  tick holds it for a Claude run slot under the live-run cap (`mod_pipeline.max_live`, or the account manager's load
+  cap) and launches it when a slot frees. With nothing else waiting the point reads measured zero `queued`, naming the
+  queued mods. A queued mod leaves another mod's wait as it was; a `slots_full` row of another visit leaves the visit
+  waiting. A visit starved in the queue stays the no-progress clock's (`visit-stuck-clock` still counts it). Why:
+  GimmeSomeSlack, Pyrelands and UtilityCreatures owed bridge checks at `slots_full` on 2026-12-09 (Archmagi load 20.67
+  over its 17.5 launch line, cap 0), and this alarm reopened `OPS_INGAME_VISIT_DRIVE_DPOF` once more, 66 notes deep,
+  on a true capacity wait that a Work run cannot move.
 - **could-not-look-is-unmeasured.** An incomplete, stale or unreadable dispatch reading, or unreadable lock state
   when work is owed, reads UNMEASURED. The lock and unit queries share a 250 ms budget and use only the time left
   on the sense beat.

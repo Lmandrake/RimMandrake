@@ -440,6 +440,36 @@ def t_visit_stuck_unmeasured():
           "visit-stuck-unmeasured: a torn clock file starts the clock again, never a false age (%s)" % p)
 
 
+def t_slot_queue_is_driven():
+    """2026-12-09 9:44 PM PST: GimmeSomeSlack, Pyrelands and UtilityCreatures each owed bridge checks at decision
+    slots_full (Archmagi load 20.67 over its launch line, live-run cap 0; static mod_pipeline.max_live 2 full), and
+    INGAME_VISIT_NO_DRIVER rang again: its item OPS_INGAME_VISIT_DRIVE_DPOF reopened 66 notes deep on a true capacity
+    wait. A visit the dispatch tick holds at slots_full has a driver, the tick, which launches it when a slot frees; a
+    visit starved there is the no-progress clock's (visit-stuck-clock), which keeps running."""
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="slots_full", klass="wait",
+                                   why="2 live Claude runs on advancing mods, the most is 2")
+    p = waited(rd, 60)
+    check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "queued",
+          "slot-queue-is-driven: a visit held at slots_full reads 0 queued, not waiting (%s/%s)" % (state(p), p.get("v")))
+    rd["ingame_testq"]["Pyrelands"] = dict(rd["ingame_testq"]["FlowWorks"])
+    rd["mods"]["Pyrelands"] = dict(rd["mods"]["FlowWorks"], decision="settling")
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and (p.get("x") or {}).get("waiting") == {"Pyrelands": 1},
+          "slot-queue-is-driven: a queued mod does not cover another mod's wait (%s)" % (p.get("x") or {}).get("waiting"))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="slots_full", visit=1)
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "slot-queue-is-driven: a slots_full row of another visit leaves this visit waiting (%s/%s)"
+          % (state(p), p.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="slots_full")
+    s = OW.ingame_visit_stuck(NOW, dict(rd, at=OW.iso(NOW)))
+    check(s.get("m") == "MEASURED" and (s.get("x") or {}).get("state") == "owed",
+          "slot-queue-is-driven: the no-progress clock still counts a queued visit (%s)" % (s.get("x") or {}).get("state"))
+
+
 def main():
     t_only_owed_bridge_checks_wait()
     t_either_game_driving_the_mod_is_busy()
@@ -451,6 +481,10 @@ def main():
         t_planned_stop_is_quiet()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
         check(False, "t_planned_stop_is_quiet raised %s: %s" % (type(e).__name__, e))
+    try:
+        t_slot_queue_is_driven()
+    except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+        check(False, "t_slot_queue_is_driven raised %s: %s" % (type(e).__name__, e))
     t_could_not_look_is_unmeasured()
     t_alarm_crosses_and_reopens()
     for t in (t_visit_stuck_clock, t_visit_stuck_quiet_resets, t_visit_stuck_unmeasured):
