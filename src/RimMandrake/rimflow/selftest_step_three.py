@@ -271,7 +271,8 @@ def t_a_beside_look_uses_the_builders_slot():
                          ("ended", NOW - 1)):
         waits(snap_for(dict(record, **{field: value})), "no free Claude slots")
     for field, value in (("RM_CONTROL_MOD", "OtherMod"), ("RM_CONTROL_STAGE", "blind_challenge"),
-                         ("RM_READ_ONLY", "1"), ("RM_CONTROL_WORK", "pipeline")):
+                         ("RM_READ_ONLY", "1"), ("RM_CONTROL_WORK", "pipeline"),
+                         ("RM_WORK_BUNDLE", "WB-ticket-1")):
         rec = copy.deepcopy(record)
         rec["env"][field] = value
         waits(snap_for(rec), "no free Claude slots")
@@ -420,7 +421,15 @@ def t_pin_is_never_moved():
     assert "ArchSmall" in r_busy["why"], r_busy
     assert "ArchBig" not in (r_busy.get("game") or "")
 
-    # 3. Pinned machine SteveDesktop when SteveDesktop is over load line (while Archmagi is open) -> WAITS, never Archmagi.
+    # 3. Pinned machine Archmagi when both machines are open (offline prefers SteveDesktop without a pin) -> stays Archmagi.
+    r_mach_open = R.route_start(
+        {"item": "RIMMANDRAKE_MACH_PIN_ARCH", "kind": "hand_launch", "model": "opus", "keep_model": True,
+         "pins": {"machine": ARCH}},
+        snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert r_mach_open["provider"] == "Claude" and r_mach_open["machine"] == ARCH, r_mach_open
+
+    # 4. Pinned machine SteveDesktop when SteveDesktop is over load line (while Archmagi is open) -> WAITS, never Archmagi.
     snap_steve_over = _snapshot(claude_arch=True, claude_steve=True, steve_load_open=False)
     r_mach = R.route_start(
         {"item": "RIMMANDRAKE_MACH_PIN_1", "kind": "hand_launch", "model": "opus", "keep_model": True,
@@ -429,6 +438,24 @@ def t_pin_is_never_moved():
     )
     assert r_mach["provider"] is None, f"closed pinned machine must wait, never move to Archmagi: {r_mach}"
     assert STEVE in r_mach["why"], r_mach
+
+    # 5. Pinned session keeps the session pin on Archmagi when open, and waits (never moves to SteveDesktop) when Archmagi is closed.
+    r_sess_open = R.route_start(
+        {"item": "RIMMANDRAKE_SESS_PIN_1", "kind": "hand_launch", "model": "opus", "keep_model": True,
+         "pins": {"session": "sess-pinned-1"}},
+        snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert r_sess_open["provider"] == "Claude" and r_sess_open["machine"] == ARCH, r_sess_open
+    assert r_sess_open.get("session") == "sess-pinned-1", r_sess_open
+
+    snap_arch_closed = _snapshot(claude_arch=False, claude_steve=True)
+    r_sess_closed = R.route_start(
+        {"item": "RIMMANDRAKE_SESS_PIN_2", "kind": "hand_launch", "model": "opus", "keep_model": True,
+         "pins": {"session": "sess-pinned-1"}},
+        snapshot=snap_arch_closed, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert r_sess_closed["provider"] is None, f"closed pinned session must wait, never move to SteveDesktop: {r_sess_closed}"
+    assert r_sess_closed.get("session") == "sess-pinned-1" and ARCH in r_sess_closed["why"], r_sess_closed
 
 
 def t_mod_run_climb_is_effort_only():
