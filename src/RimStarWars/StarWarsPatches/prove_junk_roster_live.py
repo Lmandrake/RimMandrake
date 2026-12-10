@@ -12,7 +12,8 @@ noOldJunk=True. Also: no Player.log line names an AncientJunk_Roster patch failu
 
 S1, the look (decides nothing; a judge looks): up to SHOTS captures at play zoom (about 32 px per cell, art_judge_brief.md
 B2), each of the SHOT_W x SHOT_H cell window that holds the most wrecks no earlier window holds, with the measured px per
-cell and the defs in view.
+cell and the defs in view. S1 clears the plants of each window and CANOPY_MARGIN around it first, so no canopy hides a
+wreck (it changes the lane's throwaway map; run it after A1).
 A1's reading also carries the game version (jawa/running_mods) and the junk defs the map showed, for junk_live_seen.json.
 
     python.exe src/RimStarWars/StarWarsPatches/prove_junk_roster_live.py [A1|A2|S1]   (no argument: A1 and A2)
@@ -41,7 +42,12 @@ MIN_JUNK = 5
 # S1: a 30 x 18 cell window is about what a 1920 x 1080 screen shows at 32 px per cell (60 x 34 cells at full screen is
 # more than one cluster; the judge reads the wrecks, not the map).
 SHOT_W, SHOT_H, PLAY_PX = 30, 18, 32
-SHOTS = 3     # the three densest wreck windows that frame no thing twice: one cluster can sit under a canopy
+SHOTS = 3     # the three densest wreck windows that frame no thing twice
+# Plants go from each window and this margin before its capture: on a fungal quicktest map (2026-12-09,
+# J20261210T061314Z-f72a38) giant mushroom caps hid the Exostrider remains and the car frame, and the judge could not
+# decide them. A giant's cap draws a few cells past its trunk, so the margin reaches trunks just outside the window.
+# The map is the lane's throwaway quicktest map, and A1 has read it first.
+CANOPY_MARGIN = 8
 EXTRA = {}    # clause -> extra fields of its reading
 
 
@@ -98,6 +104,11 @@ def look_windows(points, w, h, n):
         out.append((x0, z0))
         left = [p for p in left if not (x0 <= p[0] < x0 + w and z0 <= p[1] < z0 + h)]
     return out
+
+
+def canopy_rect(x0, z0):
+    """The plant clear of one S1 window: 'x,z,w,h' of the window grown by CANOPY_MARGIN. Pure."""
+    return "%d,%d,%d,%d" % (x0 - CANOPY_MARGIN, z0 - CANOPY_MARGIN, SHOT_W + 2 * CANOPY_MARGIN, SHOT_H + 2 * CANOPY_MARGIN)
 
 
 def game_version(b):
@@ -215,6 +226,13 @@ def s1(b):
     if not pts:
         return "UNMEASURED", ["no junk thing with a cell: nothing to look at"]
     wins = look_windows(pts, SHOT_W, SHOT_H, SHOTS)
+    cleared = []
+    for x0, z0 in wins:
+        r = b.call("jawa/destroy_batch", rects=canopy_rect(x0, z0), categories="Plant") or {}
+        cleared.append(r.get("destroyed", r.get("count")) if isinstance(r, dict) else None)
+    b.call("rimworld/set_time_speed", speed=1)
+    import time
+    time.sleep(1.0)          # let the cleared cells redraw before the time stops
     b.call("rimworld/set_time_speed", speed=0)
     # Calibrate: rootSize is half the visible height in cells, so px per cell scales as 1 / rootSize. One trial capture
     # measures this screen; the looks are taken at the rootSize that gives PLAY_PX.
@@ -233,8 +251,8 @@ def s1(b):
                       "junk_in_view": inside})
         lines.append("look %d: window x %d z %d, %d x %d cells, %.1f px per cell, junk in view %d: %s"
                      % (i, x0, z0, SHOT_W, SHOT_H, ppc, len(inside), ", ".join(sorted(set(inside)))))
-    EXTRA["S1"] = {"game_version": game_version(b), "root_size": root, "looks": looks}
-    return "CAPTURED", ["rootSize %s" % root] + lines
+    EXTRA["S1"] = {"game_version": game_version(b), "root_size": root, "plants_cleared": cleared, "looks": looks}
+    return "CAPTURED", ["rootSize %s; plants cleared per window (window + %d cells): %s" % (root, CANOPY_MARGIN, cleared)] + lines
 
 
 def a2(b):
@@ -279,6 +297,10 @@ def selftest():
     got3 = [sorted({d for x, z, d in pts3 if w[0] <= x < w[0] + 12 and w[1] <= z < w[1] + 8}) for w in wins]
     print("%s  three windows, densest first, none twice (got %s)" % ("ok  " if got3 == [["a"], ["b"], ["c"]] else "FAIL", got3))
     bad += got3 != [["a"], ["b"], ["c"]]
+    want_rect = "%d,%d,%d,%d" % (100 - CANOPY_MARGIN, 50 - CANOPY_MARGIN, SHOT_W + 2 * CANOPY_MARGIN, SHOT_H + 2 * CANOPY_MARGIN)
+    print("%s  the canopy clear covers the window and its margin (got %s)" % ("ok  " if canopy_rect(100, 50) == want_rect else "FAIL",
+                                                                              canopy_rect(100, 50)))
+    bad += canopy_rect(100, 50) != want_rect
     wd = sorted(wreck_defs())
     rows = [{"def": "Wall", "x": 10 + i, "z": 10} for i in range(12)] + [{"def": wd[0], "x": 100 + i, "z": 100} for i in range(3)]
     pts = look_points(rows)
