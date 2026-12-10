@@ -107,6 +107,12 @@ def decide(readings):
                     "%s.%s.facing" % (ph, who), ph + ".lane_x", ph + ".lane_z")
         R.check("foil_no_turn_" + who, "%s keeps its heading through the held-bearing gust (within one eighth)" % who,
                 lambda a, b: K.ang(a, b) <= EIGHTH, "turned.%s.facing" % who, "hold_gust.%s.facing" % who)
+        R.check("foil_calm_slack_" + who, "%s is slack during the held-bearing calm" % who,
+                lambda c, o: c <= o / 10.0, "hold_calm.%s.lean" % who, "turned.%s.lean" % who)
+        R.check("foil_calm_heading_" + who, "%s keeps its heading if visibly leaning in the held-bearing calm" % who,
+                lambda c, o, a, b: c <= o / 10.0 or K.ang(a, b) <= EIGHTH,
+                "hold_calm.%s.lean" % who, "turned.%s.lean" % who,
+                "turned.%s.facing" % who, "hold_calm.%s.facing" % who)
         R.check("foil_gust_lifts_" + who, "%s leans more in the held-bearing gust than after the turn" % who,
                 lambda g, o: g > o, "hold_gust.%s.lean" % who, "turned.%s.lean" % who)
     R.check("calm_vector_zero", "true calm: the map reads calm and the lane vector is zero",

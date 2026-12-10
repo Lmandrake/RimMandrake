@@ -55,8 +55,8 @@ SOURCES = {"sunny": SUN_HOT, "fire": CAMPFIRE, "stove": STOVE, "smelter": SMELTE
 BEYOND = {"sunny": (9, 5), "fire": (18, 10), "stove": (22, 4), "smelter": (22, 10), "foreign": (12, 11)}
 CELLS = dict(SOURCES, shaded=SHADE_HOT, cool=SUN_COOL, idle_stove=IDLE_STOVE, idle_smelter=IDLE_SMELTER, tar=TAR,
              pawn=WATCHER)
-INDOOR = ("fire", "stove", "smelter")
 APPLIANCES = ("stove", "smelter", "idle_stove", "idle_smelter")
+INDOOR = ("fire",) + APPLIANCES
 
 
 def contract():
@@ -70,7 +70,7 @@ def stage_trial(s, rd):
         "canopy": dict(thing="RM_IgnitionFixture_ShadeCanopy", at=SHADE_HOT),
         "shaded_ground": dict(thing="RM_IgnitionFixture_HotGround", at=SHADE_HOT),
         "ring": dict(thing="Wall", stuff="BlocksGranite", at=RING),
-        **{"roof_" + name: dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=(SOURCES[name][0] - 1, SOURCES[name][1] - 1))
+        **{"roof_" + name: dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=(CELLS[name][0] - 1, CELLS[name][1] - 1))
            for name in INDOOR},
         "campfire": dict(thing="Campfire", at=CAMPFIRE),
         # each power cell is staged before its appliance: an appliance connects to the nearest transmitter that stands
@@ -97,7 +97,7 @@ def read_trial(s, rd):
         s.act.job("watcher", "Wait", cell=rd.at(WATCHER))
         if phase == "hot":
             for name in INDOOR:
-                rd.read("hot.%s.roof" % name, "map", "roofGrid.roofGrid[%d,%d].defName" % rd.at(SOURCES[name]))
+                rd.read("hot.%s.roof" % name, "map", "roofGrid.roofGrid[%d,%d].defName" % rd.at(CELLS[name]))
         for name, cell in CELLS.items():
             rd.map_field("%s.%s.shimmer" % (phase, name), "shimmer", cell)
             rd.map_field("%s.%s.heat" % (phase, name), "sourceHeat", cell)
@@ -124,7 +124,7 @@ def decide(readings):
              lambda a, b, c: a > 0 and b > 0 and c == 0, "hot.sunny.sun", "hot.cool.sun", "hot.shaded.sun")
     R.staged("staged_patch_heat", "source heat reads on both hot patches and none on the cool patch",
              lambda a, b, c: a > 0 and b > 0 and c == 0, "hot.sunny.heat", "hot.shaded.heat", "hot.cool.heat")
-    R.staged("staged_roofs", "the fire, stove and smelter stand under constructed roofs",
+    R.staged("staged_roofs", "the fire and all four appliances stand under constructed roofs",
              lambda *roofs: all(roof == "RoofConstructed" for roof in roofs), *["hot.%s.roof" % name for name in INDOOR])
     R.staged("staged_sources_hot", "the walled fire, the active stove and smelter and the foreign source read hot",
              lambda *h: all(x > 0 for x in h), "hot.fire.heat", "hot.stove.heat", "hot.smelter.heat", "hot.foreign.heat")
@@ -178,7 +178,7 @@ def _good():
 
 GOOD = _good()
 PLANTS = {
-    "no_shimmer_under_roofs": {"hot.%s.shimmer" % name: 0.0 for name in INDOOR},
+    "no_shimmer_under_roofs": {"hot.%s.shimmer" % name: 0.0 for name in ("fire", "stove", "smelter")},
     # shimmer tied to sunlight: only the sunny patch ripples, the fire, stove, smelter and foreign source stay sharp
     "sun_only": {"hot.%s.shimmer" % s: 0.0 for s in ("fire", "stove", "smelter", "foreign")},
     # shimmer tied to one appliance: the stove alone wavers

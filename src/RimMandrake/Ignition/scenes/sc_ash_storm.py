@@ -41,7 +41,7 @@ PATH = [(14, 12), (15, 12), (16, 12), (17, 12)]
 PAY = {"A": ("Steel", (15, 12)), "B": ("WoodLog", (17, 12)), "R": ("Steel", (10, 10))}
 ROOF = (10, 10)                                     # RoofLaneWhole: x 8..12, z 9..11; wall stubs on z 8
 WALLS = [(x, 8) for x in range(8, 13)]
-LANE_ROOF = [(9, 10), (10, 11), (11, 10), PAY["R"][1]]
+LANE_ROOF = [(x, z) for x in range(ROOF[0] - 2, ROOF[0] + 3) for z in range(ROOF[1] - 1, ROOF[1] + 2)]
 HOME_CLEAR = (13, 11)
 SWEEPER = (20, 3)
 BURY = 0.35          # RM_AshKernel.BuryDepth
@@ -156,7 +156,7 @@ def decide(readings):
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 def _good():
     g = {"t0.A.id": 101, "t0.B.id": 102, "t0.R.id": 103, "t0.A.count": 75, "t0.B.count": 75, "t0.R.count": 75,
-         "S1.storm": True, "S2.path": [0.9, 1.1, 0.8, 0.7], "S2.roof": [0.0, 0.0, 0.0, 0.0],
+         "S1.storm": True, "S2.path": [0.9, 1.1, 0.8, 0.7], "S2.roof": [0.0] * len(LANE_ROOF),
          "K1.job_started": "RM_SweepAsh", "K2.job_started": "RM_SweepAsh", "K1.A.depth": 0.0, "K2.B.depth": 0.0}
     for k, tid in (("A", 101), ("B", 102)):
         g.update({"S2.%s.mounds" % k: ["Thing_BuriedCache%d" % (900 + tid)], "S2.%s.payload" % k: ["Steel%d" % tid],
@@ -173,8 +173,8 @@ PLANTS = {
     # no storm rule: a gale's ash fall reads no storm and lays only ordinary ash, short of burial depth
     "no_storm": {"S1.storm": False, "S2.path": [0.12, 0.15, 0.11, 0.10]},
     # ash falls under the roof
-    "roof_leaks": {"S2.roof": [0.4, 0.5, 0.3, 0.4], "S2.R.mounds": ["Thing_BuriedCache999"], "S2.R.loose": []},
-    "roofed_stack_cell_leaks": {"S2.roof": [0.0, 0.0, 0.0, 0.20]},
+    "roof_leaks": {"S2.roof": [0.4] * len(LANE_ROOF), "S2.R.mounds": ["Thing_BuriedCache999"], "S2.R.loose": []},
+    "roofed_stack_cell_leaks": {"S2.roof": [0.20 if c == PAY["R"][1] else 0.0 for c in LANE_ROOF]},
     # supplies are not buried (no mound, the stack still loose)
     "no_burial": {"S2.A.mounds": [], "S2.A.loose": ["Steel101"]},
     # stripes: half the path stays shallow (the fixed loft point the offline test found)

@@ -26,7 +26,7 @@ A_CENTRE = (10, 10)
 B_CENTRE = (24, 10)
 C_CENTRE = (10, 24)
 A_WEST = [(6, z) for z in range(6, 15)]
-B_EAST = [(28, z) for z in range(6, 15)]
+B_EAST = [(x, z) for x in range(25, 29) for z in range(6, 15)]
 C_SOUTH = [(x, 20) for x in range(6, 15)]
 
 
@@ -37,12 +37,11 @@ def contract():
 
 def stage_trial(s, rd):
     grass_a = [(x, z) for x in range(6, 15) for z in range(6, 15)]
-    grass_b = [(x, z) for x in range(25, 29) for z in range(6, 15)]
     grass_c = [(x, z) for x in range(6, 15) for z in range(20, 29)]
     things = {
         "wind": dict(thing="RM_IgnitionFixture_WindScript_TurnNorth", at=(1, 1)),
         "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=(16, 16)),
-        "grass": dict(thing="Plant_Grass", at=grass_a + grass_b + grass_c),
+        "grass": dict(thing="Plant_Grass", at=grass_a + B_EAST + grass_c),
     }
     K.stage(s, rd, station=STATION, things=things,
             terrain={"soil": dict(rect=(0, 0, 32, 32), terrain="Soil"),
@@ -82,16 +81,21 @@ def collect(s, rd):
     read_trial(s, rd)
 
 
+def _warned_edge(edge, lx, lz, wx, wz, ox, oz, ticks):
+    cell = (lx - ox, lz - oz)
+    return (lx, lz) == (wx, wz) and any(c == cell and t >= 0 for c, t in zip(edge, ticks))
+
+
 def decide(readings):
     R = K.Rows(readings)
     R.check("upwind_east_wind", "in east wind, Patch A took on its west upwind edge and the warning points at it (S1)",
-            lambda lx, lz, wx, wz, ox, aw: lx >= 0 and lx == wx and lz == wz and (lx - ox) < A_CENTRE[0] and any(t >= 0 for t in aw),
-            "S1.litX", "S1.litZ", "S1.warnX", "S1.warnZ", "station.origin_x", "S1.A.west")
+            lambda *v: _warned_edge(A_WEST, *v),
+            "S1.litX", "S1.litZ", "S1.warnX", "S1.warnZ", "station.origin_x", "station.origin_z", "S1.A.west")
     R.check("blocked_upwind_waits", "Patch B with a bare upwind edge waited and never lit downwind fuel (S1)",
             lambda w, be: w >= 1 and all(t < 0 for t in be), "S1.waited", "S1.B.east")
     R.check("turned_wind_north_upwind", "after wind turned north, Patch C took on its south upwind edge and warning points at it (S2)",
-            lambda lx, lz, wx, wz, oz, cs: lz >= 0 and lx == wx and lz == wz and (lz - oz) < C_CENTRE[1] and any(t >= 0 for t in cs),
-            "S2.litX", "S2.litZ", "S2.warnX", "S2.warnZ", "station.origin_z", "S2.C.south")
+            lambda *v: _warned_edge(C_SOUTH, *v),
+            "S2.litX", "S2.litZ", "S2.warnX", "S2.warnZ", "station.origin_x", "station.origin_z", "S2.C.south")
     return R.rows
 
 
@@ -104,7 +108,7 @@ GOOD = {
     "S1.warnZ": 70,
     "S1.waited": 2,
     "S1.A.west": [-1, -1, -1, -1, 310, -1, -1, -1, -1],
-    "S1.B.east": [-1] * 9,
+    "S1.B.east": [-1] * len(B_EAST),
     "S2.litX": 110,
     "S2.litZ": 80,
     "S2.warnX": 110,
@@ -112,7 +116,7 @@ GOOD = {
     "S2.C.south": [-1, -1, -1, -1, 2050, -1, -1, -1, -1],
 }
 PLANTS = {
-    "lit_downwind_when_blocked": {"S1.waited": 0, "S1.B.east": [-1, -1, 310, -1, -1, -1, -1, -1, -1]},
+    "lit_downwind_when_blocked": {"S1.waited": 0, "S1.B.east": [310] + [-1] * (len(B_EAST) - 1)},
     "warning_mismatches_lit": {"S1.warnX": 110, "S1.warnZ": 70},
     "ignored_wind_turn": {"S2.litX": 106, "S2.litZ": 84, "S2.warnX": 106, "S2.warnZ": 84, "S2.C.south": [-1] * 9},
 }

@@ -104,6 +104,11 @@ def read_trial(s, rd):
     rd.pos("pre.inert.pos", "inert")
     rd.cells("pre.sootlevel", "sootLevel", [WALL_FACING, WALL_FAR, FLOOR])
     rd.cells("pre.pawnsoot", "pawnSoot", [SOOTED, FAR])
+    animal = rd.pos("pre.animal.pos", "animal")
+    if animal["state"] == K.OK:
+        rd.map_field("pre.animal.soot", "pawnSoot", animal["v"])
+    else:
+        rd.put("pre.animal.soot", animal)
     s.act.place("RM_IgnitionFixture_HotBlastRadiusSix", rd.at(B))
     K.play(s, 30)
     rd.read("first.door_open", "door", "openInt")
@@ -198,7 +203,8 @@ def decide(readings):
             lambda a, b: a == 1 and b == 1, "first.push", "replay.push")
     R.check("no_throw", "the loose granite stack did not move", lambda a, b: a == b, "pre.inert.pos", "linger.inert.pos")
     R.staged("staged_soot_clean", "before the blast no wall, floor or pawn wears soot",
-             lambda lv, ps: all(x == 0 for x in lv) and all(x == 0 for x in ps), "pre.sootlevel", "pre.pawnsoot")
+             lambda lv, ps, a: all(x == 0 for x in lv) and all(x == 0 for x in ps) and a == 0,
+             "pre.sootlevel", "pre.pawnsoot", "pre.animal.soot")
     R.check("soot_wall_facing", "the shed wall that faces the blast wears soot", lambda v: v >= 1, "first.sootlevel.wall_facing")
     R.check("soot_wall_far_clean", "the wall shielded inside the shed wears no soot",
             lambda v: v == 0, "first.sootlevel.wall_far")
@@ -224,7 +230,7 @@ GOOD = {
     "harmless.notices": 1, "harmless.soot": 0.0, "harmless.smoke": 0.0, "harmless.lit": -1,
     "replay.notices": 1, "replay.push": 1, "fresh.notices": 2,
     "end.flashes": 2, "end.gas_fuel.lit": -1, "end.gas_fuel.soot": 0.0,
-    "pre.sootlevel": [0, 0, 0], "pre.pawnsoot": [0, 0],
+    "pre.sootlevel": [0, 0, 0], "pre.pawnsoot": [0, 0], "pre.animal.soot": 0,
     "first.sootlevel.wall_facing": 2, "first.sootlevel.wall_far": 0, "first.sootlevel.floor": 2,
     "first.sooted.pos": (13, 14), "first.far.pos": (34, 8), "first.animal.pos": (13, 11),
     "first.pawnsoot.sooted": 89000, "first.pawnsoot.far": 0, "first.pawnsoot.animal": 88000,

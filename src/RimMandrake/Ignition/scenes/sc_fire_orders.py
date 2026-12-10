@@ -186,9 +186,10 @@ def _keys(name):
 
 
 def _suppressed(*v):
-    """(a1..a3, b1..b3) -> a sample where the wetted cell is out while its unwetted twin still burns."""
-    a, b = v[:3], v[3:]
-    return any((not x) and y for x, y in zip(a, b))
+    """A wet sample where the treated fire is out and its twin still burns."""
+    n = len(SAMPLES)
+    a, b, wetness = v[:n], v[n:2 * n], v[2 * n:]
+    return any(not treated and twin and wet > 0 for treated, twin, wet in zip(a, b, wetness))
 
 
 def _stays_out(*a):
@@ -251,7 +252,7 @@ def decide(readings):
     R.check("undeclared_no_ignition", "an attempt with no source declaration lights nothing", lambda t: t == -1,
             "undeclared.lit")
     R.check("grass_water_suppresses", "a sample where the wetted grass fire is out while its unwetted twin burns",
-            _suppressed, *(_keys("a") + _keys("b")))
+            _suppressed, *(_keys("a") + _keys("b") + _keys("wa")))
     R.check("grass_wet_stays_out", "once out, the wetted grass cell does not relight beside its burning twin",
             _stays_out, *_keys("a"))
     R.check("floating_follows_declaration", "the floating spill's fire stands wherever it is wet (its declaration)",

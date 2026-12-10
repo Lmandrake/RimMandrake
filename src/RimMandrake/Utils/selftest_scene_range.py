@@ -419,6 +419,28 @@ class RangeTests(unittest.TestCase):
         self.assertIn('UNRUN quiet', ' '.join(red['why']))
         self.assertEqual(green['state'], RC.GATE_OPEN)
 
+    def test_gate_names_the_command_for_a_missing_rehearsal(self):
+        import sys
+        from unittest.mock import patch
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'rimflow'))
+        import range_live
+        import report_cards as RC
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            version = root / 'design' / 'concepts' / 'Example' / 'version'
+            version.mkdir(parents=True)
+            (version / 'live_plan.md').write_text('', encoding='utf-8')
+            plan = dict(state='OK', runs={'a': 'quiet', 'b': 'quiet', 'c': 'burn'})
+            with patch.object(range_live, 'config', return_value=spec()), \
+                 patch('live_plan.parse', return_value={'scenarios': spec()['scenes']}), \
+                 patch.object(range_live, 'input_hash', return_value='same'), \
+                 patch.object(range_live, 'record_path', return_value=root / 'rehearsal.json'):
+                result = RC.live_gate(root, 'Example', fast_add=True, fx_plan=lambda mod: plan)
+        self.assertEqual(result['state'], RC.GATE_REFUSED)
+        self.assertEqual(result['path'],
+                         'python3 src/RimMandrake/Utils/range_live.py rehearse Example --game <free-game>')
+
     def test_wsl_scene_connect_uses_relay(self):
         from unittest.mock import patch
         import scene_world

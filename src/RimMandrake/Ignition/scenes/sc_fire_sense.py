@@ -29,6 +29,9 @@ WALLED_FIRE = (14, 12)
 HUNGRY = (8, 4)
 MEAL = (9, 4)
 HOME_FIRE = (10, 4)
+DUTY_POLL, DUTY_WINDOW = 15, 600
+FOOD = "needs.food.CurLevelPercentage"
+JOB = "jobs.curJob.def.defName"
 
 
 def contract():
@@ -58,15 +61,42 @@ def read_trial(s, rd):
         b.place("RM_IgnitionFixture_HungryColonist", rd.at(HUNGRY))
     K.play(s, 1)
     rd.map_field("t0.steps", "fireSenseSteps")
-    rd.read("t0.food", "hungry", "needs.food.CurLevelPercentage")
-    K.play(s, 600)
+    initial_food = rd.read("t0.food", "hungry", FOOD)
+    _watch_fire_duty(s, rd, initial_food)
     rd.map_field("S1.steps", "fireSenseSteps")
     rd.pos("S1.stepper.pos", "stepper")
     rd.read("S1.stepper.health", "stepper", "health.summaryHealth.SummaryHealthPercent")
     rd.pos("S1.walled.pos", "walled")
-    rd.read("S1.food", "hungry", "needs.food.CurLevelPercentage")
     rd.shot("shot.S1", (0, 0, 22, 18), "fire_sense_S1")
     K.final_run(s, contract())
+
+
+def _watch_fire_duty(s, rd, initial_food):
+    order = None
+    saw_meal_at_fire = False
+    for elapsed in range(0, DUTY_WINDOW + 1, DUTY_POLL):
+        if elapsed:
+            K.play(s, DUTY_POLL)
+        job = rd.read("diag.hungry.job", "hungry", JOB)
+        food = rd.read("S1.food", "hungry", FOOD)
+        if job["state"] != K.OK or food["state"] != K.OK or initial_food["state"] != K.OK:
+            order = next(reading for reading in (job, food, initial_food) if reading["state"] != K.OK)
+        elif job["v"] == "BeatFire":
+            order = K.ok(False)
+        elif food["v"] > initial_food["v"] + 0.15:
+            order = K.ok(saw_meal_at_fire)
+        elif job["v"] == "Ingest" and not saw_meal_at_fire:
+            fire = rd.map_field("diag.hungry.home_fire", "fireNow", HOME_FIRE)
+            if fire["state"] == K.OK:
+                saw_meal_at_fire = fire["v"] is True
+            else:
+                order = fire
+        if order is not None:
+            if elapsed < DUTY_WINDOW:
+                K.play(s, DUTY_WINDOW - elapsed)
+                rd.read("S1.food", "hungry", FOOD)
+            break
+    rd.put("hungry.ate_before_duty", order if order is not None else K.ok(False))
 
 
 def collect(s, rd):
@@ -88,13 +118,15 @@ def decide(readings):
     R.check("wall_shields", "walled colonist behind a stone wall stayed put (control, S1)",
             lambda p: _dist(p, WALLED) <= 2.5, "S1.walled.pos")
     R.check("ate_before_fire_duty", "urgently hungry colonist ate before fighting the home-area fire (S1)",
-            lambda f0, f1: f1 > f0 + 0.15, "t0.food", "S1.food")
+            lambda first, f0, f1: first is True and f1 > f0 + 0.15,
+            "hungry.ate_before_duty", "t0.food", "S1.food")
     return R.rows
 
 
 GOOD = {
     "t0.steps": 0,
     "t0.food": 0.08,
+    "hungry.ate_before_duty": True,
     "S1.steps": 1,
     "S1.stepper.pos": (11, 12),
     "S1.stepper.health": 1.0,

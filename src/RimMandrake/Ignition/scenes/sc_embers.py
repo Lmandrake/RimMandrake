@@ -309,8 +309,10 @@ def decide(readings):
             lambda e: any(t >= 0 for t in e), "dry.ember")
     R.check("bank_ember_first", "no direct spread lit the dry bank before its first ember lighting",
             lambda e, sp: all(t >= min(x for x in e if x >= 0) for t in sp if t >= 0), "dry.ember", "dry.spread")
-    R.check("ember_lit_needs_landing", "every ember-lit bank cell had a touch-down no earlier than its lighting",
-            lambda e, n, lt: all(c >= 1 and t >= x for x, c, t in zip(e, n, lt) if x >= 0),
+    # Later touchdowns overwrite the recorded tick. With one touchdown, it must be the ignition itself.
+    R.check("ember_lit_needs_landing", "an only touchdown coincides with ignition, and the latest cannot precede it",
+            lambda e, n, lt: all((c == 1 and t == x) or (c > 1 and t >= x)
+                                 for x, c, t in zip(e, n, lt) if x >= 0),
             "dry.ember", "dry.land", "dry.landtick")
     R.check("wet_unlit", "no cell of the wet bank lit", lambda l: all(t == -1 for t in l), "wet.lit")
     R.check("inert_unlit", "no fire stood on the bare inert band", lambda l: all(t == -1 for t in l), "inert.lit")

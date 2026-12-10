@@ -3,7 +3,7 @@ into a live fire on an ordered job foams a way through, does the job and comes b
 automatic foam off and still aim the sprayer by hand."
 
 Staged on ordinary Soil with no Pyrelands item: a colonist `carrier` starts at START, equips RM_IgnitionFirefoamSprayer,
-and is ordered to walk through a burning grass line across (10, 8) to GOAL (14, 8) and back to START (3, 8).
+and is ordered to walk through a burning grass line across (10, 8) to GOAL (15, 8) and back to START (3, 8). A granite enclosure prevents walking around the fire line.
 Rows:
   staged_equipped        carrier equipped RM_IgnitionFirefoamSprayer before entering the fire
   foamed_path            automatic foam fired (foamCastsStarted increased) and Filth_FireFoam landed on the fire line
@@ -22,12 +22,15 @@ import whole_reads as W  # noqa: E402
 
 BAR, SCENE, FEATURE = "foam_path_through_fire", "sc_foam_path_through_fire", "foamPathEnabled"
 STATION = dict(size=(20, 16), margin=4)
-VANILLA_VERIFIED = {"Colonist", "Soil", "Plant_Grass", "Fire", "Filth_FireFoam", "Steel", "Equip", "Goto", "Wait"}
+VANILLA_VERIFIED = {"Colonist", "Soil", "Plant_Grass", "Fire", "Filth_FireFoam", "Steel", "Equip", "Goto", "Wait", "Wall", "BlocksGranite"}
 START = (3, 8)
 SPRAYER = (4, 8)
 FIRE_LINE = [(10, 7), (10, 8), (10, 9)]
-GRASS = [(x, z) for x in range(8, 13) for z in range(6, 11)]
+GRASS = [(x, z) for x in range(8, 13) for z in range(7, 10)]
 GOAL = (15, 8)
+WALLS = [(x, z) for x in range(19) for z in range(6, 11)
+         if x in (0, 18) or z in (6, 10)]
+ARRIVAL_POLL, LEG_LIMIT = 30, 900
 
 
 def contract():
@@ -39,6 +42,7 @@ def stage_trial(s, rd):
     things = {
         "sprayer": dict(thing="RM_IgnitionFirefoamSprayer", at=SPRAYER),
         "goal_steel": dict(thing="Steel", at=GOAL),
+        "walls": dict(thing="Wall", stuff="BlocksGranite", at=WALLS),
         "grass": dict(thing="Plant_Grass", at=GRASS),
         "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=(10, 8)),
     }
@@ -56,18 +60,23 @@ def read_trial(s, rd):
         for cell in FIRE_LINE:
             b.place("Fire", rd.at(cell))
     K.play(s, 30)
-    s.act.job("carrier", "Goto", cell=rd.at(GOAL))
-    K.play(s, 900)
+    _walk_to(s, rd, "S1.pos", GOAL)
     rd.map_field("S1.casts", "foamCastsStarted")
     W.things(s, rd, "S1.foam", (10, 8), "Filth_FireFoam", 2)
-    rd.pos("S1.pos", "carrier")
     rd.shot("shot.S1", (0, 0, 20, 16), "foam_path_S1_crossed")
-    s.act.job("carrier", "Goto", cell=rd.at(START))
-    K.play(s, 900)
-    rd.pos("S2.pos", "carrier")
+    _walk_to(s, rd, "S2.pos", START)
     rd.read("S2.health", "carrier", "health.summaryHealth.SummaryHealthPercent")
     rd.shot("shot.S2", (0, 0, 20, 16), "foam_path_S2_returned")
     K.final_run(s, contract())
+
+
+def _walk_to(s, rd, key, destination):
+    s.act.job("carrier", "Goto", cell=rd.at(destination))
+    for _ in range(LEG_LIMIT // ARRIVAL_POLL):
+        K.play(s, ARRIVAL_POLL)
+        position = rd.pos(key, "carrier")
+        if position["state"] == K.OK and tuple(position["v"]) == destination:
+            break
 
 
 def collect(s, rd):
@@ -81,8 +90,8 @@ def decide(readings):
              lambda g: g == "RM_IgnitionFirefoamSprayer", "t0.gun")
     R.check("foamed_path", "automatic foam fired and Filth_FireFoam landed along the fire line (S1)",
             lambda c0, c1, foam: c1 > c0 and len(foam) >= 1, "t0.casts", "S1.casts", "S1.foam")
-    R.check("reached_and_returned", "carrier crossed past the fire line to GOAL (S1) and returned near START (S2)",
-            lambda p1, p2: p1[0] >= 13 and p2[0] <= 5, "S1.pos", "S2.pos")
+    R.check("reached_and_returned", "carrier crossed past the fire line to GOAL (S1) and returned to START (S2)",
+            lambda p1, p2: tuple(p1) == GOAL and tuple(p2) == START, "S1.pos", "S2.pos")
     R.check("unburned", "carrier returned unburned with full summary health (S2)",
             lambda h: h >= 0.99, "S2.health")
     return R.rows

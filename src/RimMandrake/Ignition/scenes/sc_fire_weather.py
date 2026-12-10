@@ -101,8 +101,11 @@ def _sample(s, rd, p, embers):
     rd.map_field(p + ".strength", "windStrength")
     rd.map_field(p + ".bearing", "windBearingDeg")
     rd.map_field(p + ".column", "columnStrength")
-    rd.map_field(p + ".colx", "columnX")
-    rd.map_field(p + ".colz", "columnZ")
+    for axis, field, origin in zip(("x", "z"), ("columnX", "columnZ"), rd.origin):
+        key = p + ".col" + axis
+        coordinate = rd.map_field(key, field)
+        if coordinate["state"] == K.OK:
+            rd.put(key, K.ok(coordinate["v"] - origin))
     for arm, cells in READERS.items():
         rd.cells("%s.%s.wx" % (p, arm), "cellWindX", cells)
         rd.cells("%s.%s.wz" % (p, arm), "cellWindZ", cells)

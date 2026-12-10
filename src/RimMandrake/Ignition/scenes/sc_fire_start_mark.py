@@ -35,7 +35,7 @@ def contract():
 
 
 def _read_mark(s, rd, tag, cell):
-    got = W.things(s, rd, "S1.marks_" + tag, cell, "RM_FireStartMark", 1)
+    got = W.things(s, rd, "S1.marks_" + tag, cell, "RM_FireStartMark")
     if got["state"] == K.OK and got["v"]:
         rd.read("S1.inspect_" + tag, got["v"][0], "inspectText")
     elif got["state"] == K.OK:

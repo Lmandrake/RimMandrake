@@ -165,6 +165,196 @@ class RangeTests(unittest.TestCase):
                           ("first", 7, (6, 8)), ("second", 8, (51, 62))], calls)
 
 
+class SceneEvidenceTests(unittest.TestCase):
+    def assert_row(self, scene, readings, row_id, expected):
+        row = next(row for row in scene.decide(readings) if row["id"] == row_id)
+        self.assertEqual(row["verdict"], expected, row["text"])
+
+    def test_storm_reads_unsampled_roof_corner(self):
+        from selftest_ignition_scenes import FakeSession, ORIGIN, S, _V
+        import common as K
+        import sc_ash_storm as storm
+
+        class RoofLeak(FakeSession):
+            def _answer(self, target, path):
+                if path == S.mp("ashDepth", (ORIGIN[0] + 8, ORIGIN[1] + 9)):
+                    return _V(0.4)
+                return super()._answer(target, path)
+
+        session = RoofLeak()
+        reader = K.Reader(session)
+        storm.collect(session, reader)
+        self.assert_row(storm, dict(storm.GOOD, **{"S2.roof": reader.r["S2.roof"]}), "roof_clear", "FAIL")
+
+    def test_blast_checks_animal_soot_before_the_blast(self):
+        from selftest_ignition_scenes import FakeSession, ORIGIN, S, _V
+        import common as K
+        import sc_blast as blast
+
+        class DirtyAnimal(FakeSession):
+            def _answer(self, target, path):
+                cell = tuple(a + b for a, b in zip(ORIGIN, blast.ANIMAL))
+                if path == S.mp("pawnSoot", cell):
+                    return _V(80000)
+                return super()._answer(target, path)
+
+        session = DirtyAnimal()
+        reader = K.Reader(session)
+        blast.collect(session, reader)
+        observations = dict(blast.GOOD, **{"pre.animal.soot": reader.r["pre.animal.soot"]})
+        self.assert_row(blast, observations, "staged_soot_clean", "INVALID")
+
+    def test_only_landing_cannot_follow_ember_ignition(self):
+        import sc_embers as embers
+
+        ticks = list(embers.GOOD["dry.landtick"])
+        ticks[3] = 5100
+        self.assert_row(embers, dict(embers.GOOD, **{"dry.landtick": ticks}), "ember_lit_needs_landing", "FAIL")
+        counts = list(embers.GOOD["dry.land"])
+        counts[3] = 2
+        self.assert_row(embers, dict(embers.GOOD, **{"dry.landtick": ticks, "dry.land": counts}),
+                        "ember_lit_needs_landing", "PASS")
+
+    def test_water_after_both_fires_are_out_does_not_explain_suppression(self):
+        import sc_fire_orders as orders
+
+        observations = dict(orders.GOOD, **{"w2.wa": 0, "w3.wa": 1})
+        self.assert_row(orders, observations, "grass_water_suppresses", "FAIL")
+
+    def test_meal_after_fire_duty_does_not_pass(self):
+        from selftest_ignition_scenes import FakeSession, S, _V
+        import common as K
+        import sc_fire_sense as sense
+
+        class MealOrder(FakeSession):
+            tick = 0
+
+            def run(self, until=None, **kwargs):
+                self.tick += until
+                return super().run(until=until, **kwargs)
+
+            def _answer(self, target, path):
+                if path == sense.FOOD:
+                    return _V(0.85 if self.tick >= 91 else 0.08)
+                if path == sense.JOB:
+                    if self.tick < 31:
+                        return _V("BeatFire" if self.duty_first else "Wait")
+                    return _V("Ingest" if self.tick < 106 else "BeatFire")
+                if target == "map" and path.startswith(S.mp("fireNow")):
+                    return _V(True)
+                return super()._answer(target, path)
+
+        for duty_first, expected in ((True, "FAIL"), (False, "PASS")):
+            with self.subTest(duty_first=duty_first):
+                session = MealOrder()
+                session.duty_first = duty_first
+                reader = K.Reader(session)
+                sense.collect(session, reader)
+                keys = ("hungry.ate_before_duty", "t0.food", "S1.food")
+                observations = dict(sense.GOOD, **{key: reader.r[key] for key in keys})
+                self.assert_row(sense, observations, "ate_before_fire_duty", expected)
+
+    def test_displaced_fire_start_mark_is_not_read(self):
+        from selftest_ignition_scenes import FakeSession, _V
+        import common as K
+        import sc_fire_start_mark as marks
+
+        class DisplacedMark(FakeSession):
+            def read_many(self, **kwargs):
+                x, z, w, h = kwargs["rect"]
+                mx, mz = reader.at((5, 6))
+                if x <= mx < x + w and z <= mz < z + h:
+                    marker = _V("RM_FireStartMark")
+                    marker.of = "thing:RM_FireStartMark101"
+                    return [marker]
+                return []
+
+            def read(self, target, path):
+                return _V("Lit by lightning")
+
+        session = DisplacedMark()
+        reader = K.Reader(session)
+        marks.stage_trial(session, reader)
+        marks._read_mark(session, reader, "L", marks.PATCHES["L"])
+        self.assert_row(marks, dict(marks.GOOD, **reader.r), "mark_lightning", "FAIL")
+
+    def test_column_over_offset_station_passes(self):
+        from selftest_ignition_scenes import FakeSession, ORIGIN, S, _V
+        import common as K
+        import sc_fire_weather as weather
+
+        class Column(FakeSession):
+            def _answer(self, target, path):
+                for field, coordinate in (("columnX", 112.5), ("columnZ", 104.25)):
+                    if path == S.mp(field):
+                        return _V(coordinate)
+                return super()._answer(target, path)
+
+        session = Column()
+        reader = K.Reader(session)
+        reader.origin = ORIGIN
+        weather._sample(session, reader, "hot1", False)
+        observations = dict(weather.GOOD, **{key: reader.r[key] for key in ("hot1.colx", "hot1.colz")})
+        self.assert_row(weather, observations, "column_coherent", "PASS")
+
+    def test_foam_needs_arrival_and_return_on_the_ordered_cells(self):
+        import sc_foam_path_through_fire as foam
+
+        observations = dict(foam.GOOD, **{"S1.pos": (13, 2), "S2.pos": (5, 2)})
+        self.assert_row(foam, observations, "reached_and_returned", "FAIL")
+
+    def test_incoming_coordinates_must_name_the_probe_edge_cell(self):
+        import sc_incoming_fire_upwind as incoming
+
+        observations = dict(incoming.GOOD, **{"S1.litZ": 94, "S1.warnZ": 94})
+        self.assert_row(incoming, observations, "upwind_east_wind", "FAIL")
+
+    def test_waiting_incoming_fire_must_leave_inner_downwind_fuel_unlit(self):
+        from selftest_ignition_scenes import FakeSession, ORIGIN, S, _V
+        import common as K
+        import sc_incoming_fire_upwind as incoming
+
+        class DownwindFire(FakeSession):
+            def _answer(self, target, path):
+                return _V(310 if path == S.mp("litTick", (ORIGIN[0] + 25, ORIGIN[1] + 10)) else -1)
+
+        session = DownwindFire()
+        reader = K.Reader(session)
+        incoming.collect(session, reader)
+        observations = dict(incoming.GOOD, **{"S1.B.east": reader.r["S1.B.east"]})
+        self.assert_row(incoming, observations, "blocked_upwind_waits", "FAIL")
+
+    def test_indoor_idle_shimmer_is_detected(self):
+        from selftest_ignition_scenes import FakeSession, ORIGIN, S, _V
+        import common as K
+        import sc_shimmer as shimmer
+
+        class IdleShimmer(FakeSession):
+            def _answer(self, target, path):
+                for app in ("idle_stove", "idle_smelter"):
+                    x, z = shimmer.CELLS[app]
+                    roof_at = (x - 1, z - 1)
+                    has_roof = any(spec.get("thing") == "RM_IgnitionFixture_RoofFiveSquare"
+                                   and spec.get("at") == roof_at for _, spec in self.specs.values())
+                    if path == S.mp("shimmer", (ORIGIN[0] + x, ORIGIN[1] + z)):
+                        return _V(0.3 if has_roof else 0.0)
+                return super()._answer(target, path)
+
+        session = IdleShimmer()
+        reader = K.Reader(session)
+        shimmer.collect(session, reader)
+        for app in ("idle_stove", "idle_smelter"):
+            key = "hot.%s.shimmer" % app
+            self.assert_row(shimmer, dict(shimmer.GOOD, **{key: reader.r[key]}), app + "_sharp", "FAIL")
+
+    def test_held_calm_cannot_keep_gust_lean_and_rotate(self):
+        import common as K
+        import sc_turning_wind as wind
+
+        observations = dict(wind.GOOD, **{"hold_calm.vane.lean": 0.9, "hold_calm.vane.facing": 220.0})
+        self.assertEqual(K.verdict_of(wind.decide(observations)), "FAIL")
+
+
 class RetiredSmokeCounterTests(unittest.TestCase):
     ASSEMBLY = "RimMandrakeExplosiveKnockback"
 
