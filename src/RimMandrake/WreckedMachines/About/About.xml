@@ -8,12 +8,11 @@
   </supportedVersions>
   <description>Ancient wreckage.
 
-Ancient machines do not fail politely. They are found where they died — split open, scavenged, corroded, half-buried in their own slag — and some of them are still, faintly, working. Ancient technology is robust: it does not stop, it sags. A wrecked power cell still trickles current. Bring one home, study it, and build it back up one grade at a time.
+Ancient machines do not fail politely. They are found where they died — split open, scavenged, corroded, half-buried in their own slag — and some of them are still, faintly, working. Ancient technology is robust: it does not stop, it sags. Bring one home, study it, and build it back up one grade at a time.
 
 Every treated machine sits on one ladder of grades:
 
-  WRECKED      Dead, or nearly. Inert — except that a wrecked power source
-               still trickles a faint current.
+  WRECKED      Dead. Inert: it does no work and gives no power.
   KLUDGED      Works, badly, visibly bodged. About a fifth of the original.
   REFURBISHED  The ceiling you normally reach: three-quarters of the original,
                and still visibly a kludge. Needs scarce ancient components.

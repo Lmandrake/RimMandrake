@@ -184,10 +184,11 @@ namespace RimMandrake.WreckedMachines.SelfTest
                         float? prev = null;
                         for (int g = 0; g < 4; g++)
                         {
-                            float? o = RM_WreckedMachinesKernel.ScaledPowerOutput(orig, RM_WreckedMachinesKernel.RatioFor(g, l));
+                            float? o = RM_WreckedMachinesKernel.ScaledPowerOutput(orig, g, RM_WreckedMachinesKernel.RatioFor(g, l));
                             if (orig >= 0f) { Check(o == null, "a consumer's draw was rewritten"); continue; }
                             Producers++;
                             Check(o != null, "a producer was left unscaled");
+                            if (g == RM_WreckedMachinesKernel.Wrecked) { Check(o.Value == 0f, $"a Wrecked producer gives {o} W, not nothing (levels_of_function: a Wrecked machine does no work)"); prev = o; continue; }
                             Check(o.Value <= 0f && o.Value >= orig - 1e-3f, $"salvaged output {o} outside [original {orig}, 0]: a bodge out-produces the original");
                             Check(Math.Abs(o.Value - orig * RM_WreckedMachinesKernel.RatioFor(g, l)) <= 1e-3f + Math.Abs(orig) * 1e-5f, $"salvaged output {o} is not original {orig} x ratio {RM_WreckedMachinesKernel.RatioFor(g, l)}");
                             if (g < 3) Check(Math.Abs(o.Value) <= Math.Abs(orig) * 0.951f + 1e-3f, "a salvaged grade matches or nears the original");

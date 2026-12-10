@@ -68,10 +68,12 @@ namespace RimMandrake.WreckedMachines
             return Math.Min(grade - 1, stageCount - 1);
         }
 
-        /// <summary>A salvaged power producer's output: the original's (negative) draw times the ratio. A consumer or an unpowered original is left alone (null).</summary>
-        public static float? ScaledPowerOutput(float originalBase, float ratio)
+        /// <summary>A salvaged power producer's output: the original's (negative) draw times the ratio; a Wrecked machine does no work, so its output is 0
+        /// whatever the ratio. A consumer or an unpowered original is left alone (null).</summary>
+        public static float? ScaledPowerOutput(float originalBase, int grade, float ratio)
         {
             if (originalBase >= 0f) return null;
+            if (grade == Wrecked) return 0f;
             return originalBase * ratio;
         }
 

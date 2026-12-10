@@ -178,7 +178,7 @@ namespace RimMandrake.WreckedMachines
             {
                 WreckedMachineGrade ext = d.GetModExtension<WreckedMachineGrade>();
                 if (ext == null || ext.original == null || ext.grade == MachineGrade.Original) continue;
-                ScalePowerOutput(d, ext.original, WreckedMachineGrade.RatioFor(ext.grade));
+                ScalePowerOutput(d, ext.original, (int)ext.grade, WreckedMachineGrade.RatioFor(ext.grade));
             }
 
             if (SalvagedSoothe != null && VanillaSoothe != null && VanillaSoothe.stages.Count > 0)
@@ -194,14 +194,14 @@ namespace RimMandrake.WreckedMachines
         // Only power PRODUCERS scale (a negative basePowerConsumption): a
         // salvaged generator yields its ratio of the original's output. A
         // consumer keeps its own draw, because a bodge is not more efficient.
-        private static void ScalePowerOutput(ThingDef def, ThingDef original, float ratio)
+        private static void ScalePowerOutput(ThingDef def, ThingDef original, int grade, float ratio)
         {
             if (BasePowerField == null) return;
             CompProperties_Power mine = def.GetCompProperties<CompProperties_Power>();
             CompProperties_Power theirs = original.GetCompProperties<CompProperties_Power>();
             if (mine == null || theirs == null) return;
             float originalBase = (float)BasePowerField.GetValue(theirs);
-            float? scaled = RM_WreckedMachinesKernel.ScaledPowerOutput(originalBase, ratio);
+            float? scaled = RM_WreckedMachinesKernel.ScaledPowerOutput(originalBase, grade, ratio);
             if (scaled == null) return;
             BasePowerField.SetValue(mine, scaled.Value);
         }

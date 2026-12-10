@@ -214,3 +214,12 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-11-27 5:35 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** nothing: every Stage 3 exit test passes (2026-12-05 10:16 PM PST); the Conductor or the tick moves the stage
 - Record: `version/stage_record.json`.
+
+### 2026-12-10, three blind-round bar texts repaired on the Conductor's act
+
+- Authority: `CONDUCTOR:1796913835462511749`, per-ruling `RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`, on `RIMMANDRAKE_REPAIR_WRECKEDMACHINES_BARS_THAT_CONTRADICT_OTHERS`; the Conductor's decision, not the user's word. The inventory lines describe the build before this design; the design bars state version 0.1.0. No bar is loosened.
+- Evidence: the last record of `version/judge_looks/verdicts.jsonl`, `LOOK-WreckedMachines-blind_round-1-2a0c3b`, BAR FLAWED, CALIBRATED. Its planted faults P1, P3, P5 and P9 were caught; the checks stand unchanged.
+- `levels_of_function` ("A Wrecked machine does no work") stands. The kernel gives a Wrecked power producer 0 W (`ScaledPowerOutput` takes the grade; fuzz case first, red then green), and `inv_power_cell_line` loses "still trickles a faint current". The mod's About text lost the same claim. The wreck def already had no power comp, so the game never gave a wreck current: only the kernel's arithmetic did.
+- `tree.json` is not touched: its `levels_of_function` intent still says "In the built mod the power-cell wreck gives a faint current and the Refurbished smelter lacks one of the smelter's jobs", a statement of the build as the design found it; a change to `tree.json` would void the Stage 4 exam, which is frozen against the tree, for a sentence that is no bar.
+- `inv_smelter_line`: "five recipes" becomes "every recipe of the machine"; the Architect-menu claim is deleted. `inv_distillation_module`: no ship in its text, top repaired grade named Refurbished.
+- Lost: the faint current of a wrecked power cell in the game. Undo: revert the repair commit, rebuild and re-pin.

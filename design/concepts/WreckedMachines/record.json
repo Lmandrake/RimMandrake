@@ -1199,6 +1199,18 @@
     "design/concepts/WreckedMachines/scenes.json"
    ],
    "what": "Stage 4 after the coverage judge's repair of scenes.json: the exam of d_stage4_exam stands, and no scenario was retaken. The coverage judge changed scenes.json only; the tree is still 480772ae49ee and the sheet is still 54d5b95f8740, the hashes on which the exam was held. Run rm-role-designer-1795781357 ran `exam_retake.py plan`, which answered NONE_TOUCHED: nothing that any of the 20 scenarios read changed. The run then ran `exam_retake.py carry` on an empty answer file, which restamped exam.json and carried all 20 answers, each marked with the exam that it came from, and `exam_retake.py record`, which wrote the read map again (20 scenarios over 12 bars). No Examiner, Challenger, Reader or control Reader ran, and none was owed: a Reader sees the sheet, the tree and the scenario text, and never scenes.json. The score is unchanged: 20 of 20, no accept where a core bar rejects, no Challenger miss, and the control still misses e13 on the copy without wrecks_join_lines. No bar, rule, scene or sheet line changed in this run."
+  },
+  {
+   "date": "2026-12-10",
+   "id": "d_blind_round_bar_text_repair",
+   "kind": "call",
+   "speaker": "conductor",
+   "source": [
+    "CONDUCTOR:1796913835462511749"
+   ],
+   "what": "Conductor act on RIMMANDRAKE_REPAIR_WRECKEDMACHINES_BARS_THAT_CONTRADICT_OTHERS after the blind-round look LOOK-WreckedMachines-blind_round-1-2a0c3b read BAR FLAWED: the inventory lines describe the build before this design; the design bars state version 0.1.0, and no bar is loosened. levels_of_function stands as written, so a wrecked power cell gives no power: the kernel gives a Wrecked producer 0 W, and inv_power_cell_line loses 'still trickles a faint current'. The Refurbished smelter has every recipe of the machine, with no count in its bar, and inv_smelter_line no longer says that the wreck can be built from the Architect menu. inv_distillation_module names no ship in its text and calls its top repaired grade Refurbished.",
+   "lost": "The faint current of a wrecked power cell in the game.",
+   "undo": "Revert the repair commit, rebuild the DLL and re-pin the locked files."
   }
  ],
  "failure_modes": [
@@ -1242,7 +1254,7 @@
     "ITEM:WRECKEDMACHINES_COVERAGE_GAPS_1",
     "ITEM:MODCHECK_DONOR_ENVIRONMENTS_1"
    ],
-   "what": "The automated smelter, the one factory machine treated: a dead wreck (inert, no comps, can be taken apart), a kludged smelter that runs three of the donor's six recipes, breaks down twice as often and cannot be overclocked, a refurbished one with five recipes that costs an Ancient Component and the restoration research, and the original-grade one that matches the donor machine. The mod ships its own art for three states in four facings; the refurbished grade borrows the original grade's picture. Today the wreck can also be built from the Architect menu for 30 steel, which its own def calls a testing affordance to be gone before ship."
+   "what": "The automated smelter, the one factory machine treated: a dead wreck (inert, no comps, can be taken apart), a kludged smelter that runs three of the donor's six recipes, breaks down twice as often and cannot be overclocked, a refurbished one with every recipe of the machine that costs an Ancient Component and the restoration research, and the original-grade one that matches the donor machine. The mod ships its own art for three states in four facings; the refurbished grade borrows the original grade's picture."
   },
   {
    "id": "inv_power_cell_line",
@@ -1252,7 +1264,7 @@
     "src/RimMandrake/WreckedMachines/Source/WreckedMachinesLadder.cs"
    ],
    "proof": "missing",
-   "proof_note": "The defs resolved on a load 2026-10-09; the cell was never seen giving power, being built over, or being moved. validation.py has a ratio-of-two-reads row for the wreck's trickle that has not passed live.",
+   "proof_note": "The defs resolved on a load 2026-10-09; the cell was never seen giving power, being built over, or being moved. validation.py has live checks that the wreck gives no power, which have not passed live.",
    "scope": "approved",
    "source": [
     "OWNER:1795749443608988682",
@@ -1260,7 +1272,7 @@
     "OWNER:1795749512608610645",
     "ITEM:RAKATAN_ARCHOTECH_MACHINES_1"
    ],
-   "what": "A salvaged vanometric power cell in three grades that can be carried and reinstalled: the wreck still trickles a faint current and glows, the kludged and refurbished grades give a growing share of the vanilla cell's output for nothing. The share follows the ratio settings and is recomputed from the vanilla def. There is no original grade for it. All three grades use the vanilla cell's picture."
+   "what": "A salvaged vanometric power cell in three grades that can be carried and reinstalled: the wreck gives no power and shows only a faint indicator glow, the kludged and refurbished grades give a growing share of the vanilla cell's output for nothing. The share follows the ratio settings and is recomputed from the vanilla def. There is no original grade for it. All three grades use the vanilla cell's picture."
   },
   {
    "id": "inv_emanator_line",
@@ -1417,7 +1429,7 @@
     "ITEM:WRECKED_DISTILLATION_MODULE_1",
     "OWNER:1795755673273656447"
    ],
-   "what": "A water distillation machine in the wreck grammar, present only with FlowWorks: a wreck, a kludged module and a 'repaired' one that turn any distillable liquid into fresh water at a rate per grade and refuse tar, oil, fuel and slime. Its text says it is 'the ship's', and its top grade is named Repaired. It uses tinted vanilla pictures; three sprites for it sit unused in the mod's Textures folder."
+   "what": "A water distillation machine in the wreck grammar, present only with FlowWorks: a wreck, a kludged module and a Refurbished one that turn any distillable liquid into fresh water at a rate per grade and refuse tar, oil, fuel and slime. Its text names no ship, and its top repaired grade is named Refurbished. It uses tinted vanilla pictures; three sprites for it sit unused in the mod's Textures folder."
   },
   {
    "id": "inv_wreck_found_in_world",
