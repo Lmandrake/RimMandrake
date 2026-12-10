@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""live_retired_mutator_ports.py - DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME A1/A2, on the RUNNING game.
+"""live_retired_mutator_ports.py - RIMMANDRAKE_PROVE_DONOR_MUTATOR_PORTS_LOAD_IN_RUNNING_GAME, on the RUNNING game.
+
+It replaces the A1/A2 criteria of DONOR_MUTATORS_MIGRATE_TWENTY_TWO_CAME_HOME (superseded).
 
 The need: our own defs replace the retired donors' world-tile mutators and landmarks, and they load in game. The list
 of ports is design/RimMandrake/retired_mutators_port_map.json (every entry with a "new" name; dropped and
@@ -9,13 +11,16 @@ What it reads (the running game; ModsConfig names only the next load):
   L1 jawa/mod_inventory holds every package that ships a port: mandrake.rm.biomes (EnvironmentalHazards, TheRot,
      TheSump and Pyrelands are composed into it and then have no package id of their own) and
      mandrake.rsw.swbestiary (Sarlacc); else exit 2 (COULD NOT LOOK).
-  L2 jawa/get_defs resolves every port as its own type (TileMutatorDef/<new>, LandmarkDef/<new>). A vanilla control
-     (TileMutatorDef/Caves) must resolve too, or the instrument is blind.
+  L2 jawa/get_defs resolves every port as its own type (TileMutatorDef/<new>, LandmarkDef/<new>), matched Type/name:
+     three names are both a mutator and a landmark. A vanilla control (TileMutatorDef/Caves) must resolve too, or the
+     instrument is blind.
   L3 the game's Player.log holds no "Config error in <port>" line (a literal search per port name).
 Not read: a generated map on a vent or tar tile. The vent ports reuse vanilla's vent layout and vanilla game
 conditions (port map "how"), so a port that resolves with no config error places what vanilla places; a map scene
 would test vanilla (cheaper_why).
-Exit 0 = holds, 1 = a reading refutes it, 2 = no reading. Run under python.exe with RM_DATA_ROOT set.
+Exit 0 = holds, 1 = a reading refutes it, 2 = no reading (an unreachable bridge included: under WSL python3 the
+bridge on Windows loopback has no route). Run under python.exe with RM_DATA_ROOT set.
+Test: selftest_live_retired_mutator_ports.py (a fake bridge).
 """
 import json, os, sys
 
