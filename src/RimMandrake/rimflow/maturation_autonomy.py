@@ -297,6 +297,25 @@ def designer_unit(mod, tail=600):
     return other
 
 
+def designer_hold(mod):
+    """-> why a Designer run-now asked for this concept is held, or None: a Designer role's Dispatcher state carries a
+    standing Codex hold (role_launch.codex_stop) and the concept is its pending or queued request. An unreadable state
+    names no wait, so the stall reading stands."""
+    try:
+        import doorbell
+        with open(os.path.join(doorbell.state_dir(), "state.json"), encoding="utf-8") as f:
+            roles = json.load(f)["roles"]
+        for name in DESIGNER_ROLES:
+            rs = roles.get(name) or {}
+            stop = rs.get("codex_stop")
+            asked = [rs.get("run_now")] + list(rs.get("run_now_queue") or [])
+            if stop and any(os.path.basename(str((a or {}).get("concept") or "")) == mod for a in asked):
+                return "Codex room for its queued %s run (%s)" % (name, stop[1])
+    except (OSError, ImportError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        return None
+    return None
+
+
 def designer_chain(mod, now, raw=False):
     """-> (chained runs on this concept today, chain_max_per_day) from the Dispatcher's state and schedule, through the
     control store (`pipe set|limit <Mod> chain_runs_day`, as role_launch.chain_cap reads them), or None when either
@@ -1092,7 +1111,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
             row.update(decision="seed_refused", why="its stage record could not be seeded: %s" % st["seed_refused"][mod])
         else:
             _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx.get("designer_unit", designer_unit),
-                   fx.get("designer_chain", lambda m: designer_chain(m, now)), now=now, fx_evidence=evidence,
+                   fx.get("designer_chain", lambda m: designer_chain(m, now)), now=now,
+                   fx_dhold=fx.get("designer_hold", designer_hold), fx_evidence=evidence,
                    fx_exam=fx.get("exam_gate", lambda m: exam_gate(root, m)), endings=endings, fx_version_bugs=vbugs,
                    fx_walk_owed=fx.get("walk_owed"), fx_walk_game=fx.get("walk_game"),
                    fx_signed=fx.get("coverage_signed"), fx_ticket_runs=fx.get("ticket_runs", ticket_runs),
@@ -1827,7 +1847,7 @@ def _fix_chain_ended(f):
 def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=designer_unit, fx_dchain=None, now=None,
            fx_evidence=None, fx_exam=None, endings=None, fx_version_bugs=None, fx_walk_owed=None, fx_walk_game=None,
            fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None, fx_plan=None,
-           fx_from_game=None):
+           fx_from_game=None, fx_dhold=None):
     mod, dec, stage = row["mod"], row.get("decision"), row.get("stage")
     if stage == "passed":
         row.update(decision="rested", why=RESTED)
@@ -1898,7 +1918,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         return
     if stage in (UNM, "designer", "intake") or stage is None:
         _designer_lane(row, mod, ver, dst, locked, fx_dunit, fx_dchain, evidence=fx_evidence, exam=fx_exam,
-                       root=root)
+                       root=root, dhold=fx_dhold)
         return
     if stage in ("preflight", "pre_human") and dec == "not_offline":
         live = [u for u in f.get("live_units") or [] if u]
@@ -2291,7 +2311,7 @@ def card_and_land(root, mod, card, to, why, now=None, land=None, advance=None, s
 
 
 def _designer_lane(row, mod, ver, dst, locked, dunit=designer_unit, dchain=None, evidence=None, exam=None,
-                   root=None):
+                   root=None, dhold=None):
     if dst is None:
         row.update(decision="designer_unreadable", why="design/concepts/%s/stage.json cannot be read" % mod)
         return
@@ -2364,8 +2384,10 @@ def _designer_lane(row, mod, ver, dst, locked, dunit=designer_unit, dchain=None,
                        why="a new concept at stage 0: no run has opened it, and the Dispatcher's sweep never starts one; "
                            "its first run is a hand run-now once its readiness list reads READY")
             return
-        row.update(decision="designer_wait", waits_on=unit,
+        held = None if unit or dhold is None else dhold(mod)
+        row.update(decision="designer_wait", waits_on=unit or held,
                    why="the Designer stands at stage %s (%s): %s" % (stg, stt, "its run %s is live" % unit if unit else
+                       "it waits for %s" % held if held else
                        "the Dispatcher's Designer launcher runs it (no Designer run live now)"))
 
 

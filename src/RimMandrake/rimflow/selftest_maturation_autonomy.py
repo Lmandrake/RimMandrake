@@ -119,7 +119,8 @@ class World:
                 "launch": launch, "launch_brief": launch_brief, "known": lambda: set(),
                 "open_items": lambda ids: self.items.get(ids[0], []) if self.items is not None else None,
                 "designer_state": lambda m: self.dstate.get(m), "designer_unit": lambda m: self.dunits.get(m),
-                "designer_chain": lambda m: self.dchain.get(m), "version_locked": lambda m: self.locked,
+                "designer_chain": lambda m: self.dchain.get(m), "designer_hold": lambda m: None,
+                "version_locked": lambda m: self.locked,
                 "version_evidence": lambda m: self.evidence.get(m, []), "autolock": autolock, "autocard": autocard, "autoexit": autoexit,
                 # every card before the walk brief reads complete unless a check plants otherwise (report_cards.py)
                 "cards_states": lambda m: self.card_states.get(m) or {c: ("complete", "") for c in (
@@ -150,6 +151,50 @@ def fresh_state():
 GIT_LOCK = ("refused: X is not on origin/main; publish infrastructure/state/ledger/events/RUNNER.jsonl first")
 FILED_LOCK = ("publish: add failed (the lines stay in the working tree; the next ingest retries): fatal: Unable to "
               "create '/home/mandrake/rm/dispatch/.git/index.lock': File exists.")
+
+
+def designer_hold_checks():
+    """A Designer run-now held because Codex is at its limit is a named wait, not a stall (measured 2026-12-09 9:38 PM
+    PST: Cauldron read 'waiting on nothing running (designer_wait)' for 70 min and MATURATION_STALLED rang)."""
+    import maturation_autonomy as A
+    hold = getattr(A, "designer_hold", None)
+    ok(callable(hold), "codex hold: maturation_autonomy reads the Dispatcher's Codex hold (designer_hold)")
+    if not callable(hold):
+        return
+    d = tempfile.mkdtemp()
+    old = os.environ.get("RM_DISPATCHER_STATE")
+    os.environ["RM_DISPATCHER_STATE"] = d
+    try:
+        def state(**rs):
+            with open(os.path.join(d, "state.json"), "w") as f:
+                json.dump({"roles": {"DesignerCodex": rs}}, f)
+        ready = {"status": "ready", "stage": 4, "results": [{}], "history": [{"what": "open"}]}
+
+        def row():
+            r = {"mod": "Cauldron", "stage": "designer"}
+            A._designer_lane(r, "Cauldron", "0.1.0", ready, lambda m: False, dunit=lambda m: None, dhold=hold)
+            A._klass(CFG, {"klass_since": {"k": "wait", "d": "designer_wait", "w": False, "at": CLOCK - 3600}}, r, CLOCK,
+                     {})
+            return r
+        asked = {"run_now": {"concept": "/x/design/concepts/FeverWood"},
+                 "run_now_queue": [{"concept": "/x/design/concepts/Cauldron"}]}
+        state(codex_stop=["k", "Codex at its usage limit"], **asked)
+        r = row()
+        ok("usage limit" in str(r.get("waits_on")) and not r.get("stalled"),
+           "codex hold: a queued run-now behind the hold waits on Codex by name (read %s)" % r.get("status"))
+        state(**asked)
+        ok(row().get("stalled"), "codex hold: a queued run-now with no hold standing still reads stalled")
+        state(codex_stop=["k", "Codex at its usage limit"], run_now_queue=[])
+        ok(row().get("stalled"), "codex hold: a hold names no wait for a concept nobody asked to run")
+        with open(os.path.join(d, "state.json"), "w") as f:
+            f.write("{")
+        ok(row().get("stalled"), "codex hold: an unreadable Dispatcher state names no wait")
+    finally:
+        if old is None:
+            os.environ.pop("RM_DISPATCHER_STATE", None)
+        else:
+            os.environ["RM_DISPATCHER_STATE"] = old
+        shutil.rmtree(d, ignore_errors=True)
 
 
 def live_steward_checks(root):
@@ -1227,6 +1272,7 @@ def main():
         rearrival_checks(root)
         preflight_unit_checks(root)
         designer_lock_checks(root)
+        designer_hold_checks()
         launch_retry_checks(root)
         live_steward_checks(root)
         polish_checks()
