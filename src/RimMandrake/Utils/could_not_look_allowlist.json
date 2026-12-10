@@ -128,6 +128,7 @@
   "src/RimMandrake/rimflow/designer_stage.py::entry_point_exists::except-returns-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::epoch::except-returns-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::his_word_since_park::or-empty": 1,
+  "src/RimMandrake/rimflow/designer_stage.py::hold_lift_at::except-returns-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::input_hash::except-returns-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::land_state::or-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::loop_spend::or-empty": 1,
@@ -142,6 +143,7 @@
   "src/RimMandrake/rimflow/designer_stage.py::related_titles::or-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::reopen_if_stale::or-empty": 2,
   "src/RimMandrake/rimflow/designer_stage.py::repin::or-empty": 1,
+  "src/RimMandrake/rimflow/designer_stage.py::repin_exam_repair::except-returns-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::repin_sources::or-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::result_errors::or-empty": 1,
   "src/RimMandrake/rimflow/designer_stage.py::sha_file::except-returns-empty": 1,
@@ -811,6 +813,9 @@
   "src/RimMandrake/rimflow/designer_stage.py::his_word_since_park::or-empty": [
    "RARE (design/specs/2026-11-19-designer-stage-reads/boundary.md an-off-format-stage-timestamp): a park with no readable time counts every word of his; measured 0 of 527 off-format"
   ],
+  "src/RimMandrake/rimflow/designer_stage.py::hold_lift_at::except-returns-empty": [
+   "NOT A COLLAPSE: None means no hold lift is read when the control store cannot be read, so the loop's counts run on from before the hold (the stricter reading; design/specs/2026-12-10-designer-loop-brakes/boundary.md an-unreadable-control-store)"
+  ],
   "src/RimMandrake/rimflow/designer_stage.py::input_hash::except-returns-empty": [
    "NOT A COLLAPSE: no tree.json is None, absent; one that does not parse is hashed as bytes"
   ],
@@ -858,6 +863,9 @@
   ],
   "src/RimMandrake/rimflow/designer_stage.py::repin::or-empty": [
    "NOT A COLLAPSE: read_json: an absent VERSION.json refuses 'not locked'; unparseable raises"
+  ],
+  "src/RimMandrake/rimflow/designer_stage.py::repin_exam_repair::except-returns-empty": [
+   "NOT A COLLAPSE: [] means nothing is re-pinned when exam.json cannot be parsed, so stage 3 stays stale and the next open reopens stage 3 (the stricter reading; design/specs/2026-12-10-exam-repair-repins-stage-three/boundary.md)"
   ],
   "src/RimMandrake/rimflow/designer_stage.py::repin_sources::or-empty": [
    "NOT A COLLAPSE: read_json: an absent VERSION.json refuses 'not locked'; unparseable raises"

@@ -249,6 +249,11 @@ def t_a_builder_run_holding_a_game_holds_back_the_lane():
     check(got.get("checks") == {"a": ["ca"], "b": ["cb"]} and "unreadable" in str(got.get("builder_pass_unread")),
           "builder-run-holds-back-the-lane: a lock that could not be read sends as before and says so (%s)" % (
               got.get("builder_pass_unread"),))
+    long_cause = "the lock is unreadable: " + ("x" * 200) + " TAIL_MARKER"
+    got = read(runs(), [{"game": "a", "state": "UNKNOWN", "code": 2, "cause": long_cause}])
+    check(got.get("builder_pass_unread") == long_cause,
+          "builder-run-holds-back-the-lane: a long lock cause is kept whole with no 160-char cut (%s)" % (
+              got.get("builder_pass_unread"),))
 
 
 # ------------------------------------------------------------------------------------------------ the ops_watch side

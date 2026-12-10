@@ -877,7 +877,10 @@ def hold_lift(st, d=None):
     of the coverage stop restarts there: a verdict from before it judged a design the loop no longer runs on (Cauldron
     2026-12-10: two not_covered of 2026-11-16 stopped the first stage-5 run after his lift, on a tree, sheet and scenes
     that stages 3 and 4 had just redone)."""
-    mod = st.get("mod") or (DS.concept_of(st, d) or {}).get("mod")
+    mod = st.get("mod")
+    if not mod:
+        c = DS.concept_of(st, d)
+        mod = c.get("mod") if isinstance(c, dict) else None
     return DS.hold_lift_at(dict(st, mod=mod)) if mod else None
 
 
@@ -885,14 +888,28 @@ def after_lift(rs, lift):
     """-> the rounds of rs after the lift (a round of unknown time is kept: counted, the stricter reading)."""
     if lift is None:
         return list(rs)
-    return [r for r in rs if not r.get("at") or (DS.epoch(str(r["at"])) or 0) > lift]
+    out = []
+    for r in rs:
+        t = DS.epoch(str(r["at"])) if r.get("at") else None
+        if t is None or t > lift:
+            out.append(r)
+    return out
 
 
 def releases(st, lift=None):
     """-> the coverage_releases that still stand as releases: those given after his latest hold lift (a release
     before it granted a look in a count the lift ended)."""
-    return [x for x in st.get("coverage_releases") or [] if isinstance(x, dict)
-            and (lift is None or (DS.epoch(str(x.get("at") or "")) or 0) > lift)]
+    out = []
+    for x in st.get("coverage_releases") or []:
+        if not isinstance(x, dict):
+            continue
+        if lift is None:
+            out.append(x)
+        else:
+            t = DS.epoch(str(x.get("at") or ""))
+            if t is not None and t > lift:
+                out.append(x)
+    return out
 
 
 def look_balance(st, d=None, rs=None, mod=None):

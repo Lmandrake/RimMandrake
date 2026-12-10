@@ -2743,7 +2743,12 @@ def loop_placeholders(st):
     start = loop_start(st)
     if start is None:
         return 0
-    return sum(1 for c in placeholder_charges(st) if (epoch(c.get("at")) or 0) >= start)
+    n = 0
+    for c in placeholder_charges(st):
+        t = epoch(c.get("at"))
+        if t is not None and t >= start:
+            n += 1
+    return n
 
 
 def loop_ceiling(st):
@@ -2886,7 +2891,8 @@ def lift_park(st, d, repo=REPO):
                           "%Y-%m-%dT%H:%M:%SZ")}
     if not isinstance(st.get("park"), dict) or standing_park(st, d, repo):
         return False
-    his_t, cond_t = answers_by_who(st, d, repo, epoch(st["park"].get("at")) or 0)
+    park_at = epoch(st["park"].get("at"))
+    his_t, cond_t = answers_by_who(st, d, repo, 0 if park_at is None else park_at)
     park = dict(st.pop("park"), lifted_at=now_iso())
     if his_t or cond_t:
         st["loop_since"] = park["lifted_at"]

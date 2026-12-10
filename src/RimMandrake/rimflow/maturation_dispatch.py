@@ -8086,7 +8086,7 @@ def builder_pass_units(st, mod, locks):
         return [], None
     bad = [l for l in locks or [] if not isinstance(l, dict) or l.get("state") == "UNKNOWN" or l.get("code") == 2]
     if bad:
-        return [], "; ".join(str(l.get("cause") or l.get("state") or l)[:160] for l in bad if isinstance(l, dict)) or "a lock is unreadable"
+        return [], "; ".join(str(l.get("cause") or l.get("state") or l) for l in bad if isinstance(l, dict)) or "a lock is unreadable"
     held = {l.get("role_unit") for l in locks or [] if l.get("state") == "HELD" and l.get("role_unit")}
     return sorted(r["unit"] for r in runs if r["unit"] in held), None
 

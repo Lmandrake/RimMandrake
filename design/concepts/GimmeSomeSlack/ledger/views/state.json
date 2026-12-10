@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "9d54c918301c1284dcb029f58c0f39aef9ca1e6e44495f1598d522e2034c731b",
+  "body_sha256": "9f03f19c8fc8d7935ddfb4d5e0ec012cf78eeb39acf5044e538460289f7756ac",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -11,7 +11,7 @@
    "HOLDER.run-1796128315": 3454,
    "HOLDER.run-1796569030": 830,
    "HOLDER.run-1796605750": 849,
-   "HOLDER.run-1796893471": 1643,
+   "HOLDER.run-1796893471": 7988,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1007,10 +1007,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1796893471",
-   "done": "Visit 1 (0.4.0) on ArchSmall: 35 rows; 20 checks PASS incl. gravship set and shock floor after two harness repairs; D2 hunt opened; open lines in visit_1/SUMMARY.md",
-   "next": "Work the open lines of visit_1/SUMMARY.md: drip_verdict repair, zap scene on a live wire, the four unrun checks, then walk save and Exit block",
-   "ruled_out": "insects were not why nobody boarded the gravship: a 5000-tick order outran the 60 s bridge limit; SF1/ZB1 FAILs were a refused spawn call, not the mod",
-   "ts": "2026-12-10T10:02:17Z"
+   "done": "visit 1 cont. 2, ArchSmall: 231/234 stage-6 checks PASS; scene repairs 1b379d5703, 0be66767af, 07f640de44, reader 93dcf7c16e; removal PASS; 18 runs classed; walk save GSS_040_WALK_REBUILT_20261210_070921; early-look save; Exit block exit_met false (SUMMARY.md)",
+   "next": "Judge the two map looks and the 25 owed repaired_check looks once Archmagi has a free Claude slot; give sc_look_menu_icons a judge route",
+   "ruled_out": "FW 51.2 deg kink is the Python port (C# reads 47.0); el6 pond miss is the one-row strip; ArchSmall cord-texture zero had no walk save loaded",
+   "ts": "2026-12-10T15:15:59Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1214,7 +1214,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 769,
+  "events": 787,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3722,7 +3722,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-10T10:02:17Z",
+   "last": "2026-12-10T15:15:59Z",
    "lease": "run-1796893471",
    "released": false,
    "token": 14

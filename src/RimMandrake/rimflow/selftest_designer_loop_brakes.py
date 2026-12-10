@@ -170,6 +170,13 @@ def t_hold_lift_restarts_refusal_strikes(base):
         for k in range(CJ.CS.setting("coverage.faults"))]
     check("hold-lift-restarts-refusal-strikes: pre-lift system faults do not stop judging after the lift",
           CJ.stop_reason(st_fault, d) is None, CJ.stop_reason(st_fault, d))
+    # a round with an unparseable timestamp has unknown time and stays counted (stricter reading); a pre-lift round drops
+    kept = CJ.after_lift([
+        {"judge": "j-old", "at": "2026-11-16T14:00:00Z"},
+        {"judge": "j-bad", "at": "not-a-timestamp"},
+        {"judge": "j-new", "at": "2026-12-10T10:00:00Z"}], epoch(LIFT))
+    check("hold-lift-restarts-refusal-strikes: after_lift keeps an unparseable timestamp (unknown time) and drops pre-lift",
+          [r["judge"] for r in kept] == ["j-bad", "j-new"], kept)
 
 
 def owner_event(root, **kw):
