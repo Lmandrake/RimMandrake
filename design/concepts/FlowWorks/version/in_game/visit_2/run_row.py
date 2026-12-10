@@ -81,7 +81,7 @@ def main(argv):
     verdict = {0: "PASS", 1: "FAIL"}.get(rc, "UNMEASURED")
     # a scene-library check (`scene.py accept`) exits 0 on a scene that fails: its verdict is the printed Verdict line
     scene_outcome = re.findall(r"^Verdict\(outcome='([A-Z ]+)'", text, re.M)
-    if "scene.py" in " ".join(cmd) and " accept " in " ".join(cmd):
+    if rc != "timeout" and "scene.py" in " ".join(cmd) and " accept " in " ".join(cmd):
         verdict = {"SUCCESS": "PASS", "MOD FAILURE": "FAIL"}.get(scene_outcome[-1], "UNMEASURED") if scene_outcome \
             else "UNMEASURED"
     # WSL interop never started python.exe (visit 14, sc_moat_walkers 19:49: the whole log was one
@@ -137,7 +137,7 @@ def main(argv):
     row["site_controls"] = ["clear weather locked", "incidents held"]
     row["kind"] = "A"
     row["outcome"] = {"PASS": "SUCCESS", "FAIL": "UNRESOLVED"}.get(verdict, "COULD NOT LOOK")
-    if scene_outcome and "scene.py" in " ".join(cmd):
+    if rc != "timeout" and scene_outcome and "scene.py" in " ".join(cmd):
         row["outcome"] = scene_outcome[-1]
     row["forbidden"] = []
     if interop:
