@@ -44,6 +44,16 @@ class SteeringContext(unittest.TestCase):
         self.assertFalse(LOC.whole_or_fresh(175000, self.progress)[0])
         self.assertTrue(LOC.whole_or_fresh(175000, [])[0])
         self.assertFalse(LOC.whole_or_fresh(None, self.progress)[0])
+        with patch.object(LOC, "blind_role", return_value=None), \
+                patch.object(LOC, "ended_transcript", return_value=("plain-session", "transcript")), \
+                patch.object(LOC.DH, "context_tokens", return_value=175000):
+            self.set_value("context.checkpoint_resume_max_tokens", 350000)
+            self.set_value("context.resume_max_tokens", 200000)
+            self.assertEqual(LOC.resume_choice({}, {"progress": self.progress}, 0)[0], "plain-session")
+            self.set_value("context.resume_max_tokens", 160000)
+            choice = LOC.resume_choice({}, {"progress": self.progress}, 0)
+            self.assertIsNone(choice[0])
+            self.assertIn("160000", choice[1])
 
     def test_checkpoint_reads_store(self):
         # Only session discovery is staged. resume_choice itself decides which limit applies.
@@ -82,9 +92,11 @@ class SteeringContext(unittest.TestCase):
 
     def test_packet_budget_reads_store(self):
         self.set_value("modledger.packet_budget_tokens", 5000)
+        self.assertEqual(ML.config()["packet_budget_tokens"], 5000)
         _text, info = ML.packet_from("Sample", [])
         self.assertFalse(info["over_budget"])
         self.set_value("modledger.packet_budget_tokens", 100)
+        self.assertEqual(ML.config()["packet_budget_tokens"], 100)
         _text, info = ML.packet_from("Sample", [])
         self.assertTrue(info["over_budget"])
 
@@ -94,9 +106,11 @@ class SteeringContext(unittest.TestCase):
                   body={"version": "0.1.0"}, ts="2030-01-01T00:00:00Z", views=False)
         token = ML.grant(root, mod, "holder", ts="2030-01-01T00:00:00Z", views=False)
         self.set_value("modledger.lease_idle_minutes", 60)
+        self.assertEqual(ML.config()["lease_idle_minutes"], 60)
         ML.append(root, mod, "HOLDER.holder", "lease.renew", "lease", token=token,
                   now="2030-01-01T00:30:00Z", ts="2030-01-01T00:30:00Z", views=False)
         self.set_value("modledger.lease_idle_minutes", 20)
+        self.assertEqual(ML.config()["lease_idle_minutes"], 20)
         with self.assertRaisesRegex(ML.ModLedgerError, "lapsed"):
             ML.append(root, mod, "HOLDER.holder", "lease.renew", "lease", token=token,
                       now="2030-01-01T01:00:00Z", ts="2030-01-01T01:00:00Z", views=False)
