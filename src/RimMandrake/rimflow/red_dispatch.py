@@ -299,11 +299,16 @@ def test_mod(test, mods):
 def mod_runs(mods, records=None, status=None):
     """-> {mod: [{"unit", "item"}]}: the live runs of each mod's own work (a build, a blind cycle, a visit), placed as
     maturation_now places a run (its launch's RM_CONTROL_MOD, else the mod its item id names; a ticket-lane run is on
-    no mod). A red-fix run is never a mod's run: it is this step's own. An OSError when the records cannot be read."""
+    no mod). A red-fix run is never a mod's run: it is this step's own. An OSError when the records cannot be read,
+    the folder or any one record: a torn record may be a live run on the mod, so no fixer starts beside it."""
     import detached_helper as DH
     import maturation_nonmod as MNM
     from item_identity import item_mod
-    records = DH.all_records() if records is None else records
+    if records is None:
+        torn = []
+        records = list(DH.all_records(unreadable=torn.append))
+        if torn:
+            raise OSError("run record(s) that cannot be read: %s" % ", ".join(sorted(torn)))
     status = status or DH.live_status
     out = {}
     for rec in records:

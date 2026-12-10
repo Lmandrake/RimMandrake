@@ -1008,7 +1008,7 @@ def decide(sch, st, obs, now, apply, out=None):
         act(do="skip", why="claude agents UNMEASURED (%s): no action on a blind instrument" % agents.get("why"))
         return actions
     if obs.get("roles"):          # role_launch.py: enabled roles with launch keys run on their clock; others alarm
-        RL.decide_roles(sch, st, obs["roles"], now, act, busy=role_busy, gate=gate)
+        RL.decide_roles(sch, st, roles_obs_for(obs["roles"], apply), now, act, busy=role_busy, gate=gate)
     else:
         for role in sch.get("roles") or []:
             if isinstance(role, dict) and role.get("enabled"):
@@ -2473,6 +2473,12 @@ def window_live(name):
         return None, ag.get("why", "claude agents unreadable")
     s = find_session(ag["sessions"], {"session_name": name})
     return (True, "session %s is %s" % (s.get("sessionId", "?"), s.get("status", "?"))) if s else (False, "")
+
+
+def roles_obs_for(ro, apply):
+    """The role observers a tick decides with: a dry tick (no --apply) moves no clone, so its idle-clone levelling
+    (role_launch.level_idle_clone) syncs nothing and reads as levelled."""
+    return ro if apply else dict(ro, clone_sync=lambda clone: (True, "dry tick: no ./sync of %s" % clone))
 
 
 def role_obs(sch):

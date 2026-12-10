@@ -3922,7 +3922,7 @@ def c_wrapup(now, rules, ctx):
     return out
 
 
-MATURATION_READING_MAX_AGE_S = 1800     # the Dispatch step ticks every 60 s; 30 missed ticks is a dead step (30 min, kept)
+from mod_next import READING_MAX_AGE_S as MATURATION_READING_MAX_AGE_S  # noqa: E402  one dead-tick age for page and alarm
 INGAME_VISIT_OWED_KEY = "maturation.ingame_visit_owed_no_driver_min"
 INGAME_LOCK_QUERY_S = 0.25              # a local snapshot, below the 15 s sense beat even for a lock caught mid-write
 

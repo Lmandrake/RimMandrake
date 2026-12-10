@@ -33,7 +33,8 @@ the mod with no next act and nobody's name on it.
 - **block-on-closed-items-lifts-once.** A blocked Designer whose reason names at least one ledger item, every named
   item closed (done, dropped or superseded), and no open fix ticket, is lifted by the tick as an act (`autounblock`:
   no brief, no run, no slot, one landing of `stage.json`), booked under its steward key
-  (`<version>|unblock|<reason hash>`). The row says which closed items it named.
+  (`unblock|<reason hash>`: no version in it, one lift per reason; the key is stored in the mod's steward book).
+  The row says which closed items it named.
 - **a-second-block-on-the-same-reason-names-what-is-owed.** When the same reason stands again after the tick lifted
   it once, the tick does not lift it again: the mod stays PAUSED, and `why` and `need` name the closed items, the
   time of the earlier lift and the hand command (`designer_stage.py unblock`).

@@ -814,6 +814,24 @@ def t_a_walk_ticket_is_worked_before_his_walk():
               real({}) == sorted([art.id, wmap.id]), real({}))
         check("18 walk_prep_tickets leaves out a walk ticket under `pipe off item:`",
               real({art.id: "act ct_000316"}) == [wmap.id], real({art.id: "act ct_000316"}))
+        # the tick's own root reaches the reader: no module global (VF.REPO) is patched here, and the mod's files are
+        # read under the root given (polish 2026-11-28: walk_prep_tickets read VF.REPO, not the tick's root)
+        with mock.patch.object(VF, "ledger", lambda: (its6, by6)), mock.patch.object(VF, "item_switches", lambda: {}), \
+                mock.patch.object(VF, "mod_tickets", lambda mod, its: sorted(its)), \
+                mock.patch.object(VF, "prose_reader", prose), mock.patch.object(VF, "road_back", lambda m: {fix.id}):
+            try:
+                by_root = sorted(AUT.walk_prep_tickets(MOD, root))
+            except Exception as e:      # noqa: BLE001
+                by_root = "%s: %s" % (type(e).__name__, e)
+        check("18 walk_prep_tickets reads the mod's files under the root it is given, not VF.REPO",
+              by_root == sorted([art.id, wmap.id]), by_root)
+        got_root = []
+        with mock.patch.object(AUT, "walk_prep_tickets", lambda mod, r=None: got_root.append(r) or []):
+            AUT._route("/the/tick/root", {"launch_tries": 3}, {}, {"arrived": {}},
+                       {"mod": MOD, "stage": "pre_human", "decision": "not_offline"}, "0.1.0", lambda m: None,
+                       lambda m: True, lambda ids, **kw: [], fx_walk_owed=lambda root, mod: {"owed": set(), "why": None},
+                       fx_walk_game=lambda: None)
+        check("18 the tick passes its own root to the default walk-prep reader", got_root == ["/the/tick/root"], got_root)
     finally:
         shutil.rmtree(root)
 

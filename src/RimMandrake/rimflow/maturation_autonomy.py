@@ -135,6 +135,8 @@ def releasable(s, key, x):
     book = s.get("steward") or {}
     opener = next((k for k, v in book.items() if isinstance(v, dict) and v.get("item") == rb.get("caused_by")), None)
     return not (opener and str(key).split("|")[:4] == opener.split("|")[:4])
+
+
 LAUNCH = {"launch", "launched", "would_launch"}
 # a Conductor hold stands: nothing automatic is routed past it, a road-back fixer included
 # (RIMMANDRAKE_HONOUR_CONDUCTOR_HOLD_ROAD_BACK_FIXER_IGNORED_IT)
@@ -354,7 +356,7 @@ def chain_owed(dst):
     coverage release, coverage stop and lock, and the concept is not locked again (a re-signed tree has had its look)."""
     if not isinstance(dst, dict) or dst.get("status") == "locked":
         return None
-    hist = dst.get("history") or []
+    hist = [h for h in dst.get("history") or [] if isinstance(h, dict)]
     lc = [h for h in hist if h.get("what") == "locked_change"]
     if not lc:
         return None
@@ -1459,12 +1461,13 @@ def road_back_open(s, rb, open_items, mod=None):
     return got
 
 
-def _book_live_runs(s, items, runs_of, now):
+def _book_live_runs(s, items, runs_of, now, row=None):
     """-> [(item, unit)] of the items whose detached run is live now. Each such run is booked as the item's one fixer run
     (s["fixers"], hand: True), so the tick starts no second run on it, then or after it ends: the Conductor launched the
     water drill of FlowWorks walk 3 before the walk result named it (tick-books-a-live-run-on-a-cited-item). runs_of None
-    books nothing (the readers the selftests fake)."""
-    live = []
+    books nothing (the readers the selftests fake). A run store that cannot be read books nothing for that item and is
+    said on `row` (runs_unread: UNMEASURED, the items and the first cause); the clone guard still refuses a twin."""
+    live, unread = [], []
     if runs_of is None:
         return live
     fixed = s.setdefault("fixers", {})
@@ -1472,8 +1475,9 @@ def _book_live_runs(s, items, runs_of, now):
         iid = (x or {}).get("id")
         try:
             runs = runs_of(iid) if iid else []
-        except Exception:   # noqa: BLE001  an unreadable run store books nothing; the clone guard still refuses a twin
+        except Exception as e:   # noqa: BLE001  an unreadable run store books nothing; the clone guard still refuses a twin
             runs = []
+            unread.append((iid, "%s: %s" % (type(e).__name__, e)))
         for unit, status in runs or []:
             if status in ("launching", "running"):
                 if iid not in fixed or _retriable(fixed[iid], None):
@@ -1481,6 +1485,9 @@ def _book_live_runs(s, items, runs_of, now):
                 if fixed[iid].get("unit") == unit:
                     live.append((iid, unit))
                 break
+    if unread and row is not None:
+        row["runs_unread"] = "UNMEASURED: the run store could not be read for %d of %d item(s) (%s): %s; no live run " \
+                             "booked for them" % (len(unread), len(items), ", ".join(i for i, _ in unread), unread[0][1])
     return live
 
 
@@ -1506,12 +1513,13 @@ def cannot_start_reader(now=None, items=None, switches=None):
     return why
 
 
-def walk_prep_tickets(mod):
+def walk_prep_tickets(mod, root=None):
     """-> the open tickets of `mod` that visit_first sides on the path as walk tickets ("from his walk: before his
-    walk"): his walk's work that no check of the visit reads, owed before his next walk. Raises when the mod's files or
-    the ledger cannot be read (the caller says it)."""
+    walk"): his walk's work that no check of the visit reads, owed before his next walk. The mod's files are read
+    under `root` (the tick's root; None reads this clone, VF.REPO). Raises when the mod's files or the ledger cannot be
+    read (the caller says it)."""
     import visit_first as VF
-    st = VF.add_switches(VF.mod_state(VF.REPO, mod))
+    st = VF.add_switches(VF.mod_state(root or VF.REPO, mod))
     if not st.get("window"):
         return []
     items, by = VF.ledger()
@@ -1581,7 +1589,7 @@ def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None
         return True
     if items:
         rb["had_items"] = True      # a tick saw it hold items: its closing is a new state
-        live_runs = _book_live_runs(s, items, runs_of, now)
+        live_runs = _book_live_runs(s, items, runs_of, now, row)
         # offline stages never wait for a game: at one, an item only the game can show gets no run; it is Stage 6 work
         # (RIMMANDRAKE_CLOSE_OFFLINE_STAGE_ITEMS_OFFLINE_GAME_WAS_DEMANDED)
         game = ([x for x in items if (x or {}).get("needs") in M.LIVE_NEEDS]
@@ -1925,7 +1933,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
             row.update(decision="blocked", why=why, need=why)
         return
     if stage == "pre_human" and dec == "not_offline":
-        if _walk_prep(s, row, cfg, fx_walk_prep or walk_prep_tickets) or _cards_wait(root, row, ver, fx_cards):
+        if _walk_prep(s, row, cfg, fx_walk_prep or (lambda m: walk_prep_tickets(m, root))) or _cards_wait(root, row, ver, fx_cards):
             return
         err = M.walk_stage_why(root, mod)
         if err:
@@ -2978,9 +2986,16 @@ def launch_brief(item, text, model, cap, seat="BENCH", runner=subprocess.run, en
     """One detached run on `text`. `cap` is weighted_v2 tokens; it meets dollars only here, at detached_helper's
     --budget-usd (role_launch.weighted_to_list_usd), and never reaches the brief. host: the run starts there
     (detached_helper.py launch --host; stage_host placed it)."""
-    path = os.path.join(M.brief_dir(), "%s-%d.md" % (item, int(time.time())))
     text = card_brief(item, text)
-    with open(path, "w", encoding="utf-8") as fh:
+    stem, n = os.path.join(M.brief_dir(), "%s-%d" % (item, int(time.time()))), 1
+    while True:     # "x": a second launch of one item in the same second gets its own file, never the first one's
+        path = "%s.md" % stem if n == 1 else "%s-%d.md" % (stem, n)
+        try:
+            fh = open(path, "x", encoding="utf-8")
+            break
+        except FileExistsError:
+            n += 1
+    with fh:
         fh.write(text)
     # --by-program on every launch: the tick placed it under its own load gate (stage_host), so detached_helper's hand
     # load hold never holds it again (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_NINE)

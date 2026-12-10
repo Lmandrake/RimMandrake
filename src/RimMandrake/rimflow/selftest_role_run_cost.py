@@ -141,6 +141,19 @@ def main():
           "C5 a recovering alarm beside a breaching one: the run covers the breaching one only")
     check(st["roles"]["Operations"].get("alarm_day", {}).get("keys") == {"OPS_Y_ITEM": 1},
           "C5 only the breaching key is counted as run")
+    # a resumed concept run measured from its transcript counts this launch only; the session's total carries on, so
+    # a second resume of the same session is charged its own part (polish of 2026-11-22-run-spend-and-model-alias)
+    first = {"session": "S1", "tokens": 1000}
+    r1 = {"concept": "c", "resume_of": "u0", "session": "S1", "token_source": "transcript"}
+    rs = {"runs": [first, r1]}
+    p1 = RL.session_part(rs, r1, 300, None)
+    r1["tokens"] = p1
+    r2 = {"concept": "c", "resume_of": "u1", "session": "S1"}
+    rs["runs"].append(r2)
+    p2 = RL.session_part(rs, r2, 1800, {"subtype": "success"})     # the CLI's figure is the whole session: 1000+300+500
+    check(p1 == 300 and r1.get("session_tokens") == 1300 and p2 == 500 and r2.get("session_tokens") == 1800,
+          "a transcript-measured resume carries the session total: parts %r %r, totals %r %r"
+          % (p1, p2, r1.get("session_tokens"), r2.get("session_tokens")))
     print("\n%d FAIL" % len(FAILS) if FAILS else "\nALL PASS")
     return 1 if FAILS else 0
 

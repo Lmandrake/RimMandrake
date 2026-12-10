@@ -58,7 +58,8 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
 - **the-run-ended-the-fixer-starts.** When the mod run ends and the red is still open, the next tick reruns and launches.
 - **a-red-or-unmeasured-rerun-still-launches.** A rerun that reads red or unmeasured goes on to the launch, and the
   reading names its verdict.
-- **unreadable-run-records-launch-nothing.** When the run records cannot be read, the red reads blind and names the cause.
+- **unreadable-run-records-launch-nothing.** When the run records cannot be read (the folder, or any one record that
+  cannot be parsed), the red reads blind and names the cause.
 - **one-rerun-a-tick.** At most one rerun runs in a tick (LIMITS). A second red waits for the next tick (`rerun_next`).
 - **a-refused-close-is-not-sent-again.** A close that rimflow refuses is not sent again. The next tick launches the fixer.
 - **a-dry-or-held-pass-reruns-nothing.** A dry pass, and a pass while the finished-mod hold waits, run no rerun.

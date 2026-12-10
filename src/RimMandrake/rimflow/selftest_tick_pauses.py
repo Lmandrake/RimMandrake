@@ -147,11 +147,26 @@ def t_a_failed_lift_puts_stage_json_back():
           "a failed lift reads launch_failed with the error, booked as a failed try (read %s)" % row.get("why"))
 
 
+def t_the_page_names_the_steward_key_the_code_stores():
+    """The key is stored in live state (a mod's steward book), so the page follows the code: `unblock|<12 hex of the
+    reason's sha1>`, no version in it (one lift per reason, whatever the version). Read the page itself."""
+    import hashlib
+    import re
+    key = MA.unblock_key(BLOCKED)
+    want = "unblock|" + hashlib.sha1(REASON.encode("utf-8")).hexdigest()[:12]
+    page = (HERE.parents[2] / "design" / "specs" / "2026-11-19-tick-pauses" / "boundary.md").read_text(encoding="utf-8")
+    m = re.search(r"booked under its steward key\s+\(`([^`]+)`", page)
+    check(key == want and m is not None and m.group(1) == "unblock|<reason hash>",
+          "the page's steward key shape matches the stored key (code %s, expected %s, page %s)" % (
+              key, want, m.group(1) if m else None))
+
+
 def main():
     t_block_on_closed_items_lifts_once()
     t_a_second_block_on_the_same_reason_names_what_is_owed()
     t_an_open_or_unknown_item_is_no_lift()
     t_a_failed_lift_puts_stage_json_back()
+    t_the_page_names_the_steward_key_the_code_stores()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 

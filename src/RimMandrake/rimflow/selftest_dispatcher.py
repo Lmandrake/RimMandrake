@@ -3559,7 +3559,21 @@ def test_planned_fleet_stop_voids_role_exit_143():
           "role_obs wires unit_exit and fleet_stop_for (%r)" % sorted(ro.keys()))
 
 
+
+def test_dry_tick_moves_no_role_clone():
+    """A dry tick (no --apply) decides with role observers whose clone sync moves nothing (polish line of
+    design/specs/2026-11-29-level-idle-designer-clone/polish.md: level_idle_clone ran ./sync on a dry tick)."""
+    moved = []
+    ro = {"clone_sync": lambda c: (moved.append(c), (True, "SYNCED"))[1], "off": "OFF"}
+    check(D.roles_obs_for(ro, True) is ro, "an applying tick keeps the real clone sync")
+    dry = D.roles_obs_for(ro, False)
+    ok, words = dry["clone_sync"]("/home/mandrake/rm/roles/Designer")
+    check(ok is True and "dry tick" in words and not moved and dry["off"] == "OFF" and ro["clone_sync"] is not
+          dry["clone_sync"], "a dry tick syncs no role clone and keeps every other observer: %r %r" % (words, moved))
+
+
 TESTS = (
+    test_dry_tick_moves_no_role_clone,
     test_conductor_log_guard_blocks_real_path, test_parse_peek, test_wake_and_owner, test_blind_pause_roles_caps, test_verify_retry, test_same_second_handoff,
     test_no_handoff_rering_and_escalation, test_new_ticket_skips_the_backoff, test_alarm_delivery_and_lock, test_answered_ring_is_not_no_handoff, test_dead_recover,
     test_never_adopt_or_resume_a_stranger, test_review_fixes, test_ts_skip_journalled_once, test_doorbell, test_end_to_end, test_dry_run, test_alarm_rate, test_review_s, test_publish_young_lock_is_traffic, test_seat_rule, test_ringed_next_withholds_nothing,

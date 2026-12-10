@@ -285,12 +285,30 @@ def t_tick_books_a_live_run_on_a_cited_item(tmp):
           {"first": first, "live": (row2.get("decision"), row2.get("waits_on")), "after": row3.get("decision")})
 
 
+def t_unreadable_run_store_is_said_unmeasured(tmp):
+    # polish 2026-11-19 tick-pauses: a run store that cannot be read booked nothing and said nothing (the clone guard
+    # still refuses a twin); the row now says UNMEASURED and names the cause, per item read
+    items = [{"id": FIX_A, "needs": "offline"}, {"id": FIX_B, "needs": "offline"}]
+    rb = {"caused_by": ROUTE, "at": 1.0, "from": "his_walk", "cited": [FIX_A, FIX_B], "walk_result": "w.json"}
+
+    def gone(i):
+        raise OSError("run store gone")
+    s, row = {"road_back": dict(rb)}, {"mod": MOD, "stage": "offline_build"}
+    MA._road_back(s, row, lambda ids, **kw: list(items), now=5.0, runs_of=gone)
+    said = str(row.get("runs_unread") or "")
+    row2 = {"mod": MOD, "stage": "offline_build"}
+    MA._road_back({"road_back": dict(rb)}, row2, lambda ids, **kw: list(items), now=5.0, runs_of=lambda i: [])
+    check(said.startswith("UNMEASURED") and "run store gone" in said and row.get("fix_item") == FIX_A
+          and "runs_unread" not in row2, "an unreadable run store is said UNMEASURED on the row; a readable one says nothing",
+          {"said": said, "fix_item": row.get("fix_item"), "readable_row_says": row2.get("runs_unread")})
+
+
 def main():
     TESTS = [t_walk_result_records_not_passed, t_walk_result_refuses_off_stage, t_walk_result_refuses_unknown_item,
              t_walk_result_refuses_second_write, t_road_back_takes_his_refusing_words, t_road_back_takes_conductor_decision,
              t_walk_gate_holds_on_open_item, t_walk_gate_unreadable_result_refuses, t_tick_adopts_walk_road_back,
              t_tick_adopts_once, t_walk_fixer_never_drops_his_finding, t_tick_runs_no_fixer_on_pick_or_next,
-             t_tick_books_a_live_run_on_a_cited_item]
+             t_tick_books_a_live_run_on_a_cited_item, t_unreadable_run_store_is_said_unmeasured]
     tmp = tempfile.mkdtemp(prefix="walk_result_")
     saved = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE",
                                             "RM_JUDGE_CALIBRATION")}

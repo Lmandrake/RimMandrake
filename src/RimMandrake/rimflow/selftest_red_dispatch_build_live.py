@@ -165,6 +165,20 @@ def t_unreadable_run_records_launch_nothing():
         OW.ops_dir, DH.all_records, RD.ledger_items, RD.night_details = saved
     check("unreadable-run-records-launch-nothing", not calls["launch"] and r["decision"] == "blind"
           and "OSError" in r["why"] and r2.get("decision") == "blind" and "OSError" in (r2.get("why") or ""), (r, r2))
+    # one record that cannot be parsed, beside readable ones, is an unreadable set too: its run may be live on the mod
+    def one_torn(root=None, unreadable=None, **k):
+        yield {"unit": "u-ok", "item": "RIMMANDRAKE_AUTOBUILD_FLOWWORKS_TWO_BARS_LEFT"}
+        unreadable("rm-detached-torn.json")
+    saved_all = DH.all_records
+    DH.all_records = one_torn
+    try:
+        RD.mod_runs(MODS)
+        torn = None
+    except OSError as e:
+        torn = str(e)
+    finally:
+        DH.all_records = saved_all
+    check("unreadable-run-records-launch-nothing: one torn record", torn and "rm-detached-torn.json" in torn, torn)
 
 
 def t_one_rerun_a_tick():

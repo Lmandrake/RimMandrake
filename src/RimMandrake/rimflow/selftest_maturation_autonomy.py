@@ -931,6 +931,51 @@ def rearrival_checks(root):
                "%s: program names the unreadable record and starts no steward" % stage)
 
 
+def polish_checks():
+    """Two polish lines on maturation_autonomy (design/specs/2026-11-28-visit-first/polish.md): chain_owed reads a
+    history that holds a non-dict entry as coverage_stopped does; launch_brief writes one file per launch, two launches
+    of one item in the same second included. Each prints its worst reading."""
+    import subprocess
+    import maturation as M2
+    import maturation_autonomy as AUT
+    # chain_owed: a non-dict history entry (a torn or hand-edited stage.json) is skipped, never an AttributeError
+    dst = {"status": "blocked", "history": ["junk", None, {"at": "2026-11-15T14:40:00Z", "what": "locked_change"}]}
+    try:
+        got, err = AUT.chain_owed(dst), None
+    except Exception as e:      # noqa: BLE001
+        got, err = None, "%s: %s" % (type(e).__name__, e)
+    ok(err is None and (got or {}).get("what") == "locked_change",
+       "chain_owed skips non-dict history entries and still finds the locked_change (read %s / err %s; 3 entries, 1 dict)"
+       % (got, err))
+    # launch_brief: two launches of one item in the same second write two brief files
+    d = tempfile.mkdtemp(prefix="brief_twin_")
+    keep = (os.environ.get("MATURATION_BRIEF_DIR"), AUT.card_brief, M2.detached_helper_path, AUT.time.time)
+    seen = []
+
+    def runner(argv, **kw):
+        seen.append(argv[argv.index("--brief-file") + 1])
+        return subprocess.CompletedProcess(argv, 0, "DETACHED rm-twin-%d\n" % len(seen), "")
+    os.environ["MATURATION_BRIEF_DIR"] = d
+    AUT.card_brief = lambda item, text, events_dir=None: text
+    M2.detached_helper_path = lambda: "/nonexistent/detached_helper.py"
+    AUT.time.time = lambda: 1794750000.0
+    try:
+        AUT.launch_brief("ITEM_TWIN_SAME_SECOND", "# first\n", "opus", 1000, runner=runner)
+        AUT.launch_brief("ITEM_TWIN_SAME_SECOND", "# second\n", "opus", 1000, runner=runner)
+        files = sorted(os.listdir(d))
+        texts = sorted(open(os.path.join(d, f)).read() for f in files)
+    finally:
+        if keep[0] is None:
+            os.environ.pop("MATURATION_BRIEF_DIR", None)
+        else:
+            os.environ["MATURATION_BRIEF_DIR"] = keep[0]
+        AUT.card_brief, M2.detached_helper_path, AUT.time.time = keep[1:]
+        shutil.rmtree(d, ignore_errors=True)
+    ok(len(set(seen)) == 2 and texts == ["# first\n", "# second\n"],
+       "launch_brief: two launches of one item in the same second write two brief files (read %d paths, %d files, "
+       "limit 2/2; 1 case)" % (len(set(seen)), len(files)))
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="maturation_autonomy_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
@@ -1184,6 +1229,7 @@ def main():
         designer_lock_checks(root)
         launch_retry_checks(root)
         live_steward_checks(root)
+        polish_checks()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
