@@ -1368,7 +1368,8 @@
     },
     "freeze_diagnostic": {
       "label": "historical schedule, no predicted load relief or provider survival",
-      "events": []
+      "events": [],
+      "missing_observed_starts": []
     }
   },
   "freeze_wait_comparison": [

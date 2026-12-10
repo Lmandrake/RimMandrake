@@ -84,3 +84,13 @@ The earlier work-router boundary promises independent shadow offers. The enabled
 with one cross-lane priority; the off planner keeps the earlier behaviour.
 Contrary to the design's starting assumption, the outside-review keeper, role launcher and coverage judge
 had not all asked the router. Their starts now ask while the new switch is on.
+
+## Landed check and independent repair
+
+The deciding check passes 19 offline cases after the fresh reader's repair. The fresh read of
+`2dbc99f4a6c8500c589bb040dd4f762627d9a6a3` is sealed. The reader repaired freeze-loss attribution and
+success aliases, and made the historical diagnostic use observed starts, in
+`e59322951b0c481e01f5a3ba47fc68bcdb5867ad`. The repair passed the deciding replay again.
+The settings migration was applied with the published declaration: `router.waiting_starts=false` and all
+three shares and the freeze wait are null. No proposal was installed. The Conductor sets the controls after
+reading the replay. The real Gemini and Codex cgroup experiments remain UNRUN for lack of eligible live reviews.
