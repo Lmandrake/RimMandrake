@@ -5,7 +5,7 @@
       "speaker": "agent",
       "source": [
         "ITEM:GELATINOUS_SLIME_MOD_1",
-        "design/RimMandrake/RM_gelatinous_slime_mod.md"
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54"
       ],
       "text": "Historical owner instruction establishes a universal living slime biome, genetic archive, selected-gene expedition, coma and friend-administered antidote. The original OWNER file event predates tsn and is cited through its item. The historical instruction grounds the synthesis; current root adoption is separately recorded as an Evidence-for-Ask delegation."
     },
@@ -13,7 +13,7 @@
       "id": "full_ladder_laws",
       "speaker": "agent",
       "source": [
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "src/RimMandrake/GelatinousSlime/Source/Kernel/RM_SlimeLadder.cs"
       ],
       "text": "Existing design and implementation expose colonists through dissolution, keep conversion from granting hostility, and provide drying-biome reversal and toxic antidote. These established capabilities remain the grounding baseline."
@@ -72,6 +72,41 @@
       "speaker": "agent",
       "source": "design/RimMandrake/standing_rulings.md:128",
       "text": "Existing settings and authored-biome contracts apply. The standing ruling limits guarantees outside the project framework. It creates no new cross-biome retrofit requirement."
+    },
+    {
+      "id": "joining_water_historical_purpose",
+      "speaker": "agent",
+      "source": [
+        "OWNER:1790977582651134123",
+        "OWNER:1792755170245820662"
+      ],
+      "text": "The original owner pitch shares weak traces of a permanent injury across the participants. The later ruling defers Joining Water with the biome rites."
+    },
+    {
+      "id": "version_010_living_body_stop",
+      "speaker": "agent",
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "design/concepts/GelatinousSlime/design.md"
+      ],
+      "text": "0.1.0 follows design.md § Scope for the authored stop: living land and weather, ordinary flora and fauna including native resistance, partly absorbed visitors, basic farm-ruin scenery, Titanoslime feeding/engulfment/rescue and permanent growth, food and building materials, contact film with its warnings and ways out, and both draws. Non-slime deck flooring supplies the ship boundary. Rain services, giant wake and the owner’s Titanoslime art look still need their own evidence. Work on existing authored maps under the standing no-worldgen rule."
+    },
+    {
+      "id": "version_020_gene_journey_and_resistance",
+      "speaker": "owner",
+      "source": "OWNER:1795182897774510770",
+      "text": "The card moves the selectable gene archive, seeker localisation and extraction, perishable injection, coma and fast film, the friend-rescue sequence, rider, inheritance, mark and acquired gene resistance to 0.2.0. Preserve the built and historical requirements there. Ordinary film aid, native race resistance and save compatibility for existing carriers stay with 0.1.0."
+    },
+    {
+      "id": "version_later_body_obligations",
+      "speaker": "agent",
+      "source": [
+        "design/concepts/GelatinousSlime/design.md",
+        "design/concepts/GelatinousSlime/cleanse/next_version.md",
+        "design/specs/2026-11-21-guiding-principles/conversion_list.md"
+      ],
+      "text": "Follow design.md § Scope for the other placements. Last-touch return, chunks, giant shedding, greater-gappo channels, visible body film and the acoustic read belong to 0.2.0. The local stop keeps its ruins as scenery, with their ledger and farm reversion in later play. Campaign seal integration and changed-family play retain their later obligations. Existing switch-off and decoupling designs remain delivery work, with saved compatibility and deferred proofs tracked. The universal-mechanics conversion is owed at the next Design Version."
     }
   ],
   "decisions": [
@@ -179,7 +214,7 @@
         "src/RimMandrake/GelatinousSlime/Source/SlimeExposure.cs",
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Buildings/SlimeWorks.xml",
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Buildings/SlimePitSolvent.xml",
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "OWNER:1792257249044295818",
         "design/concepts/GelatinousSlime/stage2_argument.md"
       ],
@@ -227,7 +262,7 @@
       "id": "stage2_edge_gene_journey",
       "speaker": "agent",
       "source": [
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "src/RimMandrake/GelatinousSlime/Source/GeneArchive.cs",
         "src/RimMandrake/GelatinousSlime/Source/GeneSeeker.cs",
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Items/GeneSeeker.xml",
@@ -250,7 +285,7 @@
       "speaker": "agent",
       "source": [
         "OWNER:1794346263694156545",
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "src/RimMandrake/GelatinousSlime/Source/GeneSeeker.cs",
         "src/RimMandrake/GelatinousSlime/Source/SlimeIngestion.cs",
         "src/RimMandrake/GelatinousSlime/Source/SlimeSeekerProof.cs",
@@ -271,7 +306,7 @@
       "id": "stage2_edge_gene_price",
       "speaker": "agent",
       "source": [
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "src/RimMandrake/GelatinousSlime/Source/GeneSeeker.cs",
         "src/RimMandrake/GelatinousSlime/Source/GeneArchive.cs",
         "src/RimMandrake/GelatinousSlime/Source/GeneConditions.cs",
@@ -292,7 +327,7 @@
       "id": "stage2_edge_living_ecology",
       "speaker": "agent",
       "source": [
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "src/RimMandrake/GelatinousSlime/Source/SlimeVisitors.cs",
         "src/RimMandrake/GelatinousSlime/Source/GappoChannel.cs",
         "src/RimMandrake/GelatinousSlime/Source/DwommoFlight.cs",
@@ -324,7 +359,7 @@
       "id": "stage2_edge_titan",
       "speaker": "agent",
       "source": [
-        "design/RimMandrake/RM_titanoslime_spec.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:55",
         "src/RimMandrake/GelatinousSlime/Source/Titanoslime.cs",
         "src/RimMandrake/GelatinousSlime/Source/TitanoslimeVerb.cs",
         "src/RimMandrake/GelatinousSlime/Source/Kernel/RM_TitanKernel.cs",
@@ -401,7 +436,7 @@
         "src/RimMandrake/GelatinousSlime/Source/ArchiveResurrection.cs",
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Buildings/SlimeArchiveVat.xml",
         "src/RimMandrake/GelatinousSlime/Defs/ResearchProjectDefs/ArchiveGrowing.xml",
-        "design/Jawa/worldbuilding/biomes/gelatinousslime_bedazzle_review_2026-10-02.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:53",
         "design/concepts/GelatinousSlime/stage2_argument.md"
       ],
       "disposition": "does",
@@ -444,7 +479,7 @@
       "speaker": "agent",
       "source": [
         "src/RimMandrake/GelatinousSlime/Source/Slimification.cs",
-        "design/RimMandrake/RM_gelatinous_slime_mod.md"
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54"
       ],
       "disposition": "does_not",
       "text": "Slimification grants no hostility; native predation, acid bursts and unrelated hostility are separate existing mechanics.",
@@ -454,7 +489,7 @@
       "id": "stage2_no_remote_gene_factory",
       "speaker": "agent",
       "source": [
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "src/RimMandrake/GelatinousSlime/Source/GeneSeeker.cs"
       ],
       "disposition": "does_not",
@@ -561,7 +596,7 @@
         "CONDUCTOR:1794805789204977373",
         "CONDUCTOR:1794810108456236688"
       ],
-      "text": "Propose chosen_gene_friend_rescue as showcase 1. Follow the normal archive dialog, handheld localisation and marked-current extraction, then ordered injection, visible coma/accelerated absorption, completed friend-administered toxic antidote, and retained target/rider/social consequences. An untreated matched arm completes dissolution with victim belongings accounted for. This is a candidate for the required stage-2 flagship disposition.",
+      "text": "Historical, before the 0.1.0 scope cards. Propose chosen_gene_friend_rescue as showcase 1. Follow the normal archive dialog, handheld localisation and marked-current extraction, then ordered injection, visible coma/accelerated absorption, completed friend-administered toxic antidote, and retained target/rider/social consequences. An untreated matched arm completes dissolution with victim belongings accounted for. This is a candidate for the required stage-2 flagship disposition.",
       "proposed_flagship": "chosen_gene_friend_rescue",
       "evidence_for": [
         "The historical universal-body instruction makes the selected-gene expedition, coma and friend rescue a defining player journey.",
@@ -598,7 +633,9 @@
       ],
       "routing": "Resolved by CONDUCTOR:1794825281765620778; stage 3 binds showcase 1 to stage2_flagship_chosen_gene_friend_rescue and the same source.",
       "status": "selected_by_stage2_delegation",
-      "resolved_by": "stage2_flagship_chosen_gene_friend_rescue"
+      "resolved_by": "stage2_flagship_chosen_gene_friend_rescue",
+      "superseded_for": "0.1.0",
+      "superseded_by": "first_version_signature_and_flagship"
     },
     {
       "id": "stage2_flagship_chosen_gene_friend_rescue",
@@ -606,7 +643,7 @@
       "delegated": "evidence-for-ask",
       "source": "CONDUCTOR:1794825281765620778",
       "flagship": "chosen_gene_friend_rescue",
-      "text": "GelatinousSlime Designer stage 2, run rm-role-designercodex-1794825203: select chosen_gene_friend_rescue as showcase 1 (flagship_selection). Use the normal archive dialog to choose the target, handheld localisation and marked-current extraction to obtain the perishable dose, then ordered injection, visible coma and accelerated absorption, and completed friend-administered toxic antidote. Retain the target gene, unwanted rider and social consequences. An untreated matched arm completes dissolution with victim belongings accounted for. Record speaker conductor, delegated evidence-for-ask, flagship chosen_gene_friend_rescue. The adopted root and existing scope stand. The proposed existing-content walk remains offered; review-save identity and runtime delivery are unverified. Independent promises retain their own scenes. This decision supplies no runtime acceptance, owner art verdict, waiver or first-touch certification.",
+      "text": "Historical, before the 0.1.0 scope cards. GelatinousSlime Designer stage 2, run rm-role-designercodex-1794825203: select chosen_gene_friend_rescue as showcase 1 (flagship_selection). Use the normal archive dialog to choose the target, handheld localisation and marked-current extraction to obtain the perishable dose, then ordered injection, visible coma and accelerated absorption, and completed friend-administered toxic antidote. Retain the target gene, unwanted rider and social consequences. An untreated matched arm completes dissolution with victim belongings accounted for. Record speaker conductor, delegated evidence-for-ask, flagship chosen_gene_friend_rescue. The adopted root and existing scope stand. The proposed existing-content walk remains offered; review-save identity and runtime delivery are unverified. Independent promises retain their own scenes. This decision supplies no runtime acceptance, owner art verdict, waiver or first-touch certification.",
       "evidence_for": [
         "The historical universal-body instruction makes the selected-gene expedition, coma and friend rescue a defining player journey.",
         "The adopted root gives this deliberate bargain a complete player action and consequence.",
@@ -641,7 +678,9 @@
           "reason": "Shows the giant, harvesting, weapon danger and campaign seal. It supplies a later orthogonal showcase candidate with separate normal weapon and actual-vault acceptance scenes."
         }
       ],
-      "scope_boundary": "Select showcase 1 only. Preserve the adopted root, every built/authored capability and independent acceptance scenes. Runtime delivery, art review and first-touch certification remain outstanding."
+      "scope_boundary": "Select showcase 1 only. Preserve the adopted root, every built/authored capability and independent acceptance scenes. Runtime delivery, art review and first-touch certification remain outstanding.",
+      "superseded_for": "0.1.0",
+      "superseded_by": "first_version_signature_and_flagship"
     },
     {
       "id": "stage3_authored_contract",
@@ -654,7 +693,9 @@
         "design/concepts/GelatinousSlime/scenes.json",
         "design/concepts/GelatinousSlime/floor.json"
       ],
-      "text": "Write 13 source-grounded core leaves, 34 planned normal-action scenes, four ordered showcases and all inherited floor applicability lines. The exact delegated root is referenced through one mechanical checklist id. Every independent promise retains its own acceptance scene. No runtime observation or owner quotation is supplied."
+      "text": "Historical, before the 0.1.0 scope cards. Write 13 source-grounded core leaves, 34 planned normal-action scenes, four ordered showcases and all inherited floor applicability lines. The exact delegated root is referenced through one mechanical checklist id. Every independent promise retains its own acceptance scene. No runtime observation or owner quotation is supplied.",
+      "superseded_for": "0.1.0",
+      "superseded_by": "first_version_signature_and_flagship"
     },
     {
       "id": "stage3_showcase_greedy_order",
@@ -663,7 +704,9 @@
         "CONDUCTOR:1794825281765620778",
         "design/concepts/GelatinousSlime/scenes.json"
       ],
-      "text": "Bind showcase 1 chosen_gene_friend_rescue to stage2_flagship_chosen_gene_friend_rescue and the same delegated Conductor source. Then select residents_and_outsiders, giant_harvest_and_vault and useful_body_workday for 10, 8 and 6 new capabilities with zero counted overlap. Ten remaining built capabilities retain cheaper independent scenes. The unknown rain-water service promise retains an additional explicit scene."
+      "text": "Historical, before the 0.1.0 scope cards. Bind showcase 1 chosen_gene_friend_rescue to stage2_flagship_chosen_gene_friend_rescue and the same delegated Conductor source. Then select residents_and_outsiders, giant_harvest_and_vault and useful_body_workday for 10, 8 and 6 new capabilities with zero counted overlap. Ten remaining built capabilities retain cheaper independent scenes. The unknown rain-water service promise retains an additional explicit scene.",
+      "superseded_for": "0.1.0",
+      "superseded_by": "first_version_signature_and_flagship"
     },
     {
       "id": "stage3_inherited_checkout_scope",
@@ -711,6 +754,55 @@
         "src/RimMandrake/rimflow/roles/designer.md",
         "CONDUCTOR:1794825281765620778"
       ]
+    },
+    {
+      "id": "owner_010_contact_film_signature",
+      "speaker": "owner",
+      "source": "OWNER:1795182897774510770",
+      "text": "The November 20 card picks Contact film as the Gelatinous Slime 0.1.0 signature. Bind that pick to showcase 1, contact_film. The gene journey was the runner-up. The card puts the gene journey and resistance by gene in 0.2.0 so the normal stop leads with the exposure that can happen as soon as the crew steps off the deck. The exact scene staging is the Designer’s application of the card.",
+      "flagship": "contact_film",
+      "version": "0.1.0"
+    },
+    {
+      "id": "owner_010_both_draws",
+      "speaker": "owner",
+      "source": "OWNER:1795343122636604906",
+      "text": "The November 22 write-in keeps both first-version draws: raw slime as antitoxin with a film charge in the same ingestion, and the slime pit rendering toxic and indigestible cargo into safe food. The pit keeps its ordinary meal bills and its solvent bills. Both draws support the living-body bargain under the single Contact film signature.",
+      "version": "0.1.0"
+    },
+    {
+      "id": "first_version_signature_and_flagship",
+      "speaker": "agent",
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "CONDUCTOR:1794805789204977373",
+        "CONDUCTOR:1794825281765620778",
+        "design/concepts/GelatinousSlime/design.md",
+        "src/RimMandrake/rimflow/roles/designer_scene_contract.md"
+      ],
+      "version": "0.1.0",
+      "status": "settled",
+      "text": "The broad delegated root describes the concept across versions. The first-version root, written as an application of the two owner cards, is: GelatinousSlime 0.1.0 is a stop on a living body whose ground gradually absorbs exposed flesh. Susceptible crew pick up film on bare slime and can read its progress in Health and the existing warnings. The deck and other non-slime floors prevent new ground contact. Early film recedes off the body. Advanced film holds in ordinary country and can be reversed in drying country or cleared before dissolution by completed toxic antidote treatment. Untreated exposure can dissolve a pawn, leaving their belongings behind. Native resistant life and partly absorbed visitors share the body without slimification causing hostility. The crew can gather food and building material and take away two useful draws. Raw slime relieves poison while adding film in the same dose, and the working slime pit renders toxic or indigestible cargo into safe food. Showcase 1 is contact_film, bound to owner_010_contact_film_signature and OWNER:1795182897774510770. Follow a susceptible crew member from clean Health through actual ground contact, a readable warning, and the early retreat, late treatment or untreated consequence. Use a deck/floor-only control. Pair the stop with separate ordinary-action checks for each draw. The earlier chosen_gene_friend_rescue belongs with the 0.2.0 gene journey.",
+      "root_text": "GelatinousSlime 0.1.0 is a stop on a living body whose ground gradually absorbs exposed flesh. Susceptible crew pick up film on bare slime and can read its progress in Health and the existing warnings. The deck and other non-slime floors prevent new ground contact. Early film recedes off the body. Advanced film holds in ordinary country and can be reversed in drying country or cleared before dissolution by completed toxic antidote treatment. Untreated exposure can dissolve a pawn, leaving their belongings behind. Native resistant life and partly absorbed visitors share the body without slimification causing hostility. The crew can gather food and building material and take away two useful draws. Raw slime relieves poison while adding film in the same dose, and the working slime pit renders toxic or indigestible cargo into safe food.",
+      "flagship_decision": "owner_010_contact_film_signature",
+      "flagship_source": "OWNER:1795182897774510770",
+      "showcase_staging": {
+        "claim": "On an ordinary stop, the ground’s first film makes the crew choose how to work and when to leave.",
+        "dumb_version": "A pre-seeded hediff or decorative green tint passes by looking like contact, even if a crew member can cross bare slime without any warning, progression or reason to route differently.",
+        "picture": "Start with clean susceptible crew. Order work off the deck on tagged living ground, compare a crew member who stays on a built floor, then send the exposed worker back early and watch film recede. Carry a late ordinary arm through persistence in ordinary country and use a drying route or finish actual toxic treatment in the paired scene. Let a matched untreated arm reach dissolution with its exact belongings accounted for. Check Health, warnings and impairment on the relevant pawn.",
+        "reject": "A roof over bare slime substitutes for a floor, a late case washes away simply by stepping onto the deck, a treatment click is counted before administration, or the victim disappears with their gear.",
+        "existing_scene_candidates": [
+          "contact_ladder",
+          "geographic_exit",
+          "terminal_belongings"
+        ],
+        "draw_scenes": {
+          "raw_slime_fee": "Feed a poisoned pawn through normal ingestion and observe poison relief and film from the same dose.",
+          "solvent_food": "Run actual pit bills, account for inputs and outputs, and eat the result. Verify safe rendered cargo, including the established ambrosyx effects, and take the food aboard."
+        },
+        "scope": "Keep the ordinary film ladder readable through the existing UI. The retained checks cover the actual surface, dose and cure. Progression tuning remains configurable. Use existing contact and health processing, with floor routing, drying and the toxic cure as in-world brakes. No additional per-map polling is required by this decision."
+      }
     }
   ],
   "asks": [
@@ -940,14 +1032,16 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Races/Gappo.xml"
       ],
       "proof": "missing",
-      "scope": "not_opened",
+      "scope": "later",
       "notes": "Setting-off and liquid-ground controls are owed.",
       "planned_coverage": {
         "showcase": "residents_and_outsiders",
         "scenes": [
           "gappo_channels"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "dwommo_flight",
@@ -1050,7 +1144,8 @@
           "contact_ladder"
         ],
         "why": "A controlled actual-contact comparison isolates application more cheaply than repeating the flagship."
-      }
+      },
+      "scope_note": "0.1.0 proves bare terrain contact and native resistance. Acquisition of gene resistance belongs to 0.2.0. Existing carriers retain saved compatibility."
     },
     {
       "id": "slimification_ladder",
@@ -1078,7 +1173,8 @@
         "scenes": [
           "ordered_friend_rescue"
         ]
-      }
+      },
+      "scope_note": "The ordinary ladder is the 0.1.0 signature. Injection and its accelerated course belong to the 0.2.0 journey."
     },
     {
       "id": "cure_geography",
@@ -1175,7 +1271,7 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Items/SlimeItems.xml"
       ],
       "proof": "stale",
-      "scope": "not_opened",
+      "scope": "approved",
       "proof_evidence": [
         "src/RimMandrake/GelatinousSlime/validation.py:940"
       ],
@@ -1185,7 +1281,9 @@
         "scenes": [
           "raw_slime_fee"
         ]
-      }
+      },
+      "scope_version": "0.1.0",
+      "scope_source": "OWNER:1795343122636604906"
     },
     {
       "id": "antidote",
@@ -1212,7 +1310,8 @@
         "scenes": [
           "ordered_friend_rescue"
         ]
-      }
+      },
+      "scope_note": "Ordinary subterminal treatment is a 0.1.0 exit. Its ordered use during gene-induced coma belongs to 0.2.0."
     },
     {
       "id": "compressor_economy",
@@ -1249,14 +1348,16 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Buildings/SlimeWorks.xml"
       ],
       "proof": "missing",
-      "scope": "not_opened",
+      "scope": "approved",
       "notes": "Actual ingredient-to-meal production and eating require workflow acceptance.",
       "planned_coverage": {
         "showcase": "useful_body_workday",
         "scenes": [
           "workday_products"
         ]
-      }
+      },
+      "scope_version": "0.1.0",
+      "scope_source": "OWNER:1795343122636604906"
     },
     {
       "id": "pit_solvent",
@@ -1274,14 +1375,16 @@
         "ITEM:GELATINOUSSLIME_PIT_SOLVENT_1"
       ],
       "proof": "missing",
-      "scope": "not_opened",
+      "scope": "approved",
       "notes": "The live-proof txt registers a def-resolution command. It supplies no successful cook/eat receipt. Recipe visibility on/off, input supply and actual drug-free ingestion need behavioural proof.",
       "planned_coverage": {
         "showcase": "useful_body_workday",
         "scenes": [
           "solvent_food"
         ]
-      }
+      },
+      "scope_version": "0.1.0",
+      "scope_source": "OWNER:1795343122636604906"
     },
     {
       "id": "farm_conversion",
@@ -1295,14 +1398,15 @@
         "src/RimMandrake/GelatinousSlime/Source/SlimeExposure.cs:94"
       ],
       "proof": "missing",
-      "scope": "not_opened",
+      "scope": "later",
       "notes": "Random sample attempts are time-based. The mechanism is gated by BiomeLaysSlimeGrass at FinalizeInit, broader than the stale walk claim that only the named biome qualifies. Unsown field and toggle-off controls are owed.",
       "planned_coverage": {
         "showcase": "useful_body_workday",
         "scenes": [
           "farms_and_ruins"
         ]
-      }
+      },
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "farm_ruins",
@@ -1329,7 +1433,8 @@
         "scenes": [
           "farms_and_ruins"
         ]
-      }
+      },
+      "scope_note": "Physical ruins in 0.1.0. The ledger and its own play remain later."
     },
     {
       "id": "slime_rain",
@@ -1375,7 +1480,7 @@
         "ITEM:GELATINOUSSLIME_GENE_TEXT_TIER_1"
       ],
       "proof": "stale",
-      "scope": "not_opened",
+      "scope": "later",
       "proof_evidence": [
         "ITEM:SLIME_GENE_ARCHIVE_BUILD_1"
       ],
@@ -1385,7 +1490,9 @@
         "scenes": [
           "archive_field_choice"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "OWNER:1795182897774510770"
     },
     {
       "id": "seeker_scanner",
@@ -1401,7 +1508,7 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Items/GeneSeeker.xml"
       ],
       "proof": "stale",
-      "scope": "not_opened",
+      "scope": "later",
       "proof_evidence": [
         "ITEM:SLIME_GENE_ARCHIVE_BUILD_1"
       ],
@@ -1411,7 +1518,9 @@
         "scenes": [
           "archive_field_choice"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "OWNER:1795182897774510770"
     },
     {
       "id": "seeker_extraction",
@@ -1429,7 +1538,7 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Items/GeneSeeker.xml"
       ],
       "proof": "stale",
-      "scope": "not_opened",
+      "scope": "later",
       "proof_evidence": [
         "ITEM:SLIME_SEEKER_LOAD_TOOL_1",
         "ITEM:ACC_BIOMES_FIXES_LIVE_RERUN_1"
@@ -1440,7 +1549,9 @@
         "scenes": [
           "archive_field_choice"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "OWNER:1795182897774510770"
     },
     {
       "id": "gene_injection",
@@ -1456,7 +1567,7 @@
         "src/RimMandrake/GelatinousSlime/Source/SlimeSeekerProof.cs"
       ],
       "proof": "stale",
-      "scope": "not_opened",
+      "scope": "later",
       "proof_evidence": [
         "ITEM:GELATINOUSSLIME_SEEKER_MARK_FAILS_1",
         "ITEM:ACC_BIOMES_FIXES_LIVE_RERUN_1"
@@ -1467,7 +1578,9 @@
         "scenes": [
           "ordered_friend_rescue"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "OWNER:1795182897774510770"
     },
     {
       "id": "slime_marked",
@@ -1485,7 +1598,7 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThoughtDefs/SlimeThoughts.xml"
       ],
       "proof": "stale",
-      "scope": "not_opened",
+      "scope": "later",
       "proof_evidence": [
         "ITEM:GELATINOUSSLIME_SEEKER_MARK_FAILS_1",
         "src/RimMandrake/GelatinousSlime/validation.py:977"
@@ -1496,7 +1609,9 @@
         "scenes": [
           "gene_effect_and_social"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "OWNER:1795182897774510770"
     },
     {
       "id": "archive_snapshot",
@@ -1516,14 +1631,16 @@
         "ITEM:GELATINOUSSLIME_ARCHIVE_RESURRECTION_1"
       ],
       "proof": "missing",
-      "scope": "approved",
+      "scope": "later",
       "notes": "Filing is limited by Files and the exposure resistance gate. Snapshot fields omit health and memories. Rain/caravan-only touch routes lack equivalent calls in inspected source. This narrows the historical item promise and requires technical reconciliation.",
       "planned_coverage": {
         "by": [
           "archive_filing_and_return"
         ],
         "why": "Last-touch fidelity is an independent promise with two capabilities. Its normal paid procedure and field matrix remain mandatory acceptance."
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "archive_growing",
@@ -1545,14 +1662,16 @@
         "ITEM:GELATINOUSSLIME_ARCHIVE_RESURRECTION_1"
       ],
       "proof": "missing",
-      "scope": "approved",
+      "scope": "later",
       "notes": "TickRare drives progress but the concrete def declares no tickerType. Begin reserves only its own vat and completion ignores returned state. Current relation restoration needs reconciliation with the November family answer. Expensive Helix placement is a campaign research integration obligation.",
       "planned_coverage": {
         "by": [
           "archive_lifecycle_and_family"
         ],
         "why": "The distinct two-capability return sequence needs its own normal paid completion, concurrency and family scenes. It is below the later-showcase minimum."
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "titan_engulf",
@@ -1626,7 +1745,7 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Races/Gelatid.xml"
       ],
       "proof": "stale",
-      "scope": "not_opened",
+      "scope": "later",
       "proof_evidence": [
         "src/RimMandrake/GelatinousSlime/validation.py:1134",
         "src/RimMandrake/GelatinousSlime/northstar/titanoslime_gates.py:453"
@@ -1636,7 +1755,9 @@
         "scenes": [
           "titan_growth_shedding"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "chunk_weapon",
@@ -1657,7 +1778,7 @@
         "ITEM:GELATINOUSSLIME_TITAN_CHUNK_BOMB_1"
       ],
       "proof": "stale",
-      "scope": "approved",
+      "scope": "later",
       "proof_evidence": [
         "ITEM:GELATINOUSSLIME_TITAN_CHUNK_BOMB_1"
       ],
@@ -1668,7 +1789,9 @@
         "scenes": [
           "chunk_throw"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "chunk_ground",
@@ -1682,14 +1805,16 @@
         "src/RimMandrake/GelatinousSlime/Source/ChunkBomb.cs"
       ],
       "proof": "missing",
-      "scope": "not_opened",
+      "scope": "later",
       "notes": "Needs terrain round-trip and overlapping-burst/control scenes. Its own restoration logic does not restore a test runner map.",
       "planned_coverage": {
         "showcase": "giant_harvest_and_vault",
         "scenes": [
           "chunk_ground_and_age"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "chunk_shelf",
@@ -1703,14 +1828,16 @@
         "src/RimMandrake/GelatinousSlime/Source/ChunkBomb.cs"
       ],
       "proof": "missing",
-      "scope": "not_opened",
+      "scope": "later",
       "notes": "Carry trackers and off-map holders/caravans are outside the inspected sweep, so the short-shelf-life promise lacks full holder coverage.",
       "planned_coverage": {
         "showcase": "giant_harvest_and_vault",
         "scenes": [
           "chunk_ground_and_age"
         ]
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "slime_breach_api",
@@ -1726,14 +1853,15 @@
         "src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Items/SlimeSealBreach.xml"
       ],
       "proof": "missing",
-      "scope": "approved",
+      "scope": "later",
       "notes": "This API is separate from the actual campaign plug component. End-to-end vault use remains a technical integration gap.",
       "planned_coverage": {
         "showcase": "giant_harvest_and_vault",
         "scenes": [
           "v5_seal_and_generic_breach"
         ]
-      }
+      },
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "campaign_vault_seal",
@@ -1751,14 +1879,15 @@
         "ITEM:GELATINOUSSLIME_VAULT_SEAL_PLUG_1"
       ],
       "proof": "missing",
-      "scope": "approved",
+      "scope": "later",
       "notes": "The seal lacks RM_SlimeBreachable. Its proximity loop consumes no chunk and the thrown burst calls no DissolveAround API. Campaign owns seal and vault placement. Test real blocked path, ordinary damage rejection, chunk use and consumption.",
       "planned_coverage": {
         "showcase": "giant_harvest_and_vault",
         "scenes": [
           "v5_seal_and_generic_breach"
         ]
-      }
+      },
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "feature_settings",
@@ -1830,21 +1959,23 @@
         "src/RimMandrake/GelatinousSlime/Patches/RM_AcousticPayload_GelatinousSlime.xml"
       ],
       "proof": "missing",
-      "scope": "not_opened",
+      "scope": "later",
       "notes": "AcousticScanner owns pulse, bands and display. A payload patch alone supplies no scanner interaction acceptance.",
       "planned_coverage": {
         "by": [
           "legacy_and_optional_services"
         ],
         "why": "A conditional scanner-consumer check covers one opt-in payload."
-      }
+      },
+      "scope_version": "0.2.0",
+      "scope_source": "design/concepts/GelatinousSlime/design.md"
     },
     {
       "id": "rain_water_services",
       "source": [
         "src/RimMandrake/GelatinousSlime/Defs/WeatherDefs/SlimeRain.xml",
         "src/RimMandrake/FlowWorks/Patches/Thirst/RM_LivingSlimeDrinkable.xml",
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "src/RimMandrake/FlowWorks/Source/RM_MapComponent_Excavation.cs:3458",
         "design/concepts/GelatinousSlime/stage2_argument.md"
       ],
@@ -1903,7 +2034,7 @@
     {
       "id": "spec_drift",
       "source": [
-        "design/RimMandrake/RM_gelatinous_slime_mod.md",
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54",
         "design/validation_walks/RimMandrake/GelatinousSlime.md",
         "src/RimMandrake/GelatinousSlime/Source/SlimeMod.cs"
       ],
@@ -1976,7 +2107,7 @@
         "src/RimMandrake/GelatinousSlime/validation.py:1014",
         "src/RimMandrake/FlowWorks/Source/RM_MapComponent_Excavation.cs:3458",
         "src/RimMandrake/FlowWorks/Defs/LiquidTypes/LiquidDefs/RM_LiquidDefRegistry.xml:706",
-        "design/RimMandrake/RM_gelatinous_slime_mod.md"
+        "design/RimMandrake/old_biome_files_deleted_2026-11-28.md:54"
       ],
       "speaker": "agent",
       "core": false,
@@ -2069,6 +2200,21 @@
         "GELATINOUSSLIME_TITAN_CHUNK_BOMB_1"
       ],
       "proof_item": "GELATINOUSSLIME_ACCEPTANCE_SCENES_ASSERT_CONTROL_RECOVER"
+    },
+    {
+      "id": "stage3_010_signature_and_flagship_conflict",
+      "source": [
+        "OWNER:1795182897774510770",
+        "OWNER:1795343122636604906",
+        "CONDUCTOR:1794825281765620778",
+        "design/concepts/GelatinousSlime/design.md"
+      ],
+      "text": "The November 16 delegated flagship and root include the gene expedition and rescue. The later owner card assigns the gene journey to 0.2.0 and names contact film as the 0.1.0 signature. Stage 2 must reconcile the approved root, first-version scope and showcase authority against the owner card, retaining both first-version draws. The card settles the signature and version placement. The exact contact-film showcase and its root wording still need a recorded disposition.",
+      "core": true,
+      "resolved": true,
+      "resolved_by": "first_version_signature_and_flagship",
+      "owner_decision_needed": false,
+      "resolution": "Apply the later owner card to 0.1.0 as the contact_film flagship, and the later write-in to both draws. Preserve the delegated whole-concept root as provenance and use the first-version root text in first_version_signature_and_flagship for Stage 3. The gene journey and gene resistance move to 0.2.0 with their proof obligations."
     }
   ],
   "failure_modes": [
@@ -2078,7 +2224,7 @@
   ],
   "schema": 1,
   "mod": "GelatinousSlime",
-  "run": "rm-role-designercodex-1794829244",
+  "run": "rm-role-designercodex-1796888701",
   "reading_limits": {
     "source": "src/RimMandrake/rimflow/roles/designer_grounding.md",
     "id": "bounded_grounding",
@@ -2484,26 +2630,23 @@
     }
   ],
   "live_walk_proposal": {
-    "id": "existing_gene_expedition_walk",
+    "id": "existing_contact_film_walk",
     "source": [
-      "design/validation_walks/RimMandrake/GelatinousSlime.md",
-      "src/RimMandrake/GelatinousSlime/northstar_plan.py",
-      "src/RimMandrake/GelatinousSlime/Source/GeneSeeker.cs",
-      "OWNER:1792336679095161980"
+      "OWNER:1795182897774510770",
+      "OWNER:1795343122636604906",
+      "design/concepts/GelatinousSlime/design.md"
     ],
     "status": "proposed_before_additional_design",
     "offer": true,
-    "scene": "An already-built RM_GelatinousSlime review map on the composed biomes package, with a liquid current, blank seeker, two colonists and antidote. Use the archive dialog, follow the mark, complete extraction, inject and order the friend treatment through ordinary UI. A separate view can show stages-one-and-five Titanoslimes. The exact review save has not been verified in this read-only stage.",
+    "scene": "Use an existing authored Gelatinous Slime map with a landed ship, or an existing body-ground and non-slime built-floor comparison. At ordinary play zoom, follow one susceptible crew member from the deck onto living ground and back while checking Health. Then give raw slime to a poisoned crew member and run an ordinary slime-pit bill with toxic cargo. The review save and these actions still need live verification.",
     "settles": [
-      "seeker_scanner",
-      "seeker_extraction",
-      "gene_injection",
-      "warnings",
-      "antidote",
-      "kit_art"
+      "first_version_signature_and_flagship",
+      "exposure",
+      "raw_slime_bargain",
+      "pit_solvent"
     ],
-    "observations": "Measures current legibility of the chosen-gene journey, coma clock, real friend treatment and current art before design is extended. Technical archive reunion and chunk/vault scenes can follow with the already recorded owner answers.",
-    "recovery_requirement": "The authorised live runner records scene-begin recovery before state changes and either restores with scene-end or holds the review with scene-hold. This proposal performs no game action."
+    "observations": "The walk would show when contact starts and stops, whether the warning helps the player act, and what each draw gives the crew. A separate planned arm follows later film to treatment or dissolution.",
+    "recovery_requirement": "An authorised runner records recovery before changing persistent state, then restores the scene or holds it for review under the scene contract."
   },
   "offline_checks": [
     {
@@ -2732,15 +2875,15 @@
     }
   ],
   "next_stage_context": {
-    "id": "stage_three_after_flagship",
+    "id": "stage_three_after_contact_film_disposition",
     "speaker": "agent",
     "source": [
-      "CONDUCTOR:1794825281765620778",
-      "design/concepts/GelatinousSlime/stage2_flagship.md",
-      "design/concepts/GelatinousSlime/stage2_argument.md",
+      "OWNER:1795182897774510770",
+      "OWNER:1795343122636604906",
+      "design/concepts/GelatinousSlime/design.md",
       "src/RimMandrake/rimflow/roles/designer_scene_contract.md"
     ],
-    "text": "The missing flagship_selection is resolved: showcase 1 is chosen_gene_friend_rescue, decision stage2_flagship_chosen_gene_friend_rescue, source CONDUCTOR:1794825281765620778. On launcher acceptance resume stage 3 for sheet.md, tree.json, plan.md, scenes.json and floor.json. Keep ordinary archive choice/field extraction/ordered injection/completed friend treatment, visible cost and an untreated terminal comparison; helpers cannot accept the journey. Choose later showcases by orthogonal greedy coverage and retain independent scenes for every built/authored capability. Preserve all delivery/proof gaps, the unrun existing-content walk with unverified save identity, owner art review and first-touch obligations."
+    "text": "Use first_version_signature_and_flagship.root_text as the 0.1.0 projection of the approved whole-concept root. Write the versioned root reference and re-cut the sheet, tree, plan, scenes and floor for that scope. Bind showcase 1 contact_film to owner_010_contact_film_signature and OWNER:1795182897774510770. Keep independent proof of both draws and the other current promises. Keep deferred capabilities and their default-off/compatibility obligations in coverage planning. The earlier root checklist, showcase, draft floor hash, exam and coverage artifacts are historical inputs that require the applicable downstream checks."
   },
   "root_proposal": {
     "id": "root_synthesis_stage1",
@@ -2754,7 +2897,9 @@
     "speaker": "conductor",
     "delegated": "evidence-for-ask",
     "source": "CONDUCTOR:1794805789204977373",
-    "answers": "root_definition"
+    "answers": "root_definition",
+    "scope": "whole_concept_across_versions",
+    "first_version_decision": "first_version_signature_and_flagship"
   },
   "edge_arguments": [
     {
@@ -3194,9 +3339,9 @@
     "id": "edge_argument_complete",
     "speaker": "agent",
     "source": "design/concepts/GelatinousSlime/stage2_argument.md",
-    "run": "rm-role-designercodex-1794809122",
-    "status": "independently_reviewed_complete",
-    "text": "Eleven claim clusters have explicit attacks, cheap wrong versions, counterexamples, reuse comparators, distinct transition variants, boundaries and source-backed dispositions. No evidence requires a new owner scope decision. Technical delivery gaps remain unresolved as such and carry finite paths to acceptance.",
+    "run": "rm-role-designercodex-1796888701",
+    "status": "first_version_disposition_settled",
+    "text": "The approved whole-concept root stands as provenance. The owner cards settle the versioned root, Contact film showcase and both draws. The return is resolved without another owner question. The live walk is proposed, with the save identity and behaviour awaiting verification.",
     "owner_questions_sent": 0,
     "owner_waivers_created": 0,
     "flagship_selected": true,
@@ -3209,63 +3354,26 @@
       "Mid-vat pause is an agent implementation choice grounded in existing off UI and power-pause behaviour."
     ],
     "delegated_source": "CONDUCTOR:1794810108456236688",
-    "flagship_decision": "stage2_flagship_chosen_gene_friend_rescue",
-    "flagship_source": "CONDUCTOR:1794825281765620778"
+    "flagship_decision": "owner_010_contact_film_signature",
+    "flagship_source": "OWNER:1795182897774510770",
+    "first_version_root": "first_version_signature_and_flagship"
   },
   "stage3_readiness": {
-    "id": "stage3_flagship_prerequisite",
+    "id": "stage3_contact_film_prerequisite",
     "speaker": "agent",
     "source": [
-      "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
-      "src/RimMandrake/rimflow/roles/designer.md",
-      "src/RimMandrake/rimflow/designer_stage.py:827",
-      "design/concepts/GelatinousSlime/record.json"
+      "OWNER:1795182897774510770",
+      "OWNER:1795343122636604906",
+      "design/concepts/GelatinousSlime/design.md",
+      "src/RimMandrake/rimflow/roles/designer_scene_contract.md"
     ],
-    "status": "stage3_validated_awaiting_launcher_acceptance",
-    "proposed_decision": "stage3_flagship_proposal",
-    "audit": {
-      "record_flagship_decisions": 0,
-      "merged_ledger_flagship_mentions": [
-        1794805789204977373,
-        1794810108456236688
-      ],
-      "working_and_origin_owner_flagship_mentions": [
-        1794805789204977373,
-        1794810108456236688
-      ],
-      "meaning": "Historical stage-3-return audit: both earlier events left the flagship outstanding. This stage-2 run resolves it with the separately recorded event CONDUCTOR:1794825281765620778.",
-      "open_recovery": []
-    },
-    "path_to_pass": "Stage 2 has recorded the flagship. On launcher acceptance, stage 3 writes and validates sheet/tree/plan/scenes/floor, binding showcase 1 to stage2_flagship_chosen_gene_friend_rescue and CONDUCTOR:1794825281765620778. Remaining implementation/proof gaps retain their independent coverage.",
+    "status": "stage2_disposition_ready_for_launcher_validation",
+    "resolved_decision": "first_version_signature_and_flagship",
+    "decision": "owner_010_contact_film_signature",
+    "resolution_source": "OWNER:1795182897774510770",
+    "resolved_by_run": "rm-role-designercodex-1796888701",
     "human_ask_sent": false,
-    "root_unchanged": true,
-    "live_walk": {
-      "id": "existing_gene_expedition_walk",
-      "source": [
-        "design/validation_walks/RimMandrake/GelatinousSlime.md",
-        "src/RimMandrake/GelatinousSlime/northstar_plan.py",
-        "src/RimMandrake/GelatinousSlime/Source/GeneSeeker.cs",
-        "OWNER:1792336679095161980"
-      ],
-      "status": "proposed_before_additional_design",
-      "offer": true,
-      "scene": "An already-built RM_GelatinousSlime review map on the composed biomes package, with a liquid current, blank seeker, two colonists and antidote. Use the archive dialog, follow the mark, complete extraction, inject and order the friend treatment through ordinary UI. A separate view can show stages-one-and-five Titanoslimes. The exact review save has not been verified in this read-only stage.",
-      "settles": [
-        "seeker_scanner",
-        "seeker_extraction",
-        "gene_injection",
-        "warnings",
-        "antidote",
-        "kit_art"
-      ],
-      "observations": "Measures current legibility of the chosen-gene journey, coma clock, real friend treatment and current art before design is extended. Technical archive reunion and chunk/vault scenes can follow with the already recorded owner answers.",
-      "recovery_requirement": "The authorised live runner records scene-begin recovery before state changes and either restores with scene-end or holds the review with scene-hold. This proposal performs no game action."
-    },
-    "runtime_proof_supplied": false,
-    "resolved_decision": "flagship_selection",
-    "decision": "stage2_flagship_chosen_gene_friend_rescue",
-    "resolution_source": "CONDUCTOR:1794825281765620778",
-    "resolved_by_run": "rm-role-designercodex-1794825203"
+    "runtime_proof_supplied": false
   },
   "stage3_plan": {
     "id": "stage3_written_proposals",
@@ -3343,6 +3451,30 @@
       "can_fail": "in-memory missing scene control is rejected",
       "missing_entry_points": "all 34 planned functions are absent and carry the filed proof item",
       "proof_item_preflight": "current pickup preflight passes after replacing a not-yet-tracked scenes reference with the existing validation script reference"
+    },
+    "status": "historical_before_0.1.0_scope_rewrite",
+    "superseded_for": "0.1.0"
+  },
+  "owner_elsewhere_reviewed": [
+    {
+      "source": "OWNER:1793682173560347705",
+      "not_design_input": "FOUNDRY retirement card reassigns the item to BENCH and supplies no gameplay decision."
+    },
+    {
+      "source": "OWNER:1793682176179396304",
+      "not_design_input": "FOUNDRY retirement card reassigns the item to BENCH and supplies no gameplay decision."
+    },
+    {
+      "source": "OWNER:1793682176328800956",
+      "not_design_input": "FOUNDRY retirement card reassigns the item to BENCH and supplies no gameplay decision."
+    },
+    {
+      "source": "OWNER:1793682176485910707",
+      "not_design_input": "FOUNDRY retirement card reassigns the item to BENCH and supplies no gameplay decision."
+    },
+    {
+      "source": "OWNER:1793682176496998700",
+      "not_design_input": "FOUNDRY retirement card reassigns the item to BENCH and supplies no gameplay decision."
     }
-  }
+  ]
 }

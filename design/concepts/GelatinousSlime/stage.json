@@ -304,11 +304,34 @@
    "stage": 3,
    "what": "abort",
    "why": "run rm-role-designercodex-1796884246 never launched; nothing charged"
+  },
+  {
+   "at": "2026-12-10T07:40:49Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796888411, stage 3, budget 2255114"
+  },
+  {
+   "at": "2026-12-10T07:45:02Z",
+   "stage": 2,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796888411: stage 3 return"
+  },
+  {
+   "at": "2026-12-10T07:48:08Z",
+   "stage": 2,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796888701, stage 2, budget 2255114"
+  },
+  {
+   "at": "2026-12-10T07:53:34Z",
+   "stage": 3,
+   "what": "close",
+   "why": "run rm-role-designercodex-1796888701: stage 2 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
  "mod": "GelatinousSlime",
- "pending_decision": "flagship_selection. Record the required pick for showcase 1 before completing stage 3. Proposed chosen_gene_friend_rescue is supported by the adopted root and existing-content walk. No concrete contrary evidence was found. Stage 2 should apply the Evidence-for-Ask delegated route and cite a Conductor event naming that flagship. Existing root and edge events explicitly exclude a pick.",
  "recovery": [],
  "results": [
   {
@@ -544,6 +567,69 @@
    "outcome": "invalidated",
    "stage": 3,
    "why": "inputs changed since stage 3 was accepted: tree, scenes; back to stage 3"
+  },
+  {
+   "at": "2026-12-10T07:45:02Z",
+   "decision": "first_version_signature_and_flagship. Apply OWNER:1795182897774510770 to reconcile the approved root and 0.1.0 scope and record a contact-film showcase disposition. The card places the gene journey and gene resistance in 0.2.0, so the earlier chosen_gene_friend_rescue pick under CONDUCTOR:1794825281765620778 cannot serve as the 0.1.0 flagship. Carry both first-version draws from OWNER:1795343122636604906. The existing cards supply the scope direction.",
+   "inputs": {
+    "exam": "6051e7edbbfc98219c4e9173eaa06f3709d4bc96b09366a8209d71c872161805",
+    "floor": "d7dacc07f1a217ec8328ff05ca30cb09f06b0c2b6147f797144835dd30238e49",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "23cfc23f4265f52ff71148df4f63e96b89cf3ed38d3bd3f89f535d6ceccd05e7",
+    "scenes": "8e728fe3cb1c1b52fe19fa64bfcaad85a1aed756f60d6b365dbdda1b21def6bb",
+    "sheet": "84430387dffa1e1fddd0f4f9aee16c0cf8142446c9fe0fdaf3e11ba966f5860d",
+    "tree": "45b520aefdb7bf7d0fc502cf272dd1c303acd381497727b5197d1fa51d267dc8"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_scene_contract.md": "a48045a566009fd0c314ff3af7f9e95d359d8d574761ae7e23354bb9523157c2",
+    "designer_write.md": "d432f57ceb45f1c19ff5e6fecbf5a6946af80fc414f31d77ef5bf61c28e47dda"
+   },
+   "outcome": "return",
+   "owner_uncited": [],
+   "run": "rm-role-designercodex-1796888411",
+   "stage": 3,
+   "summary": "Verified the earlier delegated flagship and recorded the later owner decisions that supersede its first-version scope. Repointed broken historical citations to the deletion index and confirmed the indexed originals exist in Git. Gate A also found a stale floor hash. The design returns to stage 2 before the tree and showcase are rewritten, so the approved root and scenes remain available as historical drafts.",
+   "to": 2
+  },
+  {
+   "at": "2026-12-10T07:53:33Z",
+   "inputs": {
+    "exam": "6051e7edbbfc98219c4e9173eaa06f3709d4bc96b09366a8209d71c872161805",
+    "floor": "d7dacc07f1a217ec8328ff05ca30cb09f06b0c2b6147f797144835dd30238e49",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "1a0fb078e0245e25af299b16db197d9c88565b0af951abb9424a570887a66ec7",
+    "scenes": "8e728fe3cb1c1b52fe19fa64bfcaad85a1aed756f60d6b365dbdda1b21def6bb",
+    "sheet": "84430387dffa1e1fddd0f4f9aee16c0cf8142446c9fe0fdaf3e11ba966f5860d",
+    "tree": "45b520aefdb7bf7d0fc502cf272dd1c303acd381497727b5197d1fa51d267dc8"
+   },
+   "manifest": {
+    "designer.md": "761eaaf5f45c9d407a0a2ce0a1573dac77bb5eea21fd0209b2f8bad3a2ca2f85",
+    "designer_dialogue.md": "57cb590a87a5403719363a5ef4c5ccf1386c21cc0dea7f29b2115fee13f556a4"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
+    "floor": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
+    "root": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
+    "scenes": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
+    "sheet": "03bab674fdc19612994bb70cb1b7fc4c7a854a24",
+    "tree": "03bab674fdc19612994bb70cb1b7fc4c7a854a24"
+   },
+   "quick_look": {
+    "offer": true,
+    "scene": "Use an existing authored Gelatinous Slime map with a landed ship, or an existing body-ground and non-slime built-floor comparison. At ordinary play zoom, follow one susceptible crew member from the deck onto living ground and back while checking Health. Then give raw slime to a poisoned crew member and run an ordinary slime-pit bill with toxic cargo. The review save and these actions still need live verification.",
+    "settles": [
+     "first_version_signature_and_flagship",
+     "exposure",
+     "raw_slime_bargain",
+     "pit_solvent"
+    ]
+   },
+   "run": "rm-role-designercodex-1796888701",
+   "stage": 2,
+   "summary": "Resolved first_version_signature_and_flagship from the owner cards. Recorded the 0.1.0 root and Contact film showcase with both draws: raw slime as antitoxin and the slime pit. The earlier gene-rescue showcase and acquired gene resistance belong to 0.2.0. The proposed walk is unrun. Stage 3 owns the artifact rewrite and validation."
   }
  ],
  "runner": "codex",
@@ -623,6 +709,22 @@
    "usage": {
     "input_tokens": 795621,
     "output_tokens": 4212
+   }
+  },
+  {
+   "run": "rm-role-designercodex-1796888411",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 1508520,
+    "output_tokens": 7213
+   }
+  },
+  {
+   "run": "rm-role-designercodex-1796888701",
+   "runner": "codex",
+   "usage": {
+    "input_tokens": 1217535,
+    "output_tokens": 8580
    }
   }
  ],
