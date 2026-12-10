@@ -17,3 +17,9 @@
 - Live: take a free Arch game, load the ExplosiveGrowth test list, make a fresh RM_Cauldron map
   (live_site.py --biome RM_Cauldron), run `modcheck/cli.py run ExplosiveGrowth --chains probe_stalled`, copy the sheet JSON
   to the evidence path, verify --criterion A3, close.
+
+## Outcome (2026-12-10)
+- `EXPLOSIVE_PLANT_GROWTH_1`: DONE. Fix 568897e417 (ProofStalled calls DebugRunFullPass; the Pass(int,int) lookup was
+  dead). A3 PASS live on ArchSmall, fresh RM_Cauldron map; evidence 9b2965bcf4; implemented 6ab4b9fdb2; done at the A3
+  verify (68b35c90f2). Minor read findings and other-mod soak routes: design/concepts/ExplosiveGrowth/version/next_version/README.md.
+- Sealed fresh read NOT RUN: fresh_reader.py refuses while ExplosiveGrowth is off mod_pipeline.advancing (Conductor act).
