@@ -40,7 +40,7 @@ def ok(cond, what):
         FAILS.append(what)
 
 
-def unit_argv_carries_code():
+def t_the_unit_argv_carries_the_code():
     seen = []     # a mod on the advancing list: control admits its unit (the fake runner starts nothing)
     try:
         rc, text, unit = MD.cert_rerun_unit("ExplosiveKnockback", "k1", runner=lambda argv, **k: seen.append(argv) or
@@ -57,7 +57,7 @@ def unit_argv_carries_code():
     ok(seen and "--code" not in seen[0], "no code read: the unit runs at its clone's HEAD, as before")
 
 
-def worker_lays_then_restores(*, replay=False, failure=False):
+def t_the_worker_stamps_at_the_tick_code_and_publishes_only_records(*, replay=False, failure=False):
     d = tempfile.mkdtemp(prefix="cert_rerun_code_")
     was = os.environ.get("RM_MATURATION_DISPATCH_DIR")
     os.environ["RM_MATURATION_DISPATCH_DIR"] = d
@@ -147,7 +147,7 @@ def command_hands_the_code_to_worker():
        "the cert-rerun command passes --code to the worker (%s)" % worker.call_args_list)
 
 
-def launch_hands_the_code():
+def t_the_launch_hands_the_unit_the_tick_code():
     got = []
 
     def starter(mod, key, code=None):
@@ -168,12 +168,12 @@ def launch_hands_the_code():
 
 
 def main():
-    unit_argv_carries_code()
-    worker_lays_then_restores()
-    worker_lays_then_restores(replay=True)
-    worker_lays_then_restores(failure=True)
+    t_the_unit_argv_carries_the_code()
+    t_the_worker_stamps_at_the_tick_code_and_publishes_only_records()
+    t_the_worker_stamps_at_the_tick_code_and_publishes_only_records(replay=True)
+    t_the_worker_stamps_at_the_tick_code_and_publishes_only_records(failure=True)
     command_hands_the_code_to_worker()
-    launch_hands_the_code()
+    t_the_launch_hands_the_unit_the_tick_code()
     print("%d failed" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
