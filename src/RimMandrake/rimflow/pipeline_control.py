@@ -761,7 +761,7 @@ def _undo_line(a):
     return "undo: pipe undo %s --why \"...\"" % a["id"]
 
 
-def do_count(ctx, verb, mod, res, n, why, owner_said=None):
+def do_count(ctx, verb, mod, res, n, why, owner_said=None, per_ruling=None):
     """`pipe set|add|reset`: one adjustment in the control store (control.set_account), at this revision."""
     res = resource(res)
     mod = ACCOUNT_KEY[res](ctx, mod) if res in ACCOUNT_KEY else mod_name(mod, ctx)
@@ -769,7 +769,7 @@ def do_count(ctx, verb, mod, res, n, why, owner_said=None):
     C = _C()
     m = meas if isinstance(meas, int) and not isinstance(meas, bool) else None
     try:
-        r = C.set_account(mod, res, n, why, measured=m, verb=verb, owner_said=owner_said)
+        r = C.set_account(mod, res, n, why, measured=m, verb=verb, owner_said=owner_said, per_ruling=per_ruling)
         lim = limit(mod, res, dlim)
     except C.Unreadable as e:
         raise Unreadable("the control store: %s" % e)
@@ -947,10 +947,12 @@ def main(argv=None):
     p.add_argument("mod", nargs="?")
     for v in ("set", "add"):
         p = why(sub.add_parser(v))
+        p.add_argument("--per-ruling")
         p.add_argument("mod")
         p.add_argument("res")
         p.add_argument("n")
     p = why(sub.add_parser("reset"))
+    p.add_argument("--per-ruling")
     p.add_argument("mod")
     p.add_argument("res")
     p = why(sub.add_parser("limit"))
@@ -980,7 +982,7 @@ def main(argv=None):
                 n = int(a.n)
             except ValueError:
                 raise Refused("%s needs a whole number, got %r" % (a.verb, a.n))
-            lines = do_count(ctx, a.verb, a.mod, a.res, n, a.why, a.owner_said)
+            lines = do_count(ctx, a.verb, a.mod, a.res, n, a.why, a.owner_said, a.per_ruling)
         elif a.verb == "reset":
             if a.res == "all":
                 ms = mod_name(a.mod, ctx)
@@ -988,11 +990,11 @@ def main(argv=None):
                 for r in RESOURCES:
                     rd = reading(ctx, ms, r, None)
                     if rd and rd[1]:
-                        lines.append(do_count(ctx, "reset", ms, r, 0, a.why, a.owner_said)[0])
+                        lines.append(do_count(ctx, "reset", ms, r, 0, a.why, a.owner_said, a.per_ruling)[0])
                 lines = lines[:2] + (["(%d more reset; pipe log)" % (len(lines) - 2)] if len(lines) > 2 else []) \
                     or ["%s: every consumable already reads 0" % ms]
             else:
-                lines = do_count(ctx, "reset", a.mod, a.res, 0, a.why, a.owner_said)
+                lines = do_count(ctx, "reset", a.mod, a.res, 0, a.why, a.owner_said, a.per_ruling)
         elif a.verb == "limit":
             if a.n != "default":
                 try:

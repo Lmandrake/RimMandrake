@@ -543,6 +543,19 @@ def t_steward_runs_read_the_store():
     honours("_gate (fixer)", lambda: gate("fixer"), "Fx", 1, 13, "fixer_runs")
 
 
+def t_count_commands_preserve_ruling_authority():
+    import control as C
+    ruling = "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"
+    for argv in (("add", "Fx", "launch_tries", "-1"),
+                 ("set", "Fx", "launch_tries", "2"), ("reset", "Fx", "launch_tries")):
+        rc, out, _ = run(*(argv + ("--per-ruling", ruling, "--why", "Conductor: repair the failed look")))
+        with C.connect() as conn:
+            act = dict(conn.execute("SELECT * FROM acts ORDER BY rev DESC LIMIT 1").fetchone())
+        check(rc == 0 and act["per_ruling"] == ruling and not act["owner_said"],
+              "count-commands-preserve-ruling-authority: %s records the ruling without attributing words to the owner"
+              % argv[0], (out, act))
+
+
 def t_launch_tries_read_the_store():
     import maturation_dispatch as MD
     import maturation_autonomy as AUT
@@ -755,6 +768,7 @@ def main():
         t_ingame_runs_read_the_store()
         t_steward_runs_read_the_store()
         t_launch_tries_read_the_store()
+        t_count_commands_preserve_ruling_authority()
         t_chain_runs_read_the_store()
         t_refusals_read_the_store()
         t_pilot_streak_reads_the_store()

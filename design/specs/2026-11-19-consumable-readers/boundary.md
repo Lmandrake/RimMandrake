@@ -59,6 +59,9 @@ The fifteen consumables: six before this item (`granted_look`, `coverage_runs`, 
 
 ## PROMISES (each one is owed a test of the same name)
 
+- **count-commands-preserve-ruling-authority.**
+  `pipe set|add|reset` carries `--per-ruling` to the control-store act, with the command's `--why` and no invented
+  owner quote. This guards a Conductor retry command refused by the count parser before it reaches the store.
 - **ingame-runs-read-the-store.** `pipe add|limit <Mod> ingame_runs_visit` changes whether `decide_ingame` reads the
   visit's automatic run spent; `pipe undo` and `limit default` put it back.
 - **steward-runs-read-the-store.** `pipe add|limit <Mod> steward_runs` (and `fixer_runs`) changes whether `_gate` reads
