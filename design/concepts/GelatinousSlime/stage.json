@@ -114,10 +114,31 @@
     "ref": "rm-coverage-judge-1796894763",
     "stage": 5,
     "tokens": 186603
+   },
+   {
+    "at": "2026-12-10T10:12:27Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796897315",
+    "stage": 5,
+    "tokens": 487937
+   },
+   {
+    "at": "2026-12-10T10:12:47Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796897315",
+    "stage": 5,
+    "tokens": 280836
+   },
+   {
+    "at": "2026-12-10T10:13:05Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796897315",
+    "stage": 5,
+    "tokens": 18172
    }
   ],
   "reserve": 60000,
-  "spent": 2953944
+  "spent": 3740889
  },
  "coverage_rounds": [
   {
@@ -224,6 +245,68 @@
    "unmeasured_calls": 0,
    "unplaced": 0,
    "verdict": "not_covered",
+   "void_system": null
+  },
+  {
+   "at": "2026-12-10T10:08:35Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 11,
+   "ids": [
+    "actual_vault_breach",
+    "archive_selection",
+    "chosen_gene_journey",
+    "chunk_shelf",
+    "chunk_weapon",
+    "dissolution",
+    "farm_conversion",
+    "farm_ruins",
+    "feature_settings",
+    "friend_rescue",
+    "harvested_chunk",
+    "legacy_ground_flora",
+    "ordinary_absorption",
+    "seeker_scanner",
+    "settings_and_scope",
+    "slime_breach_api",
+    "slimification_ladder",
+    "titan_engulf",
+    "useful_body",
+    "visitor_ecology",
+    "warnings"
+   ],
+   "judge": "rm-coverage-judge-1796897315",
+   "judge_fixed": false,
+   "late": [
+    "dissolution",
+    "ordinary_absorption"
+   ],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 1,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [
+    {
+     "entry": "scene:terminal_belongings",
+     "gid": "g1",
+     "passage": "and a caravan of two or more player pawns that holds one advanced untreated patient with uniquely labelled gear in ordinary (non-drying) country.",
+     "promise": "ordinary_absorption (OWNER:1795182897774510770): 'can recover the belongings of a pawn who dissolves'; sheet.md:5 'Advanced film holds in ordinary country'"
+    }
+   ],
+   "stale_inputs": null,
+   "tags": {
+    "late": 1,
+    "unfixed": 10
+   },
+   "tokens": 786945,
+   "tree": "2fc8684134b198beb4aff2f822b18ce66ae1aee7a11ee32153dc14e14628a2bd",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "malformed",
    "void_system": null
   }
  ],
@@ -545,6 +628,18 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 23 scenarios"
+  },
+  {
+   "at": "2026-12-10T10:08:29Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1796897259, stage 5, budget 986056"
+  },
+  {
+   "at": "2026-12-10T10:13:13Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1796897259 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -870,6 +965,16 @@
    "run": "rm-role-designercodex-1796897063",
    "stage": 4,
    "summary": "GelatinousSlime 0.1.0 passed the cold-reader exam. The Stage 3 repair changed only scenes.json. The retake tool verified that all 23 scenarios still read the same tree and sheet and carried forward the independent Opus verdicts. Both Readers matched all 23 expectations with zero core false accepts and no Challenger misses. The rain-water control still missed e13. Coverage judgment and runtime proof remain pending."
+  },
+  {
+   "at": "2026-12-10T10:13:13Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1796897259",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
   }
  ],
  "runner": "codex",
@@ -1019,6 +1124,11 @@
     "input_tokens": 670611,
     "output_tokens": 2977
    }
+  },
+  {
+   "run": "rm-role-designercodex-1796897259",
+   "runner": "codex",
+   "usage": "UNMEASURED"
   }
  ],
  "running": null,
