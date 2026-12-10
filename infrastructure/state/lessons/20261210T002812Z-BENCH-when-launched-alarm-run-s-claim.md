@@ -1,0 +1,2 @@
+When a launched alarm run's claim is refused with 'an item that closed cannot be reopened', look for the alarm's live/raise events stranded in Archmagi's ~/rm/dispatch clone (git log origin/main..HEAD there). A stuck runner clone holds the reopen as well as the work, so origin still reads the item done. Unstick the clone and the claim then passes; do not file a successor item.
+item: OPS_MATURATION_MOD_PAUSED_FYEB_TQUY
