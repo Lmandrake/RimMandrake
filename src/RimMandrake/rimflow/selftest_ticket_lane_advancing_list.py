@@ -126,7 +126,16 @@ def t_second_key_is_deleted_from_store_declarations():
         shown = "\n".join(S.settings(p=db))
         ok(OLD_KEY not in shown, "pipe settings does not list %s" % OLD_KEY)
         snap = SNAP.build(p=db)
-        ok(OLD_KEY not in snap["settings"], "control snapshot settings omits %s" % OLD_KEY)
+        # The sender sends every store row as stored (item RIMMANDRAKE_SEND_UNDECLARED_STORE_ROWS_PAST_OLD_SENDER): it
+        # cannot tell a retired row from one that newer code declared. The danger is a reader reading the retired
+        # key, so the check is that no reader reads it and the live key travels intact.
+        try:
+            SNAP.snapshot_settings([OLD_KEY], doc=snap)
+            ok(False, "snapshot reader should refuse retired %s" % OLD_KEY)
+        except C.Refused as exc:
+            ok("unknown" in str(exc).lower(), "snapshot reader refuses retired %s (%s)" % (OLD_KEY, exc))
+        ok(snap["settings"].get("mod_pipeline.advancing") == S.setting("mod_pipeline.advancing", p=db),
+           "snapshot carries mod_pipeline.advancing as the store holds it")
 
 
 def t_snapshot_mode_reads_single_advancing_list():
