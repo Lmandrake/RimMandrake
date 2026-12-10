@@ -326,6 +326,15 @@ def _red_at(top, rev, test, row, say):
     return test in reds
 
 
+def _parent(top, sha_):
+    """-> (the first parent of sha_, None), or (None, why it could not be read)."""
+    r = P.run(top, "rev-parse", "--verify", sha_ + "~1", check=False)
+    got = (r.stdout or "").strip()
+    if r.returncode or not got:
+        return None, "the parent of %s could not be read: %s" % (sha_[:12], (r.stderr or "no output").strip()[:200])
+    return got, None
+
+
 def _find_break(top, base, suspects, test, row, say, fb):
     """Binary search for the first suspect at which the check reads red. -> its sha, or None (fb['why'] says why)."""
     lo, hi = 0, len(suspects)
@@ -446,8 +455,10 @@ def _fallback(top, root, state, reading, deadline, known, say, first_in_run):
                 break
             fb.setdefault("breaks", {})[new_red] = brk
             fb.setdefault("proofs", []).append([target, sorted(greens)])
-            pr = P.run(top, "rev-parse", "--verify", brk + "~1", check=False)
-            fb.update(target=(pr.stdout or "").strip() or None, done=[], greens=[])
+            parent, why = _parent(top, brk)
+            fb.update(target=parent, done=[], greens=[])
+            if why:
+                fb["why"] = why
             continue
         VP.write(target, root, why="tip check: the commit before the break of %s; every selected check of %s..%s green "
                  "or red on main before" % (", ".join("%s at %s" % (t, b[:12]) for t, b in
@@ -487,8 +498,9 @@ def _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say
             return False
         fb["breaks"][t] = brk
     earliest = min(fb["breaks"].values(), key=lambda s: order.get(s, len(order)))
-    pr = P.run(top, "rev-parse", "--verify", earliest + "~1", check=False)
-    fb["target"] = (pr.stdout or "").strip() or None
+    fb["target"], why = _parent(top, earliest)
+    if why:
+        fb["why"] = why
     say("tip_check: the break of %s: target %s" % (", ".join("%s at %s" % (t, b[:12]) for t, b in fb["breaks"].items()),
                                                     (fb["target"] or "none")[:12]))
     return True
