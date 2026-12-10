@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":33211,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=bc9f0b0f67e2bfd88022a772d16208e3398438464fb24ec2254ab595a6405f19 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":33211,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":1643,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=0c78d72326577364bfeca987c2ffdf5a21cddafc3d615a31012777d5d20d4c28 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage in_game · 763 events in 11 shards · reducer 1
-holder lease run-1796893471, token 14, last active 2026-12-10T09:06:23Z
+version 0.4.0 · stage in_game · 767 events in 12 shards · reducer 1
+holder lease run-1796893471, token 14, last active 2026-12-10T10:02:17Z
 holder session 8ed49e13-c381-4e21-a6b8-98ba8010cd3b, context 130358 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796605750, 2026-12-07T01:14:46Z)
-- done: Steward hand step walk_bars_confirmed read and confirmed for walk_scavenger_base (decider sc_save_reload_wire_down: entry, scene entry and proof plot exist; offline selftest_gss_small_scenes 86/86; only LOOK_STAGE8 waits). Advanced 0.4.0 offline_build -> blind_challenge.
-- next: Let the Dispatch tick launch the 0.4.0 blind round (Stages 4 and 5) on the new and changed bars
-- ruled out: No other refusal at offline_build: every_bar_has_a_check_that_runs and judge_certificate passed; the walk bar owes no scene parts and no MISSING TOOL stop
+## Last checkpoint (HOLDER.run-1796893471, 2026-12-10T10:02:17Z)
+- done: Visit 1 (0.4.0) on ArchSmall: 35 rows; 20 checks PASS incl. gravship set and shock floor after two harness repairs; D2 hunt opened; open lines in visit_1/SUMMARY.md
+- next: Work the open lines of visit_1/SUMMARY.md: drip_verdict repair, zap scene on a live wire, the four unrun checks, then walk save and Exit block
+- ruled out: insects were not why nobody boarded the gravship: a 5000-tick order outran the 60 s bridge limit; SF1/ZB1 FAILs were a refused spawn call, not the mod
 
 ## Open findings (86)
 (claimed fixes, awaiting a judge, on one line each with the oldest 42 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -322,6 +322,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 42 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 763 events (views/history.md; never read whole)
+- the full history: 767 events (views/history.md; never read whole)
 
-cursor: t=2026-12-10T09:06:32Z.1796893592476564820 (modledger.py since --mod GimmeSomeSlack t=2026-12-10T09:06:32Z.1796893592476564820 prints what changed after this packet)
+cursor: t=2026-12-10T10:02:17Z.1796896937911150879 (modledger.py since --mod GimmeSomeSlack t=2026-12-10T10:02:17Z.1796896937911150879 prints what changed after this packet)

@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "3963cf864ec7f6ac32b1f48598e92f2045dd034bdbbe94948e4eaa1b45fdc506",
+  "body_sha256": "95bb5b3b5f87c4a59f0b55c5cf2387eb09bdffb239d3c43145e61043eb5fc0d6",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -11,6 +11,7 @@
    "HOLDER.run-1796128315": 3454,
    "HOLDER.run-1796569030": 830,
    "HOLDER.run-1796605750": 849,
+   "HOLDER.run-1796893471": 1643,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1005,11 +1006,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796605750",
-   "done": "Steward hand step walk_bars_confirmed read and confirmed for walk_scavenger_base (decider sc_save_reload_wire_down: entry, scene entry and proof plot exist; offline selftest_gss_small_scenes 86/86; only LOOK_STAGE8 waits). Advanced 0.4.0 offline_build -> blind_challenge.",
-   "next": "Let the Dispatch tick launch the 0.4.0 blind round (Stages 4 and 5) on the new and changed bars",
-   "ruled_out": "No other refusal at offline_build: every_bar_has_a_check_that_runs and judge_certificate passed; the walk bar owes no scene parts and no MISSING TOOL stop",
-   "ts": "2026-12-07T01:14:46Z"
+   "by": "HOLDER.run-1796893471",
+   "done": "Visit 1 (0.4.0) on ArchSmall: 35 rows; 20 checks PASS incl. gravship set and shock floor after two harness repairs; D2 hunt opened; open lines in visit_1/SUMMARY.md",
+   "next": "Work the open lines of visit_1/SUMMARY.md: drip_verdict repair, zap scene on a live wire, the four unrun checks, then walk save and Exit block",
+   "ruled_out": "insects were not why nobody boarded the gravship: a 5000-tick order outran the 60 s bridge limit; SF1/ZB1 FAILs were a refused spawn call, not the mod",
+   "ts": "2026-12-10T10:02:17Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1213,7 +1214,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 763,
+  "events": 767,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3721,7 +3722,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-10T09:06:23Z",
+   "last": "2026-12-10T10:02:17Z",
    "lease": "run-1796893471",
    "released": false,
    "token": 14
@@ -3745,6 +3746,7 @@
    "HOLDER.run-1796128315",
    "HOLDER.run-1796569030",
    "HOLDER.run-1796605750",
+   "HOLDER.run-1796893471",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890",
    "JUDGE.judge-1796606538"

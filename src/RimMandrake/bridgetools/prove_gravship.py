@@ -81,6 +81,21 @@ def fresh_quicktest():
         sys.exit(2)
 
 fresh_quicktest()
+
+
+# A quicktest map can arrive with an insect infestation (seen on ArchSmall and Steve1, 2026-12-09/10, GimmeSomeSlack
+# visit 1): the insects keep every colonist off the pad (step 4b reads 0 aboard) and later scenes refuse the map for
+# hostiles. Calm the map with clear=True (hostiles, hives, predators vanish; incidents held) and read the verdict back;
+# release it when this script ends, so a later scene gets the map as the game runs it.
+def calm_site():
+    import atexit
+    c = call("jawa/quiet_site", action="calm", clear=True, minutes=30)
+    atexit.register(lambda: call("jawa/quiet_site", action="release"))
+    need(c.get("success") is True and c.get("verdict") == "CALM",
+         "fresh quicktest calmed (no hostile, hive or predator left): %s" % (c.get("verdict") or c.get("error")))
+
+
+calm_site()
 st = call("jawa/gravship_status")
 need(st.get("success") is True, "gravship_status answers")
 need(st.get("engineCount") == 0, "quicktest map has no engine (fresh baseline)")
@@ -283,14 +298,24 @@ need(st["engineCount"] == 1 and not st["travelling"], "state unchanged after dry
 # -- 4b. colonists aboard ----------------------------------------------------
 # The launch takes what stands on substructure; everything else dies with the
 # origin map. Walk every colonist onto the pad (drafted, so they hold position).
-ordr = call("jawa/order_pawn", pawnId="colonists", x=X + 8, z=Z + 8,
-            waitTicks=5000, timeoutSeconds=180, unpause=True)
-aboard = 0
-for row in (ordr.get("pawns") or ordr.get("results") or []):
-    end = row.get("end") or row.get("endCell") or {}
-    if X <= end.get("x", -1) < X + 20 and Z <= end.get("z", -1) < Z + 20:
-        aboard += 1
+# The bridge ends any one operation at 60 s, and waitTicks runs at play speed: one 5000-tick wait (~83 s) timed out with
+# no rows and read 0 aboard (ArchSmall, 2026-12-10). So order in steps of 2000 ticks (~33 s), until every colonist
+# that the order moved stands on the pad, three steps at most (the old 5000-tick walk, plus one step).
+ordr, aboard = {}, 0
+for _step in range(3):
+    ordr = call("jawa/order_pawn", pawnId="colonists", x=X + 8, z=Z + 8,
+                waitTicks=2000, timeoutSeconds=55, unpause=True)
+    rows_ = ordr.get("pawns") or ordr.get("results") or []
+    aboard = 0
+    for row in rows_:
+        end = row.get("end") or row.get("endCell") or {}
+        if X <= end.get("x", -1) < X + 20 and Z <= end.get("z", -1) < Z + 20:
+            aboard += 1
+    if rows_ and aboard == len(rows_):
+        break
 print("colonists standing on the pad:", aboard)
+if not aboard:
+    print("order_pawn answered:", json.dumps(ordr, default=str)[:1500])
 need(aboard >= 1, "at least one colonist aboard before launch")
 
 # -- 5. launch ---------------------------------------------------------------

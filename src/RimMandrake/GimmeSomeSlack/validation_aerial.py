@@ -2483,6 +2483,20 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     B.ap("defaults")
 
 
+def _spawn_one(B, kind_def, cell, faction):
+    """One pawn of kind_def at cell through jawa/spawn_pawn (its argument is kindDef: the old kind= was refused by the
+    companion's argument guard, so no pawn came and SF1/ZB1 read a MOD FAIL; GSS visit 1, 2026-12-10)."""
+    return B.call("jawa/spawn_pawn", kindDef=kind_def, x=cell[0], z=cell[1], faction=faction, count=1)
+
+
+def _spawned_or(sp, verdict):
+    """(status, class) of a row that needs the pawn: UNMEASURED/HARNESS when the spawn gave no pawn (could not ask)."""
+    sp = sp if isinstance(sp, dict) else {}
+    if not ((sp.get("pawns") or [{}])[0] or {}).get("id"):   # jawa/spawn_pawn answers pawns[{id}] (as _fallen_shock_probe reads it)
+        return "UNMEASURED", "HARNESS"
+    return verdict, "MOD"
+
+
 def SF1_shock_floor_live_and_dead(B, rows):
     """0.4.0 sc_shock_floor_live (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers). Kind A. Small list,
     NO raid: a shock floor patch laid cell by cell on a switched battery grid across the four looks, sparked when
@@ -2517,24 +2531,24 @@ def SF1_shock_floor_live_and_dead(B, rows):
     # One animal walks across live floor -> zapped and battery drains (no raid staged)
     z0 = B.ap("zapstats")
     b0 = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=1).get("things") or []
-    sp = B.call("jawa/spawn_pawn", kind="Muffalo", x=sf_cells[0][0], z=sf_cells[0][1], faction="none")
+    sp = _spawn_one(B, "Muffalo", sf_cells[0], "none")
     B.ticks(16)
     z1 = B.ap("zapstats")
     b1 = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=1).get("things") or []
     zapped_live = z1.get("shocks", 0) > z0.get("shocks", 0)
-    V.row(rows, "SF1_live_floor_zaps_crosser", "PASS" if zapped_live else "FAIL", "MOD",
+    V.row(rows, "SF1_live_floor_zaps_crosser", *_spawned_or(sp, "PASS" if zapped_live else "FAIL"),
           {"before": z0, "after": z1, "spawn": sp, "batBefore": b0, "batAfter": b1})
     # Open power switch (or disable shockFloorsEnabled) -> dead floor causes zero zaps
     B.ap("set:shockFloorsEnabled=false")
     B.ticks(8)
     sf_dead = B.ap("shockfloor")
     z2 = B.ap("zapstats")
-    B.call("jawa/spawn_pawn", kind="Muffalo", x=sf_cells[2][0], z=sf_cells[2][1], faction="none")
+    sp2 = _spawn_one(B, "Muffalo", sf_cells[2], "none")
     B.ticks(16)
     z3 = B.ap("zapstats")
     dead_ok = sf_dead.get("liveCells", -1) == 0 and z3.get("shocks", 0) == z2.get("shocks", 0)
-    V.row(rows, "SF1_dead_floor_harmless", "PASS" if dead_ok else "FAIL", "MOD",
-          {"shockfloor_dead": sf_dead, "before": z2, "after": z3})
+    V.row(rows, "SF1_dead_floor_harmless", *_spawned_or(sp2, "PASS" if dead_ok else "FAIL"),
+          {"shockfloor_dead": sf_dead, "before": z2, "after": z3, "spawn": sp2})
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "SF1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
@@ -2568,23 +2582,23 @@ def ZB1_zap_bodies_and_messages(B, rows):
     B.ticks(12)
     z0 = B.ap("zapstats")
     # 1. Very large animal (Elephant) -> staggered + burned, NOT knocked out
-    B.call("jawa/spawn_pawn", kind="Elephant", x=sf_cells[0][0], z=sf_cells[0][1], faction="player")
+    sp_el = _spawn_one(B, "Elephant", sf_cells[0], "player")
     B.ticks(16)
     z_el = B.ap("zapstats")
     el_ok = z_el.get("staggers", 0) > z0.get("staggers", 0) and "staggered" in (z_el.get("lastMessage") or "")
-    V.row(rows, "ZB1_large_animal_staggers", "PASS" if el_ok else "FAIL", "MOD", {"before": z0, "after": z_el})
+    V.row(rows, "ZB1_large_animal_staggers", *_spawned_or(sp_el, "PASS" if el_ok else "FAIL"), dict({"before": z0, "after": z_el}, spawn=sp_el))
     # 2. Mechanoid -> EMP-stunned, NOT knocked out
-    B.call("jawa/spawn_pawn", kind="Mech_Lifter", x=sf_cells[1][0], z=sf_cells[1][1], faction="player")
+    sp_m = _spawn_one(B, "Mech_Lifter", sf_cells[1], "player")
     B.ticks(16)
     z_m = B.ap("zapstats")
     mech_ok = z_m.get("empStuns", 0) > z_el.get("empStuns", 0) and "EMP-stunned" in (z_m.get("lastMessage") or "")
-    V.row(rows, "ZB1_mechanoid_emp_stun", "PASS" if mech_ok else "FAIL", "MOD", {"before": z_el, "after": z_m})
+    V.row(rows, "ZB1_mechanoid_emp_stun", *_spawned_or(sp_m, "PASS" if mech_ok else "FAIL"), dict({"before": z_el, "after": z_m}, spawn=sp_m))
     # 3. Person-sized pawn -> knockback + knockout + burn + message
-    B.call("jawa/spawn_pawn", kind="Colonist", x=sf_cells[2][0], z=sf_cells[2][1], faction="player")
+    sp_h = _spawn_one(B, "Colonist", sf_cells[2], "player")
     B.ticks(16)
     z_h = B.ap("zapstats")
     hum_ok = z_h.get("knockouts", 0) > z_m.get("knockouts", 0) and "knocked out" in (z_h.get("lastMessage") or "")
-    V.row(rows, "ZB1_human_knockout_and_message", "PASS" if hum_ok else "FAIL", "MOD", {"before": z_m, "after": z_h})
+    V.row(rows, "ZB1_human_knockout_and_message", *_spawned_or(sp_h, "PASS" if hum_ok else "FAIL"), dict({"before": z_m, "after": z_h}, spawn=sp_h))
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "ZB1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
