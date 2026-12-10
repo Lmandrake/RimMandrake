@@ -21,7 +21,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORES = ["JawaBenchCondCore.cs", "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs"]
 HANDS = os.path.join(CS, "JawaBenchHands.cs")
 PROJ = os.path.join(HERE, "RunUntilSelfTest", "RunUntilSelfTest.csproj")
-N_UNITS = 27                    # fewer printed = the harness did not run whole
+N_UNITS = 24                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -51,22 +51,9 @@ namespace JawaBench.BridgeTools
     {
         private sealed class Thing { public int hp = 100; }
         private sealed class Picture { public string path = "Things/Building/P"; }
-        private sealed class RoomSnap { public double id = 7, cellCount = 25, temperature = 25.0; public bool outdoors = false, properRoom = true, usesOutdoorTemperature = false; }
         private static class Drawn
         {
             public static object Of(Thing t, out string why) { why = null; return new Picture(); }
-        }
-        private static class AmbientTemp
-        {
-            public static object Of(Thing t, out string why) { why = null; return -25.0; }
-        }
-        private static class InspectText
-        {
-            public static object Of(Thing t, out string why) { why = null; return "Chill: -25 C (set -25 C)"; }
-        }
-        private static class RoomRead
-        {
-            public static object Of(Thing t, out string why) { why = null; return new RoomSnap(); }
         }
 
         private readonly World world = new World();
@@ -95,7 +82,7 @@ namespace JawaBench.BridgeTools
 
 """ + reader[0] + """
 
-        public string ReaderNames(object owner) => "drawn, ambientTemp, inspectString, room";
+        public string ReaderNames(object owner) => "drawn";
         public object Comp(object owner, string cls, out string why) { why = ""; return null; }
         public object Leaf(object v, out bool known) { known = false; return null; }
         public int CellIndex(int x, int z, int length, out string why) { why = ""; return -1; }
@@ -120,24 +107,6 @@ namespace JawaBench.BridgeTools
                 var r = P.Read(new HostWiring(), "thing:P", "drawn.path");
                 if (r.State != "ok" || !Equals(r.V, "Things/Building/P"))
                     throw new Exception("drawn.path returned " + r.State + " (" + r.Detail + ")");
-            });
-            Program.Check("the_production_host_reads_ambient_temp", () =>
-            {
-                var r = P.Read(new HostWiring(), "thing:P", "ambientTemp");
-                if (r.State != "ok" || !Equals(r.V, -25.0))
-                    throw new Exception("ambientTemp returned " + r.State + " (" + r.Detail + ")");
-            });
-            Program.Check("the_production_host_reads_inspect_string", () =>
-            {
-                var r = P.Read(new HostWiring(), "thing:P", "inspectString");
-                if (r.State != "ok" || !Equals(r.V, "Chill: -25 C (set -25 C)"))
-                    throw new Exception("inspectString returned " + r.State + " (" + r.Detail + ")");
-            });
-            Program.Check("the_production_host_reads_room", () =>
-            {
-                var r = P.Read(new HostWiring(), "thing:P", "room.cellCount");
-                if (r.State != "ok" || !Equals(r.V, 25.0))
-                    throw new Exception("room.cellCount returned " + r.State + " (" + r.Detail + ")");
             });
         }
     }
@@ -257,13 +226,8 @@ def t_a_wrong_field_is_an_error_with_the_fields():
 
 
 def t_a_host_reader_is_read_where_no_member_is():
-    for name in ("a_host_reader_is_read_where_no_member_is", "the_production_host_reads_drawn",
-                 "the_production_host_reads_ambient_temp", "the_production_host_reads_inspect_string",
-                 "the_production_host_reads_room"):
-        result = unit(name)
-        if result != "ok":
-            return result
-    return "ok"
+    result = unit("a_host_reader_is_read_where_no_member_is")
+    return unit("the_production_host_reads_drawn") if result == "ok" else result
 
 
 def t_an_unreviewed_method_is_refused_by_name():
@@ -358,13 +322,7 @@ PLANTS = [
     ("every IList can be read", "an_unreviewed_list_is_never_read", PC,
      [("return null;\n        }\n\n        /// <summary>One reading.", "return o as IList;\n        }\n\n        /// <summary>One reading.")]),
     ("the production host uses the wrong reader name", "the_production_host_reads_drawn", "JawaBenchHands.cs",
-     [('name == "drawn"', 'name == "picture"')]),
-    ("the production host uses the wrong ambientTemp reader name", "the_production_host_reads_ambient_temp", "JawaBenchHands.cs",
-     [('name == "ambientTemp"', 'name == "temp"')]),
-    ("the production host uses the wrong inspectString reader name", "the_production_host_reads_inspect_string", "JawaBenchHands.cs",
-     [('name == "inspectString"', 'name == "inspect"')]),
-    ("the production host uses the wrong room reader name", "the_production_host_reads_room", "JawaBenchHands.cs",
-     [('name == "room"', 'name == "chamber"')]),
+     [('name != "drawn"', 'name != "picture"')]),
     ("the host's reader is never asked", "a_host_reader_is_read_where_no_member_is", PC,
      [("if (o != null && h.Reader(o, s.Name, out rv, out bad))", "if (o == null && h.Reader(o, s.Name, out rv, out bad))")]),
     ("the host's reader is asked before the members", "a_host_reader_is_read_where_no_member_is", PC,

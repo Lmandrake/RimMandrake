@@ -85,15 +85,11 @@ whose class has that short or full name), or an index `[n]`, `[x,z]` (a map-size
 getter returns a field and does nothing else (the field is read, no method is called), or when it is on the reviewed list
 in `JawaBenchPathCore.Reviewed`. A step that calls is `PATH_CALLS_METHOD`.
 A name that no field or property of the type has may be a reader of the host (`IPathHost.Reader`): reviewed code that reads
-one thing that no field holds. A wrong name lists the host's readers beside the fields. The host readers on a thing are:
-- `drawn` (not a pawn): what the game draws for it (item `RIMMANDRAKE_READ_WHAT_A_THING_DRAWS_NOT_ONLY_ITS_STYLE`). Its fields:
-  `path`, the texture path of the graphic that `Thing.Graphic` gives, with each mod's patch on that getter; `texture`, the name
-  of the main texture of the material that the graphic gives at the thing's rotation (`Graphic.MatAt`); `graphicClass`; `rot`.
-  So `drawn.path` is the look that a player sees, where `comp<CompStyleable>.styleDef` is only the look that is stored.
-- `ambientTemp`: `Thing.AmbientTemperature` on a spawned thing, including any Harmony postfix that overrides the temperature
-  the thing sees.
-- `inspectString`: `Thing.GetInspectString()`, the inspect-pane text the game renders for the thing.
-- `room`: the `Room` at a spawned thing's cell (`id`, `cellCount`, `temperature`, `outdoors`, `properRoom`, `usesOutdoorTemperature`).
+one thing that no field holds. A wrong name lists the host's readers beside the fields. The one reader is `drawn`, on a thing
+that is not a pawn: what the game draws for it (item `RIMMANDRAKE_READ_WHAT_A_THING_DRAWS_NOT_ONLY_ITS_STYLE`). Its fields:
+`path`, the texture path of the graphic that `Thing.Graphic` gives, with each mod's patch on that getter; `texture`, the name
+of the main texture of the material that the graphic gives at the thing's rotation (`Graphic.MatAt`); `graphicClass`; `rot`.
+So `drawn.path` is the look that a player sees, where `comp<CompStyleable>.styleDef` is only the look that is stored.
 A value is a number, a bool, a text, an enum name, a defName, a thing id, a cell `x,z`, null, or a list of those. A list is a
 value of `jawa/read_paths` only; in a track or a condition it reads `error`.
 

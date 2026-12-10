@@ -784,37 +784,105 @@ def duplicate_comp_checks(ET, files):
     return fails
 
 
-def no_dll_probe_checks():
-    """RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY: the C# static_call probe (Source/RM_ColdStorageProof.cs)
-    and coldstorage_live_proof.py must stay out of the shipped mod DLL and tree; the twelve Python scenes on the scene
-    library (src/RimStarWars/ColdStorage/coldstorage_scenes.py) replace clauses A1 to A6."""
+def live_proof_checks():
+    """coldstorage_live_proof.verdict on canned probe replies (COLD_STORAGE_PROOF_VERIFY_ROT_RATES_LIVE): each clause
+    passes its good line, fails a bad one, and reads UNMEASURED on REFUSED or a cold room. Every key the verdict reads
+    must be written by RM_ColdStorageProof.cs, and every clause must be a case there."""
+    import importlib.util
+    import json
+    import re
+    spec = importlib.util.spec_from_file_location("cs_live", os.path.join(HERE, "coldstorage_live_proof.py"))
+    lp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lp)
+    good = {
+        "A1": "COLDPROOF A1 floorRot=60000 heldRot=2100 room=25 heldAmbient=-25 unit=RSW_CryoUnit mode=Chill active=True"
+              " unitTemp=-25 setpoint=-25 holding=True",
+        "A2": "COLDPROOF A2 floorRot=60000 heldRot=0 room=25 heldAmbient=25 unit=RSW_AncientStasisLocker_Original"
+              " mode=Stasis active=True unitTemp=25 setpoint=-10 holding=True",
+        "A3": "COLDPROOF A3 floorRot=60000 heldRot=0 room=25 heldAmbient=25 sealed=True item=RSW_ResinSealedMeat",
+        "A4": "COLDPROOF A4 agingTicks=1200 earlyHeld=True oldGone=True aged=RSW_AmberAgedMeat want=RSW_AmberAgedMeat"
+              " stack=10 ingredientsKept=True",
+        "A5": "COLDPROOF A5 food=Meat_Cow unitFacing=South roomCells=25 roomIntact=True roomSide=True holding=True"
+              " insideProper=True outsideProper=False insideReach=True",
+        "A6": "COLDPROOF A6 carried=True despawnedInFlight=True landed=True foodOnUnit=True registered=True"
+              " setpointKept=True setpoint=-28 unitTemp=-28 foodAmbient=-28 stack=10",
+    }
+    bad = {"A1": ("heldRot=2100", "heldRot=30000"), "A2": ("heldRot=0", "heldRot=15000"),
+           "A3": ("sealed=True", "sealed=False"), "A4": ("aged=RSW_AmberAgedMeat want=RSW_AmberAgedMeat", "aged=RM_PitchAgedMeat want=RM_PitchAgedMeat"),
+           "A5": ("outsideProper=False", "outsideProper=True"), "A6": ("setpointKept=True", "setpointKept=False")}
     fails = []
-    probe_cs = os.path.join(HERE, "Source", "RM_ColdStorageProof.cs")
-    if os.path.exists(probe_cs):
-        fails.append("probe still present: Source/RM_ColdStorageProof.cs must leave the shipped DLL")
-    old_py = os.path.join(HERE, "coldstorage_live_proof.py")
-    if os.path.exists(old_py):
-        fails.append("retired driver still present: coldstorage_live_proof.py must be removed")
-    src_dir = os.path.join(HERE, "Source")
-    for dirpath, dirnames, files in os.walk(src_dir):
-        dirnames[:] = [d for d in dirnames if d not in ("SelfTest", "obj", "bin")]
-        for f in files:
-            if f.endswith(".cs"):
-                with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
-                    text = fh.read()
-                if "RM_ColdStorageProof" in text:
-                    fails.append("%s references retired probe RM_ColdStorageProof" % os.path.relpath(os.path.join(dirpath, f), HERE))
-    srchash = os.path.join(HERE, "Assemblies", "RimMandrakeColdStorage.dll.srchash")
-    if os.path.isfile(srchash):
-        with open(srchash, encoding="utf-8") as fh:
-            if "RM_ColdStorageProof.cs" in fh.read():
-                fails.append("RimMandrakeColdStorage.dll.srchash still lists RM_ColdStorageProof.cs (rebuild DLL with winbuild.py)")
+    for c, line in good.items():
+        wrapped = json.dumps({"result": line})       # the bridge reply is JSON; the verdict reads it dumped
+        if lp.verdict(c, wrapped)[0] != 0:
+            fails.append("live proof %s: good line judged %r" % (c, lp.verdict(c, wrapped)))
+        if lp.verdict(c, wrapped.replace(*bad[c]))[0] != 1:
+            fails.append("live proof %s: bad line %s not a FAIL" % (c, bad[c][1]))
+        if lp.verdict(c, "REFUSED: %s no clear patch" % c)[0] != 2:
+            fails.append("live proof %s: REFUSED not UNMEASURED" % c)
+    # every condition each clause reads, broken one at a time, must FAIL (a verdict that drops a clause's own
+    # condition goes red here); every key a clause reads, deleted from the line, must not PASS
+    mutants = {
+        "A1": [("heldRot=2100", "heldRot=6000"), ("heldAmbient=-25", "heldAmbient=5"), ("mode=Chill", "mode=Stasis"),
+               ("active=True", "active=False"), ("holding=True", "holding=False")],
+        "A2": [("heldRot=0", "heldRot=1"), ("mode=Stasis", "mode=Chill"), ("holding=True", "holding=False")],
+        "A3": [("heldRot=0", "heldRot=1"), ("sealed=True", "sealed=False")],
+        "A4": [("earlyHeld=True", "earlyHeld=False"), ("oldGone=True", "oldGone=False"),
+               ("ingredientsKept=True", "ingredientsKept=False"), ("aged=RSW_AmberAgedMeat", "aged=RM_PitchAgedMeat"),
+               ("want=RSW_AmberAgedMeat", "want=RM_PitchAgedMeat"), ("stack=10", "stack=9")],
+        "A5": [("roomIntact=True", "roomIntact=False"), ("roomSide=True", "roomSide=False"),
+               ("holding=True", "holding=False"), ("insideProper=True", "insideProper=False"),
+               ("outsideProper=False", "outsideProper=True"), ("insideReach=True", "insideReach=False")],
+        "A6": [("carried=True", "carried=False"), ("despawnedInFlight=True", "despawnedInFlight=False"),
+               ("landed=True", "landed=False"), ("foodOnUnit=True", "foodOnUnit=False"),
+               ("registered=True", "registered=False"), ("setpointKept=True", "setpointKept=False"),
+               ("stack=10", "stack=9"), ("unitTemp=-28", "unitTemp=-20"), ("foodAmbient=-28", "foodAmbient=-10")],
+    }
+    mutated = set()
+    for c, pairs in mutants.items():
+        for old, new in pairs:
+            key = old.split("=")[0]
+            mutated.add(key)
+            if old not in good[c]:
+                fails.append("live proof %s: mutant %s matches nothing in the good line" % (c, old))
+                continue
+            got = lp.verdict(c, json.dumps({"result": good[c].replace(old, new)}))[0]
+            if got != 1:
+                fails.append("live proof %s: %s -> %s judged %d, want FAIL" % (c, old, new, got))
+            got = lp.verdict(c, json.dumps({"result": good[c].replace(old, "").replace("  ", " ")}))[0]
+            if got == 0:
+                fails.append("live proof %s: line without %s judged PASS" % (c, key))
+    for c in ("A1", "A2", "A3"):                     # the room guard: low or missing floor rot is UNMEASURED
+        for new in ("floorRot=49999 ", ""):
+            got = lp.verdict(c, json.dumps({"result": good[c].replace("floorRot=60000 ", new)}))[0]
+            if got != 2:
+                fails.append("live proof %s: floor line %r judged %d, want UNMEASURED" % (c, new or "missing", got))
+    mutated.add("floorRot")
+    if lp.verdict("A6", good["A6"].replace("unitTemp=-28", "unitTemp=-31"))[0] != 1:
+        fails.append("live proof A6: a unit that lost its seeded -28 C must FAIL even on a frozen map")
+    if lp.verdict("A1", good["A1"].replace("floorRot=60000", "floorRot=0"))[0] != 2:
+        fails.append("live proof A1: a cold room (floor rot 0) must be UNMEASURED, not a comparison")
+    src = open(os.path.join(HERE, "Source", "RM_ColdStorageProof.cs")).read()
+    for c in lp.CLAUSES:
+        if 'case "%s"' % c not in src:
+            fails.append("live proof: RM_ColdStorageProof.Run has no case %s" % c)
+    vsrc = open(os.path.join(HERE, "coldstorage_live_proof.py")).read()
+    vsrc = vsrc[vsrc.index("def verdict("):vsrc.index("def main(")]
+    keys = set(re.findall(r'(?:d\.get|_f)\((?:d, )?"(\w+)"', vsrc))
+    for group in re.findall(r'(?:_t\(d, |keys = \()([^)]*)\)', vsrc):
+        keys |= set(re.findall(r'"(\w+)"', group))
+    if len(keys) < 20:
+        fails.append("live proof: only %d verdict keys found (instrument blind?)" % len(keys))
+    for k in sorted(keys):
+        if not re.search(r'[" ]%s=' % k, src):
+            fails.append("live proof: verdict reads %s but the probe never writes it" % k)
+        if k not in mutated:
+            fails.append("live proof: verdict reads %s but no mutant breaks it" % k)
     return fails
 
 
 def main():
     fails = static_checks()
-    fails += no_dll_probe_checks()
+    fails += live_proof_checks()
     for f in fails:
         print("FAIL static: " + f)
     print("coldstorage static checks: %d failed" % len(fails))

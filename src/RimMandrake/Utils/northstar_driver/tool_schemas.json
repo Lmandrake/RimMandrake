@@ -1268,15 +1268,6 @@
     "targetTile"
    ]
   },
-  "jawa/gravship_relocate_same_map": {
-   "parameters": [
-    "dx",
-    "dz",
-    "expectEngineId"
-   ],
-   "required": [],
-   "source": "csharp"
-  },
   "jawa/gravship_status": {
    "parameters": [],
    "required": []
