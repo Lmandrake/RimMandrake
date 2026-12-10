@@ -133,6 +133,14 @@ Each promise below exercises the §7 writer call sites across the pipeline and h
   only while `old_line_owed` (the `_live` tests of `selftest_handoff_record_writers.py`).
 - **relay-ends-reads-the-journal-for-a-run-end-with-no-old-line.** `run_host.relay_ends` counts a run end that the
   journal holds as already written (its `_live` test).
+- **a-relayed-run-end-carries-the-hosts-own-record.** `run_host._ENDS_PY` gives each host run end the host's own
+  hand-off record (`END_FIELDS`), and `relay_ends` copies it into this journal beside the relayed line: the host's kind,
+  outcome, reason and ticket state, the relayed line as its text, settled at once (the host's receiver acts there), so
+  the census matches the line (`t_relay_copies_the_hosts_end_record_and_the_census_matches_it`,
+  `t_host_ends_script_carries_the_hosts_end_record`).
+- **a-run-end-that-names-a-clone-return-is-still-a-run-end.** `detached_helper._shadow_run_end_line` takes a line for a
+  clone return only in `clone_return_text`'s own shape; a killed run whose words say "once its clone is returned" keeps
+  its record (`t_detached_helper_run_ends_and_clone_kept_match_census`).
 
 ## END OF A DETACHED RUN (`selftest_detached_end_record.py`; item `RIMMANDRAKE_FIND_WHY_THE_END_OF_A_DETACHED_RUN_STILL`)
 

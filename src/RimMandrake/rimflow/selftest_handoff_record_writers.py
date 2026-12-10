@@ -401,6 +401,71 @@ def t_relay_ends_reads_the_journal_for_a_run_end_with_no_old_line():
     assert calls == ["rm-detached-steve-killed-1"], "the relay wrote the run end %d times: %r" % (len(calls), calls)
 
 
+def t_relay_copies_the_hosts_end_record_and_the_census_matches_it():
+    """A run end relayed from the host keeps the host's own hand-off record (design.md §7, "A writer on SteveDesktop"):
+    this journal gets a copy with the host's kind and the relayed line as its text, settled at once (the host's receiver
+    acts), and the census matches the line to it. Measured 2026-12-10T05:22:51Z: the relayed line of a killed direct run
+    had no record here, so `census --check` read detached_helper `partial`; a record parsed from the line routes to
+    another program and reads `both`."""
+    import detached_helper as DH
+    import run_host as RH
+    d, log_p, j_p = _env_ctx("relay_copy")
+    unit = "rm-detached-steve-killed-2"
+    host_rec = {"key": "02a4a62306e8", "kind": "direct line run ended", "outcome": "info", "reason": "-",
+                "ticket": "none", "ticket_state": "none", "about": "run:" + unit, "evidence": "run:" + unit,
+                "to": "Conductor"}
+    ended = {"unit": unit, "item": "RIMMANDRAKE_FAKE_RELAY_COPY", "seat": "BENCH", "ended": TS - 60,
+             "result": "killed: success (killed TERM)", "end_record": host_rec,
+             "conductor_text": "%s on RIMMANDRAKE_FAKE_RELAY_COPY (BENCH seat): killed: success (killed TERM), 268 s, "
+                               "UNMEASURED weighted tokens. no result JSON. OWED: direct line is still proposed. %s."
+                               % (unit, DH.STOP_RESUME_CARRIES)}
+
+    def go():
+        orig = (RH.door, RH.host_ends, RH._class_relayed, RH.wakes_here)
+        RH.door = lambda h: True
+        RH.host_ends = lambda h, since, runner: [dict(ended)]
+        RH._class_relayed = lambda x, now: None
+        RH.wakes_here = lambda x: False
+        try:
+            RH.relay_ends("stevedesktop", now=TS, log_path=log_p)
+            RH.relay_ends("stevedesktop", now=TS + 300, log_path=log_p)
+        finally:
+            RH.door, RH.host_ends, RH._class_relayed, RH.wakes_here = orig
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    recs = [r for r in HR.state(HR.read_events(j_p)).values() if r.get("writer") == "detached_helper"]
+    assert len(recs) == 1, "want one copied record, got %r" % recs
+    r = recs[0]
+    assert r["kind"] == "direct line run ended" and r["to"] == "Conductor", r
+    assert r["settled"] and "02a4a62306e8" in r["settled"]["act"], "the copy is settled as a copy: %r" % r["settled"]
+    c = HR.census(days=7, path=j_p, now=T0 + dt.timedelta(minutes=5), lines=_lines(log_p))["detached_helper"]
+    assert c["old"] == 1 and c["matched"] == 1 and c["verdict"] == "cutover", c
+
+
+def t_host_ends_script_carries_the_hosts_end_record():
+    """run_host._ENDS_PY, run as the host runs it, gives each finished run its own hand-off record (END_FIELDS)."""
+    import subprocess
+    import run_host as RH
+    d, log_p, j_p = _env_ctx("ends_script")
+    unit = "rm-detached-steve-ends-1"
+    os.makedirs(os.path.join(d, "detached"), exist_ok=True)
+    with open(os.path.join(d, "detached", unit + ".json"), "w", encoding="utf-8") as f:
+        json.dump({"unit": unit, "item": "RIMMANDRAKE_FAKE_ENDS", "seat": "BENCH", "status": "finished",
+                   "ended": TS - 30, "result": "killed: success", "conductor_text": "x"}, f)
+    _with_env({"RM_HANDOFF_JOURNAL": j_p}, lambda: HR.shadow_write(
+        {"writer": "detached_helper", "kind": "direct line run ended", "outcome": "info", "reason": "-",
+         "ticket": "none", "ticket_state": "none", "about": "run:" + unit, "evidence": "run:" + unit,
+         "text": "DETACHED RUN ENDED: run:" + unit}, now=TS - 30))
+    env = dict(os.environ, RM_DISPATCHER_STATE=d, RM_HANDOFF_JOURNAL=j_p)
+    out = subprocess.run([sys.executable, "-c", RH._ENDS_PY % float(TS - 3600)], cwd=REPO, env=env,
+                         capture_output=True, text=True, timeout=120)  # budget: class=python-start (hang guard)
+    assert out.returncode == 0, out.stderr[-800:]
+    ends = json.loads(out.stdout.strip().splitlines()[-1])
+    mine = [x for x in ends if x.get("unit") == unit]
+    assert len(mine) == 1 and (mine[0].get("end_record") or {}).get("kind") == "direct line run ended", ends
+    assert set(mine[0]["end_record"]) == set(RH.END_FIELDS), mine[0]["end_record"]
+
+
 def t_a_live_writer_writes_no_old_line_off_the_conductor():
     """Every §7 writer site, each writer live (LIVE): its record first, its old line only for a record to the Conductor
     or the user (handoff_record.old_line_owed)."""
@@ -436,6 +501,8 @@ def main():
     for fn in (
             t_a_live_writer_writes_no_old_line_off_the_conductor,
             t_relay_ends_reads_the_journal_for_a_run_end_with_no_old_line,
+            t_relay_copies_the_hosts_end_record_and_the_census_matches_it,
+            t_host_ends_script_carries_the_hosts_end_record,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

@@ -291,11 +291,21 @@ RELAY_HEAD = "DETACHED RUN ENDED"
 # budget: real records against a log that lacked them; ends no work: an older end still gets its log line (the record),
 # budget: and the beat that relays a fresh end runs every 5 min (rm-run-alive.timer), 72 beats inside this window
 WAKE_WINDOW_S = 6 * 3600
+# The fields of the host's own hand-off record of a run end that this machine's journal copies (design.md §7, "A writer on
+# SteveDesktop"): the copy keeps the host's kind, outcome, reason and ticket state, so it routes as it routed there.
+END_FIELDS = ("key", "kind", "outcome", "reason", "ticket", "ticket_state", "about", "evidence", "to")
 # The host's finished records since a time, with the run's report tail for a record that holds no line text (records
 # from before conductor_text). The host's own code reads them: one ssh, no model. A run that closed its own ticket
 # (its record's quiet_end, detached_helper.self_closed) is left out: it reports to nobody, here as on its own host.
 _ENDS_PY = (
+    "END_FIELDS=%s\n" % repr(END_FIELDS).replace("%", "%%") +
     "import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D, role_launch as RL\n"
+    "try:\n"
+    "    import handoff_record as HR\n"
+    "    ER={}\n"
+    "    for h in HR.state(HR.read_events()).values():\n"
+    "        if h.get('writer')=='detached_helper' and str(h.get('about') or '').startswith('run:'): ER.setdefault(h['about'][4:],h)\n"
+    "except Exception: ER={}\n"
     "out=[]\n"
     "for r in D.all_records():\n"
     "    if r.get('status')!='finished' or not isinstance(r.get('ended'),(int,float)) or r['ended']<%r: continue\n"
@@ -303,6 +313,8 @@ _ENDS_PY = (
     "    x={k:r.get(k) for k in ('unit','item','seat','status','at','ended','result','tokens','out','owed_close',"
     "'filing_refusals','conductor_text')}\n"
     "    x['wake_step']=next((s for s in (r.get('steps') or []) if isinstance(s,str) and s.startswith('wake')),None)\n"
+    "    h=ER.get(r.get('unit'))\n"
+    "    x['end_record']={k:h.get(k) for k in END_FIELDS} if h else None\n"
     "    if not x['conductor_text']:\n"
     "        try: x['tail']=' '.join(D.run_report(r, RL.read_result({'out':r.get('out') or '','err':r.get('err') or ''})).split())\n"
     "        except Exception as e: x['tail']='report UNMEASURED (%%s: %%s)'%%(type(e).__name__,e)\n"
@@ -443,6 +455,29 @@ def _journal_ends():
         return set()
 
 
+def copy_end_record(host, x, text, now):
+    """Copy the host's own hand-off record of a run end into this machine's journal, beside its relayed line (design.md
+    §7, "A writer on SteveDesktop"): the host's kind, outcome, reason and ticket state, the relayed line as its text, so
+    the census matches the line to it. The copy is settled at once: the host's receiver acts on the host's record, and
+    no program here acts on the same end twice. -> the copy, or None (no host record, or it could not be written: then
+    conductor_line reads the line itself, as before). Never raises."""
+    h = x.get("end_record")
+    if not isinstance(h, dict) or not h.get("kind"):
+        return None
+    try:
+        import handoff_record as HR
+        raw = {k: h.get(k) for k in ("kind", "outcome", "reason", "ticket", "ticket_state", "about", "evidence")}
+        raw.update(writer="detached_helper", text="%s: %s" % (RELAY_HEAD, text))
+        when = x.get("ended") if isinstance(x.get("ended"), (int, float)) else now
+        rec, what = HR.shadow_write(raw, now=when, once_per_run=True)
+        if rec and not rec.get("settled"):
+            HR.settle(rec["key"], "Conductor", "copy of %s's record %s of this run end: its receiver %s acts there"
+                      % (host, h.get("key") or "-", h.get("to") or "-"))
+        return rec
+    except Exception:  # noqa: BLE001 - the relayed line is the delivery
+        return None
+
+
 def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None):
     """Each run that ended on `host` in the last RELAY_WINDOW_S and has no DETACHED RUN ENDED line in this machine's
     Conductor log gets one (the host's own finish cannot write it: the log is on this machine). A new line of a run that
@@ -476,7 +511,8 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
         u = x.get("unit")
         if not u or u in seen:
             continue
-        D.conductor_line(end_line(host, x), now, path, head=RELAY_HEAD)
+        text = end_line(host, x)
+        D.conductor_line(text, now, path, head=RELAY_HEAD, record=copy_end_record(host, x, text, now))
         seen.add(u)
         _class_relayed(x, now)
         wrote.append(u)
