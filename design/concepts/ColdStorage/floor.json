@@ -1,0 +1,155 @@
+{
+ "schema_version": 1,
+ "lines": {
+  "tick_cost": {
+   "status": "applicable",
+   "by": [
+    "whole_kitchen_walk",
+    "hot_pantry"
+   ],
+   "evidence_mode": "compressed",
+   "evidence": "Per-component timer on the climate, stasis, sealed and encased comps with every kept store stocked, idle and busy; one max rerun before it counts.",
+   "establishes": "Establishes the comps' cost with one of each store stocked over a staged run; the cost of a large colony's many units over a season stays inferred from the per-unit figure."
+  },
+  "long_stall": {
+   "status": "applicable",
+   "by": [
+    "whole_kitchen_walk"
+   ],
+   "evidence_mode": "compressed",
+   "evidence": "Frame and log windows around the reload, a mass stock of a unit and an aging rollover of many jars at once.",
+   "establishes": "Establishes no stall at the staged run's moments, including many jars aging on one tick; longer play stays inferred."
+  },
+  "latency": {
+   "status": "applicable",
+   "by": [
+    "seal_to_amber",
+    "carbonite_round_trip"
+   ],
+   "evidence_mode": "measured",
+   "evidence": "Order to visible uptake for a sealing bill, a freeze bill, a thaw bill and a break-seal order."
+  },
+  "memory": {
+   "status": "applicable",
+   "by": [
+    "whole_kitchen_walk"
+   ],
+   "evidence_mode": "compressed",
+   "evidence": "Retained objects across the staged run and its reload, read without GC deltas.",
+   "establishes": "Establishes no growth across one staged cycle and a reload; growth over a season stays inferred."
+  },
+  "load_time": {
+   "status": "applicable",
+   "by": [
+    "package_loads"
+   ],
+   "evidence_mode": "measured",
+   "evidence": "Added time over three cold loads of the small list with and without Cold Storage."
+  },
+  "save_size": {
+   "status": "applicable",
+   "by": [
+    "whole_kitchen_walk"
+   ],
+   "evidence_mode": "compressed",
+   "evidence": "Saved size with every store stocked, encased packs held, against the same save without the mod.",
+   "establishes": "Establishes the size the stores add in the staged colony; a large colony's accumulation stays inferred."
+  },
+  "save_compat": {
+   "status": "applicable",
+   "by": [
+    "package_loads"
+   ],
+   "evidence": "Adds to an existing save without errors. Removing the mod from a save: its buildings and items are dropped by vanilla's missing-def handling, so food in units falls to the floor and starts to rot, sealed goods and carbonite packs vanish with their contents, and neighbours' MayRequire content stays out. The removal outcome is stated, not tested in the basic checkout."
+  },
+  "load_order": {
+   "status": "applicable",
+   "by": [
+    "package_loads"
+   ],
+   "evidence": "loadAfter declares Harmony, LWM's Deep Storage, Replace Stuff and FlowWorks (About.xml, read 2026-12-10); the tier move keeps them. The effect is checked by the neighbours' recipes running on the methods and by Deep Storage's stacks reading cold, not by the absence of an error."
+  },
+  "log": {
+   "status": "applicable",
+   "by": [
+    "package_loads",
+    "whole_kitchen_walk"
+   ],
+   "evidence": "Zero red and zero warnings from our mods across every scene, the log tap guarded against the Verse.Log cap."
+  },
+  "mod_settings": {
+   "status": "applicable",
+   "by": [
+    "settings_consumers",
+    "extras_off_by_default"
+   ],
+   "evidence": "Every on/off switch has a consumer read in settings_consumers; next-version extras default off."
+  },
+  "multiplayer": {
+   "status": "applicable",
+   "evidence": "No multiplayer support: no cost spent, no promise, no bar."
+  },
+  "art": {
+   "status": "applicable",
+   "evidence": "Real art owed at GREEN for the cooling units, the press, the lockers, the jar shelf, the tap, the jars and packs (stand-in textures today, art_owed_check.py cooling and coldstorage read NOT MET); judged by the art lane at scale beside a human."
+  },
+  "reads_as": {
+   "status": "applicable",
+   "by": [
+    "hot_pantry"
+   ],
+   "evidence": "A blind reader tells the cooling units, the locker and the press apart from vanilla shelves and caskets at play zoom, and tells a sealed jar and a pack from plain food."
+  },
+  "clickable": {
+   "status": "applicable",
+   "by": [
+    "hot_pantry"
+   ],
+   "evidence": "The chamber and the cryo unit are multi-cell; a bridge click on their drawn art selects them."
+  },
+  "order_taken": {
+   "status": "applicable",
+   "by": [
+    "seal_to_amber",
+    "carbonite_round_trip"
+   ],
+   "evidence": "A queued bill or break-seal order shows at once that it was taken."
+  },
+  "motion": {
+   "status": "applicable",
+   "by": [
+    "locker_grades",
+    "carbonite_round_trip"
+   ],
+   "evidence": "The stasis flicker and the press's carbon steam are state changes; a capture sequence across each."
+  },
+  "text": {
+   "status": "applicable",
+   "evidence": "Inspect lines, labels, descriptions and settings in plain English; RSW_ labels keep their Star Wars names."
+  },
+  "dlc": {
+   "status": "applicable",
+   "evidence": "All five expansions on every list; Odyssey's gravship and rooms and Ideology's ancient rooms are used without gating."
+  },
+  "worldgen": {
+   "status": "applicable",
+   "evidence": "None: lockers appear through map-generation loot patches on existing site and complex maps, never through planet generation."
+  },
+  "biome_scope": {
+   "status": "applicable",
+   "evidence": "Every mechanic acts by physical conditions (power, cell temperature, a tree for resin, the field) and is biome-free; tested on the desert home world's ordinary heat."
+  },
+  "flight": {
+   "status": "not_applicable",
+   "evidence": "Cold Storage adds no creature and no flyer: its things are buildings and items (src/RimMandrake/ColdStorage/Defs, src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml, RSW_CarbonFreezing.xml)."
+  },
+  "naming": {
+   "status": "applicable",
+   "evidence": "mandrake.rsw.coldstorage with RSW_ defNames after the tier move (d_tier_rimstarwars, ticket RIMMANDRAKE_MOVE_COLDSTORAGE_INTO_STAR_WARS_TIER)."
+  },
+  "test_isolation": {
+   "status": "applicable",
+   "evidence": "The mod's small list plus Cold Storage; the neighbour and Deep Storage variants add only what they name; save before and reload after."
+  }
+ }
+}

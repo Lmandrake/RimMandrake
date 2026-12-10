@@ -25,3 +25,6 @@ Each one ships in 0.1.0 switched off behind a Mod Setting that defaults off, lab
 ## Idea: a pawn frozen in carbonite (Designer stage 2, 2026-12-10, record.json d_carbonite_food_only)
 - **What the player would see:** a prisoner or a downed pawn frozen into a carbonite slab that holds them unchanged and can be thawed, the most famous canon use of carbonite.
 - **Why not now:** 0.1.0 reads his "the famous canon carbonite storage" as the built food press; a pawn slab holds people, not food, and sits beside vanilla's cryptosleep casket. Not designed, not built. Acceptance test: none, an undesigned idea.
+
+## Switch-off ticket filed (Designer stage 3, 2026-12-10, run rm-role-designer-1796925312)
+- `RIMMANDRAKE_SWITCH_COLDSTORAGE_EXTRAS_OFF_UNTIL_NEXT` switches the five extras above and the drinks chiller off by default, adds frost aging's missing switch, and owns the decoupling of Cuisine's preserved dishes (`RSW_PreservedDishes.xml` uses `CompColdAging`). Its acceptance test is in its item file. Recommendation on retirement: none; each serves an experience he named or may want back (tastes, pre-power cold), so each waits for the next version, not retirement.

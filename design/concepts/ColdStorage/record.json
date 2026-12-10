@@ -129,6 +129,20 @@
     "OWNER:1796923983310841817",
     "src/RimStarWars/Cuisine/Defs/RSW_CarbonFreezing.xml"
    ]
+  },
+  {
+   "id": "d_flagship_side_by_side_pantry",
+   "kind": "call",
+   "speaker": "conductor",
+   "delegated": "evidence-for-ask",
+   "flagship": "side_by_side_pantry",
+   "date": "2026-12-10",
+   "run": "rm-role-designer-1796925312",
+   "source": [
+    "CONDUCTOR:1796925931614537040"
+   ],
+   "text": "Showcase 1 is side_by_side_pantry: one hot storeroom where floor food spoils while the same food keeps on the cooling units (the cryo unit frozen), in a found stasis locker (unchanged, unfrozen), in resin-sealed jars and in carbonite packs; then a unit's power is cut, the locker grades are compared, a jar ages to amber and a pack thaws back to the same food.",
+   "why": "His card of 2026-12-10 named stasis, seals and carbonite beside the RimFridge order; one room that reads all four against the same spoiling control is the root. A delegated pick under the Evidence-for-Ask rule; no ask carries evidence against it."
   }
  ],
  "asks": [

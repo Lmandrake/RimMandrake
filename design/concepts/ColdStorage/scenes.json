@@ -1,0 +1,411 @@
+{
+ "schema_version": 1,
+ "subject": "ColdStorage",
+ "version": "0.1.0",
+ "run": "rm-role-designer-1796925312",
+ "scenes": [
+  {
+   "id": "hot_pantry",
+   "kind": "acceptance",
+   "requirement": [
+    "cold_keeps_food",
+    "stasis_holds",
+    "seal_ages",
+    "carbonite_keeps"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_hot_pantry",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A walled, roofed storeroom with no cooler, held above about 25 C (asserted by a temperature read).",
+    "Powered supply unit, walk-in chamber and cryo unit at their default detents; an Original stasis locker; a jar shelf with resin-sealed fruit; carbonite meat packs on the floor; equal fresh raw meat stacks on the floor and on each store; every stack's rot progress asserted zero."
+   ],
+   "action": "Advance the clock about two in-game days; read every stack's rot progress, frozen state and the temperature each store reports; read each store's inspect string; take one capture of the room.",
+   "expect": "The floor meat has spoiled or nearly so; the supply unit's and chamber's meat is far behind it; the cryo meat is frozen with rot stopped; the locker's meat is unchanged and not frozen; the sealed jars and the carbonite packs show no rot; each unit's inspect line shows its cold temperature and setpoint, the locker's shows its field holding.",
+   "control": {
+    "case": "Twin cooling units and a twin locker in the same room, unpowered from the start and with the stasis field off for the twin locker.",
+    "expect": "Their meat rots at about the floor's pace.",
+    "rules_out": "A food def that does not rot, a room colder than asserted, or a store that keeps food by some path other than its own mechanism."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "power_cut",
+   "kind": "acceptance",
+   "requirement": [
+    "failure_shows"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_power_cut",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A powered supply unit, a chamber and a cryo unit at their setpoints in a warm room, each holding fresh meat; temperatures asserted."
+   ],
+   "action": "Cut the supply unit's power by its switch and the chamber's by a cut conduit; trigger a breakdown on the cryo unit; sample cell temperature, inspect string and rot several times across half a day; restore power, have a colonist repair the cryo unit, and sample again.",
+   "expect": "Each unit's reported temperature climbs toward the room's over hours, not in one tick; its inspect line shows the climb and names the frost-up on the broken unit; rot starts on the warmed stacks; after power or the repair the temperature falls back to the setpoint with no rebuild.",
+   "control": {
+    "case": "A twin of each unit left powered beside it.",
+    "expect": "The twins hold their setpoints across the same advance.",
+    "rules_out": "The room cooling, or a clock that did not advance."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "locker_grades",
+   "kind": "acceptance",
+   "requirement": [
+    "stasis_holds"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_locker_grades",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A hot room with a Kludged, a Refurbished and an Original stasis locker, and a Wrecked one, placed as found; equal fresh meat and a meal in each and on the floor; rot asserted zero; flicker setting on.",
+    "Variant: a generated Odyssey site map with a frozen-storage room, and an Ideology ancient-complex map, read for lockers against their walls."
+   ],
+   "action": "Advance the clock about two days, sampling each locker's inspect string; read each stack's rot and frozen state; have a colonist restore the Kludged locker one step up the Wrecked Machines ladder and advance again. Read the variant maps' room contents.",
+   "expect": "The Original's food is unchanged and unfrozen; the Refurbished's slightly older; the Kludged's older again but far fresher than the floor's, and its inspect line shows down-time in flickers; the Wrecked holds nothing; after the restore the locker holds better than before. The site maps hold lockers against the named rooms' walls.",
+   "control": {
+    "case": "The stasis setting switched off with the Original locker still stocked.",
+    "expect": "Its meat rots at the room's pace and its inspect line says the field is off.",
+    "rules_out": "A locker that is merely cold, or a food def that does not rot."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "seal_to_amber",
+   "kind": "acceptance",
+   "requirement": [
+    "seal_ages"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_seal_to_amber",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A tree with a resin tap beside it, a jar shelf with a sealing bill, fresh fruit, meat and sweets in stock; aging setting at default; counts and ingredients asserted."
+   ],
+   "action": "Let a colonist draw resin and run the sealing bills; advance the clock past the aging time with a save and reload half-way; order one seal broken before aging; have a colonist eat an aged good.",
+   "expect": "The tap yields resin and the bill makes sealed jars; the sealed jars show no rot and an inspect line counting down; the count survives the reload; past the aging time each jar is amber-aged with the same count and ingredients; the broken seal gives plain fruit that then rots; eating an aged good adds its effect or thought.",
+   "control": {
+    "case": "An unsealed stack of the same fruit beside the jars, and one jar set one tick short of its aging time.",
+    "expect": "The unsealed fruit rots; the short jar is still sealed.",
+    "rules_out": "Food that never rots anyway, and an aging that fires at the wrong time."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "carbonite_round_trip",
+   "kind": "acceptance",
+   "requirement": [
+    "carbonite_keeps"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_carbonite_round_trip",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A powered carbon-freezing press with charges in stock; part-rotted raw meat, fish, produce and a fresh meal with known ingredients; values asserted."
+   ],
+   "action": "Run each freeze bill; lay the packs outdoors and in a hot room; advance about a season by clock; save and reload; run each thaw bill; repeat the meal thaw to read the carbon-burnt outcome.",
+   "expect": "Each pack holds the item that went in; no pack's contents age across the advance or the reload; each thaw gives back the same def, count, rot progress and ingredients, and a thawed meal is sometimes carbon-burnt.",
+   "control": {
+    "case": "The same meat left unfrozen beside the packs, and the press with no charge in stock.",
+    "expect": "The unfrozen meat rots; the press offers no doable bill.",
+    "rules_out": "A pack def that merely does not rot while the thaw makes new food."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "gravship_cryo",
+   "kind": "acceptance",
+   "requirement": [
+    "cold_keeps_food"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_gravship_cryo",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "An Odyssey gravship with a powered cryo unit aboard, set to a custom setpoint, holding raw meat; setpoint, temperature and stack asserted."
+   ],
+   "action": "Lift the gravship and set it down elsewhere on the same map (no flight test), then read the unit.",
+   "expect": "The unit arrives with the same meat, still frozen, and the setpoint the player chose.",
+   "control": {
+    "case": "A cryo unit minified and carried off the ship instead.",
+    "expect": "Its contents leave it and its temperature drifts to the room, as the kernel says.",
+    "rules_out": "A unit that keeps its state only because nothing moved it."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "wall_cell",
+   "kind": "acceptance",
+   "requirement": [
+    "wall_cell"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_wall_cell",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A closed prison cell with one hungry prisoner and a wall unit set in its wall, stocked with simple meals from the corridor side; Biotech hemogen packs also in the unit; room ids and cell counts on both sides asserted."
+   ],
+   "action": "Read the rooms; let the prisoner seek food; change the wall-light and airtight settings in play and read the cell again.",
+   "expect": "The cell is one room of its old size; the prisoner eats a meal from the unit and takes no hemogen pack; after each setting change the unit blocks or passes light at once and the cell stays closed.",
+   "control": {
+    "case": "The same cell with a plain wall, the meal on a shelf in the corridor.",
+    "expect": "The prisoner has no reachable food.",
+    "rules_out": "The prisoner reaching food some other way."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "paste_and_stacks",
+   "kind": "acceptance",
+   "requirement": [
+    "paste_from_fridge"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_paste_and_stacks",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A powered paste dispenser whose only adjacent store is a chamber stocked with raw meat and rice; no vanilla hopper on the map; counts asserted.",
+    "Variant: LWM's Deep Storage added to the small list, a supply unit holding several meat stacks on its cell."
+   ],
+   "action": "Order a meal from the dispenser; read the chamber's stock. In the variant, read each stack on the unit's cell.",
+   "expect": "The dispenser makes a meal and the chamber's stock falls by what was used; in the variant every stack on the cell reads cold.",
+   "control": {
+    "case": "The hopper setting switched off.",
+    "expect": "The dispenser reports no ingredients.",
+    "rules_out": "An unseen hopper or stock elsewhere."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "package_loads",
+   "kind": "acceptance",
+   "requirement": [
+    "stands_alone"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_package_loads",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "Cold-load lists: Cold Storage alone; with Cuisine; with TheSump; with both; with StructureInjectionsRUT; each on the small list. ModsConfig asserted per load."
+   ],
+   "action": "Per list: tap the log; read the def database for every unit, the press, the lockers and the research projects with their tab positions and each def's owning package; with the neighbours, run one of Cuisine's preserved-dish bills and one tar-vat seal.",
+   "expect": "Every unit, the press and the lockers load in every list, each once, owned by Cold Storage; the research projects sit on free cells; the log holds no red line or warning from our mods; the neighbours' recipes run on Cold Storage's methods.",
+   "control": {
+    "case": "Cold Storage with Cuisine loaded: read each unit's owning package.",
+    "expect": "Each unit is owned by Cold Storage, not Cuisine.",
+    "rules_out": "A read that finds the units through Cuisine's package."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "settings_consumers",
+   "kind": "acceptance",
+   "requirement": [
+    "settings_switch"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_settings_consumers",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A colony with one of each kept store stocked and working at defaults; each switch's consumer read and asserted at default first."
+   ],
+   "action": "Switch off chill, stasis, flicker and seal aging one at a time, reading each consumer after each toggle; switch each back on and read again; press reset to defaults.",
+   "expect": "Each switch stops only its own behaviour with no error and no lost item: chill off makes units plain shelves, stasis off lets locker food rot at room pace, aging off pauses jar counts without aging them; each comes back on cleanly; reset restores the shipped values.",
+   "control": {
+    "case": "The same reads at defaults before each toggle.",
+    "expect": "Each consumer shows its default behaviour.",
+    "rules_out": "A change that is not the switch's doing."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "extras_off_by_default",
+   "kind": "acceptance",
+   "requirement": [
+    "settings_switch"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_extras_off_by_default",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A fresh small-list map at default settings."
+   ],
+   "action": "Read the architect designators, the recipe lists of every station and the spawnable things for each next-version extra; switch salt-crust on and read again; switch it off.",
+   "expect": "At defaults no sand-drying box, brine crock, salt-crust bill, evaporative crock, frost-aging good or drinks chiller can be built or made; with salt-crust on its bills appear; the log stays clean both ways.",
+   "control": {
+    "case": "The salt-crust switch turned on.",
+    "expect": "Its bills appear at once.",
+    "rules_out": "Extras that are absent for some reason other than their switch."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  },
+  {
+   "id": "whole_kitchen_walk",
+   "kind": "acceptance",
+   "requirement": [
+    "whole_kitchen"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimStarWars/ColdStorage/coldstorage_scenes.py::scene_whole_kitchen_walk",
+   "entry_point_item": "RIMMANDRAKE_BUILD_COLDSTORAGE_SCENES_ON_THE_LIBRARY",
+   "start": [
+    "The mod's small list (all five DLC, advanced zoom, Character Editor) with Cold Storage at shipped defaults and next-version extras off; build hash of the loaded Cold Storage asserted.",
+    "A colony with power; cooling, cryo and carbon research done; a tree; a press with charges; a Kludged locker placed as found; fresh food in stock; every kept mechanic on at shipped defaults."
+   ],
+   "action": "First order: build and stock the units, seal jars, freeze packs, then restore and fill the locker; save mid-way and reload; second order: restore the locker first, then freeze, then seal, then stock; cut and restore power once; read every store and the log at the end of each order.",
+   "expect": "Every store keeps its food in both orders and across the reload; no stall, no flood of items, no error in the log; the mod's comp tick cost stays small.",
+   "control": {
+    "case": "A floor stack of each food beside the stores.",
+    "expect": "It rots across both orders.",
+    "rules_out": "A clock that did not advance."
+   },
+   "restore": "scene-begin with a named recovery save before any change; scene_snapshot.py saves before and reloads after; every Mod Setting the scene changed is put back; scene-end once the reload is read back.",
+   "hold": "immediate",
+   "version": "0.1.0"
+  }
+ ],
+ "showcases": [
+  {
+   "id": "side_by_side_pantry",
+   "version": "0.1.0",
+   "scenes": [
+    "hot_pantry",
+    "power_cut",
+    "locker_grades",
+    "seal_to_amber",
+    "carbonite_round_trip"
+   ],
+   "exercises": [
+    "inv_chill_engine",
+    "inv_rsw_cooling_ladder",
+    "inv_cryo_unit",
+    "inv_inspect_readout",
+    "inv_stasis_engine",
+    "inv_stasis_locker",
+    "inv_sealed_and_aging",
+    "inv_resin_seal",
+    "inv_encasing_engine",
+    "inv_carbonite_freezing"
+   ],
+   "source": [
+    "CONDUCTOR:1796925931614537040"
+   ],
+   "decision": "d_flagship_side_by_side_pantry"
+  },
+  {
+   "id": "cell_and_hatch",
+   "version": "0.1.0",
+   "scenes": [
+    "wall_cell",
+    "paste_and_stacks"
+   ],
+   "exercises": [
+    "inv_wall_unit",
+    "inv_hopper_and_deep_storage",
+    "inv_mod_settings"
+   ],
+   "choice": "The fridge conveniences RimFridge players use beside the four means: a unit in a cell wall feeding a prisoner, a unit as a paste hopper, and the wall-light, airtight and hopper Mod Settings changed in play."
+  }
+ ],
+ "coverage_rest": [
+  {
+   "capability": "inv_method_vocabulary",
+   "by": [
+    "package_loads"
+   ],
+   "why": "The vocabulary is a contract; a load with the neighbours that runs their recipes against it decides it."
+  },
+  {
+   "capability": "inv_ladder_research_layout",
+   "by": [
+    "package_loads"
+   ],
+   "why": "Two tab positions: one def read and one capture of the research tab on load."
+  },
+  {
+   "capability": "inv_clean_load",
+   "by": [
+    "package_loads",
+    "stands_alone"
+   ],
+   "why": "A log tap across the cold loads decides it."
+  },
+  {
+   "capability": "inv_drinks_chiller",
+   "by": [
+    "extras_off_by_default"
+   ],
+   "why": "next-version extra, shipped off: the deciding reading is its absence at defaults and its presence with its switch on, one state read"
+  },
+  {
+   "capability": "inv_evaporative_crock",
+   "by": [
+    "extras_off_by_default"
+   ],
+   "why": "next-version extra, shipped off: the deciding reading is its absence at defaults and its presence with its switch on, one state read"
+  },
+  {
+   "capability": "inv_sand_dry",
+   "by": [
+    "extras_off_by_default"
+   ],
+   "why": "next-version extra, shipped off: the deciding reading is its absence at defaults and its presence with its switch on, one state read"
+  },
+  {
+   "capability": "inv_brine_pickle",
+   "by": [
+    "extras_off_by_default"
+   ],
+   "why": "next-version extra, shipped off: the deciding reading is its absence at defaults and its presence with its switch on, one state read"
+  },
+  {
+   "capability": "inv_salt_crust",
+   "by": [
+    "extras_off_by_default"
+   ],
+   "why": "next-version extra, shipped off: the deciding reading is its absence at defaults and its presence with its switch on, one state read"
+  },
+  {
+   "capability": "inv_frost_aging",
+   "by": [
+    "extras_off_by_default"
+   ],
+   "why": "next-version extra, shipped off: the deciding reading is its absence at defaults and its presence with its switch on, one state read"
+  }
+ ]
+}
