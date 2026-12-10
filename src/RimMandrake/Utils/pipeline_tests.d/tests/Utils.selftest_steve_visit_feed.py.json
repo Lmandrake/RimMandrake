@@ -3,6 +3,7 @@
   "seconds": 5,
   "inputs": [
     "src/RimMandrake/Utils/testq/visit_feed.py",
+    "src/RimMandrake/Utils/testq/testq.py",
     "src/RimMandrake/rimflow/failure_class.py",
     "src/RimMandrake/Utils/testq/host_facts.py",
     "src/RimMandrake/Utils/modcheck/test_site_saves.json"

@@ -517,10 +517,127 @@ def t_the_feed_runs_after_reconcile_before_admission():
           "the-feed-runs-after-reconcile-before-admission: with ssh down it still runs, sites do not (%s)" % order)
 
 
+def t_site_saves_refresh_host_facts_after_copy():
+    # STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_FCVNSD (2026-12-10): site_stage_step copied Pyrelands' new v030 save
+    # (exit 0 at 16:30:57Z) while rm-host-facts.service had probed 33 s earlier, so host_facts.json stayed stale and
+    # held the filler and visit feed IDLE_EMPTY for 20+ min until the next half-hourly timer beat.
+    import host_facts as HF
+    saved_def = T.def_settings_digest
+    saved_live = T.LIVE_QHOME
+    saved_refresh = getattr(T, "_refresh_host_facts", None)
+    T.def_settings_digest = lambda: "cuts-v1"
+    try:
+        F.reset()
+        F.dispatch(F.one())
+        F.facts(saves=[])       # stale pre-copy host facts: Pyrelands' registered save is absent
+        check(HF.unmet("Pyrelands", kept=HF.read(T.q("host_facts.json"), NOW)) is not None,
+              "site-saves-refresh-host-facts-after-copy: before copy, host facts hold Pyrelands")
+        check((step() or {}).get("state") == "refused",
+              "site-saves-refresh-host-facts-after-copy: before copy, visit feed refuses Pyrelands")
+
+        run_calls, ref_calls = [], []
+
+        def run_ok():
+            run_calls.append("ok")
+            return 0, "copy site pyrelands ok"
+
+        def run_bad():
+            run_calls.append("bad")
+            return 1, "UNMEASURED site pyrelands"
+
+        def ref_ok():
+            ref_calls.append("ok")
+            F.facts(at=NOW)     # fresh facts now include the registered saves
+            return F.FACTS
+
+        def ref_bad():
+            ref_calls.append("bad")
+            raise OSError("ssh blip")
+
+        stage = F.TMP / "testq" / T.SITE_STAGE
+        if stage.exists():
+            stage.unlink()
+
+        a = T.site_stage_step(now=NOW, run=run_ok, refresh=ref_ok)
+        check(a.get("state") == "ran" and a.get("facts_refreshed") is True and run_calls == ["ok"]
+              and ref_calls == ["ok"],
+              "site-saves-refresh-host-facts-after-copy: a good copy refreshes host_facts in the same step "
+              "(a=%s run=%s ref=%s)" % (a, run_calls, ref_calls))
+        check(HF.unmet("Pyrelands", kept=HF.read(T.q("host_facts.json"), NOW)) is None,
+              "site-saves-refresh-host-facts-after-copy: host facts see the copied save right after the step")
+        check((step() or {}).get("state") == "queued",
+              "site-saves-refresh-host-facts-after-copy: visit feed queues Pyrelands right after the step")
+
+        # Stays-green case: unchanged tick does not copy or refresh again
+        b = T.site_stage_step(now=NOW + 60, run=run_ok, refresh=ref_ok)
+        check(b.get("state") == "unchanged" and run_calls == ["ok"] and ref_calls == ["ok"],
+              "site-saves-refresh-host-facts-after-copy: an unchanged tick refreshes nothing (%s %s)"
+              % (b, ref_calls))
+
+        # Failed copy does not refresh host facts
+        d = T.read_json(str(stage))
+        d["registry"] = "0" * 64
+        T.S.dump(d, str(stage))
+        run_calls.clear()
+        ref_calls.clear()
+        c = T.site_stage_step(now=NOW + 120, run=run_bad, refresh=ref_ok)
+        check(c.get("rc") == 1 and run_calls == ["bad"] and ref_calls == [],
+              "site-saves-refresh-host-facts-after-copy: a failed copy does not refresh host facts (%s %s)"
+              % (c, ref_calls))
+
+        # Failed refresh after a good copy never breaks the tick; next tick retries only refresh, not the copy
+        run_calls.clear()
+        ref_calls.clear()
+        e = T.site_stage_step(now=NOW + 120 + T.SITE_RETRY_S + 1, run=run_ok, refresh=ref_bad)
+        check(e.get("state") == "ran" and e.get("rc") == 0 and e.get("facts_refreshed") is False
+              and run_calls == ["ok"] and ref_calls == ["bad"],
+              "site-saves-refresh-host-facts-after-copy: a failed facts refresh keeps rc 0 and marks "
+              "facts_refreshed False (%s %s %s)" % (e, run_calls, ref_calls))
+        f = T.site_stage_step(now=NOW + 120 + T.SITE_RETRY_S + 61, run=run_ok, refresh=ref_ok)
+        check(f.get("state") == "facts_refreshed" and f.get("facts_refreshed") is True
+              and run_calls == ["ok"] and ref_calls == ["bad", "ok"],
+              "site-saves-refresh-host-facts-after-copy: next tick retries only the facts refresh, not the copy "
+              "(%s %s %s)" % (f, run_calls, ref_calls))
+        g = T.site_stage_step(now=NOW + 120 + T.SITE_RETRY_S + 121, run=run_ok, refresh=ref_ok)
+        check(g.get("state") == "unchanged" and run_calls == ["ok"] and ref_calls == ["bad", "ok"],
+              "site-saves-refresh-host-facts-after-copy: after retry succeeds, later ticks do nothing (%s %s)"
+              % (g, ref_calls))
+
+        # External timer already refreshed host_facts.json since the copy -> retry is skipped and marked refreshed
+        d = T.read_json(str(stage))
+        d["facts_refreshed"] = False
+        d["epoch"] = NOW + 5000
+        T.S.dump(d, str(stage))
+        F.facts(at=NOW + 5010)
+        run_calls.clear()
+        ref_calls.clear()
+        h = T.site_stage_step(now=NOW + 5060, run=run_ok, refresh=ref_ok)
+        check(h.get("state") == "unchanged" and run_calls == [] and ref_calls == []
+              and (T.read_json(str(stage)) or {}).get("facts_refreshed") is True,
+              "site-saves-refresh-host-facts-after-copy: an external timer refresh since the copy clears the retry "
+              "(%s %s %s)" % (h, ref_calls, T.read_json(str(stage))))
+
+        # Live queue default wiring: refresh=None on LIVE_QHOME calls T._refresh_host_facts
+        stage.unlink()
+        live_ref = []
+        T.LIVE_QHOME = T.QHOME
+        T._refresh_host_facts = lambda: live_ref.append("live")
+        T.site_stage_step(now=NOW + 6000, run=run_ok)
+        check(live_ref == ["live"],
+              "site-saves-refresh-host-facts-after-copy: on the live queue refresh defaults to _refresh_host_facts "
+              "(%s)" % live_ref)
+    finally:
+        T.def_settings_digest = saved_def
+        T.LIVE_QHOME = saved_live
+        if saved_refresh is not None:
+            T._refresh_host_facts = saved_refresh
+
+
 def main():
     for t in (t_a_waiting_check_is_queued_ahead_of_filler, t_a_check_the_host_cannot_run_is_not_sent, t_a_visit_opening_with_an_offset_reads, t_the_owners_hold_and_gate_still_stop_a_check,
               t_nothing_waits_nothing_is_sent, t_a_lane_refusal_does_not_spend_a_check, t_visit_feed_spends_a_chain_only_on_its_own_fault, t_could_not_look_sends_nothing, t_mods_take_turns,
               t_filler_prefers_advancing_mods, t_site_saves_ship_when_the_registry_changes,
+              t_site_saves_refresh_host_facts_after_copy,
               t_the_feed_runs_after_reconcile_before_admission):
         try:
             t()

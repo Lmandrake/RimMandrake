@@ -905,17 +905,47 @@ def site_stage_argv():
             "--apply"] + (["--also-saves", STEVE2_SAVES] if steve2_on() else [])
 
 
-def site_stage_step(now=None, run=None):
+def _refresh_host_facts():
+    """Refresh QHOME/host_facts.json from SteveDesktop right after site_stage_step ships new site saves."""
+    import host_facts as HF
+    return HF.refresh(path=q("host_facts.json"))
+
+
+def _host_facts_at():
+    """The `at` epoch of QHOME/host_facts.json, or None when missing or unreadable."""
+    d = read_json(q("host_facts.json")) or {}
+    try:
+        return float(d["at"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _try_refresh_host_facts(refresh):
+    try:
+        refresh()
+        return True
+    except Exception as e:  # noqa: BLE001 - a failed facts refresh must not lose the copy or stop the tick
+        log("site saves: host facts refresh failed: %s: %s" % (type(e).__name__, e))
+        return False
+
+
+def site_stage_step(now=None, run=None, refresh=None):
     """Ship every registered test-site save SteveDesktop lacks (sync_test_mods.site_saves;
     RIMMANDRAKE_ROUTE_PYRE_TESTQ_OFF_STEVE_NO_SITE_THERE: no Pyrelands site there, 5 jobs 0 PASS). Runs when
     test_site_saves.json or ArchBig's def-shaping mod settings (Cherry Picker's removal list, def_settings_digest) changed
-    since the last good copy, or SITE_RETRY_S after a failed one. A tick that copies nothing still touches the stage
-    file, so its mtime says this step runs. Never breaks the tick."""
+    since the last good copy, or SITE_RETRY_S after a failed one. After a good copy (rc 0), refreshes
+    QHOME/host_facts.json in the same step so visit_feed_step, filler and steward see the new saves without waiting for
+    rm-host-facts.timer (STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_FCVNSD). A tick that copies nothing still touches the
+    stage file, so its mtime says this step runs. Never breaks the tick."""
     import hashlib
-    now = time.time() if now is None else now
-    if run is None and os.path.realpath(QHOME) != os.path.realpath("/mnt/d/ClaudeWork/rimmandrake/testq"):
+    explicit_now = now is not None
+    now = time.time() if not explicit_now else now
+    live_q = os.path.realpath(QHOME) == os.path.realpath(LIVE_QHOME)
+    if run is None and not live_q:
         # a selftest's temp queue: its tick never ships real saves over real ssh
         return {"state": "skipped", "why": "not the live queue (%s)" % QHOME}
+    if refresh is None and live_q:
+        refresh = _refresh_host_facts
     reg = os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck", "test_site_saves.json")
     try:
         with open(reg, "rb") as f:
@@ -925,6 +955,18 @@ def site_stage_step(now=None, run=None):
     want += "+def:%s" % def_settings_digest()     # a new Cherry Picker removal list on ArchBig copies again
     st = read_json(q(SITE_STAGE)) or {}
     if st.get("registry") == want and (st.get("rc") == 0 or now - float(st.get("epoch") or 0) < SITE_RETRY_S):
+        if st.get("rc") == 0 and st.get("facts_refreshed") is False:
+            facts_at = _host_facts_at()
+            copy_at = float(st.get("epoch") or 0)
+            if facts_at is not None and facts_at >= copy_at:
+                st["facts_refreshed"] = True
+                S.dump(st, q(SITE_STAGE))
+                return {"state": "unchanged", "rc": 0, "facts_refreshed": True}
+            if refresh is not None and _try_refresh_host_facts(refresh):
+                st["facts_refreshed"] = True
+                S.dump(st, q(SITE_STAGE))
+                log("site saves: host facts refreshed")
+                return dict(st, state="facts_refreshed")
         try:    # the file's mtime is the last tick that weighed the copy: the reading of a --live promise on this step
             os.utime(q(SITE_STAGE))
         except OSError:
@@ -940,7 +982,10 @@ def site_stage_step(now=None, run=None):
         rc, text = run()
     except Exception as e:  # noqa: BLE001 - a failed copy is recorded and retried; dispatch goes on
         rc, text = 2, "%s: %s" % (type(e).__name__, e)
-    rec = {"registry": want, "rc": rc, "epoch": now, "ts": S.utcnow(), "out": text}
+    done_at = now if explicit_now else time.time()
+    rec = {"registry": want, "rc": rc, "epoch": done_at, "ts": S.utcnow(), "out": text}
+    if rc == 0 and refresh is not None:
+        rec["facts_refreshed"] = _try_refresh_host_facts(refresh)
     S.dump(rec, q(SITE_STAGE))
     log("site saves: sync_test_mods --sites --apply exit %s: %s" % (rc, " | ".join(text.strip().splitlines()[-3:])[:300]))
     return dict(rec, state="ran")

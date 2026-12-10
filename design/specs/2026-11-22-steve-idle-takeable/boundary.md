@@ -109,6 +109,12 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   copy ships ArchBig's def-shaping mod settings (Cherry Picker's removal list), and a new one on ArchBig ships once
   more. A tick that copies nothing touches `QHOME/site_saves_stage.json`, so its mtime is the last tick that weighed
   the copy.
+- **site-saves-refresh-host-facts-after-copy.** After `testq.site_stage_step` copies site saves with exit 0, the step
+  refreshes `QHOME/host_facts.json` at once. `visit_feed_step`, the filler and the steward then see the new saves
+  without waiting for `rm-host-facts.timer`. A failed copy does not refresh host facts. An unchanged tick with fresh
+  facts does not refresh host facts again. If the facts refresh fails after a good copy, the copy record stays exit 0
+  and the tick continues. The next tick retries only the facts refresh, unless `QHOME/host_facts.json` was already
+  refreshed since the copy.
 
 ## ROUTING LIMITS
 
