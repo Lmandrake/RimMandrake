@@ -1,0 +1,70 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using RimMandrake.GimmeSomeSlack.Core;
+using RimMandrake.Shared.Slack;
+
+namespace RimMandrake.GimmeSomeSlack.SelfTest
+{
+    /// <summary>--kink-file PATH: replay the kink instrument and the unkink on wires drawn in a live game (a diagnosis mode, no check).
+    /// PATH holds one point per line, "x z", and a line "#" between wires (validation_aerial's fallenpts dump, written by
+    /// tools such as the visit's fw_dump). For each wire: CordShapeAudit.Kinks on the drawn points (the arcs of every kink), the
+    /// worst turn within KinkArc, then CordShape.Unkink with every cell open (as FallenUnkink.Polish calls it on open ground)
+    /// and the same two reads after it. Item RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR (FW_open_ground_no_kink 51.2 deg).</summary>
+    internal static class KinkFile
+    {
+        internal static int Run(string path)
+        {
+            var wires = new List<List<V2>>();
+            var cur = new List<V2>();
+            foreach (string raw in File.ReadAllLines(path))
+            {
+                string l = raw.Trim();
+                if (l.StartsWith("#")) { if (cur.Count > 0) wires.Add(cur); cur = new List<V2>(); continue; }
+                string[] p = l.Split(new[] { ' ', '\t', ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (p.Length < 2) continue;
+                cur.Add(new V2(double.Parse(p[0], CultureInfo.InvariantCulture), double.Parse(p[1], CultureInfo.InvariantCulture)));
+            }
+            if (cur.Count > 0) wires.Add(cur);
+            if (wires.Count == 0) { Console.WriteLine("kink-file: COULD NOT LOOK, no wire in " + path); return 2; }
+            int w = 0;
+            foreach (List<V2> pts in wires)
+            {
+                List<double> k0 = CordShapeAudit.Kinks(pts, null);
+                List<V2> q = CordShape.Unkink(pts, v => true, null, 0.05, 0.05);
+                bool same = ReferenceEquals(q, pts);
+                List<double> k1 = CordShapeAudit.Kinks(q, null);
+                Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                    "wire {0}: {1} pts, length {2:0.00}; kinks before {3} [{4}] worst {5:0.0} deg; unkink {6}; kinks after {7} [{8}] worst {9:0.0} deg",
+                    w++, pts.Count, Geo.Length(pts), k0.Count, string.Join(",", k0.Select(v => v.ToString("0.00", CultureInfo.InvariantCulture))),
+                    AerialSelfTestMaxTurn(pts), same ? "returned the same list (no change)" : "changed " + q.Count + " pts",
+                    k1.Count, string.Join(",", k1.Select(v => v.ToString("0.00", CultureInfo.InvariantCulture))), AerialSelfTestMaxTurn(q)));
+            }
+            return 0;
+        }
+
+        /// <summary>The largest |signed turn| summed over KinkArc on the line resampled at KinkStep, in degrees (the Kinks window).</summary>
+        private static double AerialSelfTestMaxTurn(List<V2> pts)
+        {
+            List<V2> q = Geo.Resample(pts, CordShapeAudit.KinkStep);
+            int n = q.Count, k = Math.Max(2, (int)Math.Round(CordShapeAudit.KinkArc / CordShapeAudit.KinkStep));
+            if (n < k + 2) return 0;
+            var tr = new double[n];
+            for (int i = 1; i < n - 1; i++)
+            {
+                V2 u = q[i] - q[i - 1], v = q[i + 1] - q[i];
+                tr[i] = Math.Atan2(u.X * v.Z - u.Z * v.X, u.X * v.X + u.Z * v.Z);
+            }
+            double best = 0;
+            for (int s = 1; s + k - 1 < n - 1; s++)          // the Kinks window: k - 1 turns from s
+            {
+                double sum = 0;
+                for (int i = s; i < s + k - 1; i++) sum += tr[i];
+                best = Math.Max(best, Math.Abs(sum) * 180 / Math.PI);
+            }
+            return best;
+        }
+    }
+}

@@ -578,19 +578,36 @@ FALLEN_CURVE_ROWS = ["FW_staged", "FW_open_ground_no_kink", "FW_wall_kinks_force
 KINK_ARC, KINK_DEG, KINK_STEP, FORCE_NEAR = 0.12, 50.0, 0.02, 0.3   # CordShapeAudit.KinkArc/KinkDeg/KinkStep/ForceNear
 
 
+def resample(pts, step):
+    """Geo.Resample (_Shared/SlackGeometry/CordMath.cs) in Python: n = ceil(length / step) + 1 points spaced evenly by ARC
+    length along the line. The earlier port stepped by the straight distance from the last sample to each vertex; on a tight
+    ground coil (points 0.04 apart) its spacing drifted and the turn summed over a window read 51.2 deg where the mod's own
+    CordShapeAudit.Kinks read 47.0 on the same drawn points (ArchSmall, visit 1 of 0.4.0, 2026-12-10, SelfTest --kink-file)."""
+    p = [tuple(x) for x in pts]
+    if not p:
+        return []
+    cl = [0.0]
+    for a, b in zip(p, p[1:]):
+        cl.append(cl[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    tot = cl[-1]
+    if tot < 1e-9:
+        return [p[0], p[0]]
+    n = max(2, int(math.ceil(tot / step)) + 1)
+    out, j = [], 1
+    for k in range(n):
+        s = tot * k / (n - 1)
+        while j < len(cl) - 1 and cl[j] < s:
+            j += 1
+        seg = cl[j] - cl[j - 1]
+        u = 0.0 if seg < 1e-12 else min(1.0, max(0.0, (s - cl[j - 1]) / seg))
+        out.append((p[j - 1][0] + (p[j][0] - p[j - 1][0]) * u, p[j - 1][1] + (p[j][1] - p[j - 1][1]) * u))
+    return out
+
+
 def kink_turns(pts):
-    """The kink instrument (CordShapeAudit.Kinks) in Python: the line resampled at KINK_STEP, its signed turns summed over KINK_ARC; ->
+    """The kink instrument (CordShapeAudit.Kinks) in Python: the line resampled at KINK_STEP (Geo.Resample), its signed turns summed over KINK_ARC; ->
     [(arc of the window's middle, |turn| deg)] for every window, so a caller reads the worst and the kinks (>= KINK_DEG)."""
-    q = [tuple(pts[0])] if pts else []
-    for a, b in zip(pts, pts[1:]):
-        d = math.hypot(b[0] - a[0], b[1] - a[1])
-        if d < 1e-9:
-            continue
-        acc = math.hypot(q[-1][0] - a[0], q[-1][1] - a[1])
-        t = KINK_STEP - acc if acc < KINK_STEP else 0.0
-        while t <= d + 1e-12:
-            q.append((a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d))
-            t += KINK_STEP
+    q = resample(pts, KINK_STEP)
     n, k = len(q), max(2, int(round(KINK_ARC / KINK_STEP)))
     if n < k + 2:
         return []

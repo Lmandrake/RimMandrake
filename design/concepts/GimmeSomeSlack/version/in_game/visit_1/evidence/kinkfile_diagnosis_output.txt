@@ -1,0 +1,5 @@
+Time Elapsed 00:00:01.56
+wire 0: 141 pts, length 13.05; kinks before 0 [] worst 40.0 deg; unkink returned the same list (no change); kinks after 0 [] worst 40.0 deg
+wire 1: 264 pts, length 20.48; kinks before 0 [] worst 41.3 deg; unkink returned the same list (no change); kinks after 0 [] worst 41.3 deg
+wire 2: 297 pts, length 23.54; kinks before 0 [] worst 47.0 deg; unkink returned the same list (no change); kinks after 0 [] worst 47.0 deg
+SelfTest --kink-file run 2026-12-10 ~05:45 PST in clone RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_ONE_RUN_FOUR.det: KinkFile.cs (this folder) added to the GimmeSomeSlack SelfTest (csproj Compile, Program.cs '--kink-file', selftest_gimmesomeslack.py pass-through), run on Transient points written from fw_open_ground_kink_51deg_archsmall.json (the three wires at [116,185]); then removed again (a diagnosis mode, no check).
