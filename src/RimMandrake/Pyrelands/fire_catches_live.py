@@ -261,11 +261,12 @@ def candidate_rows(size, half_w=HALF_W, step=ROW_STEP):
 STAGE_TRIES = 4   # spark rows a free stage tries before it reads UNMEASURED (each costs a corridor plant and a plants read)
 
 
-def pick_row(reads, walks=None, need=None):
+def pick_row(reads, walks=None, need=None, buildings_ok=False):
     """Pure. [(z, Corridor dict)] -> (z, dict) with the most ember grass per corridor cell, no pawn and no building, and
-    (walks given: {z: fuel_walk}) a walk of at least `need`; ties to the lowest z; None when no row is clean."""
-    ok = [(z, d) for z, d in reads if d and int(d["pawns"]) == 0 and int(d["buildings"]) == 0 and int(d["cells"]) > 0
-          and (walks is None or walks.get(z, -1) >= need)]
+    (walks given: {z: fuel_walk}) a walk of at least `need`; ties to the lowest z; None when no row is clean.
+    buildings_ok: a row whose only fault is a building (a ruin the stage then clears) is a candidate too."""
+    ok = [(z, d) for z, d in reads if d and int(d["pawns"]) == 0 and (buildings_ok or int(d["buildings"]) == 0)
+          and int(d["cells"]) > 0 and (walks is None or walks.get(z, -1) >= need)]
     if not ok:
         return None
     return max(ok, key=lambda r: (cover(r[1]), -r[0]))
@@ -425,6 +426,18 @@ def register(suite, V):
             fuel |= set((int(p["x"]), int(p["z"])) for p in r.get("things") or [])
         return fuel
 
+    def clear_buildings(t, spark, size):
+        """Destroy every artificial building (BuildingArtificial: the ProbeCorridor's own count) in the spark's corridor,
+        cell by cell, so natural rock is never mined. -> {"rect", "cells", "defs"}."""
+        rect = corridor_rect(spark, size)
+        r = t.bridge_call("jawa/list_things", rect=V._rs(rect), group="BuildingArtificial", limit=5000) or {}
+        rows = r.get("things") or []
+        cells = sorted(set((int(b["x"]), int(b["z"])) for b in rows if b.get("x") is not None))
+        if cells:
+            t.bridge_call("jawa/destroy_batch", rects=";".join("%d,%d,1,1" % c for c in cells), categories="Building")
+        return {"rect": rect, "cells": len(cells), "defs": sorted(set(str(b.get("def")) for b in rows))[:12],
+                "complete": r.get("isCompleteList")}
+
     def weather(t):
         a = V._ash(t, "0,0,1,1")
         return a.get("weather") if a else None
@@ -467,6 +480,12 @@ def register(suite, V):
             # animals in the corridors' band are taken off the map first (suite._clear_pawns: never the site's colonists); the
             # fire's spread over plants is the claim, not the animals.
             p["clearedPawns"] = t._clear_pawns(V._rs((SPARK_X, 0, min(DAY_REACH + 1, size[0] - SPARK_X), size[1])))
+        if V._live(t):
+            # SITE (Pyrelands 0.3.0 visit 1, 2026-12-10, ArchBig, the rebuilt registered site v030): 19 spark rows, 0
+            # clean (fire_catches_2..4): the site's own colonists, whom _clear_pawns never takes, stood in the corridors'
+            # band, and the site's ruins stood in the rest. The colonists wait in validation's sealed shelter
+            # (R6_SHELTER, on PAD_SLEEP, east of the band); a ruin in the picked corridor is cleared below.
+            p["shelter"] = V._r6_shelter(t)
         reads = []
         for z in candidate_rows(size) if row is None else [row]:
             reads.append((z, kv(call(t, PROBE, "Corridor", "%d,%d,%d,%d,%d" % (SPARK_X, z, BEARING, DAY_REACH, HALF_W)))))
@@ -481,9 +500,18 @@ def register(suite, V):
         # corridor was planted and then still walked 5 of 150 (a bare patch 4 cells downwind, as on 2026-11-27): the run
         # read UNMEASURED with 10 walkable rows left. A freely picked row that is still a firebreak after planting is
         # dropped and the next best row is staged, up to STAGE_TRIES rows; a forced row (the shipped pass) is not.
-        tried = []
+        tried, cleared = [], {}
         while True:
             pick = (pick_row(reads, walks, need) or pick_row(reads)) if V._live(t) else (size[1] // 2 if row is None else row, None)
+            if pick is None and V._live(t):
+                # no clean row: the best pawn-free row's corridor is cleared of its buildings (the site's ruins; the
+                # claim is a grass fire's spread, and a building in a day's reach spoils the opportunity) and read again
+                alt = pick_row(reads, walks, need, buildings_ok=True) or pick_row(reads, buildings_ok=True)
+                if alt is not None and alt[0] not in cleared:
+                    cleared[alt[0]] = clear_buildings(t, (SPARK_X, alt[0]), size)
+                    reads = [(rz, kv(call(t, PROBE, "Corridor", "%d,%d,%d,%d,%d" % (SPARK_X, rz, BEARING, DAY_REACH, HALF_W))))
+                             if rz == alt[0] else (rz, rd) for rz, rd in reads]
+                    continue
             if pick is None:
                 clean = sum(1 for _z, d in reads if d and int(d["pawns"]) == 0 and int(d["buildings"]) == 0 and int(d["cells"]) > 0)
                 V._unmeasured(t, "no spark row holds a corridor clear of pawns and buildings (%d rows, %d clean, %d walkable, "
@@ -524,6 +552,9 @@ def register(suite, V):
             walks = dict((rz, fuel_walk(fuel, (SPARK_X, rz), BEARING, need, HALF_W)) for rz, _rd in reads)
         if tried:
             V._note(t, "spark rows dropped as firebreaks after planting (pace %s)" % pace, tried)
+        if cleared:
+            V._note(t, "buildings cleared from a corridor (pace %s)" % pace, cleared)
+        p["clearedBuildings"] = cleared
         if V._live(t) and walk < need:
             V._unmeasured(t, "a firebreak: the plants carry a line %d of %d cells from the spark %r" % (walk, need, spark))
         # set only past every stage check: the burn lights no spark on an UNMEASURED stage

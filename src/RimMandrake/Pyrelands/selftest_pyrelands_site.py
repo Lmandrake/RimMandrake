@@ -359,8 +359,12 @@ class FakeGame(object):
             # "no_roster_tool" is a companion built before the tool
             if "no_roster_tool" in f:
                 return {"success": False, "message": "Unknown tool jawa/colonists_every_map"}
-            ids = [i for v in self.colonists.values() for i in v] + (["GHOST"] if "offsite_ghost" in f else [])
-            return {"success": True, "colonists": [{"pawnId": i} for i in ids], "readErrors": []}
+            rows = [{"pawnId": i, "mapIndex": m, "spawned": True} for m, v in sorted(self.colonists.items()) for i in v]
+            rows += [{"pawnId": "GHOST", "mapIndex": 99, "spawned": True}] if "offsite_ghost" in f else []
+            # fault "carried": a pawn on the CURRENT map that another pawn carries (unspawned); the current-map
+            # list_colonists leaves it out, the main-thread roster lists it on its own map
+            rows += [{"pawnId": "CARRIED", "mapIndex": self.current, "spawned": False}] if "carried" in f else []
+            return {"success": True, "colonists": rows, "readErrors": []}
         if tool == "rimworld/list_colonists":
             if "off_thread" in f and not p.get("currentMapOnly"):
                 # RimWorld 1.7 MapPawns.AssertMainThread (Steve1 2026-12-05)
@@ -873,6 +877,40 @@ def test_offsite_note_on_main_thread():
         t.session = g
         got = v._offsite(t)
         check("_offsite: %s reads %r" % (name, want), got == want, repr(got))
+    # visit 1 (2026-12-10, ArchBig): the venom wait-out's planted FAIL read RESTART "1 colonist(s) live OFF the site
+    # map" with every colonist on the site map: the count was every map's roster LENGTH minus the current map's, and a
+    # pawn the current-map read leaves out (carried, unspawned) read as off-site. Off-site is a pawn on ANOTHER map.
+    for faults, want, name in ((("carried",), 0, "a carried pawn on the site map is not off-site"),
+                               (("carried", "offsite_ghost"), 1, "foil: a pawn on another map still reads off-site")):
+        g = FakeGame(MANIFEST, {}, faults)
+        g.colonists = {1: ["C", "D"]}
+        g.current = 1
+        t = _T()
+        t.session = g
+        got = v._offsite(t)
+        check("_offsite: %s reads %r" % (name, want), got == want, repr(got))
+
+
+def test_burn_line_shelter_sealed_2026_12_10():
+    """SITE (Pyrelands 0.3.0 visit 1, burn_line_1): the four-day front downed a site colonist. The colony waits it out in
+    R6_SHELTER: every edge cell walled (no door), the floor inside, the room on a fire pad so the share's ground keeps
+    out of it."""
+    sys.path.insert(0, UTILS)
+    spec = importlib.util.spec_from_file_location("pyre_validation_shelter", os.path.join(HERE, "validation.py"))
+    v = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v)
+    x, z, w, h = v.R6_SHELTER
+    walls = v.shelter_walls(v.R6_SHELTER)
+    check("shelter: every edge cell walled once", len(walls) == 2 * w + 2 * h - 4 and len(set(walls)) == len(walls), len(walls))
+    inner = set((x + i, z + j) for i in range(1, w - 1) for j in range(1, h - 1))
+    check("shelter: no wall on the floor", not inner & set(walls))
+    check("shelter: the room and its 4-cell break stand inside the pad the share leaves out",
+          all(abs(cx - v.PAD_SLEEP[0]) <= v.R6_SHARE_PAD_RADIUS and abs(cz - v.PAD_SLEEP[1]) <= v.R6_SHARE_PAD_RADIUS
+              for cx in (x - 4, x + w + 3) for cz in (z - 4, z + h + 3)) and v.PAD_SLEEP in v.FIRE_PADS)
+    src = open(os.path.join(HERE, "validation.py")).read()
+    body = src[src.index("def _r6_burn_line("):src.index("PLANT_FRONT_OUT_ENV = ")]
+    check("burn_line shelters the colony before the front is re-armed",
+          body.index("_r6_shelter(t)") < body.index("method=\"RearmOpeningFront\""))
 
 
 def test_site_build():
@@ -2364,7 +2402,7 @@ def test_census_probe_spot_takes_one_of_many_2026_12_10():
 
 def main():
     for t in (test_tier, test_manifests_match_suite, test_defaults_match_source, test_gate_a, test_gate_b,
-              test_gate_c, test_bridge_release_readback, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
+              test_gate_c, test_bridge_release_readback, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_burn_line_shelter_sealed_2026_12_10, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
               test_suite_reads_no_genstep_as_a_thing, test_suite_wait_names_colony_and_reasserts_site,
               test_harness_fixes_2026_10_12, test_probe_skips_rock_and_food_and_clock, test_fixture_tag, test_tick_rate_probe_math, test_plan_offline, test_main_work_root_deferred, test_menu_guard_refuses_foreign_client,
               test_ash_control_and_herd_drive_2026_10_14, test_herd_window_from_measured_pace_2026_11_15,

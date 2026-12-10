@@ -295,9 +295,25 @@ def _offsite(t):
     Pass 8 had 3 of 6 on a leftover quicktest map, dying there while the suite read the site alone. None = unread."""
     try:
         ns = _northstar_site()
-        return len(ns._colonists(t.session, False)) - len(ns._colonists(t.session, True))
+        return offsite_count(ns._colonists(t.session, False), ns._colonists(t.session, True))
     except Exception:                                    # noqa: BLE001 - a note, never a crash; unread is None
         return None
+
+
+def offsite_count(every, here):
+    """Pure: how many of every map's colonist rows stand on ANOTHER map than the current one. Pyrelands 0.3.0 visit 1
+    (2026-12-10, ArchBig): the count was len(every) - len(here), and a pawn on the site map that the current-map read
+    leaves out (carried by a rescuer, unspawned) read as off-site, so the venom wait-out's planted FAIL read RESTART.
+    Rows of jawa/colonists_every_map carry mapIndex: the current map is the mapIndex of the rows the current-map read
+    names, and off-site is a row on any other map. A roster without mapIndex (list_colonists on a 1.6 bridge) falls back
+    to the rows whose id the current map's read lacks."""
+    def pid(r):
+        return str(r.get("pawnId") or r.get("id")) if isinstance(r, dict) else str(r)
+    ids = set(pid(r) for r in here)
+    maps = set(r.get("mapIndex") for r in every if isinstance(r, dict) and pid(r) in ids and r.get("mapIndex") is not None)
+    if maps and all(isinstance(r, dict) and r.get("mapIndex") is not None for r in every):
+        return sum(1 for r in every if r.get("mapIndex") not in maps)
+    return sum(1 for r in every if pid(r) not in ids)
 
 
 # ---- heat guard (TESTENV_SITE_HEAT_HARDEN_COOKS_BY_ROW3). r5 2026-10-15: on a 56.7 C fresh site vanilla Heatstroke reached
@@ -6216,6 +6232,68 @@ R6_SHARE_MOST = 0.5              # the leaf's "never most of the map": more than
 R6_SHARE_PAD_RADIUS = 18         # the suite's own fire pads are left out, as _fresh_site leaves them (CountBurnedOutside)
 R6_SHARE_SAVE = "burn_line_share_start"   # the start both arms of the share read begin from (same seed, same front)
 R6_ASH_EPS = 1e-3
+# SITE (Pyrelands 0.3.0 visit 1, 2026-12-10, ArchBig, burn_line_1): the four-day front reached the site's two colonists and
+# downed one with burns (Burn 9.93 on the shoulder), so burn_line_burned_share read RESTART before a day end was judged.
+# The colony waits the burn out in a sealed steel room (no door: a colonist cannot wander into the front), roofed, on a
+# firebreak, stocked with survival meals, on PAD_SLEEP: a fire pad, so the room and its break are outside the share's ground.
+R6_SHELTER = (PAD_SLEEP[0] - 6, PAD_SLEEP[1] - 6, 13, 13)   # walls on the edge: an 11 x 11 roofed floor inside
+R6_SHELTER_MEALS = 60            # MealSurvivalPack: two colonists for two arms of R6_SHARE_DAYS, twice over
+R6_SHELTER_WALK_TRIES = 3        # order_pawn walks (2,500 ticks each) before an absent pawn makes the row UNMEASURED
+PLANT_SHARE_FLOOD_ENV = "PYRE_PLANT_SHARE_FLOOD"   # planted state: the wind-on arm also runs with movingFireEnabled off
+
+
+def shelter_walls(rect):
+    """Pure. The edge cells of `rect` (x, z, w, h): the shelter's walls, every one, corners once."""
+    x, z, w, h = rect
+    return sorted(set([(x + i, z) for i in range(w)] + [(x + i, z + h - 1) for i in range(w)] +
+                      [(x, z + j) for j in range(h)] + [(x + w - 1, z + j) for j in range(h)]))
+
+
+def _r6_shelter(t):
+    """Walk every living player pawn into R6_SHELTER's floor, then wall it in (no door), roof it and stock it; undraft the
+    colonists so they eat. A pawn not inside after R6_SHELTER_WALK_TRIES walks: UNMEASURED before any day is spent."""
+    x, z, w, h = R6_SHELTER
+    inner = (x + 1, z + 1, w - 2, h - 2)
+    _open_ground(t, R6_SHELTER, margin=4)
+    _firebreak(t, R6_SHELTER)
+    cx, cz = x + w // 2, z + h // 2
+    r = t.bridge_call("jawa/list_pawns", faction="player", limit=100)
+    if not _live(t):
+        return None
+    pawns = [p for p in (_ok(r, "list_pawns(player)").get("pawns") or []) if p.get("id") and not p.get("dead")]
+    ids = [p["id"] for p in pawns]
+    people = [p["id"] for p in pawns if p.get("intelligence") == "Humanlike"]
+    inside = set()
+    for _ in range(R6_SHELTER_WALK_TRIES):
+        out = [i for i in ids if i not in inside]
+        if not out:
+            break
+        t.bridge_call("jawa/order_pawn", pawnId=",".join(out), x=cx, z=cz, waitTicks=2500, timeoutSeconds=50,
+                      stopOnArrival=True)
+        got = t.bridge_call("jawa/list_pawns", rect=_rs(inner), limit=100) or {}
+        inside = set(str(p.get("id")) for p in got.get("pawns") or [])
+    for pid in people:
+        t.bridge_call("jawa/set_draft", pawnId=pid, drafted=True)    # held still while the walls go up
+    walls = t.bridge_call("jawa/build_batch", ops=";".join("Wall:%d,%d" % c for c in shelter_walls(R6_SHELTER)),
+                          stuff="Steel", faction="player")
+    t.bridge_call("jawa/set_roof_batch", ops="RoofConstructed:%s" % _rs(inner))
+    t.bridge_call("jawa/spawn_batch", ops="MealSurvivalPack:%d,%d,%d" % (inner[0], inner[1], R6_SHELTER_MEALS))
+    for pid in people:
+        t.bridge_call("jawa/set_draft", pawnId=pid, drafted=False)
+    got = t.bridge_call("jawa/list_pawns", rect=_rs(inner), limit=100) or {}
+    inside = set(str(p.get("id")) for p in got.get("pawns") or [])
+    rec = {"rect": R6_SHELTER, "pawns": ids, "inside": sorted(inside),
+           "wallsSurvived": (walls or {}).get("survived"), "wallsWanted": len(shelter_walls(R6_SHELTER))}
+    _note(t, "the colony's shelter for the burn (SITE: the front must not reach the site's own pawns)", rec)
+    missing = [i for i in ids if i not in inside]
+    if missing:
+        _unmeasured(t, "SITE: player pawn(s) %r not inside the shelter %s after %d walks: the front could reach them"
+                    % (missing, _rs(inner), R6_SHELTER_WALK_TRIES))
+    if (walls or {}).get("survived") is not None and walls["survived"] < rec["wallsWanted"]:
+        _unmeasured(t, "SITE: the shelter stands %r of %d walls: not sealed" % (walls.get("survived"), rec["wallsWanted"]))
+    return rec
+
+
 R6_PAD_ASH_DRAW = (190, 95)      # sc_ash_ground's ten ash-laden ember-grass cells (free of every other pad)
 R6_PAD_COMPOUND = (160, 30)      # sc_burn_compounds' three pads (PAD_BURN 35 cells west, PAD_SPRAY 65 east)
 R6_PAD_WITHER = (95, 125)        # roof_withers' two walled patches
@@ -6465,6 +6543,7 @@ def _r6_burn_line(t, share=True):
     Control: the same day with burnLineEnabled off and the map extinguished lights no free-standing Fire."""
     _independent(t)
     with _comp(t, "burn_line_walks_hourly"):
+        _r6_shelter(t)
         _set(t, {"burnLineEnabled": True, "fireClockEnabled": True})
         _extinguish(t)
         rearm_tick = _r6_tick(t)
@@ -6541,7 +6620,15 @@ def _r6_burn_line(t, share=True):
                 _unmeasured(t, "no %s save was made at the start, so the wind-off control has no same seed: %r"
                             % (R6_SHARE_SAVE, st.get("start")))
         # day 1 is the hourly watch above; the day ends are counted from the start save's clock
-        on_rest, on_shots = _r6_share_days(t, ground, "on", st.get("tick0"))
+        planted = os.environ.get(PLANT_SHARE_FLOOD_ENV) == "1"
+        if planted:   # the state known bad: wind off on the arm that must stay a line, so it floods and must FAIL
+            _note(t, "PLANTED FAULT", "%s=1: the wind-on arm runs with movingFireEnabled off" % PLANT_SHARE_FLOOD_ENV)
+            _set_ignition(t, {"movingFireEnabled": False})
+        try:
+            on_rest, on_shots = _r6_share_days(t, ground, "on", st.get("tick0"))
+        finally:
+            if planted:
+                _set_ignition(t, {"movingFireEnabled": True})
         on = [st.get("share0")] + on_rest
         _load_site_save(t, R6_SHARE_SAVE)
         _on_site(t)

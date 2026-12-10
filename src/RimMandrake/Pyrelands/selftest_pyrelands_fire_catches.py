@@ -143,6 +143,18 @@ check("pick_row: none clean is None", W.pick_row([(30, c_pawn), (40, None)]) is 
 check("pick_row: walks given, a row short of the reach is passed over", W.pick_row(
     [(40, c_ok), (50, c_lo)], {40: 5, 50: 150}, 150) == (50, c_lo))
 check("pick_row: walks given, no row walks is None", W.pick_row([(40, c_ok)], {40: 5}, 150) is None)
+# SITE (Pyrelands 0.3.0 visit 1, the rebuilt registered site: 19 rows, 0 clean): a row whose only fault is a ruin is a
+# candidate for the stage to clear; a pawn in the corridor never is
+c_ruin = dict(c_ok, ember="95", buildings="3")
+check("pick_row: a ruin's row is no clean row", W.pick_row([(40, c_ruin)]) is None)
+check("pick_row: buildings_ok takes the ruin's row, never a pawn's", W.pick_row([(40, c_ruin), (50, c_pawn)], buildings_ok=True)
+      == (40, c_ruin) and W.pick_row([(50, c_pawn)], buildings_ok=True) is None)
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fire_catches_live.py")).read()
+_stage = _src[_src.index("    def stage(t, p"):_src.index("    def burn(t, p")]
+check("stage: the site's colonists are sheltered off the band before the rows are read",
+      0 < _stage.index("V._r6_shelter(t)") < _stage.index("for z in candidate_rows(size)"))
+check("stage: buildings are cleared cell by cell (natural rock is never mined), then the row is read again",
+      "clear_buildings(t, (SPARK_X, alt[0]), size)" in _stage and 'group="BuildingArtificial"' in _src)
 check("corridor_rect stays inside the map", W.corridor_rect((12, 20), (250, 250)) == (12, 0, W.DAY_REACH + 1, 51)
       and W.corridor_rect((200, 230), (250, 250)) == (200, 200, 50, 50), W.corridor_rect((12, 20), (250, 250)))
 ok, why, orows = W.opportunity(c_ok, ["Clear"] * 24, 150)
@@ -362,6 +374,9 @@ class Game(object):
         self.plant_reads, self.plants_cut = [], False   # jawa/list_things group=Plant: the rects read; an incomplete read
         self.upwind_at = self.ungov_at = None   # planted: a carried fire upwind of the spark; the spark cell burning uncarried
         self.extra = []                         # (x, z, carriedAt) fires those plant
+        self.ruins0 = []        # the site's ruin cells (BuildingArtificial): back at every reload, gone when destroyed
+        self.ruins = []
+        self.shelters = 0       # validation._r6_shelter calls (the site's colonists walled in off the band)
 
     def _sim_pace(self, pace):
         return SIM_PMIN if (self.ignore_pace or pace is None or float(pace) <= PMIN + 1e-3) else SIM_PDEF
@@ -392,6 +407,7 @@ class Game(object):
         for a in self.cuts:
             self.cut(*a, keep=False)
         self.stray, self.extra, self.weather = [], [], "Clear"
+        self.ruins = list(self.ruins0)
 
     def cut(self, x0, x1, plantable=False, keep=True):
         """A bare band across the whole map over columns x0..x1-1 (unplantable: a firebreak nothing grows over)."""
@@ -411,9 +427,10 @@ class Game(object):
         x, z, b, ln, hw = (int(v) for v in args.split(","))
         sl = (slice(max(0, z - hw), min(250, z + hw + 1)), slice(x, min(250, x + ln + 1)))
         cells = self.plant[sl].size
-        return "cells=%d;open=%d;ember=%d;emberAt=%d;pawns=%d;buildings=0;edge=%d" % (
+        ruins = sum(1 for rx, rz in self.ruins if sl[0].start <= rz < sl[0].stop and sl[1].start <= rx < sl[1].stop)
+        return "cells=%d;open=%d;ember=%d;emberAt=%d;pawns=%d;buildings=%d;edge=%d" % (
             cells, int(self.plantable[sl].sum()), int((self.plant[sl] == 1).sum()), int(self.plant[z, x] == 1),
-            1 if self.pawn_rows else 0, 249 - x)
+            1 if self.pawn_rows else 0, ruins, 249 - x)
 
     def burn(self, since):
         s = self.sim
@@ -489,6 +506,14 @@ def run(game, env=None, reading=None):
                 full = len(th) <= int(p.get("limit") or 0) and not game.plants_cut
                 return {"success": True, "things": th[:int(p.get("limit") or 0)], "countMatched": len(th),
                         "isCompleteList": full}
+            elif tool == "jawa/list_things" and p.get("group") == "BuildingArtificial":
+                x, z, w, h = (int(v) for v in p["rect"].split(","))
+                th = [{"def": "AncientWall", "x": rx, "z": rz} for rx, rz in game.ruins if x <= rx < x + w and z <= rz < z + h]
+                return {"success": True, "things": th, "isCompleteList": True}
+            elif tool == "jawa/destroy_batch" and p.get("categories") == "Building":
+                gone = set(tuple(int(v) for v in r.split(",")[:2]) for r in p["rects"].split(";"))
+                game.ruins = [c for c in game.ruins if c not in gone]
+                return {"success": True}
             elif tool == "jawa/static_call" and p.get("method") == "SetFrontWindForTest":
                 game.wind_calls.append((p.get("type"), str(p.get("args"))))
                 return {"success": True, "result": "True"}
@@ -529,6 +554,7 @@ def run(game, env=None, reading=None):
         _plants=plants, _rs=V._rs, _log_mark=lambda t: "m", _log_since=lambda t, m: game.log,
         _set=lambda t, v: game.set(v), _set_ignition=lambda t, v: game.set_ignition(v),
         _session_call=lambda t, tool, **kw: t.bridge_call(tool, **kw),
+        _r6_shelter=lambda t: setattr(game, "shelters", game.shelters + 1),
         SETTINGS=V.SETTINGS, IGNITION_SETTINGS=V.IGNITION_SETTINGS, _unmeasured=stop("UNMEASURED"), _fail=stop("FAIL"))
     W.register(types.SimpleNamespace(chain=lambda n: (lambda fn: chains.setdefault(n, fn))), ns)
     keep = dict((k, os.environ.get(k)) for k in (W.TAKE_ENV, W.OUT_ENV))
@@ -624,6 +650,22 @@ cc = man.get("cross_check") or {}
 check("... the cross-check records the pace-%s head, the stored 0.1.0 head and their difference" % PMIN,
       cc.get("measured") is True and cc.get("pace_min_head") == base.get("head") and cc.get("head_010") == (r010 or {}).get("head")
       and cc.get("diff") == round(base["head"] - r010["head"], 1), cc)
+# SITE (Pyrelands 0.3.0 visit 1, the rebuilt registered site: 19 rows, 0 clean): a ruin in every row's corridor; the stage
+# clears the best row's ruins (the shipped pass's reload brings them back, and they are cleared again) and the chain runs
+gr = Game(pace=W.PACE_DEFAULT)
+gr.ruins0 = [(80, z) for z in range(0, 250, 5)]
+gr.ruins = list(gr.ruins0)
+xr = run(gr, reading=reading)
+check("ruins in every corridor: the stage clears the picked row's and the chain reaches its verdict rows",
+      all(xr["verdicts"].get(c) == "PASS" for c in ("fire_catches_stage", "fire_catches_burn")) and gr.shelters == 2
+      and any(n.startswith("buildings cleared from a corridor") for n, _v in xr["notes"]), (xr["verdicts"], xr["why"], gr.shelters))
+gr2 = Game(pace=W.PACE_DEFAULT)
+gr2.ruins0 = [(80, z) for z in range(0, 250, 5)]
+gr2.ruins = list(gr2.ruins0)
+gr2.pawn_rows = True
+xr2 = run(gr2, reading=reading)
+check("foil: a pawn in every corridor still leaves the stage UNMEASURED (no ruin clearing makes a pawn's row clean)",
+      xr2["verdicts"].get("fire_catches_stage") == "UNMEASURED", (xr2["verdicts"], xr2["why"]))
 x2 = run(Game(pace=W.PACE_DEFAULT), reading=None)
 cc2 = (x2["manifest"] or {}).get("cross_check") or {}
 check("no stored 0.1.0 reading: the verdict still owed only the judge, the cross-check says not measured",

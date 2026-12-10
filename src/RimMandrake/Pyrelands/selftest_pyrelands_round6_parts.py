@@ -274,6 +274,7 @@ def run_fake_burn_line(V, game, real_fires=False):
              "_ten_static": lambda t, ty, m, args=None: "done=True;lit=4;litTick=%d" % game.tick,
              "_ten_hour": lambda t: (game.tick / 2500.0) % 24,
              "_r6_guard": lambda t: {}, "_r6_guard_changes": lambda a, b: [], "_r6_fires": fires,
+             "_r6_shelter": lambda t: None,   # the colony's shelter is site staging (selftest_pyrelands_site checks it)
              "_note": lambda t, label, data: notes.__setitem__(label, data)}
     if real_fires:
         for k in ("_r6_fires", "_ten_static"):
