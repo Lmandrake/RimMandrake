@@ -6186,7 +6186,9 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     if isinstance(router_route, dict) and router_route.get("provider"):
         if router_route.get("model"):
             model = router_route["model"]
-        if router_route.get("account"):
+        if router_route.get("account") and same_machine(kw.get("host"), router_route.get("machine")):
+            # the account is the login of the route's machine: a run that starts elsewhere binds its own machine's
+            # login, never a refusal (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE)
             env.setdefault("RM_PICKED_ACCOUNT", str(router_route["account"]))
         env["RM_ROUTER_DECIDED"] = "1"
         env["RM_MOD_VERSION_ROUTE"] = json.dumps(router_route, sort_keys=True)
@@ -7078,12 +7080,27 @@ def placed_kw(cfg, mod, kw, row, fx, do_launch, game=None):
     resumes a session stays here. The row says where and why (host, host_why). A launcher that takes no `host` gets none."""
     import stage_host as SH
     session = kw.get("session") or (kw.get("judge_resume") or {}).get("session")
-    host, why = SH.where(cfg, mod, game=game or kw.get("game"), session=session, live=bool(kw.get("share")), fx=fx)
+    route = row.get("router_route") if isinstance(row.get("router_route"), dict) else {}
+    keep = SH.stays(game or kw.get("game"), session, live=bool(kw.get("share")))
+    if route.get("machine") and not keep:
+        # the router's route binds the machine with its account (one-decider step 3): Stage 3 started on Archmagi with
+        # SteveDesktop's account and was refused (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE)
+        host = None if same_machine(None, route["machine"]) else route["machine"]
+        why = "the router's route for this version names %s" % route["machine"]
+    else:
+        host, why = SH.where(cfg, mod, game=game or kw.get("game"), session=session, live=bool(kw.get("share")), fx=fx)
     row["host_why"] = why
     if host and _takes(do_launch, "host"):
         row["host"] = host
         return dict(kw, host=host)
     return kw
+
+
+def same_machine(host, machine):
+    """True when a launch given `host` (None: this machine) starts on `machine` (a router route's machine name)."""
+    import run_host
+    here = lambda h: (h or "").strip().lower() in run_host.LOCAL_NAMES
+    return here(host) and here(machine) or (host or "").strip().lower() == (machine or "").strip().lower()
 
 
 def booked_host(kw, result):

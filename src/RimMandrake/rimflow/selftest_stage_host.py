@@ -344,11 +344,45 @@ def t_a_remote_blind_judge_reads_its_sealed_file_on_the_host():
     return all(x[1] for x in out), out
 
 
+def t_a_router_route_places_the_run_with_its_account():
+    """RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE: the router routed FlowWorks 0.2.0 to SteveDesktop on
+    account steven; the Stage 3 launch kept the account but started on Archmagi (under its line), whose login is
+    system, and detached_helper refused it: "live account system is not the picked account steven". The route's
+    machine places the run (unless a game or a session keeps it here), and its account goes only with its machine."""
+    takes_host = lambda mod, cap, item, host=None, **k: None
+    steve = {"provider": "Claude", "machine": "SteveDesktop", "account": "steven", "model": "opus"}
+    arch = {"provider": "Claude", "machine": "Archmagi", "account": "system", "model": "opus"}
+    SH._placed.clear()
+    placed = {
+        "steve_under_line": MD.placed_kw(CFG, MOD, {}, {"router_route": steve}, {"stage_host": reading(UNDER)},
+                                         takes_host).get("host"),
+        "arch_at_line": MD.placed_kw(CFG, MOD, {}, {"router_route": arch}, {"stage_host": reading(AT_LINE)},
+                                     takes_host).get("host"),
+        "steve_session_here": MD.placed_kw(CFG, MOD, {"session": "s1"}, {"router_route": steve},
+                                           {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
+        "no_route_at_line": MD.placed_kw(CFG, MOD, {}, {}, {"stage_host": reading(AT_LINE)}, takes_host).get("host"),
+    }
+    SH._placed.clear()
+    want_placed = {"steve_under_line": "SteveDesktop", "arch_at_line": None, "steve_session_here": None,
+                   "no_route_at_line": "SteveDesktop"}
+    picked = {}
+    with Patch((M, "load", lambda root, mod: {"stage": "offline_build"}), (MD, "pilot_ledger", lambda root, mod: False)):
+        for name, route, kw in (("steve_on_steve", steve, {"host": "SteveDesktop"}), ("steve_here", steve, {}),
+                                ("arch_here", arch, {}), ("arch_on_steve", arch, {"host": "SteveDesktop"})):
+            seen = []
+            MD.launch_stage(TMP, CFG, {"mods": {}}, MOD, 10, "RIMMANDRAKE_X_ITEM", now=NOW, router_route=route,
+                            launch=lambda *a, **k: (seen.append(k), (0, "DETACHED u", "u"))[1], **kw)
+            picked[name] = ((seen[0].get("env") or {}).get("RM_PICKED_ACCOUNT") if seen else "no launch")
+    want_picked = {"steve_on_steve": "steven", "steve_here": None, "arch_here": "system", "arch_on_steve": None}
+    return placed == want_placed and picked == want_picked, (placed, picked)
+
+
 def main():
     tests = [t_an_offline_stage_goes_to_a_host_when_archmagi_is_at_its_line, t_a_stage_that_needs_a_game_stays_on_archmagi,
              t_archmagi_under_its_line_keeps_the_run, t_no_room_or_no_reading_keeps_the_run_here,
              t_a_resumed_session_stays_here, t_a_steward_run_goes_to_a_host_too, t_a_remote_run_keeps_its_mod_and_stage,
-             t_a_remote_holder_brief_asks_for_lease_renewal, t_a_remote_blind_judge_reads_its_sealed_file_on_the_host]
+             t_a_remote_holder_brief_asks_for_lease_renewal, t_a_remote_blind_judge_reads_its_sealed_file_on_the_host,
+             t_a_router_route_places_the_run_with_its_account]
     bad = 0
     for t in tests:
         try:

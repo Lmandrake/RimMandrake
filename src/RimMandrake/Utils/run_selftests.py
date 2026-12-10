@@ -55,6 +55,7 @@ inactive file cache) plus the recorded memory.peak of what is starting — never
 file or counter, which leaks on SIGKILL (design doc §8 #10).
 """
 import argparse
+import contextlib
 import errno
 import itertools
 import json
@@ -1137,6 +1138,22 @@ def nightly_publish_alarm(root, reading, env):
         publish.nightly_red_alarm(str(root), *reading, env)
 
 
+# A launched run's own account pick: detached_helper reads it from os.environ, so a suite started inside a detached run
+# handed it to every test, and a test's local launch was refused "live account UNMEASURED is not the picked account
+# steven" (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE). The suite's children start without it.
+LAUNCH_PICK_VARS = ("RM_PICKED_ACCOUNT",)
+
+
+@contextlib.contextmanager
+def launch_pick_cleared():
+    """os.environ without LAUNCH_PICK_VARS while the suite runs; each comes back after."""
+    was = {k: os.environ.pop(k) for k in LAUNCH_PICK_VARS if k in os.environ}
+    try:
+        yield
+    finally:
+        os.environ.update(was)
+
+
 def main(argv=None) -> int:
     args = _parser().parse_args(argv)
     nested = bool(os.environ.get("RM_SELFTEST_NESTED"))
@@ -1159,7 +1176,7 @@ def main(argv=None) -> int:
         os.environ["RM_UNDER_SELFTEST"] = "1"      # rimflow/test_process.py: every mod test child is a test process
         os.environ["RM_SELFTEST_NESTED"] = "1"   # a test that runs the runner must not wait on our own lock
         try:
-            with run_cache():
+            with run_cache(), launch_pick_cleared():
                 code = _suite(args)
             if door_rc:
                 nightly_publish_alarm(REPO_ROOT, door_alarm, nightly_env)

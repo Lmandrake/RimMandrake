@@ -83,6 +83,12 @@ against stood-in readings of the load, the cores and the host's facts, and the r
 - **a-remote-blind-judge-reads-its-sealed-file-on-the-host.** A blind judge placed on a host gets its sealed Steward's
   decisions written on the host (`run_host.put_file`), and its brief names that path; when the write fails, the judge
   starts on Archmagi with the sealed file here, and the launch text says why.
+- **a-router-route-places-the-run-with-its-account.** When the row carries the router's route for its mod version
+  (one-decider step 3), the route's machine places the run, whatever Archmagi's load; a game or a resumed session still
+  keeps it here. `launch_stage` sets `RM_PICKED_ACCOUNT` to the route's account only when the run starts on the route's
+  machine; elsewhere the run binds its own machine's login. (FlowWorks 0.2.0, 2026-12-09: the route named SteveDesktop
+  on account steven, the run started on Archmagi, and the launcher refused "live account system is not the picked
+  account steven".)
 
 ## LIMITS
 
