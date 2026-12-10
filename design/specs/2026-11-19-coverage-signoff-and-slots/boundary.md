@@ -7,8 +7,9 @@ not_covered, not_covered, covered, not_covered stopped judging on its first refu
 `RIMMANDRAKE_REQUIRE_PASSING_ROW_TO_CLOSE_REPAIRED_SLOT` (Codex review of coverage_judge.py, 2026-11-18, round 2
 finding 1: a slot answered `repaired` closed with no checklist row on its ids, and coverage could sign). Written
 2026-11-19 for `RIMMANDRAKE_READY_PIPELINE_FOR_WRECKED_MACHINES_HE_HOLDS_GO`. Each promise has a test of its name in
-`src/RimMandrake/rimflow/selftest_coverage_signoff.py`. This page covers only these two rules; the rest of
-`coverage_judge.py` has no page yet.
+`src/RimMandrake/rimflow/selftest_coverage_signoff.py`. This page covers only these two rules. His mod hold's lift
+also starts the counting window, and a release older than the lift no longer stands:
+`design/specs/2026-12-10-designer-loop-brakes/boundary.md`.
 
 ## ACCEPTS (the only inputs this is built for)
 

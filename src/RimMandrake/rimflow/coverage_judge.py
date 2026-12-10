@@ -872,13 +872,36 @@ def released_rounds(st, d, rs, rel):
     return [r for r in rs if (after(r) if r.get("reader_only") else r.get("judge") in keep)]
 
 
+def hold_lift(st, d=None):
+    """-> epoch of his latest mod hold lift on this concept's mod (designer_stage.hold_lift_at), or None. Every count
+    of the coverage stop restarts there: a verdict from before it judged a design the loop no longer runs on (Cauldron
+    2026-12-10: two not_covered of 2026-11-16 stopped the first stage-5 run after his lift, on a tree, sheet and scenes
+    that stages 3 and 4 had just redone)."""
+    mod = st.get("mod") or (DS.concept_of(st, d) or {}).get("mod")
+    return DS.hold_lift_at(dict(st, mod=mod)) if mod else None
+
+
+def after_lift(rs, lift):
+    """-> the rounds of rs after the lift (a round of unknown time is kept: counted, the stricter reading)."""
+    if lift is None:
+        return list(rs)
+    return [r for r in rs if not r.get("at") or (DS.epoch(str(r["at"])) or 0) > lift]
+
+
+def releases(st, lift=None):
+    """-> the coverage_releases that still stand as releases: those given after his latest hold lift (a release
+    before it granted a look in a count the lift ended)."""
+    return [x for x in st.get("coverage_releases") or [] if isinstance(x, dict)
+            and (lift is None or (DS.epoch(str(x.get("at") or "")) or 0) > lift)]
+
+
 def look_balance(st, d=None, rs=None, mod=None):
     """-> None when no release stands, else the granted look's account: {"mod", "win" (the accounting window: the grant's
     time), "refused" (the refusing looks since the release that are not voided), "used" (their count plus any `pipe add`
     override), "lim" (the one look a release grants, or its `pipe limit`, plus every `pipe grant <Mod> look +N` in the
     window)}, or {"error": "CONTROL UNREADABLE: ..."} when the store cannot be read (judging stops: a look nobody can
     account for is not given)."""
-    rel = [x for x in st.get("coverage_releases") or [] if isinstance(x, dict)]
+    rel = releases(st, hold_lift(st, d))
     if not rel:
         return None
     rs = rounds(st, d) if rs is None else rs
@@ -907,18 +930,21 @@ def since_signoff(rs):
 
 def counting_window(st, d, rs):
     """-> (the release still standing or None, the rounds the strike, run and spend caps count, their since-label, the
-    rounds the malformed cap counts, its since-label). The window starts at the later of the last release and the last sign-off; a sign-off
-    after a release ends that release's one look. The malformed count is the brief failing its contract, not a look at
-    the design, so a sign-off does not reset it: it counts from the release, as before. Shared with `pipe show`."""
-    rel = [x for x in st.get("coverage_releases") or [] if isinstance(x, dict)]
+    rounds the malformed cap counts, its since-label). The window starts at the latest of his mod hold lift, the last
+    release and the last sign-off; a sign-off after a release ends that release's one look. The malformed count is the
+    brief failing its contract, not a look at the design, so a sign-off does not reset it: it counts from the release
+    (or the lift), as before. Shared with `pipe show`."""
+    lift = hold_lift(st, d)
+    rel = releases(st, lift)
+    rs = after_lift(rs, lift)
     after = released_rounds(st, d, rs, rel[-1]) if rel else rs
     tail = since_signoff(after)
-    bad_since = " since the release" if rel else ""
+    bad_since = " since the release" if rel else " since the hold lift" if lift is not None else ""
     if len(tail) < len(after):
         return None, tail, " since the sign-off", after, bad_since
     if rel:
         return rel[-1], after, " since the release", after, bad_since
-    return None, rs, "", rs, bad_since
+    return None, rs, bad_since, rs, bad_since
 
 
 def is_refusal(r):
@@ -949,13 +975,15 @@ def stop_reason(st, d=None):
     (counting_window)."""
     rs = rounds(st, d)
     mod = (DS.concept_of(st, d) or {}).get("mod") or "?"
-    rel = [x for x in st.get("coverage_releases") or [] if isinstance(x, dict)]
-    every = rounds(st, d, voids=True)
+    lift = hold_lift(st, d)
+    rel = releases(st, lift)
+    every = after_lift(rounds(st, d, voids=True), lift)
     dead = [r for r in (released_rounds(st, d, every, rel[-1]) if rel else every) if r.get("void_system")]
     fault_limit = CS.setting("coverage.faults")
     if len(dead) >= fault_limit:
         return ("%d judge rounds%s died of a system cause (limit %d; the last: %s): a system fault, no look, run or "
-                "spend was counted for them" % (len(dead), " since the release" if rel else "", fault_limit,
+                "spend was counted for them" % (len(dead), " since the release" if rel else " since the hold lift"
+                                                  if lift is not None else "", fault_limit,
                                                   _clip(dead[-1]["void_system"], 120)))
     standing, win, since, bad_win, bad_since = counting_window(st, d, rs)
     if win and win[-1].get("fix_chain_ended"):

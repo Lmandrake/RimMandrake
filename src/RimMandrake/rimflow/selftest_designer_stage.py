@@ -716,7 +716,9 @@ def main():
         DS.init(d3, "Baz", "BAZ_ITEM", cap=100000, reserve=20000)
         DS.charge(d3, 30000, "helper", "exam reader")
         _, b = DS.open_run(d3, "z1", run_cap=60000, repo=repo.root)
-        check("helpers are charged to the same task budget; a run gets min(role cap, remaining - reserve)", b == 50000, b)
+        check("helpers are charged to the same task budget, and what it has left never shrinks a run: the run gets "
+              "its role cap (RIMMANDRAKE_REPAIR_DESIGNER_LOOP_BRAKES_TRIPPED_BY_OLD_COUNTS)",
+              b == 60000 and DS.load_state(d3)["budget"]["spent"] == 30000, b)
         r = refused(DS.charge, d3, 10, "lunch", "x")
         check("an unknown charge kind is refused", r is not None, r)
 
@@ -1939,7 +1941,7 @@ def wiring(tmp, repo):
     check("run-now: the concept is resolved against the role's clone", req.get("concept") == d, req)
     before = open(DS.state_path(d)).read()
     packet, budget = RL.stage_open(d, "rm-role-designer-1", 500000)
-    check("decide's preview writes nothing", open(DS.state_path(d)).read() == before and budget == 90000, budget)
+    check("decide's preview writes nothing", open(DS.state_path(d)).read() == before and budget == 500000, budget)
     RL.stage_open(d, "rm-role-designer-1", 90000, commit=True)
     check("execute's commit records the open run", DS.load_state(d)["running"]["run"] == "rm-role-designer-1", "")
     check("a launch that never happened is aborted uncharged", RL.stage_abort(d, "rm-role-designer-1") and

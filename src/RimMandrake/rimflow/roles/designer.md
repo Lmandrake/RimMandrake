@@ -80,8 +80,10 @@
 - Never park a refusal whose every gap is yours to fix alone (stage 3, no criterion called flawed). Rework it instead. The judge still stops at its second refusal, on one alarm: the concept reads blocked, and `coverage_judge.py` raises one alarm row for it.
 - **A coverage refusal must carry its path to pass.** Each gap is a refusal record. The record holds `would_pass`, `smallest_fix` and a verdict on the criterion. A malformed refusal is refused itself and does not send you back. A refusal from an uncalibrated coverage brief (`infrastructure/state/judge_calibration/coverage_judge.json`) does not send you back either. A gap that calls its criterion flawed goes to the criteria fixer, not to you.
 - **An input that changes invalidates what depended on it.** A new owner event on the item reopens stage 2 and every stage after it. An edited tree, sheet, scene or floor file reopens stage 3. The packet tells you when and why.
+- The Conductor's act that lifts a park is a release only. It reopens no stage, and the history names the Conductor's act, never his word. His own word that lifts a park is his input and reopens stage 2.
+- The loop's brakes (the ceiling at twice the cap, and the coverage judge's refusal count) count from the latest lift of his mod hold. A charge for a run that left no result is a placeholder and does not count toward the ceiling. The full rule is in `design/specs/2026-12-10-designer-loop-brakes/boundary.md`.
 - **The budget is the launcher's.** The packet states no cap or spend. A fresh run does not reset the budget. Charge each helper and consult that you start with `designer_stage.py charge` (kind `review`, `helper` or `consult`).
-- When only the reserve (the budget that the launcher keeps back for checkpointing) is left, the launcher refuses new runs. Budget exhaustion never waives a gate and never authorises a handoff.
+- The task budget is advisory. A run gets its whole run cap however much the task has spent. Budget exhaustion never waives a gate and never authorises a handoff.
 - **Recovery before work.** A scene that changed persistent state and never restored blocks every run. The block holds until the scene is restored (`scene-end`) or held for the user's review (`scene-hold`); see `designer_scene_contract.md`.
 
 ## His two answers on what a first version is

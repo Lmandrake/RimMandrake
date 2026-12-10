@@ -761,7 +761,13 @@ def main():
         scenes_only_keeps_exam_checks()
         first_pin_checks()
 
-        # 4: the spend ceiling and his word that predates the park
+        # 4: the spend ceiling and his word that predates the park. The real 2026-11-14 state crossed 8M only through
+        # one placeholder (run rm-role-designer-1794594791 left no result), which the ceiling no longer counts
+        # (designer_stage.placeholder_charges); the same spend, measured, at the same time keeps the crossing
+        st = DS.load_state(d)
+        for c in DS.placeholder_charges(st):
+            st["budget"]["charges"].append(dict(c, kind="review", ref="selftest: %s, measured" % c["ref"]))
+        DS.write_json(DS.state_path(d), st)
         st = DS.load_state(d)
         check("4 the replayed loop is past its ceiling", bool(DS.loop_ceiling(st)), DS.loop_ceiling(st))
         check("4 no park written yet", not isinstance(st.get("park"), dict), st.get("park"))

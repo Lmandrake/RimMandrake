@@ -499,17 +499,17 @@ def t_designer_task_budget_scales_by_the_pin_price():
     check(DS.remaining(st) == 2 * cap - 5 * cap // 4, "a pinned concept's budget left: %r" % DS.remaining(st))
     fresh = dict(st, budget=dict(st["budget"], spent=0))
     b, over = DS.run_budget(fresh, 4000000)
-    check((b, over) == (2 * cap - DS.DEFAULT_RESERVE, False),
-          "a pinned concept's run budget passes the shipped run cap (4M), up to its scaled task budget: %r" % ((b, over),))
+    check((b, over) == (2 * 4000000, False),
+          "a pinned concept's run budget is the shipped run cap (4M) scaled by its pin: %r" % ((b, over),))
     b, over = DS.run_budget(st, 4000000)
-    check((b, over) == (2 * cap - 5 * cap // 4 - DS.DEFAULT_RESERVE, False),
-          "a pinned concept's run budget is at most what its scaled task budget has left: %r" % ((b, over),))
+    check((b, over) == (2 * 4000000, False),
+          "what a pinned concept's task budget has left never shrinks its run (no cliff at the cap): %r" % ((b, over),))
     check(DS.loop_ceiling(st) is None and DS.ceiling_crossed_at(st) is None,
           "a pinned loop at 2.25x the shipped cap is under its scaled park ceiling: %r" % DS.loop_ceiling(st))
     un = state(UNPINNED_CONCEPT)
     check(DS.task_cap(un) == cap and DS.remaining(un) == cap - 5 * cap // 4, "an unpinned concept keeps the shipped budget")
     b, over = DS.run_budget(un, 4000000)
-    check(over is True and b == min(cap - DS.DEFAULT_RESERVE, 4000000),
+    check(over is True and b == 4000000,
           "an unpinned concept over its budget goes on, advisory, with the shipped run cap: %r" % ((b, over),))
     check(bool(DS.loop_ceiling(un)), "an unpinned loop at 2.25x its cap is past its park ceiling: %r" % DS.loop_ceiling(un))
     C.set_model(PIN, "default", "selftest", p=p)

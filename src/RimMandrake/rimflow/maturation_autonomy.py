@@ -414,6 +414,10 @@ def final_stop(dst):
     if not (isinstance(rel, dict) and rel.get("final")):
         return None
     t = _iso_ts(rel.get("at")) or 0
+    import designer_stage as DS
+    lift = DS.hold_lift_at(dst)
+    if lift is not None and t <= lift:
+        return None     # his hold lift since that final look restarted the coverage counts (coverage_judge.releases)
     hist = [h for h in dst.get("history") or [] if isinstance(h, dict)]
     stops = [h for h in hist if h.get("what") == "coverage_stop" and (_iso_ts(h.get("at")) or 0) > t]
     if not stops:

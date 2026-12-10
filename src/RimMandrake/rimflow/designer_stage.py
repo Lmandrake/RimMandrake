@@ -176,7 +176,7 @@ BOOKKEEPING_EVENTS = frozenset({
     "guard", "spawn", "reconcile"})
 
 
-def owner_uncited(repo, item, d=None):
+def owner_uncited(repo, item, d=None, skip=()):
     """tsns of the OWNER.jsonl events naming this concept's item that neither record.json nor tree.json cites yet:
     his words not yet taken in. A reply he gives adds one; the Designer citing it (OWNER:<tsn>) takes it out again.
     A caused_by link alone records a dependency, without adding design input on its parent item.
@@ -184,7 +184,8 @@ def owner_uncited(repo, item, d=None):
     citations only for recorded delegated calls, so recording a call inside a run does not invalidate that run.
     A ticket-state event (BOOKKEEPING_EVENTS: a supersede, needs, drop, close ...) that carries none of his words
     (ownerSaid, byCard) is no design input (RIMMANDRAKE_SKIP_TICKET_BOOKKEEPING_IN_CONCEPT_OWNER_FEED).
-    None = the shard is unreadable."""
+    `skip`: tsns that are no design input on this concept, the Conductor's releases of its parks (released_tsns; pass
+    them through `uncited`). None = the shard is unreadable."""
     if not item:
         return None
     lines = CT.owner_lines(repo, clone_of(d))     # working trees AND origin/main: a stale clone is not his silence
@@ -220,8 +221,29 @@ def owner_uncited(repo, item, d=None):
                 cited += f.read()
         except OSError:
             pass
-    return sorted(t for t in tsns if not re.search(r"(?<![A-Za-z0-9_])OWNER:%s(?![0-9])" % re.escape(t), cited)
+    skip = {str(t) for t in skip or ()}
+    return sorted(t for t in tsns if t not in skip
+                  and not re.search(r"(?<![A-Za-z0-9_])OWNER:%s(?![0-9])" % re.escape(t), cited)
                   and not (t in delegated and re.search(r"CONDUCTOR:%s(?![0-9])" % re.escape(t), cited)))
+
+
+def released_tsns(st):
+    """-> the tsns of the Conductor's acts that released a park on this concept (a park's `released_by`, written by
+    lift_park). A release is one act that releases and does nothing else: it is no design input, so it reopens no
+    stage (Contagion 2026-12-10: the Conductor's ceiling release 1796893606763344883 sent it back to stage 2, two extra
+    Designer runs). His own word that lifts a park stays his input."""
+    out = set()
+    for p in list((st or {}).get("parks") or []) + [(st or {}).get("park")]:
+        for ref in (p.get("released_by") or []) if isinstance(p, dict) else []:
+            m = re.match(r"CONDUCTOR:([0-9]+)$", str(ref))
+            if m:
+                out.add(m.group(1))
+    return out
+
+
+def uncited(repo, st, d=None):
+    """owner_uncited for the concept `st` names: its item, less the Conductor's releases of its parks."""
+    return owner_uncited(repo, (st or {}).get("item"), d, released_tsns(st))
 
 
 def _names_id(item):
@@ -591,9 +613,9 @@ def clone_of(d):
     return None
 
 
-def owner_feed(repo, item, d=None):
+def owner_feed(repo, item, d=None, skip=()):
     """sha of owner_uncited: what the stages that depend on his words freeze."""
-    return _feed_of(owner_uncited(repo, item, d))
+    return _feed_of(owner_uncited(repo, item, d, skip))
 
 
 def _feed_of(u):
@@ -627,17 +649,17 @@ def input_hash(d, key):
 def inputs(d, st, repo=REPO):
     """The current hash of every input a stage can depend on (None = absent): input_hash per file, and the owner feed."""
     out = {k: input_hash(d, k) for k in INPUT_FILES}
-    out["owner"] = owner_feed(repo, st.get("item"), d)
+    out["owner"] = owner_feed(repo, st.get("item"), d, released_tsns(st))
     return out
 
 
 def stale_stage(d, st, repo=REPO):
     """(earliest stage whose accepted result no longer matches its inputs, [changed input names]) or (None, [])."""
     cur = inputs(d, st, repo)
-    uncited = owner_uncited(repo, st.get("item"), d)
+    words = uncited(repo, st, d)
     for r in sorted(accepted(st), key=lambda r: r["stage"]):
         changed = [k for k in DEPS[r["stage"]] if r["inputs"].get(k) != cur.get(k)
-                   and not (k == "owner" and _owner_only_taken_in(r, uncited))]
+                   and not (k == "owner" and _owner_only_taken_in(r, words))]
         if changed:
             return r["stage"], changed
     return None, []
@@ -677,7 +699,7 @@ def reopen_if_stale(d, st, repo=REPO):
     why = "inputs changed since stage %d was accepted: %s; back to stage %d" % (s, ", ".join(changed), to)
     if "owner" in changed:
         frozen = next((r.get("owner_uncited") for r in accepted(st) if r["stage"] == s), None) or []
-        new = sorted(set(owner_uncited(repo, st.get("item"), d) or []) - set(frozen))
+        new = sorted(set(uncited(repo, st, d) or []) - set(frozen))
         st["must_cite"] = sorted(set(st.get("must_cite") or []) | set(new))
         why += " (his new words to take in: %s)" % ", ".join("OWNER:" + t for t in new)
     st["stage"], st["status"] = to, "ready"
@@ -1979,7 +2001,7 @@ def result_errors(res, d, st, repo=REPO):
         if not st.get("item"):
             # his answers are read on the concept's item: with none, the wait could never see one
             errs.append("waiting_owner needs the concept's item (stage.json item): his answers are read on it")
-        elif owner_feed(repo, st.get("item"), d) is None:
+        elif owner_feed(repo, st.get("item"), d, released_tsns(st)) is None:
             # the wait's baseline: a null one never moves, so he would answer into a concept that waits for good
             # (RIMMANDRAKE_REFUSE_WAITING_RESULT_WITHOUT_FEED_BASELINE)
             errs.append("waiting_owner UNMEASURED: his feed (OWNER.jsonl) could not be read here, so the wait has no "
@@ -2007,7 +2029,7 @@ def result_errors(res, d, st, repo=REPO):
         if not isinstance((rec or {}).get("root"), dict):
             errs.append("stage 1: no root his words approve")
     elif stage == 2:
-        left = set(st.get("must_cite") or []) & set(owner_uncited(repo, st.get("item"), d) or [])
+        left = set(st.get("must_cite") or []) & set(uncited(repo, st, d) or [])
         if left:
             errs.append("stage 2: his words that reopened it are not taken in yet: cite %s in record.json" % ", ".join(
                 "OWNER:" + t for t in sorted(left)))
@@ -2203,17 +2225,16 @@ def remaining(st):
 
 
 def run_budget(st, run_cap=None):
-    """-> (the next run's budget, over): what the task has left past its reserve, at most the run's cap; both scaled by
-    pin_scale (the Designer's run_token_cap is an Opus figure too). Over the task budget the run goes on with a whole
-    task's room, advisory (owner 2026-11-04: "These budgets make no sense. All they do is stop work")."""
+    """-> (the next run's budget, over): the run's cap scaled by pin_scale (the Designer's run_token_cap is an Opus
+    figure too), else the task's room past its reserve; `over` says the task has spent its cap. The task budget is
+    advisory (owner 2026-11-04: "These budgets make no sense. All they do is stop work"), so what the task has left
+    never shrinks a run: a run cut to the task's remainder cannot finish its stage (Cauldron 2026-12-10 opened with
+    31,667 at 3,908,333 of 4,000,000, while a concept over its cap got a whole run), and nothing stops a run at its
+    budget anyway (role_launch: the budget is read after the run; the hard per-run stop is spend_watchdog's)."""
     x = pin_scale(st)
     cap, reserve = task_cap(st, x), st["budget"]["reserve"]
-    left = cap - st["budget"]["spent"] - reserve
-    over = left <= 0
-    if over:
-        left = cap - reserve
-    run_cap = int(run_cap * x) if run_cap else run_cap
-    return (min(left, run_cap) if run_cap else left), over
+    over = cap - st["budget"]["spent"] - reserve <= 0
+    return (int(run_cap * x) if run_cap else cap - reserve), over
 
 
 def open_run(d, run, run_cap=None, repo=REPO, manifest=MANIFEST, commit=True, parent=None):
@@ -2232,13 +2253,16 @@ def open_run(d, run, run_cap=None, repo=REPO, manifest=MANIFEST, commit=True, pa
             hist(st, "retry", "run %s never closed; its reservation %d is charged" % (prev.get("run"), prev.get("reserved", 0)))
         st["running"] = None
     lift_closed_block(st, repo)     # a block whose item closed is read again; commit writes the lift with the rest
+    if st.get("status") not in ("locked", "blocked"):
+        # his word or the Conductor's act since the park (or since the loop crossed its ceiling) lifts it; first, so
+        # the reopen below reads a Conductor release it records as no owner input (released_tsns)
+        lift_park(st, d, repo)
     why = reopen_if_stale(d, st, repo)
     try:
         if st.get("status") == "locked":
             raise Refused("LOCKED: changing a locked tree is his word only (an amendment comes back as a new concept)")
         if st.get("status") == "blocked":
             raise Refused("BLOCKED on %s: nothing runs until it ends (clear it with `unblock`)" % st.get("blocked_on"))
-        lift_park(st, d, repo)    # his word since the park, or since the loop crossed its ceiling, lifts it
         if isinstance(st.get("park"), dict):
             raise Refused("PARKED (%s): %s; nothing opens until his word on %s (he reads %s)" % (
                 st["park"].get("kind"), st["park"].get("why"), st.get("item"), os.path.join(d, PARK_FILE)))
@@ -2266,7 +2290,7 @@ def open_run(d, run, run_cap=None, repo=REPO, manifest=MANIFEST, commit=True, pa
     hashes = manifest_hashes(st["stage"], manifest)
     retries = stage_retries(st)
     st["running"] = {"run": run, "stage": st["stage"], "manifest": hashes, "reserved": budget, "at": now_iso(),
-                     "inputs": inputs(d, st, repo), "owner_uncited": owner_uncited(repo, st.get("item"), d)}
+                     "inputs": inputs(d, st, repo), "owner_uncited": uncited(repo, st, d)}
     if st.get("status") == "waiting_owner":
         st["status"] = "ready"
     hist(st, "open", "run %s, stage %d, budget %d" % (run, st["stage"], budget))
@@ -2280,13 +2304,15 @@ def open_run(d, run, run_cap=None, repo=REPO, manifest=MANIFEST, commit=True, pa
     return text, budget
 
 
-def abort_run(d, run):
-    """The launch never happened (systemd-run said no): the open run is dropped, nothing charged."""
+def abort_run(d, run, why=None):
+    """No model ever started for the open run: the launch never happened (systemd-run said no), or `why` (the stage-5
+    coverage judge stopped the unit before its model: role_launch.close_concept). The open run is dropped, nothing
+    charged, and no result is recorded: a run that never worked is no rejection and no retry of the stage."""
     st = load_state(d)
     if (st.get("running") or {}).get("run") != run:
         return False
     st["running"] = None
-    hist(st, "abort", "run %s never launched; nothing charged" % run)
+    hist(st, "abort", "run %s %s; nothing charged" % (run, why or "never launched"))
     write_json(state_path(d), st)
     return True
 
@@ -2318,7 +2344,7 @@ def owner_moved(st, d, repo):
     w = st.get("waiting_owner_feed")
     if w is None:
         return False
-    now = owner_feed(repo, st.get("item"), d)
+    now = owner_feed(repo, st.get("item"), d, released_tsns(st))
     if now is None:     # could not look is not his answer (RIMMANDRAKE_REFUSE_UNREADABLE_OWNER_FEED_BLIND_IS_NO_REPLY)
         raise Refused("WAITING_OWNER UNMEASURED: the OWNER shard could not be read here, so whether he answered is "
                       "unknown; nothing opens blind (rerun where OWNER.jsonl is readable)")
@@ -2334,7 +2360,7 @@ def owner_answered_at(st, d, repo=REPO):
     w = st.get("waiting_owner_feed")
     if w is None:
         return None
-    u = owner_uncited(repo, st.get("item"), d)
+    u = uncited(repo, st, d)
     if u is None:
         raise Refused("OWNER shard unreadable for %s" % st.get("item"))
     if _feed_of(u) == w:
@@ -2559,29 +2585,78 @@ def loop_void_refs(st):
     return refs
 
 
+_RUN_REF = re.compile(r"^run (\S+?)( never closed)?$")
+
+
+def no_result_runs(st):
+    """-> the runs whose every result is a rejection for NO_RESULT alone: they left nothing that the loop worked."""
+    by = {}
+    for r in st.get("results") or []:
+        if isinstance(r, dict) and r.get("run"):
+            by.setdefault(r["run"], []).append(r)
+    return {u for u, rs in by.items() if all(r.get("outcome") == "rejected" and r.get("why")
+                                             and all(str(w).startswith(NO_RESULT) for w in r["why"]) for r in rs)}
+
+
+def placeholder_charges(st):
+    """-> the charges that are a placeholder and no evidence of the loop: kind `unmeasured` (charged at the run's
+    reservation) for a run that left no result (no_result_runs) or never closed. Contagion 2026-12-10: 2,000,000 of the
+    8,795,304 that parked it were four such charges of 500,000. An unmeasured run that left a result did the loop's
+    work and still counts at its reservation: ExplosiveKnockback's night (fixtures/ek_night_charges.json) is 82,536,989
+    unmeasured of 90,047,782, and the ceiling exists for it. Runs that die with no result are braked by
+    rejection_parked (the same rejection twice) and the daily chain cap, not by spend."""
+    gone = no_result_runs(st)
+    out = []
+    for c in (st.get("budget") or {}).get("charges") or []:
+        m = _RUN_REF.match(str(c.get("ref") or "")) if isinstance(c, dict) and c.get("kind") == "unmeasured" else None
+        if m and (m.group(2) or m.group(1) in gone):
+            out.append(c)
+    return out
+
+
 def _loop_charges(st, void=False):
-    """-> the budget charges the loop counts (void=True: the void ones instead)."""
+    """-> the budget charges the loop counts (void=True: the void ones instead). A placeholder (placeholder_charges) is
+    neither: loop_placeholders counts it apart."""
     refs = loop_void_refs(st)
+    held = {id(c) for c in placeholder_charges(st)} if not void else set()
     return [c for c in (st.get("budget") or {}).get("charges") or []
-            if isinstance(c, dict) and (str(c.get("ref") or "") in refs) == void]
+            if isinstance(c, dict) and (str(c.get("ref") or "") in refs) == void and id(c) not in held]
+
+
+def hold_lift_at(st):
+    """-> epoch of the latest lift of his mod hold on st's mod (his words or the Conductor's lift, control store
+    `owner_lifted_at`), or None: never lifted, no mod named, or the store cannot be read (then the counts run on from
+    before the hold, the stricter reading). The hold stopped the loop from outside, and the lift is his act that sends
+    the mod back to work: a count from before it is of a loop he ended (2026-12-10: Contagion parked and Cauldron
+    stopped on counts of 2026-11-16 at the first runs after his lift). The loop's spend, its refusals and the coverage
+    judge's strikes all count from the later of the lift and their own start."""
+    if not st.get("mod"):
+        return None
+    try:
+        import control as C
+        return C.owner_lifted_at(st["mod"])
+    except Exception:  # noqa: BLE001 - an unreadable store restarts nothing: the old count stands
+        return None
 
 
 def loop_start(st):
     """-> epoch the current judge-and-rework loop began, or None when no judge has run (no loop: advisory budget). It
     begins at the first judge round (or the first judge charge, before rounds were recorded) and restarts when his word
-    lifts a park. A void judge round or charge (loop_void_refs) begins none."""
+    or the Conductor's act lifts a park, and when his mod hold is lifted (hold_lift_at). A void judge round or charge
+    (loop_void_refs) begins none."""
     import coverage_judge as CJ
     ats = [epoch(r.get("at")) for r in st.get("coverage_rounds") or [] if isinstance(r, dict) and not CJ.void_cause(r)]
     ats += [epoch(c.get("at")) for c in _loop_charges(st) if str(c.get("ref") or "").startswith(JUDGE_REF)]
     ats = [a for a in ats if a is not None]
     if not ats:
         return None
-    return max([min(ats)] + [a for a in [epoch(st.get("loop_since"))] if a is not None])
+    return max([min(ats)] + [a for a in [epoch(st.get("loop_since")), hold_lift_at(st)] if a is not None])
 
 
 def loop_spend(st):
-    """-> tokens charged since the loop began: every stage, retry, helper, review and judge run (an unmeasured run at
-    its reservation), or None when there is no loop. A void run's charge counts nothing (loop_void_spend shows it)."""
+    """-> tokens charged since the loop began: every stage, retry, helper, review and judge run (an unmeasured run that
+    left a result at its reservation), or None when there is no loop. A void run's charge and a placeholder count
+    nothing (loop_void_spend and loop_placeholders show them)."""
     start = loop_start(st)
     if start is None:
         return None
@@ -2594,22 +2669,31 @@ def loop_void_spend(st):
     return sum(int(c.get("tokens") or 0) for c in _loop_charges(st, void=True) if (epoch(c.get("at")) or 0) >= since)
 
 
+def loop_placeholders(st):
+    """-> how many placeholder charges (placeholder_charges) fall in the current loop, not counted."""
+    start = loop_start(st)
+    if start is None:
+        return 0
+    return sum(1 for c in placeholder_charges(st) if (epoch(c.get("at")) or 0) >= start)
+
+
 def loop_ceiling(st):
     """-> why the loop has reached LOOP_CEILING_FACTOR x the item's cap, or None."""
     spent = loop_spend(st)
     ceil = LOOP_CEILING_FACTOR * task_cap(st)
     if spent is None or spent < ceil:
         return None
-    void = loop_void_spend(st)
-    return "the judge-and-rework loop has spent %d tokens since %s, past its ceiling of %d (%dx the cap)%s" % (
+    void, dead = loop_void_spend(st), loop_placeholders(st)
+    return "the judge-and-rework loop has spent %d tokens since %s, past its ceiling of %d (%dx the cap)%s%s" % (
         spent, datetime.datetime.fromtimestamp(loop_start(st), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        ceil, LOOP_CEILING_FACTOR, "; void spend %d shown apart, not counted" % void if void else "")
+        ceil, LOOP_CEILING_FACTOR, "; void spend %d shown apart, not counted" % void if void else "",
+        "; %d placeholder charges of runs that left no result, not counted" % dead if dead else "")
 
 
 def refusals_since_loop(st):
-    """not_covered judge rounds since the loop began (or since his word last lifted a park); a round judged on inputs
-    that changed mid-judge (stale_inputs) is no refusal."""
-    since = epoch(st.get("loop_since")) or 0
+    """not_covered judge rounds since his word last lifted a park or his mod hold was lifted (all of them before
+    either); a round judged on inputs that changed mid-judge (stale_inputs) is no refusal."""
+    since = max([0] + [a for a in (epoch(st.get("loop_since")), hold_lift_at(st)) if a is not None])
     return sum(1 for r in st.get("coverage_rounds") or [] if isinstance(r, dict)
                and r.get("verdict") == "not_covered" and not r.get("stale_inputs")   # coverage_judge.is_refusal
                and (epoch(r.get("at")) or 0) >= since)
@@ -2695,28 +2779,64 @@ def word_past_ceiling(st, d, repo=REPO):
     return words[-1] if words else None
 
 
+def answers_by_who(st, d, repo, since):
+    """-> (his tsns, the Conductor's tsns): his_answers on st's item after `since`, split by whose they are (his: an
+    event carrying ownerSaid or byCard; the Conductor's: conductor_acts.is_conductor_event). ([], []) when none or the
+    shard is unread."""
+    if not st.get("item"):
+        return [], []
+    lines = CT.owner_lines(repo, clone_of(d))
+    answers = set(his_answers(lines, st["item"], since)) if lines is not None else set()
+    his, cond = set(), set()
+    for ln in lines or []:
+        if st["item"] not in ln:
+            continue
+        try:
+            ev = json.loads(ln)
+        except ValueError:
+            continue
+        t = str(ev.get("tsn")) if isinstance(ev, dict) else None
+        if t in answers:
+            (his if CT.txt(ev.get("ownerSaid")) or CT.txt(ev.get("byCard")) else cond).add(t)
+    return sorted(his), sorted(cond)
+
+
 def lift_park(st, d, repo=REPO):
-    """His word arrived: the park moves to `parks`, the loop restarts from now, the concept is ready. -> True when
-    lifted (st changed; the caller writes it). A ceiling no park was written for yet lifts the same way when his word
-    came after the loop crossed it (word_past_ceiling)."""
+    """His word or the Conductor's act arrived: the park moves to `parks`, the loop restarts from now, the concept is
+    ready. -> True when lifted (st changed; the caller writes it). A ceiling no park was written for yet lifts the same
+    way when the word came after the loop crossed it (word_past_ceiling). The Conductor's acts that lift it are
+    recorded as the park's `released_by` (CONDUCTOR:<tsn>): a release, no design input (released_tsns); his own words
+    as `his_word` (OWNER:<tsn>), his input as ever. The history line names whose act it was."""
     tsn = word_past_ceiling(st, d, repo)
     if tsn:
-        st["park"] = {"kind": "ceiling", "why": loop_ceiling(st), "by": "lift_park: OWNER:%s after the crossing" % tsn,
-                      "at": datetime.datetime.fromtimestamp(ceiling_crossed_at(st), datetime.timezone.utc).strftime(
+        crossed = ceiling_crossed_at(st)
+        mine = answers_by_who(st, d, repo, crossed)[0]
+        st["park"] = {"kind": "ceiling", "why": loop_ceiling(st), "by": "lift_park: %s:%s after the crossing" % (
+                          "OWNER" if tsn in mine else "CONDUCTOR", tsn),
+                      "at": datetime.datetime.fromtimestamp(crossed, datetime.timezone.utc).strftime(
                           "%Y-%m-%dT%H:%M:%SZ")}
     if not isinstance(st.get("park"), dict) or standing_park(st, d, repo):
         return False
-    his = his_word_since_park(st, d, repo)
+    his_t, cond_t = answers_by_who(st, d, repo, epoch(st["park"].get("at")) or 0)
     park = dict(st.pop("park"), lifted_at=now_iso())
-    if his:
+    if his_t or cond_t:
         st["loop_since"] = park["lifted_at"]
+        if his_t:
+            park["his_word"] = ["OWNER:%s" % t for t in his_t]
+        if cond_t:
+            park["released_by"] = ["CONDUCTOR:%s" % t for t in cond_t]
+        who = "; ".join(x for x in (
+            "his word %s" % ", ".join(park.get("his_word") or []) if his_t else "",
+            "the Conductor's act %s (a release, no design input)" % ", ".join(park["released_by"]) if cond_t else "")
+            if x)
+        why = "%s on %s lifts the %s park" % (who, st.get("item"), park.get("kind"))
     else:   # no word of his: the loop, its brake count and its ceiling, run on
         park["lifted_by"] = "designer_can_fix"
+        why = "every gap of the %s park is the Designer's to fix alone: rework, not his question" % park.get("kind")
     st.setdefault("parks", []).append(park)
     if st.get("status") == "waiting_owner":
         st["status"] = "ready"
-    hist(st, "park_lifted", "his word on %s lifts the %s park" % (st.get("item"), park.get("kind")) if his else
-         "every gap of the %s park is the Designer's to fix alone: rework, not his question" % park.get("kind"))
+    hist(st, "park_lifted", why)
     return True
 
 
@@ -2854,7 +2974,8 @@ def park(d, kind, why, repo=REPO, st=None):
         f.write(park_summary(d, st, kind, why))
     st["park"] = {"at": now_iso(), "kind": kind, "why": why, "summary": PARK_FILE,
                   "quick_look": bool(code_present(rec))}
-    st["status"], st["waiting_owner_feed"] = "waiting_owner", owner_feed(repo, st.get("item"), d)
+    st["status"] = "waiting_owner"
+    st["waiting_owner_feed"] = owner_feed(repo, st.get("item"), d, released_tsns(st))
     hist(st, "park", "%s: %s (%s)" % (kind, why, PARK_FILE))
     if own:
         write_json(state_path(d), st)
@@ -2932,7 +3053,7 @@ def close_run(d, run, tokens=None, repo=REPO, runner="claude", usage=None, trans
     # an input changed while the run worked (a late owner reply, an edited artifact it did not make): the result is
     # judged against what the run was given, so a done result whose dependencies moved underneath is refused
     if not errs and res.get("outcome") == "done":
-        new = set(owner_uncited(repo, st.get("item"), d) or []) - set(r.get("owner_uncited") or [])
+        new = set(uncited(repo, st, d) or []) - set(r.get("owner_uncited") or [])
         if "owner" in DEPS[st["stage"]] and new:
             errs.append("an owner event arrived during the run and is not taken in (%s); stage %d reruns with it" % (
                 ", ".join("OWNER:" + t for t in sorted(new)), st["stage"]))
@@ -2954,7 +3075,7 @@ def close_run(d, run, tokens=None, repo=REPO, runner="claude", usage=None, trans
         return False, errs
     out, stage = res["outcome"], st["stage"]
     entry = {"stage": stage, "outcome": out, "run": run, "at": now_iso(), "inputs": inputs(d, st, repo),
-             "owner_uncited": owner_uncited(repo, st.get("item"), d), "manifest": r["manifest"]}
+             "owner_uncited": uncited(repo, st, d), "manifest": r["manifest"]}
     if r.get("parent"):
         entry["parent"] = r["parent"]
     # RIMMANDRAKE_TRACE_REPIN_FROM_FIRST_PIN_B_CHANGE_SKIPPED: an accepted stage is a pin, so it records its anchor
@@ -2987,7 +3108,8 @@ def close_run(d, run, tokens=None, repo=REPO, runner="claude", usage=None, trans
             st["stage"] = stage + 1
             lift_block(st)      # a ready concept has no block: an older writer's leftover reason goes too
     elif out == "waiting_owner":
-        st["status"], st["waiting_owner_feed"] = "waiting_owner", owner_feed(repo, st.get("item"), d)
+        st["status"] = "waiting_owner"
+        st["waiting_owner_feed"] = owner_feed(repo, st.get("item"), d, released_tsns(st))
     elif out == "return":
         st["stage"] = res["to"]
         lift_block(st)
@@ -3473,7 +3595,7 @@ def repin_sources(d, repo=None):
     owner_ev = CT.owner_events(repo, clone_of(d))
     events = ledger_events(repo)
     cur = inputs(d, st, repo)
-    frozen_now = owner_uncited(repo, st.get("item"), d)
+    frozen_now = uncited(repo, st, d)
     commits, words, bad = [], [], []
     for r in sorted(accepted(st), key=lambda r: r["stage"]):
         for k in DEPS[r["stage"]]:
@@ -3493,7 +3615,7 @@ def repin_sources(d, repo=None):
     if bad:
         return [], refusal(bad, "the changes since the pin cannot be traced", "repair what each line names, then the "
                            "next tick tries again", "rerun")
-    sources, uncited = [], []
+    sources, unsourced = [], []
     for c in commits:
         tsns = commit_cards(c, repo, owner_ev, events)
         if not tsns:
@@ -3504,14 +3626,14 @@ def repin_sources(d, repo=None):
             subj = (_git(repo, "log", "-1", "--format=%s", c) or b"").decode("utf-8", "replace").strip()
             conductor = re.findall(r"CONDUCTOR:[0-9]+", (_git(repo, "log", "-1", "--format=%B", c) or b"").decode(
                 "utf-8", "replace"))
-            uncited.append("%s %s: %s" % (c, subj, "%s; and not test text only: %s" % (
+            unsourced.append("%s %s: %s" % (c, subj, "%s; and not test text only: %s" % (
                                               "cites %s, a delegated call, never his word" % ", ".join(conductor)
                                               if conductor else "cites no card of his, and no ledger event on a card's "
                                               "item names it", not_text)))
         sources += ["OWNER:%s@%s" % (t, c) for t in tsns]
-    if uncited:
-        return sources, refusal(uncited, "%d of %d commits that moved a frozen input carry out no card of his that a "
-                                "re-pin can cite" % (len(uncited), len(commits)),
+    if unsourced:
+        return sources, refusal(unsourced, "%d of %d commits that moved a frozen input carry out no card of his that a "
+                                "re-pin can cite" % (len(unsourced), len(commits)),
                                 "for each commit named, a ledger event on the item of the card of his it carries out "
                                 "naming its sha (`rimflow note <card item> --text \"carried out by <sha>\"`), or a hand "
                                 "`designer_stage.py repin %s --source OWNER:<tsn>@<sha> ...`; never a CONDUCTOR "
@@ -3610,7 +3732,7 @@ def repin(d, sources, why, repo=None, dry=False):
     finally:
         import shutil
         shutil.rmtree(head, ignore_errors=True)
-    used, plan, frozen_now = set(), {}, owner_uncited(repo, st.get("item"), d)
+    used, plan, frozen_now = set(), {}, uncited(repo, st, d)
     for r in sorted(accepted(st), key=lambda r: r["stage"]):
         changed = [k for k in DEPS[r["stage"]] if r["inputs"].get(k) != cur.get(k)]
         if not changed:

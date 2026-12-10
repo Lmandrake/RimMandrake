@@ -2688,6 +2688,15 @@ def close_concept(name, rs, cfg, run, res, tok, now, act, obs):
     try:
         if run.get("by") == "program":     # stage5_program closed it in the unit through close_run: accepted there
             ok, errs = True, []
+        elif run.get("by") == "judge_stop":
+            # no model started, so there is no result to judge: the open run is dropped (designer_stage.abort_run), no
+            # rejection and no retry. Closed as a run, it read "no result.json; Codex transport failed: no Codex
+            # transport result" (Cauldron 2026-12-10), a stage retry for work that never ran
+            cs = run.get("coverage_stop") or {}
+            (obs.get("stage_stop") or stage_stop)(run["concept"], run["unit"], "never started its model: the stage-5 "
+                                                  "coverage judge stopped it at %s (%s)" % (
+                                                      cs.get("at") or "?", cs.get("why") or "?"))
+            ok, errs = True, []
         elif (run.get("runner") == "codex" or res.get("runner") == "codex") and not obs.get("stage_close"):
             import designer_stage as DS
             ok, errs = DS.close_run(run["concept"], run["unit"], repo=DS.REPO,
@@ -3045,6 +3054,12 @@ def stage_close(concept, unit, tokens, sync=True):
     if sync:
         judge_sync(concept)
     return DS.close_run(concept, unit, tokens, repo=DS.REPO)
+
+
+def stage_stop(concept, unit, why):
+    """designer_stage.abort_run: drop the open run no model ever worked, saying why -> True when it was the open run."""
+    import designer_stage as DS
+    return DS.abort_run(concept, unit, why=why)
 
 
 def stage_land(concept, unit):

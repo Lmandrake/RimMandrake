@@ -370,31 +370,38 @@ def test_judge_stopped_run_charged_nothing():
     import selftest_designer_chain as SC
     row = dict(RL.ROLE_DEFAULTS, **SC.designer_row())
 
-    def harvest(stop_at):
-        rs = {"runs": [{"state": "running", "unit": "u-judge", "at": SC.T - 600, "day": RL.day_of(SC.T),
-                        "budget": 400000, "mode": "run", "item": "X_ITEM", "concept": SC.C1, "scope": "S.scope",
-                        "marker": "M"}]}
-        closes, acts = [], []
+    def harvest(stop_at, runner=None):
+        rs = {"runs": [dict({"state": "running", "unit": "u-judge", "at": SC.T - 600, "day": RL.day_of(SC.T),
+                             "budget": 400000, "mode": "run", "item": "X_ITEM", "concept": SC.C1, "scope": "S.scope",
+                             "marker": "M"}, **({"runner": runner} if runner else {}))]}
+        closes, acts, stops = [], [], []
         st = {"stage": 5, "status": "blocked", "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: stopped",
               "coverage_stop": {"at": RL.iso(stop_at), "why": "judge spend over its limit"}}
         obs = {"unit_state": lambda u: "inactive", "result": lambda r: None, "procs": lambda *a, **k: [],
                "transcript": lambda r: None, "program_closed": lambda c, u: None,
                "stage_close": lambda c, u, t: (closes.append((u, t)), (False, ["no result.json"]))[1],
+               "stage_stop": lambda c, u, why: stops.append((u, why)) or True,
                "stage_land": lambda c, u: None, "stage_turn": lambda c: None, "stage_status": lambda c: st}
         RL._supervise_one("Designer", rs, row, obs, SC.T, lambda **kw: acts.append(kw), set())
-        return rs, closes, acts
+        return rs, closes, acts, stops
 
-    rs, closes, acts = harvest(SC.T - 300)
-    run = rs["runs"][0]
-    alarms = [a.get("kind") for a in acts if a["do"] == "alarm"]
-    check(run["tokens"] == 0 and run["raw_tokens"] == 0 and closes == [("u-judge", 0)],
-          "a judge-stopped run is charged 0 tokens and closed at 0: tokens %r, closes %r" % (run.get("tokens"), closes))
-    check(alarms == ["role:Designer:coverage_stop"]
-          and "coverage_judge.py release" in next(a["why"] for a in acts if a["do"] == "alarm"),
-          "one alarm, the judge's stop, naming its release: %r" % alarms)
-    check(not rs.get("run_now") and not rs.get("run_now_queue"),
-          "a judge-stopped run is not re-chained: %r" % (rs.get("run_now") or rs.get("run_now_queue")))
-    rs, closes, acts = harvest(SC.T - 900)
+    for runner in (None, "codex"):
+        rs, closes, acts, stops = harvest(SC.T - 300, runner)
+        run = rs["runs"][0]
+        alarms = [a.get("kind") for a in acts if a["do"] == "alarm"]
+        # RIMMANDRAKE_REPAIR_DESIGNER_LOOP_BRAKES_TRIPPED_BY_OLD_COUNTS: no model started, so the run is dropped
+        # (designer_stage.abort_run), never closed as a rejection: Cauldron 2026-12-10 read "no result.json; Codex
+        # transport failed: no Codex transport result" for a Codex run the judge stopped before Codex started
+        check(run["tokens"] == 0 and run["raw_tokens"] == 0 and closes == [] and len(stops) == 1
+              and "coverage judge stopped it" in stops[0][1],
+              "a judge-stopped %s run is charged 0 tokens and dropped, never closed as a rejection: tokens %r, "
+              "closes %r, stops %r" % (runner or "claude", run.get("tokens"), closes, stops))
+        check(alarms == ["role:Designer:coverage_stop"]
+              and "coverage_judge.py release" in next(a["why"] for a in acts if a["do"] == "alarm"),
+              "one alarm, the judge's stop, naming its release: %r" % alarms)
+        check(not rs.get("run_now") and not rs.get("run_now_queue"),
+              "a judge-stopped run is not re-chained: %r" % (rs.get("run_now") or rs.get("run_now_queue")))
+    rs, closes, acts, stops = harvest(SC.T - 900)
     run = rs["runs"][0]
     alarms = [a.get("kind") for a in acts if a["do"] == "alarm"]
     check(run["state"] == "failed" and run["tokens"] is None and closes == [("u-judge", None)]

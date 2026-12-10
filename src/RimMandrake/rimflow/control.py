@@ -1169,6 +1169,14 @@ def lifted_owner(p=None):
     return out
 
 
+def owner_lifted_at(mod, p=None):
+    """-> epoch seconds of the latest lift of his hold on `mod` through the store (his words or the Conductor's lift),
+    or None when the store records no lift of it. Raises Unreadable. The Designer's loop brakes count from it
+    (design/specs/2026-12-10-designer-loop-brakes/boundary.md)."""
+    r = _q("SELECT MAX(ts) AS ts FROM acts WHERE kind='lift' AND scope=?", ("mod:" + key(mod),), p=p, one=True)
+    return float(r["ts"]) if r and r.get("ts") is not None else None
+
+
 def owner_lifts(p=None):
     """-> [(mod, date, his held words, his lifting words, the Conductor's reason)] of every lift of his hold through
     the store, oldest first: the mirror's `lifted` record (mod_owner_hold.mirror). His lift has the Conductor's reason
