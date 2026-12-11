@@ -63,7 +63,9 @@ _TUNING = [r"\byield (rates?|fields?|values?|amounts?|numbers?)\b", r"\byield an
            r"\b(ingestible|yield) (and \w+ )?fields?\b",
            r"\b(meat|leather)\s?amount\b", r"\bmarket ?value\b", r"\bnutrition (value|field)s?\b",
            r"\bstat (values?|bases?|numbers?)\b", r"\bstatbases\b",
-           r"\b(yield|burn|spawn|growth|drop|regen\w*|decay|heal\w*|hunger|commonality|fire) ?rates?\b",
+           r"\b(yield|spawn|growth|drop|regen\w*|decay|heal\w*|hunger|commonality) ?rates?\b",
+           # Burn and fire rates can name the mechanism behind visible spread without pinning a value.
+           r"\b(?:burn|fire) ?rates?\s*(?:of\s+|at\s+|to\s+|=\s*)?[-+]?\d",
            r"\b(spawn|commonality|density) (weights?|values?)\b",
            r"\bexact (number|value|count|amount)s?\b",
            # a stat named with its number: "the beauty stats read -15 and -3", "Beauty -15" (Graffiti ugliness_visible as locked)

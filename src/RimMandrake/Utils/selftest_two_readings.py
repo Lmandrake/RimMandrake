@@ -36,6 +36,9 @@ def cases():
     out.append(("exactly a third of the way still passes", T.decide(1.0, 0.0, 3.0, LOOK)[0] == T.PASS))
     out.append(("a hair past a third is UNDECIDED", T.decide(1.0001, 0.0, 3.0, LOOK)[0] == T.UNDECIDED))
     out.append(("exactly two thirds of the way fails", T.decide(2.0, 0.0, 3.0, LOOK)[0] == T.FAIL))
+    out.append(("0.65 is still UNDECIDED", T.decide(0.65, 0.0, 1.0, LOOK)[0] == T.UNDECIDED))
+    out.append(("a reading more than rounding past the first third is UNDECIDED",
+                T.decide(0.333333334, 0.0, 1.0, LOOK)[0] == T.UNDECIDED))
     # no reading, no verdict
     out.append(("a missing reading has no verdict", T.decide(None, 0.0, 1.0, LOOK)[0] is None))
     out.append(("a missing control has no verdict", T.decide(0.5, 0.0, None, LOOK)[0] is None))

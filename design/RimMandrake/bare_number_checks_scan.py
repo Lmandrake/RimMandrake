@@ -189,13 +189,16 @@ class _Scan(ast.NodeVisitor):
 
 
 CS_IF = re.compile(r"\bif\s*\((?P<cond>[^;{]*?(?P<op><=|>=|<|>)\s*(?P<num>-?\d+(?:\.\d+)?)f?\b[^;{]*)\)")
+CS_IF_LEFT = re.compile(
+    r"\bif\s*\((?P<cond>(?:[^;{]*?[(|&]\s*)?\s*(?P<num>-?\d+(?:\.\d+)?)f?\b\s*(?:<=|>=|<|>)[^;{]*)\)"
+)
 CS_FAIL = re.compile(r"\bFail\w*\(|\"FAIL|return false|ok\s*=\s*false|Assert", re.I)
 
 
 def scan_cs(rel, text):
     hits, lines = [], text.splitlines()
     for i, line in enumerate(lines):
-        m = CS_IF.search(line)
+        m = CS_IF.search(line) or CS_IF_LEFT.search(line)
         if not m:
             continue
         v = float(m.group("num"))

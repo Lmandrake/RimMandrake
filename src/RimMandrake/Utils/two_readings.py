@@ -17,6 +17,8 @@ them is UNDECIDED, never a PASS or a FAIL, and the check names the look (capture
 Pure: no file, no game. Tests: src/RimMandrake/Utils/selftest_two_readings.py.
 """
 
+import math
+
 PASS, FAIL, UNDECIDED = "PASS", "FAIL", "UNDECIDED"
 
 # The share of the way from `works` to `fails` that still reads clearly as `works` (and, from the other end, as `fails`).
@@ -27,7 +29,7 @@ PASS, FAIL, UNDECIDED = "PASS", "FAIL", "UNDECIDED"
 # With a third, a reading decides only when it stands at least twice as far from the other reading as from its own.
 CLEAR_SIDE = 1.0 / 3
 
-_EDGE = 1e-9   # float rounding only: a reading exactly on a third of the way (0.6666666666666666 vs 1 - 1/3) is on it
+_FAIL_EDGE = math.nextafter(1 - CLEAR_SIDE, 0.0)  # 2 / 3 rounds one float below 1 - 1 / 3
 
 RULE_TEXT = (
     "A check that reads a quantity states the two readings it must tell apart: what the quantity reads when the player "
@@ -68,8 +70,8 @@ def decide(reading, works, fails, look, what="the reading"):
                       % (what, works))
     at = "%s %.3f stands %.0f%% of the way from the reading when it works (%.3f) to the reading when it fails (%.3f)" % (
         what, float(reading), 100 * p, float(works), float(fails))
-    if p <= CLEAR_SIDE + _EDGE:
+    if p <= CLEAR_SIDE:
         return PASS, at + ": clearly on the side where it works"
-    if p >= 1 - CLEAR_SIDE - _EDGE:
+    if p >= _FAIL_EDGE:
         return FAIL, at + ": clearly on the side where it fails"
     return UNDECIDED, "UNDECIDED: %s: neither a PASS nor a FAIL by itself; the look that decides it: %s" % (at, look)

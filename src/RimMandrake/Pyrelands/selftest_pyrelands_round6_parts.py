@@ -189,6 +189,7 @@ class _FakeGame(object):
         self.tick, self.t0, self.saves = 1000, None, {}
         self.settings = {"burnLineEnabled": True}
         self.ign_settings = {"movingFireEnabled": True}
+        self.screenshots = []
         self.share_reads, self.wind_at_reads, self.loads = [], [], []
         self.cells = dict(((x, z), "RM_FE_Ground_DeepAsh") for x in range(100) for z in range(100))
         self.ground = V.open_ground_outside(self.cells, {"RM_FE_Ground_DeepAsh": 0.7}, V.FIRE_PADS, V.R6_SHARE_PAD_RADIUS)
@@ -248,6 +249,7 @@ def run_fake_burn_line(V, game, real_fires=False):
             return game.call(tool, **kw)
 
         def screenshot(self, name=None, rect=None, ppc=None, padding=1):
+            game.screenshots.append(name)
             return "%s.png" % name
 
         def _record(self, *a):
@@ -329,7 +331,15 @@ def chain_checks():
                     res.get("burn_line_walks_hourly") == "PASS" and res.get("burn_line_off_control") == "PASS"))
         res, _ = run_fake_burn_line(V, _FakeGame(V, [0.01, 0.2, 0.4, 0.62, 0.8], flood))
         out.append(("chain: a wind-on flood FAILS burn_line_burned_share", res.get("burn_line_burned_share") == "FAIL"))
-        res, _ = run_fake_burn_line(V, _FakeGame(V, [0.01, 0.2, 0.45, 0.51, 0.51], flood))
+        g = _FakeGame(V, [0.01, 0.2, 0.45, 0.51, 0.51], flood)
+        res, note = run_fake_burn_line(V, g)
+        front = {"burn_line_hour_%02d" % i for i in range(V.R6_FRONT_HOURS)}
+        days = {arm: ["burn_share_%s_day_%d" % (arm, d) for d in range(1, V.R6_SHARE_DAYS + 1)]
+                for arm in ("on", "off")}
+        expected = front.union(*days.values())
+        out.append(("chain: the undecided run takes the hourly front and both arms' day-end captures",
+                    expected <= set(g.screenshots) and (note or {}).get("captures") ==
+                    {arm: [name + ".png" for name in names] for arm, names in days.items()}))
         out.append(("chain: a share between the start and the flood reads UNMEASURED with UNDECIDED and its look, never "
                     "PASS or FAIL", res.get("burn_line_burned_share") == "UNMEASURED"
                     and str(res.get("burn_line_burned_share:why")).startswith("UNDECIDED")

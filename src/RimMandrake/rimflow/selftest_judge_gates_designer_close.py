@@ -329,6 +329,14 @@ def t_experience_gap_naming_a_def_word_blocks():
            "smallest_fix": {"what": "Repair its ingestible definition so the eating action completes."}}
     b, why = BR.blocks(eat)
     check("experience-gap-naming-a-def-word-blocks: the eat-the-fruit gap blocks", b is True, why)
+    spread = {"bar_kind": "experience", "what": "The fire never spreads beyond the first plant",
+              "smallest_fix": {"what": "Restore the burn rate so fire reaches neighboring plants"}}
+    b, why = BR.blocks(spread)
+    check("experience-gap-naming-a-def-word-blocks: restoring visible fire spread blocks", b is True, why)
+    tuned = {"what": "Set the burn rate to 0.25"}
+    b, why = BR.blocks(tuned)
+    check("experience-gap-naming-a-def-word-blocks: a pinned burn rate stays advisory",
+          b is False and "tuning_number" in str(why), why)
     contagion = {"what": "The selftest does not cover the plants' fields",
                  "would_pass": "The selftest covers every rostered plant's ingestible and yield fields",
                  "smallest_fix": {"what": "add the rows"}}
