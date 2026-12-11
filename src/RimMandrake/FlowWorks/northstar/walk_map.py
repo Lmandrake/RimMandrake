@@ -460,6 +460,20 @@ def runs(cells):
     return out
 
 
+def relevel_later(s, cell, metres):
+    """Set this still body to one level again just before the swimmers are placed and the map is saved (relevel_bodies).
+    The rows staged after it advance the clock, and the edge squares of a dug body then stand up to 5 cm under its middle
+    until the level pulse evens them (live look LOOK-FlowWorks-live_game-1-805b2d read 2.00 m mid-moat, 1.98 m at its
+    walls and 1.95 m in its corners on the saved walk; 600 more ticks gave one level to 0.1 mm). The judge reads the save
+    paused, so the bodies it reads for one_still_surface are levelled with no clock step after."""
+    s.__dict__.setdefault("relevel", []).append((cell, metres))
+
+
+def relevel_bodies(s):
+    for cell, metres in getattr(s, "relevel", []):
+        s.fill_m(cell, metres)
+
+
 def row_bigpit(s, o):
     ox, oz = o
     s.say("ROW big pit: %dx%d, two halves with the same shapes, the west dry, the east under %.0f m of water" % (2 * BIG_W + 1, BIG_H, BIG_WATER_M))
@@ -467,6 +481,7 @@ def row_bigpit(s, o):
         s.basin(x, z, w, 1, lv)
     east = (ox + BIG_W + 1, oz)
     s.fill_m((east[0] + 5, east[1] + 5), DEEPEST_M - BIG_WATER_M)    # metres above the deepest floor (the 8 m inner pit): surface 3 m down
+    relevel_later(s, (east[0] + 5, east[1] + 5), DEEPEST_M - BIG_WATER_M)
     surface_m = BIG_WATER_M                                             # the east water stands this far below the ground
     for half, base in ((0, (ox, oz)), (1, east)):                       # colonists for scale on several floors
         for (u, v), what, floor_m in (((3, 17), "on the island, 1 m", 1), ((8, 19), "on the 4 m floor", 4),
@@ -563,6 +578,7 @@ def row_moat(s, o):
     s.basin(mx, mz, 4, 18, 8)                       # the moat
     s.place("RM_Sluice", (mx + 1, oz + 7), rot=0, stuff="WoodLog")
     s.fill_m((mx + 1, mz + 10), 2.0)
+    relevel_later(s, (mx + 1, mz + 10), 2.0)
     hz = mz + 9
     ok, txt = s.proof(DP, "ProofOneDrag", "%d,%d;%d,%d;timber" % (mx - 1, hz, mx + 4, hz + 1))
     s.proof(DP, "ProofDevSet", "%d,%d;raise;instant" % (mx, hz))
@@ -834,12 +850,14 @@ def row_bodies(s, o):
     s.fill_m((ox + 11, oz + 2), 2.0)
     s.corpse("Colonist", (ox + 3, oz + 3))
     s.corpse("Muffalo", (ox + 4, oz + 3), person=False)
-    # no living colonist under the tar: a living pawn saved in 2 m of tar floods the log with a DrawSilhouettes NullReference on every load
-    # (measured 2026-12-11 on ArchSmall: STAGED floods, the same save without that colonist does not); the scene library shows the living sign unsaved
+    # a living colonist under the tar too (hidden_body_shows_still_sign: her own sign, not the still one), placed after the
+    # clock steps as a swimmer is. She flooded the log with a DrawSilhouettes NullReference at far zoom until the realtime
+    # gate kept her silhouette data (RM_SubmergeDraw.KeepSilhouette, live look LOOK-FlowWorks-live_game-1-805b2d)
+    s.swimmer((ox + 5, oz + 3), "living, under the tar")
     s.corpse("Colonist", (ox + 12, oz + 3))
-    s.station("bodies", (ox, oz, 16, 6), "A pit with 2 m of tar holding a dead colonist and a dead muffalo; beside "
-              "it a pit of clear water with a dead colonist.", short="bodies under tar", shows="hidden_bodies",
-              do="Look at the signs over the bodies in the tar and at the body in clear water.")
+    s.station("bodies", (ox, oz, 16, 6), "A pit with 2 m of tar holding a dead colonist, a dead muffalo and a living colonist; "
+              "beside it a pit of clear water with a dead colonist.", short="bodies under tar", shows="hidden_bodies",
+              do="Look at the still signs over the bodies in the tar, the living colonist's own sign, and the body in clear water.")
 
 
 def row_works(s, o):
@@ -1296,6 +1314,7 @@ def main(argv=None):
         w.clear_site(rects[row])
         stage_row(s, row, o, fn)
     if not a.shots_only:
+        relevel_bodies(s)           # the still bodies the judge reads at one level, with no clock step after (relevel_later)
         s.place_swimmers()          # R.Stage.swimmer defers them (the joint row's): after every tick of the staging
         renumber(s.stations, d.stations)
         if [st["n"] for st in s.stations] != [st["n"] for st in d.stations]:

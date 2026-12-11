@@ -1316,6 +1316,10 @@ namespace RimMandrake.FlowWorks
 				{
 					DrawHiddenBodySign(corpse);
 				}
+				if (t is Pawn hidden)
+				{
+					KeepSilhouette(hidden, t.DrawPos);
+				}
 				return false;   // its top is under an opaque liquid: nothing of it shows
 			}
 			if (v != RealtimeVerdict.Split)
@@ -1329,6 +1333,37 @@ namespace RimMandrake.FlowWorks
 			rtThing = t;
 			rtOn = true;
 			return true;
+		}
+
+		private static readonly System.Action<PawnRenderer, Graphic, Vector3> SetSilhouetteData =
+			AccessTools.MethodDelegate<System.Action<PawnRenderer, Graphic, Vector3>>(AccessTools.Method(typeof(PawnRenderer), "SetSilhouetteData"));
+
+		/// <summary>hidden_body_shows_still_sign (live look LOOK-FlowWorks-live_game-1-805b2d, 2026-12-11): the gate above skips
+		/// a hidden pawn's whole draw, and vanilla sets a pawn's highlight silhouette (PawnRenderer.SetSilhouetteData) only at the
+		/// end of that draw (RenderPawnAt). Near the farthest zoom vanilla draws every colonist's silhouette
+		/// (DynamicDrawManager.DrawSilhouettes) and read a null silhouette graphic for a living colonist under tar that had never
+		/// been drawn: a NullReferenceException every frame (or, for one that sank after being seen, a silhouette left where she
+		/// went under). So the hidden pawn's silhouette data is set here each frame, as RenderPawnAt would: her life stage's
+		/// silhouette graphic (a humanlike's), else her kind's, else her body graphic, at her draw position.</summary>
+		internal static void KeepSilhouette(Pawn pawn, Vector3 at)
+		{
+			PawnRenderer r = pawn.Drawer?.renderer;
+			if (r == null || SetSilhouetteData == null)
+			{
+				return;
+			}
+			// a humanlike's life stage; else its kind's (read only for a non-humanlike: vanilla logs an error for a humanlike)
+			GraphicData kindSil = !pawn.RaceProps.Humanlike && pawn.ageTracker != null ? pawn.ageTracker.CurKindLifeStage?.silhouetteGraphicData : null;
+			Graphic g = pawn.RaceProps.Humanlike ? pawn.ageTracker?.CurLifeStage?.silhouetteGraphicData?.Graphic : kindSil?.Graphic;
+			if (g == null)
+			{
+				r.EnsureGraphicsInitialized();
+				g = r.BodyGraphic;
+			}
+			if (g != null)
+			{
+				SetSilhouetteData(r, g, at);
+			}
 		}
 
 		/// <summary>What the realtime gate does with a thing: drawn whole (dry, off a pit, nothing to cut), hidden, drawn as its

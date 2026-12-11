@@ -225,7 +225,36 @@ namespace RimMandrake.FlowWorks
 					FloorShade(c, RM_PitReliefMath.FloorShade(d, ground != null), ww, ew, h, wnw, hnw, wne, hne, y + 0.0012f);
 				}
 			}
+			OrderSubMeshesByQueue();
 			FinalizeMesh(MeshParts.All);
+		}
+
+		private readonly System.Collections.Generic.List<int> subQueues = new System.Collections.Generic.List<int>();
+		private readonly System.Collections.Generic.List<LayerSubMesh> subScratch = new System.Collections.Generic.List<LayerSubMesh>();
+
+		/// <summary>The layer's sub-meshes in render-queue order (RM_SubMeshOrderMath): 1.7 draws them in list order, and the list
+		/// order was the order the section's first squares asked for each material, so the water sheet and the floor shade
+		/// swapped from one section to the next (one still body drawn in two tones split on the section lines).</summary>
+		private void OrderSubMeshesByQueue()
+		{
+			subQueues.Clear();
+			for (int i = 0; i < subMeshes.Count; i++)
+			{
+				subQueues.Add(subMeshes[i].material != null ? subMeshes[i].material.renderQueue : 0);
+			}
+			if (RM_SubMeshOrderMath.InQueueOrder(subQueues))
+			{
+				return;
+			}
+			int[] order = RM_SubMeshOrderMath.ByQueue(subQueues);
+			subScratch.Clear();
+			for (int i = 0; i < order.Length; i++)
+			{
+				subScratch.Add(subMeshes[order[i]]);
+			}
+			subMeshes.Clear();
+			subMeshes.AddRange(subScratch);
+			subScratch.Clear();
 		}
 
 		/// <summary>RIMMANDRAKE_REBUILD_FLOWWORKS_PITS_AS_RELATIVE_TERRAIN: a square's height (or the deck on it) changed; it and its 8

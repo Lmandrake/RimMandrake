@@ -351,6 +351,8 @@
     <Compile Include="..\Swale\RM_SwaleFloorMath.cs" />
     <Compile Include="..\RM_PitLookMath.cs" />
     <Compile Include="..\Machinery\RM_TankGaugeMath.cs" />
+    <Compile Include="..\Superdeep\RM_SubMeshOrderMath.cs" />
+    <Compile Include="WalkRefusals1211Checks.cs" />
     <Compile Include="..\Machinery\RM_LiquidPickerMath.cs" />
     <Compile Include="..\Machinery\RM_FountainLoopMath.cs" />
     <Compile Include="..\Machinery\RM_FountainLookMath.cs" />

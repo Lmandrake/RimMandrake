@@ -249,7 +249,9 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             var q = Machinery.RM_TankGaugeMath.Compute(
                 Machinery.RM_MachinerySettings.tankGaugeEnabled, look, storedUnits, Capacity, col.r, col.g, col.b, col.a);
             if (!q.Visible) return;
-            gaugeFrameMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.08f, 0.09f, 0.10f, 0.78f));
+            // the empty glass in a mid grey (RM_TankGaugeMath.GlassR..): a dark liquid such as tar reads against it as well as water
+            gaugeFrameMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(Machinery.RM_TankGaugeMath.GlassR,
+                Machinery.RM_TankGaugeMath.GlassG, Machinery.RM_TankGaugeMath.GlassB, Machinery.RM_TankGaugeMath.GlassA));
             float y = drawLoc.y + Altitudes.AltInc * 1.5f;
             Vector3 framePos = new Vector3(drawLoc.x + q.OffsetX, y, drawLoc.z + q.OffsetZ);
             // the bezel in the look's metal (art_source/NextArt_2026-11-29/g6_tank_gauge.py METAL), so the window reads as fitted

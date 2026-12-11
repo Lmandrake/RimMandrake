@@ -2328,6 +2328,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             SwaleFloorChecks.Run(Case);        // FlowWorks 0.2.0 swale_soaks_and_enriches: RM_Swale as TerrainDef floor, faster soak, neighbour enrichment (SwaleFloorChecks.cs)
             PitLookChecks.Run(Case);           // FlowWorks 0.2.0 pit_depth_reads_beside_pawn: equal-drop nested walls, depth shade, uniform edge line (PitLookChecks.cs)
             TankGaugeChecks.Run(Case);         // FlowWorks 0.2.0 tank_side_shows_fill_and_liquid: sight glass & inset window fill/colour gauge (TankGaugeChecks.cs)
+            WalkRefusals1211Checks.Run(Case);  // live look LOOK-FlowWorks-live_game-1-805b2d: section draw order, tank glass contrast, hidden pawn silhouette (WalkRefusals1211Checks.cs)
             LiquidPickerChecks.Run(Case);      // FlowWorks 0.2.0 set_liquid_per_tank_and_outlet + monitor_opens_network_panel: per-end liquid choice & monitor panel (LiquidPickerChecks.cs)
             FountainLoopChecks.Run(Case);      // FlowWorks 0.2.0 fountain_runs_and_returns: supply/head cap, V-notch spill, ditch return, conservation (FountainLoopChecks.cs)
             FountainLookChecks.Run(Case);      // FlowWorks 0.2.0 fountain_liquid_reads_by_motion: per-liquid motion profiles, freezing point, painted fallback (FountainLookChecks.cs)
