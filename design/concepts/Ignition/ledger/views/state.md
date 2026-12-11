@@ -1,8 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":31099,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"STEWARD":1256} body_sha256=363665d4acbccfb93bf4849c3d02b9d6732d2ad83c5da88509b04cace1b807a0 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":31780,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"STEWARD":1256} body_sha256=6da6bc2578a77793d56c2db81cf0762d3b684cccb124ebdb4771ae32aa8ad48c -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage in_game · 274 events in 20 shards · reducer 1
+version 0.2.0 · stage in_game · 276 events in 20 shards · reducer 1
 holder lease run-1797002106, token 22, last active 2026-12-11T18:59:47Z
-holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 608468 of ceiling 400000 — ROTATE DUE
+holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1797002106, 2026-12-11T18:59:47Z)
 - done: visit 1 exit met: 23 of 23 PASS on ArchBig; HARNESS repairs 50ec06686c4, b5064f70958 shown both ways, repaired_check looks PASS; MOD fix e69a7497a6+ab1548e8d59 (older saves load); walk save IGNITION_0.2.0_VISIT1_WALK_SIGNED
@@ -112,6 +112,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 274 events (views/history.md; never read whole)
+- the full history: 276 events (views/history.md; never read whole)
 
-cursor: t=2026-12-11T18:59:47Z.1797015587107503790 (modledger.py since --mod Ignition t=2026-12-11T18:59:47Z.1797015587107503790 prints what changed after this packet)
+cursor: t=2026-12-11T19:05:58Z.1797015958751278112 (modledger.py since --mod Ignition t=2026-12-11T19:05:58Z.1797015958751278112 prints what changed after this packet)
