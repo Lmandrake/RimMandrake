@@ -1307,6 +1307,9 @@ def bundle_command(system, ids, items, why, now, prose_of, run_effect, run_scrip
         return got
     rc, rec = launch_bundle(system, ready, items, why, pipeline, now=now, tests=tests_text(ready, items, prose_of),
                             launcher=launcher, launched_by="hand", onboard=onboard)
+    if isinstance(rec, dict):
+        out.update(rec.get("left_out") or {})
+        got["ready"] = list(rec.get("members") or [])
     got.update(rc=rc, rec=rec)
     return got
 

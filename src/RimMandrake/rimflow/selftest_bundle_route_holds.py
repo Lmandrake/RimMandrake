@@ -8,10 +8,15 @@ claim lived only in Archmagi's Workshop lane state, and its ledger claim reached
 SteveDesktop's tick read 0 routed claims and launched a work bundle on the same ticket at 22:27Z: two runs built two
 fixes. Offline: lane records are handed in, the Archmagi request is replaced, and the bundle store is a throwaway.
 """
+import atexit
+import io
+import json
 import os
+import shutil
 import sys
 import tempfile
 import types
+from contextlib import redirect_stderr, redirect_stdout
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -21,6 +26,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
 TMP = tempfile.mkdtemp(prefix="selftest_bundle_route_holds_")
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 os.environ["RM_WORK_BUNDLE_DIR"] = os.path.join(TMP, "store")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "dispatcher")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.log")
@@ -39,7 +45,8 @@ def item(iid):
     return types.SimpleNamespace(id=iid, state="proposed", effect="cmd:true", title=iid.lower(), home=None,
                                  blocked=False, blocked_reason=None, blocked_on=None, blocked_also=(), blocked_kind=None,
                                  blocked_until=None, blocked_lift_at=None, wait_until=None, wait_reason=None, lease=None,
-                                 owner=None, history=[], caused_by=None)
+                                 owner=None, history=[], caused_by=None, created_at="2026-12-10T00:00:00Z", kind="bug",
+                                 raised=False, spawned_by=None, runs=[], findings=[], live_broken=None)
 
 
 # the lane records of the incident and its neighbours, in the shape of Archmagi's codex_lane state
@@ -70,6 +77,39 @@ def t_a_routed_whole_job_holds_its_ticket():
     bare = held.get("BARE_LANE", "")
     chk("routed codex whole job rm-codex-lane-bare-1795812694" in bare and "whole whole" not in bare,
         "a record with no provider or kind reads codex, the lane's own rule (live: 'routed whole whole job'): %r" % bare)
+    ld_dir = os.path.join(os.environ["RM_DISPATCHER_STATE"], "list_dispatch")
+    os.makedirs(ld_dir, exist_ok=True)
+    state_file = os.path.join(ld_dir, "state.json")
+    with open(state_file, "w", encoding="utf-8") as fh:
+        json.dump({"codex_lane": {"items": LANE}}, fh)
+    old_host, old_argv, old_stdin = WJ.local_host, sys.argv, sys.stdin
+    try:
+        WJ.local_host = lambda: WJ.ARCH
+        live_held = WJ.route_holds(["HARNESS_REPAIR_CAUSE_DE655A6A", "MEM_Y", "DONE_Z", "FREE"])
+        chk(sorted(live_held) == ["HARNESS_REPAIR_CAUSE_DE655A6A", "MEM_Y"]
+            and "rm-gemini-job-89ab8e4369914f25841c72bf58ae476d" in live_held["HARNESS_REPAIR_CAUSE_DE655A6A"],
+            "on Archmagi with state=None, route_holds reads saved dispatcher state: %s" % live_held)
+        buf = io.StringIO()
+        sys.argv = ["whole_jobs.py", "held"]
+        sys.stdin = io.StringIO(json.dumps({"items": ["HARNESS_REPAIR_CAUSE_DE655A6A", "MEM_Y", "FREE"]}))
+        with redirect_stdout(buf):
+            WJ.main()
+        cli_held = json.loads(buf.getvalue()).get("held")
+        chk(isinstance(cli_held, dict) and sorted(cli_held) == ["HARNESS_REPAIR_CAUSE_DE655A6A", "MEM_Y"],
+            "Archmagi whole_jobs.py held CLI returns the held map for requested items: %s" % cli_held)
+        WJ.local_host = lambda: WJ.STEVE
+        sys.argv = ["whole_jobs.py", "held"]
+        sys.stdin = io.StringIO(json.dumps({"items": ["HARNESS_REPAIR_CAUSE_DE655A6A"]}))
+        err_buf = io.StringIO()
+        try:
+            with redirect_stderr(err_buf):
+                WJ.main()
+            chk(False, "whole_jobs.py held off Archmagi refuses")
+        except SystemExit as exc:
+            chk(exc.code == 2 and "Archmagi" in err_buf.getvalue(),
+                "whole_jobs.py held off Archmagi refuses (rc=%s): %r" % (exc.code, err_buf.getvalue().strip()))
+    finally:
+        WJ.local_host, sys.argv, sys.stdin = old_host, old_argv, old_stdin
 
 
 def t_off_archmagi_the_read_asks_archmagi():
@@ -112,6 +152,32 @@ def t_the_bundle_leaves_out_a_routed_ticket():
                               now=NOW + 60, launcher=lambda r, b: (launched.append(r) or (0, "ok", "rm-unit-2")),
                               route_holds=lambda ms: {m: route_reason for m in ms})
     chk(rc == 2 and not launched and "routed gemini" in str(why), "every member routed: nothing launches (2, why): %s %s" % (rc, why))
+    old_reader = W.route_reader
+    try:
+        W.route_reader = lambda: (lambda ms: {m: route_reason for m in ms if m == "HARNESS_REPAIR_CAUSE_DE655A6A"})
+        launched.clear()
+        rc, rec = W.launch_bundle("pipeline:test-lane", list(items), items, "via route_reader", "workshop",
+                                  now=NOW + 90, launcher=lambda r, b: (launched.append(r["members"]) or (0, "ok", "rm-unit-2b")))
+        chk(rc == 0 and launched == [["FREE_1"]]
+            and (rec.get("left_out") or {}).get("HARNESS_REPAIR_CAUSE_DE655A6A") == route_reason,
+            "launch_bundle with route_holds=None calls route_reader(): rc=%s launched=%s left_out=%s"
+            % (rc, launched, rec.get("left_out") if isinstance(rec, dict) else rec))
+        W.store_write(dict(rec, state="done"))
+        launched.clear()
+        got = W.bundle_command("pipeline:test-lane", list(items), items, "hand batch", NOW + 105,
+                               prose_of=lambda i: "", run_effect=lambda c, r: ("fails", "red"),
+                               run_script_fn=lambda p, r: ("fails", "red"), sha="abc1234",
+                               refused=lambda i: None, held=lambda i: None, leased=lambda it: False,
+                               launcher=lambda r, b: (launched.append(r["members"]) or (0, "ok", "rm-unit-2c")))
+        chk(got["rc"] == 0 and got["ready"] == ["FREE_1"]
+            and got["out"].get("HARNESS_REPAIR_CAUSE_DE655A6A") == route_reason
+            and launched == [["FREE_1"]],
+            "bundle_command (./pipe bundle) removes the routed member from ready and reports it in out: %s"
+            % {k: got[k] for k in ("rc", "ready", "out")})
+        if isinstance(got.get("rec"), dict):
+            W.store_write(dict(got["rec"], state="done"))
+    finally:
+        W.route_reader = old_reader
 
 
 def t_an_unread_route_launches_nothing():
