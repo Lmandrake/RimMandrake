@@ -208,6 +208,13 @@ def t_a_ticket_that_decide_parks_is_in_no_bundle():
         "the generated facts reach both sides (%d bundled, %d parked)" % (seen_in, seen_parked))
 
 
+def t_a_ticket_without_a_check_or_intake_action_is_not_offered():
+    members, rows = ready_and_rows({"A": item(effect=None)})
+    decision = rows["A"]["decision"]
+    chk(lambda: "A" not in members and decision == "no_effect",
+        "a ticket with no check or intake action stays out of bundles (%s, %s)" % (members, decision))
+
+
 def t_a_run_that_ended_by_a_system_cause_is_not_offered_in_the_tick_that_marks_it():
     items = {"A": item()}
     st_items = {"A": {"attempts": [{"unit": "u1", "at": NOW - 900, "kind": "work", "next": "go"}]}}
@@ -264,6 +271,7 @@ def main():
               t_the_gates_after_the_check_refuse_in_one_order,
               t_check_gate_reads_a_check_that_cannot_say_fails,
               t_a_ticket_that_decide_parks_is_in_no_bundle,
+              t_a_ticket_without_a_check_or_intake_action_is_not_offered,
               t_a_run_that_ended_by_a_system_cause_is_not_offered_in_the_tick_that_marks_it,
               t_a_ticket_refused_twice_for_one_input_is_offered_and_decide_says_the_rest,
               t_archmagi_room_is_one_answer,
