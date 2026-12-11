@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "d4099c51b533e6fb211e81e1c220fb457721cb93795c87d3792a00aae4ac2770",
+  "body_sha256": "c1d1790f8edb5706d2c1bc04f254bfd2fa66dcc37a8eb6bcc605ca21598d9a72",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -21,6 +21,7 @@
    "HOLDER.run-1796560662": 802,
    "HOLDER.run-1796562181": 742,
    "HOLDER.run-1796583631": 959,
+   "HOLDER.run-1797002106": 4180,
    "STEWARD": 1256
   }
  },
@@ -281,11 +282,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796583631",
-   "done": "each_effect_once runnable at 4c197119ae: census PASS 8 of 8 after Pyrelands 0.3.0 handoff; red-seen on planted fault (FAIL 7 of 8); certificate OK; table remade, 0 of 27 bars not runnable",
-   "next": "let the Dispatch tick autoexit Ignition 0.2.0 to blind_challenge",
-   "ruled_out": "STOPPED EARLY, PIPELINE DEFECT: the bar waited on Pyrelands (WRONG KIND OF WORK), now a filled record gap",
-   "ts": "2026-12-06T19:13:09Z"
+   "by": "HOLDER.run-1797002106",
+   "done": "visit 1 exit met: 23 of 23 PASS on ArchBig; HARNESS repairs 50ec06686c4, b5064f70958 shown both ways, repaired_check looks PASS; MOD fix e69a7497a6+ab1548e8d59 (older saves load); walk save IGNITION_0.2.0_VISIT1_WALK_SIGNED",
+   "next": "Conductor reads visit_1/SUMMARY.md and advances --to pre_human --steward-confirms, or sends a line back",
+   "ruled_out": "sc_fan, sc_blast, sc_ash_storm first-pass FAILs as mod faults: each was the check (diagnostic runs alone)",
+   "ts": "2026-12-11T18:59:47Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -377,7 +378,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 261,
+  "events": 274,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -735,7 +736,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-11T15:16:54Z",
+   "last": "2026-12-11T18:59:47Z",
    "lease": "run-1797002106",
    "released": false,
    "token": 22
@@ -776,6 +777,7 @@
    "HOLDER.run-1796560662",
    "HOLDER.run-1796562181",
    "HOLDER.run-1796583631",
+   "HOLDER.run-1797002106",
    "STEWARD"
   ],
   "spend_tokens": 0,

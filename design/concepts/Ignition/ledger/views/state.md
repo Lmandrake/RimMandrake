@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":31099,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"STEWARD":1256} body_sha256=62d9084f6ca24d6f8c047909dc371ea11d44f74d1b5ea5c31236ce8420372ac6 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":31099,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"STEWARD":1256} body_sha256=363665d4acbccfb93bf4849c3d02b9d6732d2ad83c5da88509b04cace1b807a0 -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage in_game · 261 events in 19 shards · reducer 1
-holder lease run-1797002106, token 22, last active 2026-12-11T15:16:54Z
+version 0.2.0 · stage in_game · 274 events in 20 shards · reducer 1
+holder lease run-1797002106, token 22, last active 2026-12-11T18:59:47Z
 holder session 1fd6ca5c-c132-4303-9e83-af19be18be34, context 608468 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796583631, 2026-12-06T19:13:09Z)
-- done: each_effect_once runnable at 4c197119ae: census PASS 8 of 8 after Pyrelands 0.3.0 handoff; red-seen on planted fault (FAIL 7 of 8); certificate OK; table remade, 0 of 27 bars not runnable
-- next: let the Dispatch tick autoexit Ignition 0.2.0 to blind_challenge
-- ruled out: STOPPED EARLY, PIPELINE DEFECT: the bar waited on Pyrelands (WRONG KIND OF WORK), now a filled record gap
+## Last checkpoint (HOLDER.run-1797002106, 2026-12-11T18:59:47Z)
+- done: visit 1 exit met: 23 of 23 PASS on ArchBig; HARNESS repairs 50ec06686c4, b5064f70958 shown both ways, repaired_check looks PASS; MOD fix e69a7497a6+ab1548e8d59 (older saves load); walk save IGNITION_0.2.0_VISIT1_WALK_SIGNED
+- next: Conductor reads visit_1/SUMMARY.md and advances --to pre_human --steward-confirms, or sends a line back
+- ruled out: sc_fan, sc_blast, sc_ash_storm first-pass FAILs as mod faults: each was the check (diagnostic runs alone)
 
 ## Open findings (12)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -112,6 +112,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 261 events (views/history.md; never read whole)
+- the full history: 274 events (views/history.md; never read whole)
 
-cursor: t=2026-12-11T15:16:54Z.1797002214908744524 (modledger.py since --mod Ignition t=2026-12-11T15:16:54Z.1797002214908744524 prints what changed after this packet)
+cursor: t=2026-12-11T18:59:47Z.1797015587107503790 (modledger.py since --mod Ignition t=2026-12-11T18:59:47Z.1797015587107503790 prints what changed after this packet)
