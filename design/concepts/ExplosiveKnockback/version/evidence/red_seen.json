@@ -221,33 +221,33 @@
   "test_blob": "b7960c24245af89d6f3d10a6bfc3eff3f15dfa23"
  },
  "T_SETTINGS_SCREEN": {
-  "at": "2026-12-11T09:10:30Z",
+  "at": "2026-12-11T17:31:56Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod ExplosiveKnockback",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
-  "last": "settings screens selftest: 6/7 ok (mods: ExplosiveKnockback)",
+  "last": "settings screens selftest: 7/8 ok (mods: ExplosiveKnockback)",
   "patch": "diff --git a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\nindex 4fe6261eac..8691a8bc88 100644\n--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\n@@ -378,7 +378,7 @@ namespace RimMandrake.ExplosiveKnockback\n                 list.GapLine();\n             }\n \n-            if (Group(list, \"Shield belts\", RimMandrake.Shared.SettingScope.Now, new[] { \"shieldsAbsorbThrow\", \"shieldDebitPerForce\" }))\n+            if (Group(list, \"Shield belts\", RimMandrake.Shared.SettingScope.Now, new[] { \"shieldsAbsorbThrow\" }))\n             {\n                 list.CheckboxLabeled(\"Shield belts absorb the throw\", ref shieldsAbsorbThrow,\n                     \"On: a pawn whose shield absorbed the blast is not thrown, and the shield pays extra charge for it (a strong throw can pop it). Off: shields stop the wound, never the shove.\");\n",
   "patch_files": [
    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs"
   ],
   "patch_sha": "2ef1e8fb2d7bf78a",
   "rc": 1,
-  "test_blob": "385048bc67d45b62beac945aa2907415c16f3be0"
+  "test_blob": "3bf8c97d1412bd86c7bc3f86ed5bb5f1241b48c0"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
-  "at": "2026-12-06T12:31:41Z",
+  "at": "2026-12-11T17:32:01Z",
   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py --half offline",
   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py",
-  "last": "explosive knockback settings sweep: PASS (24 runs, 0 faults, 2/2 coupling mutants caught) | static: 1 faults, 4/4 planted caught, 10/10 switch faults caught | FAIL | halves: offline FAIL",
+  "last": "explosive knockback settings sweep: PASS (24 runs, 0 faults, 2/2 coupling mutants caught) | static: 1 faults, 4/4 planted caught, 12/12 switch faults caught, 4/4 Rules() faults caught | FAIL | halves: offline FAIL",
   "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\t2026-12-06 04:16:26.298571500 -0800\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs\t2026-12-06 04:16:26.317512200 -0800\n@@ -145,6 +145,7 @@\n         // part off gives the unmodded look of a blast. Blast smoke and soot are Ignition's since 0.3.0, with its own switches.\n         public static bool showFireAndFlash = true;\n         public static bool showScreenShake = true;\n+        public static bool showFlashOnCorpses = true;\n         public static bool showAirRipple = true;\n         public static bool showCraterScars = true;\n         public static float showShakeStrength = 1f;       // 0 = none, 2 = double; inside the player's own Screen shake preference\n@@ -239,6 +240,7 @@\n             Scribe_Values.Look(ref shieldDebitPerForce, \"shieldDebitPerForce\", 10f);\n             Scribe_Values.Look(ref showFireAndFlash, \"showFireAndFlash\", true);\n             Scribe_Values.Look(ref showScreenShake, \"showScreenShake\", true);\n+            Scribe_Values.Look(ref showFlashOnCorpses, \"showFlashOnCorpses\", true);\n             Scribe_Values.Look(ref showAirRipple, \"showAirRipple\", true);\n             Scribe_Values.Look(ref showCraterScars, \"showCraterScars\", true);\n             Scribe_Values.Look(ref showShakeStrength, \"showShakeStrength\", 1f);\n",
   "patch_files": [
    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs"
   ],
   "patch_sha": "e2332de6d9ffcbe0",
   "rc": 1,
-  "test_blob": "fa656e5fa56e51f9fb6e1552394a61fef3b01539"
+  "test_blob": "290e87736bf00e74535e02452b03c4964cb5d4bd"
  },
  "T_SETTINGS_SWEEP_SHOW": {
-  "at": "2026-12-06T12:15:33Z",
+  "at": "2026-12-11T17:32:12Z",
   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py --half show",
   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py",
   "last": "explosive knockback settings sweep show: FAIL (8 scenarios x 27648 blasts = 276480 rows; 3/21 checks failing; parts with their own switch 4/4, unbuilt: none; 1/2 planted map faults caught, 5/5 planted throw faults caught) | halves: show FAIL",
@@ -257,7 +257,7 @@
   ],
   "patch_sha": "4ecb211a88f0d170",
   "rc": 1,
-  "test_blob": "fa656e5fa56e51f9fb6e1552394a61fef3b01539"
+  "test_blob": "290e87736bf00e74535e02452b03c4964cb5d4bd"
  },
  "T_SITUATION_MAP_OFFLINE": {
   "at": "2026-11-25T05:52:09Z",
