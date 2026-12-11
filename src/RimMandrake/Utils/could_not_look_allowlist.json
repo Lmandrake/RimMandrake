@@ -190,6 +190,7 @@
   "src/RimMandrake/rimflow/maturation.py::ledger_live_endings::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::_read_exit::or-empty": 2,
   "src/RimMandrake/rimflow/build_match.py::with_asserted::or-empty": 1,
+  "src/RimMandrake/rimflow/judge_certificate.py::_head_view::except-returns-empty": 2,
   "src/RimMandrake/rimflow/maturation.py::read_run_spend::or-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::read_text::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::read_unrun::or-empty": 1,
@@ -1013,6 +1014,10 @@
   ],
   "src/RimMandrake/rimflow/maturation.py::ledger_live_endings::except-returns-empty": [
    "NOT A COLLAPSE: None is UNMEASURED, 'no partial count'; the Test Pilot step holds (promise unread-ledger-endings-is-none)"
+  ],
+  "src/RimMandrake/rimflow/judge_certificate.py::_head_view::except-returns-empty": [
+   "RARE (design/specs/2026-12-06-certificate-stamps-production/boundary.md runner-reads-head-bytes): the runner overlay was not read: an empty view hashes the bytes on disk and says so on stderr, a stale refusal, never a false pass",
+   "RARE (design/specs/2026-12-06-certificate-stamps-production/boundary.md runner-reads-head-bytes): git could not read HEAD's blobs: an empty view hashes the bytes on disk and says so on stderr, a stale refusal, never a false pass"
   ],
   "src/RimMandrake/rimflow/build_match.py::with_asserted::or-empty": [
    "NOT A COLLAPSE: a neighbouring early row with no readable time sorts as the oldest, so an assertion is placed after it; no reading is dropped or changed, only the order of one insert (item RIMMANDRAKE_BUILD_CONDUCTOR_ASSERTS_PASSED_CHECKS_PASS_AGAIN)"
