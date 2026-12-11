@@ -171,7 +171,7 @@
    "repair": {
     "at": "2026-12-07",
     "item": "judge look 4da738d1112a: inv_which_blasts and every_harmful_blast_throws",
-    "check": "ek-pins: Bomb force pinned at 1.0 and the unpatchedHarmfulPercent declaration pinned at 100 (78b64d25c5da); the bar text of inv_which_blasts (Flame 0, other mods 0%) is stale against the shipped rule and is the owner's to restate, untouched here",
+    "check": "ek-pins: Bomb force pinned at 1.0 and the unpatchedHarmfulPercent declaration pinned at 100 (78b64d25c5da); the bar text of inv_which_blasts (Flame 0, other mods 0%) was stale against the shipped rule; restated 2026-12-11 to the user's card of 2026-11-12",
     "red": "FAIL (rc 1) on temp copies of the mod: Bomb <force>0.99</force> and <force>1.01</force> ('ERROR ek-pins: DamageDef Bomb force is 0.99; the shipped force is pinned at 1.0'); unpatchedHarmfulPercent 99f and 0f in declaration, Scribe and Reset() together ('ERROR ek-pins: unpatchedHarmfulPercent defaults to 99f')",
     "green": "PASS (rc 0) on the real mod (Bomb 1.0, unpatchedHarmfulPercent 100f) and with Bomb written <force>1</force>"
    },
