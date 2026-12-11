@@ -3314,28 +3314,100 @@ def _bar_source_paths(bar):
     return paths
 
 
+def _bar_node(doc, bid):
+    """-> the node whose id is `bid` in a bar source (tree.json leaves, record.json inventory), or None: the node
+    `maturation._node_words` takes a bar's words from."""
+    todo = [doc]
+    while todo:
+        o = todo.pop()
+        if isinstance(o, dict):
+            if o.get("id") == bid:
+                return o
+            todo.extend(o.values())
+        elif isinstance(o, list):
+            todo.extend(o)
+    return None
+
+
+def _json_at(root, commit, rel):
+    """-> (True, parsed json) of `rel` at `commit`, or (False, None) when git or the json could not say."""
+    data = git_show_bytes(root, commit, rel)
+    if _is_blind(data):
+        return False, None
+    try:
+        return True, json.loads(data)
+    except ValueError:
+        return False, None
+
+
+def _bar_own_text_touched(root, mod, tt_bar, item, p_sha, commit):
+    """-> False (the bar's own node is the same in each source file, and its own test-table entry is the same), True,
+    or a could-not-look value. A bar's source (record.json, tree.json) holds every bar of the mod, so another bar's
+    repaired text never touches this bar (DirectSun 0.1.0 look LOOK-DirectSun-blind_round-1-387495, 2026-12-11: the
+    text of 2 bars changed in record.json and the whole-file reading took 12 untouched passed bars again). A source
+    that holds no node of the bar on either side, or that git or json cannot read, is read as a whole file."""
+    import report_cards as RC
+
+    prefix = "design/concepts/%s/" % mod
+    unread = None
+    for source in _bar_source_paths(tt_bar):
+        rel = prefix + source
+        ok_a, doc_a = _json_at(root, p_sha, rel)
+        ok_b, doc_b = _json_at(root, commit, rel)
+        node_a = _bar_node(doc_a, item) if ok_a else None
+        node_b = _bar_node(doc_b, item) if ok_b else None
+        if ok_a and ok_b and (node_a is not None or node_b is not None):
+            if json.dumps(node_a, sort_keys=True) != json.dumps(node_b, sort_keys=True):
+                return True
+            continue
+        t = RC.git_touched(root, [rel])(p_sha, commit)
+        if t is True:
+            return True
+        if t is not False:
+            unread = t
+    ok_a, tt_a = _json_at(root, p_sha, prefix + "version/test_table.json")
+    ok_b, tt_b = _json_at(root, commit, prefix + "version/test_table.json")
+    if not (ok_a and ok_b):
+        t = RC.git_touched(root, [prefix + "version/test_table.json"])(p_sha, commit)
+        return t if t is not False else (False if unread is None else unread)
+    own = [json.dumps(next((b for b in (t or {}).get("bars") or () if isinstance(b, dict) and b.get("id") == item),
+                           None), sort_keys=True) for t in (tt_a, tt_b)]
+    if own[0] != own[1]:
+        return True
+    return False if unread is None else unread
+
+
 def _item_touched_since(root, mod, tt, table_bars, item, p_sha, commit, extra_paths=()):
     """-> False (nothing the line item's checks read changed between `p_sha` and `commit`), True, or None (unreadable).
-    The same reading as overmeasure's look relation (`rerun_relation`, which reads a shared entry file by the entry's own
-    code): scope and measure must agree, or a look lists a bar that the over-measure detector calls untouched (Ignition
-    0.2.0 look LOOK-Ignition-blind_round-1-7542cf, 2026-12-07: 5 bars listed because validation.py, the `file` of each
-    live scene, changed in an unrelated function). The bar's source files and `extra_paths` stay whole-file reads."""
-    import maturation as M
+    The one relation of a look's scope and of overmeasure's look detector (overmeasure._look_relate calls it), so the
+    two never disagree (selftest_look_scope_matches_overmeasure.py). The checks are read by `rerun_relation`, which
+    reads a shared entry file by the entry's own code (Ignition 0.2.0 look LOOK-Ignition-blind_round-1-7542cf,
+    2026-12-07: 5 bars listed because validation.py, the `file` of each live scene, changed in an unrelated function).
+    The bar's words are read by its own node in each source file and its own test-table entry
+    (_bar_own_text_touched). `extra_paths` stay whole-file reads. A bar with no check, no declared read and no source:
+    None. A check that declares nothing it reads is `rerun_relation`'s to call unreadable."""
     import report_cards as RC
     import overmeasure as OM
     import rerun_relation as RR
 
     if not p_sha or not commit:
         return None
-    prefix = "design/concepts/%s/" % mod
-    whole = [prefix + source for source in _bar_source_paths(table_bars[item])] + list(extra_paths)
-    if whole:
-        t = RC.git_touched(root, whole)(p_sha, commit)
+    ts = OM._look_item_tests(tt, item)      # a check id (a repaired_check look's item) reads as its own check
+    paths = _scope_read_paths(tt, [item]) + list(extra_paths)
+    bar = table_bars.get(item)
+    sources = _bar_source_paths(bar) if bar else []
+    if not ts and not paths and not sources:
+        return None
+    if bar:
+        own = _bar_own_text_touched(root, mod, bar, item, p_sha, commit)
+        if own is not False:
+            return own
+    if extra_paths:
+        t = RC.git_touched(root, list(extra_paths))(p_sha, commit)
         if t is not False:
             return t
-    ts = OM._look_item_tests(tt, item)
-    paths = _scope_read_paths(tt, [item]) + whole
-    coarse = RC.git_touched(root, paths)(p_sha, commit) if paths else None     # the whole declared files: never under-reads
+    # the whole declared files: never under-reads; with none declared, only the bar's own words were there to read
+    coarse = RC.git_touched(root, paths)(p_sha, commit) if paths else (False if not ts else None)
     if not ts:
         return coarse
     try:
@@ -3480,11 +3552,7 @@ def _look_owed(root, mod, kind, commit, *, current_build=None, mod_list_hash=Non
     earlier = OM._walk_passes_from_prev(vd, os.listdir(previous) if os.path.isdir(previous) else [], tt.get("version"))
     last_passes = _prior_look_passes(root, mod, kind, tt.get("version"))
     def reads(item, prev):
-        if not prev.get("commit"):
-            return None
-        if not _scope_read_paths(tt, [item]) and not _bar_source_paths(table_bars[item]):
-            return None
-        return _item_touched_since(root, mod, tt, table_bars, item, prev["commit"], commit)
+        return _item_touched_since(root, mod, tt, table_bars, item, prev.get("commit"), commit)
     owed = compute_scope(items, round_scope=scope["in"], last_passes=last_passes, walk_passes=earlier,
                          touched=reads, kind=kind, current_build=current_build,
                          mod_list_hash=mod_list_hash)["owed"]

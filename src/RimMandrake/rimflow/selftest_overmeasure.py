@@ -55,7 +55,10 @@ def fixture():
     v = "design/concepts/%s/version" % MOD
     tests = {"A": {"kind": "live", "stage": "6", "exercises": ["src/RimMandrake/TMod/Defs/a.xml"]},
              "B": {"kind": "live", "stage": "6", "exercises": ["src/RimMandrake/TMod/Defs/b.xml"]}}
-    write(root, v + "/test_table.json", json.dumps({"tests": tests}))
+    # the bars sit in the committed table: a look's scope and overmeasure read the table at the look's commit
+    bars = [{"id": "BAR_A", "decides": ["A"]}, {"id": "BAR_B", "decides": ["B"]},
+            {"id": "BAR_WALK", "decides": ["B"]}, {"id": "BAR_PASS_REC", "decides": ["B"]}]
+    write(root, v + "/test_table.json", json.dumps({"tests": tests, "bars": bars}))
     write(root, v + "/VERSION.json", json.dumps({"mod": MOD, "version": "0.2.0"}))
     write(root, "src/RimMandrake/TMod/Defs/a.xml", "<a>1</a>\n")
     write(root, "src/RimMandrake/TMod/Defs/b.xml", "<b>1</b>\n")

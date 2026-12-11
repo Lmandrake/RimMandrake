@@ -504,26 +504,29 @@ def _look_item_tests(tt, item):
 
 
 def _look_relate(root, mod, tt, new_commit):
-    import rerun_relation as RR
+    """-> relate(passed) for a look at `new_commit`: the look scope's own relation (judge_beside._item_touched_since,
+    read on the test table at the look's commit), so a bar the scope leaves out is the bar this detector calls
+    untouched, and a bar whose own text or checks changed is owed, never OVER (DirectSun 0.1.0 look
+    LOOK-DirectSun-blind_round-1-387495, 2026-12-11; selftest_look_scope_matches_overmeasure.py)."""
+    import judge_beside as JB
 
     def relate(passed):
         if not new_commit:
             raise Unmeasured("sealed look names no commit")
+        try:
+            look_tt = JB._commit_json(root, new_commit, "design/concepts/%s/version/test_table.json" % mod)
+        except JB.CouldNotLook:
+            look_tt = tt
+        bars = (look_tt or {}).get("bars") if isinstance(look_tt, dict) else None
+        table_bars = {b["id"]: b for b in bars or () if isinstance(b, dict) and b.get("id")}
         states = {}
         for li, prec in passed.items():
             p_sha = (prec or {}).get("commit") or (prec or {}).get("mod_sha")
-            ts = _look_item_tests(tt, li)
-            if not p_sha or not ts:
+            if not p_sha:
                 states[li] = "unreadable"
                 continue
-            res = RR.relate(root, mod, ts, {t: {"mod_sha": p_sha} for t in ts}, new=new_commit, compare_mod_lists=True)
-            st_set = {(res["rows"].get(t) or {}).get("state") for t in ts}
-            if "touched" in st_set:
-                states[li] = "touched"
-            elif st_set == {"untouched"}:
-                states[li] = "untouched"
-            else:
-                states[li] = "unreadable"
+            t = JB._item_touched_since(root, mod, look_tt, table_bars, li, p_sha, new_commit)
+            states[li] = "touched" if t is True else "untouched" if t is False else "unreadable"
         return states
     return relate
 
@@ -549,6 +552,28 @@ def _picture_look_owed(rec):
                 why[li] = "picture look build changed (%s -> %s)" % (p_build, cur_build)
             elif cur_ml is not None and p_ml is not None and cur_ml != p_ml:
                 why[li] = "picture look mod list changed (%s -> %s)" % (p_ml, cur_ml)
+        return why
+    return owed
+
+
+def _repaired_look_owed(rec, earlier_rows):
+    """-> owed(passed) for a `repaired_check` look: the exit rule (judge_beside.repaired_check_row_counts) counts a
+    builder-repaired check only after a sealed PASS repaired_check look with both readings, so a check with no such
+    earlier look is owed this look, whatever an earlier REFUSE listed as passed (GimmeSomeSlack 0.4.0 look
+    LOOK-GimmeSomeSlack-repaired_check-1-2aafb7, 2026-12-10: f4b7b6 REFUSE listed sc_wire_jobs_live passed). None for
+    any other kind."""
+    if str(rec.get("kind") or "") != "repaired_check":
+        return None
+    import judge_beside as JB
+
+    counted = [r for r in earlier_rows if r.get("kind") == "repaired_check" and JB.valid_seal(r)]
+
+    def owed(passed):
+        why = {}
+        for li in passed:
+            ok, reason = JB.repaired_check_row_counts({"check": li, "builder_repaired": True}, counted)
+            if not ok:
+                why[li] = reason
         return why
     return owed
 
@@ -593,7 +618,7 @@ def disk_looks(root, mod, version):
             "prior_passes": dict(k_prior),
             "walk_passes": dict(walk_passes),
             "relate": _look_relate(root, mod, tt, commit),
-            "owed": _picture_look_owed(rec),
+            "owed": _picture_look_owed(rec) or _repaired_look_owed(rec, cur_rows[:idx]),
         })
         _apply_verdict_to_prior(k_prior, rec)
     return out

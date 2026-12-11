@@ -415,8 +415,109 @@ def t_shared_entry_file_unrelated_change_is_untouched():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def _scope_vs_measure(root, look_id, commit):
+    """-> (owed by the scope at `commit`, OVER by overmeasure for a look at `commit` that took every bar). The look's
+    scope and the over-measure detector read one relation when OVER is exactly the passed bars that the scope leaves
+    out: a bar the scope owes is never OVER, and a passed bar the scope leaves out is OVER when a look takes it."""
+    _, owed, _ = JB.look_inputs(root, MOD, "blind_round", commit)
+    seal_row(root, MOD, {
+        "look_id": look_id, "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": commit,
+        "scope": ["BAR_A", "BAR_B"], "verdict": "COULD NOT LOOK", "passed": [], "refusals": [],
+    })
+    lk = next(l for l in OM.disk_looks(root, MOD, "0.1.0") if l["look_id"] == look_id)
+    res = OM.judge_look(lk["scope"], lk["prior_passes"], lk["relate"], walk_passes=lk["walk_passes"], owed=lk["owed"])
+    # take the look row off again: a COULD NOT LOOK row is no verdict, but keep the fixture's history plain
+    p = os.path.join(root, "design", "concepts", MOD, JB.SEALED_REL)
+    with open(p, encoding="utf-8") as fh:
+        rows = [ln for ln in fh if look_id not in ln]
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.writelines(rows)
+    return sorted(owed), sorted(res["over"])
+
+
+def t_bar_source_other_bar_text_change_is_untouched():
+    """DirectSun 0.1.0 look LOOK-DirectSun-blind_round-1-387495 (2026-12-11): every bar names record.json as its
+    source; commit 8fb7f8ba51 repaired the text of two bars (inv_settings, inv_shade_haze) in that file. Scope read the
+    whole record.json as touched and took 12 passed bars that overmeasure read as untouched. A bar is touched by its own
+    node in its source file, never by another bar's node; overmeasure reads the same node, so a change of a bar's own
+    text owes that bar a look and is never OVER. Scope and measure agree on every planted change."""
+    root, c1, tt = make_repo("0.1.0", live_bars=False)
+    try:
+        base = "design/concepts/%s/" % MOD
+        rec = {"decisions": [], "inventory": [{"id": "BAR_A", "what": "bar A holds", "impl": "present"},
+                                              {"id": "BAR_B", "what": "bar B holds", "impl": "present"}]}
+        commit_file(root, base + "record.json", json.dumps(rec, indent=1), "record")
+        for bar in tt["bars"]:
+            bar["source"] = "record.json"
+        c1 = commit_file(root, base + "version/test_table.json", json.dumps(tt), "bars sourced from record.json")
+        seal_row(root, MOD, {
+            "look_id": "LOOK-SRC-1", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE",
+            "passed": [{"clause": "BAR_A"}],
+            "bar_flawed": [{"clause": "BAR_B"}],
+        })
+        rec["inventory"][1]["what"] = "bar B holds, repaired"
+        rec["decisions"].append({"id": "d_repair", "what": "the text of BAR_B repaired"})
+        c2 = commit_file(root, base + "record.json", json.dumps(rec, indent=1), "BAR_B text repaired")
+        owed, over = _scope_vs_measure(root, "LOOK-SRC-2", c2)
+        check("blind_round: another bar's text change in the shared record.json leaves passed BAR_A out of scope",
+              owed == ["BAR_B"], owed)
+        check("scope and overmeasure agree on another bar's text change (BAR_A left out, and OVER when taken)",
+              owed == ["BAR_B"] and over == ["BAR_A"], (owed, over))
+        rec["inventory"][0]["what"] = "bar A holds, sharper"
+        c3 = commit_file(root, base + "record.json", json.dumps(rec, indent=1), "BAR_A text changed")
+        owed3, over3 = _scope_vs_measure(root, "LOOK-SRC-3", c3)
+        check("blind_round: a change of BAR_A's own text owes BAR_A again", owed3 == ["BAR_A", "BAR_B"], owed3)
+        check("scope and overmeasure agree on a bar's own text change (BAR_A owed, not OVER)",
+              owed3 == ["BAR_A", "BAR_B"] and over3 == [], (owed3, over3))
+        c4 = commit_file(root, "src/RimMandrake/%s/b.cs" % MOD, "class B { int v = 9; }\n", "b.cs only")
+        seal_row(root, MOD, {
+            "look_id": "LOOK-SRC-4", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c3,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE", "passed": [{"clause": "BAR_A"}],
+            "bar_flawed": [{"clause": "BAR_B"}],
+        })
+        owed4, over4 = _scope_vs_measure(root, "LOOK-SRC-5", c4)
+        check("scope and overmeasure agree on a code change only BAR_B reads (BAR_A left out, and OVER when taken)",
+              owed4 == ["BAR_B"] and over4 == ["BAR_A"], (owed4, over4))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_overmeasure_repaired_check_reads_the_exit_rule():
+    """GimmeSomeSlack 0.4.0 look LOOK-GimmeSomeSlack-repaired_check-1-2aafb7 (2026-12-10): the REFUSE look f4b7b6 on the
+    same commit listed sc_wire_jobs_live as passed, and overmeasure took that clause as an earlier pass and called the
+    PASS look 2aafb7 OVER. The exit rule (judge_beside.repaired_check_row_counts) counts a builder-repaired check only
+    after a sealed PASS repaired_check look with both readings, so 2aafb7 was owed. A second PASS look on the same check
+    and commit stays OVER (Ignition 0.2.0 looks d3b95e and b8e445 after 451de0), and the look's items are check ids, which
+    the relation must read (never 'unreadable' because a check is not a bar)."""
+    root, c1, _ = make_repo("0.1.0", live_bars=False)
+    try:
+        def look(lid, verdict, scope, passed, both=None):
+            rec = {"look_id": lid, "mod": MOD, "version": "0.1.0", "kind": "repaired_check", "commit": c1,
+                   "scope": scope, "verdict": verdict, "passed": [{"clause": c} for c in passed], "refusals": []}
+            if both is not None:
+                rec["both_readings_shown"] = both
+            seal_row(root, MOD, rec)
+
+        look("LOOK-RC-1", "REFUSE", ["T_A", "T_B"], ["T_A"])
+        look("LOOK-RC-2", "PASS", ["T_A"], ["T_A"], both=True)
+        look("LOOK-RC-3", "PASS", ["T_A"], ["T_A"], both=True)
+        res = {}
+        for lk in OM.disk_looks(root, MOD, "0.1.0"):
+            res[lk["look_id"]] = OM.judge_look(lk["scope"], lk["prior_passes"], lk["relate"],
+                                               walk_passes=lk["walk_passes"], owed=lk["owed"])
+        check("overmeasure: a repaired_check PASS after a REFUSE that listed the check passed is owed, not OVER",
+              res["LOOK-RC-2"]["over"] == [], res["LOOK-RC-2"])
+        check("overmeasure: a second repaired_check PASS on the same check and commit is OVER",
+              res["LOOK-RC-3"]["over"] == ["T_A"], res["LOOK-RC-3"])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     t_shared_entry_file_unrelated_change_is_untouched()
+    t_bar_source_other_bar_text_change_is_untouched()
+    t_overmeasure_repaired_check_reads_the_exit_rule()
     t_blind_round_skips_untouched_earlier_pass()
     t_live_game_skips_same_build_and_rescopes_new_build()
     t_blind_cycle_exit_accepts_untouched_prior_pass_and_refuses_touched()
