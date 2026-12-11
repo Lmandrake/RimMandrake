@@ -1,0 +1,5056 @@
+{
+"records": 20,
+"full_sweeps": 7,
+"tests": {
+".claude/hooks/selftest_bash_gate.py": [
+7,
+0,
+99.3
+],
+".claude/hooks/selftest_block_card_when_he_is_away.py": [
+6,
+0,
+93.3
+],
+".claude/hooks/selftest_block_orphan_item_prose.py": [
+6,
+0,
+97.3
+],
+".claude/hooks/selftest_filing_refusal_before_stop.py": [
+6,
+0,
+72.8
+],
+".claude/hooks/selftest_first_line_before_tools.py": [
+6,
+0,
+47.1
+],
+".claude/hooks/selftest_role_result_before_stop.py": [
+7,
+0,
+5.3
+],
+"design/specs/2026-11-17-judge-flaws-not-polish/tickets/case_carried_grades_counted_once.py": [
+7,
+0,
+5.4
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/census_window_accept.py": [
+7,
+0,
+11.1
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/ctx_split_accept.py": [
+7,
+0,
+0.7
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank10_sign_of_life_accept.py": [
+7,
+0,
+1.3
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank1_landing_accept.py": [
+7,
+0,
+1.0
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank3_filled_commands_accept.py": [
+7,
+0,
+5.4
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank5_wake_result_accept.py": [
+7,
+0,
+8.3
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank6_item_packet_accept.py": [
+7,
+0,
+26.8
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank7_long_waits_accept.py": [
+7,
+0,
+146.5
+],
+"src/Fix/Hidden/selftest_hidden.py": [
+8,
+4,
+0.1
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_barrage_p99.py": [
+7,
+0,
+25.1
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py": [
+7,
+0,
+18.0
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blind_cycle1.py": [
+7,
+0,
+21.9
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_carry_static.py": [
+6,
+0,
+0.8
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_census.py": [
+7,
+0,
+13.0
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_clumps.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_into_pit.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_goods_obstacles.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_hook_scope.py": [
+7,
+0,
+3.2
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_journal_jolt.py": [
+7,
+0,
+2.6
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_kernel.py": [
+7,
+0,
+35.1
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_landing_cover_order.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_landing_job_search.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_lint_room.py": [
+5,
+0,
+8.2
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_los_managed.py": [
+7,
+0,
+3.2
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_los_real.py": [
+7,
+0,
+206.9
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_map.py": [
+6,
+0,
+1766.5
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_no_haul_back_for_stack_in_flight.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_pit_fetch.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py": [
+6,
+0,
+508.4
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_runner_advance.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_save_in_air.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_scene_goods_forbidden.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_script.py": [
+7,
+0,
+3.6
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py": [
+7,
+0,
+69.4
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_stage3_scenes.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_stage6_visit1.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_stage6_visit2.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_storage_census.py": [
+7,
+0,
+206.5
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_storeroom_bomb_pit.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_walk_raid.py": [
+7,
+0,
+6.0
+],
+"src/RimMandrake/ExplosiveKnockback/selftest_storeroom_pit_proof.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/Source/SelfTest/selftest_flowworks_kernel_oracle.py": [
+6,
+0,
+2441.0
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_fw_gate_lift.py": [
+7,
+0,
+3.0
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_fw_join_girth.py": [
+7,
+0,
+2.5
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_fw_modern_fit.py": [
+7,
+0,
+26.3
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py": [
+7,
+0,
+135.3
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_fw_vanilla_pictures.py": [
+6,
+0,
+2.9
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_hose_explore.py": [
+7,
+0,
+120.4
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_lava_row.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_liquid_defs_hazards.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_liquid_looks.py": [
+7,
+0,
+1.6
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_pipe_atlas_cell_geometry.py": [
+7,
+0,
+3.8
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_pipe_seat.py": [
+7,
+0,
+10.1
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_player_truths_art.py": [
+7,
+0,
+11.7
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_spike_float32_parity.py": [
+7,
+0,
+24.2
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_water_not_food.py": [
+7,
+0,
+1.7
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_water_terrains_name_liquid.py": [
+7,
+0,
+5.4
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_weir_installed.py": [
+7,
+0,
+385.4
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_weir_looks.py": [
+7,
+0,
+403.8
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_weir_material.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/Tools/selftest_weir_spill_animated.py": [
+7,
+0,
+19.0
+],
+"src/RimMandrake/FlowWorks/art_source/Fountain/selftest_jet.py": [
+7,
+0,
+115.0
+],
+"src/RimMandrake/FlowWorks/art_source/ModernBridge/selftest_modern_bridge_art.py": [
+7,
+0,
+48.6
+],
+"src/RimMandrake/FlowWorks/art_source/SuspensionRedesign/selftest_suspension_redesign.py": [
+7,
+0,
+168.0
+],
+"src/RimMandrake/FlowWorks/model/pipes_at_pits/selftest_heightfn.py": [
+6,
+0,
+4.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_b1_pristine_map.py": [
+7,
+0,
+79.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_b4_jumper_shipped.py": [
+7,
+0,
+1.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_batch_reads.py": [
+7,
+0,
+3.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_big_pit_scene.py": [
+6,
+0,
+2.6
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_blind_reader.py": [
+7,
+0,
+4.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_bridge_args.py": [
+7,
+0,
+11.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_canal_fill_front.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_choose_look_rows.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_climb_proof.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_conservation_roundtrip.py": [
+6,
+0,
+2.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_deep_lake_proof.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_deep_stone_live.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_dig_controls_scene.py": [
+6,
+0,
+1.8
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_dig_finds_budget.py": [
+6,
+0,
+2.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_diptych_host.py": [
+6,
+0,
+2.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_drawbridge_proof.py": [
+7,
+0,
+3.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_drawbridge_shores_scene.py": [
+6,
+0,
+1.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_droid_dig_live.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_every_switch_off_scene.py": [
+1,
+0,
+0.6
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_extension_proof_site_letter.py": [
+6,
+0,
+2.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_extensions.py": [
+6,
+0,
+841.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_falsepass_early.py": [
+7,
+0,
+2.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_falsepass_late.py": [
+7,
+0,
+12.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fetch_scene.py": [
+6,
+0,
+1.8
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fill_in_order.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fill_scenes_dig_first.py": [
+6,
+1,
+2164.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fixture_pit_prison_cleanup.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fixture_proofreach_walker.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py": [
+6,
+0,
+241.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fountain_liquids_scene.py": [
+1,
+0,
+0.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fountain_loop_scene.py": [
+5,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_fw_walks.py": [
+7,
+0,
+66.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_garden_scene.py": [
+6,
+0,
+5.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_geyser_pit_scene.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_geyser_tub_scene.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_glow_tank_live.py": [
+7,
+0,
+3.8
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_gptfw_review_fixes.py": [
+7,
+0,
+2.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_gravel_live.py": [
+7,
+0,
+1.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_gravel_stage.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_hidden_body_sign_scene.py": [
+5,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_hole_prison.py": [
+7,
+0,
+4432.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_hole_prison_driver.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_hole_prison_in_scene_table.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_hose_look_scene.py": [
+7,
+0,
+2.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_human_review.py": [
+7,
+0,
+360.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_ice_scene.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_islands_scene.py": [
+6,
+0,
+1.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_jawa_shallows_proof.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_joint_check.py": [
+7,
+0,
+23.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_level_water.py": [
+6,
+0,
+44.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_lines_proof.py": [
+7,
+0,
+2.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_liquid_checks.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_live_chemfuel_blast.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_live_deck_rope_sides.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_live_proofs_read_the_map.py": [
+4,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_live_session.py": [
+7,
+0,
+69.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_live_sluice_panel_seal.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_mission_fixture_probe.py": [
+7,
+0,
+1.8
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_moat_scene.py": [
+7,
+0,
+34.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_mock_dll_identity.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_modern_fittings_live.py": [
+7,
+0,
+55.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_network_panel_scene.py": [
+5,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_one_network_scene.py": [
+7,
+0,
+1.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_owner_look_regressions.py": [
+6,
+0,
+10.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_owner_review_stage.py": [
+7,
+0,
+9.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pawn_height_scene.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pipe_down_pit_wall_scene.py": [
+6,
+0,
+1.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pipe_levelling_perf_proof.py": [
+7,
+0,
+53.7
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_cover_corpse.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_crowd.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_depth_look_scene.py": [
+1,
+0,
+0.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_escape_live.py": [
+7,
+0,
+1.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_exposure_live.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_look_exit_codes.py": [
+6,
+0,
+0.8
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_melee_reach_live.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_relief_live.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_rescue_live.py": [
+7,
+0,
+1.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_superdeep_walk.py": [
+7,
+0,
+94.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_trap_raid_scene.py": [
+7,
+0,
+3.6
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pit_water_fixes_live.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_player_missions.py": [
+7,
+0,
+3.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_playtest_runner.py": [
+7,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_plot_unroof.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pond_capacity_rule.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pond_pump.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pool_intake_lift_scene.py": [
+5,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pour_spreads_scene.py": [
+5,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_preflight_calm.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_proof_hose.py": [
+7,
+0,
+1257.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_proof_tar_fire_gate.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_propane_pour_sink.py": [
+7,
+0,
+2.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_pump_return_readback.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_raid_finds_its_way_scene.py": [
+5,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_raid_trench.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_rail_walk_live.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_rain_fills_moat_scene.py": [
+5,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_reach_map_proof.py": [
+6,
+0,
+3.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_reel_deployed_scene.py": [
+6,
+0,
+1.6
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_river_site.py": [
+7,
+0,
+2.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_s5_third_draft.py": [
+6,
+0,
+1.5
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_scenarios_map.py": [
+7,
+0,
+609.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_scratch_halts.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_settings_registry.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_sheet_overflow_proof.py": [
+7,
+0,
+5.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_sitting_gaps_proof.py": [
+7,
+0,
+7.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_sluice_live_binding.py": [
+7,
+0,
+1.8
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_source_pays_scene.py": [
+7,
+0,
+242.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_sprinkler_live.py": [
+7,
+0,
+3216.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_static_call_empty_arg.py": [
+7,
+1,
+13.8
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_station_port_live_connects.py": [
+7,
+0,
+98.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_steel_span_pawn_scene.py": [
+1,
+0,
+0.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_suspension_bridge_proof.py": [
+7,
+0,
+2.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_suspension_bridge_reach.py": [
+7,
+0,
+2.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_swale_soaks_scene.py": [
+5,
+1,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_tank_gauges_scene.py": [
+5,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_tar_sheet_fire_live.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_thirst_live.py": [
+7,
+1,
+1170.6
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_trench_cover_proof.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_trench_cover_scene.py": [
+7,
+0,
+1.6
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_trial_site.py": [
+7,
+0,
+4.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_two_liquids_one_network_scene.py": [
+5,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_underpass_reach_live.py": [
+7,
+0,
+1.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_validation_case_names.py": [
+7,
+0,
+1.9
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_wakes_checks.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_walk_gaps_proof.py": [
+7,
+0,
+3.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_walk_map.py": [
+7,
+0,
+2.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_walk_scene.py": [
+7,
+0,
+2.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_wall_faces_proof.py": [
+7,
+0,
+2.1
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_water_looks_proof.py": [
+7,
+0,
+2.2
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_water_one_surface_live.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_water_walks.py": [
+7,
+0,
+30.3
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_wet_sluice_face_scene.py": [
+5,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_work_bar.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/northstar/selftest_works_rebuild_turn_scene.py": [
+1,
+0,
+0.2
+],
+"src/RimMandrake/FlowWorks/selftest_blind_liquid_regressions.py": [
+1,
+0,
+0.2
+],
+"src/RimMandrake/FlowWorks/selftest_bottle_fill_small_pond.py": [
+6,
+0,
+0.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_absolute_deck_descent.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_art_picks_1129.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_belt_fixes_h.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_call_sites.py": [
+6,
+1,
+13.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_cover_breaks.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_deck_strips.py": [
+7,
+0,
+2.7
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_drafted_move_pit.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_art.py": [
+7,
+0,
+4.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_frame.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_pose.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_driver_rows.py": [
+7,
+0,
+112.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_dupe_pickup_reach.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_flat_shadow.py": [
+6,
+0,
+1.6
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_flood_hour_cadence.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_frozen_handover.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_fuel_moat.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_geyser_tub.py": [
+7,
+0,
+10.4
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_gpt_b.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_gpt_batch_a.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_gpt_c.py": [
+6,
+0,
+2.2
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_heavy_jetty_cable.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_hot_wet_terrain.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_humanlike_height.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_humanlike_lifestage_guard.py": [
+5,
+0,
+6.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_jetty_seams.py": [
+7,
+0,
+125.6
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_looks_round.py": [
+6,
+0,
+1.5
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_moat_rim_stabs.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_no_minified_thingsofdef.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_one_water_number.py": [
+7,
+0,
+19.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pawn_own_picture_cut.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pim_garments_uncut.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pipe_pole_art.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py": [
+7,
+0,
+3.4
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pit_floor_ground.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pit_floor_own_ground.py": [
+6,
+0,
+1.6
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pit_relative_terrain.py": [
+6,
+0,
+31.6
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pit_travel_tags.py": [
+7,
+0,
+7.6
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_pond_outlet_fractional.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_proof_readers.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_readout_proof_parity.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_review1022_excavation.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_review1022_liquidnet.py": [
+6,
+0,
+0.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_review1022_sheet.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_review1022_superdeep.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_river_colors.py": [
+7,
+0,
+3.4
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_rivers.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_rope_bridge.py": [
+7,
+0,
+2.3
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_rope_icon.py": [
+7,
+0,
+4.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_salt_break_potable.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_selftest_requests.py": [
+7,
+0,
+99.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_sheet_drown_message.py": [
+6,
+0,
+0.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_spreading_fuel_irrigation.py": [
+6,
+0,
+0.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_suspension_art.py": [
+6,
+0,
+205.8
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_suspension_linked.py": [
+7,
+0,
+9.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_swale.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_swim_copy_one_seven.py": [
+4,
+0,
+0.9
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_tank_drink_recheck.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_tank_shadow.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_timber_bridge.py": [
+7,
+0,
+3.7
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_underliquid_parity.py": [
+6,
+0,
+2.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_unset_bridge_look.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_water_mockup.py": [
+7,
+0,
+37.7
+],
+"src/RimMandrake/FlowWorks/selftest_flowworks_water_target.py": [
+7,
+0,
+27.2
+],
+"src/RimMandrake/FlowWorks/selftest_freeze_big_map.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_heavy_truss_labels.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/FlowWorks/selftest_hose_cr2_detail.py": [
+7,
+0,
+1.9
+],
+"src/RimMandrake/FlowWorks/selftest_hose_fittings.py": [
+7,
+0,
+25.3
+],
+"src/RimMandrake/FlowWorks/selftest_hose_lay_settle.py": [
+7,
+0,
+5.5
+],
+"src/RimMandrake/FlowWorks/selftest_hose_offline.py": [
+7,
+0,
+3.7
+],
+"src/RimMandrake/FlowWorks/selftest_hose_pipe_saddle.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/selftest_hose_port.py": [
+7,
+0,
+13.6
+],
+"src/RimMandrake/FlowWorks/selftest_hose_ports.py": [
+7,
+0,
+17.6
+],
+"src/RimMandrake/FlowWorks/selftest_hose_probe_route.py": [
+7,
+0,
+2.4
+],
+"src/RimMandrake/FlowWorks/selftest_hose_row_verdicts.py": [
+7,
+0,
+1.9
+],
+"src/RimMandrake/FlowWorks/selftest_ladder_climbers_names.py": [
+7,
+0,
+7.6
+],
+"src/RimMandrake/FlowWorks/selftest_liquid_look_tune.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/FlowWorks/selftest_natives_drink_own_water.py": [
+7,
+0,
+43.5
+],
+"src/RimMandrake/FlowWorks/selftest_pause_arg.py": [
+7,
+0,
+14.1
+],
+"src/RimMandrake/FlowWorks/selftest_pipe_girth_half.py": [
+7,
+0,
+2.6
+],
+"src/RimMandrake/FlowWorks/selftest_proof_read_gaps.py": [
+7,
+0,
+3.8
+],
+"src/RimMandrake/FlowWorks/selftest_pump_draw_conserves.py": [
+6,
+0,
+1.8
+],
+"src/RimMandrake/FlowWorks/selftest_pump_south_socket.py": [
+7,
+0,
+237.7
+],
+"src/RimMandrake/FlowWorks/selftest_pump_station_ports.py": [
+7,
+0,
+2.3
+],
+"src/RimMandrake/FlowWorks/selftest_pump_station_ports_compiled.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/selftest_review_map.py": [
+7,
+1,
+194.8
+],
+"src/RimMandrake/FlowWorks/selftest_settings_search.py": [
+6,
+0,
+16.7
+],
+"src/RimMandrake/FlowWorks/selftest_stage3_owed.py": [
+6,
+0,
+12.2
+],
+"src/RimMandrake/FlowWorks/selftest_stage_proof_site.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/FlowWorks/selftest_stock_wrapper_deadline.py": [
+7,
+0,
+3.8
+],
+"src/RimMandrake/FlowWorks/selftest_style_readback.py": [
+6,
+0,
+1.4
+],
+"src/RimMandrake/FlowWorks/selftest_swim_shore_reach.py": [
+6,
+0,
+1916.8
+],
+"src/RimMandrake/FlowWorks/selftest_tank_art_edges.py": [
+7,
+0,
+5.5
+],
+"src/RimMandrake/FlowWorks/selftest_thermostat_subnotch.py": [
+6,
+0,
+2.2
+],
+"src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py": [
+7,
+0,
+8.5
+],
+"src/RimMandrake/GimmeSomeSlack/live_probes/selftest_capture_freshness.py": [
+6,
+0,
+1.9
+],
+"src/RimMandrake/GimmeSomeSlack/live_probes/selftest_gss_reset_all_live.py": [
+2,
+0,
+3.7
+],
+"src/RimMandrake/GimmeSomeSlack/live_probes/selftest_settings_kit_greying_live.py": [
+2,
+0,
+0.4
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gravship_scene_exit.py": [
+7,
+0,
+1.7
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_cords_under_items.py": [
+7,
+0,
+6.4
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_fallen_kink_port.py": [
+1,
+0,
+0.7
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_fixer_row.py": [
+7,
+0,
+1.0
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_flip_fresh.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_hose.py": [
+6,
+0,
+47.6
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_two_alike_short.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_playtest_runner.py": [
+7,
+0,
+2.0
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_proof_leaves.py": [
+6,
+0,
+1.8
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_scenes_gate_rows.py": [
+7,
+0,
+4.9
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_small_scenes.py": [
+7,
+0,
+5.2
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_texpath.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wall_end_rows.py": [
+7,
+0,
+4.4
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py": [
+6,
+0,
+3.7
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_live_stub_joins_probe.py": [
+7,
+0,
+33.4
+],
+"src/RimMandrake/GimmeSomeSlack/northstar/selftest_proof_all.py": [
+7,
+0,
+282.4
+],
+"src/RimMandrake/GimmeSomeSlack/northstar_matrix/selftest.py": [
+7,
+0,
+72.9
+],
+"src/RimMandrake/GimmeSomeSlack/review/selftest_gss_art_manifest_sizes.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/GimmeSomeSlack/review/selftest_second_look.py": [
+7,
+1,
+4.7
+],
+"src/RimMandrake/GimmeSomeSlack/review/selftest_stations_040.py": [
+1,
+0,
+0.7
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_aerial_probe_batch.py": [
+7,
+0,
+8.9
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py": [
+6,
+0,
+1.3
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_dropped_cords_ignore_aerial_master.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_exercises_narrowed.py": [
+6,
+1,
+30.6
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_explode_parse.py": [
+7,
+0,
+13.3
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_fresh_build_inputs.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_junction_necks.py": [
+6,
+0,
+1.9
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_kinetic_sway.py": [
+7,
+0,
+7.9
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_live_end_sweep.py": [
+7,
+0,
+1040.1
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_look_scenes.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_main_thread_textures.py": [
+6,
+0,
+2.5
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_mast_behind_tall_south_picture.py": [
+6,
+0,
+18.4
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_no_ground_wind.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_pole_south_draws_front.py": [
+6,
+0,
+5.8
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_proof_drivers.py": [
+7,
+0,
+5.3
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_restring_proof.py": [
+7,
+0,
+7.8
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_review_leftovers.py": [
+7,
+0,
+9.5
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py": [
+7,
+0,
+54.2
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire.py": [
+7,
+0,
+7.3
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire_binding.py": [
+7,
+0,
+139.2
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_slice_counts_work.py": [
+6,
+0,
+1.9
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_span_ends_on_insulators.py": [
+7,
+0,
+2.8
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_statics_census.py": [
+6,
+0,
+3.6
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_strip_art.py": [
+7,
+0,
+2.2
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_stub_art_census.py": [
+7,
+0,
+10.1
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_switch_light_scene.py": [
+6,
+0,
+1.5
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_wall_lamp_judge_look.py": [
+1,
+0,
+0.3
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_gss_weakclose_guards.py": [
+6,
+0,
+1.6
+],
+"src/RimMandrake/GimmeSomeSlack/selftest_human_review.py": [
+7,
+0,
+4.2
+],
+"src/RimMandrake/GimmeSomeSlack/tools/selftest_stage_pole_sway_matrix.py": [
+7,
+0,
+8.4
+],
+"src/RimMandrake/Graffiti/selftest_full_list_mode.py": [
+5,
+0,
+15.9
+],
+"src/RimMandrake/Graffiti/selftest_gallery_sigil_staging.py": [
+1,
+0,
+0.2
+],
+"src/RimMandrake/Graffiti/selftest_graffiti_fight_giver_site.py": [
+4,
+0,
+0.8
+],
+"src/RimMandrake/Graffiti/selftest_graffiti_fresh_quicktest.py": [
+5,
+0,
+1.2
+],
+"src/RimMandrake/Graffiti/selftest_graffiti_play_zoom.py": [
+5,
+0,
+2.5
+],
+"src/RimMandrake/Graffiti/selftest_graffiti_spree_surprise.py": [
+4,
+0,
+0.9
+],
+"src/RimMandrake/Graffiti/selftest_graffiti_static_args.py": [
+4,
+0,
+0.9
+],
+"src/RimMandrake/Graffiti/selftest_graffiti_v1_live.py": [
+5,
+0,
+9.0
+],
+"src/RimMandrake/Ignition/selftest_ash_storm_burial_pinned.py": [
+5,
+0,
+486.1
+],
+"src/RimMandrake/Ignition/selftest_blast_show_pinned_limits.py": [
+5,
+0,
+75.1
+],
+"src/RimMandrake/Ignition/selftest_compile_includes.py": [
+4,
+0,
+2.9
+],
+"src/RimMandrake/Ignition/selftest_fire_sense_wiring_and_direction.py": [
+5,
+0,
+118.0
+],
+"src/RimMandrake/Ignition/selftest_foam_sprayer_hand_aim.py": [
+5,
+0,
+73.7
+],
+"src/RimMandrake/Ignition/selftest_handoff_census.py": [
+5,
+1,
+5.2
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_any_name.py": [
+4,
+0,
+37.9
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_blind_spots.py": [
+1,
+0,
+20.7
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_burned_ground.py": [
+1,
+0,
+13.2
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_by_name_and_def.py": [
+1,
+0,
+20.6
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_drawn_tinted_lung_flame.py": [
+1,
+0,
+34.7
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_second_stores.py": [
+1,
+0,
+21.4
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_self_and_patches.py": [
+1,
+0,
+30.4
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_stand_down_and_alias.py": [
+1,
+0,
+27.2
+],
+"src/RimMandrake/Ignition/selftest_handoff_census_what_it_does.py": [
+1,
+0,
+26.4
+],
+"src/RimMandrake/Ignition/selftest_ignition.py": [
+6,
+0,
+312.4
+],
+"src/RimMandrake/Ignition/selftest_ignition_range.py": [
+1,
+0,
+2.7
+],
+"src/RimMandrake/Ignition/selftest_ignition_scenes.py": [
+6,
+0,
+20.7
+],
+"src/RimMandrake/Ignition/selftest_ignition_surface.py": [
+5,
+0,
+1.9
+],
+"src/RimMandrake/Ignition/selftest_load_never_reads_biome.py": [
+1,
+0,
+2.4
+],
+"src/RimMandrake/Ignition/selftest_make_test_table.py": [
+6,
+0,
+2.0
+],
+"src/RimMandrake/Ignition/selftest_soot_pawn_span_pinned.py": [
+5,
+0,
+43.1
+],
+"src/RimMandrake/Ignition/selftest_tar_corner_byte_check.py": [
+5,
+0,
+576.9
+],
+"src/RimMandrake/Pyrelands/review/selftest_pyre_review_map.py": [
+7,
+0,
+11.1
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_ash_cover_after_load.py": [
+2,
+0,
+0.8
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_ash_probe.py": [
+7,
+0,
+15.6
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py": [
+7,
+0,
+1137.1
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_burn_front_lanes.py": [
+7,
+0,
+2788.5
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_burn_rain.py": [
+1,
+0,
+2.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_burrow_beats_dash.py": [
+7,
+0,
+4.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_chains_no_retired_ignition_controls.py": [
+4,
+0,
+0.8
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_cinderfall_extinguish.py": [
+4,
+0,
+27.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py": [
+7,
+0,
+5.7
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_crestfeather_own_art.py": [
+7,
+0,
+150.1
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_cut_stays_cut.py": [
+6,
+0,
+11.6
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_defs_offline.py": [
+7,
+0,
+1365.5
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_fire_catches.py": [
+7,
+0,
+175.7
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_fire_ground.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_fire_pace.py": [
+7,
+0,
+1908.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_firefoam_scene.py": [
+7,
+0,
+3.4
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_firehawk_crestfeather.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_firehawk_letter.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_frames_subject.py": [
+7,
+0,
+3.4
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_front_across_wind.py": [
+5,
+0,
+8.4
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_fruit_clear.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py": [
+7,
+0,
+15.0
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py": [
+6,
+0,
+1.0
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_grass_under_ash.py": [
+7,
+0,
+1.6
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_growth_lines.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_handoff_regressions.py": [
+4,
+0,
+0.9
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py": [
+5,
+0,
+13.5
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_letter_words.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_native_plant_spawn.py": [
+5,
+1,
+12.7
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_plant_census_isolation.py": [
+1,
+0,
+0.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_regrow_rates.py": [
+7,
+0,
+3.5
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_roof_wither.py": [
+7,
+0,
+168.0
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_roofed_grass_live.py": [
+7,
+0,
+323.5
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py": [
+2,
+2,
+4.9
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_round6_parts.py": [
+7,
+0,
+3.0
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_scenario_burrower_flees.py": [
+5,
+0,
+8.4
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_scene_controls.py": [
+7,
+0,
+2.4
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_self_contained.py": [
+7,
+0,
+15.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py": [
+6,
+0,
+74.4
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_site.py": [
+7,
+1,
+45.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_smoke_weather_live.py": [
+6,
+0,
+20.5
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_table_commands.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_ten_scenes_parts.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_terrain_union.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_two_readings_regreen_furnace.py": [
+1,
+0,
+0.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py": [
+7,
+0,
+67.9
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_venom_dose.py": [
+7,
+0,
+3.1
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py": [
+7,
+0,
+44.7
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_walk_bed_resume.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_walk_digest.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_walk_shield.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_walk_small.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py": [
+7,
+0,
+164.0
+],
+"src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py": [
+1,
+0,
+1.3
+],
+"src/RimMandrake/Utils/art/selftest_drawn_art_ruled.py": [
+7,
+0,
+160.8
+],
+"src/RimMandrake/Utils/art/selftest_standin_shadowed.py": [
+7,
+0,
+23.8
+],
+"src/RimMandrake/Utils/boundary_check.py": [
+7,
+1,
+22.3
+],
+"src/RimMandrake/Utils/could_not_look_lint.py": [
+7,
+4,
+20.6
+],
+"src/RimMandrake/Utils/failure_counter_lint.py": [
+7,
+0,
+34.0
+],
+"src/RimMandrake/Utils/lint_def_existence.py": [
+7,
+0,
+34.5
+],
+"src/RimMandrake/Utils/modcheck/selftest_compose_only.py": [
+7,
+0,
+0.5
+],
+"src/RimMandrake/Utils/modcheck/selftest_launch_gate.py": [
+7,
+0,
+3.2
+],
+"src/RimMandrake/Utils/modcheck/selftest_restart_onto_list.py": [
+7,
+0,
+0.6
+],
+"src/RimMandrake/Utils/scene_library_mutants.py": [
+6,
+0,
+402.3
+],
+"src/RimMandrake/Utils/selftest_account_actuator_drain.py": [
+7,
+0,
+3.5
+],
+"src/RimMandrake/Utils/selftest_account_end.py": [
+7,
+0,
+17.3
+],
+"src/RimMandrake/Utils/selftest_account_plan.py": [
+7,
+0,
+184.1
+],
+"src/RimMandrake/Utils/selftest_account_plan_double_switch.py": [
+7,
+0,
+32.0
+],
+"src/RimMandrake/Utils/selftest_account_plan_sweep.py": [
+6,
+0,
+256.9
+],
+"src/RimMandrake/Utils/selftest_alpha_biomes_census.py": [
+6,
+0,
+91.8
+],
+"src/RimMandrake/Utils/selftest_biome_twins_retired.py": [
+7,
+0,
+27.8
+],
+"src/RimMandrake/Utils/selftest_boundary_check.py": [
+7,
+1,
+29.2
+],
+"src/RimMandrake/Utils/selftest_bridge_relay.py": [
+7,
+0,
+11.9
+],
+"src/RimMandrake/Utils/selftest_call_deadline_lint.py": [
+7,
+1,
+154.6
+],
+"src/RimMandrake/Utils/selftest_canonical_saves_current.py": [
+7,
+0,
+0.6
+],
+"src/RimMandrake/Utils/selftest_chain_rows_left_table.py": [
+7,
+0,
+2.9
+],
+"src/RimMandrake/Utils/selftest_check_tree_owner.py": [
+7,
+0,
+12.8
+],
+"src/RimMandrake/Utils/selftest_clone_pack.py": [
+7,
+0,
+23.9
+],
+"src/RimMandrake/Utils/selftest_code_review_tagged_commit.py": [
+4,
+0,
+29.2
+],
+"src/RimMandrake/Utils/selftest_crystallize_weekly.py": [
+7,
+0,
+3.8
+],
+"src/RimMandrake/Utils/selftest_defdump_db_tick.py": [
+7,
+0,
+41.9
+],
+"src/RimMandrake/Utils/selftest_deploy_guard_sees_one_seven.py": [
+7,
+0,
+2.6
+],
+"src/RimMandrake/Utils/selftest_door_cgroup.py": [
+2,
+0,
+29.1
+],
+"src/RimMandrake/Utils/selftest_door_reads.py": [
+6,
+0,
+36.9
+],
+"src/RimMandrake/Utils/selftest_door_record_files.py": [
+4,
+0,
+3.6
+],
+"src/RimMandrake/Utils/selftest_door_result_cache.py": [
+2,
+0,
+12.1
+],
+"src/RimMandrake/Utils/selftest_efficiency_readings.py": [
+7,
+0,
+21.3
+],
+"src/RimMandrake/Utils/selftest_enomem_read_retried.py": [
+7,
+0,
+8.3
+],
+"src/RimMandrake/Utils/selftest_exec_bits.py": [
+7,
+0,
+1.6
+],
+"src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py": [
+7,
+0,
+217.0
+],
+"src/RimMandrake/Utils/selftest_explosiveknockback_lint.py": [
+7,
+0,
+375.2
+],
+"src/RimMandrake/Utils/selftest_failure_counter_lint.py": [
+7,
+0,
+43.4
+],
+"src/RimMandrake/Utils/selftest_fauna_normalization.py": [
+7,
+0,
+2.9
+],
+"src/RimMandrake/Utils/selftest_finish.py": [
+7,
+0,
+2.9
+],
+"src/RimMandrake/Utils/selftest_flight_frames.py": [
+7,
+0,
+5.4
+],
+"src/RimMandrake/Utils/selftest_flowworks_pond_film.py": [
+6,
+0,
+1.1
+],
+"src/RimMandrake/Utils/selftest_flowworks_sheet.py": [
+7,
+0,
+3524.4
+],
+"src/RimMandrake/Utils/selftest_flowworks_source_patterns.py": [
+7,
+0,
+26.0
+],
+"src/RimMandrake/Utils/selftest_flowworks_stock.py": [
+6,
+1,
+4436.9
+],
+"src/RimMandrake/Utils/selftest_flowworks_trench_cover.py": [
+5,
+0,
+1046.7
+],
+"src/RimMandrake/Utils/selftest_follow_through.py": [
+7,
+0,
+10.4
+],
+"src/RimMandrake/Utils/selftest_free_game_stopped.py": [
+7,
+0,
+26.7
+],
+"src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py": [
+2,
+0,
+14.0
+],
+"src/RimMandrake/Utils/selftest_fuelsnows_name_cull.py": [
+6,
+0,
+80.8
+],
+"src/RimMandrake/Utils/selftest_game_defs.py": [
+6,
+0,
+86.4
+],
+"src/RimMandrake/Utils/selftest_game_version_guard.py": [
+7,
+0,
+257.9
+],
+"src/RimMandrake/Utils/selftest_game_watch_tick.py": [
+7,
+0,
+27.1
+],
+"src/RimMandrake/Utils/selftest_game_watcher.py": [
+7,
+0,
+3.4
+],
+"src/RimMandrake/Utils/selftest_gimmesomeslack.py": [
+5,
+0,
+2707.4
+],
+"src/RimMandrake/Utils/selftest_graffiti_fresh_repairs.py": [
+4,
+0,
+1.1
+],
+"src/RimMandrake/Utils/selftest_graffiti_fuzz.py": [
+5,
+0,
+263.2
+],
+"src/RimMandrake/Utils/selftest_graffiti_lint.py": [
+5,
+0,
+179.2
+],
+"src/RimMandrake/Utils/selftest_graffiti_message_counters.py": [
+4,
+0,
+0.6
+],
+"src/RimMandrake/Utils/selftest_graffiti_message_gates.py": [
+4,
+0,
+0.9
+],
+"src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py": [
+5,
+0,
+60.3
+],
+"src/RimMandrake/Utils/selftest_graffiti_sigil_mats_thread.py": [
+4,
+0,
+0.6
+],
+"src/RimMandrake/Utils/selftest_graffiti_site_settings.py": [
+4,
+0,
+0.7
+],
+"src/RimMandrake/Utils/selftest_graffiti_ugliness.py": [
+5,
+0,
+217.0
+],
+"src/RimMandrake/Utils/selftest_graffiti_weather.py": [
+5,
+0,
+193.4
+],
+"src/RimMandrake/Utils/selftest_guiding_prose.py": [
+7,
+0,
+237.4
+],
+"src/RimMandrake/Utils/selftest_handoff_pick_by_add.py": [
+7,
+0,
+1.3
+],
+"src/RimMandrake/Utils/selftest_install_wt_seat_profiles.py": [
+7,
+0,
+26.5
+],
+"src/RimMandrake/Utils/selftest_judge_start_keeps_pass.py": [
+7,
+0,
+66.6
+],
+"src/RimMandrake/Utils/selftest_land.py": [
+7,
+0,
+44.9
+],
+"src/RimMandrake/Utils/selftest_land_door.py": [
+7,
+0,
+12.1
+],
+"src/RimMandrake/Utils/selftest_launch_fleet_tiles.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/Utils/selftest_launch_permissions.py": [
+6,
+0,
+52.6
+],
+"src/RimMandrake/Utils/selftest_loader_version_follows_reference.py": [
+7,
+0,
+10.0
+],
+"src/RimMandrake/Utils/selftest_log_route.py": [
+7,
+0,
+9.2
+],
+"src/RimMandrake/Utils/selftest_look_changed_labels.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/Utils/selftest_look_notes.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/Utils/selftest_maturation_convergence.py": [
+7,
+0,
+14.7
+],
+"src/RimMandrake/Utils/selftest_maturation_convergence_asks.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/Utils/selftest_maturation_nonmod.py": [
+7,
+0,
+8.6
+],
+"src/RimMandrake/Utils/selftest_maturation_restricted.py": [
+7,
+0,
+94.9
+],
+"src/RimMandrake/Utils/selftest_maturation_trend.py": [
+7,
+0,
+6.0
+],
+"src/RimMandrake/Utils/selftest_modlist_order_lint.py": [
+7,
+0,
+6.7
+],
+"src/RimMandrake/Utils/selftest_modsconfig_from_save.py": [
+7,
+0,
+6.1
+],
+"src/RimMandrake/Utils/selftest_modset_about_enomem.py": [
+7,
+0,
+5.8
+],
+"src/RimMandrake/Utils/selftest_modset_stale_swap_marker.py": [
+7,
+0,
+19.1
+],
+"src/RimMandrake/Utils/selftest_one_path_seam.py": [
+7,
+0,
+21.6
+],
+"src/RimMandrake/Utils/selftest_open_front.py": [
+6,
+0,
+6.5
+],
+"src/RimMandrake/Utils/selftest_owner_one_view.py": [
+7,
+0,
+32.4
+],
+"src/RimMandrake/Utils/selftest_pages_index.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/Utils/selftest_polish_door.py": [
+7,
+0,
+5.4
+],
+"src/RimMandrake/Utils/selftest_pool_floor.py": [
+6,
+0,
+5.3
+],
+"src/RimMandrake/Utils/selftest_positive_steps_one_source.py": [
+7,
+0,
+1.7
+],
+"src/RimMandrake/Utils/selftest_pre_design_concepts.py": [
+7,
+0,
+46.9
+],
+"src/RimMandrake/Utils/selftest_progress_guard.py": [
+7,
+0,
+321.8
+],
+"src/RimMandrake/Utils/selftest_proof_restore_check.py": [
+7,
+1,
+184.1
+],
+"src/RimMandrake/Utils/selftest_publish_control_first_read.py": [
+7,
+0,
+13.8
+],
+"src/RimMandrake/Utils/selftest_publish_delta.py": [
+6,
+0,
+222.7
+],
+"src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py": [
+7,
+0,
+75.5
+],
+"src/RimMandrake/Utils/selftest_publish_job.py": [
+7,
+0,
+87.0
+],
+"src/RimMandrake/Utils/selftest_publish_one_setting_selects_few.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/Utils/selftest_publish_small_lane.py": [
+7,
+0,
+85.2
+],
+"src/RimMandrake/Utils/selftest_publish_view_paths.py": [
+7,
+0,
+0.5
+],
+"src/RimMandrake/Utils/selftest_pyrelands_allowlist_postfix.py": [
+7,
+0,
+11.6
+],
+"src/RimMandrake/Utils/selftest_pyrelands_burn_cost.py": [
+7,
+0,
+1.8
+],
+"src/RimMandrake/Utils/selftest_pyrelands_fuzz.py": [
+7,
+0,
+193.4
+],
+"src/RimMandrake/Utils/selftest_pyrelands_lint.py": [
+7,
+0,
+297.9
+],
+"src/RimMandrake/Utils/selftest_pyrelands_track_contrast.py": [
+6,
+0,
+3.3
+],
+"src/RimMandrake/Utils/selftest_reviewer_not_author.py": [
+7,
+0,
+8.2
+],
+"src/RimMandrake/Utils/selftest_rimbridge_game_starts_both_exes.py": [
+7,
+0,
+14.1
+],
+"src/RimMandrake/Utils/selftest_rmpaths.py": [
+7,
+0,
+10.5
+],
+"src/RimMandrake/Utils/selftest_scene_compare.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/Utils/selftest_scene_conversion.py": [
+7,
+0,
+12.4
+],
+"src/RimMandrake/Utils/selftest_scene_identity_ignores_ledger.py": [
+7,
+0,
+6.8
+],
+"src/RimMandrake/Utils/selftest_scene_library.py": [
+6,
+0,
+42.2
+],
+"src/RimMandrake/Utils/selftest_scene_library_no_litter.py": [
+7,
+0,
+48.0
+],
+"src/RimMandrake/Utils/selftest_scene_lock_with_owner.py": [
+7,
+0,
+2.9
+],
+"src/RimMandrake/Utils/selftest_scene_mutants.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/Utils/selftest_scene_range.py": [
+1,
+0,
+1.2
+],
+"src/RimMandrake/Utils/selftest_scene_repeats.py": [
+7,
+0,
+0.6
+],
+"src/RimMandrake/Utils/selftest_scene_stage_station.py": [
+7,
+0,
+6.6
+],
+"src/RimMandrake/Utils/selftest_scratch_reap_lock_wait.py": [
+7,
+0,
+102.1
+],
+"src/RimMandrake/Utils/selftest_scratch_reap_repack_age.py": [
+7,
+0,
+3.0
+],
+"src/RimMandrake/Utils/selftest_scratch_reap_runner_tmp.py": [
+7,
+0,
+1.6
+],
+"src/RimMandrake/Utils/selftest_scratch_reap_unit_priority.py": [
+7,
+0,
+0.7
+],
+"src/RimMandrake/Utils/selftest_screenshot_timeout_names_render_state.py": [
+3,
+0,
+0.4
+],
+"src/RimMandrake/Utils/selftest_seat_model_from_store.py": [
+2,
+1,
+43.2
+],
+"src/RimMandrake/Utils/selftest_seat_sync_head_moved_under_carry.py": [
+7,
+0,
+5.4
+],
+"src/RimMandrake/Utils/selftest_second_game_sites.py": [
+7,
+0,
+125.3
+],
+"src/RimMandrake/Utils/selftest_settings_screens.py": [
+7,
+0,
+18.8
+],
+"src/RimMandrake/Utils/selftest_shared_lists.py": [
+7,
+0,
+7.4
+],
+"src/RimMandrake/Utils/selftest_source_escapes.py": [
+7,
+0,
+30.9
+],
+"src/RimMandrake/Utils/selftest_stage_map_terrain.py": [
+7,
+0,
+2.1
+],
+"src/RimMandrake/Utils/selftest_static_game_state.py": [
+7,
+0,
+4.0
+],
+"src/RimMandrake/Utils/selftest_steve_visit_feed.py": [
+7,
+0,
+108.8
+],
+"src/RimMandrake/Utils/selftest_test_budgets.py": [
+7,
+0,
+233.0
+],
+"src/RimMandrake/Utils/selftest_test_camera.py": [
+4,
+0,
+9.1
+],
+"src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py": [
+7,
+0,
+122.7
+],
+"src/RimMandrake/Utils/selftest_tick_sweep.py": [
+6,
+0,
+148.4
+],
+"src/RimMandrake/Utils/selftest_time_budget_lint.py": [
+7,
+2,
+53.7
+],
+"src/RimMandrake/Utils/selftest_treecheck_kept.py": [
+7,
+0,
+28.0
+],
+"src/RimMandrake/Utils/selftest_treecheck_slots.py": [
+6,
+0,
+441.8
+],
+"src/RimMandrake/Utils/selftest_unreadable_fallbacks.py": [
+7,
+0,
+5.8
+],
+"src/RimMandrake/Utils/selftest_verified_pointer_data_follows_code.py": [
+3,
+0,
+1.2
+],
+"src/RimMandrake/Utils/selftest_verified_pointer_overlay.py": [
+2,
+0,
+8.9
+],
+"src/RimMandrake/Utils/selftest_waitalive.py": [
+7,
+0,
+188.8
+],
+"src/RimMandrake/Utils/selftest_walk_order.py": [
+1,
+0,
+0.8
+],
+"src/RimMandrake/Utils/selftest_weekly_reds.py": [
+5,
+0,
+2.9
+],
+"src/RimMandrake/Utils/testq/selftest_ask_lane.py": [
+7,
+0,
+6.9
+],
+"src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py": [
+6,
+0,
+166.4
+],
+"src/RimMandrake/Utils/testq/selftest_guard_relation.py": [
+7,
+0,
+29.1
+],
+"src/RimMandrake/Utils/testq/selftest_idle_stop.py": [
+7,
+0,
+47.0
+],
+"src/RimMandrake/Utils/testq/selftest_stage6_checks.py": [
+7,
+1,
+62.8
+],
+"src/RimMandrake/Utils/testq/selftest_steve_lane_sweep.py": [
+7,
+0,
+286.1
+],
+"src/RimMandrake/Utils/testq/selftest_testq_host_switch.py": [
+6,
+0,
+82.8
+],
+"src/RimMandrake/Utils/time_budget_lint.py": [
+7,
+2,
+38.8
+],
+"src/RimMandrake/bridgetools/selftest_bridge_hooks.py": [
+7,
+0,
+101.3
+],
+"src/RimMandrake/bridgetools/selftest_flight_scene_window.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/bridgetools/selftest_prove_stage_map_rows.py": [
+7,
+0,
+0.7
+],
+"src/RimMandrake/bridgetools/selftest_stage_stations.py": [
+7,
+0,
+0.7
+],
+"src/RimMandrake/bridgetools/selftest_tool_names_unique.py": [
+3,
+0,
+1.0
+],
+"src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py": [
+6,
+0,
+77.5
+],
+"src/RimMandrake/rimflow/acceptance/exam_retake_map_accept.py": [
+7,
+0,
+7.1
+],
+"src/RimMandrake/rimflow/acceptance/gate_previews_accept.py": [
+7,
+0,
+24.5
+],
+"src/RimMandrake/rimflow/acceptance/guard_certificate_binds_offline_bars_accept.py": [
+7,
+0,
+4.0
+],
+"src/RimMandrake/rimflow/acceptance/guard_certificate_missing_file_accept.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/acceptance/guard_certificate_resume_accept.py": [
+7,
+0,
+2.8
+],
+"src/RimMandrake/rimflow/acceptance/guard_judge_certificate_accept.py": [
+7,
+0,
+8.2
+],
+"src/RimMandrake/rimflow/acceptance/guard_pilot_launch_live_run_accept.py": [
+7,
+0,
+3.0
+],
+"src/RimMandrake/rimflow/acceptance/lint_reads_dispatch_trio_breaks_accept.py": [
+7,
+0,
+4.3
+],
+"src/RimMandrake/rimflow/acceptance/lint_reads_failed_before_breaks_accept.py": [
+7,
+0,
+3.1
+],
+"src/RimMandrake/rimflow/acceptance/lint_reads_promise_breaks_accept.py": [
+7,
+0,
+8.2
+],
+"src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py": [
+7,
+0,
+11.4
+],
+"src/RimMandrake/rimflow/acceptance/sealed_dispatch_test_repairs_accept.py": [
+7,
+0,
+9.6
+],
+"src/RimMandrake/rimflow/acceptance/selftest_lint_reads_promise_breaks.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/rimflow/acceptance/step1_outcome_check_accept.py": [
+7,
+0,
+3.4
+],
+"src/RimMandrake/rimflow/acceptance/step2_list_lane_accept.py": [
+7,
+0,
+3.4
+],
+"src/RimMandrake/rimflow/acceptance/step3_one_view_accept.py": [
+7,
+0,
+0.5
+],
+"src/RimMandrake/rimflow/acceptance/step3b_stage_view_accept.py": [
+7,
+0,
+0.4
+],
+"src/RimMandrake/rimflow/acceptance/step4_shape_accept.py": [
+7,
+0,
+0.5
+],
+"src/RimMandrake/rimflow/acceptance/step5_follow_through_accept.py": [
+7,
+0,
+0.5
+],
+"src/RimMandrake/rimflow/acceptance/wake_his_words_accept.py": [
+7,
+0,
+61.0
+],
+"src/RimMandrake/rimflow/scene_size_tree_check.py": [
+7,
+0,
+12.0
+],
+"src/RimMandrake/rimflow/selftest_accept_bundle_route.py": [
+4,
+0,
+2.8
+],
+"src/RimMandrake/rimflow/selftest_accept_climb_route.py": [
+4,
+0,
+13.7
+],
+"src/RimMandrake/rimflow/selftest_accept_clone_return.py": [
+3,
+0,
+6.0
+],
+"src/RimMandrake/rimflow/selftest_accept_closed_dependency.py": [
+4,
+0,
+258.2
+],
+"src/RimMandrake/rimflow/selftest_accept_demand_line.py": [
+4,
+0,
+7.1
+],
+"src/RimMandrake/rimflow/selftest_accept_first_touch_conductor.py": [
+3,
+0,
+0.3
+],
+"src/RimMandrake/rimflow/selftest_accept_job_result.py": [
+4,
+0,
+7.1
+],
+"src/RimMandrake/rimflow/selftest_accept_mod_live_count.py": [
+2,
+0,
+26.6
+],
+"src/RimMandrake/rimflow/selftest_accept_records_stand_alone.py": [
+4,
+0,
+9.3
+],
+"src/RimMandrake/rimflow/selftest_accept_route_down.py": [
+4,
+0,
+19.8
+],
+"src/RimMandrake/rimflow/selftest_accept_route_journal.py": [
+4,
+0,
+30.1
+],
+"src/RimMandrake/rimflow/selftest_accept_router_model.py": [
+4,
+0,
+4.8
+],
+"src/RimMandrake/rimflow/selftest_accept_router_plan_gemini_first.py": [
+4,
+0,
+8.9
+],
+"src/RimMandrake/rimflow/selftest_accept_router_plan_read_waits_for_gemini.py": [
+3,
+0,
+10.1
+],
+"src/RimMandrake/rimflow/selftest_accept_step_three.py": [
+4,
+0,
+3.1
+],
+"src/RimMandrake/rimflow/selftest_accept_tweak_no_reader.py": [
+3,
+0,
+8.5
+],
+"src/RimMandrake/rimflow/selftest_accept_tweak_readers.py": [
+4,
+0,
+15.9
+],
+"src/RimMandrake/rimflow/selftest_accept_x_of_y_mark.py": [
+3,
+0,
+0.7
+],
+"src/RimMandrake/rimflow/selftest_account_kill_carry_on.py": [
+7,
+0,
+38.4
+],
+"src/RimMandrake/rimflow/selftest_answer_first.py": [
+7,
+0,
+12.6
+],
+"src/RimMandrake/rimflow/selftest_answered_asks.py": [
+7,
+0,
+6.9
+],
+"src/RimMandrake/rimflow/selftest_art_calibration.py": [
+7,
+0,
+2.3
+],
+"src/RimMandrake/rimflow/selftest_art_first_pass_calibration.py": [
+7,
+0,
+17.3
+],
+"src/RimMandrake/rimflow/selftest_art_passes_game_pause.py": [
+7,
+0,
+95.4
+],
+"src/RimMandrake/rimflow/selftest_art_walk_look_calibration.py": [
+6,
+0,
+57.9
+],
+"src/RimMandrake/rimflow/selftest_asks_on_empty_game.py": [
+7,
+0,
+9.3
+],
+"src/RimMandrake/rimflow/selftest_bar_rule_tuning_numbers.py": [
+7,
+0,
+5.2
+],
+"src/RimMandrake/rimflow/selftest_bench_word_prose.py": [
+6,
+0,
+65.9
+],
+"src/RimMandrake/rimflow/selftest_blind_one_round.py": [
+7,
+0,
+4.5
+],
+"src/RimMandrake/rimflow/selftest_blind_readers_fix.py": [
+7,
+0,
+6.3
+],
+"src/RimMandrake/rimflow/selftest_brief_commands.py": [
+7,
+0,
+6.3
+],
+"src/RimMandrake/rimflow/selftest_brief_text.py": [
+7,
+0,
+6.2
+],
+"src/RimMandrake/rimflow/selftest_build_id_reads_once.py": [
+6,
+0,
+73.0
+],
+"src/RimMandrake/rimflow/selftest_build_match.py": [
+7,
+0,
+186.9
+],
+"src/RimMandrake/rimflow/selftest_builder_stalled_steward_key.py": [
+5,
+0,
+9.7
+],
+"src/RimMandrake/rimflow/selftest_calibration_rows_current.py": [
+7,
+0,
+13.5
+],
+"src/RimMandrake/rimflow/selftest_cap_stop_resume_blind.py": [
+7,
+0,
+16.9
+],
+"src/RimMandrake/rimflow/selftest_card_brief_spend.py": [
+7,
+0,
+0.7
+],
+"src/RimMandrake/rimflow/selftest_card_capture.py": [
+7,
+0,
+28.8
+],
+"src/RimMandrake/rimflow/selftest_card_capture_reads.py": [
+7,
+0,
+0.5
+],
+"src/RimMandrake/rimflow/selftest_ceiling_raise.py": [
+7,
+0,
+35.6
+],
+"src/RimMandrake/rimflow/selftest_cert_rerun_at_tick_code.py": [
+1,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_certificate_reads_suffix.py": [
+1,
+0,
+0.2
+],
+"src/RimMandrake/rimflow/selftest_certificate_stamps_production.py": [
+6,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_check_once.py": [
+7,
+0,
+64.4
+],
+"src/RimMandrake/rimflow/selftest_check_rows_carry_time.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_climb_for_stuck_runs.py": [
+4,
+0,
+6.1
+],
+"src/RimMandrake/rimflow/selftest_clone_return.py": [
+3,
+0,
+3.7
+],
+"src/RimMandrake/rimflow/selftest_close_check.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_close_fix_sees_whole_refusal.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/rimflow/selftest_close_remainder.py": [
+6,
+0,
+170.9
+],
+"src/RimMandrake/rimflow/selftest_close_repaired_in_run.py": [
+7,
+0,
+3.9
+],
+"src/RimMandrake/rimflow/selftest_closed_dependency.py": [
+4,
+0,
+0.8
+],
+"src/RimMandrake/rimflow/selftest_codex_host.py": [
+7,
+0,
+2.6
+],
+"src/RimMandrake/rimflow/selftest_codex_host_outcome_hold.py": [
+7,
+0,
+24.6
+],
+"src/RimMandrake/rimflow/selftest_codex_lane.py": [
+7,
+0,
+67.0
+],
+"src/RimMandrake/rimflow/selftest_codex_order_waits_moves.py": [
+7,
+0,
+5.3
+],
+"src/RimMandrake/rimflow/selftest_codex_review_fixes.py": [
+7,
+0,
+36.1
+],
+"src/RimMandrake/rimflow/selftest_conductor_acts.py": [
+7,
+0,
+31.5
+],
+"src/RimMandrake/rimflow/selftest_conductor_assert.py": [
+1,
+0,
+2.7
+],
+"src/RimMandrake/rimflow/selftest_conductor_authority.py": [
+7,
+0,
+334.9
+],
+"src/RimMandrake/rimflow/selftest_conductor_cards.py": [
+7,
+0,
+0.4
+],
+"src/RimMandrake/rimflow/selftest_conductor_jobs.py": [
+7,
+0,
+17.9
+],
+"src/RimMandrake/rimflow/selftest_conductor_quiet_restart.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_conductor_stops.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_continuation_progress.py": [
+6,
+0,
+108.6
+],
+"src/RimMandrake/rimflow/selftest_control.py": [
+7,
+0,
+499.1
+],
+"src/RimMandrake/rimflow/selftest_control_acts_export.py": [
+7,
+0,
+45.2
+],
+"src/RimMandrake/rimflow/selftest_control_copy.py": [
+7,
+0,
+10.4
+],
+"src/RimMandrake/rimflow/selftest_control_settings.py": [
+7,
+0,
+320.8
+],
+"src/RimMandrake/rimflow/selftest_conversion_owed.py": [
+7,
+0,
+2.7
+],
+"src/RimMandrake/rimflow/selftest_coverage_calibration.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_coverage_delta.py": [
+7,
+0,
+4.5
+],
+"src/RimMandrake/rimflow/selftest_coverage_judge.py": [
+7,
+0,
+4.6
+],
+"src/RimMandrake/rimflow/selftest_coverage_judge_loop.py": [
+7,
+0,
+6.1
+],
+"src/RimMandrake/rimflow/selftest_coverage_judge_reads_only.py": [
+7,
+0,
+0.7
+],
+"src/RimMandrake/rimflow/selftest_coverage_refusal_record.py": [
+7,
+0,
+4.5
+],
+"src/RimMandrake/rimflow/selftest_coverage_signoff.py": [
+7,
+0,
+3.0
+],
+"src/RimMandrake/rimflow/selftest_cut_fetch.py": [
+6,
+0,
+72.6
+],
+"src/RimMandrake/rimflow/selftest_dead_ticket_drop.py": [
+7,
+0,
+8.8
+],
+"src/RimMandrake/rimflow/selftest_declaration_check.py": [
+7,
+0,
+40.9
+],
+"src/RimMandrake/rimflow/selftest_demand_line.py": [
+4,
+0,
+11.8
+],
+"src/RimMandrake/rimflow/selftest_deploy_small_list.py": [
+7,
+0,
+22.1
+],
+"src/RimMandrake/rimflow/selftest_designer_closed_item_source.py": [
+7,
+0,
+0.7
+],
+"src/RimMandrake/rimflow/selftest_designer_first_version_rules.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_designer_mend.py": [
+7,
+0,
+5.6
+],
+"src/RimMandrake/rimflow/selftest_designer_old_rulings.py": [
+7,
+0,
+11.2
+],
+"src/RimMandrake/rimflow/selftest_designer_owner_elsewhere.py": [
+7,
+0,
+10.6
+],
+"src/RimMandrake/rimflow/selftest_designer_review_findings.py": [
+7,
+0,
+27.5
+],
+"src/RimMandrake/rimflow/selftest_designer_stage.py": [
+6,
+0,
+174.1
+],
+"src/RimMandrake/rimflow/selftest_designer_stage_land.py": [
+7,
+0,
+53.2
+],
+"src/RimMandrake/rimflow/selftest_designer_stage_reads.py": [
+7,
+0,
+3.2
+],
+"src/RimMandrake/rimflow/selftest_detached_end_record.py": [
+4,
+0,
+58.2
+],
+"src/RimMandrake/rimflow/selftest_detached_game_env.py": [
+7,
+0,
+4.6
+],
+"src/RimMandrake/rimflow/selftest_detached_helper.py": [
+6,
+0,
+412.1
+],
+"src/RimMandrake/rimflow/selftest_detached_load_hold.py": [
+6,
+0,
+147.6
+],
+"src/RimMandrake/rimflow/selftest_detached_reap.py": [
+7,
+0,
+102.8
+],
+"src/RimMandrake/rimflow/selftest_detached_wake.py": [
+7,
+0,
+44.4
+],
+"src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py": [
+7,
+0,
+52.1
+],
+"src/RimMandrake/rimflow/selftest_dispatch_driver_place_and_moot_repair.py": [
+1,
+0,
+1.8
+],
+"src/RimMandrake/rimflow/selftest_dispatch_filed_lane_hold.py": [
+1,
+0,
+0.8
+],
+"src/RimMandrake/rimflow/selftest_dispatch_game_item_prose.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_dispatch_pilot_holder.py": [
+6,
+0,
+165.1
+],
+"src/RimMandrake/rimflow/selftest_dispatch_road_back_hold.py": [
+7,
+0,
+25.8
+],
+"src/RimMandrake/rimflow/selftest_dispatch_two_games.py": [
+6,
+0,
+76.4
+],
+"src/RimMandrake/rimflow/selftest_early_look.py": [
+7,
+0,
+4.0
+],
+"src/RimMandrake/rimflow/selftest_easy_spot_stop_reaches_run.py": [
+7,
+0,
+35.4
+],
+"src/RimMandrake/rimflow/selftest_effort_ladder.py": [
+6,
+0,
+54.6
+],
+"src/RimMandrake/rimflow/selftest_end_receipt_off_result.py": [
+7,
+0,
+14.7
+],
+"src/RimMandrake/rimflow/selftest_entrypoint_inventory.py": [
+6,
+0,
+89.0
+],
+"src/RimMandrake/rimflow/selftest_evidence_gate_retired.py": [
+4,
+0,
+0.2
+],
+"src/RimMandrake/rimflow/selftest_exit_reasons_shown.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/rimflow/selftest_failed_before_reads.py": [
+7,
+0,
+1.7
+],
+"src/RimMandrake/rimflow/selftest_failure_class.py": [
+7,
+0,
+1.6
+],
+"src/RimMandrake/rimflow/selftest_fast_add.py": [
+7,
+0,
+7.7
+],
+"src/RimMandrake/rimflow/selftest_file_order.py": [
+7,
+0,
+68.6
+],
+"src/RimMandrake/rimflow/selftest_filing_gate.py": [
+6,
+0,
+229.4
+],
+"src/RimMandrake/rimflow/selftest_fixer_rule.py": [
+7,
+0,
+1.0
+],
+"src/RimMandrake/rimflow/selftest_footer_prose.py": [
+7,
+0,
+8.1
+],
+"src/RimMandrake/rimflow/selftest_fresh_judge_beside_game.py": [
+7,
+0,
+3.1
+],
+"src/RimMandrake/rimflow/selftest_fresh_read_beside.py": [
+7,
+0,
+38.4
+],
+"src/RimMandrake/rimflow/selftest_fresh_reader.py": [
+7,
+0,
+5.8
+],
+"src/RimMandrake/rimflow/selftest_game_deploy_unit.py": [
+6,
+0,
+42.6
+],
+"src/RimMandrake/rimflow/selftest_game_hold_split_install.py": [
+7,
+0,
+15.2
+],
+"src/RimMandrake/rimflow/selftest_game_lock.py": [
+7,
+0,
+134.3
+],
+"src/RimMandrake/rimflow/selftest_game_names.py": [
+7,
+0,
+16.2
+],
+"src/RimMandrake/rimflow/selftest_game_names_prose.py": [
+7,
+0,
+1.9
+],
+"src/RimMandrake/rimflow/selftest_gemini_lane.py": [
+7,
+0,
+134.5
+],
+"src/RimMandrake/rimflow/selftest_gemini_scan_census.py": [
+7,
+0,
+10.1
+],
+"src/RimMandrake/rimflow/selftest_gemini_worker.py": [
+7,
+0,
+201.2
+],
+"src/RimMandrake/rimflow/selftest_handoff_record.py": [
+5,
+0,
+18.4
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_bundle.py": [
+5,
+0,
+11.6
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_clone.py": [
+5,
+0,
+3.4
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_close.py": [
+5,
+0,
+16.4
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_close_dispatch.py": [
+4,
+0,
+60.0
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_incident.py": [
+5,
+0,
+5.0
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_settled.py": [
+5,
+0,
+7.6
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_shape.py": [
+5,
+0,
+20.7
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_writers.py": [
+4,
+0,
+320.4
+],
+"src/RimMandrake/rimflow/selftest_his_word_build_match.py": [
+7,
+0,
+55.7
+],
+"src/RimMandrake/rimflow/selftest_holder_live_brief.py": [
+7,
+0,
+5.3
+],
+"src/RimMandrake/rimflow/selftest_holder_resume.py": [
+7,
+0,
+6.5
+],
+"src/RimMandrake/rimflow/selftest_host_work_switch.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_idle_assets_check.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_idle_room_gate_agreement.py": [
+7,
+0,
+34.7
+],
+"src/RimMandrake/rimflow/selftest_incident_clerk.py": [
+7,
+0,
+2.1
+],
+"src/RimMandrake/rimflow/selftest_incident_news.py": [
+7,
+0,
+4.3
+],
+"src/RimMandrake/rimflow/selftest_item_packet.py": [
+7,
+0,
+37.3
+],
+"src/RimMandrake/rimflow/selftest_job_result.py": [
+4,
+0,
+29.2
+],
+"src/RimMandrake/rimflow/selftest_job_title.py": [
+7,
+0,
+42.0
+],
+"src/RimMandrake/rimflow/selftest_joint_walk.py": [
+7,
+0,
+19.6
+],
+"src/RimMandrake/rimflow/selftest_judge_authority.py": [
+4,
+0,
+18.0
+],
+"src/RimMandrake/rimflow/selftest_judge_calibration.py": [
+7,
+0,
+8.5
+],
+"src/RimMandrake/rimflow/selftest_judge_card_answers.py": [
+7,
+0,
+8.5
+],
+"src/RimMandrake/rimflow/selftest_judge_deploy_reads_holds.py": [
+1,
+0,
+0.3
+],
+"src/RimMandrake/rimflow/selftest_judge_gates_designer_close.py": [
+7,
+0,
+13.7
+],
+"src/RimMandrake/rimflow/selftest_kind_bundles.py": [
+7,
+0,
+5.9
+],
+"src/RimMandrake/rimflow/selftest_lane_sweep.py": [
+7,
+0,
+1625.7
+],
+"src/RimMandrake/rimflow/selftest_later_stage_exit.py": [
+4,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_launch_checks.py": [
+7,
+0,
+9.5
+],
+"src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py": [
+7,
+0,
+63.1
+],
+"src/RimMandrake/rimflow/selftest_lease.py": [
+6,
+0,
+148.9
+],
+"src/RimMandrake/rimflow/selftest_ledger_landing.py": [
+7,
+0,
+56.5
+],
+"src/RimMandrake/rimflow/selftest_left_open_continue.py": [
+7,
+0,
+122.0
+],
+"src/RimMandrake/rimflow/selftest_list_dispatch.py": [
+6,
+0,
+99.6
+],
+"src/RimMandrake/rimflow/selftest_list_dispatch_alarm_stop_clear.py": [
+4,
+0,
+8.7
+],
+"src/RimMandrake/rimflow/selftest_list_dispatch_close_after_clear.py": [
+4,
+0,
+8.4
+],
+"src/RimMandrake/rimflow/selftest_list_effect.py": [
+7,
+0,
+128.3
+],
+"src/RimMandrake/rimflow/selftest_list_home.py": [
+7,
+0,
+37.7
+],
+"src/RimMandrake/rimflow/selftest_list_pipeline.py": [
+7,
+0,
+3.8
+],
+"src/RimMandrake/rimflow/selftest_list_shape.py": [
+6,
+0,
+231.2
+],
+"src/RimMandrake/rimflow/selftest_live_checks_in_builder_run.py": [
+7,
+0,
+18.2
+],
+"src/RimMandrake/rimflow/selftest_live_judge_remediation.py": [
+7,
+0,
+36.8
+],
+"src/RimMandrake/rimflow/selftest_live_kinds.py": [
+6,
+0,
+286.4
+],
+"src/RimMandrake/rimflow/selftest_live_plan_gate.py": [
+7,
+0,
+8.7
+],
+"src/RimMandrake/rimflow/selftest_live_read_guard.py": [
+7,
+0,
+58.0
+],
+"src/RimMandrake/rimflow/selftest_liveproofs_wrappers_ruling.py": [
+7,
+0,
+20.7
+],
+"src/RimMandrake/rimflow/selftest_load_per_cpu.py": [
+1,
+0,
+0.3
+],
+"src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py": [
+7,
+0,
+9.1
+],
+"src/RimMandrake/rimflow/selftest_look_judge_calibration.py": [
+7,
+0,
+221.9
+],
+"src/RimMandrake/rimflow/selftest_maturation.py": [
+6,
+0,
+83.4
+],
+"src/RimMandrake/rimflow/selftest_maturation_autonomy.py": [
+7,
+0,
+18.1
+],
+"src/RimMandrake/rimflow/selftest_maturation_autonomy_review_findings.py": [
+7,
+0,
+4.1
+],
+"src/RimMandrake/rimflow/selftest_maturation_dispatch.py": [
+6,
+0,
+203.0
+],
+"src/RimMandrake/rimflow/selftest_maturation_dispatch_reads.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_maturation_game_only_exit.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_maturation_hands.py": [
+7,
+0,
+51.8
+],
+"src/RimMandrake/rimflow/selftest_maturation_idle_clock.py": [
+4,
+0,
+100.4
+],
+"src/RimMandrake/rimflow/selftest_maturation_launch_twin.py": [
+7,
+0,
+1.0
+],
+"src/RimMandrake/rimflow/selftest_maturation_pass_tag.py": [
+7,
+0,
+40.9
+],
+"src/RimMandrake/rimflow/selftest_maturation_read_cache.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/rimflow/selftest_maturation_reads.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_maturation_record.py": [
+7,
+0,
+33.8
+],
+"src/RimMandrake/rimflow/selftest_maturation_road_back_hold.py": [
+7,
+0,
+5.0
+],
+"src/RimMandrake/rimflow/selftest_maturation_tripwires.py": [
+7,
+0,
+2.7
+],
+"src/RimMandrake/rimflow/selftest_measurement_report.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/rimflow/selftest_messenger.py": [
+7,
+0,
+9.7
+],
+"src/RimMandrake/rimflow/selftest_mod_build_provider.py": [
+5,
+0,
+224.5
+],
+"src/RimMandrake/rimflow/selftest_mod_built.py": [
+7,
+0,
+25.0
+],
+"src/RimMandrake/rimflow/selftest_mod_live_cap_claude_only.py": [
+4,
+0,
+39.9
+],
+"src/RimMandrake/rimflow/selftest_mod_live_count.py": [
+2,
+0,
+9.1
+],
+"src/RimMandrake/rimflow/selftest_mod_model_pin.py": [
+6,
+0,
+149.1
+],
+"src/RimMandrake/rimflow/selftest_mod_next.py": [
+7,
+0,
+10.8
+],
+"src/RimMandrake/rimflow/selftest_mod_next_equivalence.py": [
+6,
+0,
+1389.1
+],
+"src/RimMandrake/rimflow/selftest_mod_owner_hold.py": [
+7,
+0,
+49.0
+],
+"src/RimMandrake/rimflow/selftest_modledger.py": [
+7,
+0,
+81.5
+],
+"src/RimMandrake/rimflow/selftest_modledger_backfill.py": [
+6,
+0,
+292.9
+],
+"src/RimMandrake/rimflow/selftest_modledger_reduce_late_version.py": [
+7,
+0,
+2.4
+],
+"src/RimMandrake/rimflow/selftest_modledger_round4.py": [
+7,
+0,
+7.7
+],
+"src/RimMandrake/rimflow/selftest_modledger_round5.py": [
+7,
+0,
+7.6
+],
+"src/RimMandrake/rimflow/selftest_modledger_tree.py": [
+7,
+1,
+55.7
+],
+"src/RimMandrake/rimflow/selftest_modledger_version_bars.py": [
+7,
+0,
+4.9
+],
+"src/RimMandrake/rimflow/selftest_mutation_census.py": [
+6,
+0,
+10.1
+],
+"src/RimMandrake/rimflow/selftest_need_line_names_real_stop.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_never_refuse_conductor.py": [
+7,
+0,
+25.3
+],
+"src/RimMandrake/rimflow/selftest_new_machinery_review.py": [
+7,
+0,
+15.4
+],
+"src/RimMandrake/rimflow/selftest_next_step_stage_moved.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_no_bare_cuts.py": [
+7,
+2,
+6.5
+],
+"src/RimMandrake/rimflow/selftest_offline_stage_road_back.py": [
+7,
+0,
+5.2
+],
+"src/RimMandrake/rimflow/selftest_one_live_run_per_mod.py": [
+7,
+0,
+13.3
+],
+"src/RimMandrake/rimflow/selftest_one_mod_rule.py": [
+7,
+0,
+18.9
+],
+"src/RimMandrake/rimflow/selftest_ops_escalate.py": [
+7,
+0,
+5.2
+],
+"src/RimMandrake/rimflow/selftest_outside_review_lander.py": [
+7,
+0,
+87.8
+],
+"src/RimMandrake/rimflow/selftest_outside_reviewer_keeper.py": [
+6,
+0,
+2.1
+],
+"src/RimMandrake/rimflow/selftest_outside_reviewer_role.py": [
+7,
+0,
+1.0
+],
+"src/RimMandrake/rimflow/selftest_overmeasure.py": [
+7,
+0,
+6.6
+],
+"src/RimMandrake/rimflow/selftest_owed_sources.py": [
+7,
+0,
+23.1
+],
+"src/RimMandrake/rimflow/selftest_own_cgroup.py": [
+7,
+0,
+45.0
+],
+"src/RimMandrake/rimflow/selftest_owner_door.py": [
+7,
+0,
+6.6
+],
+"src/RimMandrake/rimflow/selftest_owner_words_not_refused.py": [
+7,
+0,
+27.0
+],
+"src/RimMandrake/rimflow/selftest_pilot_stage_runs.py": [
+6,
+0,
+189.5
+],
+"src/RimMandrake/rimflow/selftest_pipe_off_end.py": [
+7,
+0,
+23.7
+],
+"src/RimMandrake/rimflow/selftest_pipeline_control.py": [
+6,
+0,
+101.8
+],
+"src/RimMandrake/rimflow/selftest_pipeline_pause.py": [
+7,
+0,
+470.3
+],
+"src/RimMandrake/rimflow/selftest_pipeline_stops.py": [
+7,
+0,
+6.5
+],
+"src/RimMandrake/rimflow/selftest_preflight.py": [
+6,
+0,
+14.4
+],
+"src/RimMandrake/rimflow/selftest_preflight_enforce.py": [
+7,
+0,
+17.8
+],
+"src/RimMandrake/rimflow/selftest_preflight_unit.py": [
+6,
+0,
+20.8
+],
+"src/RimMandrake/rimflow/selftest_probe_result.py": [
+7,
+0,
+3.9
+],
+"src/RimMandrake/rimflow/selftest_publish_watchdog.py": [
+7,
+0,
+11.3
+],
+"src/RimMandrake/rimflow/selftest_quiet_restart_replay.py": [
+6,
+0,
+8.0
+],
+"src/RimMandrake/rimflow/selftest_quiet_scan.py": [
+6,
+0,
+218.3
+],
+"src/RimMandrake/rimflow/selftest_quiet_self_close.py": [
+7,
+0,
+29.6
+],
+"src/RimMandrake/rimflow/selftest_raid_pause.py": [
+7,
+0,
+9.5
+],
+"src/RimMandrake/rimflow/selftest_record_readers.py": [
+7,
+0,
+1.5
+],
+"src/RimMandrake/rimflow/selftest_record_reads_make_no_folder.py": [
+7,
+0,
+0.7
+],
+"src/RimMandrake/rimflow/selftest_records_stand_alone.py": [
+4,
+0,
+17.6
+],
+"src/RimMandrake/rimflow/selftest_red_dispatch.py": [
+7,
+0,
+8.7
+],
+"src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py": [
+7,
+0,
+11.8
+],
+"src/RimMandrake/rimflow/selftest_red_seen.py": [
+7,
+0,
+11.5
+],
+"src/RimMandrake/rimflow/selftest_red_seen_owner.py": [
+7,
+0,
+4.0
+],
+"src/RimMandrake/rimflow/selftest_red_seen_restore.py": [
+7,
+1,
+35.9
+],
+"src/RimMandrake/rimflow/selftest_red_supporting_routed.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_refusal_contract.py": [
+7,
+0,
+4.7
+],
+"src/RimMandrake/rimflow/selftest_release_live_run.py": [
+7,
+0,
+4.1
+],
+"src/RimMandrake/rimflow/selftest_remote_run_spend.py": [
+7,
+0,
+0.9
+],
+"src/RimMandrake/rimflow/selftest_repair_at_refusal.py": [
+7,
+0,
+19.1
+],
+"src/RimMandrake/rimflow/selftest_repaired_look_reads_visit_rows.py": [
+1,
+0,
+0.4
+],
+"src/RimMandrake/rimflow/selftest_report_cards.py": [
+6,
+0,
+133.3
+],
+"src/RimMandrake/rimflow/selftest_rerun_relation.py": [
+6,
+0,
+134.7
+],
+"src/RimMandrake/rimflow/selftest_restamp_parked_certs.py": [
+3,
+0,
+33.9
+],
+"src/RimMandrake/rimflow/selftest_restart_hold_not_mcp.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_restart_tidy_live_run.py": [
+7,
+0,
+2.2
+],
+"src/RimMandrake/rimflow/selftest_resume_voided_blind_judge.py": [
+7,
+0,
+21.1
+],
+"src/RimMandrake/rimflow/selftest_retired_era_gone.py": [
+7,
+1,
+38.6
+],
+"src/RimMandrake/rimflow/selftest_retired_word_gone.py": [
+6,
+0,
+129.1
+],
+"src/RimMandrake/rimflow/selftest_road_back_holder_first.py": [
+7,
+0,
+23.0
+],
+"src/RimMandrake/rimflow/selftest_road_back_holds_own_work.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_role_clone_level.py": [
+7,
+0,
+41.9
+],
+"src/RimMandrake/rimflow/selftest_route_down.py": [
+4,
+0,
+21.2
+],
+"src/RimMandrake/rimflow/selftest_route_journal.py": [
+4,
+0,
+11.7
+],
+"src/RimMandrake/rimflow/selftest_router_binds.py": [
+4,
+0,
+12.9
+],
+"src/RimMandrake/rimflow/selftest_router_sim.py": [
+7,
+0,
+340.7
+],
+"src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py": [
+7,
+0,
+0.6
+],
+"src/RimMandrake/rimflow/selftest_ruling_fast.py": [
+7,
+0,
+19.6
+],
+"src/RimMandrake/rimflow/selftest_run_alive.py": [
+7,
+0,
+47.9
+],
+"src/RimMandrake/rimflow/selftest_run_end_class.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/rimflow/selftest_run_end_wake_result.py": [
+7,
+0,
+12.8
+],
+"src/RimMandrake/rimflow/selftest_run_end_wake_slim.py": [
+7,
+0,
+2.4
+],
+"src/RimMandrake/rimflow/selftest_run_now_levels_role_clone.py": [
+7,
+0,
+0.8
+],
+"src/RimMandrake/rimflow/selftest_run_peek.py": [
+7,
+0,
+39.0
+],
+"src/RimMandrake/rimflow/selftest_run_rules_keys.py": [
+7,
+0,
+6.5
+],
+"src/RimMandrake/rimflow/selftest_run_seconds.py": [
+7,
+0,
+12.6
+],
+"src/RimMandrake/rimflow/selftest_run_spend_and_model_alias.py": [
+7,
+0,
+2.7
+],
+"src/RimMandrake/rimflow/selftest_run_void.py": [
+7,
+0,
+80.3
+],
+"src/RimMandrake/rimflow/selftest_scene_judge.py": [
+7,
+0,
+7.3
+],
+"src/RimMandrake/rimflow/selftest_scene_look_calibration.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/rimflow/selftest_scene_size.py": [
+7,
+0,
+10.2
+],
+"src/RimMandrake/rimflow/selftest_scene_verdicts.py": [
+7,
+0,
+2.5
+],
+"src/RimMandrake/rimflow/selftest_seal_steward_section.py": [
+7,
+0,
+2.7
+],
+"src/RimMandrake/rimflow/selftest_seat_restart.py": [
+6,
+0,
+236.7
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_answered_replay.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_death.py": [
+7,
+0,
+51.7
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_first_turn_seen.py": [
+7,
+0,
+3.5
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_held.py": [
+7,
+0,
+45.3
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_queued_wait.py": [
+7,
+0,
+4.2
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_reads.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_send_again.py": [
+7,
+0,
+5.8
+],
+"src/RimMandrake/rimflow/selftest_settings_legacy_readers.py": [
+7,
+0,
+1065.2
+],
+"src/RimMandrake/rimflow/selftest_shared_start.py": [
+7,
+0,
+4.3
+],
+"src/RimMandrake/rimflow/selftest_site_shown_evidence_list.py": [
+1,
+0,
+0.2
+],
+"src/RimMandrake/rimflow/selftest_spend_blind_agents.py": [
+7,
+0,
+25.6
+],
+"src/RimMandrake/rimflow/selftest_spend_lines.py": [
+7,
+0,
+3.9
+],
+"src/RimMandrake/rimflow/selftest_stage5_program.py": [
+7,
+0,
+9.7
+],
+"src/RimMandrake/rimflow/selftest_stage_ceiling_arrival.py": [
+7,
+0,
+13.6
+],
+"src/RimMandrake/rimflow/selftest_stage_ceiling_never_started.py": [
+7,
+0,
+4.0
+],
+"src/RimMandrake/rimflow/selftest_stage_folders_in_record.py": [
+7,
+0,
+2.0
+],
+"src/RimMandrake/rimflow/selftest_stage_host.py": [
+7,
+0,
+42.0
+],
+"src/RimMandrake/rimflow/selftest_stage_move_ledger.py": [
+7,
+0,
+3.0
+],
+"src/RimMandrake/rimflow/selftest_stale_red_rerun_first.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_start_check.py": [
+7,
+0,
+62.4
+],
+"src/RimMandrake/rimflow/selftest_steering_numbers.py": [
+3,
+0,
+133.5
+],
+"src/RimMandrake/rimflow/selftest_step_three.py": [
+4,
+0,
+5.2
+],
+"src/RimMandrake/rimflow/selftest_stop_hold.py": [
+4,
+0,
+89.2
+],
+"src/RimMandrake/rimflow/selftest_stop_resume.py": [
+7,
+0,
+6.1
+],
+"src/RimMandrake/rimflow/selftest_stop_steps_outlive_launcher.py": [
+7,
+0,
+5.3
+],
+"src/RimMandrake/rimflow/selftest_stray_cx_return.py": [
+4,
+0,
+0.4
+],
+"src/RimMandrake/rimflow/selftest_take_clone_half_made.py": [
+7,
+0,
+4.7
+],
+"src/RimMandrake/rimflow/selftest_tests_name_their_part.py": [
+7,
+0,
+25.0
+],
+"src/RimMandrake/rimflow/selftest_tick_game_only_exit.py": [
+7,
+0,
+63.1
+],
+"src/RimMandrake/rimflow/selftest_tick_live_steward_card_brief.py": [
+7,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_tick_names.py": [
+6,
+0,
+114.0
+],
+"src/RimMandrake/rimflow/selftest_tick_names_steve_games.py": [
+7,
+0,
+58.8
+],
+"src/RimMandrake/rimflow/selftest_tick_page_own_unit.py": [
+7,
+0,
+11.5
+],
+"src/RimMandrake/rimflow/selftest_tick_steward_provider.py": [
+4,
+0,
+210.2
+],
+"src/RimMandrake/rimflow/selftest_ticket_lane_advancing_list.py": [
+4,
+0,
+9.6
+],
+"src/RimMandrake/rimflow/selftest_ticket_runs_bundle.py": [
+6,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_to_his_eye.py": [
+1,
+0,
+2.2
+],
+"src/RimMandrake/rimflow/selftest_true_reading_ring.py": [
+7,
+0,
+27.7
+],
+"src/RimMandrake/rimflow/selftest_tweak.py": [
+7,
+0,
+36.3
+],
+"src/RimMandrake/rimflow/selftest_visit_delta_rerun.py": [
+1,
+0,
+7.0
+],
+"src/RimMandrake/rimflow/selftest_visit_first.py": [
+7,
+0,
+6.4
+],
+"src/RimMandrake/rimflow/selftest_visit_fix_reads.py": [
+1,
+0,
+1.1
+],
+"src/RimMandrake/rimflow/selftest_visit_share.py": [
+7,
+0,
+6.1
+],
+"src/RimMandrake/rimflow/selftest_visit_wait_cited_items.py": [
+7,
+0,
+1.1
+],
+"src/RimMandrake/rimflow/selftest_void_counters.py": [
+7,
+0,
+103.7
+],
+"src/RimMandrake/rimflow/selftest_waiting_starts.py": [
+1,
+0,
+3.5
+],
+"src/RimMandrake/rimflow/selftest_wake_reads_once.py": [
+7,
+0,
+5.7
+],
+"src/RimMandrake/rimflow/selftest_wake_screen.py": [
+7,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_wake_words.py": [
+7,
+0,
+33.5
+],
+"src/RimMandrake/rimflow/selftest_walk_owes_checks.py": [
+7,
+0,
+58.6
+],
+"src/RimMandrake/rimflow/selftest_walk_result.py": [
+7,
+0,
+22.8
+],
+"src/RimMandrake/rimflow/selftest_walk_small_list.py": [
+7,
+0,
+4.9
+],
+"src/RimMandrake/rimflow/selftest_walk_twins.py": [
+7,
+0,
+2.2
+],
+"src/RimMandrake/rimflow/selftest_whole_jobs.py": [
+7,
+0,
+31.8
+],
+"src/RimMandrake/rimflow/selftest_work_bundle.py": [
+6,
+0,
+115.8
+],
+"src/RimMandrake/rimflow/selftest_work_bundle_monitor.py": [
+7,
+0,
+86.9
+],
+"src/RimMandrake/rimflow/selftest_work_router.py": [
+7,
+0,
+9.4
+],
+"src/RimMandrake/rimflow/selftest_work_router_withdraw.py": [
+7,
+0,
+6.4
+],
+"src/RimMandrake/rimflow/selftest_work_starters_census.py": [
+7,
+0,
+205.0
+],
+"src/RimMandrake/rimflow/selftest_workshop_intake.py": [
+7,
+0,
+4.8
+],
+"src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py": [
+7,
+0,
+13.0
+],
+"src/RimMandrake/rimflow/steering_numbers.py": [
+3,
+0,
+13.0
+],
+"src/RimMandrake/rimflow/tests_name_their_part.py": [
+7,
+0,
+2.8
+]
+},
+"fails": [
+{
+"at": "2026-12-05T12:00:35Z",
+"test": "src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py"
+},
+{
+"at": "2026-12-06T12:00:54Z",
+"test": "src/RimMandrake/Utils/could_not_look_lint.py"
+},
+{
+"at": "2026-12-06T12:00:54Z",
+"test": "src/RimMandrake/rimflow/selftest_no_bare_cuts.py"
+},
+{
+"at": "2026-12-06T13:38:56Z",
+"test": "src/RimMandrake/FlowWorks/northstar/selftest_static_call_empty_arg.py"
+},
+{
+"at": "2026-12-06T13:38:56Z",
+"test": "src/RimMandrake/FlowWorks/selftest_flowworks_call_sites.py"
+},
+{
+"at": "2026-12-06T13:38:56Z",
+"test": "src/RimMandrake/FlowWorks/selftest_review_map.py"
+},
+{
+"at": "2026-12-06T13:38:56Z",
+"test": "src/RimMandrake/GimmeSomeSlack/selftest_gss_exercises_narrowed.py"
+},
+{
+"at": "2026-12-06T13:38:56Z",
+"test": "src/RimMandrake/Ignition/selftest_handoff_census.py"
+},
+{
+"at": "2026-12-06T13:38:56Z",
+"test": "src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py"
+},
+{
+"at": "2026-12-06T13:38:56Z",
+"test": "src/RimMandrake/Utils/selftest_flowworks_stock.py"
+},
+{
+"at": "2026-12-07T03:52:03Z",
+"test": "src/Fix/Hidden/selftest_hidden.py"
+},
+{
+"at": "2026-12-07T03:56:24Z",
+"test": "src/Fix/Hidden/selftest_hidden.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/FlowWorks/northstar/selftest_swale_soaks_scene.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/Pyrelands/selftest_pyrelands_native_plant_spawn.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/Utils/could_not_look_lint.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/Utils/selftest_call_deadline_lint.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/Utils/selftest_time_budget_lint.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/Utils/testq/selftest_stage6_checks.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/Utils/time_budget_lint.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/rimflow/selftest_red_seen_restore.py"
+},
+{
+"at": "2026-12-07T11:58:32Z",
+"test": "src/RimMandrake/rimflow/selftest_retired_era_gone.py"
+},
+{
+"at": "2026-12-08T08:27:09Z",
+"test": "src/Fix/Hidden/selftest_hidden.py"
+},
+{
+"at": "2026-12-08T08:31:04Z",
+"test": "src/Fix/Hidden/selftest_hidden.py"
+},
+{
+"at": "2026-12-08T11:51:24Z",
+"test": "src/RimMandrake/FlowWorks/northstar/selftest_thirst_live.py"
+},
+{
+"at": "2026-12-10T11:58:48Z",
+"test": "src/RimMandrake/Utils/could_not_look_lint.py"
+},
+{
+"at": "2026-12-10T11:58:48Z",
+"test": "src/RimMandrake/Utils/selftest_proof_restore_check.py"
+},
+{
+"at": "2026-12-10T11:58:48Z",
+"test": "src/RimMandrake/Utils/selftest_seat_model_from_store.py"
+},
+{
+"at": "2026-12-10T11:58:48Z",
+"test": "src/RimMandrake/rimflow/selftest_modledger_tree.py"
+},
+{
+"at": "2026-12-10T11:58:48Z",
+"test": "src/RimMandrake/rimflow/selftest_no_bare_cuts.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/FlowWorks/northstar/selftest_fill_scenes_dig_first.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/GimmeSomeSlack/review/selftest_second_look.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/Utils/boundary_check.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/Utils/could_not_look_lint.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/Utils/selftest_boundary_check.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/Utils/selftest_time_budget_lint.py"
+},
+{
+"at": "2026-12-11T11:50:30Z",
+"test": "src/RimMandrake/Utils/time_budget_lint.py"
+}
+]
+}

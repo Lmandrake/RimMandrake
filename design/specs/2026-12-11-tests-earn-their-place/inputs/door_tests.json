@@ -1,0 +1,3164 @@
+{
+"publishes": 9362,
+"first": "2026-12-03T06:16:26+00:00",
+"last": "2026-12-11T14:17:34+00:00",
+"unparsed_lines": 0,
+"tests": {
+".claude/hooks/selftest_bash_gate.py": [
+843,
+2,
+6,
+7933.6
+],
+".claude/hooks/selftest_block_card_when_he_is_away.py": [
+47,
+0,
+0,
+713.3
+],
+".claude/hooks/selftest_block_orphan_item_prose.py": [
+119,
+0,
+1,
+1902.4
+],
+".claude/hooks/selftest_filing_refusal_before_stop.py": [
+94,
+0,
+1,
+1140.6
+],
+".claude/hooks/selftest_first_line_before_tools.py": [
+52,
+0,
+0,
+625.0
+],
+".claude/hooks/selftest_role_result_before_stop.py": [
+440,
+3,
+0,
+1129.6
+],
+"design/specs/2026-11-17-judge-flaws-not-polish/tickets/case_carried_grades_counted_once.py": [
+138,
+0,
+0,
+370.4
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/census_window_accept.py": [
+39,
+0,
+0,
+63.2
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank10_sign_of_life_accept.py": [
+269,
+0,
+0,
+265.1
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank1_landing_accept.py": [
+153,
+0,
+0,
+137.7
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank3_filled_commands_accept.py": [
+438,
+0,
+0,
+584.4
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank5_wake_result_accept.py": [
+200,
+0,
+0,
+287.9
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank6_item_packet_accept.py": [
+357,
+0,
+0,
+2328.2
+],
+"design/specs/2026-11-23-agent-work-to-code/acceptance/rank7_long_waits_accept.py": [
+160,
+0,
+0,
+3378.6
+],
+"src/RimMandrake/Ignition/selftest_ignition_range.py": [
+25,
+0,
+0,
+88.1
+],
+"src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py": [
+33,
+0,
+0,
+85.9
+],
+"src/RimMandrake/Utils/art/selftest_drawn_art_ruled.py": [
+103,
+4,
+0,
+2629.8
+],
+"src/RimMandrake/Utils/art/selftest_standin_shadowed.py": [
+282,
+0,
+0,
+932.0
+],
+"src/RimMandrake/Utils/boundary_check.py": [
+914,
+33,
+30,
+3326.1
+],
+"src/RimMandrake/Utils/could_not_look_lint.py": [
+1467,
+231,
+792,
+4382.1
+],
+"src/RimMandrake/Utils/failure_counter_lint.py": [
+939,
+33,
+55,
+4847.5
+],
+"src/RimMandrake/Utils/lint_def_existence.py": [
+1127,
+0,
+0,
+6346.3
+],
+"src/RimMandrake/Utils/modcheck/selftest_compose_only.py": [
+3,
+0,
+0,
+2.8
+],
+"src/RimMandrake/Utils/modcheck/selftest_launch_gate.py": [
+1024,
+4,
+0,
+881.8
+],
+"src/RimMandrake/Utils/modcheck/selftest_restart_onto_list.py": [
+45,
+0,
+0,
+24.5
+],
+"src/RimMandrake/Utils/scene_library_mutants.py": [
+154,
+0,
+0,
+29309.4
+],
+"src/RimMandrake/Utils/selftest_account_actuator_drain.py": [
+171,
+0,
+0,
+116.0
+],
+"src/RimMandrake/Utils/selftest_account_end.py": [
+381,
+0,
+0,
+2160.0
+],
+"src/RimMandrake/Utils/selftest_account_plan.py": [
+169,
+0,
+0,
+10617.1
+],
+"src/RimMandrake/Utils/selftest_account_plan_double_switch.py": [
+76,
+0,
+0,
+519.8
+],
+"src/RimMandrake/Utils/selftest_account_plan_sweep.py": [
+361,
+0,
+0,
+18325.6
+],
+"src/RimMandrake/Utils/selftest_alpha_biomes_census.py": [
+1315,
+0,
+4,
+10157.7
+],
+"src/RimMandrake/Utils/selftest_biome_twins_retired.py": [
+1631,
+5,
+22,
+8447.8
+],
+"src/RimMandrake/Utils/selftest_boundary_check.py": [
+1122,
+48,
+60,
+12438.3
+],
+"src/RimMandrake/Utils/selftest_bridge_relay.py": [
+85,
+0,
+0,
+162.4
+],
+"src/RimMandrake/Utils/selftest_call_deadline_lint.py": [
+908,
+21,
+146,
+18012.2
+],
+"src/RimMandrake/Utils/selftest_canonical_saves_current.py": [
+11,
+0,
+0,
+0.7
+],
+"src/RimMandrake/Utils/selftest_chain_rows_left_table.py": [
+1324,
+0,
+0,
+789.7
+],
+"src/RimMandrake/Utils/selftest_check_tree_owner.py": [
+203,
+0,
+0,
+1999.8
+],
+"src/RimMandrake/Utils/selftest_code_review_tagged_commit.py": [
+27,
+0,
+0,
+164.6
+],
+"src/RimMandrake/Utils/selftest_crystallize_weekly.py": [
+102,
+0,
+0,
+244.7
+],
+"src/RimMandrake/Utils/selftest_defdump_db_tick.py": [
+4,
+0,
+0,
+10.9
+],
+"src/RimMandrake/Utils/selftest_deploy_guard_sees_one_seven.py": [
+13,
+0,
+0,
+11.8
+],
+"src/RimMandrake/Utils/selftest_door_cgroup.py": [
+2,
+0,
+0,
+28.0
+],
+"src/RimMandrake/Utils/selftest_door_reads.py": [
+123,
+0,
+1,
+23302.0
+],
+"src/RimMandrake/Utils/selftest_door_record_files.py": [
+15,
+0,
+0,
+16.8
+],
+"src/RimMandrake/Utils/selftest_door_result_cache.py": [
+5,
+0,
+0,
+113.0
+],
+"src/RimMandrake/Utils/selftest_efficiency_readings.py": [
+12,
+0,
+0,
+26.7
+],
+"src/RimMandrake/Utils/selftest_enomem_read_retried.py": [
+381,
+0,
+0,
+368.2
+],
+"src/RimMandrake/Utils/selftest_exec_bits.py": [
+1261,
+0,
+0,
+303.2
+],
+"src/RimMandrake/Utils/selftest_failure_counter_lint.py": [
+556,
+14,
+34,
+3272.2
+],
+"src/RimMandrake/Utils/selftest_fauna_normalization.py": [
+939,
+0,
+0,
+521.0
+],
+"src/RimMandrake/Utils/selftest_finish.py": [
+45,
+0,
+0,
+16.3
+],
+"src/RimMandrake/Utils/selftest_flight_frames.py": [
+276,
+0,
+0,
+385.1
+],
+"src/RimMandrake/Utils/selftest_flowworks_source_patterns.py": [
+50,
+2,
+0,
+157.7
+],
+"src/RimMandrake/Utils/selftest_follow_through.py": [
+142,
+0,
+0,
+384.6
+],
+"src/RimMandrake/Utils/selftest_free_game_stopped.py": [
+71,
+0,
+0,
+88.3
+],
+"src/RimMandrake/Utils/selftest_fresh_reader_gemini_route.py": [
+54,
+0,
+0,
+244.5
+],
+"src/RimMandrake/Utils/selftest_fuelsnows_name_cull.py": [
+2890,
+0,
+0,
+28249.4
+],
+"src/RimMandrake/Utils/selftest_game_defs.py": [
+688,
+0,
+0,
+8918.4
+],
+"src/RimMandrake/Utils/selftest_game_version_guard.py": [
+71,
+4,
+3,
+1745.6
+],
+"src/RimMandrake/Utils/selftest_game_watch_tick.py": [
+106,
+0,
+0,
+176.6
+],
+"src/RimMandrake/Utils/selftest_game_watcher.py": [
+45,
+0,
+0,
+25.9
+],
+"src/RimMandrake/Utils/selftest_guiding_prose.py": [
+144,
+3,
+1,
+11552.7
+],
+"src/RimMandrake/Utils/selftest_handoff_pick_by_add.py": [
+15,
+0,
+0,
+3.5
+],
+"src/RimMandrake/Utils/selftest_install_wt_seat_profiles.py": [
+67,
+0,
+0,
+565.3
+],
+"src/RimMandrake/Utils/selftest_judge_start_keeps_pass.py": [
+248,
+0,
+0,
+4894.1
+],
+"src/RimMandrake/Utils/selftest_land.py": [
+18,
+0,
+0,
+113.2
+],
+"src/RimMandrake/Utils/selftest_land_door.py": [
+244,
+0,
+0,
+534.7
+],
+"src/RimMandrake/Utils/selftest_launch_fleet_tiles.py": [
+21,
+0,
+0,
+3.6
+],
+"src/RimMandrake/Utils/selftest_launch_permissions.py": [
+1468,
+0,
+0,
+14377.5
+],
+"src/RimMandrake/Utils/selftest_loader_version_follows_reference.py": [
+1,
+0,
+0,
+1.2
+],
+"src/RimMandrake/Utils/selftest_log_route.py": [
+10,
+0,
+0,
+13.1
+],
+"src/RimMandrake/Utils/selftest_look_changed_labels.py": [
+4,
+0,
+0,
+0.5
+],
+"src/RimMandrake/Utils/selftest_look_notes.py": [
+151,
+0,
+0,
+49.8
+],
+"src/RimMandrake/Utils/selftest_maturation_convergence.py": [
+805,
+1,
+0,
+2980.0
+],
+"src/RimMandrake/Utils/selftest_maturation_convergence_asks.py": [
+87,
+0,
+0,
+79.1
+],
+"src/RimMandrake/Utils/selftest_maturation_nonmod.py": [
+455,
+0,
+0,
+1157.1
+],
+"src/RimMandrake/Utils/selftest_maturation_restricted.py": [
+667,
+1,
+0,
+11466.8
+],
+"src/RimMandrake/Utils/selftest_maturation_trend.py": [
+319,
+0,
+0,
+727.7
+],
+"src/RimMandrake/Utils/selftest_modlist_order_lint.py": [
+888,
+0,
+0,
+688.3
+],
+"src/RimMandrake/Utils/selftest_modsconfig_from_save.py": [
+1,
+0,
+0,
+1.1
+],
+"src/RimMandrake/Utils/selftest_modset_about_enomem.py": [
+39,
+0,
+0,
+17.1
+],
+"src/RimMandrake/Utils/selftest_modset_stale_swap_marker.py": [
+24,
+0,
+0,
+24.6
+],
+"src/RimMandrake/Utils/selftest_one_path_seam.py": [
+1737,
+4,
+3,
+7342.8
+],
+"src/RimMandrake/Utils/selftest_open_front.py": [
+556,
+0,
+0,
+904.4
+],
+"src/RimMandrake/Utils/selftest_owner_one_view.py": [
+181,
+0,
+0,
+778.9
+],
+"src/RimMandrake/Utils/selftest_pages_index.py": [
+58,
+0,
+0,
+7.4
+],
+"src/RimMandrake/Utils/selftest_polish_door.py": [
+198,
+0,
+0,
+200.4
+],
+"src/RimMandrake/Utils/selftest_pool_floor.py": [
+11,
+0,
+0,
+14.3
+],
+"src/RimMandrake/Utils/selftest_positive_steps_one_source.py": [
+130,
+0,
+0,
+32.4
+],
+"src/RimMandrake/Utils/selftest_pre_design_concepts.py": [
+224,
+4,
+0,
+2221.4
+],
+"src/RimMandrake/Utils/selftest_progress_guard.py": [
+5,
+0,
+0,
+228.3
+],
+"src/RimMandrake/Utils/selftest_proof_restore_check.py": [
+1202,
+17,
+36,
+28779.5
+],
+"src/RimMandrake/Utils/selftest_publish_control_first_read.py": [
+73,
+0,
+0,
+213.7
+],
+"src/RimMandrake/Utils/selftest_publish_delta.py": [
+227,
+2,
+1,
+39279.7
+],
+"src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py": [
+204,
+1,
+4,
+10194.6
+],
+"src/RimMandrake/Utils/selftest_publish_job.py": [
+190,
+0,
+0,
+4105.8
+],
+"src/RimMandrake/Utils/selftest_publish_one_setting_selects_few.py": [
+249,
+7,
+45,
+78.0
+],
+"src/RimMandrake/Utils/selftest_publish_small_lane.py": [
+198,
+0,
+1,
+15137.4
+],
+"src/RimMandrake/Utils/selftest_publish_view_paths.py": [
+49,
+0,
+0,
+4.9
+],
+"src/RimMandrake/Utils/selftest_reviewer_not_author.py": [
+153,
+3,
+3,
+282.3
+],
+"src/RimMandrake/Utils/selftest_rimbridge_game_starts_both_exes.py": [
+2,
+0,
+0,
+2.5
+],
+"src/RimMandrake/Utils/selftest_rmpaths.py": [
+1781,
+0,
+0,
+3917.9
+],
+"src/RimMandrake/Utils/selftest_scene_compare.py": [
+7,
+0,
+0,
+0.7
+],
+"src/RimMandrake/Utils/selftest_scene_conversion.py": [
+195,
+0,
+0,
+509.4
+],
+"src/RimMandrake/Utils/selftest_scene_identity_ignores_ledger.py": [
+37,
+0,
+0,
+48.3
+],
+"src/RimMandrake/Utils/selftest_scene_library.py": [
+1117,
+0,
+0,
+12585.3
+],
+"src/RimMandrake/Utils/selftest_scene_library_no_litter.py": [
+152,
+0,
+0,
+3483.8
+],
+"src/RimMandrake/Utils/selftest_scene_lock_with_owner.py": [
+123,
+0,
+0,
+235.3
+],
+"src/RimMandrake/Utils/selftest_scene_mutants.py": [
+37,
+0,
+0,
+6.1
+],
+"src/RimMandrake/Utils/selftest_scene_range.py": [
+59,
+0,
+0,
+141.6
+],
+"src/RimMandrake/Utils/selftest_scene_repeats.py": [
+3,
+0,
+0,
+0.3
+],
+"src/RimMandrake/Utils/selftest_scene_stage_station.py": [
+187,
+0,
+0,
+329.9
+],
+"src/RimMandrake/Utils/selftest_scratch_reap_lock_wait.py": [
+130,
+1,
+0,
+1286.7
+],
+"src/RimMandrake/Utils/selftest_scratch_reap_repack_age.py": [
+111,
+0,
+0,
+47.5
+],
+"src/RimMandrake/Utils/selftest_scratch_reap_runner_tmp.py": [
+16,
+0,
+0,
+3.3
+],
+"src/RimMandrake/Utils/selftest_screenshot_timeout_names_render_state.py": [
+10,
+0,
+0,
+1.5
+],
+"src/RimMandrake/Utils/selftest_seat_model_from_store.py": [
+15,
+1,
+0,
+218.2
+],
+"src/RimMandrake/Utils/selftest_seat_sync_head_moved_under_carry.py": [
+10,
+2,
+0,
+7.3
+],
+"src/RimMandrake/Utils/selftest_second_game_sites.py": [
+33,
+0,
+0,
+584.8
+],
+"src/RimMandrake/Utils/selftest_settings_screens.py": [
+198,
+4,
+0,
+600.3
+],
+"src/RimMandrake/Utils/selftest_shared_lists.py": [
+184,
+0,
+0,
+131.7
+],
+"src/RimMandrake/Utils/selftest_source_escapes.py": [
+1544,
+0,
+0,
+6390.6
+],
+"src/RimMandrake/Utils/selftest_stage_map_terrain.py": [
+17,
+0,
+0,
+6.5
+],
+"src/RimMandrake/Utils/selftest_static_game_state.py": [
+89,
+4,
+0,
+22.3
+],
+"src/RimMandrake/Utils/selftest_steve_visit_feed.py": [
+270,
+0,
+0,
+6995.5
+],
+"src/RimMandrake/Utils/selftest_test_budgets.py": [
+397,
+5,
+14,
+14280.6
+],
+"src/RimMandrake/Utils/selftest_test_camera.py": [
+44,
+0,
+0,
+136.5
+],
+"src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py": [
+1324,
+24,
+39,
+27188.1
+],
+"src/RimMandrake/Utils/selftest_tick_sweep.py": [
+421,
+0,
+0,
+10713.5
+],
+"src/RimMandrake/Utils/selftest_time_budget_lint.py": [
+2884,
+157,
+957,
+24395.5
+],
+"src/RimMandrake/Utils/selftest_treecheck_kept.py": [
+549,
+2,
+0,
+3238.9
+],
+"src/RimMandrake/Utils/selftest_treecheck_slots.py": [
+221,
+6,
+20,
+31055.4
+],
+"src/RimMandrake/Utils/selftest_unreadable_fallbacks.py": [
+58,
+0,
+0,
+57.4
+],
+"src/RimMandrake/Utils/selftest_verified_pointer_data_follows_code.py": [
+9,
+0,
+0,
+4.3
+],
+"src/RimMandrake/Utils/selftest_verified_pointer_overlay.py": [
+109,
+0,
+0,
+714.5
+],
+"src/RimMandrake/Utils/selftest_waitalive.py": [
+121,
+0,
+0,
+2973.6
+],
+"src/RimMandrake/Utils/selftest_walk_order.py": [
+6,
+0,
+0,
+9.0
+],
+"src/RimMandrake/Utils/selftest_weekly_reds.py": [
+60,
+0,
+0,
+165.0
+],
+"src/RimMandrake/Utils/testq/selftest_ask_lane.py": [
+198,
+0,
+0,
+7564.7
+],
+"src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py": [
+129,
+1,
+0,
+3731.5
+],
+"src/RimMandrake/Utils/testq/selftest_guard_relation.py": [
+441,
+0,
+0,
+1944.8
+],
+"src/RimMandrake/Utils/testq/selftest_idle_stop.py": [
+89,
+0,
+0,
+670.8
+],
+"src/RimMandrake/Utils/testq/selftest_stage6_checks.py": [
+634,
+8,
+27,
+4149.2
+],
+"src/RimMandrake/Utils/testq/selftest_steve_lane_sweep.py": [
+53,
+0,
+0,
+3834.3
+],
+"src/RimMandrake/Utils/testq/selftest_testq_host_switch.py": [
+159,
+1,
+1,
+2344.4
+],
+"src/RimMandrake/Utils/time_budget_lint.py": [
+1586,
+125,
+605,
+12099.1
+],
+"src/RimMandrake/bridgetools/selftest_bridge_hooks.py": [
+121,
+2,
+0,
+1529.4
+],
+"src/RimMandrake/bridgetools/selftest_flight_scene_window.py": [
+20,
+0,
+0,
+3.5
+],
+"src/RimMandrake/bridgetools/selftest_prove_stage_map_rows.py": [
+23,
+0,
+0,
+1.9
+],
+"src/RimMandrake/bridgetools/selftest_tool_names_unique.py": [
+7,
+0,
+0,
+4.2
+],
+"src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py": [
+465,
+0,
+0,
+10607.2
+],
+"src/RimMandrake/rimflow/acceptance/exam_retake_map_accept.py": [
+207,
+0,
+0,
+652.9
+],
+"src/RimMandrake/rimflow/acceptance/gate_previews_accept.py": [
+195,
+0,
+0,
+848.6
+],
+"src/RimMandrake/rimflow/acceptance/guard_certificate_binds_offline_bars_accept.py": [
+17,
+0,
+0,
+12.6
+],
+"src/RimMandrake/rimflow/acceptance/guard_certificate_missing_file_accept.py": [
+17,
+0,
+0,
+3.7
+],
+"src/RimMandrake/rimflow/acceptance/guard_certificate_resume_accept.py": [
+16,
+0,
+0,
+8.0
+],
+"src/RimMandrake/rimflow/acceptance/guard_judge_certificate_accept.py": [
+187,
+0,
+0,
+307.8
+],
+"src/RimMandrake/rimflow/acceptance/guard_pilot_launch_live_run_accept.py": [
+269,
+0,
+0,
+319.3
+],
+"src/RimMandrake/rimflow/acceptance/lint_reads_dispatch_trio_breaks_accept.py": [
+225,
+0,
+9,
+165.6
+],
+"src/RimMandrake/rimflow/acceptance/lint_reads_failed_before_breaks_accept.py": [
+229,
+0,
+0,
+125.6
+],
+"src/RimMandrake/rimflow/acceptance/lint_reads_promise_breaks_accept.py": [
+167,
+0,
+0,
+410.1
+],
+"src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py": [
+62,
+0,
+0,
+120.4
+],
+"src/RimMandrake/rimflow/acceptance/sealed_dispatch_test_repairs_accept.py": [
+264,
+0,
+0,
+1258.5
+],
+"src/RimMandrake/rimflow/acceptance/selftest_lint_reads_promise_breaks.py": [
+67,
+0,
+0,
+12.6
+],
+"src/RimMandrake/rimflow/acceptance/step1_outcome_check_accept.py": [
+31,
+0,
+0,
+16.2
+],
+"src/RimMandrake/rimflow/acceptance/step2_list_lane_accept.py": [
+197,
+2,
+0,
+412.9
+],
+"src/RimMandrake/rimflow/acceptance/step3_one_view_accept.py": [
+23,
+0,
+0,
+2.4
+],
+"src/RimMandrake/rimflow/acceptance/step3b_stage_view_accept.py": [
+45,
+0,
+0,
+2.8
+],
+"src/RimMandrake/rimflow/acceptance/step4_shape_accept.py": [
+9,
+0,
+0,
+0.4
+],
+"src/RimMandrake/rimflow/acceptance/wake_his_words_accept.py": [
+173,
+1,
+1,
+3801.4
+],
+"src/RimMandrake/rimflow/scene_size_tree_check.py": [
+1870,
+0,
+4,
+2954.7
+],
+"src/RimMandrake/rimflow/selftest_accept_bundle_route.py": [
+131,
+0,
+0,
+408.6
+],
+"src/RimMandrake/rimflow/selftest_accept_climb_route.py": [
+109,
+0,
+0,
+627.8
+],
+"src/RimMandrake/rimflow/selftest_accept_clone_return.py": [
+37,
+0,
+0,
+86.2
+],
+"src/RimMandrake/rimflow/selftest_accept_closed_dependency.py": [
+10,
+0,
+0,
+511.3
+],
+"src/RimMandrake/rimflow/selftest_accept_demand_line.py": [
+84,
+0,
+0,
+404.8
+],
+"src/RimMandrake/rimflow/selftest_accept_first_touch_conductor.py": [
+5,
+0,
+0,
+0.4
+],
+"src/RimMandrake/rimflow/selftest_accept_job_result.py": [
+96,
+0,
+0,
+177.5
+],
+"src/RimMandrake/rimflow/selftest_accept_mod_live_count.py": [
+46,
+0,
+0,
+703.9
+],
+"src/RimMandrake/rimflow/selftest_accept_records_stand_alone.py": [
+91,
+2,
+0,
+240.0
+],
+"src/RimMandrake/rimflow/selftest_accept_route_down.py": [
+83,
+0,
+0,
+541.2
+],
+"src/RimMandrake/rimflow/selftest_accept_route_journal.py": [
+97,
+0,
+15,
+845.1
+],
+"src/RimMandrake/rimflow/selftest_accept_router_model.py": [
+112,
+0,
+0,
+317.0
+],
+"src/RimMandrake/rimflow/selftest_accept_router_plan_gemini_first.py": [
+68,
+0,
+0,
+277.5
+],
+"src/RimMandrake/rimflow/selftest_accept_router_plan_read_waits_for_gemini.py": [
+56,
+0,
+0,
+258.3
+],
+"src/RimMandrake/rimflow/selftest_accept_step_three.py": [
+103,
+0,
+0,
+163.0
+],
+"src/RimMandrake/rimflow/selftest_accept_tweak_no_reader.py": [
+47,
+0,
+0,
+192.7
+],
+"src/RimMandrake/rimflow/selftest_accept_tweak_readers.py": [
+67,
+0,
+0,
+332.2
+],
+"src/RimMandrake/rimflow/selftest_accept_x_of_y_mark.py": [
+68,
+0,
+0,
+22.2
+],
+"src/RimMandrake/rimflow/selftest_account_kill_carry_on.py": [
+184,
+0,
+0,
+1026.3
+],
+"src/RimMandrake/rimflow/selftest_answer_first.py": [
+108,
+0,
+0,
+304.0
+],
+"src/RimMandrake/rimflow/selftest_answered_asks.py": [
+42,
+0,
+0,
+54.7
+],
+"src/RimMandrake/rimflow/selftest_art_calibration.py": [
+108,
+0,
+0,
+100.2
+],
+"src/RimMandrake/rimflow/selftest_art_first_pass_calibration.py": [
+94,
+0,
+0,
+276.2
+],
+"src/RimMandrake/rimflow/selftest_art_passes_game_pause.py": [
+387,
+16,
+76,
+7097.1
+],
+"src/RimMandrake/rimflow/selftest_art_walk_look_calibration.py": [
+114,
+0,
+0,
+1097.5
+],
+"src/RimMandrake/rimflow/selftest_asks_on_empty_game.py": [
+15,
+0,
+0,
+23.2
+],
+"src/RimMandrake/rimflow/selftest_bar_rule_tuning_numbers.py": [
+170,
+0,
+0,
+324.5
+],
+"src/RimMandrake/rimflow/selftest_bench_word_prose.py": [
+3198,
+3,
+4,
+30618.2
+],
+"src/RimMandrake/rimflow/selftest_blind_one_round.py": [
+224,
+2,
+0,
+396.9
+],
+"src/RimMandrake/rimflow/selftest_blind_readers_fix.py": [
+243,
+0,
+0,
+434.7
+],
+"src/RimMandrake/rimflow/selftest_brief_commands.py": [
+319,
+0,
+0,
+358.0
+],
+"src/RimMandrake/rimflow/selftest_brief_text.py": [
+119,
+0,
+0,
+151.5
+],
+"src/RimMandrake/rimflow/selftest_build_id_reads_once.py": [
+10,
+0,
+0,
+121.4
+],
+"src/RimMandrake/rimflow/selftest_build_match.py": [
+142,
+0,
+0,
+2347.6
+],
+"src/RimMandrake/rimflow/selftest_builder_stalled_steward_key.py": [
+120,
+0,
+0,
+266.3
+],
+"src/RimMandrake/rimflow/selftest_calibration_rows_current.py": [
+886,
+1,
+0,
+3638.5
+],
+"src/RimMandrake/rimflow/selftest_cap_stop_resume_blind.py": [
+376,
+0,
+0,
+1185.6
+],
+"src/RimMandrake/rimflow/selftest_card_brief_spend.py": [
+75,
+0,
+0,
+7.3
+],
+"src/RimMandrake/rimflow/selftest_card_capture.py": [
+276,
+0,
+0,
+1484.0
+],
+"src/RimMandrake/rimflow/selftest_ceiling_raise.py": [
+579,
+0,
+0,
+4097.2
+],
+"src/RimMandrake/rimflow/selftest_cert_rerun_at_tick_code.py": [
+13,
+0,
+0,
+33.0
+],
+"src/RimMandrake/rimflow/selftest_certificate_reads_suffix.py": [
+5,
+0,
+0,
+2.3
+],
+"src/RimMandrake/rimflow/selftest_certificate_stamps_production.py": [
+23,
+0,
+0,
+17.9
+],
+"src/RimMandrake/rimflow/selftest_check_once.py": [
+47,
+0,
+0,
+416.8
+],
+"src/RimMandrake/rimflow/selftest_check_rows_carry_time.py": [
+154,
+0,
+0,
+31.4
+],
+"src/RimMandrake/rimflow/selftest_climb_for_stuck_runs.py": [
+101,
+1,
+0,
+186.2
+],
+"src/RimMandrake/rimflow/selftest_clone_return.py": [
+26,
+0,
+0,
+33.5
+],
+"src/RimMandrake/rimflow/selftest_close_check.py": [
+1,
+0,
+0,
+0.3
+],
+"src/RimMandrake/rimflow/selftest_close_fix_sees_whole_refusal.py": [
+105,
+0,
+0,
+15.0
+],
+"src/RimMandrake/rimflow/selftest_close_remainder.py": [
+228,
+0,
+0,
+8289.5
+],
+"src/RimMandrake/rimflow/selftest_close_repaired_in_run.py": [
+242,
+0,
+0,
+346.5
+],
+"src/RimMandrake/rimflow/selftest_closed_dependency.py": [
+54,
+0,
+0,
+12.9
+],
+"src/RimMandrake/rimflow/selftest_codex_host.py": [
+181,
+0,
+0,
+248.4
+],
+"src/RimMandrake/rimflow/selftest_codex_host_outcome_hold.py": [
+123,
+0,
+0,
+399.7
+],
+"src/RimMandrake/rimflow/selftest_codex_lane.py": [
+470,
+1,
+0,
+4958.8
+],
+"src/RimMandrake/rimflow/selftest_codex_order_waits_moves.py": [
+211,
+0,
+0,
+132.8
+],
+"src/RimMandrake/rimflow/selftest_codex_review_fixes.py": [
+371,
+22,
+51,
+2617.0
+],
+"src/RimMandrake/rimflow/selftest_conductor_acts.py": [
+368,
+1,
+1,
+3246.9
+],
+"src/RimMandrake/rimflow/selftest_conductor_assert.py": [
+7,
+0,
+0,
+31.7
+],
+"src/RimMandrake/rimflow/selftest_conductor_authority.py": [
+343,
+18,
+126,
+20175.7
+],
+"src/RimMandrake/rimflow/selftest_conductor_cards.py": [
+52,
+16,
+0,
+8.9
+],
+"src/RimMandrake/rimflow/selftest_conductor_jobs.py": [
+152,
+0,
+0,
+381.9
+],
+"src/RimMandrake/rimflow/selftest_conductor_quiet_restart.py": [
+46,
+2,
+0,
+12.9
+],
+"src/RimMandrake/rimflow/selftest_conductor_stops.py": [
+34,
+0,
+0,
+4.9
+],
+"src/RimMandrake/rimflow/selftest_continuation_progress.py": [
+417,
+0,
+0,
+8502.9
+],
+"src/RimMandrake/rimflow/selftest_control.py": [
+395,
+16,
+16,
+42770.0
+],
+"src/RimMandrake/rimflow/selftest_control_acts_export.py": [
+129,
+0,
+0,
+1601.5
+],
+"src/RimMandrake/rimflow/selftest_control_copy.py": [
+57,
+0,
+0,
+277.1
+],
+"src/RimMandrake/rimflow/selftest_control_settings.py": [
+238,
+2,
+1,
+51130.8
+],
+"src/RimMandrake/rimflow/selftest_conversion_owed.py": [
+367,
+2,
+0,
+500.7
+],
+"src/RimMandrake/rimflow/selftest_coverage_calibration.py": [
+137,
+0,
+0,
+22.5
+],
+"src/RimMandrake/rimflow/selftest_coverage_delta.py": [
+148,
+0,
+0,
+268.9
+],
+"src/RimMandrake/rimflow/selftest_coverage_judge.py": [
+141,
+0,
+0,
+252.4
+],
+"src/RimMandrake/rimflow/selftest_coverage_judge_loop.py": [
+128,
+0,
+0,
+291.7
+],
+"src/RimMandrake/rimflow/selftest_coverage_judge_reads_only.py": [
+97,
+0,
+0,
+12.3
+],
+"src/RimMandrake/rimflow/selftest_coverage_refusal_record.py": [
+151,
+0,
+0,
+260.5
+],
+"src/RimMandrake/rimflow/selftest_coverage_signoff.py": [
+101,
+0,
+0,
+88.0
+],
+"src/RimMandrake/rimflow/selftest_cut_fetch.py": [
+17,
+0,
+0,
+205.2
+],
+"src/RimMandrake/rimflow/selftest_dead_ticket_drop.py": [
+81,
+0,
+0,
+285.1
+],
+"src/RimMandrake/rimflow/selftest_decider_check_runner.py": [
+2,
+0,
+0,
+3.1
+],
+"src/RimMandrake/rimflow/selftest_declaration_check.py": [
+150,
+0,
+0,
+1670.9
+],
+"src/RimMandrake/rimflow/selftest_demand_line.py": [
+55,
+0,
+3,
+119.3
+],
+"src/RimMandrake/rimflow/selftest_deploy_small_list.py": [
+349,
+0,
+0,
+1274.9
+],
+"src/RimMandrake/rimflow/selftest_designer_closed_item_source.py": [
+18,
+0,
+0,
+1.4
+],
+"src/RimMandrake/rimflow/selftest_designer_first_version_rules.py": [
+876,
+2,
+0,
+158.0
+],
+"src/RimMandrake/rimflow/selftest_designer_mend.py": [
+270,
+0,
+0,
+600.2
+],
+"src/RimMandrake/rimflow/selftest_designer_old_rulings.py": [
+174,
+1,
+0,
+474.4
+],
+"src/RimMandrake/rimflow/selftest_designer_owner_elsewhere.py": [
+180,
+1,
+0,
+397.6
+],
+"src/RimMandrake/rimflow/selftest_designer_review_findings.py": [
+175,
+1,
+0,
+875.1
+],
+"src/RimMandrake/rimflow/selftest_designer_stage.py": [
+323,
+1,
+2,
+7624.3
+],
+"src/RimMandrake/rimflow/selftest_designer_stage_land.py": [
+231,
+1,
+0,
+2179.1
+],
+"src/RimMandrake/rimflow/selftest_designer_stage_reads.py": [
+71,
+0,
+0,
+55.2
+],
+"src/RimMandrake/rimflow/selftest_detached_end_record.py": [
+68,
+0,
+0,
+854.6
+],
+"src/RimMandrake/rimflow/selftest_detached_game_env.py": [
+128,
+0,
+0,
+207.1
+],
+"src/RimMandrake/rimflow/selftest_detached_helper.py": [
+206,
+22,
+33,
+6828.2
+],
+"src/RimMandrake/rimflow/selftest_detached_load_hold.py": [
+149,
+1,
+0,
+4473.1
+],
+"src/RimMandrake/rimflow/selftest_detached_reap.py": [
+107,
+0,
+3,
+976.3
+],
+"src/RimMandrake/rimflow/selftest_detached_wake.py": [
+257,
+0,
+0,
+1241.5
+],
+"src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py": [
+254,
+0,
+0,
+1411.1
+],
+"src/RimMandrake/rimflow/selftest_dispatch_driver_place_and_moot_repair.py": [
+20,
+0,
+0,
+49.7
+],
+"src/RimMandrake/rimflow/selftest_dispatch_filed_lane_hold.py": [
+15,
+0,
+0,
+24.0
+],
+"src/RimMandrake/rimflow/selftest_dispatch_game_item_prose.py": [
+228,
+0,
+0,
+46.9
+],
+"src/RimMandrake/rimflow/selftest_dispatch_pilot_holder.py": [
+291,
+1,
+0,
+7308.2
+],
+"src/RimMandrake/rimflow/selftest_dispatch_road_back_hold.py": [
+297,
+1,
+0,
+1310.2
+],
+"src/RimMandrake/rimflow/selftest_dispatch_two_games.py": [
+434,
+1,
+0,
+6011.2
+],
+"src/RimMandrake/rimflow/selftest_early_look.py": [
+173,
+0,
+0,
+222.6
+],
+"src/RimMandrake/rimflow/selftest_easy_spot_stop_reaches_run.py": [
+148,
+0,
+0,
+1052.4
+],
+"src/RimMandrake/rimflow/selftest_effort_ladder.py": [
+1251,
+3,
+39,
+13318.3
+],
+"src/RimMandrake/rimflow/selftest_end_receipt_off_result.py": [
+168,
+0,
+0,
+454.5
+],
+"src/RimMandrake/rimflow/selftest_entrypoint_inventory.py": [
+1717,
+0,
+0,
+21958.1
+],
+"src/RimMandrake/rimflow/selftest_evidence_gate_retired.py": [
+46,
+0,
+0,
+22.8
+],
+"src/RimMandrake/rimflow/selftest_exit_reasons_shown.py": [
+167,
+0,
+0,
+21.9
+],
+"src/RimMandrake/rimflow/selftest_failed_before_reads.py": [
+247,
+0,
+0,
+54.0
+],
+"src/RimMandrake/rimflow/selftest_failure_class.py": [
+70,
+0,
+0,
+10.3
+],
+"src/RimMandrake/rimflow/selftest_fast_add.py": [
+250,
+0,
+3,
+449.4
+],
+"src/RimMandrake/rimflow/selftest_file_order.py": [
+242,
+0,
+0,
+2820.7
+],
+"src/RimMandrake/rimflow/selftest_filing_gate.py": [
+221,
+0,
+0,
+5161.7
+],
+"src/RimMandrake/rimflow/selftest_fixer_rule.py": [
+202,
+0,
+0,
+44.6
+],
+"src/RimMandrake/rimflow/selftest_footer_prose.py": [
+275,
+0,
+0,
+329.6
+],
+"src/RimMandrake/rimflow/selftest_fresh_judge_beside_game.py": [
+634,
+2,
+0,
+307.0
+],
+"src/RimMandrake/rimflow/selftest_fresh_read_beside.py": [
+180,
+0,
+0,
+984.2
+],
+"src/RimMandrake/rimflow/selftest_fresh_reader.py": [
+628,
+1,
+0,
+10193.3
+],
+"src/RimMandrake/rimflow/selftest_game_deploy_unit.py": [
+479,
+1,
+0,
+6810.7
+],
+"src/RimMandrake/rimflow/selftest_game_hold_split_install.py": [
+340,
+0,
+0,
+1260.7
+],
+"src/RimMandrake/rimflow/selftest_game_lock.py": [
+198,
+7,
+6,
+5026.6
+],
+"src/RimMandrake/rimflow/selftest_game_names.py": [
+251,
+0,
+0,
+444.6
+],
+"src/RimMandrake/rimflow/selftest_game_names_prose.py": [
+649,
+0,
+0,
+110.1
+],
+"src/RimMandrake/rimflow/selftest_gemini_lane.py": [
+322,
+1,
+0,
+2943.0
+],
+"src/RimMandrake/rimflow/selftest_gemini_scan_census.py": [
+70,
+0,
+0,
+117.7
+],
+"src/RimMandrake/rimflow/selftest_gemini_worker.py": [
+265,
+0,
+3,
+7062.2
+],
+"src/RimMandrake/rimflow/selftest_handoff_record.py": [
+29,
+0,
+0,
+47.8
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_bundle.py": [
+87,
+0,
+0,
+151.1
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_clone.py": [
+34,
+0,
+0,
+17.5
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_close.py": [
+42,
+0,
+0,
+116.1
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_close_dispatch.py": [
+67,
+0,
+0,
+601.4
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_incident.py": [
+52,
+0,
+0,
+55.0
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_settled.py": [
+78,
+0,
+0,
+92.0
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_shape.py": [
+80,
+0,
+0,
+269.0
+],
+"src/RimMandrake/rimflow/selftest_handoff_record_writers.py": [
+12,
+0,
+0,
+818.3
+],
+"src/RimMandrake/rimflow/selftest_his_word_build_match.py": [
+215,
+0,
+0,
+1790.0
+],
+"src/RimMandrake/rimflow/selftest_holder_live_brief.py": [
+605,
+1,
+0,
+7579.8
+],
+"src/RimMandrake/rimflow/selftest_holder_resume.py": [
+514,
+0,
+0,
+768.8
+],
+"src/RimMandrake/rimflow/selftest_host_work_switch.py": [
+221,
+0,
+0,
+292.7
+],
+"src/RimMandrake/rimflow/selftest_idle_assets_check.py": [
+41,
+0,
+0,
+8.1
+],
+"src/RimMandrake/rimflow/selftest_idle_room_gate_agreement.py": [
+170,
+0,
+0,
+951.3
+],
+"src/RimMandrake/rimflow/selftest_incident_clerk.py": [
+80,
+0,
+0,
+30.1
+],
+"src/RimMandrake/rimflow/selftest_incident_news.py": [
+118,
+0,
+0,
+158.3
+],
+"src/RimMandrake/rimflow/selftest_item_packet.py": [
+367,
+21,
+45,
+2134.8
+],
+"src/RimMandrake/rimflow/selftest_job_result.py": [
+51,
+0,
+0,
+216.6
+],
+"src/RimMandrake/rimflow/selftest_job_title.py": [
+1123,
+7,
+48,
+6672.0
+],
+"src/RimMandrake/rimflow/selftest_joint_walk.py": [
+162,
+0,
+0,
+428.5
+],
+"src/RimMandrake/rimflow/selftest_judge_authority.py": [
+116,
+0,
+0,
+353.2
+],
+"src/RimMandrake/rimflow/selftest_judge_calibration.py": [
+139,
+0,
+0,
+267.1
+],
+"src/RimMandrake/rimflow/selftest_judge_card_answers.py": [
+159,
+0,
+0,
+287.4
+],
+"src/RimMandrake/rimflow/selftest_judge_deploy_reads_holds.py": [
+8,
+0,
+0,
+5.3
+],
+"src/RimMandrake/rimflow/selftest_judge_gates_designer_close.py": [
+246,
+1,
+0,
+649.9
+],
+"src/RimMandrake/rimflow/selftest_kind_bundles.py": [
+174,
+2,
+0,
+247.5
+],
+"src/RimMandrake/rimflow/selftest_lane_sweep.py": [
+408,
+0,
+7,
+21616.3
+],
+"src/RimMandrake/rimflow/selftest_later_stage_exit.py": [
+54,
+0,
+0,
+17.8
+],
+"src/RimMandrake/rimflow/selftest_launch_checks.py": [
+124,
+0,
+0,
+164.9
+],
+"src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py": [
+363,
+9,
+33,
+3373.7
+],
+"src/RimMandrake/rimflow/selftest_lease.py": [
+234,
+1,
+0,
+8753.9
+],
+"src/RimMandrake/rimflow/selftest_ledger_landing.py": [
+205,
+3,
+0,
+1853.8
+],
+"src/RimMandrake/rimflow/selftest_left_open_continue.py": [
+280,
+16,
+36,
+3192.0
+],
+"src/RimMandrake/rimflow/selftest_list_dispatch.py": [
+429,
+3,
+0,
+37059.0
+],
+"src/RimMandrake/rimflow/selftest_list_dispatch_alarm_stop_clear.py": [
+72,
+0,
+0,
+585.4
+],
+"src/RimMandrake/rimflow/selftest_list_dispatch_close_after_clear.py": [
+135,
+0,
+0,
+255.0
+],
+"src/RimMandrake/rimflow/selftest_list_effect.py": [
+213,
+0,
+0,
+3987.3
+],
+"src/RimMandrake/rimflow/selftest_list_home.py": [
+245,
+0,
+0,
+1660.5
+],
+"src/RimMandrake/rimflow/selftest_list_pipeline.py": [
+232,
+0,
+0,
+279.0
+],
+"src/RimMandrake/rimflow/selftest_list_shape.py": [
+365,
+0,
+0,
+10972.7
+],
+"src/RimMandrake/rimflow/selftest_live_checks_in_builder_run.py": [
+164,
+0,
+0,
+411.6
+],
+"src/RimMandrake/rimflow/selftest_live_judge_remediation.py": [
+230,
+2,
+0,
+1380.6
+],
+"src/RimMandrake/rimflow/selftest_live_kinds.py": [
+129,
+0,
+0,
+10127.4
+],
+"src/RimMandrake/rimflow/selftest_live_plan_gate.py": [
+124,
+0,
+0,
+203.9
+],
+"src/RimMandrake/rimflow/selftest_live_read_guard.py": [
+389,
+0,
+0,
+3014.9
+],
+"src/RimMandrake/rimflow/selftest_liveproofs_wrappers_ruling.py": [
+1059,
+2,
+0,
+5067.8
+],
+"src/RimMandrake/rimflow/selftest_load_per_cpu.py": [
+7,
+0,
+0,
+3.4
+],
+"src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py": [
+182,
+0,
+0,
+297.1
+],
+"src/RimMandrake/rimflow/selftest_look_judge_calibration.py": [
+142,
+0,
+0,
+3169.2
+],
+"src/RimMandrake/rimflow/selftest_maturation.py": [
+594,
+8,
+12,
+12770.7
+],
+"src/RimMandrake/rimflow/selftest_maturation_autonomy.py": [
+586,
+7,
+15,
+20673.8
+],
+"src/RimMandrake/rimflow/selftest_maturation_autonomy_review_findings.py": [
+213,
+0,
+0,
+391.2
+],
+"src/RimMandrake/rimflow/selftest_maturation_dispatch.py": [
+564,
+3,
+3,
+45953.8
+],
+"src/RimMandrake/rimflow/selftest_maturation_dispatch_reads.py": [
+193,
+0,
+0,
+48.7
+],
+"src/RimMandrake/rimflow/selftest_maturation_game_only_exit.py": [
+109,
+0,
+0,
+22.2
+],
+"src/RimMandrake/rimflow/selftest_maturation_hands.py": [
+208,
+0,
+0,
+1127.8
+],
+"src/RimMandrake/rimflow/selftest_maturation_idle_clock.py": [
+27,
+0,
+0,
+465.2
+],
+"src/RimMandrake/rimflow/selftest_maturation_launch_twin.py": [
+137,
+0,
+0,
+19.1
+],
+"src/RimMandrake/rimflow/selftest_maturation_pass_tag.py": [
+120,
+0,
+0,
+786.7
+],
+"src/RimMandrake/rimflow/selftest_maturation_read_cache.py": [
+2,
+0,
+0,
+0.3
+],
+"src/RimMandrake/rimflow/selftest_maturation_reads.py": [
+105,
+0,
+0,
+14.2
+],
+"src/RimMandrake/rimflow/selftest_maturation_record.py": [
+233,
+0,
+0,
+1420.8
+],
+"src/RimMandrake/rimflow/selftest_maturation_road_back_hold.py": [
+169,
+0,
+0,
+303.3
+],
+"src/RimMandrake/rimflow/selftest_maturation_tripwires.py": [
+123,
+0,
+0,
+47.1
+],
+"src/RimMandrake/rimflow/selftest_messenger.py": [
+99,
+0,
+0,
+117.8
+],
+"src/RimMandrake/rimflow/selftest_mod_build_provider.py": [
+117,
+0,
+0,
+4203.5
+],
+"src/RimMandrake/rimflow/selftest_mod_built.py": [
+279,
+2,
+0,
+959.1
+],
+"src/RimMandrake/rimflow/selftest_mod_live_cap_claude_only.py": [
+76,
+0,
+0,
+751.2
+],
+"src/RimMandrake/rimflow/selftest_mod_live_count.py": [
+26,
+0,
+0,
+159.1
+],
+"src/RimMandrake/rimflow/selftest_mod_model_pin.py": [
+373,
+0,
+0,
+14863.9
+],
+"src/RimMandrake/rimflow/selftest_mod_next.py": [
+250,
+2,
+0,
+757.2
+],
+"src/RimMandrake/rimflow/selftest_mod_next_equivalence.py": [
+84,
+0,
+0,
+31857.7
+],
+"src/RimMandrake/rimflow/selftest_mod_owner_hold.py": [
+242,
+3,
+0,
+3120.4
+],
+"src/RimMandrake/rimflow/selftest_modledger.py": [
+254,
+0,
+0,
+2357.2
+],
+"src/RimMandrake/rimflow/selftest_modledger_backfill.py": [
+189,
+0,
+0,
+2810.8
+],
+"src/RimMandrake/rimflow/selftest_modledger_reduce_late_version.py": [
+30,
+0,
+0,
+10.2
+],
+"src/RimMandrake/rimflow/selftest_modledger_round4.py": [
+261,
+0,
+0,
+150.3
+],
+"src/RimMandrake/rimflow/selftest_modledger_round5.py": [
+258,
+0,
+0,
+156.7
+],
+"src/RimMandrake/rimflow/selftest_modledger_tree.py": [
+1044,
+6,
+137,
+5932.6
+],
+"src/RimMandrake/rimflow/selftest_modledger_version_bars.py": [
+110,
+0,
+0,
+43.3
+],
+"src/RimMandrake/rimflow/selftest_mutation_census.py": [
+18,
+0,
+0,
+46.7
+],
+"src/RimMandrake/rimflow/selftest_need_line_names_real_stop.py": [
+59,
+0,
+0,
+7.6
+],
+"src/RimMandrake/rimflow/selftest_never_refuse_conductor.py": [
+317,
+24,
+42,
+2066.3
+],
+"src/RimMandrake/rimflow/selftest_new_machinery_review.py": [
+606,
+1,
+0,
+7804.1
+],
+"src/RimMandrake/rimflow/selftest_next_step_stage_moved.py": [
+98,
+0,
+0,
+12.6
+],
+"src/RimMandrake/rimflow/selftest_no_bare_cuts.py": [
+1063,
+50,
+365,
+967.3
+],
+"src/RimMandrake/rimflow/selftest_offline_stage_road_back.py": [
+506,
+1,
+0,
+4003.7
+],
+"src/RimMandrake/rimflow/selftest_one_live_run_per_mod.py": [
+767,
+0,
+0,
+18978.5
+],
+"src/RimMandrake/rimflow/selftest_one_mod_rule.py": [
+499,
+0,
+0,
+5104.5
+],
+"src/RimMandrake/rimflow/selftest_ops_escalate.py": [
+117,
+0,
+0,
+148.2
+],
+"src/RimMandrake/rimflow/selftest_outside_review_lander.py": [
+105,
+0,
+0,
+1228.2
+],
+"src/RimMandrake/rimflow/selftest_outside_reviewer_keeper.py": [
+24,
+0,
+0,
+9.7
+],
+"src/RimMandrake/rimflow/selftest_outside_reviewer_role.py": [
+105,
+0,
+0,
+13.5
+],
+"src/RimMandrake/rimflow/selftest_overmeasure.py": [
+90,
+0,
+0,
+98.3
+],
+"src/RimMandrake/rimflow/selftest_owed_sources.py": [
+925,
+0,
+0,
+1650.2
+],
+"src/RimMandrake/rimflow/selftest_own_cgroup.py": [
+682,
+0,
+0,
+5503.3
+],
+"src/RimMandrake/rimflow/selftest_owner_door.py": [
+76,
+0,
+0,
+81.1
+],
+"src/RimMandrake/rimflow/selftest_owner_words_not_refused.py": [
+523,
+1,
+2,
+2413.8
+],
+"src/RimMandrake/rimflow/selftest_pilot_stage_runs.py": [
+289,
+4,
+0,
+5901.2
+],
+"src/RimMandrake/rimflow/selftest_pipe_off_end.py": [
+177,
+0,
+0,
+882.1
+],
+"src/RimMandrake/rimflow/selftest_pipeline_control.py": [
+330,
+10,
+0,
+7188.4
+],
+"src/RimMandrake/rimflow/selftest_pipeline_pause.py": [
+518,
+4,
+27,
+28334.7
+],
+"src/RimMandrake/rimflow/selftest_pipeline_stops.py": [
+79,
+0,
+0,
+75.0
+],
+"src/RimMandrake/rimflow/selftest_preflight.py": [
+34,
+0,
+0,
+75.0
+],
+"src/RimMandrake/rimflow/selftest_preflight_enforce.py": [
+622,
+2,
+0,
+1739.2
+],
+"src/RimMandrake/rimflow/selftest_preflight_unit.py": [
+58,
+0,
+0,
+113.8
+],
+"src/RimMandrake/rimflow/selftest_probe_result.py": [
+22,
+0,
+0,
+12.6
+],
+"src/RimMandrake/rimflow/selftest_publish_watchdog.py": [
+32,
+0,
+0,
+32.9
+],
+"src/RimMandrake/rimflow/selftest_quiet_restart_replay.py": [
+29,
+0,
+0,
+18.8
+],
+"src/RimMandrake/rimflow/selftest_quiet_scan.py": [
+450,
+1,
+0,
+7870.8
+],
+"src/RimMandrake/rimflow/selftest_quiet_self_close.py": [
+148,
+0,
+0,
+285.2
+],
+"src/RimMandrake/rimflow/selftest_raid_pause.py": [
+158,
+0,
+0,
+326.0
+],
+"src/RimMandrake/rimflow/selftest_record_readers.py": [
+143,
+0,
+0,
+27.9
+],
+"src/RimMandrake/rimflow/selftest_record_reads_make_no_folder.py": [
+58,
+0,
+0,
+4.3
+],
+"src/RimMandrake/rimflow/selftest_records_stand_alone.py": [
+30,
+0,
+0,
+59.1
+],
+"src/RimMandrake/rimflow/selftest_red_dispatch.py": [
+217,
+0,
+0,
+305.4
+],
+"src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py": [
+213,
+0,
+0,
+367.3
+],
+"src/RimMandrake/rimflow/selftest_red_seen.py": [
+6,
+0,
+0,
+8.3
+],
+"src/RimMandrake/rimflow/selftest_red_seen_owner.py": [
+177,
+0,
+0,
+218.2
+],
+"src/RimMandrake/rimflow/selftest_red_seen_restore.py": [
+111,
+0,
+0,
+360.2
+],
+"src/RimMandrake/rimflow/selftest_red_supporting_routed.py": [
+161,
+3,
+0,
+26.6
+],
+"src/RimMandrake/rimflow/selftest_refusal_contract.py": [
+87,
+0,
+0,
+176.4
+],
+"src/RimMandrake/rimflow/selftest_release_live_run.py": [
+176,
+0,
+0,
+182.9
+],
+"src/RimMandrake/rimflow/selftest_remote_run_spend.py": [
+59,
+0,
+0,
+7.2
+],
+"src/RimMandrake/rimflow/selftest_repair_at_refusal.py": [
+204,
+0,
+0,
+441.9
+],
+"src/RimMandrake/rimflow/selftest_repaired_look_reads_visit_rows.py": [
+6,
+0,
+0,
+4.8
+],
+"src/RimMandrake/rimflow/selftest_report_cards.py": [
+659,
+0,
+0,
+14747.2
+],
+"src/RimMandrake/rimflow/selftest_rerun_relation.py": [
+139,
+0,
+0,
+3865.4
+],
+"src/RimMandrake/rimflow/selftest_restamp_parked_certs.py": [
+41,
+0,
+0,
+410.6
+],
+"src/RimMandrake/rimflow/selftest_restart_hold_not_mcp.py": [
+16,
+0,
+0,
+3.1
+],
+"src/RimMandrake/rimflow/selftest_restart_tidy_live_run.py": [
+48,
+0,
+0,
+13.5
+],
+"src/RimMandrake/rimflow/selftest_resume_voided_blind_judge.py": [
+163,
+1,
+0,
+2098.2
+],
+"src/RimMandrake/rimflow/selftest_retired_era_gone.py": [
+2319,
+9,
+89,
+13891.9
+],
+"src/RimMandrake/rimflow/selftest_retired_word_gone.py": [
+1502,
+0,
+0,
+31836.8
+],
+"src/RimMandrake/rimflow/selftest_road_back_holder_first.py": [
+398,
+1,
+0,
+1560.4
+],
+"src/RimMandrake/rimflow/selftest_road_back_holds_own_work.py": [
+152,
+0,
+0,
+25.7
+],
+"src/RimMandrake/rimflow/selftest_role_clone_level.py": [
+143,
+1,
+0,
+1129.1
+],
+"src/RimMandrake/rimflow/selftest_route_down.py": [
+28,
+0,
+0,
+86.4
+],
+"src/RimMandrake/rimflow/selftest_route_journal.py": [
+23,
+0,
+0,
+61.1
+],
+"src/RimMandrake/rimflow/selftest_router_binds.py": [
+106,
+1,
+0,
+347.6
+],
+"src/RimMandrake/rimflow/selftest_router_sim.py": [
+133,
+0,
+0,
+2250.7
+],
+"src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py": [
+89,
+0,
+0,
+16.1
+],
+"src/RimMandrake/rimflow/selftest_ruling_fast.py": [
+74,
+0,
+0,
+233.1
+],
+"src/RimMandrake/rimflow/selftest_run_alive.py": [
+141,
+0,
+0,
+588.9
+],
+"src/RimMandrake/rimflow/selftest_run_end_class.py": [
+19,
+0,
+0,
+3.4
+],
+"src/RimMandrake/rimflow/selftest_run_end_wake_result.py": [
+104,
+0,
+0,
+286.9
+],
+"src/RimMandrake/rimflow/selftest_run_end_wake_slim.py": [
+59,
+0,
+0,
+15.1
+],
+"src/RimMandrake/rimflow/selftest_run_now_levels_role_clone.py": [
+26,
+0,
+0,
+2.7
+],
+"src/RimMandrake/rimflow/selftest_run_peek.py": [
+128,
+0,
+3,
+328.9
+],
+"src/RimMandrake/rimflow/selftest_run_rules_keys.py": [
+315,
+0,
+0,
+223.8
+],
+"src/RimMandrake/rimflow/selftest_run_seconds.py": [
+79,
+0,
+0,
+67.0
+],
+"src/RimMandrake/rimflow/selftest_run_spend_and_model_alias.py": [
+694,
+0,
+0,
+447.6
+],
+"src/RimMandrake/rimflow/selftest_run_void.py": [
+125,
+0,
+0,
+1147.7
+],
+"src/RimMandrake/rimflow/selftest_scene_judge.py": [
+32,
+0,
+0,
+34.4
+],
+"src/RimMandrake/rimflow/selftest_scene_look_calibration.py": [
+91,
+2,
+0,
+19.2
+],
+"src/RimMandrake/rimflow/selftest_scene_size.py": [
+342,
+0,
+3,
+543.0
+],
+"src/RimMandrake/rimflow/selftest_scene_verdicts.py": [
+90,
+0,
+0,
+28.7
+],
+"src/RimMandrake/rimflow/selftest_seal_steward_section.py": [
+157,
+0,
+0,
+120.9
+],
+"src/RimMandrake/rimflow/selftest_seat_restart.py": [
+141,
+1,
+0,
+6074.0
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_answered_replay.py": [
+29,
+0,
+0,
+5.6
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_death.py": [
+28,
+0,
+0,
+204.1
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_first_turn_seen.py": [
+73,
+0,
+0,
+110.0
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_held.py": [
+175,
+0,
+0,
+1674.6
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_queued_wait.py": [
+83,
+0,
+0,
+121.4
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_reads.py": [
+74,
+0,
+0,
+27.4
+],
+"src/RimMandrake/rimflow/selftest_seat_restart_send_again.py": [
+103,
+0,
+0,
+137.9
+],
+"src/RimMandrake/rimflow/selftest_settings_legacy_readers.py": [
+8,
+3,
+0,
+735.1
+],
+"src/RimMandrake/rimflow/selftest_shared_start.py": [
+98,
+0,
+0,
+151.7
+],
+"src/RimMandrake/rimflow/selftest_site_shown_evidence_list.py": [
+3,
+0,
+0,
+1.3
+],
+"src/RimMandrake/rimflow/selftest_spend_blind_agents.py": [
+562,
+1,
+1,
+4559.9
+],
+"src/RimMandrake/rimflow/selftest_spend_lines.py": [
+102,
+0,
+0,
+81.2
+],
+"src/RimMandrake/rimflow/selftest_stage5_program.py": [
+184,
+1,
+0,
+337.4
+],
+"src/RimMandrake/rimflow/selftest_stage_ceiling_arrival.py": [
+156,
+0,
+0,
+250.1
+],
+"src/RimMandrake/rimflow/selftest_stage_ceiling_never_started.py": [
+57,
+0,
+0,
+25.6
+],
+"src/RimMandrake/rimflow/selftest_stage_folders_in_record.py": [
+976,
+0,
+0,
+468.7
+],
+"src/RimMandrake/rimflow/selftest_stage_host.py": [
+428,
+0,
+0,
+2833.3
+],
+"src/RimMandrake/rimflow/selftest_stage_move_ledger.py": [
+88,
+0,
+0,
+15.7
+],
+"src/RimMandrake/rimflow/selftest_stale_red_rerun_first.py": [
+140,
+0,
+0,
+19.4
+],
+"src/RimMandrake/rimflow/selftest_start_check.py": [
+595,
+1,
+9,
+6017.0
+],
+"src/RimMandrake/rimflow/selftest_steering_numbers.py": [
+40,
+1,
+0,
+820.5
+],
+"src/RimMandrake/rimflow/selftest_step_three.py": [
+29,
+0,
+0,
+44.2
+],
+"src/RimMandrake/rimflow/selftest_stop_hold.py": [
+5,
+0,
+0,
+105.1
+],
+"src/RimMandrake/rimflow/selftest_stop_resume.py": [
+128,
+0,
+0,
+117.4
+],
+"src/RimMandrake/rimflow/selftest_stop_steps_outlive_launcher.py": [
+137,
+0,
+0,
+220.5
+],
+"src/RimMandrake/rimflow/selftest_stray_cx_return.py": [
+1,
+0,
+0,
+0.1
+],
+"src/RimMandrake/rimflow/selftest_take_clone_half_made.py": [
+53,
+0,
+0,
+52.3
+],
+"src/RimMandrake/rimflow/selftest_tests_name_their_part.py": [
+424,
+0,
+0,
+1780.8
+],
+"src/RimMandrake/rimflow/selftest_tick_game_only_exit.py": [
+644,
+3,
+0,
+6112.3
+],
+"src/RimMandrake/rimflow/selftest_tick_live_steward_card_brief.py": [
+135,
+0,
+0,
+19.8
+],
+"src/RimMandrake/rimflow/selftest_tick_names.py": [
+422,
+1,
+3,
+8375.0
+],
+"src/RimMandrake/rimflow/selftest_tick_names_steve_games.py": [
+359,
+1,
+0,
+3374.0
+],
+"src/RimMandrake/rimflow/selftest_tick_page_own_unit.py": [
+459,
+1,
+0,
+869.6
+],
+"src/RimMandrake/rimflow/selftest_tick_steward_provider.py": [
+28,
+0,
+0,
+706.0
+],
+"src/RimMandrake/rimflow/selftest_ticket_lane_advancing_list.py": [
+21,
+0,
+0,
+16.3
+],
+"src/RimMandrake/rimflow/selftest_ticket_runs_bundle.py": [
+32,
+0,
+0,
+4.0
+],
+"src/RimMandrake/rimflow/selftest_to_his_eye.py": [
+7,
+0,
+0,
+13.0
+],
+"src/RimMandrake/rimflow/selftest_true_reading_ring.py": [
+246,
+0,
+3,
+750.4
+],
+"src/RimMandrake/rimflow/selftest_tweak.py": [
+176,
+0,
+0,
+756.2
+],
+"src/RimMandrake/rimflow/selftest_visit_delta_rerun.py": [
+5,
+0,
+0,
+23.4
+],
+"src/RimMandrake/rimflow/selftest_visit_first.py": [
+183,
+0,
+0,
+268.9
+],
+"src/RimMandrake/rimflow/selftest_visit_fix_reads.py": [
+11,
+0,
+0,
+26.8
+],
+"src/RimMandrake/rimflow/selftest_visit_share.py": [
+158,
+0,
+0,
+198.8
+],
+"src/RimMandrake/rimflow/selftest_visit_wait_cited_items.py": [
+86,
+0,
+0,
+14.6
+],
+"src/RimMandrake/rimflow/selftest_void_counters.py": [
+190,
+0,
+0,
+1009.8
+],
+"src/RimMandrake/rimflow/selftest_waiting_starts.py": [
+13,
+1,
+0,
+64.8
+],
+"src/RimMandrake/rimflow/selftest_wake_reads_once.py": [
+70,
+0,
+0,
+26.8
+],
+"src/RimMandrake/rimflow/selftest_wake_screen.py": [
+7,
+0,
+0,
+1.2
+],
+"src/RimMandrake/rimflow/selftest_wake_words.py": [
+123,
+1,
+0,
+583.1
+],
+"src/RimMandrake/rimflow/selftest_walk_owes_checks.py": [
+505,
+6,
+3,
+4047.0
+],
+"src/RimMandrake/rimflow/selftest_walk_result.py": [
+106,
+0,
+0,
+304.5
+],
+"src/RimMandrake/rimflow/selftest_walk_small_list.py": [
+138,
+0,
+0,
+49.3
+],
+"src/RimMandrake/rimflow/selftest_walk_twins.py": [
+88,
+0,
+0,
+22.8
+],
+"src/RimMandrake/rimflow/selftest_whole_jobs.py": [
+182,
+0,
+0,
+862.1
+],
+"src/RimMandrake/rimflow/selftest_work_bundle.py": [
+180,
+1,
+0,
+3656.8
+],
+"src/RimMandrake/rimflow/selftest_work_bundle_monitor.py": [
+143,
+1,
+0,
+896.7
+],
+"src/RimMandrake/rimflow/selftest_work_router.py": [
+158,
+0,
+0,
+310.4
+],
+"src/RimMandrake/rimflow/selftest_work_router_withdraw.py": [
+143,
+0,
+0,
+81.1
+],
+"src/RimMandrake/rimflow/selftest_work_starters_census.py": [
+371,
+2,
+3,
+9510.5
+],
+"src/RimMandrake/rimflow/selftest_workshop_intake.py": [
+145,
+0,
+0,
+223.3
+],
+"src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py": [
+127,
+0,
+0,
+194.2
+],
+"src/RimMandrake/rimflow/steering_numbers.py": [
+227,
+0,
+0,
+1108.4
+],
+"src/RimMandrake/rimflow/tests_name_their_part.py": [
+850,
+8,
+0,
+449.7
+]
+}
+}
