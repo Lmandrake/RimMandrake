@@ -49,12 +49,13 @@ class _FakeT:
 
     def __init__(self, size=(250, 250), colonists=None, geysers=None, fail_build=False, fail_roof=False,
                  fail_list_pawns=False, truncated_pawns=0, fail_list_things=False,
-                 vanish_outdoor_during_smoke=False):
+                 vanish_outdoor_during_smoke=False, refuse_outdoor_undraft=False):
         self.size = size
         self.upstream_failed = False
         self._why = None
         self.anchor = None
         self.notes = []
+        self.gen = {}
         self.calls = []
         self.weather = "Clear"
         self.ash_depth = 0.0
@@ -68,6 +69,7 @@ class _FakeT:
         self.truncated_pawns = truncated_pawns
         self.fail_list_things = fail_list_things
         self.vanish_outdoor_during_smoke = vanish_outdoor_during_smoke
+        self.refuse_outdoor_undraft = refuse_outdoor_undraft
         self._next_id = 81907
         self.pawns = {}
         for pid, (px, pz) in (colonists or {}).items():
@@ -200,6 +202,8 @@ class _FakeT:
             p = self.pawns.get(kw["pawnId"])
             if p is None:
                 return {"success": False, "error": "No pawn %r" % (kw.get("pawnId"),)}
+            if self.refuse_outdoor_undraft and p["id"] == "Human81907" and kw["drafted"] is False:
+                return {"success": False, "error": "undraft refused"}
             p["drafted"] = bool(kw.get("drafted"))
             return {"success": True}
         if tool == "jawa/list_pawns":
@@ -229,6 +233,9 @@ class _FakeV:
     SOIL = V.SOIL
     RUIN_NOT_A_RUIN = V.RUIN_NOT_A_RUIN
     _Unmeasured = V._Unmeasured
+
+    def __init__(self, gen):
+        self._GEN = gen
 
     def _teardown(self, **kw):
         return lambda fn: fn
@@ -321,7 +328,7 @@ class _FakeSuite:
 
 def _run_smoke_chain(t):
     suite = _FakeSuite()
-    live.register(suite, _FakeV())
+    live.register(suite, _FakeV(t.gen))
     pre = t.vitals_snapshot()
     suite.chains["one_ash_one_smoke_harm"](t)
     post = t.vitals_snapshot()
@@ -399,6 +406,14 @@ class HandoffRegressions(unittest.TestCase):
         self.assertFalse(_in_rect(geo["clear"], px, pz))
         self.assertFalse(_in_rect(geo["clear"], px + 5, pz))
 
+    def test_one_ash_one_smoke_harm_avoids_geyser_without_a_pawn_on_pad(self):
+        px, pz = live.PAD_SMOKE_HANDOFF
+        t = _FakeT(geysers=[(px + 5, pz)])
+        self.assertEqual(_run_smoke_chain(t), [])
+        x, z, w, h = live.smoke_shelter_geometry(t.anchor)["clear"]
+        reach = live.AVOID_REACH
+        self.assertFalse(_in_rect((x - reach, z - reach, w + 2 * reach, h + 2 * reach), px + 5, pz))
+
     def test_smoke_shelter_geometry_and_pick_smoke_pad(self):
         geo = live.smoke_shelter_geometry((160, 160))
         self.assertEqual(len(geo["walls"]), 23)
@@ -438,9 +453,20 @@ class HandoffRegressions(unittest.TestCase):
         t = _FakeT(vanish_outdoor_during_smoke=True)
         with self.assertRaises(V._Unmeasured):
             _run_smoke_chain(t)
+        self.assertFalse(t.gen.get("teardown_bad"))
         survivors = [p for p in t.pawns.values() if p["isPlayer"]]
         self.assertEqual(len(survivors), 1)
         self.assertFalse(survivors[0]["drafted"], "surviving sheltered subject remained drafted after cleanup")
+
+    def test_one_ash_one_smoke_harm_reports_refused_undraft_to_teardown(self):
+        t = _FakeT(refuse_outdoor_undraft=True)
+        self.assertEqual(_run_smoke_chain(t), [])
+        self.assertTrue(t.pawns["Human81907"]["drafted"])
+        self.assertFalse(t.pawns["Human81908"]["drafted"])
+        failures = t.gen.get("teardown_bad", [])
+        self.assertEqual(len(failures), 1)
+        self.assertIn("Human81907", failures[0])
+        self.assertIn("undraft refused", failures[0])
 
 
 if __name__ == "__main__":

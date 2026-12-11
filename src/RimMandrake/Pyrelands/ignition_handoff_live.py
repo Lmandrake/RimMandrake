@@ -277,10 +277,25 @@ def register(suite, V):
                 if not smoke_evidence(outdoors, sheltered):
                     V._fail("expected only Ignition smoke harm outdoors and clean lungs in the closed room")
             finally:
+                undraft_failures = {}
                 for pawn, _ in subjects:
-                    if not pawn:
-                        continue
                     try:
                         V._session_call(t, "jawa/set_draft", pawnId=pawn, drafted=False)
-                    except Exception as ex:  # noqa: BLE001 - keep undrafting remaining subjects and preserve verdict
-                        V._note(t, "smoke subject undraft failed (%s)" % pawn, str(ex))
+                    except Exception as ex:  # noqa: BLE001 - attempt cleanup for every subject
+                        undraft_failures[pawn] = str(ex)
+                if undraft_failures:
+                    # A complete roster can confirm a vanished subject. An unreadable roster
+                    # leaves the refusal unresolved and must reach the shared teardown verdict.
+                    try:
+                        roster = V._session_call(t, "jawa/list_pawns", limit=500)
+                        rows = roster.get("pawns")
+                        present = None
+                        if isinstance(rows, list) and not roster.get("truncated"):
+                            present = {p["id"] for p in rows if not p.get("dead")}
+                    except Exception:  # noqa: BLE001 - preserve the component verdict
+                        present = None
+                    for pawn, why in undraft_failures.items():
+                        V._note(t, "smoke subject undraft failed (%s)" % pawn, why)
+                        if present is None or pawn in present:
+                            V._GEN.setdefault("teardown_bad", []).append(
+                                "smoke subject %s undraft: %s" % (pawn, why))
