@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "b4f4c4df54a36a05b7dff3da17b64db79c3e1e425b4caeab5be2a3a46546b45d",
+  "body_sha256": "761e8d18ecb62111c863a8a75539452163e7dc3c089d52c905e54118308683e6",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -58,6 +58,7 @@
    "HOLDER.run-1796662380": 951,
    "HOLDER.run-1796871856": 8013,
    "HOLDER.run-1796932248": 3110,
+   "HOLDER.run-1796960054": 2253,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1460,11 +1461,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796932248",
-   "done": "visit 2 exit met: 38 owed checks PASS on ArchSmall at the current build; sc_tar_sheet_fire repaired (HARNESS, ca2e1486ea, planted FAIL, real PASS, sealed look PASS); walk save FLOWWORKS_WALK_V020_VISIT2_20261210 on ArchSmall",
-   "next": "steward confirms visit 2 and advances FlowWorks to the walk brief (Stage 7)",
-   "ruled_out": "sc_tar_sheet_fire run 1 as a mod fault: a 13% burn-out miss of a healthy build; 3 later runs PASS on it",
-   "ts": "2026-12-10T21:43:32Z"
+   "by": "HOLDER.run-1796960054",
+   "done": "visit 3 complete: 39 of 39 checks PASS (newest rows); sc_canal_film_crops SITE repair e5f13d90bc shown both ways; walk save FLOWWORKS_WALK_V020_VISIT3_CLEAN_20261210 on ArchSmall (fresh process, untuned); maturation next on Archmagi reads exit met, 62 of 62",
+   "next": "Conductor reads visit_3/SUMMARY.md and advances with --steward-confirms; no driver work owed",
+   "ruled_out": "the canal error line is vanilla (Book.GenerateBook from OrbitalTraderArrival), not FlowWorks; the OVERLAY stamp was the process taint from sc_tar_sheet_fire, not a mod setting",
+   "ts": "2026-12-11T05:38:37Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1916,7 +1917,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2263,
+  "events": 2269,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8162,7 +8163,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-11T03:36:06Z",
+   "last": "2026-12-11T05:38:37Z",
    "lease": "run-1796960054",
    "released": false,
    "token": 82
@@ -8300,6 +8301,7 @@
    "HOLDER.run-1796662380",
    "HOLDER.run-1796871856",
    "HOLDER.run-1796932248",
+   "HOLDER.run-1796960054",
    "JUDGE.judge-1794833810",
    "JUDGE.judge-1794849236",
    "JUDGE.judge-1795134433",
