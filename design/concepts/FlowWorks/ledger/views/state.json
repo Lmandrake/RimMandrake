@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "82844b63d1a768eb41be6320d23012b800740814b17bd8ea3cb49a2d14ef2272",
+  "body_sha256": "58ef25cacc49c76c87d1f5e9b0cecf7df39fb2ac37d9c6fe73a63e4307f9b130",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
-   "DISPATCH": 128697,
+   "DISPATCH": 129034,
    "HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT": 3224,
    "HOLDER.run-1794816885": 928,
    "HOLDER.run-1794848129": 1121,
@@ -61,6 +61,7 @@
    "HOLDER.run-1796960054": 2253,
    "HOLDER.run-1796968033": 2501,
    "HOLDER.run-1796977593": 1504,
+   "HOLDER.run-1797015734": 4388,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1463,11 +1464,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796977593",
-   "done": "visit 4: 38/38 checks PASS (3 by this run on Steve1); walk save FLOWWORKS_WALK_V020_VISIT4_20261211 on ArchSmall; record 72db3c8978; maturation.py next on Archmagi reads exit met 62/62",
-   "next": "Conductor reads visit_4/SUMMARY.md and advances FlowWorks to pre_human as steward",
-   "ruled_out": "no mod fault in visit 4; station 42 cover reading as ground is by design",
-   "ts": "2026-12-11T09:24:18Z"
+   "by": "HOLDER.run-1797015734",
+   "done": "visit 5: 47/47 checks PASS on bcb05a6abd (exit met 62/62, build_match ok); walk save FLOWWORKS_0.2.0_WALK_REBUILT_20261211_134023 on ArchSmall; station 91 refusal fixed (bcb05a6abd), unrefused by LOOK-6c70e0; pipeline fix c62f6d746a",
+   "next": "Conductor reads visit_5/SUMMARY.md and advances FlowWorks to pre_human as steward",
+   "ruled_out": "tar_sheet_fire spoils are designed tar spread, not a mod fault; big-pit BP1 FAIL was the SITTING map site",
+   "ts": "2026-12-11T22:21:21Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1919,7 +1920,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2293,
+  "events": 2306,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8165,7 +8166,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-11T19:03:11Z",
+   "last": "2026-12-11T22:21:21Z",
    "lease": "run-1797015734",
    "released": false,
    "token": 86
@@ -8306,6 +8307,7 @@
    "HOLDER.run-1796960054",
    "HOLDER.run-1796968033",
    "HOLDER.run-1796977593",
+   "HOLDER.run-1797015734",
    "JUDGE.judge-1794833810",
    "JUDGE.judge-1794849236",
    "JUDGE.judge-1795134433",
@@ -8316,7 +8318,7 @@
   ],
   "spend_tokens": 45401435,
   "spend_usd": 78.9355,
-  "stage": "in_game",
+  "stage": "pre_human",
   "superseded": [],
   "tests": [
    {
@@ -9942,6 +9944,14 @@
     "ts": "2026-11-16T11:41:34Z",
     "version": "0.1.0",
     "where": "Rivers/RM_FerryAndLevee.cs:47-90 TryPair/LineCrossesWater"
+   },
+   "trap:sc-tar-sheet-fire-lit-square-thins-by-spread": {
+    "by": "HOLDER.run-1797015734",
+    "status": "noted",
+    "text": "sc_tar_sheet_fire spoils more often than its tag says: the tar sheet spreads sideways by design, so the lit end square thins and burned out by tick 1750 in 2 of 3 visit-5 runs (tag assumes ~3,000). A spoiled run is scene geometry, not a mod fault.",
+    "ts": "2026-12-11T20:02:02Z",
+    "version": "0.2.0",
+    "where": "src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py verdicts()"
    },
    "trap:scribing-lastcell-alone-would-read-a-walked-arrival": {
     "by": "BACKFILL",

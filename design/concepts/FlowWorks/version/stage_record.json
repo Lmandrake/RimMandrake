@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.2.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-11T05:25:16-08:00",
-  "since_from": "advance by DISPATCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-12-11T14:32:12-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-30T22:39:20-08:00",
@@ -17,7 +17,7 @@
     "visit": 2,
     "total": 2
   },
-  "pre_human_arrivals": 3,
+  "pre_human_arrivals": 4,
   "spend": [],
   "moves": [
     {
@@ -307,6 +307,32 @@
         "version",
         "hold"
       ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-11T14:32:12-08:00",
+      "by": "RUNNER",
+      "why": "In-game acceptance complete: in-game visit 5: exit met (62 of 62 in-game checks PASS on checked sites; strange things all explained or filed; savegame D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\FLOWWORKS_0.2.0_WALK_REBUILT_20261211_134023.rws; PAUSED: raid tests wait for the tools: sc_raid_finds_its_way; open bars: raiders_find_their_own_way)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 8b7d34b6c47c: in-game visit 5: exit met (62 of 62 in-game checks PASS on checked sites; strange things all explained or filed; savegame D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\FLOWWORKS_0.2.0_WALK_REBUILT_20261211_134023.rws; PAUSED: raid tests wait for the tools: sc_raid_finds_its_way; open bars: raiders_find_their_own_way)",
+        "card": "in_game",
+        "card_by": "program",
+        "card_commit": "8b7d34b6c47cfaf6ec2bd6ea7554aaaa5e3aabf4"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
     }
   ],
   "cards": {
@@ -329,9 +355,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "01186b150dc74113f432058ee84d6178daf74888",
-      "at": "2026-12-11T09:35:38Z",
-      "why": "in-game visit 4: exit met (62 of 62 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_rain_fills_moat; strange things all explained or filed; savegame D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\FLOWWORKS_WALK_V020_VISIT4_20261211.rws; PAUSED: raid tests wait for the tools: sc_raid_finds_its_way; open bars: raiders_find_their_own_way)",
+      "commit": "8b7d34b6c47cfaf6ec2bd6ea7554aaaa5e3aabf4",
+      "at": "2026-12-11T22:28:16Z",
+      "why": "in-game visit 5: exit met (62 of 62 in-game checks PASS on checked sites; strange things all explained or filed; savegame D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\FLOWWORKS_0.2.0_WALK_REBUILT_20261211_134023.rws; PAUSED: raid tests wait for the tools: sc_raid_finds_its_way; open bars: raiders_find_their_own_way)",
       "version": "0.2.0"
     }
   }
