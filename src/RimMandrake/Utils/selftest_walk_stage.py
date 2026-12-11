@@ -411,10 +411,9 @@ def t_a_station_holds_what_its_scene_staged():
     unread = _run_stage(job, game({("65,55,30,20", "RM_Canopy"): None}))
     check("a_station_without_what_it_holds_is_not_ready",
           moved.get("ok") is False and moved.get("step") == "stations" and "RM_Canopy" in str(moved.get("why"))
-          and "sky" in str(moved.get("why")), str(moved))
+          and "sky" in str(moved.get("why")) and "[65, 55, 30, 20]" in str(moved.get("why")), str(moved))
     check("a_station_with_what_it_holds_goes_on", there.get("reached") == "hostiles", str(there))
     check("an_unread_holds_count_decides_nothing", unread.get("reached") == "hostiles", str(unread))
-
     second_missing = _run_stage(
         dict(job, stations=[st[0], dict(st[1], holds=["RM_Canopy", "Wall"])]),
         game({("65,55,30,20", "RM_Canopy"): 1}),
@@ -423,7 +422,16 @@ def t_a_station_holds_what_its_scene_staged():
     check("a_station_checks_every_def_it_holds",
           second_missing.get("ok") is False and second_missing.get("step") == "stations"
           and "sky" in why and "Wall" in why and str(st[1]["rect"]) in why, str(second_missing))
-    bad = dict(json.load(open(W.config_path("Ignition"))) if os.path.exists(W.config_path("Ignition")) else {})
+    joint = W.joint_config([
+        ("ModA", {"save": "WALK_A", "stations": [{"name": "a", "rect": [1, 1, 10, 10]}]}),
+        ("ModB", {"save": "WALK_B", "stations": [{"name": "sky", "rect": [65, 55, 30, 20], "holds": ["RM_Canopy"]}]}),
+    ])
+    check("joint_walk_keeps_station_holds",
+          "holds" not in joint["stations"][0] and joint["stations"][1].get("holds") == ["RM_Canopy"], str(joint))
+    bad = {}
+    if os.path.exists(W.config_path("Ignition")):
+        with open(W.config_path("Ignition"), encoding="utf-8") as f:
+            bad = dict(json.load(f))
     if bad:
         bad["stations"] = [dict(bad["stations"][0], holds="RM_Canopy")]
         d = tempfile.mkdtemp()
