@@ -2391,7 +2391,9 @@ class FileHold(object):
         norm = {str(p).replace("\\", "/").lstrip("./") for p in (files or ()) if p}
         if self.store:
             os.makedirs(self.store, exist_ok=True)
-            with self.publication(norm):
+            # fixer=fixer_id: a file this fixer holds for another line item of its batch is its own file, not a
+            # refusal (two clauses on one scene folder ended Ignition's blind look as real_stop, 2026-12-11)
+            with self.publication(norm, fixer=fixer_id):
                 path = os.path.join(self.store, uuid.uuid4().hex + ".held")
                 fh = open(path, "x+", encoding="utf-8")
                 try:

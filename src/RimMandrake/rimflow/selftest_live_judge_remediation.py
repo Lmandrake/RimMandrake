@@ -241,6 +241,26 @@ def main():
     assert JB.earlier_reading({"t.py": "green"}, "other.py") is None and JB.earlier_reading(["t.py"], "t.py") is None
     assert JB.earlier_reading({"t.py": 0}, "t.py") is None
     print("PASS earlier_reading")
+    # One fixer holds two line items whose files overlap (a repair batch of two clauses on one scene folder). The
+    # second hold is the same writer, so it stands; another fixer is still refused; a release frees the files.
+    # Harm: Ignition's blind look rm-card-look-ignition-1-b8587e7953d7 ended STOPPED at 12:24 AM PST 2026-12-11 after
+    # 3539127 weighted tokens, "builder publish held back ... held by fixer 4908aaa9 on each_effect_once", refused by
+    # its own fixer's first hold.
+    hold_store = tempfile.mkdtemp(dir=_TMP)
+    fh = JB.FileHold(hold_store)
+    fh.hold("each_effect_once", "fixer-1", ["src/M/scenes/dense.py", "src/M/scenes/"])
+    fh.hold("ash_storm", "fixer-1", ["src/M/scenes/dense.py"])
+    other = JB.FileHold(hold_store)
+    try:
+        other.hold("third", "fixer-2", ["src/M/scenes/dense.py"])
+        raise AssertionError("another fixer took a held file")
+    except JB.Refused as e:
+        assert "held by fixer fixer-1" in str(e), e
+    fh.release("each_effect_once")
+    fh.release("ash_storm")
+    other.hold("third", "fixer-2", ["src/M/scenes/dense.py"])
+    other.release("third")
+    print("PASS one fixer holds two overlapping line items")
     SM.stub_built()     # the look's fixture stands for a built mod; the mod-built door's cases: selftest_mod_built.py
     try:
         for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
