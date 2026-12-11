@@ -1,0 +1,1 @@
+selftest_maturation_now's 'two runs differ only in the measurement line' check flakes when live game-lock state changes between its two page builds (Steve2 HELD to FREE, 2026-12-11): rerun before blaming a change.

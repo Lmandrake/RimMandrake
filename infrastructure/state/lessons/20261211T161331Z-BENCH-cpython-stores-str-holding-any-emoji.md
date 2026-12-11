@@ -1,0 +1,1 @@
+CPython stores a str holding any emoji at 4 bytes per character, so f.read() of the OWNER ledger shard cost 82 MB; decode a large shard line by line from bytes (concept_tree._text_lines) when only some lines are needed.
