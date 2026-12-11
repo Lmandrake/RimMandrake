@@ -1,0 +1,25 @@
+[
+ {
+  "id": "arteval_RSW_Blixus__Blixus_Swimming__dregen_RSW_Blixus_BlixusSwimming_v1_east_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blixus__Blixus_Swimming",
+  "prompt": "Side view of a blixus swimming, facing right: a semi-aquatic crustapod predator of the swamps of Sljee, with the same body, colours and face as the kept south view. A broad half-shell carapace covers the head and the upper back and ends in a carapace brim over the face. Behind and below the shell, the rest of the body is unarmoured, with soft pinkish underbelly flesh. The body is held level in the water in a swimming pose, with the limbs trailing. The head is compact and fleshy. Under the carapace brim the side of the face shows one eye, the pinkish underbelly flesh and a broad lip-lined mouth, with a pair of short pincers beside the mouth. The snout ends bluntly under the brim. Five tentacles rise from the upper front of the body, just behind the head plate, and stream backward along the body in the swimming current. Soft painted edges; value and colour contrast against the ground carry the silhouette. Realistic painterly vanilla RimWorld creature sprite, transparent background, one creature centred in the frame.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owner_looks_mixed_20261211d",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 6.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blixus/Blixus_Swimming"
+ }
+]

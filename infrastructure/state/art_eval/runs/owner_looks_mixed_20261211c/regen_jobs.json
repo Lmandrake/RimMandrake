@@ -1,0 +1,48 @@
+[
+ {
+  "id": "arteval_RSW_Blixus__Blixus_Swimming__dregen_RSW_Blixus_BlixusSwimming_v1_east_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blixus__Blixus_Swimming",
+  "prompt": "A single RimWorld creature sprite of a swimming blixus, side view, seen from the side in full profile, head toward the right edge. The blixus is a large semi-aquatic crustacean-like predator from alien swamps and lagoons, a heavy, dangerous, half-shelled animal. Its thick chitin carapace covers only part of the body, and the rest is bare, unarmoured, leathery flesh.\n\nScale and mass: this is a massive, deep-bodied animal, drawn very large. From the top of the shell to the lowest leg it stands about three quarters of the canvas height, and it spans nearly the full width of the square canvas, with a small clear margin on every side. The shell is a big, tall, high-domed half-carapace with broad heavy plates, taking up a large share of the silhouette. Below and behind it the soft underside is a deep, bulky, fleshy mass in proportion to the shell. The legs are thick, long and powerful, matched to the heavy body, with bent joints caught mid-paddle in a fluid swimming stroke. The tentacles curl and sweep close to the body, so the shell and torso fill most of the canvas. The side view has the same physical bulk, shell size and limb thickness as the animal's front and rear views.\n\nKeep the palette, surface textures, anatomy, features and limb count of the reference image, built at this larger and sturdier scale.\n\nStyle: realistic painterly vanilla RimWorld creature art, soft painted edges, with value and colour contrast carrying the silhouette against the ground. The creature alone, whole and fully inside the frame, on a fully transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owner_looks_mixed_20261211c",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 6.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blixus/Blixus_Swimming"
+ },
+ {
+  "id": "arteval_RSW_Klorslug__Klorslug_j_canonredo__regen_gt_canon_klorslug_juv_v1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Klorslug__Klorslug_j_canonredo",
+  "prompt": "A juvenile k'lor'slug: a small, slender, venomous alien swamp worm. Painterly vanilla RimWorld creature sprite, realistic, on a transparent background, shown as three views of the same single animal at the same scale.\n\nBODY: a long, thick-skinned, segmented worm body, thickest just behind the head and tapering smoothly to a narrow tail. The front end is a blunt rounded tube of unbroken wrinkled red hide that ends in one round suction-cup mouth: a thick fleshy circular rim lined all around with a ring of short, even, ivory-white teeth, with a dark throat in the centre. The head is exactly as wide as the thickest part of the body. Just behind the head is one pair of small, short forelimbs, each ending in curved claws about one third as long as the body is thick. The claws are glossy deep oxblood, clearly darker and shinier than the skin, each with a small ivory-white highlight and tip. A row of short spines runs along the middle of the back.\n\nSURFACE AND COLOUR: wet, deeply wrinkled, natural animal skin with a soft sheen. Rich red hide with pale ivory-white bands and a pale underside. Soft painted edges; value and colour contrast against the ground carry the silhouette.\n\nPOSE, identical in all three views: a low crawl with the belly on the ground, the front end lifted only slightly, about half a body thickness, the small forelimbs planted on the ground, and the rear third lying flat in a single gentle J-shaped tail curl toward the worm's own left side. Body thickness, head width, head height and claw length match exactly from view to view.\n\nFRONT VIEW: the round toothed mouth faces the viewer, compact and no wider than the body, with the two small claws planted close beside it and the foreshortened body and J-curled tail trailing away behind.\n\nSIDE VIEW: full profile, head to the right: the long low body, the slightly lifted front end with the mouth rim seen edge-on, one small clawed forelimb planted in front, the back spines, and the tail curl lying flat at the left.\n\nREAR VIEW, seen from behind: the J-curled tail nearest the viewer, then the banded back and its row of spines leading away to the back of the rounded head, with the mouth hidden on the far side and the small claws just showing at either side.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_SIZE_JUMP, CANON_MISS, F_INCONSISTENT, F_SIZE_JUMP, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "owner_looks_mixed_20261211c",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 1.0,
+  "module": "walker",
+  "target_texpath": "swanimals/Klorslug/Klorslug_j"
+ }
+]

@@ -212,8 +212,8 @@
    "context": "RM_Iliss: N:S width 3.46; needs a redraw of the south: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
   },
   "RSW_Blixus": {
-   "prefill": "keep",
-   "why": "you ruled 'No new art!' on this creature",
+   "prefill": "redraw",
+   "why": "a scale cannot fix it (the narrow view is a different drawing, not a scale error)",
    "context": "Blixus: N:S width 0.41; needs a redraw of the north: the narrow view is a different drawing, not a scale error; an enlargement this large loses detail"
   },
   "RM_Sillik": {

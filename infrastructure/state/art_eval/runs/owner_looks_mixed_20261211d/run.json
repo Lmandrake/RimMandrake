@@ -1,0 +1,10 @@
+{
+ "run_id": "owner_looks_mixed_20261211d",
+ "test": true,
+ "started": "2026-12-11T09:40:56-08:00",
+ "subjects": [
+  "RSW_Blixus__Blixus_Swimming",
+  "RSW_Klorslug__Klorslug_j_standtall"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

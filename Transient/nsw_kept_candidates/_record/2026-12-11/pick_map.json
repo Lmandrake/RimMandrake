@@ -1,0 +1,2534 @@
+[
+ {
+  "n": 1,
+  "row": "RM_AbyssalColo",
+  "label": "Abyssal colo",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "AbyssalColo",
+    "ratio": 1.36,
+    "kind": "widen",
+    "facing": "south",
+    "factor": 1.22
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png",
+    "sha": "fd403e09814a5deda4033cd83468237b154dc2c7a419a512a70cb221d707878f",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png",
+    "base": "e63e48c4a5a7385f272650d6a48f67de5ef17e014f0246d3173c7994211aa58f"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 2,
+  "row": "RSW_Bantha",
+  "label": "Bantha",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "BanthaV_H",
+    "ratio": 0.76,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.12
+   },
+   {
+    "name": "BanthaR",
+    "ratio": 0.77,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.1
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Bantha/BanthaR_east.png",
+    "sha": "16d382087fcb5063c8f3222ea9c7596089646e9e8d890602a94736d586993f54",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_east.png",
+    "base": "4350080aa8a79f46d23e29677b4d0e2d1b6f44b6947883960d5184aec4422ae9"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Bantha/BanthaR_north.png",
+    "sha": "920f9813c5794f1d95c1320fb0a014dca4b398a782a2c76b2b400d5c69545149",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_north.png",
+    "base": "6a65d7d4b4ed43a618c70ddeb4d164e631f2c4019b99c7c583edcd8a27b54232"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Bantha/BanthaR_south.png",
+    "sha": "20428741409406b9afeef20d8ef30471402f41a19f5214aac07e6a955d40ac7e",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaR_south.png",
+    "base": "389116b7b92586f95163cdd6fa9ea5c254a607db7909f17c1465366158a642cb"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Bantha/BanthaV_H_north.png",
+    "sha": "fbb7b7dae663268149d0857fe2b33a6c1dfeddef47c6068cd6d4cb694820886f",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Bantha/BanthaV_H_north.png",
+    "base": "90b1e2061e1dbbea878823bf4b89deb956285cfc3cd989ed41d2f2e858ea428c"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 3,
+  "row": "RM_BedBug",
+  "label": "Bedbug",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_BedBugV_E",
+    "ratio": 0.69,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.23
+   },
+   {
+    "name": "RM_BedBugV_D",
+    "ratio": 0.79,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.07
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Cauldron",
+    "rel": "Textures/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_D_north.png",
+    "sha": "140c6251d2ad0b2ed39269b57e1fa92ffde29e99418d90f9f56fce49a9835a2e",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_D_north.png",
+    "base": "e360272566662061a4f841b50293a59a17e6067a8543e1c765089bf1758933d3"
+   },
+   {
+    "mod": "RimMandrake/Cauldron",
+    "rel": "Textures/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_E_north.png",
+    "sha": "b559a6167a26d301ea22e0aa774da1f8736c9082a5fd691d6cae857290086246",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Cauldron/Things/Pawn/Animal/RM_BedBug/RM_BedBugV_E_north.png",
+    "base": "451088e1c235e163447f9698049d46626d10fca136e3e94eedf2044fd6fd4521"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 4,
+  "row": "RSW_Behemoth",
+  "label": "Behemoth",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "JawaBehemoth_f",
+    "ratio": 0.79,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.07
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Behemoth/JawaBehemoth_f_north.png",
+    "sha": "7286e47d80cce4fa0047f57b325f200498ab7f321642f8baf57d5edb3b903456",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Behemoth/JawaBehemoth_f_north.png",
+    "base": "11762a4417abaffe337d67d74158182d42ec3f9fe8afa1b0693e137b22370af3"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 5,
+  "row": "RM_CathedralRoach",
+  "label": "Cathedral roach",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_CathedralRoach",
+    "ratio": 0.69,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.23
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/RustCathedral",
+    "rel": "Textures/Things/Pawn/Animal/RM_CathedralRoach/RM_CathedralRoach_north.png",
+    "sha": "fa97c42d97c2826c5c7208c5631df3aebfbb65904f7c89011b259a80477aa954",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/RustCathedral/Things/Pawn/Animal/RM_CathedralRoach/RM_CathedralRoach_north.png",
+    "base": "a150c2251b03be58ac3ce5728b477489c86e8054bb2a047780d476b1c6c0a8e7"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 6,
+  "row": "RSW_CorellianHound",
+  "label": "Corellian hound",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "CorellianHound",
+    "ratio": 0.75,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.14
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/CorellianHound/CorellianHound_north.png",
+    "sha": "261d5e89871901be61ff894dc0a0c0126e25b20eb0f8f67b03333889306e8d59",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/CorellianHound/CorellianHound_north.png",
+    "base": "db4de2d3150d554c27886cedb7dfc6d52378da8cae3ab6a15e10d50b4ce3ed10"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 7,
+  "row": "RSW_FeralNerf",
+  "label": "Feral nerf",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "FeralNerf",
+    "ratio": 0.75,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.13
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/FeralNerf/FeralNerf_north.png",
+    "sha": "837a91003e81ad9c966c6ce6d2e3653a893809a29a45f2baf6bddb642b752fa3",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/FeralNerf/FeralNerf_north.png",
+    "base": "7fe6f50df8a7e84c9f6874bb071cc38c22e5712d0d9687a9de75e6b765bc007b"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 8,
+  "row": "RM_Gawpsack",
+  "label": "Gawpsack",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Gawpsack",
+    "ratio": 1.32,
+    "kind": "widen",
+    "facing": "south",
+    "factor": 1.18
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Contagion",
+    "rel": "Textures/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_east.png",
+    "sha": "140b56a553aa6b79f3a552a2078a2efd6035edb151d75e2cbe93d97afc42a9df",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_east.png",
+    "base": "55a5f4c93fa78328cf7c6d0a33229e4f7a65aefaa91be613e6c6e3a52f5742ce"
+   },
+   {
+    "mod": "RimMandrake/Contagion",
+    "rel": "Textures/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_north.png",
+    "sha": "935c2e490303ec4fe307a3c5f8dcfa1f7b983898d6d28cf3ba834b21860b96ec",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_north.png",
+    "base": "f8245a78438ee9e5ee6c67e248deefa7dcd812d524ee504e7e58893c54eca408"
+   },
+   {
+    "mod": "RimMandrake/Contagion",
+    "rel": "Textures/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_south.png",
+    "sha": "879f9090cd8957c4c9ce458253956adf4168b784fe1f0e409910d8ca356e71b3",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_Gawpsack/RM_Gawpsack_south.png",
+    "base": "2d47a2273c11fd68c5c4d888137a7af1c61c6dda7fbca020615d6cf82c98a3e1"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 9,
+  "row": "RSW_Diggerpede",
+  "label": "Gristle",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "Diggerpede",
+    "ratio": 0.78,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.09
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Diggerpede/Diggerpede_north.png",
+    "sha": "bdc7e36328a9c49678fbd8295f1ba6126a1e5193ca88f5db4f41c271762ae814",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Diggerpede/Diggerpede_north.png",
+    "base": "c1113fbccb4b688933bb497ca230bb25e618adee37a408d339a6bbde67bcfc40"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 10,
+  "row": "RM_Grusk",
+  "label": "Grusk",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Grusk",
+    "ratio": 0.72,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.18
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Grusk/RM_Grusk_east.png",
+    "sha": "ea67aa764a60f866b7a42adb61acb628e472b706946720477fa772dac90da413",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_east.png",
+    "base": "5d53ca91e9575cc2571fd8f50d3e907e31b8468b860cd179bf3ad3a1dadbed0c"
+   },
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Grusk/RM_Grusk_north.png",
+    "sha": "b71e6ce67f6b3e0806a15c8028cd1eba2d11d844559ae1ab05816b7d447b0c24",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_north.png",
+    "base": "cbee031a444b0a3c85b235c0bb62d35a9f77013ebcdf34b8dfa81ed329759495"
+   },
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Grusk/RM_Grusk_south.png",
+    "sha": "023f91af940ec9ad16af2e5206f5857f3da3f221a1cfd9e54201bed9a5f64c42",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Grusk/RM_Grusk_south.png",
+    "base": "270ce0834c9c131e00a9d6049b3c2950e06e98708ee88fbc5581c5e33469008b"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 11,
+  "row": "RM_Gulveth",
+  "label": "Gulveth",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Gulveth",
+    "ratio": 0.78,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.1
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/TheSump",
+    "rel": "Textures/Things/Pawn/Animal/RM_Gulveth/RM_Gulveth_north.png",
+    "sha": "82d4a4b5880b040d74f84f7145ce2a3a5221fafc48d5201fd946e9cc028bdc23",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TheSump/Things/Pawn/Animal/RM_Gulveth/RM_Gulveth_north.png",
+    "base": "17f4c852d89955df0099fbbf1f8a17789e7c624c4df79d19c3db018a3573e150"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 12,
+  "row": "RSW_HarvesterBeetle",
+  "label": "Harvester beetle",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "HarvesterBeetle_j",
+    "ratio": 0.71,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.2
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/HarvesterBeetle/HarvesterBeetle_j_north.png",
+    "sha": "98604e8cd25815e191cceef8a41f245ae4887bc1bbb3cecb433066f015eb485c",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/HarvesterBeetle/HarvesterBeetle_j_north.png",
+    "base": "f5eb095e698d1ea0e3bae1800009c1b07186b77546987854f0d1d62eb3aa6eb4"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 13,
+  "row": "RM_Ikee",
+  "label": "Ikee",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Ikee",
+    "ratio": 0.74,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.15
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Stillsand",
+    "rel": "Textures/Things/Pawn/Animal/RM_Ikee/RM_Ikee_north.png",
+    "sha": "ffde9d153275f1cbf414e92bd86605da818f7e394cacc7ce6e0aaa4a42cf859b",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Stillsand/Things/Pawn/Animal/RM_Ikee/RM_Ikee_north.png",
+    "base": "45d1b249a41a3bf2e01ab26d22403dc77d66d8da7a5f2714a74cb97789e956cd"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 14,
+  "row": "RM_IllothLarvae",
+  "label": "Illoth larva",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "Smogapillar",
+    "ratio": 0.71,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.19
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/TheRot",
+    "rel": "Textures/RM_TheRot/Fauna/BMT_PollutedLands/Things/Animal/SmogMoth/Smogapillar_north.png",
+    "sha": "f384d9d0f5966c221f889c07ccf8b204f3f533f8310f5bbde5397543aad437a9",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TheRot/RM_TheRot/Fauna/BMT_PollutedLands/Things/Animal/SmogMoth/Smogapillar_north.png",
+    "base": "b87d9bee33da9be799facb2af6701589d9bab82e47842ca46537dbaec0fa48b9"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 15,
+  "row": "RM_Immu",
+  "label": "Immu",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Immu",
+    "ratio": 0.78,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.08
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Immu/RM_Immu_east.png",
+    "sha": "50b78063008b0ce083eafe8f050bb35a6442495c665627fe7d34cb3e19f9e12c",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_east.png",
+    "base": "abef3668e31cf6ba57f3d1ca919b22e6fb4f646274e673b7490e490023da606e"
+   },
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Immu/RM_Immu_north.png",
+    "sha": "2f7cc93fb0b472523d91853708f248f2f504fdf74743e0b73fabb5b1779d0443",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_north.png",
+    "base": "bc742b8e1ca6dc9fa552a6f57032dd57dd5ca8db2e6f2d057d65bbee687e0e81"
+   },
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Immu/RM_Immu_south.png",
+    "sha": "d9c5a5b0864520f46ac20b7ff5fb07b82508e81727a64933d8aa75747126111d",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Immu/RM_Immu_south.png",
+    "base": "8ed8908643a860d1eb8dfe1e2516a07f5f06de5e68cb3871a11303863a27d901"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 16,
+  "row": "RM_JuggernautBeetle",
+  "label": "Juggernaut beetle",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_JuggernautBeetle",
+    "ratio": 0.76,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.11
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Scarlands",
+    "rel": "Textures/Things/Pawn/Animal/RM_JuggernautBeetle/RM_JuggernautBeetle_north.png",
+    "sha": "7008fe459e6a9d31c0590702d05a88017aed275363ad1c5822e896f8956df852",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Scarlands/Things/Pawn/Animal/RM_JuggernautBeetle/RM_JuggernautBeetle_north.png",
+    "base": "4e7560dc7b45b2e60472399f58f6b942613cb86394c9ae71680c733d04fc72d7"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 17,
+  "row": "RSW_Klorslug",
+  "label": "K'lor'slug",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "Klorslug",
+    "ratio": 0.78,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.09
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Klorslug/Klorslug_north.png",
+    "sha": "59a57fc3d4168a2e66e2d88d0db57c5ae74e170cda68c3d82ac8c203bc3ef62e",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Klorslug/Klorslug_north.png",
+    "base": "2c26c5c2ce73b131666becb1da21d4eac2cd1765ee81bb70bb96490107a42223"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 18,
+  "row": "RM_Krissek",
+  "label": "Krissek",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Krissek",
+    "ratio": 0.73,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.16
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/BlueDesert",
+    "rel": "Textures/Things/Pawn/Animal/RM_Krissek/RM_Krissek_north.png",
+    "sha": "0fff2ef67da9038314f2ee964e1fa5997b9e5e16220018e09883f4c67a0af080",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/BlueDesert/Things/Pawn/Animal/RM_Krissek/RM_Krissek_north.png",
+    "base": "00d4895a35db9cb6a5b0e306694a710b010761e8f25e2897194b81091427f94d"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 19,
+  "row": "RM_Kroffa",
+  "label": "Kroffa",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Kroffa",
+    "ratio": 0.77,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.1
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Wastes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Kroffa/RM_Kroffa_north.png",
+    "sha": "a9849fa92d4ed116d8af3fda1cfce83af3712a407ce41fcbe10b5c37898c8fbd",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Wastes/Things/Pawn/Animal/RM_Kroffa/RM_Kroffa_north.png",
+    "base": "6482740f9a17d1555738c449e2eeca073314009df1453aeca9264238f91c3dca"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 20,
+  "row": "RSW_Maguana",
+  "label": "Maguana",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "Maguana",
+    "ratio": 0.71,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.19
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Maguana_north.png",
+    "sha": "b84302bf59d9458d0d2d46847ec4eb2f8eb5f4c195068532c40e10d813a643ef",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Maguana_north.png",
+    "base": "129d841f31dd78f0469dc0c73f8eb512639f71916156b96d6a40807517a41476"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 21,
+  "row": "RSW_Mastmot",
+  "label": "Mastmot",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "Mastmot_m",
+    "ratio": 0.79,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.08
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Mastmot/Mastmot_m_east.png",
+    "sha": "6896a788c74bd2d8f8adfc0e0c7c22c9001d105eaf7a196d2bfff741e4e14680",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_east.png",
+    "base": "2a2a6870eb141457a008f2a7b62a0430c87dd903347f14203c4c1523b5bbbb1d"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Mastmot/Mastmot_m_north.png",
+    "sha": "0b5ffb39cd20dc98850fae3b5ea1c773fc65e55a7f98f996b27d9253b8c161c3",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_north.png",
+    "base": "c9be06130df33d8ce7eaa92c309e0835bd8ea10c36b6b2cc1751cd15f0444ce4"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Mastmot/Mastmot_m_south.png",
+    "sha": "fbcf1c740cd95dc9dcffde7b5a5355558e801f62dbaafc4ad59a0f0a95897bab",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Mastmot/Mastmot_m_south.png",
+    "base": "496e4598135ca24c59ae2f5b54e443d34fa9d5ae49889ea2e48e775be2656181"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 22,
+  "row": "RM_Megapleura",
+  "label": "Megapleura",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "Megapleura",
+    "ratio": 0.75,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.14
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/LanternDeeps",
+    "rel": "Textures/RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Megapleura/Megapleura_north.png",
+    "sha": "611bbaaa97da050f6c7f6c4c314facfb5c53ce80452069b6ec079467cf7740e9",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/LanternDeeps/RM_LanternDeeps/Fauna/BMT_Caverns/Things/Animal/Megapleura/Megapleura_north.png",
+    "base": "6aa1e23f7ed91680367e628b71239d982f1999525726f0b5df9b39b00a2d39ae"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 23,
+  "row": "RM_GreentideAnt",
+  "label": "Rm_greentideant",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_GreentideAnt",
+    "ratio": 0.7,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.21
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Greentide",
+    "rel": "Textures/Things/Pawn/Animal/RM_GreentideAnt/RM_GreentideAnt_north.png",
+    "sha": "cd31ed2607f85ec2ffc87a3f82d60a29c321b0a0ced89981a5a8135d0d10c110",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Greentide/Things/Pawn/Animal/RM_GreentideAnt/RM_GreentideAnt_north.png",
+    "base": "dc9ea4f1299514a57a7e5f7a7c2c0710aeacf7f9a9546337fa48d56141424020"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 24,
+  "row": "RSW_Runyip",
+  "label": "Runyip",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "Runyip_j",
+    "ratio": 0.75,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.13
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Runyip/Runyip_j_east.png",
+    "sha": "6c4bf7f408e0595ec9a7d7a3ed8bfc61bce3f16d06693cdeda55e6922a50ddfa",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_east.png",
+    "base": "47a99943e9b3c252b271b56650cc228cc499125f7bbbafb9c46f5a06a45e3b8d"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Runyip/Runyip_j_north.png",
+    "sha": "5396a4f105f944e7ccae491d1c56ee06f3e7139000678e50336487f056483dc2",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_north.png",
+    "base": "0fdb3e64f97f62301db6d8481f13d567acb95777034f660187aba82c8fb076c0"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Runyip/Runyip_j_south.png",
+    "sha": "1bfaa35b652ea365be73754a128c52dc44cb2e5249498bf9d403d680c6b20db5",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Runyip/Runyip_j_south.png",
+    "base": "aa841ae4eee94d08d88295f0b88c331e995b39fa31e529c97964103148ad9dd5"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 25,
+  "row": "RM_Sallik",
+  "label": "Sallik",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Sallik",
+    "ratio": 0.77,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.11
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Sallik/RM_Sallik_north.png",
+    "sha": "9f64c791cb7c961759b92c56b25d3f4ce60eb594c800e82cda6da0141aaec494",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Sallik/RM_Sallik_north.png",
+    "base": "6cc7302e5383d754ff827502f7a0aa39d81361beae3f19a8b6b7bee245a08fa9"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 26,
+  "row": "RM_Thuum",
+  "label": "Shimmer eel",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Thuum",
+    "ratio": 0.76,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.12
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/TerminalBiomes",
+    "rel": "Textures/Things/Pawn/Animal/RM_Thuum/RM_Thuum_north.png",
+    "sha": "f4cae21f92de74768ad77a66e006d1f60139833b06336fc97991198c2cc4f277",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/TerminalBiomes/Things/Pawn/Animal/RM_Thuum/RM_Thuum_north.png",
+    "base": "1c0c93d8e57278a127b5bf783614ce8cd94e4c409d017cf33cbc5da44993f4a0"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 27,
+  "row": "RSW_Shiro",
+  "label": "Shiro",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "ShiroB",
+    "ratio": 0.73,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.17
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/RimStarWars/SWBestiary/Shiro/ShiroB_north.png",
+    "sha": "4a3e38121fe021138df5ebeb158b65e5d18c477eba5f574f2d60a730a98b4aca",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Shiro/ShiroB_north.png",
+    "base": "34bfb801dc554a415358d97551f9fbf67b62f7e92683a2d99499865381ad588a"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 28,
+  "row": "SWPotF_ysalamir",
+  "label": "Swpotf_ysalamir",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "ysalamiri",
+    "ratio": 0.72,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.18
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/Armoury",
+    "rel": "Textures/ysalamiri/ysalamiri_north.png",
+    "sha": "1f69a90a1575beefa1d2f093bb376bcc4cdc3617e3c08fb1e612dd25f4a9ad29",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/Armoury/ysalamiri/ysalamiri_north.png",
+    "base": "dc7d325fc5242d187109b0fbbbfd1a48763e8a0ef6ee1ec4d2190710193e64f3"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 29,
+  "row": "RM_TheUnfinished",
+  "label": "The unfinished",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_TheUnfinished",
+    "ratio": 0.79,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.08
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Contagion",
+    "rel": "Textures/Things/Pawn/Animal/RM_TheUnfinished/RM_TheUnfinished_north.png",
+    "sha": "98f6bb3fd3f4323775521c4a25aa4c3ed32519fc409b089484ab5939b714c861",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Contagion/Things/Pawn/Animal/RM_TheUnfinished/RM_TheUnfinished_north.png",
+    "base": "3abfb2234aeba3e4a3e29b3a4f55a8bc077c384c0dfaa90da4ba794167d03c17"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 30,
+  "row": "RM_Wuum",
+  "label": "Wuum",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Wuum",
+    "ratio": 0.78,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.09
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/GelatinousSlime",
+    "rel": "Textures/Things/Pawn/Animal/RM_Wuum/RM_Wuum_north.png",
+    "sha": "61fb907cd60025fafa1927161ea312c4d93cb5782f567558a606e86410d0488b",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/GelatinousSlime/Things/Pawn/Animal/RM_Wuum/RM_Wuum_north.png",
+    "base": "5fb32189e4293964bfdb328606b1955dd83d55dd6ad79086d2ce5334dce6768d"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 31,
+  "row": "RM_Ysvaltha",
+  "label": "Ysvaltha",
+  "group": 1,
+  "default": "widen",
+  "textures": [
+   {
+    "name": "RM_Ysvaltha",
+    "ratio": 0.79,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.08
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/Abyss",
+    "rel": "Textures/RM_Abyss/Things/Pawn/Animal/RM_Ysvaltha/RM_Ysvaltha_north.png",
+    "sha": "3415a5e16b4bac35ef37b9ea828bec005b455d5356465507ce4d3142fd626475",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/Abyss/RM_Abyss/Things/Pawn/Animal/RM_Ysvaltha/RM_Ysvaltha_north.png",
+    "base": "aa95ffcdb3e369baa0354a489e267fe36605f90dd1763b29f60ec063279c7b11"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 32,
+  "row": "RM_Durrok",
+  "label": "Durrok",
+  "group": 2,
+  "default": "widen_redraw",
+  "textures": [
+   {
+    "name": "RM_DurrokV_B",
+    "ratio": 0.75,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.13
+   },
+   {
+    "name": "RM_Durrok",
+    "ratio": 0.67,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimMandrake/LeaningScrub",
+    "rel": "Textures/Things/Pawn/Animal/RM_Durrok/RM_DurrokV_B_north.png",
+    "sha": "04b59a0de1d80aef01c11239af9c281c6ceaddb59a321bb5df1cedb46af6767d",
+    "file": "Transient/nsw_kept_candidates/src/RimMandrake/LeaningScrub/Things/Pawn/Animal/RM_Durrok/RM_DurrokV_B_north.png",
+    "base": "ee36e7974e430b53889156ff213cf77066ff8409db2db3c7903bf8c16274dbd0"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 33,
+  "row": "RSW_FrilledGorg",
+  "label": "Frilled gorg",
+  "group": 2,
+  "default": "widen_redraw",
+  "textures": [
+   {
+    "name": "FrilledGorg_j",
+    "ratio": 0.69,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.23
+   },
+   {
+    "name": "FrilledGorgV_G",
+    "ratio": 0.63,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; an enlargement this large would be blurry"
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/FrilledGorg/FrilledGorg_j_north.png",
+    "sha": "1a04c71bd7be87e91aa54939dbe20380aba943d8dfbdb47813d12e6a938010ec",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/FrilledGorg/FrilledGorg_j_north.png",
+    "base": "e11402c4a74a0d8ac68b15eb2a708d952a393d372710acbbf9f34a5b76b30019"
+   }
+  ],
+  "canon": false
+ },
+ {
+  "n": 34,
+  "row": "RSW_Gorg",
+  "label": "Gorg",
+  "group": 2,
+  "default": "widen_redraw",
+  "textures": [
+   {
+    "name": "GorgV_N",
+    "ratio": 1.35,
+    "kind": "widen",
+    "facing": "south",
+    "factor": 1.2
+   },
+   {
+    "name": "GorgV_I",
+    "ratio": 0.63,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/swanimals/Gorg/GorgV_N_south.png",
+    "sha": "e8a08cbe08e5f077a3692fc831e0d1e4235ef46b9579aeb7c328b0134231b9fb",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/swanimals/Gorg/GorgV_N_south.png",
+    "base": "4b64ea210229da183bd04e31fb1ef27f27e08a90eb28a9bdd808c737dea100aa"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 35,
+  "row": "RSW_Hawkbat",
+  "label": "Hawk-bat",
+  "group": 2,
+  "default": "widen_redraw",
+  "textures": [
+   {
+    "name": "Hawkbat",
+    "ratio": 0.76,
+    "kind": "widen",
+    "facing": "north",
+    "factor": 1.12
+   },
+   {
+    "name": "Hawkbat_j",
+    "ratio": 0.55,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/RimStarWars/SWBestiary/Hawkbat/Hawkbat_east.png",
+    "sha": "c9c7d153670f4a854cf4405bf74f7a61c28dd56e7d673439d43c2984a22e7659",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_east.png",
+    "base": "283d028acaa94647b3b4e19dc913e759efaac463b73de27c8d210d8dd8015e86"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/RimStarWars/SWBestiary/Hawkbat/Hawkbat_north.png",
+    "sha": "77311d2fb1a856faa7a49ce9975cd8b0e3035a0767cd31cfdfe655ed5d147c48",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_north.png",
+    "base": "e9f66b8b2bdf31d3c744498a9631d280306f383b44efbd7f0243486f0bb27c8b"
+   },
+   {
+    "mod": "RimStarWars/SWBestiary",
+    "rel": "Textures/RimStarWars/SWBestiary/Hawkbat/Hawkbat_south.png",
+    "sha": "42713442d7ae8f0eaea6d751169c46de6bb04932e688ad176b5cd11767652775",
+    "file": "Transient/nsw_kept_candidates/src/RimStarWars/SWBestiary/RimStarWars/SWBestiary/Hawkbat/Hawkbat_south.png",
+    "base": "76897e02c94e0fe1ec798b838d832a9edac82e5b698499a5c16b49620e188333"
+   }
+  ],
+  "canon": true
+ },
+ {
+  "n": 36,
+  "row": "RSW_Anooba",
+  "label": "Anooba",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Anooba_f",
+    "ratio": 0.72,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 37,
+  "row": "RSW_Blarth",
+  "label": "Blarth",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "BlarthV_C",
+    "ratio": 0.45,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   },
+   {
+    "name": "Blarth",
+    "ratio": 0.59,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 38,
+  "row": "RSW_Blixus",
+  "label": "Blixus",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Blixus",
+    "ratio": 0.41,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 39,
+  "row": "RSW_BloodletterPetrel",
+  "label": "Bloodletter petrel",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "BloodletterPetrel",
+    "ratio": 0.69,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 40,
+  "row": "RM_Bloodlurk",
+  "label": "Bloodlurk",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_BloodlurkV_B",
+    "ratio": 0.75,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 41,
+  "row": "RSW_Borcatu",
+  "label": "Borcatu",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Borcatu",
+    "ratio": 1.76,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 42,
+  "row": "RM_Burrak",
+  "label": "Burra burra",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Burrak",
+    "ratio": 0.69,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 43,
+  "row": "RSW_Bursa",
+  "label": "Bursa",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Bursa",
+    "ratio": 0.79,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 44,
+  "row": "RM_Chellow",
+  "label": "Chellow",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Chellow",
+    "ratio": 0.58,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 45,
+  "row": "RM_Chikka",
+  "label": "Chikka",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Chikka",
+    "ratio": 0.78,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 46,
+  "row": "RM_Chorn",
+  "label": "Chorn",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Sollak",
+    "ratio": 0.74,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 47,
+  "row": "RSW_Convor",
+  "label": "Convor",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Convor_f",
+    "ratio": 0.77,
+    "kind": "redraw",
+    "facing": "north",
+    "why": ""
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 48,
+  "row": "RM_CoolantEel",
+  "label": "Coolant eel",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_CoolantEel",
+    "ratio": 0.64,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 49,
+  "row": "RSW_Corinathoth",
+  "label": "Corinathoth",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Corinathoth",
+    "ratio": 0.71,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 50,
+  "row": "RM_CrimsonOpee",
+  "label": "Crimson opee",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "CrimsonOpee",
+    "ratio": 0.56,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 51,
+  "row": "RSW_Dactillion",
+  "label": "Dactillion",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Dactillion",
+    "ratio": 1.46,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 52,
+  "row": "RM_Dakkra",
+  "label": "Dakkra",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Dakkra",
+    "ratio": 0.64,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 53,
+  "row": "RM_Dhokkur",
+  "label": "Dhokkur",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Dhokkur",
+    "ratio": 0.72,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 54,
+  "row": "RM_Doss",
+  "label": "Doss",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Doss",
+    "ratio": 0.52,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 55,
+  "row": "RM_Dwommo",
+  "label": "Dwommo",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Dwommo",
+    "ratio": 0.69,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 56,
+  "row": "RM_Essarn",
+  "label": "Essarn",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Essarn",
+    "ratio": 0.66,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 57,
+  "row": "RM_Excretor",
+  "label": "Excretor",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Excretor",
+    "ratio": 0.78,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 58,
+  "row": "RM_Fessk",
+  "label": "Fessk",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Fessk",
+    "ratio": 0.49,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 59,
+  "row": "RM_FeverSwarm",
+  "label": "Fever swarm",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_FeverSwarm",
+    "ratio": 0.66,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 60,
+  "row": "RM_Gnashling",
+  "label": "Gnashling",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Gnashling",
+    "ratio": 0.65,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 61,
+  "row": "RSW_GraniteSlug",
+  "label": "Granite slug",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "GraniteSlug",
+    "ratio": 0.72,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 62,
+  "row": "RSW_Gualaar",
+  "label": "Gualaar",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Gualaar",
+    "ratio": 0.6,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 63,
+  "row": "RSW_Gutkurr",
+  "label": "Gutkurr",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Gutkurr",
+    "ratio": 0.67,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 64,
+  "row": "RSW_Hrumph",
+  "label": "Hrumph",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Hrumph",
+    "ratio": 0.48,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 65,
+  "row": "RM_Iliss",
+  "label": "Iliss",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Iliss",
+    "ratio": 3.46,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 66,
+  "row": "RSW_Iriaz",
+  "label": "Iriaz",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Iriaz",
+    "ratio": 0.49,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 67,
+  "row": "RSW_IridonianReek",
+  "label": "Iridonian reek",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Reek_j",
+    "ratio": 0.71,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 68,
+  "row": "RSW_Jamel",
+  "label": "Jamel",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Jamel",
+    "ratio": 0.74,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 69,
+  "row": "RM_Kasselith",
+  "label": "Kasselith",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Kasselith",
+    "ratio": 0.51,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 70,
+  "row": "RM_Lirrith",
+  "label": "Lirrith",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Lirrith",
+    "ratio": 0.77,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement would then be out of proportion with the side view"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 71,
+  "row": "RSW_Lothcat",
+  "label": "Loth-cat",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Lothcat_m",
+    "ratio": 1.94,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   },
+   {
+    "name": "Lothcat_f",
+    "ratio": 0.77,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 72,
+  "row": "RSW_LothWolf",
+  "label": "Loth-wolf",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "LothWolf_f",
+    "ratio": 0.71,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   },
+   {
+    "name": "LothWolf_m",
+    "ratio": 0.78,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 73,
+  "row": "RSW_MegaphoridLarva",
+  "label": "Megaphorid maggot",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "MegaphoridLarva",
+    "ratio": 0.68,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the judge refused a plain enlargement"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 74,
+  "row": "RM_Metallovore",
+  "label": "Metallovore",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Metallovore",
+    "ratio": 0.6,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 75,
+  "row": "RSW_Mudhorn",
+  "label": "Mudhorn",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Mudhorn",
+    "ratio": 0.78,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 76,
+  "row": "RM_Murrek",
+  "label": "Murrek",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Murrek",
+    "ratio": 0.79,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 77,
+  "row": "RM_Murrelith",
+  "label": "Murrelith",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_MurrelithV_H",
+    "ratio": 0.78,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   },
+   {
+    "name": "RM_MurrelithV_G",
+    "ratio": 0.8,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 78,
+  "row": "RM_Murrol",
+  "label": "Murrol",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Murrol",
+    "ratio": 0.55,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 79,
+  "row": "RSW_Nerf",
+  "label": "Nerf",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Nerf_f",
+    "ratio": 0.58,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 80,
+  "row": "RM_Nevarithia",
+  "label": "Nevarithia",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Nevarithia",
+    "ratio": 0.75,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 81,
+  "row": "RM_Noolim",
+  "label": "Noolim",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Noolim",
+    "ratio": 0.65,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 82,
+  "row": "RM_Drokattak",
+  "label": "Ombrathia",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Drokattak",
+    "ratio": 0.77,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 83,
+  "row": "RM_Oomal",
+  "label": "Oomal",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Oomal",
+    "ratio": 0.56,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 84,
+  "row": "RSW_OpeeSeaKiller",
+  "label": "Opee sea killer",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "OpeeSeaKiller",
+    "ratio": 0.61,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 85,
+  "row": "RM_Radyak",
+  "label": "Ossrith",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Radyak",
+    "ratio": 0.69,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 86,
+  "row": "RSW_SandLeaper",
+  "label": "Qetta",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "SandLeaper",
+    "ratio": 1.52,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 87,
+  "row": "RSW_Raxshir",
+  "label": "Raxshir",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Raxshir",
+    "ratio": 0.66,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 88,
+  "row": "RM_Ribbonwhip",
+  "label": "Ribbonwhip",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Ribbonwhip",
+    "ratio": 1.62,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 89,
+  "row": "RSW_Scurrier",
+  "label": "Scurrier",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Scurrier_m",
+    "ratio": 0.27,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 90,
+  "row": "RM_Shirrel",
+  "label": "Shirrel",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Shirrel",
+    "ratio": 0.46,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 91,
+  "row": "RM_Shivven",
+  "label": "Shivven",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Shivven",
+    "ratio": 0.68,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 92,
+  "row": "RM_Sillik",
+  "label": "Sillik",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Sillik",
+    "ratio": 0.45,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 93,
+  "row": "RM_Skellick",
+  "label": "Skellick",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Skellick",
+    "ratio": 0.57,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 94,
+  "row": "RSW_Sketto",
+  "label": "Sketto",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Sketto",
+    "ratio": 1.42,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlarged copy would not fit its picture frame; an enlargement this large would be blurry"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 95,
+  "row": "RM_Skiralim",
+  "label": "Ski'ra'lim",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Skarrok",
+    "ratio": 0.59,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 96,
+  "row": "RM_SumpMouse",
+  "label": "Sump-mouse",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_SumpMouse",
+    "ratio": 1.44,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 97,
+  "row": "RSW_Tach",
+  "label": "Tach",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Tach",
+    "ratio": 0.79,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 98,
+  "row": "RSW_TeeMuss",
+  "label": "Tee muss",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "TeeMuss",
+    "ratio": 0.62,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 99,
+  "row": "RM_Thornbug",
+  "label": "Thornbug",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Thornbug",
+    "ratio": 0.57,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 100,
+  "row": "RM_Thozzik",
+  "label": "Thozzik",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Thozzik",
+    "ratio": 0.63,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 101,
+  "row": "RSW_Tooke",
+  "label": "Tooke",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Tooke",
+    "ratio": 0.52,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 102,
+  "row": "RSW_Torton",
+  "label": "Torton",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Torton",
+    "ratio": 0.71,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 103,
+  "row": "RM_TruffleMole",
+  "label": "Truffle mole",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "TruffleMole",
+    "ratio": 1.4,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 104,
+  "row": "RSW_Tukata",
+  "label": "Tuk'ata",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "TukataB",
+    "ratio": 0.76,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 105,
+  "row": "RM_Ulgga",
+  "label": "Ulgga",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Ulgga",
+    "ratio": 0.54,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 106,
+  "row": "RSW_Varactyl",
+  "label": "Varactyl",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "VaractylV_F",
+    "ratio": 0.7,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 107,
+  "row": "RM_Vaulm",
+  "label": "Vaulm",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Vaulm",
+    "ratio": 0.75,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 108,
+  "row": "RM_Vennick",
+  "label": "Vennick",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Vennick",
+    "ratio": 1.46,
+    "kind": "redraw",
+    "facing": "south",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 109,
+  "row": "RM_Vhaulk",
+  "label": "Vhaulk",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Vhaulk",
+    "ratio": 0.69,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 110,
+  "row": "RM_Vurra",
+  "label": "Vurra",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Vurra",
+    "ratio": 0.64,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 111,
+  "row": "RSW_TunnelSnake",
+  "label": "Yanker",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RSW_TunnelSnake",
+    "ratio": 0.56,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry; the narrow view is a different drawing"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 112,
+  "row": "RSW_Zeer",
+  "label": "Zeer",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "Zeer",
+    "ratio": 0.73,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": true
+ },
+ {
+  "n": 113,
+  "row": "RM_Zhiil",
+  "label": "Zhiil",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Zhiil",
+    "ratio": 0.7,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "the judge refused a plain enlargement"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 114,
+  "row": "RM_Zhissa",
+  "label": "Zhissa",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Zhissa",
+    "ratio": 0.73,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlarged copy would not fit its picture frame"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ },
+ {
+  "n": 115,
+  "row": "RM_Zrrik",
+  "label": "Zrrik",
+  "group": 3,
+  "default": "redraw",
+  "textures": [
+   {
+    "name": "RM_Zrrik",
+    "ratio": 0.62,
+    "kind": "redraw",
+    "facing": "north",
+    "why": "an enlargement this large would be blurry"
+   }
+  ],
+  "candidates": [],
+  "canon": false
+ }
+]

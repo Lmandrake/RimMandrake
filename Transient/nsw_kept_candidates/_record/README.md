@@ -30,3 +30,18 @@
 - VulptexYoung's east was also drawn smaller than its south (ear to feet 175 px against 224), which the lint does not
   flag. It was redrawn (`fit_east.py`); the first judge refused a 1 px dark keyline (`judge_verdict_east_refused.md`,
   its check `test_no_keyline.py` and fix `defringe.py`); a judge new to the fix passed it (`judge_verdict_east.md`).
+
+## 2026-12-11 (owner look)
+
+- He answers by numbered pick images (34 pages, 115 decisions), not by the HTML sheet: the sheet buries the widened
+  option about 3000 px below each question, and its Blixus prefill rested on a misreading ('No new art!' on 2026-10-08
+  is a complaint that no new art was shown, with verdict redo; the 2026-12-04 pre-review took it for "keep"). The
+  `sheet_question.json` row for RSW_Blixus now reads redraw.
+- `2026-12-11/build_pick_images.py` makes the images and `pick_map.json` (number, group, narrow textures, candidate files
+  with their art-store sha and `base`, the sha of the picture each was made from). Rows are in three groups: A a widened
+  view exists for every narrow picture (31), B for some (4), C redraw only (80).
+- His answers are carried out by `src/RimMandrake/Utils/art/narrow_views_apply.py --map 2026-12-11/pick_map.json
+  --owner-said "<his words>" [--answers "7=K,9=R"] [--apply]`. W installs the candidates with `art.py install
+  --owner-said`; R and the redraw part of group B go to `redraw_list.json` (new art for Codex, filed by a run with
+  `2026-12-10/nsw.py`); the 10 colour variants of kept adults are remade after with `xart_recolour.py`.
+- The candidates are in the art store (`art.py put`, 2026-12-11), so the install needs no file in Transient.
