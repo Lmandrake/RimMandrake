@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
-  "why": "Pinned 2026-12-04 (visit 1) to the walk save IGNITION_0.1.0_WALK: the stations of dn_turn_north on the dense stage map (200 x 200), kept at +600 by src/RimMandrake/Ignition/northstar/walk_turn_north.py. The walk bar is whole_fire; the other bars are decided at Stage 6. From the next rebuild the walk also stages sc_red_sun's broad pall aloft (Conductor act ct_000614, 2026-12-04: how red the whole sky goes is his decision at the walk). The map has one sky, so the pall warms the sky over every station from about 300 ticks after the save loads and clears after +4800. The rebuild adds the station 'Red sky' (bar red_sun) with the rect that its grid key reports; it is not listed here before a build places it. The rebuild loads IGNITION_0.1.0_WALK after the scene run (the scene writes it at +600 and clears its stations at the scenario's end; visit 3, 2026-12-05: the kept REBUILT save was bare). Red sky moved to (121, 55) on 2026-12-11: the stage map's allocator placed sc_red_sun there once sc_incoming_fire_upwind joined the walk (members.sc_red_sun.origin [121, 55] in the 10:16 PST rebuild's readings.json); the hand-pinned (65, 55) showed the incoming-fire station. Each station's `holds` names a def its scene stages there, so a stale rect stops the stage (walk_stage.py, step stations).",
-  "save": "IGNITION_0.1.0_WALK_LABELLED",
+  "why": "The walk of Ignition 0.2.0 on the dense stage map (200 x 200), rebuilt by src/RimMandrake/Ignition/northstar/walk_turn_north.py and kept at +600 (the save IGNITION_0.1.0_WALK, loaded after the scene run, then kept as the save below). Stations 1-4 are the 0.1.0 walk (whole fire, plumes, ash, red sky: Conductor act ct_000614, how red the whole sky goes is his decision at the walk). Stations 5-10 show the new bars of 0.2.0; each is staged by a walk member (northstar/wk_*.py, walk_v020.py) whose triggers act before the +600 save, so he loads each effect fresh or about to start. each_effect_once has no station: it needs Explosive Knockback and Pyrelands on the list, and the walk runs on Ignition's small list; T_HANDOFF_CENSUS_OFFLINE and sc_each_effect_once on the joint list decide it. Each rect is the station origin the scene run reports (readings.json members.<member>.origin) plus the member's STATION size; each station's `holds` names a def its member stages there, so a stale rect stops the stage (walk_stage.py, step stations). The map has one sky and one wind: the pall of station 4 warms every station's sky from about 300 ticks after the load, and the wind turns north about 900 ticks after the load everywhere. Times in each TEST NOW are from pressing play on the loaded save; speed 1 is 60 ticks a second, speed 3 is 360.",
+  "save": "IGNITION_0.1.0_WALK_REBUILT_20261211_150901",
   "rebuild": {
     "steps": [
       {
@@ -17,7 +17,7 @@
         "load": "IGNITION_0.1.0_WALK"
       }
     ],
-    "save_as": "IGNITION_0.1.0_WALK_REBUILT"
+    "save_as": "IGNITION_0.2.0_WALK_REBUILT"
   },
   "stations": [
     {
@@ -34,7 +34,8 @@
       "look": "A grass bank (x 117..131) lit at (121, 12) burns east toward a gravel break (x 132..133); the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: open entry; B: shut entry, door on the far side), and sweep the ash mound over the marked steel stack after the fall ends.",
       "holds": [
         "Door"
-      ]
+      ],
+      "test_now": "Press play at speed 1. The grass bank burns east toward the gravel break; about 15 seconds in the wind turns north and the front turns with it. Draft the two colonists waiting north of the bank and move one into each refuge (one with an open entry, one with a shut entry and its door on the far side); in clean air their smoke stage falls. Run on at speed 3 for about a minute until the ash stops falling, then right-click the ash mound over the marked steel stack: Sweep the ash here. The steel comes back whole."
     },
     {
       "name": "Plumes",
@@ -51,7 +52,8 @@
       "look": "A campfire plume at (6, 6); tar smoke at (21, 6) and a lit grass patch at (21, 13) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns.",
       "holds": [
         "RM_IgnitionFixture_TarSmoke"
-      ]
+      ],
+      "test_now": "Press play at speed 1 for about 30 seconds. Tell the thin grey smoke of the lit grass patch from the dense dark bank of the tar at the same distance, watch the campfire plume, and follow the smoke as the wind turns north about 15 seconds in. The weather banks stay out of the shut room and drift into the open one."
     },
     {
       "name": "Ash",
@@ -67,7 +69,8 @@
       "look": "A point ash fall drifts east, then north after the turn; a roofed lane beside an exposed one; marked stacks under the fall, grass and a seedling. Let it settle, then sweep to recover the stacks.",
       "holds": [
         "Wall"
-      ]
+      ],
+      "test_now": "Press play at speed 3 for about a minute. The ash fall drifts east, then north after the wind turns; the exposed lane and the marked stacks under the fall are buried under mounds while the roofed lane stays clear. When it settles, right-click a mound over a marked stack: Sweep the ash here. The stack comes back whole."
     },
     {
       "name": "Red sky",
@@ -83,6 +86,111 @@
       "look": "A broad pall of smoke aloft from about +300 ticks after the save, thick from about +1800 to +4200, then gone; the map has one sky, so the pall warms the sky over every station. The water reference is two 7 x 7 pools of shallow water in this station: the right pool (cells x 139-145, z 58-64) is in full sun, the left pool (x 124-130, z 58-64) is under an invisible test shade (no roof, no sun on it). Compare the two pools while the pall is thick: only the sunlit right pool takes a warm amber-to-red glint, and it fades back as the pall clears; the left pool takes only the sky's tint that the whole map takes. While the sky is tinted, the 'smoky sky' condition shows at the bottom right of the screen, above the weather and the temperature. Decide how red the whole sky should go (Conductor act ct_000614).",
       "holds": [
         "RM_IgnitionFixture_ShadeCanopy"
+      ],
+      "test_now": "Press play at speed 1 and watch the sky. It starts to warm about 5 seconds in; the pall is thick from about 30 to 70 seconds in, then clears. While it is thick, compare the two pools: only the sunlit right pool takes an amber-to-red glint, the shaded left pool takes only the sky's tint. 'Smoky sky' shows at the bottom right while the sky is tinted. Decide how red the whole sky should go."
+    },
+    {
+      "name": "Incoming fire",
+      "rect": [
+        65,
+        55,
+        32,
+        32
+      ],
+      "bars": [
+        "incoming_fire_from_upwind"
+      ],
+      "look": "Two grass patches asked for an incoming fire (the BurnQuery fixture stands for a mod that announces one) just before the save: the left patch is all dry grass; the right patch has bare gravel on its upwind (west) half and grass on its east half. The patch above them is dry grass with no query.",
+      "test_now": "Press play at speed 1. Within about 5 seconds the incoming fire takes on the west (upwind) edge of the left patch and burns downwind. The right patch has no fuel on its upwind side, so its fire waits. About 15 seconds in the wind turns north; soon after, the waiting patch's fire comes in from its south edge, now the upwind one. Ignition sends no warning itself (the announcing mod does): it reports the cell that took.",
+      "holds": [
+        "RM_IgnitionFixture_BurnQuery"
+      ]
+    },
+    {
+      "name": "Blast",
+      "rect": [
+        1,
+        57,
+        36,
+        26
+      ],
+      "bars": [
+        "blast_show_smoke",
+        "blast_show_soot_on_things",
+        "blast_show_soot_on_pawns"
+      ],
+      "look": "A hot blast went off 30 ticks before the save beside a granite shed (shut door, an inner wall behind it), a granite room with an open doorway, a concrete floor patch, hay and a granite-block stack. A colonist and a muffalo were held beside the blast; a second colonist stands far to the east.",
+      "test_now": "Press play at speed 1 for about 10 seconds: the blast smoke is dark at the root, rolls upward, thins to grey and leans downwind (east); it does not spin and does not hide the pawns. Pause and look: the shed wall that faces the blast and the concrete floor beside it are charred black, strongest near the blast; the shed's inner wall is clean. Select the colonist and the muffalo beside the blast: both are blackened (Health tab: soot, no harm); the far colonist is clean. To watch a blast from its first frame: Dev mode, General, Explosion..., Bomb, small radius, then click open ground away from the colonists.",
+      "holds": [
+        "Door"
+      ]
+    },
+    {
+      "name": "Fire sense",
+      "rect": [
+        177,
+        1,
+        22,
+        18
+      ],
+      "bars": [
+        "fire_sense"
+      ],
+      "look": "Three small grass fires lit 10 ticks before the save: one beside a colonist in the open, one outside the west wall of a closed granite room with a colonist inside, and one in the home area beside a starving colonist who stands next to a packaged survival meal.",
+      "test_now": "Press play at speed 1 for about 10 seconds. The colonist beside the open fire steps off and away from it instead of standing in it. The colonist in the walled room stays put: the fire is on the other side of the wall. The starving colonist (food bar near empty) eats the survival meal before going to beat the fire. For more: Dev mode, General, Attach fire, then click grass beside an idle colonist.",
+      "holds": [
+        "RM_IgnitionFixture_DeclaredIgniter"
+      ]
+    },
+    {
+      "name": "Foam path",
+      "rect": [
+        177,
+        43,
+        20,
+        16
+      ],
+      "bars": [
+        "foam_path_through_fire"
+      ],
+      "look": "A walled lane with a burning grass line across its middle. A colonist at its west end carries the firefoam sprayer; a cowboy hat lies beyond the fire and a duster lies behind him.",
+      "test_now": "Before you press play: select the colonist with the sprayer, right-click the cowboy hat beyond the fire: Wear. Press play at speed 1. The colonist foams a way through the burning line, puts the hat on and is not burned (Health tab). Then right-click the duster behind the start: Wear, and the colonist crosses back (if the line has burned out, relight it with Dev mode, General, Attach fire). Last, in Mod Settings, Ignition, switch off 'Firefoam path (automatic foam)': the colonist no longer foams unasked, but drafted you can still aim the sprayer at a fire by hand.",
+      "holds": [
+        "RM_IgnitionFixture_OutsideHome"
+      ]
+    },
+    {
+      "name": "Fire-start marks",
+      "rect": [
+        121,
+        99,
+        34,
+        16
+      ],
+      "bars": [
+        "fire_start_mark"
+      ],
+      "look": "Three dry grass patches set burning before the save by three different causes: lightning (left), a hot blast (middle) and a declared device (right).",
+      "test_now": "Press play at speed 3 for about 30 seconds, until the three fires burn out. On the burned ground of each patch find the fire-start mark where its fire began; select it and read what lit it: lightning, a hot blast, a declared device.",
+      "holds": [
+        "RM_FireStartMark"
+      ]
+    },
+    {
+      "name": "Ash storm",
+      "rect": [
+        1,
+        107,
+        26,
+        22
+      ],
+      "bars": [
+        "ash_storm"
+      ],
+      "look": "An open path with a loose steel stack and a wood stack on it, a roofed lane with a steel stack under it, and a colonist. The storm is not running: an ash storm falls on the whole map, so you start it here, at the end of the walk.",
+      "test_now": "Do this station last: the storm buries every station. Dev mode, Spawning, Spawn thing: place 'Ignition fixture: AshFall' anywhere, then 'Ignition fixture: WindScript Gale'. Run at speed 3 for about 20 seconds: wind-driven ash sheets cross the map and bury the open path and its two stacks under mounds, while the steel under the roofed lane stays loose and clear. Then remove both fixtures (Dev mode, General, Destroy; they look like pale blue party spots) and right-click each mound on the path: Sweep the ash here. Each stack comes back whole.",
+      "holds": [
+        "RM_IgnitionFixture_RoofLaneWhole"
       ]
     }
   ]

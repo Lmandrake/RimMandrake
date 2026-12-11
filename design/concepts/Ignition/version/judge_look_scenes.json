@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
   "version": "0.1.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds). sc_plumes_big_fire (Test Pilot sitting of 2026-12-04, item RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) shows the plumes bar on a broad grass fire: the Plumes station and the Whole fire station with the ground north of it, where the bank's plume goes after the wind turns. Stage it on the walk save at about +2600. sc_second_look_smoke (item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) shows the plumes bar on the save IGNITION_0.1.0_SECOND_LOOK on ArchSmall: its 12 grid cells (rows: small grass fire, broad grass fire, tar source, campfire in a closed room; columns A, B, C: the same smoke in three greys), paused at midday, as the owner loads it.",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds). sc_plumes_big_fire (Test Pilot sitting of 2026-12-04, item RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) shows the plumes bar on a broad grass fire: the Plumes station and the Whole fire station with the ground north of it, where the bank's plume goes after the wind turns. Stage it on the walk save at about +2600. sc_second_look_smoke (item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) shows the plumes bar on the save IGNITION_0.1.0_SECOND_LOOK on ArchSmall: its 12 grid cells (rows: small grass fire, broad grass fire, tar source, campfire in a closed room; columns A, B, C: the same smoke in three greys), paused at midday, as the owner loads it. Ignition 0.2.0 walk (2026-12-11): the six wk_* scenes are the walk stations 5-10 of walk_stage.json, staged by the walk members src/RimMandrake/Ignition/northstar/wk_*.py on the walk save; each captures its station's rect. sc_red_sun's rect moved to the Red sky station's (121, 55) with walk_stage.json (the incoming-fire station holds (65, 55)).",
   "scenes": {
     "sc_turning_wind": {
       "bars": [
@@ -247,7 +247,7 @@
       ],
       "captures": {
         "red_sky_station": [
-          65,
+          121,
           55,
           30,
           20
@@ -413,6 +413,110 @@
       },
       "state_reads": [
         "map"
+      ]
+    },
+    "wk_incoming_fire": {
+      "bars": [
+        "incoming_fire_from_upwind"
+      ],
+      "captures": {
+        "incoming_fire_station": [
+          65,
+          55,
+          32,
+          32
+        ]
+      },
+      "state_reads": [
+        "map",
+        "incoming_fire_station"
+      ]
+    },
+    "wk_blast": {
+      "bars": [
+        "blast_show_smoke",
+        "blast_show_soot_on_things",
+        "blast_show_soot_on_pawns"
+      ],
+      "captures": {
+        "blast_station": [
+          1,
+          57,
+          36,
+          26
+        ]
+      },
+      "state_reads": [
+        "map",
+        "blast_station"
+      ]
+    },
+    "wk_fire_sense": {
+      "bars": [
+        "fire_sense"
+      ],
+      "captures": {
+        "fire_sense_station": [
+          177,
+          1,
+          22,
+          18
+        ]
+      },
+      "state_reads": [
+        "map",
+        "fire_sense_station"
+      ]
+    },
+    "wk_foam_path": {
+      "bars": [
+        "foam_path_through_fire"
+      ],
+      "captures": {
+        "foam_path_station": [
+          177,
+          43,
+          20,
+          16
+        ]
+      },
+      "state_reads": [
+        "map",
+        "foam_path_station"
+      ]
+    },
+    "wk_fire_start_mark": {
+      "bars": [
+        "fire_start_mark"
+      ],
+      "captures": {
+        "fire_start_mark_station": [
+          121,
+          99,
+          34,
+          16
+        ]
+      },
+      "state_reads": [
+        "map",
+        "fire_start_mark_station"
+      ]
+    },
+    "wk_ash_storm": {
+      "bars": [
+        "ash_storm"
+      ],
+      "captures": {
+        "ash_storm_station": [
+          1,
+          107,
+          26,
+          22
+        ]
+      },
+      "state_reads": [
+        "map",
+        "ash_storm_station"
       ]
     }
   }
