@@ -373,22 +373,42 @@ def _under_build_dir(folder, path):
     return any(path == folder + d or path.startswith(folder + d + "/") for d in ("/Source", "/Defs", "/Patches"))
 
 
-def build_pathspecs(homes):
-    """-> (build_paths, tests_out) git pathspecs for changes that can make build_state.md stale."""
+_EXE_RX = re.compile(r"<OutputType>\s*Exe\s*</OutputType>", re.I)
+
+
+def test_projects(homes, tree=None):
+    """-> the offline test project folders of `homes`: Source/SelfTest, and at `tree`'s commit each Source/<dir> whose
+    own .csproj builds an Exe (FlowWorks' Source/Replay and Source/SelfTestTrench, a SelfTestFuzz). The shipped mod is
+    a library, and every library project under Source/<dir> (RustCathedral's Source/Hum) stays production. Measured
+    2026-12-11: the one-line Replay.Sources.props fix of the red selftest_hose_replay.py staled FlowWorks' census."""
+    out = []
+    for h in homes:
+        src = h["folder"] + "/Source"
+        out.append(src + "/SelfTest")
+        for f in (tree.files(src) if tree is not None else ()):
+            parts = f[len(src) + 1:].split("/")
+            if len(parts) == 2 and parts[1].endswith(".csproj") and _EXE_RX.search(tree.text(f) or ""):
+                out.append(src + "/" + parts[0])
+    return tuple(dict.fromkeys(out))
+
+
+def build_pathspecs(homes, tree=None):
+    """-> (build_paths, tests_out) git pathspecs for changes that can make build_state.md stale (`tree`: the commit
+    whose test projects are left out; none: only Source/SelfTest)."""
     build_paths = tuple(p for h in homes for p in (
         [x for x in h["only"] if _under_build_dir(h["folder"], x)]
         if h["only"] else [h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"]))
-    tests_out = tuple(":(exclude)%s/Source/SelfTest" % h["folder"] for h in homes) if build_paths else ()
+    tests_out = tuple(":(exclude)%s" % d for d in test_projects(homes, tree)) if build_paths else ()
     return build_paths, tests_out
 
 
-def build_code_changes(homes, paths):
-    """-> repo-relative paths in `paths` that touch `homes`'s production code (Source/ excluding Source/SelfTest/,
+def build_code_changes(homes, paths, tree=None):
+    """-> repo-relative paths in `paths` that touch `homes`'s production code (Source/ excluding its test projects,
     Defs/, or Patches/, narrowed by `only` when present)."""
-    build_paths, _ = build_pathspecs(homes)
+    build_paths, _ = build_pathspecs(homes, tree)
     if not build_paths:
         return []
-    excl = tuple(h["folder"] + "/Source/SelfTest" for h in homes)
+    excl = test_projects(homes, tree)
     out = []
     for raw in paths or ():
         p = str(raw).replace("\\", "/").lstrip("./")
@@ -409,7 +429,7 @@ def code_changes_at(root, mod, rev, paths):
         homes, problem = code_homes(mod, tree.text, lambda f: bool(tree.files(f)))
         if problem or not homes:
             return []
-        return build_code_changes(homes, paths)
+        return build_code_changes(homes, paths, tree)
     except Blind:
         return []
     finally:
@@ -429,7 +449,7 @@ def page_not_older_than_code(root, mod, rev):
         homes, problem = code_homes(mod, tree.text, lambda f: bool(tree.files(f)))
         if problem or not homes:
             return False
-        build_paths, tests_out = build_pathspecs(homes)
+        build_paths, tests_out = build_pathspecs(homes, tree)
         if not build_paths:
             return True
         src_ch = tree.last_change(*(build_paths + tests_out))
@@ -691,7 +711,7 @@ def _read(tree, mod):
     # A change only to the mod's offline test project (Source/SelfTest) changes no effect's built state: the census
     # stays fresh (six Ignition commits that only added offline cases stopped its blind look, 2026-12-07). A row that
     # names a test file that is gone is still a fault of the where check below.
-    build_paths, tests_out = build_pathspecs(homes)
+    build_paths, tests_out = build_pathspecs(homes, tree)
     src_ch = tree.last_change(*(build_paths + tests_out)) if build_paths else None
     page_ch = tree.last_change(page_path)
     if src_ch and page_ch and not tree.is_ancestor(src_ch, page_ch):
@@ -700,8 +720,8 @@ def _read(tree, mod):
             notes.append("judge-loop validation: %s covers %s..%s (%s on %s)" % (
                 val["look_id"], page_ch[:10], src_ch[:10], val["kind"], str(val["commit"])[:10]))
         else:
-            fault("%s (last changed in %s) is older than the change %s under %s (Source but its SelfTest, Defs or "
-                  "Patches)" % (PAGE, page_ch[:10], src_ch[:10], ", ".join(h["folder"] for h in homes)),
+            fault("%s (last changed in %s) is older than the change %s under %s (Source but its test projects, Defs "
+                  "or Patches)" % (PAGE, page_ch[:10], src_ch[:10], ", ".join(h["folder"] for h in homes)),
                 "a run that did not write the code reads the change since the page (`git diff %s %s -- %s`) "
                 "against the rows, brings %s up to date and commits it" % (
                     page_ch[:10], src_ch[:10], " ".join(list(build_paths) + ["'%s'" % x for x in tests_out]), page_path))

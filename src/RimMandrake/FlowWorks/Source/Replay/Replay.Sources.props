@@ -23,6 +23,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)..\Hose\HoseRelay.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)..\Hose\HoseCrossShadows.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)..\Hose\ReelIntakeGeometry.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Hose\ReelCoverGrid.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)..\Hose\HoseStyles.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)..\Machinery\PipeStyles.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)..\Machinery\LiquidJoinRule.cs" />

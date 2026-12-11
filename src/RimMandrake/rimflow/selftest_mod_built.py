@@ -245,6 +245,28 @@ def t_a_change_to_the_offline_tests_leaves_the_page_fresh():
             (tests_only["state"], faults(tests_only), faults(both), both_source["state"], faults(both_source)))
 
 
+EXE_CSPROJ = '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup></Project>\n'
+
+
+def t_a_change_to_a_sibling_test_project_leaves_the_page_fresh():
+    """A Source/<dir> whose own project is an Exe (FlowWorks' Source/Replay hose replay, Source/SelfTestTrench, a
+    SelfTestFuzz) never ships: the shipped mod is a library. A change only there leaves the census fresh; a change in a
+    sibling library project (RustCathedral's Source/Hum) is production and stales it. Measured 2026-12-11: the one-line
+    Replay.Sources.props fix of the red selftest_hose_replay.py staled FlowWorks' build_state."""
+    R = repo()
+    replay = {SRC + "/Source/Replay/FixMod.Replay.csproj": EXE_CSPROJ,
+              SRC + "/Source/Replay/Replay.Sources.props": "<Project><ItemGroup /></Project>\n"}
+    tests_only = R.plant(replay, "the replay compiles one more core")
+    library = R.plant({SRC + "/Source/Hum/FixMod.Hum.csproj": CSPROJ, SRC + "/Source/Hum/Hum.cs": "class Hum {}\n"},
+                      "a second shipped library")
+    at = R.plant(replay, "the replay again")
+    cc = MB.code_changes_at(R.root, MOD, at["rev"], [SRC + "/Source/Replay/Replay.Sources.props",
+                                                       SRC + "/Source/Game/Fire.cs"])
+    return (tests_only["state"] == MB.BUILT and has(library, "is older than the change %s" % library["rev"][:10])
+            and cc == [SRC + "/Source/Game/Fire.cs"],
+            (tests_only["state"], faults(tests_only), faults(library), cc))
+
+
 def t_a_not_built_row_is_red():
     R = repo()
     nb = R.plant({CON + "/version/build_state.md": page(PAGE_ROWS + [("ash", "plan Ash", "ash buries", "not built",
@@ -774,7 +796,8 @@ def t_a_look_room_is_built_dry_before_a_look_launches():
 
 def main():
     tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale,
-             t_a_change_to_the_offline_tests_leaves_the_page_fresh, t_a_not_built_row_is_red,
+             t_a_change_to_the_offline_tests_leaves_the_page_fresh,
+             t_a_change_to_a_sibling_test_project_leaves_the_page_fresh, t_a_not_built_row_is_red,
              t_every_locked_bar_has_a_row, t_every_contract_has_a_row, t_a_where_resolves, t_about_and_package_id,
              t_the_dll_matches_its_source, t_defs_parse, t_each_bar_has_a_runnable_test_row,
              t_the_runtime_surface_is_present, t_form_faults_are_repaired_with_a_note,
