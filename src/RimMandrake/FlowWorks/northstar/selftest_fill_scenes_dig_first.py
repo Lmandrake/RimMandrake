@@ -20,6 +20,7 @@ import inspect
 import os
 import re
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
@@ -113,7 +114,7 @@ def scene_probes():
 U = 10000          # decilitres in one notch of one square (extensions.UNITS_PER_LEVEL)
 
 
-def tiers_handler():
+def tiers_handler(fill_metres):
     g = {"d": {}, "dl": {}}
 
     def h(tool, p):
@@ -137,7 +138,8 @@ def tiers_handler():
                 c = (int(x), int(z))
                 if g["d"].get(c, 0) <= 0:
                     return {"success": True, "result": "REFUSED: not excavated"}
-                g["dl"][c] = int(round(float(metres) / 0.5 * U))
+                fill_metres[c] = float(metres)
+                g["dl"][c] = int(round(fill_metres[c] / 0.5 * U))
                 return {"success": True, "result": "FILLED"}
             if m == "ProofPitWater":
                 x, z = (int(v) for v in p["args"].split(",")[:2])
@@ -156,7 +158,14 @@ def tiers_probes():
     hard = re.findall(r"_unmeasured_if\(\s*t\s*,\s*['\"]|_owed\(", _source(fn))
     check(not hard, "plot_B_fill_tiers wires no component UNMEASURED in its source (%d found)" % len(hard))
     keep = []
-    got = SX._ext_run(EXT, "plot_B_fill_tiers", tiers_handler(), keep=keep, settings={})
+    fill_metres = {}
+    with patch.object(EXT, "_water", wraps=EXT._water) as read_water:
+        got = SX._ext_run(EXT, "plot_B_fill_tiers", tiers_handler(fill_metres), keep=keep, settings={})
+    # This chain uses the exact water read for the under-25 cm run.
+    cells = [cell for call in read_water.call_args_list for cell in call.args[1]]
+    depths = [fill_metres.get(cell, 0) for cell in cells]
+    check(bool(depths) and all(0 < depth < 0.25 for depth in depths),
+          "the under-25 cm look reads cells filled below 0.25 m (%s)" % depths)
     check(bool(got) and "<setup>" not in got, "plot_B_fill_tiers ran against the fake (%s)" % got.get("<setup>", len(got)))
     check("fill_tier_under_quarter_metre_look" in got, "the under-25 cm component is declared")
     for name, v in sorted(got.items()):
