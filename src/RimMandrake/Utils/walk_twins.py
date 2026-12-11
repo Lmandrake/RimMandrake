@@ -27,6 +27,7 @@ import mmap
 import os
 import re
 import sys
+from xml.parsers import expat
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -68,13 +69,18 @@ def of_ops(ops):
 
 
 def of_save(path):
-    """The stations whose sign books lie in the .rws file. Raises CouldNotLook when the file cannot be read. One process reads
-    one file once (the exit is read several times in a call, and 36 MB over /mnt is about 4 s)."""
+    """The stations whose sign books lie in the .rws file. Raises CouldNotLook when the save cannot be read."""
+    stations, _ = _read_save(path)
+    return list(stations)
+
+
+def _read_save(path):
+    # The exit can ask several times in a call. Reuse the reading while the save has not changed.
     try:
         st = os.stat(path)
     except OSError as e:
         raise CouldNotLook("%s could not be read (%s: %s)" % (path, type(e).__name__, e))
-    return list(_of_save(path, st.st_size, st.st_mtime_ns))
+    return _of_save(path, st.st_size, st.st_mtime_ns)
 
 
 @functools.lru_cache(maxsize=None)
@@ -82,6 +88,7 @@ def _of_save(path, _size, _mtime):
     out = []
     try:
         with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+            marks = _validate_and_read_marks(m)
             at = 0
             while True:             # from each title back to its <thing>: a regex from every <thing> reads 30 MB many times
                 i = m.find(b"<title>" + PREFIX.encode(), at)
@@ -95,23 +102,46 @@ def _of_save(path, _size, _mtime):
                     out.append(station(html.unescape(title.group(1)), html.unescape(txt[title.end():]),
                                        pos.group(1) if pos else "?", pos.group(2) if pos else "?"))
                 at = b if b > 0 else i + 1
-    except (OSError, ValueError) as e:      # ValueError: an empty file cannot be mapped
+    except (OSError, ValueError, expat.ExpatError) as e:  # an empty file cannot be mapped
         raise CouldNotLook("%s could not be read (%s: %s)" % (path, type(e).__name__, e))
-    return out
+    return out, marks
 
 
-TUNED_MARKS = (b"<jawaBenchTuned>True</jawaBenchTuned>", b"<jawaBenchSaveDirty>True</jawaBenchSaveDirty>")
+TUNED_MARKS = ("jawaBenchTuned", "jawaBenchSaveDirty")
 TUNED_REPAIR = ("restart the game (a fresh game process carries no deviation), stage the walk again before any scene sets a "
                 "setting, and save under a new name")
 
 
+def _validate_and_read_marks(data):
+    """Validate the complete save without building a tree, and read the game-level deviation marks."""
+    parser = expat.ParserCreate()
+    elements = []
+    value = []
+    marks = set()
+
+    def start(name, _attrs):
+        elements.append(name)
+        if len(elements) == 3 and elements[:2] == ["savegame", "game"] and name in TUNED_MARKS:
+            value.clear()
+            parser.CharacterDataHandler = value.append
+
+    def end(name):
+        if len(elements) == 3 and parser.CharacterDataHandler is not None:
+            if "".join(value) == "True":
+                marks.add(name)
+            parser.CharacterDataHandler = None
+        elements.pop()
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    parser.Parse(data, True)
+    return tuple(name for name in TUNED_MARKS if name in marks)
+
+
 def tuned_marks(path):
-    """-> the JawaBench deviation marks set True in the save ([] for a clean save). Raises CouldNotLook when unreadable."""
-    try:
-        with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
-            return [t[1:t.index(b">")].decode() for t in TUNED_MARKS if m.find(t) >= 0]
-    except (OSError, ValueError) as e:
-        raise CouldNotLook("%s could not be read (%s: %s)" % (path, type(e).__name__, e))
+    """The JawaBench deviation marks set True in the save. Raises CouldNotLook when unreadable."""
+    _, marks = _read_save(path)
+    return list(marks)
 
 
 def tuned_why(path):
@@ -186,10 +216,10 @@ def main(argv=None):
         st = of_save(p)
         if not st:
             raise CouldNotLook("%s holds no station sign" % p)
+        w = "; ".join(x for x in (why(st), tuned_why(p)) if x) or None
     except CouldNotLook as e:
         print("COULD NOT LOOK: %s" % e)
         return 2
-    w = "; ".join(x for x in (why(st), tuned_why(p)) if x) or None
     print("%s  %s: %s" % ("FAIL" if w else "ok  ", os.path.basename(p), w or "%d station sign(s), %d aftermath, each with its START twin" % (
         len(st), sum(s["tag"] == "AFTER" for s in st))))
     return 1 if w else 0
