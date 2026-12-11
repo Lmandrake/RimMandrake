@@ -54,8 +54,15 @@ def main():
         return 2
     out["drags"]["station3_feller_bare_ground"] = V._drag(b, fel["nid"], *FELLER_ROCK)
     out["drags"]["station3_digger_soil_and_tile"] = V._drag(b, dig["nid"], *DIGGER_MIXED)
-    out["after_refusals"] = {k: {"activeCmd": V._state(b, a["nid"]).get("activeCmd"),
-                                 "remCells": V._state(b, a["nid"]).get("remCells")} for k, a in (("fel", fel), ("dig", dig))}
+    out["after_refusals"] = {}
+    for key, animal in (("fel", fel), ("dig", dig)):
+        state = V._state(b, animal["nid"])
+        out["after_refusals"][key] = {k: state.get(k) for k in ("activeCmd", "remCells")}
+    if (any(drag.get("accepted") != "False" for drag in out["drags"].values())
+            or any(state["activeCmd"] != "False" or state["remCells"] != "0"
+                   for state in out["after_refusals"].values())):
+        print(json.dumps(dict(out, error="station 3 did not refuse both drags without storing a command")))
+        return 4
     V.READY[:] = [fel, dig]
     V._ready(b, fel, dig)
     out["drags"]["station1_feller_stand"] = V._drag(b, fel["nid"], *STAND)
