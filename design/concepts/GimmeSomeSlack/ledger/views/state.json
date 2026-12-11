@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "ac338b4cfadb658167bf31ca4a2e346da142750daff0e5ae76667756ac055e33",
+  "body_sha256": "db2ff3edcdaabe84c28363cdc9b94aaf3d4f94c19dc2712c3e6eea8112f5fc23",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
-   "DISPATCH": 35865,
+   "DISPATCH": 36203,
    "HOLDER.run-1794828190": 994,
    "HOLDER.run-1796106785": 5457,
    "HOLDER.run-1796126506": 1164,
@@ -12,6 +12,7 @@
    "HOLDER.run-1796569030": 830,
    "HOLDER.run-1796605750": 849,
    "HOLDER.run-1796893471": 14365,
+   "HOLDER.run-1797020031": 1164,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1006,11 +1007,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796893471",
-   "done": "visit 1 closed per Conductor note 10:55 AM PST: sc_fallen_wire_curve_look PASS from LOOK c2df10 (ea744b void ct_000912); sc_wall_lamp_looks unrepaired, owner RIMMANDRAKE_JUDGE_GSS_WALL_LAMP_LOOKS_ON_REPAIRED_SCENE; station 33 labelled; Exit exit_met false (visit_1/SUMMARY.md)",
-   "next": "Steward: fresh-read mod fix faba43d998 into visit_1/fix_reviews.jsonl and decide bar wall_lamp_takes_looks",
-   "ruled_out": "the fallen-wire refusal was a judge mismeasurement (drawn turn radius about 1.2 cells), not a mod fault",
-   "ts": "2026-12-10T19:19:51Z"
+   "by": "HOLDER.run-1797020031",
+   "done": "steward of visit 1: fix faba43d998 read SOUND (PollKeyChecks red rc 1 with WatchKeyCells removed, green rc 0 at e074da148a; visit_1/fix_reviews.jsonl); mod advanced in_game -> in_game (visit 2) for the one undecided bar wall_lamp_takes_looks; RIMMANDRAKE_RUN_GSS_WALL_LAMP_LOOK_BESIDE_BUILDER retagged needs game-up",
+   "next": "Drive in-game visit 2: stage the repaired sc_wall_lamp_looks (2d4f0b5a75) and take its fresh live look, plus the 96 checks build_match names",
+   "ruled_out": "no mod wrong line in visit 1: nothing goes to offline_build; the fix faba43d998 is not unsound",
+   "ts": "2026-12-11T20:33:31Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1214,7 +1215,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 809,
+  "events": 812,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3722,7 +3723,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-11T20:18:15Z",
+   "last": "2026-12-11T20:33:31Z",
    "lease": "run-1797020031",
    "released": false,
    "token": 16
@@ -3747,6 +3748,7 @@
    "HOLDER.run-1796569030",
    "HOLDER.run-1796605750",
    "HOLDER.run-1796893471",
+   "HOLDER.run-1797020031",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890",
    "JUDGE.judge-1796606538"

@@ -1,0 +1,68 @@
+wrote /home/mandrake/rm/runs/clones/RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_ONE_FAILURES_RUN_FOUR.det/src/RimMandrake/GimmeSomeSlack/Source/SelfTest/oracle_scenes.json: 7 scenes
+sliced rebuild callers: ok
+probe read wiring: ok
+staging src/RimMandrake/GimmeSomeSlack/Source/SelfTest/RimMandrakeGimmeSomeSlack.SelfTest.csproj -> D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest
+  src/RimMandrake/_Shared/StylePicker/
+  src/RimMandrake/GimmeSomeSlack/Defs/
+  src/RimMandrake/_Shared/SlackGeometry/
+  src/RimMandrake/GimmeSomeSlack/Source/
+  src/RimMandrake/GimmeSomeSlack/Patches/
+  src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/
++ dotnet.exe build D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj -c Release
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\CordSlideUnderChecks.cs(84,68): warning CS0219: The variable 'offCentreOld' is assigned but its value is never used [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\AerialSelfTest.cs(265,56): warning CS0219: The variable 'prev' is assigned but its value is never used [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(23,30): warning CS0649: Field 'SliceRecord.Gc2' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(24,21): warning CS0649: Field 'SliceRecord.HeapDelta' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(23,25): warning CS0649: Field 'SliceRecord.Gc1' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(26,30): warning CS0649: Field 'SliceRecord.GraphBusy' is never assigned to, and will always have its default value false [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\CordBuilder.cs(5570,45): warning CS0649: Field 'CordBuilder.HeapWalkOff' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(27,20): warning CS0649: Field 'SliceRecord.Landed' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(27,28): warning CS0649: Field 'SliceRecord.Pending' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(26,21): warning CS0649: Field 'SliceRecord.LayBusy' is never assigned to, and will always have its default value false [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+  RimMandrakeGimmeSomeSlack.SelfTest -> D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\bin\Release\net8.0\RimMandrakeGimmeSomeSlack.SelfTest.dll
+
+Build succeeded.
+
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\CordSlideUnderChecks.cs(84,68): warning CS0219: The variable 'offCentreOld' is assigned but its value is never used [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\AerialSelfTest.cs(265,56): warning CS0219: The variable 'prev' is assigned but its value is never used [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(23,30): warning CS0649: Field 'SliceRecord.Gc2' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(24,21): warning CS0649: Field 'SliceRecord.HeapDelta' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(23,25): warning CS0649: Field 'SliceRecord.Gc1' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(26,30): warning CS0649: Field 'SliceRecord.GraphBusy' is never assigned to, and will always have its default value false [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\CordBuilder.cs(5570,45): warning CS0649: Field 'CordBuilder.HeapWalkOff' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(27,20): warning CS0649: Field 'SliceRecord.Landed' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(27,28): warning CS0649: Field 'SliceRecord.Pending' is never assigned to, and will always have its default value 0 [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\Core\SliceWindow.cs(26,21): warning CS0649: Field 'SliceRecord.LayBusy' is never assigned to, and will always have its default value false [D:\ClaudeWork\rimmandrake\build\GimmeSomeSlackSelfTest\src\RimMandrake\GimmeSomeSlack\Source\SelfTest\RimMandrakeGimmeSomeSlack.SelfTest.csproj]
+    10 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.54
+FAIL poll key F51_T12_S3 (live D2 board B12): the battery charged after the build, the poll-driven cords == a fresh build (1 read, 1 stale, 1 keys changed unwatched) [F51_T12_S3 charge: poll saw 0 flip(s); missing junction:28,21|stub_wall:30,18; stale junction:28,21|stub_wall:30,18; F51_T12_S3 charge: key changed, nothing it watches flipped: c:28,21:28.50,21.50|s:30,18:30.94,18.50|0]
+FAIL poll key isolated wall terminal: 1 read, 1 stale, 1 keys changed unwatched [F51_T12_S3 isolated wall terminal (30,18): poll saw 0 flip(s); missing junction:28,21|stub_wall:30,18; stale junction:28,21|stub_wall:30,18; F51_T12_S3 isolated wall terminal (30,18): key changed, nothing it watches flipped: c:28,21:28.50,21.50|s:30,18:30.94,18.50|0]
+  matrix canal: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix cross4: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix device_attached: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix doorway: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix gap: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix gap_dead: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix lattice5: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix line: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix multinet: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix ring: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix rock_entry: 8 flips, 4 poll-driven reads != fresh, 4 keys changed unwatched, control 0
+  matrix spur_blob: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix star: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix tee: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix under_building: 8 flips, 0 poll-driven reads != fresh, 0 keys changed unwatched, control 0
+  matrix wall_entry: 8 flips, 4 poll-driven reads != fresh, 4 keys changed unwatched, control 0
+  fuzz 0 actions, Junctions: 470 flips, 52 poll-driven reads != fresh, 312 keys changed unwatched, control 0
+  fuzz 0 actions, Strips: 130 flips, 0 poll-driven reads != fresh, 6 keys changed unwatched, control 0
+  fuzz 10 actions, Junctions: 470 flips, 36 poll-driven reads != fresh, 308 keys changed unwatched, control 0
+  fuzz 10 actions, Strips: 130 flips, 0 poll-driven reads != fresh, 10 keys changed unwatched, control 0
+  fuzz 30 actions, Junctions: 470 flips, 16 poll-driven reads != fresh, 314 keys changed unwatched, control 0
+  fuzz 30 actions, Strips: 130 flips, 0 poll-driven reads != fresh, 16 keys changed unwatched, control 0
+FAIL poll key: every cell a cord's key reads live/dead from is watched by the poll: 1928 flips over matrix + 300 random seeds x 3, 112 poll-driven reads != fresh, 974 keys changed with nothing watched flipping [F53_T13_S1 charge: poll saw 0 flip(s); missing junction:27,20|stub_rock:29,23; stale junction:27,20|stub_rock:29,23; F53_T13_S1 charge: key changed, nothing it watches flipped: c:27,20:27.50,20.50|s:29,23:29.94,23.50|0; F53_T13_S1 drain: poll saw 0 flip(s); missing junction:27,20|stub_rock:29,23; stale junction:27,20|stub_rock:29,23]
+1/4 checks passed (poll key only)
+rc=1

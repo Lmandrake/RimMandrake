@@ -13,12 +13,12 @@ mods read alike.
 - **Design Version 0.1.0, locked** on his word 2026-11-13 ~3:40 PM PST (`version/VERSION.json`); the lock record pins the text
   at that word, `bf33322d77` (re-pinned 2026-11-14, steward's decision). Code: `src/RimMandrake/GimmeSomeSlack/` (C#, 62
   sources; C# SelfTest 4515 checks; `validation.py`; `northstar/proof_all.py`, the one dense live proof).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 9:50 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 12:33 PM PST (`version/stage_record.json`).
 - **Bars:** 48 (23 inventory rows of `record.json` + 26 leaves of `tree.json`; `shock_reach_setting` is both, so 49 rows
   name 48 ids; `cords_draw_under_things` added by his card 2026-11-14). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`), made by the throwaway `version/make_test_table.py`. Of 48
   bars: 48 have a deciding test runnable today (counts as of now: "Waiting on").
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 9:50 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 12:33 PM PST).
 - **Open questions for him:** "Questions for him", the last part of this top section.
 
 ### The vision (his root paragraph, `record.json` root, OWNER:1793895896496551063)
@@ -760,4 +760,14 @@ row 2; Stage 3 about $10.3 and 50 minutes (12:15 to 13:05 PST). No helpers, no g
 - Card commit: 89d0e441ddb60ca4644836757e4a9d4aa7e1e975
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 5:14 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:14 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 12:33 PM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: steward (RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_ONE_FAILURES_RUN_FOUR): visit 1 read; the one line left is bar wall_lamp_takes_looks undecided (sc_wall_lamp_looks not counted, unrepaired by the Conductor's 10:55 AM PST 2026-12-10 ruling; repaired scene 2d4f0b5a75 never staged): game-only, REAL MISS (a rerun not done), so the road back is the next visit; open item RIMMANDRAKE_RUN_GSS_WALL_LAMP_LOOK_BESIDE_BUILDER (needs game-up) holds the staging and look; the mod fix faba43d998 read sound by this run (visit_1/fix_reviews.jsonl); no mod wrong line, nothing sent to offline_build
+- Checks passed: order, by, version, hold.
+- Steward confirms: rm-detached-bench-rimmandrake-route-gimmesomeslack-visit-o-1797020372 read visit_1 SUMMARY.md, rows, strange.jsonl and maturation.py next: 233 of 234 lines PASS, strange_open 0; fix faba43d998 SOUND (PollKeyChecks red rc 1 with WatchKeyCells removed, green rc 0 at HEAD); undecided bar wall_lamp_takes_looks goes to visit 2
+- Owner said: per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM: steward (RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_ONE_FAILURES_RUN_FOUR): visit 1 read; the one line left is bar wall_lamp_takes_looks undecided (sc_wall_lamp_looks not counted, unrepaired by the Conductor's 10:55 AM PST 2026-12-10 ruling; repaired scene 2d4f0b5a75 never staged): game-only, REAL MISS (a rerun not done), so the road back is the next visit; open item RIMMANDRAKE_RUN_GSS_WALL_LAMP_LOOK_BESIDE_BUILDER (needs game-up) holds the staging and look; the mod fix faba43d998 read sound by this run (visit_1/fix_reviews.jsonl); no mod wrong line, nothing sent to offline_build
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 9:50 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 9:50 PM PST).
 - Record: `version/stage_record.json`.

@@ -1,0 +1,22 @@
+diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs
+index 7c0ad908230..07c44a077fb 100644
+--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs
++++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs
+@@ -487,7 +487,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
+                             return false;
+                         };
+                         LaidPiece lp = LayEdge(w, g, j.Ep.Edge, j.Ep.EKey, j.Ep.Parallel, opt, live);
+-                        WatchKeyCells(lp, j.Ep);
++                        // PLANT: WatchKeyCells removed
+                         lp.Key = j.Fk;
+                         lp.LaySig = j.Ep.Sig;
+                         lp.CorridorHash = CorridorHash(w, lp);
+@@ -708,7 +708,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
+                     continue;
+                 }
+                 LaidPiece lp = LayEdge(w, g, e, ekey, parallel, opt, isLive);
+-                WatchKeyCells(lp, ep);
++                // PLANT: WatchKeyCells removed
+                 LastLaidOnCaller++;
+                 lp.Key = fk;
+                 lp.LaySig = sig;
