@@ -108,8 +108,8 @@ def t_the_tick_asks_the_question_the_loop_asks():
     both = S3._snapshot(arch_load_open=False, steve_load_open=False)
     seen = []
     rc, text, unit, starts = _tick_asks(_routing_fx(both, seen))
-    check(unit is None and "unit" not in starts and text.startswith(MD.M.WAIT_MARK) and "load line" in text,
-          "no room anywhere: the tick starts no unit and returns the wait with its reason (%s, %s)" % (starts, text))
+    check(unit is None and not starts and text.startswith(MD.M.WAIT_MARK) and "load line" in text,
+          "no room anywhere: the tick makes no clone, starts no unit, and returns the wait with its reason (%s, %s)" % (starts, text))
 
 
 def t_a_wait_with_no_look_is_a_stopped_launch():
