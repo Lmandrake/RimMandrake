@@ -57,7 +57,7 @@ for f in glob.glob(os.path.join(h.runs_dir(), "*.json")):
     except OSError:
         cdev = None
     out["runs"].append({"unit": r.get("unit"), "item": r.get("item"), "at": at, "result": r.get("result"), "clone": c,
-                        "clone_dev": cdev, "in_pool": os.path.dirname(os.path.realpath(c) if cdev is not None else c)
+                        "clone_dev": cdev, "in_pool": os.path.dirname(os.path.realpath(c))
                         in [os.path.realpath(r) for r in roots]})
 print(json.dumps(out))
 """
@@ -138,7 +138,7 @@ def run_after(since_iso):
     # that pool's disk is a pool's disk too.
     devs = d.get("pool_devs") or [d["pool_dev"]]
     good = [r for r in d["runs"] if str(r.get("result") or "").startswith("success")
-            and (r["clone_dev"] in devs or (r["clone_dev"] is None and r.get("in_pool")))]
+            and r.get("in_pool") and (r["clone_dev"] is None or r["clone_dev"] in devs)]
     if good:
         return 0, "HOLDS %d run(s) since %s ended success in a clone on the pool's disk, first %s (%s)" % (
             len(good), since_iso, good[0]["unit"], good[0]["item"])

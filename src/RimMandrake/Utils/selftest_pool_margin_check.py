@@ -112,11 +112,15 @@ def t_run_after_counts_a_returned_clone(m, home):
         with open(os.path.join(runs, name + ".json"), "w") as f:
             json.dump({"unit": name, "item": "X", "at": now, "result": result, "clone": clone}, f)
     rec("r-fail", "failed (exited 1)", os.path.join(clones, "A.det"))
-    rec("r-elsewhere", "success (exited 0)", os.path.join(home, "elsewhere", "B.det"))
+    outside = os.path.join(home, "elsewhere", "B.det")
+    rec("r-elsewhere", "success (exited 0)", outside)
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 60))
     rc, line = m.run_after(since)
     check(rc == 1, "run-after-counts-a-returned-clone: a failed run, and a success whose gone clone was never in the "
           "pool: fails (%s)" % line)
+    os.makedirs(outside)
+    rc, line = m.run_after(since)
+    check(rc == 1, "run-after-counts-a-returned-clone: an existing outside clone on the same device fails (%s)" % line)
     rec("r-ok", "success (exited 0)", os.path.join(clones, "C.det"))      # C.det was returned: gone from the pool now
     rc, line = m.run_after(since)
     check(rc == 0 and "r-ok" in line, "run-after-counts-a-returned-clone: a success whose clone sat in the pool and was "

@@ -83,10 +83,12 @@ def t_a_kind_on_the_big_list_goes_to_the_big_root(fx):
 def t_no_big_root_changes_nothing(fx):
     w = "no-big-root-changes-nothing: "
     os.environ.pop("RM_BIG_ROOT")
+    os.environ["RM_BIG_KINDS"] = "helper,tip"  # stale placement from a two-disk setup
     check(all(WD.root_for(k) == fx.F for k in WD.KINDS), w + "every kind reads the fast root")
     check([Path(r) for r in DH.pool_roots()] == [fx.F / "runs"], w + "one pool root")
     check(Path(DH.pool_root_for(False)) == fx.F / "runs", w + "a helper's clone stays on the fast pool")
     check(SC.scratch_root() == fx.F / "scratch", w + "scratch stays at <RM>/scratch")
+    os.environ["RM_BIG_KINDS"] = "helper"
     os.environ["RM_BIG_ROOT"] = str(fx.F / "runs")      # a big root on the fast disk is no second disk
     check(WD.big_root()[0] is None and "same filesystem" in WD.big_root()[1], w + "a big root on the same disk places nothing")
 
@@ -125,6 +127,17 @@ def t_the_floor_reads_the_disk_the_clone_goes_to(fx):
     why = SC.pool_admit(big_new) or ""
     check(why.startswith("disk floor") and str(big_new.parent) in why,
           w + "the big root's own room refuses a clone there, the fast disk's room aside")
+
+
+def t_the_floor_reserves_the_largest_clone(fx):
+    w = "the-floor-reads-the-disk-the-clone-goes-to: "
+    os.environ["RM_POOL_FLOOR_GB"] = "12"
+    b = fx.clone(fx.B, "B.det")
+    (b / "work").write_bytes(b"x" * 1024 * 1024)
+    _free(fx, fast_gb=300, big_gb=12.0005)
+    why = SC.pool_admit(b.parent / "NEW.det") or ""
+    check(why.startswith("disk floor") and str(b.parent) in why,
+          w + "500 KB over the floor cannot reserve space for the 1 MiB clone (%s)" % why)
 
 
 def t_the_count_cap_counts_both_roots(fx):
@@ -228,7 +241,8 @@ def t_a_check_writes_its_temp_files_on_the_fast_disk(fx):
 
 def main():
     tests = (t_a_kind_on_the_big_list_goes_to_the_big_root, t_no_big_root_changes_nothing, t_an_unknown_kind_is_refused,
-             t_the_floor_reads_the_disk_the_clone_goes_to, t_the_count_cap_counts_both_roots,
+             t_the_floor_reads_the_disk_the_clone_goes_to, t_the_floor_reserves_the_largest_clone,
+             t_the_count_cap_counts_both_roots,
              t_a_clone_is_found_in_either_root, t_a_run_owns_its_clone_in_either_root, t_the_refusal_names_the_disk,
              t_a_check_writes_its_temp_files_on_the_fast_disk, t_a_scratch_clone_is_returned_from_either_root)
     for t in tests:

@@ -2,11 +2,13 @@
 """selftest_run_root_rename.py -- the promises of design/specs/2026-11-26-run-root-rename/boundary.md.
 
 Offline: temp dirs only, one child process (`sleep`) for the /proc cwd reading."""
+import errno
 import json
 import os
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -163,11 +165,39 @@ def t_a_clone_outside_the_pool_is_refused_with_an_alarm_line():
               and mine[0].get("kind") == "clone_outside_pool" and bool(mine[0].get("why")), lines)
 
 
+def t_a_gitless_clone_is_kept_across_devices():
+    with tempfile.TemporaryDirectory() as t:
+        store = run_store.Store(os.path.join(t, "fast", "runs"))
+        fx = run_store.Effects({}, store)
+        fx.clones_dir = os.path.join(t, "big", "runs", "clones")
+        c = os.path.join(fx.clones_dir, "ITEM.det")
+        os.makedirs(c)
+        with open(os.path.join(c, "work"), "w", encoding="utf-8") as f:
+            f.write("only copy\n")
+        os.symlink("work", os.path.join(c, "link"))
+        rename = os.rename
+
+        def cross_device(source, target):
+            if source == c and target.startswith(store.dir + os.sep):
+                raise OSError(errno.EXDEV, "cross-device rename")
+            return rename(source, target)
+
+        with patch.object(run_store.os, "rename", side_effect=cross_device):
+            fx.remove_clone({"clone": c, "item": "ITEM"})
+        with open(store.p("journal.jsonl"), encoding="utf-8") as f:
+            kept = next((r["kept"] for r in map(json.loads, f) if r["do"] == "clone_kept_gitless"), None)
+        ok = kept and not os.path.exists(c) and os.path.islink(os.path.join(kept, "link"))
+        if ok:
+            with open(os.path.join(kept, "link"), encoding="utf-8") as f:
+                ok = f.read() == "only copy\n"
+        check("a-gitless-clone-is-kept-across-devices", ok, (kept, os.path.exists(c)))
+
+
 def main():
     for fn in (t_the_run_root_is_neutral, t_a_symlinked_pool_clone_is_seen_in_use,
                t_a_record_by_the_old_path_is_the_same_clone, t_a_transcript_folder_is_found_by_either_path,
                t_a_clone_named_through_the_old_pool_name_is_bundled_and_returned,
-               t_a_clone_outside_the_pool_is_refused_with_an_alarm_line):
+               t_a_clone_outside_the_pool_is_refused_with_an_alarm_line, t_a_gitless_clone_is_kept_across_devices):
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - a crash is a failed promise, named

@@ -56,8 +56,17 @@ def clone(root, shape, name):
     if r.returncode:
         out["error"] = ((r.stdout or "") + (r.stderr or ""))[-600:]
         return out
-    out["git_status_s"], _ = _timed(["git", "-C", dest, "status", "--porcelain"], timeout=READ_S)
-    out["git_status_again_s"], _ = _timed(["git", "-C", dest, "status", "--porcelain"], timeout=READ_S)
+
+    def measure(key, argv):
+        out[key], result = _timed(argv, timeout=READ_S)
+        if result.returncode:
+            out["rc"] = result.returncode
+            out["error"] = "%s: %s" % (key, (result.stderr or result.stdout)[-600:])
+        return result.returncode == 0
+
+    status = ["git", "-C", dest, "status", "--porcelain"]
+    if not measure("git_status_s", status) or not measure("git_status_again_s", status):
+        return out
     if shape == "full":
         import glob
         # an in-game visit's file work: the deploy reads every file of its mod (src/<tier>/<Mod>), textures included
@@ -67,7 +76,7 @@ def clone(root, shape, name):
             out["mod"] = biggest
             out["mod_gb"] = _du(biggest)
             # a pipe, never tar's own /dev/null: GNU tar reads nothing when its archive is /dev/null (0.02 s for 0.67 GB)
-            out["mod_read_s"], _ = _timed(["bash", "-c", 'tar cf - -C "$1" . | wc -c', "-", biggest], timeout=READ_S)
+            measure("mod_read_s", ["bash", "-o", "pipefail", "-c", 'tar cf - -C "$1" . | wc -c', "-", biggest])
     return out
 
 

@@ -4,6 +4,7 @@ Moved verbatim from rimflow/relentless.py (RIMMANDRAKE_SPLIT_LIVE_CODE_OUT_OF_RE
 only the functions live code reaches (design/RimMandrake/retired_eras_index_2026-11-18.md).
 """
 import contextlib
+import errno
 import fcntl
 import filecmp
 import json
@@ -15,6 +16,7 @@ import stat
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 if __package__:
     from .settings_source import settings_path
@@ -499,7 +501,7 @@ class Effects(object):
 
     def keep_gitless(self, item, c):
         """A clone folder with no .git has nothing to bundle from, and its untracked files are the only copy: moved whole
-        beside the item's bundles (a rename, same disk). -> (where it went, None); (None, None) when it held no file;
+        beside the item's bundles. -> (where it went, None); (None, None) when it held no file;
         (None, why) when it could not move, and the caller then keeps it."""
         def unreadable(e):      # os.walk swallows a listing error by default: an unread folder is not empty (r5 #17)
             raise e
@@ -517,7 +519,19 @@ class Effects(object):
             out, n = os.path.join(home, "gitless", "%s-%s-%d" % (stamp, os.path.basename(c), n)), n + 1
         try:
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            os.rename(c, out)
+            try:
+                os.rename(c, out)
+            except OSError as e:
+                if e.errno != errno.EXDEV:
+                    raise
+                # Publish the complete copy on the store's disk before removing the pool's copy.
+                with tempfile.TemporaryDirectory(prefix=".gitless-", dir=os.path.dirname(out)) as staging:
+                    copy = os.path.join(staging, "tree")
+                    shutil.copytree(c, copy, symlinks=True)
+                    os.rename(copy, out)
+                why = clone_park.remove_tree(c)
+                if why:
+                    return None, "its git-less tree is kept at %s, but the source could not be removed: %s" % (out, why)
         except OSError as e:
             return None, "its git-less tree could not be kept aside: %s" % str(e)
         return out, None

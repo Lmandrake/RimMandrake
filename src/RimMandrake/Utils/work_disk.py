@@ -69,7 +69,7 @@ def root_for(kind, fast=None):
     if kind not in KINDS:
         raise UnknownKind("kind %r; the kinds are %s" % (kind, ", ".join(KINDS)))
     fast = Path(fast) if fast is not None else FAST_ROOT
-    if kind not in big_kinds():
+    if not os.environ.get(BIG_ROOT_ENV, "").strip() or kind not in big_kinds():
         return fast
     big, _why = big_root()
     return big if big is not None else fast
