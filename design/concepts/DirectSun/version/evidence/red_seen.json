@@ -104,17 +104,17 @@
   "test_blob": "219688095e891437a9998f846cf256581c1e8c71"
  },
  "T_PLANET_FIXED_SUN": {
-  "at": "2026-12-06T09:02:57Z",
+  "at": "2026-12-11T17:54:13Z",
   "command": "python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py",
   "file": "src/RimMandrake/Utils/selftest_planet_fixed_sun.py",
-  "last": "FAIL selftest_planet_fixed_sun: 71/72",
+  "last": "FAIL selftest_planet_fixed_sun: 135/136",
   "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs\n@@ -39,7 +39,7 @@\n         public static bool Loaded { get { Resolve(); return loaded; } }\n \n         /// <summary>The def's `fixedSun`: the sun stands still over every map. False with no def.</summary>\n-        public static bool FixedSun { get { Resolve(); return loaded && fixedSun; } }\n+        public static bool FixedSun_Broken { get { Resolve(); return loaded && fixedSun; } }\n \n         /// <summary>The loaded def's defName, or null.</summary>\n         public static string DefName { get { Resolve(); return defName; } }\n",
   "patch_files": [
    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs"
   ],
   "patch_sha": "ec6119aa4d3b16b3",
   "rc": 1,
-  "test_blob": "e95075fb8b1de6aff95d825ea834f21f3b4cab6b"
+  "test_blob": "dc0459b0984381e0f11d10f0ee6f5063ceb10bde"
  },
  "T_SHADE_LESSONS": {
   "at": "2026-12-06T09:03:40Z",
