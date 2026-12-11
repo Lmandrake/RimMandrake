@@ -342,6 +342,18 @@ def t_one_git_read_primes_every_readiness_time():
         paths[(mod, name)] = _list(root, mod, name, "READY %d\n" % k)
         git("add", "--", os.path.join(mod, "version", name))
         git("commit", "-q", "-m", "x", when=when)
+    # list_dispatch.readiness_texts primes every advancing mod's lists in one status + one log (2 git calls, not 12)
+    import control as C
+    import list_dispatch as LD
+    e._GIT_TIMES.clear()
+    rt_calls = []
+    real_run = subprocess.run
+    with patch.object(C, "known_mods", lambda advancing_only=False: ["A", "B", "C"]), \
+            patch.object(LD, "_held", lambda _m: None), \
+            patch.object(e.subprocess, "run", lambda *a, **k: rt_calls.append(a[0][:4]) or real_run(*a, **k)):
+        texts = LD.readiness_texts(root)
+    assert texts == {"A": "READY 1\n", "B": "READY 3\n", "C": "READY 5\n"}, texts
+    assert len(rt_calls) == 2, rt_calls
     _list(root, "B", "readiness_1.md", "READY, then edited\n")       # a clean file's time is its commit; a dirty one has none
     untracked = _list(root, "A", "readiness_3.md", "never committed\n")
     paths[("A", "readiness_3.md")] = untracked

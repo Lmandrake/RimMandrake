@@ -1588,26 +1588,31 @@ def t_no_router_child_for_nothing_to_plan():
 
 def t_a_switched_off_lane_reads_no_launch_room():
     """A family-wide switch (`pipe off family:list_dispatch`) holds every ticket, so the tick reads no host, no clone
-    pool and no account gate (measured 2026-12-11: about 12 s of a 46 s tick, 12 ssh calls). The rows are the same."""
+    pool, no Codex room and no account gate (measured 2026-12-11: about 12 s of a 46 s tick, 12 ssh calls). The rows are the same."""
     import types
+    import codex_host
     import list_effect as LE
+    import probe_result as PR
     calls = []
-    cfg = dict(LD().load_cfg(), hosts={"SteveDesktop": {"max_live": 2}})
+    cfg = dict(LD().load_cfg(), hosts={"SteveDesktop": {"max_live": 2}},
+               codex_lane={"whole_first": True}, machine_load_per_core=1)
     w = types.SimpleNamespace(items={})
     why = "OFF (family:list_dispatch, act ct_1 at 2026-12-10): the order"
     with patch.object(LE, "_world", lambda observe=None: w), \
-            patch.object(LD(), "host_facts", lambda *a, **k: calls.append("host") or {}), \
-            patch.object(LD(), "_pool", lambda: calls.append("pool")), patch.object(LD(), "_shipped", lambda: cfg):
+            patch.object(LD(), "host_facts", lambda *a, **k: calls.append("host") or {"SteveDesktop": {"pool_more": 1}}), \
+            patch.object(LD(), "_pool", lambda: calls.append("pool")), patch.object(LD(), "_shipped", lambda: cfg), \
+            patch.object(LD(), "load_now", return_value=PR.value(99.0)), \
+            patch.object(codex_host, "room", lambda *a, **k: calls.append("codex") or {"ok": True}):
         off = LD().gather({}, NOW, lane_off=why)
-        chk(lambda: calls == [], "a gather for an off lane reads no host and no pool (%s)" % calls)
+        chk(lambda: calls == [], "a gather for an off lane reads no host, no pool and no Codex room (%s)" % calls)
         chk(lambda: set(off["hosts"]) == {"SteveDesktop"} and off["hosts"]["SteveDesktop"]["left"] is None
             and why in off["hosts"]["SteveDesktop"]["left_why"] and why in off["pool"],
             "the unread host and pool say that the lane is off, and carry no room (%s)" % off["hosts"])
         on = LD().gather({}, NOW)
-        chk(lambda: calls == ["host"] and "pool" not in on, "a gather for a lane that is on reads the hosts, and leaves "
-            "the pool to the first row that needs it (%s)" % calls)
+        chk(lambda: calls == ["host", "codex"] and "pool" not in on, "a gather for a lane that is on reads the hosts "
+            "and Codex room, and leaves the pool to the first row that needs it (%s)" % calls)
         on["pool_fn"]()
-        chk(lambda: calls == ["host", "pool"] and LD().pool_of(on) is None, "the pool is read when asked (%s)" % calls)
+        chk(lambda: calls == ["host", "codex", "pool"] and LD().pool_of(on) is None, "the pool is read when asked (%s)" % calls)
     seen = {}
 
     def fake_gather(st, now, **kw):
@@ -1631,6 +1636,8 @@ def t_a_switched_off_lane_reads_no_launch_room():
             "a run-now is the Conductor's act: it reads every gate (%s)" % gate_calls)
     with patch("control.blocked", lambda spec, *a, **k: why if spec.get("family") == "list_dispatch" else None):
         chk(lambda: LD().lane_off({}) == why, "lane_off reads the family switch")
+    with patch("control.blocked", lambda spec, *a, **k: why if spec.get("family") == "detached" else None):
+        chk(lambda: LD().lane_off({}) == why, "lane_off reads the detached family switch")
     with patch("control.blocked", lambda spec, *a, **k: (_ for _ in ()).throw(OSError("store"))):
         chk(lambda: LD().lane_off({}) is None, "a store that cannot be read is no reading of off")
 
@@ -1643,11 +1650,6 @@ def t_a_host_row_asks_the_host_for_its_account_only():
     import account_usage as AU
     ssh = []
     hc = {"hosts": {"SteveDesktop": {"max_live": 6}}}
-
-    def fake_run(argv, **kw):
-        ssh.append(argv)
-        from subprocess import CompletedProcess
-        return CompletedProcess(argv, 0, json.dumps({"ok": True, "live": "steven", "accounts": []}), "")
     with patch.object(run_host, "live_units", return_value=1), \
             patch.object(LD(), "pool_room", return_value=PR.value({"more": 1, "why": None})), \
             patch.object(LD(), "host_load", return_value=PR.value({"load": 1.0, "cores": 8})), \
@@ -1659,6 +1661,15 @@ def t_a_host_row_asks_the_host_for_its_account_only():
         row = LD().host_facts(hc, {"SteveDesktop": 1})["SteveDesktop"]
     chk(lambda: ssh == ["SteveDesktop"] and row.get("account") == "steven" and row.get("left") == 61.0,
         "the host row asks for the account once and reads the week left (%s, %s)" % (ssh, row))
+    with patch.object(run_host, "live_units", return_value=1), \
+            patch.object(LD(), "pool_room", return_value=PR.value({"more": 1, "why": None})), \
+            patch.object(LD(), "host_load", return_value=PR.value({"load": 1.0, "cores": 8})), \
+            patch.object(run_host, "host_gate", return_value=(True, "ok")), \
+            patch.object(run_host, "read_account", return_value=None):
+        unread = LD().host_facts(hc, {"SteveDesktop": 1})["SteveDesktop"]
+    chk(lambda: unread.get("account") is None and unread.get("left") is None
+        and "could not be read" in str(unread.get("left_why")),
+        "an unreadable host login leaves account and left None with left_why (%s)" % unread)
     with patch.object(run_host, "door", lambda h: "fake-door"), \
             patch.dict("sys.modules", {}):
         import account_live as AL
@@ -1760,10 +1771,10 @@ def t_the_tick_reads_the_ledger_once():
     """One tick parses each ledger file once and folds it once (a tick read the whole ledger 10 times: the World, the
     visit-first waits, the ended runs, the cited bundles, the onboarding facts, four maturation scans and the router
     child's own read; measured 2026-12-11). The router child is handed the World that the tick folded."""
+    import maturation_dispatch as MD
     import model
     import tick_scope as TS
     import selftest_tick_reads as STR
-    import pickle
     import work_router as WR
     lines, _ = STR.fixture_events()
     lines = {k: [x for x in v if x.startswith("{")] for k, v in lines.items()}
@@ -1795,6 +1806,31 @@ def t_the_tick_reads_the_ledger_once():
                 chk(lambda: model.replay(model.read()) is model.replay_clone() and calls["fold"] == 0,
                     "a fold made for an observer is the World that every later reader of the tick is given")
                 path = LD()._world_for_child()
+                child_env_paths = []
+                child_worlds = []
+
+                def fake_child(argv, **kw):
+                    wp = (kw.get("env") or {}).get(LD().ROUTER_WORLD_ENV)
+                    child_env_paths.append(wp)
+                    if wp and os.path.isfile(wp):
+                        with patch.dict(os.environ, {LD().ROUTER_WORLD_ENV: wp}):
+                            child_worlds.append(WR.given_world())
+                    return type("R", (), {"returncode": 0, "stdout": json.dumps({"rows": []}), "stderr": ""})()
+
+                with patch.object(LD().subprocess, "run", fake_child):
+                    LD()._router_plan_run([{"system": "s"}], admit=False)
+            chk(lambda: child_env_paths and child_env_paths[0] and not os.path.exists(child_env_paths[0])
+                and child_worlds and child_worlds[0] is not None
+                and {k: (v.state, v.title) for k, v in child_worlds[0].items.items()}
+                == {k: (v.state, v.title) for k, v in model.replay_clone().items.items()},
+                "the router child receives RM_ROUTER_WORLD_PICKLE with the folded World and the tick removes the file after")
+            kept_seen = []
+            with patch.object(MD, "sdir", return_value=d), \
+                    patch.object(LD(), "_tick", lambda *a, **k: kept_seen.append(TS.kept_dir()) or {}):
+                LD().tick(dict(CFG), apply=False, now=NOW)
+                LD().tick(dict(CFG), apply=True, now=NOW)
+            chk(lambda: kept_seen == [None, os.path.join(d, "kept")],
+                "a dry tick keeps nothing across ticks; an applied tick keeps the index in Dispatcher kept (%s)" % kept_seen)
             chk(lambda: path and os.path.isfile(path), "a tick scope hands the router child a file of its World")
             os.environ[LD().ROUTER_WORLD_ENV] = path
             try:
