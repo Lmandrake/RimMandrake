@@ -1381,7 +1381,9 @@ def _tree_selected(top, changed, cfg, base, *, committed, bypass=True, rev="HEAD
     listed = _gained_or_lost(top, base[0], rev) if base[0] and committed else None
     missing = {p for p in listed or () if p.endswith(".py") and not os.path.exists(os.path.join(top, p))}
     modes = changed_modes(top, base[0], rev) if base[0] and committed else None
-    selected = tree_selection(top, changed, cfg, missing=missing, modes=modes)
+    selected = style_judged_out(tree_selection(top, changed, cfg, missing=missing, modes=modes))
+    # style_lints_are_never_deferred: a lint row owed a whole-tree reading runs at this door, selected or not
+    selected += [c for c in cfg.get("checks", ()) if c["test"] in _STYLE["whole"] and c not in selected]
     if not selected:
         print("tree checks: no check reads a changed path")
     return selected
@@ -1490,6 +1492,80 @@ def selection_tree(top, rev):
         yield room
 
 
+# style lints first at the door (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 1): style_door.py judges
+# the change's own files before any other check, with no deadline. 30 of the 38 form-lint breaks of 2026-12-04..11 whose
+# culprit commit was found had the lint deferred by the door's budget fit; the style door reads 28 of the 28 culprits red.
+STYLE_DOOR = "src/RimMandrake/Utils/style_door.py"
+STYLE_TREE = ("/src/RimMandrake/Utils/", "/src/RimMandrake/rimflow/", "/infrastructure/stevedesktop/",
+              "/design/specs/*/*.md")
+STYLE_SUFFIXES = (".py", ".json", ".sh", ".service", ".timer", ".conf", ".slice", ".path", ".md")
+# the door's own reading of its style door, for its own selection only (a tip check or nightly never sets it):
+# judged = the whole-tree lint rows that the style door read green on the change (the door does not run them again);
+# whole = the rows owed a whole-tree reading (the change edits the lint or its list): never deferred at the door
+_STYLE = {"judged": frozenset(), "whole": frozenset()}
+
+
+@contextlib.contextmanager
+def style_tree(top, rev, changed):
+    """A sparse checkout of `rev` that holds the lints, their lists, the boundary pages and every changed path."""
+    gitdir = out(top, "rev-parse", "--absolute-git-dir")
+    with tempfile.TemporaryDirectory(prefix=CHECKTREE_PREFIX + "style-", dir=gitdir) as room:
+        run(top, "clone", "-q", "--shared", "--no-checkout", top, room)
+        pats = list(STYLE_TREE) + ["/" + re.sub(r"([\[\]*?!#\\])", r"\\\1", p) for p in changed]
+        run(room, "sparse-checkout", "set", "--no-cone", *pats)
+        run(room, "checkout", "-q", "--detach", rev)
+        yield room
+
+
+def style_gate(top, rev, changed, clone):
+    """style_lints_first_at_the_door: -> {"judged": rows, "whole": rows}. Runs the candidate's style_door.py on the paths
+    the change edits, before any other check and with no deadline (style_lints_are_never_deferred). A fault refuses the
+    publish as a fault of form (Refuse form_only, one REPAIR line each), and writes no record of any mod
+    (a_style_red_touches_no_mod_stage). COULD NOT LOOK keeps every whole-tree row (none judged)."""
+    none = {"judged": frozenset(), "whole": frozenset()}
+    if not changed:
+        return none
+    t0 = time.monotonic()
+    with (style_tree(top, rev, changed) if clone else contextlib.nullcontext(top)) as tree:
+        script = os.path.join(tree, STYLE_DOOR)
+        if not os.path.isfile(script):
+            return none
+        listing = os.path.join(tree, ".style_door_paths")
+        with open(listing, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(changed) + "\n")
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import progress_guard
+        try:
+            r = progress_guard.run([sys.executable, script, "--files-from", listing], cwd=tree,
+                                   env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+        except subprocess.TimeoutExpired as e:
+            print("style door: ended (%s): UNMEASURED; the whole-tree lint rows run as before" % e, flush=True)
+            return none
+        finally:
+            if not clone:
+                os.remove(listing)
+    lines = (r.stdout or "").splitlines()
+    _door_timing().check("style door", STYLE_DOOR, time.monotonic() - t0, 0.0, r.returncode)
+    rows = lambda tag: frozenset(x.split()[-1] for x in lines if x.startswith(tag))   # noqa: E731
+    got = {"judged": rows("JUDGED: "), "whole": rows("WHOLE: ")}
+    repairs = [x for x in lines if x.startswith("REPAIR: ")]
+    if r.returncode == 1 and repairs:
+        raise Refuse("style door: %d fault(s) of form in the files this change edits (style_door.py, before every other "
+                     "check):\n%s" % (len(repairs), "\n".join("  " + x for x in repairs)),
+                     reds=[STYLE_DOOR], outputs={STYLE_DOOR: "\n".join(repairs)}, form_only=True)
+    if r.returncode not in (0, 2):
+        print("style door: exit %d with no REPAIR line (%s): UNMEASURED; the whole-tree lint rows run as before"
+              % (r.returncode, " ".join(((r.stderr or "") + (r.stdout or "")).split()[-30:])), flush=True)
+        return none
+    for x in lines:
+        if x.startswith("UNREAD: "):
+            print("style door: " + x, flush=True)
+    print("style door: green on %d changed path(s) in %.1f s: %d lint row(s) judged on the change, %d owed a whole-tree "
+          "reading with no deadline" % (len(changed), time.monotonic() - t0, len(got["judged"]), len(got["whole"])),
+          flush=True)
+    return {"judged": frozenset(t for t in got["judged"] if t not in set(changed)), "whole": got["whole"]}
+
+
 # budget: danger=running slow whole-tree checks outside the wide slot reproduces the wide queue (02-gpt.md A3); ends no work: classifies form checks as inexpensive enough to run before waiting for a wide slot
 EARLY_FORM_MAX_S = 5.0
 
@@ -1574,6 +1650,11 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mech
     changed = _delta_changed(base, rev, changed)
     DT = _door_timing()
     DT.note(candidate=rev, base=base[0], changed_paths=changed)
+    # style_lints_first_at_the_door: before the selection, any slot or tree wait, the budget and every other check
+    _STYLE.update(judged=frozenset(), whole=frozenset())
+    style_paths = [p for p in changed or () if not p.startswith("infrastructure/state/")]
+    if any(p.endswith(STYLE_SUFFIXES) for p in style_paths):
+        _STYLE.update(style_gate(top, rev, style_paths, clone))
     skip_pipe = door_bypass("RM_PUBLISH_SKIP_PIPELINE_CHECKS", top)
     if cfg and changed and runs_no_tree_check(top, changed, cfg.get("skip_when_only", ()), rev=head_rev):
         if not pipeline_scope(changed, pcfg) and (not clone or
@@ -1810,11 +1891,12 @@ NEVER_DEFERRED = "_never_deferred"
 def lane_deadline(budget, selected, changed):
     """door_never_defers_an_edited_check: -> the deadline of the door's wait for its independent tree: None (no
     deadline) when the change edits a selected pipeline test, so the edited check is not deferred with the whole door,
-    else the budget's deadline (door_never_waits_for_a_slot)."""
-    edited = set(changed or ()) & {c["test"] for c in selected or ()}
+    or when a style lint row is owed a whole-tree reading (style_lints_are_never_deferred), else the budget's deadline
+    (door_never_waits_for_a_slot)."""
+    edited = (set(changed or ()) & {c["test"] for c in selected or ()}) | set(_STYLE["whole"])
     if edited:
-        print("door budget: the change edits %s: the door waits for its tree with no deadline" % ", ".join(sorted(edited)),
-              flush=True)
+        print("door budget: the change edits %s, or owes it a whole-tree style reading: the door waits for its tree with no "
+              "deadline" % ", ".join(sorted(edited)), flush=True)
         return None
     return budget["deadline"]
 
@@ -1829,13 +1911,15 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     cfg = _committed(tree, TREE_CHECKS)
     tree_sel = _tree_selected(tree, changed, cfg, base, committed=committed)
     names = list(dict.fromkeys([c["test"] for c in tree_sel] + [c["test"] for c in selected]))
-    red = [t for t in names if t in budget["red"]]
-    rest = [t for t in names if t not in budget["red"]]
+    # style_lints_are_never_deferred: a lint row owed a whole-tree reading (the change edits the lint or its list) runs as
+    # an edited check does, red on main or not
+    red = [t for t in names if t in budget["red"] and t not in _STYLE["whole"]]
+    rest = [t for t in names if t not in red]
     left_s = max(0.0, budget["deadline"] - time.monotonic())
     workers, wwhy = TB.workers_now()
     # door_runs_a_class_guard_first: a row's `door_first` names the danger its class guard keeps off main
     guards = {c["test"] for c in list(tree_sel) + list(selected) if str(c.get("door_first") or "").strip()}
-    edited = [t for t in rest if t in set(changed or ())]
+    edited = [t for t in rest if t in set(changed or ()) or t in _STYLE["whole"]]
     # door_fits_the_shortest_first: after the edited checks and the guards, the shortest median first, so the door
     # runs the most selected checks inside its time (the score order stays for the tip check and the nightly)
     kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(edited) or t in guards],
@@ -2169,7 +2253,19 @@ def on_this_platform(selected, platform=None):
 
 
 def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
-    return on_this_platform(_selected_pipeline(top, changed, cfg, base, rev))
+    return style_judged_out(on_this_platform(_selected_pipeline(top, changed, cfg, base, rev)))
+
+
+def style_judged_out(checks):
+    """the_door_does_not_run_a_lint_row_twice: the door's selection less the whole-tree lint rows that its style door read
+    green on the change (_STYLE["judged"]; empty outside a door, so a tip check or a nightly keeps every row)."""
+    if not _STYLE["judged"]:
+        return checks
+    kept = [c for c in checks if c["test"] not in _STYLE["judged"]]
+    if len(kept) != len(checks):
+        print("style door: %d whole-tree lint row(s) not run again at the door (judged on the change): %s" % (
+            len(checks) - len(kept), ", ".join(sorted({c["test"] for c in checks} - {c["test"] for c in kept}))))
+    return kept
 
 
 def _selected_pipeline(top, changed, cfg, base, rev="HEAD"):

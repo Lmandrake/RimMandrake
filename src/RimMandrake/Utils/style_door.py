@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""style_door.py -- the style lints judge the change's own files first at the door, and are never deferred.
+
+Page: design/specs/2026-12-11-tests-earn-their-place/boundary.md (part 1, style lints first at the door). Tests:
+src/RimMandrake/Utils/selftest_tests_earn_their_place.py.
+
+The door (publish.door_checks) runs this script before every other check, inside a sparse checkout of the candidate
+commit, with the paths that the change edits. For each style lint below it reads only the changed files in the lint's
+scope, with the lint's own rules and allowlist as the candidate holds them:
+
+  bare cuts         rimflow/selftest_no_bare_cuts.scan_text   (rimflow and Utils tools)
+  time budget       time_budget_lint.scan + judge             (pipeline files)
+  call deadline     call_deadline_lint.calls_in + check_deadlines, scan_robocopy
+  failure counter   failure_counter_lint.check(only=...)      (and a stale list entry of a changed file)
+  boundary check    boundary_check.check on each changed page, and each page whose tests file the change edits
+
+A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
+which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
+the nightly and refuses nothing (part 3 of the page).
+
+  style_door.py --files <path>...       judge these changed paths in this tree (the tree of this file)
+  style_door.py --files-from <file>     the same, one path a line
+
+Output: one `REPAIR: <lint>: <file>:<line>: <what>. Fix: <fix>` line per fault, `WHOLE: <lint> <row>` per owed whole
+reading, `JUDGED: <lint> <row>` per lint judged green on the change, and `RESULT: GREEN|RED <n>`. Exit 0 green, 1 a fault
+of form, 2 COULD NOT LOOK (a lint could not be imported or read: the door then keeps that lint's whole-tree row).
+Reads no record of any mod and writes nothing.
+"""
+import contextlib
+import io
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+RIMFLOW = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+U = "src/RimMandrake/Utils/"
+R = "src/RimMandrake/rimflow/"
+
+
+class Lint:
+    def __init__(self, name, rows, own, judge, fix):
+        self.name, self.rows, self.own, self.judge, self.fix = name, rows, own, judge, fix
+
+
+def _imp(name, where=HERE):
+    if where not in sys.path:
+        sys.path.insert(0, where)
+    return __import__(name)
+
+
+def _text(repo, rel):
+    with open(os.path.join(repo, rel), encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def _exists(repo, rel):
+    return os.path.isfile(os.path.join(repo, rel))
+
+
+def bare_cuts(repo, changed):
+    L = _imp("selftest_no_bare_cuts", RIMFLOW)
+    out = []
+    for rel in changed:
+        d, f = os.path.dirname(rel) + "/", os.path.basename(rel)
+        scanned = (d == R and f.endswith(".py") and not f.startswith("selftest_") and f not in L.SKIP) or (
+            d == U and f.endswith(".py") and not f.startswith(("selftest_", "test_")))
+        if scanned and _exists(repo, rel):
+            out += ["%s: a bare cut of stored text" % x for x in L.scan_text(_text(repo, rel), rel)]
+    return out
+
+
+def time_budget(repo, changed):
+    L = _imp("time_budget_lint")
+    files = [p for p in changed if _exists(repo, p)]
+    budgets, unread = L.scan(repo, files=files)
+    if budgets is None:
+        raise OSError("time_budget_lint could not read its scope: %s" % unread)
+    return ["%s: %s" % (rel, why) for rel, why in unread] + L.judge(budgets, L.load_known())
+
+
+def call_deadline(repo, changed):
+    L = _imp("call_deadline_lint")
+    opened = []
+    for rel in changed:
+        under = any(rel.startswith(root.rstrip("/") + "/") for root in L.SCAN_ROOTS)
+        if not (under and rel.endswith(".py") and not L._is_selftest(os.path.basename(rel)) and _exists(repo, rel)):
+            continue
+        calls = L.calls_in(os.path.join(repo, rel))
+        if calls is None:
+            continue    # a file that does not parse is the compiler's red, not this lint's
+        for scope, callee, node in calls:
+            if callee in L.BLOCKING and not L._bounded(node):
+                opened.append((rel, scope, callee, node.lineno, L._external(node)))
+    reds = [r for r in L.check_deadlines(opened, L.load_allowlist()) if not r.startswith("burn-down date")]
+    return reds + (L.scan_robocopy(repo, [p for p in changed if _exists(repo, p)]) or [])
+
+
+def failure_counter(repo, changed):
+    L = _imp("failure_counter_lint")
+    scope = set(L.files(repo))
+    only = [p for p in changed if p in scope]
+    bad, _n = L.check(repo, only=only) if only else ([], 0)
+    listed = L.load_list(os.path.join(repo, os.path.relpath(L.LIST, L.REPO)))
+    mine = set(changed)
+    seen = {}
+    for rel in only:
+        for k, _line in L.scan_text(_text(repo, rel), rel):
+            seen[k] = seen.get(k, 0) + 1
+    for k, n in sorted(listed.items()):
+        if k.split("::", 1)[0] in mine and seen.get(k, 0) < n:
+            bad.append("stale entry of failure_counter_list.json (%d listed, %d in the file): %s" % (n, seen.get(k, 0), k))
+    return bad
+
+
+def boundary(repo, changed):
+    B = _imp("boundary_check")
+    if getattr(B, "PAGES_UNREADABLE", None):
+        raise OSError("the boundary page list cannot be read: %s" % B.PAGES_UNREADABLE)
+    mine = set(changed)
+    # a registered page may have any name (design/specs/2026-12-07-one-decider/mod_live_count_boundary.md, the miss of
+    # b163cfdc1f); an unregistered one is found by the name the whole-tree run globs
+    pages = {p for p in changed if (p in B.PAGES or re.fullmatch(r"design/specs/[^/]+/boundary\.md", p))
+             and _exists(repo, p)}
+    pages |= {p for p, t in B.PAGES.items() if t in mine and _exists(repo, p)}
+    out = []
+    for page in sorted(pages):
+        if page not in B.PAGES:
+            out.append("%s: no tests file registered for it in boundary_pages.d/ (shared_lists.py add-page)" % page)
+            continue
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = B.check(os.path.join(repo, page), os.path.join(repo, B.PAGES[page]))
+            if rc == 0 and B.no_code_line(os.path.join(repo, page)):
+                print("UNREADABLE %s: no `Code:` or `Source:` line" % page)
+                rc = 3
+        if rc:
+            out += ["%s: %s" % (page, line.replace(repo.rstrip("/") + "/", "")) for line in buf.getvalue().splitlines()
+                    if line.startswith(("FAIL", "UNREADABLE", "NO PROMISES"))] or ["%s: boundary_check exit %d" % (page, rc)]
+    return out
+
+
+LINTS = (
+    Lint("bare cuts", [R + "selftest_no_bare_cuts.py"], [R + "selftest_no_bare_cuts.py"], bare_cuts,
+         "declare a display cut (`# cut-ok: <why>`) or store the text whole with fulltext.fit"),
+    Lint("time budget", [U + "time_budget_lint.py"],
+         [U + "time_budget_lint.py", U + "time_budget.py", U + "time_budgets.json", U + "pipeline_tests.d/pipeline_files/"],
+         time_budget, "use time_budget.CALL_S, or tag the number `# budget: danger=...; evidence=...; longest=<N>s "
+                      "(<record>)` at 10 times its longest run or more, or guard on progress (progress_guard.py)"),
+    Lint("call deadline", [U + "selftest_call_deadline_lint.py"],
+         [U + "call_deadline_lint.py", U + "call_deadline_allowlist.json"], call_deadline,
+         "pass timeout= to the subprocess call"),
+    Lint("failure counter", [U + "failure_counter_lint.py"],
+         [U + "failure_counter_lint.py", U + "failure_counter_list.json", U + "pipeline_tests.d/pipeline_files/"],
+         failure_counter, "ask failure_class (src/RimMandrake/rimflow/failure_class.py) which outcomes count, or list the "
+                          "counter with its reason in src/RimMandrake/Utils/failure_counter_list.json"),
+    Lint("boundary check", [U + "boundary_check.py"],
+         [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
+         "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),
+)
+
+
+def owed_whole(lint, changed):
+    return any(p == o or (o.endswith("/") and p.startswith(o)) for p in changed for o in lint.own)
+
+
+def judge(repo, changed):
+    """-> {"red": [line], "whole": [(lint, row)], "judged": [(lint, row)], "unread": [line]} for the changed paths."""
+    changed = sorted(dict.fromkeys(p for p in changed if p))
+    res = {"red": [], "whole": [], "judged": [], "unread": []}
+    for lint in LINTS:
+        if owed_whole(lint, changed):
+            res["whole"] += [(lint.name, row) for row in lint.rows]
+            continue
+        try:
+            faults = lint.judge(repo, changed)
+        except (ImportError, OSError, SyntaxError, ValueError, KeyError, AttributeError) as e:
+            res["unread"].append("%s: COULD NOT LOOK (%s: %s)" % (lint.name, type(e).__name__, e))
+            continue
+        res["red"] += ["REPAIR: %s: %s. Fix: %s" % (lint.name, f.rstrip("."), lint.fix) for f in faults]
+        if not faults:
+            res["judged"] += [(lint.name, row) for row in lint.rows]
+    return res
+
+
+def main(argv):
+    if argv[:1] == ["--files-from"] and len(argv) == 2:
+        with open(argv[1], encoding="utf-8") as f:
+            changed = [x.strip() for x in f if x.strip()]
+    elif argv[:1] == ["--files"]:
+        changed = argv[1:]
+    else:
+        print(__doc__)
+        return 2
+    res = judge(REPO, changed)
+    for line in res["red"]:
+        print(line)
+    for name, row in res["whole"]:
+        print("WHOLE: %s %s" % (name, row))
+    for name, row in res["judged"]:
+        print("JUDGED: %s %s" % (name, row))
+    for line in res["unread"]:
+        print("UNREAD: " + line)
+    print("RESULT: %s" % ("RED %d" % len(res["red"]) if res["red"] else "GREEN"))
+    return 1 if res["red"] else 2 if res["unread"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
