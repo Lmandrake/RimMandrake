@@ -1913,6 +1913,20 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     cfg = _committed(tree, TREE_CHECKS)
     tree_sel = _tree_selected(tree, changed, cfg, base, committed=committed)
     names = list(dict.fromkeys([c["test"] for c in tree_sel] + [c["test"] for c in selected]))
+    # EVER RED OR CHEAP (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 5): of today's selection the
+    # door runs a test with a recorded red, a median of CHEAP_S or less, an edited test or row, or a door_first row; the
+    # tip check reads the same range with the same rule, and the rest run in the nightly
+    rows = {}
+    for c in tree_sel:
+        rows.setdefault(c["test"], ("tree check", c))
+    for c in selected:
+        rows.setdefault(c["test"], ("pipeline check", c))
+    earned, _why, to_nightly = TB.landing_selection(rows, budget["rec"], changed, keep=_STYLE["whole"])
+    if to_nightly:
+        print("door budget: %d of %d selected check(s) earn a place at a landing (ever red or cheap); %d go to the "
+              "nightly: %s" % (len(earned), len(names), len(to_nightly), ", ".join(to_nightly)))
+        _door_timing().note(to_nightly=sorted(to_nightly))
+        names = [t for t in names if t in set(earned)]
     # style_lints_are_never_deferred: a lint row owed a whole-tree reading (the change edits the lint or its list) runs as
     # an edited check does, red on main or not
     red = [t for t in names if t in budget["red"] and t not in _STYLE["whole"]]
@@ -3170,10 +3184,13 @@ def form_line(check, output):
         check["test"], " ".join(detail), check.get("fix", "run the check for the full diagnostic")))
 
 
-def nightly_red_alarm(top, sha, red, env):
-    """File one alarm for the checked main commit on the existing offline queue."""
+def nightly_red_alarm(top, sha, red, env, left=None):
+    """File one alarm for the checked main commit on the existing offline queue. left: {test: {"base", "tip"}} of the
+    reds that the day's landings left to the nightly (EVER RED OR CHEAP): each also files the tip check's alarm (the
+    incident and the check's one fix ticket), with the day's range and the revert it offers."""
     if env.get("RM_UNDER_SELFTEST"):
         return
+    landing_left_alarms(top, left or {})
     item = "RIMMANDRAKE_FIX_NIGHTLY_DOOR_C" + sha[:12].upper()
     cli = os.path.join(top, "src", "RimMandrake", "rimflow", "cli.py")
     title = "Nightly publish door red on main %s (%d checks)" % (sha, len(red))
@@ -3192,6 +3209,32 @@ def nightly_red_alarm(top, sha, red, env):
             print("Nightly door alarm %s filing returned %d on main %s" % (item, result.returncode, sha), flush=True)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as exc:
         print("Nightly door could not file its alarm on main %s: %s" % (sha, exc), flush=True)
+
+
+def landing_left_alarms(top, left, alarm=None):
+    """tests-earn-their-place part 5: a nightly red of a check that a landing left to the nightly files the same alarm as
+    a tip check red (tip_check.alarm), naming the day's range base..tip and offering its revert. -> {test: why it was
+    not recorded, or None}."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import tip_check as TC
+    alarm = alarm or TC.alarm
+    rows = {c["test"]: c for c in nightly_door_list(top).values()} if left else {}
+    said = {}
+    for test, e in sorted(left.items()):
+        base, tip = e.get("base"), e.get("tip")
+        d = run(top, "diff", "--name-only", "--no-renames", "-z", base, tip, check=False) if base and tip else None
+        changed = sorted(x for x in d.stdout.split("\0") if x) if d is not None and d.returncode == 0 else []
+        try:
+            revert, _touched = TC.revert_offer(top, base, tip, rows.get(test, {"test": test}), changed) if tip \
+                else (None, [])
+        except (OSError, ValueError) as exc:
+            revert = None
+            print("Nightly: no revert offer for %s: %s" % (test, exc), flush=True)
+        why = ("nightly red of %s, a check the landings left to the nightly (EVER RED OR CHEAP) since %s; the day's "
+               "range %s..%s" % (test, e.get("since"), (base or "?")[:12], (tip or "?")[:12]))
+        said[test] = alarm(top, test, why, revert, tip=tip)
+        print("Nightly: %s%s" % (why, "" if not said[test] else " (not recorded: %s)" % said[test]), flush=True)
+    return said
 
 
 def nightly_door_list(top):

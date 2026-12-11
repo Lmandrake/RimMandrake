@@ -131,7 +131,8 @@ A check holds a place inside a budget by its record: real catches per second of 
   each run ran 1 check alone for hours, holding the pointer 160 commits behind origin/main
   (`RIMMANDRAKE_FIX_TIP_CHECK_DRAINS_DEADLINE_CUT_ONE_PER_RUN`).
 - **tip_check_moves_the_pointer_on_green.** The tip check selects, on the newest tip, the checks that the range
-  from the pointer to that tip touches (the door's own selection). It runs them in record order inside
+  from the pointer to that tip touches (the door's own selection, which EVER RED OR CHEAP filters at both places
+  since 2026-12-11: `design/specs/2026-12-11-tests-earn-their-place/boundary.md`). It runs them in record order inside
   `TIP_BUDGET_S`. When no check fits what is left of the budget, the first check runs alone past it, so a check
   longer than the budget cannot hold the pass for good. When every selected check of the pass has run green, or red only where it was already red on main,
   the pointer moves to that tip. A pass that the budget cuts goes on at the next run, on the same tip, while that tip is

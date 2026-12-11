@@ -262,6 +262,8 @@ def t_style_lints_are_never_deferred():
     ran = {}
 
     class Rec:
+        reds = set()
+
         def median_s(self, t, d=None):
             return 9999.0
 
@@ -364,10 +366,297 @@ def t_one_fault_one_red():
                   % lint, (rc, [ln for ln in out.splitlines() if "planted" in ln or "nobody" in ln or PLANT in ln][:5]))
 
 
+# ---- part 5: EVER RED OR CHEAP --------------------------------------------------------------------------------------
+
+def _rec(rows, reds=()):
+    """rows: {test: seconds or None} -> a Record (one run each; None: no record)."""
+    TB = P._test_budget()
+    r = TB.Record()
+    for t, sec in rows.items():
+        if sec is not None:
+            r.add_run(t, sec)
+    r.reds |= set(reds)
+    return r
+
+
+def t_record_holds_every_red():
+    """record-holds-every-red: a tip check run with a red rc, a red of a REFUSED publish and a nightly FAIL each enter
+    Record.reds; a red of a publish that landed and a green run do not."""
+    TB = P._test_budget()
+    d = tempfile.mkdtemp(prefix="tests-earn-rec-")
+    try:
+        def lines(name, docs):
+            path = os.path.join(d, name)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("".join(__import__("json").dumps(x) + "\n" for x in docs))
+            return path
+        rec = TB.Record()
+        TB.read_tip(lines("tip", [{"checks": [{"test": "tip_red.py", "s": 9, "rc": 1}, {"test": "tip_green.py", "s": 9,
+                                                                                         "rc": 0}], "new_reds": []}]), rec)
+        TB.read_door(lines("door", [{"result": "REFUSED: x", "checks": [{"test": "door_red.py", "s": 9, "rc": 1}]},
+                                    {"result": "PUBLISHED abc", "checks": [{"test": "landed_red.py", "s": 9, "rc": 1}]}]),
+                     rec)
+        TB.read_nightly(lines("night", [{"tests": {"night_fail.py": ["FAIL", 9], "night_pass.py": ["PASS", 9]}}]), rec)
+        check(rec.reds == {"tip_red.py", "door_red.py", "night_fail.py"},
+              "record-holds-every-red: tip rc red, refused door red and nightly FAIL are reds; a landed red and greens "
+              "are not", sorted(rec.reds))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def t_a_landing_runs_the_tests_that_earn_their_place():
+    """a-landing-runs-the-tests-that-earn-their-place: of today's selection a test runs when it has a recorded red, a
+    median of CHEAP_S or less or no record, an edited file or row, or a door_first row; the rest are left."""
+    TB = P._test_budget()
+    rec = _rec({"red.py": 60.0, "slow.py": 60.0, "cheap.py": TB.CHEAP_S, "over.py": TB.CHEAP_S + 0.1,
+                "edited.py": 60.0, "rowed.py": 60.0, "guard.py": 60.0, "new.py": None, "held.py": 60.0},
+               reds={"red.py"})
+    pipe = "pipeline check"
+    rows = {t: (pipe, {"test": t}) for t in ("red.py", "slow.py", "cheap.py", "over.py", "edited.py", "rowed.py",
+                                              "new.py", "held.py")}
+    rows["guard.py"] = ("tree check", {"test": "guard.py", "door_first": "a named danger"})
+    changed = ["edited.py", TB.row_file("rowed.py", pipe), "other.txt"]
+    kept, why, left = TB.landing_selection(rows, rec, changed, keep={"held.py"})
+    check(sorted(left) == ["over.py", "slow.py"],
+          "a-landing-runs-the-tests-that-earn-their-place: only a slow test with no red is left: %s" % left, why)
+    check(why.get("red.py") == "red before" and why.get("cheap.py") == "cheap" and why.get("edited.py") == "edited"
+          and why.get("rowed.py") == "edited" and why.get("guard.py") == "door_first" and why.get("new.py") == "no record"
+          and why.get("held.py") == "kept", "a-landing-runs-the-tests-that-earn-their-place: each kept test says why",
+          why)
+    check(kept == [t for t in rows if t not in left], "a-landing-runs-the-tests-that-earn-their-place: the kept tests "
+          "keep today's order (a filter, never a widening)", kept)
+    k2, _w, l2 = TB.landing_selection(rows, rec, None)
+    check(k2 == list(rows) and not l2, "a-landing-runs-the-tests-that-earn-their-place: an unknown change runs every "
+          "test", l2)
+    check(TB.row_file("t.py", "tree check") is None and TB.row_file(
+        "src/RimMandrake/Utils/selftest_x.py", pipe) == "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_x.py.json",
+          "a-landing-runs-the-tests-that-earn-their-place: a pipeline test's row is its own file in pipeline_tests.d")
+
+
+def t_the_door_runs_the_same_rule():
+    """the-door-runs-the-same-rule: under the budget the door runs only the tests that earn their place, prints the
+    rest and notes them `to_nightly` in its timing record; the fit never sees them."""
+    TB = P._test_budget()
+    rec = _rec({"red.py": 60.0, "slow.py": 60.0, "cheap.py": 1.0, "edited.py": 60.0}, reds={"red.py"})
+    prows = [{"test": t} for t in ("red.py", "slow.py", "cheap.py", "edited.py")]
+    ran, fitted = {}, {}
+    budget = {"deadline": __import__("time").monotonic() + 1000, "rec": rec, "red": set()}
+
+    def fit(tests, rec, left_s, first=(), workers=1, by=None):
+        fitted["tests"] = list(tests)
+        return list(tests), []
+    with patch.object(P, "_committed", return_value={"checks": []}), \
+            patch.object(P, "_tree_selected", return_value=[]), \
+            patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: None), \
+            patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+            patch.object(TB, "fit", side_effect=fit), \
+            contextlib.redirect_stdout(io.StringIO()) as out:
+        P._budgeted_checks(REPO, ["edited.py"], (None, None), prows, {}, budget, committed=True)
+    names = sorted(c["test"] for c in ran.get("pipe", ()))
+    check(names == ["cheap.py", "edited.py", "red.py"] and "slow.py" not in fitted.get("tests", ()),
+          "the-door-runs-the-same-rule: the door runs the red, the cheap and the edited test, never fits the slow one",
+          (names, fitted))
+    check("1 go to the nightly: slow.py" in out.getvalue(), "the-door-runs-the-same-rule: the door says what goes to "
+          "the nightly", out.getvalue())
+
+
+def t_the_tip_check_leaves_the_rest_to_the_nightly():
+    """the-tip-check-leaves-the-rest-to-the-nightly: on a landing the tip check runs the tests that earn their place,
+    records today's count and the left tests, logs both counts, moves the pointer on them, and adds the left tests to the
+    day's list with the range; with the one setting off it runs today's selection."""
+    saved = {k: os.environ.get(k) for k in ("PUBLISH_RM_ROOT", "RM_UNDER_SELFTEST")}
+    import selftest_test_budgets as STB
+    TB, TC, VP = STB.TB, STB.TC, STB.VP
+    try:
+        def two_checks():
+            STB.fresh_root()
+            _origin, clone = STB.tip_fixture()
+            STB.write(os.path.join(clone, "check_b.py"), "print('ok')\n")
+            STB.write(os.path.join(clone, P.TREE_CHECKS), __import__("json").dumps(
+                {"checks": [{"test": t, "inputs": ["a.txt"]} for t in ("check_a.py", "check_b.py")]}))
+            STB.git(clone, "add", "-A"), STB.git(clone, "commit", "-qm", "two"), STB.git(clone, "push", "-q", "origin", "main")
+            first = STB.git(clone, "rev-parse", "HEAD")
+            VP.write(first, STB.ROOT)
+            os.makedirs(os.path.join(STB.ROOT, "tip-check"), exist_ok=True)
+            with open(os.path.join(STB.ROOT, TB.TIP_RECORD_REL), "w") as f:   # check_a went red once; both are slow
+                f.write(__import__("json").dumps({"at": "x", "tip": "y", "new_reds": [], "checks": [
+                    {"test": "check_a.py", "s": 60.0, "rc": 1}, {"test": "check_b.py", "s": 60.0, "rc": 0}]}) + "\n")
+            return clone, first
+        clone, first = two_checks()
+        tip = STB.land(clone, "good again", "a green change")
+        reading, out = STB.run_tip(clone, [])
+        check(reading.get("read_rule_selected") == 2 and reading.get("to_nightly") == ["check_b.py"]
+              and reading["selected"] == 1 and reading["ran"] == ["check_a.py"] and reading["moved"],
+              "the-tip-check-leaves-the-rest-to-the-nightly: the red check runs, the slow green one is left, the pointer "
+              "moves", (reading, out[-600:]))
+        check("read rule 2, 1 to the nightly" in out, "the-tip-check-leaves-the-rest-to-the-nightly: the journal line "
+              "says both counts", out[-400:])
+        doc, _why = TB.read_landing_left(STB.ROOT)
+        e = (doc.get("tests") or {}).get("check_b.py") or {}
+        check(e.get("base") == first and e.get("tip") == tip, "the-tip-check-leaves-the-rest-to-the-nightly: the day's "
+              "list holds the left test with its range", doc)
+        # the one setting off: today's selection
+        clone, first = two_checks()
+        TB.write_setting(False, "selftest", STB.ROOT)
+        STB.land(clone, "good again", "a green change")
+        reading, out = STB.run_tip(clone, [])
+        check(sorted(reading["ran"]) == ["check_a.py", "check_b.py"] and not reading.get("to_nightly"),
+              "the-tip-check-leaves-the-rest-to-the-nightly: with the one setting off every selected check runs",
+              (reading, out[-400:]))
+        # an edit of the slow check's own file: it runs
+        clone, first = two_checks()
+        STB.write(os.path.join(clone, "check_b.py"), "print('ok again')\n")
+        STB.git(clone, "commit", "-qam", "edit b"), STB.git(clone, "push", "-q", "origin", "main")
+        STB.land(clone, "good again", "a green change")
+        reading, out = STB.run_tip(clone, [])
+        check("check_b.py" in reading["ran"], "the-tip-check-leaves-the-rest-to-the-nightly: a test the change edits "
+              "runs", (reading, out[-400:]))
+        # an alarmed check runs whatever the rule says
+        clone, first = two_checks()
+        with open(os.path.join(STB.ROOT, TC.STATE_REL, "state.json"), "w") as f:
+            f.write(__import__("json").dumps({"alarmed": {"check_b.py": TC.fix_item("check_b.py")}}))
+        STB.land(clone, "good again", "a green change")
+        reading, out = STB.run_tip(clone, [])
+        check("check_b.py" in reading["ran"] and not reading.get("to_nightly"),
+              "the-tip-check-leaves-the-rest-to-the-nightly: an alarmed check runs whatever the rule says",
+              (reading, out[-400:]))
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def t_the_nightly_runs_what_the_landings_left_first():
+    """the-nightly-runs-what-the-landings-left-first: the nightly's plan places the day's left tests before the record
+    order; a test the nightly ran leaves the day's list; a red the list held comes back with its range."""
+    TB = P._test_budget()
+    rec = _rec({"best.py": 1.0, "left.py": 100.0})
+    rec.catches["best.py"] = 5.0
+    dk, _mk, dl, _ml = TB.nightly_plan(["best.py", "left.py"], [], rec, budget_s=100.0, door_workers=1, mod_workers=1,
+                                       first=["left.py"])
+    check(dk == ["left.py"] and dl == ["best.py"], "the-nightly-runs-what-the-landings-left-first: a left test goes "
+          "before a better score", (dk, dl))
+    root = tempfile.mkdtemp(prefix="tests-earn-ll-")
+    try:
+        TB.note_landing_left(["a.py", "b.py"], "base1", "tip1", root)
+        TB.note_landing_left(["a.py"], "base2", "tip2", root)
+        doc, _ = TB.read_landing_left(root)
+        check(doc["tests"]["a.py"]["base"] == "base1" and doc["tests"]["a.py"]["tip"] == "tip2",
+              "the-nightly-runs-what-the-landings-left-first: the day's list keeps the first base and the newest tip",
+              doc)
+        fired = TB.settle_landing_left({"a.py"}, ["a.py", "z.py"], root)
+        doc, _ = TB.read_landing_left(root)
+        check(set(fired) == {"a.py"} and fired["a.py"]["base"] == "base1" and set(doc["tests"]) == {"b.py"},
+              "the-nightly-runs-what-the-landings-left-first: a ran test leaves the list; its red comes back with the "
+              "range", (fired, doc))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def _nightly_runner_cases():
+    """the runner's side: run_selftests.nightly_plan puts the day's list first; nightly_publish_door settles it."""
+    import pathlib
+    import run_selftests as RS
+    import nightly_scope
+    TB = P._test_budget()
+    root = os.environ["PUBLISH_RM_ROOT"]
+    tree = tempfile.mkdtemp(prefix="tests-earn-rs-")
+    try:
+        os.makedirs(os.path.join(tree, os.path.dirname(P.TREE_CHECKS)), exist_ok=True)
+        open(os.path.join(tree, P.TREE_CHECKS), "w").write('{"checks": []}')
+        TB.note_landing_left(["left.py"], "b", "t", root)
+        rec = _rec({"best.py": 3000.0, "left.py": 3000.0})
+        rec.catches["best.py"] = 9.0
+        with patch.object(P, "nightly_door_list", return_value={("best.py", ()): {"test": "best.py"},
+                                                                ("left.py", ()): {"test": "left.py"}}), \
+                patch.object(nightly_scope, "tests_for", return_value={"tests": []}), \
+                patch.object(TB, "record", return_value=rec), \
+                patch.object(TB, "workers_now", return_value=(1, "fixture")), \
+                patch.object(TB, "setting", return_value=(True, "fixture")), \
+                contextlib.redirect_stdout(io.StringIO()):
+            plan = RS.nightly_plan(pathlib.Path(tree), __import__("types").SimpleNamespace(remainder=False, workers=1))
+        check(plan["door"] == {"left.py"}, "the-nightly-runs-what-the-landings-left-first: the runner's plan runs the "
+              "day's left test before a better score", plan["door"])
+
+        def door(top, only=None, deadline=None, results=None, estimate=None):
+            results.update({"left.py": ("FAIL", 1.0)})
+            return 1, ("s" * 40, ["left.py"])
+        RS._NIGHTLY[0] = dict(plan, results={})
+        try:
+            with patch.object(P, "nightly_door_checks", side_effect=door), contextlib.redirect_stdout(io.StringIO()):
+                RS.nightly_publish_door(pathlib.Path(tree))
+            fired = RS._NIGHTLY[0].get("fired") or {}
+        finally:
+            RS._NIGHTLY[0] = None
+        doc, _ = TB.read_landing_left(root)
+        check(set(fired) == {"left.py"} and fired["left.py"]["base"] == "b" and "left.py" not in (doc.get("tests") or {}),
+              "a-nightly-red-files-the-tip-check-alarm: the runner settles the day's list and keeps the red with its "
+              "range for the alarm", (fired, doc))
+    finally:
+        shutil.rmtree(tree, ignore_errors=True)
+
+
+def t_a_nightly_red_files_the_tip_check_alarm():
+    """a-nightly-red-files-the-tip-check-alarm: a nightly red of a test the landings left files tip_check.alarm with the
+    day's range and the revert of the range's commits that touch it; the runner hands the list up to nightly_scope."""
+    import json
+    import run_selftests as RS
+    d = tempfile.mkdtemp(prefix="tests-earn-alarm-")
+    try:
+        repo = os.path.join(d, "repo")
+        os.makedirs(repo)
+        git(repo, "init", "-q", "-b", "main")
+        with open(os.path.join(repo, "a.txt"), "w") as f:
+            f.write("one\n")
+        with open(os.path.join(repo, "check_a.py"), "w") as f:
+            f.write("print('ok')\n")
+        os.makedirs(os.path.join(repo, os.path.dirname(P.TREE_CHECKS)), exist_ok=True)
+        with open(os.path.join(repo, P.TREE_CHECKS), "w") as f:
+            json.dump({"checks": [{"test": "check_a.py", "inputs": ["a.txt"]}]}, f)
+        git(repo, "add", "-A"), git(repo, "commit", "-qm", "base")
+        base = git(repo, "rev-parse", "HEAD")
+        with open(os.path.join(repo, "a.txt"), "w") as f:
+            f.write("two\n")
+        git(repo, "commit", "-qam", "touch the input")
+        tip = git(repo, "rev-parse", "HEAD")
+        got = []
+        P.landing_left_alarms(repo, {"check_a.py": {"base": base, "tip": tip, "since": "today"}},
+                              alarm=lambda top, t, why, revert, tip=None: got.append((t, why, revert, tip)))
+        check(len(got) == 1 and got[0][0] == "check_a.py" and "%s..%s" % (base[:12], tip[:12]) in got[0][1]
+              and got[0][2] == "git revert --no-edit %s" % tip[:12] and got[0][3] == tip,
+              "a-nightly-red-files-the-tip-check-alarm: the alarm names the day's range and offers the revert", got)
+        up = os.path.join(d, "up.json")
+        RS._NIGHTLY[0] = {"fired": {"check_a.py": {"base": base, "tip": tip}}}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                RS.nightly_publish_alarm(repo, ("sha", ["check_a.py"]), {"RM_NIGHTLY_ALARM_OUT": up})
+        finally:
+            RS._NIGHTLY[0] = None
+        check(json.load(open(up)).get("left", {}).get("check_a.py", {}).get("tip") == tip,
+              "a-nightly-red-files-the-tip-check-alarm: the runner hands the left reds up to nightly_scope", open(up).read())
+        left = {"check_a.py": {"base": base, "tip": tip}}
+        with patch.object(P, "landing_left_alarms") as lla, \
+                patch.object(P.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")), \
+                contextlib.redirect_stdout(io.StringIO()):
+            P.nightly_red_alarm(repo, "a" * 40, ["check_a.py"], {}, left=left)
+        check(lla.called and lla.call_args.args[1] == left, "a-nightly-red-files-the-tip-check-alarm: the nightly's "
+              "alarm files the tip check's alarm of each left red", lla.call_args_list)
+        _nightly_runner_cases()
+        src = open(os.path.join(HERE, "nightly_scope.py"), encoding="utf-8").read()
+        check('left=got.get("left")' in src, "a-nightly-red-files-the-tip-check-alarm: nightly_scope passes them on")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     for t in (t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
-              t_the_could_not_look_lint_reports_and_does_not_block):
+              t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
+              t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,
+              t_the_nightly_runs_what_the_landings_left_first, t_a_nightly_red_files_the_tip_check_alarm,
+              t_the_tip_check_leaves_the_rest_to_the_nightly):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

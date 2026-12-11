@@ -1079,7 +1079,14 @@ def nightly_plan(root, args):
     left_s = max(0.0, deadline - time.monotonic())
     door_w, wwhy = TB.workers_now()
     mod_w = getattr(args, "workers", None) or DEFAULT_WORKERS
-    dk, mk, dl, ml = TB.nightly_plan(door, mods, rec, budget_s=left_s, door_workers=door_w, mod_workers=mod_w)
+    # EVER RED OR CHEAP (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 5): the checks the day's
+    # landings left to the nightly go first
+    ll, llwhy = TB.read_landing_left()
+    first = sorted(ll.get("tests") or {}) if isinstance(ll.get("tests"), dict) else []
+    print("nightly budget: %d check(s) the day's landings left to the nightly go first%s"
+          % (len(first), "" if not llwhy else " (%s)" % llwhy))
+    dk, mk, dl, ml = TB.nightly_plan(door, mods, rec, budget_s=left_s, door_workers=door_w, mod_workers=mod_w,
+                                     first=first)
     TB.write_left_out(dl, ml, "did not fit the nightly's %d s by the record rule" % TB.NIGHTLY_BUDGET_S)
     print("nightly budget: %d s (%d s left for checks, %d s kept for the end); door checks on %d at once (%s), mod "
           "tests on %d; runs %d of %d door checks and %d of %d mod tests; left out for the weekly remainder pass: %d "
@@ -1101,6 +1108,9 @@ def nightly_publish_door(root):
     got = publish.nightly_door_checks(str(root), only=plan["door"], deadline=plan["deadline"],
                                       results=plan["results"],
                                       estimate=(lambda t: rec.median_s(t, typical)) if rec is not None else None)
+    # the day's left list: every check the nightly ran leaves it; a red the list held is alarmed with the day's range
+    import test_budget as TB
+    plan["fired"] = TB.settle_landing_left(set(plan["results"]), (got[1][1] if got and got[1] else ()))
     late = set(plan["door"]) - set(plan["results"])
     if late and plan["deadline"] is not None:      # the hour ended before these started: the weekly pass takes them
         import test_budget as TB
@@ -1139,10 +1149,10 @@ def nightly_publish_alarm(root, reading, env):
     up = (env or {}).get("RM_NIGHTLY_ALARM_OUT")
     if up:      # this process and all it starts are test processes and may write nothing live: nightly_scope files it
         with open(up, "w") as f:
-            json.dump({"sha": reading[0], "red": list(reading[1])}, f)
+            json.dump({"sha": reading[0], "red": list(reading[1]), "left": (_NIGHTLY[0] or {}).get("fired") or {}}, f)
         print("Nightly door alarm handed to nightly_scope to file.", flush=True)
         return
-    publish.nightly_red_alarm(str(root), *reading, env)
+    publish.nightly_red_alarm(str(root), *reading, env, left=(_NIGHTLY[0] or {}).get("fired") or {})
 
 
 # A launched run's own account pick: detached_helper reads it from os.environ, so a suite started inside a detached run

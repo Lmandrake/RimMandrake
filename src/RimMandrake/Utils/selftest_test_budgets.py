@@ -101,6 +101,9 @@ def check_script(tree, name, body):
 def t_door_fits_its_budget():
     rec = rec_of({"slow.py": (10, 0, 100.0), "cheap.py": (10, 0, 5.0), "catcher.py": (10, 3, 50.0),
                   "edited.py": (10, 0, 90.0)})
+    # every check has a recorded red, so EVER RED OR CHEAP keeps it and this case reads the fit alone
+    # (design/specs/2026-12-11-tests-earn-their-place/boundary.md, the-door-runs-the-same-rule)
+    rec.reds |= set(rec.runs)
     kept, left = TB.fit(["slow.py", "cheap.py", "catcher.py", "new.py", "edited.py"], rec, 120, first=["edited.py"],
                         workers=1)
     ok(kept[0] == "edited.py", "a check the change edits goes first: %s" % kept)
@@ -311,6 +314,9 @@ def t_door_never_defers_an_edited_check():
     red on main (RIMMANDRAKE_RESCUE_STUCK_VERIFIED_POINTER_BEFORE_PIPELINE_FLAILS)."""
     ran = {}
     rec = rec_of({"edited_long.py": (10, 0, 100.0), "other.py": (10, 0, 100.0), "cheap.py": (10, 0, 1.0)})
+    # every check has a recorded red, so EVER RED OR CHEAP keeps it and this case reads the fit alone
+    # (design/specs/2026-12-11-tests-earn-their-place/boundary.md, the-door-runs-the-same-rule)
+    rec.reds |= set(rec.runs)
     budget = {"deadline": time.monotonic() + 10, "rec": rec, "red": set()}
     tree_rows = [{"test": "other.py"}, {"test": "cheap.py"}]
     pipe_rows = [{"test": "edited_long.py"}]
@@ -470,6 +476,7 @@ def t_fit_uses_the_checks_free_now():
         raise OSError("no /proc")
     ok(W(cap_fn=boom, n_fn=lambda: 7)[0] == 1, "an unreadable load: one at a time")
     rec = rec_of({"a.py": (5, 0, 50.0), "b.py": (5, 0, 50.0), "c.py": (5, 0, 50.0), "d.py": (5, 0, 50.0)})
+    rec.reds |= set(rec.runs)       # each has a red: EVER RED OR CHEAP keeps it, so the case reads the fit alone
     rows = [{"test": t} for t in ("a.py", "b.py", "c.py", "d.py")]
     ran = {}
     budget = {"deadline": time.monotonic() + 110, "rec": rec, "red": set()}

@@ -155,7 +155,7 @@ def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdou
                 with open(handed) as f:
                     got = json.load(f)
                 import publish
-                publish.nightly_red_alarm(clone, got["sha"], got["red"], env)
+                publish.nightly_red_alarm(clone, got["sha"], got["red"], env, left=got.get("left") or {})
             except (OSError, ValueError, KeyError) as exc:
                 print("Nightly door could not file its handed alarm: %s" % exc, file=out, flush=True)
     return r.returncode

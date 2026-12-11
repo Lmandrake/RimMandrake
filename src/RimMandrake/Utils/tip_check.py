@@ -880,11 +880,13 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
         reading["seconds"] = round(time.monotonic() - t0, 1)
         DRR._write_json(os.path.join(state_dir, "reading.json"), reading)
         say("tip_check: tip %s, pointer %s: %d selected, ran %d, %d green, %d red on main, %d NEW red (%d ejected), "
-            "%d unmeasured, %d left for the next run; pointer %s%s in %.0f s"
+            "%d unmeasured, %d left for the next run; pointer %s%s%s in %.0f s"
             % ((reading["tip"] or "?")[:12], (reading["pointer"] or "none")[:12], reading["selected"],
                len(reading["ran"]), len(reading["green"]), len(reading["red_on_main"]), len(reading["new_reds"]),
                len(reading.get("ejected") or {}), len(reading["unmeasured"]), reading["left"], "MOVED" if reading["moved"] else "stays",
                "; COULD NOT LOOK: %s" % reading["could_not_look"] if reading["could_not_look"] else "",
+               "; read rule %d, %d to the nightly" % (reading["read_rule_selected"], len(reading["to_nightly"]))
+               if reading.get("read_rule_selected") is not None else "",
                reading["seconds"]))
         return reading
     finally:
@@ -998,6 +1000,22 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         for c in (pcfg or {}).get("tests", ()):
             if c["test"] in always:
                 rows.setdefault(c["test"], ("pipeline check", c))
+        # EVER RED OR CHEAP (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 5): of today's selection,
+        # a test runs here when it has a recorded red, or a median of CHEAP_S or less, or the change edits it or its row,
+        # or its row carries door_first; the rest go to the nightly with the day's range. Off with the one setting.
+        reading["read_rule_selected"] = len(rows)
+        reading["to_nightly"] = []
+        if TB.setting(root)[0]:
+            keep = (always | prev_new_reds | set(state.get("deadline_cut") or ()) | set(fresh)
+                    | set(state.get("new_reds") or ()))
+            kept, _why, to_nightly = TB.landing_selection(rows, TB.record(top, root), changed, keep)
+            if to_nightly:
+                rows = {t: rows[t] for t in kept}
+                reading["to_nightly"] = sorted(to_nightly)
+                werr = TB.note_landing_left(to_nightly, base, tip, root)
+                say("tip_check: %d of %d selected check(s) earn a place at this landing (ever red or cheap); %d go to "
+                    "the nightly%s" % (len(rows), reading["read_rule_selected"], len(to_nightly),
+                                       "" if not werr else " (the day's list was not written: %s)" % werr))
         # When a red held the pointer, carry forward checks that already passed on prev_tip and are untouched by
         # prev_tip..tip (never carrying alarmed, prev_new_reds, or reds_on_main), so a single red does not re-run
         # ~328 already-green checks on every unrelated commit.

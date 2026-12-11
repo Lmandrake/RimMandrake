@@ -6,7 +6,9 @@ more"; "Can we reduce the self testing further by removing any tests that haven'
 catastrophic if a lint checker voids a whole run after passing just because of a style violation"; "Why do mod checks
 read pipeline code at all?". The measured record of the week: `replay.md` beside this page.
 
-Code: `src/RimMandrake/Utils/style_door.py` (the style door), `src/RimMandrake/rimflow/bare_cuts_lint.py`, the `nightly_only` rows (`publish.tree_selection`,
+Code: `src/RimMandrake/Utils/style_door.py` (the style door), `src/RimMandrake/rimflow/bare_cuts_lint.py`, the landing
+rule of `src/RimMandrake/Utils/test_budget.py` (`landing_selection`, `earns_a_place`, `Record.reds`, the day's list) and
+its calls in `tip_check._pass`, `publish._budgeted_checks`, `publish.landing_left_alarms` and `run_selftests.nightly_plan`, the `nightly_only` rows (`publish.tree_selection`,
 `tip_check._pass`, the could-not-look row of `publish_tree_checks.json`), the style parts of `src/RimMandrake/Utils/publish.py`
 (`style_tree`, `style_gate`, `style_judged_out`, `_STYLE`, and their calls in `door_checks`, `_tree_selected`,
 `selected_pipeline`, `lane_deadline`, `_budgeted_checks`).
@@ -78,12 +80,60 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
   both rows of `publish_tree_checks.json`), so one fault made two reds, two alarms and two fix tickets, and a selftest
   that is red for the tree cannot say whether its lint still works.
 
+### Part 5: EVER RED OR CHEAP at the tip check and the door
+
+The rule (`test_budget.landing_selection`, `test_budget.earns_a_place`, `CHEAP_S` = 5 s): of today's selection (the
+read rule stays on top: the rule only filters it), a test runs at a landing when it has a recorded red, or its median is
+5 s or less (or it has no record), or the change edits the test file or its own row in `pipeline_tests.d/tests`, or its
+row carries `door_first`. Every other test runs in the nightly. The rule follows the one setting
+(`test_budget.py off` gives back today's selection at both places).
+
+The replay of the week (`replay.py` beside this page, `replay.md`: 706 landings of the tip check's record, 2026-12-04
+15:43 UTC to 2026-12-11 14:00 UTC, 83 real reds):
+
+| rule | selected at a pipeline landing (median / 90th / worst) | check-hours | saved | real reds run at their landing | left to the nightly |
+|---|---|---|---|---|---|
+| NOW | 272 / 414 / 472 | 278.3 | 0% | 83 of 83 | 0 |
+| EVER RED OR CHEAP | 215 / 348 / 407 | 171.7 | 38% | 74 of 83 | 9 |
+
+The 9 reds the rule leaves to the nightly (each the first red that test ever had, so no history rule could keep it):
+`Utils/selftest_publish_small_lane.py` (2026-12-04, bf05cc8fbc), `rimflow/selftest_lane_sweep.py` (2026-12-05,
+75d61407c9), `rimflow/selftest_mod_owner_hold.py` (2026-12-06, 44361652dc), `rimflow/selftest_router_sim.py`
+(2026-12-07, ecd6466c62), `rimflow/selftest_detached_end_record.py` and `rimflow/selftest_filing_gate.py` (2026-12-08,
+bc10608f25), `rimflow/selftest_report_cards.py` (2026-12-10, 41ef11743f), `Utils/selftest_steve_visit_feed.py`
+(2026-12-10, b848ae23c8), `rimflow/selftest_build_match.py` (2026-12-10, 476deec5ff). Each such red now reaches its
+fix the next night, through the same alarm as a tip check red, instead of at its landing; after that red the test has a
+record and runs at every landing that selects it.
+
+- **record-holds-every-red.** `test_budget.Record.reds` holds every check with a recorded red: a tip check run whose
+  `rc` is red (or a `new_reds` entry), a red check of a REFUSED publish in the door's record, a nightly FAIL. A red in a
+  publish that landed, and a green run, are not reds.
+- **a-landing-runs-the-tests-that-earn-their-place.** `landing_selection(rows, rec, changed, keep)` keeps, in today's
+  order, a test that `keep` names or that `earns_a_place` (edited, door_first, red before, cheap, no record), and leaves
+  the rest; with the changed paths unknown it keeps every test. It never adds a test.
+- **the-tip-check-leaves-the-rest-to-the-nightly.** `tip_check._pass` applies the rule after today's selection and the
+  alarmed and ejected checks, before the carry of green checks. It keeps, whatever the rule says, an alarmed or ejected
+  check, a held red, a deadline-cut check and a fix read first. It records `read_rule_selected` (today's count) and
+  `to_nightly`; `selected` is the count after the rule; the journal line ends `read rule N, M to the nightly`. The
+  left tests hold no pointer and go to `<RM root>/test-budgets/landing_left.json` with the day's range (the first base
+  and the newest tip of each). With the one setting off it runs today's selection.
+- **the-door-runs-the-same-rule.** Under the budget, `publish._budgeted_checks` applies the rule to the door's
+  selection before the red-on-main skip and the fit, prints the tests it leaves and notes them `to_nightly` in the
+  door's timing record (they are not `deferred`: the tip check reads the same range with the same rule). A lint row owed
+  a whole-tree reading (part 1) is kept.
+- **the-nightly-runs-what-the-landings-left-first.** The nightly's plan (`run_selftests.nightly_plan` ->
+  `test_budget.nightly_plan(first=...)`) places the day's left tests before the record order, inside its hour. Every
+  check the nightly ran leaves the day's list (`settle_landing_left`).
+- **a-nightly-red-files-the-tip-check-alarm.** A nightly red of a test the day's list held files the tip check's alarm
+  (`tip_check.alarm`: the incident and the check's one fix ticket) through `publish.landing_left_alarms`, naming the
+  day's range and offering the revert of the range's commits that touch the check, beside the nightly's own alarm. The
+  runner hands the list up to `nightly_scope` (test processes write nothing live).
+
 ## Not yet promised
 
-- Part 4 (a repair of form stales no mod check) and part 5 (EVER RED OR CHEAP at the tip
-  check and the door) add their promises here as each lands.
+- Part 4 (a repair of form stales no mod check) adds its promises here when it lands.
 
 ## Limits
 
-- None new. The style door's run is bounded by `progress_guard.SILENCE_S` (a run that prints nothing ends), not by a
+- None new. `CHEAP_S` (5 s) is a selection line, not a limit: it ends no work (a test it leaves runs in the nightly). The style door's run is bounded by `progress_guard.SILENCE_S` (a run that prints nothing ends), not by a
   wall cap: a wall cap could end a slow but working run and let the change land unread.

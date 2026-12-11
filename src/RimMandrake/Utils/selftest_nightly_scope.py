@@ -329,7 +329,8 @@ with mock.patch.object(P, "nightly_red_alarm") as filed_in_test:
     RS.nightly_publish_alarm(CL, ("a" * 40, ["selftest_x.py"]), {"RM_NIGHTLY_ALARM_OUT": handed})
 check("8 under nightly_scope the sweep hands its door reading up and files nothing itself",
       not filed_in_test.called and os.path.isfile(handed)
-      and json.load(open(handed)) == {"sha": "a" * 40, "red": ["selftest_x.py"]}, filed_in_test.call_args_list)
+      and json.load(open(handed)) == {"sha": "a" * 40, "red": ["selftest_x.py"], "left": {}},     # left: part 5 of
+      filed_in_test.call_args_list)          # design/specs/2026-12-11-tests-earn-their-place (none left this night)
 
 
 def sweep_with_red(argv, **kw):

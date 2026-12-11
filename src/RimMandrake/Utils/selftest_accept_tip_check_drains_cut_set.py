@@ -119,6 +119,13 @@ def seed_record(durations):
     checks = [{"test": t, "s": float(s), "rc": 0} for t, s in durations.items()]
     with open(rec_path, "w", encoding="utf-8") as f:
         f.write(json.dumps({"at": "2026-12-08T00:00:00+00:00", "tip": "0" * 40, "checks": checks, "new_reds": []}) + "\n")
+    # a nightly FAIL of each check gives it a recorded red, so EVER RED OR CHEAP keeps every check and these cases read
+    # the drain alone (design/specs/2026-12-11-tests-earn-their-place/boundary.md)
+    night = os.path.join(ROOT, TB.NIGHTLY_RECORD_REL)
+    os.makedirs(os.path.dirname(night), exist_ok=True)
+    with open(night, "w", encoding="utf-8") as f:
+        f.write(json.dumps({"at": "2026-12-07T00:00:00Z", "tests": {t: ["FAIL", float(s)] for t, s in durations.items()}})
+                + "\n")
 
 
 def write_state(doc):
