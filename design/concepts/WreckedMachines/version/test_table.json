@@ -319,6 +319,7 @@
    "file": "src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py",
    "check": "C_neighbour_names",
    "observes": "The names that four neighbours read still resolve after the build: Cold Storage (the level extension, the place rule, RatioFor, RM_WM_AncientComponent), the Cuisine mod's stasis ladder, the Armoury's recipes on the smelter's and the forge's levels, and ResearchRetag's research tabs. A patch that matches nothing logs nothing, so each neighbour's patch is counted as applied.",
+   "whole_why": "The check walks src/ and reads every XML and C# file of its neighbour mods (neighbour_files): any of them may name a def or class of Wrecked Machines, so no list of parts can be complete.",
    "reads": [
     "src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py",
     "src/RimMandrake/WreckedMachines/Defs",
