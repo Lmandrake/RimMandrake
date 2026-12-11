@@ -353,8 +353,10 @@ def t_ledger_read_and_replayed_once():
             with TS.scope():
                 w1 = model.replay(model.read())
                 TS.forget("ledger")
+                reads_before = calls["one"]
                 w2 = model.replay_clone(model.EVENTS)
-                check(w2 is w1 and calls["fold"] == 1 and not any(k[0] == "ledger" for k in TS._KEPT),
+                check(w2 is w1 and calls["one"] == reads_before and calls["fold"] == 1
+                      and not any(k[0] == "ledger" for k in TS._KEPT),
                       "after the events are let go, replay_clone gives the kept World with no read or fold "
                       "(%d reads, %d folds)" % (calls["one"], calls["fold"]))
             check({k: (v.state, v.title) for k, v in model.replay_clone().items.items()} ==
