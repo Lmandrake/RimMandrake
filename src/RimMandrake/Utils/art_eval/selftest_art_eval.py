@@ -993,7 +993,8 @@ def canvas_size_checks():
             red = tile.point(lambda v: v).convert("RGB")
             ys = [y for y in range(512) for x in range(250, 262) if red.getpixel((x, y)) == (200, 0, 0)]
             heights.append(max(ys) - min(ys) + 1 if ys else 0)
-        check("canvas: the facing panel draws them at one size", len(set(heights)) == 1, heights)
+        check("canvas: all facings are visible and drawn at one size",
+              min(heights) > 0 and len(set(heights)) == 1, heights)
 
 
 def main():
