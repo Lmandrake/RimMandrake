@@ -143,9 +143,9 @@
   "test_blob": "b76195ebacf7ad6d6ee8eb3ffe3e879cb89a44eb"
  },
  "T_LINT": {
-  "at": "2026-12-07T01:35:27Z",
-  "command": "python3 src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
-  "file": "src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
+  "at": "2026-12-11T20:58:57Z",
+  "command": "python3 src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
+  "file": "src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
   "last": "ERROR ek-pins: DamageDef Bomb force is 0.5; the shipped force is pinned at 1.0",
   "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Patches/RM_Knockback_DamageDefs.xml\n+++ b/src/RimMandrake/ExplosiveKnockback/Patches/RM_Knockback_DamageDefs.xml\n@@ -8,7 +8,7 @@\n     <success>Always</success>\n     <xpath>Defs/DamageDef[defName=\"Bomb\"]</xpath>\n     <value>\n-      <li Class=\"RimMandrake.ExplosiveKnockback.RM_KnockbackExtension\"><force>1.0</force></li>\n+      <li Class=\"RimMandrake.ExplosiveKnockback.RM_KnockbackExtension\"><force>0.5</force></li>\n     </value>\n   </Operation>\n   <Operation Class=\"PatchOperationAddModExtension\">\n",
   "patch_files": [
@@ -153,7 +153,7 @@
   ],
   "patch_sha": "879f7ddf0dbe4113",
   "rc": 1,
-  "test_blob": "4ff3f9b520913e8c24007ebce5e0c8357324c9c7"
+  "test_blob": "244430f044686856abf0b0d55c17b4c6c87adb8b"
  },
  "T_LINT_PLANTED": {
   "at": "2026-11-25T05:51:37Z",
