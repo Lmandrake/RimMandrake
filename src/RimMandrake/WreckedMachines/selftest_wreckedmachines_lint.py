@@ -19,6 +19,13 @@ PLANTS = [
     ("line missing", M, "<line>emanator</line>\n        <original>PsychicEmanator</original>\n        <emanates>true</emanates>", "<original>PsychicEmanator</original>\n        <emanates>true</emanates>", "no line"),
     ("a level def that can be built over", M, "<modExtensions>\n      <li Class=\"RimMandrake.WreckedMachines.WreckedMachineGrade\">\n        <grade>Kludged</grade>\n        <line>powercell</line>", "<replaceTags><li>WM_PowerCell</li></replaceTags>\n    <modExtensions>\n      <li Class=\"RimMandrake.WreckedMachines.WreckedMachineGrade\">\n        <grade>Kludged</grade>\n        <line>powercell</line>", "can be built"),
     ("a level def in the build menu", M, "<modExtensions>\n      <li Class=\"RimMandrake.WreckedMachines.WreckedMachineGrade\">\n        <grade>Refurbished</grade>\n        <line>powercell</line>", "<designationCategory>Power</designationCategory>\n    <modExtensions>\n      <li Class=\"RimMandrake.WreckedMachines.WreckedMachineGrade\">\n        <grade>Refurbished</grade>\n        <line>powercell</line>", "can be built"),
+    ("a level def inherits a build-menu category", M,
+     '<ThingDef Name="RM_WM_PowerCellBase" ParentName="BuildingBase" Abstract="True">',
+     '<ThingDef Name="RM_WM_PowerCellBase" ParentName="BuildingBase" Abstract="True">\n'
+     '    <designationCategory>Power</designationCategory>',
+     "RM_WM_PowerCell_Wrecked: a level def can be built"),
+    ("onboarding row without any rungs", "Defs/MachineLines/MachineLines_WreckedMachines.xml",
+     "<key>powercell</key>", "<key>ungraded_powercell</key>", "line ungraded_powercell: grade Wrecked appears 0 times"),
     ("a line that is not on the onboarding table", M, "<grade>Wrecked</grade>\n        <line>powercell</line>", "<grade>Wrecked</grade>\n        <line>powercel</line>", "no key of the onboarding table"),
     ("a rung duplicated", M, "<grade>Refurbished</grade>\n        <line>powercell</line>", "<grade>Kludged</grade>\n        <line>powercell</line>", "needs exactly one"),
     ("donor original disagrees within a line", M, "<original>VanometricPowerCell</original>", "<original>VanometricPowerCel</original>", "different donor originals"),

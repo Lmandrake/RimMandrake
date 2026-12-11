@@ -121,9 +121,9 @@ def main():
         check(rc_b == 1 and g.get("trace") == want, "%s turns the trace gate %s (rc=%s %s)" % (label, want, rc_b, g))
     rc_n, out_n, _, _ = hose_replay.run_replay(["run", "--scenario", "rain", "--no-oracle"], out_dir=os.path.join(root, "nooracle"),
                                                no_build=True)
-    _, g = gates(out_n, "rain")
-    check(g.get("patch") == "skip" and g.get("comps") == "skip" and g.get("stale") == "skip",
-          "--no-oracle reads patch, comps and stale as skip, not green (%s)" % g)
+    verdict, g = gates(out_n, "rain")
+    check(rc_n == 0 and verdict == "PASS" and all(g.get(gate) == "skip" for gate in ("patch", "comps", "stale")),
+          "--no-oracle passes with patch, comps and stale skipped (rc=%s %s %s)" % (rc_n, verdict, g))
     return finish(root)
 
 

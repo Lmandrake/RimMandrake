@@ -82,7 +82,7 @@ def log_problems(log, planner_sha, checks_sha):
 
 
 def record():
-    with open(PLANNER, encoding="utf-8") as f:
+    with open(PLANNER, encoding="utf-8", newline="") as f:
         good = f.read()
     if TIE not in good:
         print("record: the tie-break line is not in CordPlanner.cs")

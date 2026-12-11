@@ -98,8 +98,9 @@ def main(argv):
                     E("wm-ladder", f"{dn}: a level def can be built (replaceTags {tags}, place worker {workers}, build menu {menu}); "
                                    "a level is reached only by a repair on the machine")
                 lines.setdefault(line, []).append((grade, dn, orig, li.findtext("emanates") == "true"))
-    for line, rows in sorted(lines.items()):
-        n["lines"] += 1
+    n["lines"] = len(lines)
+    for line in sorted(keys | lines.keys()):
+        rows = lines.get(line, [])
         grades = [g for g, _, _, _ in rows]
         for need in ("Wrecked", "Kludged", "Refurbished"):
             if grades.count(need) != 1:

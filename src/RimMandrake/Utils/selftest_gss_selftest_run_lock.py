@@ -12,15 +12,23 @@ src = open(os.path.join(os.path.dirname(HERE), "GimmeSomeSlack", "selftest_gimme
 tree = ast.parse(src)
 
 
+def winbuild_call(call, method):
+    return (isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute)
+            and isinstance(call.func.value, ast.Name) and call.func.value.id == "winbuild"
+            and call.func.attr == method)
+
+
 def holds_lock(fn):
     for node in ast.walk(fn):
         if isinstance(node, ast.With):
             for item in node.items:
-                c = item.context_expr
-                if isinstance(c, ast.Call) and getattr(c.func, "attr", "") == "exclusive" and \
-                        c.args and isinstance(c.args[0], ast.Constant) and c.args[0].value == "GimmeSomeSlackSelfTest":
-                    inner = ast.unparse(node)
-                    return "stage_build" in inner and "run_interop" in inner
+                call = item.context_expr
+                if (winbuild_call(call, "exclusive") and call.args and isinstance(call.args[0], ast.Constant)
+                        and call.args[0].value == "GimmeSomeSlackSelfTest"):
+                    body = ast.Module(body=node.body, type_ignores=[])
+                    calls = [c for c in ast.walk(body) if isinstance(c, ast.Call)]
+                    if all(any(winbuild_call(c, method) for c in calls) for method in ("stage_build", "run_interop")):
+                        return True
     return False
 
 

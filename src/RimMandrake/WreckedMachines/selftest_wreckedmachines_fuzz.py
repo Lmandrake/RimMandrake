@@ -23,17 +23,19 @@ CSPROJ = os.path.join(SELFTEST, "RimMandrakeWreckedMachines.SelfTest.csproj")
 
 
 def main(argv):
-    rc, rec = winbuild.stage_build(CSPROJ, stage_name="WreckedMachinesFuzzSelfTest",
-                                   extra_dirs=[os.path.join(REPO, "src", "RimMandrake", "WreckedMachines", "Source", "Kernel")])
-    if rc:
-        print("selftest build FAILED")
-        return rc
-    dll = winbuild.staged_win(rec, SELFTEST) + "\\bin\\Release\\net8.0\\RimMandrakeWreckedMachines.SelfTest.dll"
-    args = [winbuild.dotnet_exe(), dll]
-    for i, a in enumerate(argv):
-        if a.startswith("--fuzz") and i + 1 < len(argv):
-            args += [a, argv[i + 1]]
-    return winbuild.run_interop(args, cwd="/mnt/d/Luke/dev", timeout=None)
+    stage = "WreckedMachinesFuzzSelfTest"
+    with winbuild.exclusive(stage):
+        rc, rec = winbuild.stage_build(CSPROJ, stage_name=stage,
+                                      extra_dirs=[os.path.join(REPO, "src", "RimMandrake", "WreckedMachines", "Source", "Kernel")])
+        if rc:
+            print("selftest build FAILED")
+            return rc
+        dll = winbuild.staged_win(rec, SELFTEST) + "\\bin\\Release\\net8.0\\RimMandrakeWreckedMachines.SelfTest.dll"
+        args = [winbuild.dotnet_exe(), dll]
+        for i, a in enumerate(argv):
+            if a.startswith("--fuzz") and i + 1 < len(argv):
+                args += [a, argv[i + 1]]
+        return winbuild.run_interop(args, cwd="/mnt/d/Luke/dev", timeout=None)
 
 
 if __name__ == "__main__":

@@ -141,7 +141,7 @@ def main():
     keyed = ET.parse(os.path.join(PYRE, "Languages", "English", "Keyed", "Pyrelands.xml")).getroot()
     for key in ("RM_Ash", "RM_Ash_Label"):
         v = keyed.findtext(key)
-        if not v or "sand" in v.lower():
+        if not v or not re.search(r"\bash\b", v, re.IGNORECASE) or "sand" in v.lower():
             rc |= fail("Keyed %s is %r: the hover on ash would not name ash" % (key, v))
     if not rc:
         print("ok   hover label: RM_Ash / RM_Ash_Label keyed")

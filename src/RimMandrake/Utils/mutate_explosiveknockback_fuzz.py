@@ -7,7 +7,8 @@ restores the file byte-identical (engine: mutate_explosivegrowth_fuzz.run_mutati
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 from mutate_explosivegrowth_fuzz import run_mutations  # noqa: E402
 
 # Dropped 2026-11-22: "budget never resets" and "budget allows cap + 1" planted faults in the per-tick throw budget, which 0808c55303
