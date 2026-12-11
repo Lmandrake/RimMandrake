@@ -109,6 +109,10 @@ def main():
     d, pointer = fixture()
     try:
         plain_file, plain_dir = JC.test_build(d, FILE_ROW), JC.test_build(d, DIR_ROW)
+        helper = UT + "/helper.py"
+        hand_edit = "ROOT = 'hand'\n"
+        put(d, helper, hand_edit)
+        plain_hand = JC.test_build(d, FILE_ROW)
         make_runner(d, pointer)
         JC._RUNNER.clear()      # the same folder became a runner inside this process (a real clone is one or the other)
         ok(JC.test_build(d, FILE_ROW) == plain_file,
@@ -135,8 +139,9 @@ def main():
            % [(r.get("status"), r.get("observed")) for r in stamp])
 
         # a hand edit: the bytes match no overlay entry, so they are hashed as they are
-        put(d, UT + "/helper.py", "ROOT = 'hand'\n")
-        ok(JC.test_build(d, FILE_ROW) != plain_file, "a-hand-edit-is-not-laid: a hand's bytes are hashed as on disk")
+        put(d, helper, hand_edit)
+        ok(JC.test_build(d, FILE_ROW) == plain_hand != plain_file,
+           "a-hand-edit-is-not-laid: the runner reads the same edited bytes as the plain checkout")
     finally:
         shutil.rmtree(d)
     print("selftest_certificate_reads_head_in_runner: %s" % ("FAIL (%d)" % len(FAILS) if FAILS else "PASS"))
