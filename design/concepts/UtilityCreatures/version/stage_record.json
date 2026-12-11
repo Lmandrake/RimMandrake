@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-10T15:56:44-08:00",
+  "since": "2026-12-11T07:02:55-08:00",
   "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
@@ -135,6 +135,24 @@
       "unit": "rm-gemini-job-5d5839c7c29345ae99bf2dc4b749f746",
       "item": null,
       "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-11T07:02:55-08:00",
+      "by": "BENCH",
+      "why": "visit 2 exit not met: sc_command_yard's UNRESOLVED run classed MOD FAILURE from the closed hunt RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG (cause caught by job log, fixed test first at ef3d0f37f1, reader repair 26186bf537, scene fallback 645343d8b4); the fix changed the shipped C# so all 7 checks re-run on the new build in visit 3; no offline line is open, so no road back to offline_build",
+      "unit": "rm-detached-bench-rimmandrake-route-utilitycreatures-visit-1797001156",
+      "item": "RIMMANDRAKE_ROUTE_UTILITYCREATURES_VISIT_TWO_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "read visit_2/SUMMARY.md and rows.jsonl: 6 of 7 PASS on 43ca46b63eb, sc_command_yard UNRESOLVED; classed MOD FAILURE on the hunt's evidence; the fix's selftests T_COMMAND_OVER_FORCED_WAIT and T_DIG_STANDS_BESIDE rc 0 on HEAD 46423fd6 and red-seen recorded; verdict: re-run every check on the fixed build"
+      },
       "checks_passed": [
         "order",
         "by",

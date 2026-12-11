@@ -11,8 +11,8 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** Stage 6 visit 2 live re-run of the 7 Stage-6 checks on the current build after live item RIMMANDRAKE_READ_UTILITYCREATURES_BUILD_STATE_THEN_JUDGE_WALK_LOOK closes and the Offline build card auto-completes.
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-10 3:56 PM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 7:02 AM PST).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 7:02 AM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/UtilityCreatures` (`mandrake.rm.utilitycreatures`, namespace `RimMandrake.UtilityCreatures`, prefix `RM_`; built, `mod_built.py check UtilityCreatures` BUILT: built 31, partial 2 for custom species art/names awaiting species design sittings).
 - **Design Version:** 0.1.0, locked on 2026-12-06 (`version/VERSION.json`, 28 locked bars in `version/locked_bars.json`).
 - **Design input:** `design/pre_design_concepts/utility_creatures.md` (his words, both design-talk passes, word for
@@ -95,4 +95,13 @@ Admission does not move it past intake.
 - Checks passed: order, by, version, hold.
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 6:32 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:32 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 7:02 AM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: visit 2 exit not met: sc_command_yard's UNRESOLVED run classed MOD FAILURE from the closed hunt RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG (cause caught by job log, fixed test first at ef3d0f37f1, reader repair 26186bf537, scene fallback 645343d8b4); the fix changed the shipped C# so all 7 checks re-run on the new build in visit 3; no offline line is open, so no road back to offline_build
+- Checks passed: order, by, version, hold.
+- Steward confirms: read visit_2/SUMMARY.md and rows.jsonl: 6 of 7 PASS on 43ca46b63eb, sc_command_yard UNRESOLVED; classed MOD FAILURE on the hunt's evidence; the fix's selftests T_COMMAND_OVER_FORCED_WAIT and T_DIG_STANDS_BESIDE rc 0 on HEAD 46423fd6 and red-seen recorded; verdict: re-run every check on the fixed build
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-10 3:56 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** Stage 6 visit 2 live re-run of the 7 Stage-6 checks on the current build after live item RIMMANDRAKE_READ_UTILITYCREATURES_BUILD_STATE_THEN_JUDGE_WALK_LOOK closes and the Offline build card auto-completes.
 - Record: `version/stage_record.json`.
