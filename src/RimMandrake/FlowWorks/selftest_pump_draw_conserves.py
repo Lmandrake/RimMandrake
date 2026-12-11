@@ -9,7 +9,7 @@ pond feeding the channel, fixed by PUMP_DX (FLOWWORKS_MODCHECK_FIX_SIX_STANDING_
 Every pin reads comment-stripped source, so a comment cannot satisfy it.
 
   H1  liquid_pump's level() sums _water(t, ch) (exact dL) and never reads an excavation `fill`
-  H2  pump_draws_into_tank demands abs(lv - (6 - moved)) < PUMP_LEVEL_TOL and tank == UNITS_PER_LEVEL * moved, tol <= 0.02
+  H2  pump_draws_into_tank demands abs(lv - (6 - moved)) < PUMP_LEVEL_TOL and tank == UNITS_PER_LEVEL * moved, 0 < tol <= 0.02
   H3  the channel sits at PUMP_DX >= 8 (east of every plot-D pond ring) and pump_unpowered_idle demands level 6 held
   P1  the channel draw's world leg takes exactly k (`ex.TryTakeDl(cell, k, out _) == k`, guarded by WaterDlAt >= k), and
       the same `take` goes to RM_LiquidTransfer.Move, must come back whole, and is what Stamp counts
@@ -78,11 +78,11 @@ def pins(root):
     pin("H1", "sum(_water(t, ch))" in lvl and "fill" not in re.sub(r"_water", "", lvl).replace("fills", ""),
         "level() must sum _water(t, ch) and read no excavation fill")
     draw = body(chain, 'with t.component("pump_draws_into_tank"', "with t.component(")
-    m = re.search(r"^PUMP_LEVEL_TOL\s*=\s*([0-9.]+)", ext, re.M)
-    tol = float(m.group(1)) if m else 99.0
+    m = re.search(r"^PUMP_LEVEL_TOL[ \t]*=[ \t]*([0-9]+(?:\.[0-9]*)?|\.[0-9]+)[ \t]*$", ext, re.M)
+    tol = float(m.group(1)) if m else 0.0
     pin("H2", "abs(lv - (6 - moved)) < PUMP_LEVEL_TOL" in draw and "== UNITS_PER_LEVEL * moved" in draw
-        and "lv = rd(), level()" in draw and tol <= 0.02,
-        "the draw bar must demand channel == 6 - moved (tol %.3g <= 0.02) and tank == UNITS_PER_LEVEL * moved" % tol)
+        and "lv = rd(), level()" in draw and 0 < tol <= 0.02,
+        "the draw bar must demand channel == 6 - moved (0 < tolerance literal <= 0.02) and tank == UNITS_PER_LEVEL * moved")
     m = re.search(r"^PUMP_DX\s*=\s*(\d+)", ext, re.M)
     idle = body(chain, 'with t.component("pump_unpowered_idle")', "_stage(")
     pin("H3", m is not None and int(m.group(1)) >= 8 and "ch = _line(x0 + PUMP_DX" in chain
@@ -178,6 +178,7 @@ MUTANTS = {
            "k => ex.TryTakeDl(cell, k, out _) > 0);\n\t\t\t\t\tif (RM_LiquidTransfer.Move(take, world", "P1"),
     "M4": (XFER, "if (b < units) PutBack(first, units - b, ref o);", "if (b < 0) PutBack(first, units - b, ref o);", "P2"),
     "M5": (EXC, "long take = maxDl < w ? maxDl : w;", "long take = w;", "P3"),
+    "M6": (EXT, "PUMP_LEVEL_TOL = 0.02", "PUMP_LEVEL_TOL = 0.02 * 100", "H2"),
 }
 
 
