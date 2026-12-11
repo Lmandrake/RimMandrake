@@ -165,6 +165,49 @@ def test_held_rerun(verdict):
 for verdict in ("green", "red", "unmeasured", "gone"):
     test_held_rerun(verdict)
 
+# ---- an unmeasured proof of a closed fix is a system failure, not a verdict: a later pass retries it
+# (2026-12-11 testing.red_wiaezy: the dispatch checkout moved during the one proof rerun, and the cached "unmeasured"
+# held a fixed red group at 2 until the next night)
+OW.rerun_path().unlink(missing_ok=True)
+hg, hfix = grp("retry", "src/x/selftest_a.py"), "f" * 12
+seq, rcalls = [("unmeasured", "checkout moved during the rerun: a -> b", "c" * 40), ("green", "RESULT: GREEN", "d" * 40)], []
+
+
+def seq_run(tests, timeout, fix=None):
+    rcalls.append(fix)
+    return seq[min(len(rcalls), len(seq)) - 1]
+
+
+def age_proof(key, at="2026-11-04T11:00:00Z"):
+    st = OW.read_json(OW.rerun_path())
+    st["groups"][key]["at"] = at
+    OW.atomic_json(OW.rerun_path(), st)
+
+
+check("held retry: the first proof rerun is unmeasured",
+      OW.RerunGate(NIGHT, seq_run, 100, verify_held=True).verdict(hg, hfix) == "unmeasured" and len(rcalls) == 1, rcalls)
+check("held retry: a proof unmeasured just now is not rerun at once",
+      OW.RerunGate(NIGHT, seq_run, 100, verify_held=True).verdict(hg, hfix) == "unmeasured" and len(rcalls) == 1, rcalls)
+age_proof(hg["key"])
+check("held retry: an unmeasured proof past the retry gap is rerun, and its green stands",
+      OW.RerunGate(NIGHT, seq_run, 100, verify_held=True).verdict(hg, hfix) == "green" and len(rcalls) == 2, rcalls)
+age_proof(hg["key"])
+check("held retry: a green proof is kept, never rerun",
+      OW.RerunGate(NIGHT, seq_run, 100, verify_held=True).verdict(hg, hfix) == "green" and len(rcalls) == 2, rcalls)
+OW.rerun_path().unlink(missing_ok=True)
+seq[:] = [("unmeasured", "test past its budget", "c" * 40)]
+rcalls.clear()
+for _ in range(OW.HELD_UNMEASURED_TRIES + 2):
+    OW.RerunGate(NIGHT, seq_run, 100, verify_held=True).verdict(hg, hfix)
+    age_proof(hg["key"])
+check("held retry: a proof that never measures stops after HELD_UNMEASURED_TRIES, so it cannot hold the one proof "
+      "slot of every pass", len(rcalls) == OW.HELD_UNMEASURED_TRIES, rcalls)
+check("held retry: a new group's unmeasured verdict is still kept for the night (it files as before)",
+      OW.RerunGate(NIGHT, seq_run, 100).verdict(grp("unm", "src/x/selftest_cannot.py")) == "unmeasured"
+      and OW.RerunGate(NIGHT, seq_run, 100).verdict(grp("unm", "src/x/selftest_cannot.py")) == "unmeasured"
+      and len(rcalls) == OW.HELD_UNMEASURED_TRIES + 1, rcalls)
+OW.rerun_path().unlink(missing_ok=True)
+
 # ---- rerun_at_main against a real throwaway origin
 STUB = '''import sys
 args = sys.argv[1:]

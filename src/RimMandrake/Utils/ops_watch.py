@@ -1768,6 +1768,15 @@ def rerun_at_main(tests, timeout, root=None, *, fix=None):
     return "red", res, head
 
 
+# A proof rerun of a closed fix that came back UNMEASURED (the checkout moved under it, a timeout) is a system
+# failure, not a verdict, so a later rm-ops-reds pass retries it. Danger without the retry: one moved checkout holds
+# a fixed red group (and its incident) until the next night (2026-12-11 testing.red_wiaezy). Danger the gap and the
+# cap guard: each pass verifies ONE closed fix with a 600 s window, so a proof that can never measure would take
+# that slot every 10 min and starve the other closed fixes.
+HELD_UNMEASURED_RETRY_S = 20 * 60
+HELD_UNMEASURED_TRIES = 3
+
+
 class RerunGate:
     """Each new group of a night is rerun once (the verdict kept in nightly_rerun.json for that night), within the
     pass's budget. verdict(g): green / gone (files nothing), red / unmeasured (files as before), later (budget spent)."""
@@ -1790,10 +1799,14 @@ class RerunGate:
     def verdict(self, g, fix=None):
         hit = self.st["groups"].get(g["key"])
         g_seen = g.get("seen_at") or self.night
+        tries = 0
         if (hit and (not fix or hit.get("fix") == fix)
                 and sorted(hit.get("tests", [])) == sorted(g["tests"])
                 and (hit.get("seen_at") or self.st.get("night")) == g_seen):
-            return hit["verdict"]
+            tries = int(hit.get("tries") or 1)
+            if not (fix and hit.get("verdict") == "unmeasured" and tries < HELD_UNMEASURED_TRIES
+                    and self._age_s(hit) >= HELD_UNMEASURED_RETRY_S):
+                return hit["verdict"]
         if fix:
             if not self.verify_held:
                 return "later"
@@ -1810,6 +1823,8 @@ class RerunGate:
             v, said, sha = "unmeasured", "%s: %s" % (type(e).__name__, str(e)), None
         rec = {"verdict": v, "said": said, "sha": sha, "tests": list(g["tests"]),
                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **kwargs}
+        if fix:
+            rec["tries"] = tries + 1
         if g.get("seen_at"):
             rec["seen_at"] = g["seen_at"]
         if g.get("source"):
@@ -1818,6 +1833,13 @@ class RerunGate:
         self.dirty = True
         self.save()     # each verdict as it lands: a pass killed at its deadline keeps the reruns it paid for
         return v
+
+    @staticmethod
+    def _age_s(hit):
+        try:
+            return time.time() - calendar.timegm(time.strptime(hit.get("at") or "", "%Y-%m-%dT%H:%M:%SZ"))
+        except (TypeError, ValueError):
+            return float("inf")
 
     def prune_weekly(self, live_keys):
         """Drop preserved weekly rerun entries whose group is no longer active."""
