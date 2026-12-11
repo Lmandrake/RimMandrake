@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":30452,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"STEWARD":1256} body_sha256=e829a2ca012be77d4354f00e1f222ffcfdc15ff737ead11c3168e3042eb88400 -->
-# Ignition — mod ledger history (259 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":31099,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"STEWARD":1256} body_sha256=f5bdb85ce11ba5f5acd390f543b2e9ce8e17010774f2d61652934412499cfbc4 -->
+# Ignition — mod ledger history (261 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -260,3 +260,5 @@
 - 2026-12-06T19:24:13Z DISPATCH#90 run.end run v0.2.0: 
 - 2026-12-10T14:47:01Z STEWARD#1 finding.open finding:RIMMANDRAKE_BOUND_IGNITION_WILDFIRE_MAPCOMP_STALLS_ONE_SECOND v0.2.0: On a 2255-fire Pyrelands wildfire (J20261210T131902Z-e8967f.a1, tick 431001), jawa/map_comp_timing measured RM_IgnitionMapComponent at 1709.6 ms/125 ticks (99% of mapComp, maxMs 631.54; TPS log 631-1305 ms every 60 ticks, 22.6 TPS). WriteAirFields WallBetween and ShowAsh full-set scans dominate.
 - 2026-12-11T15:00:00Z DISPATCH#91 stage.accepted stage v0.2.0: 
+- 2026-12-11T15:16:54Z DISPATCH#92 lease.grant lease v0.2.0: 
+- 2026-12-11T15:16:54Z DISPATCH#93 run.start run v0.2.0: 
