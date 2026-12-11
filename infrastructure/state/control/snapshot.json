@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797026925.141698,
+ "last_act_at": 1797027873.6253366,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 942,
+ "rev": 945,
  "schema": 1,
- "sent_at": 1797026986.378352,
- "sent_at_utc": "2026-12-11T22:09:46Z",
+ "sent_at": 1797027886.3796418,
+ "sent_at_utc": "2026-12-11T22:24:46Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -788,16 +788,6 @@
    "scope": "family:list_dispatch",
    "until": null,
    "why": "Fixer, on his order of 8:53 PM PST 2026-12-10: new ticket launching is off entirely; this window is the only launcher"
-  },
-  {
-   "act": "ct_000942",
-   "at_pacific": "2026-12-11 02:08:45 PM PST",
-   "date": "2026-12-11",
-   "layer": "control",
-   "said": null,
-   "scope": "game:a",
-   "until": null,
-   "why": "the user's walk: Ignition 0.2.0, his words 2:14 PM PST 2026-12-11: If so I'm happy to do that as well"
   },
   {
    "act": "ct_000919",
