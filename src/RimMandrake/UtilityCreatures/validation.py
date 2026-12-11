@@ -611,6 +611,10 @@ def _stage_command_yard(S, bay=None):
         S.notes["site"] = _clear_site(b, cx - 18, cz - 18, cx + 18, cz + 18)
     _call(b, "jawa/set_terrain_batch", ops="Soil:%s" % _rect(cx - 16, cz - 16, cx + 16, cz + 16))
     _call(b, "jawa/set_terrain_batch", ops="TileGranite:%s" % _rect(cx + 12, cz - 1, cx + 12, cz + 1))
+    # The second pit (given_up hunger) lies on gravel ground: FlowWorks leaves spoil only from rubble and rock ("Dirt makes
+    # no chunks"), and an ordered pit is one level deep, so a soil pit leaves none (measured 2026-12-11: 0 gravel from
+    # every animal and colonist cut on soil at depth 1). A cut at a new depth on rubble leaves one gravel, with no roll.
+    _call(b, "jawa/set_terrain_batch", ops="Gravel:%s" % _rect(cx + 6, cz + 2, cx + 7, cz + 2))
     _call(b, "jawa/paint_area", area="home", ops=_rect(cx + 4, cz - 1, cx + 4, cz + 1), value=True)
     stand1 = (cx - 10, cz + 6, cx - 7, cz + 6)
     stand2 = (cx - 10, cz + 10, cx - 7, cz + 10)
@@ -949,9 +953,9 @@ def _read_command_yard(S, staged, mark):
         S.claim("inv_exceptional_at_task.dig_half", sp["dig"]["ratio"] is not None and sp["dig"]["ratio"] <= 0.5,
                 "dig ticks animal/colonist: %s" % sp["dig"])
 
-    # dig_pit spoil: FlowWorks rolls a cut's spoil at random (RM_DigDiscovery.OnCut, the same call a colonist's cut
-    # makes), so one 2-cell pit may show none; every animal cut of the scene is read together (the ordered pit, the
-    # changed-depth cell and the second pit: about a dozen cuts), the colonist's pit apart for comparison.
+    # dig_pit spoil: the animal's cut goes through FlowWorks' own RM_DigDiscovery.OnCut, the call a colonist's cut makes.
+    # Soil leaves no spoil, rubble leaves one gravel for each cut at a new depth; the second pit lies on gravel ground
+    # (staged above), so its cuts must leave gravel; the soil pits are read together with it.
     animal_cells = [(cx + 4, cz), (cx + 5, cz), (cx + 8, cz), (cx + 9, cz)] + pit2
     S.notes["animal_cuts_depths"] = [_depth(b, *c) for c in animal_cells]
     spoil = _count(b, _rect(cx + 2, cz - 3, cx + 10, cz + 4), "RM_Gravel")
@@ -1033,19 +1037,28 @@ def _handler_pauses(S, staged):
         S.unmeasured("given_up.rope_wait_keeps_command", "no forced Wait on the loose digger in 9,000 ticks, %s: job %s "
                      "pen %s" % (how, sd.get("job"), sd.get("pen")))
     else:
+        depth_before = _depth(b, *cell)
         rdrag = _drag(b, dig["nid"], cell[0], cell[1], cell[0], cell[1])
         sd, _ = finish(250)
-        evidence = "dragged during the roper's forced Wait (%s; pen %s): drag %s; end activeCmd %s giveUp %s depth %d, target " \
-                   "%d" % (how, waited.get("pen"), rdrag.get("accepted"), sd.get("activeCmd"), sd.get("giveUp"),
-                           _depth(b, *cell), 1)
+        evidence = "dragged during the roper's forced Wait (%s; pen %s): square at depth %d before; drag %s (target %s); end " \
+                   "activeCmd %s giveUp %s depth %d, target %d" % (how, waited.get("pen"), depth_before, rdrag.get("accepted"),
+                                                                   rdrag.get("targetDepth"), sd.get("activeCmd"),
+                                                                   sd.get("giveUp"), _depth(b, *cell), depth_before + 1)
         S.notes["rope_wait"] = evidence
+        # The rule: a lone level square goes one level down from where it stands. The loose digger may have dug this
+        # square on its own in the long wait for the rope (run 1 of the visit of 2026-12-11 read depth 2), so the
+        # target is read from the square's depth before the drag, not taken as 1.
         S.claim("given_up.rope_wait_keeps_command", rdrag.get("accepted") == "True" and sd.get("activeCmd") == "False"
-                and sd.get("giveUp") == "None" and _depth(b, *cell) == 1, evidence)
+                and sd.get("giveUp") == "None" and rdrag.get("targetDepth") == str(depth_before + 1)
+                and _depth(b, *cell) == depth_before + 1, evidence)
 
     # The pause DURING the command: a training interaction forces a Wait on the digging animal.
-    cell = (cx + 9, cz - 6)
+    # Four squares in a row: one square is done before the handler walks up to train, so no Wait falls inside the command
+    # (UNMEASURED in runs 1 and 2 of the visit of 2026-12-11); a row of four takes four times as long.
+    cells = [(cx + 5 + i, cz - 8) for i in range(4)]
+    depths_before = [_depth(b, *c) for c in cells]
     _ready(b, dig)
-    tdrag = _drag(b, dig["nid"], cell[0], cell[1], cell[0], cell[1])
+    tdrag = _drag(b, dig["nid"], cells[0][0], cells[0][1], cells[-1][0], cells[-1][1])
     _advance(b, 100)
     _call(b, "jawa/animal_train_wanted", pawn=dig["sid"], trainable="Release", wanted=True)
     hx, hz = [int(v) for v in _state(b, handler["nid"])["pos"].split(",")]
@@ -1053,9 +1066,11 @@ def _handler_pauses(S, staged):
     order = _call(b, "jawa/order", actor=handler["sid"], level="giver", giver="Train", target=dig["sid"])
     sd, paused = finish(20)
     _call(b, "jawa/animal_train_wanted", pawn=dig["sid"], trainable="Release", wanted=False)
-    evidence = "drag %s; Train order given %s (%s); a Wait read on the digger mid-command: %s; end activeCmd %s giveUp %s " \
-               "depth %d, target %d" % (tdrag.get("accepted"), order.get("given"), order.get("reason"), paused,
-                                   sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), 1)
+    depths_after = [_depth(b, *c) for c in cells]
+    evidence = "drag %s (target %s); Train order given %s (%s); a Wait read on the digger mid-command: %s; end activeCmd %s " \
+               "giveUp %s depths %s -> %s" % (tdrag.get("accepted"), tdrag.get("targetDepth"), order.get("given"),
+                                             order.get("reason"), paused, sd.get("activeCmd"), sd.get("giveUp"),
+                                             depths_before, depths_after)
     S.notes["training_pause"] = evidence
     # A command that the pause dropped ends inside the Wait: its drop is the FAIL reading, read before "no pause seen".
     dropped = sd.get("activeCmd") == "False" and sd.get("giveUp") != "None"
@@ -1063,7 +1078,7 @@ def _handler_pauses(S, staged):
         S.unmeasured("given_up.training_pause_keeps_command", "no training pause fell in the command: " + evidence)
     else:
         S.claim("given_up.training_pause_keeps_command", sd.get("activeCmd") == "False" and sd.get("giveUp") == "None"
-                and _depth(b, *cell) == 1, evidence)
+                and depths_after == [d + 1 for d in depths_before], evidence)
 
 
 def _own_square_pit(S, staged):
