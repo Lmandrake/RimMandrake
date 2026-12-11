@@ -212,9 +212,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "4572c8906988679886ca53a224a6bcff5cdcf103",
-      "at": "2026-12-11T17:45:20Z",
-      "why": "in-game visit 3: exit met (7 of 7 in-game checks PASS on checked sites; strange things all explained or filed; savegame D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\UtilityCreatures_0.1.0_walk_v6.rws)",
+      "commit": "5494d641c022f6b46c78af29955238e80c4c3e20",
+      "at": "2026-12-11T18:38:22Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     }
   }
