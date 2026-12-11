@@ -3289,7 +3289,21 @@ def _film_ledger(S):
 
 
 def _canal_film_crops(S):
+    """SITE (visit 3, 2026-12-10): the calm-site load re-applies only map controls, and a load turns the storyteller back
+    on, so during this scene's two game days the storyteller fired an orbital trader whose stock (vanilla
+    ThingSetMaker_TraderStock -> Book.GenerateBook) logged 'Research book had no valid projects' and failed
+    FILM_no_new_error_line on 2 of 2 fresh processes on tier flowworks, with every behavioural row PASS. The storyteller is
+    held off (helpers.storyteller_off: no new incidents, the queue cleared) for the scene's advance only and restored on
+    exit; no bar of this scene is about incidents."""
     import validation_core as V
+    H = V._helpers()
+    with H.SettingsTransaction(S.B) as tx:
+        held = H.storyteller_off(S.B, tx)
+        S.r.setdefault('held', []).append({'storyteller_off': held.evidence})
+        _canal_film_crops_run(S, V)
+
+
+def _canal_film_crops_run(S, V):
     tap = V.LogTap(S.B)
     x0, z0 = O
     canal, dry = _line(x0, z0, 12), _line(x0, z0 + 10, 12)
