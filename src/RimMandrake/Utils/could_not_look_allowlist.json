@@ -207,6 +207,7 @@
   "src/RimMandrake/rimflow/maturation_autonomy.py::resolve::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::_by::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::_clear::or-empty": 1,
+  "src/RimMandrake/rimflow/maturation_dispatch.py::_lock_reading::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::_ts::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::_void::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::add_blind::or-empty": 1,
@@ -218,6 +219,7 @@
   "src/RimMandrake/rimflow/maturation_dispatch.py::pilot_launch::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::pilot_ledger::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::pipeline_code::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation_dispatch.py::place_drivers::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::prioritise::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::read_state::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::reap_run::or-empty": 2,
@@ -1760,6 +1762,12 @@
   ],
   "src/RimMandrake/rimflow/visit_fix_reads.py::main::or-empty": [
    "NOT A COLLAPSE: an absent or unreadable rows.jsonl gives no makers, and `ok = bool(makers) and ...` then prints OWED and exits 1, the safe direction (SOUND needs a maker with a sound review)."
+  ],
+  "src/RimMandrake/rimflow/maturation_dispatch.py::_lock_reading::except-returns-empty": [
+   "NOT A COLLAPSE: None here is the could-not-look answer. A game lock that cannot be read leaves the run record's game standing (the docstring states it), and the caller place_drivers reads None as 'no lock places this unit'. Place written by defdc35fd1, 2026-12-10."
+  ],
+  "src/RimMandrake/rimflow/maturation_dispatch.py::place_drivers::or-empty": [
+   "NOT A COLLAPSE: a run record that cannot be read gives no clone name, so the unit is placed by its role_unit or stays on its record's game; nothing is decided from the empty value. Place written by defdc35fd1, 2026-12-10."
   ]
  }
 }
