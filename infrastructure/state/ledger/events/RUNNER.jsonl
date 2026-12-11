@@ -15231,3 +15231,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_TESTQ_UNSTICK_ECPK_LZZW","text":"ops_watch: cleared at 2026-12-11T05:56:27Z (queues.testq.stalled_min now 1.4)","ts":"2026-12-11T05:57:02Z","tsn":1796968622525457748}
 {"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-11T05:58:55Z (timers.failed_units now 0)","ts":"2026-12-11T05:59:21Z","tsn":1796968761532894538}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-11T06:03:26Z","tsn":1796969006967575373}
+{"seat":"RUNNER","event":"note","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","text":"ops_watch: cleared at 2026-12-11T06:07:30Z (maturation.ingame_visit_stuck_h now 0)","ts":"2026-12-11T06:07:42Z","tsn":1796969262446650251}
