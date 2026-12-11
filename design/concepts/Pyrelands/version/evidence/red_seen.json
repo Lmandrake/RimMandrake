@@ -288,17 +288,17 @@
   "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
  },
  "T_SITE": {
-  "at": "2026-12-10T21:12:16Z",
+  "at": "2026-12-11T02:55:40Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
-  "last": "FAIL: 2 failure(s)",
-  "patch": "--- a/src/RimMandrake/Pyrelands/northstar_site.py\n+++ b/src/RimMandrake/Pyrelands/northstar_site.py\n@@ -640,7 +640,6 @@\n     # watch -> Skip -> done), and the clock is put back to its prior value before any chain runs.\n     clock_before = {}\n     try:\n-        isolate_settings(s, (\"fireClockEnabled\",), clock_before)\n         st = _call(s, \"rimworld/step_game_ticks\", ticks=SETTLE_TICKS, pauseFirst=True, timeoutMs=120000)\n     finally:\n         restore_isolation(s, clock_before)\n",
+  "last": "FAIL: 1 failure(s)",
+  "patch": "diff --git a/src/RimMandrake/Pyrelands/validation.py b/src/RimMandrake/Pyrelands/validation.py\nindex df1ab164456..5caa5e16f97 100644\n--- a/src/RimMandrake/Pyrelands/validation.py\n+++ b/src/RimMandrake/Pyrelands/validation.py\n@@ -6581,7 +6581,6 @@ def _r6_burn_line(t, share=True):\n     Control: the same day with burnLineEnabled off and the map extinguished lights no free-standing Fire.\"\"\"\n     _independent(t)\n     with _comp(t, \"burn_line_walks_hourly\"):\n-        _r6_shelter(t)\n         _set(t, {\"burnLineEnabled\": True, \"fireClockEnabled\": True})\n         _set_ignition(t, {\"movingFireEnabled\": True})\n         _extinguish(t)\n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/northstar_site.py"
+   "src/RimMandrake/Pyrelands/validation.py"
   ],
-  "patch_sha": "508a35c9f2ea7833",
+  "patch_sha": "a392a06c7143dad1",
   "rc": 1,
-  "test_blob": "07c523487d1d88b7df244f67596cf996420c4981"
+  "test_blob": "0620622d407d7f689dd0555a584ab46741954f85"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
@@ -327,17 +327,17 @@
   "test_blob": "ce75040e006ace31f1c186878d40a09a52fac745"
  },
  "T_VENOM_STAGING": {
-  "at": "2026-12-10T21:12:42Z",
+  "at": "2026-12-11T02:55:47Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
-  "last": "selftest_pyrelands_venom_staging: 3 of 71 checks failed",
-  "patch": "diff --git a/src/RimMandrake/Pyrelands/validation.py b/src/RimMandrake/Pyrelands/validation.py\nindex f6b2ba1d0d..4109d61801 100644\n--- a/src/RimMandrake/Pyrelands/validation.py\n+++ b/src/RimMandrake/Pyrelands/validation.py\n@@ -4032,7 +4032,7 @@ def wait_out_death_cause(row, lethal):\n         return \"UNMEASURED\", \"%s lethalSeverity unread (%r); the corpse holds: %s\" % (VENOM, lethal, named or \"no hediff\")\n     if v is not None and v >= lethal:\n         return \"FAIL\", \"%s %.3f at or above its lethalSeverity %.3g; the corpse holds: %s\" % (VENOM, v, lethal, named)\n-    return \"UNMEASURED\", \"not the venom: %s %s below its lethalSeverity %.3g; the corpse holds: %s\" % (\n+    return \"FAIL\", \"not the venom: %s %s below its lethalSeverity %.3g; the corpse holds: %s\" % (\n         VENOM, \"absent\" if v is None else \"%.3f\" % v, lethal, named or \"no hediff\")\n \n \n",
+  "last": "PASS wait-out: a humanlike player corpse on the map is removed at its cell, nothing else",
+  "patch": "diff --git a/src/RimMandrake/Pyrelands/validation.py b/src/RimMandrake/Pyrelands/validation.py\nindex df1ab164456..aaf227e1ef7 100644\n--- a/src/RimMandrake/Pyrelands/validation.py\n+++ b/src/RimMandrake/Pyrelands/validation.py\n@@ -5891,7 +5891,6 @@ def _ten_flamefang_venom(t):\n     # corpses included, minus the current map's living colonists) read it as a colonist living off the map: RESTART on\n     # both runs. The earlier rows' patients and fixtures leave the map before the wait-out (vanished: no corpse, no death\n     # action; a shot downed one in visit 3), and so does any player corpse an earlier row left.\n-    _venom_clear_bystanders(t, _GEN[\"not_subjects\"])\n     with _comp(t, \"venom_wait_out\"):\n         if _live(t):\n             _note(t, \"earlier venom patients on the map, not this row's subjects\", retired)\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/validation.py"
   ],
-  "patch_sha": "46276abc68723ae0",
+  "patch_sha": "0138d370d0df358d",
   "rc": 1,
-  "test_blob": "edc2a8e7e57624b9f93f5405647e9201e7821680"
+  "test_blob": "4c7c3d401c63c52eb2376c148f3e16dab8458585"
  },
  "T_WIND_BURN_ROWS_OFFLINE": {
   "at": "2026-12-10T10:32:41Z",
