@@ -163,6 +163,17 @@ def main():
                     and "a" not in asked)
         chk(t_driver_on_a, "an in-game run live on game a: the visit launches on game b, a's bridge not even asked")
 
+        def t_driver_on_b():
+            reset()
+            world["runs"]["PyrelandsTwin"] = other_live
+            world["live"]["PyrelandsTwin"] = ["rm-detached-x"]
+            world["records"]["rm-detached-x"] = {"env": {"RM_GAME_INSTANCE": "b"}}
+            rd[0] = tick(two)
+            ls = launches()
+            return (dec(rd[0]) == "launched" and len(ls) == 1 and "RM_GAME_INSTANCE=a" in env_of(ls[0])
+                    and "b" not in asked)
+        chk(t_driver_on_b, "an in-game run live on game b: the visit launches on game a, b's bridge not even asked")
+
         def t_hand_driver_unknown_game():
             reset()
             world["runs"]["PyrelandsTwin"] = other_live
