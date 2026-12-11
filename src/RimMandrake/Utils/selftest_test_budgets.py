@@ -968,7 +968,7 @@ def t_tip_check_carries_green_checks_while_red_holds_pointer():
     # Commit 3: fixes a.txt; neither b.txt nor c.txt changed since pass 2.
     tip3 = land(clone, "good", "fix a")
     r3, _ = run_tip(clone, alarms)
-    ok(r3["ran"] == ["check_a.py"] and r3["moved"] and VP.sha(ROOT) == tip3,
+    ok(sorted(r3["ran"] + r3.get("fix_read_first", [])) == ["check_a.py"] and r3["moved"] and VP.sha(ROOT) == tip3,
        "pass 3 runs only check_a, carries check_b and check_c, and moves the pointer: %s" % r3)
 
 

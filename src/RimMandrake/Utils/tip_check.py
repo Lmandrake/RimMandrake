@@ -950,6 +950,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         done.add(t)
         green_at.add(t)
         on_main.pop(t, None)
+        (state.get("ejected") or {}).pop(t, None)
         reading["green"].append(t)
         if t in state.get("alarmed", {}) and \
                 not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
