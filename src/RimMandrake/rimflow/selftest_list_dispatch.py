@@ -1529,6 +1529,50 @@ def t_a_dry_tick_asks_the_router_to_admit_nothing():
         "--admit goes to the router child on an applied tick only (%s)" % [a[2:] for a in argvs])
 
 
+def t_no_router_child_for_nothing_to_plan():
+    """The router child answers an empty bundle list with no rows, and changes nothing when the waiting-start rule is
+    off and no unit is frozen: no child then (17.0 s and 320 MB each tick, measured 2026-12-11). A frozen unit, the
+    rule on, a non-empty list or a reading that cannot be made keeps the child."""
+    runs = []
+
+    def fake_run(argv, **kw):
+        runs.append(argv)
+        return type("R", (), {"returncode": 0, "stdout": json.dumps({"rows": []}), "stderr": ""})()
+
+    def routes(bundles, idle):
+        del runs[:]
+        with patch.object(LD().subprocess, "run", fake_run):
+            return LD().router_routes({"waiting_idle": idle}, bundles=bundles, apply=True), len(runs)
+    chk(lambda: routes([], lambda: True) == (({}, None), 0), "an empty list with nothing waiting starts no child")
+    chk(lambda: routes([], lambda: False)[1] == 1, "an empty list with a frozen unit or the rule on keeps the child")
+    chk(lambda: routes(None, lambda: True)[1] == 1, "no bundle list at all (the router plans the offers) keeps the child")
+    chk(lambda: routes([{"system": "s"}], lambda: True)[1] == 1, "a bundle to plan keeps the child")
+
+    def boom():
+        raise OSError("state unreadable")
+    chk(lambda: routes([], boom)[1] == 1, "a waiting-start reading that cannot be made keeps the child")
+    import waiting_starts as WS
+    d = tempfile.mkdtemp(prefix="ld_ws_")
+    old = os.environ.get("RM_WAITING_STARTS_STATE")
+    os.environ["RM_WAITING_STARTS_STATE"] = os.path.join(d, "waiting_starts.json")
+    try:
+        with patch.object(WS, "policy", lambda: {"enabled": False}):
+            chk(lambda: LD().router_child_idle({}), "the rule off and no state file reads idle")
+            WS.save(dict(WS.empty(), frozen={"rm-u": {"unit": "rm-u"}}))
+            chk(lambda: not LD().router_child_idle({}), "the rule off with a frozen unit is not idle: the child thaws it")
+            with open(os.environ["RM_WAITING_STARTS_STATE"], "w") as f:
+                f.write("not json")
+            chk(lambda: not LD().router_child_idle({}), "a state that cannot be read is not idle")
+        with patch.object(WS, "policy", lambda: {"enabled": True}):
+            WS.save(WS.empty())
+            chk(lambda: not LD().router_child_idle({}), "the rule on is not idle")
+    finally:
+        if old is None:
+            os.environ.pop("RM_WAITING_STARTS_STATE", None)
+        else:
+            os.environ["RM_WAITING_STARTS_STATE"] = old
+
+
 def t_only_narrows_the_items_never_the_gates():
     base = {"items": {"A": it(), "B": it()}, "runs": {}, "other_live": 0}
     fx = {"facts": lambda st: json.loads(json.dumps(base)), "account": lambda: (True, "")}
@@ -3575,6 +3619,7 @@ def main():
               t_a_write_that_stands_unlanded_is_not_a_refusal, t_a_refused_close_a_run_can_repair_gets_one_run,
               t_a_dry_tick_writes_nothing,
               t_a_dry_tick_asks_the_router_to_admit_nothing,
+              t_no_router_child_for_nothing_to_plan,
               t_only_narrows_the_items_never_the_gates,
               t_a_run_now_tick_keeps_the_whole_lane_reading,
               t_a_mod_ticket_is_not_the_list_pipelines,

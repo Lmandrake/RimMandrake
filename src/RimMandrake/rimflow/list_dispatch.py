@@ -810,11 +810,27 @@ def _call_router_plan(fn, bundles):
     return fn()
 
 
+def router_child_idle(fx=None):
+    """-> True when `work_router.py plan` over an empty bundle list can only answer no rows and change nothing: the
+    waiting-start rule (`router.waiting_starts`) is off and its state holds no frozen unit to thaw. A reading that
+    cannot be made is False: the child runs. Measured 2026-12-11: the child took 17.0 s and 320 MB to answer 0 rows."""
+    fx = fx or {}
+    try:
+        if "waiting_idle" in fx:
+            return bool(fx["waiting_idle"]())
+        import waiting_starts as WS
+        return not WS.policy().get("enabled") and not WS.read().get("frozen")
+    except Exception:  # noqa: BLE001 - could not look: the child runs, as before
+        return False
+
+
 def router_routes(fx=None, bundles=None, apply=True):
     """-> ({item: plan row}, None) from the router's plan, or (None, "COULD NOT LOOK: <cause>") when the plan cannot be
     read: an error, a timeout or a malformed plan. Each row names its item, its provider (one of ROUTER_PROVIDERS, or
-    None for a wait) and the router's reason."""
+    None for a wait) and the router's reason. No bundle to plan and nothing waiting to thaw: no child, no rows."""
     fx = fx or {}
+    if bundles is not None and not bundles and "router_plan" not in fx and router_child_idle(fx):
+        return {}, None
     try:
         data = (_call_router_plan(fx["router_plan"], bundles) if "router_plan" in fx
                 else _router_plan_run(bundles, admit=apply))

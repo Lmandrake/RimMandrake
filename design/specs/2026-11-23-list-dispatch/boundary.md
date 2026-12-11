@@ -405,6 +405,10 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   reading (`work_bundle.refresh_remote`), the same write that the next applied tick makes. The router child takes
   `--admit` (which saves the waiting-start state) only on an applied tick (test
   `t_a_dry_tick_asks_the_router_to_admit_nothing`).
+- **no-router-child-for-nothing-to-plan.** With an empty bundle list, `router.waiting_starts` off and no frozen unit in
+  the waiting-start state, the tick takes `{}` as the routes and starts no `work_router.py plan` child (17.0 s and 320 MB
+  a tick, measured 2026-12-11; the answer was 0 rows). A frozen unit (the child's admit step thaws it), the rule on, a
+  non-empty list or a waiting state that cannot be read keeps the child.
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.
