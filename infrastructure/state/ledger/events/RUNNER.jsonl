@@ -15210,3 +15210,7 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-11T05:14:49Z","tsn":1796966089032977863}
 {"seat":"RUNNER","event":"live","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","result":"broken","detail":"Ops alarm STEVE_INCIDENT_UNCLAIMED: steve.incident_unclaimed_min = 44.1 min the oldest unclaimed steward incident has waited (MEASURED), line > 30","ts":"2026-12-11T05:15:12Z","tsn":1796966112872146062}
 {"seat":"RUNNER","event":"raise","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-11T05:15:26Z","tsn":1796966126762165089}
+{"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-11T05:18:55Z","tsn":1796966335757316526}
+{"seat":"RUNNER","event":"live","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","result":"kept","detail":"sweep: running again","ts":"2026-12-11T05:19:05Z","tsn":1796966345896769834}
+{"seat":"RUNNER","event":"live","id":"OPS_TESTQ_UNSTICK_ECPK_LZZW","result":"kept","detail":"sweep: running again","ts":"2026-12-11T05:19:15Z","tsn":1796966355996684722}
+{"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","ts":"2026-12-11T05:19:27Z","tsn":1796966367713965651}
