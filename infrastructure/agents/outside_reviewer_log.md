@@ -8902,3 +8902,13 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED b40e9af64 -> 94e6d68e3`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 11 left of 2455 matched`: 3 `.py`, 2 `.md`, 6 `.json` including `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE time-budget (1 file)   Thu Dec 10 20:59:57 PST 2026
+- files: src/RimMandrake/Utils/time_budget.py
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/time_budget.py` whole alongside `design/specs/2026-11-24-time-budgets/boundary.md`, `polish.md`, `src/RimMandrake/Utils/selftest_time_budget_lint.py`, and `rimbridge_client.py` (`BRIDGE_CALL_S` / `LIVENESS_SLICE_S`). Verified every class in `CLASSES` (`call`, `publish`, `deploy`, `launch`, `rimflow`, `bridge_call`, `judge`) carries `danger`, `evidence`, `record`, `s >= FACTOR * longest_s` (`bridge_call`: `900 >= 10 * 60.001`), and matching module constant (`BRIDGE_CALL_S = CLASSES["bridge_call"]["s"]`). Verified `code_review_status.py check src/RimMandrake/Utils/time_budget.py` CLEAN (16 of 16 promises covered) and `selftest_time_budget_lint.py` `RESULT: PASS` (926 budgets, 0 red, RC=0). Marked `src/RimMandrake/Utils/time_budget.py` clean at `a0d09d4a468`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
