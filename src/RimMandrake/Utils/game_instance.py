@@ -159,7 +159,8 @@ COPY_TIMEOUT_S = 1800   # danger: a copy that never ends holds the run (robocopy
 # What crosses from WSL to python.exe. .claude/settings.json sets the same list for every agent shell, so a game that is
 # only named (RM_GAME_INSTANCE=b) still reaches the tool (selftest_game_instance.py name_crosses checks the copy).
 _WSLENV = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA/p", "RM_GAME_LOGDIR/p", "GABP_SERVER_PORT", "GABP_TOKEN",
-           "RIMFLOW_DRIVER_LOCK/p", "RM_INSTANCES_ROOT/p", "RM_GAME_A_LOGDIR/p", "RM_GAME_A_USERDATA/p")
+           "RIMFLOW_DRIVER_LOCK/p", "RM_INSTANCES_ROOT/p", "RM_GAME_A_LOGDIR/p", "RM_GAME_A_USERDATA/p",
+           "RM_DATA_ROOT/p")   # python.exe cannot run Lodestar's helper: without it a driver-lock tool died RmDataRootUnset
 _SAVE_RE = re.compile(r'"-savedatafolder=([^"]*)"|-savedatafolder="([^"]*)"|-savedatafolder=([^\s"]+)', re.I)
 
 

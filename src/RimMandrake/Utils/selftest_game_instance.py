@@ -601,6 +601,24 @@ def name_crosses():
     check(G.port("b") != G.BASE_PORT, "a named game's port is never game a's")
 
 
+def data_root_crosses():
+    """The agent shell's WSLENV (.claude/settings.json env) replaces the machine's: SteveDesktop's testcentre_env.sh forwards
+    RM_DATA_ROOT/p, and without it every python.exe tool that takes the driver lock (scene.py open, the lock in
+    scene_world) died RmDataRootUnset on Steve1 (2026-12-11, RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_FOUR_RUN_TWO):
+    Windows python cannot run Lodestar's helper, so it must be handed the data root. An unset name is harmless:
+    rmpaths reads an empty value as unset."""
+    import json
+    top = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+    try:
+        have = json.load(open(os.path.join(top, ".claude", "settings.json"), encoding="utf-8")).get("env", {}).get("WSLENV", "")
+    except (OSError, ValueError) as e:
+        check(False, "data_root_crosses: .claude/settings.json could not be read: %s" % e)
+        return
+    check("RM_DATA_ROOT/p" in have.split(":"), "every agent shell hands python.exe the data root (settings.json WSLENV "
+          "lacks RM_DATA_ROOT/p)")
+    check("RM_DATA_ROOT/p" in G._WSLENV, "a named game's environment hands python.exe the data root (_WSLENV lacks RM_DATA_ROOT/p)")
+
+
 def kept_copy_outlives_a():
     """A named game that already holds its own install starts from it while game a's install has no exe (2026-12-03
     13:38 PST: Steam replaced game a's RimWorld 1.6 with 1.7.5028, whose folder holds RimWorld.exe and no
@@ -674,6 +692,8 @@ def main():
     check(os.path.dirname(os.path.abspath(G.__file__)) == HERE and os.path.dirname(os.path.abspath(F.__file__)) == HERE, "tests the copy beside it")
     if not only or "name_crosses" in only:
         name_crosses()
+    if not only or "data_root" in only:
+        data_root_crosses()
     if not only or "owners" in only:
         owners()
     if not only or "repo" in only:
