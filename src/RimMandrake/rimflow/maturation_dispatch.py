@@ -1148,6 +1148,115 @@ def driver_games(facts):
     return out
 
 
+def withdraw_moot_repairs(s, f, now):
+    """-> the owed form repair(s) of mod state `s` withdrawn this call, as a line, or "". A form repair owed for a
+    certificate refusal (book cert_rerun) is withdrawn as "no longer refused" when the mod's certificate, read this
+    tick, is OK: a hand rerun or a landed fix removed the refusal, and the owed record would else hold the mod at
+    `repairing` for ever (WreckedMachines, 2026-12-10: 120 min of repairing on a certificate that read OK since 5:28
+    PM PST; the tick decided from the stored refusal and never from the certificate). A repair that is running, a
+    certificate that could not be read, and a refusal that still stands (ok not True) are left as they are."""
+    cv = (f or {}).get("certificate")
+    if not (isinstance(cv, dict) and cv.get("ok") is True):
+        return ""
+    out = []
+    for x in (s or {}).get("form_repairs") or []:
+        if isinstance(x, dict) and x.get("state") == "owed" and x.get("book") == "cert_rerun":
+            x.update(state="moot", ended_at=now, how="no longer refused: the certificate reads OK")
+            out.append(FF.what_of(x.get("what"), 80))
+    return "repair withdrawn, no longer refused: %s" % "; ".join(out) if out else ""
+
+
+def held_games(drivers, games_of):
+    """-> {game: unit} of the live drivers that sit on a game. games_of None is the old one-game reading (every driver
+    on a); a driver that games_of maps to None is UNPLACED (place_drivers) and holds no game: a default game for it
+    named a game its lock read FREE as driven (2026-12-10, ArchBig, while the run held ArchSmall)."""
+    if games_of is None:
+        return {"a": u for u in drivers}
+    return {g: u for u in drivers for g in [games_of.get(u, "a")] if g}
+
+
+def _lock_reading(game, query=None):
+    """-> the lock's answer for local game `game` ({state, role_unit, clone, ...}), or None when it cannot be read here
+    (a test tree, another machine, a reading that fails: could not look keeps the run record's word)."""
+    import game_lock as GL
+    try:
+        if _GN.elsewhere(game):
+            return None
+        if query is not None:
+            r = query(game)
+        else:
+            path = GL.lock_path(game)
+            r = GL.query(game, pipe=False, path=path) if path else None
+        return r if isinstance(r, dict) and r.get("state") in ("HELD", "FREE", "HIS_HOLD") else None
+    except Exception:       # noqa: BLE001  (a lock that cannot be read leaves the record's game standing)
+        return None
+
+
+def place_drivers(cfg, st, facts, fx=None):
+    """-> facts (copied) whose live in-game drivers are placed by what the game locks say now (the one-driver rule's
+    `held`). A run record's game is only a launch default: a run started by hand with no game named carries
+    RM_GAME_INSTANCE=a whatever game it then took (2026-12-10: the Pyrelands visit held ArchSmall by its lock while its
+    record said a, so FlowWorks and UtilityCreatures waited beside a FREE ArchBig). Order: (1) a HELD lock that names
+    the unit (role_unit, else the record's clone) places it on that game, whatever its record says; (2) a unit the tick
+    itself launched (named in a mod's ingame_auto, ingame_share or game_deploy book) keeps its record's game until its
+    lock names it, since it has not claimed yet; (3) a record game on another machine, or whose lock cannot be read,
+    stands; (4) any other unit is UNPLACED: ingame_games[unit] = None and ingame_unplaced[unit] = why. Two drivers
+    still never share a game: a lock names one unit only, and an unplaced driver holds no game rather than a wrong one.
+    fx["locks"](game) stands in for the lock reading (a tick with other stand-ins reads none: every record game
+    stands). Idempotent: a mod's facts carry ingame_placed once placed."""
+    fx = fx or {}
+    query = fx.get("locks")
+    if query is None and any(k != "_root" for k in fx):
+        query = lambda game: None       # noqa: E731  a tick with stand-ins reads no live lock (as repair_launcher)
+    todo = {m: f for m, f in facts.items() if isinstance(f, dict) and f.get("ingame_games") and not f.get("ingame_placed")}
+    if not todo:
+        return facts
+    import game_lock as GL
+    try:
+        games = list(GL.games())
+    except Exception:       # noqa: BLE001
+        games = list(cfg.get("game_instances") or ["a"])
+    locks = {g: _lock_reading(g, query) for g in games}
+    ours = set()
+    for s in (st.get("mods") or {}).values():
+        if isinstance(s, dict):
+            ours |= {x.get("unit") for k in ("ingame_auto", "ingame_share") for x in s.get(k) or [] if isinstance(x, dict)}
+    ours |= set(game_deploy_drivers(st))
+    clones = {}
+    for g, r in locks.items():
+        if r and r.get("state") == "HELD":
+            for key in ("role_unit", "clone"):
+                if r.get(key):
+                    clones.setdefault((key, r[key]), g)
+    out = dict(facts)
+    for m, f in todo.items():
+        games_of, unplaced = {}, {}
+        for u, rec_game in f["ingame_games"].items():
+            clone = None
+            try:
+                clone = ((DH.read_record(u) or {}).get("clone")) if u else None
+            except Exception:       # noqa: BLE001
+                clone = None
+            named = clones.get(("role_unit", u)) or (clone and clones.get(("clone", clone)))
+            lock = locks.get(rec_game)
+            if named:
+                games_of[u] = named
+            elif u in ours or _GN.elsewhere(rec_game) or rec_game not in locks or lock is None:
+                games_of[u] = rec_game
+            else:
+                games_of[u] = None
+                unplaced[u] = ("could not place %s: its record says %s, whose lock reads %s, and no game lock names it" % (
+                    u, _GN.show(rec_game), (lock or {}).get("state", "UNKNOWN") + (
+                        " by %s" % lock.get("role_unit") if lock.get("state") == "HELD" and lock.get("role_unit") else "")))
+        out[m] = dict(f, ingame_games=games_of, ingame_unplaced=unplaced, ingame_placed=True)
+    return out
+
+
+def unplaced_whys(facts):
+    """-> the 'could not place' lines of every live driver that place_drivers could not place."""
+    return [w for f in facts.values() if isinstance(f, dict) for w in (f.get("ingame_unplaced") or {}).values()]
+
+
 def game_hold(game):
     """-> why game `game` is held by `pipe off game:<g>` (control.game_held), or None. A store that cannot be read holds
     the game: could not look is never "not held"."""
@@ -2411,8 +2520,9 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
     advancing mod and the mods to launch, in list order. Never launches on a mod twice in one tick, and at most one
     in-game run in all. bridge(purpose) -> (takeable, why) is asked only for an in-game launch otherwise decided."""
     rows, launches = [], []
-    base = cfg
     mods = st.setdefault("mods", {})
+    facts = place_drivers(cfg, st, facts, fx)       # each live driver sits on the game its lock names (idempotent)
+    cfg = base = dict(cfg, _unplaced=unplaced_whys(facts))
     live_total = occupancy(facts)
     drivers = live_drivers(facts)
     games_of = driver_games(facts)
@@ -2441,6 +2551,9 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             if need:
                 row["need"] = "%s: %s" % (mod, _GN.name_text(need))
         put.row = row
+        gone = withdraw_moot_repairs(s, f, now)     # a certificate refusal that no longer stands owes no repair run
+        if gone:
+            row["repair_withdrawn"] = gone
 
         try:
             prov = build_provider(base, mod)
@@ -5285,7 +5398,7 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
     if live_total is None or live_total >= int(cfg.get("max_live", 2)):
         return no("no run slot (%s live, the most is %s)" % (live_total, cfg.get("max_live", 2)))
     n, vid = f.get("visit"), "%s#%s" % (f.get("version"), f.get("visit"))
-    held = {(games_of or {}).get(u, "a"): u for u in drivers}
+    held = held_games(drivers, games_of)
     games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
     # one automatic share per game per visit: a share that ended (or failed to start) is never relaunched by itself
     # on that game, so a share that dies cannot spin a launch every tick
@@ -5296,6 +5409,7 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
         games = [gd["game"]] + [g for g in games if g != gd["game"]]     # the game its copy was deployed to first
     game, whys = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game visit %s share" % (f.get("mod"), n),
                            held, only=only)
+    whys = whys + list(cfg.get("_unplaced") or [])
     if not game:
         return no("no game is free: %s" % "; ".join(whys))
     checks, why = share_checks(f, s, vid, game)
@@ -5473,7 +5587,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
         put("no_cap", "the settings have no positive ingame_cap_tokens; no live driver launches without a cap")
         return False
-    held = {(games_of or {}).get(u, "a"): u for u in drivers}
+    held = held_games(drivers, games_of)
     games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
     if bridge is None or M.takes_game(bridge):      # a waiting visit's driver may hold another machine's game too
         games = list(games) + [g for g in host_games(cfg) if g not in games]
@@ -5538,6 +5652,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         games = [gd["game"]] + [g for g in games if g != gd["game"]]
     game, whys = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n), held,
                            only=only)
+    whys = whys + list(cfg.get("_unplaced") or [])   # a live driver that no lock places is said, never defaulted
     if not game:
         pin_note = ("WAITS FOR pinned game %s: " % _GN.show(pin_game)) if pin_game else ""
         put("bridge_held", "%s%sno game is free: %s; %s" % (
@@ -6870,7 +6985,7 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
             continue
         game, whys = None, []
         if game_set:        # the game-only items, on the first free game: a driven game, or one taken this tick, is not
-            taken = {g: u for u, g in driver_games(facts).items() if u in live_drivers(facts)}
+            taken = {g: u for u, g in driver_games(facts).items() if g and u in live_drivers(facts)}
             taken.update({g: u for u, g in game_deploy_drivers(st).items()})
             taken.update({r.get("game") or r.get("holder_game"): "a launch of this tick (%s)" % r["mod"]
                           for r in rows if r["mod"] in launches and (r.get("game") or r.get("holder_game"))})
@@ -8761,7 +8876,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     cfg = dict(cfg, _code=(fx["code"]() if "code" in fx else pipeline_code(REPO, code_at or "HEAD")))
     # a caller that stands in for the launch stands in for its deploy too, unless it gives a stand-in unit
     cfg["_deploy_unit"] = "game_deploy" in fx or "launch" not in fx
-    facts = own_live(st, fx["facts"]() if "facts" in fx else gather(root, cfg), record)
+    facts = place_drivers(cfg, st, own_live(st, fx["facts"]() if "facts" in fx else gather(root, cfg), record), fx)
     if "facts" not in fx or "machine_load" in fx:
         import machine_line as MLN
         ml = fx["machine_load"]() if "machine_load" in fx else MLN.read_local()

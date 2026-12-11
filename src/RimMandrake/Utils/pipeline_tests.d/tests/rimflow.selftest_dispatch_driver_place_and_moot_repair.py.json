@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_dispatch_driver_place_and_moot_repair.py",
+  "seconds": 1.0
+}

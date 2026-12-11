@@ -102,8 +102,10 @@ def main():
                 out[mod] = MD.add_ingame(root, mod, MD.add_blind(root, mod, f, runs), runs)
             return out
 
+        world["locks"] = {}
+
         fx = {"autonomy": False, "convergence": SD.no_convergence, "account": lambda: (True, "test account KEEP"),
-              "known": lambda: set(), "bridge": bridge,
+              "known": lambda: set(), "bridge": bridge, "locks": lambda g: world["locks"].get(g),
               "file": lambda item, title, why, **kw: (True, "filed %s" % item),
               "launch": lambda mod, cap, item, **kw: M.launch_mod(root, mod, cap, item, model="opus", seat="BENCH",
                                                                   bridge=lbridge,
@@ -118,7 +120,7 @@ def main():
             shutil.rmtree(sd, ignore_errors=True)
             open(log, "w").close()
             del asked[:]
-            world.update(live={}, runs={}, held={}, records={})
+            world.update(live={}, runs={}, held={}, records={}, locks={})
 
         def dec(rd, mod="Pyrelands"):
             return rd["mods"][mod]["decision"]
@@ -182,6 +184,43 @@ def main():
             ls = launches()
             return dec(rd[0]) == "launched" and len(ls) == 1 and "RM_GAME_INSTANCE=b" in env_of(ls[0])
         chk(t_hand_driver_unknown_game, "a live driver with no game in its record counts as game a's: b is used")
+
+        def t_hand_driver_record_says_a_lock_says_b():
+            """2026-12-10: a run launched by hand has RM_GAME_INSTANCE=a in its record but holds game b by its lock; game
+            a's lock reads FREE. The visit launches on a (free), and the tick never names a as driven."""
+            reset()
+            world["runs"]["PyrelandsTwin"] = other_live
+            world["live"]["PyrelandsTwin"] = ["rm-detached-x"]
+            world["records"]["rm-detached-x"] = {"env": {"RM_GAME_INSTANCE": "a"}}
+            world["locks"] = {"a": {"state": "FREE"}, "b": {"state": "HELD", "role_unit": "rm-detached-x"}}
+            rd[0] = tick(two)
+            ls = launches()
+            return dec(rd[0]) == "launched" and len(ls) == 1 and "RM_GAME_INSTANCE=a" in env_of(ls[0]) and "b" not in asked
+        chk(t_hand_driver_record_says_a_lock_says_b, "a hand-launched driver's record says game a, the lock of b names it: "
+                                                     "the visit launches on a (free), b is not asked")
+
+        def t_driver_no_lock_names_is_unplaced():
+            """no lock names the live driver (its record says a, a's lock reads FREE): it holds no game, and the tick
+            says it could not place it; a is free and takes the visit"""
+            reset()
+            world["runs"]["PyrelandsTwin"] = other_live
+            world["live"]["PyrelandsTwin"] = ["rm-detached-x"]
+            world["records"]["rm-detached-x"] = {"env": {"RM_GAME_INSTANCE": "a"}}
+            world["locks"] = {"a": {"state": "FREE"}, "b": {"state": "FREE"}}
+            rd[0] = tick(two)
+            ls = launches()
+            first = dec(rd[0]) == "launched" and len(ls) == 1 and "RM_GAME_INSTANCE=a" in env_of(ls[0])
+            reset()                     # the same driver, and both bridges held by others: the line says it could not place it
+            world["runs"]["PyrelandsTwin"] = other_live
+            world["live"]["PyrelandsTwin"] = ["rm-detached-x"]
+            world["records"]["rm-detached-x"] = {"env": {"RM_GAME_INSTANCE": "a"}}
+            world["locks"] = {"a": {"state": "FREE"}, "b": {"state": "FREE"}}
+            world["held"].update(a="held by OTHER", b="held by OTHER")
+            rd[0] = tick(two)
+            why = rd[0]["mods"]["Pyrelands"]["why"]
+            return first and dec(rd[0]) == "bridge_held" and "could not place rm-detached-x" in why and "driven by" not in why
+        chk(t_driver_no_lock_names_is_unplaced, "a live driver that no game lock names: no game is named as driven, the "
+                                                "free game takes the visit, and a held pair says 'could not place'")
 
         def t_a_held_b_free():
             reset()
