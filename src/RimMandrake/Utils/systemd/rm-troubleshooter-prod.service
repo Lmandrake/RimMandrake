@@ -10,5 +10,3 @@ Description=RimMandrake Troubleshooter prod: one pending wake record for the Con
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/troubleshooter_prod.py post
-# Hang guard on the unit: the run reads one file and writes one; a hung drive must not hold the timer.
-TimeoutStartSec=300s
