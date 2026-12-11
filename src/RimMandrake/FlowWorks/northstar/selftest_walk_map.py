@@ -28,6 +28,19 @@ check("stations numbered 1..N", [st["n"] for st in d.stations] == list(range(1, 
 check("every station names a principle and an area", all(st["shows"] in WP.by_id() and st["group"] for st in d.stations))
 lines, probs = COV.walk_coverage()
 check("walk coverage: every principle has a station, every station a principle, every bar placed", not probs, probs[:5])
+# danger: a station of walk_stage.json whose rect or number is not the map's gets its label (and its capture) at the wrong
+# cells, and a station that shows no bar new in the version is a label he walks to for nothing (walk_stage.py, 2026-12-11)
+import json as _json
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+_cfg = _json.load(open(os.path.join(ROOT, "design", "concepts", "FlowWorks", "version", "walk_stage.json"), encoding="utf-8"))
+_new = set(_json.load(open(os.path.join(ROOT, "design", "concepts", "FlowWorks", "version", "VERSION.json"), encoding="utf-8"))["bars_new"])
+_plan = {st["n"]: st for st in d.stations}
+_off = [s_["number"] for s_ in _cfg["stations"] if s_["number"] not in _plan or tuple(s_["rect"]) != tuple(_plan[s_["number"]]["rect"])]
+check("walk_stage.json: every station is a map station with the map's number and rect", not _off, _off[:5])
+_none = [s_["number"] for s_ in _cfg["stations"] if s_["number"] in _plan and not (_new & set(WP.by_id()[_plan[s_["number"]]["shows"]]["bars"]))]
+check("walk_stage.json: every station shows a bar new in the version", not _none, _none[:5])
+_missing = sorted(n for n, st_ in _plan.items() if (_new & set(WP.by_id()[st_["shows"]]["bars"])) and n not in {s_["number"] for s_ in _cfg["stations"]})
+check("walk_stage.json: every map station that shows a new bar is listed", not _missing, _missing[:5])
 
 # the big pit: one call per run digs exactly its squares; the halves match; the shapes he asked for are there
 cells = W.big_cells((14, 18))

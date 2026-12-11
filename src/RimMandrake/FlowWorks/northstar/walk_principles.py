@@ -13,7 +13,9 @@ bars (the locked bar ids it serves).
 
 # The Design Version whose locked bars this walk serves. A version locked later owes its new bars a principle and a station
 # before its walk build (stage pre_human); its builder then sets this to that version (review_map_coverage.walk_locked_bars).
-WALK_VERSION = "0.1.0"
+# 0.2.0 (2026-12-11): the stations of the tanks, fountains, network panel, pipes in a pit, pour, hidden bodies, works,
+# drawbridges and the fill order are the 0.2.0 additions; the older stations also carry the 0.2.0 bars they show.
+WALK_VERSION = "0.2.0"
 
 GROUPS = (
     ("holes", "Holes and how deep they read"),
@@ -23,23 +25,24 @@ GROUPS = (
     ("bridges", "Bridges"),
     ("fire", "Fire"),
     ("pipes", "Pipes, hoses and sprinklers"),
+    ("machines", "Tanks, fountains, the network and the works"),
 )
 
 PRINCIPLES = (
     dict(id="depth_reads", group="holes", title="How deep a dry hole is reads from its walls",
          do="Look along the six dry holes, from 0.5 m to 8 m.",
          see="Each deeper hole shows a taller wall face. The colonist in each stands lower, more hidden by the near edge.",
-         bars=("inv_dig_depth", "pit_reads_as_hole", "canal_reads_as_dug", "pawn_height_follows_depth", "inv_looks")),
+         bars=("inv_dig_depth", "pit_reads_as_hole", "canal_reads_as_dug", "pawn_height_follows_depth", "inv_looks", "pit_depth_reads_beside_pawn")),
     dict(id="complex_pit", group="holes", title="In one very large pit, every shape and which floor is higher reads from the drawing alone",
          do="Look at the large pit. West of the wall of ground in its middle it is dry; east of it the same shapes hold water.",
          see="Steps, an island, a peninsula, a pillar, an inner pit, a notch, a diagonal edge, inside and outside corners and "
              "a narrow ridge, each readable; a higher floor always reads higher. In the east half the water covers the deep "
              "floors and leaves the high floors dry, at one level.",
-         bars=("pit_reads_as_hole", "canal_reads_as_dug", "one_still_surface", "fill_level_legible", "inv_looks")),
+         bars=("pit_reads_as_hole", "canal_reads_as_dug", "one_still_surface", "fill_level_legible", "inv_looks", "pit_depth_reads_beside_pawn")),
     dict(id="dig_yourself", group="holes", title="You dig a hole yourself, and digging takes hours",
-         do="Select Dig canal in the Architect menu (FlowWorks) and mark the three squares east of the colonist. Unpause.",
+         do="Open Architect > Orders, select Dig / Fill (Dig +0.5 m) and mark the three squares east of the colonist. Unpause.",
          see="The colonist walks over and digs. Each square takes some hours and opens into a dug channel.",
-         bars=("inv_dig_depth",)),
+         bars=("inv_dig_depth", "dig_fill_repair_in_one_place")),
     dict(id="water_depth", group="water", title="How deep the water is reads at a glance",
          do="Look along the row from 0.2 m to 5 m of water, and the dry hole at its end. Mouse over a square to read its depth.",
          see="Deeper water reads deeper, and the mouse-over depth is the depth on the sign.",
@@ -69,8 +72,9 @@ PRINCIPLES = (
          bars=("slime_holds_the_crossing", "inv_slime")),
     dict(id="sluice_holds", group="gates", title="A shut sluice holds water on one side; open, it lets the water through",
          do="Look at the two shut sluices (water on one side only) and the open one. Then open a shut one and unpause.",
-         see="Shut or open reads at a glance. A shut gate keeps the far side dry; opened, the water runs through.",
-         bars=("sluice_drains_on_command", "inv_doors")),
+         see="Shut or open reads at a glance. A shut gate keeps the far side dry, and the water on the wet side reaches the gate's "
+             "panel with no bare dirt between; opened, the water runs through.",
+         bars=("sluice_drains_on_command", "inv_doors", "water_reaches_shut_sluice_face")),
     dict(id="grate_passes", group="gates", title="A grate gate always lets water through",
          do="Look at the two grate gates, east-west and north-south.",
          see="The water stands at one level on both sides of each grate.",
@@ -78,7 +82,7 @@ PRINCIPLES = (
     dict(id="moat", group="gates", title="The moat: a colonist swims under a raised drawbridge, and the sluice drains it",
          do="Select the shut sluice at the south end of the moat and open it. Unpause.",
          see="The swimmer tires in the deep moat. The moat drains fast into the drain pit, and she ends standing on its floor.",
-         bars=("moat_drains_and_burns", "inv_bridges", "inv_swim", "inv_doors")),
+         bars=("moat_drains_and_burns", "inv_bridges", "inv_swim", "inv_doors", "drawbridge_clean_shores_and_looks")),
     dict(id="ladders", group="pits", title="A wall ladder hangs on its wall, lowered or raised",
          do="Look at the four pits. In each, one wall ladder is lowered and the one on the opposite wall is raised.",
          see="Each ladder hangs on the wall it faces, in all four directions, and lowered reads apart from raised.",
@@ -124,12 +128,13 @@ PRINCIPLES = (
          bars=("inv_bridges",)),
     dict(id="bridge_looks", group="bridges", title="The steel bridge in each of the four looks",
          do="Look at the steel bridge in the Scrapper, Industrial, Modern and Futuristic looks, east-west and north-south.",
-         see="Four looks that read apart, each a steel bridge.",
-         bars=("inv_looks", "inv_bridges")),
+         see="Four looks that read apart, each a steel bridge; the cables are thinner on Scrapper and Industrial, finest and web-like "
+             "on Futuristic, Modern as before.",
+         bars=("inv_looks", "inv_bridges", "steel_bridge_pawn_planted")),
     dict(id="walk_under_bridge", group="bridges", title="A colonist walks along a pit under a bridge while another crosses over it",
          do="Order the colonist in the pit to its north end, and the colonist on the west anchor to the east anchor. Unpause.",
-         see="One walks under the deck, the other over it, at the same time.",
-         bars=("hung_bridge_spans", "inv_bridges")),
+         see="One walks under the deck, the other over it, at the same time; the one crossing stands on the deck with her feet on it.",
+         bars=("hung_bridge_spans", "inv_bridges", "steel_bridge_pawn_planted")),
     dict(id="tar_fire", group="fire", title="A colonist lights tar under a steel bridge, and the tar burns where it lies",
          do="Select the colonist, right-click a tar square south of the bridge and choose Toss a flame here. Unpause.",
          see="She walks to the edge and tosses the flame; the tar catches and the fire runs under the steel deck; the steel "
@@ -141,12 +146,68 @@ PRINCIPLES = (
          bars=("inv_sprinklers", "inv_looks", "inv_liquid_net")),
     dict(id="hose", group="pipes", title="A hose reads as a thick hose that plumps when water flows",
          do="Look at the hose from the pump to the tank, beside the pipe that feeds the pump.",
-         see="The hose is thicker than a power line, with fittings at the reel, and plump while water flows.",
-         bars=("hose_reads_as_hose", "inv_hoses")),
+         see="The hose is thicker than a power line, with fittings at the reel, and plump while water flows; the reel's feed pipe is "
+             "hidden under its base.",
+         bars=("hose_reads_as_hose", "inv_hoses", "deployed_reel_hides_feed")),
     dict(id="geyser_tub", group="water", title="A pit dug on a geyser and filled over the vent is a hot tub",
          do="Mouse over the water of the pit round the geyser.",
          see="The vent bubbles under the water, and the mouse-over reads Hot Tub.",
          bars=("inv_geyser_tub",)),
+    dict(id="fill_yourself", group="holes", title="You fill a hole yourself from the one Dig / Fill control",
+         do="Open Architect > Orders, select Dig / Fill, choose Fill in 0.5 m or Restore ground, and mark the squares of the pit. Unpause.",
+         see="The control shows the cut and its work before you order it. The colonist fills the pit a step at a time.",
+         bars=("dig_fill_repair_in_one_place",)),
+    dict(id="tank_gauges", group="machines", title="A tank shows how full it is and its liquid on its own side",
+         do="Look at the four tanks: empty, half full of water, full of water, half full of tar.",
+         see="The side of each tank shows its fill and the liquid's colour. The picture changes from empty to half to full, and "
+             "tar reads dark beside water.",
+         bars=("tank_side_shows_fill_and_liquid",)),
+    dict(id="fountains", group="machines", title="A powered fountain jets its liquid, catches it, and the fall can return to the network",
+         do="Unpause for a moment and watch the three fountains. Select one to read its supply and its maximum head.",
+         see="Each jet rises with its supply and never above the maximum head. Each basin catches the fall and spills through its "
+             "V notch; what falls outside runs into the ditch, and the intake and pump beside the ditch bring it back to the tank.",
+         bars=("fountain_runs_and_returns",)),
+    dict(id="fountain_liquids", group="machines", title="A fountain's liquid reads by how it moves",
+         do="Unpause for a moment and watch the four fountains.",
+         see="Water runs clear, chemfuel runs thinner and lighter, green slime falls in clumps and tar oozes in ropes and drops.",
+         bars=("fountain_liquid_reads_by_motion",)),
+    dict(id="network_panel", group="machines", title="A central monitor opens the network panel, and each outlet gives only its chosen liquid",
+         do="Select the central monitor, or a tank, and open the network panel. Read each liquid's stock and each end's chosen liquid.",
+         see="The panel opens only because the monitor stands on the network. It lists the water and the chemfuel in their own "
+             "tanks, what flows, and every end's chosen liquid; you can change an end's choice there.",
+         bars=("monitor_opens_network_panel", "set_liquid_per_tank_and_outlet")),
+    dict(id="pipe_in_pit", group="machines", title="A pipe laid across a dug pit follows the ground and keeps carrying liquid",
+         do="Look at the pipe where it crosses the pit. Unpause for a while: the far tank gains water.",
+         see="The pipe runs down the near wall, along the floor and up the far wall, and the far tank still fills.",
+         bars=("pipe_follows_pit_floor_and_wall",)),
+    dict(id="buried_pipe", group="machines", title="A buried pipe shows in a cut deeper than it lies and keeps carrying liquid",
+         do="Look at the three buried pipe squares: the two outside the cut and the one in it. Unpause for a while.",
+         see="The buried pipe in the deep cut shows and the other two stay hidden; the far tank still fills.",
+         bars=("buried_pipe_shows_and_exposes",)),
+    dict(id="pour", group="machines", title="A poured liquid bulges and spreads, each liquid at its own pace",
+         do="Unpause and watch the two pours spread. Mouse over a wet square.",
+         see="Water spreads quick, thin and clear; tar spreads slow, thick and dark. The mouse-over says how wet the square is, "
+             "where the liquid came from and what the plants there drank.",
+         bars=("pour_spreads_inspect_tells",)),
+    dict(id="hidden_bodies", group="machines", title="A body hidden under tar shows a still sign, and a living colonist under it shows its own",
+         do="Look at the tar pit and the water pit beside it.",
+         see="Each body under the tar shows a still sign, a person's and an animal's alike; the living colonist under the tar "
+             "shows a different sign; the body in clear water needs no sign.",
+         bars=("hidden_body_shows_still_sign",)),
+    dict(id="works_grades", group="machines", title="Each work stands on its own footprint, wrecked, kludged and refurbished",
+         do="Look along the rows. Mouse over a repaired work: its name reads Refurbished.",
+         see="The pumping station and the detox works keep one footprint through the three grades and read as industrial machines.",
+         bars=("works_on_approved_footprints",)),
+    dict(id="works_turned", group="machines", title="A work turned each way shows its ports in the right places",
+         do="Look at the four turns of the desalination plant and of the tar refinery.",
+         see="Each turn keeps the footprint, and the four ports sit at the middle of the four sides.",
+         bars=("works_on_approved_footprints",)),
+    dict(id="drawbridge_looks", group="machines", title="A drawbridge stands clean on its shore floor, in the look chosen",
+         do="Look at the shores, pegs and winch of each of the five drawbridges, lowered across the pit.",
+         see="No bare footing, pad, gate leaves or loose planks show; the pegs and winch read as fixed to the floor. The "
+             "timber bridge has its own look and the steel bridge shows each of its four.",
+         bars=("drawbridge_clean_shores_and_looks",)),
+
 )
 
 # Locked bars that no walk station decides, each with why (a look or one act cannot judge it on this map).
@@ -169,6 +230,14 @@ NOT_ON_THE_WALK = {
     "inv_quarry": "a dig find is random; one dig need not show one",
     "inv_settings": "the Mod Settings screen, not the map",
     "inv_liquid_coating": "not built in this version (record.json: impl absent)",
+    "pool_intake_feeds_pump": "the pool's fall and the stop reason are litres over many pump cycles a tester reads (the pool-intake scene decides it)",
+    "bigger_pump_serves_more": "outlets kept fed under load over many pump cycles, a count a tester reads (the pumping-station scene decides it)",
+    "canal_film_crops_drink": "ground wetting and crops drinking over days, not a look at one moment",
+    "swale_soaks_and_enriches": "soil turning fertile over days, not a look at one moment",
+    "rain_fills_open_moat_and_tank": "forced heavy rain over many hours and a litre ledger a tester reads (the rain scene decides it)",
+    "feature_switches_plain_by_conditions": "the Mod Settings screen and mechanics acting by their conditions, not the map",
+    "mod_named_earth_and_water": "the mod list and the head of Mod Settings, not the map",
+    "raiders_find_their_own_way": "needs raiders; the walk map holds no hostile",
 }
 
 

@@ -1,4 +1,4 @@
-# FlowWorks 0.1.0: what the walk map must show, and where the old stations went
+# FlowWorks walk map: what it must show (0.1.0, and the 0.2.0 additions), and where the old stations went
 
 Item: `RIMMANDRAKE_REBUILD_FLOWWORKS_WALK_MAP_OLD_CODED_AND_STRANGE`. His words at the end of his walk, 2026-11-25 6:50 PM PST:
 *"Please work to significantly enhance this test map to expose as many explicit testing principles as FlowWorks really
@@ -13,7 +13,7 @@ one act in the game. Each principle is one line: what he does at the station, an
 listed principle, each locked bar is served or listed below as not on the walk, no sign carries a code name, and this page
 names every principle id).
 
-The map has 84 stations in seven areas, one subject each, so he walks one subject at a time. Every station has a sign book
+The map has 97 stations in eight areas, one subject each, so he walks one subject at a time. Every station has a sign book
 that says in plain words what the station shows (LOOK) and what to do there (DO).
 
 ## The areas on the 250 x 250 map
@@ -27,6 +27,9 @@ that says in plain words what the station shows (LOOK) and what to do there (DO)
 | Bridges | (14-93, 139-186), north-west | 48-78 |
 | Pipes, hoses and sprinklers | (100-131, 138-161), north | 79-83 |
 | Fire | (205-219, 205-219), north-east, 15 squares clear of anything that burns | 84 |
+| Tanks, fountains, the network and the works (0.2.0) | (140-237, 60-166), east | 87-97 |
+
+The 0.2.0 stations 85 and 86 stand where the older areas have room: 85 (the ladder against weight) in Pits and 86 (fill a hole yourself) in Holes. Their staging is the scene library's own staging of the same bar (`concept_scenes.py`), less its readings.
 
 ## The principles
 
@@ -34,9 +37,10 @@ that says in plain words what the station shows (LOOK) and what to do there (DO)
 
 | principle | what he does | what he must see | stations | locked bars |
 |---|---|---|---|---|
-| `depth_reads` How deep a dry hole is reads from its walls | Look along the six dry holes, from 0.5 m to 8 m. | Each deeper hole shows a taller wall face. The colonist in each stands lower, more hidden by the near edge. | 2, 3, 4, 5, 6, 7 | `inv_dig_depth`, `pit_reads_as_hole`, `canal_reads_as_dug`, `pawn_height_follows_depth`, `inv_looks` |
-| `complex_pit` In one very large pit, every shape and which floor is higher reads from the drawing alone | Look at the large pit. West of the wall of ground in its middle it is dry; east of it the same shapes hold water. | Steps, an island, a peninsula, a pillar, an inner pit, a notch, a diagonal edge, inside and outside corners and a narrow ridge, each readable; a higher floor always reads higher. In the east half the water covers the deep floors and leaves the high floors dry, at one level. | 1 | `pit_reads_as_hole`, `canal_reads_as_dug`, `one_still_surface`, `fill_level_legible`, `inv_looks` |
-| `dig_yourself` You dig a hole yourself, and digging takes hours | Select Dig canal in the Architect menu (FlowWorks) and mark the three squares east of the colonist. Unpause. | The colonist walks over and digs. Each square takes some hours and opens into a dug channel. | 8 | `inv_dig_depth` |
+| `depth_reads` How deep a dry hole is reads from its walls | Look along the six dry holes, from 0.5 m to 8 m. | Each deeper hole shows a taller wall face. The colonist in each stands lower, more hidden by the near edge. | 2, 3, 4, 5, 6, 7 | `inv_dig_depth`, `pit_reads_as_hole`, `canal_reads_as_dug`, `pawn_height_follows_depth`, `inv_looks`, `pit_depth_reads_beside_pawn` |
+| `complex_pit` In one very large pit, every shape and which floor is higher reads from the drawing alone | Look at the large pit. West of the wall of ground in its middle it is dry; east of it the same shapes hold water. | Steps, an island, a peninsula, a pillar, an inner pit, a notch, a diagonal edge, inside and outside corners and a narrow ridge, each readable; a higher floor always reads higher. In the east half the water covers the deep floors and leaves the high floors dry, at one level. | 1 | `pit_reads_as_hole`, `canal_reads_as_dug`, `one_still_surface`, `fill_level_legible`, `inv_looks`, `pit_depth_reads_beside_pawn` |
+| `dig_yourself` You dig a hole yourself, and digging takes hours | Open Architect > Orders, select Dig / Fill (Dig +0.5 m) and mark the three squares east of the colonist. Unpause. | The colonist walks over and digs. Each square takes some hours and opens into a dug channel. | 8 | `inv_dig_depth`, `dig_fill_repair_in_one_place` |
+| `fill_yourself` You fill a hole yourself from the one Dig / Fill control | Open Architect > Orders, select Dig / Fill, choose Fill in 0.5 m or Restore ground, and mark the squares of the pit. Unpause. | The control shows the cut and its work before you order it. The colonist fills the pit a step at a time. | 86 | `dig_fill_repair_in_one_place` |
 
 ### Water and other liquids in holes
 
@@ -54,9 +58,9 @@ that says in plain words what the station shows (LOOK) and what to do there (DO)
 
 | principle | what he does | what he must see | stations | locked bars |
 |---|---|---|---|---|
-| `sluice_holds` A shut sluice holds water on one side; open, it lets the water through | Look at the two shut sluices (water on one side only) and the open one. Then open a shut one and unpause. | Shut or open reads at a glance. A shut gate keeps the far side dry; opened, the water runs through. | 26, 27, 28 | `sluice_drains_on_command`, `inv_doors` |
+| `sluice_holds` A shut sluice holds water on one side; open, it lets the water through | Look at the two shut sluices (water on one side only) and the open one. Then open a shut one and unpause. | Shut or open reads at a glance. A shut gate keeps the far side dry, and the water on the wet side reaches the gate's panel with no bare dirt between; opened, the water runs through. | 26, 27, 28 | `sluice_drains_on_command`, `inv_doors`, `water_reaches_shut_sluice_face` |
 | `grate_passes` A grate gate always lets water through | Look at the two grate gates, east-west and north-south. | The water stands at one level on both sides of each grate. | 29, 30 | `sluice_drains_on_command`, `inv_doors` |
-| `moat` The moat: a colonist swims under a raised drawbridge, and the sluice drains it | Select the shut sluice at the south end of the moat and open it. Unpause. | The swimmer tires in the deep moat. The moat drains fast into the drain pit, and she ends standing on its floor. | 31 | `moat_drains_and_burns`, `inv_bridges`, `inv_swim`, `inv_doors` |
+| `moat` The moat: a colonist swims under a raised drawbridge, and the sluice drains it | Select the shut sluice at the south end of the moat and open it. Unpause. | The swimmer tires in the deep moat. The moat drains fast into the drain pit, and she ends standing on its floor. | 31 | `moat_drains_and_burns`, `inv_bridges`, `inv_swim`, `inv_doors`, `drawbridge_clean_shores_and_looks` |
 
 ### Pits: traps and the ways in and out
 
@@ -77,8 +81,8 @@ that says in plain words what the station shows (LOOK) and what to do there (DO)
 |---|---|---|---|---|
 | `bridge_kinds` Each bridge kind reads as what it is made of, laid east-west and north-south | Look at rope, timber, steel and heavy bridges, with and without railings, the two grated decks, and the same bridges laid north-south. | Each bridge reads as its material; a deck hangs between two anchors over a pit; railings show where they are on. | 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 68, 69, 70, 71, 72, 73 | `inv_bridges`, `hung_bridge_spans` |
 | `jetties` A jetty reaches out over a pit from one side | Look at the steel and heavy jetties, reaching east, north and south. | Each jetty is one deck rooted on the ground and ending over the pit, not two blocks stuck together. | 58, 59, 74, 75, 76, 77 | `inv_bridges` |
-| `bridge_looks` The steel bridge in each of the four looks | Look at the steel bridge in the Scrapper, Industrial, Modern and Futuristic looks, east-west and north-south. | Four looks that read apart, each a steel bridge. | 60, 61, 62, 63, 64, 65, 66, 67 | `inv_looks`, `inv_bridges` |
-| `walk_under_bridge` A colonist walks along a pit under a bridge while another crosses over it | Order the colonist in the pit to its north end, and the colonist on the west anchor to the east anchor. Unpause. | One walks under the deck, the other over it, at the same time. | 78 | `hung_bridge_spans`, `inv_bridges` |
+| `bridge_looks` The steel bridge in each of the four looks | Look at the steel bridge in the Scrapper, Industrial, Modern and Futuristic looks, east-west and north-south. | Four looks that read apart, each a steel bridge; the cables are thinner on Scrapper and Industrial, finest and web-like on Futuristic, Modern as before. | 60, 61, 62, 63, 64, 65, 66, 67 | `inv_looks`, `inv_bridges`, `steel_bridge_pawn_planted` |
+| `walk_under_bridge` A colonist walks along a pit under a bridge while another crosses over it | Order the colonist in the pit to its north end, and the colonist on the west anchor to the east anchor. Unpause. | One walks under the deck, the other over it, at the same time; the one crossing stands on the deck with her feet on it. | 78 | `hung_bridge_spans`, `inv_bridges`, `steel_bridge_pawn_planted` |
 
 ### Fire
 
@@ -91,7 +95,25 @@ that says in plain words what the station shows (LOOK) and what to do there (DO)
 | principle | what he does | what he must see | stations | locked bars |
 |---|---|---|---|---|
 | `sprinkler_looks` A sprinkler sprays from its pipe, in each of the four looks | Unpause for a moment. | Each head sprays. The tank, pipe, pump and head of each net share one look: Futuristic, Industrial, Modern, Scrapper. | 79, 80, 81, 82 | `inv_sprinklers`, `inv_looks`, `inv_liquid_net` |
-| `hose` A hose reads as a thick hose that plumps when water flows | Look at the hose from the pump to the tank, beside the pipe that feeds the pump. | The hose is thicker than a power line, with fittings at the reel, and plump while water flows. | 83 | `hose_reads_as_hose`, `inv_hoses` |
+| `hose` A hose reads as a thick hose that plumps when water flows | Look at the hose from the pump to the tank, beside the pipe that feeds the pump. | The hose is thicker than a power line, with fittings at the reel, and plump while water flows; the reel's feed pipe is hidden under its base. | 83 | `hose_reads_as_hose`, `inv_hoses`, `deployed_reel_hides_feed` |
+
+### Tanks, fountains, the network and the works (0.2.0)
+
+Stations 87-97 stand in the east. Each row's staging is the scene library's own staging of the bar it shows.
+
+| principle | what he does | what he must see | stations | locked bars |
+|---|---|---|---|---|
+| `tank_gauges` A tank shows how full it is and its liquid on its own side | Look at the four tanks: empty, half full of water, full of water, half full of tar. | The side of each tank shows its fill and the liquid's colour; tar reads dark beside water. | 87 | `tank_side_shows_fill_and_liquid` |
+| `network_panel` A central monitor opens the network panel, and each outlet gives only its chosen liquid | Select the central monitor, or a tank, and open the network panel. Read each liquid's stock and each end's chosen liquid. | The panel opens because the monitor stands on the network; it lists the water and the chemfuel in their own tanks and every end's chosen liquid. | 88 | `monitor_opens_network_panel`, `set_liquid_per_tank_and_outlet` |
+| `pour` A poured liquid bulges and spreads, each liquid at its own pace | Unpause and watch the two pours spread. Mouse over a wet square. | Water spreads quick, thin and clear; tar slow, thick and dark. The mouse-over says how wet, where the liquid came from and what the plants drank. | 89 | `pour_spreads_inspect_tells` |
+| `hidden_bodies` A body hidden under tar shows a still sign, and a living colonist under it shows its own | Look at the tar pit and the water pit beside it. | Each body under the tar shows a still sign, a person's and an animal's alike; the living colonist shows a different sign; the body in clear water needs none. | 90 | `hidden_body_shows_still_sign` |
+| `pipe_in_pit` A pipe laid across a dug pit follows the ground and keeps carrying liquid | Look at the pipe where it crosses the pit. Unpause for a while. | The pipe runs down the near wall, along the floor and up the far wall, and the far tank still fills. | 91 | `pipe_follows_pit_floor_and_wall` |
+| `buried_pipe` A buried pipe shows in a cut deeper than it lies and keeps carrying liquid | Look at the three buried pipe squares. Unpause for a while. | The buried pipe in the deep cut shows and the other two stay hidden; the far tank still fills. | 92 | `buried_pipe_shows_and_exposes` |
+| `fountains` A powered fountain jets its liquid, catches it, and the fall can return to the network | Unpause for a moment and watch the three fountains. Select one to read its supply and its maximum head. | Each jet rises with its supply and never above the maximum head; the basin spills through its V notch into the ditch and the intake and pump return the fall. | 93 | `fountain_runs_and_returns` |
+| `fountain_liquids` A fountain's liquid reads by how it moves | Unpause for a moment and watch the four fountains. | Water runs clear, chemfuel thinner and lighter, green slime falls in clumps, tar oozes in ropes and drops. | 94 | `fountain_liquid_reads_by_motion` |
+| `works_grades` Each work stands on its own footprint, wrecked, kludged and refurbished | Look along the rows. Mouse over a repaired work: its name reads Refurbished. | One footprint through the three grades, reading as an industrial machine. | 95 | `works_on_approved_footprints` |
+| `works_turned` A work turned each way shows its ports in the right places | Look at the four turns of the desalination plant and of the tar refinery. | Each turn keeps the footprint; the four ports sit at the middle of the four sides. | 96 | `works_on_approved_footprints` |
+| `drawbridge_looks` A drawbridge stands clean on its shore floor, in the look chosen | Look at the shores, pegs and winch of each of the five drawbridges. | No bare footing, pad, gate leaves or loose planks; the timber bridge has its own look and the steel bridge shows each of its four. | 97 | `drawbridge_clean_shores_and_looks` |
 
 ### Locked bars that no walk station decides
 
@@ -115,6 +137,14 @@ that says in plain words what the station shows (LOOK) and what to do there (DO)
 | `inv_quarry` | a dig find is random; one dig need not show one |
 | `inv_settings` | the Mod Settings screen, not the map |
 | `inv_liquid_coating` | not built in this version (record.json: impl absent) |
+| `pool_intake_feeds_pump` | the pool's fall and the stop reason are litres over many pump cycles a tester reads (the pool-intake scene decides it) |
+| `bigger_pump_serves_more` | outlets kept fed under load over many pump cycles, a count a tester reads (the pumping-station scene decides it) |
+| `canal_film_crops_drink` | ground wetting and crops drinking over days, not a look at one moment |
+| `swale_soaks_and_enriches` | soil turning fertile over days, not a look at one moment |
+| `rain_fills_open_moat_and_tank` | forced heavy rain over many hours and a litre ledger a tester reads (the rain scene decides it) |
+| `feature_switches_plain_by_conditions` | the Mod Settings screen and mechanics acting by their conditions, not the map |
+| `mod_named_earth_and_water` | the mod list and the head of Mod Settings, not the map |
+| `raiders_find_their_own_way` | needs raiders; the walk map holds no hostile |
 
 ## The old 79 stations, one by one
 

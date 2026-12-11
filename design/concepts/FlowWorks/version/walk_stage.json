@@ -1,0 +1,599 @@
+{
+  "mod": "FlowWorks",
+  "why": "Written 2026-12-11 for FlowWorks 0.2.0 at stage pre_human. The map is the 250 x 250 walk map of src/RimMandrake/FlowWorks/northstar/walk_map.py (97 stations, each with its own sign book; station numbers here are the map's). This file lists the stations that show a bar new in 0.2.0 (the older stations he passed in 0.1.0 and that no 0.2.0 bar touches are on the map and not listed). Rebuild: stage_walk_save.py copies the calm test site, runs the map builder under save_guard and saves FLOWWORKS_0.2.0_WALK_STAGED; the load step then reads it back. Station rects are the plan's (selftest_walk_map.py checks this file against it). Bars the map cannot show by a look are listed in walk_principles.NOT_ON_THE_WALK.",
+  "save": "FLOWWORKS_0.2.0_WALK_LABELLED",
+  "rebuild": {
+    "steps": [
+      {
+        "run": "src/RimMandrake/FlowWorks/northstar/stage_walk_save.py",
+        "args": [
+          "FLOWWORKS_0.2.0_WALK_STAGED",
+          "{out}/walk_map"
+        ]
+      },
+      {
+        "load": "FLOWWORKS_0.2.0_WALK_STAGED"
+      }
+    ],
+    "save_as": "FLOWWORKS_0.2.0_WALK_REBUILT"
+  },
+  "stations": [
+    {
+      "number": 1,
+      "name": "Very large pit, many shapes",
+      "rect": [
+        14,
+        15,
+        35,
+        35
+      ],
+      "bars": [
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "one_still_surface",
+        "fill_level_legible",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn"
+      ],
+      "look": "One very large pit split by a wall of ground: the west half dry, the east half with the same shapes holding water 3 m below the ground. Along the north, a long run of steps from 0.5 m to 4 m; below it floors of 1, 2, 3 and 6 m side by side; an island with a 1 m top in a 6 m moat; a pillar of ground; an inner pit 8 m deep; a peninsula of ground from the west rim; a 1 m ridge between two 6 m parts; an L-shaped 2 m shelf with inside and outside corners; a diagonal edge between 2 m and 6 m; and a notch cut into the south rim. The base floor is 4 m. Colonists stand on the island, the 4 m floor, the 6 m floor and the 2 m step in each half. For each shape, say which floor is higher from the picture alone, then mouse over to check.",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+    },
+    {
+      "number": 2,
+      "name": "Dry 0.5 m hole",
+      "rect": [
+        56,
+        18,
+        3,
+        3
+      ],
+      "bars": [
+        "inv_dig_depth",
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "pawn_height_follows_depth",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn"
+      ],
+      "look": "A dry 0.5 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+    },
+    {
+      "number": 3,
+      "name": "Dry 1 m hole",
+      "rect": [
+        61,
+        18,
+        3,
+        3
+      ],
+      "bars": [
+        "inv_dig_depth",
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "pawn_height_follows_depth",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn"
+      ],
+      "look": "A dry 1 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+    },
+    {
+      "number": 4,
+      "name": "Dry 1.5 m hole",
+      "rect": [
+        66,
+        18,
+        3,
+        3
+      ],
+      "bars": [
+        "inv_dig_depth",
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "pawn_height_follows_depth",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn"
+      ],
+      "look": "A dry 1.5 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+    },
+    {
+      "number": 5,
+      "name": "Dry 2 m hole",
+      "rect": [
+        71,
+        18,
+        3,
+        3
+      ],
+      "bars": [
+        "inv_dig_depth",
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "pawn_height_follows_depth",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn"
+      ],
+      "look": "A dry 2 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+    },
+    {
+      "number": 6,
+      "name": "Dry 4 m hole",
+      "rect": [
+        76,
+        18,
+        3,
+        3
+      ],
+      "bars": [
+        "inv_dig_depth",
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "pawn_height_follows_depth",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn"
+      ],
+      "look": "A dry 4 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+    },
+    {
+      "number": 7,
+      "name": "Dry 8 m hole",
+      "rect": [
+        81,
+        18,
+        3,
+        3
+      ],
+      "bars": [
+        "inv_dig_depth",
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "pawn_height_follows_depth",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn"
+      ],
+      "look": "A dry 8 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+    },
+    {
+      "number": 8,
+      "name": "Dig a hole yourself",
+      "rect": [
+        56,
+        26,
+        5,
+        3
+      ],
+      "bars": [
+        "inv_dig_depth",
+        "dig_fill_repair_in_one_place"
+      ],
+      "look": "A colonist on bare soil, with three squares of soil east of her to dig. Open Architect > Orders, select Dig / Fill (Dig +0.5 m), mark the three squares east of her, and unpause.",
+      "test_now": "NEW in 0.2.0: Dig, Fill and Repair now sit in one Architect > Orders button (Dig / Fill) that previews the cut before you order it."
+    },
+    {
+      "number": 26,
+      "name": "Sluice shut E-W",
+      "rect": [
+        14,
+        58,
+        5,
+        5
+      ],
+      "bars": [
+        "sluice_drains_on_command",
+        "inv_doors",
+        "water_reaches_shut_sluice_face"
+      ],
+      "look": "A shut sluice gate in a east-west canal: 1 m of water on its west side, reaching the gate's panel, the east side dry. Select it and open it, then unpause: the water runs east.",
+      "test_now": "NEW in 0.2.0: the water on the wet side now reaches the gate's panel; no bare dirt shows between."
+    },
+    {
+      "number": 27,
+      "name": "Sluice shut N-S",
+      "rect": [
+        21,
+        58,
+        5,
+        5
+      ],
+      "bars": [
+        "sluice_drains_on_command",
+        "inv_doors",
+        "water_reaches_shut_sluice_face"
+      ],
+      "look": "A shut sluice gate in a north-south canal: 1 m of water on its north side, reaching the gate's panel, the south side dry. Select it and open it, then unpause: the water runs south.",
+      "test_now": "NEW in 0.2.0: the water on the wet side now reaches the gate's panel; no bare dirt shows between."
+    },
+    {
+      "number": 28,
+      "name": "Sluice open",
+      "rect": [
+        28,
+        58,
+        5,
+        5
+      ],
+      "bars": [
+        "sluice_drains_on_command",
+        "inv_doors",
+        "water_reaches_shut_sluice_face"
+      ],
+      "look": "An open sluice gate in an east-west canal: water at one level on both sides. Compare it with the shut ones.",
+      "test_now": "NEW in 0.2.0: the water on the wet side now reaches the gate's panel; no bare dirt shows between."
+    },
+    {
+      "number": 31,
+      "name": "The moat",
+      "rect": [
+        56,
+        52,
+        12,
+        26
+      ],
+      "bars": [
+        "moat_drains_and_burns",
+        "inv_bridges",
+        "inv_swim",
+        "inv_doors",
+        "drawbridge_clean_shores_and_looks"
+      ],
+      "look": "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist swimming, and at its south end a shut sluice gate into a dry 8 m drain pit. Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands.",
+      "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
+    },
+    {
+      "number": 60,
+      "name": "Steel, Scrapper",
+      "rect": [
+        14,
+        159,
+        6,
+        3
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge with railings over a 4 m pit, in the Scrapper look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 61,
+      "name": "Steel, Industrial",
+      "rect": [
+        22,
+        159,
+        6,
+        3
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge with railings over a 4 m pit, in the Industrial look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 62,
+      "name": "Steel, Modern",
+      "rect": [
+        30,
+        159,
+        6,
+        3
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge with railings over a 4 m pit, in the Modern look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 63,
+      "name": "Steel, Futuristic",
+      "rect": [
+        38,
+        159,
+        6,
+        3
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge with railings over a 4 m pit, in the Futuristic look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 64,
+      "name": "N-S Scrapper",
+      "rect": [
+        52,
+        164,
+        3,
+        6
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge laid north-south over a 4 m pit, in the Scrapper look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 65,
+      "name": "N-S Industrial",
+      "rect": [
+        57,
+        164,
+        3,
+        6
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge laid north-south over a 4 m pit, in the Industrial look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 66,
+      "name": "N-S Modern",
+      "rect": [
+        62,
+        164,
+        3,
+        6
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge laid north-south over a 4 m pit, in the Modern look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 67,
+      "name": "N-S Futuristic",
+      "rect": [
+        67,
+        164,
+        3,
+        6
+      ],
+      "bars": [
+        "inv_looks",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge laid north-south over a 4 m pit, in the Futuristic look. Compare the four looks.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 78,
+      "name": "Walk under and over a bridge",
+      "rect": [
+        85,
+        140,
+        8,
+        9
+      ],
+      "bars": [
+        "hung_bridge_spans",
+        "inv_bridges",
+        "steel_bridge_pawn_planted"
+      ],
+      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause.",
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+    },
+    {
+      "number": 83,
+      "name": "A hose beside a pipe",
+      "rect": [
+        100,
+        150,
+        21,
+        11
+      ],
+      "bars": [
+        "hose_reads_as_hose",
+        "inv_hoses",
+        "deployed_reel_hides_feed"
+      ],
+      "look": "A powered pump draws from the pool beside it; a pipe runs west to a full tank, and a hose runs from its reel to a tank on the east. Compare the hose with the pipe: thicker, with fittings at the reel, plump while water flows.",
+      "test_now": "NEW in 0.2.0: a deployed hose's reel now hides its feed pipe under its base."
+    },
+    {
+      "number": 86,
+      "name": "Fill a hole yourself",
+      "rect": [
+        56,
+        34,
+        5,
+        4
+      ],
+      "bars": [
+        "dig_fill_repair_in_one_place"
+      ],
+      "look": "A 2 m pit, 3 squares across, and a colonist beside it. Open Architect > Orders, select Dig / Fill, choose Fill in 0.5 m (or Restore ground), mark the pit's squares and unpause.",
+      "test_now": "NEW in 0.2.0: Dig, Fill and Repair now sit in one Architect > Orders button (Dig / Fill) that previews the cut before you order it."
+    },
+    {
+      "number": 87,
+      "name": "Tank gauges",
+      "rect": [
+        140,
+        60,
+        14,
+        3
+      ],
+      "bars": [
+        "tank_side_shows_fill_and_liquid"
+      ],
+      "look": "Four tanks in a row, west to east: empty, half full of water, full of water, half full of tar. Look at the side of each tank: how full it is, and the colour of its liquid.",
+      "test_now": "NEW in 0.2.0: a tank now shows its fill and its liquid's colour on its own side."
+    },
+    {
+      "number": 88,
+      "name": "Network panel",
+      "rect": [
+        140,
+        70,
+        14,
+        4
+      ],
+      "bars": [
+        "monitor_opens_network_panel",
+        "set_liquid_per_tank_and_outlet"
+      ],
+      "look": "A water tank and a chemfuel tank joined by one pipe; on the pipe a fountain, a sprinkler head and a central monitor. Select the central monitor (or a tank) and open the network panel: read the stock of each liquid and each end's chosen liquid.",
+      "test_now": "NEW in 0.2.0: a central monitor on the network now opens one panel of every liquid's stock, flows and each end's choice; each tank and each outlet is now set to a liquid; an outlet never gives one you did not choose."
+    },
+    {
+      "number": 89,
+      "name": "Two pours",
+      "rect": [
+        140,
+        80,
+        20,
+        11
+      ],
+      "bars": [
+        "pour_spreads_inspect_tells"
+      ],
+      "look": "Water poured on the left and tar on the right, just poured; a rice plant beside the water. Unpause and watch the two pours spread; mouse over a wet square.",
+      "test_now": "NEW in 0.2.0: a poured liquid now bulges and spreads at its own pace, and inspecting a wet square tells how wet, from where, and what plants drank."
+    },
+    {
+      "number": 90,
+      "name": "Bodies under tar",
+      "rect": [
+        140,
+        108,
+        16,
+        6
+      ],
+      "bars": [
+        "hidden_body_shows_still_sign"
+      ],
+      "look": "A pit with 2 m of tar holding a dead colonist, a dead muffalo and a living colonist; beside it a pit of clear water with a dead colonist. Look at the signs over the bodies in the tar and at the body in clear water.",
+      "test_now": "NEW in 0.2.0: a body under tar now shows a still sign, a living pawn its own sign."
+    },
+    {
+      "number": 91,
+      "name": "Pipe across a pit",
+      "rect": [
+        175,
+        61,
+        17,
+        6
+      ],
+      "bars": [
+        "pipe_follows_pit_floor_and_wall"
+      ],
+      "look": "A pumped pipe on the ground between two tanks, crossing a 1 m pit with a 2 m cut under the pipe. Look at the pipe in the pit. Unpause for a while: the far tank gains water.",
+      "test_now": "NEW in 0.2.0: a pipe across a dug pit now follows the wall and floor and keeps carrying liquid."
+    },
+    {
+      "number": 92,
+      "name": "Buried pipe in a cut",
+      "rect": [
+        175,
+        69,
+        17,
+        6
+      ],
+      "bars": [
+        "buried_pipe_shows_and_exposes"
+      ],
+      "look": "A pumped line between two tanks with three buried pipe squares in the middle, and a 1.5 m cut past the middle one. Look at the three buried squares: only the one in the cut shows. Unpause for a while: the far tank gains water.",
+      "test_now": "NEW in 0.2.0: a buried pipe now shows in a cut deeper than it lies and keeps carrying liquid."
+    },
+    {
+      "number": 93,
+      "name": "Three fountains",
+      "rect": [
+        175,
+        100,
+        16,
+        9
+      ],
+      "bars": [
+        "fountain_runs_and_returns"
+      ],
+      "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head.",
+      "test_now": "NEW in 0.2.0: a powered fountain now jets by its supply, never above its maximum head, and its fall can return through a ditch, intake and pump."
+    },
+    {
+      "number": 94,
+      "name": "Four fountain liquids",
+      "rect": [
+        175,
+        112,
+        19,
+        9
+      ],
+      "bars": [
+        "fountain_liquid_reads_by_motion"
+      ],
+      "look": "Four fountains, each fed by its own tank: water, chemfuel (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves.",
+      "test_now": "NEW in 0.2.0: a fountain's liquid now reads by its motion: clear water, thin chemfuel, clumped mucus, oozing tar."
+    },
+    {
+      "number": 95,
+      "name": "Works, three grades",
+      "rect": [
+        200,
+        100,
+        20,
+        12
+      ],
+      "bars": [
+        "works_on_approved_footprints"
+      ],
+      "look": "The pumping station (north row) and the detox works (south row), each wrecked, kludged and repaired, west to east. Compare each work with its other two grades, then mouse over a repaired one: its name reads Refurbished.",
+      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished."
+    },
+    {
+      "number": 96,
+      "name": "Works turned four ways",
+      "rect": [
+        200,
+        116,
+        29,
+        15
+      ],
+      "bars": [
+        "works_on_approved_footprints"
+      ],
+      "look": "The desalination plant (south row) and the tar refinery (north row) in each of four turns. Compare the four turns of each work: same footprint, ports on the middle of each side.",
+      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished."
+    },
+    {
+      "number": 97,
+      "name": "Five drawbridges",
+      "rect": [
+        215,
+        140,
+        12,
+        26
+      ],
+      "bars": [
+        "drawbridge_clean_shores_and_looks"
+      ],
+      "look": "Five drawbridges lowered over a 4 m trench, south to north: timber, then steel in the Scrapper, Industrial, Modern and Futuristic looks, on a pale floor. Look at each bridge's shores, pegs and winch: nothing bare or loose shows on the pale floor.",
+      "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
+    }
+  ]
+}
