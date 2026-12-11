@@ -164,6 +164,9 @@ A check holds a place inside a budget by its record: real catches per second of 
   roots and was repeatedly cut on the pinned pass. The offline fixture verifies that a landed repair can end that pin.
   A broad input selection alone does not promote a cut pass: unrelated factory traffic otherwise keeps retiring
   its saved progress. The cut check gets its ordinary full attempt on the pinned tip instead.
+  An unresolved alarm also keeps the fix-first route after a partial repair promotes the pass and clears `new_reds`;
+  an alarm already classified red on main does not promote the pass. On 2026-12-10 a declaration repair promoted the
+  live pass while the build-match alarm remained, and the later build-match fixture repair still needed this route.
 - **tip_check_ejects_a_break.** Design 0.2.0, part 1 (`design/specs/2026-12-09-pointer-ejects-a-break/design.md`). A
   new red (red on the tip, red again alone, not red on main before, green at the pointer's own commit) has its break
   searched: the first commit of the check's suspects in `pointer..tip` at which the check reads red, its parent green

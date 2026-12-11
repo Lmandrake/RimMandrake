@@ -795,7 +795,8 @@ def _revert_is_green(top, revert, tip, tests, tip_rows, allowed, say):
 def _read_fix_first(top, state, tip, newest, say):
     """Read the newest tip first for selected held reds, or cut checks whose own file changed.
     -> the held checks that read green there. Broad input traffic alone leaves a cut pass pinned."""
-    reds = set(state.get("new_reds") or {})
+    # A partial fix can promote a pass and clear new_reds before the other alarmed checks run again.
+    reds = set(state.get("new_reds") or {}) | (set(state.get("alarmed") or {}) - set(state.get("reds_on_main") or {}))
     cut = set(state.get("deadline_cut") or ())
     green = set()
     if not (reds or cut) or not tip or tip == newest:
@@ -899,7 +900,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     fresh = set()
-    if tip != newest and pointer and (state.get("new_reds") or state.get("deadline_cut")):
+    if tip != newest and pointer and (state.get("new_reds") or state.get("alarmed") or state.get("deadline_cut")):
         # tip_check_reads_a_landed_fix_first: a later commit touches a held red or cut check; read the newest tip first
         try:
             fresh = _read_fix_first(top, state, tip, newest, say)

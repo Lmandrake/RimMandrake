@@ -1286,6 +1286,29 @@ def t_tip_check_reads_a_landed_fix_first():
     ok(r5["tip"] == pinned and VP.sha(ROOT) == pinned and not r5.get("fix_read_first"),
        "a cut pass keeps its progress through unrelated broad-input traffic: %s %s" % (r5, out5[-400:]))
 
+    # Promoting a partly repaired pass clears new_reds, but its unresolved alarms must still read later fixes first.
+    for red_on_main in (False, True):
+        fresh_root()
+        clone = _checks_fixture(["a", "b", "c"])
+        base = VP.sha(ROOT)
+        land_files(clone, {"a.txt": "bad", "b.txt": "bad", "c.txt": "c2"}, "two old reds")
+        pinned = land_b(clone, "good", "b repaired and pass promoted")
+        write(os.path.join(ROOT, "tip-check", "state.json"), json.dumps({
+            "base": base, "tip": pinned, "finished": False, "done": ["check_b.py"],
+            "green_at": ["check_b.py"], "new_reds": {},
+            "alarmed": {"check_a.py": TC.fix_item("check_a.py")},
+            "reds_on_main": {"check_a.py": "known red"} if red_on_main else {}}))
+        fixed = land(clone, "good", "a repaired after the earlier promotion")
+        with mock.patch.object(TC.TB, "fit", side_effect=one):
+            r6, out6 = run_tip(clone, [])
+        if red_on_main:
+            ok(r6["tip"] == pinned and not r6.get("fix_read_first"),
+               "an alarm classified red on main does not promote the pinned pass: %s" % r6)
+        else:
+            ok(r6.get("fix_read_first") == ["check_a.py"] and VP.sha(ROOT) == fixed,
+               "an unresolved alarm reads its landed fix even after new_reds was cleared: %s %s"
+               % (r6, out6[-400:]))
+
 
 # ---- tip_check_ejects_a_break (design 0.2.0, part 1): the seven cases of the design's offline simulation ----------
 
