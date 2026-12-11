@@ -181,6 +181,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         if record['null_before_save']['state'] != 'PASS':
             raise RangeFault('SITE: ' + '; '.join(record['null_before_save']['interferers']))
         record['saved'] = confirmed_save(driver, record['save'])
+        record['null_before_first_scene'] = restore_range(driver, record['save'], spec['null_ticks'])
         for scene in spec['scenes']:
             if scene_name is not None and scene['name'] != scene_name:
                 continue
@@ -231,6 +232,8 @@ def record_reading(record, spec, current):
         why.append('no confirmed range save')
     if record.get('null', {}).get('state') != 'PASS' or record.get('null_before_save', {}).get('state') != 'PASS':
         why.append('no clean null run before staging and saving')
+    if record.get('null_before_first_scene', {}).get('state') != 'PASS':
+        why.append('no clean null after loading the staged range')
     if record.get('null_after_final_load', {}).get('state') != 'PASS':
         why.append('no clean null after loading the final range save')
     for scene in spec['scenes']:

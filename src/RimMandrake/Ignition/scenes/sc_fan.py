@@ -92,11 +92,11 @@ def _things():
         th[c + "_fan"] = dict(thing="RM_GasFan", at=(FAN_X, _mid(c)), rot=rot)
         th[c + "_puff"] = dict(thing="RM_IgnitionFixture_GasPuff_" + kind, at=(PUFF_X, _mid(c)))
         if powered:
-            # the cell is 1 x 2 (VanometricPowerCell size): it stands behind the fan on the corridor's two lower rows
-            # (repair 2026-12-03: at (FAN_X, mid + 1) its second cell took the divider wall's place)
-            th[c + "_cell"] = dict(thing="VanometricPowerCell", at=(FAN_X - 1, _mid(c) - 1))
+            # Center the two-cell generator between the divider walls. At mid - 1 the
+            # saved generator overlapped a divider, and reload minified all seven.
+            # The generator transmits power to the adjacent conduit beneath the fan.
+            th[c + "_cell"] = dict(thing="VanometricPowerCell", at=(FAN_X - 1, _mid(c)))
             th[c + "_wire_fan"] = dict(thing="PowerConduit", at=(FAN_X, _mid(c)))
-            th[c + "_wire_cell"] = dict(thing="PowerConduit", at=(FAN_X - 1, _mid(c)))
     for (x, z) in sorted(walls):
         th["w_%d_%d" % (x, z)] = dict(thing="Wall", at=(x, z), stuff="BlocksGranite")
     th["wind"] = dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(23, 30))

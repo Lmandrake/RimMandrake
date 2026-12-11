@@ -195,6 +195,20 @@ class RangeTests(unittest.TestCase):
 
 
 class SceneEvidenceTests(unittest.TestCase):
+    def test_fan_generator_fits_its_corridor_after_reload(self):
+        import sc_fan
+
+        things = sc_fan._things()
+        walls = {tuple(spec['at']) for spec in things.values() if spec['thing'] == 'Wall'}
+        for name, (_, _, _, powered, _, _) in sc_fan.CORR.items():
+            if not powered:
+                self.assertNotIn(name + '_cell', things)
+                continue
+            x, z = things[name + '_cell']['at']
+            # A two-cell generator must fit either way around the center cell.
+            # Overlap with a divider displaced the generator when the game loaded the saved map.
+            self.assertTrue(all((x, row) not in walls for row in (z - 1, z, z + 1)), name)
+
     def test_fire_duty_observes_no_job_then_eating_while_fire_is_live(self):
         import common as K
         import sc_fire_sense as fire_sense
