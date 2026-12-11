@@ -44,3 +44,10 @@ strange_open: 0
 savegame: D:\ClaudeWork\rimmandrake\instances\b\Saves\FLOWWORKS_0.2.0_WALK_REBUILT_20261211_134023.rws
 exit_met: true
 ```
+
+## The program's reading of this record (Archmagi, 14:13 PST, `maturation.py next FlowWorks` at 1a05e0d9e7)
+- exit tests passing: order, version, hold, road_back_items, exit_met, build_match, unrun_run
+- refused only steward_confirms (none in the request): the Conductor's act.
+- in-game visit 5: exit met: 62 of 62 in-game checks PASS on checked sites; strange things all explained or filed; savegame D:\ClaudeWork\rimmandrake\instances\b\Saves\FLOWWORKS_0.2.0_WALK_REBUILT_20261211_134023.rws; PAUSED: sc_raid_finds_its_way; open bars: raiders_find_their_own_way.
+- Fresh read of the pipeline fix c62f6d746a: TEST GAP (the retry was not exercised through the real reconnect path), repaired by the reader in b5442b75ba; the read ends there.
+- ArchSmall left up on tier flowworks_list with the walk save loaded and paused; bridge released.
