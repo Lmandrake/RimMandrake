@@ -475,14 +475,21 @@ def exported_body_equality(paths: list[Path], fc: dict, ref_idx: int) -> dict:
     # interior pixels, so classify each pixel by its master neighbours.
     master_solid = plate & (ref[..., 3] == 255)
     interior = cv2.erode(master_solid.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
-    holes = interior & (amin < 255)
+    # Body only: the master-solid parts that reach the protect polygons. Wing art the wing polygon misses by 1-6 px
+    # (Sivvern north's tips, Strill north's claw, 2026-12-10) is a plate island and leaves with the wing. Erased means
+    # an alpha loss past RESID_LEVEL: 255 -> 252 (Sketto east, Bogwing east) is compositing, not a notch.
+    _, lab = cv2.connectedComponents(master_solid.astype(np.uint8), connectivity=8)
+    prot = FC.poly_mask(ref.shape[:2], fc.get("protect"))
+    body = np.isin(lab, np.unique(lab[prot & master_solid])) & (lab > 0)
+    lost = 255 - RESID_LEVEL
+    holes = interior & body & (amin < lost)
     try:
         env = _wing_envelopes(fc, ref.shape[:2], len(frames), ref)
     except SystemExit as exc:                               # pose count does not match the frame count
         return {"verdict": "UNMEASURED", "why": str(exc)}
     changed, excused, per = 0, 0, []
     for k, fr in enumerate(frames):
-        diff = ((fr != ref).any(-1) & region) | (holes & (fr[..., 3] < 255))
+        diff = ((fr != ref).any(-1) & region) | (holes & (fr[..., 3] < lost))
         exc = diff & (env[k] | env[ref_idx])
         bad = diff & ~exc
         per.append({"frame": k + 1, "changed_px": int(bad.sum()), "excused_px": int(exc.sum())})

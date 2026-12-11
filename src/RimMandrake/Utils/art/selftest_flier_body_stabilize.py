@@ -278,6 +278,56 @@ def t_a_body_notch_outside_the_near_wing_is_changed():
           eq["verdict"] == "CHANGED 9 px", str(eq))
 
 
+def _notch_case(edit):
+    """The 2e01fb92fc fixture (a body square under protect, a wing box away from it), frame 2 = edit(master)."""
+    import tempfile
+    from PIL import Image
+
+    master = np.zeros((N, N, 4), np.uint8)
+    master[60:80, 60:80] = (150, 100, 50, 255)
+    master[60:70, 15:25] = (230, 200, 40, 255)
+    fc = {"protect": [[[60, 60], [79, 60], [79, 79], [60, 79]]], "falloff": 0,
+          "wings": [{"poly": [[14, 59], [25, 59], [25, 70], [14, 70]], "hinge": [24, 64],
+                     "order": "over", "poses": [[0, 1.0], [0, 1.0]]}]}
+    master, edited = edit(master)
+    with tempfile.TemporaryDirectory() as td:
+        paths = [Path(td) / f"F_{i + 1}_east.png" for i in range(2)]
+        for path, frame in zip(paths, (master, edited)):
+            Image.fromarray(frame, "RGBA").save(path)
+        return S.exported_body_equality(paths, fc, 0)
+
+
+def t_wing_art_past_its_polygon_is_not_body():
+    """Sivvern north and Strill north, 2026-12-10: the master's wing tip or claw lies 1-6 px past the annotated wing
+    polygon, so it falls in the plate; when the wing moves the tip is gone (alpha 0). It is wing art, an island of the
+    plate that never touches the protected body, not an erased body pixel."""
+    def edit(m):
+        m[40:46, 6:14] = (230, 200, 40, 255)              # the tip: past the wing box's left edge, beside it
+        e = m.copy()
+        e[40:46, 6:14, 3] = 0
+        return m, e
+    eq = _notch_case(edit)
+    check("EXPORTED body: wing art past its polygon, gone in flight, is no body change", eq["verdict"] == "IDENTICAL",
+          str(eq)[:200])
+
+
+def t_alpha_wobble_in_the_body_is_not_erasure():
+    """Sketto east and Bogwing east, 2026-12-10: body pixels of alpha 255 in the master read 252-253 in another frame
+    (compositing), which the rule of 2e01fb92fc counted as erased. A drop within RESID_LEVEL is not erasure; a larger
+    one is."""
+    def wobble(level):
+        def edit(m):
+            e = m.copy()
+            e[70, 61:70, 3] = level
+            return m, e
+        return edit
+    eq = _notch_case(wobble(252))
+    check("EXPORTED body: alpha 255 -> 252 inside the body is no erasure", eq["verdict"] == "IDENTICAL", str(eq)[:200])
+    eq = _notch_case(wobble(200))
+    check("EXPORTED body: alpha 255 -> 200 inside the body is a change", eq["verdict"].startswith("CHANGED"),
+          str(eq)[:200])
+
+
 def t_a_near_wing_with_falloff_exclude_is_excused(B=None):
     """When a facing excludes lower body parts from the falloff distance map (`falloff_exclude`), a near ("over") wing
     swings further over those excluded body parts. `_wing_envelopes` must apply the same `falloff_exclude` so the body
@@ -398,6 +448,8 @@ def main() -> int:
     t_a_body_edit_beside_a_near_wing_is_changed(B)
     t_a_body_edit_in_transparent_wing_source_is_changed(B)
     t_a_body_notch_outside_the_near_wing_is_changed()
+    t_wing_art_past_its_polygon_is_not_body()
+    t_alpha_wobble_in_the_body_is_not_erasure()
     t_a_near_wing_with_falloff_exclude_is_excused(B)
     near_wing_cases(B)
     # Owner's line test: eye line and shoulder line must stay put on a static body and must SEE a bob and a turn.

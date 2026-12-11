@@ -120,9 +120,9 @@
    "frames": "8"
   },
   "RM_FireHawk": {
-   "tier": 2,
-   "item": "FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS",
-   "flipbook": "unannotated",
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
    "sets": [
     "FireHawk"
    ],
@@ -612,9 +612,9 @@
    "frames": ""
   },
   "RM_Zellik": {
-   "tier": 0,
-   "item": "",
-   "flipbook": "locked",
+   "tier": 2,
+   "item": "FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS",
+   "flipbook": "gate_fails",
    "sets": [
     "Zellik"
    ],
@@ -630,7 +630,7 @@
   },
   "RSW_Beldon": {
    "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
+   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
    "flipbook": "unannotated",
    "sets": [
     "Beldon",
@@ -721,17 +721,17 @@
   },
   "RSW_Convor": {
    "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
+   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
    "flipbook": "unannotated",
    "sets": [],
    "tex": "swanimals/Convor/Convor",
    "static": {
-    "g1": 0.605,
-    "g2": 0.785,
-    "g4": 0.598
+    "g1": 0.799,
+    "g2": 0.958,
+    "g4": 0.582
    },
    "static_fails": [],
-   "provenance": "donor-copy (cartoon)",
+   "provenance": "generated/ours",
    "frames": "4"
   },
   "RSW_Dactillion": {
@@ -818,32 +818,34 @@
   },
   "RSW_Neebray": {
    "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
+   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
    "flipbook": "unannotated",
    "sets": [],
    "tex": "swanimals/Neebray/Neebray",
    "static": {
-    "g1": 0.843,
-    "g2": 1.008,
-    "g4": 0.84
+    "g1": 0.868,
+    "g2": 1.072,
+    "g4": 0.891
    },
-   "static_fails": [],
-   "provenance": "donor-copy (cartoon)",
+   "static_fails": [
+    "G4 body width 0.890625 > 0.85"
+   ],
+   "provenance": "generated/ours",
    "frames": "4"
   },
   "RSW_PekoPeko": {
    "tier": 1,
-   "item": "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST",
-   "flipbook": "unannotated",
+   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
+   "flipbook": "gate_fails",
    "sets": [
     "PekoPeko_f",
     "PekoPeko_m"
    ],
    "tex": "RimStarWars/SWBestiary/PekoPeko/PekoPeko_m",
    "static": {
-    "g1": 0.717,
-    "g2": 0.557,
-    "g4": 0.48
+    "g1": 0.8,
+    "g2": 0.85,
+    "g4": 0.785
    },
    "static_fails": [],
    "provenance": "generated/ours",

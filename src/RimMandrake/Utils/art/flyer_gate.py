@@ -76,7 +76,11 @@ TIERS = {
     3: "RM_Skellick RM_Skiralim RM_Dwommo RM_FeverSwarm RSW_Porg".split(),
 }
 # def -> the item a row was split out to: it owns the row instead of its tier's item
-SPLIT_OUT = {"RM_Murrelith": "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING"}   # 1.6 AlternateGraphic: six coats, one prefix
+SPLIT_OUT = {"RM_Murrelith": "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING",   # 1.6 AlternateGraphic: six coats, one prefix
+             # owner-kept flight frames: FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST closed (645165a0b2) with this remainder;
+             # replacing kept art is his act, so the ask owns the rows (else audit --strict reads "owned by ..., done")
+             **dict.fromkeys(("RSW_Beldon", "RSW_Convor", "RSW_Neebray", "RSW_PekoPeko"),
+                             "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK")}
 TIER_ITEMS = {1: "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST", 2: "FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS",
               3: "FLYER_TIER_THREE_REBUILD_EASY_WINGS_ONLY", 4: "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING"}
 ITEM_LIVE = ("proposed", "doing", "built", "implemented", "blocked", "open", "ready")
