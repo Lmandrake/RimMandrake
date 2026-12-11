@@ -22,10 +22,10 @@
  },
  "hash": "06c46bcba8cee096",
  "last_attempt": {
-  "at": "2026-12-11T02:06:05Z",
+  "at": "2026-12-11T03:58:38Z",
   "cases": "no verdict: the check exited 1 and wrote no case results",
   "exit": 1,
-  "out": "good_one_kind_enough   expect pass   got pass   covered",
+  "out": "good_one_kind_enough   expect pass   got None   could not look: work router: pinned machine Archmagi is closed: Archmagi: class D start line: load 14.355 >= 0.79 x machine line 17.5",
   "results": []
  },
  "last_run": {
