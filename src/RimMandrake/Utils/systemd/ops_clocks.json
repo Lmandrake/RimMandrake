@@ -48,7 +48,8 @@
     "rm-clone-return": "rm-clone-return.timer",
     "rm-tip-check": "rm-tip-check.timer",
     "rm-publish-watchdog": "rm-publish-watchdog.timer",
-    "rm-status-mirror": "rm-status-mirror.timer"
+    "rm-status-mirror": "rm-status-mirror.timer",
+    "rm-troubleshooter-prod": "rm-troubleshooter-prod.timer"
   },
   "outside": {
     "rm-relentless": "the Relentless tick: retired by the owner 2026-11-13, unit masked (design/RimMandrake/retired_loops_2026-11-13.md)",

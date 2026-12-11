@@ -1,0 +1,9 @@
+[Unit]
+Description=Prod the Conductor window every 15 minutes that it is the Troubleshooter (troubleshooter_prod.py post)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+
+[Install]
+WantedBy=timers.target

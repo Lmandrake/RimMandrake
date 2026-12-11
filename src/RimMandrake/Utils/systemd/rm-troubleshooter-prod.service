@@ -1,0 +1,14 @@
+# The Troubleshooter's prod (src/RimMandrake/rimflow/troubleshooter_prod.py): while the card list of
+# infrastructure/agents/CONDUCTOR.md says "`troubleshooter.md`: ON", write the one pending record of the run-end wake
+# that tells the Conductor window it is the Troubleshooter. It lives outside the window, so a seat restart does not end
+# it; it posts nothing once the mode line no longer says ON.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-troubleshooter-prod --apply --enable
+[Unit]
+Description=RimMandrake Troubleshooter prod: one pending wake record for the Conductor window
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/troubleshooter_prod.py post
+# Hang guard on the unit: the run reads one file and writes one; a hung drive must not hold the timer.
+TimeoutStartSec=300s
