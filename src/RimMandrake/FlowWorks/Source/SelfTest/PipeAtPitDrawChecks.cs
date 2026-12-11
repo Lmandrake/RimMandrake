@@ -69,6 +69,9 @@ namespace RimMandrake.FlowWorks.SelfTest
 
         public static void Run(Action<string, Action> Case)
         {
+            Case("PipeAtPitDraw_station91_prints_to_section", PipeAtPitPrintHarness.PrintCrossing);
+            Case("PipeAtPitDraw_machine_riser_excluded_from_probe", PipeAtPitPrintHarness.MachineRiserProof);
+
             Case("PipeAtPitDraw_station91_cells_leave_the_atlas", () =>
             {
                 int n = 0;

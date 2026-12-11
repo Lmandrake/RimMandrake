@@ -129,25 +129,26 @@ namespace RimMandrake.FlowWorks.Machinery
 			if (!c.InBounds(map)) return "REFUSED: cell out of bounds";
 			RM_MapComponent_Excavation eng = map.GetComponent<RM_MapComponent_Excavation>();
 			int dug = eng != null ? eng.ExcavatedDepthAt(c) : 0;
-			bool hasSurf = SurfacePipeDef != null && c.GetFirstThing(map, SurfacePipeDef) != null;
-			bool hasBur = RM_BuriedPipe.Def != null && c.GetFirstThing(map, RM_BuriedPipe.Def) != null;
-			int bury = hasBur && !hasSurf ? RM_BuriedPipeMath.BuryNotches : 0;
+			Thing surface = SurfacePipeDef != null ? c.GetFirstThing(map, SurfacePipeDef) : null;
+			Thing buried = RM_BuriedPipe.Def != null ? c.GetFirstThing(map, RM_BuriedPipe.Def) : null;
+			Thing pipe = surface ?? buried;
+			int bury = buried != null && surface == null ? RM_BuriedPipeMath.BuryNotches : 0;
 			int height = HeightAt(map, c, bury);
 			float dark = RM_PipeAtPitMath.DarkenFactor(dug);
-			return "PIPEPIT present=" + ((hasSurf || hasBur) ? "True" : "False")
+			return "PIPEPIT present=" + (pipe != null ? "True" : "False")
 				+ " dug=" + dug + " height=" + height
 				+ " dark=" + dark.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
 				+ " on=" + (RM_MachinerySettings.pipeFollowsPitEnabled ? "True" : "False")
-				+ DrawnRead(map, c, hasSurf || hasBur);
+				+ DrawnRead(map, c, pipe);
 		}
 
-		private static string DrawnRead(Map map, IntVec3 c, bool present)
+		private static string DrawnRead(Map map, IntVec3 c, Thing pipe)
 		{
 			int strokes = 0, risers = 0, elbows = 0;
 			float runShade = 1f;
 			List<PipeStroke> st = null;
 			List<PipeFitting> fi = null;
-			bool drawn = present && CellPicture(map, c, out st, out fi);
+			bool drawn = pipe != null && !RM_LiquidJoins.RiserReplacesTile(pipe) && CellPicture(map, c, out st, out fi);
 			if (drawn)
 			{
 				foreach (PipeStroke s in st)

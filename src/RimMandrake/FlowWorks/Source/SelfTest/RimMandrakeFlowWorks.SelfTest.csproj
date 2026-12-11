@@ -131,6 +131,9 @@
     <Compile Include="..\Machinery\RM_PipeAtPitMath.cs" />
     <Compile Include="PipeAtPitChecks.cs" />
     <Compile Include="PipeAtPitDrawChecks.cs" />
+    <Compile Include="..\Machinery\RM_PipeAtPit.cs" />
+    <Compile Include="..\Machinery\RM_PipeAtPitDraw.cs" />
+    <Compile Include="PipeAtPitPrintHarness.cs" />
     <Compile Include="..\RM_DigControlsMath.cs" />
     <Compile Include="DigControlsChecks.cs" />
     <Compile Include="ModNameChecks.cs" />
