@@ -43,3 +43,12 @@ strange_open: 0
 savegame: D:\ClaudeWork\rimmandrake\instances\b\Saves\FLOWWORKS_WALK_V020_VISIT4_20261211.rws
 exit_met: true
 ```
+
+## The program's reading of this record (Archmagi, where the walk build is read)
+Read at 01:23 PST from a throwaway clone at origin/main 4ac59f5331 (`maturation.py next FlowWorks`):
+- exit tests passing: order, version, hold, road_back_items, exit_met, build_match, unrun_run
+- in-game visit 4: exit met: 62 of 62 in-game checks PASS on checked sites; savegame D:\ClaudeWork\rimmandrake\instances\b\Saves\FLOWWORKS_WALK_V020_VISIT4_20261211.rws; PAUSED: sc_raid_finds_its_way; open bars: raiders_find_their_own_way
+- refused only steward_confirms (none in the request): the Conductor's act.
+- On SteveDesktop the same command reads "the walk build is read on archmagi": not a fault of this record.
+- Fresh read of the WSLENV fix 72db3c8978: settings.json PASS; selftest TEST GAP repaired by the reader in 4ac59f5331 (the real `env b` output now checked).
+- Bridges released: Steve1 and ArchSmall FREE at 01:24 PST.

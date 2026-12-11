@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "0ab59cef39806e4336fba76b33edfe7fbb0347cd8a2f6db9992154e46f8c84d1",
+  "body_sha256": "08d6c2a6a68a9f7b364b0c9fef7013c865667c95cede640778231916e563ed83",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -60,7 +60,7 @@
    "HOLDER.run-1796932248": 3110,
    "HOLDER.run-1796960054": 2253,
    "HOLDER.run-1796968033": 2501,
-   "HOLDER.run-1796977593": 843,
+   "HOLDER.run-1796977593": 1504,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1463,11 +1463,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796968033",
-   "done": "visit 3 not-met lines were two pipeline defects, fixed test first in bca999f33e (lane self-site rows; a tier one install refuses read on the others); visit_3 row 48 re-read from its job run_00.json; HEAD build_match on Archmagi reads 62 of 62 count",
-   "next": "None by hand: when the verified pointer passes bca999f33e the tick reads exit met and the program completes the In-game card",
-   "ruled_out": "no mod fault in any line; dispatch clone old bytes are the verified-pointer overlay by design",
-   "ts": "2026-12-11T06:29:51Z"
+   "by": "HOLDER.run-1796977593",
+   "done": "visit 4: 38/38 checks PASS (3 by this run on Steve1); walk save FLOWWORKS_WALK_V020_VISIT4_20261211 on ArchSmall; record 72db3c8978; maturation.py next on Archmagi reads exit met 62/62",
+   "next": "Conductor reads visit_4/SUMMARY.md and advances FlowWorks to pre_human as steward",
+   "ruled_out": "no mod fault in visit 4; station 42 cover reading as ground is by design",
+   "ts": "2026-12-11T09:24:18Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1919,7 +1919,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2283,
+  "events": 2284,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8165,7 +8165,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-11T09:13:17Z",
+   "last": "2026-12-11T09:24:18Z",
    "lease": "run-1796977593",
    "released": false,
    "token": 84
