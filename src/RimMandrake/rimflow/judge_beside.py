@@ -3787,7 +3787,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             if retry_errors:
                 text += "\nCorrect these contract errors in your answer: " + json.dumps(retry_errors)
             if cycle:
-                text += LANE2_PREFIX + json.dumps(lane_one) + LANE2_SUFFIX
+                text += lane_two_text(lane_one, launch.get("cwd"), PACKET_MAX_CHARS - len(text))
             return text
 
         prompt = _render_prompt()
@@ -3820,6 +3820,27 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
         return run_look(root, request, judge_room, scope, "judge.md", bars, judge, test_table=table, prep_rec=prep,
                         calibration_status=RCON.status(kind), work_markers=["design/concepts/" + mod, commit],
                         **options)
+
+
+LANE1_ROOM_FILE = "lane1_rows.json"
+LANE1_SHORT_KEYS = ("id", "bars", "kind", "verdict")
+
+
+def lane_two_text(lane_one, room, room_left):
+    """The lane-2 part of a look prompt. Rows that fit in `room_left` characters go into the prompt whole. Rows that
+    do not fit are written whole to LANE1_ROOM_FILE in the judge's room; the prompt then keeps the id, bars, kind and
+    verdict of each row and names the file. Danger: a look whose lane-1 rows are long ends "look prompt is N
+    characters, over the size guard" after lane 1 is paid for, and the mod gets no verdict (WreckedMachines,
+    2026-12-11: 382,099 characters against 120,000, after 1,043,653 weighted tokens of lane 1)."""
+    whole = json.dumps(lane_one)
+    fixed = len(LANE2_PREFIX) + len(LANE2_SUFFIX)
+    if len(whole) + fixed <= room_left or not room or not os.path.isdir(room):
+        return LANE2_PREFIX + whole + LANE2_SUFFIX
+    with open(os.path.join(room, LANE1_ROOM_FILE), "w", encoding="utf-8") as fh:
+        json.dump(lane_one, fh, ensure_ascii=False, indent=1)
+    short = [{k: row.get(k) for k in LANE1_SHORT_KEYS} for row in lane_one if isinstance(row, dict)]
+    return (LANE2_PREFIX + json.dumps(short) + "\nThe rows above are shortened. The whole rows, with their cases and "
+            "detail, are in the file %s in your room. Read that file before you judge." % LANE1_ROOM_FILE + LANE2_SUFFIX)
 
 
 def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
