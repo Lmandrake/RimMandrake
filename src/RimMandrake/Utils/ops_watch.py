@@ -2689,10 +2689,38 @@ def blip_wait(runs, now, grace_min=BLIP_GRACE_MIN, day_fails=BLIP_DAY_FAILS):
         max(age, 0), fails, grace_min)
 
 
-def awaiting_retry(units, now, timers=None, runs_of=None, most=4):
+CANT_OPEN = re.compile(r"can't open file '(/[^']+?)/(src/[^']+)': \[Errno 2\]")
+
+
+def program_arriving(unit, run=None):
+    """-> why a failed unit's last start only lacked its script, which is here now or on its way, else None. A unit
+    enabled before the verified pointer holds its program fails "can't open file" until the pointer passes the commit
+    (rm-troubleshooter-prod 2026-12-11). A script that is absent and not held absent, or a pointer that does not guard
+    (it may never bring it), counts."""
+    cmd = ["journalctl", "--user", "-u", unit, "-n", "20", "-o", "cat", "--no-pager"]
+    try:
+        r = (run or subprocess.run)(cmd, capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode != 0:
+        return None
+    last = r.stdout[r.stdout.rfind("Starting ") + 1:]
+    hit = CANT_OPEN.search(last)
+    if not hit:
+        return None
+    root, rel = hit.groups()
+    if os.path.exists(os.path.join(root, rel)):
+        return "%s was not there at its last start and is now; its next timer run decides" % rel
+    import verified_pointer as VP
+    if rel in VP.held_absent(root, [rel])[0] and VP.guarding()[0]:
+        return "%s waits for the verified pointer; its next timer run after that decides" % rel
+    return None
+
+
+def awaiting_retry(units, now, timers=None, runs_of=None, most=4, arriving_of=None):
     """-> {unit: why} for the failed units whose same-named timer is armed (a next elapse on record: something will run
-    them again) and whose failure is a blip_wait blip. Timer rows are list-timers --all rows. No timer list, a timer with
-    no next elapse, a unit past the first `most` (bounds journalctl at most x 10 s), or an error: nothing is excused."""
+    them again) and whose failure is a blip_wait blip or a program_arriving one. Timer rows are list-timers --all rows. No timer list, a timer with
+    no next elapse, a unit past the first `most` (bounds journalctl at most x 20 s), or an error: nothing is excused."""
     if not units:
         return {}
     try:
@@ -2706,7 +2734,7 @@ def awaiting_retry(units, now, timers=None, runs_of=None, most=4):
         if n.rsplit(".", 1)[0] + ".timer" not in armed:
             continue
         try:
-            why = blip_wait((runs_of or journal_runs)(n), now)
+            why = (arriving_of or program_arriving)(n) or blip_wait((runs_of or journal_runs)(n), now)
         except Exception:  # noqa: BLE001  one unit's bad journal costs that unit its excuse, never the reading
             why = None
         if why:

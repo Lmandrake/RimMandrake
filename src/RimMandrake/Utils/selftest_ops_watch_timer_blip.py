@@ -144,5 +144,47 @@ try:
 finally:
     OW.systemctl_json, OW.one_shot_units, OW.journal_runs = _sj, _osu, _jr
 
+# -- a program not there yet is not a failed timer (rm-troubleshooter-prod 2026-12-11: enabled at 00:40 PST, its script
+# held absent by the verified pointer; both runs failed "can't open file" and the alarm rang) --
+import verified_pointer as VP  # noqa: E402
+
+root = Path(tempfile.mkdtemp(prefix="selftest_timer_arriving_"))
+(root / "src").mkdir()
+(root / "src" / "here.py").write_text("pass\n", encoding="utf-8")
+
+
+def said(name, before=""):
+    msg = "/usr/bin/python3: can't open file '%s/src/%s': [Errno 2] No such file or directory" % (root, name)
+    return lambda *a, **k: _R(0, before + "Starting x.service - x...\n" + msg + "\nx.service: Failed.\n")
+
+
+_ha, _gu = VP.held_absent, VP.guarding
+try:
+    VP.held_absent = lambda repo, paths: ({p for p in paths if p == "src/held.py"}, "abc")
+    VP.guarding = lambda *a, **k: (True, "guards")
+    check("arriving: a script the pointer still holds absent is waited for",
+          OW.program_arriving("x.service", run=said("held.py")) is not None)
+    check("arriving: a script that landed after the failed start is waited for",
+          OW.program_arriving("x.service", run=said("here.py")) is not None)
+    check("arriving: a script that is absent and not held (deleted) counts",
+          OW.program_arriving("x.service", run=said("gone.py")) is None)
+    stale = said("held.py")().stdout
+    check("arriving: only the last run's lines count",
+          OW.program_arriving("x.service", run=lambda *a, **k: _R(
+              0, stale + "Starting x.service - x...\nTraceback: boom\n")) is None)
+    VP.guarding = lambda *a, **k: (False, "the tip check stopped")
+    check("arriving: a pointer that does not guard may never bring the script: counts",
+          OW.program_arriving("x.service", run=said("held.py")) is None)
+    check("arriving: an unreadable journal counts",
+          OW.program_arriving("x.service", run=lambda *a, **k: _R(1, "")) is None)
+    VP.guarding = lambda *a, **k: (True, "guards")
+    w = OW.awaiting_retry(["rm-new.service"], NOW, timers=[{"unit": "rm-new.timer", "next": ARMED}],
+                          runs_of=lambda u: reap, arriving_of=lambda u: OW.program_arriving(u, run=said("held.py")))
+    check("arriving: a new unit with two failed runs and an armed timer waits", list(w) == ["rm-new.service"], w)
+    w = OW.awaiting_retry(["rm-new.service"], NOW, timers=[], runs_of=lambda u: reap, arriving_of=lambda u: "x")
+    check("arriving: with no timer armed nothing is excused", w == {}, w)
+finally:
+    VP.held_absent, VP.guarding = _ha, _gu
+
 print("%d failed" % len(FAILS) if FAILS else "ALL PASS")
 sys.exit(1 if FAILS else 0)
