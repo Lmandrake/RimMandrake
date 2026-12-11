@@ -39,6 +39,7 @@ os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "mstate")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ["RM_STAGE_LAND"] = "1"
+os.environ.pop("RM_PICKED_ACCOUNT", None)      # a detached run exports it; a launch here must read no live account
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 import maturation_autonomy as AUT     # noqa: E402
