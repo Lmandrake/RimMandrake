@@ -448,6 +448,25 @@ def t_the_walk_brief_names_each_asserted_check():
     return ok, (brief[-1500:], lines, line, show_rc, shown)
 
 
+def t_a_run_s_own_row_after_an_assertion_is_not_called_lapsed():
+    """FlowWorks, 2026-12-11 1:12 AM PST: `show` read 33 of 37 assertions LAPSED ("a change since") three minutes after
+    they were written. No change had touched them: visit 4's own PASS rows decided those checks, so the assertion row
+    was not the deciding row. That is a third answer, not a lapse."""
+    tr = Tree(stage="in_game", moves=(IN, OUT, BACK))           # visit 2 open
+    tr.assert_(checks=["sc_a", "sc_b"])
+    tr.visit_rows(2, {"sc_a": good_row("sc_a", tr.c1, at="2026-12-02T10:00:00-08:00")})
+    tr.commit("visit 2's driver ran sc_a itself")
+    s = CA.standing_all(tr.root, MOD)
+    names = {k: sorted(r.get("check") for r in s.get(k) or []) for k in ("standing", "lapsed", "superseded")}
+    said = []
+    CA.show(tr.root, MOD, out=said.append)
+    line = CA.count_line(tr.root, MOD)
+    ok = names == {"standing": ["sc_b"], "lapsed": [], "superseded": ["sc_a"]} and \
+        any(x.strip().startswith("RUN DECIDES in_game sc_a") and "PASS" in x for x in said) and \
+        not any("LAPSED" in x for x in said) and "1 decided by a run's own row" in (line or "")
+    return ok, (names, said, line)
+
+
 def main(argv=None):
     tests = (t_an_asserted_row_names_its_evidence, t_a_check_with_no_pass_is_refused_its_neighbours_asserted,
              t_a_newer_fail_is_asserted_and_shown, t_a_dry_run_writes_nothing, t_only_the_conductor_or_its_order_asserts,
@@ -455,7 +474,7 @@ def main(argv=None):
              t_an_asserted_ingame_check_is_not_owed_before_the_walk, t_an_asserted_ingame_check_meets_the_visit,
              t_a_later_change_reowes_an_asserted_ingame_check, t_an_asserted_offline_check_certifies,
              t_the_certificate_rerun_leaves_an_asserted_check_alone, t_an_asserted_card_meets_its_exit,
-             t_the_walk_brief_names_each_asserted_check)
+             t_the_walk_brief_names_each_asserted_check, t_a_run_s_own_row_after_an_assertion_is_not_called_lapsed)
     only = set((argv if argv is not None else sys.argv[1:]))
     bad = 0
     for f in tests:

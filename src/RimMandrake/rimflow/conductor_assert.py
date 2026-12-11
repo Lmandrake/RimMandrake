@@ -236,7 +236,7 @@ def standing_all(root, mod):
     import maturation as M
     rows, why = read_rows(root, mod)
     if rows is None:
-        return {"standing": [], "lapsed": [], "why": why}
+        return {"standing": [], "lapsed": [], "superseded": [], "why": why}
     rec, _ = M.read_json(root, mod, M.RECORD)
     ver = (rec or {}).get("version") if isinstance(rec, dict) else None
     tt, _ = M.read_json(root, mod, "version/test_table.json")
@@ -245,9 +245,11 @@ def standing_all(root, mod):
         if ver is None or str(r.get("version")) == str(ver):
             newest[(r.get("kind"), r.get("check") or r.get("card"))] = r
     if not newest:
-        return {"standing": [], "lapsed": [], "why": None}
+        return {"standing": [], "lapsed": [], "superseded": [], "why": None}
     now = commit_now(root)
-    out = {"standing": [], "lapsed": [], "why": None}
+    # superseded: a run's own row decides the check now (build_match.carried_rows), so the readers do not read the
+    # assertion. No change touched it: it is not a lapse (FlowWorks, 2026-12-11: 33 of 37 read LAPSED in 3 minutes).
+    out = {"standing": [], "lapsed": [], "superseded": [], "why": None}
     ingame = {k[1]: r for k, r in newest.items() if k[0] == IN_GAME}
     rel = {}
     if ingame:
@@ -261,7 +263,12 @@ def standing_all(root, mod):
             last, rel = {}, {}
     for (kind, name), r in sorted(newest.items(), key=lambda kv: (str(kv[0][0]), str(kv[0][1]))):
         if kind == IN_GAME:
-            ok = is_asserted(last.get(name)) and (last[name]["asserted"].get("at") == r.get("at")) and \
+            lr = last.get(name)
+            if isinstance(lr, dict) and not is_asserted(lr):
+                out["superseded"].append(dict(r, decided_by={"verdict": lr.get("verdict"), "visit": lr.get("_visit"),
+                                                             "at": lr.get("at")}))
+                continue
+            ok = is_asserted(lr) and (lr["asserted"].get("at") == r.get("at")) and \
                 (rel.get(name) or {}).get("state") == "untouched"
         elif kind == OFFLINE:
             t = ((tt or {}).get("tests") or {}).get(name)
@@ -282,9 +289,11 @@ def count_line(root, mod):
     s = standing_all(root, mod)
     if s["why"]:
         return "Conductor assertions: could not be read (%s)" % s["why"]
-    if not s["standing"] and not s["lapsed"]:
+    sup = s.get("superseded") or []
+    if not s["standing"] and not s["lapsed"] and not sup:
         return None
-    return "Conductor assertions: %d stand (not run again), %d lapsed since" % (len(s["standing"]), len(s["lapsed"]))
+    return "Conductor assertions: %d stand (not run again), %d lapsed since" % (len(s["standing"]), len(s["lapsed"])) \
+        + (", %d decided by a run's own row" % len(sup) if sup else "")
 
 
 # ---- finding the evidence -------------------------------------------------------------------------------------------
@@ -588,12 +597,19 @@ def show(root, mod, out=print):
     if s["why"]:
         out("COULD NOT LOOK: %s" % s["why"])
         return 2
-    out("%s: %d assertion(s) stand, %d lapsed" % (mod, len(s["standing"]), len(s["lapsed"])))
+    sup = s.get("superseded") or []
+    out("%s: %d assertion(s) stand, %d lapsed%s" % (mod, len(s["standing"]), len(s["lapsed"]),
+                                                    ", %d decided by a run's own row" % len(sup) if sup else ""))
     for r in s["standing"]:
         out("  STANDS %s %s: %s" % (r.get("kind"), r.get("check") or r.get("card"), words(r)))
     for r in s["lapsed"]:
         out("  LAPSED %s %s: a change since %s; the ordinary rules decide it again" % (
             r.get("kind"), r.get("check") or r.get("card"), pac(r.get("at"))))
+    for r in sup:
+        d = r.get("decided_by") or {}
+        out("  RUN DECIDES %s %s: a run's own row decides it (%s in visit %s, %s); the assertion of %s is not read" % (
+            r.get("kind"), r.get("check"), d.get("verdict") or "no verdict", d.get("visit") if d.get("visit") is not None
+            else "?", pac(d.get("at")) if d.get("at") else "time not recorded", pac(r.get("at"))))
     return 0
 
 
