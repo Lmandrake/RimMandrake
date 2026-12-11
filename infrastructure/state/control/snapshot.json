@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797015661.0639913,
+ "last_act_at": 1797016476.1018515,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -80,14 +80,6 @@
    "date": "2026-12-10",
    "mod": "Stillsand",
    "said": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
-  },
-  "WreckedMachines": {
-   "act": "ct_000935",
-   "at_pacific": "2026-12-11 11:01:00 AM PST",
-   "control": true,
-   "date": "2026-12-11",
-   "mod": "WreckedMachines",
-   "said": "Conductor: this look runs judge_beside.py from before a4c5c3c5844b, so after lane 1 (about 1.04M weighted tokens last time) it ends at the prompt size guard with no verdict, as e1e35519ac9e did at 10:51 AM PST 2026-12-11; lost: a few minutes of this look's clone; undo: ./pipe on WreckedMachines; back on when the verified pointer passes a4c5c3c5844b"
   }
  },
  "owner_holds": {
@@ -98,10 +90,10 @@
    "store": true
   }
  },
- "rev": 936,
+ "rev": 937,
  "schema": 1,
- "sent_at": 1797016184.3631601,
- "sent_at_utc": "2026-12-11T19:09:44Z",
+ "sent_at": 1797017084.363507,
+ "sent_at_utc": "2026-12-11T19:24:44Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -886,16 +878,6 @@
    "scope": "mod:Stillsand",
    "until": null,
    "why": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
-  },
-  {
-   "act": "ct_000935",
-   "at_pacific": "2026-12-11 11:01:00 AM PST",
-   "date": "2026-12-11",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:WreckedMachines",
-   "until": null,
-   "why": "Conductor: this look runs judge_beside.py from before a4c5c3c5844b, so after lane 1 (about 1.04M weighted tokens last time) it ends at the prompt size guard with no verdict, as e1e35519ac9e did at 10:51 AM PST 2026-12-11; lost: a few minutes of this look's clone; undo: ./pipe on WreckedMachines; back on when the verified pointer passes a4c5c3c5844b"
   }
  ]
 }
