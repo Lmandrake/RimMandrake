@@ -3,7 +3,7 @@
 (STEVE_BRAKE_FIX_KNOWN_CAUSES_RELEASE, class guard).
 
 2026-11-05 the metronome's sense phase took over rm-ops-watch.timer: ops_watch runs a family or two per 15 s beat,
-and ops_watch.steve_release ran only AFTER the collectors, needing >= 4 s of the beat left beside the filing reserves.
+and ops_watch's brake release ran only AFTER the collectors, needing >= 4 s of the beat left beside the filing reserves.
 Steve beats took 8-15 s, so the release returned silently on every beat and brake_release.json went 2 h stale. Here
 a compose steve pass runs under a 15 s METRONOME_DEADLINE with a steve collector that spends 9 s of it (as the live
 ones did): the release must still run and write its reading. Outside a beat the pass still waits for it.

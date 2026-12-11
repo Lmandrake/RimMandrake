@@ -279,20 +279,20 @@ def main():
     check(plan()["verdict"] != "brake", "2026-11-03: the cancelled SYNC job is out, so the filler was never braked")
 
     # ------------------------------------------------ the wiring: nothing between Operations and the release is stubbed
-    # A blind check (2026-11-03) broke ops_watch.steve_release's path and c_flow's fault argument and every test stayed
+    # A blind check (2026-11-03) broke ops_watch.steve_release_start's path and c_flow's fault argument and every test stayed
     # green: the above call release_pass and steve_incident_unclaimed directly. Here it is the real OW functions.
     sys.path.insert(1, os.path.dirname(HERE))
     import ops_watch as OW
     from pathlib import Path
 
-    # clause 2: OW.steve_release runs the real brake_release.py as its own process: no stub of preview, fill_rank, submit
+    # clause 2: OW.steve_release_start runs the real brake_release.py as its own process: no stub of preview, fill_rank, submit
     wipe()
     pick = real_fill_rank("FlowWorks", 1, now).get("pick") or []
     chain = pick[0] if pick else "all_off_still_digs"
     done(day, "INTERRUPTED", "CRASH", mod="FlowWorks", chain=chain)
     done(day + 200, "INVALID", "GAME_DIED", mod="FlowWorks", chain=chain)
     window(day - 10, day + 400)
-    flags = OW.steve_release()
+    flags = OW.steve_release_finish(OW.steve_release_start())
     rd = T.read_json(T.q(BR.STATE)) or {}
     c = pending_canaries()
     check(flags == [] and rd.get("state") == "released" and len(T.records("pending")) == 1 and len(c) == 1,
@@ -301,13 +301,13 @@ def main():
     check(c and c[0]["canary"] is True and c[0]["lane"] == T.STEVE and c[0]["mod"] == "FlowWorks"
           and len(c[0]["selector"]["chains"]) == 1 and (rd.get("canary") or {}).get("job") == c[0]["id"],
           "the job on the queue is that canary: on, on the Steve lane, one chain, named by the reading")
-    flags = OW.steve_release()
+    flags = OW.steve_release_finish(OW.steve_release_start())
     rd = T.read_json(T.q(BR.STATE)) or {}
     check(flags == [] and rd.get("state") == "none" and len(T.records("pending")) == 1,
           "a second real pass adds nothing: flags=%s reading=%s" % (flags, rd))
     real_here, OW.HERE = OW.HERE, Path(tmp) / "no_such_dir"
     before = T.read_json(T.q(BR.STATE))
-    flags = OW.steve_release()
+    flags = OW.steve_release_finish(OW.steve_release_start())
     OW.HERE = real_here
     check(len(flags) == 1 and flags[0]["rule"] == "brake_release" and "exit" in flags[0]["detail"]
           and T.read_json(T.q(BR.STATE)) == before, "a release script that will not run is a flag, not silence: %s" % flags)
@@ -316,7 +316,7 @@ def main():
     wipe()
     done(day, "INTERRUPTED", "CRASH", mod="FlowWorks", chain=chain)
     done(day + 200, "INTERRUPTED", "CRASH", mod="FlowWorks", chain=chain)
-    flags = OW.steve_release()
+    flags = OW.steve_release_finish(OW.steve_release_start())
     rd = T.read_json(T.q(BR.STATE)) or {}
     check(flags == [] and rd.get("state") == "escalate" and T.records("pending") == [],
           "OW.steve_release on a tail with no recorded cause: escalate, nothing submitted: %s" % rd)

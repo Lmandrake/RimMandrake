@@ -3614,9 +3614,6 @@ def c_seats(now, rules, ctx):
     return pts
 
 
-QUEUE_STALL_MIN = 20.0
-
-
 def _mtimes(d, pattern, skip_worker_msg=False, skip=()):
     """mtimes of the files still there: one moved between the listing and the stat (a claim or a finish) is skipped,
     and so is each name in `skip`. A directory that is absent holds nothing; one that cannot be listed raises, so the
@@ -3714,11 +3711,6 @@ def _save_json(p, v):
             os.unlink(tmp)
         except OSError:
             pass
-
-
-def oldest_mtime(d, pattern="*.json"):
-    ts = _mtimes(d, pattern)
-    return min(ts) if ts else None
 
 
 def _q_dirs(q, now, pcache, cpath):
@@ -6054,11 +6046,6 @@ def steve_release_finish(started):
             why = "exit %d: %s" % (rc, tail)
     return [{"rule": "brake_release", "key": "steve.brake_release", "value": None, "window": "now",
              "detail": "the brake release pass failed: " + why}] if why else []
-
-
-def steve_release():
-    """One release, waited for (a hand run, and the tests): steve_release_start then steve_release_finish."""
-    return steve_release_finish(steve_release_start())
 
 
 OLD_TIMER = "rm-ops-watch.timer"     # the clock the metronome's sense phase replaces (metronome_phases.json owns)
