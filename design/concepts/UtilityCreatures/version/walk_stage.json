@@ -66,7 +66,7 @@
         "inv_interrupted_dropped",
         "given_up"
       ],
-      "look": "A trained digger beside open soil; the left column of the plot is inside the home area. Select the digger, press its command button, drag a box of two by three squares over the plot and unpause: it digs every square down to your colonists' dig depth, home column included, with spoil beside each pit, then stands free. Judge whether it is a big, rough job done fast.",
+      "look": "A trained digger beside open soil; the left column of the plot is inside the home area. Select the digger, press its command button, drag a box of two by three squares over the plot and unpause: it digs every square down to your colonists' dig depth, home column included, with spoil beside each pit, then stands free. The six squares take about one game day (the animal digs a square to that depth in roughly 9,500 ticks): run at the fastest speed, or drag only two squares for a quicker look. Judge whether it is a big, rough job done fast.",
       "test_now": "NEW in 0.1.0 since your early look: the digger now stands beside the square it digs, not in it; a drag over a boxed-in digger's own square is refused as unreachable.",
       "open": [
         "After a give-up part-way, drag the same plot again: the whole drag is refused because some squares are already at depth (polish line, not yet changed). Does that feel wrong?",
