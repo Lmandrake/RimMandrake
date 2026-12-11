@@ -367,10 +367,28 @@ def t_run_offline_batch_red_runs_each_alone():
         shutil.rmtree(d)
 
 
+def t_reads_suffix_two_ticks_unchanged():
+    """A row that declares a folder and `reads_suffix` reads one stamp on two ticks when only a file with another ending
+    changed in between; a file with a listed ending, or one named in reads, still moves it (the full cases, and the
+    Ignition evidence, are in selftest_certificate_reads_suffix.py)."""
+    d = fixture()
+    try:
+        row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/selftest_fix_defs.py", MOD + "/Source"],
+               "reads_suffix": [".cs"]}
+        stamp = JC.test_build(d, row)
+        touch(d, "Source/notes.py")
+        os.makedirs(os.path.join(d, MOD, "Source"), exist_ok=True)
+        ok(JC.test_build(d, row) == stamp, "tick 2 reads tick 1's stamp after a change of a file the row never reads")
+        ok(moves(d, row, "Source/RM_Stock.cs"), "a .cs file in the declared folder still stales it")
+        ok(moves(d, row, "selftest_fix_defs.py"), "the row's own file still stales it")
+    finally:
+        shutil.rmtree(d)
+
+
 def main():
     for t in (t_test_build_counts_the_test_program, t_test_build_counts_source_without_project,
               t_test_build_keeps_a_production_declaration, t_test_build_stamps_the_mod_for_test_files,
-              t_test_build_skips_media_in_declared_dirs, t_test_build_skips_the_certificates_own_records,
+              t_test_build_skips_media_in_declared_dirs, t_test_build_skips_the_certificates_own_records, t_reads_suffix_two_ticks_unchanged,
               t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
               t_run_offline_batches_only_lists, t_run_offline_batch_stamps_the_build_at_start,
               t_run_offline_batch_red_runs_each_alone):
