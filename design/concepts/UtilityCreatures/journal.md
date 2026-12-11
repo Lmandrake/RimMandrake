@@ -11,8 +11,8 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 10:41 AM PST).
-- **Stage now:** Stage 8, his live walk, since 2026-12-11 10:41 AM PST (`version/stage_record.json`).
+- **Waiting on:** his next scope decision
+- **Stage now:** Version passed on his word, since 2026-12-11 2:04 PM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/UtilityCreatures` (`mandrake.rm.utilitycreatures`, namespace `RimMandrake.UtilityCreatures`, prefix `RM_`; built, `mod_built.py check UtilityCreatures` BUILT: built 31, partial 2 for custom species art/names awaiting species design sittings).
 - **Design Version:** 0.1.0, locked on 2026-12-06 (`version/VERSION.json`, 28 locked bars in `version/locked_bars.json`).
 - **Design input:** `design/pre_design_concepts/utility_creatures.md` (his words, both design-talk passes, word for
@@ -128,4 +128,14 @@ Admission does not move it past intake.
 - Card commit: a50812467b93bc40710bbeed095809ea1c8786b7
 - Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-11 9:48 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 9:48 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 2:04 PM PST, stage change: His live walk (Stage 8) to Version passed (Passed) (by CONDUCTOR)
+
+- Why: His pass of this version
+- Checks passed: .
+- Owner said: Station 7 mod options look good. Station 5+6: excellent! Unless there's anything else to look at, full pass, and done with walk.
+- Pass note: design/concepts/UtilityCreatures/version/passes/0.1.0.json
+- Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-12-11 10:41 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 10:41 AM PST).
 - Record: `version/stage_record.json`.

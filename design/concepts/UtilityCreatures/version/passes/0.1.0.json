@@ -1,0 +1,143 @@
+{
+  "mod": "UtilityCreatures",
+  "version": "0.1.0",
+  "passed_on": "2026-12-11T14:04:12-08:00",
+  "commit": "a14daada14a491a5497f7f019165bde57d3d3a1a",
+  "owner_said": {
+    "event": null,
+    "tsn": "",
+    "words": "Station 7 mod options look good. Station 5+6: excellent! Unless there's anything else to look at, full pass, and done with walk."
+  },
+  "bars": {
+    "locked": [
+      "inv_drag_command_one_area",
+      "inv_refuse_at_click",
+      "inv_interrupted_dropped",
+      "inv_exceptional_at_task",
+      "inv_digger_ordered_pit",
+      "inv_digger_own_digging",
+      "inv_cutter_ordered_cut",
+      "inv_cutter_own_behaviour",
+      "inv_training_directs",
+      "inv_mod_settings",
+      "inv_droid_orders",
+      "inv_shovel_for_animals",
+      "inv_standing_area_or_queue",
+      "inv_feller_replants",
+      "inv_digger_backfills",
+      "inv_pen_contains_habit",
+      "inv_two_new_species",
+      "two_beasts",
+      "trained_command",
+      "clear_trees",
+      "dig_pit",
+      "refused_at_drag",
+      "given_up",
+      "digger_nature",
+      "feller_nature",
+      "pen_holds",
+      "settings",
+      "whole_utility"
+    ],
+    "read": null,
+    "record": "design/concepts/UtilityCreatures/version/locked_bars.json"
+  },
+  "evidence": [
+    "design/concepts/UtilityCreatures/version/stage_record.json",
+    "design/concepts/UtilityCreatures/version/in_game/visit_3",
+    "design/concepts/UtilityCreatures/version/walk_brief/arrival_1.md",
+    "design/concepts/UtilityCreatures/version/test_table.json"
+  ],
+  "cost": {
+    "weighted_tokens": 21144477,
+    "tokens_other": {
+      "unstated": 0
+    },
+    "entries": 7,
+    "tokens_unmeasured": 0,
+    "by_stage": {
+      "designer": {
+        "tokens": "UNMEASURED",
+        "tokens_other": {
+          "unstated": 0
+        },
+        "unit": "weighted_v2",
+        "usd": "UNMEASURED",
+        "wall_s": "UNMEASURED",
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 2
+      },
+      "preflight": {
+        "tokens": 509583,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 2.0383284,
+        "wall_s": 1272,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "blind_challenge": {
+        "tokens": 2753902,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 11.015607000000001,
+        "wall_s": 3526,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "in_game": {
+        "tokens": 17880992,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 71.52396300000002,
+        "wall_s": 28408,
+        "entries": 4,
+        "estimates": 0,
+        "unmeasured": 0
+      }
+    },
+    "unit": "weighted_v2"
+  },
+  "cycles": {
+    "visit": 1,
+    "total": 1,
+    "pre_human_arrivals": 1
+  },
+  "build": {
+    "visit": 3,
+    "visit_record": "design/concepts/UtilityCreatures/version/in_game/visit_3",
+    "savegame": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\UtilityCreatures_0.1.0_walk_v6.rws",
+    "mod_sha": "645343d8b4",
+    "mod_hash": "sha256:df38758b2e3a0ec6a7ee7628a346da07aa51cef97e798d75215d1383c40b1b40",
+    "game_build": "1.7.5028 rev893",
+    "active_mods": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.utilitycreatures"
+    ],
+    "game": "archmagi"
+  },
+  "unchecked": {
+    "checks": [],
+    "bars_without_certificate": [
+      "inv_drag_command_one_area",
+      "inv_exceptional_at_task",
+      "inv_two_new_species",
+      "two_beasts"
+    ],
+    "notes": []
+  }
+}
