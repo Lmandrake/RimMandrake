@@ -900,15 +900,16 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     fresh = set()
-    if tip != newest and pointer and (state.get("new_reds") or state.get("alarmed") or state.get("deadline_cut")):
-        # tip_check_reads_a_landed_fix_first: a later commit touches a held red or cut check; read the newest tip first
+    if pinned and pinned != newest and pointer and (
+            state.get("new_reds") or state.get("alarmed") or state.get("deadline_cut")):
+        # A finished red pass can also leave a fallback target; read its landed fix before that old work too.
         try:
-            fresh = _read_fix_first(top, state, tip, newest, say)
+            fresh = _read_fix_first(top, state, pinned, newest, say)
         except (P.Refuse, OSError) as e:
             say("tip_check: the newest tip could not be read first: %s" % e)
         if fresh:
             say("tip_check: %s read green on the newest tip %s: the pinned pass on %s ends, the pass takes the newest tip"
-                % (", ".join(sorted(fresh)), newest[:12], tip[:12]))
+                % (", ".join(sorted(fresh)), newest[:12], pinned[:12]))
             tip = newest
             reading["fix_read_first"] = sorted(fresh)
     reading["tip"] = tip

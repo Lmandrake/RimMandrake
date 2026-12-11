@@ -1057,7 +1057,7 @@ def t_tip_check_moves_the_pointer_to_the_commit_before_a_break():
 
 def t_tip_check_discards_a_fallback_without_held_reds():
     """An old target must not spend the pass's budget after its red was repaired, including a fix read first now."""
-    for fixed_first in (False, True):
+    for fixed_first, finished in ((False, False), (True, False), (True, True)):
         fresh_root()
         clone = _checks_fixture(["a", "b", "c"])
         base = VP.sha(ROOT)
@@ -1065,7 +1065,7 @@ def t_tip_check_discards_a_fallback_without_held_reds():
         broken = land(clone, "bad", "the old break")
         # The tip owes both other checks even if the obsolete target is verified: their inputs changed after it.
         tip = land_files(clone, {"a.txt": "good", "b.txt": "b3", "c.txt": "c3"}, "repair and change both inputs")
-        state = {"base": base, "tip": broken if fixed_first else tip, "finished": False,
+        state = {"base": base, "tip": broken if fixed_first else tip, "finished": finished,
                  "new_reds": {"check_a.py": "old red"} if fixed_first else {}, "reds_on_main": {},
                  "fallback": {"base": base, "tip": broken, "key": [base, ["check_a.py"]],
                               "reds": ["check_a.py"], "breaks": {"check_a.py": broken},
