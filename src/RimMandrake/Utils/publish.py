@@ -3104,10 +3104,12 @@ CHECK_CAP_S = 6000
 
 
 def door_env():
-    """The environment of each check the door runs: the publisher's, less its ledger identity, game choice and control store, plus the
+    """The environment of each check the door runs: the publisher's, less its ledger identity, game choice, control store
+    and the account its launcher picked (a detached run exports it, and a check's launch then read the live account), plus the
     door's flag (rimflow/test_process.DOOR_MARK): a check that reads the live load, account or game is red at its first
     run, never only when the machine is busy (RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR)."""
-    env = {k: v for k, v in os.environ.items() if k not in LEDGER_IDENTITY + GAME_CHOICE + LIVE_STORE}
+    env = {k: v for k, v in os.environ.items()
+           if k not in LEDGER_IDENTITY + GAME_CHOICE + LIVE_STORE + ("RM_PICKED_ACCOUNT",)}
     env["RM_DOOR_NO_LIVE_READS"] = "1"      # test_process.DOOR_MARK
     return env
 
