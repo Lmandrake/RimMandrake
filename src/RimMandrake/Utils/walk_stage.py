@@ -151,6 +151,9 @@ def load_config(mod, path=None, root=REPO):
             h = s.get("holds") if isinstance(s, dict) else None
             if h is not None and not (isinstance(h, list) and h and all(isinstance(d, str) and d.strip() for d in h)):
                 bad.append("station %d's `holds` must be a list of def names its scene stages in its rect" % i)
+            at = s.get("label_at") if isinstance(s, dict) else None
+            if at is not None and not (isinstance(at, list) and len(at) == 2 and all(type(v) is int for v in at)):
+                bad.append("station %d `label_at` must be [x, z] in whole cells" % i)
         names = [s.get("name") for s in st if isinstance(s, dict)]
         dup = sorted({n for n in names if names.count(n) > 1})
         if dup:
@@ -327,8 +330,14 @@ def clamp_rect(rect, sx, sz):
 
 
 def first_log_exception(text):
-    """-> the first exception line of a Player.log text, or None."""
-    for line in text.splitlines():
+    """-> the first exception line of a Player.log text, or None. A 1.7 (Waylith) cold launch prints engine OnGUI
+    exceptions before Verse's own "RimWorld 1.7.x revN" banner, when no mod has loaded: those lines are skipped."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if re.search(r"\[Verse\] RimWorld \d+\.\d+\.\d+ rev\d+", line):
+            lines = lines[i:]
+            break
+    for line in lines:
         if re.search(r"\b\w*Exception\b(:| in | was thrown)", line) and "LogException" not in line:
             return line.strip()
     return None
@@ -507,7 +516,8 @@ def read_rows(mod, root=REPO):
 
 def walk_labels(cfgs, read=read_rows, joint=False):
     """[(mod, walk_stage.json), ...] -> (labels, notes). One label per station: {mod, n, name, x, z, title, sub, size,
-    look, test_now, open}, at the middle of the station's north edge, 2 cells out. A note is a fault of form (no
+    look, test_now, open}, at the middle of the station's north edge, 2 cells out (or at the station's `label_at`
+    [x, z], where a cluster of stations would otherwise stack their labels on each other). A note is a fault of form (no
     test_now, a size that is not tiny/small/medium): the label is still made."""
     labels, notes = [], []
     for mod, cfg in cfgs:
@@ -531,7 +541,8 @@ def walk_labels(cfgs, read=read_rows, joint=False):
                 if body:
                     lines += _wrap("%s: %s" % (head, body))
             x, z, w, h = s["rect"]
-            labels.append({"mod": mod, "n": n, "name": s["name"], "x": x + w // 2, "z": z + h + 2,
+            lx, lz = (s["label_at"] if s.get("label_at") else (x + w // 2, z + h + 2))
+            labels.append({"mod": mod, "n": n, "name": s["name"], "x": lx, "z": lz,
                            "title": "STATION %d: %s%s" % (n, s["name"].upper(), " (%s)" % mod if joint else ""),
                            "sub": SIGN_BREAK.join(l.replace("|", "/") for l in lines), "size": size,
                            "look": look, "test_now": now, "open": opened})
@@ -1050,7 +1061,8 @@ def _stage(job, call, res, step):
         labels = (job.get("labels") or []) + (job.get("signposts") or [])
         if labels:
             _place_labels(labels, call, res, fail)
-            step("labels", "%d station labels placed (tag %s)" % (res["labels"], LABEL_TAG))
+            step("labels", "%d station labels placed (tag %s)%s" % (res["labels"], LABEL_TAG, (
+                "; %d older sign(s) restating a station removed" % res["superseded"]) if res.get("superseded") else ""))
         if act == "load_resave" or act == "rebuild":
             keep = job["resave"] if act == "load_resave" else job["save_as"]
             name = _keeper(call, keep, fail) or name
@@ -1113,14 +1125,40 @@ class _Done(Exception):
     pass
 
 
+def superseded_signs(listed, labels):
+    """-> (dropped, kept): the labels of `listed` (jawa/review_label list rows) that an older sign layer left on the map
+    and that only restate a station of `labels` (their text or sub holds a station's name), and the other old labels. A
+    label of the station layer itself (tag LABEL_TAG) is neither. A keeper save built before walk_stage.json carried the
+    stations has one such sign per station, drawn over the station labels (UtilityCreatures walk_v6: seven)."""
+    names = [str(lb["name"]).lower() for lb in labels if lb.get("name")]
+    dropped, kept = [], []
+    for row in listed:
+        if not isinstance(row, dict) or row.get("tag") == LABEL_TAG:
+            continue
+        text = ("%s %s" % (row.get("text") or "", row.get("sub") or "")).lower()
+        (dropped if any(re.search(r"\b%s\b" % re.escape(n), text) for n in names) else kept).append(row)
+    return dropped, kept
+
+
 def _place_labels(labels, call, res, fail):
-    """Clear this map's walk_station labels, add one per station (label_ops), read back one per station. -> res["labels"]."""
+    """Clear this map's walk_station labels and the older signs that only restate a station, add one label per station
+    (label_ops), read back one per station. -> res["labels"], res["superseded"]."""
     mi = call("jawa/map_info")
     sx, sz = mi.get("sizeX"), mi.get("sizeZ")
     if not (isinstance(sx, int) and isinstance(sz, int)):
         fail("labels", "jawa/map_info gave no map size (%s, %s)" % (sx, sz), blind=True)
     ops = label_ops(labels, sx, sz)
     call("jawa/review_label", action="clear", tag=LABEL_TAG)
+    old_rows = call("jawa/review_label", action="list").get("labels")
+    dropped, kept = superseded_signs(old_rows if isinstance(old_rows, list) else [], labels)
+    res["superseded"] = len(dropped)
+    if dropped:         # the tool clears by tag only: clear the map's labels, put back the ones that restate no station
+        call("jawa/review_label", action="clear", tag="")
+        back = ["%d|%d|%s|%s|#ffd27f|medium|%s" % (
+            row["x"], row["z"], str(row.get("text") or "").replace("|", "/"),
+            str(row.get("sub") or "").replace("|", "/"), row.get("tag") or "") for row in kept]
+        if back:
+            call("jawa/review_label", action="add", ops="\n".join(back))
     r = call("jawa/review_label", action="add", tag=LABEL_TAG, ops="\n".join(ops))
     if r.get("installed") is False:
         fail("labels", "the label drawer is not installed: %s" % r.get("installError"), blind=True)
@@ -1130,6 +1168,10 @@ def _place_labels(labels, call, res, fail):
     if not isinstance(got, list):
         fail("labels", "jawa/review_label list gave no list", blind=True)
     n = len([lb for lb in got if isinstance(lb, dict) and lb.get("tag") == LABEL_TAG])
+    left = superseded_signs(got, labels)[0]
+    if left:
+        fail("labels", "%d older sign(s) that restate a station are still on the map: %s" % (
+            len(left), "; ".join(str(lb.get("text"))[:40] for lb in left[:3])))
     if n != len(ops):
         fail("labels", "%d station label(s) on the map for %d stations" % (n, len(ops)))
     res["labels"] = n

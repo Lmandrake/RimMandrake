@@ -90,6 +90,10 @@
       "test_now": "NEW in 0.1.0 since your early look: a refused drag stores nothing: no half order is left behind to start later.",
       "open": [
         "Is each refusal's wording plain enough to tell you what to change in the drag?"
+      ],
+      "label_at": [
+        97,
+        134
       ]
     },
     {
@@ -112,6 +116,10 @@
       "open": [
         "Both species are placeholder bears; their look, names and home biomes wait on your species sittings, so judge only that they behave as two distinct working beasts.",
         "Do the button and the column sit where you expect them?"
+      ],
+      "label_at": [
+        100,
+        119
       ]
     },
     {
@@ -178,6 +186,10 @@
       "open": [
         "A command dropped by the commands switch reads 'Gave up digging: interrupted', not 'commands switched off' (polish line, not yet changed). Does that confuse you?",
         "Is every switch plain, and are the defaults right?"
+      ],
+      "label_at": [
+        86,
+        105
       ]
     }
   ]

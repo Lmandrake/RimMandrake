@@ -205,6 +205,17 @@ def t_a_logged_exception_is_found():
     check("first_log_exception_found", (W.first_log_exception(log) or "").startswith("NullReferenceException:"),
           str(W.first_log_exception(log)))
     check("clean_log_has_none", W.first_log_exception("Mono path\n[JawaBench] first-exception tap armed\n") is None)
+    # 1.7 (Waylith) cold launch: the engine's OnGUI runs before Verse has prefs; four NREs print BEFORE the
+    # "RimWorld 1.7.x revN" banner, when no mod has loaded. They are not a mod's and must not stop the walk.
+    boot = ("2026-12-11 11:22:59.420  INFO [TextureResidency] Textures are uploaded\n"
+            "2026-12-11 11:22:59.815 ERROR [Verse] Root level exception in OnGUI(): System.NullReferenceException: "
+            "Object reference not set to an instance of an object.\n   at Verse.Prefs.get_UIScale()\n"
+            "2026-12-11 11:22:59.834  INFO [Verse] RimWorld 1.7.5028 rev893\n")
+    check("engine_boot_exception_before_verse_banner_is_not_found", W.first_log_exception(boot) is None,
+          str(W.first_log_exception(boot)))
+    mod_ex = boot + "2026-12-11 11:23:10.000 ERROR [Verse] Exception in X: System.NullReferenceException: boom\n"
+    check("exception_after_verse_banner_is_still_found", "boom" in (W.first_log_exception(mod_ex) or ""),
+          str(W.first_log_exception(mod_ex)))
 
 
 def t_a_save_comes_with_its_labels():
@@ -495,8 +506,9 @@ def _fake_label_game(placed, sizes, sidecar, stop_at="jawa/clear_ui"):
         if tool == "jawa/review_label":
             act = kw.get("action")
             if act == "clear":
-                n = len([l for l in placed if l["tag"] == kw.get("tag")])
-                placed[:] = [l for l in placed if l["tag"] != kw.get("tag")]
+                every = not kw.get("tag")           # the real tool: an empty tag clears every label of the map
+                n = len([l for l in placed if every or l["tag"] == kw.get("tag")])
+                placed[:] = [l for l in placed if not every and l["tag"] != kw.get("tag")]
                 return {"success": True, "installed": True, "removed": n, "count": len(placed)}
             if act == "add":
                 refused, added = [], 0
@@ -535,6 +547,42 @@ def t_each_station_gets_a_label():
     edge = W.label_ops([dict(labels[0], x=80, z=-3)], 60, 60)
     check("a_label_past_the_map_edge_is_moved_onto_the_map",
           [tuple(map(int, o.split("|")[:2])) for o in edge] == [(59, 0)], str(edge))
+
+
+def t_an_older_sign_restating_a_station_is_replaced():
+    labels, _ = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    old = [{"x": 11, "z": 20, "text": "SIGN C1 [NEW SINCE YOUR LAST LOOK] Wall - DO: look", "sub": "C1 Wall", "tag": None},
+           {"x": 31, "z": 20, "text": "SIGN C2 Pair", "sub": "", "tag": None},
+           {"x": 5, "z": 5, "text": "Removed since your last look", "sub": "a note about walls", "tag": None}]
+    placed, sizes, side = [dict(o) for o in old], [], []
+    job = {"do": "stage", "action": "load", "save": "S", "stations": LB_CFG["stations"], "mod": "M", "labels": labels}
+    res = _run_stage(job, _fake_label_game(placed, sizes, side))
+    texts = [l["text"] for l in placed]
+    check("an_older_sign_restating_a_station_is_removed",
+          not any(t.startswith("SIGN") for t in texts) and res.get("superseded") == 2, "res=%s texts=%s" % (res, texts))
+    check("an_old_label_that_restates_no_station_is_kept", "Removed since your last look" in texts, str(texts))
+    check("every_station_still_has_its_label", sorted(l["text"] for l in placed if l["tag"] == W.LABEL_TAG) ==
+          sorted(l["title"] for l in labels), str(texts))
+    placed2 = []
+    res2 = _run_stage(job, _fake_label_game(placed2, [], []))
+    check("a_map_with_no_older_sign_is_not_cleared", res2.get("superseded") == 0 and len(placed2) == 3, str(res2))
+    dropped, kept = W.superseded_signs(old + [{"x": 1, "z": 1, "text": "STATION 1: WALL", "sub": "", "tag": W.LABEL_TAG}], labels)
+    check("a_station_label_is_never_an_older_sign", len(dropped) == 2 and len(kept) == 1, "%s %s" % (dropped, kept))
+
+
+def t_a_label_can_be_put_where_it_does_not_cover_a_neighbour():
+    cfg = {"save": "S", "stations": [dict(LB_CFG["stations"][0], label_at=[12, 40]), LB_CFG["stations"][1]]}
+    labels, _ = W.walk_labels([("M", cfg)], read=_lb_read)
+    check("label_at_moves_the_label", (labels[0]["x"], labels[0]["z"]) == (12, 40) and
+          (labels[1]["x"], labels[1]["z"]) == (33, 16), str([(l["x"], l["z"]) for l in labels]))
+    import tempfile as _t
+    d = _t.mkdtemp()
+    for bad in ([1], "x", [1.5, 2]):
+        path = os.path.join(d, "w.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"save": "S", "stations": [dict(cfg["stations"][0], label_at=bad)]}, f)
+        error = raises_stop(W.load_config, "M", path)
+        check("a_bad_label_at_is_refused", error is not None and "label_at" in error.why, str(bad))
 
 
 def t_a_label_holds_look_test_now_and_open():
@@ -832,7 +880,8 @@ def main():
               t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game,
               t_an_empty_stage_is_not_ready, t_a_station_holds_what_its_scene_staged,
               t_a_rebuild_keeps_the_save_its_scene_wrote,
-              t_each_station_gets_a_label, t_a_label_holds_look_test_now_and_open,
+              t_each_station_gets_a_label, t_an_older_sign_restating_a_station_is_replaced,
+              t_a_label_can_be_put_where_it_does_not_cover_a_neighbour, t_a_label_holds_look_test_now_and_open,
               t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
