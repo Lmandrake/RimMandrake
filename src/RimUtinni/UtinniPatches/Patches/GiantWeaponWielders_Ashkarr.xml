@@ -28,13 +28,16 @@
   a size gene would be right, but a sessile slug with vestigial arms cannot
   swing a giant hammer. Size yes, giant weapons no. Do not "complete the set".
 
-  WHY EVERY OPERATION IS add-if-missing
-  =====================================
-  The Conditional tests for the gene and acts only on `nomatch`, so re-running
-  or re-deploying this file cannot produce a duplicate <li>. All sixteen were
-  measured against the 2026-08-23T22:49:51Z capture (581 mods) before this file
-  was written: every defName exists, every def carries a LITERAL <genes> node in
-  its own XML, and none of them already had the gene.
+  WHY EVERY OPERATION IS add-if-missing ON <match>
+  ================================================
+  The Conditional tests `genes[not(li[text()="BS_GiantWeaponWielder"])]` and
+  acts on `<match>`, so (a) re-running or re-deploying this file cannot produce
+  a duplicate <li>, and (b) loading UtinniPatches on a list without
+  StarWarsRaces matches nothing and is a silent no-op instead of failing with
+  'Patch operation ... failed'. All sixteen were measured against the
+  2026-08-23T22:49:51Z capture (581 mods) before this file was written: every
+  defName exists, every def carries a LITERAL <genes> node in its own XML, and
+  none of them already had the gene.
 
   🔑 That <genes> check is not ceremony. A patch cannot remove or extend a list
   that the def INHERITS rather than declares — the xpath matches nothing and a
@@ -49,125 +52,125 @@
   <!-- ============ THE NINE — canonically large and built to fight ============ -->
   <!-- Wookiee — the canonical strong-and-huge species; the roster's own Wildsteam Clan is built on them -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Gamorrean — upstream def; the Hutts' door-muscle, bought by the crate and armed with axes -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGamorrean"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGamorrean"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGamorrean"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGamorrean"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Herglic — cetacean bulk, already on HalfJotunFrame in BodySizeIsReal -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeHerglic"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeHerglic"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeHerglic"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeHerglic"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Trandoshan — heavy hunters and melee specialists in the Cartel's own species table -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTrandoshan"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTrandoshan"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTrandoshan"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTrandoshan"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Togorian — two-plus metres of felinoid, built for the charge -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTogorian"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTogorian"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTogorian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeTogorian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Lasat — heavy-worlder frame and reach -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeLasat"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeLasat"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeLasat"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeLasat"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Feeorin — large, long-lived, and gets stronger with age -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeFeeorin"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeFeeorin"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeFeeorin"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeFeeorin"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Sith Massassi — warrior-caste, bred bigger than the base Sith -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeSithMassassi"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeSithMassassi"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeSithMassassi"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeSithMassassi"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
   <!-- ============ THE SEVEN — the owner's call, ruled IN 2026-08-23 ============ -->
   <!-- Aqualish — shotgunners and bruisers; broad rather than tall -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeAqualish"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeAqualish"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeAqualish"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeAqualish"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Cathar — lighter than the rest of this list, ruled in for the melee charge -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeCathar"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeCathar"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeCathar"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeCathar"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Chagrian — tall and heavy-headed -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeChagrian"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeChagrian"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeChagrian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeChagrian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Gungan — long-limbed and far stronger than the comic reading suggests -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGungan"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGungan"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGungan"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeGungan"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Kaleesh — warrior culture; Grievous' own species -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKaleesh"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKaleesh"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKaleesh"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKaleesh"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Klatoonian — Hutt labour and enforcement stock -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKlatoonian"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKlatoonian"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKlatoonian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeKlatoonian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <!-- Nelvaanian — hunter-warriors, heavy upper build -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeNelvaanian"]/genes/li[text()="BS_GiantWeaponWielder"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeNelvaanian"]/genes</xpath>
+    <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeNelvaanian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeNelvaanian"]/genes[not(li[text()="BS_GiantWeaponWielder"])]</xpath>
       <value><li MayRequire="redmattis.bigsmall.core">BS_GiantWeaponWielder</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
 </Patch>

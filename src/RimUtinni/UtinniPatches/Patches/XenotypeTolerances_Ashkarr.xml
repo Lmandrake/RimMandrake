@@ -34,18 +34,18 @@
     </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes/li[text()="MinTemp_SmallDecrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
       <value><li>MinTemp_SmallDecrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes/li[text()="MaxTemp_SmallIncrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
       <value><li>MaxTemp_SmallIncrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
   <!-- RSW_RimMandrakeJawa: -40..65 -> -50..55 °C   metabolism +0   sheds MaxTemp_LargeIncrease -->
@@ -56,27 +56,27 @@
     </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes/li[text()="MinTemp_SmallDecrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
       <value><li>MinTemp_SmallDecrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes/li[text()="MaxTemp_SmallIncrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeJawa"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
       <value><li>MaxTemp_SmallIncrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
   <!-- RSW_RimMandrakeHutt: -40..55 -> -50..55 °C   metabolism -1 -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeHutt"]/genes/li[text()="MinTemp_SmallDecrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeHutt"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeHutt"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeHutt"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
       <value><li>MinTemp_SmallDecrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
   <!-- RSW_RimMandrakeTusken: -35.5..65 -> -50..55 °C   metabolism -1   sheds MinTemp_SmallIncrease, MaxTemp_LargeIncrease -->
@@ -93,50 +93,50 @@
     </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes/li[text()="MinTemp_SmallDecrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
       <value><li>MinTemp_SmallDecrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes/li[text()="MaxTemp_SmallIncrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeTusken"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
       <value><li>MaxTemp_SmallIncrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
   <!-- RSW_RimMandrakeWookiee: -50..45 -> -60..55 °C   metabolism -2 -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes/li[text()="MinTemp_SmallDecrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
       <value><li>MinTemp_SmallDecrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes/li[text()="MaxTemp_SmallIncrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_RimMandrakeWookiee"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
       <value><li>MaxTemp_SmallIncrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
   <!-- RSW_Jawa_Xeno_Gamorrean: -40..45 -> -50..55 °C   metabolism -2 -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes/li[text()="MinTemp_SmallDecrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes[not(li[text()="MinTemp_SmallDecrease"])]</xpath>
       <value><li>MinTemp_SmallDecrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes/li[text()="MaxTemp_SmallIncrease"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_Jawa_Xeno_Gamorrean"]/genes[not(li[text()="MaxTemp_SmallIncrease"])]</xpath>
       <value><li>MaxTemp_SmallIncrease</li></value>
-    </nomatch>
+    </match>
   </Operation>
 
 </Patch>

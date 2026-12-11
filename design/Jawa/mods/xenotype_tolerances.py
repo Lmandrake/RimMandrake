@@ -190,12 +190,13 @@ def emit(rows):
                   f'      <xpath>/Defs/XenotypeDef[defName="{x}"]/genes/li[text()="{g}"]</xpath>',
                   '    </match>', '  </Operation>']
         for g in add:
+            xp = f'/Defs/XenotypeDef[defName="{x}"]/genes[not(li[text()="{g}"])]'
             o += ['  <Operation Class="PatchOperationConditional">',
-                  f'    <xpath>/Defs/XenotypeDef[defName="{x}"]/genes/li[text()="{g}"]</xpath>',
-                  '    <nomatch Class="PatchOperationAdd">',
-                  f'      <xpath>/Defs/XenotypeDef[defName="{x}"]/genes</xpath>',
+                  f'    <xpath>{xp}</xpath>',
+                  '    <match Class="PatchOperationAdd">',
+                  f'      <xpath>{xp}</xpath>',
                   f'      <value><li>{g}</li></value>',
-                  '    </nomatch>', '  </Operation>']
+                  '    </match>', '  </Operation>']
         o.append('')
     o.append('</Patch>')
     os.makedirs(os.path.dirname(PATCH), exist_ok=True)

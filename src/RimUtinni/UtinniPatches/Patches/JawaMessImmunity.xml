@@ -28,15 +28,15 @@
 -->
 <Patch>
 
-  <!-- Add the gene to the Jawa xenotype's own list, once. -->
+  <!-- Add the gene to the Jawa xenotype's own list, once; silent no-op when StarWarsRaces is absent. -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes/li[text()="RUT_Jawa_MessImmune"]</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes</xpath>
+    <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes[not(li[text()="RUT_Jawa_MessImmune"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/XenotypeDef[defName="RSW_MandrakeJawa"]/genes[not(li[text()="RUT_Jawa_MessImmune"])]</xpath>
       <value>
         <li>RUT_Jawa_MessImmune</li>
       </value>
-    </nomatch>
+    </match>
   </Operation>
 
   <!-- NeedBeauty carries no <nullifyingGenes> node out of the box - add the
@@ -53,13 +53,13 @@
       </value>
     </nomatch>
     <match Class="PatchOperationConditional">
-      <xpath>/Defs/ThoughtDef[defName="NeedBeauty"]/nullifyingGenes/li[text()="RUT_Jawa_MessImmune"]</xpath>
-      <nomatch Class="PatchOperationAdd">
-        <xpath>/Defs/ThoughtDef[defName="NeedBeauty"]/nullifyingGenes</xpath>
+      <xpath>/Defs/ThoughtDef[defName="NeedBeauty"]/nullifyingGenes[not(li[text()="RUT_Jawa_MessImmune"])]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>/Defs/ThoughtDef[defName="NeedBeauty"]/nullifyingGenes[not(li[text()="RUT_Jawa_MessImmune"])]</xpath>
         <value>
           <li>RUT_Jawa_MessImmune</li>
         </value>
-      </nomatch>
+      </match>
     </match>
   </Operation>
 
