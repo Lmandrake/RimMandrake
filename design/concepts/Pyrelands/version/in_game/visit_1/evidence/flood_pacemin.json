@@ -1,0 +1,85 @@
+{
+ "case": "pacemin",
+ "pyrelands": {},
+ "ignition": {
+  "firePace": 0.25
+ },
+ "reads": [
+  {
+   "at": "extinguished",
+   "tick": 681501,
+   "fires": 0,
+   "burned": "0",
+   "share": 0.0
+  },
+  {
+   "at": "start",
+   "tick": 681861,
+   "fires": 87,
+   "burned": "2147",
+   "share": 0.0505
+  },
+  {
+   "at": "+5000",
+   "tick": 686861,
+   "fires": 298,
+   "burned": "2736",
+   "share": 0.0643
+  },
+  {
+   "at": "+10000",
+   "tick": 691861,
+   "fires": 449,
+   "burned": "3592",
+   "share": 0.0844
+  },
+  {
+   "at": "+15000",
+   "tick": 696861,
+   "fires": 639,
+   "burned": "4774",
+   "share": 0.1122
+  },
+  {
+   "at": "+20000",
+   "tick": 701861,
+   "fires": 763,
+   "burned": "6168",
+   "share": 0.145
+  },
+  {
+   "at": "+25000",
+   "tick": 706861,
+   "fires": 900,
+   "burned": "7789",
+   "share": 0.183
+  },
+  {
+   "at": "+30120",
+   "tick": 711981,
+   "fires": 1008,
+   "burned": "9627",
+   "share": 0.2262
+  }
+ ],
+ "ignitionPrior": {
+  "windEnabled": "True",
+  "firePace": "1",
+  "movingFireEnabled": "True"
+ },
+ "set": {
+  "burnLineEnabled": "True",
+  "fireClockEnabled": "True",
+  "movingFireEnabled": "True",
+  "firePace": "0.25"
+ },
+ "rearm": "1",
+ "opening": "done=True;lit=30;litTick=681539;origin=89,212;mapAge=1861;now=681861;scarLaid=True;scarCentre=89,249;scarSide=north;scarRadius=36.0;scarCells=2098;bare=2062;sprouts=32;pods=4;ash=1058;arcCandidates=38;arcLit=True",
+ "slow": [
+  {
+   "tick": 706981,
+   "message": "None"
+  }
+ ],
+ "secs": 191.2
+}

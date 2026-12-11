@@ -1,0 +1,52 @@
+{
+ "case": "base",
+ "pyrelands": {},
+ "ignition": {},
+ "reads": [
+  {
+   "at": "extinguished",
+   "tick": 681501,
+   "fires": 0,
+   "burned": "0",
+   "share": 0.0
+  },
+  {
+   "at": "start",
+   "tick": 681861,
+   "fires": 66,
+   "burned": "1782",
+   "share": 0.0419
+  },
+  {
+   "at": "+5000",
+   "tick": 686861,
+   "fires": 2685,
+   "burned": "5185",
+   "share": 0.1219
+  }
+ ],
+ "ignitionPrior": {
+  "windEnabled": "True",
+  "firePace": "1",
+  "movingFireEnabled": "True"
+ },
+ "set": {
+  "burnLineEnabled": "True",
+  "fireClockEnabled": "True",
+  "movingFireEnabled": "True"
+ },
+ "rearm": "1",
+ "opening": "done=True;lit=25;litTick=681539;origin=121,45;mapAge=1861;now=681861;scarLaid=True;scarCentre=129,0;scarSide=south;scarRadius=43.7;scarCells=2774;bare=2713;sprouts=55;pods=6;ash=1355;arcCandidates=61;arcLit=True",
+ "stopped": {
+  "state": {
+   "programState": "Playing",
+   "hasCurrentGame": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "tick": 690101
+  },
+  "message": "The operation did not finish within 60000 ms.",
+  "stopBy": "None"
+ },
+ "secs": 89.3
+}

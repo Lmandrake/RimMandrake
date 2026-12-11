@@ -1,0 +1,16 @@
+{"at": "extinguished", "tick": 681501, "fires": 0, "burned": "0", "share": 0.0}
+{"at": "start", "tick": 681861, "fires": 64, "burned": "1089", "share": 0.0256}
+{"at": "+5000", "tick": 686861, "fires": 157, "burned": "1247", "share": 0.0293}
+{"at": "+10000", "tick": 691861, "fires": 210, "burned": "1414", "share": 0.0332}
+{"at": "+15000", "tick": 696861, "fires": 174, "burned": "1596", "share": 0.0375}
+{"at": "+20000", "tick": 701861, "fires": 166, "burned": "1788", "share": 0.042}
+{"at": "+25000", "tick": 706861, "fires": 179, "burned": "2052", "share": 0.0482}
+{"at": "+30000", "tick": 711861, "fires": 187, "burned": "2318", "share": 0.0545}
+{"at": "+35000", "tick": 716861, "fires": 237, "burned": "2633", "share": 0.0619}
+{"at": "+40000", "tick": 721861, "fires": 246, "burned": "2927", "share": 0.0688}
+{"at": "+45000", "tick": 726861, "fires": 167, "burned": "3124", "share": 0.0734}
+{"at": "+50000", "tick": 731861, "fires": 146, "burned": "3323", "share": 0.0781}
+{"at": "+55000", "tick": 736861, "fires": 160, "burned": "3528", "share": 0.0829}
+{"at": "+60000", "tick": 741861, "fires": 181, "burned": "3844", "share": 0.0903}
+RESULT movingoff: share 0.0903 at +60000, fires 181
+[bridge split] 128.0 s wall: load 0.0 / ticks 122.8 / reads 0.3 / other 3.5 / outside calls 1.4 s

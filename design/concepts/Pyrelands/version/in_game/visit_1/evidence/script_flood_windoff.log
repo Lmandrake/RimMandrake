@@ -1,0 +1,10 @@
+{"at": "extinguished", "tick": 681501, "fires": 0, "burned": "0", "share": 0.0}
+{"at": "start", "tick": 681861, "fires": 82, "burned": "2536", "share": 0.0596}
+{"at": "+5000", "tick": 686861, "fires": 1369, "burned": "4654", "share": 0.1094}
+{"at": "+10000", "tick": 691861, "fires": 2249, "burned": "8435", "share": 0.1982}
+{"at": "+15600", "tick": 697461, "fires": 2852, "burned": "12555", "share": 0.2951}
+{"at": "+20600", "tick": 702461, "fires": 2596, "burned": "17820", "share": 0.4188}
+{"at": "+27340", "tick": 709201, "fires": 1580, "burned": "21036", "share": 0.4944}
+{"at": "+32300", "tick": 714161, "fires": 1734, "burned": "23256", "share": 0.5465}
+RESULT windoff: share 0.5465 at +32300, fires 1734
+[bridge split] 387.5 s wall: load 0.0 / ticks 380.8 / reads 0.2 / other 5.0 / outside calls 1.5 s

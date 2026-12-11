@@ -1,0 +1,6 @@
+{"at": "extinguished", "tick": 681501, "fires": 0, "burned": "0", "share": 0.0}
+{"at": "start", "tick": 681861, "fires": 66, "burned": "1782", "share": 0.0419}
+{"at": "+5000", "tick": 686861, "fires": 2685, "burned": "5185", "share": 0.1219}
+STOPPED {"state": {"programState": "Playing", "hasCurrentGame": true, "paused": true, "timeSpeed": "Paused", "tick": 690101}, "message": "The operation did not finish within 60000 ms.", "stopBy": "None"}
+RESULT base: share 0.1219 at +5000, fires 2685
+[bridge split] 103.1 s wall: load 0.0 / ticks 89.8 / reads 0.0 / other 12.7 / outside calls 0.5 s
