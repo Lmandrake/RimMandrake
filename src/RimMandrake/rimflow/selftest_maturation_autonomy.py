@@ -1154,7 +1154,7 @@ def polish_checks():
        "limit 2/2; 1 case)" % (len(set(seen)), len(files)))
 
 
-def launch_wait_checks():
+def launch_wait_checks(root):
     """A refused launch that waits is a named wait, not a stall (measured 2026-12-10 5:08 PM PST: DirectSun's card look
     waited on a full Claude slot, read 'waiting on nothing running (launch_wait)' and MATURATION_STALLED rang)."""
     import maturation_autonomy as A
@@ -1170,6 +1170,27 @@ def launch_wait_checks():
     ok("no free Claude slots" in str(r.get("waits_on")) and not r.get("stalled"),
        "launch wait: a refused launch that waits names its cause and never reads stalled (read %s)" % r.get("status"))
     ok(row().get("stalled"), "launch wait: a launch wait that names no cause still reads stalled")
+
+    from unittest.mock import patch
+
+    fresh_state()
+    mod = "DirectSun"
+    state_path = Path(os.environ["RM_MATURATION_DISPATCH_DIR"]) / "state.json"
+    state_path.write_text(json.dumps({"mods": {mod: {"launches": [
+        {"unit": "rm-finished-builder", "stage": "offline_build", "version": "0.1.0", "cards": True}
+    ]}}}), encoding="utf-8")
+    w = World({mod: {"mod": mod, "stage": "blind_challenge", "version": "0.1.0", "owed": "cycle",
+                     "cycle": 1, "visit_first": 1, "live_units": [], "certificate": {"ok": True}}})
+    with patch.object(MD, "launch_card_look", return_value=(2, why, None)) as launch:
+        for at in (CLOCK, CLOCK + 660):
+            rd, get = run(w, [mod], root, now=at)
+            reading = get(mod)
+            ok(reading.get("decision") == "launch_wait" and reading.get("klass") == "wait"
+               and "no free Claude slots" in str(reading.get("waits_on")) and mod not in (rd.get("stalled") or []),
+               "launch wait: after %d minutes the tick names the refused card look's slot shortage without a stall "
+               "(read %s, stalled %s)" % ((at - CLOCK) // 60, reading.get("status"), rd.get("stalled")))
+    ok([call.args[1] for call in launch.call_args_list] == [mod, mod],
+       "launch wait: both ticks attempt the card look")
 
 
 def main():
@@ -1426,7 +1447,7 @@ def main():
         preflight_unit_checks(root)
         designer_lock_checks(root)
         designer_hold_checks(root)
-        launch_wait_checks()
+        launch_wait_checks(root)
         launch_retry_checks(root)
         live_steward_checks(root)
         polish_checks()
