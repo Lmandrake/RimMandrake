@@ -41,6 +41,10 @@ def _segments(line: str) -> list[str]:
     out, cur, q, i = [], "", "", 0
     while i < len(line):
         c = line[i]
+        if c == "\\" and q != "'" and i + 1 < len(line):
+            cur += line[i:i + 2]
+            i += 2
+            continue
         if q:
             q = "" if c == q else q
         elif c in "'\"":

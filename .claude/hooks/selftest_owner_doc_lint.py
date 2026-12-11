@@ -60,6 +60,7 @@ check("a command after the heredoc does not count", not H.findings("Bash", {"com
 check("a cd before an echo does not count", not H.findings("Bash", {"command": f"cd /home/m/clone && echo fine > {RES}"}))
 check("an echo after a cd, a bad payload still refused", H.findings("Bash", {"command": f"cd /home/m/clone; echo /mnt/d/x >> {RES}"}))
 check("a quoted ; in the payload keeps the payload whole", H.findings("Bash", {"command": f'echo "a; /home/m/x" > {RES}'}))
+check("an escaped quote keeps the semicolon inside the payload", H.findings("Bash", {"command": rf'echo "say \" ; /home/m/x" > {RES}'}))
 check("a piped echo still counts", H.findings("Bash", {"command": f"echo /home/m/x | cat > {RES}"}))
 check("a second heredoc's body is not the doc's", not H.findings("Bash", {"command": f"cat > /tmp/a.sh <<A\n/home/m/x\nA\ncat > {RES} <<B\nfine\nB"}))
 check("a here-string into the doc still counts", H.findings("Bash", {"command": f'cat <<< "/home/m/x" > {RES}'}))
