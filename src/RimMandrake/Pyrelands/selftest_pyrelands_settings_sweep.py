@@ -77,6 +77,8 @@ GATED = {"scorchFruitEnabled", "freshBurnBonusEnabled", "ambientAshEnabled",
          "plantGrowthStagesEnabled", "wildPlantAllowlistEnabled", "scorchedRuinsEnabled", "burnLineEnabled",
          "fireHawkSpreadEnabled", "furnaceThermalEnabled", "fireClockEnabled", "burrowOnFireEnabled", "ashWaterFertilityEnabled",
          "blackRainDousingEnabled",
+         # the Burn's own black rain (bar burn_line_walks, visit 1 of 0.3.0: a Burn flooded under a dry sky)
+         "burnRainEnabled",
          # the plain default-on switch bar mechanics_switch_plain_no_biome added (fire sense moved to Ignition in 0.3.0)
          "herdThirstEnabled",
          # the choking smoke weather table weight (lung harm moved to Ignition in 0.3.0)
@@ -595,7 +597,8 @@ MUTANTS = [
     ("burrow keeps the hediff on exit", S + "RM_JobDriver_Burrow.cs", "hide.AddFinishAction(() => RemoveBurrowedHediff(pawn));", ""),
     ("furnace keeps stale rest while off", S + "CompFurnaceBedIgnition.cs", "restingTicks = 0;", ""),
     # bar pyre_smoke_weather_chokes (table weight in Pyrelands; lung harm moved to Ignition in 0.3.0)
-    ("smoke switch not under the master", S + SETTINGS, ', "smokeWeatherEnabled")\n', ")\n"),
+    ("smoke switch not under the master", S + SETTINGS, ', "smokeWeatherEnabled", "burnRainEnabled")\n', ', "burnRainEnabled")\n'),
+    ("burn rain switch not under the master", S + SETTINGS, ', "smokeWeatherEnabled", "burnRainEnabled")\n', ', "smokeWeatherEnabled")\n'),
     ("smoke weight ignores its switch", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,", "true, gateOn,"),
     ("smoke weight ignores the gate", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,", "RM_PyrelandsSettings.smokeWeatherEnabled, true,"),
     ("three skies' switch has no effect", S + "PyrelandsAshField.cs",

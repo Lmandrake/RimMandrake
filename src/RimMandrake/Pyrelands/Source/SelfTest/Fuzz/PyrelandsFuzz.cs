@@ -1290,6 +1290,36 @@ namespace RimMandrake.Pyrelands.Fuzz
                         bool ordinary = w != null && Array.IndexOf(RM_FireEcoKernel.OrdinaryRainDefNames, w) >= 0;
                         Check(RM_FireEcoKernel.RainBecomesBlackRain(w, trait, on) == (trait && on && ordinary), $"RainBecomesBlackRain {w ?? "null"} trait {trait} on {on}");
                     }
+                // The Burn's own rain (bar burn_line_walks: "never most of the map"; visit 1, 2026-12-10, burn_line_f1: a dry roll at
+                // the hand-back and the Burn burned 0.80 of the open ground by day 3). A large fire under a dry, unforced sky counts its
+                // hours on a map whose biome's fire makes its own rain, with the mod and the switch on; any other state resets the
+                // count. The count reaching the hours draws black rain; hours 0 never does.
+                {
+                    bool g = r.Next(4) != 0, en = r.Next(4) != 0, trait = r.Next(4) != 0, large = r.Next(3) != 0, wet = r.Next(3) == 0, forced = r.Next(5) == 0;
+                    int dry = r.Next(40000), beat = r.Next(500);
+                    int next = RM_FireEcoKernel.BurnDryTicks(g, en, trait, large, wet, forced, dry, beat);
+                    bool counts = g && en && trait && large && !wet && !forced;
+                    Check(next == (counts ? dry + beat : 0), $"BurnDryTicks {next}: gate {g} switch {en} trait {trait} large {large} wet {wet} forced {forced} dry {dry} beat {beat}");
+                    float hours = (float)(r.NextDouble() * 12.0);
+                    bool due = RM_FireEcoKernel.BurnDrawsRain(next, hours);
+                    Check(due == (hours > 0f && next > 0 && next >= hours * 2500f), $"BurnDrawsRain {due}: dry {next} hours {hours}");
+                    Check(!RM_FireEcoKernel.BurnDrawsRain(1000000, 0f) && RM_FireEcoKernel.BurnDrawsRain(7500, 3f) && !RM_FireEcoKernel.BurnDrawsRain(7499, 3f),
+                          "BurnDrawsRain corners: hours 0 never; 3 h at 7,500 ticks");
+                    // Vanilla's WeatherDeciderTick quarters the current weather's duration while a large fire burns: right for a dry sky
+                    // (the decider looks for rain sooner), wrong for the rain itself (black rain 2,500~6,000 ended in 625~1,500 ticks,
+                    // burn_line_c3: 0.19 -> 0.47 in a day on a black-rain roll). The rain runs its own duration while the fire burns.
+                    bool rainNow = r.Next(2) == 0, forcedOther = r.Next(5) == 0;
+                    int dur = 2500 + r.Next(3500), age = r.Next(8000);
+                    bool holds = RM_FireEcoKernel.RainOutlastsBurn(g, en, trait, rainNow, large, forcedOther, age, dur);
+                    Check(holds == (g && en && trait && rainNow && large && !forcedOther && age <= dur),
+                          $"RainOutlastsBurn {holds}: gate {g} switch {en} trait {trait} rain {rainNow} large {large} forced {forcedOther} age {age} dur {dur}");
+                    Check(RM_FireEcoKernel.RainOutlastsBurn(true, true, true, true, true, false, 1500, 2500)
+                          && !RM_FireEcoKernel.RainOutlastsBurn(true, true, true, true, true, false, 2501, 2500)
+                          && !RM_FireEcoKernel.RainOutlastsBurn(true, true, true, false, true, false, 10, 2500),
+                          "RainOutlastsBurn corners: a quartered black rain (age 1,500 of 2,500) still falls; past its duration it ends; a dry sky is vanilla's");
+                    Check(RM_FireEcoKernel.BurnRainHoursDefault > 0f && RM_FireEcoKernel.BurnRainHoursDefault * 2500f <= 15000f,
+                          "BurnRainHoursDefault " + RM_FireEcoKernel.BurnRainHoursDefault + " h: a Burn under a dry sky must draw rain inside 6 hours (visit 1: 0.11 of the open ground in 10,000 ticks of dry burning)");
+                }
                 Check(RM_FireEcoKernel.IsPyrelandsGround("RM_FE_Anything") && !RM_FireEcoKernel.IsPyrelandsGround("RM_FE") && !RM_FireEcoKernel.IsPyrelandsGround("rm_fe_x") && !RM_FireEcoKernel.IsPyrelandsGround(null), "IsPyrelandsGround prefix");
                 Check(RM_FireEcoKernel.IsScorchableGround("RM_FE_Ground_Ash") && RM_FireEcoKernel.IsScorchableGround("SoilRich") && RM_FireEcoKernel.IsScorchableGround("RM_FE_Ash_Deep") && !RM_FireEcoKernel.IsScorchableGround("SandX") && !RM_FireEcoKernel.IsScorchableGround("RM_FE") && !RM_FireEcoKernel.IsScorchableGround(null), "IsScorchableGround");
                 Check(RM_FireEcoKernel.DustChance(0.02f, 15) == 0.02f * 15 && RM_FireEcoKernel.UnderFruitCap(39, 40) && !RM_FireEcoKernel.UnderFruitCap(40, 40), "dust chance / fruit cap");

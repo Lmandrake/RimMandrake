@@ -296,6 +296,41 @@ namespace RimMandrake.Pyrelands
             return gateOn && rainFallsBlack && chosenDefName != null && Array.IndexOf(OrdinaryRainDefNames, chosenDefName) >= 0;
         }
 
+        /// <summary>The Burn's own rain (bar burn_line_walks: a natural grass fire that moves, never most of the map). On 0.3.0's
+        /// Ignition pace a Burn crosses the open ground in about a day, and vanilla's only answer to a large fire is the weather
+        /// decider's (WeatherDeciderTick quarters the current weather's duration; CurrentWeatherCommonality weights rain x15 at the
+        /// next roll). Black rain is 3 of about 90 in the biome's table, VeryBad (never rolled in the first 8 days after settling),
+        /// so a run of dry rolls let a Burn flood (Pyrelands 0.3.0 visit 1, 2026-12-10, burn_line_f1: a cinderfall roll, 0.80 of
+        /// the open ground burned by day 3). On a map whose biome's fire makes its own rain (RM_PyrelandsBiomeTraits.burnMakesRain),
+        /// the smoke of a large fire under a dry sky brings black rain after BurnRainHours.</summary>
+        public const float BurnRainHoursDefault = 3f;
+        public const int TicksPerHour = 2500;
+
+        /// <summary>The ticks a large fire has burned under a dry, unforced sky, after one beat of beatTicks: the count grows only
+        /// with the mod and the switch on, the biome's trait, a large fire (vanilla FireWatcher.LargeFireDangerPresent), no rain
+        /// falling (rainRate above 0.1, vanilla's rain test) and no game condition forcing the weather; any other beat resets it.</summary>
+        public static int BurnDryTicks(bool gateOn, bool enabled, bool burnMakesRain, bool largeFire, bool skyWet, bool weatherForced, int dryTicks, int beatTicks)
+        {
+            if (!gateOn || !enabled || !burnMakesRain || !largeFire || skyWet || weatherForced) return 0;
+            return (dryTicks < 0 ? 0 : dryTicks) + (beatTicks < 0 ? 0 : beatTicks);
+        }
+
+        /// <summary>The Burn draws black rain once it has burned large under a dry sky for `hours` (0 or less: never).</summary>
+        public static bool BurnDrawsRain(int dryTicks, float hours)
+        {
+            return hours > 0f && dryTicks > 0 && dryTicks >= hours * TicksPerHour;
+        }
+
+        /// <summary>Rain outlasts the Burn's hurry: vanilla's WeatherDeciderTick ends the current weather at a quarter of its duration
+        /// while a large fire burns, which is right for a dry sky and wrong for the rain itself (a black rain of 2,500~6,000 ticks
+        /// ended in 625~1,500; burn_line_c3: 0.19 -> 0.47 of the open ground in a day on a black-rain roll). True: this tick the
+        /// decider leaves the rain falling, because it is younger than its own full duration. A game condition forcing another
+        /// weather, the mod or the switch off, no trait, no rain or no large fire: vanilla decides.</summary>
+        public static bool RainOutlastsBurn(bool gateOn, bool enabled, bool burnMakesRain, bool rainFalling, bool largeFire, bool forcedOther, int curWeatherAge, int curWeatherDuration)
+        {
+            return gateOn && enabled && burnMakesRain && rainFalling && largeFire && !forcedOther && curWeatherAge <= curWeatherDuration;
+        }
+
         /// <summary>RM_JobGiver_BurrowOnFire: a burrow may start unless the last one TIMED OUT less than cooldownTicks ago.
         /// lastTimeoutTick &lt; 0 = never timed out; now &lt; lastTimeoutTick (a record from another game) = expired.</summary>
         public static bool BurrowMayStart(int now, int lastTimeoutTick, int cooldownTicks)

@@ -531,10 +531,63 @@ def checks(text, rewards):
     return out
 
 
+def dry_roll_checks():
+    """The share's hand-back is the worst case (visit 1 of 0.3.0, burn_line_f1): the decider's own roll, rolled again while it
+    lands on rain, until a dry sky; all rain after R6_DRY_ROLL_TRIES is UNMEASURED, never a pass on a wet sky."""
+    out = []
+    try:
+        V = load_validation()
+    except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
+        return [("validation.py imports for the dry roll (%r)" % ex, False)]
+
+    class T(object):
+        upstream_failed = False
+
+        def __init__(self, seq):
+            self.seq, self.rolls, self.notes = list(seq), 0, []
+
+        def bridge_call(self, tool, **kw):
+            if tool == "jawa/storyteller_swap":
+                return {"success": True, "after": {"storytellerDef": V.R6_WEATHER_STORYTELLER[0]}}
+            if tool == "jawa/weather_roll_next":
+                w = self.seq[min(self.rolls, len(self.seq) - 1)]
+                self.rolls += 1
+                return {"success": True, "after": {"weather": w, "curWeatherAge": 0}}
+            return {"success": True}
+
+    saved = (V._live, V._note, V._unmeasured)
+    try:
+        V._live = lambda t: True
+        V._note = lambda t, what, rec=None: t.notes.append(rec)
+
+        def unm(t, why):
+            raise RuntimeError("UNMEASURED " + why)
+        V._unmeasured = unm
+        t = T(["RM_FE_BlackRain", "RM_FE_BlackRain", "RM_FE_Weather_Cinderfall"])
+        rec = V._r6_natural_weather(t)
+        out.append(("dry roll: two black rains rolled again, the cinderfall handed back",
+                    t.rolls == 3 and rec["rolled"][-1] == "RM_FE_Weather_Cinderfall"))
+        t = T(["RM_FE_Weather_AshDrift"])
+        rec = V._r6_natural_weather(t)
+        out.append(("dry roll: a dry first roll is kept, one roll", t.rolls == 1 and rec["rolled"] == ["RM_FE_Weather_AshDrift"]))
+        t = T(["RM_FE_BlackRain"])
+        try:
+            V._r6_natural_weather(t)
+            out.append(("dry roll: all rain reads UNMEASURED", False))
+        except RuntimeError as ex:
+            out.append(("dry roll: all rain reads UNMEASURED after %d rolls" % t.rolls,
+                        "UNMEASURED" in str(ex) and t.rolls == V.R6_DRY_ROLL_TRIES))
+    except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
+        out.append(("dry roll checks crashed: %r" % ex, False))
+    finally:
+        V._live, V._note, V._unmeasured = saved
+    return out
+
+
 def main():
     text = open(VALIDATION, encoding="utf-8").read()
     rewards = open(REWARDS, encoding="utf-8").read()
-    res = checks(text, rewards) + pure_checks() + chain_checks() + fire_reader_checks()
+    res = checks(text, rewards) + pure_checks() + chain_checks() + fire_reader_checks() + dry_roll_checks()
     for what, ok in res:
         print("%s %s" % ("PASS" if ok else "FAIL", what))
     bad = sum(1 for _, ok in res if not ok)

@@ -6334,6 +6334,21 @@ PLANT_SHARE_FLOOD_ENV = "PYRE_PLANT_SHARE_FLOOD"   # planted state: the wind-on 
 # by day 1 with that held off; one-day probe with the storyteller Cassandra/Peaceful and the decider's own roll
 # (evidence/flood_storyteller.json): ash drift -> ash fall, 1,069 fires to 2 by +15,000 ticks, 0.127 burned at the day.
 R6_WEATHER_STORYTELLER = ("Cassandra", "Peaceful")   # not a tutorial storyteller; Peaceful: no raid (walk_save.py's pair)
+# MOD (Pyrelands 0.3.0 visit 1, 2026-12-11, ArchBig): burn_line_c3 passed on a hand-back that rolled black rain at once;
+# burn_line_f1 rolled cinderfall and the Burn burned 0.80 of the open ground by day 3. The bar holds whatever the sky, so the
+# hand-back is the worst case: the decider's own roll, rolled again while it lands on rain, until a dry sky (a natural roll,
+# not a lock). The Burn's own rain (MapComponent_PyrelandsBurnRain, setting burnRainEnabled) is what ends it then.
+R6_WET_WEATHERS = ("RM_FE_BlackRain", "Rain", "FoggyRain", "RainyThunderstorm", "TorrentialRain")
+R6_DRY_ROLL_TRIES = 30           # black rain is 3 of ~90 in the table, so 30 rolls all wet is (1/30)^30: never in practice
+R6_BURN_RAIN_SWITCH = "burnRainEnabled"   # the Burn's own rain: off in the wind-off control (the flood it must show) and the plant
+
+
+def _r6_has_pyre_field(t, field):
+    """Does this build's RM_PyrelandsSettings hold `field`? (A parent build of a new setting has none.)"""
+    if not _live(t):
+        return False
+    r = t.bridge_call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field)
+    return bool((r or {}).get("success")) and (r or {}).get("value") is not None
 
 
 def _r6_natural_weather(t):
@@ -6344,10 +6359,16 @@ def _r6_natural_weather(t):
                        difficultyDef=R6_WEATHER_STORYTELLER[1])
     un = t.bridge_call("jawa/weather_set", unlock=True)
     roll = t.bridge_call("jawa/weather_roll_next")
+    rolled = [((roll or {}).get("after") or {}).get("weather")]
+    while _live(t) and rolled[-1] in R6_WET_WEATHERS and len(rolled) < R6_DRY_ROLL_TRIES:
+        roll = t.bridge_call("jawa/weather_roll_next")
+        rolled.append(((roll or {}).get("after") or {}).get("weather"))
     if not _live(t):
         return None
     rec = {"storyteller": (st or {}).get("after"), "unlock": (un or {}).get("notes"), "roll": (roll or {}).get("after"),
-           "lockedTo": (roll or {}).get("lockedTo")}
+           "lockedTo": (roll or {}).get("lockedTo"), "rolled": rolled}
+    if rolled[-1] in R6_WET_WEATHERS:
+        _unmeasured(t, "SITE: %d rolls of the decider all fell on rain, so no dry sky was handed back (%r)" % (len(rolled), rolled))
     _note(t, "weather handed back to the biome's decider for the share's days (SITE: Tutor holds Clear)", rec)
     after = ((roll or {}).get("after") or {}).get("weather")
     if ((st or {}).get("after") or {}).get("storytellerDef") != R6_WEATHER_STORYTELLER[0] or rec["lockedTo"] or not after:
@@ -6744,9 +6765,12 @@ def _r6_burn_line(t, share=True):
                             % (R6_SHARE_SAVE, st.get("start")))
         # day 1 is the hourly watch above; the day ends are counted from the start save's clock
         planted = os.environ.get(PLANT_SHARE_FLOOD_ENV) == "1"
+        burn_rain = _r6_has_pyre_field(t, R6_BURN_RAIN_SWITCH)   # False on a build before the Burn's own rain
         if planted:   # the state known bad (burn_line_c2): the site's Clear held, nothing ends the burn, it floods: FAIL
-            _note(t, "PLANTED FAULT", "%s=1: the wind-on arm keeps the site's held Clear (no weather handed back)"
-                  % PLANT_SHARE_FLOOD_ENV)
+            _note(t, "PLANTED FAULT", "%s=1: the wind-on arm keeps the site's held Clear (no weather handed back) and the "
+                  "Burn's own rain off (%s)" % (PLANT_SHARE_FLOOD_ENV, R6_BURN_RAIN_SWITCH))
+            if burn_rain:
+                _set(t, {R6_BURN_RAIN_SWITCH: False})
         else:
             _r6_natural_weather(t)
         on_rest, on_shots = _r6_share_days(t, ground, "on", st.get("tick0"))
@@ -6754,10 +6778,14 @@ def _r6_burn_line(t, share=True):
         _load_site_save(t, R6_SHARE_SAVE)
         _on_site(t)
         _set_ignition(t, {"movingFireEnabled": False})
+        if burn_rain:   # the control is the flood: the held Clear and nothing that ends a Burn
+            _set(t, {R6_BURN_RAIN_SWITCH: False})
         try:
             off_rest, off_shots = _r6_share_days(t, ground, "off", _r6_tick(t))
         finally:
             _set_ignition(t, {"movingFireEnabled": True})
+            if burn_rain:
+                _set(t, {R6_BURN_RAIN_SWITCH: True})
         off = [st.get("share0")] + off_rest
         if _live(t):
             ok, why = burned_share_verdict(on, off)

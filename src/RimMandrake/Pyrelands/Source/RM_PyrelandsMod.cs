@@ -58,6 +58,11 @@ namespace RimMandrake.Pyrelands
         public static bool blackRainDousingEnabled = true;
         public const float BlackRainDousingDefault = 40f; // the literal the settings sweep parses; equals RM_FireEcoKernel.BlackRainDousingDefault (the fuzz model)
         public static float blackRainDousing = BlackRainDousingDefault;
+        // bar burn_line_walks ("never most of the map"): a large fire burning burnRainHours under a dry sky brings black rain, and
+        // rain is not cut short while it burns (MapComponent_PyrelandsBurnRain, on a map whose biome has the burnMakesRain trait).
+        public static bool burnRainEnabled = true;
+        public const float BurnRainHoursDefault = 3f; // the literal the settings sweep parses; equals RM_FireEcoKernel.BurnRainHoursDefault (the fuzz model)
+        public static float burnRainHours = BurnRainHoursDefault;
         // bar pyre_smoke_weather_chokes: the smoke weather's on/off and its frequency, a multiple of its shipped biome-table weight.
         // AshFieldFertilityPatches.ApplySettings writes the weight (0 when off); Ignition owns the visible smoke banks and one lung condition.
         public static bool smokeWeatherEnabled = true;
@@ -176,6 +181,8 @@ namespace RimMandrake.Pyrelands
             Scribe_Values.Look(ref blackRainWaterHours, "blackRainWaterHours", 24);
             Scribe_Values.Look(ref blackRainDousingEnabled, "blackRainDousingEnabled", true);
             Scribe_Values.Look(ref blackRainDousing, "blackRainDousing", BlackRainDousingDefault);
+            Scribe_Values.Look(ref burnRainEnabled, "burnRainEnabled", true);
+            Scribe_Values.Look(ref burnRainHours, "burnRainHours", BurnRainHoursDefault);
             Scribe_Values.Look(ref smokeWeatherEnabled, "smokeWeatherEnabled", true);
             Scribe_Values.Look(ref threeSkiesEnabled, "threeSkiesEnabled", true);
             Scribe_Values.Look(ref smokeWeatherFrequency, "smokeWeatherFrequency", SmokeWeatherFrequencyDefault);
@@ -190,8 +197,9 @@ namespace RimMandrake.Pyrelands
                      "ambientAshEnabled", "plantGrowthStagesEnabled", "wildPlantAllowlistEnabled", "scorchedRuinsEnabled", "burnLineEnabled",
                      "fireHawkSpreadEnabled", "furnaceThermalEnabled", "fireClockEnabled",
                      "burrowOnFireEnabled", "ashWaterFertilityEnabled", "blackRainDousingEnabled",
-                     "herdThirstEnabled", "smokeWeatherEnabled")
+                     "herdThirstEnabled", "smokeWeatherEnabled", "burnRainEnabled")
             .Declare("blackRainDousingEnabled", "blackRainDousing")
+            .Declare("burnRainEnabled", "burnRainHours")
             .Declare("smokeWeatherEnabled", "smokeWeatherFrequency")
             .Declare("scorchFruitEnabled", "scorchFruitChance", "scorchFruitMapCap")
             .Declare("ashWaterFertilityEnabled", "ashWateredFertility", "ashNaturalWaterRadius", "blackRainWaterHours")
@@ -212,6 +220,7 @@ namespace RimMandrake.Pyrelands
             .Name("sandShovelEnabled", "Shovel sand")
             .Name("herdThirstEnabled", "Herds reach the water one at a time")
             .Name("smokeWeatherEnabled", "Choking smoke comes as its own weather")
+            .Name("burnRainEnabled", "A big fire brings black rain")
             .Name("threeSkiesEnabled", "Ash fall, cinderfall and black rain come as weathers");
 
         private static object GetField(string n) => typeof(RM_PyrelandsSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
@@ -332,6 +341,24 @@ namespace RimMandrake.Pyrelands
                 {
                     list.Label("Extra dousing: " + blackRainDousing.ToString("0") + " per 150 ticks (vanilla rain 10; default " + BlackRainDousingDefault.ToString("0") + ")");
                     blackRainDousing = list.Slider(blackRainDousing, 0f, 100f);
+                }
+                }
+                list.GapLine();
+            }
+
+            if (Group(list, "A big fire brings black rain", RimMandrake.Shared.SettingScope.Now, new[] { "burnRainEnabled", "burnRainHours" }))
+            {
+                using (Dependent(list, "burnRainEnabled", "burnRainHours"))
+                {
+                list.CheckboxLabeled("A big fire brings black rain", ref burnRainEnabled,
+                    "On the Pyrelands a big fire that burns for hours under a dry sky raises its own black rain, and while the fire burns "
+                  + "the rain falls for its whole length instead of passing in an hour, so a Burn moves across the land and goes out "
+                  + "rather than burning most of the map. Needs 'Ash fall, cinderfall and black rain come as weathers'. Off: only the "
+                  + "ordinary weather rolls can bring rain to a burning map.");
+                using (Dependent(list, "burnRainHours"))
+                {
+                    list.Label("Hours a big fire burns under a dry sky before black rain: " + burnRainHours.ToString("0.0") + " (default " + BurnRainHoursDefault.ToString("0") + ")");
+                    burnRainHours = list.Slider(burnRainHours, 1f, 24f);
                 }
                 }
                 list.GapLine();

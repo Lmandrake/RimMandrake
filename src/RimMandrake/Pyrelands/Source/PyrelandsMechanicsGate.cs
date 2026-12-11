@@ -32,6 +32,9 @@ namespace RimMandrake.Pyrelands
         /// fruit roll, yesterday's fire's sprouts and pods). On another map a standing one still lives, grows and yields; it only
         /// does not spawn there by itself (owner, 2026-12-05).</summary>
         public bool nativeFirePlants;
+        /// <summary>The biome's fire makes its own rain: a large fire burning hours under a dry sky brings black rain, and that rain
+        /// is not cut short while the fire burns (MapComponent_PyrelandsBurnRain).</summary>
+        public bool burnMakesRain;
 
         private static readonly Dictionary<BiomeDef, RM_PyrelandsBiomeTraits> cache = new Dictionary<BiomeDef, RM_PyrelandsBiomeTraits>();
 
@@ -51,5 +54,6 @@ namespace RimMandrake.Pyrelands
         public static bool OrdinaryRainFallsBlack(BiomeDef biome) => Of(biome)?.ordinaryRainFallsBlack ?? false;
         public static bool OnlyOwnAnimalsArrive(BiomeDef biome) => Of(biome)?.onlyOwnAnimalsArrive ?? false;
         public static bool NativeFirePlants(BiomeDef biome) => Of(biome)?.nativeFirePlants ?? false;
+        public static bool BurnMakesRain(BiomeDef biome) => Of(biome)?.burnMakesRain ?? false;
     }
 }
