@@ -373,18 +373,33 @@ def replay(a):
         m = median_before(t, L)
         return m is None or m <= limit              # a test with no history is on trial: it runs
 
-    RULES = collections.OrderedDict()
-    RULES["NOW"] = lambda t, L: True
-    RULES["EVER RED"] = lambda t, L: edited(t, L) or t in door_first or red_before(t, L)
-    RULES["RED IN 30 DAYS"] = lambda t, L: edited(t, L) or t in door_first or red_before(t, L, 30)
-    RULES["RED IN 3 DAYS"] = lambda t, L: edited(t, L) or t in door_first or red_before(t, L, 3)
-    RULES["NARROW READS"] = lambda t, L: edited(t, L) or narrow(t, L)
-    RULES["NARROW OR EVER RED"] = lambda t, L: edited(t, L) or t in door_first or red_before(t, L) or narrow(t, L)
-    RULES["EVER RED OR CHEAP"] = lambda t, L: edited(t, L) or t in door_first or red_before(t, L) or cheap(t, L)
-    RULES["NARROW OR CHEAP"] = lambda t, L: edited(t, L) or narrow(t, L) or cheap(t, L)
-    RULES["NARROW OR RED IN 3 DAYS OR CHEAP"] = lambda t, L: (edited(t, L) or t in door_first or red_before(t, L, 3)
-                                                              or narrow(t, L) or cheap(t, L))
-    RULES["NARROW OR RED IN 3 DAYS"] = lambda t, L: edited(t, L) or t in door_first or red_before(t, L, 3) or narrow(t, L)
+    edit = ("edited", edited)
+    door_keeps = ("door_first", lambda t, L: t in door_first)
+    ever_red = (edit, door_keeps, ("red before", red_before))
+    red_30 = (edit, door_keeps, ("red before", lambda t, L: red_before(t, L, 30)))
+    red_3 = (edit, door_keeps, ("red before", lambda t, L: red_before(t, L, 3)))
+    named_read = ("narrow read", narrow)
+    cheap_run = ("cheap", cheap)
+    rules = {
+        "NOW": (("NOW", lambda t, L: True),),
+        "EVER RED": ever_red,
+        "RED IN 30 DAYS": red_30,
+        "RED IN 3 DAYS": red_3,
+        "NARROW READS": (edit, named_read),
+        "NARROW OR EVER RED": (*ever_red, named_read),
+        "EVER RED OR CHEAP": (*ever_red, cheap_run),
+        "NARROW OR CHEAP": (edit, named_read, cheap_run),
+        "NARROW OR RED IN 3 DAYS OR CHEAP": (*red_3, named_read, cheap_run),
+        "NARROW OR RED IN 3 DAYS": (*red_3, named_read),
+    }
+
+    def kept_reason(t, L, rule):
+        for reason, matches in rule:
+            if matches(t, L):
+                if reason == "narrow read" and (nm.get(t) is None or L["changed"] is None):
+                    return "narrow read unavailable"
+                return reason
+        return None
 
     # --- real reds: the landing where a test first enters new_reds (an episode starts)
     episodes, prev = [], set()
@@ -394,12 +409,12 @@ def replay(a):
         prev = L["real"]
     out = {"total": total, "landings": len(lands), "episodes": len(episodes)}
     res = {}
-    for name, fn in RULES.items():
+    for name, rule in rules.items():
         per = {"pipeline": [], "mod": [], "other": [], "COULD NOT LOOK": []}
         perT = {"pipeline": [], "mod": [], "other": [], "COULD NOT LOOK": []}
         allsel, allsec = [], []
         for L in lands:
-            sel = [t for t in L["now"] if fn(t, L)]
+            sel = [t for t in L["now"] if kept_reason(t, L, rule)]
             sec = makespan([L["sec"][t] for t in sel])
             per[L["cls"]].append(len(sel))
             perT[L["cls"]].append(sec)
@@ -407,10 +422,10 @@ def replay(a):
             allsec.append(sec)
         caught, left, why = [], [], collections.Counter()
         for t, L in episodes:
-            if t in L["now"] and fn(t, L):
+            reason = kept_reason(t, L, rule) if t in L["now"] else None
+            if reason:
                 caught.append((t, L))
-                why["edited" if edited(t, L) else "door_first" if t in door_first else
-                    "red before" if red_before(t, L) else "narrow read"] += 1
+                why[reason] += 1
             else:
                 left.append((t, L))
         res[name] = {"per": per, "perT": perT, "caught": caught, "left": left, "why": why, "check_s": sum(allsel), "wall_s": sum(allsec)}
@@ -561,7 +576,7 @@ def build(o, repo, out_dir, args):
     w("|---|---|---|---|")
     w("| landings whose NOW count equals the journal's `selected` (%d of them selected nothing: they edit only ledger shards and a review log) | %d of %d | the journal | %d landings differ; the difference is at most %d checks (median %d, 90th percentile %d); %d landings differ by more than 5 |"
       % (sum(1 for L in lands if L["jsel"] == 0), exact, len(d), len(d) - exact, absd[-1], statistics.median(absd), pct(absd, 0.9), sum(1 for x in absd if x > 5)))
-    w("| selected at a pipeline landing (median / 90th / worst) | %s | the brief: 261 to 438 of 498 | the replay's worst landing is %d |" % (fmt_row(sel_now), max(sel_now)))
+    w("| selected at a pipeline landing (median / 90th / worst) | %s | the brief: 261 to 438 of 498 | the replay's worst landing is %s |" % (fmt_row(sel_now), max(sel_now) if sel_now else "n/a"))
     w("| check-hours of all landings | %.1f h | %.1f h (the record, every run and every retry) | %.1f%% |" % (nowh, check_s / 3600, 100 * abs(nowh - check_s / 3600) / (check_s / 3600)))
     w("| wall hours of the passes | %.1f h at 3 at a time | %.1f h (the journal's `in N s`, all passes of those tips) | the real passes ran %.1f at a time (record hours divided by journal hours); the replay's 3 is the brief's number |"
       % (now_wall, jsecs / 3600, check_s / jsecs))
@@ -585,7 +600,9 @@ def build(o, repo, out_dir, args):
             name, r["check_s"] / 3600, 100 * (1 - r["check_s"] / res["NOW"]["check_s"]), r["wall_s"] / 3600,
             len(r["caught"]), ne, len(r["left"]), "-" if name == "NOW" else ", ".join("%s %d" % kv for kv in sorted(r["why"].items())) or "-"))
     w("")
-    w("NOW, EVER RED, RED IN 30 DAYS and NARROW READS are the four rules of the brief; the others are own rules (RED IN 3 DAYS and the OR rules). The kept reds say why: *edited* = the change edits the test; *red before* = the test had an earlier red; *door_first* = its row says so; *narrow read* = the change edits a file that it names.")
+    w("NOW, EVER RED, RED IN 30 DAYS and NARROW READS are the four rules of the brief; the others are own rules (RED IN 3 DAYS and the OR rules). The kept reds say why: *edited* = the change edits the test; *red before* = the test had an earlier red; *door_first* = its row says so; *narrow read* = the change edits a file that it names, "
+      "*narrow read unavailable* = the test has no reads record or the changed paths are unknown, "
+      "and *cheap* = the test's prior median is at most %.0f s or it has no prior completed run." % CHEAP_S)
     w("")
     w("## The real reds that each rule leaves to the nightly\n")
     w("Each line: the test, the landing's time and tip. `first red` = the test has no earlier red in any record. One line per real red.\n")

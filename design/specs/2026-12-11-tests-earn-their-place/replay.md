@@ -92,14 +92,14 @@ Totals over the 706 landings, and the real reds (83):
 | EVER RED | 155.6 | 44% | 52.2 | 60 of 83 | 23 | door_first 3, edited 12, red before 45 |
 | RED IN 30 DAYS | 155.6 | 44% | 52.2 | 60 of 83 | 23 | door_first 3, edited 12, red before 45 |
 | RED IN 3 DAYS | 119.2 | 57% | 40.0 | 53 of 83 | 30 | door_first 3, edited 12, red before 38 |
-| NARROW READS | 72.0 | 74% | 24.7 | 49 of 83 | 34 | door_first 3, edited 12, narrow read 7, red before 27 |
+| NARROW READS | 72.0 | 74% | 24.7 | 49 of 83 | 34 | edited 12, narrow read 27, narrow read unavailable 10 |
 | NARROW OR EVER RED | 185.0 | 34% | 62.1 | 67 of 83 | 16 | door_first 3, edited 12, narrow read 7, red before 45 |
-| EVER RED OR CHEAP | 171.7 | 38% | 57.6 | 74 of 83 | 9 | door_first 3, edited 12, narrow read 14, red before 45 |
-| NARROW OR CHEAP | 91.4 | 67% | 30.9 | 60 of 83 | 23 | door_first 3, edited 12, narrow read 17, red before 28 |
-| NARROW OR RED IN 3 DAYS OR CHEAP | 171.1 | 39% | 57.3 | 74 of 83 | 9 | door_first 3, edited 12, narrow read 17, red before 42 |
-| NARROW OR RED IN 3 DAYS | 156.2 | 44% | 52.4 | 64 of 83 | 19 | door_first 3, edited 12, narrow read 7, red before 42 |
+| EVER RED OR CHEAP | 171.7 | 38% | 57.6 | 74 of 83 | 9 | cheap 14, door_first 3, edited 12, red before 45 |
+| NARROW OR CHEAP | 91.4 | 67% | 30.9 | 60 of 83 | 23 | cheap 11, edited 12, narrow read 27, narrow read unavailable 10 |
+| NARROW OR RED IN 3 DAYS OR CHEAP | 171.1 | 39% | 57.3 | 74 of 83 | 9 | cheap 10, door_first 3, edited 12, narrow read 10, narrow read unavailable 1, red before 38 |
+| NARROW OR RED IN 3 DAYS | 156.2 | 44% | 52.4 | 64 of 83 | 19 | door_first 3, edited 12, narrow read 10, narrow read unavailable 1, red before 38 |
 
-NOW, EVER RED, RED IN 30 DAYS and NARROW READS are the four rules of the brief; the others are own rules (RED IN 3 DAYS and the OR rules). The kept reds say why: *edited* = the change edits the test; *red before* = the test had an earlier red; *door_first* = its row says so; *narrow read* = the change edits a file that it names.
+NOW, EVER RED, RED IN 30 DAYS and NARROW READS are the four rules of the brief; the others are own rules (RED IN 3 DAYS and the OR rules). The kept reds say why: *edited* = the change edits the test; *red before* = the test had an earlier red; *door_first* = its row says so; *narrow read* = the change edits a file that it names, *narrow read unavailable* = the test has no reads record or the changed paths are unknown, and *cheap* = the test's prior median is at most 5 s or it has no prior completed run.
 
 ## The real reds that each rule leaves to the nightly
 
