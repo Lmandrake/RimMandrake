@@ -224,24 +224,81 @@ def stamp_composed_deploy(folder):
         h = deployed_hash(folder)
         if h is None:
             return
+        _write_stamp(stamp, folder, folder_id, h)
+
+
+def _write_stamp(stamp, folder, folder_id, h):
+    """Write {folder, mod_hash} at stamp when folder is still the folder hashed (folder_id); best-effort."""
+    tmp = None
+    try:
+        if folder_id != _folder_id(folder):
+            return
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=os.path.dirname(stamp),
+                                         prefix=os.path.basename(stamp) + ".", delete=False) as f:
+            tmp = f.name
+            json.dump({"folder": folder_id, "mod_hash": h}, f)
+        os.replace(tmp, stamp)
         tmp = None
+    except OSError as e:
+        print("Could not write the walk build stamp for %s: %s" % (folder, e), file=sys.stderr)
+    finally:
+        if tmp is not None:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+
+
+@contextmanager
+def deploy_invalidates(folder):
+    """Every deploy apply of a folder holds its stamp's lock and removes its stamp before it writes: a stamp that a
+    tick wrote (stamp_by_tick) never outlives the bytes it hashed."""
+    import fcntl
+
+    stamp = _deploy_stamp(folder)
+    try:
+        lock = open(stamp + ".lock", "a")
+    except OSError:                     # no lock can be held here, so no tick can keep a stamp here either
+        lock = None
+    try:
+        if lock is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX)
         try:
-            if folder_id != _folder_id(folder):
-                return
-            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=os.path.dirname(stamp),
-                                             prefix=os.path.basename(stamp) + ".", delete=False) as f:
-                tmp = f.name
-                json.dump({"folder": folder_id, "mod_hash": h}, f)
-            os.replace(tmp, stamp)
-            tmp = None
-        except OSError as e:
-            print("Could not write the composed walk build stamp for %s: %s" % (folder, e), file=sys.stderr)
-        finally:
-            if tmp is not None:
-                try:
-                    os.unlink(tmp)
-                except OSError:
-                    pass
+            os.unlink(stamp)
+        except FileNotFoundError:
+            pass
+        yield
+    finally:
+        if lock is not None:
+            lock.close()
+
+
+def stamp_by_tick(folder, cache_dir=None):
+    """-> (hash, why) of a deployed folder that has no stamp, as deployed_hash_why reads it; the hash is then kept as
+    the folder's stamp when no deploy holds the folder's lock. A deploy removes the stamp under the same lock before it
+    writes (deploy_invalidates, stamp_composed_deploy), so the next ticks read one stamp file instead of one stat per
+    deployed file over drvfs (5.6 s for 564 files, Archmagi 2026-12-11). A deploy that holds the lock leaves the
+    hash unkept."""
+    import fcntl
+
+    stamp = _deploy_stamp(folder)
+    try:
+        lock = open(stamp + ".lock", "a")
+    except OSError:
+        return deployed_hash_why(folder, cache_dir=cache_dir)
+    with lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:                 # a deploy holds the folder: read it, keep nothing
+            return deployed_hash_why(folder, cache_dir=cache_dir)
+        try:
+            folder_id = _folder_id(folder)
+        except OSError:
+            return deployed_hash_why(folder, cache_dir=cache_dir)
+        h, err = deployed_hash_why(folder, cache_dir=cache_dir)
+        if h:
+            _write_stamp(stamp, folder, folder_id, h)
+        return h, err
 
 
 def _cache_key(folder, files, cache_dir):
@@ -792,7 +849,12 @@ def walk_build(root, mod, savegame, host=None, mods_dir=None, version_txt=None, 
     stamped = _stamped_hash(folder) if deploy_stamp and folder else None
     if stamped:
         out["deploy_stamp"] = _deploy_stamp(folder)
-    out["mod_hash"], err = (stamped, None) if stamped else deployed_hash_why(folder, cache_dir=cache_dir)
+    if stamped:
+        out["mod_hash"], err = stamped, None
+    elif deploy_stamp and folder:
+        out["mod_hash"], err = stamp_by_tick(folder, cache_dir)
+    else:
+        out["mod_hash"], err = deployed_hash_why(folder, cache_dir=cache_dir)
     out["game_build"] = game_build(version_txt)
     if not out["mod_hash"]:
         out["why"].append("%s is not deployed in %s" % (mod, mods_dir) if err == "no folder"

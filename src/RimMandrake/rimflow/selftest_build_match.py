@@ -749,6 +749,58 @@ def tick_walk_checks(tmp):
               "an invalid stamp falls back to hashing the deployed files")
 
 
+
+def t_tick_stamps_plain_deploys():
+    """A deployed folder with no stamp is hashed once by the tick and kept as its stamp; a held lock keeps nothing;
+    every plain deploy apply removes the stamp before its writer runs."""
+    import fcntl
+    sys.path.insert(0, B.UTILS)
+    import deploy_custom_mods as D
+    tmp = tempfile.mkdtemp(prefix="bm_tick_stamp_")
+    try:
+        mods = os.path.join(tmp, "Mods")
+        folder = os.path.join(mods, "Plain")
+        write(os.path.join(folder, "About", "About.xml"), ABOUT % "mandrake.rm.plain")
+        write(os.path.join(folder, "Defs", "a.xml"), "<Defs/>")
+        stamp = B._deploy_stamp(folder)
+        h = B.deployed_hash(folder)
+        with open(stamp + ".lock", "a") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            got = B.stamp_by_tick(folder)
+        check(got == (h, None) and not os.path.exists(stamp),
+              "a tick reads the hash but keeps no stamp while a deploy holds the folder's lock")
+        check(B.stamp_by_tick(folder) == (h, None) and B._stamped_hash(folder) == h,
+              "a tick keeps the hash of an unstamped deployed folder as its stamp")
+        with patch.object(B, "_files", wraps=B._files) as walk, \
+                patch.object(B, "_foreign_checkout", return_value=False), \
+                patch.object(B, "_mod_folder", return_value=("mandrake.rm.plain", folder)):
+            out = B.walk_build(tmp, "Plain", None, host=B.WALK_HOST or "archmagi", mods_dir=mods,
+                               version_txt=os.path.join(tmp, "none.txt"), deploy_stamp=True)
+        check(out.get("mod_hash") == h and walk.call_count == 0,
+              "the next tick reads the stamp and walks no deployed file (%d walks)" % walk.call_count)
+        seen = []
+        config = os.path.join(tmp, "ModsConfig.xml")
+        write(config, "<ModsConfigData/>")
+
+        def run(args, targets, holds, mods_dir, active):
+            seen.append(os.path.exists(stamp))
+            return 0
+
+        argv = [D.__file__, "--mod", "Plain", "--apply"]
+        with patch.object(sys, "argv", argv), patch.object(D, "SRC_ROOT", os.path.join(tmp, "src")), \
+                patch.object(D, "_MODS", [mods]), patch.object(D, "_CONFIG", [config]), \
+                patch.object(D, "_is_real_game", return_value=False), patch.object(D, "mod_dirs",
+                                                                                   return_value=["Plain"]), \
+                patch.object(D, "mod_dir", return_value=os.path.join(tmp, "src", "Plain")), \
+                patch.object(D, "load_holds", return_value=[]), patch.object(D, "folded_refusal"), \
+                patch.object(D, "widen_slim_clone", return_value=None), \
+                patch.object(D, "_run", side_effect=run):
+            rc = D.main()
+        check(rc == 0 and seen == [False] and not os.path.exists(stamp),
+              "a plain deploy apply removes the folder's stamp before its writer runs (%r, %r)" % (rc, seen))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
 def _regex_active(path):
     return re.findall(r"<li>([^<]*)</li>", open(path).read().split("<activeMods>")[-1].split("</activeMods>")[0])
 
@@ -933,6 +985,7 @@ def main():
             cli_checks(tmp)
         if "--mutant" not in sys.argv or "walk_stamp_ignored" in sys.argv:
             tick_walk_checks(tmp)
+            t_tick_stamps_plain_deploys()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%d of %d checks failed" % (len(FAILS), CASES[0]))

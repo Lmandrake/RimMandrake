@@ -60,6 +60,7 @@ REMOVING a def that a save already references is not.
 import argparse
 import fnmatch
 import errno
+import contextlib
 import os
 import shlex
 import shutil
@@ -822,10 +823,16 @@ def _main(shape_state=None):
         names = args.mod or sorted(known_mods)
         targets = [(n, mod_dir(n)) for n in names]
     try:
-        if args.apply and args.compose:
+        if args.apply:
+            # Each target's walk build stamp is removed under its lock before the writer runs (a composed target is
+            # stamped again after it): the Dispatch tick keeps a stamp only of bytes no deploy has changed since.
             sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
-            from build_match import stamp_composed_deploy
-            with stamp_composed_deploy(os.path.join(mods_dir, args.compose_target)):
+            from build_match import deploy_invalidates, stamp_composed_deploy
+            with contextlib.ExitStack() as held:
+                for name in sorted(n for n, _ in targets):     # one lock order: two deploys never wait on each other
+                    folder = os.path.join(mods_dir, name)
+                    held.enter_context(stamp_composed_deploy(folder) if args.compose and name == args.compose_target
+                                       else deploy_invalidates(folder))
                 return _run(args, targets, holds, mods_dir, active)
         return _run(args, targets, holds, mods_dir, active)
     finally:
