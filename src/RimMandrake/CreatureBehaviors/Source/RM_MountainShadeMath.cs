@@ -9,8 +9,8 @@ namespace RimMandrake.CreatureBehaviors
     ///
     /// The one input is a mask of the cells under a natural overhead mountain roof (thin or thick), read from the saved
     /// roof grid. A cell's height grows with its distance in cells from the nearest cell that is not under mountain roof:
-    /// a wall's height at the edge, then <c>slope</c> per cell of depth, up to <c>peak</c> (design 1 of plan.md, "depth
-    /// into the mass"). Mining the rock under the roof changes nothing (the roof stays); a cell whose roof is gone stops
+    /// a wall's height at the edge, rising by <c>steepness</c> x (depth - 1)^2, up to <c>peak</c> (design 1 of plan.md,
+    /// "depth into the mass"). Mining the rock under the roof changes nothing (the roof stays); a cell whose roof is gone stops
     /// counting. Rock with no mountain roof is not in the mask: it casts through the shade grid's thing path, a wall's
     /// height (R_outcrop_is_rock).
     ///
@@ -26,19 +26,24 @@ namespace RimMandrake.CreatureBehaviors
         /// grid gives a wall or natural rock (R_height_by_depth: "from a wall's height at the edge").</summary>
         public const float EdgeHeight = 1f;
 
-        /// <summary>Height gained per cell of depth into the mass. Our own starting value (a tuning row, R_new_rows):
-        /// three wall heights per cell, a flank of about 72 degrees, because RimWorld draws its mountains as sheer rock.
-        /// A measured fact of the geometry (C_mountain_fake_map, 2026-12-06): a mass whose flank is atan(slope) steep
-        /// throws only its edge's lee when the sun stands higher than that flank, so at slope 1 (45 degrees) a massif
-        /// and a ridge threw the same one cell at E 45. At slope 3 a massif throws farther than a ridge under every sun
-        /// below about 71 degrees. The bar asks only that a massif throw farther than a ridge and many times a wall's
-        /// lee; sc_low_sun_flood informs the tuning.</summary>
-        public const float DefaultSlope = 3f;
+        /// <summary>How fast a mass's flank steepens with depth: a cell at depth d stands 1 + steepness x (d - 1)^2
+        /// wall heights, up to the peak (depths 1..5 at 0.7: 1, 1.7, 3.8, 7.3, 12.2). Our own starting value (a tuning
+        /// row, R_new_rows). The flank steepens inward (a convex profile) rather than rising at one slope, because a
+        /// one-slope flank hides the core behind the rim: once the sun stands near the flank's own angle, the core's
+        /// extra height adds less than a cell, and a massif threw the same band as a lone ridge 3 to 8 cells wide
+        /// (blind look LOOK-DirectSun-blind_round-1-63b88a, at slope 3 and peak 12: ridge 8 wide E 55 4/4, E 60 3/3;
+        /// ridge 3 wide E 66 1/1). With a convex flank a ridge stays low (its core is shallow), and the massif's core
+        /// rises steeply enough to reach past the rim's shadow at every sun where the ridge throws any band
+        /// (C_mountain_fake_map, every integer E and ridges 3..8 wide). A window of steepness 0.5..0.9 at peak 14 holds
+        /// that; 0.7 sits in its middle.</summary>
+        public const float DefaultSteepness = 0.7f;
 
         /// <summary>The tallest a mass stands, in wall heights. Our own starting value (a tuning row, R_new_rows): a
-        /// peak of 12 casts 12 x cot E from the core, about 21 cells at E 30 and 68 at E 10 less the core's depth, many
-        /// times a wall's lee of 2 and 6 cells (C_mountain_fake_map prints the measured bands).</summary>
-        public const float DefaultPeak = 12f;
+        /// peak of 14 casts 14 x cot E from the core: a massif 40 wide throws 19 cells past its edge at E 30 and 74 at
+        /// E 10 (the one-slope flank at peak 12, before: 17 and 64), many times a wall's lee of 2 and 6 cells
+        /// (C_mountain_fake_map prints the measured bands). At 12 the convex flank's window above closes to
+        /// 0.65..0.75.</summary>
+        public const float DefaultPeak = 14f;
 
         private const float Diagonal = 1.41421356f;
 
@@ -97,8 +102,9 @@ namespace RimMandrake.CreatureBehaviors
         }
 
         /// <summary>The height of a mass cell at this depth: 0 outside the mass (depth 0), a wall's height at the edge
-        /// (depth 1), then slope per cell up to the peak. A peak under a wall's height reads a wall's height.</summary>
-        public static float HeightAt(float depth, float slope, float peak)
+        /// (depth 1), then 1 + steepness x (depth - 1)^2 up to the peak. A peak under a wall's height reads a wall's
+        /// height.</summary>
+        public static float HeightAt(float depth, float steepness, float peak)
         {
             if (!(depth > 0f))
             {
@@ -109,17 +115,18 @@ namespace RimMandrake.CreatureBehaviors
             {
                 return top;
             }
-            float h = EdgeHeight + Math.Max(0f, slope) * (depth - 1f);
+            float d1 = depth - 1f;
+            float h = EdgeHeight + Math.Max(0f, steepness) * d1 * d1;
             return h > top ? top : h;
         }
 
         /// <summary>Heights of every cell from the mask (Depth, then HeightAt).</summary>
-        public static void Heights(bool[] mass, int width, int height, float slope, float peak, float[] heights)
+        public static void Heights(bool[] mass, int width, int height, float steepness, float peak, float[] heights)
         {
             Depth(mass, width, height, heights);
             for (int i = 0; i < width * height; i++)
             {
-                heights[i] = HeightAt(heights[i], slope, peak);
+                heights[i] = HeightAt(heights[i], steepness, peak);
             }
         }
 

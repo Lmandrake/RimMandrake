@@ -1460,6 +1460,80 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     string v = m.Groups[1].Value.Trim();
                     Assert(v == "RM_ShadeHaze.ShadowLengthFactor(map)" || v == "1f", "lastHazeFactor is set from " + v);
                 }
+                // Every way a shipped shadow's length is fed (blind look LOOK-DirectSun-blind_round-1-63b88a: a rain factor
+                // put on the length-per-height ARGUMENT of a ShadowLength call passed the write check above). In every shipped
+                // C# file of the mod (the kernels' own bodies left out: they pass their parameters on), each length-per-height
+                // argument of a cast kernel is the sun's sunLengthPerHeight or the crown's cot read from it, each cast length
+                // is len, and len and cot are written only from those.
+                {
+                    var kernels = new HashSet<string> { "RM_SunHeatMath.cs", "RM_MountainShadeMath.cs", "RM_MovingShadeMath.cs" };
+                    // (method, argument index, the one argument allowed)
+                    var rules = new[]
+                    {
+                        Tuple.Create("ShadowLength", 1, "sunLengthPerHeight"), Tuple.Create("CastBand", 6, "sunLengthPerHeight"),
+                        Tuple.Create("moving.Refresh", 8, "sunLengthPerHeight"), Tuple.Create("CastCrown", 9, "cot"),
+                        Tuple.Create("CrownShadowQuad", 6, "cot"), Tuple.Create("CrownFootprint", 5, "cot"),
+                        Tuple.Create("CastInto", 7, "len"), Tuple.Create("CastBody", 9, "len"), Tuple.Create("ShadowBounds", 8, "len"),
+                    };
+                    // the fewest calls of each that the shipped grid and moving layer hold (a rename reads as blind, not green)
+                    var least = new Dictionary<string, int> { { "ShadowLength", 4 }, { "CastBand", 1 }, { "moving.Refresh", 1 }, { "CastCrown", 2 },
+                                                              { "CrownShadowQuad", 2 }, { "CastInto", 3 }, { "CastBody", 1 }, { "ShadowBounds", 1 } };
+                    var count = new Dictionary<string, int>();
+                    var lenForms = new HashSet<string> { "SL", "directional ? SL : 0f", "p.fallbackLeeCells", "Mathf.Max(len, 1f)" };
+                    string dir = System.IO.Path.Combine(FindModsRoot(), "CreatureBehaviors", "Source");
+                    int files = 0;
+                    foreach (string f in System.IO.Directory.GetFiles(dir, "*.cs", System.IO.SearchOption.TopDirectoryOnly))
+                    {
+                        string name = System.IO.Path.GetFileName(f);
+                        if (kernels.Contains(name)) continue;
+                        string code = MaskCode(System.IO.File.ReadAllText(f));
+                        files++;
+                        bool casts = false;
+                        foreach (var r in rules)
+                        {
+                            foreach (List<string> args in CallArgs(code, r.Item1))
+                            {
+                                casts = true;
+                                count[r.Item1] = (count.TryGetValue(r.Item1, out int c) ? c : 0) + 1;
+                                Assert(args.Count > r.Item2, name + ": " + r.Item1 + "(" + string.Join(", ", args) + ") has no argument " + r.Item2);
+                                Assert(args[r.Item2] == r.Item3, name + ": " + r.Item1 + " is fed '" + args[r.Item2] + "' where only " + r.Item3
+                                    + " may stand (a shadow's length is the sun's height and the caster's, nothing else)");
+                            }
+                        }
+                        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(code,
+                                 @"\bsunLengthPerHeight\s*([*/+-]?=)(?!=)\s*([^;]+);"))
+                        {
+                            string w = m.Groups[1].Value + " " + System.Text.RegularExpressions.Regex.Replace(m.Groups[2].Value.Trim(), @"\s+", " ");
+                            Assert(w == "= RM_SunHeatMath.ShadowLengthPerHeight(sunElevationDeg)" || w == "*= lastHazeFactor",
+                                   name + ": the shadow length per height is written by something other than the sun's height: sunLengthPerHeight " + w);
+                        }
+                        if (!casts) continue;
+                        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(code,
+                                 @"(?<![\w.])(len|cot)\s*([*/+-]?=)(?!=)\s*([^;]+);"))
+                        {
+                            string op = m.Groups[2].Value;
+                            string rhs = System.Text.RegularExpressions.Regex.Replace(m.Groups[3].Value.Trim(), @"\s+", " ");
+                            if (m.Groups[1].Value == "cot")
+                            {
+                                Assert(op == "=" && rhs == "directional ? sunLengthPerHeight : 0f", name + ": cot is written as 'cot " + op + " " + rhs + "'");
+                                continue;
+                            }
+                            string form = rhs;
+                            foreach (List<string> a in CallArgs(rhs, "RM_SunHeatMath.ShadowLength"))
+                                form = form.Replace("RM_SunHeatMath.ShadowLength(" + string.Join(", ", a) + ")", "SL");
+                            Assert(op == "=" && lenForms.Contains(form), name + ": len is written as 'len " + op + " " + rhs + "' (allowed: "
+                                + string.Join(" | ", lenForms) + ", SL = a ShadowLength call)");
+                        }
+                    }
+                    foreach (var kv in least)
+                    {
+                        int got = count.TryGetValue(kv.Key, out int c) ? c : 0;
+                        Assert(got >= kv.Value, "only " + got + " call(s) of " + kv.Key + " found in the shipped files (at least " + kv.Value
+                            + "): renamed or moved? read the files; the lint is blind to it");
+                    }
+                    Console.WriteLine("  C_no_condition_lengthens READ: " + files + " shipped files; " + string.Join(", ",
+                        new List<string>(count.Keys).ConvertAll(k => k + " " + count[k])) + " calls, each fed only the sun's length per height");
+                }
                 // the geometry itself: cot E, from the shipped function
                 foreach (float e in new[] { 1f, 5f, 14f, 30f, 45f, 60f, 85f, 89f })
                 {
@@ -1473,7 +1547,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
 
             // ── DirectSun 0.1.0, bundle step 1: the mountain layer and the light share, run on the SHIPPED kernels
             // (RM_MountainShadeMath.cs) against a hand-made roof grid. The range of situations: E 1..89 degrees, the
-            // shadow's bearing at the 8 octants and 8 off-axis bearings, a ridge (3 cells wide) and a massif (40 wide),
+            // shadow's bearing at the 8 octants and 8 off-axis bearings, lone ridges 3..8 cells wide and massifs 30 and 40 wide,
             // an edge of one cell (a wall's height), a roof strip removed mid-edge, a mass running off the map. Left out:
             // real generated terrain and the drawing (sc_mountain_bulk_and_height, mountain_band_drawn: live), the
             // live roof grid's write path (RoofGrid.SetRoof patch: live, sc_mountain_mined_and_unroofed).
@@ -1493,30 +1567,68 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Func<bool[], float, float, float, float[]> band = (m, e, dx, dz) =>
                 {
                     var hts = new float[W * H];
-                    RM_MountainShade.Heights(m, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, hts);
+                    RM_MountainShade.Heights(m, W, H, RM_MountainShade.DefaultSteepness, RM_MountainShade.DefaultPeak, hts);
                     var b = new float[W * H];
                     RM_MountainShade.CastBand(hts, m, W, H, dx, dz, RM_SunHeatMath.ShadowLengthPerHeight(e), tip, b);
                     return b;
                 };
-                int worstRatio = int.MaxValue; string worstAt = "";
+                // The bar, read where the band exists (blind look LOOK-DirectSun-blind_round-1-63b88a): at EVERY integer
+                // sun height, a lone ridge 3..8 cells wide that throws any band throws fewer cells than a massif 30 or
+                // 40 wide. The rule is the bar's own, fixed here, and takes nothing from the kernel's tuning constants:
+                // the earlier sweep sampled 9 suns and took its strict region from atan(DefaultSlope), so a flatter
+                // default relaxed it, and it stepped over E 55..70 where the shipped massif tied a ridge. A strip map
+                // (the mass fills every row, so its depth runs along x alone) long enough that no band reaches its edge.
+                {
+                    const int SW = 1600, SH = 3, SX = 20;
+                    Func<int, float, int> strip = (wide, e) =>
+                    {
+                        bool[] m = new bool[SW * SH];
+                        for (int z = 0; z < SH; z++) for (int x = SX; x < SX + wide; x++) m[z * SW + x] = true;
+                        var hts = new float[SW * SH]; var b = new float[SW * SH];
+                        RM_MountainShade.Heights(m, SW, SH, RM_MountainShade.DefaultSteepness, RM_MountainShade.DefaultPeak, hts);
+                        RM_MountainShade.CastBand(hts, m, SW, SH, 1f, 0f, RM_SunHeatMath.ShadowLengthPerHeight(e), tip, b);
+                        int len = RM_MountainShade.RunLength(b, SW, SH, SX + wide - 1, 1, 1, 0);
+                        Assert(SX + wide - 1 + len < SW - 1, "the strip map is too short: a " + wide + "-wide mass's band reaches its edge at E " + e);
+                        return len;
+                    };
+                    int rows = 0, worst = int.MaxValue; string worstAt = "";
+                    var prev = new Dictionary<int, int>();
+                    for (int ei = 1; ei <= 89; ei++)
+                    {
+                        var now = new Dictionary<int, int>();
+                        foreach (int wide in new[] { 3, 4, 5, 6, 7, 8, 30, 40 }) now[wide] = strip(wide, ei);
+                        foreach (int massif in new[] { 30, 40 })
+                        {
+                            for (int wide = 3; wide <= 8; wide++)
+                            {
+                                if (now[wide] == 0) continue;
+                                rows++;
+                                Assert(now[massif] > now[wide], "at E " + ei + " a lone ridge " + wide + " wide throws " + now[wide]
+                                    + " band cells and a massif " + massif + " wide " + now[massif] + ": the massif's band is not longer than the ridge's");
+                                if (now[massif] - now[wide] < worst) { worst = now[massif] - now[wide]; worstAt = "E " + ei + ", massif " + massif + " vs ridge " + wide; }
+                            }
+                        }
+                        // longer where the sun stands lower: no band grows as the sun rises
+                        if (ei > 1)
+                            foreach (var kv in now)
+                                Assert(kv.Value <= prev[kv.Key], "a " + kv.Key + "-wide mass's band grows from " + prev[kv.Key] + " to " + kv.Value + " cells as the sun rises to E " + ei);
+                        prev = now;
+                    }
+                    Assert(rows > 100, "only " + rows + " (E, ridge) rows where a ridge throws a band: the sweep is blind");
+                    Console.WriteLine("  C_mountain_fake_map WORST: massif band less ridge band " + worst + " cell(s) at " + worstAt
+                        + ", over " + rows + " (E 1..89, ridge 3..8, massif 30/40) rows where the ridge throws a band (limit: > 0)");
+                }
                 foreach (float e in new[] { 3f, 10f, 20f, 30f, 45f, 60f, 70f, 75f, 85f })
                 {
                     float[] b = band(mass, e, 1f, 0f);
                     int ridge = RM_MountainShade.RunLength(b, W, H, 22, 25, 1, 0);
                     int massif = RM_MountainShade.RunLength(b, W, H, 59, 85, 1, 0);
-                    // Below the flank's own angle atan(slope) a massif throws farther than a ridge; above it a cone of that
-                    // flank throws only its edge's lee, as a ridge does (a fact of the geometry, not a fault).
-                    double flank = Math.Atan(RM_MountainShade.DefaultSlope) * 180.0 / Math.PI;
-                    if (e < flank - 1.0)
-                        Assert(massif > ridge, "at E " + e + " (under the flank's " + flank.ToString("0") + " deg) the massif's band (" + massif + ") is not longer than the ridge's (" + ridge + ")");
-                    else
-                        Assert(massif >= ridge, "at E " + e + " the massif's band (" + massif + ") is shorter than the ridge's (" + ridge + ")");
-                    if (ridge > 0 && massif - ridge < worstRatio) { worstRatio = massif - ridge; worstAt = "E " + e; }
+                    // the same rule on the square map (the massif's band may stop at the map's edge, at E 3)
+                    Assert(ridge == 0 || massif > ridge, "at E " + e + " the massif's band (" + massif + ") is not longer than the ridge's (" + ridge + ")");
                     // the up-sun side reads no band
                     Assert(!(b[85 * W + 19] > 0f), "at E " + e + " the up-sun side of the massif reads band shade");
                     Console.WriteLine("  C_mountain_fake_map READ: E " + e + " ridge band " + ridge + " cells, massif band " + massif + " cells");
                 }
-                Console.WriteLine("  C_mountain_fake_map WORST: massif band less ridge band " + worstRatio + " cells at " + worstAt + " (limit: > 0 under the flank's angle)");
                 // each band longer at E 10 than at E 30
                 float[] b10 = band(mass, 10f, 1f, 0f), b30 = band(mass, 30f, 1f, 0f);
                 Assert(RM_MountainShade.RunLength(b10, W, H, 22, 25, 1, 0) > RM_MountainShade.RunLength(b30, W, H, 22, 25, 1, 0), "the ridge's band is not longer at E 10 than at E 30");
@@ -1603,7 +1715,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     for (int z = 5; z <= 14; z++) for (int x = 2; x <= 7; x++) sm[z * sw + x] = true;
                     var shh = new float[sw * sh];
                     var sb = new float[sw * sh];
-                    RM_MountainShade.Heights(sm, sw, sh, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, shh);
+                    RM_MountainShade.Heights(sm, sw, sh, RM_MountainShade.DefaultSteepness, RM_MountainShade.DefaultPeak, shh);
                     int bCells = RM_MountainShade.CastBand(shh, sm, sw, sh, 1f, 0f, RM_SunHeatMath.ShadowLengthPerHeight(30f), tip, sb);
                     Assert(bCells > 0, "small massif cast no band");
                     var alpha = new float[sw * tpc * sh * tpc];
@@ -1653,13 +1765,13 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     float dx = (float)Math.Cos(deg * Math.PI / 180.0), dz = (float)Math.Sin(deg * Math.PI / 180.0);
                     float lph = RM_SunHeatMath.ShadowLengthPerHeight(e);
                     var h1 = new float[W * H]; var b1 = new float[W * H];
-                    RM_MountainShade.Heights(mass, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, h1);
+                    RM_MountainShade.Heights(mass, W, H, RM_MountainShade.DefaultSteepness, RM_MountainShade.DefaultPeak, h1);
                     RM_MountainShade.CastBand(h1, mass, W, H, dx, dz, lph, 0.6f, b1);
                     // other work between: a band at another sun into the same buffers, then the rebuild
                     var h2 = new float[W * H]; var b2 = new float[W * H];
-                    RM_MountainShade.Heights(loaded, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, h2);
+                    RM_MountainShade.Heights(loaded, W, H, RM_MountainShade.DefaultSteepness, RM_MountainShade.DefaultPeak, h2);
                     RM_MountainShade.CastBand(h2, loaded, W, H, -dz, dx, RM_SunHeatMath.ShadowLengthPerHeight(45f), 0.6f, b2);
-                    RM_MountainShade.Heights(loaded, W, H, RM_MountainShade.DefaultSlope, RM_MountainShade.DefaultPeak, h2);
+                    RM_MountainShade.Heights(loaded, W, H, RM_MountainShade.DefaultSteepness, RM_MountainShade.DefaultPeak, h2);
                     RM_MountainShade.CastBand(h2, loaded, W, H, dx, dz, lph, 0.6f, b2);
                     for (int i = 0; i < W * H; i++)
                         Assert(b1[i] == b2[i], "trial " + trial + ": the rebuilt band differs at cell " + i + " (" + b1[i] + " vs " + b2[i] + ")");
@@ -1957,6 +2069,70 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 run++;
             }
             return run;
+        }
+
+        /// <summary>C# source with every comment and the inside of every string and char literal blanked to spaces, so a
+        /// call or a write is read only from code. Handles "...", verbatim @"...", interpolated $"..." and '...'.</summary>
+        private static string MaskCode(string src)
+        {
+            var o = src.ToCharArray();
+            int k = 0, n = src.Length;
+            Action<int, int> blank = (a, b) => { for (int j = a; j < b && j < n; j++) if (o[j] != '\n') o[j] = ' '; };
+            while (k < n)
+            {
+                if (k + 1 < n && src[k] == '/' && src[k + 1] == '/') { int e = src.IndexOf('\n', k); e = e < 0 ? n : e; blank(k, e); k = e; }
+                else if (k + 1 < n && src[k] == '/' && src[k + 1] == '*') { int e = src.IndexOf("*/", k + 2, StringComparison.Ordinal); e = e < 0 ? n : e + 2; blank(k, e); k = e; }
+                else if (src[k] == '"' || src[k] == '\'')
+                {
+                    char q = src[k];
+                    bool verbatim = q == '"' && k > 0 && (src[k - 1] == '@' || (k > 1 && src[k - 2] == '@'));
+                    int j = k + 1;
+                    while (j < n)
+                    {
+                        if (verbatim && src[j] == '"' && j + 1 < n && src[j + 1] == '"') j += 2;
+                        else if (!verbatim && src[j] == '\\') j += 2;
+                        else if (src[j] == q) break;
+                        else j++;
+                    }
+                    blank(k + 1, j);
+                    k = j + 1;
+                }
+                else k++;
+            }
+            return new string(o);
+        }
+
+        /// <summary>The argument lists (each argument trimmed, inner whitespace folded to one space) of every call of
+        /// `name(` in code, where `name` is not the tail of a longer identifier (a definition `float name(` is a call to
+        /// this reader too: keep kernel files out).</summary>
+        private static List<List<string>> CallArgs(string code, string name)
+        {
+            var calls = new List<List<string>>();
+            int at = 0;
+            while ((at = code.IndexOf(name + "(", at, StringComparison.Ordinal)) >= 0)
+            {
+                bool tail = at > 0 && (char.IsLetterOrDigit(code[at - 1]) || code[at - 1] == '_');
+                int open = at + name.Length;
+                at = open + 1;
+                if (tail) continue;
+                var args = new List<string>();
+                int depth = 0, start = open + 1, i = open;
+                for (; i < code.Length; i++)
+                {
+                    char c = code[i];
+                    if (c == '(' || c == '[' || c == '{') depth++;
+                    else if (c == ')' || c == ']' || c == '}')
+                    {
+                        depth--;
+                        if (depth == 0) { args.Add(code.Substring(start, i - start)); break; }
+                    }
+                    else if (c == ',' && depth == 1) { args.Add(code.Substring(start, i - start)); start = i + 1; }
+                }
+                for (int j = 0; j < args.Count; j++) args[j] = System.Text.RegularExpressions.Regex.Replace(args[j].Trim(), @"\s+", " ");
+                if (args.Count == 1 && args[0] == "") args.Clear();
+                calls.Add(args);
+            }
+            return calls;
         }
 
         private static string ReadShipped(params string[] parts)

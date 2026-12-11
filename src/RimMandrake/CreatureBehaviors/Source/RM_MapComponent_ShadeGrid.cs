@@ -881,10 +881,10 @@ namespace RimMandrake.CreatureBehaviors
 				mountainKey = null;
 				return;
 			}
-			float slope = RM_CreatureBehaviorsSettings.mountainShadeSlope;
+			float steepness = RM_CreatureBehaviorsSettings.mountainShadeSteepness;
 			float peak = RM_CreatureBehaviorsSettings.mountainShadePeak;
 			string key = sunShadowDir.x.ToString("R") + "|" + sunShadowDir.y.ToString("R") + "|" + sunLengthPerHeight.ToString("R")
-				+ "|" + slope.ToString("R") + "|" + peak.ToString("R") + "|" + n;
+				+ "|" + steepness.ToString("R") + "|" + peak.ToString("R") + "|" + n;
 			if (!mountainRoofChanged && mountainBand != null && key == mountainKey)
 			{
 				return;
@@ -900,7 +900,7 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				mountainMass[i] = IsMountainRoof(rg.RoofAt(i));
 			}
-			RM_MountainShade.Heights(mountainMass, width, height, slope, peak, mountainHeights);
+			RM_MountainShade.Heights(mountainMass, width, height, steepness, peak, mountainHeights);
 			mountainBandCells = RM_MountainShade.CastBand(mountainHeights, mountainMass, width, height,
 				sunShadowDir.x, sunShadowDir.y, sunLengthPerHeight, ShadowTipShade, mountainBand);
 			mountainRoofChanged = false;
@@ -928,7 +928,7 @@ namespace RimMandrake.CreatureBehaviors
 				h = h * 31 + (RM_CreatureBehaviorsSettings.shadeTentEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.sunShieldEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.smokeHazeEffectsEnabled ? 1 : 0);
-				h = h * 31 + RM_CreatureBehaviorsSettings.mountainShadeSlope.GetHashCode();
+				h = h * 31 + RM_CreatureBehaviorsSettings.mountainShadeSteepness.GetHashCode();
 				h = h * 31 + RM_CreatureBehaviorsSettings.mountainShadePeak.GetHashCode();
 				h = h * 31 + RM_CreatureBehaviorsSettings.canopyShadeStrength.GetHashCode();
 				h = h * 31 + RM_CreatureBehaviorsSettings.sandGlareStrength.GetHashCode();
