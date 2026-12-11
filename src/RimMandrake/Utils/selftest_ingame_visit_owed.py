@@ -502,10 +502,15 @@ def t_remote_driver_is_busy():
             raise AssertionError("the alarm ran ssh in the sense beat")
         return run(cmd, **kw)
 
-    for host, status, expected in (("stevedesktop", "running", "busy"), ("stevedesktop", "launching", "busy"),
-                                   ("stevedesktop", "finished", "waiting"), (None, "running", "waiting")):
+    for host, status, in_live, expected in (
+        ("stevedesktop", "running", True, "busy"),
+        ("stevedesktop", "running", False, "busy"),
+        ("stevedesktop", "launching", True, "busy"),
+        ("stevedesktop", "finished", True, "waiting"),
+        (None, "running", True, "waiting"),
+    ):
         rd = dispatch()
-        rd["mods"]["FlowWorks"].update(decision="live", live=[unit], waits_on=unit)
+        rd["mods"]["FlowWorks"].update(decision="live", live=[unit] if in_live else [], waits_on=unit)
         write(READING, rd)
         DH.write_record(dict({"unit": unit, "item": "RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_THREE_RUN_THREE",
                               "status": status, "at": NOW - 600}, **({"host": host, "remote": True} if host else {})))
@@ -513,9 +518,11 @@ def t_remote_driver_is_busy():
         with patch.object(subprocess, "run", side_effect=probe):
             p = point()
         got = state(p) or p.get("m")
-        check(got == expected and (expected != "busy" or p.get("v") == 0) and "ssh" not in asked,
-              "remote-driver-is-busy: a %s run record on %s, expected %s, got %s (asked %s)"
-              % (status, host or "this machine", expected, got, sorted(set(asked))))
+        check(got == expected and p.get("m") == "MEASURED" and (expected != "busy" or p.get("v") == 0)
+              and "ssh" not in asked,
+              "remote-driver-is-busy: a %s run record on %s (%s), expected %s, got %s (asked %s)"
+              % (status, host or "this machine", "live and waits_on" if in_live else "waits_on only",
+                 expected, got, sorted(set(asked))))
     os.remove(DH.record_path(unit))
 
 
