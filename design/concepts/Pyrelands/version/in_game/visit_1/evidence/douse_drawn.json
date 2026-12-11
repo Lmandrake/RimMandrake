@@ -1,0 +1,364 @@
+{
+ "case": "drawn",
+ "sky": null,
+ "pyrelands": {
+  "burnRainHours": 1
+ },
+ "ignition": {},
+ "chunks": [
+  {
+   "after": 100,
+   "secs": 2.76,
+   "state": "done",
+   "executed": 100,
+   "fires": 3921,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 200,
+   "secs": 2.26,
+   "state": "done",
+   "executed": 100,
+   "fires": 3970,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 300,
+   "secs": 2.87,
+   "state": "done",
+   "executed": 100,
+   "fires": 4033,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 400,
+   "secs": 2.78,
+   "state": "done",
+   "executed": 100,
+   "fires": 4057,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 500,
+   "secs": 2.27,
+   "state": "done",
+   "executed": 100,
+   "fires": 4106,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 600,
+   "secs": 2.77,
+   "state": "done",
+   "executed": 100,
+   "fires": 4160,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 700,
+   "secs": 2.87,
+   "state": "done",
+   "executed": 100,
+   "fires": 4174,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 800,
+   "secs": 2.27,
+   "state": "done",
+   "executed": 100,
+   "fires": 4215,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 900,
+   "secs": 2.79,
+   "state": "done",
+   "executed": 100,
+   "fires": 4257,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1000,
+   "secs": 2.69,
+   "state": "done",
+   "executed": 100,
+   "fires": 4312,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1100,
+   "secs": 2.34,
+   "state": "done",
+   "executed": 100,
+   "fires": 4317,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1200,
+   "secs": 2.98,
+   "state": "done",
+   "executed": 100,
+   "fires": 4350,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1300,
+   "secs": 2.88,
+   "state": "done",
+   "executed": 100,
+   "fires": 4393,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1400,
+   "secs": 2.36,
+   "state": "done",
+   "executed": 100,
+   "fires": 4426,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1500,
+   "secs": 2.78,
+   "state": "done",
+   "executed": 100,
+   "fires": 4450,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1600,
+   "secs": 2.79,
+   "state": "done",
+   "executed": 100,
+   "fires": 4486,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1700,
+   "secs": 2.47,
+   "state": "done",
+   "executed": 100,
+   "fires": 4530,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1800,
+   "secs": 2.89,
+   "state": "done",
+   "executed": 100,
+   "fires": 4560,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 1900,
+   "secs": 2.86,
+   "state": "done",
+   "executed": 100,
+   "fires": 4586,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 2000,
+   "secs": 2.56,
+   "state": "done",
+   "executed": 100,
+   "fires": 4603,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 2100,
+   "secs": 3.17,
+   "state": "done",
+   "executed": 100,
+   "fires": 4643,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 2200,
+   "secs": 2.98,
+   "state": "done",
+   "executed": 100,
+   "fires": 4649,
+   "weather": "Clear",
+   "msg": ""
+  },
+  {
+   "after": 2300,
+   "secs": 2.74,
+   "state": "done",
+   "executed": 100,
+   "fires": 4695,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 2400,
+   "secs": 3.28,
+   "state": "done",
+   "executed": 100,
+   "fires": 4704,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 2500,
+   "secs": 3.08,
+   "state": "done",
+   "executed": 100,
+   "fires": 4696,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 2600,
+   "secs": 2.66,
+   "state": "done",
+   "executed": 100,
+   "fires": 4676,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 2700,
+   "secs": 3.33,
+   "state": "done",
+   "executed": 100,
+   "fires": 4497,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 2800,
+   "secs": 3.23,
+   "state": "done",
+   "executed": 100,
+   "fires": 4166,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 2900,
+   "secs": 2.57,
+   "state": "done",
+   "executed": 100,
+   "fires": 3932,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 3000,
+   "secs": 3.16,
+   "state": "done",
+   "executed": 100,
+   "fires": 3645,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 3100,
+   "secs": 3.06,
+   "state": "done",
+   "executed": 100,
+   "fires": 3366,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  },
+  {
+   "after": 3200,
+   "secs": 1.68,
+   "state": "stopped",
+   "executed": 60,
+   "fires": 3174,
+   "weather": "RM_FE_BlackRain",
+   "msg": ""
+  }
+ ],
+ "load": {
+  "success": true,
+  "status": "queued",
+  "saveName": "burn_line_walking",
+  "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\burn_line_walking.rws",
+  "compatibilityCheckIgnored": false,
+  "compatibility": {
+   "status": "compatible",
+   "compatible": true,
+   "metadataStatus": "readable",
+   "metadataReadable": true,
+   "recordedModCount": 20,
+   "activeModCount": 20,
+   "missingModCount": 0,
+   "missingMods": []
+  },
+  "state": {
+   "programState": "Playing",
+   "inEntryScene": false,
+   "hasCurrentGame": true,
+   "currentMapId": "Map_1",
+   "longEventPending": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "playable": false,
+   "visualReady": false,
+   "automationReady": false,
+   "tick": 714743
+  },
+  "operation": {
+   "OperationId": "op_590c5b05c1054359bf6cd56a9cb88a79",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 59
+  }
+ },
+ "set": {
+  "burnRainHours": "1"
+ },
+ "sky_set": {
+  "success": true,
+  "before": "Clear",
+  "after": "Clear",
+  "lockInForce": true,
+  "lockCaveat": "lockInForce still reads true because the condition expires on the NEXT TICK and the game is PAUSED.",
+  "gamePaused": true,
+  "notes": [
+   "weather lock ended (Duration = TicksPassed; there is no EndNow())"
+  ],
+  "ticksGame": 711743,
+  "operation": {
+   "OperationId": "op_6e3c3f7a6129487ea329ef224e9b86dd",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 5
+  },
+  "state": {
+   "programState": "Playing",
+   "hasCurrentGame": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "tick": 711743
+  }
+ },
+ "fires0": 3886,
+ "wall": 89.7
+}

@@ -555,9 +555,10 @@ def dry_roll_checks():
                 return {"success": True, "after": {"weather": w, "curWeatherAge": 0}}
             return {"success": True}
 
-    saved = (V._live, V._note, V._unmeasured)
+    saved = (V._live, V._note, V._unmeasured, V._wait)
     try:
         V._live = lambda t: True
+        V._wait = lambda t, n, fast=None: None
         V._note = lambda t, what, rec=None: t.notes.append(rec)
 
         def unm(t, why):
@@ -580,14 +581,64 @@ def dry_roll_checks():
     except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
         out.append(("dry roll checks crashed: %r" % ex, False))
     finally:
-        V._live, V._note, V._unmeasured = saved
+        V._live, V._note, V._unmeasured, V._wait = saved
     return out
+
+
+def chunk_checks():
+    """The burn scene steps the clock in R6_BURN_CHUNK_TICKS chunks on both of the trial's paths (visit 1 of 0.3.0: a 2,000-
+    tick chunk at ~40 ticks/s under 4,000 fires ran past the bridge server's 60 s), and puts both back after."""
+    try:
+        V = load_validation()
+
+        class W(object):
+            chunk = 600
+
+        class T(object):
+            watch = W()
+
+            def wait_ticks(self, n, _chunk=2000):
+                return (n, _chunk)
+        t = T()
+        with V._r6_small_chunks(t):
+            inside, watch_in = t.wait_ticks(60000), t.watch.chunk
+        after = t.wait_ticks(60000)
+        return [("burn chunks: the trial's wait and the watch step %d ticks inside the scene" % V.R6_BURN_CHUNK_TICKS,
+                 inside == (60000, V.R6_BURN_CHUNK_TICKS) and watch_in == V.R6_BURN_CHUNK_TICKS),
+                ("burn chunks: both put back after the scene", after == (60000, 2000) and t.watch.chunk == 600),
+                ("burn chunks: the trial's call cap n/300 + 20 covers a day in these chunks",
+                 (60000 // 300 + 20) * V.R6_BURN_CHUNK_TICKS >= 60000)]
+    except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
+        return [("burn chunk checks crashed: %r" % ex, False)]
+
+
+def burn_letter_checks():
+    """The burn scene's shield resumes past the mod's own Burn letter riding with a wild animal's harm (burn_line_g5), and
+    still stops on any other letter."""
+    try:
+        V = load_validation()
+        sys.path.insert(0, os.path.join(HERE, "..", "Utils", "modcheck"))
+        import clockgate as cg
+        exp = [(V.BURN_WILDLIFE, V.burn_wildlife_harm)]
+        harm = {"kind": "downed", "severity": "threat", "subjectId": 68774, "critical": False, "declared": False}
+        own = {"kind": "letter", "severity": "threat", "subjectId": -1, "subject": V.BURN_LETTER_LABEL, "critical": False}
+        other = {"kind": "letter", "severity": "threat", "subjectId": -1, "subject": "Raid", "critical": False}
+        r1 = {"state": "stopped", "stopBy": harm, "triggers": [harm, own]}
+        r2 = {"state": "stopped", "stopBy": harm, "triggers": [harm, own, other]}
+        r3 = {"state": "stopped", "stopBy": own, "triggers": [own]}
+        return [("burn letter: the Burn's own letter is read from the keyed file", V.BURN_LETTER_LABEL == "The burn is coming"),
+                ("burn letter: a wild downing with the Burn's letter resumes", cg.expected_stop_label(r1, exp) == V.BURN_WILDLIFE),
+                ("burn letter: another letter still stops", cg.expected_stop_label(r2, exp) is None),
+                ("burn letter: the letter alone resumes, its repair ok", cg.expected_stop_label(r3, exp) == V.BURN_WILDLIFE
+                 and V._burn_wildlife_check(None, r3).get("ok") is True)]
+    except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
+        return [("burn letter checks crashed: %r" % ex, False)]
 
 
 def main():
     text = open(VALIDATION, encoding="utf-8").read()
     rewards = open(REWARDS, encoding="utf-8").read()
-    res = checks(text, rewards) + pure_checks() + chain_checks() + fire_reader_checks() + dry_roll_checks()
+    res = checks(text, rewards) + pure_checks() + chain_checks() + fire_reader_checks() + dry_roll_checks() + chunk_checks() + burn_letter_checks()
     for what, ok in res:
         print("%s %s" % ("PASS" if ok else "FAIL", what))
     bad = sum(1 for _, ok in res if not ok)

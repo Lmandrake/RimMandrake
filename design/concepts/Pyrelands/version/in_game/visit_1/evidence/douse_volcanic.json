@@ -1,0 +1,359 @@
+{
+ "case": "volcanic",
+ "sky": "RM_VolcanicAsh",
+ "pyrelands": {},
+ "ignition": {},
+ "chunks": [
+  {
+   "after": 100,
+   "secs": 3.19,
+   "state": "done",
+   "executed": 100,
+   "fires": 3924,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 200,
+   "secs": 2.29,
+   "state": "done",
+   "executed": 100,
+   "fires": 3952,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 300,
+   "secs": 2.55,
+   "state": "done",
+   "executed": 100,
+   "fires": 3991,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 400,
+   "secs": 2.58,
+   "state": "done",
+   "executed": 100,
+   "fires": 4027,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 500,
+   "secs": 2.41,
+   "state": "done",
+   "executed": 100,
+   "fires": 4072,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 600,
+   "secs": 2.98,
+   "state": "done",
+   "executed": 100,
+   "fires": 4097,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 700,
+   "secs": 2.95,
+   "state": "done",
+   "executed": 100,
+   "fires": 4118,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 800,
+   "secs": 2.47,
+   "state": "done",
+   "executed": 100,
+   "fires": 4145,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 900,
+   "secs": 2.87,
+   "state": "done",
+   "executed": 100,
+   "fires": 4186,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1000,
+   "secs": 2.88,
+   "state": "done",
+   "executed": 100,
+   "fires": 4221,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1100,
+   "secs": 2.37,
+   "state": "done",
+   "executed": 100,
+   "fires": 4243,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1200,
+   "secs": 2.85,
+   "state": "done",
+   "executed": 100,
+   "fires": 4261,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1300,
+   "secs": 2.87,
+   "state": "done",
+   "executed": 100,
+   "fires": 4270,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1400,
+   "secs": 2.37,
+   "state": "done",
+   "executed": 100,
+   "fires": 4312,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1500,
+   "secs": 2.88,
+   "state": "done",
+   "executed": 100,
+   "fires": 4299,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1600,
+   "secs": 2.75,
+   "state": "done",
+   "executed": 100,
+   "fires": 4324,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1700,
+   "secs": 2.49,
+   "state": "done",
+   "executed": 100,
+   "fires": 4332,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1800,
+   "secs": 2.86,
+   "state": "done",
+   "executed": 100,
+   "fires": 4332,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 1900,
+   "secs": 2.79,
+   "state": "done",
+   "executed": 100,
+   "fires": 4348,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2000,
+   "secs": 2.46,
+   "state": "done",
+   "executed": 100,
+   "fires": 4362,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2100,
+   "secs": 2.96,
+   "state": "done",
+   "executed": 100,
+   "fires": 4371,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2200,
+   "secs": 2.98,
+   "state": "done",
+   "executed": 100,
+   "fires": 4372,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2300,
+   "secs": 2.58,
+   "state": "done",
+   "executed": 100,
+   "fires": 4396,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2400,
+   "secs": 3.19,
+   "state": "done",
+   "executed": 100,
+   "fires": 4425,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2500,
+   "secs": 3.18,
+   "state": "done",
+   "executed": 100,
+   "fires": 4432,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2600,
+   "secs": 2.76,
+   "state": "done",
+   "executed": 100,
+   "fires": 4426,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2700,
+   "secs": 3.0,
+   "state": "done",
+   "executed": 100,
+   "fires": 4444,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2800,
+   "secs": 3.19,
+   "state": "done",
+   "executed": 100,
+   "fires": 4448,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 2900,
+   "secs": 2.77,
+   "state": "done",
+   "executed": 100,
+   "fires": 4458,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 3000,
+   "secs": 2.99,
+   "state": "done",
+   "executed": 100,
+   "fires": 4486,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 3100,
+   "secs": 3.0,
+   "state": "done",
+   "executed": 100,
+   "fires": 4487,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  },
+  {
+   "after": 3200,
+   "secs": 1.67,
+   "state": "stopped",
+   "executed": 60,
+   "fires": 4472,
+   "weather": "RM_VolcanicAsh",
+   "msg": ""
+  }
+ ],
+ "load": {
+  "success": true,
+  "status": "queued",
+  "saveName": "burn_line_walking",
+  "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\burn_line_walking.rws",
+  "compatibilityCheckIgnored": false,
+  "compatibility": {
+   "status": "compatible",
+   "compatible": true,
+   "metadataStatus": "readable",
+   "metadataReadable": true,
+   "recordedModCount": 20,
+   "activeModCount": 20,
+   "missingModCount": 0,
+   "missingMods": []
+  },
+  "state": {
+   "programState": "Playing",
+   "inEntryScene": false,
+   "hasCurrentGame": true,
+   "currentMapId": "Map_1",
+   "longEventPending": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "playable": false,
+   "visualReady": false,
+   "automationReady": false,
+   "tick": 715203
+  },
+  "operation": {
+   "OperationId": "op_164629164d15423f85912a75e750c317",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 65
+  }
+ },
+ "set": {},
+ "sky_set": {
+  "success": true,
+  "before": "Clear",
+  "after": "RM_VolcanicAsh",
+  "lockInForce": true,
+  "gamePaused": true,
+  "notes": [
+   "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+  ],
+  "ticksGame": 711743,
+  "operation": {
+   "OperationId": "op_2470fbc5526248c880c050f6d1f7c8e3",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 7
+  },
+  "state": {
+   "programState": "Playing",
+   "hasCurrentGame": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "tick": 711743
+  }
+ },
+ "fires0": 3886,
+ "wall": 89.9
+}

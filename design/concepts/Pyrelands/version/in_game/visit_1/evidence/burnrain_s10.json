@@ -1,0 +1,228 @@
+{
+ "hours": "10",
+ "reads": [
+  {
+   "at": "start",
+   "tick": 694452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=360;duration=87073;forced=none;now=694452"
+  },
+  {
+   "at": "+2500",
+   "tick": 696952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=2860;duration=87073;forced=none;now=696952"
+  },
+  {
+   "at": "+5000",
+   "tick": 699452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=5360;duration=87073;forced=none;now=699452"
+  },
+  {
+   "at": "+7500",
+   "tick": 701952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=7860;duration=87073;forced=none;now=701952"
+  },
+  {
+   "at": "+10000",
+   "tick": 704452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=10360;duration=87073;forced=none;now=704452"
+  },
+  {
+   "at": "+12500",
+   "tick": 706952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=12860;duration=87073;forced=none;now=706952"
+  },
+  {
+   "at": "+15000",
+   "tick": 709452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=15360;duration=87073;forced=none;now=709452"
+  },
+  {
+   "at": "+17500",
+   "tick": 711952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=17860;duration=87073;forced=none;now=711952"
+  },
+  {
+   "at": "+20000",
+   "tick": 714452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=20360;duration=87073;forced=none;now=714452"
+  },
+  {
+   "at": "+22500",
+   "tick": 716952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=22860;duration=87073;forced=none;now=716952"
+  },
+  {
+   "at": "+25000",
+   "tick": 719452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=25360;duration=87073;forced=none;now=719452"
+  },
+  {
+   "at": "+27500",
+   "tick": 721952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=27860;duration=87073;forced=none;now=721952"
+  },
+  {
+   "at": "+30000",
+   "tick": 724452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=30360;duration=87073;forced=none;now=724452"
+  },
+  {
+   "at": "+32500",
+   "tick": 726952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=32860;duration=87073;forced=none;now=726952"
+  },
+  {
+   "at": "+35000",
+   "tick": 729452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=35360;duration=87073;forced=none;now=729452"
+  },
+  {
+   "at": "+37500",
+   "tick": 731952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=37860;duration=87073;forced=none;now=731952"
+  },
+  {
+   "at": "+40000",
+   "tick": 734452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=40360;duration=87073;forced=none;now=734452"
+  },
+  {
+   "at": "+42500",
+   "tick": 736952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=42860;duration=87073;forced=none;now=736952"
+  },
+  {
+   "at": "+45000",
+   "tick": 739452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=45360;duration=87073;forced=none;now=739452"
+  },
+  {
+   "at": "+47500",
+   "tick": 741952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=47860;duration=87073;forced=none;now=741952"
+  },
+  {
+   "at": "+50000",
+   "tick": 744452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=50360;duration=87073;forced=none;now=744452"
+  },
+  {
+   "at": "+52500",
+   "tick": 746952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=52860;duration=87073;forced=none;now=746952"
+  },
+  {
+   "at": "+55000",
+   "tick": 749452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=55360;duration=87073;forced=none;now=749452"
+  },
+  {
+   "at": "+57500",
+   "tick": 751952,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=57860;duration=87073;forced=none;now=751952"
+  },
+  {
+   "at": "+60000",
+   "tick": 754452,
+   "fires": 0,
+   "share": 0.2394,
+   "probe": "dryTicks=0;lastDrawTick=690750;draws=1;trait=True;enabled=True;gate=True;hours=10;large=False;fireDanger=0;weather=RM_FE_Weather_AshDrift;age=60360;duration=87073;forced=none;now=754452"
+  }
+ ],
+ "prior": "3",
+ "load": {
+  "success": true,
+  "status": "queued",
+  "saveName": "burn_line_share_start",
+  "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\burn_line_share_start.rws",
+  "compatibilityCheckIgnored": false,
+  "compatibility": {
+   "status": "compatible",
+   "compatible": true,
+   "metadataStatus": "readable",
+   "metadataReadable": true,
+   "recordedModCount": 20,
+   "activeModCount": 20,
+   "missingModCount": 0,
+   "missingMods": []
+  },
+  "state": {
+   "programState": "Playing",
+   "inEntryScene": false,
+   "hasCurrentGame": true,
+   "currentMapId": "Map_1",
+   "longEventPending": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "playable": false,
+   "visualReady": false,
+   "automationReady": false,
+   "tick": 755892
+  },
+  "operation": {
+   "OperationId": "op_3906989b7948470fae7a866968f33583",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 72
+  }
+ },
+ "storyteller": {
+  "storytellerDef": "Cassandra",
+  "difficultyDef": "Peaceful",
+  "threatScale": 0.1
+ },
+ "rolled": [
+  "RM_FE_Weather_AshDrift"
+ ],
+ "rearm": "1",
+ "opening": "done=True;lit=31;litTick=694139;origin=109,42;mapAge=14452;now=694452;scarLaid=True;scarCentre=119,0;scarSide=south;scarRadius=45.2;scarCells=3021;bare=2959;sprouts=62;pods=0;ash=1795;arcCandidates=91;arcLit=True",
+ "secs": 57.7
+}

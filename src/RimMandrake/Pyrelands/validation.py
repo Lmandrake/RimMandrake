@@ -1659,9 +1659,10 @@ def burn_line(t):
     map, put the burn line's own quiet counter just short of StandingBurnQuietTicks (_stage_quiet), wait a few watch
     intervals and reseed retries, count free-standing Fire. MapComponent_BurnLine
     .TryReseedStandingBurn must have lit one smoulder (parent == null). Then extinguish; _teardown restores settings."""
-    _burn_line_present(t)
-    with _wildlife_shield(t):
-        _r6_burn_line(t)
+    with _r6_small_chunks(t):
+        _burn_line_present(t)
+        with _wildlife_shield(t):
+            _r6_burn_line(t)
 
 
 def _burn_line_present(t):
@@ -1670,12 +1671,12 @@ def _burn_line_present(t):
         _fresh_site(t)
         s = t.bridge_call("jawa/mod_settings_field", typeName=SETTINGS, action="get",
                           field="burnLineEnabled")
-        before = len(_things(t, "Fire", limit=2000))
+        before = len(_things(t, "Fire", limit=FIRE_LIST_LIMIT))
         _set(t, {"burnLineEnabled": True})
         _extinguish(t)
         _stage_quiet(t)
         _wait(t, BURN_STAGED_WAIT_TICKS)
-        fires = [f for f in _things(t, "Fire", limit=2000) if not f.get("parent")]
+        fires = [f for f in _things(t, "Fire", limit=FIRE_LIST_LIMIT) if not f.get("parent")]
         _note(t, "burn line quiet-arm (free-standing Fire after the quiet window)",
               {"fixtureBurnLineEnabled": (s or {}).get("value"), "firesBeforeArm": before,
                "waitTicks": BURN_STAGED_WAIT_TICKS, "freeStandingFires": len(fires)})
@@ -1762,7 +1763,7 @@ def opening_front(t):
         _wait(t, OPENING_WAIT_TICKS)
         r = t.bridge_call("jawa/static_call", type=BURN_LINE, method="ProbeOpeningFront")
         kv = parse_kv((_ok(r, "ProbeOpeningFront") or {}).get("result")) if _live(t) else {}
-        fires = [f for f in _things(t, "Fire", limit=2000) if not f.get("parent")]
+        fires = [f for f in _things(t, "Fire", limit=FIRE_LIST_LIMIT) if not f.get("parent")]
         _note(t, "opening front after a re-arm", {"probe": kv, "waitTicks": OPENING_WAIT_TICKS,
                                                   "freeStandingFires": len(fires)})
         if _live(t):
@@ -4953,10 +4954,41 @@ def _walk_shield(t):
 BURN_WILDLIFE = "burn line: harm to a wild animal or another faction's pawn, read back"
 
 
+def _burn_letter_label():
+    """The Burn's own warning letter's label, read from the mod's English keyed file (RM_BurnApproachLabel), or None."""
+    try:
+        import re as _re
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Languages", "English", "Keyed", "Pyrelands.xml")
+        m = _re.search(r"<RM_BurnApproachLabel>([^<]+)</RM_BurnApproachLabel>", open(p, encoding="utf-8").read())
+        return m.group(1).strip() if m else None
+    except OSError:
+        return None
+
+
+BURN_LETTER_LABEL = _burn_letter_label()
+
+
+def burn_own_letter(trig):
+    """Pure. The burn scene's fire clock is on, so the mod's own Burn warning letter (RM_BurnApproachLabel) is expected.
+    HARNESS (visit 1 of 0.3.0, 2026-12-11, burn_line_g5): the letter rode with a wild mantis's downing and stopped the walk."""
+    return (isinstance(trig, dict) and trig.get("kind") == "letter" and BURN_LETTER_LABEL is not None
+            and trig.get("subject") == BURN_LETTER_LABEL and not trig.get("critical") and not trig.get("declared"))
+
+
+def _burn_wildlife_check(session, r):
+    """clockgate repair of the burn scene: a stop of the mod's own Burn letter alone resumes; any harm in it is read back by
+    _walk_wildlife_check."""
+    trigs = [x for x in [r.get("stopBy") or {}] + list(r.get("triggers") or []) if isinstance(x, dict) and x]
+    if trigs and all(burn_own_letter(x) for x in trigs):
+        return {"ok": True, "taken": ["letter %s" % BURN_LETTER_LABEL], "refused": []}
+    return _walk_wildlife_check(session, r)
+
+
 def burn_wildlife_harm(trig):
     """Pure. walk_wildlife_harm without any mental state: the burn line's days read the burned share of the ground, and a
-    wild animal bitten, downed, starved or killed by another moves no ground. A manhunter or a colonist's state still stops."""
-    return walk_wildlife_harm(trig) and trig.get("kind") != "mental"
+    wild animal bitten, downed, starved or killed by another moves no ground. A manhunter or a colonist's state still stops.
+    The mod's own Burn letter rides along (burn_own_letter); the repair reads back only the harms."""
+    return (walk_wildlife_harm(trig) and trig.get("kind") != "mental") or burn_own_letter(trig)
 
 
 @contextlib.contextmanager
@@ -4966,7 +4998,7 @@ def _wildlife_shield(t):
     import clockgate  # noqa: E402 - on sys.path via the modcheck package
     n0 = len(clockgate.BENIGN_STOPS)
     try:
-        with clockgate.expected_disturbance(BURN_WILDLIFE, burn_wildlife_harm, repair=_walk_wildlife_check):
+        with clockgate.expected_disturbance(BURN_WILDLIFE, burn_wildlife_harm, repair=_burn_wildlife_check):
             yield
     finally:
         got = [b for b in clockgate.BENIGN_STOPS[n0:] if b.get("why") == "expected: " + BURN_WILDLIFE]
@@ -6340,7 +6372,21 @@ R6_WEATHER_STORYTELLER = ("Cassandra", "Peaceful")   # not a tutorial storytelle
 # not a lock). The Burn's own rain (MapComponent_PyrelandsBurnRain, setting burnRainEnabled) is what ends it then.
 R6_WET_WEATHERS = ("RM_FE_BlackRain", "Rain", "FoggyRain", "RainyThunderstorm", "TorrentialRain")
 R6_DRY_ROLL_TRIES = 30           # black rain is 3 of ~90 in the table, so 30 rolls all wet is (1/30)^30: never in practice
-R6_BURN_RAIN_SWITCH = "burnRainEnabled"   # the Burn's own rain: off in the wind-off control (the flood it must show) and the plant
+R6_SKY_SETTLE_TICKS = 4200      # WeatherManager.TransitionTicks 4,000 (vanilla 1.7) and a margin: the last weather fully blended out
+R6_UNLOCK_SETTLE_TICKS = 2       # the WeatherController lock ends by its Duration on the next tick, not at the unlock call
+# HARNESS (visit 1 of 0.3.0, 2026-12-11, burn_line_r1, g3, g4): with thousands of fires burning, one advance ran past the
+# bridge server's 60,000 ms operation limit (r1 at tick 929,400; g3 at 881,700; g4 at 771,240) and the share read UNMEASURED.
+# Measured (evidence/douse_*.json): ~40 ticks/s at 3,900-4,700 fires, under black rain, ash storm or a clear sky alike, so
+# the trial's own 2,000-tick chunk (suite.Trial.wait_ticks) took ~50-62 s. The burn scene steps in R6_BURN_CHUNK_TICKS chunks:
+# ~7.5 s at that rate, 8x inside the limit, and n/300 + 20 calls (the trial's own call cap) still covers any wait.
+R6_BURN_CHUNK_TICKS = 300
+# HARNESS (same runs): the fire reader's limit 2,000 read the walk UNMEASURED at 2,108-2,717 fires; the most fires read at
+# once this visit is 3,615 (flood_weatherfree). FIRE_LIST_LIMIT stands above any count the open ground (42,552 cells) holds
+# at once in a measured burn, so a burning front is counted, not refused.
+FIRE_LIST_LIMIT = 20000
+R6_BURN_RAIN_SWITCH = "burnRainEnabled"
+EXP_NATURAL_WALK_ENV = "PYRE_EXP_BURN_NATURAL_WALK"     # experiment: the walk on the biome's own weather, no lock
+EXP_BURN_RAIN_HOURS_ENV = "PYRE_EXP_BURN_RAIN_HOURS"    # experiment: burnRainHours for the scene (restored after)   # the Burn's own rain: off in the wind-off control (the flood it must show) and the plant
 
 
 def _r6_has_pyre_field(t, field):
@@ -6358,6 +6404,9 @@ def _r6_natural_weather(t):
     st = t.bridge_call("jawa/storyteller_swap", storytellerDef=R6_WEATHER_STORYTELLER[0],
                        difficultyDef=R6_WEATHER_STORYTELLER[1])
     un = t.bridge_call("jawa/weather_set", unlock=True)
+    # burn_line_g2: the lock the walk holds ends by its Duration on the next tick ("there is no EndNow()"); a roll in the
+    # same tick still read the forced Clear (lockedTo Clear). Tick past it first.
+    _wait(t, R6_UNLOCK_SETTLE_TICKS)
     roll = t.bridge_call("jawa/weather_roll_next")
     rolled = [((roll or {}).get("after") or {}).get("weather")]
     while _live(t) and rolled[-1] in R6_WET_WEATHERS and len(rolled) < R6_DRY_ROLL_TRIES:
@@ -6553,7 +6602,7 @@ def fire_cells(rows):
 
 def _r6_fires(t):
     """Free-standing Fire cells on the map -> [(x, z)]; UNMEASURED when a row has no cell (a blind count is not 0)."""
-    cells, unplaced = fire_cells(_things(t, "Fire", limit=2000))
+    cells, unplaced = fire_cells(_things(t, "Fire", limit=FIRE_LIST_LIMIT))
     if unplaced:
         _unmeasured(t, "list_things gave %d Fire row(s) with no cell, so the fire count would read blind: %r"
                     % (len(unplaced), unplaced[:2]))
@@ -6671,6 +6720,42 @@ def _r6_share_days(t, ground, arm, t0, first=1):
     return shares, shots
 
 
+class _r6_small_chunks(object):
+    """While the burn scene runs, the clock steps in R6_BURN_CHUNK_TICKS chunks on both of the trial's paths: the watch's
+    chunk, and the trial's own wait_ticks loop (its _chunk); each put back after."""
+
+    def __init__(self, t):
+        self.t, self.w = t, getattr(t, "watch", None)
+        self.prior = getattr(self.w, "chunk", None)
+        self.wrapped = False
+
+    def __enter__(self):
+        if self.prior is not None:
+            self.w.chunk = min(int(self.prior), R6_BURN_CHUNK_TICKS)
+        orig = getattr(self.t, "wait_ticks", None)
+        try:
+            import inspect
+            takes = orig is not None and "_chunk" in inspect.signature(orig).parameters
+        except (TypeError, ValueError):
+            takes = False
+        if takes:
+            def wait_ticks(n, _chunk=R6_BURN_CHUNK_TICKS):
+                return orig(n, _chunk=min(int(_chunk), R6_BURN_CHUNK_TICKS))
+            self.t.wait_ticks = wait_ticks
+            self.wrapped = True
+        return self
+
+    def __exit__(self, *exc):
+        if self.prior is not None:
+            self.w.chunk = self.prior
+        if self.wrapped:
+            try:
+                del self.t.wait_ticks
+            except AttributeError:
+                pass
+        return False
+
+
 def _r6_burn_line(t, share=True):
     """sc_burn_line_walks: the walk watches a fresh map's opening front, as the scenario says. The site is an aged fixture
     whose own front was lit at its birth and is long out (visit 2), so the map is extinguished (burn_line_present's reseed
@@ -6689,7 +6774,27 @@ def _r6_burn_line(t, share=True):
         _r6_shelter(t)
         _set(t, {"burnLineEnabled": True, "fireClockEnabled": True})
         _set_ignition(t, {"movingFireEnabled": True})
+        # SITE (visit 1 of 0.3.0, 2026-12-11, burn_line_g1): the walk watches the front under a held Clear sky (the site's
+        # Tutor storyteller held it until the Burn's own rain, b60237c605, which a Tutor hold does not stop). burn_line_present's
+        # 1,351-fire burn drew black rain, and the front lit 3,029 ticks later died under it: 0 fires at every hour. The hold
+        # is now a weather lock (a game condition's forced weather, which the Burn's rain leaves alone); the share's
+        # hand-back lifts it (_r6_natural_weather), so the Burn's end is read on the biome's own weather.
+        # burn_line_g2: under that lock the front still died at every hour: the weather manager blends the last weather out over
+        # WeatherManager.TransitionTicks (4,000), and Pyrelands' black-rain dousing follows the blend (BlackRainShare), so a
+        # front lit inside the blend from the drawn black rain was put out. The walk waits the blend out before the re-arm.
+        t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
+        _wait(t, R6_SKY_SETTLE_TICKS)
         _extinguish(t)
+        natural_walk = os.environ.get(EXP_NATURAL_WALK_ENV) == "1"
+        if natural_walk:   # experiment (burn_line_g6 flooded under the walk's lock): the walk on the biome's own weather
+            hours = os.environ.get(EXP_BURN_RAIN_HOURS_ENV)
+            if hours and _r6_has_pyre_field(t, "burnRainHours"):
+                _set(t, {"burnRainHours": float(hours)})
+            _note(t, "EXPERIMENT", "%s=1: the walk runs on the biome's own weather (handed back before the re-arm); "
+                  "burnRainHours %s" % (EXP_NATURAL_WALK_ENV, hours or "as set"))
+            _r6_natural_weather(t)
+            if t.session is not None:
+                t.session._pyre_natural_walk = True
         rearm_tick = _r6_tick(t)
         if t.session is not None:
             t.session._pyre_opening_rearmed = True   # opening_front's old-save read is UNMEASURED after this in a session
@@ -6771,7 +6876,7 @@ def _r6_burn_line(t, share=True):
                   "Burn's own rain off (%s)" % (PLANT_SHARE_FLOOD_ENV, R6_BURN_RAIN_SWITCH))
             if burn_rain:
                 _set(t, {R6_BURN_RAIN_SWITCH: False})
-        else:
+        elif not getattr(t.session, "_pyre_natural_walk", False):   # a natural walk handed the weather back already
             _r6_natural_weather(t)
         on_rest, on_shots = _r6_share_days(t, ground, "on", st.get("tick0"))
         on = [st.get("share0")] + on_rest
