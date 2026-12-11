@@ -1834,7 +1834,7 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     left_s = max(0.0, budget["deadline"] - time.monotonic())
     workers, wwhy = TB.workers_now()
     # door_runs_a_class_guard_first: a row's `door_first` names the danger its class guard keeps off main
-    guards = {c["test"] for c in tree_sel if str(c.get("door_first") or "").strip()}
+    guards = {c["test"] for c in list(tree_sel) + list(selected) if str(c.get("door_first") or "").strip()}
     edited = [t for t in rest if t in set(changed or ())]
     # door_fits_the_shortest_first: after the edited checks and the guards, the shortest median first, so the door
     # runs the most selected checks inside its time (the score order stays for the tip check and the nightly)

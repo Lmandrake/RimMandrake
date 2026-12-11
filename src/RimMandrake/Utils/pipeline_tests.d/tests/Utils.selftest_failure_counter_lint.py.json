@@ -6,5 +6,6 @@
   "inputs": [
     "src/RimMandrake/Utils/failure_counter_lint.py",
     "src/RimMandrake/Utils/failure_counter_list.json"
-  ]
+  ],
+  "door_first": "an unclassed failure counter lands and holds the last-verified marker (three form reds landed past the door on 2026-12-10)"
 }

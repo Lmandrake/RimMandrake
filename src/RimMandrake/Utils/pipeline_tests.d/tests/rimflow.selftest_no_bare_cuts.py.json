@@ -8,5 +8,6 @@
     "src/RimMandrake/rimflow/*.py",
     "src/RimMandrake/Utils/*.py"
   ],
-  "_why": "RIMMANDRAKE_GUARD_TEXT_CUTS_AT_PUBLISH_THIRTY_NINE_RETURNED: 39 bare cuts of stored text came back in 9 files within one afternoon of the sweep that removed them, because nothing ran the lint at the door. any_change: a cut can land in any rimflow or Utils tool, pipeline file or not, so a change to any file the lint scans runs it (publish.py pipeline_selection)."
+  "_why": "RIMMANDRAKE_GUARD_TEXT_CUTS_AT_PUBLISH_THIRTY_NINE_RETURNED: 39 bare cuts of stored text came back in 9 files within one afternoon of the sweep that removed them, because nothing ran the lint at the door. any_change: a cut can land in any rimflow or Utils tool, pipeline file or not, so a change to any file the lint scans runs it (publish.py pipeline_selection).",
+  "door_first": "a bare cut of stored text lands and holds the last-verified marker (three form reds landed past the door on 2026-12-10)"
 }

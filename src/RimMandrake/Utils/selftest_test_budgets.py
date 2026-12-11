@@ -155,6 +155,26 @@ def t_door_runs_a_class_guard_first():
     real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
     lint = [c for c in real["checks"] if c["test"].endswith("/selftest_tests_read_no_live_settings.py")]
     ok(lint and str(lint[0].get("door_first", "")).strip(), "the live-settings lint row names its door_first danger")
+    # a pipeline test row with `door_first` goes first too: the doors of 23dd9d8e45, b163cfdc1f and 36e09b0e89 deferred
+    # boundary_check, selftest_no_bare_cuts and selftest_failure_counter_lint with 170 to 294 others, and three form reds
+    # landed and held the last-verified marker (RIMMANDRAKE_FIX_THREE_FORM_REDS_HOLD_MARKER_FIXES_NOT_LIVE)
+    ran = {}
+    rec = rec_of({"pguard.py": (400, 0, 3.0), "hot.py": (5, 3, 2.0), "hot2.py": (5, 3, 2.0)})
+    budget = {"deadline": time.monotonic() + 4.5, "rec": rec, "red": set()}
+    prows = [{"test": "hot.py"}, {"test": "hot2.py"}, {"test": "pguard.py", "door_first": "a guarded danger"}]
+    with mock.patch.object(P, "_committed", return_value={"checks": []}), \
+            mock.patch.object(P, "_tree_selected", return_value=[]), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: None), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+            mock.patch.object(TB, "fit", side_effect=_fit1):
+        quiet(P._budgeted_checks, TMP, ["x"], (None, None), prows, {}, budget, committed=True)
+    pnames = [c["test"] for c in ran.get("pipe", [])]
+    ok("pguard.py" in pnames, "a door_first pipeline test runs inside a tight budget: %s" % pnames)
+    tdir = os.path.join(HERE, "pipeline_tests.d", "tests")
+    for row in ("Utils.boundary_check.py.json", "rimflow.selftest_no_bare_cuts.py.json",
+                "Utils.selftest_failure_counter_lint.py.json"):
+        doc = json.load(open(os.path.join(tdir, row), encoding="utf-8"))
+        ok(str(doc.get("door_first", "")).strip(), "the form check row %s names its door_first danger" % row)
 
 
 _REAL_FIT = TB.fit

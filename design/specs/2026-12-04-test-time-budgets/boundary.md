@@ -71,11 +71,13 @@ A check holds a place inside a budget by its record: real catches per second of 
   whose recorded median seconds no longer fit the time left is deferred before it starts, and again after it takes a
   check slot. It reads as deferred (unmeasured), never refused. A check with no record uses the median of all recorded
   checks.
-- **door_runs_a_class_guard_first.** While the budget is on, a selected tree check whose row in
-  `publish_tree_checks.json` names `door_first` goes into the fit with the checks the change edits, ahead of the score
+- **door_runs_a_class_guard_first.** While the budget is on, a selected check whose row names `door_first` (a tree check
+  in `publish_tree_checks.json`, or a pipeline test in `pipeline_tests.d/tests/`) goes into the fit with the checks the change edits, ahead of the score
   order. A cheap class guard with a long green record scores low and was deferred: the door of 14b3ec8ae8 deferred the
   3 s live-settings lint, and a live `dispatcher_schedule.json` read landed and rang the tip check
-  (RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B, its third ring). `door_first` holds the danger the guard keeps off main, never `true`.
+  (RIMMANDRAKE_FIX_TIP_CHECK_RED_4C81A81B, its third ring). The doors of 23dd9d8e45, b163cfdc1f and 36e09b0e89 deferred three
+  form checks that are pipeline tests (`boundary_check.py`, `selftest_no_bare_cuts.py`, `selftest_failure_counter_lint.py`)
+  with 170 to 294 others, and the three reds held the last-verified marker. `door_first` holds the danger the guard keeps off main, never `true`.
 - **door_never_defers_an_edited_check.** While the budget is on, a selected check whose own file the change edits is
   never deferred and never cut: it runs with no deadline (`publish.NEVER_DEFERRED` on a copy of its row), in the fit
   or, when it does not fit the budget, beside it, and its red refuses the publish as any red does. A check that fits is

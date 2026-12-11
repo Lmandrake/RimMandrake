@@ -6,5 +6,6 @@
     "design/specs/*/boundary.md",
     "src/RimMandrake/Utils/boundary_pages.d/*"
   ],
-  "seconds": 0.1
+  "seconds": 0.1,
+  "door_first": "a boundary promise with no test lands and holds the last-verified marker (three form reds landed past the door on 2026-12-10)"
 }
