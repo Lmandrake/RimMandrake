@@ -3162,7 +3162,7 @@ def t_maturation_page_shows_door_time():
     write(os.path.join(ROOT, "tip-check", "reading.json"), json.dumps({"at": "2026-12-05T03:48:12+00:00", "seconds": 384.0}))
     line = TB.door_time_line(root=ROOT, door_log=log)
     ok(all(w in line for w in ("10 publishes", "median 55 s", "90th percentile 90 s", "worst 100 s", "budget 120 s",
-                               "384 s", "budget 600 s")), "the line holds count, median, p90, worst, both budgets: %s" % line)
+                               "384 s", "budget %d s" % TB.TIP_BUDGET_S)), "the line holds count, median, p90, worst, both budgets: %s" % line)
     ok("COULD NOT LOOK" not in line and "999" not in line and "888" not in line, "a readable line has no COULD NOT LOOK: %s" % line)
     # a missing log and a missing reading each say so, and print no 0
     line = TB.door_time_line(root=os.path.join(TMP, "norm"), door_log=os.path.join(TMP, "nolog.jsonl"))
@@ -3185,7 +3185,7 @@ def t_maturation_page_shows_door_time():
                         "--print", "--no-live"], capture_output=True, text=True, env=env,
                        timeout=600)   # budget: danger=a hung page build holds the selftest; longest=2s (one measured run, 2026-12-04); 300x
     ok(r.returncode == 0 and "Publish door: 1 publish ran with the budget on: median 7 s" in r.stdout
-       and "Tip check: its last pass took 33 s (budget 600 s)" in r.stdout,
+       and "Tip check: its last pass took 33 s (budget %d s)" % TB.TIP_BUDGET_S in r.stdout,
        "the Maturation page carries the door time line (exit %d): %s" % (r.returncode, r.stderr[-300:]))
 
 

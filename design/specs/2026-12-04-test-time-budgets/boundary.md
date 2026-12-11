@@ -449,16 +449,19 @@ A check holds a place inside a budget by its record: real catches per second of 
 
 ## Limits
 
-- **`door_reads_refresh.TIP_WAIT_S` = `TIP_BUDGET_S` (600 s)**, the longest a tip check waits for a held `verifier.lock`.
+- **`door_reads_refresh.TIP_WAIT_S` = 610 s** (its own number, no longer `TIP_BUDGET_S`), the longest a tip check waits for a held `verifier.lock`.
   Danger: a refresh batch that hangs keeps the waiting tip check and its unit up until the unit's timeout kills it and
   the unit reads failed. Ends no work: the tip check exits 0, and its next run waits again. Evidence: a refresh batch
   takes 61 s on average (1588 s for 26 batches, 2026-12-07 05:52 to 06:19 PST); 10 times that.
 - **DOOR_BUDGET_S = 120** (the owner's number, 2026-12-04). Danger: a publish that waits. Evidence: the wide publishes of
   2026-12-04 took a median of 616 s and up to 2,008 s; the median slot wait was 94 s and the worst 1,683 s; 309 of 385
   checks never went red in 17,534 runs and used 54 hours (analysis.md §2, §3).
-- **TIP_BUDGET_S = 600** (the Conductor's advice that the owner heard with the nightly ruling). Danger: a tip check that
-  runs for hours, so the pointer lags main for hours and the runner clone runs old code. Evidence: the refresh, the tip
-  verifier before this page, took 1,393.5 s for 72 tests (analysis_codex.md §1).
+- **TIP_BUDGET_S = 7860** (the Conductor as Troubleshooter, 2026-12-11; it was 600). Danger: a tip check that never ends
+  holds the verifier lock and the pointer. Evidence for the change: the pointer moves only when every selected check of
+  the pinned tip has run, so a run that ended at 600 s moved nothing; on 2026-12-11 each landing that touched pipeline
+  files selected 261 to 438 checks and took two or three runs (second runs: 13 checks in 425 s, 12 in 570 s, 41 in
+  579 s, 44 in 597 s), 25 to 60 minutes a landing. The longest single run was 786 s (254 checks); the budget is ten times that. The
+  unit's `TimeoutStartSec` is 10800 s, above the budget, the lock wait and the sync together.
 - **NIGHTLY_BUDGET_S = 3600** (the owner's number). Danger: a nightly that never ends, and holds the machine into the
   working day. Evidence: the mod sweep alone took 3,902.9 s on 2026-11-30; the whole nightly took about 48 minutes on
   2026-12-04 (03:00 to 03:48 PST, `Transient/selftests_nightly.log` in the seat clone).

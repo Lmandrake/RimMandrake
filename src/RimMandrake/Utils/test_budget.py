@@ -23,8 +23,12 @@ sys.path.insert(0, HERE)
 # The page: design/specs/2026-12-04-test-time-budgets/boundary.md, Limits. A check past a budget is deferred, never lost.
 # budget: danger=a publish that waits (309 of 385 checks never red, 54 h); longest=2008s (worst wide publish, door record 2026-12-04); stays=the owner's limit of 2026-12-04
 DOOR_BUDGET_S = 120
-# budget: danger=the pointer lags main for hours and the runner clone runs old code; longest=1394s (the refresh, 72 tests, analysis_codex.md); stays=the Conductor's advice the owner heard 2026-12-04
-TIP_BUDGET_S = 600
+# The pointer moves only when every selected check of the pinned tip has run, so a run that ends at its budget moves
+# nothing: the cut checks run again alone, and the next run starts 120 s later. On 2026-12-11 each landing that touched
+# pipeline files selected 261 to 438 checks and took two or three runs of 600 s (second runs: 13 checks in 425 s, 12 in
+# 570 s, 41 in 579 s, 44 in 597 s), 25 to 60 minutes a landing. One run now takes the whole selection.
+# budget: danger=a tip check that never ends holds the verifier lock and the pointer; longest=786s (254 checks in one run, rm-tip-check.service journal 2026-12-11 03:06 PST; a whole pass of 326 checks took 719 s on 2026-12-06); the unit's TimeoutStartSec (10800 s) is above this number, the lock wait and the sync together
+TIP_BUDGET_S = 7860
 # budget: danger=a nightly that never ends and holds the machine into the day; longest=3903s (mod sweep 2026-11-30); stays=the owner's limit of 2026-12-04
 NIGHTLY_BUDGET_S = 3600
 # budget: danger=a dead tip check or runner sync lets landed work go unchecked; ends no work: past it the door gives back its full checks

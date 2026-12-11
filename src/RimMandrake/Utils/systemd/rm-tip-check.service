@@ -26,6 +26,6 @@ ExecStartPre=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/tip_check.py run
 Nice=10
 # budget: danger=a hung check holds this unit, and systemd starts no second run, so the pointer never moves and the door
-# budget: gives back its full checks after POINTER_FRESH_S; longest=600 s by its own deadline (TIP_BUDGET_S), plus a
-# budget: red's rerun alone (a check's own cap is 6000 s, publish.CHECK_CAP_S); 10x the budget, and over one cap
-TimeoutStartSec=7200
+# budget: gives back its full checks after POINTER_FRESH_S; longest=786 s measured (254 checks, 2026-12-11); the run's
+# budget: own deadline is TIP_BUDGET_S (7860 s), plus the lock wait (610 s) and the sync; this number is above their sum
+TimeoutStartSec=10800

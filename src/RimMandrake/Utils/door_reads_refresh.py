@@ -53,10 +53,10 @@ VERIFIER_LOCK = "verifier.lock"      # shared with tip_check.py under RM_ROOT: a
 # check holds it the refresh gives the verifier lock away, waits for the tip check to end, takes the lock back and goes
 # on in the same run (give_way). A kernel lock, so a tip check that dies stops waiting with it: no stale file.
 TIP_WAIT_LOCK_REL = os.path.join("tip-check", "wait.lock")
-# budget: danger=a refresh batch that hangs keeps a waiting tip check, and its unit, up until the unit's own timeout kills
-# budget: it and the unit reads failed; ends no work: the tip check exits 0 and its next run waits again. longest=one
-# budget: refresh batch and its setup, 61 s a batch on average (1588 s for 26 batches, 2026-12-07 05:52-06:19 PST); 10x that
-TIP_WAIT_S = TB.TIP_BUDGET_S
+# The longest a tip check waits for a held verifier lock. Its own number since 2026-12-11 (it was TIP_BUDGET_S, which
+# grew to hold a whole selection; this wait did not change). Past it the tip check exits 0 and its next run waits again.
+# budget: danger=a refresh batch that hangs keeps a waiting tip check and its unit up until the unit's timeout kills it; longest=61s (one refresh batch on average: 1588 s for 26 batches, 2026-12-07 05:52-06:19 PST)
+TIP_WAIT_S = 610
 # budget: danger=12 concurrent selftests (6 in tip_check + 6 in refresh, both bypassing check_slot via rm-verifier.slice)
 # budget: inside CPUQuota=400% / MemoryMax=8G throttled rm-verifier.slice 85.5% while overlapping (47.0% lifetime, 258,402 s
 # budget: throttled, 4.27M MemoryMax hits) and parked 8-14 throttled runnable tasks in /proc/loadavg, holding hand launches
