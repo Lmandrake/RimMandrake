@@ -1,0 +1,3 @@
+A judge_beside live look that STOPPED with cause wait (router: 'class C start line', which reads the larger of the 1 and 5 minute load averages, or 'no free Claude slots', the dispatcher's published slots) writes a judge_loop row to version/judge_looks/verdicts.jsonl on every try: a retry loop of 30 tries leaves 30 rows to land. Keep the game staged and retry no more often than every 90 s; read the why text, not the load, to know which gate refused. And check the look's packet before a long wait: four list_things reads of a walled 40x40 yard came to 129,923 characters, over the 120,000 packet guard.
+item: RIMMANDRAKE_READ_UTILITYCREATURES_BUILD_STATE_THEN_JUDGE_WALK_LOOK
+home: skills/live-debugging-proof-harness/SKILL.md
