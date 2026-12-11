@@ -12,6 +12,7 @@ import json
 import os
 import random
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -249,6 +250,21 @@ def t_reads_a_one_pass_iterable():
     base = [CLAIM, FILE, dict(FILE), START]
     want = model.canonical_order(base)
     assert model.canonical_order(e for e in base) == want, "a generator read differently from the list"
+
+
+def t_read_as_a_package_import():
+    """`from rimflow import model` with only src/RimMandrake on the path (ops_ledger._model, broadcast.py):
+    read_clone imports tick_scope, which sits beside model.py (9c1f6feefcf: ModuleNotFoundError)."""
+    code = ("import sys; sys.path.insert(0, sys.argv[1]); from rimflow import model; "
+            "model.EVENTS = sys.argv[2]; print(len(model.read()))")
+    d = tempfile.mkdtemp()
+    try:
+        r = subprocess.run([sys.executable, "-B", "-c", code, os.path.dirname(os.path.dirname(os.path.abspath(
+            model.__file__))), os.path.join(d, "events.jsonl")], capture_output=True, text=True, cwd=d,
+            timeout=120)   # danger: a hung child holds the door; longest: one import, under 2 s
+        assert r.returncode == 0 and r.stdout.strip() == "0", (r.stdout + r.stderr)[-300:]
+    finally:
+        shutil.rmtree(d)
 
 
 for n, f in sorted((k, v) for k, v in globals().items() if k.startswith("t_")):

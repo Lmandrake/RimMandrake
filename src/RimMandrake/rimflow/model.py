@@ -73,6 +73,7 @@ Stdlib only, and no daemon. Everything is a file in git.
 """
 import sys as _rm_sys, pathlib as _rm_pl  # noqa: E401
 _rm_sys.path.insert(0, str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / "RimMandrake" / "Utils"))
+_rm_sys.path.append(str(_rm_pl.Path(__file__).resolve().parent))   # tick_scope, for a `from rimflow import model`
 from rmpaths import rm_path, rm_str, rm_win  # noqa: E402,F401  (data root: rmpaths.py)
 import bridge_holder  # noqa: E402
 try:                                    # the one record of the paths this process wrote (ledger_landing.py)
