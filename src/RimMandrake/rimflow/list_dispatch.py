@@ -687,6 +687,35 @@ def host_facts(cfg, live, runner=None):
     return out
 
 
+def lane_off(fx=None):
+    """-> why a family-wide switch (`pipe off all` or `family:list_dispatch`, or `family:detached`) holds every ticket
+    of the lane, or None. `_off` asks the same switches with the ticket's item and mod; a spec with neither meets the
+    same family rows and the same allowances (the lane passes none of them), so a reading here is a reading for every
+    ticket. A store that cannot be read is None: the tick gathers everything, as before."""
+    fx = fx or {}
+    if "lane_off" in fx:
+        return fx["lane_off"]()
+    if "facts" in fx:       # the facts are given: nothing is gathered, so there is nothing to skip
+        return None
+    try:
+        import control as C
+        for fam in (FAMILY, "detached"):
+            why = C.blocked({"family": fam})
+            if why:
+                return why
+    except Exception:  # noqa: BLE001 - could not look: the lane gathers all, and `_off` says it per ticket
+        return None
+    return None
+
+
+def host_facts_unread(cfg, live, why):
+    """-> host_facts' shape with no host read: the live lane runs this machine recorded, and `why` on every field that a
+    launch would read (a launch is not made while the lane is off)."""
+    return {name: {"live": live.get(name, 0), "left": None, "left_why": why, "pool_more": None, "pool_why": why,
+                   "load": None, "cores": None, "load_why": why, "gate": None, "gate_why": why, "account": None}
+            for name in (cfg.get("hosts") or {})}
+
+
 def load_now():
     """-> probe_result: the larger of the 1 and 5 minute load averages, or could_not_look(cause)."""
     import machine_line
@@ -4243,7 +4272,7 @@ def filing_handoffs(items):
             if r["writer"] == "rimflow_file" and r["reason"] == "no-check" and r["ticket"] in items}
 
 
-def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
+def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, lane_off=None):
     import list_effect as LE
     now = time.time() if now is None else now
     root = root or LE.check_root()
@@ -4560,8 +4589,11 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     load = load_now()
     block_wait = block_wait_scan(w, open_, op, now)
     old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods))
-    hosts = host_facts(cfg, on_hosts)
-    if (cfg.get("codex_lane") or {}).get("whole_first") and machine_load(
+    # a lane that a family-wide switch holds off launches nothing, so its launch room is not read: no ssh to a host, no
+    # clone pool walk (measured 2026-12-11: about 12 s of a 46 s tick)
+    skipped = ("the ticket lane is switched off (%s): launch room is not read" % _one(lane_off, 120)) if lane_off else None
+    hosts = host_facts_unread(cfg, on_hosts, skipped) if lane_off else host_facts(cfg, on_hosts)
+    if not lane_off and (cfg.get("codex_lane") or {}).get("whole_first") and machine_load(
             cfg, load.value if load.ok else None, os.cpu_count())[0]:
         from codex_host import room as codex_room
 
@@ -4576,7 +4608,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "block_wait": block_wait,
-            "pool": _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
+            "pool": skipped or _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
             "cores": os.cpu_count(), "checks": cstats,
             "hosts": hosts, "unread_old": unread_old,
             # which game is free, read only when a row may take one (games_wanted)
@@ -5653,7 +5685,9 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         fcntl.flock(lock, fcntl.LOCK_EX)
     try:
         st = _read(os.path.join(d, "state.json"), {})     # a dry tick reads it and writes nothing
-        facts = fx["facts"](st) if "facts" in fx else gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply)
+        off_all = None if only else lane_off(fx)    # a run-now is the Conductor's act and reads every gate
+        facts = (fx["facts"](st) if "facts" in fx else
+                 gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply, lane_off=off_all))
         if "bundle_handoffs" not in facts:
             facts = dict(facts, bundle_handoffs=safe_bundle_inbox(now))
         if "close_handoffs" not in facts:
@@ -5678,7 +5712,12 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                     del pending_close[iid]
                     break
         facts = dict(facts, bundle_handoffs=pending, close_handoffs=pending_close, close_handoffs_all=close_all)
-        account = fx["account"]() if "account" in fx else account_gate()
+        if "account" in fx:
+            account = fx["account"]()
+        elif off_all:       # every row reads off before it reads the account: the gate (4.0 s) decides nothing
+            account = (False, "the ticket lane is switched off (%s): the account gate was not read" % _one(off_all, 120))
+        else:
+            account = account_gate()
         gone = []
         if only and facts.get("items") is not None:     # the Conductor's run-now: these items, every gate
             gone = [i for i in only if i not in facts["items"]]

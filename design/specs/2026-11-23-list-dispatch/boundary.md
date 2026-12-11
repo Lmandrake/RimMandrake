@@ -409,6 +409,10 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   the waiting-start state, the tick takes `{}` as the routes and starts no `work_router.py plan` child (17.0 s and 320 MB
   a tick, measured 2026-12-11; the answer was 0 rows). A frozen unit (the child's admit step thaws it), the rule on, a
   non-empty list or a waiting state that cannot be read keeps the child.
+- **a-switched-off-lane-reads-no-launch-room.** When `pipe off all` or `family:list_dispatch` or `family:detached` holds
+  the lane (`lane_off`), every ticket reads `off` before any room gate, so the tick reads no host (`host_facts`: ssh),
+  no clone pool, no account gate and no Codex room: those fields read "the ticket lane is switched off: launch room is
+  not read", with no room. A run-now (`--only`) still reads every gate. Measured 2026-12-11: about 12 s of a 46 s tick.
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.

@@ -1573,6 +1573,52 @@ def t_no_router_child_for_nothing_to_plan():
             os.environ["RM_WAITING_STARTS_STATE"] = old
 
 
+def t_a_switched_off_lane_reads_no_launch_room():
+    """A family-wide switch (`pipe off family:list_dispatch`) holds every ticket, so the tick reads no host, no clone
+    pool and no account gate (measured 2026-12-11: about 12 s of a 46 s tick, 12 ssh calls). The rows are the same."""
+    import types
+    import list_effect as LE
+    calls = []
+    cfg = dict(LD().load_cfg(), hosts={"SteveDesktop": {"max_live": 2}})
+    w = types.SimpleNamespace(items={})
+    why = "OFF (family:list_dispatch, act ct_1 at 2026-12-10): the order"
+    with patch.object(LE, "_world", lambda observe=None: w), \
+            patch.object(LD(), "host_facts", lambda *a, **k: calls.append("host") or {}), \
+            patch.object(LD(), "_pool", lambda: calls.append("pool")), patch.object(LD(), "_shipped", lambda: cfg):
+        off = LD().gather({}, NOW, lane_off=why)
+        chk(lambda: calls == [], "a gather for an off lane reads no host and no pool (%s)" % calls)
+        chk(lambda: set(off["hosts"]) == {"SteveDesktop"} and off["hosts"]["SteveDesktop"]["left"] is None
+            and why in off["hosts"]["SteveDesktop"]["left_why"] and why in off["pool"],
+            "the unread host and pool say that the lane is off, and carry no room (%s)" % off["hosts"])
+        LD().gather({}, NOW)
+        chk(lambda: calls == ["host", "pool"], "a gather for a lane that is on reads both, as before (%s)" % calls)
+    seen = {}
+
+    def fake_gather(st, now, **kw):
+        seen.update(kw)
+        return {"items": {"A": it()}, "runs": {}, "other_live": 0}
+    d = tempfile.mkdtemp(prefix="ld_off_")
+    os.environ["RM_LIST_DISPATCH_DIR"] = d
+    gate_calls = []
+    with patch.object(LD(), "gather", fake_gather), patch.object(LD(), "account_gate",
+                                                                   lambda: gate_calls.append(1) or (True, "")):
+        rd = LD().tick(dict(CFG), apply=False, fx={"lane_off": lambda: why}, now=NOW)
+        chk(lambda: seen.get("lane_off") == why and gate_calls == [] and rd["account"][0] is False
+            and "switched off" in rd["account"][1], "an off lane asks the account gate nothing (%s, %s)" % (seen, gate_calls))
+        seen.clear()
+        LD().tick(dict(CFG), apply=False, fx={"lane_off": lambda: None}, now=NOW)
+        chk(lambda: seen.get("lane_off") is None and gate_calls == [1], "a lane that is on asks the gate (%s)" % gate_calls)
+        gate_calls[:] = []
+        seen.clear()
+        LD().tick(dict(CFG), apply=False, fx={"lane_off": lambda: why}, now=NOW, only=["A"])
+        chk(lambda: seen.get("lane_off") is None and gate_calls == [1],
+            "a run-now is the Conductor's act: it reads every gate (%s)" % gate_calls)
+    with patch("control.blocked", lambda spec, *a, **k: why if spec.get("family") == "list_dispatch" else None):
+        chk(lambda: LD().lane_off({}) == why, "lane_off reads the family switch")
+    with patch("control.blocked", lambda spec, *a, **k: (_ for _ in ()).throw(OSError("store"))):
+        chk(lambda: LD().lane_off({}) is None, "a store that cannot be read is no reading of off")
+
+
 def t_only_narrows_the_items_never_the_gates():
     base = {"items": {"A": it(), "B": it()}, "runs": {}, "other_live": 0}
     fx = {"facts": lambda st: json.loads(json.dumps(base)), "account": lambda: (True, "")}
@@ -3619,6 +3665,7 @@ def main():
               t_a_write_that_stands_unlanded_is_not_a_refusal, t_a_refused_close_a_run_can_repair_gets_one_run,
               t_a_dry_tick_writes_nothing,
               t_a_dry_tick_asks_the_router_to_admit_nothing,
+              t_a_switched_off_lane_reads_no_launch_room,
               t_no_router_child_for_nothing_to_plan,
               t_only_narrows_the_items_never_the_gates,
               t_a_run_now_tick_keeps_the_whole_lane_reading,
