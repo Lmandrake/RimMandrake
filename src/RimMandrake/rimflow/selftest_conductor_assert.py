@@ -9,8 +9,10 @@ game, bridge, claude, unit or landing is touched.
 Red on the parent (b4 this item, measured 2026-12-10): conductor_assert.py absent; with only the tool added and the
 readers as they were, walk_owed still owed the asserted checks, the visit still ran them, the certificate refused the
 asserted decider, the rerun ran it, and read_exit read the cycle not met."""
+import atexit
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 TMP = tempfile.mkdtemp(prefix="conductor_assert_")
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 for _k, _v in (("RM_MATURATION_DISPATCH_DIR", "_dispatch"), ("RM_DISPATCHER_STATE", "_dispatcher"),
                ("RM_REFUSAL_DIR", "_refusals"), ("RM_OPS_WATCH_DIR", "_ops")):
     os.environ[_k] = os.path.join(TMP, _v)      # never a live store
@@ -434,11 +437,15 @@ def t_the_walk_brief_names_each_asserted_check():
     carried = BM.carried_rows(tr.root, MOD)
     lines = WS.open_lines({"bars": ["bar_live"]}, tr.tt(), carried)
     line = CA.count_line(tr.root, MOD)
+    shown = []
+    show_rc = CA.show(tr.root, MOD, out=shown.append)
     ok = "`sc_a` is asserted by the Conductor, not run again" in brief and \
         "`T_off` is asserted by the Conductor, not run again" in brief and \
         any(x.startswith("sc_a ASSERTED: asserted by the Conductor, not run again") for x in lines) and \
-        line == "Conductor assertions: 2 stand (not run again), 0 lapsed since"
-    return ok, (brief[-1500:], lines, line)
+        line == "Conductor assertions: 2 stand (not run again), 0 lapsed since" and \
+        show_rc == 0 and shown and shown[0] == "%s: 2 assertion(s) stand, 0 lapsed" % MOD and \
+        any("STANDS in_game sc_a:" in x for x in shown) and any("STANDS offline T_off:" in x for x in shown)
+    return ok, (brief[-1500:], lines, line, show_rc, shown)
 
 
 def main(argv=None):
