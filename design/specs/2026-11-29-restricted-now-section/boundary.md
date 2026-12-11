@@ -57,7 +57,7 @@ the real readers and the real builder against a fixed clock.
   section. The count in the `Nothing is restricted` line names how many sources were read, so a reader can see the set.
 - **a-leave-line-that-does-not-bind.** An account's leave line shows only while it binds (the notice reads drain, at
   its line, or a stop). A line that will bind later is not a line.
-- **a-lane-pause-with-no-since.** A lane pause that was switched on before `set_pause` stamped `since`, and has no
+- **a-lane-pause-with-no-since.** A lane pause that was switched on before the pause command stamped `since`, and has no
   `since` written by hand, says `since: not recorded`.
 - **a-narrowing-not-on-the-list.** A setting that someone lowered without a row in `narrowed` reads as the usual value.
 - **another-machines-stores.** SteveDesktop's games, timers and files are not read from Archmagi.
@@ -91,10 +91,10 @@ the real readers and the real builder against a fixed clock.
   `t_first_section_on_both_pages`.
 - **token-blind.** No line prints a percent of an account or a spend figure. Tested by `t_token_blind`.
 - **reads-only.** Building the section writes no store that it reads. Tested by `t_reads_only`.
-- **a-pause-switched-on-stamps-since.** `list_dispatch.set_pause` writes `since` (the time) when it turns a pause on that
-  was off, keeps `since` when the pause was already on, and drops it when it turns the pause off; `raid_pause.py pause`
-  and `lift` do the same in `raid_pause.json`. Tested by
-  `t_a_pause_switched_on_stamps_since`.
+- **a-pause-switched-on-stamps-since.** `list_dispatch.py pause game on` writes `since` (the time) in the control store
+  when it turns a pause on that was off, keeps `since` when the pause was already on, and drops it when it turns the
+  pause off (tested in `selftest_list_dispatch.py` by `t_the_game_pause_command_writes_the_store_and_counts_the_held`);
+  `raid_pause.py pause` and `lift` do the same in `raid_pause.json`. Tested by `t_a_pause_switched_on_stamps_since`.
 - **every-readiness-list-form-is-read.** A mod whose readiness list is `version/readiness.md` (or
   `version/readiness_*.md`) gets the same line as one whose list is `version/in_game/readiness_*.md`: no line when it
   reads READY, its BLOCKS count when it does not, and the newest list of the forms decides. The no-list line shows only

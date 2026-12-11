@@ -548,12 +548,13 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   2026-12-02), a due unshaped ticket with no home (or `unplaced`) is held by the game work pause only when `game_work`
   reads it as a non-advancing mod's game work (paths or single-mod heading) or unreadable. A homeless ticket that is
   not game work runs; a `pipeline:` home runs; a `game:` home waits.
-- **the-game-pause-command-sets-one-line-and-counts-the-held.** `list_dispatch.py pause game on|off|status [--why ...]`
-  sets the one `game_work_pause` line of `list_dispatch.json` and leaves every other line byte for byte;
-  `pause on|off|show` keeps its present words for the code review pause. `status` prints the pause, its reason, its
-  advancing mods and the count of tickets that the last applied tick held (`game_pause` in `reading.json`), or
-  UNMEASURED when no reading holds that count. Shipped on, by the owner's order of 2026-11-27 (one advancing mod,
-  FlowWorks; pipeline ticket cleanup first); only the owner or the Conductor window switches it off.
+- **the-game-pause-command-writes-the-store-and-counts-the-held.** `list_dispatch.py pause game on|off|status [--why ...]`
+  writes the game work pause in the control store (`ticket_lane.game_work_pause.*`; `since` stamped when it turns on from
+  off, kept while on, cleared off) and no other setting; `pause on|off|show` keeps its present words for the code review
+  pause. `status` prints the pause, its reason, its advancing mods and the count of tickets that the last applied tick
+  held (`game_pause` in `reading.json`), or UNMEASURED when no reading holds that count. Shipped on, by the owner's order
+  of 2026-11-27 (one advancing mod, FlowWorks; pipeline ticket cleanup first); only the owner or the Conductor window
+  switches it off. The file-based writer (`set_pause` over `list_dispatch.json`) is gone (2026-12-11).
 - **a-dead-lane-run-is-finished-and-its-clone-returned.** Each applied full tick runs `reap_dead_lane_runs` after its
   launches. A run record of this lane (`next_act_owner` list_dispatch) that reads `launching` past `LAUNCH_GRACE_S`, or
   `running`, and whose unit is inactive, failed or not found (`detached_helper.unit_reading` "dead") gets a dead clock

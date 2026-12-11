@@ -7,7 +7,7 @@
 # Reading: D:\ClaudeWork\rimmandrake\dispatcher\list_dispatch\reading.json (WSL /mnt/d/ClaudeWork/rimmandrake/dispatcher/list_dispatch/reading.json)
 # Install:  cp src/RimMandrake/Utils/systemd/rm-list-dispatch.{service,timer} ~/.config/systemd/user/
 #           systemctl --user daemon-reload && systemctl --user enable --now rm-list-dispatch.timer
-# Off:      ./pipe off family:list_dispatch --why "..."   (or "enabled": false in rimflow/list_dispatch.json)
+# Off:      ./pipe off family:list_dispatch --why "..."   (or ./pipe set ticket_lane.enabled false --why "...")
 [Unit]
 Description=RimMandrake Workshop Pipeline: one helper per list item whose outcome check fails, every 10 min
 

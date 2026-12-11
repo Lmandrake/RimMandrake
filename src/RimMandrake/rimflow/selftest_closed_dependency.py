@@ -76,11 +76,11 @@ def t_block_on_closed_item_is_cleared():
     # Dry step writes nothing.
     calls = []
     st = {}
-    dry = LD.block_wait_step(CFG, st, bw, NOW, fx={"unblock": lambda *a: calls.append(a) or (0, "")}, write=False)
+    dry = LD.block_wait_step(st, bw, NOW, fx={"unblock": lambda *a: calls.append(a) or (0, "")}, write=False)
     assert calls == [] and dry["would_unblock"] == ["C_READY"], (calls, dry)
 
     # Applied step unblocks C_READY with a note naming P_DONE.
-    applied = LD.block_wait_step(CFG, st, bw, NOW, fx={"unblock": lambda *a: calls.append(a) or (0, "")}, write=True)
+    applied = LD.block_wait_step(st, bw, NOW, fx={"unblock": lambda *a: calls.append(a) or (0, "")}, write=True)
     assert applied["unblocked"] == ["C_READY"], applied
     assert len(calls) == 1 and calls[0][0] == "C_READY" and "P_DONE" in calls[0][2], calls
 
@@ -151,14 +151,14 @@ def t_dropped_dependency_is_handed_to_the_conductor():
     # Applied pass writes ONE hand-off record to Conductor; second pass writes none.
     unblocked = []
     st = {}
-    res1 = LD.block_wait_step(CFG, st, bw, NOW, fx={"unblock": lambda *a: unblocked.append(a) or (0, "")}, write=True)
+    res1 = LD.block_wait_step(st, bw, NOW, fx={"unblock": lambda *a: unblocked.append(a) or (0, "")}, write=True)
     assert res1["dropped_handoffs"] == ["C_DEAD_DEP"], res1
     assert [u[0] for u in unblocked] == ["C_REL_DEP"], unblocked
     recs = list(HR.state(HR.read_events(journal)).values())
     assert len(recs) == 1 and recs[0]["to"] == "Conductor" and recs[0]["route_row"] == "dropped-dependency", recs
     assert recs[0]["ticket"] == "C_DEAD_DEP" and "P_DROPPED" in recs[0]["next_act"], recs[0]
 
-    res2 = LD.block_wait_step(CFG, st, bw, NOW + 600, fx={"unblock": lambda *a: (0, "")}, write=True)
+    res2 = LD.block_wait_step(st, bw, NOW + 600, fx={"unblock": lambda *a: (0, "")}, write=True)
     assert res2["dropped_handoffs"] == [], f"second pass must not re-send dropped dependency: {res2}"
     recs2 = list(HR.state(HR.read_events(journal)).values())
     assert len(recs2) == 1 and recs2[0]["repeats"] == 0, recs2

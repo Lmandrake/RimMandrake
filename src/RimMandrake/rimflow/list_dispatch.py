@@ -1484,7 +1484,7 @@ def lane_hold(iid, it, takes=None):
     return None
 
 
-def gemini_slots_full(cfg, cst, machine, fx):
+def gemini_slots_full(cst, machine, fx):
     """-> why the machine's Gemini slots are all held now, else None. The plan reads the held count once at the start of
     the tick, so a tick that sends many rows must count its own sends: the lane's cap (ticket_lane.gemini_max_live; its
     danger is memory on Archmagi, ENOMEM on 2026-11-29) holds for the bound path as for the lane's own path."""
@@ -1535,7 +1535,7 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
         if not apply:
             row["decision"] = "would_route"
             continue
-        full = gemini_slots_full(cfg, cst, route.get("machine"), fx) if provider == "gemini" else None
+        full = gemini_slots_full(cst, route.get("machine"), fx) if provider == "gemini" else None
         if full:
             row.update(decision="router_waits", why="%s; %s on %s" % (row["why"], full, route.get("machine") or "Archmagi"))
             continue
@@ -3182,28 +3182,6 @@ def pause_reading(items):
             "held": sum(1 for d in (items or {}).values() if str((d or {}).get("off") or "").startswith(PAUSE_PREFIX))}
 
 
-def set_pause(text, on, reason, key=PAUSE_KEY, now=None):
-    """-> list_dispatch.json's `text` with its one pause `key` line set on or off (and
-    `reason`, when given). Every other line stays byte for byte. Raises ValueError when the file has no such line.
-    A pause turned on from off gets `since` (now, Pacific ISO); one already on keeps its `since`; off drops it. The
-    "Restricted now" section of MATURATION_NOW prints it (design/specs/2026-11-29-restricted-now-section/boundary.md)."""
-    rx = re.compile(r'^(\s*"%s":\s*)(\{.*\})(,?\s*)$' % re.escape(key), re.M)
-    m = rx.search(text)
-    if not m:
-        raise ValueError('no one-line `"%s": {"on": true, "reason": "...", ...},` in the settings file; add one' % key)
-    cur = json.loads(m.group(2))
-    if on and not cur.get("on"):
-        from zoneinfo import ZoneInfo
-        cur["since"] = dt.datetime.fromtimestamp(time.time() if now is None else now,
-                                                 ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
-    elif not on:
-        cur.pop("since", None)
-    cur["on"] = bool(on)
-    if reason:
-        cur["reason"] = reason
-    return text[:m.start()] + m.group(1) + json.dumps(cur, ensure_ascii=False) + m.group(3) + text[m.end():]
-
-
 CLAUDE_PAUSE_KEY = "claude_pause"
 
 
@@ -3221,7 +3199,7 @@ def claude_pause_reason(cfg):
 GAME_PAUSE_KEY = "game_work_pause"
 GAME_PAUSE_PREFIX = "game work is paused: "
 GAME_LIFT = ('python3 src/RimMandrake/rimflow/list_dispatch.py pause game off --why "..." (the owner or the Conductor '
-             'window), then ./publish src/RimMandrake/rimflow/list_dispatch.json')
+             'window); it is written in the control store and binds at once')
 
 
 def _file_game_pause_setting(path):
@@ -3751,11 +3729,6 @@ def block_end(x):
     return None
 
 
-ENDLESS_END = ("its block has no end, so after %g idle days the age line takes it past the block: a lane Work run "
-               "(list_dispatch.block_age), or its mod's bundle for a mod's ticket (work_bundle.mod_members); that run "
-               "types the block or lifts it")
-
-
 DROPPED_DEP_KIND = "blocked on a dropped item"
 
 
@@ -3877,7 +3850,7 @@ def report_dropped_dependency(iid, entry, now):
         return None, str(e)
 
 
-def block_wait_step(cfg, st, bw, now, fx=None, write=False):
+def block_wait_step(st, bw, now, fx=None, write=False):
     """Apply (or dry-report) the block-clearing and dropped-dependency hand-off actions of one tick."""
     fx = fx or {}
     if not isinstance(bw, dict):
@@ -4063,7 +4036,7 @@ def no_home_names(cands, cfg, named, now):
         recent, per, len(order))
 
 
-def no_home_cands(items, now, cfg, system, parked, off, held, leased, placed):
+def no_home_cands(items, cfg, system, parked, off, held, leased, placed):
     """-> {id: filed epoch} of the old tickets that the lane may name for Shape: open, no test, no route, no split
     (list_shape.needs_shape_run), never named, filed before shape_from, of an item: or cause: system (no home, not one
     mod's work), not given a rule home this tick (`placed`), not parked, off, held or under a live lease. A fact that
@@ -4121,7 +4094,7 @@ def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods):
         mw = reading(open_[i])
         o, cnl = _off(i, mw.get("mod"), work_of(open_[i], mw))
         return o or cnl
-    cands = no_home_cands(open_, now, cfg, system=lambda i: WB.system_of(open_[i], reading, w.items), parked=parked,
+    cands = no_home_cands(open_, cfg, system=lambda i: WB.system_of(open_[i], reading, w.items), parked=parked,
                           off=off, held=lambda i: held_work(open_[i], set(mods) | mw_mods, LM.ITEMS),
                           leased=lambda i: open_[i].state == "doing" and LM.lease_status(open_[i], now) == "live",
                           placed=placed)
@@ -4233,7 +4206,7 @@ def onboard_facts_safe(fn):
         return {"could_not_look": "%s: %s" % (type(e).__name__, _one(e, 300))}
 
 
-def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundles, mods):
+def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods):
     """-> work_bundle.onboard_homes over the open old tickets of the ledger, with `items` ({id: {"title", "state"}}) for
     the brief. A ticket is left out, with its reason, under a live lease or a launched run's lapsed one
     (work_bundle.lease_hold), with a wait ahead, blocked or waiting on an
@@ -4358,7 +4331,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         op = Openings()
         w = LE._world(observe=op.observe)
     except Exception:  # noqa: BLE001 - the ledger could not be read: one blind row
-        return {"items": None, "runs": {}, "other_live": 0}
+        return {"items": None, "runs": {}}
     import model as LM
     open_ = {i: x for i, x in w.items.items() if x.state not in CLOSED}
     alarm_clear_done = {}
@@ -4609,7 +4582,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         onboard = {"could_not_look": "the run records or the work-bundle store could not be read (%s)" % recent}
     else:
         onboard = onboard_facts_safe(lambda: onboard_facts(
-            open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundles, mods))
+            open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods))
     _read_next(st, ordered, runs or {})
     paused = _paused(now)
     go, extra_gates = [], []
@@ -4679,7 +4652,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
 
         for name, host in hosts.items():
             host["codex"] = codex_room(name, host.get("pool_more"))
-    return {"items": ordered, "runs": runs, "other_live": 0, "paused": paused, "systems": systems,
+    return {"items": ordered, "runs": runs, "paused": paused, "systems": systems,
             "intake_handoffs": intake_handoffs, "intake_answers": intake_answers,
             "bundle_handoffs": handoffs,
             "close_handoffs": close_handoffs, "close_handoffs_all": close_handoffs_all,
@@ -5873,7 +5846,7 @@ def _tick(cfg, apply, fx=None, now=None, only=None):
                 only_set = set(only)
                 bw_in = {k: [e for e in (bw_in.get(k) or []) if e.get("item") in only_set]
                          for k in ("clear", "dropped", "no_end")}
-            blocks_res = block_wait_step(cfg, st, bw_in, now, fx,
+            blocks_res = block_wait_step(st, bw_in, now, fx,
                                          write=apply and bool(cfg.get("enabled")) and not facts.get("paused"))
         except Exception as e:  # noqa: BLE001 - block clearing never stops the lane's own rows; the reading says it
             blocks_res = {"could_not_look": "could not look: the block pass raised %s: %s" % (type(e).__name__, _one(e, 300))}
@@ -6261,42 +6234,27 @@ def main(argv=None):
             print(_pause_line(pause_reading({})))
             return 0
         key, label = target[:2] if target else (PAUSE_KEY, "code review")
-        if key in (PAUSE_KEY, GAME_PAUSE_KEY, CLAUDE_PAUSE_KEY) and _override_cfg_path(None) is None:
-            S = _store_settings()
-            import control as C
-            prefix = "ticket_lane.%s" % key
-            try:
-                was_on = S.setting("%s.on" % prefix)
-                want_on = mode == "on"
-                changes = {"%s.on" % prefix: want_on}
-                if o.why:
-                    changes["%s.reason" % prefix] = o.why
-                if want_on and not was_on:
-                    from zoneinfo import ZoneInfo
-                    changes["%s.since" % prefix] = dt.datetime.fromtimestamp(
-                        time.time(), ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
-                elif not want_on:
-                    changes["%s.since" % prefix] = ""
-                act = S.set_values(changes, o.why)
-            except (C.Refused, C.Unreadable) as e:
-                print("REFUSED: %s" % e)
-                return 2
-            print("%s pause %s in the control store (%s, rev %d); it binds immediately" % (
-                label, mode, act["id"], act["rev"]))
-            return 0
-        with open(CFG_PATH, encoding="utf-8") as f:
-            text = f.read()
+        S = _store_settings()
+        import control as C
+        prefix = "ticket_lane.%s" % key
         try:
-            new = set_pause(text, mode == "on", o.why, key=key)
-        except ValueError as e:
+            was_on = S.setting("%s.on" % prefix)
+            want_on = mode == "on"
+            changes = {"%s.on" % prefix: want_on}
+            if o.why:
+                changes["%s.reason" % prefix] = o.why
+            if want_on and not was_on:
+                from zoneinfo import ZoneInfo
+                changes["%s.since" % prefix] = dt.datetime.fromtimestamp(
+                    time.time(), ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
+            elif not want_on:
+                changes["%s.since" % prefix] = ""
+            act = S.set_values(changes, o.why)
+        except (C.Refused, C.Unreadable) as e:
             print("REFUSED: %s" % e)
             return 2
-        tmp = CFG_PATH + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write(new)
-        os.replace(tmp, CFG_PATH)
-        print("%s pause %s in %s; it binds the lane once landed: ./publish -m \"<reason>\" %s"
-              % (label, mode, CFG_PATH, os.path.relpath(CFG_PATH)))
+        print("%s pause %s in the control store (%s, rev %d); it binds immediately" % (
+            label, mode, act["id"], act["rev"]))
         return 0
     # The tick's lock: an applied tick reads state.json, decides for minutes and writes its copy back, so a clear written
     # in between was lost (2026-11-27 10:10 AM PST). The clear waits for a running tick and writes on top of its state.

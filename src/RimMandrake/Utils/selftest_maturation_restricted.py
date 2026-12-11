@@ -62,7 +62,7 @@ def write(p, obj):
 
 
 def lane_text(d, cr_on=False, game_on=False, enabled=True, codex=True, narrowed=None, cr_said=None):
-    """A list_dispatch.json with its pauses as one-line keys (the form set_pause edits)."""
+    """A list_dispatch.json with its pauses as one-line keys."""
     cr = {"on": cr_on, "reason": "fix reviews are held until the reset. So that the account lasts.",
           "id_patterns": ["^X$"], "since": iso(NOW - 9 * H), "until": "until the system account resets"}
     if cr_said:
@@ -428,20 +428,8 @@ def t_reads_only():
 
 
 def t_a_pause_switched_on_stamps_since():
-    import list_dispatch as LD
     d = tempfile.mkdtemp(prefix="rm_restricted_pause_")
     try:
-        with open(lane_text(d), encoding="utf-8") as f:
-            text = f.read()
-        text = LD.set_pause(text, False, None)
-        off = json.loads(text)["code_review_pause"]
-        chk(lambda: "since" not in off, "a pause turned off holds no since")
-        on = LD.set_pause(text, True, "why", now=NOW)
-        s = json.loads(on)["code_review_pause"].get("since")
-        chk(lambda: s and R is not None and abs(R.stamp(s)[0] - NOW) < 1, "a pause turned on from off gets since = now (%s)" % s)
-        again = LD.set_pause(on, True, "why again", now=NOW + 5 * H)
-        chk(lambda: json.loads(again)["code_review_pause"].get("since") == s, "a pause already on keeps its since")
-        chk(lambda: sum(1 for a, b in zip(text.splitlines(), on.splitlines()) if a != b) == 1, "one line changes")
         import raid_pause as RP
         rp = write(os.path.join(d, "raid.json"), {"paused": False, "why": "", "allow": [], "chains": {}})
 

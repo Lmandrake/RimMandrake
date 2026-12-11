@@ -35,6 +35,11 @@ STATES = ("ON A ROUTE", "PARKED", "CLASS OFF", "MOD HELD", "MOD NOT ADMITTED", "
           "COULD NOT LOOK")
 
 
+ENDLESS_END = ("its block has no end, so after %g idle days the age line takes it past the block: a lane Work run "
+               "(list_dispatch.block_age), or its mod's bundle for a mod's ticket (work_bundle.mod_members); that run "
+               "types the block or lifts it")      # list_dispatch.ENDLESS_END until 2026-12-11; no other reader of it
+
+
 def verdict(st, why, route=None, hole=False, then=None):
     return {"state": st, "why": why, "route": route, "hole": hole, "then": then}
 
@@ -159,11 +164,11 @@ def lane_block_end(x, system, cfg, now):
     if str(s or "").startswith("mod:"):
         ready, _out = WB.ready_split([x.id], {x.id: x}, far, refused=lambda i: None, held=lambda i: None,
                                      leased=lambda it: False, stale=lambda it: LD.endless_stale(it, 0.0, far, cfg))
-        return (LD.ENDLESS_END % days) if ready else None
+        return (ENDLESS_END % days) if ready else None
     kind = str(s or "").partition(":")[0]
     c2 = dict(cfg, onboard_classes=dict(cfg.get("onboard_classes") or {}, **({kind: "on"} if kind else {})))
     due, _why = LD.block_age(x, Op(), far, c2, system=s)
-    return (LD.ENDLESS_END % days) if due else None
+    return (ENDLESS_END % days) if due else None
 
 
 def lane_no_home_route(x, cfg, now):

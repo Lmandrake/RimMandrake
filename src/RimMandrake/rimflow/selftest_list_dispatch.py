@@ -2447,7 +2447,7 @@ def t_old_no_home_tickets_are_placed_then_named_for_shape():
              "NEW": x("NEW", created_at="2026-11-25T00:00:00Z"), "TESTED": x("TESTED", effect="cmd:false"),
              "MOD": x("MOD"), "PARKED": x("PARKED"), "OFF": x("OFF"), "HELD": x("HELD"), "LEASED": x("LEASED"),
              "PLACED": x("PLACED"), "HOMED": x("HOMED"), "SHUT": x("SHUT", state="done")}
-    c = L.no_home_cands(items, NOW, {"shape_from": "2026-11-23T14:00:00Z"},
+    c = L.no_home_cands(items, {"shape_from": "2026-11-23T14:00:00Z"},
                         system=lambda i: "pipeline:bridge" if i == "HOMED" else "mod:FlowWorks" if i == "MOD" else "item:%s" % i,
                         parked=lambda i: i == "PARKED", off=lambda i: "off" if i == "OFF" else None,
                         held=lambda i: "held" if i == "HELD" else None, leased=lambda i: i == "LEASED",
@@ -2962,26 +2962,6 @@ def t_the_shipped_pause_names_the_three_kinds_and_only_them():
     chk(lambda: not any(r.search(i) for r in rx for i in free), "and no fix, no build and no blind challenge")
 
 
-def t_the_pause_command_edits_one_line_and_nothing_else():
-    ld = LD()
-    with open(FIXTURE_ROOT / "rimflow/list_dispatch.json", encoding="utf-8") as f:
-        text = f.read()
-    text = ld.set_pause(text, True, None)          # start from on, whatever position the shipped file has
-    off = ld.set_pause(text, False, None)
-    on = ld.set_pause(off, True, "a new reason")
-    chk(lambda: json.loads(off)["code_review_pause"]["on"] is False and json.loads(on)["code_review_pause"]["on"] is True
-        and json.loads(on)["code_review_pause"]["reason"] == "a new reason", "pause off, then on with a new reason: the key follows")
-    keep = lambda t: {k: v for k, v in json.loads(t).items() if k != "code_review_pause"}  # noqa: E731
-    chk(lambda: keep(off) == keep(text) == keep(on), "every other key is untouched")
-    chk(lambda: sum(1 for a, b in zip(text.splitlines(), off.splitlines()) if a != b) == 1
-        and len(text.splitlines()) == len(off.splitlines()), "exactly one line of the file changes")
-    try:
-        ld.set_pause("{}", True, None)
-        chk(lambda: False, "a file with no pause line is refused, naming the line to add")
-    except ValueError as e:
-        chk(lambda: "code_review_pause" in str(e), "a file with no pause line is refused, naming the line to add")
-
-
 # ---- the game work pause (item RIMMANDRAKE_SWITCH_OFF_LANE_GAME_TICKETS_CROWN_SHADOW_RAN; his order 2026-11-27) ---------
 
 GAME_WHY = "the owner's order (test): one advancing mod, pipeline ticket cleanup first"
@@ -3211,56 +3191,51 @@ def t_a_homeless_game_ticket_waits_during_the_game_work_pause():
         % (dcs, why))
 
 
-def t_the_game_pause_command_sets_one_line_and_counts_the_held():
+def t_the_game_pause_command_writes_the_store_and_counts_the_held():
     import io
     import contextlib
+    import control_settings as CS
     ld = LD()
     with open(FIXTURE_ROOT / "rimflow/list_dispatch.json", encoding="utf-8") as f:
         text = f.read()
     s = json.loads(text).get("game_work_pause") or {}
     chk(lambda: isinstance(s.get("on"), bool) and s.get("reason") and isinstance(s.get("advancing_mods"), list),
         "the shipped lane carries the game pause switch, on or off, with its reason and its advancing mods (%s)" % s)
-    text = ld.set_pause(text, True, None, key="game_work_pause")   # start from on, whatever the shipped position
-    review_was = json.loads(text)["code_review_pause"]["on"]
-    off = ld.set_pause(text, False, None, key="game_work_pause")
-    on = ld.set_pause(off, True, "a new reason", key="game_work_pause")
-    chk(lambda: json.loads(off)["game_work_pause"]["on"] is False and json.loads(on)["game_work_pause"]["reason"]
-        == "a new reason", "pause game off, then on with a new reason: the key follows")
-    keep = lambda t: {k: v for k, v in json.loads(t).items() if k != "game_work_pause"}  # noqa: E731
-    chk(lambda: keep(off) == keep(text) == keep(on), "every other key is untouched, the code review pause included")
-    chk(lambda: sum(1 for a, b in zip(text.splitlines(), off.splitlines()) if a != b) == 1, "exactly one line changes")
-    d = tempfile.mkdtemp(prefix="ld_gcmd_")
-    p = os.path.join(d, "list_dispatch.json")
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(text)
+    names = ("ticket_lane.game_work_pause.on", "ticket_lane.game_work_pause.reason", "ticket_lane.game_work_pause.since",
+             "ticket_lane.code_review_pause.on")
+    was = {n: CS.setting(n) for n in names}
     sd = tempfile.mkdtemp(prefix="ld_gcmd_state_")
 
     def cli(*argv):
         buf = io.StringIO()
-        with patch.object(ld, "CFG_PATH", p), patch.dict(os.environ, RM_LIST_DISPATCH_DIR=sd), \
-                contextlib.redirect_stdout(buf):
+        with patch.dict(os.environ, RM_LIST_DISPATCH_DIR=sd), contextlib.redirect_stdout(buf):
             rc = ld.main(list(argv))
         return rc, buf.getvalue()
-    rc, out = cli("pause", "game", "off", "--why", "lifted in a test")
-    with open(p, encoding="utf-8") as f:
-        after = json.load(f)
-    chk(lambda: rc == 0 and after["game_work_pause"]["on"] is False and after["code_review_pause"]["on"] is review_was,
-        "`pause game off` switches only the game pause (%s)" % out.strip())
-    rc, out = cli("pause", "off")
-    with open(p, encoding="utf-8") as f:
-        after = json.load(f)
-    chk(lambda: rc == 0 and after["code_review_pause"]["on"] is False, "`pause off` keeps its words: the code review "
-        "pause (%s)" % out.strip())
-    rc, out = cli("pause", "game", "status")
-    chk(lambda: rc == 2 and "UNMEASURED" in out and "game work pause" in out, "status with no reading: the pause and "
-        "UNMEASURED for the count (%s)" % out.strip())
-    with open(os.path.join(sd, "reading.json"), "w", encoding="utf-8") as f:
-        json.dump({"at": NOW, "at_pac": "then", "game_pause": {"on": True, "reason": GAME_WHY, "held": 7,
-                                                               "advancing_mods": ["FlowWorks"]}}, f)
-    cli("pause", "game", "on", "--why", GAME_WHY)
-    rc, out = cli("pause", "game", "status")
-    chk(lambda: rc == 0 and "on" in out and GAME_WHY in out and "7 ticket" in out and "FlowWorks" in out,
-        "status prints the pause, its reason, its advancing mods and the held count of the last tick (%s)" % out.strip())
+    try:
+        rc, out = cli("pause", "game", "off", "--why", "lifted in a test")
+        chk(lambda: rc == 0 and "control store" in out and CS.setting(names[0]) is False and CS.setting(names[2]) == ""
+            and CS.setting(names[3]) is was[names[3]], "`pause game off` switches only the game pause, in the store (%s)"
+            % out.strip())
+        rc, out = cli("pause", "game", "status")
+        chk(lambda: rc == 2 and "UNMEASURED" in out and "game work pause" in out, "status with no reading: the pause and "
+            "UNMEASURED for the count (%s)" % out.strip())
+        rc, out = cli("pause", "game", "on", "--why", GAME_WHY)
+        chk(lambda: rc == 0 and CS.setting(names[0]) is True and CS.setting(names[1]) == GAME_WHY
+            and CS.setting(names[2]), "`pause game on` from off writes the reason and stamps `since` (%s)" % out.strip())
+        since = CS.setting(names[2])
+        cli("pause", "game", "on", "--why", GAME_WHY)
+        chk(lambda: CS.setting(names[2]) == since, "a pause already on keeps its `since`")
+        rc, out = cli("pause", "off", "--why", "lifted in a test")
+        chk(lambda: rc == 0 and CS.setting("ticket_lane.code_review_pause.on") is False and CS.setting(names[0]) is True,
+            "`pause off` keeps its words: the code review pause only (%s)" % out.strip())
+        with open(os.path.join(sd, "reading.json"), "w", encoding="utf-8") as f:
+            json.dump({"at": NOW, "at_pac": "then", "game_pause": {"on": True, "reason": GAME_WHY, "held": 7,
+                                                                   "advancing_mods": ["FlowWorks"]}}, f)
+        rc, out = cli("pause", "game", "status")
+        chk(lambda: rc == 0 and "on" in out and GAME_WHY in out and "7 ticket" in out and "FlowWorks" in out,
+            "status prints the pause, its reason, its advancing mods and the held count of the last tick (%s)" % out.strip())
+    finally:
+        CS.set_values(was, "selftest: put the pause settings back")
 
 
 # ---- a lane-cause ticket whose cause was seen in two incidents gets one Work run between incidents -------------------
@@ -3687,23 +3662,6 @@ def t_the_claude_pause_holds_starts_on_both_hosts():
                 _, starts, _ = run(tickets, cfg=dict(route_cfg, claude_pause=dict(pause, on=True)),
                                    hosts=facts["hosts"], **extra)
                 chk(lambda: not starts, "%s plans no Claude %s start with the hold on (%s)" % (host, route, starts))
-        Path(d, "reading.json").write_text(json.dumps(reading), encoding="utf-8")
-        path = Path(d, "list_dispatch.json")
-        settings = dict(cfg, claude_pause=dict(pause, on=True))
-        lines = ["  %s: %s" % (json.dumps(k), json.dumps(v)) for k, v in settings.items()]
-        path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
-        with patch.object(ld, "CFG_PATH", str(path)):
-            for args in (("status",), ("pause", "claude", "status")):
-                with contextlib.redirect_stdout(io.StringIO()) as buf:
-                    rc = ld.main(args)
-                line = buf.getvalue().splitlines()[0]
-                chk(lambda: rc == 0 and line.startswith("Claude start pause: on")
-                    and pause["reason"] in line and pause["until"] in line,
-                    "%s shows the current hold, reason and end" % " ".join(args))
-            with contextlib.redirect_stdout(io.StringIO()):
-                rc = ld.main(("pause", "claude", "off"))
-            chk(lambda: rc == 0 and json.loads(path.read_text(encoding="utf-8")) ==
-                dict(settings, claude_pause=dict(pause, on=False)), "pause claude off changes only the Claude setting")
 
 
 def t_the_lane_flags_and_the_claude_pause_live_in_the_store():
@@ -3964,10 +3922,9 @@ def main():
               t_the_code_review_pause_holds_every_review_ticket,
               t_the_code_review_pause_holds_a_review_by_what_it_is,
               t_the_shipped_pause_names_the_three_kinds_and_only_them,
-              t_the_pause_command_edits_one_line_and_nothing_else,
               t_the_game_work_pause_holds_every_route_of_game_work,
               t_the_game_work_pause_never_holds_pipeline_work,
-              t_the_game_pause_command_sets_one_line_and_counts_the_held,
+              t_the_game_pause_command_writes_the_store_and_counts_the_held,
               t_the_claude_pause_holds_starts_on_both_hosts,
               t_a_homeless_game_ticket_waits_during_the_game_work_pause,
               t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run,
