@@ -8,11 +8,13 @@ so the deploy tool repairs it itself (scratch_clone.shape full) and says so.
 
     python3 src/RimMandrake/Utils/selftest_deploy_slim_clone.py
 """
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -312,7 +314,15 @@ def t_a_deploy_command_returns_its_clone_slim():
                 with patch.multiple(D, ROOT=str(clone), SRC_ROOT=str(clone), HOLD_FILE=str(clone / "DEPLOY_HOLD.txt"),
                                     _MODS=[str(game)], _CONFIG=[cfg]), patch.object(sys, "argv", ["deploy"] + argv):
                     try:
-                        rc = D.main()
+                        if argv:
+                            rc = D.main()
+                        else:
+                            output = io.StringIO()
+                            with redirect_stdout(output):
+                                rc = D.main()
+                            notices = [line for line in output.getvalue().splitlines() if "was a slim clone" in line]
+                            check("plan prints one widening notice only for a slim clone",
+                                  len(notices) == int(initially_slim), output.getvalue())
                     except SystemExit as exc:
                         check("unknown target refuses", argv == ["--mod", "Unknown"] and bool(exc.code))
                     else:
