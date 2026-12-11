@@ -419,6 +419,8 @@
       "bars": [
         "incoming_fire_from_upwind"
       ],
+      "capture_with": "screen",
+      "ppc": 40,
       "captures": {
         "incoming_fire_station": [
           65,
@@ -430,7 +432,21 @@
       "state_reads": [
         "map",
         "incoming_fire_station"
-      ]
+      ],
+      "states": {
+        "at_load": {
+          "captures": [
+            "incoming_fire_station"
+          ],
+          "state_reads": []
+        },
+        "west_edge_took": {
+          "captures": [
+            "incoming_fire_station"
+          ],
+          "state_reads": []
+        }
+      }
     },
     "wk_blast": {
       "bars": [
@@ -438,23 +454,68 @@
         "blast_show_soot_on_things",
         "blast_show_soot_on_pawns"
       ],
+      "capture_with": "screen",
+      "ppc": 64,
       "captures": {
         "blast_station": [
           1,
           57,
           36,
           26
+        ],
+        "blast_close": [
+          5,
+          66,
+          15,
+          12
         ]
+      },
+      "thing_reads": {
+        "blast_walls": {
+          "rect": "blast_close",
+          "members": [
+            "DrawColor",
+            "Stuff"
+          ],
+          "defName": [
+            "Wall",
+            "Door"
+          ]
+        }
       },
       "state_reads": [
         "map",
-        "blast_station"
-      ]
+        "blast_station",
+        "blast_close",
+        "blast_walls"
+      ],
+      "states": {
+        "at_load": {
+          "captures": [
+            "blast_station",
+            "blast_close"
+          ],
+          "state_reads": [
+            "blast_walls"
+          ]
+        },
+        "t60": {
+          "captures": [
+            "blast_station",
+            "blast_close"
+          ],
+          "state_reads": [
+            "blast_walls"
+          ]
+        }
+      }
     },
     "wk_fire_sense": {
       "bars": [
         "fire_sense"
       ],
+      "capture_with": "screen",
+      "ppc": 64,
       "captures": {
         "fire_sense_station": [
           177,
@@ -466,12 +527,28 @@
       "state_reads": [
         "map",
         "fire_sense_station"
-      ]
+      ],
+      "states": {
+        "at_load": {
+          "captures": [
+            "fire_sense_station"
+          ],
+          "state_reads": []
+        },
+        "t60": {
+          "captures": [
+            "fire_sense_station"
+          ],
+          "state_reads": []
+        }
+      }
     },
     "wk_foam_path": {
       "bars": [
         "foam_path_through_fire"
       ],
+      "capture_with": "screen",
+      "ppc": 64,
       "captures": {
         "foam_path_station": [
           177,
@@ -483,12 +560,34 @@
       "state_reads": [
         "map",
         "foam_path_station"
-      ]
+      ],
+      "states": {
+        "ordered": {
+          "captures": [
+            "foam_path_station"
+          ],
+          "state_reads": []
+        },
+        "t60": {
+          "captures": [
+            "foam_path_station"
+          ],
+          "state_reads": []
+        },
+        "crossed": {
+          "captures": [
+            "foam_path_station"
+          ],
+          "state_reads": []
+        }
+      }
     },
     "wk_fire_start_mark": {
       "bars": [
         "fire_start_mark"
       ],
+      "capture_with": "screen",
+      "ppc": 48,
       "captures": {
         "fire_start_mark_station": [
           121,
@@ -497,15 +596,42 @@
           16
         ]
       },
+      "thing_reads": {
+        "marks": {
+          "rect": "fire_start_mark_station",
+          "members": [
+            "cause",
+            "actor",
+            "inspectText",
+            "burnedCells"
+          ],
+          "defName": [
+            "RM_FireStartMark"
+          ]
+        }
+      },
       "state_reads": [
         "map",
-        "fire_start_mark_station"
-      ]
+        "fire_start_mark_station",
+        "marks"
+      ],
+      "states": {
+        "at_load": {
+          "captures": [
+            "fire_start_mark_station"
+          ],
+          "state_reads": [
+            "marks"
+          ]
+        }
+      }
     },
     "wk_ash_storm": {
       "bars": [
         "ash_storm"
       ],
+      "capture_with": "screen",
+      "ppc": 48,
       "captures": {
         "ash_storm_station": [
           1,
@@ -517,7 +643,27 @@
       "state_reads": [
         "map",
         "ash_storm_station"
-      ]
+      ],
+      "states": {
+        "at_load": {
+          "captures": [
+            "ash_storm_station"
+          ],
+          "state_reads": []
+        },
+        "storm_on": {
+          "captures": [
+            "ash_storm_station"
+          ],
+          "state_reads": []
+        },
+        "buried": {
+          "captures": [
+            "ash_storm_station"
+          ],
+          "state_reads": []
+        }
+      }
     }
   }
 }
