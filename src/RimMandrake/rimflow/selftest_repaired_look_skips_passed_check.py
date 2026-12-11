@@ -80,6 +80,11 @@ def main():
     scope, err = ask([verdict(("sc_a",))], scene="sc_b")
     ok(scope == ["sc_b", "sc_c"], "only sc_a has a sealed PASS: the look judges sc_b and sc_c (%s, %s)" % (scope, err))
 
+    scope, err = ask([verdict(("sc_a",), look_id="LOOK-X-1"),
+                      verdict(("sc_b",), look_id="LOOK-X-2")])
+    ok(scope == ["sc_c"],
+       "separate sealed PASS looks for sc_a and sc_b leave only sc_c owed (%s, %s)" % (scope, err))
+
     # still owed
     for what, rec in (("a REFUSE look", verdict(CHECKS, verdict="REFUSE")),
                       ("a voided PASS", verdict(CHECKS, void=True)),
