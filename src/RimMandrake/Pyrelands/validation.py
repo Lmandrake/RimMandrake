@@ -137,10 +137,14 @@ BURN_STAGED_WAIT_TICKS = 6 * BURN_WATCH_TICKS + 4 * BURN_RETRY_TICKS   # after _
 COMMON_GRAZERS = ("RM_Ullai", "RM_Ashwallow", "RSW_Nuna", "RSW_Iriaz", "RSW_Gizka")
 BIG_PREDATORS = ("RM_Flamefang", "RM_Barbslinger", "RM_Emberscythe", "RM_Sytheclaw", "RSW_Anooba", "RSW_Orray", "RSW_Dalgo")
 REGROW_SAMPLE_DAYS = (3, 7)
-REGROW_FIRST_DAYS_FRAC = 0.25
-# Ceiling (Conductor, 2026-11-07: "too-fast can never fail it"): a scar already more than half green at day 3 was largely green
-# well before "about a week". Map q measured 56% two days after its burn, which read as grass on dark soil, not a burn.
-REGROW_FIRST_DAYS_MAX = 0.55
+# The day-3 share is no longer held against a floor (0.25) and a ceiling (0.55): it is placed between the cohort's own start and
+# its own day-7 share (regreen_day3_verdict; owner 2026-12-10: "0.51 should never fail a 0.5-oriented limit"). The ceiling's
+# evidence (Conductor 2026-11-07: "too-fast can never fail it"; map q read 56% two days after its burn, grass on dark soil,
+# not a burn) stands as the reason a day-3 share near the week's own share must not pass.
+# The look that decides a day-3 share between "too slow" and "too fast" (two_readings.decide):
+REGROW_LOOK = ("a fresh judge shown the day-3 and day-7 captures of the burned patch (judge_beside.py while the game is held; "
+               "else the visit's judge), asked: green grass coming back over a few days, bare ash still, or already the "
+               "whole carpet")
 REGROW_WEEK_FRAC = 0.6
 REGROW_BURN_TICKS = 5000   # kill the grass (~3500-4500 ticks)
 FIRE_PADS = (PAD_FIRE_TICK, PAD_ASH, PAD_REGROW, PAD_FIRE_BORN, PAD_HAWK, PAD_BURROW, PAD_BURN, PAD_HERD_OLD, PAD_HERD_NEW,
@@ -2854,24 +2858,78 @@ def furnace_warmth(t):
         t.screenshot(rect=frame_rect([(x - 1, z - 1), (x + 2, z + 1), (x + FAR_WARMTH_CELLS, z)], _map_size(t)))
 
 
+def regreen_day3_verdict(start, day3, day7, days=REGROW_SAMPLE_DAYS):
+    """sc_grass_regreens' day-3 share of the burned cohort -> (True / False / UNDECIDED / None, why). Pure.
+    start, day3, day7: the share of the pre-burn cohort's count that stands as new plants right after the burn, at day 3
+    and at day 7 (the same run, the same patch). Two readings are placed against each other (two_readings.RULE_TEXT):
+    - too slow: the start's share (a scar with nothing back); works: the straight-line pace from the start to the run's own
+      day-7 share, at day 3. The pace is an inference from the run's two readings, not a third measurement.
+    - too fast: the run's own day-7 share (a scar that already reads what the week should read: largely green); works: the
+      same pace.
+    A day-3 share below the pace is placed against the start, one above it against the day-7 share; it decides only when
+    it stands clearly on one side, and a share in the band between reads UNDECIDED (the why names REGROW_LOOK). The
+    week's own floor (REGROW_WEEK_FRAC) is graded apart. None: a share unread, or a day-7 share no higher than the start
+    (no regrowth to tell the days apart)."""
+    d_first, d_last = days[0], days[-1]
+    try:
+        pace = start + (day7 - start) * float(d_first) / d_last
+        usable = day7 > start
+    except TypeError:
+        return None, "day-3 share not read: start %r, day %s %r, day %s %r" % (start, d_first, day3, d_last, day7)
+    if not usable:
+        return None, ("the day-%s share (%r) is no higher than the start (%r): no regrowth to tell day %s from"
+                      % (d_last, day7, start, d_first))
+    if day3 is None:
+        return None, "day-3 share not read (start %r, day %s %r)" % (start, d_last, day7)
+    slow = day3 < pace
+    v, why = two_readings.decide(day3, pace, start if slow else day7, REGROW_LOOK,
+                                 what="the day-%s share of the burned patch" % d_first)
+    why += " (works = straight-line pace from the start %.3f to the day-%s share %.3f, %.3f)" % (start, d_last, day7, pace)
+    if v == two_readings.PASS:
+        return True, why
+    if v == two_readings.FAIL:
+        return False, ("not visibly re-greening within a few days: " if slow else
+                       "re-greens too fast, largely green long before about a week: ") + why
+    if v == two_readings.UNDECIDED:
+        return UNDECIDED, why
+    return None, why
+
+
 # Owner card 2026-11-08 01:01 "heat with no cap": a closed pen settles at the weather plus this (PyrelandsTuning.
 # FurnaceRoomAboveOutdoorC, pinned by selftest_pyrelands_site): a 75 C oven at a 50 C site, heatstroke over hours.
 FURNACE_ROOM_ABOVE_C = 25.0
-FURNACE_ROOM_MIN_OVER = 10.0   # "clearly hotter": the 5x5 inside reaches the ceiling in ~2,600 of the series' 12,600 ticks
-FURNACE_ROOM_SLACK = 8.0       # over the ceiling: with no ceiling at all the same room runs to ~+64 C
+FURNACE_ROOM_SLACK = 8.0       # over the ceiling: the room reads as one that kept its ceiling up to here; past it no verdict stands alone
+# The look that decides a room that stands between "no heat" and the ceiling, or past the ceiling (two_readings.decide;
+# owner 2026-12-10: "0.51 should never fail a 0.5-oriented limit"): the leaf's own judge clause for the furnace room.
+FURNACE_ROOM_LOOK = ("a fresh judge shown the beast room's and the control's temperature series (the twelve reads) and the "
+                     "room capture (judge_beside.py while the game is held; else the visit's judge), asked: a room that "
+                     "settles hotter than the weather and holds there, a room no hotter than its control, or an oven "
+                     "that keeps climbing")
 
 
-def room_heat_verdict(end, above=FURNACE_ROOM_ABOVE_C, min_over=FURNACE_ROOM_MIN_OVER, slack=FURNACE_ROOM_SLACK):
-    """pyre_furnacebeast_heats_room on the last (beast room, control room) read -> (ok, why): the beast room is clearly
-    hotter than the control, which stands at the weather, and the outdoor-relative ceiling held."""
+def room_heat_verdict(end, above=FURNACE_ROOM_ABOVE_C, slack=FURNACE_ROOM_SLACK):
+    """pyre_furnacebeast_heats_room on the last (beast room, control room) read -> (True / False / UNDECIDED / None, why).
+    Pure. Two readings it tells apart (two_readings.RULE_TEXT): the room's heat over the matched control when it works
+    (`above`, the ceiling the room settles at, pinned to PyrelandsTuning) and when it fails (0.0: the beast gave no heat,
+    so the room reads what the control reads; the planted cold run of 0.2.0 read +0.0 and +0.1). True when the heat stands
+    clearly nearer the ceiling, False clearly nearer the control, UNDECIDED in the band between (the why names
+    FURNACE_ROOM_LOOK). Past `above + slack` the run holds no reading of what the room reads with no ceiling at all, so no
+    number there fails by itself: UNDECIDED. None: unread."""
     if not end or None in end:
-        return False, "temperature unread at the end of the series: %r" % (end,)
+        return None, "temperature unread at the end of the series: %r" % (end,)
     over = end[0] - end[1]
-    if over < min_over:
-        return False, "beast room is not clearly hotter than the matched control (%+.1f C, under %+.0f)" % (over, min_over)
     if over > above + slack:
-        return False, "beast room ran %+.1f C over the control: the %+.0f C ceiling did not hold" % (over, above)
-    return True, "beast room %+.1f C over the control (ceiling %+.0f C)" % (over, above)
+        return UNDECIDED, ("UNDECIDED: the beast room stands %+.1f C over the control, past the %+.0f C ceiling plus %.0f C; "
+                           "this run holds no reading of what the room reads with no ceiling at all, so the number alone "
+                           "never fails it; the look that decides it: %s" % (over, above, slack, FURNACE_ROOM_LOOK))
+    v, why = two_readings.decide(over, above, 0.0, FURNACE_ROOM_LOOK, what="the beast room's heat over the matched control (C)")
+    if v == two_readings.PASS:
+        return True, why
+    if v == two_readings.FAIL:
+        return False, "beast room is not clearly hotter than the matched control: " + why
+    if v == two_readings.UNDECIDED:
+        return UNDECIDED, why
+    return None, why
 
 
 PLANT_FURNACE_COLD_ENV = "PYRE_PLANT_FURNACE_COLD"   # planted state for furnace_room: the beast gives no heat
@@ -2882,7 +2940,8 @@ PLANT_FURNACE_COLD_ENV = "PYRE_PLANT_FURNACE_COLD"   # planted state for furnace
 def furnace_room(t):
     """Two matched 7x7 rooms at the site's own temperature, one holding a furnace-beast. Owner card 2026-11-08 01:01
     ("heat with no cap"): the beast room climbs past the weather to the ceiling, FURNACE_ROOM_ABOVE_C over it, so it
-    must read clearly hotter than the control and no more than the ceiling plus slack over it (room_heat_verdict)."""
+    must read clearly hotter than the control, judged by two readings (room_heat_verdict): a reading between "no heat" and the
+    ceiling, or past the ceiling plus slack, is UNDECIDED and names the look that decides it."""
     _pad(t, PAD_ROOMS)
     t.clear_area(size=TEST_SIZE)
     x, z = t.anchor
@@ -2937,7 +2996,9 @@ def furnace_room(t):
             if None in end:
                 _unmeasured(t, "no temperature read at the end of the series: %r" % (series,))
             ok, why = room_heat_verdict(end)
-            if not ok:
+            if ok is None or ok == UNDECIDED:   # UNDECIDED: the why names the look that decides it; never a pass
+                _unmeasured(t, "%s: %r" % (why, series))
+            if ok is not True:
                 _fail("%s: %r" % (why, series))
         t.screenshot(rect=(a[0], a[1], 18, 7))
         if cold:
@@ -3337,13 +3398,16 @@ def embergrass_regrow(t):
         if _live(t):
             if not pre_ids:
                 _fail("regrow cohort had no pre-burn plants")
-            if not fracs[0][1] or fracs[0][1] < REGROW_FIRST_DAYS_FRAC:
-                _fail("not visibly re-greening within a few days: %r" % (fracs,))
-            if fracs[0][1] > REGROW_FIRST_DAYS_MAX:
-                _fail("re-greens too fast: over %.0f%% green by day %s, so it is largely green long before about a week: %r"
-                      % (REGROW_FIRST_DAYS_MAX * 100, fracs[0][0], fracs))
             if not fracs[-1][1] or fracs[-1][1] < REGROW_WEEK_FRAC:
                 _fail("not largely green again within about a week: %r" % (fracs,))
+            start = (float(d0) / len(pre_ids)) if pre_ids else None
+            ok, why = regreen_day3_verdict(start, fracs[0][1], fracs[-1][1])
+            _note(t, "day-3 share placed between the start and the week's share",
+                  {"readings": {"start": start, "day3": fracs[0][1], "day7": fracs[-1][1]}, "verdict": why})
+            if ok is None or ok == UNDECIDED:   # UNDECIDED: the why names the look that decides it; never a pass
+                _unmeasured(t, why)
+            if ok is False:
+                _fail("%s: %r" % (why, fracs))
         t.screenshot(rect=regrow)
     _ten_embergrass_regrow(t)
     _r6_embergrass_regrow(t)

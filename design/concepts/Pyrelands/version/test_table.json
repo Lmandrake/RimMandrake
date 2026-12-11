@@ -670,7 +670,7 @@
    "stage": "6",
    "file": "src/RimMandrake/Pyrelands/validation.py",
    "entry": "embergrass_regrow",
-   "observes": "the burned patch is largely green again by day 7, and the day 3 and day 7 captures show green grass standing, not grey ash over grass the census counts unseen; the census reads open plantable ground carpeted (validation.py grass_cover, bar pyre_grass_chokes_ground), ember grass and quick grass only; in one staged growth step ember grass on dry ash grows at least at its own vanilla rate, the watered patch grows faster than the dry one, and bursts land on watered cells only",
+   "observes": "the burned patch is largely green again by day 7; the day 3 share stands clearly nearer the pace a patch regrowing over a week keeps (a straight line from its start share to its own day 7 share) than the nothing-back start or the day 7 share itself (two readings from the same run, validation.py regreen_day3_verdict: a share in the band between reads UNDECIDED and goes to a fresh judge on the day 3 and day 7 captures, never a pass or fail by one number); the day 3 and day 7 captures show green grass standing, not grey ash over grass the census counts unseen; the census reads open plantable ground carpeted (validation.py grass_cover, bar pyre_grass_chokes_ground), ember grass and quick grass only; in one staged growth step ember grass on dry ash grows at least at its own vanilla rate, the watered patch grows faster than the dry one, and bursts land on watered cells only",
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
@@ -1393,7 +1393,7 @@
    "stage": "6",
    "file": "src/RimMandrake/Pyrelands/validation.py",
    "entry": "furnace_room",
-   "observes": "older north-star proof function cited by record.json proof_evidence",
+   "observes": "the beast room's heat over its matched control (a room with no beast heat) stands clearly nearer the ceiling the room settles at (+25 C over the weather, PyrelandsTuning.FurnaceRoomAboveOutdoorC) than nearer the control; validation.py room_heat_verdict decides by those two readings: a heat in the band between them, or past the ceiling plus slack (this run holds no reading of the room with no ceiling), reads UNDECIDED and goes to a fresh judge on the temperature series and the room capture, never a pass or fail by one number; older north-star proof function cited by record.json proof_evidence",
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],

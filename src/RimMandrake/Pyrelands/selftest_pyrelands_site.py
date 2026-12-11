@@ -1882,9 +1882,11 @@ def test_furnace_heat_and_sleep_2026_11_08():
           and v.SLEEP_GRACE_TICKS + v.SLEEP_FAIL_ROLL_TICKS < v.SLEEP_WAIT_TICKS)
 
     check("room +25 C over the control passes", v.room_heat_verdict((75.0, 50.0))[0])
-    check("room +5 C over the control fails (not clearly hotter)", not v.room_heat_verdict((55.0, 50.0))[0])
-    check("room +60 C over the control fails (ceiling did not hold)", not v.room_heat_verdict((110.0, 50.0))[0])
-    check("an unread room fails", not v.room_heat_verdict((None, 50.0))[0] and not v.room_heat_verdict(None)[0])
+    check("room +5 C over the control fails (not clearly hotter)", v.room_heat_verdict((55.0, 50.0))[0] is False)
+    check("room +60 C over the control is UNDECIDED, never a FAIL by itself (two_readings; selftest_pyrelands_two_readings_regreen_furnace)",
+          v.room_heat_verdict((110.0, 50.0))[0] == v.UNDECIDED)
+    check("an unread room is not judged (the scene records it UNMEASURED)",
+          v.room_heat_verdict((None, 50.0))[0] is None and v.room_heat_verdict(None)[0] is None)
 
     step = v.SLEEP_POLL_TICKS
 
