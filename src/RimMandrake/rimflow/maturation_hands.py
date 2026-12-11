@@ -209,6 +209,10 @@ def tick_units(s):
             units.update([x.get("unit"), x.get("tried")] + list(x.get("killed_before") or []))
             if x.get("unit"):
                 items.add(x.get("item"))
+    # the tick's repair runs on a refusal or a fault loop (maturation_dispatch.repair_launch) are booked here only:
+    # units, not items, so a window close of a repair item reads as before
+    units.update(x.get("unit") for book in ("form_repairs", "fault_repairs") for x in s.get(book) or []
+                 if isinstance(x, dict))
     for book in ("steward", "fixers"):
         for x in (s.get(book) or {}).values():
             if isinstance(x, dict) and (x.get("unit") or x.get("tried")):

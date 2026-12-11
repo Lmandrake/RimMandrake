@@ -693,6 +693,20 @@ def false_hands_main():
         e_c, _ = MH.tick_units({"cleared": [{"at": 1, "released": {}}, {"at": 2}, "x", {"released": []},
                                             {"released": {"blind_auto": None, "steward": [1], "fixers": {"a": 3}}}]})
         ok(e_c == set(), "false hands 3f: an empty or malformed `cleared` adds nothing", e_c)
+        # 2026-12-11, FlowWorks: the tick's own repair run (booked in form_repairs / fault_repairs, no other book) read
+        # as a hand launch at the offline build with 1 bar refused
+        st_r = {"hands": {"since": t0 - 10, "last_tick": NOW - 60},
+                "mods": {"R": {"form_repairs": [{"unit": "rm-r-form", "item": "RIMMANDRAKE_REPAIR_R_FORM"}],
+                               "fault_repairs": [{"unit": "rm-r-fault", "item": "RIMMANDRAKE_REPAIR_R_FAULT"}],
+                               "watch": {"unit": "rm-r-form", "ours": False, "refused": 1}}}}
+        os.makedirs(os.path.join(root, "design", "concepts", "R", "version"), exist_ok=True)
+        facts_r = {"R": {"stage": "offline_build", "runs_seen": [
+            {"unit": "rm-r-form", "item": "RIMMANDRAKE_REPAIR_R_FORM", "at": t0 + 60},
+            {"unit": "rm-r-fault", "item": "RIMMANDRAKE_REPAIR_R_FAULT", "at": t0 + 70}]}}
+        n_r = len(MH.read_acts())
+        MH.observe(root, dict(CFG, advancing=["R"]), st_r, facts_r, NOW, {"needs_conductor": []}, fx)
+        ok(len(MH.read_acts()) == n_r, "false hands 3g: the tick's own form and fault repair runs are no hand act",
+           [a["id"] for a in MH.read_acts()][n_r:])
         os.remove(os.path.join(MD.sdir(), MH.ACTS)) if os.path.exists(os.path.join(MD.sdir(), MH.ACTS)) else None
         late = "rm-detached-bench-rimmandrake-drive-g-in-game-1794834319"
         st["mods"]["G"]["ingame_auto"].append(
