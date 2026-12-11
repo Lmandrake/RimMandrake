@@ -155,13 +155,17 @@ namespace RimMandrake.Ignition
     /// <summary>Saves made before an Ignition handoff carry classes that the handoff removed from another mod. Each retired
     /// class name loads as an inert component that leaves the map once loading ends, so an older save (the dev-start world
     /// saves, the stage maps) loads with no "Can't load abstract class" error. Ignition visit 1, 2026-12-11: every load of a
-    /// save made before dbb3ca19ed5 (Environmental Hazards' smoke column removed for Ignition 0.2.0) logged that error.</summary>
+    /// save made before dbb3ca19ed5 (Environmental Hazards' smoke column removed for Ignition 0.2.0) or before 74758fafc05
+    /// (Pyrelands 0.3.0's foam path and smoke weather moved into Ignition) logged that error.</summary>
     [HarmonyPatch(typeof(BackCompatibility), nameof(BackCompatibility.GetBackCompatibleType))]
     internal static class RM_RetiredClasses
     {
         internal static readonly Dictionary<string, System.Type> Retired = new Dictionary<string, System.Type>
         {
             { "RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn", typeof(RM_RetiredMapComponent) },
+            // Pyrelands 0.3.0's Ignition handoff (74758fafc05): its foam path and smoke weather moved into Ignition
+            { "RimMandrake.Pyrelands.MapComponent_RM_FoamPath", typeof(RM_RetiredMapComponent) },
+            { "RimMandrake.Pyrelands.MapComponent_RM_SmokeWeather", typeof(RM_RetiredMapComponent) },
         };
 
         public static void Postfix(System.Type baseType, string providedClassName, ref System.Type __result)

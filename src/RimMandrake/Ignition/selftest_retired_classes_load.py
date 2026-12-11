@@ -23,6 +23,10 @@ HERE = Path(__file__).resolve().parent
 CENSUS = HERE / "selftest_handoff_census.py"
 SHIM = HERE / "Source" / "Game" / "RM_IgnitionSave.cs"
 MODS = HERE.parent
+# map components that a handoff to Ignition removed outside the census's "class" entries, each with the removing commit
+# (Ignition visit 1: after the census entry was mapped, the walk save still failed to load on these two)
+RETIRED_ELSEWHERE = [("Pyrelands", "MapComponent_RM_FoamPath"),       # 74758fafc05 Pyrelands 0.3.0 Ignition handoff
+                     ("Pyrelands", "MapComponent_RM_SmokeWeather")]   # 74758fafc05
 
 
 def retired_map_components(census_text: str) -> list[tuple[str, str]]:
@@ -45,7 +49,7 @@ def main() -> int:
     except OSError as e:
         print("UNMEASURED retired_classes: could not read %s" % e)
         return 2
-    wanted = retired_map_components(census)
+    wanted = retired_map_components(census) + RETIRED_ELSEWHERE
     if not wanted:
         print("UNMEASURED retired_classes: the census names no removed map component (its form changed?)")
         return 2
